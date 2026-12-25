@@ -368,8 +368,8 @@
     },
     {
       "path": "bibliotecas/missao-saber-laboratorios-visionario-02.json",
-      "bytes": 982737,
-      "sha256": "e2ab09ce282980d40dce985207fbd7b57e6723539096e0e88145bd2569006936",
+      "bytes": 983045,
+      "sha256": "269a278e7d0f914d08939ce8df5cc533de025e13fdbc9bede031f1991d715d64",
       "activityKeys": [
         "laboratorio.l11.vertice-e-extremos",
         "laboratorio.l11.relacoes-e-funcoes",

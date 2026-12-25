@@ -85,10 +85,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Há 5 símbolos e 5 molduras. Cada símbolo pode usar qualquer moldura. Quantos pares diferentes existem?",
+                    "prompt": "Há 5 símbolos e 5 molduras. Cada símbolo pode usar qualquer moldura. Quantos pares de símbolo e moldura existem?",
                     "hints": [
-                      "Defina o que distingue dois resultados e organize os casos sem repetição.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Escolha um símbolo só. Quantas molduras ele pode usar?",
+                      "Cada símbolo forma 5 pares, e há 5 símbolos."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -98,8 +98,21 @@
                     "solution": {
                       "value": 25.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Para cada símbolo há 5 molduras; 5×5=25."
+                      "misreads": [
+                        {
+                          "value": 10,
+                          "feedback": "Você somou 5 e 5. Cada símbolo combina com todas as 5 molduras."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "5 são os pares de um símbolo só. Conte os outros símbolos."
+                        },
+                        {
+                          "value": 20,
+                          "feedback": "Faltou uma moldura para cada símbolo. O símbolo 1 pode usar a moldura 1."
+                        }
+                      ],
+                      "explanation": "Cada um dos 5 símbolos usa 5 molduras: 5 × 5 = 25."
                     },
                     "representationTools": "math-board",
                     "figure": {
@@ -454,10 +467,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Há 6 símbolos e 6 molduras. Cada símbolo pode usar qualquer moldura. Quantos pares diferentes existem?",
+                    "prompt": "Há 6 símbolos e 6 molduras. Cada símbolo pode usar qualquer moldura. Quantos pares de símbolo e moldura existem?",
                     "hints": [
-                      "Defina o que distingue dois resultados e organize os casos sem repetição.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Escolha um símbolo só. Quantas molduras ele pode usar?",
+                      "Cada símbolo forma 6 pares, e há 6 símbolos."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -467,8 +480,21 @@
                     "solution": {
                       "value": 36.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Para cada símbolo há 6 molduras; 6×6=36."
+                      "misreads": [
+                        {
+                          "value": 12,
+                          "feedback": "Você somou 6 e 6. Cada símbolo combina com todas as 6 molduras."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 são os pares de um símbolo só. Conte os outros símbolos."
+                        },
+                        {
+                          "value": 30,
+                          "feedback": "Faltou uma moldura para cada símbolo. O símbolo 1 pode usar a moldura 1."
+                        }
+                      ],
+                      "explanation": "Cada um dos 6 símbolos usa 6 molduras: 6 × 6 = 36."
                     },
                     "representationTools": "math-board",
                     "figure": {
@@ -911,10 +937,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um trajeto tem 2 passos para a direita e 2 para cima, sem voltas. Quantos passos tem?",
+                    "prompt": "Um caminho tem 2 passos para a direita e 2 para cima, sem voltar. Quantos passos ele tem ao todo?",
                     "hints": [
-                      "Marque partida, destino e movimentos permitidos antes de contar.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Trace um caminho no quadro. Cada seta é um passo.",
+                      "São 2 setas para a direita. Junte as 2 para cima."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -924,8 +950,17 @@
                     "solution": {
                       "value": 4.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "2+2=4."
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "Esse é o número de caminhos diferentes. A pergunta é quantos passos tem um caminho."
+                        },
+                        {
+                          "value": 2,
+                          "feedback": "Faltou contar os 2 passos para cima."
+                        }
+                      ],
+                      "explanation": "2 + 2 = 4, em qualquer ordem."
                     },
                     "representationTools": "math-board"
                   }
@@ -1064,10 +1099,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um trajeto tem 3 passos para a direita e 2 para cima, sem voltas. Quantos passos tem?",
+                    "prompt": "Um caminho tem 3 passos para a direita e 2 para cima, sem voltar. Quantos passos ele tem ao todo?",
                     "hints": [
-                      "Marque partida, destino e movimentos permitidos antes de contar.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Trace um caminho no quadro. Cada seta é um passo.",
+                      "São 3 setas para a direita. Junte as 2 para cima."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1077,8 +1112,25 @@
                     "solution": {
                       "value": 5.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "3+2=5."
+                      "misreads": [
+                        {
+                          "value": 10,
+                          "feedback": "Esse é o número de caminhos diferentes. A pergunta é quantos passos tem um caminho."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "Você multiplicou 3 por 2. Os passos se juntam: 3 e mais 2."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "Faltou contar os 2 passos para cima."
+                        },
+                        {
+                          "value": 2,
+                          "feedback": "Faltou contar os 3 passos para a direita."
+                        }
+                      ],
+                      "explanation": "3 + 2 = 5, em qualquer ordem."
                     },
                     "representationTools": "math-board"
                   }
@@ -1217,10 +1269,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um trajeto tem 4 passos para a direita e 2 para cima, sem voltas. Quantos passos tem?",
+                    "prompt": "Um caminho tem 4 passos para a direita e 2 para cima, sem voltar. Quantos passos ele tem ao todo?",
                     "hints": [
-                      "Marque partida, destino e movimentos permitidos antes de contar.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Trace um caminho no quadro. Cada seta é um passo.",
+                      "São 4 setas para a direita. Junte as 2 para cima."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1230,8 +1282,25 @@
                     "solution": {
                       "value": 6.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "4+2=6."
+                      "misreads": [
+                        {
+                          "value": 15,
+                          "feedback": "Esse é o número de caminhos diferentes. A pergunta é quantos passos tem um caminho."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "Você multiplicou 4 por 2. Os passos se juntam: 4 e mais 2."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "Faltou contar os 2 passos para cima."
+                        },
+                        {
+                          "value": 2,
+                          "feedback": "Faltou contar os 4 passos para a direita."
+                        }
+                      ],
+                      "explanation": "4 + 2 = 6, em qualquer ordem."
                     },
                     "representationTools": "math-board"
                   }
@@ -1370,10 +1439,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um retângulo tem 3 linhas e 3 colunas de quadradinhos unitários. Qual é a área?",
+                    "prompt": "Um retângulo tem 3 linhas e 5 colunas de quadradinhos. Quantos quadradinhos ele tem ao todo?",
                     "hints": [
-                      "Marque a superfície contada e explique a unidade quadrada.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "No quadro, marque uma linha. Quantos quadradinhos ela tem?",
+                      "Cada linha tem 5 quadradinhos, e são 3 linhas."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1381,10 +1450,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 9.0,
+                      "value": 15,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "3×3=9 unidades quadradas."
+                      "misreads": [
+                        {
+                          "value": 16,
+                          "feedback": "Esse é o contorno do retângulo. A área conta os quadradinhos de dentro."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "Você somou 3 e 5. Cada uma das 3 linhas tem 5 quadradinhos."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "5 são os quadradinhos de uma linha só."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "Faltou contar uma linha."
+                        }
+                      ],
+                      "explanation": "3 linhas de 5: 3 × 5 = 15 quadradinhos."
                     },
                     "representationTools": "math-board",
                     "figure": {
@@ -1604,10 +1690,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um retângulo tem 4 linhas e 4 colunas de quadradinhos unitários. Qual é a área?",
+                    "prompt": "Um retângulo tem 4 linhas e 6 colunas de quadradinhos. Quantos quadradinhos ele tem ao todo?",
                     "hints": [
-                      "Marque a superfície contada e explique a unidade quadrada.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "No quadro, marque uma linha. Quantos quadradinhos ela tem?",
+                      "Cada linha tem 6 quadradinhos, e são 4 linhas."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1615,10 +1701,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 16.0,
+                      "value": 24,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "4×4=16 unidades quadradas."
+                      "misreads": [
+                        {
+                          "value": 20,
+                          "feedback": "Esse é o contorno do retângulo. A área conta os quadradinhos de dentro."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "Você somou 4 e 6. Cada uma das 4 linhas tem 6 quadradinhos."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 são os quadradinhos de uma linha só."
+                        },
+                        {
+                          "value": 18,
+                          "feedback": "Faltou contar uma linha."
+                        }
+                      ],
+                      "explanation": "4 linhas de 6: 4 × 6 = 24 quadradinhos."
                     },
                     "representationTools": "math-board",
                     "figure": {
@@ -1894,10 +1997,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um retângulo tem 5 linhas e 5 colunas de quadradinhos unitários. Qual é a área?",
+                    "prompt": "Um retângulo tem 5 linhas e 7 colunas de quadradinhos. Quantos quadradinhos ele tem ao todo?",
                     "hints": [
-                      "Marque a superfície contada e explique a unidade quadrada.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "No quadro, marque uma linha. Quantos quadradinhos ela tem?",
+                      "Cada linha tem 7 quadradinhos, e são 5 linhas."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1905,10 +2008,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 25.0,
+                      "value": 35,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "5×5=25 unidades quadradas."
+                      "misreads": [
+                        {
+                          "value": 24,
+                          "feedback": "Esse é o contorno do retângulo. A área conta os quadradinhos de dentro."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "Você somou 5 e 7. Cada uma das 5 linhas tem 7 quadradinhos."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "7 são os quadradinhos de uma linha só."
+                        },
+                        {
+                          "value": 28,
+                          "feedback": "Faltou contar uma linha."
+                        }
+                      ],
+                      "explanation": "5 linhas de 7: 5 × 7 = 35 quadradinhos."
                     },
                     "representationTools": "math-board",
                     "figure": {
@@ -2256,10 +2376,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um retângulo tem 6 linhas e 6 colunas de quadradinhos unitários. Qual é a área?",
+                    "prompt": "Um retângulo tem 6 linhas e 8 colunas de quadradinhos. Quantos quadradinhos ele tem ao todo?",
                     "hints": [
-                      "Marque a superfície contada e explique a unidade quadrada.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "No quadro, marque uma linha. Quantos quadradinhos ela tem?",
+                      "Cada linha tem 8 quadradinhos, e são 6 linhas."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2267,10 +2387,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 36.0,
+                      "value": 48,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "6×6=36 unidades quadradas."
+                      "misreads": [
+                        {
+                          "value": 28,
+                          "feedback": "Esse é o contorno do retângulo. A área conta os quadradinhos de dentro."
+                        },
+                        {
+                          "value": 14,
+                          "feedback": "Você somou 6 e 8. Cada uma das 6 linhas tem 8 quadradinhos."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "8 são os quadradinhos de uma linha só."
+                        },
+                        {
+                          "value": 40,
+                          "feedback": "Faltou contar uma linha."
+                        }
+                      ],
+                      "explanation": "6 linhas de 8: 6 × 8 = 48 quadradinhos."
                     },
                     "representationTools": "math-board",
                     "figure": {
@@ -2706,10 +2843,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O ponto (3,3) anda três unidades para a direita. Qual fica sendo sua coordenada horizontal?",
+                    "prompt": "O ponto (3, 3) anda três unidades para a direita. Qual é o novo x dele?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "O ponto começa com x = 3. No quadro, avance 3 unidades para a direita.",
+                      "Andar para a direita só muda o x: 3 e mais 3."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2719,8 +2856,21 @@
                     "solution": {
                       "value": 6.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Apenas x aumenta três: x=6."
+                      "misreads": [
+                        {
+                          "value": 3,
+                          "feedback": "3 é a posição antes de andar."
+                        },
+                        {
+                          "value": 0,
+                          "feedback": "O ponto andou para a direita. Desse lado, o x aumenta."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "Você somou também o y. Na horizontal, só o x muda."
+                        }
+                      ],
+                      "explanation": "O y não muda. O x passa de 3 para 6."
                     },
                     "representationTools": "math-board",
                     "figure": {
@@ -2907,10 +3057,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O ponto (4,4) anda três unidades para a direita. Qual fica sendo sua coordenada horizontal?",
+                    "prompt": "O ponto (4, 4) anda três unidades para a direita. Qual é o novo x dele?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "O ponto começa com x = 4. No quadro, avance 3 unidades para a direita.",
+                      "Andar para a direita só muda o x: 4 e mais 3."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2920,8 +3070,25 @@
                     "solution": {
                       "value": 7.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Apenas x aumenta três: x=7."
+                      "misreads": [
+                        {
+                          "value": 4,
+                          "feedback": "4 é a posição antes de andar."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "3 é quanto o ponto andou. Some à posição do começo."
+                        },
+                        {
+                          "value": 1,
+                          "feedback": "O ponto andou para a direita. Desse lado, o x aumenta."
+                        },
+                        {
+                          "value": 11,
+                          "feedback": "Você somou também o y. Na horizontal, só o x muda."
+                        }
+                      ],
+                      "explanation": "O y não muda. O x passa de 4 para 7."
                     },
                     "representationTools": "math-board",
                     "figure": {
@@ -3108,10 +3275,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O ponto (5,5) anda três unidades para a direita. Qual fica sendo sua coordenada horizontal?",
+                    "prompt": "O ponto (5, 5) anda três unidades para a direita. Qual é o novo x dele?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "O ponto começa com x = 5. No quadro, avance 3 unidades para a direita.",
+                      "Andar para a direita só muda o x: 5 e mais 3."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3121,8 +3288,25 @@
                     "solution": {
                       "value": 8.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Apenas x aumenta três: x=8."
+                      "misreads": [
+                        {
+                          "value": 5,
+                          "feedback": "5 é a posição antes de andar."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "3 é quanto o ponto andou. Some à posição do começo."
+                        },
+                        {
+                          "value": 2,
+                          "feedback": "O ponto andou para a direita. Desse lado, o x aumenta."
+                        },
+                        {
+                          "value": 13,
+                          "feedback": "Você somou também o y. Na horizontal, só o x muda."
+                        }
+                      ],
+                      "explanation": "O y não muda. O x passa de 5 para 8."
                     },
                     "representationTools": "math-board",
                     "figure": {
@@ -3309,10 +3493,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O ponto (6,6) anda três unidades para a direita. Qual fica sendo sua coordenada horizontal?",
+                    "prompt": "O ponto (6, 6) anda três unidades para a direita. Qual é o novo x dele?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "O ponto começa com x = 6. No quadro, avance 3 unidades para a direita.",
+                      "Andar para a direita só muda o x: 6 e mais 3."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3322,8 +3506,21 @@
                     "solution": {
                       "value": 9.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Apenas x aumenta três: x=9."
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "6 é a posição antes de andar."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "3 é quanto o ponto andou. Some à posição do começo."
+                        },
+                        {
+                          "value": 15,
+                          "feedback": "Você somou também o y. Na horizontal, só o x muda."
+                        }
+                      ],
+                      "explanation": "O y não muda. O x passa de 6 para 9."
                     },
                     "representationTools": "math-board",
                     "figure": {
@@ -3510,10 +3707,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um bloco tem 3 cubinhos de comprimento, 2 de largura e 2 de altura, sem vazios. Quantos cubinhos há?",
+                    "prompt": "Um bloco cheio tem 3 cubinhos de comprimento, 2 de largura e 2 de altura. Quantos cubinhos há ao todo?",
                     "hints": [
-                      "Diferencie cubos, faces e vistas; confira o que pode ficar escondido.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "A camada de baixo tem 3 por 2 cubinhos. Quantos são?",
+                      "Uma camada tem 6 cubinhos. O bloco tem 2 camadas."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3523,8 +3720,21 @@
                     "solution": {
                       "value": 12.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "São duas camadas com 6 cubos: 12."
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "6 são os cubinhos de uma camada. São duas camadas."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "Você somou as medidas. O bloco é formado por camadas iguais."
+                        },
+                        {
+                          "value": 18,
+                          "feedback": "A largura é 2, e não igual ao comprimento."
+                        }
+                      ],
+                      "explanation": "São 2 camadas de 6 cubinhos: 12."
                     },
                     "representationTools": "math-board",
                     "figure": {
@@ -3711,10 +3921,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um bloco tem 4 cubinhos de comprimento, 2 de largura e 2 de altura, sem vazios. Quantos cubinhos há?",
+                    "prompt": "Um bloco cheio tem 4 cubinhos de comprimento, 2 de largura e 2 de altura. Quantos cubinhos há ao todo?",
                     "hints": [
-                      "Diferencie cubos, faces e vistas; confira o que pode ficar escondido.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "A camada de baixo tem 4 por 2 cubinhos. Quantos são?",
+                      "Uma camada tem 8 cubinhos. O bloco tem 2 camadas."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3724,8 +3934,17 @@
                     "solution": {
                       "value": 16.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "São duas camadas com 8 cubos: 16."
+                      "misreads": [
+                        {
+                          "value": 8,
+                          "feedback": "8 são os cubinhos de uma camada. São duas camadas."
+                        },
+                        {
+                          "value": 32,
+                          "feedback": "A largura é 2, e não igual ao comprimento."
+                        }
+                      ],
+                      "explanation": "São 2 camadas de 8 cubinhos: 16."
                     },
                     "representationTools": "math-board",
                     "figure": {
@@ -3912,10 +4131,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um bloco tem 5 cubinhos de comprimento, 2 de largura e 2 de altura, sem vazios. Quantos cubinhos há?",
+                    "prompt": "Um bloco cheio tem 5 cubinhos de comprimento, 2 de largura e 2 de altura. Quantos cubinhos há ao todo?",
                     "hints": [
-                      "Diferencie cubos, faces e vistas; confira o que pode ficar escondido.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "A camada de baixo tem 5 por 2 cubinhos. Quantos são?",
+                      "Uma camada tem 10 cubinhos. O bloco tem 2 camadas."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3925,8 +4144,21 @@
                     "solution": {
                       "value": 20.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "São duas camadas com 10 cubos: 20."
+                      "misreads": [
+                        {
+                          "value": 10,
+                          "feedback": "10 são os cubinhos de uma camada. São duas camadas."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "Você somou as medidas. O bloco é formado por camadas iguais."
+                        },
+                        {
+                          "value": 50,
+                          "feedback": "A largura é 2, e não igual ao comprimento."
+                        }
+                      ],
+                      "explanation": "São 2 camadas de 10 cubinhos: 20."
                     },
                     "representationTools": "math-board",
                     "figure": {
@@ -4113,10 +4345,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um bloco tem 6 cubinhos de comprimento, 2 de largura e 2 de altura, sem vazios. Quantos cubinhos há?",
+                    "prompt": "Um bloco cheio tem 6 cubinhos de comprimento, 2 de largura e 2 de altura. Quantos cubinhos há ao todo?",
                     "hints": [
-                      "Diferencie cubos, faces e vistas; confira o que pode ficar escondido.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "A camada de baixo tem 6 por 2 cubinhos. Quantos são?",
+                      "Uma camada tem 12 cubinhos. O bloco tem 2 camadas."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4126,8 +4358,21 @@
                     "solution": {
                       "value": 24.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "São duas camadas com 12 cubos: 24."
+                      "misreads": [
+                        {
+                          "value": 12,
+                          "feedback": "12 são os cubinhos de uma camada. São duas camadas."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "Você somou as medidas. O bloco é formado por camadas iguais."
+                        },
+                        {
+                          "value": 72,
+                          "feedback": "A largura é 2, e não igual ao comprimento."
+                        }
+                      ],
+                      "explanation": "São 2 camadas de 12 cubinhos: 24."
                     },
                     "representationTools": "math-board",
                     "figure": {
@@ -4314,10 +4559,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um grupo tem 6 participantes; 3 usam somente A e os demais somente B. Quantos usam B?",
+                    "prompt": "Um grupo tem 6 pessoas. 2 usam só o aplicativo A, e todas as outras usam só o B. Quantas usam o B?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "No quadro, marque as 2 pessoas que usam A. Quantas ficam sem marca?",
+                      "Comece com as 6 pessoas e tire as 2 que usam A."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4325,10 +4570,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 3.0,
+                      "value": 4,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "6−3=3."
+                      "misreads": [
+                        {
+                          "value": 2,
+                          "feedback": "2 usam A. A pergunta é quantos usam B."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 é o grupo inteiro. Tire quem usa A."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "Você somou 6 e 2. Quem usa A já está dentro do grupo de 6."
+                        }
+                      ],
+                      "explanation": "6 − 2 = 4."
                     },
                     "representationTools": "math-board"
                   }
@@ -4467,10 +4725,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um grupo tem 8 participantes; 4 usam somente A e os demais somente B. Quantos usam B?",
+                    "prompt": "Um grupo tem 8 pessoas. 3 usam só o aplicativo A, e todas as outras usam só o B. Quantas usam o B?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "No quadro, marque as 3 pessoas que usam A. Quantas ficam sem marca?",
+                      "Comece com as 8 pessoas e tire as 3 que usam A."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4478,10 +4736,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 4.0,
+                      "value": 5,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "8−4=4."
+                      "misreads": [
+                        {
+                          "value": 3,
+                          "feedback": "3 usam A. A pergunta é quantos usam B."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "8 é o grupo inteiro. Tire quem usa A."
+                        },
+                        {
+                          "value": 11,
+                          "feedback": "Você somou 8 e 3. Quem usa A já está dentro do grupo de 8."
+                        }
+                      ],
+                      "explanation": "8 − 3 = 5."
                     },
                     "representationTools": "math-board"
                   }
@@ -4620,10 +4891,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um grupo tem 10 participantes; 5 usam somente A e os demais somente B. Quantos usam B?",
+                    "prompt": "Um grupo tem 10 pessoas. 6 usam só o aplicativo A, e todas as outras usam só o B. Quantas usam o B?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "No quadro, marque as 6 pessoas que usam A. Quantas ficam sem marca?",
+                      "Comece com as 10 pessoas e tire as 6 que usam A."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4631,10 +4902,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 5.0,
+                      "value": 4,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "10−5=5."
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "6 usam A. A pergunta é quantos usam B."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "10 é o grupo inteiro. Tire quem usa A."
+                        },
+                        {
+                          "value": 16,
+                          "feedback": "Você somou 10 e 6. Quem usa A já está dentro do grupo de 10."
+                        }
+                      ],
+                      "explanation": "10 − 6 = 4."
                     },
                     "representationTools": "math-board"
                   }
@@ -4773,10 +5057,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um grupo tem 12 participantes; 6 usam somente A e os demais somente B. Quantos usam B?",
+                    "prompt": "Um grupo tem 12 pessoas. 5 usam só o aplicativo A, e todas as outras usam só o B. Quantas usam o B?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "No quadro, marque as 5 pessoas que usam A. Quantas ficam sem marca?",
+                      "Comece com as 12 pessoas e tire as 5 que usam A."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4784,10 +5068,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 6.0,
+                      "value": 7,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "12−6=6."
+                      "misreads": [
+                        {
+                          "value": 5,
+                          "feedback": "5 usam A. A pergunta é quantos usam B."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "12 é o grupo inteiro. Tire quem usa A."
+                        },
+                        {
+                          "value": 17,
+                          "feedback": "Você somou 12 e 5. Quem usa A já está dentro do grupo de 12."
+                        }
+                      ],
+                      "explanation": "12 − 5 = 7."
                     },
                     "representationTools": "math-board"
                   }
@@ -4926,10 +5223,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Há 3 caixas com 3 peças em cada. Quantas peças há ao todo?",
+                    "prompt": "Há 3 caixas com 3 peças em cada uma. Quantas peças há ao todo?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Uma caixa tem 3 peças. Quantas há em 2 caixas?",
+                      "Some o 3 uma vez para cada uma das 3 caixas, ou faça 3 × 3."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4939,8 +5236,21 @@
                     "solution": {
                       "value": 9.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "3 grupos de 3: 3×3=9."
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "Você somou 3 e 3. São 3 caixas, e cada uma tem 3 peças."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "3 é o que cabe em uma caixa só. São 3 caixas."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "Você contou uma caixa a mais."
+                        }
+                      ],
+                      "explanation": "3 caixas de 3 peças: 3 × 3 = 9."
                     },
                     "representationTools": "math-board"
                   }
@@ -5079,10 +5389,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Há 4 caixas com 4 peças em cada. Quantas peças há ao todo?",
+                    "prompt": "Há 4 caixas com 4 peças em cada uma. Quantas peças há ao todo?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Uma caixa tem 4 peças. Quantas há em 2 caixas?",
+                      "Some o 4 uma vez para cada uma das 4 caixas, ou faça 4 × 4."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5092,8 +5402,25 @@
                     "solution": {
                       "value": 16.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "4 grupos de 4: 4×4=16."
+                      "misreads": [
+                        {
+                          "value": 8,
+                          "feedback": "Você somou 4 e 4. São 4 caixas, e cada uma tem 4 peças."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "4 é o que cabe em uma caixa só. São 4 caixas."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "Faltou contar uma caixa."
+                        },
+                        {
+                          "value": 20,
+                          "feedback": "Você contou uma caixa a mais."
+                        }
+                      ],
+                      "explanation": "4 caixas de 4 peças: 4 × 4 = 16."
                     },
                     "representationTools": "math-board"
                   }
@@ -5232,10 +5559,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Há 5 caixas com 5 peças em cada. Quantas peças há ao todo?",
+                    "prompt": "Há 5 caixas com 5 peças em cada uma. Quantas peças há ao todo?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Uma caixa tem 5 peças. Quantas há em 2 caixas?",
+                      "Some o 5 uma vez para cada uma das 5 caixas, ou faça 5 × 5."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5245,8 +5572,25 @@
                     "solution": {
                       "value": 25.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "5 grupos de 5: 5×5=25."
+                      "misreads": [
+                        {
+                          "value": 10,
+                          "feedback": "Você somou 5 e 5. São 5 caixas, e cada uma tem 5 peças."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "5 é o que cabe em uma caixa só. São 5 caixas."
+                        },
+                        {
+                          "value": 20,
+                          "feedback": "Faltou contar uma caixa."
+                        },
+                        {
+                          "value": 30,
+                          "feedback": "Você contou uma caixa a mais."
+                        }
+                      ],
+                      "explanation": "5 caixas de 5 peças: 5 × 5 = 25."
                     },
                     "representationTools": "math-board"
                   }
@@ -5385,10 +5729,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Há 6 caixas com 6 peças em cada. Quantas peças há ao todo?",
+                    "prompt": "Há 6 caixas com 6 peças em cada uma. Quantas peças há ao todo?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Uma caixa tem 6 peças. Quantas há em 2 caixas?",
+                      "Some o 6 uma vez para cada uma das 6 caixas, ou faça 6 × 6."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5398,8 +5742,25 @@
                     "solution": {
                       "value": 36.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "6 grupos de 6: 6×6=36."
+                      "misreads": [
+                        {
+                          "value": 12,
+                          "feedback": "Você somou 6 e 6. São 6 caixas, e cada uma tem 6 peças."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 é o que cabe em uma caixa só. São 6 caixas."
+                        },
+                        {
+                          "value": 30,
+                          "feedback": "Faltou contar uma caixa."
+                        },
+                        {
+                          "value": 42,
+                          "feedback": "Você contou uma caixa a mais."
+                        }
+                      ],
+                      "explanation": "6 caixas de 6 peças: 6 × 6 = 36."
                     },
                     "representationTools": "math-board"
                   }
@@ -5538,10 +5899,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "3 metros correspondem a quantos centímetros?",
+                    "prompt": "Quantos centímetros há em 3 metros?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quantos centímetros há em 1 metro?",
+                      "1 metro são 100 centímetros. Some 100 uma vez para cada um dos 3 metros."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5554,8 +5915,29 @@
                     "solution": {
                       "value": 300.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Cada metro tem 100 cm: 3×100=300."
+                      "misreads": [
+                        {
+                          "value": 30,
+                          "feedback": "Você multiplicou por 10. Em 1 metro cabem 100 centímetros."
+                        },
+                        {
+                          "value": 3000,
+                          "feedback": "Você multiplicou por 1.000. Em 1 metro cabem 100 centímetros."
+                        },
+                        {
+                          "value": 0.03,
+                          "feedback": "Você dividiu por 100. O centímetro é menor que o metro, então o número aumenta."
+                        },
+                        {
+                          "value": 103,
+                          "feedback": "Você somou 100. Cada metro tem 100 centímetros: multiplique."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "O número não muda sozinho: 1 metro já são 100 centímetros."
+                        }
+                      ],
+                      "explanation": "Cada metro tem 100 centímetros: 3 × 100 = 300."
                     },
                     "representationTools": "math-board"
                   }
@@ -5694,10 +6076,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "4 metros correspondem a quantos centímetros?",
+                    "prompt": "Quantos centímetros há em 4 metros?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quantos centímetros há em 1 metro?",
+                      "1 metro são 100 centímetros. Some 100 uma vez para cada um dos 4 metros."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5710,8 +6092,29 @@
                     "solution": {
                       "value": 400.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Cada metro tem 100 cm: 4×100=400."
+                      "misreads": [
+                        {
+                          "value": 40,
+                          "feedback": "Você multiplicou por 10. Em 1 metro cabem 100 centímetros."
+                        },
+                        {
+                          "value": 4000,
+                          "feedback": "Você multiplicou por 1.000. Em 1 metro cabem 100 centímetros."
+                        },
+                        {
+                          "value": 0.04,
+                          "feedback": "Você dividiu por 100. O centímetro é menor que o metro, então o número aumenta."
+                        },
+                        {
+                          "value": 104,
+                          "feedback": "Você somou 100. Cada metro tem 100 centímetros: multiplique."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "O número não muda sozinho: 1 metro já são 100 centímetros."
+                        }
+                      ],
+                      "explanation": "Cada metro tem 100 centímetros: 4 × 100 = 400."
                     },
                     "representationTools": "math-board"
                   }
@@ -5850,10 +6253,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "5 metros correspondem a quantos centímetros?",
+                    "prompt": "Quantos centímetros há em 5 metros?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quantos centímetros há em 1 metro?",
+                      "1 metro são 100 centímetros. Some 100 uma vez para cada um dos 5 metros."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5866,8 +6269,29 @@
                     "solution": {
                       "value": 500.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Cada metro tem 100 cm: 5×100=500."
+                      "misreads": [
+                        {
+                          "value": 50,
+                          "feedback": "Você multiplicou por 10. Em 1 metro cabem 100 centímetros."
+                        },
+                        {
+                          "value": 5000,
+                          "feedback": "Você multiplicou por 1.000. Em 1 metro cabem 100 centímetros."
+                        },
+                        {
+                          "value": 0.05,
+                          "feedback": "Você dividiu por 100. O centímetro é menor que o metro, então o número aumenta."
+                        },
+                        {
+                          "value": 105,
+                          "feedback": "Você somou 100. Cada metro tem 100 centímetros: multiplique."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "O número não muda sozinho: 1 metro já são 100 centímetros."
+                        }
+                      ],
+                      "explanation": "Cada metro tem 100 centímetros: 5 × 100 = 500."
                     },
                     "representationTools": "math-board"
                   }
@@ -6006,10 +6430,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "6 metros correspondem a quantos centímetros?",
+                    "prompt": "Quantos centímetros há em 6 metros?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quantos centímetros há em 1 metro?",
+                      "1 metro são 100 centímetros. Some 100 uma vez para cada um dos 6 metros."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -6022,8 +6446,29 @@
                     "solution": {
                       "value": 600.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Cada metro tem 100 cm: 6×100=600."
+                      "misreads": [
+                        {
+                          "value": 60,
+                          "feedback": "Você multiplicou por 10. Em 1 metro cabem 100 centímetros."
+                        },
+                        {
+                          "value": 6000,
+                          "feedback": "Você multiplicou por 1.000. Em 1 metro cabem 100 centímetros."
+                        },
+                        {
+                          "value": 0.06,
+                          "feedback": "Você dividiu por 100. O centímetro é menor que o metro, então o número aumenta."
+                        },
+                        {
+                          "value": 106,
+                          "feedback": "Você somou 100. Cada metro tem 100 centímetros: multiplique."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "O número não muda sozinho: 1 metro já são 100 centímetros."
+                        }
+                      ],
+                      "explanation": "Cada metro tem 100 centímetros: 6 × 100 = 600."
                     },
                     "representationTools": "math-board"
                   }
@@ -6196,10 +6641,10 @@
                       "answerId": "o3",
                       "explanation": "45 = 6 × 7 + 3. Depois de 6 semanas é segunda de novo. Com mais 3 dias, chega a quinta-feira.",
                       "feedbackByChoiceId": {
-                        "o1": "Em 42 dias, que são 6 semanas inteiras, volta a ser segunda. Falta contar os dias que sobram até 45.",
-                        "o2": "Faltou um dia. Hoje é segunda, então daqui a 1 dia já é terça.",
-                        "o4": "Passou um dia. Daqui a 1 dia é terça, não quarta. Conte de novo os dias que sobram.",
-                        "o5": "6 é o número de semanas inteiras. Para achar o dia, conte os dias que sobram."
+                        "o1": "Em 42 dias, que são 6 semanas inteiras, volta a ser segunda. Falta contar os dias que sobram até 45.\n\n45 = 6 × 7 + 3. Depois de 6 semanas é segunda de novo. Com mais 3 dias, chega a quinta-feira.",
+                        "o2": "Faltou um dia. Hoje é segunda, então daqui a 1 dia já é terça.\n\n45 = 6 × 7 + 3. Depois de 6 semanas é segunda de novo. Com mais 3 dias, chega a quinta-feira.",
+                        "o4": "Passou um dia. Daqui a 1 dia é terça, não quarta. Conte de novo os dias que sobram.\n\n45 = 6 × 7 + 3. Depois de 6 semanas é segunda de novo. Com mais 3 dias, chega a quinta-feira.",
+                        "o5": "6 é o número de semanas inteiras. Para achar o dia, conte os dias que sobram.\n\n45 = 6 × 7 + 3. Depois de 6 semanas é segunda de novo. Com mais 3 dias, chega a quinta-feira."
                       }
                     },
                     "representationTools": "math-board"
@@ -6373,10 +6818,10 @@
                       "answerId": "o4",
                       "explanation": "60 = 8 × 7 + 4. Depois de 8 semanas é segunda de novo. Com mais 4 dias, chega a sexta-feira.",
                       "feedbackByChoiceId": {
-                        "o1": "Em 56 dias, que são 8 semanas inteiras, volta a ser segunda. Falta contar os dias que sobram até 60.",
-                        "o2": "8 é o número de semanas inteiras. Para achar o dia, conte os dias que sobram.",
-                        "o3": "Faltou um dia. Hoje é segunda, então daqui a 1 dia já é terça.",
-                        "o5": "Passou um dia. Daqui a 1 dia é terça, não quarta. Conte de novo os dias que sobram."
+                        "o1": "Em 56 dias, que são 8 semanas inteiras, volta a ser segunda. Falta contar os dias que sobram até 60.\n\n60 = 8 × 7 + 4. Depois de 8 semanas é segunda de novo. Com mais 4 dias, chega a sexta-feira.",
+                        "o2": "8 é o número de semanas inteiras. Para achar o dia, conte os dias que sobram.\n\n60 = 8 × 7 + 4. Depois de 8 semanas é segunda de novo. Com mais 4 dias, chega a sexta-feira.",
+                        "o3": "Faltou um dia. Hoje é segunda, então daqui a 1 dia já é terça.\n\n60 = 8 × 7 + 4. Depois de 8 semanas é segunda de novo. Com mais 4 dias, chega a sexta-feira.",
+                        "o5": "Passou um dia. Daqui a 1 dia é terça, não quarta. Conte de novo os dias que sobram.\n\n60 = 8 × 7 + 4. Depois de 8 semanas é segunda de novo. Com mais 4 dias, chega a sexta-feira."
                       }
                     },
                     "representationTools": "math-board"
@@ -6550,10 +6995,10 @@
                       "answerId": "o3",
                       "explanation": "100 = 14 × 7 + 2. Depois de 14 semanas é segunda de novo. Com mais 2 dias, chega a quarta-feira.",
                       "feedbackByChoiceId": {
-                        "o1": "Em 98 dias, que são 14 semanas inteiras, volta a ser segunda. Falta contar os dias que sobram até 100.",
-                        "o2": "Faltou um dia. Hoje é segunda, então daqui a 1 dia já é terça.",
-                        "o4": "Passou um dia. Daqui a 1 dia é terça, não quarta. Conte de novo os dias que sobram.",
-                        "o5": "De segunda até sexta passam 4 dias. Quantos dias sobram de 100 depois das semanas inteiras?"
+                        "o1": "Em 98 dias, que são 14 semanas inteiras, volta a ser segunda. Falta contar os dias que sobram até 100.\n\n100 = 14 × 7 + 2. Depois de 14 semanas é segunda de novo. Com mais 2 dias, chega a quarta-feira.",
+                        "o2": "Faltou um dia. Hoje é segunda, então daqui a 1 dia já é terça.\n\n100 = 14 × 7 + 2. Depois de 14 semanas é segunda de novo. Com mais 2 dias, chega a quarta-feira.",
+                        "o4": "Passou um dia. Daqui a 1 dia é terça, não quarta. Conte de novo os dias que sobram.\n\n100 = 14 × 7 + 2. Depois de 14 semanas é segunda de novo. Com mais 2 dias, chega a quarta-feira.",
+                        "o5": "De segunda até sexta passam 4 dias. Quantos dias sobram de 100 depois das semanas inteiras?\n\n100 = 14 × 7 + 2. Depois de 14 semanas é segunda de novo. Com mais 2 dias, chega a quarta-feira."
                       }
                     },
                     "representationTools": "math-board"
@@ -6727,10 +7172,10 @@
                       "answerId": "o5",
                       "explanation": "1.000 = 142 × 7 + 6. Depois de 142 semanas é segunda de novo. Com mais 6 dias, chega a domingo.",
                       "feedbackByChoiceId": {
-                        "o1": "Em 994 dias, que são 142 semanas inteiras, volta a ser segunda. Falta contar os dias que sobram até 1.000.",
-                        "o2": "142 é o número de semanas inteiras. Para achar o dia, conte os dias que sobram.",
-                        "o3": "De segunda até sexta passam 4 dias. Quantos dias sobram de 1.000 depois das semanas inteiras?",
-                        "o4": "Faltou um dia. Hoje é segunda, então daqui a 1 dia já é terça."
+                        "o1": "Em 994 dias, que são 142 semanas inteiras, volta a ser segunda. Falta contar os dias que sobram até 1.000.\n\n1.000 = 142 × 7 + 6. Depois de 142 semanas é segunda de novo. Com mais 6 dias, chega a domingo.",
+                        "o2": "142 é o número de semanas inteiras. Para achar o dia, conte os dias que sobram.\n\n1.000 = 142 × 7 + 6. Depois de 142 semanas é segunda de novo. Com mais 6 dias, chega a domingo.",
+                        "o3": "De segunda até sexta passam 4 dias. Quantos dias sobram de 1.000 depois das semanas inteiras?\n\n1.000 = 142 × 7 + 6. Depois de 142 semanas é segunda de novo. Com mais 6 dias, chega a domingo.",
+                        "o4": "Faltou um dia. Hoje é segunda, então daqui a 1 dia já é terça.\n\n1.000 = 142 × 7 + 6. Depois de 142 semanas é segunda de novo. Com mais 6 dias, chega a domingo."
                       }
                     },
                     "representationTools": "math-board"
@@ -6872,8 +7317,8 @@
                     "version": 1,
                     "prompt": "Qual é o maior número de três algarismos formado usando 0, 3 e 4 uma única vez?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "A centena é a casa que vale mais. Qual algarismo deve ficar nela?",
+                      "O 4 fica na centena. Agora escolha entre 3 e 0 para a dezena."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -6883,8 +7328,25 @@
                     "solution": {
                       "value": 430.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "A centena recebe 4, a dezena 3 e a unidade zero."
+                      "misreads": [
+                        {
+                          "value": 403,
+                          "feedback": "O 4 na centena está certo. Na dezena cabe um algarismo maior que 0."
+                        },
+                        {
+                          "value": 340,
+                          "feedback": "Comece pela casa que vale mais, a centena. Qual é o maior dos três algarismos?"
+                        },
+                        {
+                          "value": 304,
+                          "feedback": "Esse é o menor número de três algarismos. A pergunta pede o maior."
+                        },
+                        {
+                          "value": 43,
+                          "feedback": "Esse número tem só dois algarismos. Use também o 0."
+                        }
+                      ],
+                      "explanation": "A centena recebe 4, a dezena recebe 3 e a unidade recebe 0: 430."
                     },
                     "representationTools": "math-board"
                   }
@@ -7025,8 +7487,8 @@
                     "version": 1,
                     "prompt": "Qual é o maior número de três algarismos formado usando 0, 4 e 5 uma única vez?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "A centena é a casa que vale mais. Qual algarismo deve ficar nela?",
+                      "O 5 fica na centena. Agora escolha entre 4 e 0 para a dezena."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -7036,8 +7498,25 @@
                     "solution": {
                       "value": 540.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "A centena recebe 5, a dezena 4 e a unidade zero."
+                      "misreads": [
+                        {
+                          "value": 504,
+                          "feedback": "O 5 na centena está certo. Na dezena cabe um algarismo maior que 0."
+                        },
+                        {
+                          "value": 450,
+                          "feedback": "Comece pela casa que vale mais, a centena. Qual é o maior dos três algarismos?"
+                        },
+                        {
+                          "value": 405,
+                          "feedback": "Esse é o menor número de três algarismos. A pergunta pede o maior."
+                        },
+                        {
+                          "value": 54,
+                          "feedback": "Esse número tem só dois algarismos. Use também o 0."
+                        }
+                      ],
+                      "explanation": "A centena recebe 5, a dezena recebe 4 e a unidade recebe 0: 540."
                     },
                     "representationTools": "math-board"
                   }

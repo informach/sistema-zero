@@ -2,6 +2,8 @@ import { describe, expect, test } from 'bun:test'
 import { readdir, readFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { runInNewContext } from 'node:vm'
+import { getActivityLabEngine } from '@sistemazero/core/activity-labs/engine/registry'
+import advanced from '../src/components/kids/construtor/matematica/visionario-avancado.json'
 
 const base = resolve(import.meta.dirname, '../public/mat-construtor')
 // O Avançado usa os desenhos do Intermediário.
@@ -60,22 +62,135 @@ describe.each(levels)('Matemática do Visionário: %s', (level, drawings) => {
     expect(falta).toContain('Editar minha ideia')
     expect(completa).toBe('')
   })
+
+  test('o 1º erro mostra só o engano, e os seguintes trazem um passo novo', async () => {
+    const cases = run<{ id: number; kind: string; said: string[]; hints: string[] }[]>(
+      await scripts(level, drawings),
+      `save = () => {}
+       return data.flatMap((d, k) => {
+         if (d.open || !['numeric', 'choice', 'lab'].includes(d.kind)) return []
+         id = k
+         D = d
+         options = d.o
+         S = initialBoard(k, true)
+         ans = options.at(-1) ?? '987654'
+         const feedback = { choice: 'Este é o engano.\\n\\nEsta é a conta.', numeric: 'Este é o engano.' }[d.kind]
+         return [{
+           id: k,
+           kind: d.kind,
+           said: [1, 2, 3].map(() => mistake(feedback)),
+           hints: guidance(),
+         }]
+       })`,
+    )
+    expect(cases.length).toBeGreaterThan(100)
+    for (const { id, kind, said, hints } of cases) {
+      const [first = '', second = '', third = ''] = said
+      if (kind !== 'lab') expect({ id, first }).toEqual({ id, first: 'Este é o engano.' })
+      if (kind === 'choice') expect({ id, second }).toEqual({ id, second: 'Esta é a conta.' })
+      if (kind === 'numeric')
+        expect({ id, next: hints.some((hint) => second.endsWith(hint)) }).toEqual({
+          id,
+          next: true,
+        })
+      expect({ id, repeats: first === second || second === third }).toEqual({ id, repeats: false })
+      expect(said.join(' ')).not.toMatch(/undefined|NaN|Infinity/)
+    }
+  })
 })
 
-test('Visionário Avançado mostra o recado do engano, e a dica só acompanha o recado geral', async () => {
-  const [engano, geral, ordem] = run<[string, string, string | null]>(
-    await scripts('visionario-avancado', 'visionario-intermediario'),
-    `S = {}
-     D = data.find((d) => d.kind === 'numeric' && d.why)
-     const engano = responseTip('6 conta também 034 e 043.')
-     const geral = responseTip('Seu valor ficou acima do esperado. Confira a conta.')
-     D = data.find((d) => d.kind === 'ordering')
-     return [engano, geral, responseTip('“A” precisa vir antes de “B”.')]`,
+test.each([
+  ['visionario-basico', 'visionario-basico'],
+  ['visionario-intermediario', 'visionario-intermediario'],
+  ['visionario-avancado', 'visionario-intermediario'],
+])('a pergunta do laboratório de %s fala dos números que estão no quadro', async (level, drawings) => {
+  const labs = run<{ id: number; q: string; now: string }[]>(
+    await scripts(level, drawings),
+    `return data.flatMap((d, k) => {
+       if (!d.lab || d.open) return []
+       D = d
+       options = d.o
+       S = initialBoard(k, true)
+       return [{ id: k, q: d.q, now: labQuestion(S) }]
+     })`,
   )
-  expect(engano).toBe('6 conta também 034 e 043.')
-  expect(geral).toStartWith('Seu valor ficou acima do esperado. ')
-  expect(geral).not.toContain('Confira a conta')
-  expect(ordem).toBeNull()
+  expect(labs.length).toBeGreaterThan(10)
+  // O texto guardado é o que se lê antes de mexer. Vazio quer dizer que a pergunta não muda com o quadro.
+  for (const { id, q, now } of labs) expect({ id, now: now || q }).toEqual({ id, now: q })
+})
+
+test('Visionário Avançado: o quadro muda a pergunta, e o engano fala dos números da tela', async () => {
+  const say = async (id: number, state: string, answer: string) =>
+    run<[string, string]>(
+      await scripts('visionario-avancado', 'visionario-intermediario'),
+      `D = data[${id}]
+       options = D.o
+       S = { ...initialBoard(${id}, true), ...${state} }
+       ans = ${JSON.stringify(answer)}
+       return [labQuestion(S), labMiss(S)]`,
+    )
+  expect(await say(73, '{ a: 2, b: 5 }', '3')).toEqual([
+    'Para que x a conta √(x + 2) = 5 dá certo?',
+    'Com x = 3, a raiz dá 2,236, e não 5.',
+  ])
+  expect(await say(75, '{}', '-2; 3')).toEqual([
+    'Para que x a conta √(x + 6) = x dá certo?',
+    'Com x = −2, a raiz dá 2, e o outro lado dá −2.',
+  ])
+  expect(await say(81, "{ a: 1, b: -3, radius: 2, target: 'strict' }", '[1; 5]')).toEqual([
+    'Para que valores de x vale |x − 3| < 2?',
+    'Sua resposta inclui x = 1. Nele a conta dá 2, e 2 < 2 é falso.',
+  ])
+  expect((await say(30, '{}', 'sim'))[1]).toBe(
+    'Você disse sim. Na divisão por 2, o 23 deixa resto 1 e o 18 deixa resto 0. Somar 2 muda esse resto?',
+  )
+})
+
+test('Visionário Avançado: o valor que o laboratório calcula é o que o servidor aceita', async () => {
+  type Assess = Parameters<ReturnType<typeof getActivityLabEngine>['assess']>
+  type Launch = Assess[0]
+  type Lab = { config: { launch: Launch; transfer: { launch: Launch } } }
+  const folder = resolve(
+    import.meta.dirname,
+    '../../../docs/aulas-interativas/visionario/bibliotecas/matematica-olimpica/importacao',
+  )
+  const steps = new Map<string, { workspace: { interaction: Lab } }[]>()
+  for (const name of await readdir(folder)) {
+    if (!name.startsWith('matematica-visionario-avancado')) continue
+    const { activities } = JSON.parse(await readFile(resolve(folder, name), 'utf8')) as {
+      activities: {
+        content: { title: string; variants: { steps: { workspace: { interaction: Lab } }[] }[] }
+      }[]
+    }
+    for (const { content } of activities) steps.set(content.title, content.variants[0]?.steps ?? [])
+  }
+  const values = run<Record<string, { state: Assess[1]; value: string }>>(
+    await scripts('visionario-avancado', 'visionario-intermediario'),
+    `return Object.fromEntries(data.flatMap((d, k) => {
+       // 1.8 e 11.3 pedem também a montagem pronta no quadro.
+       if (!d.lab || d.open || d.i === 18 || d.i === 30) return []
+       D = d
+       options = d.o
+       S = initialBoard(k, true)
+       if (d.i === 37) S.positions = S.positions.map((_, j) => j % S.boxes)
+       const v = labValue(S)
+       return v === null ? [] : [[k, {
+         state: Object.fromEntries(Object.keys(d.lab).map((key) => [key, S[key]])),
+         value: Array.isArray(v) ? v.join('; ') : String(v),
+       }]]
+     }))`,
+  )
+  let checked = 0
+  for (const [caso, link] of advanced.entries()) {
+    const lab = values[caso]
+    if (!lab) continue
+    const { config } = steps.get(link.atividade)?.[link.etapa]?.workspace.interaction as Lab
+    const launch = link.transferencia ? config.transfer.launch : config.launch
+    const { correct } = getActivityLabEngine(launch.family).assess(launch, lab.state, lab.value)
+    expect({ caso, correct }).toEqual({ caso, correct: true })
+    checked++
+  }
+  expect(checked).toBeGreaterThan(40)
 })
 
 test('Visionário Avançado escreve as contas sem “1x”, “0x” nem “+ (−3)”', async () => {
@@ -93,16 +208,16 @@ test('Visionário Avançado escreve as contas sem “1x”, “0x” nem “+ (�
 })
 
 test('Visionário Avançado pede o porquê em toda conta que substituiu uma pergunta de escrever', async () => {
-  const cases = run<{ kind: string; q: string; why: string; hint: string }[]>(
+  const cases = run<{ kind: string; q: string; why: string; hints: string[] }[]>(
     await scripts('visionario-avancado', 'visionario-intermediario'),
     `return data.filter((d) => d.why)`,
   )
   expect(cases).toHaveLength(76)
-  for (const { kind, q, why, hint } of cases) {
+  for (const { kind, q, why, hints } of cases) {
     expect(['numeric', 'choice']).toContain(kind)
     expect(why).toMatch(/[?.]$/)
     expect(why).not.toBe(q)
-    expect(hint).toBeTruthy()
+    expect(new Set(hints).size).toBe(2)
   }
 })
 

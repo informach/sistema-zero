@@ -87,8 +87,8 @@
                     "version": 1,
                     "prompt": "As medidas são 6, 8 e 13. Qual é a mediana?",
                     "hints": [
-                      "Leia categorias, unidade e escala antes de comparar números.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Ponha as medidas em ordem.",
+                      "A mediana deixa a mesma quantidade de medidas de cada lado."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -98,8 +98,25 @@
                     "solution": {
                       "value": 8.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Os valores estão em ordem; a mediana é o central."
+                      "misreads": [
+                        {
+                          "value": 9,
+                          "feedback": "9 é a média. A mediana é a medida do meio."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "7 é a diferença entre a maior e a menor."
+                        },
+                        {
+                          "value": 27,
+                          "feedback": "27 é a soma das três."
+                        },
+                        {
+                          "value": 13,
+                          "feedback": "13 é a maior medida."
+                        }
+                      ],
+                      "explanation": "Em ordem, 8 fica no meio: uma medida antes e uma depois."
                     },
                     "representationTools": "math-board"
                   }
@@ -238,10 +255,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dois ingressos inteiros e um reduzido custam 15. Um inteiro e um reduzido custam 9. Quanto custa o inteiro?",
+                    "prompt": "Dois ingressos inteiros e um reduzido custam R$ 15. Um inteiro e um reduzido custam R$ 9. Quanto custa o inteiro?",
                     "hints": [
-                      "Confira o mesmo par de valores nas duas condições.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Compare as duas compras. A maior tem um ingresso a mais. Qual?",
+                      "A diferença de preço, 15 − 9, paga só esse ingresso."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -251,8 +268,25 @@
                     "solution": {
                       "value": 6.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Subtraia as duas relações: resta um ingresso inteiro, de valor 6."
+                      "misreads": [
+                        {
+                          "value": 3,
+                          "feedback": "3 é o reduzido. A pergunta é o inteiro."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "9 é um inteiro mais um reduzido."
+                        },
+                        {
+                          "value": 7.5,
+                          "feedback": "Você dividiu 15 por 2, mas nesse preço também há um reduzido."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "Você dividiu 15 por 3, como se os ingressos custassem o mesmo."
+                        }
+                      ],
+                      "explanation": "A diferença é um ingresso inteiro: 15 − 9 = 6."
                     },
                     "representationTools": "math-board"
                   }
@@ -391,10 +425,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dois ingressos inteiros e um reduzido custam 20. Um inteiro e um reduzido custam 12. Quanto custa o inteiro?",
+                    "prompt": "Dois ingressos inteiros e um reduzido custam R$ 20. Um inteiro e um reduzido custam R$ 12. Quanto custa o inteiro?",
                     "hints": [
-                      "Confira o mesmo par de valores nas duas condições.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Compare as duas compras. A maior tem um ingresso a mais. Qual?",
+                      "A diferença de preço, 20 − 12, paga só esse ingresso."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -404,8 +438,25 @@
                     "solution": {
                       "value": 8.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Subtraia as duas relações: resta um ingresso inteiro, de valor 8."
+                      "misreads": [
+                        {
+                          "value": 4,
+                          "feedback": "4 é o reduzido. A pergunta é o inteiro."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "12 é um inteiro mais um reduzido."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "Você dividiu 20 por 2, mas nesse preço também há um reduzido."
+                        },
+                        {
+                          "value": 6.666666666666667,
+                          "feedback": "Você dividiu 20 por 3, como se os ingressos custassem o mesmo."
+                        }
+                      ],
+                      "explanation": "A diferença é um ingresso inteiro: 20 − 12 = 8."
                     },
                     "representationTools": "math-board"
                   }
@@ -544,10 +595,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dois ingressos inteiros e um reduzido custam 25. Um inteiro e um reduzido custam 15. Quanto custa o inteiro?",
+                    "prompt": "Dois ingressos inteiros e um reduzido custam R$ 25. Um inteiro e um reduzido custam R$ 15. Quanto custa o inteiro?",
                     "hints": [
-                      "Confira o mesmo par de valores nas duas condições.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Compare as duas compras. A maior tem um ingresso a mais. Qual?",
+                      "A diferença de preço, 25 − 15, paga só esse ingresso."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -557,8 +608,25 @@
                     "solution": {
                       "value": 10.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Subtraia as duas relações: resta um ingresso inteiro, de valor 10."
+                      "misreads": [
+                        {
+                          "value": 5,
+                          "feedback": "5 é o reduzido. A pergunta é o inteiro."
+                        },
+                        {
+                          "value": 15,
+                          "feedback": "15 é um inteiro mais um reduzido."
+                        },
+                        {
+                          "value": 12.5,
+                          "feedback": "Você dividiu 25 por 2, mas nesse preço também há um reduzido."
+                        },
+                        {
+                          "value": 8.333333333333334,
+                          "feedback": "Você dividiu 25 por 3, como se os ingressos custassem o mesmo."
+                        }
+                      ],
+                      "explanation": "A diferença é um ingresso inteiro: 25 − 15 = 10."
                     },
                     "representationTools": "math-board"
                   }
@@ -697,10 +765,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dois ingressos inteiros e um reduzido custam 30. Um inteiro e um reduzido custam 18. Quanto custa o inteiro?",
+                    "prompt": "Dois ingressos inteiros e um reduzido custam R$ 30. Um inteiro e um reduzido custam R$ 18. Quanto custa o inteiro?",
                     "hints": [
-                      "Confira o mesmo par de valores nas duas condições.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Compare as duas compras. A maior tem um ingresso a mais. Qual?",
+                      "A diferença de preço, 30 − 18, paga só esse ingresso."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -710,8 +778,25 @@
                     "solution": {
                       "value": 12.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Subtraia as duas relações: resta um ingresso inteiro, de valor 12."
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "6 é o reduzido. A pergunta é o inteiro."
+                        },
+                        {
+                          "value": 18,
+                          "feedback": "18 é um inteiro mais um reduzido."
+                        },
+                        {
+                          "value": 15,
+                          "feedback": "Você dividiu 30 por 2, mas nesse preço também há um reduzido."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "Você dividiu 30 por 3, como se os ingressos custassem o mesmo."
+                        }
+                      ],
+                      "explanation": "A diferença é um ingresso inteiro: 30 − 18 = 12."
                     },
                     "representationTools": "math-board"
                   }
@@ -850,10 +935,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma máquina dobra e depois soma 3. Sua saída foi 9. Qual era a entrada?",
+                    "prompt": "Uma máquina dobra o número e depois soma 3. Saiu 9. Qual número entrou?",
                     "hints": [
-                      "Registre o estado a cada ação e respeite a ordem e a parada.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "A última ação foi somar 3. Desfaça ela primeiro.",
+                      "Agora desfaça a dobra."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -863,8 +948,21 @@
                     "solution": {
                       "value": 3.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Desfaça na ordem inversa: (9−3)/2=3."
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "6 é o que havia depois de dobrar. Falta desfazer a dobra."
+                        },
+                        {
+                          "value": 1.5,
+                          "feedback": "Você dividiu antes de tirar o 3. A última ação foi somar: desfaça ela primeiro."
+                        },
+                        {
+                          "value": 21,
+                          "feedback": "Você pôs 9 na entrada. O 9 é a saída."
+                        }
+                      ],
+                      "explanation": "9 − 3 = 6, e 6 ÷ 2 = 3."
                     },
                     "representationTools": "math-board"
                   }
@@ -1003,10 +1101,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma máquina dobra e depois soma 4. Sua saída foi 12. Qual era a entrada?",
+                    "prompt": "Uma máquina dobra o número e depois soma 4. Saiu 12. Qual número entrou?",
                     "hints": [
-                      "Registre o estado a cada ação e respeite a ordem e a parada.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "A última ação foi somar 4. Desfaça ela primeiro.",
+                      "Agora desfaça a dobra."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1016,8 +1114,21 @@
                     "solution": {
                       "value": 4.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Desfaça na ordem inversa: (12−4)/2=4."
+                      "misreads": [
+                        {
+                          "value": 8,
+                          "feedback": "8 é o que havia depois de dobrar. Falta desfazer a dobra."
+                        },
+                        {
+                          "value": 2,
+                          "feedback": "Você dividiu antes de tirar o 4. A última ação foi somar: desfaça ela primeiro."
+                        },
+                        {
+                          "value": 28,
+                          "feedback": "Você pôs 12 na entrada. O 12 é a saída."
+                        }
+                      ],
+                      "explanation": "12 − 4 = 8, e 8 ÷ 2 = 4."
                     },
                     "representationTools": "math-board"
                   }
@@ -1156,10 +1267,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma máquina dobra e depois soma 5. Sua saída foi 15. Qual era a entrada?",
+                    "prompt": "Uma máquina dobra o número e depois soma 5. Saiu 15. Qual número entrou?",
                     "hints": [
-                      "Registre o estado a cada ação e respeite a ordem e a parada.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "A última ação foi somar 5. Desfaça ela primeiro.",
+                      "Agora desfaça a dobra."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1169,8 +1280,21 @@
                     "solution": {
                       "value": 5.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Desfaça na ordem inversa: (15−5)/2=5."
+                      "misreads": [
+                        {
+                          "value": 10,
+                          "feedback": "10 é o que havia depois de dobrar. Falta desfazer a dobra."
+                        },
+                        {
+                          "value": 2.5,
+                          "feedback": "Você dividiu antes de tirar o 5. A última ação foi somar: desfaça ela primeiro."
+                        },
+                        {
+                          "value": 35,
+                          "feedback": "Você pôs 15 na entrada. O 15 é a saída."
+                        }
+                      ],
+                      "explanation": "15 − 5 = 10, e 10 ÷ 2 = 5."
                     },
                     "representationTools": "math-board"
                   }
@@ -1309,10 +1433,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma máquina dobra e depois soma 6. Sua saída foi 18. Qual era a entrada?",
+                    "prompt": "Uma máquina dobra o número e depois soma 6. Saiu 18. Qual número entrou?",
                     "hints": [
-                      "Registre o estado a cada ação e respeite a ordem e a parada.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "A última ação foi somar 6. Desfaça ela primeiro.",
+                      "Agora desfaça a dobra."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1322,8 +1446,21 @@
                     "solution": {
                       "value": 6.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Desfaça na ordem inversa: (18−6)/2=6."
+                      "misreads": [
+                        {
+                          "value": 12,
+                          "feedback": "12 é o que havia depois de dobrar. Falta desfazer a dobra."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "Você dividiu antes de tirar o 6. A última ação foi somar: desfaça ela primeiro."
+                        },
+                        {
+                          "value": 42,
+                          "feedback": "Você pôs 18 na entrada. O 18 é a saída."
+                        }
+                      ],
+                      "explanation": "18 − 6 = 12, e 12 ÷ 2 = 6."
                     },
                     "representationTools": "math-board"
                   }
@@ -1462,10 +1599,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Distribua 3 peças idênticas em três caixas identificadas, permitindo caixas vazias. Quantas distribuições há?",
+                    "prompt": "Reparta 3 peças iguais em três caixas diferentes. Uma caixa pode ficar vazia. Quantos jeitos há?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Ponha as 3 peças e 2 separadores em fila: são 5 lugares.",
+                      "Escolha 2 dos 5 lugares para os separadores. A ordem dos dois importa?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1475,8 +1612,25 @@
                     "solution": {
                       "value": 10.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Estrelas e duas barras: C(5,2)=10."
+                      "misreads": [
+                        {
+                          "value": 27,
+                          "feedback": "27 trata as peças como diferentes. Elas são iguais."
+                        },
+                        {
+                          "value": 1,
+                          "feedback": "Assim nenhuma caixa fica vazia. Aqui pode ficar."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "4 é só com a caixa A vazia."
+                        },
+                        {
+                          "value": 20,
+                          "feedback": "20 conta cada jeito duas vezes."
+                        }
+                      ],
+                      "explanation": "Ponha as 3 peças e 2 separadores em fila: são 5 lugares. Escolha 2 para os separadores: 5 × 4 ÷ 2 = 10."
                     },
                     "representationTools": "math-board"
                   }
@@ -1615,10 +1769,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Distribua 4 peças idênticas em três caixas identificadas, permitindo caixas vazias. Quantas distribuições há?",
+                    "prompt": "Reparta 4 peças iguais em três caixas diferentes. Uma caixa pode ficar vazia. Quantos jeitos há?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Ponha as 4 peças e 2 separadores em fila: são 6 lugares.",
+                      "Escolha 2 dos 6 lugares para os separadores. A ordem dos dois importa?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1628,8 +1782,25 @@
                     "solution": {
                       "value": 15.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Estrelas e duas barras: C(6,2)=15."
+                      "misreads": [
+                        {
+                          "value": 81,
+                          "feedback": "81 trata as peças como diferentes. Elas são iguais."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "Assim nenhuma caixa fica vazia. Aqui pode ficar."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "5 é só com a caixa A vazia."
+                        },
+                        {
+                          "value": 30,
+                          "feedback": "30 conta cada jeito duas vezes."
+                        }
+                      ],
+                      "explanation": "Ponha as 4 peças e 2 separadores em fila: são 6 lugares. Escolha 2 para os separadores: 6 × 5 ÷ 2 = 15."
                     },
                     "representationTools": "math-board"
                   }
@@ -1768,10 +1939,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Distribua 5 peças idênticas em três caixas identificadas, permitindo caixas vazias. Quantas distribuições há?",
+                    "prompt": "Reparta 5 peças iguais em três caixas diferentes. Uma caixa pode ficar vazia. Quantos jeitos há?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Ponha as 5 peças e 2 separadores em fila: são 7 lugares.",
+                      "Escolha 2 dos 7 lugares para os separadores. A ordem dos dois importa?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1781,8 +1952,21 @@
                     "solution": {
                       "value": 21.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Estrelas e duas barras: C(7,2)=21."
+                      "misreads": [
+                        {
+                          "value": 243,
+                          "feedback": "243 trata as peças como diferentes. Elas são iguais."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "Assim nenhuma caixa fica vazia. Aqui pode ficar."
+                        },
+                        {
+                          "value": 42,
+                          "feedback": "42 conta cada jeito duas vezes."
+                        }
+                      ],
+                      "explanation": "Ponha as 5 peças e 2 separadores em fila: são 7 lugares. Escolha 2 para os separadores: 7 × 6 ÷ 2 = 21."
                     },
                     "representationTools": "math-board"
                   }
@@ -1921,10 +2105,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Distribua 6 peças idênticas em três caixas identificadas, permitindo caixas vazias. Quantas distribuições há?",
+                    "prompt": "Reparta 6 peças iguais em três caixas diferentes. Uma caixa pode ficar vazia. Quantos jeitos há?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Ponha as 6 peças e 2 separadores em fila: são 8 lugares.",
+                      "Escolha 2 dos 8 lugares para os separadores. A ordem dos dois importa?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1934,8 +2118,25 @@
                     "solution": {
                       "value": 28.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Estrelas e duas barras: C(8,2)=28."
+                      "misreads": [
+                        {
+                          "value": 729,
+                          "feedback": "729 trata as peças como diferentes. Elas são iguais."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "Assim nenhuma caixa fica vazia. Aqui pode ficar."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "7 é só com a caixa A vazia."
+                        },
+                        {
+                          "value": 56,
+                          "feedback": "56 conta cada jeito duas vezes."
+                        }
+                      ],
+                      "explanation": "Ponha as 6 peças e 2 separadores em fila: são 8 lugares. Escolha 2 para os separadores: 8 × 7 ÷ 2 = 28."
                     },
                     "representationTools": "math-board"
                   }
@@ -2074,10 +2275,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A raiz quadrada de 10 fica estritamente entre quais inteiros consecutivos? Informe o menor.",
+                    "prompt": "A raiz quadrada de 10 fica entre dois inteiros seguidos. Qual é o menor deles?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quais quadrados perfeitos ficam logo antes e logo depois de 10?",
+                      "Olhe a lista 1, 4, 9, 16, 25, 36, 49. Pegue a raiz do que fica antes de 10."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2087,8 +2288,21 @@
                     "solution": {
                       "value": 3.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "9<10<16, então a raiz fica entre 3 e 4."
+                      "misreads": [
+                        {
+                          "value": 4,
+                          "feedback": "4 × 4 = 16, que já passa de 10. A pergunta é o menor dos dois."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "5 é a metade de 10. A raiz é outra coisa."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "9 é o quadrado que fica antes de 10. Falta tirar a raiz dele."
+                        }
+                      ],
+                      "explanation": "3² = 9 e 4² = 16. Então a raiz de 10 fica entre 3 e 4."
                     },
                     "representationTools": "math-board"
                   }
@@ -2227,10 +2441,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A raiz quadrada de 17 fica estritamente entre quais inteiros consecutivos? Informe o menor.",
+                    "prompt": "A raiz quadrada de 17 fica entre dois inteiros seguidos. Qual é o menor deles?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quais quadrados perfeitos ficam logo antes e logo depois de 17?",
+                      "Olhe a lista 1, 4, 9, 16, 25, 36, 49. Pegue a raiz do que fica antes de 17."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2240,8 +2454,21 @@
                     "solution": {
                       "value": 4.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "16<17<25, então a raiz fica entre 4 e 5."
+                      "misreads": [
+                        {
+                          "value": 5,
+                          "feedback": "5 × 5 = 25, que já passa de 17. A pergunta é o menor dos dois."
+                        },
+                        {
+                          "value": 8.5,
+                          "feedback": "8,5 é a metade de 17. A raiz é outra coisa."
+                        },
+                        {
+                          "value": 16,
+                          "feedback": "16 é o quadrado que fica antes de 17. Falta tirar a raiz dele."
+                        }
+                      ],
+                      "explanation": "4² = 16 e 5² = 25. Então a raiz de 17 fica entre 4 e 5."
                     },
                     "representationTools": "math-board"
                   }
@@ -2380,10 +2607,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A raiz quadrada de 26 fica estritamente entre quais inteiros consecutivos? Informe o menor.",
+                    "prompt": "A raiz quadrada de 26 fica entre dois inteiros seguidos. Qual é o menor deles?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quais quadrados perfeitos ficam logo antes e logo depois de 26?",
+                      "Olhe a lista 1, 4, 9, 16, 25, 36, 49. Pegue a raiz do que fica antes de 26."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2393,8 +2620,21 @@
                     "solution": {
                       "value": 5.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "25<26<36, então a raiz fica entre 5 e 6."
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "6 × 6 = 36, que já passa de 26. A pergunta é o menor dos dois."
+                        },
+                        {
+                          "value": 13,
+                          "feedback": "13 é a metade de 26. A raiz é outra coisa."
+                        },
+                        {
+                          "value": 25,
+                          "feedback": "25 é o quadrado que fica antes de 26. Falta tirar a raiz dele."
+                        }
+                      ],
+                      "explanation": "5² = 25 e 6² = 36. Então a raiz de 26 fica entre 5 e 6."
                     },
                     "representationTools": "math-board"
                   }
@@ -2533,10 +2773,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A raiz quadrada de 37 fica estritamente entre quais inteiros consecutivos? Informe o menor.",
+                    "prompt": "A raiz quadrada de 37 fica entre dois inteiros seguidos. Qual é o menor deles?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quais quadrados perfeitos ficam logo antes e logo depois de 37?",
+                      "Olhe a lista 1, 4, 9, 16, 25, 36, 49. Pegue a raiz do que fica antes de 37."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2546,8 +2786,21 @@
                     "solution": {
                       "value": 6.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "36<37<49, então a raiz fica entre 6 e 7."
+                      "misreads": [
+                        {
+                          "value": 7,
+                          "feedback": "7 × 7 = 49, que já passa de 37. A pergunta é o menor dos dois."
+                        },
+                        {
+                          "value": 18.5,
+                          "feedback": "18,5 é a metade de 37. A raiz é outra coisa."
+                        },
+                        {
+                          "value": 36,
+                          "feedback": "36 é o quadrado que fica antes de 37. Falta tirar a raiz dele."
+                        }
+                      ],
+                      "explanation": "6² = 36 e 7² = 49. Então a raiz de 37 fica entre 6 e 7."
                     },
                     "representationTools": "math-board"
                   }
@@ -2686,10 +2939,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Forme o maior número de três algarismos usando uma vez cada um: 0, 3, 4.",
+                    "prompt": "Forme o maior número de três algarismos com 0, 3 e 4, usando cada um uma vez.",
                     "hints": [
-                      "Relacione cada algarismo ao valor da posição que ocupa.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "A centena vale mais. Qual algarismo vai nela?",
+                      "Do que sobrou, o maior vai na dezena."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2699,8 +2952,25 @@
                     "solution": {
                       "value": 430.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "A maior ordem recebe 4, depois 3; zero fica na unidade."
+                      "misreads": [
+                        {
+                          "value": 403,
+                          "feedback": "403 deixa o 0 na dezena. Um algarismo maior ali faz o número crescer."
+                        },
+                        {
+                          "value": 340,
+                          "feedback": "340 começa com 3. Há um algarismo maior para a centena."
+                        },
+                        {
+                          "value": 304,
+                          "feedback": "304 começa com 3. Há um algarismo maior para a centena."
+                        },
+                        {
+                          "value": 43,
+                          "feedback": "43 tem dois algarismos. O número pede três: use o 0 também."
+                        }
+                      ],
+                      "explanation": "O 4 vai na centena, o 3 na dezena e o 0 na unidade: 430."
                     },
                     "representationTools": "math-board"
                   }
@@ -2839,10 +3109,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Forme o maior número de três algarismos usando uma vez cada um: 0, 4, 5.",
+                    "prompt": "Forme o maior número de três algarismos com 0, 4 e 5, usando cada um uma vez.",
                     "hints": [
-                      "Relacione cada algarismo ao valor da posição que ocupa.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "A centena vale mais. Qual algarismo vai nela?",
+                      "Do que sobrou, o maior vai na dezena."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2852,8 +3122,25 @@
                     "solution": {
                       "value": 540.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "A maior ordem recebe 5, depois 4; zero fica na unidade."
+                      "misreads": [
+                        {
+                          "value": 504,
+                          "feedback": "504 deixa o 0 na dezena. Um algarismo maior ali faz o número crescer."
+                        },
+                        {
+                          "value": 450,
+                          "feedback": "450 começa com 4. Há um algarismo maior para a centena."
+                        },
+                        {
+                          "value": 405,
+                          "feedback": "405 começa com 4. Há um algarismo maior para a centena."
+                        },
+                        {
+                          "value": 54,
+                          "feedback": "54 tem dois algarismos. O número pede três: use o 0 também."
+                        }
+                      ],
+                      "explanation": "O 5 vai na centena, o 4 na dezena e o 0 na unidade: 540."
                     },
                     "representationTools": "math-board"
                   }
@@ -2992,10 +3279,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Forme o maior número de três algarismos usando uma vez cada um: 0, 5, 6.",
+                    "prompt": "Forme o maior número de três algarismos com 0, 5 e 6, usando cada um uma vez.",
                     "hints": [
-                      "Relacione cada algarismo ao valor da posição que ocupa.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "A centena vale mais. Qual algarismo vai nela?",
+                      "Do que sobrou, o maior vai na dezena."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3005,8 +3292,25 @@
                     "solution": {
                       "value": 650.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "A maior ordem recebe 6, depois 5; zero fica na unidade."
+                      "misreads": [
+                        {
+                          "value": 605,
+                          "feedback": "605 deixa o 0 na dezena. Um algarismo maior ali faz o número crescer."
+                        },
+                        {
+                          "value": 560,
+                          "feedback": "560 começa com 5. Há um algarismo maior para a centena."
+                        },
+                        {
+                          "value": 506,
+                          "feedback": "506 começa com 5. Há um algarismo maior para a centena."
+                        },
+                        {
+                          "value": 65,
+                          "feedback": "65 tem dois algarismos. O número pede três: use o 0 também."
+                        }
+                      ],
+                      "explanation": "O 6 vai na centena, o 5 na dezena e o 0 na unidade: 650."
                     },
                     "representationTools": "math-board"
                   }
@@ -3145,10 +3449,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Forme o maior número de três algarismos usando uma vez cada um: 0, 6, 7.",
+                    "prompt": "Forme o maior número de três algarismos com 0, 6 e 7, usando cada um uma vez.",
                     "hints": [
-                      "Relacione cada algarismo ao valor da posição que ocupa.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "A centena vale mais. Qual algarismo vai nela?",
+                      "Do que sobrou, o maior vai na dezena."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3158,8 +3462,25 @@
                     "solution": {
                       "value": 760.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "A maior ordem recebe 7, depois 6; zero fica na unidade."
+                      "misreads": [
+                        {
+                          "value": 706,
+                          "feedback": "706 deixa o 0 na dezena. Um algarismo maior ali faz o número crescer."
+                        },
+                        {
+                          "value": 670,
+                          "feedback": "670 começa com 6. Há um algarismo maior para a centena."
+                        },
+                        {
+                          "value": 607,
+                          "feedback": "607 começa com 6. Há um algarismo maior para a centena."
+                        },
+                        {
+                          "value": 76,
+                          "feedback": "76 tem dois algarismos. O número pede três: use o 0 também."
+                        }
+                      ],
+                      "explanation": "O 7 vai na centena, o 6 na dezena e o 0 na unidade: 760."
                     },
                     "representationTools": "math-board"
                   }
@@ -3300,8 +3621,8 @@
                     "version": 1,
                     "prompt": "Duas peças iguais e mais 3 unidades somam 9. Quanto vale cada peça?",
                     "hints": [
-                      "Mostre o que os dois lados representam e preserve a equivalência.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Tire as 3 unidades dos 9. Quanto sobra para as duas peças?",
+                      "Divida o que sobrou pelas 2 peças."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3311,8 +3632,21 @@
                     "solution": {
                       "value": 3.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Retire 3: sobram 6; divida por duas peças: 3."
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "6 é o valor das duas peças juntas."
+                        },
+                        {
+                          "value": 4.5,
+                          "feedback": "Você dividiu 9 por 2. Antes, tire as 3 unidades."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "Você somou as 3 unidades. Elas já estão nos 9."
+                        }
+                      ],
+                      "explanation": "9 − 3 = 6, e 6 ÷ 2 = 3."
                     },
                     "representationTools": "math-board"
                   }
@@ -3453,8 +3787,8 @@
                     "version": 1,
                     "prompt": "Duas peças iguais e mais 4 unidades somam 12. Quanto vale cada peça?",
                     "hints": [
-                      "Mostre o que os dois lados representam e preserve a equivalência.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Tire as 4 unidades dos 12. Quanto sobra para as duas peças?",
+                      "Divida o que sobrou pelas 2 peças."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3464,8 +3798,21 @@
                     "solution": {
                       "value": 4.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Retire 4: sobram 8; divida por duas peças: 4."
+                      "misreads": [
+                        {
+                          "value": 8,
+                          "feedback": "8 é o valor das duas peças juntas."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "Você dividiu 12 por 2. Antes, tire as 4 unidades."
+                        },
+                        {
+                          "value": 16,
+                          "feedback": "Você somou as 4 unidades. Elas já estão nos 12."
+                        }
+                      ],
+                      "explanation": "12 − 4 = 8, e 8 ÷ 2 = 4."
                     },
                     "representationTools": "math-board"
                   }
@@ -3606,8 +3953,8 @@
                     "version": 1,
                     "prompt": "Duas peças iguais e mais 5 unidades somam 15. Quanto vale cada peça?",
                     "hints": [
-                      "Mostre o que os dois lados representam e preserve a equivalência.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Tire as 5 unidades dos 15. Quanto sobra para as duas peças?",
+                      "Divida o que sobrou pelas 2 peças."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3617,8 +3964,21 @@
                     "solution": {
                       "value": 5.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Retire 5: sobram 10; divida por duas peças: 5."
+                      "misreads": [
+                        {
+                          "value": 10,
+                          "feedback": "10 é o valor das duas peças juntas."
+                        },
+                        {
+                          "value": 7.5,
+                          "feedback": "Você dividiu 15 por 2. Antes, tire as 5 unidades."
+                        },
+                        {
+                          "value": 20,
+                          "feedback": "Você somou as 5 unidades. Elas já estão nos 15."
+                        }
+                      ],
+                      "explanation": "15 − 5 = 10, e 10 ÷ 2 = 5."
                     },
                     "representationTools": "math-board"
                   }
@@ -3759,8 +4119,8 @@
                     "version": 1,
                     "prompt": "Duas peças iguais e mais 6 unidades somam 18. Quanto vale cada peça?",
                     "hints": [
-                      "Mostre o que os dois lados representam e preserve a equivalência.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Tire as 6 unidades dos 18. Quanto sobra para as duas peças?",
+                      "Divida o que sobrou pelas 2 peças."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3770,8 +4130,21 @@
                     "solution": {
                       "value": 6.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Retire 6: sobram 12; divida por duas peças: 6."
+                      "misreads": [
+                        {
+                          "value": 12,
+                          "feedback": "12 é o valor das duas peças juntas."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "Você dividiu 18 por 2. Antes, tire as 6 unidades."
+                        },
+                        {
+                          "value": 24,
+                          "feedback": "Você somou as 6 unidades. Elas já estão nos 18."
+                        }
+                      ],
+                      "explanation": "18 − 6 = 12, e 12 ÷ 2 = 6."
                     },
                     "representationTools": "math-board"
                   }
@@ -3910,10 +4283,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Numa fila de 13 pessoas, A está na posição 3 da esquerda e B na posição 4 da direita. Quantas pessoas há entre elas?",
+                    "prompt": "Numa fila de 13 pessoas, A é a 3ª da esquerda e B é a 4ª da direita. Quantas pessoas há entre as duas?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Desenhe a fila e marque A e B. Conte só quem está entre os dois.",
+                      "Até A são 3 pessoas. De B até o fim são 4. Quem sobra?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3923,8 +4296,25 @@
                     "solution": {
                       "value": 6.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "B está na posição 10 da esquerda. Entre eles: 10−3−1=6."
+                      "misreads": [
+                        {
+                          "value": 7,
+                          "feedback": "7 conta também uma das duas pessoas."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "8 conta também A e B."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "5 tira gente demais. Confira a posição de B contando da esquerda."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "10 é a posição de B contando da esquerda."
+                        }
+                      ],
+                      "explanation": "13 − 3 − 4 = 6."
                     },
                     "representationTools": "math-board"
                   }
@@ -4063,10 +4453,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Numa fila de 14 pessoas, A está na posição 3 da esquerda e B na posição 4 da direita. Quantas pessoas há entre elas?",
+                    "prompt": "Numa fila de 14 pessoas, A é a 3ª da esquerda e B é a 4ª da direita. Quantas pessoas há entre as duas?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Desenhe a fila e marque A e B. Conte só quem está entre os dois.",
+                      "Até A são 3 pessoas. De B até o fim são 4. Quem sobra?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4076,8 +4466,25 @@
                     "solution": {
                       "value": 7.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "B está na posição 11 da esquerda. Entre eles: 11−3−1=7."
+                      "misreads": [
+                        {
+                          "value": 8,
+                          "feedback": "8 conta também uma das duas pessoas."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "9 conta também A e B."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 tira gente demais. Confira a posição de B contando da esquerda."
+                        },
+                        {
+                          "value": 11,
+                          "feedback": "11 é a posição de B contando da esquerda."
+                        }
+                      ],
+                      "explanation": "14 − 3 − 4 = 7."
                     },
                     "representationTools": "math-board"
                   }
@@ -4216,10 +4623,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Numa fila de 15 pessoas, A está na posição 3 da esquerda e B na posição 4 da direita. Quantas pessoas há entre elas?",
+                    "prompt": "Numa fila de 15 pessoas, A é a 3ª da esquerda e B é a 4ª da direita. Quantas pessoas há entre as duas?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Desenhe a fila e marque A e B. Conte só quem está entre os dois.",
+                      "Até A são 3 pessoas. De B até o fim são 4. Quem sobra?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4229,8 +4636,25 @@
                     "solution": {
                       "value": 8.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "B está na posição 12 da esquerda. Entre eles: 12−3−1=8."
+                      "misreads": [
+                        {
+                          "value": 9,
+                          "feedback": "9 conta também uma das duas pessoas."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "10 conta também A e B."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "7 tira gente demais. Confira a posição de B contando da esquerda."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "12 é a posição de B contando da esquerda."
+                        }
+                      ],
+                      "explanation": "15 − 3 − 4 = 8."
                     },
                     "representationTools": "math-board"
                   }
@@ -4369,10 +4793,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Numa fila de 16 pessoas, A está na posição 3 da esquerda e B na posição 4 da direita. Quantas pessoas há entre elas?",
+                    "prompt": "Numa fila de 16 pessoas, A é a 3ª da esquerda e B é a 4ª da direita. Quantas pessoas há entre as duas?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Desenhe a fila e marque A e B. Conte só quem está entre os dois.",
+                      "Até A são 3 pessoas. De B até o fim são 4. Quem sobra?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4382,8 +4806,25 @@
                     "solution": {
                       "value": 9.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "B está na posição 13 da esquerda. Entre eles: 13−3−1=9."
+                      "misreads": [
+                        {
+                          "value": 10,
+                          "feedback": "10 conta também uma das duas pessoas."
+                        },
+                        {
+                          "value": 11,
+                          "feedback": "11 conta também A e B."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "8 tira gente demais. Confira a posição de B contando da esquerda."
+                        },
+                        {
+                          "value": 13,
+                          "feedback": "13 é a posição de B contando da esquerda."
+                        }
+                      ],
+                      "explanation": "16 − 3 − 4 = 9."
                     },
                     "representationTools": "math-board"
                   }
@@ -4522,10 +4963,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma coleção tem 18 peças. Usa-se metade dela e depois um terço do que restou. Quantas peças sobram?",
+                    "prompt": "Uma coleção tem 18 peças. Sai metade dela. Depois sai um terço do que restou. Quantas peças sobram?",
                     "hints": [
-                      "Marque qual é o todo antes e depois de cada ação.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Use metade de 18. Quantas peças restam?",
+                      "Agora sai um terço só do que restou."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4535,8 +4976,21 @@
                     "solution": {
                       "value": 6.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Após usar metade, restam 9. Um terço dessas é 3; sobram 6."
+                      "misreads": [
+                        {
+                          "value": 9,
+                          "feedback": "9 é o que sobra depois da primeira vez. Falta tirar um terço."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "3 é quanto sai na segunda vez. A pergunta é quanto sobra."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "12 é o que saiu ao todo. A pergunta é quanto sobra."
+                        }
+                      ],
+                      "explanation": "Depois da metade restam 9. Um terço de 9 é 3. Sobram 9 − 3 = 6."
                     },
                     "representationTools": "math-board"
                   }
@@ -4675,10 +5129,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma coleção tem 24 peças. Usa-se metade dela e depois um terço do que restou. Quantas peças sobram?",
+                    "prompt": "Uma coleção tem 24 peças. Sai metade dela. Depois sai um terço do que restou. Quantas peças sobram?",
                     "hints": [
-                      "Marque qual é o todo antes e depois de cada ação.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Use metade de 24. Quantas peças restam?",
+                      "Agora sai um terço só do que restou."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4688,8 +5142,21 @@
                     "solution": {
                       "value": 8.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Após usar metade, restam 12. Um terço dessas é 4; sobram 8."
+                      "misreads": [
+                        {
+                          "value": 12,
+                          "feedback": "12 é o que sobra depois da primeira vez. Falta tirar um terço."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "4 é quanto sai na segunda vez. A pergunta é quanto sobra."
+                        },
+                        {
+                          "value": 16,
+                          "feedback": "16 é o que saiu ao todo. A pergunta é quanto sobra."
+                        }
+                      ],
+                      "explanation": "Depois da metade restam 12. Um terço de 12 é 4. Sobram 12 − 4 = 8."
                     },
                     "representationTools": "math-board"
                   }
@@ -4828,10 +5295,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma coleção tem 30 peças. Usa-se metade dela e depois um terço do que restou. Quantas peças sobram?",
+                    "prompt": "Uma coleção tem 30 peças. Sai metade dela. Depois sai um terço do que restou. Quantas peças sobram?",
                     "hints": [
-                      "Marque qual é o todo antes e depois de cada ação.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Use metade de 30. Quantas peças restam?",
+                      "Agora sai um terço só do que restou."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4841,8 +5308,21 @@
                     "solution": {
                       "value": 10.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Após usar metade, restam 15. Um terço dessas é 5; sobram 10."
+                      "misreads": [
+                        {
+                          "value": 15,
+                          "feedback": "15 é o que sobra depois da primeira vez. Falta tirar um terço."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "5 é quanto sai na segunda vez. A pergunta é quanto sobra."
+                        },
+                        {
+                          "value": 20,
+                          "feedback": "20 é o que saiu ao todo. A pergunta é quanto sobra."
+                        }
+                      ],
+                      "explanation": "Depois da metade restam 15. Um terço de 15 é 5. Sobram 15 − 5 = 10."
                     },
                     "representationTools": "math-board"
                   }
@@ -4981,10 +5461,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma coleção tem 36 peças. Usa-se metade dela e depois um terço do que restou. Quantas peças sobram?",
+                    "prompt": "Uma coleção tem 36 peças. Sai metade dela. Depois sai um terço do que restou. Quantas peças sobram?",
                     "hints": [
-                      "Marque qual é o todo antes e depois de cada ação.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Use metade de 36. Quantas peças restam?",
+                      "Agora sai um terço só do que restou."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4994,8 +5474,21 @@
                     "solution": {
                       "value": 12.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Após usar metade, restam 18. Um terço dessas é 6; sobram 12."
+                      "misreads": [
+                        {
+                          "value": 18,
+                          "feedback": "18 é o que sobra depois da primeira vez. Falta tirar um terço."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 é quanto sai na segunda vez. A pergunta é quanto sobra."
+                        },
+                        {
+                          "value": 24,
+                          "feedback": "24 é o que saiu ao todo. A pergunta é quanto sobra."
+                        }
+                      ],
+                      "explanation": "Depois da metade restam 18. Um terço de 18 é 6. Sobram 18 − 6 = 12."
                     },
                     "representationTools": "math-board"
                   }
@@ -5134,10 +5627,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Repete-se estrela, círculo, quadrado. Qual símbolo ocupa a posição 49? Explique.",
+                    "prompt": "Estrela, círculo e quadrado se repetem nessa ordem. Qual símbolo fica na posição 49? Explique.",
                     "hints": [
-                      "Marque o bloco declarado e relacione a posição ao lugar dentro dele.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "O desenho fecha a cada 3 símbolos. Quais posições fecham um bloco: 3, 6, 9…?",
+                      "48 = 3 × 16 fecha um bloco. Qual símbolo fica na posição 48?"
                     ],
                     "kind": "justification",
                     "config": {
@@ -5145,12 +5638,12 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "estrela; use o resto da posição na divisão por três, com resto zero indicando o terceiro símbolo.",
+                      "sampleResponse": "Estrela. O desenho se repete de 3 em 3, e 49 = 3 × 16 + 1. O resto 1 indica o 1º símbolo do bloco.",
                       "rubric": [
-                        "Identifica o bloco de três.",
-                        "Relaciona resto e posição corretamente."
+                        "Disse que o desenho se repete de 3 em 3?",
+                        "Usei o resto de 49 dividido por 3?"
                       ],
-                      "explanation": "estrela; use o resto da posição na divisão por três, com resto zero indicando o terceiro símbolo."
+                      "explanation": "49 = 3 × 16 + 1: fica o símbolo estrela."
                     },
                     "representationTools": "math-board"
                   }
@@ -5289,10 +5782,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Repete-se estrela, círculo, quadrado. Qual símbolo ocupa a posição 50? Explique.",
+                    "prompt": "Estrela, círculo e quadrado se repetem nessa ordem. Qual símbolo fica na posição 50? Explique.",
                     "hints": [
-                      "Marque o bloco declarado e relacione a posição ao lugar dentro dele.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "O desenho fecha a cada 3 símbolos. Quais posições fecham um bloco: 3, 6, 9…?",
+                      "48 = 3 × 16 fecha um bloco. Qual símbolo fica na posição 48?"
                     ],
                     "kind": "justification",
                     "config": {
@@ -5300,12 +5793,12 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "círculo; use o resto da posição na divisão por três, com resto zero indicando o terceiro símbolo.",
+                      "sampleResponse": "Círculo. O desenho se repete de 3 em 3, e 50 = 3 × 16 + 2. O resto 2 indica o 2º símbolo do bloco.",
                       "rubric": [
-                        "Identifica o bloco de três.",
-                        "Relaciona resto e posição corretamente."
+                        "Disse que o desenho se repete de 3 em 3?",
+                        "Usei o resto de 50 dividido por 3?"
                       ],
-                      "explanation": "círculo; use o resto da posição na divisão por três, com resto zero indicando o terceiro símbolo."
+                      "explanation": "50 = 3 × 16 + 2: fica o símbolo círculo."
                     },
                     "representationTools": "math-board"
                   }

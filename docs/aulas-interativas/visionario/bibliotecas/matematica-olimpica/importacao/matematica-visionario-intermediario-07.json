@@ -85,10 +85,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Repete-se estrela, círculo, quadrado. Qual símbolo ocupa a posição 51? Explique.",
+                    "prompt": "Estrela, círculo e quadrado se repetem nessa ordem. Qual símbolo fica na posição 51? Explique.",
                     "hints": [
-                      "Marque o bloco declarado e relacione a posição ao lugar dentro dele.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "O desenho fecha a cada 3 símbolos. Quais posições fecham um bloco: 3, 6, 9…?",
+                      "51 = 3 × 17 fecha um bloco. Qual símbolo fica na posição 51?"
                     ],
                     "kind": "justification",
                     "config": {
@@ -96,12 +96,12 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "quadrado; use o resto da posição na divisão por três, com resto zero indicando o terceiro símbolo.",
+                      "sampleResponse": "Quadrado. O desenho se repete de 3 em 3, e 51 = 3 × 17. Sem resto, a posição fecha o bloco, no 3º símbolo.",
                       "rubric": [
-                        "Identifica o bloco de três.",
-                        "Relaciona resto e posição corretamente."
+                        "Disse que o desenho se repete de 3 em 3?",
+                        "Usei o resto de 51 dividido por 3?"
                       ],
-                      "explanation": "quadrado; use o resto da posição na divisão por três, com resto zero indicando o terceiro símbolo."
+                      "explanation": "51 = 3 × 17: fica o símbolo quadrado."
                     },
                     "representationTools": "math-board"
                   }
@@ -240,10 +240,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Repete-se estrela, círculo, quadrado. Qual símbolo ocupa a posição 52? Explique.",
+                    "prompt": "Estrela, círculo e quadrado se repetem nessa ordem. Qual símbolo fica na posição 52? Explique.",
                     "hints": [
-                      "Marque o bloco declarado e relacione a posição ao lugar dentro dele.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "O desenho fecha a cada 3 símbolos. Quais posições fecham um bloco: 3, 6, 9…?",
+                      "51 = 3 × 17 fecha um bloco. Qual símbolo fica na posição 51?"
                     ],
                     "kind": "justification",
                     "config": {
@@ -251,12 +251,12 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "estrela; use o resto da posição na divisão por três, com resto zero indicando o terceiro símbolo.",
+                      "sampleResponse": "Estrela. O desenho se repete de 3 em 3, e 52 = 3 × 17 + 1. O resto 1 indica o 1º símbolo do bloco.",
                       "rubric": [
-                        "Identifica o bloco de três.",
-                        "Relaciona resto e posição corretamente."
+                        "Disse que o desenho se repete de 3 em 3?",
+                        "Usei o resto de 52 dividido por 3?"
                       ],
-                      "explanation": "estrela; use o resto da posição na divisão por três, com resto zero indicando o terceiro símbolo."
+                      "explanation": "52 = 3 × 17 + 1: fica o símbolo estrela."
                     },
                     "representationTools": "math-board"
                   }
@@ -395,10 +395,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um mapa tem escala 1:3000. Um segmento de 3 cm representa quantos metros?",
+                    "prompt": "Um mapa tem escala 1:3000. Um trecho mede 3 cm no mapa. Quantos metros ele tem de verdade?",
                     "hints": [
-                      "Mantenha as grandezas e a unidade identificadas ao comparar a razão.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "1 cm no mapa vale 3000 cm de verdade. Quanto valem 3 cm?",
+                      "Divida os centímetros por 100 para chegar em metros."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -411,8 +411,25 @@
                     "solution": {
                       "value": 90.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "3×3000 cm=9000 cm=90 m."
+                      "misreads": [
+                        {
+                          "value": 9000,
+                          "feedback": "9000 é em centímetros. A pergunta é em metros."
+                        },
+                        {
+                          "value": 30,
+                          "feedback": "30 m é o que vale 1 cm no mapa. O trecho tem 3 cm."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "Um metro tem 100 cm, e não 1000."
+                        },
+                        {
+                          "value": 900,
+                          "feedback": "Um metro tem 100 cm, e não 10."
+                        }
+                      ],
+                      "explanation": "3 × 3000 = 9000 cm, que são 90 m."
                     },
                     "representationTools": "math-board"
                   }
@@ -551,10 +568,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um mapa tem escala 1:4000. Um segmento de 3 cm representa quantos metros?",
+                    "prompt": "Um mapa tem escala 1:4000. Um trecho mede 3 cm no mapa. Quantos metros ele tem de verdade?",
                     "hints": [
-                      "Mantenha as grandezas e a unidade identificadas ao comparar a razão.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "1 cm no mapa vale 4000 cm de verdade. Quanto valem 3 cm?",
+                      "Divida os centímetros por 100 para chegar em metros."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -567,8 +584,25 @@
                     "solution": {
                       "value": 120.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "3×4000 cm=12000 cm=120 m."
+                      "misreads": [
+                        {
+                          "value": 12000,
+                          "feedback": "12000 é em centímetros. A pergunta é em metros."
+                        },
+                        {
+                          "value": 40,
+                          "feedback": "40 m é o que vale 1 cm no mapa. O trecho tem 3 cm."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "Um metro tem 100 cm, e não 1000."
+                        },
+                        {
+                          "value": 1200,
+                          "feedback": "Um metro tem 100 cm, e não 10."
+                        }
+                      ],
+                      "explanation": "3 × 4000 = 12000 cm, que são 120 m."
                     },
                     "representationTools": "math-board"
                   }
@@ -707,10 +741,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um mapa tem escala 1:5000. Um segmento de 3 cm representa quantos metros?",
+                    "prompt": "Um mapa tem escala 1:5000. Um trecho mede 3 cm no mapa. Quantos metros ele tem de verdade?",
                     "hints": [
-                      "Mantenha as grandezas e a unidade identificadas ao comparar a razão.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "1 cm no mapa vale 5000 cm de verdade. Quanto valem 3 cm?",
+                      "Divida os centímetros por 100 para chegar em metros."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -723,8 +757,25 @@
                     "solution": {
                       "value": 150.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "3×5000 cm=15000 cm=150 m."
+                      "misreads": [
+                        {
+                          "value": 15000,
+                          "feedback": "15000 é em centímetros. A pergunta é em metros."
+                        },
+                        {
+                          "value": 50,
+                          "feedback": "50 m é o que vale 1 cm no mapa. O trecho tem 3 cm."
+                        },
+                        {
+                          "value": 15,
+                          "feedback": "Um metro tem 100 cm, e não 1000."
+                        },
+                        {
+                          "value": 1500,
+                          "feedback": "Um metro tem 100 cm, e não 10."
+                        }
+                      ],
+                      "explanation": "3 × 5000 = 15000 cm, que são 150 m."
                     },
                     "representationTools": "math-board"
                   }
@@ -863,10 +914,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um mapa tem escala 1:6000. Um segmento de 3 cm representa quantos metros?",
+                    "prompt": "Um mapa tem escala 1:6000. Um trecho mede 3 cm no mapa. Quantos metros ele tem de verdade?",
                     "hints": [
-                      "Mantenha as grandezas e a unidade identificadas ao comparar a razão.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "1 cm no mapa vale 6000 cm de verdade. Quanto valem 3 cm?",
+                      "Divida os centímetros por 100 para chegar em metros."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -879,8 +930,25 @@
                     "solution": {
                       "value": 180.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "3×6000 cm=18000 cm=180 m."
+                      "misreads": [
+                        {
+                          "value": 18000,
+                          "feedback": "18000 é em centímetros. A pergunta é em metros."
+                        },
+                        {
+                          "value": 60,
+                          "feedback": "60 m é o que vale 1 cm no mapa. O trecho tem 3 cm."
+                        },
+                        {
+                          "value": 18,
+                          "feedback": "Um metro tem 100 cm, e não 1000."
+                        },
+                        {
+                          "value": 1800,
+                          "feedback": "Um metro tem 100 cm, e não 10."
+                        }
+                      ],
+                      "explanation": "3 × 6000 = 18000 cm, que são 180 m."
                     },
                     "representationTools": "math-board"
                   }
@@ -1019,10 +1087,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dois sinais repetem a cada 12 e 18 segundos. Tocam juntos agora. Daqui a quantos segundos voltam a coincidir?",
+                    "prompt": "Dois sinais tocam juntos agora. Um repete a cada 12 segundos e o outro a cada 18. Em quantos segundos tocam juntos de novo?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Escreva os toques do sinal mais lento, de 18 em 18 segundos.",
+                      "Qual é o primeiro da lista que também se divide por 12?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1035,8 +1103,25 @@
                     "solution": {
                       "value": 36.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "MMC(12,18)=36."
+                      "misreads": [
+                        {
+                          "value": 216,
+                          "feedback": "Em 216 segundos eles tocam juntos, mas não pela primeira vez."
+                        },
+                        {
+                          "value": 30,
+                          "feedback": "Você somou 12 e 18. Em 30 segundos nenhum dos dois toca."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 divide os dois números. O encontro é num múltiplo dos dois."
+                        },
+                        {
+                          "value": 18,
+                          "feedback": "Em 18 segundos só o segundo sinal toca."
+                        }
+                      ],
+                      "explanation": "36 é o menor número que é múltiplo de 12 e de 18: 12 × 3 e 18 × 2."
                     },
                     "representationTools": "math-board"
                   }
@@ -1175,10 +1260,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dois sinais repetem a cada 16 e 24 segundos. Tocam juntos agora. Daqui a quantos segundos voltam a coincidir?",
+                    "prompt": "Dois sinais tocam juntos agora. Um repete a cada 16 segundos e o outro a cada 24. Em quantos segundos tocam juntos de novo?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Escreva os toques do sinal mais lento, de 24 em 24 segundos.",
+                      "Qual é o primeiro da lista que também se divide por 16?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1191,8 +1276,25 @@
                     "solution": {
                       "value": 48.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "MMC(16,24)=48."
+                      "misreads": [
+                        {
+                          "value": 384,
+                          "feedback": "Em 384 segundos eles tocam juntos, mas não pela primeira vez."
+                        },
+                        {
+                          "value": 40,
+                          "feedback": "Você somou 16 e 24. Em 40 segundos nenhum dos dois toca."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "8 divide os dois números. O encontro é num múltiplo dos dois."
+                        },
+                        {
+                          "value": 24,
+                          "feedback": "Em 24 segundos só o segundo sinal toca."
+                        }
+                      ],
+                      "explanation": "48 é o menor número que é múltiplo de 16 e de 24: 16 × 3 e 24 × 2."
                     },
                     "representationTools": "math-board"
                   }
@@ -1331,10 +1433,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dois sinais repetem a cada 20 e 30 segundos. Tocam juntos agora. Daqui a quantos segundos voltam a coincidir?",
+                    "prompt": "Dois sinais tocam juntos agora. Um repete a cada 20 segundos e o outro a cada 30. Em quantos segundos tocam juntos de novo?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Escreva os toques do sinal mais lento, de 30 em 30 segundos.",
+                      "Qual é o primeiro da lista que também se divide por 20?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1347,8 +1449,25 @@
                     "solution": {
                       "value": 60.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "MMC(20,30)=60."
+                      "misreads": [
+                        {
+                          "value": 600,
+                          "feedback": "Em 600 segundos eles tocam juntos, mas não pela primeira vez."
+                        },
+                        {
+                          "value": 50,
+                          "feedback": "Você somou 20 e 30. Em 50 segundos nenhum dos dois toca."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "10 divide os dois números. O encontro é num múltiplo dos dois."
+                        },
+                        {
+                          "value": 30,
+                          "feedback": "Em 30 segundos só o segundo sinal toca."
+                        }
+                      ],
+                      "explanation": "60 é o menor número que é múltiplo de 20 e de 30: 20 × 3 e 30 × 2."
                     },
                     "representationTools": "math-board"
                   }
@@ -1487,10 +1606,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dois sinais repetem a cada 24 e 36 segundos. Tocam juntos agora. Daqui a quantos segundos voltam a coincidir?",
+                    "prompt": "Dois sinais tocam juntos agora. Um repete a cada 24 segundos e o outro a cada 36. Em quantos segundos tocam juntos de novo?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Escreva os toques do sinal mais lento, de 36 em 36 segundos.",
+                      "Qual é o primeiro da lista que também se divide por 24?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1503,8 +1622,25 @@
                     "solution": {
                       "value": 72.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "MMC(24,36)=72."
+                      "misreads": [
+                        {
+                          "value": 864,
+                          "feedback": "Em 864 segundos eles tocam juntos, mas não pela primeira vez."
+                        },
+                        {
+                          "value": 60,
+                          "feedback": "Você somou 24 e 36. Em 60 segundos nenhum dos dois toca."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "12 divide os dois números. O encontro é num múltiplo dos dois."
+                        },
+                        {
+                          "value": 36,
+                          "feedback": "Em 36 segundos só o segundo sinal toca."
+                        }
+                      ],
+                      "explanation": "72 é o menor número que é múltiplo de 24 e de 36: 24 × 3 e 36 × 2."
                     },
                     "representationTools": "math-board"
                   }
@@ -1643,10 +1779,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Há 3 símbolos e 3 molduras. Exatamente um par é proibido e todos os outros são permitidos. Quantos pares podem ser feitos?",
+                    "prompt": "Há 3 símbolos e 3 molduras. Um par deles é proibido. Quantos pares diferentes dá para fazer?",
                     "hints": [
-                      "Defina o que distingue dois resultados e organize os casos sem repetição.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Cada símbolo pode ir com cada moldura. Quantos pares são ao todo?",
+                      "Tire o par proibido."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1656,8 +1792,25 @@
                     "solution": {
                       "value": 8.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "9 pares totais menos um proibido: 8."
+                      "misreads": [
+                        {
+                          "value": 9,
+                          "feedback": "9 são todos os pares. Um deles é proibido."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "Você tirou uma linha e uma coluna inteiras. Só um par sai."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "Você somou. Cada símbolo combina com cada moldura."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "Você tirou uma linha inteira. Só um par sai."
+                        }
+                      ],
+                      "explanation": "3 × 3 = 9 pares. Tirando o proibido, ficam 8."
                     },
                     "representationTools": "math-board",
                     "figure": {
@@ -1884,10 +2037,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Há 4 símbolos e 4 molduras. Exatamente um par é proibido e todos os outros são permitidos. Quantos pares podem ser feitos?",
+                    "prompt": "Há 4 símbolos e 4 molduras. Um par deles é proibido. Quantos pares diferentes dá para fazer?",
                     "hints": [
-                      "Defina o que distingue dois resultados e organize os casos sem repetição.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Cada símbolo pode ir com cada moldura. Quantos pares são ao todo?",
+                      "Tire o par proibido."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1897,8 +2050,25 @@
                     "solution": {
                       "value": 15.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "16 pares totais menos um proibido: 15."
+                      "misreads": [
+                        {
+                          "value": 16,
+                          "feedback": "16 são todos os pares. Um deles é proibido."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "Você tirou uma linha e uma coluna inteiras. Só um par sai."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "Você somou. Cada símbolo combina com cada moldura."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "Você tirou uma linha inteira. Só um par sai."
+                        }
+                      ],
+                      "explanation": "4 × 4 = 16 pares. Tirando o proibido, ficam 15."
                     },
                     "representationTools": "math-board",
                     "figure": {
@@ -2181,10 +2351,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Há 5 símbolos e 5 molduras. Exatamente um par é proibido e todos os outros são permitidos. Quantos pares podem ser feitos?",
+                    "prompt": "Há 5 símbolos e 5 molduras. Um par deles é proibido. Quantos pares diferentes dá para fazer?",
                     "hints": [
-                      "Defina o que distingue dois resultados e organize os casos sem repetição.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Cada símbolo pode ir com cada moldura. Quantos pares são ao todo?",
+                      "Tire o par proibido."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2194,8 +2364,25 @@
                     "solution": {
                       "value": 24.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "25 pares totais menos um proibido: 24."
+                      "misreads": [
+                        {
+                          "value": 25,
+                          "feedback": "25 são todos os pares. Um deles é proibido."
+                        },
+                        {
+                          "value": 16,
+                          "feedback": "Você tirou uma linha e uma coluna inteiras. Só um par sai."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "Você somou. Cada símbolo combina com cada moldura."
+                        },
+                        {
+                          "value": 20,
+                          "feedback": "Você tirou uma linha inteira. Só um par sai."
+                        }
+                      ],
+                      "explanation": "5 × 5 = 25 pares. Tirando o proibido, ficam 24."
                     },
                     "representationTools": "math-board",
                     "figure": {
@@ -2550,10 +2737,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Há 6 símbolos e 6 molduras. Exatamente um par é proibido e todos os outros são permitidos. Quantos pares podem ser feitos?",
+                    "prompt": "Há 6 símbolos e 6 molduras. Um par deles é proibido. Quantos pares diferentes dá para fazer?",
                     "hints": [
-                      "Defina o que distingue dois resultados e organize os casos sem repetição.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Cada símbolo pode ir com cada moldura. Quantos pares são ao todo?",
+                      "Tire o par proibido."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2563,8 +2750,25 @@
                     "solution": {
                       "value": 35.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "36 pares totais menos um proibido: 35."
+                      "misreads": [
+                        {
+                          "value": 36,
+                          "feedback": "36 são todos os pares. Um deles é proibido."
+                        },
+                        {
+                          "value": 25,
+                          "feedback": "Você tirou uma linha e uma coluna inteiras. Só um par sai."
+                        },
+                        {
+                          "value": 11,
+                          "feedback": "Você somou. Cada símbolo combina com cada moldura."
+                        },
+                        {
+                          "value": 30,
+                          "feedback": "Você tirou uma linha inteira. Só um par sai."
+                        }
+                      ],
+                      "explanation": "6 × 6 = 36 pares. Tirando o proibido, ficam 35."
                     },
                     "representationTools": "math-board",
                     "figure": {
@@ -3007,10 +3211,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Numa malha sem obstáculos, quantos caminhos usam exatamente 2 passos para a direita e 2 para cima, em qualquer ordem?",
+                    "prompt": "Um caminho na malha dá 2 passos para a direita e 2 para cima, em qualquer ordem. Quantos caminhos diferentes existem?",
                     "hints": [
-                      "Marque partida, destino e movimentos permitidos antes de contar.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "São 4 passos. Escolha em quais 2 deles você sobe.",
+                      "Para o primeiro há 4 lugares, e para o segundo, 3. Trocar os dois muda o caminho?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3020,8 +3224,21 @@
                     "solution": {
                       "value": 6.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Escolha as 2 posições dos passos para cima entre 4: C(4,2)=6."
+                      "misreads": [
+                        {
+                          "value": 4,
+                          "feedback": "4 é quantos passos o caminho tem. A pergunta é quantos caminhos."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "12 conta cada caminho duas vezes: os dois passos para cima são iguais."
+                        },
+                        {
+                          "value": 16,
+                          "feedback": "16 inclui caminhos com outra quantidade de passos para cima."
+                        }
+                      ],
+                      "explanation": "São 4 passos. Escolha em quais 2 deles você sobe: 4 × 3 ÷ 2 = 6 caminhos."
                     },
                     "representationTools": "math-board"
                   }
@@ -3160,10 +3377,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Numa malha sem obstáculos, quantos caminhos usam exatamente 3 passos para a direita e 2 para cima, em qualquer ordem?",
+                    "prompt": "Um caminho na malha dá 3 passos para a direita e 2 para cima, em qualquer ordem. Quantos caminhos diferentes existem?",
                     "hints": [
-                      "Marque partida, destino e movimentos permitidos antes de contar.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "São 5 passos. Escolha em quais 2 deles você sobe.",
+                      "Para o primeiro há 5 lugares, e para o segundo, 4. Trocar os dois muda o caminho?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3173,8 +3390,25 @@
                     "solution": {
                       "value": 10.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Escolha as 2 posições dos passos para cima entre 5: C(5,2)=10."
+                      "misreads": [
+                        {
+                          "value": 5,
+                          "feedback": "5 é quantos passos o caminho tem. A pergunta é quantos caminhos."
+                        },
+                        {
+                          "value": 20,
+                          "feedback": "20 conta cada caminho duas vezes: os dois passos para cima são iguais."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "Você fez 3 × 2. O que muda de um caminho para outro é o lugar dos passos para cima."
+                        },
+                        {
+                          "value": 32,
+                          "feedback": "32 inclui caminhos com outra quantidade de passos para cima."
+                        }
+                      ],
+                      "explanation": "São 5 passos. Escolha em quais 2 deles você sobe: 5 × 4 ÷ 2 = 10 caminhos."
                     },
                     "representationTools": "math-board"
                   }
@@ -3313,10 +3547,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Numa malha sem obstáculos, quantos caminhos usam exatamente 4 passos para a direita e 2 para cima, em qualquer ordem?",
+                    "prompt": "Um caminho na malha dá 4 passos para a direita e 2 para cima, em qualquer ordem. Quantos caminhos diferentes existem?",
                     "hints": [
-                      "Marque partida, destino e movimentos permitidos antes de contar.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "São 6 passos. Escolha em quais 2 deles você sobe.",
+                      "Para o primeiro há 6 lugares, e para o segundo, 5. Trocar os dois muda o caminho?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3326,8 +3560,25 @@
                     "solution": {
                       "value": 15.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Escolha as 2 posições dos passos para cima entre 6: C(6,2)=15."
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "6 é quantos passos o caminho tem. A pergunta é quantos caminhos."
+                        },
+                        {
+                          "value": 30,
+                          "feedback": "30 conta cada caminho duas vezes: os dois passos para cima são iguais."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "Você fez 4 × 2. O que muda de um caminho para outro é o lugar dos passos para cima."
+                        },
+                        {
+                          "value": 64,
+                          "feedback": "64 inclui caminhos com outra quantidade de passos para cima."
+                        }
+                      ],
+                      "explanation": "São 6 passos. Escolha em quais 2 deles você sobe: 6 × 5 ÷ 2 = 15 caminhos."
                     },
                     "representationTools": "math-board"
                   }
@@ -3466,10 +3717,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "De um retângulo 6 por 5, retira-se um retângulo 3 por 2, sem sobreposição adicional. Qual área sobra?",
+                    "prompt": "De um retângulo 6 por 5 foi cortado um pedaço 3 por 2. Qual área sobra?",
                     "hints": [
-                      "Marque a superfície contada e explique a unidade quadrada.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Qual é a área do retângulo inteiro? E a do pedaço cortado?",
+                      "Tire uma da outra."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3479,8 +3730,25 @@
                     "solution": {
                       "value": 24.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Área total 30, menos 6: 24."
+                      "misreads": [
+                        {
+                          "value": 30,
+                          "feedback": "30 é o retângulo inteiro. Falta tirar o pedaço cortado."
+                        },
+                        {
+                          "value": 25,
+                          "feedback": "Você tirou 3 + 2. A área do pedaço é 3 × 2."
+                        },
+                        {
+                          "value": 36,
+                          "feedback": "Você somou o pedaço. Ele foi cortado."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 é a área do pedaço cortado. A pergunta é o que sobra."
+                        }
+                      ],
+                      "explanation": "6 × 5 = 30, e 3 × 2 = 6. Sobram 30 − 6 = 24."
                     },
                     "representationTools": "math-board"
                   }
@@ -3619,10 +3887,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "De um retângulo 7 por 6, retira-se um retângulo 3 por 2, sem sobreposição adicional. Qual área sobra?",
+                    "prompt": "De um retângulo 7 por 6 foi cortado um pedaço 3 por 2. Qual área sobra?",
                     "hints": [
-                      "Marque a superfície contada e explique a unidade quadrada.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Qual é a área do retângulo inteiro? E a do pedaço cortado?",
+                      "Tire uma da outra."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3632,8 +3900,25 @@
                     "solution": {
                       "value": 36.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Área total 42, menos 6: 36."
+                      "misreads": [
+                        {
+                          "value": 42,
+                          "feedback": "42 é o retângulo inteiro. Falta tirar o pedaço cortado."
+                        },
+                        {
+                          "value": 37,
+                          "feedback": "Você tirou 3 + 2. A área do pedaço é 3 × 2."
+                        },
+                        {
+                          "value": 48,
+                          "feedback": "Você somou o pedaço. Ele foi cortado."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 é a área do pedaço cortado. A pergunta é o que sobra."
+                        }
+                      ],
+                      "explanation": "7 × 6 = 42, e 3 × 2 = 6. Sobram 42 − 6 = 36."
                     },
                     "representationTools": "math-board"
                   }
@@ -3772,10 +4057,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "De um retângulo 8 por 7, retira-se um retângulo 3 por 2, sem sobreposição adicional. Qual área sobra?",
+                    "prompt": "De um retângulo 8 por 7 foi cortado um pedaço 3 por 2. Qual área sobra?",
                     "hints": [
-                      "Marque a superfície contada e explique a unidade quadrada.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Qual é a área do retângulo inteiro? E a do pedaço cortado?",
+                      "Tire uma da outra."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3785,8 +4070,25 @@
                     "solution": {
                       "value": 50.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Área total 56, menos 6: 50."
+                      "misreads": [
+                        {
+                          "value": 56,
+                          "feedback": "56 é o retângulo inteiro. Falta tirar o pedaço cortado."
+                        },
+                        {
+                          "value": 51,
+                          "feedback": "Você tirou 3 + 2. A área do pedaço é 3 × 2."
+                        },
+                        {
+                          "value": 62,
+                          "feedback": "Você somou o pedaço. Ele foi cortado."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 é a área do pedaço cortado. A pergunta é o que sobra."
+                        }
+                      ],
+                      "explanation": "8 × 7 = 56, e 3 × 2 = 6. Sobram 56 − 6 = 50."
                     },
                     "representationTools": "math-board"
                   }
@@ -3925,10 +4227,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "De um retângulo 9 por 8, retira-se um retângulo 3 por 2, sem sobreposição adicional. Qual área sobra?",
+                    "prompt": "De um retângulo 9 por 8 foi cortado um pedaço 3 por 2. Qual área sobra?",
                     "hints": [
-                      "Marque a superfície contada e explique a unidade quadrada.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Qual é a área do retângulo inteiro? E a do pedaço cortado?",
+                      "Tire uma da outra."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3938,8 +4240,25 @@
                     "solution": {
                       "value": 66.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Área total 72, menos 6: 66."
+                      "misreads": [
+                        {
+                          "value": 72,
+                          "feedback": "72 é o retângulo inteiro. Falta tirar o pedaço cortado."
+                        },
+                        {
+                          "value": 67,
+                          "feedback": "Você tirou 3 + 2. A área do pedaço é 3 × 2."
+                        },
+                        {
+                          "value": 78,
+                          "feedback": "Você somou o pedaço. Ele foi cortado."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 é a área do pedaço cortado. A pergunta é o que sobra."
+                        }
+                      ],
+                      "explanation": "9 × 8 = 72, e 3 × 2 = 6. Sobram 72 − 6 = 66."
                     },
                     "representationTools": "math-board"
                   }
@@ -4078,10 +4397,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A=(0,0) e B=(18,24). Qual é a distância AB?",
+                    "prompt": "A está em (0, 0) e B está em (18, 24). Qual é a distância de A até B?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "De A até B são 18 para o lado e 24 para cima. Esses são os catetos.",
+                      "Some 18² e 24². Depois tire a raiz."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4091,8 +4410,25 @@
                     "solution": {
                       "value": 30.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Pitágoras: raiz de 324+576=30."
+                      "misreads": [
+                        {
+                          "value": 42,
+                          "feedback": "42 é 18 + 24, andando pelos lados. A distância é a linha reta."
+                        },
+                        {
+                          "value": 900,
+                          "feedback": "900 é a soma dos quadrados. Falta tirar a raiz."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "Você tirou 18 de 24. Esses são os catetos."
+                        },
+                        {
+                          "value": 450,
+                          "feedback": "A raiz não é a metade."
+                        }
+                      ],
+                      "explanation": "324 + 576 = 900, e a raiz de 900 é 30."
                     },
                     "representationTools": "math-board"
                   }
@@ -4231,10 +4567,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A=(0,0) e B=(24,32). Qual é a distância AB?",
+                    "prompt": "A está em (0, 0) e B está em (24, 32). Qual é a distância de A até B?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "De A até B são 24 para o lado e 32 para cima. Esses são os catetos.",
+                      "Some 24² e 32². Depois tire a raiz."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4244,8 +4580,25 @@
                     "solution": {
                       "value": 40.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Pitágoras: raiz de 576+1024=40."
+                      "misreads": [
+                        {
+                          "value": 56,
+                          "feedback": "56 é 24 + 32, andando pelos lados. A distância é a linha reta."
+                        },
+                        {
+                          "value": 1600,
+                          "feedback": "1600 é a soma dos quadrados. Falta tirar a raiz."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "Você tirou 24 de 32. Esses são os catetos."
+                        },
+                        {
+                          "value": 800,
+                          "feedback": "A raiz não é a metade."
+                        }
+                      ],
+                      "explanation": "576 + 1024 = 1600, e a raiz de 1600 é 40."
                     },
                     "representationTools": "math-board"
                   }
@@ -4384,10 +4737,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A=(0,0) e B=(30,40). Qual é a distância AB?",
+                    "prompt": "A está em (0, 0) e B está em (30, 40). Qual é a distância de A até B?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "De A até B são 30 para o lado e 40 para cima. Esses são os catetos.",
+                      "Some 30² e 40². Depois tire a raiz."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4397,8 +4750,25 @@
                     "solution": {
                       "value": 50.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Pitágoras: raiz de 900+1600=50."
+                      "misreads": [
+                        {
+                          "value": 70,
+                          "feedback": "70 é 30 + 40, andando pelos lados. A distância é a linha reta."
+                        },
+                        {
+                          "value": 2500,
+                          "feedback": "2500 é a soma dos quadrados. Falta tirar a raiz."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "Você tirou 30 de 40. Esses são os catetos."
+                        },
+                        {
+                          "value": 1250,
+                          "feedback": "A raiz não é a metade."
+                        }
+                      ],
+                      "explanation": "900 + 1600 = 2500, e a raiz de 2500 é 50."
                     },
                     "representationTools": "math-board"
                   }
@@ -4537,10 +4907,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A=(0,0) e B=(36,48). Qual é a distância AB?",
+                    "prompt": "A está em (0, 0) e B está em (36, 48). Qual é a distância de A até B?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "De A até B são 36 para o lado e 48 para cima. Esses são os catetos.",
+                      "Some 36² e 48². Depois tire a raiz."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4550,8 +4920,25 @@
                     "solution": {
                       "value": 60.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Pitágoras: raiz de 1296+2304=60."
+                      "misreads": [
+                        {
+                          "value": 84,
+                          "feedback": "84 é 36 + 48, andando pelos lados. A distância é a linha reta."
+                        },
+                        {
+                          "value": 3600,
+                          "feedback": "3600 é a soma dos quadrados. Falta tirar a raiz."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "Você tirou 36 de 48. Esses são os catetos."
+                        },
+                        {
+                          "value": 1800,
+                          "feedback": "A raiz não é a metade."
+                        }
+                      ],
+                      "explanation": "1296 + 2304 = 3600, e a raiz de 3600 é 60."
                     },
                     "representationTools": "math-board"
                   }
@@ -4690,10 +5077,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma construção tem três colunas de alturas 3, 4 e 5, todas apoiadas na mesa e completas. Quantos cubinhos há?",
+                    "prompt": "Três colunas de cubinhos têm alturas 3, 4 e 5. Quantos cubinhos há ao todo?",
                     "hints": [
-                      "Diferencie cubos, faces e vistas; confira o que pode ficar escondido.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Cada coluna tem tantos cubinhos quanto a altura dela.",
+                      "Some as três colunas."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4703,8 +5090,25 @@
                     "solution": {
                       "value": 12.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Somando as alturas: 3+4+5=12."
+                      "misreads": [
+                        {
+                          "value": 15,
+                          "feedback": "As colunas têm alturas diferentes. Só uma tem 5."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "As colunas têm alturas diferentes. Só uma tem 3."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "3 é quantas colunas há. A pergunta é quantos cubinhos."
+                        },
+                        {
+                          "value": 60,
+                          "feedback": "Você multiplicou as alturas. As colunas se somam."
+                        }
+                      ],
+                      "explanation": "3 + 4 + 5 = 12."
                     },
                     "representationTools": "math-board",
                     "figure": {
@@ -4969,10 +5373,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma construção tem três colunas de alturas 4, 5 e 6, todas apoiadas na mesa e completas. Quantos cubinhos há?",
+                    "prompt": "Três colunas de cubinhos têm alturas 4, 5 e 6. Quantos cubinhos há ao todo?",
                     "hints": [
-                      "Diferencie cubos, faces e vistas; confira o que pode ficar escondido.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Cada coluna tem tantos cubinhos quanto a altura dela.",
+                      "Some as três colunas."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4982,8 +5386,29 @@
                     "solution": {
                       "value": 15.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Somando as alturas: 4+5+6=15."
+                      "misreads": [
+                        {
+                          "value": 18,
+                          "feedback": "As colunas têm alturas diferentes. Só uma tem 6."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "As colunas têm alturas diferentes. Só uma tem 4."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "3 é quantas colunas há. A pergunta é quantos cubinhos."
+                        },
+                        {
+                          "value": 120,
+                          "feedback": "Você multiplicou as alturas. As colunas se somam."
+                        },
+                        {
+                          "value": 11,
+                          "feedback": "Faltou uma coluna, a de altura 4."
+                        }
+                      ],
+                      "explanation": "4 + 5 + 6 = 15."
                     },
                     "representationTools": "math-board",
                     "figure": {
@@ -5272,10 +5697,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma construção tem três colunas de alturas 5, 6 e 7, todas apoiadas na mesa e completas. Quantos cubinhos há?",
+                    "prompt": "Três colunas de cubinhos têm alturas 5, 6 e 7. Quantos cubinhos há ao todo?",
                     "hints": [
-                      "Diferencie cubos, faces e vistas; confira o que pode ficar escondido.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Cada coluna tem tantos cubinhos quanto a altura dela.",
+                      "Some as três colunas."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5285,8 +5710,29 @@
                     "solution": {
                       "value": 18.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Somando as alturas: 5+6+7=18."
+                      "misreads": [
+                        {
+                          "value": 21,
+                          "feedback": "As colunas têm alturas diferentes. Só uma tem 7."
+                        },
+                        {
+                          "value": 15,
+                          "feedback": "As colunas têm alturas diferentes. Só uma tem 5."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "3 é quantas colunas há. A pergunta é quantos cubinhos."
+                        },
+                        {
+                          "value": 210,
+                          "feedback": "Você multiplicou as alturas. As colunas se somam."
+                        },
+                        {
+                          "value": 13,
+                          "feedback": "Faltou uma coluna, a de altura 5."
+                        }
+                      ],
+                      "explanation": "5 + 6 + 7 = 18."
                     },
                     "representationTools": "math-board",
                     "figure": {
@@ -5599,10 +6045,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma construção tem três colunas de alturas 6, 7 e 8, todas apoiadas na mesa e completas. Quantos cubinhos há?",
+                    "prompt": "Três colunas de cubinhos têm alturas 6, 7 e 8. Quantos cubinhos há ao todo?",
                     "hints": [
-                      "Diferencie cubos, faces e vistas; confira o que pode ficar escondido.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Cada coluna tem tantos cubinhos quanto a altura dela.",
+                      "Some as três colunas."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5612,8 +6058,29 @@
                     "solution": {
                       "value": 21.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Somando as alturas: 6+7+8=21."
+                      "misreads": [
+                        {
+                          "value": 24,
+                          "feedback": "As colunas têm alturas diferentes. Só uma tem 8."
+                        },
+                        {
+                          "value": 18,
+                          "feedback": "As colunas têm alturas diferentes. Só uma tem 6."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "3 é quantas colunas há. A pergunta é quantos cubinhos."
+                        },
+                        {
+                          "value": 336,
+                          "feedback": "Você multiplicou as alturas. As colunas se somam."
+                        },
+                        {
+                          "value": 15,
+                          "feedback": "Faltou uma coluna, a de altura 6."
+                        }
+                      ],
+                      "explanation": "6 + 7 + 8 = 21."
                     },
                     "representationTools": "math-board",
                     "figure": {
@@ -5950,10 +6417,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "10 pessoas usam A, 9 usam B e 3 usam ambos. Quantas usam pelo menos um?",
+                    "prompt": "10 pessoas usam o aplicativo A e 9 usam o B. Destas, 3 usam os dois. Quantas pessoas usam pelo menos um?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Some A e B. Quem usa os dois entra quantas vezes nessa soma?",
+                      "Tire uma vez as 3 pessoas que usam os dois."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5963,8 +6430,21 @@
                     "solution": {
                       "value": 16.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Some e retire a interseção: 10+9−3=16."
+                      "misreads": [
+                        {
+                          "value": 19,
+                          "feedback": "Você contou duas vezes quem usa os dois."
+                        },
+                        {
+                          "value": 13,
+                          "feedback": "13 é quem usa só um dos dois."
+                        },
+                        {
+                          "value": 22,
+                          "feedback": "Você somou os 3 de novo. Eles já estão em A e em B."
+                        }
+                      ],
+                      "explanation": "10 + 9 = 19 conta 3 pessoas duas vezes. 19 − 3 = 16."
                     },
                     "representationTools": "math-board"
                   }
@@ -6103,10 +6583,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "11 pessoas usam A, 10 usam B e 3 usam ambos. Quantas usam pelo menos um?",
+                    "prompt": "11 pessoas usam o aplicativo A e 10 usam o B. Destas, 3 usam os dois. Quantas pessoas usam pelo menos um?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Some A e B. Quem usa os dois entra quantas vezes nessa soma?",
+                      "Tire uma vez as 3 pessoas que usam os dois."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -6116,8 +6596,21 @@
                     "solution": {
                       "value": 18.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Some e retire a interseção: 11+10−3=18."
+                      "misreads": [
+                        {
+                          "value": 21,
+                          "feedback": "Você contou duas vezes quem usa os dois."
+                        },
+                        {
+                          "value": 15,
+                          "feedback": "15 é quem usa só um dos dois."
+                        },
+                        {
+                          "value": 24,
+                          "feedback": "Você somou os 3 de novo. Eles já estão em A e em B."
+                        }
+                      ],
+                      "explanation": "11 + 10 = 21 conta 3 pessoas duas vezes. 21 − 3 = 18."
                     },
                     "representationTools": "math-board"
                   }
@@ -6256,10 +6749,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "12 pessoas usam A, 11 usam B e 3 usam ambos. Quantas usam pelo menos um?",
+                    "prompt": "12 pessoas usam o aplicativo A e 11 usam o B. Destas, 3 usam os dois. Quantas pessoas usam pelo menos um?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Some A e B. Quem usa os dois entra quantas vezes nessa soma?",
+                      "Tire uma vez as 3 pessoas que usam os dois."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -6269,8 +6762,21 @@
                     "solution": {
                       "value": 20.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Some e retire a interseção: 12+11−3=20."
+                      "misreads": [
+                        {
+                          "value": 23,
+                          "feedback": "Você contou duas vezes quem usa os dois."
+                        },
+                        {
+                          "value": 17,
+                          "feedback": "17 é quem usa só um dos dois."
+                        },
+                        {
+                          "value": 26,
+                          "feedback": "Você somou os 3 de novo. Eles já estão em A e em B."
+                        }
+                      ],
+                      "explanation": "12 + 11 = 23 conta 3 pessoas duas vezes. 23 − 3 = 20."
                     },
                     "representationTools": "math-board"
                   }
@@ -6409,10 +6915,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "13 pessoas usam A, 12 usam B e 3 usam ambos. Quantas usam pelo menos um?",
+                    "prompt": "13 pessoas usam o aplicativo A e 12 usam o B. Destas, 3 usam os dois. Quantas pessoas usam pelo menos um?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Some A e B. Quem usa os dois entra quantas vezes nessa soma?",
+                      "Tire uma vez as 3 pessoas que usam os dois."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -6422,8 +6928,21 @@
                     "solution": {
                       "value": 22.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Some e retire a interseção: 13+12−3=22."
+                      "misreads": [
+                        {
+                          "value": 25,
+                          "feedback": "Você contou duas vezes quem usa os dois."
+                        },
+                        {
+                          "value": 19,
+                          "feedback": "19 é quem usa só um dos dois."
+                        },
+                        {
+                          "value": 28,
+                          "feedback": "Você somou os 3 de novo. Eles já estão em A e em B."
+                        }
+                      ],
+                      "explanation": "13 + 12 = 25 conta 3 pessoas duas vezes. 25 − 3 = 22."
                     },
                     "representationTools": "math-board"
                   }
@@ -6562,10 +7081,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Guarde 10 peças em caixas que comportam no máximo 3. Qual é a menor quantidade de caixas para guardar todas?",
+                    "prompt": "Cada caixa guarda no máximo 3 peças. Quantas caixas você precisa para guardar 10 peças?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Encha uma caixa de cada vez, com 3 peças. Quantas ficam cheias?",
+                      "Sobrou peça? Ela também precisa de caixa."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -6575,8 +7094,21 @@
                     "solution": {
                       "value": 4.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "3 caixas guardam 9, mas sobra uma peça. É necessária a caixa 4."
+                      "misreads": [
+                        {
+                          "value": 3,
+                          "feedback": "3 caixas guardam 9 peças. Ainda fica peça de fora."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "Com 5 caixas, uma fica vazia. Dá com menos."
+                        },
+                        {
+                          "value": 1,
+                          "feedback": "1 é quanto fica fora das caixas cheias. A pergunta é quantas caixas."
+                        }
+                      ],
+                      "explanation": "3 caixas guardam 9 peças. A peça que sobra pede mais uma: 4 caixas."
                     },
                     "representationTools": "math-board"
                   }
@@ -6715,10 +7247,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Guarde 17 peças em caixas que comportam no máximo 4. Qual é a menor quantidade de caixas para guardar todas?",
+                    "prompt": "Cada caixa guarda no máximo 4 peças. Quantas caixas você precisa para guardar 17 peças?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Encha uma caixa de cada vez, com 4 peças. Quantas ficam cheias?",
+                      "Sobrou peça? Ela também precisa de caixa."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -6728,8 +7260,21 @@
                     "solution": {
                       "value": 5.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "4 caixas guardam 16, mas sobra uma peça. É necessária a caixa 5."
+                      "misreads": [
+                        {
+                          "value": 4,
+                          "feedback": "4 caixas guardam 16 peças. Ainda fica peça de fora."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "Com 6 caixas, uma fica vazia. Dá com menos."
+                        },
+                        {
+                          "value": 1,
+                          "feedback": "1 é quanto fica fora das caixas cheias. A pergunta é quantas caixas."
+                        }
+                      ],
+                      "explanation": "4 caixas guardam 16 peças. A peça que sobra pede mais uma: 5 caixas."
                     },
                     "representationTools": "math-board"
                   }

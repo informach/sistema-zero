@@ -85,10 +85,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Guarde 26 peças em caixas que comportam no máximo 5. Qual é a menor quantidade de caixas para guardar todas?",
+                    "prompt": "Cada caixa guarda no máximo 5 peças. Quantas caixas você precisa para guardar 26 peças?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Encha uma caixa de cada vez, com 5 peças. Quantas ficam cheias?",
+                      "Sobrou peça? Ela também precisa de caixa."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -98,8 +98,21 @@
                     "solution": {
                       "value": 6.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "5 caixas guardam 25, mas sobra uma peça. É necessária a caixa 6."
+                      "misreads": [
+                        {
+                          "value": 5,
+                          "feedback": "5 caixas guardam 25 peças. Ainda fica peça de fora."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "Com 7 caixas, uma fica vazia. Dá com menos."
+                        },
+                        {
+                          "value": 1,
+                          "feedback": "1 é quanto fica fora das caixas cheias. A pergunta é quantas caixas."
+                        }
+                      ],
+                      "explanation": "5 caixas guardam 25 peças. A peça que sobra pede mais uma: 6 caixas."
                     },
                     "representationTools": "math-board"
                   }
@@ -238,10 +251,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Guarde 37 peças em caixas que comportam no máximo 6. Qual é a menor quantidade de caixas para guardar todas?",
+                    "prompt": "Cada caixa guarda no máximo 6 peças. Quantas caixas você precisa para guardar 37 peças?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Encha uma caixa de cada vez, com 6 peças. Quantas ficam cheias?",
+                      "Sobrou peça? Ela também precisa de caixa."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -251,8 +264,21 @@
                     "solution": {
                       "value": 7.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "6 caixas guardam 36, mas sobra uma peça. É necessária a caixa 7."
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "6 caixas guardam 36 peças. Ainda fica peça de fora."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "Com 8 caixas, uma fica vazia. Dá com menos."
+                        },
+                        {
+                          "value": 1,
+                          "feedback": "1 é quanto fica fora das caixas cheias. A pergunta é quantas caixas."
+                        }
+                      ],
+                      "explanation": "6 caixas guardam 36 peças. A peça que sobra pede mais uma: 7 caixas."
                     },
                     "representationTools": "math-board"
                   }
@@ -391,10 +417,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma caixa suporta 3 kg. Já contém 2650 g. Quantos gramas ainda pode receber?",
+                    "prompt": "Uma caixa aguenta 3 kg. Ela já tem 2650 g. Quantos gramas ainda cabem?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Passe os 3 kg para gramas antes de subtrair.",
+                      "Desse limite em gramas, tire os 2650 g que já estão na caixa."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -407,8 +433,25 @@
                     "solution": {
                       "value": 350.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "O limite é 3000 g; subtraindo a massa presente, sobram 350 g."
+                      "misreads": [
+                        {
+                          "value": 2647,
+                          "feedback": "Você tirou 3 de 2650. O 3 está em quilogramas: passe para gramas."
+                        },
+                        {
+                          "value": 5650,
+                          "feedback": "Você somou. A pergunta é quanto ainda cabe."
+                        },
+                        {
+                          "value": 0.35,
+                          "feedback": "0,35 está em quilogramas. A resposta é em gramas."
+                        },
+                        {
+                          "value": 1350,
+                          "feedback": "Confira a conta 3000 − 2650. Sobrou 1000 a mais."
+                        }
+                      ],
+                      "explanation": "3 kg = 3000 g. 3000 − 2650 = 350 g."
                     },
                     "representationTools": "math-board"
                   }
@@ -547,10 +590,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma caixa suporta 4 kg. Já contém 3650 g. Quantos gramas ainda pode receber?",
+                    "prompt": "Uma caixa aguenta 4 kg. Ela já tem 3650 g. Quantos gramas ainda cabem?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Passe os 4 kg para gramas antes de subtrair.",
+                      "Desse limite em gramas, tire os 3650 g que já estão na caixa."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -563,8 +606,25 @@
                     "solution": {
                       "value": 350.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "O limite é 4000 g; subtraindo a massa presente, sobram 350 g."
+                      "misreads": [
+                        {
+                          "value": 3646,
+                          "feedback": "Você tirou 4 de 3650. O 4 está em quilogramas: passe para gramas."
+                        },
+                        {
+                          "value": 7650,
+                          "feedback": "Você somou. A pergunta é quanto ainda cabe."
+                        },
+                        {
+                          "value": 0.35,
+                          "feedback": "0,35 está em quilogramas. A resposta é em gramas."
+                        },
+                        {
+                          "value": 1350,
+                          "feedback": "Confira a conta 4000 − 3650. Sobrou 1000 a mais."
+                        }
+                      ],
+                      "explanation": "4 kg = 4000 g. 4000 − 3650 = 350 g."
                     },
                     "representationTools": "math-board"
                   }
@@ -703,10 +763,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma caixa suporta 5 kg. Já contém 4650 g. Quantos gramas ainda pode receber?",
+                    "prompt": "Uma caixa aguenta 5 kg. Ela já tem 4650 g. Quantos gramas ainda cabem?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Passe os 5 kg para gramas antes de subtrair.",
+                      "Desse limite em gramas, tire os 4650 g que já estão na caixa."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -719,8 +779,25 @@
                     "solution": {
                       "value": 350.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "O limite é 5000 g; subtraindo a massa presente, sobram 350 g."
+                      "misreads": [
+                        {
+                          "value": 4645,
+                          "feedback": "Você tirou 5 de 4650. O 5 está em quilogramas: passe para gramas."
+                        },
+                        {
+                          "value": 9650,
+                          "feedback": "Você somou. A pergunta é quanto ainda cabe."
+                        },
+                        {
+                          "value": 0.35,
+                          "feedback": "0,35 está em quilogramas. A resposta é em gramas."
+                        },
+                        {
+                          "value": 1350,
+                          "feedback": "Confira a conta 5000 − 4650. Sobrou 1000 a mais."
+                        }
+                      ],
+                      "explanation": "5 kg = 5000 g. 5000 − 4650 = 350 g."
                     },
                     "representationTools": "math-board"
                   }
@@ -859,10 +936,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma caixa suporta 6 kg. Já contém 5650 g. Quantos gramas ainda pode receber?",
+                    "prompt": "Uma caixa aguenta 6 kg. Ela já tem 5650 g. Quantos gramas ainda cabem?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Passe os 6 kg para gramas antes de subtrair.",
+                      "Desse limite em gramas, tire os 5650 g que já estão na caixa."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -875,8 +952,25 @@
                     "solution": {
                       "value": 350.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "O limite é 6000 g; subtraindo a massa presente, sobram 350 g."
+                      "misreads": [
+                        {
+                          "value": 5644,
+                          "feedback": "Você tirou 6 de 5650. O 6 está em quilogramas: passe para gramas."
+                        },
+                        {
+                          "value": 11650,
+                          "feedback": "Você somou. A pergunta é quanto ainda cabe."
+                        },
+                        {
+                          "value": 0.35,
+                          "feedback": "0,35 está em quilogramas. A resposta é em gramas."
+                        },
+                        {
+                          "value": 1350,
+                          "feedback": "Confira a conta 6000 − 5650. Sobrou 1000 a mais."
+                        }
+                      ],
+                      "explanation": "6 kg = 6000 g. 6000 − 5650 = 350 g."
                     },
                     "representationTools": "math-board"
                   }
@@ -1015,10 +1109,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um evento começa às 9h45 e dura 75 minutos. Em quantos minutos passa das 10h?",
+                    "prompt": "Um evento começa às 9h45 e dura 75 minutos. Quantos minutos dele acontecem depois das 10h?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "De 9h45 até 10h passam quantos minutos?",
+                      "Tire esse tempo dos 75 minutos do evento."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1031,8 +1125,25 @@
                     "solution": {
                       "value": 60.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Faltam 15 minutos para as dez. Restam 75−15=60 minutos."
+                      "misreads": [
+                        {
+                          "value": 30,
+                          "feedback": "Você tirou 45. De 9h45 até 10h passam só 15 minutos."
+                        },
+                        {
+                          "value": 90,
+                          "feedback": "Você somou os 15 minutos. Eles acontecem antes das 10h."
+                        },
+                        {
+                          "value": 75,
+                          "feedback": "75 minutos é o evento inteiro. Uma parte dele é antes das 10h."
+                        },
+                        {
+                          "value": 15,
+                          "feedback": "15 minutos é a parte antes das 10h. A pergunta é a parte depois."
+                        }
+                      ],
+                      "explanation": "De 9h45 até 10h são 15 minutos. 75 − 15 = 60 minutos."
                     },
                     "representationTools": "math-board"
                   }
@@ -1171,10 +1282,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um evento começa às 9h45 e dura 80 minutos. Em quantos minutos passa das 10h?",
+                    "prompt": "Um evento começa às 9h45 e dura 80 minutos. Quantos minutos dele acontecem depois das 10h?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "De 9h45 até 10h passam quantos minutos?",
+                      "Tire esse tempo dos 80 minutos do evento."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1187,8 +1298,25 @@
                     "solution": {
                       "value": 65.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Faltam 15 minutos para as dez. Restam 80−15=65 minutos."
+                      "misreads": [
+                        {
+                          "value": 35,
+                          "feedback": "Você tirou 45. De 9h45 até 10h passam só 15 minutos."
+                        },
+                        {
+                          "value": 95,
+                          "feedback": "Você somou os 15 minutos. Eles acontecem antes das 10h."
+                        },
+                        {
+                          "value": 80,
+                          "feedback": "80 minutos é o evento inteiro. Uma parte dele é antes das 10h."
+                        },
+                        {
+                          "value": 15,
+                          "feedback": "15 minutos é a parte antes das 10h. A pergunta é a parte depois."
+                        }
+                      ],
+                      "explanation": "De 9h45 até 10h são 15 minutos. 80 − 15 = 65 minutos."
                     },
                     "representationTools": "math-board"
                   }
@@ -1327,10 +1455,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um evento começa às 9h45 e dura 85 minutos. Em quantos minutos passa das 10h?",
+                    "prompt": "Um evento começa às 9h45 e dura 85 minutos. Quantos minutos dele acontecem depois das 10h?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "De 9h45 até 10h passam quantos minutos?",
+                      "Tire esse tempo dos 85 minutos do evento."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1343,8 +1471,25 @@
                     "solution": {
                       "value": 70.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Faltam 15 minutos para as dez. Restam 85−15=70 minutos."
+                      "misreads": [
+                        {
+                          "value": 40,
+                          "feedback": "Você tirou 45. De 9h45 até 10h passam só 15 minutos."
+                        },
+                        {
+                          "value": 100,
+                          "feedback": "Você somou os 15 minutos. Eles acontecem antes das 10h."
+                        },
+                        {
+                          "value": 85,
+                          "feedback": "85 minutos é o evento inteiro. Uma parte dele é antes das 10h."
+                        },
+                        {
+                          "value": 15,
+                          "feedback": "15 minutos é a parte antes das 10h. A pergunta é a parte depois."
+                        }
+                      ],
+                      "explanation": "De 9h45 até 10h são 15 minutos. 85 − 15 = 70 minutos."
                     },
                     "representationTools": "math-board"
                   }
@@ -1483,10 +1628,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um evento começa às 9h45 e dura 90 minutos. Em quantos minutos passa das 10h?",
+                    "prompt": "Um evento começa às 9h45 e dura 90 minutos. Quantos minutos dele acontecem depois das 10h?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "De 9h45 até 10h passam quantos minutos?",
+                      "Tire esse tempo dos 90 minutos do evento."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1499,8 +1644,25 @@
                     "solution": {
                       "value": 75.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Faltam 15 minutos para as dez. Restam 90−15=75 minutos."
+                      "misreads": [
+                        {
+                          "value": 45,
+                          "feedback": "Você tirou 45. De 9h45 até 10h passam só 15 minutos."
+                        },
+                        {
+                          "value": 105,
+                          "feedback": "Você somou os 15 minutos. Eles acontecem antes das 10h."
+                        },
+                        {
+                          "value": 90,
+                          "feedback": "90 minutos é o evento inteiro. Uma parte dele é antes das 10h."
+                        },
+                        {
+                          "value": 15,
+                          "feedback": "15 minutos é a parte antes das 10h. A pergunta é a parte depois."
+                        }
+                      ],
+                      "explanation": "De 9h45 até 10h são 15 minutos. 90 − 15 = 75 minutos."
                     },
                     "representationTools": "math-board"
                   }
@@ -1639,10 +1801,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Com 12 quadradinhos, forme um retângulo com lados inteiros. Qual é o menor perímetro?",
+                    "prompt": "Com 12 quadradinhos, forme um retângulo. Qual é o menor perímetro (contorno) possível?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Liste os pares de lados com produto 12.",
+                      "Some cada par e dobre. Qual deu menos?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1652,7 +1814,24 @@
                     "solution": {
                       "value": 14.0,
                       "tolerance": 0,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 26,
+                          "feedback": "26 é do retângulo 1 × 12. Há outro com contorno menor."
+                        },
+                        {
+                          "value": 16,
+                          "feedback": "16 é do retângulo 2 × 6. Há outro com contorno menor."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "7 é só um lado mais o outro. O contorno tem quatro lados."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "12 é a área. A pergunta é o contorno."
+                        }
+                      ],
                       "explanation": "Os pares de lados são 1×12, 2×6 e 3×4, com perímetros 26, 16 e 14."
                     },
                     "representationTools": "math-board"
@@ -1792,10 +1971,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Calcule 4003−1736 e confira pela operação inversa.",
+                    "prompt": "Quanto é 4003 − 1736?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Faça primeiro 4000 − 1736. Depois some 3.",
+                      "Some a sua resposta com 1736. Tem de voltar a 4003."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1805,8 +1984,29 @@
                     "solution": {
                       "value": 2267.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Reagrupe pelas ordens e subtraia. O resultado é 2267; somando o que foi retirado, reconstrói 4003."
+                      "misreads": [
+                        {
+                          "value": 3733,
+                          "feedback": "Em cada casa você tirou o menor do maior. Na unidade, a conta é 3 − 6: falta trocar uma dezena."
+                        },
+                        {
+                          "value": 5739,
+                          "feedback": "Você somou. A conta é de tirar."
+                        },
+                        {
+                          "value": 3267,
+                          "feedback": "A milhar emprestou 1 para a centena. Ela fica com 3."
+                        },
+                        {
+                          "value": 2277,
+                          "feedback": "Confira a dezena: ela emprestou 1 para a unidade."
+                        },
+                        {
+                          "value": 2367,
+                          "feedback": "Confira a centena: ela emprestou 1 para a dezena."
+                        }
+                      ],
+                      "explanation": "4000 − 1736 = 2264, e 2264 + 3 = 2267. Conferindo: 2267 + 1736 = 4003."
                     },
                     "representationTools": "math-board"
                   }
@@ -1945,10 +2145,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Calcule 4004−1746 e confira pela operação inversa.",
+                    "prompt": "Quanto é 4004 − 1746?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Faça primeiro 4000 − 1746. Depois some 4.",
+                      "Some a sua resposta com 1746. Tem de voltar a 4004."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1958,8 +2158,29 @@
                     "solution": {
                       "value": 2258.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Reagrupe pelas ordens e subtraia. O resultado é 2258; somando o que foi retirado, reconstrói 4004."
+                      "misreads": [
+                        {
+                          "value": 3742,
+                          "feedback": "Em cada casa você tirou o menor do maior. Na unidade, a conta é 4 − 6: falta trocar uma dezena."
+                        },
+                        {
+                          "value": 5750,
+                          "feedback": "Você somou. A conta é de tirar."
+                        },
+                        {
+                          "value": 3258,
+                          "feedback": "A milhar emprestou 1 para a centena. Ela fica com 3."
+                        },
+                        {
+                          "value": 2268,
+                          "feedback": "Confira a dezena: ela emprestou 1 para a unidade."
+                        },
+                        {
+                          "value": 2358,
+                          "feedback": "Confira a centena: ela emprestou 1 para a dezena."
+                        }
+                      ],
+                      "explanation": "4000 − 1746 = 2254, e 2254 + 4 = 2258. Conferindo: 2258 + 1746 = 4004."
                     },
                     "representationTools": "math-board"
                   }
@@ -2098,10 +2319,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Calcule 4005−1756 e confira pela operação inversa.",
+                    "prompt": "Quanto é 4005 − 1756?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Faça primeiro 4000 − 1756. Depois some 5.",
+                      "Some a sua resposta com 1756. Tem de voltar a 4005."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2111,8 +2332,29 @@
                     "solution": {
                       "value": 2249.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Reagrupe pelas ordens e subtraia. O resultado é 2249; somando o que foi retirado, reconstrói 4005."
+                      "misreads": [
+                        {
+                          "value": 3751,
+                          "feedback": "Em cada casa você tirou o menor do maior. Na unidade, a conta é 5 − 6: falta trocar uma dezena."
+                        },
+                        {
+                          "value": 5761,
+                          "feedback": "Você somou. A conta é de tirar."
+                        },
+                        {
+                          "value": 3249,
+                          "feedback": "A milhar emprestou 1 para a centena. Ela fica com 3."
+                        },
+                        {
+                          "value": 2259,
+                          "feedback": "Confira a dezena: ela emprestou 1 para a unidade."
+                        },
+                        {
+                          "value": 2349,
+                          "feedback": "Confira a centena: ela emprestou 1 para a dezena."
+                        }
+                      ],
+                      "explanation": "4000 − 1756 = 2244, e 2244 + 5 = 2249. Conferindo: 2249 + 1756 = 4005."
                     },
                     "representationTools": "math-board"
                   }
@@ -2251,10 +2493,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Calcule 4006−1766 e confira pela operação inversa.",
+                    "prompt": "Quanto é 4006 − 1766?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Faça primeiro 4000 − 1766. Depois some 6.",
+                      "Some a sua resposta com 1766. Tem de voltar a 4006."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2264,8 +2506,29 @@
                     "solution": {
                       "value": 2240.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Reagrupe pelas ordens e subtraia. O resultado é 2240; somando o que foi retirado, reconstrói 4006."
+                      "misreads": [
+                        {
+                          "value": 3760,
+                          "feedback": "Em cada casa você tirou o menor do maior. Na unidade, a conta é 6 − 6: falta trocar uma dezena."
+                        },
+                        {
+                          "value": 5772,
+                          "feedback": "Você somou. A conta é de tirar."
+                        },
+                        {
+                          "value": 3240,
+                          "feedback": "A milhar emprestou 1 para a centena. Ela fica com 3."
+                        },
+                        {
+                          "value": 2250,
+                          "feedback": "Confira a dezena: ela emprestou 1 para a unidade."
+                        },
+                        {
+                          "value": 2340,
+                          "feedback": "Confira a centena: ela emprestou 1 para a dezena."
+                        }
+                      ],
+                      "explanation": "4000 − 1766 = 2234, e 2234 + 6 = 2240. Conferindo: 2240 + 1766 = 4006."
                     },
                     "representationTools": "math-board"
                   }
@@ -2404,10 +2667,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um retângulo mede 23 por 13. Divida os dois lados em dezenas e unidades. Qual é a soma das quatro áreas?",
+                    "prompt": "Um retângulo mede 23 por 13. Corte os lados em 20 + 3 e 10 + 3. Quanto somam as quatro áreas?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "A primeira área é 20 × 10. A segunda é 20 × 3.",
+                      "Faltam 3 × 10 e 3 × 3. Some as quatro."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2417,8 +2680,25 @@
                     "solution": {
                       "value": 299.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "As parcelas são 200, 60, 30 e 9; a soma é 299."
+                      "misreads": [
+                        {
+                          "value": 209,
+                          "feedback": "Você somou só 20 × 10 e 3 × 3. São quatro áreas."
+                        },
+                        {
+                          "value": 72,
+                          "feedback": "72 é o contorno do retângulo. A pergunta é a área."
+                        },
+                        {
+                          "value": 36,
+                          "feedback": "Você somou os lados. A área usa multiplicação."
+                        },
+                        {
+                          "value": 290,
+                          "feedback": "Faltou a área menor: 3 × 3."
+                        }
+                      ],
+                      "explanation": "200 + 60 + 30 + 9 = 299, que é 23 × 13."
                     },
                     "representationTools": "math-board"
                   }
@@ -2557,10 +2837,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um retângulo mede 24 por 14. Divida os dois lados em dezenas e unidades. Qual é a soma das quatro áreas?",
+                    "prompt": "Um retângulo mede 24 por 14. Corte os lados em 20 + 4 e 10 + 4. Quanto somam as quatro áreas?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "A primeira área é 20 × 10. A segunda é 20 × 4.",
+                      "Faltam 4 × 10 e 4 × 4. Some as quatro."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2570,8 +2850,25 @@
                     "solution": {
                       "value": 336.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "As parcelas são 200, 80, 40 e 16; a soma é 336."
+                      "misreads": [
+                        {
+                          "value": 216,
+                          "feedback": "Você somou só 20 × 10 e 4 × 4. São quatro áreas."
+                        },
+                        {
+                          "value": 76,
+                          "feedback": "76 é o contorno do retângulo. A pergunta é a área."
+                        },
+                        {
+                          "value": 38,
+                          "feedback": "Você somou os lados. A área usa multiplicação."
+                        },
+                        {
+                          "value": 320,
+                          "feedback": "Faltou a área menor: 4 × 4."
+                        }
+                      ],
+                      "explanation": "200 + 80 + 40 + 16 = 336, que é 24 × 14."
                     },
                     "representationTools": "math-board"
                   }
@@ -2710,10 +3007,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um retângulo mede 25 por 15. Divida os dois lados em dezenas e unidades. Qual é a soma das quatro áreas?",
+                    "prompt": "Um retângulo mede 25 por 15. Corte os lados em 20 + 5 e 10 + 5. Quanto somam as quatro áreas?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "A primeira área é 20 × 10. A segunda é 20 × 5.",
+                      "Faltam 5 × 10 e 5 × 5. Some as quatro."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2723,8 +3020,25 @@
                     "solution": {
                       "value": 375.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "As parcelas são 200, 100, 50 e 25; a soma é 375."
+                      "misreads": [
+                        {
+                          "value": 225,
+                          "feedback": "Você somou só 20 × 10 e 5 × 5. São quatro áreas."
+                        },
+                        {
+                          "value": 80,
+                          "feedback": "80 é o contorno do retângulo. A pergunta é a área."
+                        },
+                        {
+                          "value": 40,
+                          "feedback": "Você somou os lados. A área usa multiplicação."
+                        },
+                        {
+                          "value": 350,
+                          "feedback": "Faltou a área menor: 5 × 5."
+                        }
+                      ],
+                      "explanation": "200 + 100 + 50 + 25 = 375, que é 25 × 15."
                     },
                     "representationTools": "math-board"
                   }
@@ -2863,10 +3177,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um retângulo mede 26 por 16. Divida os dois lados em dezenas e unidades. Qual é a soma das quatro áreas?",
+                    "prompt": "Um retângulo mede 26 por 16. Corte os lados em 20 + 6 e 10 + 6. Quanto somam as quatro áreas?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "A primeira área é 20 × 10. A segunda é 20 × 6.",
+                      "Faltam 6 × 10 e 6 × 6. Some as quatro."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2876,8 +3190,25 @@
                     "solution": {
                       "value": 416.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "As parcelas são 200, 120, 60 e 36; a soma é 416."
+                      "misreads": [
+                        {
+                          "value": 236,
+                          "feedback": "Você somou só 20 × 10 e 6 × 6. São quatro áreas."
+                        },
+                        {
+                          "value": 84,
+                          "feedback": "84 é o contorno do retângulo. A pergunta é a área."
+                        },
+                        {
+                          "value": 42,
+                          "feedback": "Você somou os lados. A área usa multiplicação."
+                        },
+                        {
+                          "value": 380,
+                          "feedback": "Faltou a área menor: 6 × 6."
+                        }
+                      ],
+                      "explanation": "200 + 120 + 60 + 36 = 416, que é 26 × 16."
                     },
                     "representationTools": "math-board"
                   }
@@ -3016,10 +3347,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é o resto de 1063 dividido por 7?",
+                    "prompt": "Dividindo 1063 por 7, qual é o resto?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "7 × 150 = 1050. Quanto falta de 1050 até 1063?",
+                      "Desse resto, tire grupos de 7 até ficar com menos de 7."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3029,8 +3360,21 @@
                     "solution": {
                       "value": 6.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "1063=7×151+6."
+                      "misreads": [
+                        {
+                          "value": 151,
+                          "feedback": "151 é quantos grupos de 7 cabem. A pergunta é quanto sobra."
+                        },
+                        {
+                          "value": 13,
+                          "feedback": "Se sobram 13, ainda cabe mais um grupo de 7."
+                        },
+                        {
+                          "value": 1,
+                          "feedback": "1 é quanto falta para o próximo múltiplo de 7. A pergunta é quanto sobra."
+                        }
+                      ],
+                      "explanation": "1063 = 7 × 151 + 6."
                     },
                     "representationTools": "math-board"
                   }
@@ -3169,10 +3513,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é o resto de 1084 dividido por 7?",
+                    "prompt": "Dividindo 1084 por 7, qual é o resto?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "7 × 150 = 1050. Quanto falta de 1050 até 1084?",
+                      "Desse resto, tire grupos de 7 até ficar com menos de 7."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3182,8 +3526,21 @@
                     "solution": {
                       "value": 6.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "1084=7×154+6."
+                      "misreads": [
+                        {
+                          "value": 154,
+                          "feedback": "154 é quantos grupos de 7 cabem. A pergunta é quanto sobra."
+                        },
+                        {
+                          "value": 13,
+                          "feedback": "Se sobram 13, ainda cabe mais um grupo de 7."
+                        },
+                        {
+                          "value": 1,
+                          "feedback": "1 é quanto falta para o próximo múltiplo de 7. A pergunta é quanto sobra."
+                        }
+                      ],
+                      "explanation": "1084 = 7 × 154 + 6."
                     },
                     "representationTools": "math-board"
                   }
@@ -3322,10 +3679,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é o resto de 1105 dividido por 7?",
+                    "prompt": "Dividindo 1105 por 7, qual é o resto?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "7 × 150 = 1050. Quanto falta de 1050 até 1105?",
+                      "Desse resto, tire grupos de 7 até ficar com menos de 7."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3335,8 +3692,21 @@
                     "solution": {
                       "value": 6.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "1105=7×157+6."
+                      "misreads": [
+                        {
+                          "value": 157,
+                          "feedback": "157 é quantos grupos de 7 cabem. A pergunta é quanto sobra."
+                        },
+                        {
+                          "value": 13,
+                          "feedback": "Se sobram 13, ainda cabe mais um grupo de 7."
+                        },
+                        {
+                          "value": 1,
+                          "feedback": "1 é quanto falta para o próximo múltiplo de 7. A pergunta é quanto sobra."
+                        }
+                      ],
+                      "explanation": "1105 = 7 × 157 + 6."
                     },
                     "representationTools": "math-board"
                   }
@@ -3475,10 +3845,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é o resto de 1126 dividido por 7?",
+                    "prompt": "Dividindo 1126 por 7, qual é o resto?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "7 × 150 = 1050. Quanto falta de 1050 até 1126?",
+                      "Desse resto, tire grupos de 7 até ficar com menos de 7."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3488,8 +3858,21 @@
                     "solution": {
                       "value": 6.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "1126=7×160+6."
+                      "misreads": [
+                        {
+                          "value": 160,
+                          "feedback": "160 é quantos grupos de 7 cabem. A pergunta é quanto sobra."
+                        },
+                        {
+                          "value": 13,
+                          "feedback": "Se sobram 13, ainda cabe mais um grupo de 7."
+                        },
+                        {
+                          "value": 1,
+                          "feedback": "1 é quanto falta para o próximo múltiplo de 7. A pergunta é quanto sobra."
+                        }
+                      ],
+                      "explanation": "1126 = 7 × 160 + 6."
                     },
                     "representationTools": "math-board"
                   }
@@ -3628,10 +4011,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Usando os números de 1 a 9 uma vez em um quadrado mágico 3×3, qual é a soma de cada linha?",
+                    "prompt": "Num quadrado mágico 3 × 3 com os números de 1 a 9, todas as linhas têm a mesma soma. Quanto dá cada linha?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Some os números de 1 a 9.",
+                      "As 3 linhas dividem esse total por igual."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3641,8 +4024,21 @@
                     "solution": {
                       "value": 15.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "A soma de todos é 45; as três linhas têm a mesma soma: 45/3=15."
+                      "misreads": [
+                        {
+                          "value": 45,
+                          "feedback": "45 é a soma dos nove números. São três linhas."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "5 é o número do meio. A pergunta é a soma da linha."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "9 é o maior número do quadrado. A pergunta é a soma da linha."
+                        }
+                      ],
+                      "explanation": "1 + 2 + … + 9 = 45. Em três linhas iguais: 45 ÷ 3 = 15."
                     },
                     "representationTools": "math-board"
                   }
@@ -3797,10 +4193,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Antes de montar, as peças têm, respectivamente, 7, 4, 7, 7, 2 unidades. Quantas unidades há ao todo? Conte todas as camadas.",
+                    "prompt": "As peças têm 7, 4, 7, 7 e 2 cubinhos. Quantos cubinhos há ao todo?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Some peça por peça: 7 + 4, depois mais 7…",
+                      "O cubo pronto tem 3 camadas. Quantas unidades há em cada uma?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3810,8 +4206,21 @@
                     "solution": {
                       "value": 27.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Some as células de cada peça. O alvo completo tem 3×3×3=27 unidades."
+                      "misreads": [
+                        {
+                          "value": 20,
+                          "feedback": "Faltou uma peça de 7."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "9 é uma camada só. São três."
+                        },
+                        {
+                          "value": 25,
+                          "feedback": "Faltou a peça de 2."
+                        }
+                      ],
+                      "explanation": "7 + 4 + 7 + 7 + 2 = 27, que é 3 × 3 × 3."
                     },
                     "representationTools": "math-board",
                     "figure": {
@@ -4097,9 +4506,8 @@
                     "kind": "pieces",
                     "prompt": "Cubra o alvo com todas as peças, sem sobreposição e sem espaços vazios.",
                     "hints": [
-                      "Procure os cantos e as bordas do alvo.",
-                      "Compare a peça escolhida em outra orientação.",
-                      "Nos sólidos, confira também uma vista diferente antes de concluir."
+                      "Comece pela peça 4. Que parte dela tem três cubos em coluna?",
+                      "Essa coluna ocupa uma aresta inteira do cubo. Encaixe as outras peças em volta."
                     ],
                     "config": {
                       "challenge": {
@@ -4290,10 +4698,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Duas construções diferentes podem ter a mesma vista de frente? Mostre um exemplo e diga qual outra informação ajudaria a distingui-las.",
+                    "prompt": "Duas construções diferentes podem ter a mesma vista de frente? Dê um exemplo e diga que outra vista mostraria a diferença.",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Monte dois cubos lado a lado. Ponha outros dois atrás. A vista de frente mudou?",
+                      "De que lado dá para ver os cubos de trás?"
                     ],
                     "kind": "justification",
                     "config": {
@@ -4301,11 +4709,11 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Sim. Uma fileira de dois cubos e duas fileiras idênticas colocadas uma atrás da outra têm a mesma vista frontal de altura um. Uma vista superior ou lateral pode revelar a profundidade.",
+                      "sampleResponse": "Sim. Dois cubos lado a lado têm a mesma vista de frente que dois cubos com outros dois atrás. A vista de cima ou de lado mostra os cubos de trás.",
                       "rubric": [
-                        "Constrói ou descreve dois exemplos válidos.",
-                        "Confere a mesma projeção frontal.",
-                        "Aponta uma informação que distingue os exemplos."
+                        "Descrevi duas construções diferentes?",
+                        "Conferi que a vista de frente é igual?",
+                        "Disse que outra vista mostra a diferença?"
                       ],
                       "explanation": "Sim. Uma fileira de dois cubos e duas fileiras idênticas colocadas uma atrás da outra têm a mesma vista frontal de altura um. Uma vista superior ou lateral pode revelar a profundidade."
                     },

@@ -87,8 +87,8 @@
                     "version": 1,
                     "prompt": "Quantas palavras diferentes se formam com as letras A, A e B, usando todas?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Escreva AAB no quadro. Agora mude o B de lugar.",
+                      "O B pode ficar no começo, no meio ou no fim. Trocar um A pelo outro muda alguma coisa?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -98,8 +98,25 @@
                     "solution": {
                       "value": 3.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "São AAB, ABA e BAA. Os dois As não são distinguíveis."
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "Você tratou os dois As como letras diferentes. Trocar um A pelo outro dá a mesma palavra."
+                        },
+                        {
+                          "value": 2,
+                          "feedback": "Falta uma palavra. O B também pode ficar no meio."
+                        },
+                        {
+                          "value": 1,
+                          "feedback": "Há outras. Mude o B de lugar."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "Você fez 3 × 3. As letras são só três, e duas delas são iguais."
+                        }
+                      ],
+                      "explanation": "São AAB, ABA e BAA. Trocar um A pelo outro não forma palavra nova."
                     },
                     "representationTools": "math-board"
                   }
@@ -238,10 +255,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é a raiz quadrada não negativa de 9?",
+                    "prompt": "Qual é a raiz quadrada de 9, sem contar a negativa?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Que número, vezes ele mesmo, dá 9?",
+                      "No quadro, aumente o lado até o quadrado ter 9 casas."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -251,8 +268,29 @@
                     "solution": {
                       "value": 3.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "3²=9; a raiz principal é não negativa."
+                      "misreads": [
+                        {
+                          "value": 4.5,
+                          "feedback": "Você dividiu 9 por 2. A raiz é o número que, vezes ele mesmo, dá 9."
+                        },
+                        {
+                          "value": 81,
+                          "feedback": "Você multiplicou 9 por 9. A raiz faz o caminho contrário."
+                        },
+                        {
+                          "value": -3,
+                          "feedback": "−3 vezes −3 também dá 9, mas a pergunta pede a raiz que não é negativa."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 × 6 = 36. Procure um número menor."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "9 × 9 é bem maior que 9."
+                        }
+                      ],
+                      "explanation": "3 × 3 = 9."
                     },
                     "representationTools": "math-board"
                   }
@@ -391,10 +429,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é a raiz quadrada não negativa de 16?",
+                    "prompt": "Qual é a raiz quadrada de 16, sem contar a negativa?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Que número, vezes ele mesmo, dá 16?",
+                      "No quadro, aumente o lado até o quadrado ter 16 casas."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -404,8 +442,25 @@
                     "solution": {
                       "value": 4.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "4²=16; a raiz principal é não negativa."
+                      "misreads": [
+                        {
+                          "value": 8,
+                          "feedback": "Você dividiu 16 por 2. A raiz é o número que, vezes ele mesmo, dá 16."
+                        },
+                        {
+                          "value": 256,
+                          "feedback": "Você multiplicou 16 por 16. A raiz faz o caminho contrário."
+                        },
+                        {
+                          "value": -4,
+                          "feedback": "−4 vezes −4 também dá 16, mas a pergunta pede a raiz que não é negativa."
+                        },
+                        {
+                          "value": 16,
+                          "feedback": "16 × 16 é bem maior que 16."
+                        }
+                      ],
+                      "explanation": "4 × 4 = 16."
                     },
                     "representationTools": "math-board"
                   }
@@ -544,10 +599,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é a raiz quadrada não negativa de 25?",
+                    "prompt": "Qual é a raiz quadrada de 25, sem contar a negativa?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Que número, vezes ele mesmo, dá 25?",
+                      "No quadro, aumente o lado até o quadrado ter 25 casas."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -557,8 +612,29 @@
                     "solution": {
                       "value": 5.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "5²=25; a raiz principal é não negativa."
+                      "misreads": [
+                        {
+                          "value": 12.5,
+                          "feedback": "Você dividiu 25 por 2. A raiz é o número que, vezes ele mesmo, dá 25."
+                        },
+                        {
+                          "value": 625,
+                          "feedback": "Você multiplicou 25 por 25. A raiz faz o caminho contrário."
+                        },
+                        {
+                          "value": -5,
+                          "feedback": "−5 vezes −5 também dá 25, mas a pergunta pede a raiz que não é negativa."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "10 × 10 = 100. Procure um número menor."
+                        },
+                        {
+                          "value": 25,
+                          "feedback": "25 × 25 é bem maior que 25."
+                        }
+                      ],
+                      "explanation": "5 × 5 = 25."
                     },
                     "representationTools": "math-board"
                   }
@@ -697,10 +773,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é a raiz quadrada não negativa de 36?",
+                    "prompt": "Qual é a raiz quadrada de 36, sem contar a negativa?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Que número, vezes ele mesmo, dá 36?",
+                      "No quadro, aumente o lado até o quadrado ter 36 casas."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -710,8 +786,29 @@
                     "solution": {
                       "value": 6.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "6²=36; a raiz principal é não negativa."
+                      "misreads": [
+                        {
+                          "value": 18,
+                          "feedback": "Você dividiu 36 por 2. A raiz é o número que, vezes ele mesmo, dá 36."
+                        },
+                        {
+                          "value": 1296,
+                          "feedback": "Você multiplicou 36 por 36. A raiz faz o caminho contrário."
+                        },
+                        {
+                          "value": -6,
+                          "feedback": "−6 vezes −6 também dá 36, mas a pergunta pede a raiz que não é negativa."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "12 × 12 = 144. Procure um número menor."
+                        },
+                        {
+                          "value": 36,
+                          "feedback": "36 × 36 é bem maior que 36."
+                        }
+                      ],
+                      "explanation": "6 × 6 = 36."
                     },
                     "representationTools": "math-board"
                   }
@@ -852,8 +949,8 @@
                     "version": 1,
                     "prompt": "Um número tem 3 centenas, 3 dezenas e 2 unidades. Qual é ele?",
                     "hints": [
-                      "Relacione cada algarismo ao valor da posição que ocupa.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quanto valem 3 centenas? E 3 dezenas?",
+                      "3 centenas valem 300, e 3 dezenas valem 30. Junte tudo com as 2 unidades."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -863,8 +960,25 @@
                     "solution": {
                       "value": 332.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "3×100+3×10+2=332."
+                      "misreads": [
+                        {
+                          "value": 8,
+                          "feedback": "Você somou os algarismos. Cada casa tem um peso: 3 centenas valem 300."
+                        },
+                        {
+                          "value": 300302,
+                          "feedback": "Você escreveu 300, 30 e 2 lado a lado. Some os três valores."
+                        },
+                        {
+                          "value": 323,
+                          "feedback": "Você trocou a dezena com a unidade. São 3 dezenas, na casa do meio."
+                        },
+                        {
+                          "value": 233,
+                          "feedback": "Está de trás para a frente. A centena é o primeiro algarismo da esquerda."
+                        }
+                      ],
+                      "explanation": "3 × 100 + 3 × 10 + 2 = 332."
                     },
                     "representationTools": "math-board",
                     "figure": {
@@ -1118,8 +1232,8 @@
                     "version": 1,
                     "prompt": "Um número tem 4 centenas, 4 dezenas e 2 unidades. Qual é ele?",
                     "hints": [
-                      "Relacione cada algarismo ao valor da posição que ocupa.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quanto valem 4 centenas? E 4 dezenas?",
+                      "4 centenas valem 400, e 4 dezenas valem 40. Junte tudo com as 2 unidades."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1129,8 +1243,25 @@
                     "solution": {
                       "value": 442.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "4×100+4×10+2=442."
+                      "misreads": [
+                        {
+                          "value": 10,
+                          "feedback": "Você somou os algarismos. Cada casa tem um peso: 4 centenas valem 400."
+                        },
+                        {
+                          "value": 400402,
+                          "feedback": "Você escreveu 400, 40 e 2 lado a lado. Some os três valores."
+                        },
+                        {
+                          "value": 424,
+                          "feedback": "Você trocou a dezena com a unidade. São 4 dezenas, na casa do meio."
+                        },
+                        {
+                          "value": 244,
+                          "feedback": "Está de trás para a frente. A centena é o primeiro algarismo da esquerda."
+                        }
+                      ],
+                      "explanation": "4 × 100 + 4 × 10 + 2 = 442."
                     },
                     "representationTools": "math-board",
                     "figure": {
@@ -1414,8 +1545,8 @@
                     "version": 1,
                     "prompt": "Um número tem 5 centenas, 5 dezenas e 2 unidades. Qual é ele?",
                     "hints": [
-                      "Relacione cada algarismo ao valor da posição que ocupa.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quanto valem 5 centenas? E 5 dezenas?",
+                      "5 centenas valem 500, e 5 dezenas valem 50. Junte tudo com as 2 unidades."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1425,8 +1556,25 @@
                     "solution": {
                       "value": 552.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "5×100+5×10+2=552."
+                      "misreads": [
+                        {
+                          "value": 12,
+                          "feedback": "Você somou os algarismos. Cada casa tem um peso: 5 centenas valem 500."
+                        },
+                        {
+                          "value": 500502,
+                          "feedback": "Você escreveu 500, 50 e 2 lado a lado. Some os três valores."
+                        },
+                        {
+                          "value": 525,
+                          "feedback": "Você trocou a dezena com a unidade. São 5 dezenas, na casa do meio."
+                        },
+                        {
+                          "value": 255,
+                          "feedback": "Está de trás para a frente. A centena é o primeiro algarismo da esquerda."
+                        }
+                      ],
+                      "explanation": "5 × 100 + 5 × 10 + 2 = 552."
                     },
                     "representationTools": "math-board",
                     "figure": {
@@ -1740,8 +1888,8 @@
                     "version": 1,
                     "prompt": "Um número tem 6 centenas, 6 dezenas e 2 unidades. Qual é ele?",
                     "hints": [
-                      "Relacione cada algarismo ao valor da posição que ocupa.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quanto valem 6 centenas? E 6 dezenas?",
+                      "6 centenas valem 600, e 6 dezenas valem 60. Junte tudo com as 2 unidades."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1751,8 +1899,25 @@
                     "solution": {
                       "value": 662.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "6×100+6×10+2=662."
+                      "misreads": [
+                        {
+                          "value": 14,
+                          "feedback": "Você somou os algarismos. Cada casa tem um peso: 6 centenas valem 600."
+                        },
+                        {
+                          "value": 600602,
+                          "feedback": "Você escreveu 600, 60 e 2 lado a lado. Some os três valores."
+                        },
+                        {
+                          "value": 626,
+                          "feedback": "Você trocou a dezena com a unidade. São 6 dezenas, na casa do meio."
+                        },
+                        {
+                          "value": 266,
+                          "feedback": "Está de trás para a frente. A centena é o primeiro algarismo da esquerda."
+                        }
+                      ],
+                      "explanation": "6 × 100 + 6 × 10 + 2 = 662."
                     },
                     "representationTools": "math-board",
                     "figure": {
@@ -2094,21 +2259,31 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "3+□=6. Qual é o número escondido?",
-                    "hints": [
-                      "Mostre o que os dois lados representam e preserve a equivalência.",
-                      "Procure a relação que permanece ou organize os casos."
-                    ],
+                    "prompt": "3 + □ = 8. Qual é o número escondido?",
+                    "hints": ["Quanto falta ao 3 para chegar a 8?", "Comece com 8 e tire 3."],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 3.0,
+                      "value": 5,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "6−3=3."
+                      "misreads": [
+                        {
+                          "value": 11,
+                          "feedback": "Você somou 3 e 8. O total já é 8: quanto falta para o 3 chegar lá?"
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "8 é o total. Quanto é preciso juntar ao 3 para chegar nele?"
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "Com 3, a soma dá 6, e não 8."
+                        }
+                      ],
+                      "explanation": "8 − 3 = 5."
                     },
                     "representationTools": "math-board"
                   }
@@ -2247,21 +2422,31 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "4+□=8. Qual é o número escondido?",
-                    "hints": [
-                      "Mostre o que os dois lados representam e preserve a equivalência.",
-                      "Procure a relação que permanece ou organize os casos."
-                    ],
+                    "prompt": "4 + □ = 13. Qual é o número escondido?",
+                    "hints": ["Quanto falta ao 4 para chegar a 13?", "Comece com 13 e tire 4."],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 4.0,
+                      "value": 9,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "8−4=4."
+                      "misreads": [
+                        {
+                          "value": 17,
+                          "feedback": "Você somou 4 e 13. O total já é 13: quanto falta para o 4 chegar lá?"
+                        },
+                        {
+                          "value": 13,
+                          "feedback": "13 é o total. Quanto é preciso juntar ao 4 para chegar nele?"
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "Com 4, a soma dá 8, e não 13."
+                        }
+                      ],
+                      "explanation": "13 − 4 = 9."
                     },
                     "representationTools": "math-board"
                   }
@@ -2400,21 +2585,31 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "5+□=10. Qual é o número escondido?",
-                    "hints": [
-                      "Mostre o que os dois lados representam e preserve a equivalência.",
-                      "Procure a relação que permanece ou organize os casos."
-                    ],
+                    "prompt": "5 + □ = 12. Qual é o número escondido?",
+                    "hints": ["Quanto falta ao 5 para chegar a 12?", "Comece com 12 e tire 5."],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 5.0,
+                      "value": 7,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "10−5=5."
+                      "misreads": [
+                        {
+                          "value": 17,
+                          "feedback": "Você somou 5 e 12. O total já é 12: quanto falta para o 5 chegar lá?"
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "12 é o total. Quanto é preciso juntar ao 5 para chegar nele?"
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "Com 5, a soma dá 10, e não 12."
+                        }
+                      ],
+                      "explanation": "12 − 5 = 7."
                     },
                     "representationTools": "math-board"
                   }
@@ -2553,21 +2748,31 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "6+□=12. Qual é o número escondido?",
-                    "hints": [
-                      "Mostre o que os dois lados representam e preserve a equivalência.",
-                      "Procure a relação que permanece ou organize os casos."
-                    ],
+                    "prompt": "6 + □ = 14. Qual é o número escondido?",
+                    "hints": ["Quanto falta ao 6 para chegar a 14?", "Comece com 14 e tire 6."],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 6.0,
+                      "value": 8,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "12−6=6."
+                      "misreads": [
+                        {
+                          "value": 20,
+                          "feedback": "Você somou 6 e 14. O total já é 14: quanto falta para o 6 chegar lá?"
+                        },
+                        {
+                          "value": 14,
+                          "feedback": "14 é o total. Quanto é preciso juntar ao 6 para chegar nele?"
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "Com 6, a soma dá 12, e não 14."
+                        }
+                      ],
+                      "explanation": "14 − 6 = 8."
                     },
                     "representationTools": "math-board"
                   }
@@ -2706,10 +2911,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Há 13 pessoas em fila. Uma está em terceiro lugar da esquerda. Quantas estão antes dela?",
+                    "prompt": "Há 13 pessoas em fila. Uma está no 3º lugar, contando da esquerda. Quantas estão antes dela?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "No quadro, toque no 3º lugar da fila, contando da esquerda.",
+                      "Conte do 1º lugar até o lugar logo antes do 3º."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2719,8 +2924,25 @@
                     "solution": {
                       "value": 2.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Antes da terceira posição existem duas posições."
+                      "misreads": [
+                        {
+                          "value": 3,
+                          "feedback": "3 é o lugar da pessoa. Conte só quem está antes dela."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "Essas são as pessoas depois dela. A pergunta é sobre quem está antes."
+                        },
+                        {
+                          "value": 11,
+                          "feedback": "Você contou a partir da pessoa até o fim da fila. A pergunta é sobre quem está antes."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "Você tirou só uma pessoa da fila inteira. Conte apenas quem está antes dela."
+                        }
+                      ],
+                      "explanation": "Antes do 3º lugar há 2 lugares, todos ocupados."
                     },
                     "representationTools": "math-board"
                   }
@@ -2859,10 +3081,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Há 14 pessoas em fila. Uma está em terceiro lugar da esquerda. Quantas estão antes dela?",
+                    "prompt": "Há 14 pessoas em fila. Uma está no 5º lugar, contando da esquerda. Quantas estão antes dela?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "No quadro, toque no 5º lugar da fila, contando da esquerda.",
+                      "Conte do 1º lugar até o lugar logo antes do 5º."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2870,10 +3092,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 2.0,
+                      "value": 4,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Antes da terceira posição existem duas posições."
+                      "misreads": [
+                        {
+                          "value": 5,
+                          "feedback": "5 é o lugar da pessoa. Conte só quem está antes dela."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "Essas são as pessoas depois dela. A pergunta é sobre quem está antes."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "Você contou a partir da pessoa até o fim da fila. A pergunta é sobre quem está antes."
+                        },
+                        {
+                          "value": 13,
+                          "feedback": "Você tirou só uma pessoa da fila inteira. Conte apenas quem está antes dela."
+                        }
+                      ],
+                      "explanation": "Antes do 5º lugar há 4 lugares, todos ocupados."
                     },
                     "representationTools": "math-board"
                   }
@@ -3012,10 +3251,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Há 15 pessoas em fila. Uma está em terceiro lugar da esquerda. Quantas estão antes dela?",
+                    "prompt": "Há 15 pessoas em fila. Uma está no 6º lugar, contando da esquerda. Quantas estão antes dela?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "No quadro, toque no 6º lugar da fila, contando da esquerda.",
+                      "Conte do 1º lugar até o lugar logo antes do 6º."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3023,10 +3262,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 2.0,
+                      "value": 5,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Antes da terceira posição existem duas posições."
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "6 é o lugar da pessoa. Conte só quem está antes dela."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "Essas são as pessoas depois dela. A pergunta é sobre quem está antes."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "Você contou a partir da pessoa até o fim da fila. A pergunta é sobre quem está antes."
+                        },
+                        {
+                          "value": 14,
+                          "feedback": "Você tirou só uma pessoa da fila inteira. Conte apenas quem está antes dela."
+                        }
+                      ],
+                      "explanation": "Antes do 6º lugar há 5 lugares, todos ocupados."
                     },
                     "representationTools": "math-board"
                   }
@@ -3165,10 +3421,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Há 16 pessoas em fila. Uma está em terceiro lugar da esquerda. Quantas estão antes dela?",
+                    "prompt": "Há 16 pessoas em fila. Uma está no 9º lugar, contando da esquerda. Quantas estão antes dela?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "No quadro, toque no 9º lugar da fila, contando da esquerda.",
+                      "Conte do 1º lugar até o lugar logo antes do 9º."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3176,10 +3432,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 2.0,
+                      "value": 8,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Antes da terceira posição existem duas posições."
+                      "misreads": [
+                        {
+                          "value": 9,
+                          "feedback": "9 é o lugar da pessoa. Conte só quem está antes dela."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "Essas são as pessoas depois dela. A pergunta é sobre quem está antes."
+                        },
+                        {
+                          "value": 15,
+                          "feedback": "Você tirou só uma pessoa da fila inteira. Conte apenas quem está antes dela."
+                        }
+                      ],
+                      "explanation": "Antes do 9º lugar há 8 lugares, todos ocupados."
                     },
                     "representationTools": "math-board"
                   }
@@ -3320,8 +3589,8 @@
                     "version": 1,
                     "prompt": "Uma fita de 18 cm é repartida em seis partes iguais. Quanto mede cada parte?",
                     "hints": [
-                      "Marque qual é o todo antes e depois de cada ação.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Marque uma parte da fita. Seis partes iguais a ela somam 18 cm.",
+                      "Que número, vezes 6, dá 18?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3334,8 +3603,25 @@
                     "solution": {
                       "value": 3.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "18÷6=3 cm."
+                      "misreads": [
+                        {
+                          "value": 108,
+                          "feedback": "Você multiplicou por 6. Cada parte é menor que a fita."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "Você tirou 6. Repartir em seis partes iguais é dividir por 6."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 é o número de partes. A pergunta é o tamanho de uma parte."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "Você dividiu em duas partes. A fita foi repartida em seis."
+                        }
+                      ],
+                      "explanation": "18 ÷ 6 = 3 cm."
                     },
                     "representationTools": "math-board"
                   }
@@ -3476,8 +3762,8 @@
                     "version": 1,
                     "prompt": "Uma fita de 24 cm é repartida em seis partes iguais. Quanto mede cada parte?",
                     "hints": [
-                      "Marque qual é o todo antes e depois de cada ação.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Marque uma parte da fita. Seis partes iguais a ela somam 24 cm.",
+                      "Que número, vezes 6, dá 24?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3490,8 +3776,25 @@
                     "solution": {
                       "value": 4.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "24÷6=4 cm."
+                      "misreads": [
+                        {
+                          "value": 144,
+                          "feedback": "Você multiplicou por 6. Cada parte é menor que a fita."
+                        },
+                        {
+                          "value": 18,
+                          "feedback": "Você tirou 6. Repartir em seis partes iguais é dividir por 6."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 é o número de partes. A pergunta é o tamanho de uma parte."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "Você dividiu em duas partes. A fita foi repartida em seis."
+                        }
+                      ],
+                      "explanation": "24 ÷ 6 = 4 cm."
                     },
                     "representationTools": "math-board"
                   }
@@ -3632,8 +3935,8 @@
                     "version": 1,
                     "prompt": "Uma fita de 30 cm é repartida em seis partes iguais. Quanto mede cada parte?",
                     "hints": [
-                      "Marque qual é o todo antes e depois de cada ação.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Marque uma parte da fita. Seis partes iguais a ela somam 30 cm.",
+                      "Que número, vezes 6, dá 30?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3646,8 +3949,25 @@
                     "solution": {
                       "value": 5.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "30÷6=5 cm."
+                      "misreads": [
+                        {
+                          "value": 180,
+                          "feedback": "Você multiplicou por 6. Cada parte é menor que a fita."
+                        },
+                        {
+                          "value": 24,
+                          "feedback": "Você tirou 6. Repartir em seis partes iguais é dividir por 6."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 é o número de partes. A pergunta é o tamanho de uma parte."
+                        },
+                        {
+                          "value": 15,
+                          "feedback": "Você dividiu em duas partes. A fita foi repartida em seis."
+                        }
+                      ],
+                      "explanation": "30 ÷ 6 = 5 cm."
                     },
                     "representationTools": "math-board"
                   }
@@ -3788,8 +4108,8 @@
                     "version": 1,
                     "prompt": "Uma fita de 36 cm é repartida em seis partes iguais. Quanto mede cada parte?",
                     "hints": [
-                      "Marque qual é o todo antes e depois de cada ação.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Marque uma parte da fita. Seis partes iguais a ela somam 36 cm.",
+                      "Que número, vezes 6, dá 36?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3802,8 +4122,21 @@
                     "solution": {
                       "value": 6.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "36÷6=6 cm."
+                      "misreads": [
+                        {
+                          "value": 216,
+                          "feedback": "Você multiplicou por 6. Cada parte é menor que a fita."
+                        },
+                        {
+                          "value": 30,
+                          "feedback": "Você tirou 6. Repartir em seis partes iguais é dividir por 6."
+                        },
+                        {
+                          "value": 18,
+                          "feedback": "Você dividiu em duas partes. A fita foi repartida em seis."
+                        }
+                      ],
+                      "explanation": "36 ÷ 6 = 6 cm."
                     },
                     "representationTools": "math-board"
                   }
@@ -3942,10 +4275,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A sequência começa em 3 e aumenta sempre de 3 em 3. Qual é o quarto termo?",
+                    "prompt": "Uma sequência começa em 3 e aumenta sempre de 3 em 3. Qual é o quarto termo?",
                     "hints": [
-                      "Marque o bloco declarado e relacione a posição ao lugar dentro dele.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "O 1º termo é 3. O 2º é 3 + 3. Continue até o 4º.",
+                      "Do 1º ao 4º termo são três saltos de 3."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3955,8 +4288,21 @@
                     "solution": {
                       "value": 12.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Existem três saltos: 3+3×3=12."
+                      "misreads": [
+                        {
+                          "value": 15,
+                          "feedback": "Você somou 3 quatro vezes. Do 1º ao 4º termo são três saltos."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "Esse é o terceiro termo. Falta um salto."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "Esse é o segundo termo. Faltam dois saltos."
+                        }
+                      ],
+                      "explanation": "São três saltos de 3: 3 + 9 = 12."
                     },
                     "representationTools": "math-board"
                   }
@@ -4095,10 +4441,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A sequência começa em 4 e aumenta sempre de 3 em 3. Qual é o quarto termo?",
+                    "prompt": "Uma sequência começa em 4 e aumenta sempre de 3 em 3. Qual é o quarto termo?",
                     "hints": [
-                      "Marque o bloco declarado e relacione a posição ao lugar dentro dele.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "O 1º termo é 4. O 2º é 4 + 3. Continue até o 4º.",
+                      "Do 1º ao 4º termo são três saltos de 3."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4108,8 +4454,29 @@
                     "solution": {
                       "value": 13.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Existem três saltos: 4+3×3=13."
+                      "misreads": [
+                        {
+                          "value": 16,
+                          "feedback": "Você somou 3 quatro vezes. Do 1º ao 4º termo são três saltos."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "Você fez 4 × 3 e esqueceu que a sequência começa em 4."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "Esse é o terceiro termo. Falta um salto."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "Esse é o segundo termo. Faltam dois saltos."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "9 é quanto a sequência aumentou. Some ao começo, 4."
+                        }
+                      ],
+                      "explanation": "São três saltos de 3: 4 + 9 = 13."
                     },
                     "representationTools": "math-board"
                   }
@@ -4248,10 +4615,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A sequência começa em 5 e aumenta sempre de 3 em 3. Qual é o quarto termo?",
+                    "prompt": "Uma sequência começa em 5 e aumenta sempre de 3 em 3. Qual é o quarto termo?",
                     "hints": [
-                      "Marque o bloco declarado e relacione a posição ao lugar dentro dele.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "O 1º termo é 5. O 2º é 5 + 3. Continue até o 4º.",
+                      "Do 1º ao 4º termo são três saltos de 3."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4261,8 +4628,29 @@
                     "solution": {
                       "value": 14.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Existem três saltos: 5+3×3=14."
+                      "misreads": [
+                        {
+                          "value": 17,
+                          "feedback": "Você somou 3 quatro vezes. Do 1º ao 4º termo são três saltos."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "Você fez 4 × 3 e esqueceu que a sequência começa em 5."
+                        },
+                        {
+                          "value": 11,
+                          "feedback": "Esse é o terceiro termo. Falta um salto."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "Esse é o segundo termo. Faltam dois saltos."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "9 é quanto a sequência aumentou. Some ao começo, 5."
+                        }
+                      ],
+                      "explanation": "São três saltos de 3: 5 + 9 = 14."
                     },
                     "representationTools": "math-board"
                   }
@@ -4401,10 +4789,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A sequência começa em 6 e aumenta sempre de 3 em 3. Qual é o quarto termo?",
+                    "prompt": "Uma sequência começa em 6 e aumenta sempre de 3 em 3. Qual é o quarto termo?",
                     "hints": [
-                      "Marque o bloco declarado e relacione a posição ao lugar dentro dele.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "O 1º termo é 6. O 2º é 6 + 3. Continue até o 4º.",
+                      "Do 1º ao 4º termo são três saltos de 3."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4414,8 +4802,21 @@
                     "solution": {
                       "value": 15.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Existem três saltos: 6+3×3=15."
+                      "misreads": [
+                        {
+                          "value": 18,
+                          "feedback": "Você somou 3 quatro vezes. Do 1º ao 4º termo são três saltos."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "Você fez 4 × 3 e esqueceu que a sequência começa em 6."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "Esse é o segundo termo. Faltam dois saltos."
+                        }
+                      ],
+                      "explanation": "São três saltos de 3: 6 + 9 = 15."
                     },
                     "representationTools": "math-board"
                   }
@@ -4554,10 +4955,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Para cada 3 peças claras há 3 escuras. Se há 6 claras, quantas escuras mantêm a razão?",
+                    "prompt": "Para cada 2 peças claras há 3 escuras. Com 8 claras, quantas escuras são precisas?",
                     "hints": [
-                      "Mantenha as grandezas e a unidade identificadas ao comparar a razão.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "De 2 para 8 claras, o lote se repetiu quantas vezes?",
+                      "São 4 lotes, e cada um tem 3 escuras."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4565,10 +4966,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 6.0,
+                      "value": 12,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Dobrar uma quantidade exige dobrar a outra para conservar a razão."
+                      "misreads": [
+                        {
+                          "value": 9,
+                          "feedback": "Você somou 6 às duas cores. As claras ficaram 4 vezes maiores: faça o mesmo com as escuras."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "Você repetiu o número de claras. Em cada lote, claras e escuras não são iguais."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "4 é o número de lotes. Cada lote tem 3 escuras."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "3 são as escuras de um lote só."
+                        },
+                        {
+                          "value": 24,
+                          "feedback": "Você multiplicou 8 por 3. Primeiro veja quantos lotes são."
+                        }
+                      ],
+                      "explanation": "8 ÷ 2 = 4 lotes, e 4 × 3 = 12 escuras."
                     },
                     "representationTools": "math-board"
                   }
@@ -4707,10 +5129,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Para cada 4 peças claras há 4 escuras. Se há 8 claras, quantas escuras mantêm a razão?",
+                    "prompt": "Para cada 3 peças claras há 5 escuras. Com 12 claras, quantas escuras são precisas?",
                     "hints": [
-                      "Mantenha as grandezas e a unidade identificadas ao comparar a razão.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "De 3 para 12 claras, o lote se repetiu quantas vezes?",
+                      "São 4 lotes, e cada um tem 5 escuras."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4718,10 +5140,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 8.0,
+                      "value": 20,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Dobrar uma quantidade exige dobrar a outra para conservar a razão."
+                      "misreads": [
+                        {
+                          "value": 14,
+                          "feedback": "Você somou 9 às duas cores. As claras ficaram 4 vezes maiores: faça o mesmo com as escuras."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "Você repetiu o número de claras. Em cada lote, claras e escuras não são iguais."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "4 é o número de lotes. Cada lote tem 5 escuras."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "5 são as escuras de um lote só."
+                        },
+                        {
+                          "value": 60,
+                          "feedback": "Você multiplicou 12 por 5. Primeiro veja quantos lotes são."
+                        }
+                      ],
+                      "explanation": "12 ÷ 3 = 4 lotes, e 4 × 5 = 20 escuras."
                     },
                     "representationTools": "math-board"
                   }
@@ -4860,10 +5303,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Para cada 5 peças claras há 5 escuras. Se há 10 claras, quantas escuras mantêm a razão?",
+                    "prompt": "Para cada 4 peças claras há 3 escuras. Com 12 claras, quantas escuras são precisas?",
                     "hints": [
-                      "Mantenha as grandezas e a unidade identificadas ao comparar a razão.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "De 4 para 12 claras, o lote se repetiu quantas vezes?",
+                      "São 3 lotes, e cada um tem 3 escuras."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4871,10 +5314,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 10.0,
+                      "value": 9,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Dobrar uma quantidade exige dobrar a outra para conservar a razão."
+                      "misreads": [
+                        {
+                          "value": 11,
+                          "feedback": "Você somou 8 às duas cores. As claras ficaram 3 vezes maiores: faça o mesmo com as escuras."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "Você repetiu o número de claras. Em cada lote, claras e escuras não são iguais."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "3 é o número de lotes. Cada lote tem 3 escuras."
+                        },
+                        {
+                          "value": 36,
+                          "feedback": "Você multiplicou 12 por 3. Primeiro veja quantos lotes são."
+                        }
+                      ],
+                      "explanation": "12 ÷ 4 = 3 lotes, e 3 × 3 = 9 escuras."
                     },
                     "representationTools": "math-board"
                   }
@@ -5013,10 +5473,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Para cada 6 peças claras há 6 escuras. Se há 12 claras, quantas escuras mantêm a razão?",
+                    "prompt": "Para cada 5 peças claras há 2 escuras. Com 20 claras, quantas escuras são precisas?",
                     "hints": [
-                      "Mantenha as grandezas e a unidade identificadas ao comparar a razão.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "De 5 para 20 claras, o lote se repetiu quantas vezes?",
+                      "São 4 lotes, e cada um tem 2 escuras."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5024,10 +5484,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 12.0,
+                      "value": 8,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Dobrar uma quantidade exige dobrar a outra para conservar a razão."
+                      "misreads": [
+                        {
+                          "value": 17,
+                          "feedback": "Você somou 15 às duas cores. As claras ficaram 4 vezes maiores: faça o mesmo com as escuras."
+                        },
+                        {
+                          "value": 20,
+                          "feedback": "Você repetiu o número de claras. Em cada lote, claras e escuras não são iguais."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "4 é o número de lotes. Cada lote tem 2 escuras."
+                        },
+                        {
+                          "value": 2,
+                          "feedback": "2 são as escuras de um lote só."
+                        },
+                        {
+                          "value": 40,
+                          "feedback": "Você multiplicou 20 por 2. Primeiro veja quantos lotes são."
+                        }
+                      ],
+                      "explanation": "20 ÷ 5 = 4 lotes, e 4 × 2 = 8 escuras."
                     },
                     "representationTools": "math-board"
                   }
@@ -5166,10 +5647,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é o máximo divisor comum de 18 e 27?",
+                    "prompt": "Qual é o maior número que divide 18 e 27 sem deixar resto?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Aumente o divisor no quadro. Os restos de 18 e de 27 precisam ser zero juntos.",
+                      "3 já divide os dois. Teste os divisores de 18 maiores que 3."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5179,8 +5660,25 @@
                     "solution": {
                       "value": 9.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "18=2×9; 27=3×9; como 2 e 3 são coprimos, o MDC é 9."
+                      "misreads": [
+                        {
+                          "value": 18,
+                          "feedback": "18 divide 18, mas não divide 27: sobra 9."
+                        },
+                        {
+                          "value": 54,
+                          "feedback": "54 é um múltiplo dos dois. A pergunta pede um número que divide os dois."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "3 divide 18 e 27, mas existe um divisor comum maior."
+                        },
+                        {
+                          "value": 1,
+                          "feedback": "1 divide 18 e 27, mas existe um divisor comum maior."
+                        }
+                      ],
+                      "explanation": "18 = 2 × 9 e 27 = 3 × 9. Só o 1 divide 2 e 3 ao mesmo tempo, então o máximo divisor comum é 9."
                     },
                     "representationTools": "math-board"
                   }
@@ -5319,10 +5817,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é o máximo divisor comum de 24 e 36?",
+                    "prompt": "Qual é o maior número que divide 24 e 36 sem deixar resto?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Aumente o divisor no quadro. Os restos de 24 e de 36 precisam ser zero juntos.",
+                      "6 já divide os dois. Teste os divisores de 24 maiores que 6."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5332,8 +5830,33 @@
                     "solution": {
                       "value": 12.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "24=2×12; 36=3×12; como 2 e 3 são coprimos, o MDC é 12."
+                      "misreads": [
+                        {
+                          "value": 24,
+                          "feedback": "24 divide 24, mas não divide 36: sobra 12."
+                        },
+                        {
+                          "value": 72,
+                          "feedback": "72 é um múltiplo dos dois. A pergunta pede um número que divide os dois."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 divide 24 e 36, mas existe um divisor comum maior."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "4 divide 24 e 36, mas existe um divisor comum maior."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "3 divide 24 e 36, mas existe um divisor comum maior."
+                        },
+                        {
+                          "value": 2,
+                          "feedback": "2 divide 24 e 36, mas existe um divisor comum maior."
+                        }
+                      ],
+                      "explanation": "24 = 2 × 12 e 36 = 3 × 12. Só o 1 divide 2 e 3 ao mesmo tempo, então o máximo divisor comum é 12."
                     },
                     "representationTools": "math-board"
                   }
@@ -5472,10 +5995,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é o máximo divisor comum de 30 e 45?",
+                    "prompt": "Qual é o maior número que divide 30 e 45 sem deixar resto?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Aumente o divisor no quadro. Os restos de 30 e de 45 precisam ser zero juntos.",
+                      "5 já divide os dois. Teste os divisores de 30 maiores que 5."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5485,8 +6008,29 @@
                     "solution": {
                       "value": 15.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "30=2×15; 45=3×15; como 2 e 3 são coprimos, o MDC é 15."
+                      "misreads": [
+                        {
+                          "value": 30,
+                          "feedback": "30 divide 30, mas não divide 45: sobra 15."
+                        },
+                        {
+                          "value": 90,
+                          "feedback": "90 é um múltiplo dos dois. A pergunta pede um número que divide os dois."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "5 divide 30 e 45, mas existe um divisor comum maior."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "3 divide 30 e 45, mas existe um divisor comum maior."
+                        },
+                        {
+                          "value": 1,
+                          "feedback": "1 divide 30 e 45, mas existe um divisor comum maior."
+                        }
+                      ],
+                      "explanation": "30 = 2 × 15 e 45 = 3 × 15. Só o 1 divide 2 e 3 ao mesmo tempo, então o máximo divisor comum é 15."
                     },
                     "representationTools": "math-board"
                   }
@@ -5625,10 +6169,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é o máximo divisor comum de 36 e 54?",
+                    "prompt": "Qual é o maior número que divide 36 e 54 sem deixar resto?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Aumente o divisor no quadro. Os restos de 36 e de 54 precisam ser zero juntos.",
+                      "9 já divide os dois. Teste os divisores de 36 maiores que 9."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5638,8 +6182,33 @@
                     "solution": {
                       "value": 18.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "36=2×18; 54=3×18; como 2 e 3 são coprimos, o MDC é 18."
+                      "misreads": [
+                        {
+                          "value": 36,
+                          "feedback": "36 divide 36, mas não divide 54: sobra 18."
+                        },
+                        {
+                          "value": 108,
+                          "feedback": "108 é um múltiplo dos dois. A pergunta pede um número que divide os dois."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "9 divide 36 e 54, mas existe um divisor comum maior."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 divide 36 e 54, mas existe um divisor comum maior."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "3 divide 36 e 54, mas existe um divisor comum maior."
+                        },
+                        {
+                          "value": 2,
+                          "feedback": "2 divide 36 e 54, mas existe um divisor comum maior."
+                        }
+                      ],
+                      "explanation": "36 = 2 × 18 e 54 = 3 × 18. Só o 1 divide 2 e 3 ao mesmo tempo, então o máximo divisor comum é 18."
                     },
                     "representationTools": "math-board"
                   }
@@ -5778,10 +6347,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Há 3 símbolos e 3 molduras. Cada símbolo pode usar qualquer moldura. Quantos pares diferentes existem?",
+                    "prompt": "Há 3 símbolos e 3 molduras. Cada símbolo pode usar qualquer moldura. Quantos pares de símbolo e moldura existem?",
                     "hints": [
-                      "Defina o que distingue dois resultados e organize os casos sem repetição.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Escolha um símbolo só. Quantas molduras ele pode usar?",
+                      "Cada símbolo forma 3 pares, e há 3 símbolos."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5791,8 +6360,17 @@
                     "solution": {
                       "value": 9.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Para cada símbolo há 3 molduras; 3×3=9."
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "Você somou 3 e 3. Cada símbolo combina com todas as 3 molduras."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "3 são os pares de um símbolo só. Conte os outros símbolos."
+                        }
+                      ],
+                      "explanation": "Cada um dos 3 símbolos usa 3 molduras: 3 × 3 = 9."
                     },
                     "representationTools": "math-board",
                     "figure": {
@@ -6019,10 +6597,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Há 4 símbolos e 4 molduras. Cada símbolo pode usar qualquer moldura. Quantos pares diferentes existem?",
+                    "prompt": "Há 4 símbolos e 4 molduras. Cada símbolo pode usar qualquer moldura. Quantos pares de símbolo e moldura existem?",
                     "hints": [
-                      "Defina o que distingue dois resultados e organize os casos sem repetição.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Escolha um símbolo só. Quantas molduras ele pode usar?",
+                      "Cada símbolo forma 4 pares, e há 4 símbolos."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -6032,8 +6610,21 @@
                     "solution": {
                       "value": 16.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Para cada símbolo há 4 molduras; 4×4=16."
+                      "misreads": [
+                        {
+                          "value": 8,
+                          "feedback": "Você somou 4 e 4. Cada símbolo combina com todas as 4 molduras."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "4 são os pares de um símbolo só. Conte os outros símbolos."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "Faltou uma moldura para cada símbolo. O símbolo 1 pode usar a moldura 1."
+                        }
+                      ],
+                      "explanation": "Cada um dos 4 símbolos usa 4 molduras: 4 × 4 = 16."
                     },
                     "representationTools": "math-board",
                     "figure": {

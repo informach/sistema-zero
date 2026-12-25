@@ -60,7 +60,7 @@ export const logicDefinitions: Record<string, LogicDefinition> = {
     title: 'Uma fala sobre quem a diz',
     kind: 'truth',
     question:
-      'Ana diz “eu sempre minto”; Beto diz “Ana fala a verdade”. P afirma que Ana fala a verdade e Q que Beto fala a verdade. A atribuição selecionada é coerente com ambas as falas, supondo que cada pessoa sempre mente ou sempre fala a verdade?',
+      'Helena diz “eu sempre minto”; Júlio diz “Helena fala a verdade”. P afirma que Helena fala a verdade e Q que Júlio fala a verdade. A atribuição selecionada é coerente com ambas as falas, supondo que cada pessoa sempre mente ou sempre fala a verdade?',
   },
   'pistas-com-desenho': {
     title: 'Quem vem antes?',
@@ -131,7 +131,7 @@ export const logicDefinitions: Record<string, LogicDefinition> = {
     title: 'As falas combinam com os falantes?',
     kind: 'truth',
     question:
-      'Ana diz: “Beto mente”. Beto diz: “Ana e eu mentimos”. P indica que Ana fala a verdade e Q indica que Beto fala a verdade. A atribuição selecionada é coerente com as duas falas?',
+      'Helena diz: “Júlio mente”. Júlio diz: “Helena e eu mentimos”. P indica que Helena fala a verdade e Q indica que Júlio fala a verdade. A atribuição selecionada é coerente com as duas falas?',
   },
   contraexemplos: {
     title: 'Um caso que derruba o “todo”',

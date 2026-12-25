@@ -248,10 +248,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Em um triângulo, um segmento une os pontos médios de dois lados. Explique por que o triângulo menor tem um quarto da área do maior.",
+                    "prompt": "Uma linha liga os meios de dois lados de um triângulo. Por que o triângulo menor tem 1/4 da área do maior?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "O lado do triângulo menor é que parte do lado do maior?",
+                      "A altura dele também é a metade. Multiplique as duas metades."
                     ],
                     "kind": "justification",
                     "config": {
@@ -259,13 +259,13 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "O segmento é paralelo ao terceiro lado; os triângulos são semelhantes com razão linear 1/2. A razão de áreas é (1/2)²=1/4.",
+                      "sampleResponse": "A linha é paralela ao terceiro lado e mede a metade dele. A altura do menor também é a metade. A área fica 1/2 × 1/2 = 1/4.",
                       "rubric": [
-                        "Justifica semelhança.",
-                        "Identifica razão dos lados.",
-                        "Aplica razão quadrática às áreas."
+                        "Disse que a base do menor é metade?",
+                        "Disse que a altura também é metade?",
+                        "Concluí que 1/2 × 1/2 = 1/4?"
                       ],
-                      "explanation": "O segmento é paralelo ao terceiro lado; os triângulos são semelhantes com razão linear 1/2. A razão de áreas é (1/2)²=1/4."
+                      "explanation": "Base e altura do menor são a metade das do maior: 1/2 × 1/2 = 1/4."
                     },
                     "representationTools": "math-board"
                   }
@@ -1742,10 +1742,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma sequência começa em 1 e 2. Cada novo termo é o resto da soma dos dois anteriores na divisão por 3. Encontre um ciclo e explique por que a repetição de um par determina o futuro.",
+                    "prompt": "Uma sequência começa com 1 e 2. Cada termo novo é o resto da soma dos dois anteriores na divisão por 3. Quando ela se repete, e por quê?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Os termos começam com 1, 2, 0, 2, 2… Continue.",
+                      "Procure o par 1, 2 de novo. Por que o que vem depois fica igual?"
                     ],
                     "kind": "justification",
                     "config": {
@@ -1753,13 +1753,13 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Termos: 1,2,0,2,2,1,0,1,1,2,... O par (1,2) reaparece nas posições 9 e 10. Como a regra depende só do par anterior, os oito termos se repetem.",
+                      "sampleResponse": "1, 2, 0, 2, 2, 1, 0, 1, 1, 2… O par 1, 2 volta no 9º e no 10º termos. Cada termo depende só dos dois anteriores. Quando o par volta, tudo o que vem depois também volta.",
                       "rubric": [
-                        "Calcula restos em cada etapa.",
-                        "Identifica repetição do par e não de um termo isolado.",
-                        "Justifica determinação do futuro pela regra."
+                        "Escrevi os termos até o par 1, 2 voltar?",
+                        "Disse que a repetição é de um par, e não de um número só?",
+                        "Expliquei que cada par decide o termo seguinte?"
                       ],
-                      "explanation": "Termos: 1,2,0,2,2,1,0,1,1,2,... O par (1,2) reaparece nas posições 9 e 10. Como a regra depende só do par anterior, os oito termos se repetem."
+                      "explanation": "1, 2, 0, 2, 2, 1, 0, 1, 1, 2… O par 1, 2 volta depois de oito termos. Cada termo depende só dos dois anteriores."
                     },
                     "representationTools": "math-board"
                   }
@@ -1898,10 +1898,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Prove por indução que 1+2+...+n=n(n+1)/2 para todo inteiro n≥1. Explicite base, hipótese e passo.",
+                    "prompt": "Prove que 1 + 2 + … + n = n(n + 1)/2 para todo n. Mostre o primeiro caso e como se passa de k para k + 1.",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Com n = 1, quanto dá cada lado?",
+                      "Some k + 1 à fórmula de k: k(k + 1)/2 + (k + 1). Ponha k + 1 em evidência."
                     ],
                     "kind": "justification",
                     "config": {
@@ -1909,13 +1909,13 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Base n=1: 1=1·2/2. Hipótese até k. Para k+1: k(k+1)/2+(k+1)=(k+1)(k+2)/2. A indução conclui para todo n≥1.",
+                      "sampleResponse": "Com n = 1: 1 = 1 × 2 ÷ 2. Suponho que vale para k. Somando k + 1: k(k + 1)/2 + (k + 1) = (k + 1)(k + 2)/2, que é a fórmula para k + 1. Então vale para todo n a partir de 1.",
                       "rubric": [
-                        "Verifica a base.",
-                        "Declara e usa a hipótese.",
-                        "Demonstra o passo e o domínio."
+                        "Conferi o caso n = 1?",
+                        "Supus que vale para k?",
+                        "Somei k + 1 e cheguei a (k + 1)(k + 2)/2?"
                       ],
-                      "explanation": "Base n=1: 1=1·2/2. Hipótese até k. Para k+1: k(k+1)/2+(k+1)=(k+1)(k+2)/2. A indução conclui para todo n≥1."
+                      "explanation": "k(k + 1)/2 + (k + 1) = (k + 1)(k + 2)/2. Com o caso n = 1 conferido, vale para todo n."
                     },
                     "representationTools": "math-board"
                   }
@@ -2892,10 +2892,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Num lançamento de dado justo, A é sair par e B é sair múltiplo de três. Eles são independentes? E são disjuntos? Justifique.",
+                    "prompt": "Num dado, A é sair par e B é sair múltiplo de 3. Um muda a chance do outro? Eles podem acontecer juntos? Explique.",
                     "hints": [
-                      "Atualize o conjunto de possibilidades pela informação recebida.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Que números do dado são pares e múltiplos de 3 ao mesmo tempo?",
+                      "A chance desse número é 1/6. Compare com 1/2 × 1/3."
                     ],
                     "kind": "justification",
                     "config": {
@@ -2903,13 +2903,13 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "P(A)=1/2; P(B)=1/3; interseção={6}, chance 1/6, igual ao produto. São independentes e não disjuntos, pois 6 pertence a ambos.",
+                      "sampleResponse": "A tem chance 1/2 e B tem 1/3. Os dois juntos são só o 6, com chance 1/6. Como 1/2 × 1/3 = 1/6, um não muda a chance do outro. Podem acontecer juntos: no 6.",
                       "rubric": [
-                        "Calcula marginais e interseção.",
-                        "Usa o critério de independência.",
-                        "Distingue disjunção."
+                        "Achei a chance de cada um?",
+                        "Comparei a chance dos dois juntos com a multiplicação?",
+                        "Disse se eles podem acontecer juntos?"
                       ],
-                      "explanation": "P(A)=1/2; P(B)=1/3; interseção={6}, chance 1/6, igual ao produto. São independentes e não disjuntos, pois 6 pertence a ambos."
+                      "explanation": "1/2 × 1/3 = 1/6, que é a chance de sair 6. Um não muda a chance do outro, e os dois acontecem juntos no 6."
                     },
                     "representationTools": "math-board"
                   }
@@ -3214,10 +3214,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um recipiente cilíndrico tem raio dobrado e altura reduzida à metade. Compare os volumes e explique.",
+                    "prompt": "O raio de um cilindro dobra, e a altura cai pela metade. O volume aumenta, diminui ou fica igual? Explique.",
                     "hints": [
-                      "Identifique base, altura perpendicular e a grandeza pedida.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "O volume é a área da base vezes a altura. A área da base muda quanto?",
+                      "A base fica 4 vezes maior, e a altura cai pela metade. E o volume?"
                     ],
                     "kind": "justification",
                     "config": {
@@ -3225,13 +3225,13 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Vnovo=π(2r)²(h/2)=2πr²h: o volume dobra.",
+                      "sampleResponse": "Com o raio dobrado, a área da base fica 2 × 2 = 4 vezes maior. A altura fica a metade. 4 ÷ 2 = 2, então o volume dobra.",
                       "rubric": [
-                        "Aplica os dois fatores.",
-                        "Distingue área da base e altura.",
-                        "Explica a razão de volumes."
+                        "Disse que a base fica 4 vezes maior?",
+                        "Disse que a altura fica a metade?",
+                        "Concluí que o volume dobra?"
                       ],
-                      "explanation": "Vnovo=π(2r)²(h/2)=2πr²h: o volume dobra."
+                      "explanation": "A base fica 4 vezes maior e a altura, a metade: 4 ÷ 2 = 2. O volume dobra."
                     },
                     "representationTools": "math-board"
                   }
@@ -3370,10 +3370,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma reta é (x,y,z)=(1,0,0)+t(1,1,0). Ela encontra o plano z=2? Justifique e explique o que aconteceria com o plano z=0.",
+                    "prompt": "Uma reta passa pelos pontos (1 + t, t, 0). Ela encontra o plano z = 2? E o plano z = 0? Explique.",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Mude o t na tela. O que acontece com o z?",
+                      "O plano z = 2 pede z igual a 2. Algum ponto da reta tem isso?"
                     ],
                     "kind": "justification",
                     "config": {
@@ -3381,13 +3381,13 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Não encontra z=2 porque todos os pontos da reta têm z=0. No plano z=0, a reta inteira está contida.",
+                      "sampleResponse": "Em todos os pontos da reta, z é 0, qualquer que seja o t. Por isso ela nunca encontra o plano z = 2. No plano z = 0, ela está inteira.",
                       "rubric": [
-                        "Substitui as coordenadas no plano.",
-                        "Distingue ausência de interseção e inclusão.",
-                        "Justifica para todo parâmetro."
+                        "Disse que z é sempre 0 na reta?",
+                        "Concluí que ela não encontra z = 2?",
+                        "Disse que ela fica inteira no plano z = 0?"
                       ],
-                      "explanation": "Não encontra z=2 porque todos os pontos da reta têm z=0. No plano z=0, a reta inteira está contida."
+                      "explanation": "Na reta, z é sempre 0. Ela não encontra z = 2 e está inteira no plano z = 0."
                     },
                     "representationTools": "math-board"
                   }
@@ -3696,10 +3696,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Numa operação, dois inteiros a e b são trocados por a+1 e b−1. Partindo de (3,9), é possível chegar a (5,8)? Justifique. Depois descreva um objetivo alcançável.",
+                    "prompt": "Cada jogada troca (a, b) por (a + 1, b − 1). Saindo de (3, 9), dá para chegar a (5, 8)? A que outro par dá?",
                     "hints": [
-                      "Compare uma operação com a propriedade que ela pode preservar.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Faça duas jogadas a partir de (3, 9). Que pares aparecem?",
+                      "Some os dois números de cada par. O que acontece com a soma?"
                     ],
                     "kind": "justification",
                     "config": {
@@ -3707,13 +3707,13 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Não: a soma inicial é 12, o objetivo soma 13 e toda operação conserva a soma. (5,7) é alcançável em duas operações.",
+                      "sampleResponse": "Não dá. Um número aumenta 1 e o outro diminui 1, então a soma fica sempre 12. Em (5, 8) a soma é 13. Dá para chegar a (5, 7), em duas jogadas.",
                       "rubric": [
-                        "Demonstra conservação da soma.",
-                        "Exclui o objetivo incompatível.",
-                        "Apresenta e verifica um objetivo alcançável."
+                        "Disse que a soma fica sempre 12?",
+                        "Mostrei que 5 + 8 dá 13?",
+                        "Dei um par que dá para alcançar?"
                       ],
-                      "explanation": "Não: a soma inicial é 12, o objetivo soma 13 e toda operação conserva a soma. (5,7) é alcançável em duas operações."
+                      "explanation": "A soma fica sempre 12, e 5 + 8 = 13. O par (5, 7) dá, em duas jogadas."
                     },
                     "representationTools": "math-board"
                   }
@@ -3852,10 +3852,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Neste conjunto há cartões triangulares. Negue corretamente: todo cartão triangular é listrado. Depois explique por que nenhum cartão triangular é listrado é uma afirmação mais forte que a negação.",
+                    "prompt": "“Todo cartão triangular é listrado.” Qual é o contrário exato dessa frase? Por que “nenhum é listrado” diz mais do que isso?",
                     "hints": [
-                      "Confira cada pista sem trocar possível por necessário.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Para derrubar “todo triângulo é listrado”, quantos cartões sem listras são precisos?",
+                      "“Nenhum é listrado” fala de quantos cartões?"
                     ],
                     "kind": "justification",
                     "config": {
@@ -3863,13 +3863,13 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Negação: existe ao menos um cartão triangular que não é listrado. Isso permite outros triângulos listrados; nenhum excluiria todos.",
+                      "sampleResponse": "O contrário é: existe pelo menos um cartão triangular sem listras. Os outros ainda podem ter listras. “Nenhum” tira as listras de todos, e isso é mais do que o preciso.",
                       "rubric": [
-                        "Troca todo por existe um contraexemplo.",
-                        "Nega a propriedade corretamente.",
-                        "Distingue um contraexemplo da exclusão de todos."
+                        "Disse que basta um triângulo sem listras?",
+                        "Escrevi a frase contrária começando com “existe”?",
+                        "Expliquei por que “nenhum” diz mais?"
                       ],
-                      "explanation": "Negação: existe ao menos um cartão triangular que não é listrado. Isso permite outros triângulos listrados; nenhum excluiria todos."
+                      "explanation": "Basta um triângulo sem listras. “Nenhum” fala de todos os triângulos, e por isso diz mais."
                     },
                     "representationTools": "math-board"
                   }
@@ -4844,10 +4844,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Por que o algoritmo de Euclides preserva o MDC ao trocar o par (a,b) por (b,r), com a=qb+r e b positivo?",
+                    "prompt": "Em 48 e 18, dá para trocar o 48 pelo resto 12 sem mudar o maior divisor comum. Por que isso sempre funciona? Explique.",
                     "hints": [
-                      "Registre o estado a cada ação e respeite a ordem e a parada.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "48 = 2 × 18 + 12. Quem divide 48 e 18 também divide o 12?",
+                      "E ao contrário: quem divide 18 e 12 também divide 48?"
                     ],
                     "kind": "justification",
                     "config": {
@@ -4855,13 +4855,13 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Um divisor comum de a e b divide a−qb=r. Reciprocamente, um divisor comum de b e r divide qb+r=a. Os conjuntos de divisores comuns são iguais.",
+                      "sampleResponse": "O resto é 48 − 2 × 18. Quem divide 48 e 18 divide essa conta, então divide o 12. De volta, 48 = 2 × 18 + 12: quem divide 18 e 12 divide o 48. Os dois pares têm os mesmos divisores comuns, e o maior é igual. A mesma conta vale para quaisquer números.",
                       "rubric": [
-                        "Prova um sentido.",
-                        "Prova a recíproca.",
-                        "Conclui igualdade do maior divisor comum."
+                        "Mostrei que quem divide os dois números divide o resto?",
+                        "Mostrei o caminho de volta?",
+                        "Concluí que o maior divisor comum é o mesmo?"
                       ],
-                      "explanation": "Um divisor comum de a e b divide a−qb=r. Reciprocamente, um divisor comum de b e r divide qb+r=a. Os conjuntos de divisores comuns são iguais."
+                      "explanation": "O resto é o primeiro número menos vezes o segundo. Por isso os dois pares têm os mesmos divisores comuns."
                     },
                     "representationTools": "math-board"
                   }
@@ -5000,10 +5000,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Explique por que distribuir quatro peças idênticas em três caixas identificadas não equivale a escolher quatro vezes uma caixa e obter 3⁴ resultados.",
+                    "prompt": "Você põe 4 peças iguais em 3 caixas. Por que o total não é 3 × 3 × 3 × 3 = 81? Explique.",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Ponha uma peça em A e três em B. Quantas escolhas em ordem dão nisso?",
+                      "Trocar uma peça por outra igual muda o que está nas caixas?"
                     ],
                     "kind": "justification",
                     "config": {
@@ -5011,13 +5011,13 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "A sequência de escolhas distingue peças ou ordens que a distribuição final esquece. As distribuições correspondem a quatro estrelas e duas barras, C(6,2)=15; 3⁴ conta atribuições de quatro peças identificadas.",
+                      "sampleResponse": "A conta 81 trata cada peça como diferente. Uma peça em A e três em B aparece 4 vezes, uma para cada peça que vai para A. Como as peças são iguais, é uma divisão só. São 15 divisões.",
                       "rubric": [
-                        "Identifica o que 3⁴ distingue.",
-                        "Evita sobrecontagem.",
-                        "Apresenta correspondência ou lista completa válida."
+                        "Disse que as peças são iguais?",
+                        "Mostrei escolhas diferentes que dão as mesmas caixas?",
+                        "Cheguei a 15 divisões?"
                       ],
-                      "explanation": "A sequência de escolhas distingue peças ou ordens que a distribuição final esquece. As distribuições correspondem a quatro estrelas e duas barras, C(6,2)=15; 3⁴ conta atribuições de quatro peças identificadas."
+                      "explanation": "81 conta peças diferentes. Com peças iguais são 6 × 5 ÷ 2 = 15 divisões."
                     },
                     "representationTools": "math-board"
                   }

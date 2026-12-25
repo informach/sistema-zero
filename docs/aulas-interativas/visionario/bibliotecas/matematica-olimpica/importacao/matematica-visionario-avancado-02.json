@@ -17,7 +17,7 @@
       "contentVersion": 3,
       "content": {
         "title": "A expressão vira gráfico",
-        "description": "Funções e gráficos. Escolha composição f(g(x)) ou inversa f⁻¹(x). Qual é o resultado na entrada indicada? Confira as etapas e o domínio. Uma função constante não tem inversa: nesse caso, escreva “sem inversa”; se a entrada ou resultado exigido não pertencer ao domínio, escreva “fora do domínio”.",
+        "description": "Funções e gráficos. Escolha f(g(x)) ou a inversa de f. Quanto dá no x escolhido?",
         "objectives": [
           {
             "key": "investigar",
@@ -44,7 +44,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Escolha composição f(g(x)) ou inversa f⁻¹(x). Qual é o resultado na entrada indicada? Confira as etapas e o domínio. Uma função constante não tem inversa: nesse caso, escreva “sem inversa”; se a entrada ou resultado exigido não pertencer ao domínio, escreva “fora do domínio”.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
+        "startingInstructions": "Escolha f(g(x)) ou a inversa de f. Quanto dá no x escolhido?\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -95,8 +95,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Escolha composição f(g(x)) ou inversa f⁻¹(x). Qual é o resultado na entrada indicada? Confira as etapas e o domínio. Uma função constante não tem inversa: nesse caso, escreva “sem inversa”; se a entrada ou resultado exigido não pertencer ao domínio, escreva “fora do domínio”.",
-                    "hints": [],
+                    "prompt": "Escolha f(g(x)) ou a inversa de f. Quanto dá no x escolhido?",
+                    "hints": ["Comece por dentro. Quanto dá g(4)?", "g dá 1. Agora faça f(1)."],
                     "kind": "lab",
                     "config": {
                       "launch": {
@@ -107,7 +107,7 @@
                       },
                       "activity": {
                         "title": "A expressão vira gráfico",
-                        "prompt": "Escolha composição f(g(x)) ou inversa f⁻¹(x). Qual é o resultado na entrada indicada? Confira as etapas e o domínio. Uma função constante não tem inversa: nesse caso, escreva “sem inversa”; se a entrada ou resultado exigido não pertencer ao domínio, escreva “fora do domínio”.",
+                        "prompt": "Escolha f(g(x)) ou a inversa de f. Quanto dá no x escolhido?",
                         "prediction": "O que você acha que vai acontecer? Faça uma previsão antes de mexer.",
                         "observation": "Mude uma coisa de cada vez. O que mudou? O que permaneceu igual?",
                         "explanationPrompt": "Como a representação ajuda a explicar sua resposta?",
@@ -116,12 +116,12 @@
                         "inputSymbols": ["decimal", "fraction"]
                       },
                       "initialState": {
-                        "a": 1,
-                        "b": 0,
+                        "a": 2,
+                        "b": 1,
                         "c": -4,
-                        "input": 3,
-                        "secondSlope": 0,
-                        "secondIntercept": 0,
+                        "input": 4,
+                        "secondSlope": 1,
+                        "secondIntercept": -3,
                         "domainMin": -8,
                         "domainMax": 8,
                         "includeMin": true,
@@ -139,7 +139,7 @@
                         },
                         "activity": {
                           "title": "A expressão vira gráfico",
-                          "prompt": "Escolha composição f(g(x)) ou inversa f⁻¹(x). Qual é o resultado na entrada indicada? Confira as etapas e o domínio. Uma função constante não tem inversa: nesse caso, escreva “sem inversa”; se a entrada ou resultado exigido não pertencer ao domínio, escreva “fora do domínio”.",
+                          "prompt": "Escolha f(g(x)) ou a inversa de f. Quanto dá no x escolhido?",
                           "prediction": "O que você acha que vai acontecer? Faça uma previsão antes de mexer.",
                           "observation": "Mude uma coisa de cada vez. O que mudou? O que permaneceu igual?",
                           "explanationPrompt": "Como a representação ajuda a explicar sua resposta?",
@@ -148,10 +148,10 @@
                           "inputSymbols": ["decimal", "fraction"]
                         },
                         "initialState": {
-                          "a": 1,
-                          "b": 0,
+                          "a": 3,
+                          "b": -2,
                           "c": -6,
-                          "input": 4,
+                          "input": 7,
                           "secondSlope": 1,
                           "secondIntercept": 0,
                           "domainMin": -8,
@@ -160,7 +160,7 @@
                           "includeMax": true,
                           "expression": "1/(x-1)",
                           "shape": "sqrt",
-                          "operation": "compose"
+                          "operation": "inverse"
                         }
                       }
                     },
@@ -234,8 +234,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Escolha composição f(g(x)) ou inversa f⁻¹(x). Qual é o resultado na entrada indicada? Confira as etapas e o domínio. Uma função constante não tem inversa: nesse caso, escreva “sem inversa”; se a entrada ou resultado exigido não pertencer ao domínio, escreva “fora do domínio”.",
-                    "hints": [],
+                    "prompt": "Escolha f(g(x)) ou a inversa de f. Quanto dá no x escolhido?",
+                    "hints": ["Comece por dentro. Quanto dá g(4)?", "g dá 1. Agora faça f(1)."],
                     "kind": "lab",
                     "config": {
                       "launch": {
@@ -246,7 +246,7 @@
                       },
                       "activity": {
                         "title": "A expressão vira gráfico",
-                        "prompt": "Escolha composição f(g(x)) ou inversa f⁻¹(x). Qual é o resultado na entrada indicada? Confira as etapas e o domínio. Uma função constante não tem inversa: nesse caso, escreva “sem inversa”; se a entrada ou resultado exigido não pertencer ao domínio, escreva “fora do domínio”.",
+                        "prompt": "Escolha f(g(x)) ou a inversa de f. Quanto dá no x escolhido?",
                         "prediction": "O que você acha que vai acontecer? Faça uma previsão antes de mexer.",
                         "observation": "Mude uma coisa de cada vez. O que mudou? O que permaneceu igual?",
                         "explanationPrompt": "Como a representação ajuda a explicar sua resposta?",
@@ -255,12 +255,12 @@
                         "inputSymbols": ["decimal", "fraction"]
                       },
                       "initialState": {
-                        "a": 1,
-                        "b": 0,
+                        "a": 2,
+                        "b": 1,
                         "c": -4,
-                        "input": 3,
-                        "secondSlope": 0,
-                        "secondIntercept": 0,
+                        "input": 4,
+                        "secondSlope": 1,
+                        "secondIntercept": -3,
                         "domainMin": -8,
                         "domainMax": 8,
                         "includeMin": true,
@@ -278,7 +278,7 @@
                         },
                         "activity": {
                           "title": "A expressão vira gráfico",
-                          "prompt": "Escolha composição f(g(x)) ou inversa f⁻¹(x). Qual é o resultado na entrada indicada? Confira as etapas e o domínio. Uma função constante não tem inversa: nesse caso, escreva “sem inversa”; se a entrada ou resultado exigido não pertencer ao domínio, escreva “fora do domínio”.",
+                          "prompt": "Escolha f(g(x)) ou a inversa de f. Quanto dá no x escolhido?",
                           "prediction": "O que você acha que vai acontecer? Faça uma previsão antes de mexer.",
                           "observation": "Mude uma coisa de cada vez. O que mudou? O que permaneceu igual?",
                           "explanationPrompt": "Como a representação ajuda a explicar sua resposta?",
@@ -287,10 +287,10 @@
                           "inputSymbols": ["decimal", "fraction"]
                         },
                         "initialState": {
-                          "a": 1,
-                          "b": 0,
+                          "a": 3,
+                          "b": -2,
                           "c": -6,
-                          "input": 4,
+                          "input": 7,
                           "secondSlope": 1,
                           "secondIntercept": 0,
                           "domainMin": -8,
@@ -299,7 +299,7 @@
                           "includeMax": true,
                           "expression": "1/(x-1)",
                           "shape": "sqrt",
-                          "operation": "compose"
+                          "operation": "inverse"
                         }
                       }
                     },
@@ -362,7 +362,7 @@
               },
               "status": "reviewed",
               "rationale": "Coordena duas aplicações ou uma inversão e analisa condições de existência e domínio, incluindo funções constantes.",
-              "objective": "Investigar a situação proposta: Escolha composição f(g(x)) ou inversa f⁻¹(x). Qual é o resultado na entrada indicada? Confira as etapas e o domínio. Uma função constante não tem inversa: nesse caso, escreva “sem inversa”; se a entrada ou resultado exigido não pertencer ao domínio, escreva “fora do domínio”.",
+              "objective": "Investigar a situação proposta: Escolha f(g(x)) ou a inversa de f. Quanto dá no x escolhido?",
               "prerequisites": [
                 "Interpretar pares de coordenadas e distinguir entrada e saída de uma relação."
               ],
@@ -397,7 +397,7 @@
       "contentVersion": 3,
       "content": {
         "title": "Garantir mais que uma repetição",
-        "description": "Casos, combinações e gavetas. Quantas fichas garantem que alguma caixa tenha pelo menos a cota indicada? Construa primeiro o maior total que ainda evita a cota em todas as caixas.",
+        "description": "Casos, combinações e gavetas. Qual é o menor número de fichas que garante uma caixa com a quantidade escolhida ou mais?",
         "objectives": [
           {
             "key": "investigar",
@@ -424,7 +424,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Quantas fichas garantem que alguma caixa tenha pelo menos a cota indicada? Construa primeiro o maior total que ainda evita a cota em todas as caixas.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
+        "startingInstructions": "Qual é o menor número de fichas que garante uma caixa com a quantidade escolhida ou mais?\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -475,8 +475,11 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Quantas fichas garantem que alguma caixa tenha pelo menos a cota indicada? Construa primeiro o maior total que ainda evita a cota em todas as caixas.",
-                    "hints": [],
+                    "prompt": "Qual é o menor número de fichas que garante uma caixa com a quantidade escolhida ou mais?",
+                    "hints": [
+                      "Ponha 2 em cada caixa. Quantas fichas são?",
+                      "São 6, e nenhuma caixa tem 3. O que acontece com mais uma?"
+                    ],
                     "kind": "lab",
                     "config": {
                       "launch": {
@@ -487,7 +490,7 @@
                       },
                       "activity": {
                         "title": "Garantir mais que uma repetição",
-                        "prompt": "Quantas fichas garantem que alguma caixa tenha pelo menos a cota indicada? Construa primeiro o maior total que ainda evita a cota em todas as caixas.",
+                        "prompt": "Qual é o menor número de fichas que garante uma caixa com a quantidade escolhida ou mais?",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -508,7 +511,7 @@
                         },
                         "activity": {
                           "title": "Garantir mais que uma repetição",
-                          "prompt": "Quantas fichas garantem que alguma caixa tenha pelo menos a cota indicada? Construa primeiro o maior total que ainda evita a cota em todas as caixas.",
+                          "prompt": "Qual é o menor número de fichas que garante uma caixa com a quantidade escolhida ou mais?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -592,8 +595,11 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Quantas fichas garantem que alguma caixa tenha pelo menos a cota indicada? Construa primeiro o maior total que ainda evita a cota em todas as caixas.",
-                    "hints": [],
+                    "prompt": "Qual é o menor número de fichas que garante uma caixa com a quantidade escolhida ou mais?",
+                    "hints": [
+                      "Ponha 2 em cada caixa. Quantas fichas são?",
+                      "São 6, e nenhuma caixa tem 3. O que acontece com mais uma?"
+                    ],
                     "kind": "lab",
                     "config": {
                       "launch": {
@@ -604,7 +610,7 @@
                       },
                       "activity": {
                         "title": "Garantir mais que uma repetição",
-                        "prompt": "Quantas fichas garantem que alguma caixa tenha pelo menos a cota indicada? Construa primeiro o maior total que ainda evita a cota em todas as caixas.",
+                        "prompt": "Qual é o menor número de fichas que garante uma caixa com a quantidade escolhida ou mais?",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -625,7 +631,7 @@
                         },
                         "activity": {
                           "title": "Garantir mais que uma repetição",
-                          "prompt": "Quantas fichas garantem que alguma caixa tenha pelo menos a cota indicada? Construa primeiro o maior total que ainda evita a cota em todas as caixas.",
+                          "prompt": "Qual é o menor número de fichas que garante uma caixa com a quantidade escolhida ou mais?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -698,7 +704,7 @@
               },
               "status": "reviewed",
               "rationale": "Constrói o maior total que evita uma cota e justifica uma garantia válida para qualquer distribuição.",
-              "objective": "Investigar a situação proposta: Quantas fichas garantem que alguma caixa tenha pelo menos a cota indicada? Construa primeiro o maior total que ainda evita a cota em todas as caixas.",
+              "objective": "Investigar a situação proposta: Qual é o menor número de fichas que garante uma caixa com a quantidade escolhida ou mais?",
               "prerequisites": [
                 "Distinguir um resultado da escolha de outro e registrar os casos já considerados."
               ],
@@ -733,7 +739,7 @@
       "contentVersion": 3,
       "content": {
         "title": "Uma garantia para toda distribuição",
-        "description": "Casos, combinações e gavetas. Construa o pior caso. Qual ocupação mínima é garantida para a caixa mais cheia? Justifique por que menos não comportaria todas as fichas.",
+        "description": "Casos, combinações e gavetas. Espalhe as fichas nas caixas. A caixa mais cheia tem pelo menos quantas?",
         "objectives": [
           {
             "key": "investigar",
@@ -760,7 +766,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Construa o pior caso. Qual ocupação mínima é garantida para a caixa mais cheia? Justifique por que menos não comportaria todas as fichas.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
+        "startingInstructions": "Espalhe as fichas nas caixas. A caixa mais cheia tem pelo menos quantas?\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -811,8 +817,11 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Construa o pior caso. Qual ocupação mínima é garantida para a caixa mais cheia? Justifique por que menos não comportaria todas as fichas.",
-                    "hints": [],
+                    "prompt": "Espalhe as fichas nas caixas. A caixa mais cheia tem pelo menos quantas?",
+                    "hints": [
+                      "Espalhe as fichas do jeito mais igual que der.",
+                      "Com 2 em cada caixa cabem 6. Onde entram as que faltam?"
+                    ],
                     "kind": "lab",
                     "config": {
                       "launch": {
@@ -823,7 +832,7 @@
                       },
                       "activity": {
                         "title": "Uma garantia para toda distribuição",
-                        "prompt": "Construa o pior caso. Qual ocupação mínima é garantida para a caixa mais cheia? Justifique por que menos não comportaria todas as fichas.",
+                        "prompt": "Espalhe as fichas nas caixas. A caixa mais cheia tem pelo menos quantas?",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Descreva como organizou a contagem e por que nenhum caso foi repetido ou esquecido.",
@@ -843,7 +852,7 @@
                         },
                         "activity": {
                           "title": "Uma garantia para toda distribuição",
-                          "prompt": "Construa o pior caso. Qual ocupação mínima é garantida para a caixa mais cheia? Justifique por que menos não comportaria todas as fichas.",
+                          "prompt": "Espalhe as fichas nas caixas. A caixa mais cheia tem pelo menos quantas?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Descreva como organizou a contagem e por que nenhum caso foi repetido ou esquecido.",
@@ -926,8 +935,11 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Construa o pior caso. Qual ocupação mínima é garantida para a caixa mais cheia? Justifique por que menos não comportaria todas as fichas.",
-                    "hints": [],
+                    "prompt": "Espalhe as fichas nas caixas. A caixa mais cheia tem pelo menos quantas?",
+                    "hints": [
+                      "Espalhe as fichas do jeito mais igual que der.",
+                      "Com 2 em cada caixa cabem 6. Onde entram as que faltam?"
+                    ],
                     "kind": "lab",
                     "config": {
                       "launch": {
@@ -938,7 +950,7 @@
                       },
                       "activity": {
                         "title": "Uma garantia para toda distribuição",
-                        "prompt": "Construa o pior caso. Qual ocupação mínima é garantida para a caixa mais cheia? Justifique por que menos não comportaria todas as fichas.",
+                        "prompt": "Espalhe as fichas nas caixas. A caixa mais cheia tem pelo menos quantas?",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Descreva como organizou a contagem e por que nenhum caso foi repetido ou esquecido.",
@@ -958,7 +970,7 @@
                         },
                         "activity": {
                           "title": "Uma garantia para toda distribuição",
-                          "prompt": "Construa o pior caso. Qual ocupação mínima é garantida para a caixa mais cheia? Justifique por que menos não comportaria todas as fichas.",
+                          "prompt": "Espalhe as fichas nas caixas. A caixa mais cheia tem pelo menos quantas?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Descreva como organizou a contagem e por que nenhum caso foi repetido ou esquecido.",
@@ -1030,7 +1042,7 @@
               },
               "status": "reviewed",
               "rationale": "Constrói o pior caso e justifica por impossibilidade que alguma caixa precisa atingir a ocupação mínima.",
-              "objective": "Investigar a situação proposta: Construa o pior caso. Qual ocupação mínima é garantida para a caixa mais cheia? Justifique por que menos não comportaria todas as fichas.",
+              "objective": "Investigar a situação proposta: Espalhe as fichas nas caixas. A caixa mais cheia tem pelo menos quantas?",
               "prerequisites": [
                 "Distinguir um resultado da escolha de outro e registrar os casos já considerados."
               ],
@@ -1065,7 +1077,7 @@
       "contentVersion": 3,
       "content": {
         "title": "Distribuir objetos iguais",
-        "description": "Casos, combinações e gavetas. Distribua fichas iguais em caixas identificadas. Uma distribuição é a quantidade em cada caixa; a ordem de colocar as fichas não cria outra distribuição.",
+        "description": "Casos, combinações e gavetas. De quantos jeitos dá para dividir fichas iguais nas caixas? Uma caixa pode ficar vazia.",
         "objectives": [
           {
             "key": "investigar",
@@ -1092,7 +1104,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Distribua fichas iguais em caixas identificadas. Uma distribuição é a quantidade em cada caixa; a ordem de colocar as fichas não cria outra distribuição.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
+        "startingInstructions": "De quantos jeitos dá para dividir fichas iguais nas caixas? Uma caixa pode ficar vazia.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -1143,8 +1155,11 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Distribua fichas iguais em caixas identificadas. Uma distribuição é a quantidade em cada caixa; a ordem de colocar as fichas não cria outra distribuição.",
-                    "hints": [],
+                    "prompt": "De quantos jeitos dá para dividir fichas iguais nas caixas? Uma caixa pode ficar vazia.",
+                    "hints": [
+                      "Ponha as 4 na caixa A. Quantos jeitos há? E com 3 na caixa A?",
+                      "Com 4 em A há 1 jeito, e com 3 há 2. Continue até A ficar vazia e some."
+                    ],
                     "kind": "lab",
                     "config": {
                       "launch": {
@@ -1155,7 +1170,7 @@
                       },
                       "activity": {
                         "title": "Distribuir objetos iguais",
-                        "prompt": "Distribua fichas iguais em caixas identificadas. Uma distribuição é a quantidade em cada caixa; a ordem de colocar as fichas não cria outra distribuição.",
+                        "prompt": "De quantos jeitos dá para dividir fichas iguais nas caixas? Uma caixa pode ficar vazia.",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Descreva como organizou a contagem e por que nenhum caso foi repetido ou esquecido.",
@@ -1177,7 +1192,7 @@
                         },
                         "activity": {
                           "title": "Distribuir objetos iguais",
-                          "prompt": "Distribua fichas iguais em caixas identificadas. Uma distribuição é a quantidade em cada caixa; a ordem de colocar as fichas não cria outra distribuição.",
+                          "prompt": "De quantos jeitos dá para dividir fichas iguais nas caixas? Uma caixa pode ficar vazia.",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Descreva como organizou a contagem e por que nenhum caso foi repetido ou esquecido.",
@@ -1262,8 +1277,11 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Distribua fichas iguais em caixas identificadas. Uma distribuição é a quantidade em cada caixa; a ordem de colocar as fichas não cria outra distribuição.",
-                    "hints": [],
+                    "prompt": "De quantos jeitos dá para dividir fichas iguais nas caixas? Uma caixa pode ficar vazia.",
+                    "hints": [
+                      "Ponha as 4 na caixa A. Quantos jeitos há? E com 3 na caixa A?",
+                      "Com 4 em A há 1 jeito, e com 3 há 2. Continue até A ficar vazia e some."
+                    ],
                     "kind": "lab",
                     "config": {
                       "launch": {
@@ -1274,7 +1292,7 @@
                       },
                       "activity": {
                         "title": "Distribuir objetos iguais",
-                        "prompt": "Distribua fichas iguais em caixas identificadas. Uma distribuição é a quantidade em cada caixa; a ordem de colocar as fichas não cria outra distribuição.",
+                        "prompt": "De quantos jeitos dá para dividir fichas iguais nas caixas? Uma caixa pode ficar vazia.",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Descreva como organizou a contagem e por que nenhum caso foi repetido ou esquecido.",
@@ -1296,7 +1314,7 @@
                         },
                         "activity": {
                           "title": "Distribuir objetos iguais",
-                          "prompt": "Distribua fichas iguais em caixas identificadas. Uma distribuição é a quantidade em cada caixa; a ordem de colocar as fichas não cria outra distribuição.",
+                          "prompt": "De quantos jeitos dá para dividir fichas iguais nas caixas? Uma caixa pode ficar vazia.",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Descreva como organizou a contagem e por que nenhum caso foi repetido ou esquecido.",
@@ -1370,7 +1388,7 @@
               },
               "status": "reviewed",
               "rationale": "Distingue quantidade por caixa de ordem de colocação e organiza uma enumeração sem duplicações.",
-              "objective": "Investigar a situação proposta: Distribua fichas iguais em caixas identificadas. Uma distribuição é a quantidade em cada caixa; a ordem de colocar as fichas não cria outra distribuição.",
+              "objective": "Investigar a situação proposta: De quantos jeitos dá para dividir fichas iguais nas caixas? Uma caixa pode ficar vazia.",
               "prerequisites": [
                 "Distinguir um resultado da escolha de outro e registrar os casos já considerados."
               ],
@@ -1405,7 +1423,7 @@
       "contentVersion": 3,
       "content": {
         "title": "Pelo menos uma, pela união ou pelo complemento",
-        "description": "Probabilidade e simulação. Qual é a probabilidade de pelo menos uma R em duas retiradas? Compare R na primeira, R na segunda e a interseção. Independência só vale com reposição neste modelo.",
+        "description": "Probabilidade e simulação. Saem duas fichas da urna. Qual é a chance de sair pelo menos uma vermelha?",
         "objectives": [
           {
             "key": "investigar",
@@ -1438,7 +1456,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Qual é a probabilidade de pelo menos uma R em duas retiradas? Compare R na primeira, R na segunda e a interseção. Independência só vale com reposição neste modelo.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
+        "startingInstructions": "Saem duas fichas da urna. Qual é a chance de sair pelo menos uma vermelha?\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -1489,8 +1507,11 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é a probabilidade de pelo menos uma R em duas retiradas? Compare R na primeira, R na segunda e a interseção. Independência só vale com reposição neste modelo.",
-                    "hints": [],
+                    "prompt": "Saem duas fichas da urna. Qual é a chance de sair pelo menos uma vermelha?",
+                    "hints": [
+                      "O contrário é não sair nenhuma vermelha. Qual é a chance de a primeira ser azul?",
+                      "Duas azuis: 3/5 × 3/5. Tire esse valor de 1."
+                    ],
                     "kind": "lab",
                     "config": {
                       "launch": {
@@ -1501,7 +1522,7 @@
                       },
                       "activity": {
                         "title": "Pelo menos uma, pela união ou pelo complemento",
-                        "prompt": "Qual é a probabilidade de pelo menos uma R em duas retiradas? Compare R na primeira, R na segunda e a interseção. Independência só vale com reposição neste modelo.",
+                        "prompt": "Saem duas fichas da urna. Qual é a chance de sair pelo menos uma vermelha?",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -1527,7 +1548,7 @@
                         },
                         "activity": {
                           "title": "Pelo menos uma, pela união ou pelo complemento",
-                          "prompt": "Qual é a probabilidade de pelo menos uma R em duas retiradas? Compare R na primeira, R na segunda e a interseção. Independência só vale com reposição neste modelo.",
+                          "prompt": "Saem duas fichas da urna. Qual é a chance de sair pelo menos uma vermelha?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -1616,8 +1637,11 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é a probabilidade de pelo menos uma R em duas retiradas? Compare R na primeira, R na segunda e a interseção. Independência só vale com reposição neste modelo.",
-                    "hints": [],
+                    "prompt": "Saem duas fichas da urna. Qual é a chance de sair pelo menos uma vermelha?",
+                    "hints": [
+                      "O contrário é não sair nenhuma vermelha. Qual é a chance de a primeira ser azul?",
+                      "Duas azuis: 3/5 × 3/5. Tire esse valor de 1."
+                    ],
                     "kind": "lab",
                     "config": {
                       "launch": {
@@ -1628,7 +1652,7 @@
                       },
                       "activity": {
                         "title": "Pelo menos uma, pela união ou pelo complemento",
-                        "prompt": "Qual é a probabilidade de pelo menos uma R em duas retiradas? Compare R na primeira, R na segunda e a interseção. Independência só vale com reposição neste modelo.",
+                        "prompt": "Saem duas fichas da urna. Qual é a chance de sair pelo menos uma vermelha?",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -1654,7 +1678,7 @@
                         },
                         "activity": {
                           "title": "Pelo menos uma, pela união ou pelo complemento",
-                          "prompt": "Qual é a probabilidade de pelo menos uma R em duas retiradas? Compare R na primeira, R na segunda e a interseção. Independência só vale com reposição neste modelo.",
+                          "prompt": "Saem duas fichas da urna. Qual é a chance de sair pelo menos uma vermelha?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -1732,7 +1756,7 @@
               },
               "status": "reviewed",
               "rationale": "Compara estratégias por união e complementar, corrige interseções e verifica quando a independência pode ser usada.",
-              "objective": "Investigar a situação proposta: Qual é a probabilidade de pelo menos uma R em duas retiradas? Compare R na primeira, R na segunda e a interseção. Independência só vale com reposição neste modelo.",
+              "objective": "Investigar a situação proposta: Saem duas fichas da urna. Qual é a chance de sair pelo menos uma vermelha?",
               "prerequisites": [
                 "Distinguir um resultado possível de um evento e interpretar razão entre quantidades."
               ],
@@ -1767,7 +1791,7 @@
       "contentVersion": 3,
       "content": {
         "title": "Resultado médio e resultado de uma rodada",
-        "description": "Probabilidade e simulação. Uma rodada retira duas fichas. O prêmio só é pago se ambas forem R; a entrada é paga sempre. Qual é o ganho líquido esperado por rodada, em reais? Uma rodada pode terminar com perda mesmo com média positiva.",
+        "description": "Probabilidade e simulação. A rodada é paga sempre. Se saírem duas vermelhas, há um prêmio. Quanto se ganha, em média, por rodada?",
         "objectives": [
           {
             "key": "investigar",
@@ -1800,7 +1824,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Uma rodada retira duas fichas. O prêmio só é pago se ambas forem R; a entrada é paga sempre. Qual é o ganho líquido esperado por rodada, em reais? Uma rodada pode terminar com perda mesmo com média positiva.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
+        "startingInstructions": "A rodada é paga sempre. Se saírem duas vermelhas, há um prêmio. Quanto se ganha, em média, por rodada?\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -1851,8 +1875,11 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma rodada retira duas fichas. O prêmio só é pago se ambas forem R; a entrada é paga sempre. Qual é o ganho líquido esperado por rodada, em reais? Uma rodada pode terminar com perda mesmo com média positiva.",
-                    "hints": [],
+                    "prompt": "A rodada é paga sempre. Se saírem duas vermelhas, há um prêmio. Quanto se ganha, em média, por rodada?",
+                    "hints": [
+                      "Qual é a chance de saírem duas vermelhas? Faça 2/5 × 2/5.",
+                      "A chance é 4/25. Multiplique por 10 e tire 1."
+                    ],
                     "kind": "lab",
                     "config": {
                       "launch": {
@@ -1863,7 +1890,7 @@
                       },
                       "activity": {
                         "title": "Resultado médio e resultado de uma rodada",
-                        "prompt": "Uma rodada retira duas fichas. O prêmio só é pago se ambas forem R; a entrada é paga sempre. Qual é o ganho líquido esperado por rodada, em reais? Uma rodada pode terminar com perda mesmo com média positiva.",
+                        "prompt": "A rodada é paga sempre. Se saírem duas vermelhas, há um prêmio. Quanto se ganha, em média, por rodada?",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -1889,7 +1916,7 @@
                         },
                         "activity": {
                           "title": "Resultado médio e resultado de uma rodada",
-                          "prompt": "Uma rodada retira duas fichas. O prêmio só é pago se ambas forem R; a entrada é paga sempre. Qual é o ganho líquido esperado por rodada, em reais? Uma rodada pode terminar com perda mesmo com média positiva.",
+                          "prompt": "A rodada é paga sempre. Se saírem duas vermelhas, há um prêmio. Quanto se ganha, em média, por rodada?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -1978,8 +2005,11 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma rodada retira duas fichas. O prêmio só é pago se ambas forem R; a entrada é paga sempre. Qual é o ganho líquido esperado por rodada, em reais? Uma rodada pode terminar com perda mesmo com média positiva.",
-                    "hints": [],
+                    "prompt": "A rodada é paga sempre. Se saírem duas vermelhas, há um prêmio. Quanto se ganha, em média, por rodada?",
+                    "hints": [
+                      "Qual é a chance de saírem duas vermelhas? Faça 2/5 × 2/5.",
+                      "A chance é 4/25. Multiplique por 10 e tire 1."
+                    ],
                     "kind": "lab",
                     "config": {
                       "launch": {
@@ -1990,7 +2020,7 @@
                       },
                       "activity": {
                         "title": "Resultado médio e resultado de uma rodada",
-                        "prompt": "Uma rodada retira duas fichas. O prêmio só é pago se ambas forem R; a entrada é paga sempre. Qual é o ganho líquido esperado por rodada, em reais? Uma rodada pode terminar com perda mesmo com média positiva.",
+                        "prompt": "A rodada é paga sempre. Se saírem duas vermelhas, há um prêmio. Quanto se ganha, em média, por rodada?",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -2016,7 +2046,7 @@
                         },
                         "activity": {
                           "title": "Resultado médio e resultado de uma rodada",
-                          "prompt": "Uma rodada retira duas fichas. O prêmio só é pago se ambas forem R; a entrada é paga sempre. Qual é o ganho líquido esperado por rodada, em reais? Uma rodada pode terminar com perda mesmo com média positiva.",
+                          "prompt": "A rodada é paga sempre. Se saírem duas vermelhas, há um prêmio. Quanto se ganha, em média, por rodada?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -2094,7 +2124,7 @@
               },
               "status": "reviewed",
               "rationale": "Coordena prêmio, custo certo e chance de ganhar e interpreta média sem prometer resultado de uma rodada.",
-              "objective": "Investigar a situação proposta: Uma rodada retira duas fichas. O prêmio só é pago se ambas forem R; a entrada é paga sempre. Qual é o ganho líquido esperado por rodada, em reais? Uma rodada pode terminar com perda mesmo com média positiva.",
+              "objective": "Investigar a situação proposta: A rodada é paga sempre. Se saírem duas vermelhas, há um prêmio. Quanto se ganha, em média, por rodada?",
               "prerequisites": [
                 "Distinguir um resultado possível de um evento e interpretar razão entre quantidades."
               ],
@@ -2129,7 +2159,7 @@
       "contentVersion": 3,
       "content": {
         "title": "Do enunciado à conclusão",
-        "description": "Lógica, argumentos e provas. Monte o argumento, confira suas hipóteses e escreva uma justificativa que cubra todos os inteiros do domínio. O produto de dois inteiros consecutivos é sempre par.",
+        "description": "Lógica, argumentos e provas. A frase do quadro vale para todo número inteiro. Ponha as ideias em ordem e explique.",
         "objectives": [
           {
             "key": "investigar",
@@ -2162,7 +2192,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Monte o argumento, confira suas hipóteses e escreva uma justificativa que cubra todos os inteiros do domínio. O produto de dois inteiros consecutivos é sempre par.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
+        "startingInstructions": "A frase do quadro vale para todo número inteiro. Ponha as ideias em ordem e explique.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -2213,8 +2243,11 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Monte o argumento, confira suas hipóteses e escreva uma justificativa que cubra todos os inteiros do domínio. O produto de dois inteiros consecutivos é sempre par.",
-                    "hints": [],
+                    "prompt": "A frase do quadro vale para todo número inteiro. Ponha as ideias em ordem e explique.",
+                    "hints": [
+                      "De dois inteiros seguidos, quantos são pares?",
+                      "Separe em dois casos: e se o primeiro for par? E se for ímpar?"
+                    ],
                     "kind": "lab",
                     "config": {
                       "launch": {
@@ -2225,7 +2258,7 @@
                       },
                       "activity": {
                         "title": "Do enunciado à conclusão",
-                        "prompt": "Monte o argumento, confira suas hipóteses e escreva uma justificativa que cubra todos os inteiros do domínio. O produto de dois inteiros consecutivos é sempre par.",
+                        "prompt": "A frase do quadro vale para todo número inteiro. Ponha as ideias em ordem e explique.",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -2245,7 +2278,7 @@
                         },
                         "activity": {
                           "title": "Do enunciado à conclusão",
-                          "prompt": "Monte o argumento, confira suas hipóteses e escreva uma justificativa que cubra todos os inteiros do domínio. O quadrado de qualquer inteiro ímpar é ímpar.",
+                          "prompt": "A frase do quadro vale para todo número inteiro. Ponha as ideias em ordem e explique.",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -2328,8 +2361,11 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Monte o argumento, confira suas hipóteses e escreva uma justificativa que cubra todos os inteiros do domínio. O produto de dois inteiros consecutivos é sempre par.",
-                    "hints": [],
+                    "prompt": "A frase do quadro vale para todo número inteiro. Ponha as ideias em ordem e explique.",
+                    "hints": [
+                      "De dois inteiros seguidos, quantos são pares?",
+                      "Separe em dois casos: e se o primeiro for par? E se for ímpar?"
+                    ],
                     "kind": "lab",
                     "config": {
                       "launch": {
@@ -2340,7 +2376,7 @@
                       },
                       "activity": {
                         "title": "Do enunciado à conclusão",
-                        "prompt": "Monte o argumento, confira suas hipóteses e escreva uma justificativa que cubra todos os inteiros do domínio. O produto de dois inteiros consecutivos é sempre par.",
+                        "prompt": "A frase do quadro vale para todo número inteiro. Ponha as ideias em ordem e explique.",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -2360,7 +2396,7 @@
                         },
                         "activity": {
                           "title": "Do enunciado à conclusão",
-                          "prompt": "Monte o argumento, confira suas hipóteses e escreva uma justificativa que cubra todos os inteiros do domínio. O quadrado de qualquer inteiro ímpar é ímpar.",
+                          "prompt": "A frase do quadro vale para todo número inteiro. Ponha as ideias em ordem e explique.",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -2432,7 +2468,7 @@
               },
               "status": "reviewed",
               "rationale": "Exige argumento para um inteiro arbitrário, cobertura dos casos e conexão explícita entre hipóteses e conclusão.",
-              "objective": "Investigar a situação proposta: Monte o argumento, confira suas hipóteses e escreva uma justificativa que cubra todos os inteiros do domínio. O produto de dois inteiros consecutivos é sempre par.",
+              "objective": "Investigar a situação proposta: A frase do quadro vale para todo número inteiro. Ponha as ideias em ordem e explique.",
               "prerequisites": [
                 "Compreender as pistas ou hipóteses fornecidas e distinguir uma afirmação de sua negação."
               ],
@@ -2467,7 +2503,7 @@
       "contentVersion": 3,
       "content": {
         "title": "Uma fala sobre quem a diz",
-        "description": "Lógica, argumentos e provas. Ana diz “eu sempre minto”; Beto diz “Ana fala a verdade”. P afirma que Ana fala a verdade e Q que Beto fala a verdade. A atribuição selecionada é coerente com ambas as falas, supondo que cada pessoa sempre mente ou sempre fala a verdade?",
+        "description": "Lógica, argumentos e provas. A Helena diz “eu sempre minto”. O Júlio diz “a Helena fala a verdade”. As falas combinam com a linha marcada: verdadeiro ou falso?",
         "objectives": [
           {
             "key": "investigar",
@@ -2494,7 +2530,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Ana diz “eu sempre minto”; Beto diz “Ana fala a verdade”. P afirma que Ana fala a verdade e Q que Beto fala a verdade. A atribuição selecionada é coerente com ambas as falas, supondo que cada pessoa sempre mente ou sempre fala a verdade?\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
+        "startingInstructions": "A Helena diz “eu sempre minto”. O Júlio diz “a Helena fala a verdade”. As falas combinam com a linha marcada: verdadeiro ou falso?\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -2545,8 +2581,11 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Ana diz “eu sempre minto”; Beto diz “Ana fala a verdade”. P afirma que Ana fala a verdade e Q que Beto fala a verdade. A atribuição selecionada é coerente com ambas as falas, supondo que cada pessoa sempre mente ou sempre fala a verdade?",
-                    "hints": [],
+                    "prompt": "A Helena diz “eu sempre minto”. O Júlio diz “a Helena fala a verdade”. As falas combinam com a linha marcada: verdadeiro ou falso?",
+                    "hints": [
+                      "Na linha marcada, a Helena fala a verdade. Então a fala dela precisa ser verdadeira.",
+                      "Quem fala sempre a verdade diria “eu sempre minto”?"
+                    ],
                     "kind": "lab",
                     "config": {
                       "launch": {
@@ -2557,7 +2596,7 @@
                       },
                       "activity": {
                         "title": "Uma fala sobre quem a diz",
-                        "prompt": "Ana diz “eu sempre minto”; Beto diz “Ana fala a verdade”. P afirma que Ana fala a verdade e Q que Beto fala a verdade. A atribuição selecionada é coerente com ambas as falas, supondo que cada pessoa sempre mente ou sempre fala a verdade?",
+                        "prompt": "A Helena diz “eu sempre minto”. O Júlio diz “a Helena fala a verdade”. As falas combinam com a linha marcada: verdadeiro ou falso?",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -2579,7 +2618,7 @@
                         },
                         "activity": {
                           "title": "Uma fala sobre quem a diz",
-                          "prompt": "Ana diz “eu sempre minto”; Beto diz “Ana fala a verdade”. P afirma que Ana fala a verdade e Q que Beto fala a verdade. A atribuição selecionada é coerente com ambas as falas, supondo que cada pessoa sempre mente ou sempre fala a verdade?",
+                          "prompt": "A Helena diz “eu sempre minto”. O Júlio diz “a Helena fala a verdade”. As falas combinam com a linha marcada: verdadeiro ou falso?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -2664,8 +2703,11 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Ana diz “eu sempre minto”; Beto diz “Ana fala a verdade”. P afirma que Ana fala a verdade e Q que Beto fala a verdade. A atribuição selecionada é coerente com ambas as falas, supondo que cada pessoa sempre mente ou sempre fala a verdade?",
-                    "hints": [],
+                    "prompt": "A Helena diz “eu sempre minto”. O Júlio diz “a Helena fala a verdade”. As falas combinam com a linha marcada: verdadeiro ou falso?",
+                    "hints": [
+                      "Na linha marcada, a Helena fala a verdade. Então a fala dela precisa ser verdadeira.",
+                      "Quem fala sempre a verdade diria “eu sempre minto”?"
+                    ],
                     "kind": "lab",
                     "config": {
                       "launch": {
@@ -2676,7 +2718,7 @@
                       },
                       "activity": {
                         "title": "Uma fala sobre quem a diz",
-                        "prompt": "Ana diz “eu sempre minto”; Beto diz “Ana fala a verdade”. P afirma que Ana fala a verdade e Q que Beto fala a verdade. A atribuição selecionada é coerente com ambas as falas, supondo que cada pessoa sempre mente ou sempre fala a verdade?",
+                        "prompt": "A Helena diz “eu sempre minto”. O Júlio diz “a Helena fala a verdade”. As falas combinam com a linha marcada: verdadeiro ou falso?",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -2698,7 +2740,7 @@
                         },
                         "activity": {
                           "title": "Uma fala sobre quem a diz",
-                          "prompt": "Ana diz “eu sempre minto”; Beto diz “Ana fala a verdade”. P afirma que Ana fala a verdade e Q que Beto fala a verdade. A atribuição selecionada é coerente com ambas as falas, supondo que cada pessoa sempre mente ou sempre fala a verdade?",
+                          "prompt": "A Helena diz “eu sempre minto”. O Júlio diz “a Helena fala a verdade”. As falas combinam com a linha marcada: verdadeiro ou falso?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -2772,7 +2814,7 @@
               },
               "status": "reviewed",
               "rationale": "Analisa consistência entre valores de verdade e enunciados que se referem aos próprios falantes.",
-              "objective": "Investigar a situação proposta: Ana diz “eu sempre minto”; Beto diz “Ana fala a verdade”. P afirma que Ana fala a verdade e Q que Beto fala a verdade. A atribuição selecionada é coerente com ambas as falas, supondo que cada pessoa sempre mente ou sempre fala a verdade?",
+              "objective": "Investigar a situação proposta: A Helena diz “eu sempre minto”. O Júlio diz “a Helena fala a verdade”. As falas combinam com a linha marcada: verdadeiro ou falso?",
               "prerequisites": [
                 "Compreender as pistas ou hipóteses fornecidas e distinguir uma afirmação de sua negação."
               ],
@@ -2807,7 +2849,7 @@
       "contentVersion": 3,
       "content": {
         "title": "A primeira peça e a ligação entre peças",
-        "description": "Lógica, argumentos e provas. Separe base, hipótese de indução e passo. Não use a conclusão para justificar a própria hipótese. Para todo inteiro n ≥ 1, 1 + 3 + ... + (2n − 1) = n².",
+        "description": "Lógica, argumentos e provas. Por que 1 + 3 + … + (2n − 1) dá sempre n²? Ponha as ideias em ordem e explique.",
         "objectives": [
           {
             "key": "investigar",
@@ -2840,7 +2882,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Separe base, hipótese de indução e passo. Não use a conclusão para justificar a própria hipótese. Para todo inteiro n ≥ 1, 1 + 3 + ... + (2n − 1) = n².\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
+        "startingInstructions": "Por que 1 + 3 + … + (2n − 1) dá sempre n²? Ponha as ideias em ordem e explique.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -2891,8 +2933,11 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Separe base, hipótese de indução e passo. Não use a conclusão para justificar a própria hipótese. Para todo inteiro n ≥ 1, 1 + 3 + ... + (2n − 1) = n².",
-                    "hints": [],
+                    "prompt": "Por que 1 + 3 + … + (2n − 1) dá sempre n²? Ponha as ideias em ordem e explique.",
+                    "hints": [
+                      "Quanto dá a soma com um ímpar só? E 1²?",
+                      "Se os n primeiros somam n², quanto fica depois de somar 2n + 1?"
+                    ],
                     "kind": "lab",
                     "config": {
                       "launch": {
@@ -2903,7 +2948,7 @@
                       },
                       "activity": {
                         "title": "A primeira peça e a ligação entre peças",
-                        "prompt": "Separe base, hipótese de indução e passo. Não use a conclusão para justificar a própria hipótese. Para todo inteiro n ≥ 1, 1 + 3 + ... + (2n − 1) = n².",
+                        "prompt": "Por que 1 + 3 + … + (2n − 1) dá sempre n²? Ponha as ideias em ordem e explique.",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -2923,7 +2968,7 @@
                         },
                         "activity": {
                           "title": "A primeira peça e a ligação entre peças",
-                          "prompt": "Separe base, hipótese de indução e passo. Não use a conclusão para justificar a própria hipótese. Para todo inteiro n ≥ 1, 1 + 3 + ... + (2n − 1) = n².",
+                          "prompt": "Por que 1 + 3 + … + (2n − 1) dá sempre n²? Ponha as ideias em ordem e explique.",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -3008,8 +3053,11 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Separe base, hipótese de indução e passo. Não use a conclusão para justificar a própria hipótese. Para todo inteiro n ≥ 1, 1 + 3 + ... + (2n − 1) = n².",
-                    "hints": [],
+                    "prompt": "Por que 1 + 3 + … + (2n − 1) dá sempre n²? Ponha as ideias em ordem e explique.",
+                    "hints": [
+                      "Quanto dá a soma com um ímpar só? E 1²?",
+                      "Se os n primeiros somam n², quanto fica depois de somar 2n + 1?"
+                    ],
                     "kind": "lab",
                     "config": {
                       "launch": {
@@ -3020,7 +3068,7 @@
                       },
                       "activity": {
                         "title": "A primeira peça e a ligação entre peças",
-                        "prompt": "Separe base, hipótese de indução e passo. Não use a conclusão para justificar a própria hipótese. Para todo inteiro n ≥ 1, 1 + 3 + ... + (2n − 1) = n².",
+                        "prompt": "Por que 1 + 3 + … + (2n − 1) dá sempre n²? Ponha as ideias em ordem e explique.",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -3040,7 +3088,7 @@
                         },
                         "activity": {
                           "title": "A primeira peça e a ligação entre peças",
-                          "prompt": "Separe base, hipótese de indução e passo. Não use a conclusão para justificar a própria hipótese. Para todo inteiro n ≥ 1, 1 + 3 + ... + (2n − 1) = n².",
+                          "prompt": "Por que 1 + 3 + … + (2n − 1) dá sempre n²? Ponha as ideias em ordem e explique.",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -3114,7 +3162,7 @@
               },
               "status": "reviewed",
               "rationale": "Separa base, hipótese e passo geral e evita usar a conclusão na própria justificativa.",
-              "objective": "Investigar a situação proposta: Separe base, hipótese de indução e passo. Não use a conclusão para justificar a própria hipótese. Para todo inteiro n ≥ 1, 1 + 3 + ... + (2n − 1) = n².",
+              "objective": "Investigar a situação proposta: Por que 1 + 3 + … + (2n − 1) dá sempre n²? Ponha as ideias em ordem e explique.",
               "prerequisites": [
                 "Representar números ímpares algebricamente e operar o quadrado de uma soma."
               ],
@@ -3149,7 +3197,7 @@
       "contentVersion": 3,
       "content": {
         "title": "Uma suposição impossível",
-        "description": "Lógica, argumentos e provas. Organize uma prova por absurdo e identifique precisamente onde aparece a contradição. Não existe um menor número racional positivo.",
+        "description": "Lógica, argumentos e provas. Existe uma fração positiva menor que todas as outras? Ponha as ideias em ordem e explique.",
         "objectives": [
           {
             "key": "investigar",
@@ -3182,7 +3230,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Organize uma prova por absurdo e identifique precisamente onde aparece a contradição. Não existe um menor número racional positivo.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
+        "startingInstructions": "Existe uma fração positiva menor que todas as outras? Ponha as ideias em ordem e explique.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -3233,8 +3281,11 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Organize uma prova por absurdo e identifique precisamente onde aparece a contradição. Não existe um menor número racional positivo.",
-                    "hints": [],
+                    "prompt": "Existe uma fração positiva menor que todas as outras? Ponha as ideias em ordem e explique.",
+                    "hints": [
+                      "Suponha que ela exista e se chame r. Que fração é menor que r?",
+                      "A metade de r é positiva e menor que r. O que isso diz da suposição?"
+                    ],
                     "kind": "lab",
                     "config": {
                       "launch": {
@@ -3245,7 +3296,7 @@
                       },
                       "activity": {
                         "title": "Uma suposição impossível",
-                        "prompt": "Organize uma prova por absurdo e identifique precisamente onde aparece a contradição. Não existe um menor número racional positivo.",
+                        "prompt": "Existe uma fração positiva menor que todas as outras? Ponha as ideias em ordem e explique.",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -3265,7 +3316,7 @@
                         },
                         "activity": {
                           "title": "Uma suposição impossível",
-                          "prompt": "Organize uma prova por absurdo e identifique precisamente onde aparece a contradição. Não existe um menor número racional positivo.",
+                          "prompt": "Existe uma fração positiva menor que todas as outras? Ponha as ideias em ordem e explique.",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -3348,8 +3399,11 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Organize uma prova por absurdo e identifique precisamente onde aparece a contradição. Não existe um menor número racional positivo.",
-                    "hints": [],
+                    "prompt": "Existe uma fração positiva menor que todas as outras? Ponha as ideias em ordem e explique.",
+                    "hints": [
+                      "Suponha que ela exista e se chame r. Que fração é menor que r?",
+                      "A metade de r é positiva e menor que r. O que isso diz da suposição?"
+                    ],
                     "kind": "lab",
                     "config": {
                       "launch": {
@@ -3360,7 +3414,7 @@
                       },
                       "activity": {
                         "title": "Uma suposição impossível",
-                        "prompt": "Organize uma prova por absurdo e identifique precisamente onde aparece a contradição. Não existe um menor número racional positivo.",
+                        "prompt": "Existe uma fração positiva menor que todas as outras? Ponha as ideias em ordem e explique.",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -3380,7 +3434,7 @@
                         },
                         "activity": {
                           "title": "Uma suposição impossível",
-                          "prompt": "Organize uma prova por absurdo e identifique precisamente onde aparece a contradição. Não existe um menor número racional positivo.",
+                          "prompt": "Existe uma fração positiva menor que todas as outras? Ponha as ideias em ordem e explique.",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -3452,7 +3506,7 @@
               },
               "status": "reviewed",
               "rationale": "Constrói um racional positivo menor a partir da suposição de mínimo e identifica a contradição precisa.",
-              "objective": "Investigar a situação proposta: Organize uma prova por absurdo e identifique precisamente onde aparece a contradição. Não existe um menor número racional positivo.",
+              "objective": "Investigar a situação proposta: Existe uma fração positiva menor que todas as outras? Ponha as ideias em ordem e explique.",
               "prerequisites": [
                 "Compreender as pistas ou hipóteses fornecidas e distinguir uma afirmação de sua negação."
               ],
@@ -3487,7 +3541,7 @@
       "contentVersion": 3,
       "content": {
         "title": "Uma afirmação para todo n",
-        "description": "Lógica, argumentos e provas. Escreva uma prova geral usando as peças como apoio. Explicite o domínio, as hipóteses e por que a conclusão segue. O produto de dois inteiros consecutivos é sempre par.",
+        "description": "Lógica, argumentos e provas. A frase do quadro vale para todo número inteiro. Ponha as ideias em ordem e explique.",
         "objectives": [
           {
             "key": "investigar",
@@ -3520,7 +3574,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Escreva uma prova geral usando as peças como apoio. Explicite o domínio, as hipóteses e por que a conclusão segue. O produto de dois inteiros consecutivos é sempre par.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
+        "startingInstructions": "A frase do quadro vale para todo número inteiro. Ponha as ideias em ordem e explique.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -3571,8 +3625,11 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Escreva uma prova geral usando as peças como apoio. Explicite o domínio, as hipóteses e por que a conclusão segue. O produto de dois inteiros consecutivos é sempre par.",
-                    "hints": [],
+                    "prompt": "A frase do quadro vale para todo número inteiro. Ponha as ideias em ordem e explique.",
+                    "hints": [
+                      "De dois inteiros seguidos, quantos são pares?",
+                      "Separe em dois casos: e se o primeiro for par? E se for ímpar?"
+                    ],
                     "kind": "lab",
                     "config": {
                       "launch": {
@@ -3583,7 +3640,7 @@
                       },
                       "activity": {
                         "title": "Uma afirmação para todo n",
-                        "prompt": "Escreva uma prova geral usando as peças como apoio. Explicite o domínio, as hipóteses e por que a conclusão segue. O produto de dois inteiros consecutivos é sempre par.",
+                        "prompt": "A frase do quadro vale para todo número inteiro. Ponha as ideias em ordem e explique.",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -3603,7 +3660,7 @@
                         },
                         "activity": {
                           "title": "Uma afirmação para todo n",
-                          "prompt": "Escreva uma prova geral usando as peças como apoio. Explicite o domínio, as hipóteses e por que a conclusão segue. O quadrado de qualquer inteiro ímpar é ímpar.",
+                          "prompt": "A frase do quadro vale para todo número inteiro. Ponha as ideias em ordem e explique.",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -3686,8 +3743,11 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Escreva uma prova geral usando as peças como apoio. Explicite o domínio, as hipóteses e por que a conclusão segue. O produto de dois inteiros consecutivos é sempre par.",
-                    "hints": [],
+                    "prompt": "A frase do quadro vale para todo número inteiro. Ponha as ideias em ordem e explique.",
+                    "hints": [
+                      "De dois inteiros seguidos, quantos são pares?",
+                      "Separe em dois casos: e se o primeiro for par? E se for ímpar?"
+                    ],
                     "kind": "lab",
                     "config": {
                       "launch": {
@@ -3698,7 +3758,7 @@
                       },
                       "activity": {
                         "title": "Uma afirmação para todo n",
-                        "prompt": "Escreva uma prova geral usando as peças como apoio. Explicite o domínio, as hipóteses e por que a conclusão segue. O produto de dois inteiros consecutivos é sempre par.",
+                        "prompt": "A frase do quadro vale para todo número inteiro. Ponha as ideias em ordem e explique.",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -3718,7 +3778,7 @@
                         },
                         "activity": {
                           "title": "Uma afirmação para todo n",
-                          "prompt": "Escreva uma prova geral usando as peças como apoio. Explicite o domínio, as hipóteses e por que a conclusão segue. O quadrado de qualquer inteiro ímpar é ímpar.",
+                          "prompt": "A frase do quadro vale para todo número inteiro. Ponha as ideias em ordem e explique.",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -3790,7 +3850,7 @@
               },
               "status": "reviewed",
               "rationale": "Produz uma justificativa geral com domínio e hipóteses explícitos, sem limitar a conclusão aos exemplos.",
-              "objective": "Investigar a situação proposta: Escreva uma prova geral usando as peças como apoio. Explicite o domínio, as hipóteses e por que a conclusão segue. O produto de dois inteiros consecutivos é sempre par.",
+              "objective": "Investigar a situação proposta: A frase do quadro vale para todo número inteiro. Ponha as ideias em ordem e explique.",
               "prerequisites": [
                 "Compreender as pistas ou hipóteses fornecidas e distinguir uma afirmação de sua negação."
               ],
@@ -3825,7 +3885,7 @@
       "contentVersion": 3,
       "content": {
         "title": "Base e passagem para o sucessor",
-        "description": "Lógica, argumentos e provas. Organize base, hipótese e passo para justificar a soma 1 + 2 + ... + n. Explique por que os dois requisitos são necessários. Para todo inteiro n ≥ 1, 1 + 2 + ... + n = n(n + 1)/2.",
+        "description": "Lógica, argumentos e provas. Por que 1 + 2 + … + n dá sempre n(n + 1)/2? Ponha as ideias em ordem e explique.",
         "objectives": [
           {
             "key": "investigar",
@@ -3858,7 +3918,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Organize base, hipótese e passo para justificar a soma 1 + 2 + ... + n. Explique por que os dois requisitos são necessários. Para todo inteiro n ≥ 1, 1 + 2 + ... + n = n(n + 1)/2.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
+        "startingInstructions": "Por que 1 + 2 + … + n dá sempre n(n + 1)/2? Ponha as ideias em ordem e explique.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -3909,8 +3969,11 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Organize base, hipótese e passo para justificar a soma 1 + 2 + ... + n. Explique por que os dois requisitos são necessários. Para todo inteiro n ≥ 1, 1 + 2 + ... + n = n(n + 1)/2.",
-                    "hints": [],
+                    "prompt": "Por que 1 + 2 + … + n dá sempre n(n + 1)/2? Ponha as ideias em ordem e explique.",
+                    "hints": [
+                      "Confira o primeiro caso: quanto dá a regra com n = 1?",
+                      "Some n + 1 a n(n + 1)/2. O que aparece nas duas partes?"
+                    ],
                     "kind": "lab",
                     "config": {
                       "launch": {
@@ -3921,7 +3984,7 @@
                       },
                       "activity": {
                         "title": "Base e passagem para o sucessor",
-                        "prompt": "Organize base, hipótese e passo para justificar a soma 1 + 2 + ... + n. Explique por que os dois requisitos são necessários. Para todo inteiro n ≥ 1, 1 + 2 + ... + n = n(n + 1)/2.",
+                        "prompt": "Por que 1 + 2 + … + n dá sempre n(n + 1)/2? Ponha as ideias em ordem e explique.",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -3941,7 +4004,7 @@
                         },
                         "activity": {
                           "title": "Base e passagem para o sucessor",
-                          "prompt": "Organize base, hipótese e passo para justificar a soma 1 + 2 + ... + n. Explique por que os dois requisitos são necessários. Para todo inteiro n ≥ 1, 1 + 2 + ... + n = n(n + 1)/2.",
+                          "prompt": "Por que 1 + 2 + … + n dá sempre n(n + 1)/2? Ponha as ideias em ordem e explique.",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -4024,8 +4087,11 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Organize base, hipótese e passo para justificar a soma 1 + 2 + ... + n. Explique por que os dois requisitos são necessários. Para todo inteiro n ≥ 1, 1 + 2 + ... + n = n(n + 1)/2.",
-                    "hints": [],
+                    "prompt": "Por que 1 + 2 + … + n dá sempre n(n + 1)/2? Ponha as ideias em ordem e explique.",
+                    "hints": [
+                      "Confira o primeiro caso: quanto dá a regra com n = 1?",
+                      "Some n + 1 a n(n + 1)/2. O que aparece nas duas partes?"
+                    ],
                     "kind": "lab",
                     "config": {
                       "launch": {
@@ -4036,7 +4102,7 @@
                       },
                       "activity": {
                         "title": "Base e passagem para o sucessor",
-                        "prompt": "Organize base, hipótese e passo para justificar a soma 1 + 2 + ... + n. Explique por que os dois requisitos são necessários. Para todo inteiro n ≥ 1, 1 + 2 + ... + n = n(n + 1)/2.",
+                        "prompt": "Por que 1 + 2 + … + n dá sempre n(n + 1)/2? Ponha as ideias em ordem e explique.",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -4056,7 +4122,7 @@
                         },
                         "activity": {
                           "title": "Base e passagem para o sucessor",
-                          "prompt": "Organize base, hipótese e passo para justificar a soma 1 + 2 + ... + n. Explique por que os dois requisitos são necessários. Para todo inteiro n ≥ 1, 1 + 2 + ... + n = n(n + 1)/2.",
+                          "prompt": "Por que 1 + 2 + … + n dá sempre n(n + 1)/2? Ponha as ideias em ordem e explique.",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -4128,7 +4194,7 @@
               },
               "status": "reviewed",
               "rationale": "Coordena base e passagem para o sucessor e justifica a expressão geral para a soma dos naturais.",
-              "objective": "Investigar a situação proposta: Organize base, hipótese e passo para justificar a soma 1 + 2 + ... + n. Explique por que os dois requisitos são necessários. Para todo inteiro n ≥ 1, 1 + 2 + ... + n = n(n + 1)/2.",
+              "objective": "Investigar a situação proposta: Por que 1 + 2 + … + n dá sempre n(n + 1)/2? Ponha as ideias em ordem e explique.",
               "prerequisites": [
                 "Representar uma soma de termos e operar expressões algébricas com uma variável."
               ],
@@ -4163,7 +4229,7 @@
       "contentVersion": 3,
       "content": {
         "title": "Somar quadrados por indução",
-        "description": "Lógica, argumentos e provas. Justifique a fórmula da soma dos quadrados. Organize base, hipótese e passo; no passo, acrescente exatamente (n + 1)². Para todo inteiro n ≥ 1, 1² + 2² + ... + n² = n(n + 1)(2n + 1)/6.",
+        "description": "Lógica, argumentos e provas. Por que 1² + 2² + … + n² dá sempre n(n + 1)(2n + 1)/6? Ponha as ideias em ordem e explique.",
         "objectives": [
           {
             "key": "investigar",
@@ -4196,7 +4262,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Justifique a fórmula da soma dos quadrados. Organize base, hipótese e passo; no passo, acrescente exatamente (n + 1)². Para todo inteiro n ≥ 1, 1² + 2² + ... + n² = n(n + 1)(2n + 1)/6.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
+        "startingInstructions": "Por que 1² + 2² + … + n² dá sempre n(n + 1)(2n + 1)/6? Ponha as ideias em ordem e explique.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -4247,8 +4313,11 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Justifique a fórmula da soma dos quadrados. Organize base, hipótese e passo; no passo, acrescente exatamente (n + 1)². Para todo inteiro n ≥ 1, 1² + 2² + ... + n² = n(n + 1)(2n + 1)/6.",
-                    "hints": [],
+                    "prompt": "Por que 1² + 2² + … + n² dá sempre n(n + 1)(2n + 1)/6? Ponha as ideias em ordem e explique.",
+                    "hints": [
+                      "Confira o primeiro caso: quanto dá a regra com n = 1?",
+                      "Some (n + 1)² à conta suposta. Dá para pôr n + 1 em evidência?"
+                    ],
                     "kind": "lab",
                     "config": {
                       "launch": {
@@ -4259,7 +4328,7 @@
                       },
                       "activity": {
                         "title": "Somar quadrados por indução",
-                        "prompt": "Justifique a fórmula da soma dos quadrados. Organize base, hipótese e passo; no passo, acrescente exatamente (n + 1)². Para todo inteiro n ≥ 1, 1² + 2² + ... + n² = n(n + 1)(2n + 1)/6.",
+                        "prompt": "Por que 1² + 2² + … + n² dá sempre n(n + 1)(2n + 1)/6? Ponha as ideias em ordem e explique.",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -4279,7 +4348,7 @@
                         },
                         "activity": {
                           "title": "Somar quadrados por indução",
-                          "prompt": "Justifique a fórmula da soma dos quadrados. Organize base, hipótese e passo; no passo, acrescente exatamente (n + 1)². Para todo inteiro n ≥ 1, 1² + 2² + ... + n² = n(n + 1)(2n + 1)/6.",
+                          "prompt": "Por que 1² + 2² + … + n² dá sempre n(n + 1)(2n + 1)/6? Ponha as ideias em ordem e explique.",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -4364,8 +4433,11 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Justifique a fórmula da soma dos quadrados. Organize base, hipótese e passo; no passo, acrescente exatamente (n + 1)². Para todo inteiro n ≥ 1, 1² + 2² + ... + n² = n(n + 1)(2n + 1)/6.",
-                    "hints": [],
+                    "prompt": "Por que 1² + 2² + … + n² dá sempre n(n + 1)(2n + 1)/6? Ponha as ideias em ordem e explique.",
+                    "hints": [
+                      "Confira o primeiro caso: quanto dá a regra com n = 1?",
+                      "Some (n + 1)² à conta suposta. Dá para pôr n + 1 em evidência?"
+                    ],
                     "kind": "lab",
                     "config": {
                       "launch": {
@@ -4376,7 +4448,7 @@
                       },
                       "activity": {
                         "title": "Somar quadrados por indução",
-                        "prompt": "Justifique a fórmula da soma dos quadrados. Organize base, hipótese e passo; no passo, acrescente exatamente (n + 1)². Para todo inteiro n ≥ 1, 1² + 2² + ... + n² = n(n + 1)(2n + 1)/6.",
+                        "prompt": "Por que 1² + 2² + … + n² dá sempre n(n + 1)(2n + 1)/6? Ponha as ideias em ordem e explique.",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -4396,7 +4468,7 @@
                         },
                         "activity": {
                           "title": "Somar quadrados por indução",
-                          "prompt": "Justifique a fórmula da soma dos quadrados. Organize base, hipótese e passo; no passo, acrescente exatamente (n + 1)². Para todo inteiro n ≥ 1, 1² + 2² + ... + n² = n(n + 1)(2n + 1)/6.",
+                          "prompt": "Por que 1² + 2² + … + n² dá sempre n(n + 1)(2n + 1)/6? Ponha as ideias em ordem e explique.",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -4470,7 +4542,7 @@
               },
               "status": "reviewed",
               "rationale": "Acrescenta o termo correto, organiza a hipótese e justifica a fatoração sem supor a fórmula desejada.",
-              "objective": "Investigar a situação proposta: Justifique a fórmula da soma dos quadrados. Organize base, hipótese e passo; no passo, acrescente exatamente (n + 1)². Para todo inteiro n ≥ 1, 1² + 2² + ... + n² = n(n + 1)(2n + 1)/6.",
+              "objective": "Investigar a situação proposta: Por que 1² + 2² + … + n² dá sempre n(n + 1)(2n + 1)/6? Ponha as ideias em ordem e explique.",
               "prerequisites": [
                 "Operar expressões polinomiais e reconhecer o papel de uma hipótese no argumento."
               ],
@@ -4505,7 +4577,7 @@
       "contentVersion": 3,
       "content": {
         "title": "Somas e desigualdades por indução",
-        "description": "Lógica, argumentos e provas. Complete a prova por indução da afirmação indicada. O passo precisa partir da hipótese para n e obter o caso n + 1; justifique também qualquer desigualdade usada. Para todo inteiro n ≥ 1, 1 + 3 + ... + (2n − 1) = n².",
+        "description": "Lógica, argumentos e provas. A regra do quadro vale para todo n a partir de 1. Ponha as ideias em ordem e explique.",
         "objectives": [
           {
             "key": "investigar",
@@ -4544,7 +4616,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Complete a prova por indução da afirmação indicada. O passo precisa partir da hipótese para n e obter o caso n + 1; justifique também qualquer desigualdade usada. Para todo inteiro n ≥ 1, 1 + 3 + ... + (2n − 1) = n².\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
+        "startingInstructions": "A regra do quadro vale para todo n a partir de 1. Ponha as ideias em ordem e explique.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -4595,8 +4667,11 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Complete a prova por indução da afirmação indicada. O passo precisa partir da hipótese para n e obter o caso n + 1; justifique também qualquer desigualdade usada. Para todo inteiro n ≥ 1, 1 + 3 + ... + (2n − 1) = n².",
-                    "hints": [],
+                    "prompt": "A regra do quadro vale para todo n a partir de 1. Ponha as ideias em ordem e explique.",
+                    "hints": [
+                      "Quanto dá a soma com um ímpar só? E 1²?",
+                      "Se os n primeiros somam n², quanto fica depois de somar 2n + 1?"
+                    ],
                     "kind": "lab",
                     "config": {
                       "launch": {
@@ -4607,7 +4682,7 @@
                       },
                       "activity": {
                         "title": "Somas e desigualdades por indução",
-                        "prompt": "Complete a prova por indução da afirmação indicada. O passo precisa partir da hipótese para n e obter o caso n + 1; justifique também qualquer desigualdade usada. Para todo inteiro n ≥ 1, 1 + 3 + ... + (2n − 1) = n².",
+                        "prompt": "A regra do quadro vale para todo n a partir de 1. Ponha as ideias em ordem e explique.",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -4627,7 +4702,7 @@
                         },
                         "activity": {
                           "title": "Somas e desigualdades por indução",
-                          "prompt": "Complete a prova por indução da afirmação indicada. O passo precisa partir da hipótese para n e obter o caso n + 1; justifique também qualquer desigualdade usada. Para todo inteiro n ≥ 1, 2ⁿ ≥ n + 1.",
+                          "prompt": "A regra do quadro vale para todo n a partir de 1. Ponha as ideias em ordem e explique.",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -4713,8 +4788,11 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Complete a prova por indução da afirmação indicada. O passo precisa partir da hipótese para n e obter o caso n + 1; justifique também qualquer desigualdade usada. Para todo inteiro n ≥ 1, 1 + 3 + ... + (2n − 1) = n².",
-                    "hints": [],
+                    "prompt": "A regra do quadro vale para todo n a partir de 1. Ponha as ideias em ordem e explique.",
+                    "hints": [
+                      "Quanto dá a soma com um ímpar só? E 1²?",
+                      "Se os n primeiros somam n², quanto fica depois de somar 2n + 1?"
+                    ],
                     "kind": "lab",
                     "config": {
                       "launch": {
@@ -4725,7 +4803,7 @@
                       },
                       "activity": {
                         "title": "Somas e desigualdades por indução",
-                        "prompt": "Complete a prova por indução da afirmação indicada. O passo precisa partir da hipótese para n e obter o caso n + 1; justifique também qualquer desigualdade usada. Para todo inteiro n ≥ 1, 1 + 3 + ... + (2n − 1) = n².",
+                        "prompt": "A regra do quadro vale para todo n a partir de 1. Ponha as ideias em ordem e explique.",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -4745,7 +4823,7 @@
                         },
                         "activity": {
                           "title": "Somas e desigualdades por indução",
-                          "prompt": "Complete a prova por indução da afirmação indicada. O passo precisa partir da hipótese para n e obter o caso n + 1; justifique também qualquer desigualdade usada. Para todo inteiro n ≥ 1, 2ⁿ ≥ n + 1.",
+                          "prompt": "A regra do quadro vale para todo n a partir de 1. Ponha as ideias em ordem e explique.",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -4820,7 +4898,7 @@
               },
               "status": "reviewed",
               "rationale": "Articula base, hipótese e passo em duas estruturas e precisa justificar as desigualdades utilizadas.",
-              "objective": "Investigar a situação proposta: Complete a prova por indução da afirmação indicada. O passo precisa partir da hipótese para n e obter o caso n + 1; justifique também qualquer desigualdade usada. Para todo inteiro n ≥ 1, 1 + 3 + ... + (2n − 1) = n².",
+              "objective": "Investigar a situação proposta: A regra do quadro vale para todo n a partir de 1. Ponha as ideias em ordem e explique.",
               "prerequisites": [
                 "Operar potências e expressões algébricas e interpretar o sentido de uma desigualdade."
               ],
@@ -4855,7 +4933,7 @@
       "contentVersion": 3,
       "content": {
         "title": "Explique por que a operação preserva a igualdade",
-        "description": "Lógica, argumentos e provas. Organize uma justificativa da equivalência de uma equação. Verificar apenas a resposta final não justifica cada transformação. A equação 2x + 3 = 13 é equivalente à equação obtida subtraindo 3 dos dois lados e dividindo por 2.",
+        "description": "Lógica, argumentos e provas. Fazer a mesma conta dos dois lados muda a solução? Ponha as ideias em ordem e explique.",
         "objectives": [
           {
             "key": "investigar",
@@ -4888,7 +4966,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Organize uma justificativa da equivalência de uma equação. Verificar apenas a resposta final não justifica cada transformação. A equação 2x + 3 = 13 é equivalente à equação obtida subtraindo 3 dos dois lados e dividindo por 2.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
+        "startingInstructions": "Fazer a mesma conta dos dois lados muda a solução? Ponha as ideias em ordem e explique.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -4939,8 +5017,11 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Organize uma justificativa da equivalência de uma equação. Verificar apenas a resposta final não justifica cada transformação. A equação 2x + 3 = 13 é equivalente à equação obtida subtraindo 3 dos dois lados e dividindo por 2.",
-                    "hints": [],
+                    "prompt": "Fazer a mesma conta dos dois lados muda a solução? Ponha as ideias em ordem e explique.",
+                    "hints": [
+                      "O que sai primeiro: o + 3 ou o 2 que multiplica o x?",
+                      "E se você quiser voltar à primeira equação? Dá para desfazer cada passo?"
+                    ],
                     "kind": "lab",
                     "config": {
                       "launch": {
@@ -4951,7 +5032,7 @@
                       },
                       "activity": {
                         "title": "Explique por que a operação preserva a igualdade",
-                        "prompt": "Organize uma justificativa da equivalência de uma equação. Verificar apenas a resposta final não justifica cada transformação. A equação 2x + 3 = 13 é equivalente à equação obtida subtraindo 3 dos dois lados e dividindo por 2.",
+                        "prompt": "Fazer a mesma conta dos dois lados muda a solução? Ponha as ideias em ordem e explique.",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -4971,7 +5052,7 @@
                         },
                         "activity": {
                           "title": "Explique por que a operação preserva a igualdade",
-                          "prompt": "Organize uma justificativa da equivalência de uma equação. Verificar apenas a resposta final não justifica cada transformação. A equação 3x + 4 = 19 é equivalente à equação obtida subtraindo 4 dos dois lados e dividindo por 3.",
+                          "prompt": "Fazer a mesma conta dos dois lados muda a solução? Ponha as ideias em ordem e explique.",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -5054,8 +5135,11 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Organize uma justificativa da equivalência de uma equação. Verificar apenas a resposta final não justifica cada transformação. A equação 2x + 3 = 13 é equivalente à equação obtida subtraindo 3 dos dois lados e dividindo por 2.",
-                    "hints": [],
+                    "prompt": "Fazer a mesma conta dos dois lados muda a solução? Ponha as ideias em ordem e explique.",
+                    "hints": [
+                      "O que sai primeiro: o + 3 ou o 2 que multiplica o x?",
+                      "E se você quiser voltar à primeira equação? Dá para desfazer cada passo?"
+                    ],
                     "kind": "lab",
                     "config": {
                       "launch": {
@@ -5066,7 +5150,7 @@
                       },
                       "activity": {
                         "title": "Explique por que a operação preserva a igualdade",
-                        "prompt": "Organize uma justificativa da equivalência de uma equação. Verificar apenas a resposta final não justifica cada transformação. A equação 2x + 3 = 13 é equivalente à equação obtida subtraindo 3 dos dois lados e dividindo por 2.",
+                        "prompt": "Fazer a mesma conta dos dois lados muda a solução? Ponha as ideias em ordem e explique.",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -5086,7 +5170,7 @@
                         },
                         "activity": {
                           "title": "Explique por que a operação preserva a igualdade",
-                          "prompt": "Organize uma justificativa da equivalência de uma equação. Verificar apenas a resposta final não justifica cada transformação. A equação 3x + 4 = 19 é equivalente à equação obtida subtraindo 4 dos dois lados e dividindo por 3.",
+                          "prompt": "Fazer a mesma conta dos dois lados muda a solução? Ponha as ideias em ordem e explique.",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -5158,7 +5242,7 @@
               },
               "status": "reviewed",
               "rationale": "Exige explicar a preservação e a reversibilidade de cada transformação, inclusive o divisor não nulo.",
-              "objective": "Investigar a situação proposta: Organize uma justificativa da equivalência de uma equação. Verificar apenas a resposta final não justifica cada transformação. A equação 2x + 3 = 13 é equivalente à equação obtida subtraindo 3 dos dois lados e dividindo por 2.",
+              "objective": "Investigar a situação proposta: Fazer a mesma conta dos dois lados muda a solução? Ponha as ideias em ordem e explique.",
               "prerequisites": [
                 "Compreender as pistas ou hipóteses fornecidas e distinguir uma afirmação de sua negação."
               ],
@@ -5193,7 +5277,7 @@
       "contentVersion": 3,
       "content": {
         "title": "Coordenadas e um argumento geral",
-        "description": "Lógica, argumentos e provas. Justifique a fórmula do ponto médio por deslocamentos iguais, sem depender de um desenho particular. O ponto M = ((x₁ + x₂)/2, (y₁ + y₂)/2) é o ponto médio do segmento AB.",
+        "description": "Lógica, argumentos e provas. Por que o ponto M, feito com as médias, fica no meio de A e B? Ponha as ideias em ordem e explique.",
         "objectives": [
           {
             "key": "investigar",
@@ -5220,7 +5304,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Justifique a fórmula do ponto médio por deslocamentos iguais, sem depender de um desenho particular. O ponto M = ((x₁ + x₂)/2, (y₁ + y₂)/2) é o ponto médio do segmento AB.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
+        "startingInstructions": "Por que o ponto M, feito com as médias, fica no meio de A e B? Ponha as ideias em ordem e explique.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -5271,8 +5355,11 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Justifique a fórmula do ponto médio por deslocamentos iguais, sem depender de um desenho particular. O ponto M = ((x₁ + x₂)/2, (y₁ + y₂)/2) é o ponto médio do segmento AB.",
-                    "hints": [],
+                    "prompt": "Por que o ponto M, feito com as médias, fica no meio de A e B? Ponha as ideias em ordem e explique.",
+                    "hints": [
+                      "Quanto o x anda de A até M? E de M até B?",
+                      "Faça M menos A e depois B menos M. O que você nota nos dois resultados?"
+                    ],
                     "kind": "lab",
                     "config": {
                       "launch": {
@@ -5283,7 +5370,7 @@
                       },
                       "activity": {
                         "title": "Coordenadas e um argumento geral",
-                        "prompt": "Justifique a fórmula do ponto médio por deslocamentos iguais, sem depender de um desenho particular. O ponto M = ((x₁ + x₂)/2, (y₁ + y₂)/2) é o ponto médio do segmento AB.",
+                        "prompt": "Por que o ponto M, feito com as médias, fica no meio de A e B? Ponha as ideias em ordem e explique.",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -5303,7 +5390,7 @@
                         },
                         "activity": {
                           "title": "Coordenadas e um argumento geral",
-                          "prompt": "Justifique a fórmula do ponto médio por deslocamentos iguais, sem depender de um desenho particular. O ponto M = ((x₁ + x₂)/2, (y₁ + y₂)/2) é o ponto médio do segmento AB.",
+                          "prompt": "Por que o ponto M, feito com as médias, fica no meio de A e B? Ponha as ideias em ordem e explique.",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -5386,8 +5473,11 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Justifique a fórmula do ponto médio por deslocamentos iguais, sem depender de um desenho particular. O ponto M = ((x₁ + x₂)/2, (y₁ + y₂)/2) é o ponto médio do segmento AB.",
-                    "hints": [],
+                    "prompt": "Por que o ponto M, feito com as médias, fica no meio de A e B? Ponha as ideias em ordem e explique.",
+                    "hints": [
+                      "Quanto o x anda de A até M? E de M até B?",
+                      "Faça M menos A e depois B menos M. O que você nota nos dois resultados?"
+                    ],
                     "kind": "lab",
                     "config": {
                       "launch": {
@@ -5398,7 +5488,7 @@
                       },
                       "activity": {
                         "title": "Coordenadas e um argumento geral",
-                        "prompt": "Justifique a fórmula do ponto médio por deslocamentos iguais, sem depender de um desenho particular. O ponto M = ((x₁ + x₂)/2, (y₁ + y₂)/2) é o ponto médio do segmento AB.",
+                        "prompt": "Por que o ponto M, feito com as médias, fica no meio de A e B? Ponha as ideias em ordem e explique.",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -5418,7 +5508,7 @@
                         },
                         "activity": {
                           "title": "Coordenadas e um argumento geral",
-                          "prompt": "Justifique a fórmula do ponto médio por deslocamentos iguais, sem depender de um desenho particular. O ponto M = ((x₁ + x₂)/2, (y₁ + y₂)/2) é o ponto médio do segmento AB.",
+                          "prompt": "Por que o ponto M, feito com as médias, fica no meio de A e B? Ponha as ideias em ordem e explique.",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -5490,7 +5580,7 @@
               },
               "status": "reviewed",
               "rationale": "Constrói um argumento geral de colinearidade e igualdade de deslocamentos em diferentes orientações do segmento.",
-              "objective": "Investigar a situação proposta: Justifique a fórmula do ponto médio por deslocamentos iguais, sem depender de um desenho particular. O ponto M = ((x₁ + x₂)/2, (y₁ + y₂)/2) é o ponto médio do segmento AB.",
+              "objective": "Investigar a situação proposta: Por que o ponto M, feito com as médias, fica no meio de A e B? Ponha as ideias em ordem e explique.",
               "prerequisites": [
                 "Compreender as pistas ou hipóteses fornecidas e distinguir uma afirmação de sua negação."
               ],
@@ -5525,7 +5615,7 @@
       "contentVersion": 3,
       "content": {
         "title": "Uma construção ajuda uma prova",
-        "description": "Lógica, argumentos e provas. Organize a prova da soma dos ângulos de um triângulo no plano euclidiano. Medir uma figura é uma observação, não a prova para todos os triângulos. A soma dos ângulos internos de qualquer triângulo euclidiano é 180°.",
+        "description": "Lógica, argumentos e provas. Por que os três ângulos de um triângulo somam sempre 180°? Ponha as ideias em ordem e explique.",
         "objectives": [
           {
             "key": "investigar",
@@ -5558,7 +5648,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Organize a prova da soma dos ângulos de um triângulo no plano euclidiano. Medir uma figura é uma observação, não a prova para todos os triângulos. A soma dos ângulos internos de qualquer triângulo euclidiano é 180°.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
+        "startingInstructions": "Por que os três ângulos de um triângulo somam sempre 180°? Ponha as ideias em ordem e explique.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -5609,8 +5699,11 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Organize a prova da soma dos ângulos de um triângulo no plano euclidiano. Medir uma figura é uma observação, não a prova para todos os triângulos. A soma dos ângulos internos de qualquer triângulo euclidiano é 180°.",
-                    "hints": [],
+                    "prompt": "Por que os três ângulos de um triângulo somam sempre 180°? Ponha as ideias em ordem e explique.",
+                    "hints": [
+                      "Trace por A uma reta paralela ao lado BC. Que ângulos se repetem?",
+                      "Os três ângulos ficam lado a lado em A. Juntos, que volta eles formam?"
+                    ],
                     "kind": "lab",
                     "config": {
                       "launch": {
@@ -5621,7 +5714,7 @@
                       },
                       "activity": {
                         "title": "Uma construção ajuda uma prova",
-                        "prompt": "Organize a prova da soma dos ângulos de um triângulo no plano euclidiano. Medir uma figura é uma observação, não a prova para todos os triângulos. A soma dos ângulos internos de qualquer triângulo euclidiano é 180°.",
+                        "prompt": "Por que os três ângulos de um triângulo somam sempre 180°? Ponha as ideias em ordem e explique.",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -5641,7 +5734,7 @@
                         },
                         "activity": {
                           "title": "Uma construção ajuda uma prova",
-                          "prompt": "Organize a prova da soma dos ângulos de um triângulo no plano euclidiano. Medir uma figura é uma observação, não a prova para todos os triângulos. A soma dos ângulos internos de qualquer triângulo euclidiano é 180°.",
+                          "prompt": "Por que os três ângulos de um triângulo somam sempre 180°? Ponha as ideias em ordem e explique.",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -5724,8 +5817,11 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Organize a prova da soma dos ângulos de um triângulo no plano euclidiano. Medir uma figura é uma observação, não a prova para todos os triângulos. A soma dos ângulos internos de qualquer triângulo euclidiano é 180°.",
-                    "hints": [],
+                    "prompt": "Por que os três ângulos de um triângulo somam sempre 180°? Ponha as ideias em ordem e explique.",
+                    "hints": [
+                      "Trace por A uma reta paralela ao lado BC. Que ângulos se repetem?",
+                      "Os três ângulos ficam lado a lado em A. Juntos, que volta eles formam?"
+                    ],
                     "kind": "lab",
                     "config": {
                       "launch": {
@@ -5736,7 +5832,7 @@
                       },
                       "activity": {
                         "title": "Uma construção ajuda uma prova",
-                        "prompt": "Organize a prova da soma dos ângulos de um triângulo no plano euclidiano. Medir uma figura é uma observação, não a prova para todos os triângulos. A soma dos ângulos internos de qualquer triângulo euclidiano é 180°.",
+                        "prompt": "Por que os três ângulos de um triângulo somam sempre 180°? Ponha as ideias em ordem e explique.",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -5756,7 +5852,7 @@
                         },
                         "activity": {
                           "title": "Uma construção ajuda uma prova",
-                          "prompt": "Organize a prova da soma dos ângulos de um triângulo no plano euclidiano. Medir uma figura é uma observação, não a prova para todos os triângulos. A soma dos ângulos internos de qualquer triângulo euclidiano é 180°.",
+                          "prompt": "Por que os três ângulos de um triângulo somam sempre 180°? Ponha as ideias em ordem e explique.",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -5828,7 +5924,7 @@
               },
               "status": "reviewed",
               "rationale": "Utiliza construção auxiliar e relações de paralelas para justificar o resultado sem depender da medição de um desenho.",
-              "objective": "Investigar a situação proposta: Organize a prova da soma dos ângulos de um triângulo no plano euclidiano. Medir uma figura é uma observação, não a prova para todos os triângulos. A soma dos ângulos internos de qualquer triângulo euclidiano é 180°.",
+              "objective": "Investigar a situação proposta: Por que os três ângulos de um triângulo somam sempre 180°? Ponha as ideias em ordem e explique.",
               "prerequisites": [
                 "Compreender as pistas ou hipóteses fornecidas e distinguir uma afirmação de sua negação."
               ],
@@ -5863,7 +5959,7 @@
       "contentVersion": 3,
       "content": {
         "title": "Encontre o passo que precisa de hipótese",
-        "description": "Lógica, argumentos e provas. Revise a suposta prova. Identifique a primeira passagem que não é justificada e explique qual hipótese falha. Uma suposta prova começa com a = b = 1 e conclui 2 = 1. Onde está o erro?",
+        "description": "Lógica, argumentos e provas. A conta do quadro chega a um resultado impossível. Marque a primeira linha errada e explique.",
         "objectives": [
           {
             "key": "investigar",
@@ -5896,7 +5992,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Revise a suposta prova. Identifique a primeira passagem que não é justificada e explique qual hipótese falha. Uma suposta prova começa com a = b = 1 e conclui 2 = 1. Onde está o erro?\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
+        "startingInstructions": "A conta do quadro chega a um resultado impossível. Marque a primeira linha errada e explique.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -5947,8 +6043,11 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Revise a suposta prova. Identifique a primeira passagem que não é justificada e explique qual hipótese falha. Uma suposta prova começa com a = b = 1 e conclui 2 = 1. Onde está o erro?",
-                    "hints": [],
+                    "prompt": "A conta do quadro chega a um resultado impossível. Marque a primeira linha errada e explique.",
+                    "hints": [
+                      "Troque a e b por 1 em cada linha. Os dois lados ficam iguais?",
+                      "Quanto vale a − b quando os dois são 1? Dá para dividir por esse número?"
+                    ],
                     "kind": "lab",
                     "config": {
                       "launch": {
@@ -5959,7 +6058,7 @@
                       },
                       "activity": {
                         "title": "Encontre o passo que precisa de hipótese",
-                        "prompt": "Revise a suposta prova. Identifique a primeira passagem que não é justificada e explique qual hipótese falha. Uma suposta prova começa com a = b = 1 e conclui 2 = 1. Onde está o erro?",
+                        "prompt": "A conta do quadro chega a um resultado impossível. Marque a primeira linha errada e explique.",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -5979,7 +6078,7 @@
                         },
                         "activity": {
                           "title": "Encontre o passo que precisa de hipótese",
-                          "prompt": "Revise a suposta prova. Identifique a primeira passagem que não é justificada e explique qual hipótese falha. Uma suposta prova começa com a = b = 2 e conclui 4 = 2. Onde está o erro?",
+                          "prompt": "A conta do quadro chega a um resultado impossível. Marque a primeira linha errada e explique.",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -6062,8 +6161,11 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Revise a suposta prova. Identifique a primeira passagem que não é justificada e explique qual hipótese falha. Uma suposta prova começa com a = b = 1 e conclui 2 = 1. Onde está o erro?",
-                    "hints": [],
+                    "prompt": "A conta do quadro chega a um resultado impossível. Marque a primeira linha errada e explique.",
+                    "hints": [
+                      "Troque a e b por 1 em cada linha. Os dois lados ficam iguais?",
+                      "Quanto vale a − b quando os dois são 1? Dá para dividir por esse número?"
+                    ],
                     "kind": "lab",
                     "config": {
                       "launch": {
@@ -6074,7 +6176,7 @@
                       },
                       "activity": {
                         "title": "Encontre o passo que precisa de hipótese",
-                        "prompt": "Revise a suposta prova. Identifique a primeira passagem que não é justificada e explique qual hipótese falha. Uma suposta prova começa com a = b = 1 e conclui 2 = 1. Onde está o erro?",
+                        "prompt": "A conta do quadro chega a um resultado impossível. Marque a primeira linha errada e explique.",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -6094,7 +6196,7 @@
                         },
                         "activity": {
                           "title": "Encontre o passo que precisa de hipótese",
-                          "prompt": "Revise a suposta prova. Identifique a primeira passagem que não é justificada e explique qual hipótese falha. Uma suposta prova começa com a = b = 2 e conclui 4 = 2. Onde está o erro?",
+                          "prompt": "A conta do quadro chega a um resultado impossível. Marque a primeira linha errada e explique.",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -6166,7 +6268,7 @@
               },
               "status": "reviewed",
               "rationale": "Localiza a primeira transformação inválida e verifica suas condições, em vez de apenas rejeitar o resultado absurdo.",
-              "objective": "Investigar a situação proposta: Revise a suposta prova. Identifique a primeira passagem que não é justificada e explique qual hipótese falha. Uma suposta prova começa com a = b = 1 e conclui 2 = 1. Onde está o erro?",
+              "objective": "Investigar a situação proposta: A conta do quadro chega a um resultado impossível. Marque a primeira linha errada e explique.",
               "prerequisites": [
                 "Compreender as pistas ou hipóteses fornecidas e distinguir uma afirmação de sua negação."
               ],
@@ -6201,7 +6303,7 @@
       "contentVersion": 3,
       "content": {
         "title": "Uma conclusão pode não seguir",
-        "description": "Lógica, argumentos e provas. Avalie ((P → Q) e Q) → P na linha selecionada. Uma linha falsa basta para mostrar que essa forma de argumento não é válida para todas as interpretações.",
+        "description": "Lógica, argumentos e provas. Ache uma linha em que ((P → Q) e Q) → P dá falso. Depois diga o valor da frase nessa linha.",
         "objectives": [
           {
             "key": "investigar",
@@ -6228,7 +6330,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Avalie ((P → Q) e Q) → P na linha selecionada. Uma linha falsa basta para mostrar que essa forma de argumento não é válida para todas as interpretações.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
+        "startingInstructions": "Ache uma linha em que ((P → Q) e Q) → P dá falso. Depois diga o valor da frase nessa linha.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -6280,7 +6382,10 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Ache uma linha em que ((P → Q) e Q) → P dá falso. Depois diga o valor da frase nessa linha.",
-                    "hints": [],
+                    "hints": [
+                      "P → Q só é falsa quando P é verdadeiro e Q é falso.",
+                      "A frase toda só é falsa quando o começo é verdadeiro e o P do fim é falso."
+                    ],
                     "kind": "lab",
                     "config": {
                       "launch": {
@@ -6291,7 +6396,7 @@
                       },
                       "activity": {
                         "title": "Uma conclusão pode não seguir",
-                        "prompt": "Avalie ((P → Q) e Q) → P na linha selecionada. Uma linha falsa basta para mostrar que essa forma de argumento não é válida para todas as interpretações.",
+                        "prompt": "Ache uma linha em que ((P → Q) e Q) → P dá falso. Depois diga o valor da frase nessa linha.",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -6313,7 +6418,7 @@
                         },
                         "activity": {
                           "title": "Uma conclusão pode não seguir",
-                          "prompt": "Avalie ((P → Q) e Q) → P na linha selecionada. Uma linha falsa basta para mostrar que essa forma de argumento não é válida para todas as interpretações.",
+                          "prompt": "Ache uma linha em que ((P → Q) e Q) → P dá falso. Depois diga o valor da frase nessa linha.",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -6399,7 +6504,10 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Ache uma linha em que ((P → Q) e Q) → P dá falso. Depois diga o valor da frase nessa linha.",
-                    "hints": [],
+                    "hints": [
+                      "P → Q só é falsa quando P é verdadeiro e Q é falso.",
+                      "A frase toda só é falsa quando o começo é verdadeiro e o P do fim é falso."
+                    ],
                     "kind": "lab",
                     "config": {
                       "launch": {
@@ -6410,7 +6518,7 @@
                       },
                       "activity": {
                         "title": "Uma conclusão pode não seguir",
-                        "prompt": "Avalie ((P → Q) e Q) → P na linha selecionada. Uma linha falsa basta para mostrar que essa forma de argumento não é válida para todas as interpretações.",
+                        "prompt": "Ache uma linha em que ((P → Q) e Q) → P dá falso. Depois diga o valor da frase nessa linha.",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -6432,7 +6540,7 @@
                         },
                         "activity": {
                           "title": "Uma conclusão pode não seguir",
-                          "prompt": "Avalie ((P → Q) e Q) → P na linha selecionada. Uma linha falsa basta para mostrar que essa forma de argumento não é válida para todas as interpretações.",
+                          "prompt": "Ache uma linha em que ((P → Q) e Q) → P dá falso. Depois diga o valor da frase nessa linha.",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -6506,7 +6614,7 @@
               },
               "status": "reviewed",
               "rationale": "Procura uma atribuição que invalida a forma do argumento e explica o papel de um único contraexemplo.",
-              "objective": "Investigar a situação proposta: Avalie ((P → Q) e Q) → P na linha selecionada. Uma linha falsa basta para mostrar que essa forma de argumento não é válida para todas as interpretações.",
+              "objective": "Investigar a situação proposta: Ache uma linha em que ((P → Q) e Q) → P dá falso. Depois diga o valor da frase nessa linha.",
               "prerequisites": [
                 "Compreender as pistas ou hipóteses fornecidas e distinguir uma afirmação de sua negação."
               ],
@@ -6541,7 +6649,7 @@
       "contentVersion": 3,
       "content": {
         "title": "As falas combinam com os falantes?",
-        "description": "Lógica, argumentos e provas. Ana diz: “Beto mente”. Beto diz: “Ana e eu mentimos”. P indica que Ana fala a verdade e Q indica que Beto fala a verdade. A atribuição selecionada é coerente com as duas falas?",
+        "description": "Lógica, argumentos e provas. A Helena diz “o Júlio mente”. O Júlio diz “nós dois mentimos”. As falas combinam com a linha marcada: verdadeiro ou falso?",
         "objectives": [
           {
             "key": "investigar",
@@ -6568,7 +6676,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Ana diz: “Beto mente”. Beto diz: “Ana e eu mentimos”. P indica que Ana fala a verdade e Q indica que Beto fala a verdade. A atribuição selecionada é coerente com as duas falas?\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
+        "startingInstructions": "A Helena diz “o Júlio mente”. O Júlio diz “nós dois mentimos”. As falas combinam com a linha marcada: verdadeiro ou falso?\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -6619,8 +6727,11 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Ana diz: “Beto mente”. Beto diz: “Ana e eu mentimos”. P indica que Ana fala a verdade e Q indica que Beto fala a verdade. A atribuição selecionada é coerente com as duas falas?",
-                    "hints": [],
+                    "prompt": "A Helena diz “o Júlio mente”. O Júlio diz “nós dois mentimos”. As falas combinam com a linha marcada: verdadeiro ou falso?",
+                    "hints": [
+                      "Na linha marcada, o Júlio mente. A fala da Helena, “o Júlio mente”, é verdadeira?",
+                      "Agora veja a do Júlio: “nós dois mentimos”. Ela combina com o que a linha diz dele?"
+                    ],
                     "kind": "lab",
                     "config": {
                       "launch": {
@@ -6631,7 +6742,7 @@
                       },
                       "activity": {
                         "title": "As falas combinam com os falantes?",
-                        "prompt": "Ana diz: “Beto mente”. Beto diz: “Ana e eu mentimos”. P indica que Ana fala a verdade e Q indica que Beto fala a verdade. A atribuição selecionada é coerente com as duas falas?",
+                        "prompt": "A Helena diz “o Júlio mente”. O Júlio diz “nós dois mentimos”. As falas combinam com a linha marcada: verdadeiro ou falso?",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -6653,7 +6764,7 @@
                         },
                         "activity": {
                           "title": "As falas combinam com os falantes?",
-                          "prompt": "Ana diz: “Beto mente”. Beto diz: “Ana e eu mentimos”. P indica que Ana fala a verdade e Q indica que Beto fala a verdade. A atribuição selecionada é coerente com as duas falas?",
+                          "prompt": "A Helena diz “o Júlio mente”. O Júlio diz “nós dois mentimos”. As falas combinam com a linha marcada: verdadeiro ou falso?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -6738,8 +6849,11 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Ana diz: “Beto mente”. Beto diz: “Ana e eu mentimos”. P indica que Ana fala a verdade e Q indica que Beto fala a verdade. A atribuição selecionada é coerente com as duas falas?",
-                    "hints": [],
+                    "prompt": "A Helena diz “o Júlio mente”. O Júlio diz “nós dois mentimos”. As falas combinam com a linha marcada: verdadeiro ou falso?",
+                    "hints": [
+                      "Na linha marcada, o Júlio mente. A fala da Helena, “o Júlio mente”, é verdadeira?",
+                      "Agora veja a do Júlio: “nós dois mentimos”. Ela combina com o que a linha diz dele?"
+                    ],
                     "kind": "lab",
                     "config": {
                       "launch": {
@@ -6750,7 +6864,7 @@
                       },
                       "activity": {
                         "title": "As falas combinam com os falantes?",
-                        "prompt": "Ana diz: “Beto mente”. Beto diz: “Ana e eu mentimos”. P indica que Ana fala a verdade e Q indica que Beto fala a verdade. A atribuição selecionada é coerente com as duas falas?",
+                        "prompt": "A Helena diz “o Júlio mente”. O Júlio diz “nós dois mentimos”. As falas combinam com a linha marcada: verdadeiro ou falso?",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -6772,7 +6886,7 @@
                         },
                         "activity": {
                           "title": "As falas combinam com os falantes?",
-                          "prompt": "Ana diz: “Beto mente”. Beto diz: “Ana e eu mentimos”. P indica que Ana fala a verdade e Q indica que Beto fala a verdade. A atribuição selecionada é coerente com as duas falas?",
+                          "prompt": "A Helena diz “o Júlio mente”. O Júlio diz “nós dois mentimos”. As falas combinam com a linha marcada: verdadeiro ou falso?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -6846,7 +6960,7 @@
               },
               "status": "reviewed",
               "rationale": "Relaciona a veracidade dos falantes aos conteúdos negados ou conjuntos de suas falas e testa consistência simultânea.",
-              "objective": "Investigar a situação proposta: Ana diz: “Beto mente”. Beto diz: “Ana e eu mentimos”. P indica que Ana fala a verdade e Q indica que Beto fala a verdade. A atribuição selecionada é coerente com as duas falas?",
+              "objective": "Investigar a situação proposta: A Helena diz “o Júlio mente”. O Júlio diz “nós dois mentimos”. As falas combinam com a linha marcada: verdadeiro ou falso?",
               "prerequisites": [
                 "Compreender as pistas ou hipóteses fornecidas e distinguir uma afirmação de sua negação."
               ],
@@ -6949,10 +7063,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Prove que a soma de três inteiros consecutivos é divisível por três. Depois diga se o produto deles também é divisível por três e por quê.",
+                    "prompt": "Some três inteiros seguidos, como 4 + 5 + 6. Por que a soma sempre se divide por 3? E o produto?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Chame os números de n, n + 1 e n + 2. Quanto dá a soma?",
+                      "Entre três números seguidos, quantos são múltiplos de 3?"
                     ],
                     "kind": "justification",
                     "config": {
@@ -6960,13 +7074,13 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "A soma é n+(n+1)+(n+2)=3(n+1). Entre três consecutivos há um múltiplo de três, então o produto também é divisível por três.",
+                      "sampleResponse": "A soma é n + (n + 1) + (n + 2) = 3 × (n + 1), que é múltiplo de 3. Entre três números seguidos há sempre um múltiplo de 3, então o produto também se divide por 3.",
                       "rubric": [
-                        "Representa os três consecutivos.",
-                        "Demonstra a soma.",
-                        "Justifica a existência de um fator múltiplo de três."
+                        "Escrevi os três números com uma letra?",
+                        "Mostrei que a soma é 3 vezes um número?",
+                        "Expliquei por que o produto também se divide por 3?"
                       ],
-                      "explanation": "A soma é n+(n+1)+(n+2)=3(n+1). Entre três consecutivos há um múltiplo de três, então o produto também é divisível por três."
+                      "explanation": "n + (n + 1) + (n + 2) = 3 × (n + 1). No produto, um dos três números é múltiplo de 3."
                     },
                     "representationTools": "math-board"
                   }
@@ -9111,10 +9225,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Em um triângulo, o ângulo externo num vértice é igual à soma dos dois internos não adjacentes. Prove essa relação.",
+                    "prompt": "Prolongue um lado de um triângulo. Por que o ângulo de fora é igual à soma dos dois ângulos de dentro que não encostam nele?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "O ângulo de fora e o de dentro, juntos, dão quantos graus?",
+                      "Os três de dentro também somam 180°. Compare as duas somas."
                     ],
                     "kind": "justification",
                     "config": {
@@ -9122,13 +9236,13 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "O externo e o interno adjacente somam 180°. Os três internos também somam 180°. Subtrair o adjacente nas duas expressões deixa a soma dos outros dois.",
+                      "sampleResponse": "O ângulo de fora e o vizinho dele somam 180°. Os três de dentro também somam 180°. Tirando o vizinho das duas somas, sobra o de fora de um lado e os outros dois do outro.",
                       "rubric": [
-                        "Usa suplementares.",
-                        "Usa a soma interna do triângulo.",
-                        "Relaciona as duas igualdades."
+                        "Disse que o de fora e o vizinho somam 180°?",
+                        "Disse que os três de dentro somam 180°?",
+                        "Comparei as duas somas?"
                       ],
-                      "explanation": "O externo e o interno adjacente somam 180°. Os três internos também somam 180°. Subtrair o adjacente nas duas expressões deixa a soma dos outros dois."
+                      "explanation": "As duas somas dão 180° e têm o mesmo ângulo vizinho. O que sobra é igual."
                     },
                     "representationTools": "math-board"
                   }
@@ -9267,10 +9381,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um colega afirma que qualquer triângulo de lados 6, 8 e 10 é retângulo. Justifique a conclusão sem depender do desenho.",
+                    "prompt": "Por que todo triângulo de lados 6, 8 e 10 é retângulo? Explique sem usar o desenho.",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Qual é o maior lado? Faça o quadrado dele.",
+                      "Some os quadrados dos outros dois: 36 + 64."
                     ],
                     "kind": "justification",
                     "config": {
@@ -9278,13 +9392,13 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "6²+8²=36+64=100=10². Pela recíproca de Pitágoras, o triângulo é retângulo, com hipotenusa 10.",
+                      "sampleResponse": "6² + 8² = 36 + 64 = 100, e 10² = 100. Quando os quadrados dos dois lados menores somam o quadrado do maior, o triângulo é retângulo. O ângulo reto fica em frente ao lado 10.",
                       "rubric": [
-                        "Identifica o maior lado.",
-                        "Confere a igualdade dos quadrados.",
-                        "Usa a recíproca e não uma aparência."
+                        "Achei o maior lado?",
+                        "Comparei 36 + 64 com 100?",
+                        "Concluí pelo teorema de Pitágoras, e não pelo desenho?"
                       ],
-                      "explanation": "6²+8²=36+64=100=10². Pela recíproca de Pitágoras, o triângulo é retângulo, com hipotenusa 10."
+                      "explanation": "36 + 64 = 100 = 10². Pelo teorema de Pitágoras, na volta, o triângulo é retângulo."
                     },
                     "representationTools": "math-board"
                   }

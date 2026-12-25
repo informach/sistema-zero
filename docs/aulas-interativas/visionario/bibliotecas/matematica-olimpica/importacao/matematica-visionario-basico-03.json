@@ -85,10 +85,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Entre 6 pessoas, quantos pares diferentes podem ser escolhidos, sem cargos?",
+                    "prompt": "De 6 pessoas, quantas duplas diferentes podem ser escolhidas? A ordem na dupla não importa.",
                     "hints": [
-                      "Confira ordem, repetição e restrições antes de escolher uma contagem.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "A primeira pessoa forma dupla com as outras 5. E a segunda, sem repetir a dupla que já existe?",
+                      "Cada pessoa tem 5 parceiros. Em 6 × 5, cada dupla aparece duas vezes."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -98,8 +98,29 @@
                     "solution": {
                       "value": 15.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "C(6,2)=6×5/2=15."
+                      "misreads": [
+                        {
+                          "value": 30,
+                          "feedback": "Você contou cada dupla duas vezes. A dupla AB é a mesma que BA."
+                        },
+                        {
+                          "value": 36,
+                          "feedback": "Você juntou pessoas com elas mesmas e repetiu duplas."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "5 são as duplas de uma pessoa só. Faltam as duplas entre as outras."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "Você fez 2 × 6. Conte com quem cada pessoa pode formar dupla."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "Essas são as duplas formadas ao mesmo tempo. A pergunta é de quantos jeitos dá para escolher uma dupla."
+                        }
+                      ],
+                      "explanation": "6 × 5 ÷ 2 = 15, porque AB e BA são a mesma dupla."
                     },
                     "representationTools": "math-board"
                   }
@@ -238,10 +259,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Entre 7 pessoas, quantos pares diferentes podem ser escolhidos, sem cargos?",
+                    "prompt": "De 7 pessoas, quantas duplas diferentes podem ser escolhidas? A ordem na dupla não importa.",
                     "hints": [
-                      "Confira ordem, repetição e restrições antes de escolher uma contagem.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "A primeira pessoa forma dupla com as outras 6. E a segunda, sem repetir a dupla que já existe?",
+                      "Cada pessoa tem 6 parceiros. Em 7 × 6, cada dupla aparece duas vezes."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -251,8 +272,29 @@
                     "solution": {
                       "value": 21.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "C(7,2)=7×6/2=21."
+                      "misreads": [
+                        {
+                          "value": 42,
+                          "feedback": "Você contou cada dupla duas vezes. A dupla AB é a mesma que BA."
+                        },
+                        {
+                          "value": 49,
+                          "feedback": "Você juntou pessoas com elas mesmas e repetiu duplas."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 são as duplas de uma pessoa só. Faltam as duplas entre as outras."
+                        },
+                        {
+                          "value": 14,
+                          "feedback": "Você fez 2 × 7. Conte com quem cada pessoa pode formar dupla."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "Essas são as duplas formadas ao mesmo tempo. A pergunta é de quantos jeitos dá para escolher uma dupla."
+                        }
+                      ],
+                      "explanation": "7 × 6 ÷ 2 = 21, porque AB e BA são a mesma dupla."
                     },
                     "representationTools": "math-board"
                   }
@@ -391,10 +433,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Entre 8 pessoas, quantos pares diferentes podem ser escolhidos, sem cargos?",
+                    "prompt": "De 8 pessoas, quantas duplas diferentes podem ser escolhidas? A ordem na dupla não importa.",
                     "hints": [
-                      "Confira ordem, repetição e restrições antes de escolher uma contagem.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "A primeira pessoa forma dupla com as outras 7. E a segunda, sem repetir a dupla que já existe?",
+                      "Cada pessoa tem 7 parceiros. Em 8 × 7, cada dupla aparece duas vezes."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -404,8 +446,29 @@
                     "solution": {
                       "value": 28.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "C(8,2)=8×7/2=28."
+                      "misreads": [
+                        {
+                          "value": 56,
+                          "feedback": "Você contou cada dupla duas vezes. A dupla AB é a mesma que BA."
+                        },
+                        {
+                          "value": 64,
+                          "feedback": "Você juntou pessoas com elas mesmas e repetiu duplas."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "7 são as duplas de uma pessoa só. Faltam as duplas entre as outras."
+                        },
+                        {
+                          "value": 16,
+                          "feedback": "Você fez 2 × 8. Conte com quem cada pessoa pode formar dupla."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "Essas são as duplas formadas ao mesmo tempo. A pergunta é de quantos jeitos dá para escolher uma dupla."
+                        }
+                      ],
+                      "explanation": "8 × 7 ÷ 2 = 28, porque AB e BA são a mesma dupla."
                     },
                     "representationTools": "math-board"
                   }
@@ -544,10 +607,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma urna tem 3 peças A e 3 peças B, todas com igual chance de retirada. Qual é a chance de A, como fração?",
+                    "prompt": "Uma urna tem 3 peças A e 3 peças B. Todas têm a mesma chance de sair. Qual é a chance de sair uma peça A? Responda com uma fração.",
                     "hints": [
-                      "Defina os resultados possíveis e confira se têm a mesma chance.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quantas peças há na urna, juntando A e B?",
+                      "São 6 peças ao todo, e 3 são A. Na fração, o total fica embaixo."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -557,8 +620,21 @@
                     "solution": {
                       "value": 0.5,
                       "tolerance": 1e-9,
-                      "misreads": [],
-                      "explanation": "Casos favoráveis=3; possíveis=6; chance=3/6."
+                      "misreads": [
+                        {
+                          "value": 1,
+                          "feedback": "Você comparou as peças A com as peças B. A chance compara A com todas as peças."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "3 é a quantidade de peças A. Falta comparar com o total."
+                        },
+                        {
+                          "value": 0.16666666666666666,
+                          "feedback": "Essa é a chance de sair uma peça escolhida. Há mais de uma peça A."
+                        }
+                      ],
+                      "explanation": "São 3 peças A em 6: 3/6 = 1/2."
                     },
                     "representationTools": "math-board"
                   }
@@ -697,10 +773,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma urna tem 4 peças A e 4 peças B, todas com igual chance de retirada. Qual é a chance de A, como fração?",
+                    "prompt": "Uma urna tem 3 peças A e 5 peças B. Todas têm a mesma chance de sair. Qual é a chance de sair uma peça A? Responda com uma fração.",
                     "hints": [
-                      "Defina os resultados possíveis e confira se têm a mesma chance.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quantas peças há na urna, juntando A e B?",
+                      "São 8 peças ao todo, e 3 são A. Na fração, o total fica embaixo."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -708,10 +784,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 0.5,
+                      "value": 0.375,
                       "tolerance": 1e-9,
-                      "misreads": [],
-                      "explanation": "Casos favoráveis=4; possíveis=8; chance=4/8."
+                      "misreads": [
+                        {
+                          "value": 0.6,
+                          "feedback": "Você comparou as peças A com as peças B. A chance compara A com todas as peças."
+                        },
+                        {
+                          "value": 0.625,
+                          "feedback": "Essa é a chance de sair B."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "3 é a quantidade de peças A. Falta comparar com o total."
+                        },
+                        {
+                          "value": 0.125,
+                          "feedback": "Essa é a chance de sair uma peça escolhida. Há mais de uma peça A."
+                        },
+                        {
+                          "value": 0.5,
+                          "feedback": "Só dá metade quando há a mesma quantidade de A e de B."
+                        }
+                      ],
+                      "explanation": "São 3 peças A em 8: 3/8."
                     },
                     "representationTools": "math-board"
                   }
@@ -850,10 +947,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma urna tem 5 peças A e 5 peças B, todas com igual chance de retirada. Qual é a chance de A, como fração?",
+                    "prompt": "Uma urna tem 6 peças A e 2 peças B. Todas têm a mesma chance de sair. Qual é a chance de sair uma peça A? Responda com uma fração.",
                     "hints": [
-                      "Defina os resultados possíveis e confira se têm a mesma chance.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quantas peças há na urna, juntando A e B?",
+                      "São 8 peças ao todo, e 6 são A. Na fração, o total fica embaixo."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -861,10 +958,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 0.5,
+                      "value": 0.75,
                       "tolerance": 1e-9,
-                      "misreads": [],
-                      "explanation": "Casos favoráveis=5; possíveis=10; chance=5/10."
+                      "misreads": [
+                        {
+                          "value": 3,
+                          "feedback": "Você comparou as peças A com as peças B. A chance compara A com todas as peças."
+                        },
+                        {
+                          "value": 0.25,
+                          "feedback": "Essa é a chance de sair B."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 é a quantidade de peças A. Falta comparar com o total."
+                        },
+                        {
+                          "value": 0.125,
+                          "feedback": "Essa é a chance de sair uma peça escolhida. Há mais de uma peça A."
+                        },
+                        {
+                          "value": 0.5,
+                          "feedback": "Só dá metade quando há a mesma quantidade de A e de B."
+                        }
+                      ],
+                      "explanation": "São 6 peças A em 8: 6/8 = 3/4."
                     },
                     "representationTools": "math-board"
                   }
@@ -1003,10 +1121,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma urna tem 6 peças A e 6 peças B, todas com igual chance de retirada. Qual é a chance de A, como fração?",
+                    "prompt": "Uma urna tem 4 peças A e 6 peças B. Todas têm a mesma chance de sair. Qual é a chance de sair uma peça A? Responda com uma fração.",
                     "hints": [
-                      "Defina os resultados possíveis e confira se têm a mesma chance.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quantas peças há na urna, juntando A e B?",
+                      "São 10 peças ao todo, e 4 são A. Na fração, o total fica embaixo."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1014,10 +1132,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 0.5,
+                      "value": 0.4,
                       "tolerance": 1e-9,
-                      "misreads": [],
-                      "explanation": "Casos favoráveis=6; possíveis=12; chance=6/12."
+                      "misreads": [
+                        {
+                          "value": 0.6666666666666666,
+                          "feedback": "Você comparou as peças A com as peças B. A chance compara A com todas as peças."
+                        },
+                        {
+                          "value": 0.6,
+                          "feedback": "Essa é a chance de sair B."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "4 é a quantidade de peças A. Falta comparar com o total."
+                        },
+                        {
+                          "value": 0.1,
+                          "feedback": "Essa é a chance de sair uma peça escolhida. Há mais de uma peça A."
+                        },
+                        {
+                          "value": 0.5,
+                          "feedback": "Só dá metade quando há a mesma quantidade de A e de B."
+                        }
+                      ],
+                      "explanation": "São 4 peças A em 10: 4/10 = 2/5."
                     },
                     "representationTools": "math-board"
                   }
@@ -1158,8 +1297,8 @@
                     "version": 1,
                     "prompt": "Um dado justo foi lançado e sabemos que saiu número par. Qual é a probabilidade de ter saído 6? Responda com uma fração.",
                     "hints": [
-                      "Atualize o conjunto de possibilidades pela informação recebida.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Se saiu um número par, quais faces ainda são possíveis?",
+                      "Podem ter saído 2, 4 ou 6. Quantas dessas três são a face 6?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1170,6 +1309,18 @@
                       "value": 0.3333333333333333,
                       "tolerance": 1e-9,
                       "misreads": [
+                        {
+                          "value": 0.16666666666666666,
+                          "feedback": "1/6 conta as seis faces. Já sabemos que saiu um número par."
+                        },
+                        {
+                          "value": 0.5,
+                          "feedback": "Essa é a chance de sair par. O par já saiu: qual é a chance de ele ser o 6?"
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "3 é a quantidade de faces pares. Escreva a chance como fração."
+                        },
                         {
                           "value": 0.3333,
                           "feedback": "O valor está certo, só que arredondado. Escreva em fração."
@@ -1183,7 +1334,7 @@
                           "feedback": "O valor está certo, só que arredondado. Escreva em fração."
                         }
                       ],
-                      "explanation": "O novo universo é {2,4,6}, três possibilidades equiprováveis."
+                      "explanation": "Sabendo que saiu par, sobram 2, 4 e 6, com a mesma chance. Só uma é o 6: 1/3."
                     },
                     "representationTools": "math-board"
                   }
@@ -1322,10 +1473,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Num triângulo retângulo, os catetos são 9 e 12. Qual é o seno do ângulo oposto ao cateto 9?",
+                    "prompt": "Num triângulo retângulo, os catetos medem 9 e 12. Qual é o seno do ângulo em frente ao cateto 9? Responda com uma fração.",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "O seno é o cateto oposto dividido pela hipotenusa. Primeiro, quanto mede a hipotenusa?",
+                      "9² + 12² = 225, então a hipotenusa mede 15. O cateto oposto mede 9."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1335,8 +1486,21 @@
                     "solution": {
                       "value": 0.6,
                       "tolerance": 1e-9,
-                      "misreads": [],
-                      "explanation": "A hipotenusa é 5a. Seno=oposto/hipotenusa=3/5."
+                      "misreads": [
+                        {
+                          "value": 0.75,
+                          "feedback": "Você dividiu um cateto pelo outro, que é a tangente. No seno, embaixo vai a hipotenusa."
+                        },
+                        {
+                          "value": 0.8,
+                          "feedback": "Esse é o cosseno. O cateto em frente ao ângulo é o de 9."
+                        },
+                        {
+                          "value": 1.6666666666666667,
+                          "feedback": "Você inverteu. No seno, a hipotenusa fica embaixo."
+                        }
+                      ],
+                      "explanation": "A hipotenusa mede 15, porque 9² + 12² = 225. O seno é 9/15 = 3/5."
                     },
                     "representationTools": "math-board"
                   }
@@ -1475,10 +1639,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Num triângulo retângulo, os catetos são 12 e 16. Qual é o seno do ângulo oposto ao cateto 12?",
+                    "prompt": "Num triângulo retângulo, os catetos medem 12 e 5. Qual é o seno do ângulo em frente ao cateto 12? Responda com uma fração.",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "O seno é o cateto oposto dividido pela hipotenusa. Primeiro, quanto mede a hipotenusa?",
+                      "12² + 5² = 169, então a hipotenusa mede 13. O cateto oposto mede 12."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1486,10 +1650,35 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 0.6,
+                      "value": 0.9230769230769231,
                       "tolerance": 1e-9,
-                      "misreads": [],
-                      "explanation": "A hipotenusa é 5a. Seno=oposto/hipotenusa=3/5."
+                      "misreads": [
+                        {
+                          "value": 2.4,
+                          "feedback": "Você dividiu um cateto pelo outro, que é a tangente. No seno, embaixo vai a hipotenusa."
+                        },
+                        {
+                          "value": 0.38461538461538464,
+                          "feedback": "Esse é o cosseno. O cateto em frente ao ângulo é o de 12."
+                        },
+                        {
+                          "value": 1.0833333333333333,
+                          "feedback": "Você inverteu. No seno, a hipotenusa fica embaixo."
+                        },
+                        {
+                          "value": 0.9231,
+                          "feedback": "O valor está certo, só que arredondado. Escreva em fração."
+                        },
+                        {
+                          "value": 0.923,
+                          "feedback": "O valor está certo, só que arredondado. Escreva em fração."
+                        },
+                        {
+                          "value": 0.92,
+                          "feedback": "O valor está certo, só que arredondado. Escreva em fração."
+                        }
+                      ],
+                      "explanation": "A hipotenusa mede 13, porque 12² + 5² = 169. O seno é 12/13."
                     },
                     "representationTools": "math-board"
                   }
@@ -1628,10 +1817,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Num triângulo retângulo, os catetos são 15 e 20. Qual é o seno do ângulo oposto ao cateto 15?",
+                    "prompt": "Num triângulo retângulo, os catetos medem 8 e 15. Qual é o seno do ângulo em frente ao cateto 8? Responda com uma fração.",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "O seno é o cateto oposto dividido pela hipotenusa. Primeiro, quanto mede a hipotenusa?",
+                      "8² + 15² = 289, então a hipotenusa mede 17. O cateto oposto mede 8."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1639,10 +1828,35 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 0.6,
+                      "value": 0.47058823529411764,
                       "tolerance": 1e-9,
-                      "misreads": [],
-                      "explanation": "A hipotenusa é 5a. Seno=oposto/hipotenusa=3/5."
+                      "misreads": [
+                        {
+                          "value": 0.5333333333333333,
+                          "feedback": "Você dividiu um cateto pelo outro, que é a tangente. No seno, embaixo vai a hipotenusa."
+                        },
+                        {
+                          "value": 0.8823529411764706,
+                          "feedback": "Esse é o cosseno. O cateto em frente ao ângulo é o de 8."
+                        },
+                        {
+                          "value": 0.4706,
+                          "feedback": "O valor está certo, só que arredondado. Escreva em fração."
+                        },
+                        {
+                          "value": 0.471,
+                          "feedback": "O valor está certo, só que arredondado. Escreva em fração."
+                        },
+                        {
+                          "value": 0.47,
+                          "feedback": "O valor está certo, só que arredondado. Escreva em fração."
+                        },
+                        {
+                          "value": 0.4705,
+                          "feedback": "O valor está certo, só que arredondado. Escreva em fração."
+                        }
+                      ],
+                      "explanation": "A hipotenusa mede 17, porque 8² + 15² = 289. O seno é 8/17."
                     },
                     "representationTools": "math-board"
                   }
@@ -1781,10 +1995,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Num triângulo retângulo, os catetos são 18 e 24. Qual é o seno do ângulo oposto ao cateto 18?",
+                    "prompt": "Num triângulo retângulo, os catetos medem 20 e 21. Qual é o seno do ângulo em frente ao cateto 20? Responda com uma fração.",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "O seno é o cateto oposto dividido pela hipotenusa. Primeiro, quanto mede a hipotenusa?",
+                      "20² + 21² = 841, então a hipotenusa mede 29. O cateto oposto mede 20."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1792,10 +2006,35 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 0.6,
+                      "value": 0.6896551724137931,
                       "tolerance": 1e-9,
-                      "misreads": [],
-                      "explanation": "A hipotenusa é 5a. Seno=oposto/hipotenusa=3/5."
+                      "misreads": [
+                        {
+                          "value": 0.9523809523809523,
+                          "feedback": "Você dividiu um cateto pelo outro, que é a tangente. No seno, embaixo vai a hipotenusa."
+                        },
+                        {
+                          "value": 0.7241379310344828,
+                          "feedback": "Esse é o cosseno. O cateto em frente ao ângulo é o de 20."
+                        },
+                        {
+                          "value": 0.6897,
+                          "feedback": "O valor está certo, só que arredondado. Escreva em fração."
+                        },
+                        {
+                          "value": 0.69,
+                          "feedback": "O valor está certo, só que arredondado. Escreva em fração."
+                        },
+                        {
+                          "value": 0.689,
+                          "feedback": "O valor está certo, só que arredondado. Escreva em fração."
+                        },
+                        {
+                          "value": 0.68,
+                          "feedback": "O valor está certo, só que arredondado. Escreva em fração."
+                        }
+                      ],
+                      "explanation": "A hipotenusa mede 29, porque 20² + 21² = 841. O seno é 20/29."
                     },
                     "representationTools": "math-board"
                   }
@@ -1934,10 +2173,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um bloco retangular tem dimensões 3, 3 e 2. Qual é seu volume?",
+                    "prompt": "Um bloco retangular mede 3 por 3 por 2. Qual é o volume dele?",
                     "hints": [
-                      "Identifique base, altura perpendicular e a grandeza pedida.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Calcule a área da base: 3 × 3.",
+                      "A base tem 9. Multiplique pela altura, 2."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1947,8 +2186,25 @@
                     "solution": {
                       "value": 18.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "V=3×3×2=18."
+                      "misreads": [
+                        {
+                          "value": 9,
+                          "feedback": "9 é a área da base. Falta multiplicar pela altura, 2."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "Você somou as medidas. O volume multiplica as três."
+                        },
+                        {
+                          "value": 42,
+                          "feedback": "Essa é a área das seis faces. O volume é o que cabe dentro."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "Você multiplicou 3 × 2 × 2. São duas medidas 3 e uma medida 2."
+                        }
+                      ],
+                      "explanation": "3 × 3 × 2 = 18."
                     },
                     "representationTools": "math-board"
                   }
@@ -2087,10 +2343,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um bloco retangular tem dimensões 4, 4 e 2. Qual é seu volume?",
+                    "prompt": "Um bloco retangular mede 4 por 4 por 2. Qual é o volume dele?",
                     "hints": [
-                      "Identifique base, altura perpendicular e a grandeza pedida.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Calcule a área da base: 4 × 4.",
+                      "A base tem 16. Multiplique pela altura, 2."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2100,8 +2356,21 @@
                     "solution": {
                       "value": 32.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "V=4×4×2=32."
+                      "misreads": [
+                        {
+                          "value": 16,
+                          "feedback": "16 é a área da base. Falta multiplicar pela altura, 2."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "Você somou as medidas. O volume multiplica as três."
+                        },
+                        {
+                          "value": 64,
+                          "feedback": "Essa é a área das seis faces. O volume é o que cabe dentro."
+                        }
+                      ],
+                      "explanation": "4 × 4 × 2 = 32."
                     },
                     "representationTools": "math-board"
                   }
@@ -2240,10 +2509,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um bloco retangular tem dimensões 5, 5 e 2. Qual é seu volume?",
+                    "prompt": "Um bloco retangular mede 5 por 5 por 2. Qual é o volume dele?",
                     "hints": [
-                      "Identifique base, altura perpendicular e a grandeza pedida.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Calcule a área da base: 5 × 5.",
+                      "A base tem 25. Multiplique pela altura, 2."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2253,8 +2522,25 @@
                     "solution": {
                       "value": 50.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "V=5×5×2=50."
+                      "misreads": [
+                        {
+                          "value": 25,
+                          "feedback": "25 é a área da base. Falta multiplicar pela altura, 2."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "Você somou as medidas. O volume multiplica as três."
+                        },
+                        {
+                          "value": 90,
+                          "feedback": "Essa é a área das seis faces. O volume é o que cabe dentro."
+                        },
+                        {
+                          "value": 20,
+                          "feedback": "Você multiplicou 5 × 2 × 2. São duas medidas 5 e uma medida 2."
+                        }
+                      ],
+                      "explanation": "5 × 5 × 2 = 50."
                     },
                     "representationTools": "math-board"
                   }
@@ -2393,10 +2679,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um bloco retangular tem dimensões 6, 6 e 2. Qual é seu volume?",
+                    "prompt": "Um bloco retangular mede 6 por 6 por 2. Qual é o volume dele?",
                     "hints": [
-                      "Identifique base, altura perpendicular e a grandeza pedida.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Calcule a área da base: 6 × 6.",
+                      "A base tem 36. Multiplique pela altura, 2."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2406,8 +2692,25 @@
                     "solution": {
                       "value": 72.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "V=6×6×2=72."
+                      "misreads": [
+                        {
+                          "value": 36,
+                          "feedback": "36 é a área da base. Falta multiplicar pela altura, 2."
+                        },
+                        {
+                          "value": 14,
+                          "feedback": "Você somou as medidas. O volume multiplica as três."
+                        },
+                        {
+                          "value": 120,
+                          "feedback": "Essa é a área das seis faces. O volume é o que cabe dentro."
+                        },
+                        {
+                          "value": 24,
+                          "feedback": "Você multiplicou 6 × 2 × 2. São duas medidas 6 e uma medida 2."
+                        }
+                      ],
+                      "explanation": "6 × 6 × 2 = 72."
                     },
                     "representationTools": "math-board"
                   }
@@ -2546,10 +2849,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é a distância da origem ao ponto (2,3,6)?",
+                    "prompt": "Qual é a distância do ponto (0, 0, 0) até o ponto (2, 3, 6)?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Some os quadrados das três coordenadas: 2² + 3² + 6².",
+                      "4 + 9 + 36 = 49. Agora tire a raiz."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2559,8 +2862,29 @@
                     "solution": {
                       "value": 7.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Raiz de 2²+3²+6²=raiz de 49=7."
+                      "misreads": [
+                        {
+                          "value": 49,
+                          "feedback": "49 é o quadrado da distância. Falta tirar a raiz."
+                        },
+                        {
+                          "value": 11,
+                          "feedback": "Você somou as três coordenadas. A distância em linha reta é menor."
+                        },
+                        {
+                          "value": 3.61,
+                          "feedback": "Essa é a distância só no chão, com 2 e 3. Falta usar o 6."
+                        },
+                        {
+                          "value": 3.6,
+                          "feedback": "Essa é a distância só no chão, com 2 e 3. Falta usar o 6."
+                        },
+                        {
+                          "value": 36,
+                          "feedback": "36 é o volume da caixa de lados 2, 3 e 6."
+                        }
+                      ],
+                      "explanation": "√(2² + 3² + 6²) = √49 = 7."
                     },
                     "representationTools": "math-board"
                   }
@@ -2699,10 +3023,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "f(x)=3x é definida nos reais. Quanto vale f(3)?",
+                    "prompt": "Se f(x) = 3x, quanto vale f(3)?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "f(3) pede para trocar x por 3. O que quer dizer 3x?",
+                      "3x é 3 vezes x. Quanto é 3 vezes 3?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2712,8 +3036,25 @@
                     "solution": {
                       "value": 9.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "3×3=9."
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "3x quer dizer 3 vezes x. Você somou 3 e 3."
+                        },
+                        {
+                          "value": 33,
+                          "feedback": "3x não é o 3 ao lado do 3. É 3 vezes x."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "3 é a entrada. Falta multiplicar por 3."
+                        },
+                        {
+                          "value": 27,
+                          "feedback": "Você fez 3 × 3 × 3. A regra é 3 vezes x."
+                        }
+                      ],
+                      "explanation": "f(3) = 3 × 3 = 9."
                     },
                     "representationTools": "math-board"
                   }
@@ -2852,10 +3193,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "f(x)=3x é definida nos reais. Quanto vale f(4)?",
+                    "prompt": "Se f(x) = 3x, quanto vale f(4)?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "f(4) pede para trocar x por 4. O que quer dizer 3x?",
+                      "3x é 3 vezes x. Quanto é 3 vezes 4?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2865,8 +3206,25 @@
                     "solution": {
                       "value": 12.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "3×4=12."
+                      "misreads": [
+                        {
+                          "value": 7,
+                          "feedback": "3x quer dizer 3 vezes x. Você somou 3 e 4."
+                        },
+                        {
+                          "value": 34,
+                          "feedback": "3x não é o 3 ao lado do 4. É 3 vezes x."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "4 é a entrada. Falta multiplicar por 3."
+                        },
+                        {
+                          "value": 64,
+                          "feedback": "Você fez 4 × 4 × 4. A regra é 3 vezes x."
+                        }
+                      ],
+                      "explanation": "f(4) = 3 × 4 = 12."
                     },
                     "representationTools": "math-board"
                   }
@@ -3005,10 +3363,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "f(x)=3x é definida nos reais. Quanto vale f(5)?",
+                    "prompt": "Se f(x) = 3x, quanto vale f(5)?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "f(5) pede para trocar x por 5. O que quer dizer 3x?",
+                      "3x é 3 vezes x. Quanto é 3 vezes 5?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3018,8 +3376,25 @@
                     "solution": {
                       "value": 15.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "3×5=15."
+                      "misreads": [
+                        {
+                          "value": 8,
+                          "feedback": "3x quer dizer 3 vezes x. Você somou 3 e 5."
+                        },
+                        {
+                          "value": 35,
+                          "feedback": "3x não é o 3 ao lado do 5. É 3 vezes x."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "5 é a entrada. Falta multiplicar por 3."
+                        },
+                        {
+                          "value": 125,
+                          "feedback": "Você fez 5 × 5 × 5. A regra é 3 vezes x."
+                        }
+                      ],
+                      "explanation": "f(5) = 3 × 5 = 15."
                     },
                     "representationTools": "math-board"
                   }
@@ -3158,10 +3533,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "f(x)=3x é definida nos reais. Quanto vale f(6)?",
+                    "prompt": "Se f(x) = 3x, quanto vale f(6)?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "f(6) pede para trocar x por 6. O que quer dizer 3x?",
+                      "3x é 3 vezes x. Quanto é 3 vezes 6?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3171,8 +3546,25 @@
                     "solution": {
                       "value": 18.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "3×6=18."
+                      "misreads": [
+                        {
+                          "value": 9,
+                          "feedback": "3x quer dizer 3 vezes x. Você somou 3 e 6."
+                        },
+                        {
+                          "value": 36,
+                          "feedback": "3x não é o 3 ao lado do 6. É 3 vezes x."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 é a entrada. Falta multiplicar por 3."
+                        },
+                        {
+                          "value": 216,
+                          "feedback": "Você fez 6 × 6 × 6. A regra é 3 vezes x."
+                        }
+                      ],
+                      "explanation": "f(6) = 3 × 6 = 18."
                     },
                     "representationTools": "math-board"
                   }
@@ -3311,10 +3703,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma operação retira duas peças de uma coleção. A paridade da quantidade muda?",
+                    "prompt": "Você tira duas peças de um monte. O total pode passar de par para ímpar? Explique.",
                     "hints": [
-                      "Compare uma operação com a propriedade que ela pode preservar.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Comece com 12 e tire duas. Depois comece com 13. O que acontece?",
+                      "As peças ficam em duplas. Quando sai uma dupla, a peça sozinha muda?"
                     ],
                     "kind": "justification",
                     "config": {
@@ -3322,9 +3714,12 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Não. Subtrair dois conserva o resto na divisão por dois.",
-                      "rubric": ["Relaciona a operação à paridade."],
-                      "explanation": "Não. Subtrair dois conserva o resto na divisão por dois."
+                      "sampleResponse": "Não. Um número é par quando forma duplas sem sobra. Tirar duas peças tira uma dupla inteira, e a sobra não muda.",
+                      "rubric": [
+                        "Disse que par continua par?",
+                        "Expliquei que sai uma dupla, e a sobra não muda?"
+                      ],
+                      "explanation": "Não. Um número é par quando forma duplas sem sobra. Tirar duas peças tira uma dupla inteira, e a sobra não muda."
                     },
                     "representationTools": "math-board"
                   }
@@ -3463,10 +3858,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Todos os cartões triangulares são listrados. Um cartão é triangular. O que se pode concluir?",
+                    "prompt": "Todos os cartões triangulares são listrados. Um cartão é triangular. O que dá para concluir?",
                     "hints": [
-                      "Confira cada pista sem trocar possível por necessário.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Toque em “Triângulo liso”. Esse cartão respeita a regra?",
+                      "A regra vale para todo cartão triangular. O que ela diz deste?"
                     ],
                     "kind": "justification",
                     "config": {
@@ -3474,9 +3869,12 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Ele é listrado.",
-                      "rubric": ["Aplica a implicação na direção dada."],
-                      "explanation": "Ele é listrado."
+                      "sampleResponse": "Ele é listrado. A regra vale para todo cartão triangular, e este é triangular.",
+                      "rubric": [
+                        "Disse que o cartão é listrado?",
+                        "Usei a regra dos cartões triangulares?"
+                      ],
+                      "explanation": "Ele é listrado. A regra vale para todo cartão triangular, e este é triangular."
                     },
                     "representationTools": "math-board"
                   }
@@ -3615,10 +4013,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma tabela tem frequências 3, 3 e 3 em categorias exclusivas. Qual é o total?",
+                    "prompt": "Numa votação, A teve 3 votos, B teve 3 e C teve 3. Cada pessoa votou uma vez. Quantas pessoas votaram?",
                     "hints": [
-                      "Leia categorias, unidade e escala antes de comparar números.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Cada pessoa votou uma vez, então cada voto é uma pessoa.",
+                      "Some os votos de A e de B: 3 + 3. Depois junte os de C."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3628,8 +4026,17 @@
                     "solution": {
                       "value": 9.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Somando as três frequências: 9."
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "Faltou somar os votos de C."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "3 são as opções. A pergunta é quantas pessoas votaram."
+                        }
+                      ],
+                      "explanation": "3 + 3 + 3 = 9."
                     },
                     "representationTools": "math-board"
                   }
@@ -3768,10 +4175,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma tabela tem frequências 4, 4 e 3 em categorias exclusivas. Qual é o total?",
+                    "prompt": "Numa votação, A teve 4 votos, B teve 4 e C teve 3. Cada pessoa votou uma vez. Quantas pessoas votaram?",
                     "hints": [
-                      "Leia categorias, unidade e escala antes de comparar números.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Cada pessoa votou uma vez, então cada voto é uma pessoa.",
+                      "Some os votos de A e de B: 4 + 4. Depois junte os de C."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3781,8 +4188,25 @@
                     "solution": {
                       "value": 11.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Somando as três frequências: 11."
+                      "misreads": [
+                        {
+                          "value": 8,
+                          "feedback": "Faltou somar os votos de C."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "Você somou duas barras só. A e B têm a mesma altura, mas são votos diferentes."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "3 são as opções. A pergunta é quantas pessoas votaram."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "4 são os votos só de A."
+                        }
+                      ],
+                      "explanation": "4 + 4 + 3 = 11."
                     },
                     "representationTools": "math-board"
                   }
@@ -3921,10 +4345,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma tabela tem frequências 5, 5 e 3 em categorias exclusivas. Qual é o total?",
+                    "prompt": "Numa votação, A teve 5 votos, B teve 5 e C teve 3. Cada pessoa votou uma vez. Quantas pessoas votaram?",
                     "hints": [
-                      "Leia categorias, unidade e escala antes de comparar números.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Cada pessoa votou uma vez, então cada voto é uma pessoa.",
+                      "Some os votos de A e de B: 5 + 5. Depois junte os de C."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3934,8 +4358,25 @@
                     "solution": {
                       "value": 13.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Somando as três frequências: 13."
+                      "misreads": [
+                        {
+                          "value": 10,
+                          "feedback": "Faltou somar os votos de C."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "Você somou duas barras só. A e B têm a mesma altura, mas são votos diferentes."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "3 são as opções. A pergunta é quantas pessoas votaram."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "5 são os votos só de A."
+                        }
+                      ],
+                      "explanation": "5 + 5 + 3 = 13."
                     },
                     "representationTools": "math-board"
                   }
@@ -4074,10 +4515,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma tabela tem frequências 6, 6 e 3 em categorias exclusivas. Qual é o total?",
+                    "prompt": "Numa votação, A teve 6 votos, B teve 6 e C teve 3. Cada pessoa votou uma vez. Quantas pessoas votaram?",
                     "hints": [
-                      "Leia categorias, unidade e escala antes de comparar números.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Cada pessoa votou uma vez, então cada voto é uma pessoa.",
+                      "Some os votos de A e de B: 6 + 6. Depois junte os de C."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4087,8 +4528,25 @@
                     "solution": {
                       "value": 15.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Somando as três frequências: 15."
+                      "misreads": [
+                        {
+                          "value": 12,
+                          "feedback": "Faltou somar os votos de C."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "Você somou duas barras só. A e B têm a mesma altura, mas são votos diferentes."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "3 são as opções. A pergunta é quantas pessoas votaram."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 são os votos só de A."
+                        }
+                      ],
+                      "explanation": "6 + 6 + 3 = 15."
                     },
                     "representationTools": "math-board"
                   }
@@ -4227,10 +4685,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "x+y=9 e x−y=3. Quanto vale x?",
+                    "prompt": "x + y = 9 e x − y = 3. Quanto vale x?",
                     "hints": [
-                      "Confira o mesmo par de valores nas duas condições.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Escolha dois números que somam 9. A diferença entre eles dá 3?",
+                      "Some as duas linhas: o y some, e fica 2x = 9 + 3."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4240,8 +4698,25 @@
                     "solution": {
                       "value": 6.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Somando, 2x=12, então x=6."
+                      "misreads": [
+                        {
+                          "value": 3,
+                          "feedback": "3 é o valor de y. A pergunta é o x."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "12 é a soma das duas linhas, que dá 2x. Falta dividir por 2."
+                        },
+                        {
+                          "value": 4.5,
+                          "feedback": "Metade de 9 só daria certo se x e y fossem iguais."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "Com x = 8, y seria 1, e a diferença não daria 3."
+                        }
+                      ],
+                      "explanation": "Somando as duas linhas, 2x = 12. Então x = 6, e y = 3."
                     },
                     "representationTools": "math-board"
                   }
@@ -4380,10 +4855,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "x+y=12 e x−y=4. Quanto vale x?",
+                    "prompt": "x + y = 11 e x − y = 5. Quanto vale x?",
                     "hints": [
-                      "Confira o mesmo par de valores nas duas condições.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Escolha dois números que somam 11. A diferença entre eles dá 5?",
+                      "Some as duas linhas: o y some, e fica 2x = 11 + 5."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4393,8 +4868,29 @@
                     "solution": {
                       "value": 8.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Somando, 2x=16, então x=8."
+                      "misreads": [
+                        {
+                          "value": 3,
+                          "feedback": "3 é o valor de y. A pergunta é o x."
+                        },
+                        {
+                          "value": 16,
+                          "feedback": "16 é a soma das duas linhas, que dá 2x. Falta dividir por 2."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "Tirando uma linha da outra você achou 2y = 6. A pergunta é o x."
+                        },
+                        {
+                          "value": 5.5,
+                          "feedback": "Metade de 11 só daria certo se x e y fossem iguais."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "Com x = 10, y seria 1, e a diferença não daria 5."
+                        }
+                      ],
+                      "explanation": "Somando as duas linhas, 2x = 16. Então x = 8, e y = 3."
                     },
                     "representationTools": "math-board"
                   }
@@ -4533,10 +5029,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "x+y=15 e x−y=5. Quanto vale x?",
+                    "prompt": "x + y = 14 e x − y = 4. Quanto vale x?",
                     "hints": [
-                      "Confira o mesmo par de valores nas duas condições.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Escolha dois números que somam 14. A diferença entre eles dá 4?",
+                      "Some as duas linhas: o y some, e fica 2x = 14 + 4."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4544,10 +5040,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 10.0,
+                      "value": 9,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Somando, 2x=20, então x=10."
+                      "misreads": [
+                        {
+                          "value": 5,
+                          "feedback": "5 é o valor de y. A pergunta é o x."
+                        },
+                        {
+                          "value": 18,
+                          "feedback": "18 é a soma das duas linhas, que dá 2x. Falta dividir por 2."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "Tirando uma linha da outra você achou 2y = 10. A pergunta é o x."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "Metade de 14 só daria certo se x e y fossem iguais."
+                        },
+                        {
+                          "value": 13,
+                          "feedback": "Com x = 13, y seria 1, e a diferença não daria 4."
+                        }
+                      ],
+                      "explanation": "Somando as duas linhas, 2x = 18. Então x = 9, e y = 5."
                     },
                     "representationTools": "math-board"
                   }
@@ -4686,10 +5203,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "x+y=18 e x−y=6. Quanto vale x?",
+                    "prompt": "x + y = 17 e x − y = 7. Quanto vale x?",
                     "hints": [
-                      "Confira o mesmo par de valores nas duas condições.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Escolha dois números que somam 17. A diferença entre eles dá 7?",
+                      "Some as duas linhas: o y some, e fica 2x = 17 + 7."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4699,8 +5216,29 @@
                     "solution": {
                       "value": 12.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Somando, 2x=24, então x=12."
+                      "misreads": [
+                        {
+                          "value": 5,
+                          "feedback": "5 é o valor de y. A pergunta é o x."
+                        },
+                        {
+                          "value": 24,
+                          "feedback": "24 é a soma das duas linhas, que dá 2x. Falta dividir por 2."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "Tirando uma linha da outra você achou 2y = 10. A pergunta é o x."
+                        },
+                        {
+                          "value": 8.5,
+                          "feedback": "Metade de 17 só daria certo se x e y fossem iguais."
+                        },
+                        {
+                          "value": 16,
+                          "feedback": "Com x = 16, y seria 1, e a diferença não daria 7."
+                        }
+                      ],
+                      "explanation": "Somando as duas linhas, 2x = 24. Então x = 12, e y = 5."
                     },
                     "representationTools": "math-board"
                   }
@@ -4839,10 +5377,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma máquina dobra a entrada e soma 3. Qual saída produz a entrada 3?",
+                    "prompt": "Uma máquina dobra o número que entra e depois soma 3. Se entra 5, que número sai?",
                     "hints": [
-                      "Registre o estado a cada ação e respeite a ordem e a parada.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "No quadro, ponha 5 na entrada. O que a máquina faz primeiro?",
+                      "O dobro de 5 é 10. Falta somar 3."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4850,10 +5388,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 9.0,
+                      "value": 13,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Primeiro 2×3, depois +3: 9."
+                      "misreads": [
+                        {
+                          "value": 16,
+                          "feedback": "Você somou 3 antes de dobrar. Primeiro dobre, depois some."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "Você só dobrou. Falta somar 3."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "Você só somou. Falta dobrar o número que entrou."
+                        },
+                        {
+                          "value": 28,
+                          "feedback": "Dobrar é multiplicar por 2. Você fez 5 × 5."
+                        }
+                      ],
+                      "explanation": "Primeiro 2 × 5 = 10. Depois 10 + 3 = 13."
                     },
                     "representationTools": "math-board"
                   }
@@ -4992,10 +5547,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma máquina dobra a entrada e soma 4. Qual saída produz a entrada 4?",
+                    "prompt": "Uma máquina dobra o número que entra e depois soma 4. Se entra 3, que número sai?",
                     "hints": [
-                      "Registre o estado a cada ação e respeite a ordem e a parada.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "No quadro, ponha 3 na entrada. O que a máquina faz primeiro?",
+                      "O dobro de 3 é 6. Falta somar 4."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5003,10 +5558,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 12.0,
+                      "value": 10,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Primeiro 2×4, depois +4: 12."
+                      "misreads": [
+                        {
+                          "value": 14,
+                          "feedback": "Você somou 4 antes de dobrar. Primeiro dobre, depois some."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "Você só dobrou. Falta somar 4."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "Você só somou. Falta dobrar o número que entrou."
+                        },
+                        {
+                          "value": 13,
+                          "feedback": "Dobrar é multiplicar por 2. Você fez 3 × 3."
+                        }
+                      ],
+                      "explanation": "Primeiro 2 × 3 = 6. Depois 6 + 4 = 10."
                     },
                     "representationTools": "math-board"
                   }
@@ -5145,10 +5717,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma máquina dobra a entrada e soma 5. Qual saída produz a entrada 5?",
+                    "prompt": "Uma máquina dobra o número que entra e depois soma 5. Se entra 4, que número sai?",
                     "hints": [
-                      "Registre o estado a cada ação e respeite a ordem e a parada.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "No quadro, ponha 4 na entrada. O que a máquina faz primeiro?",
+                      "O dobro de 4 é 8. Falta somar 5."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5156,10 +5728,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 15.0,
+                      "value": 13,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Primeiro 2×5, depois +5: 15."
+                      "misreads": [
+                        {
+                          "value": 18,
+                          "feedback": "Você somou 5 antes de dobrar. Primeiro dobre, depois some."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "Você só dobrou. Falta somar 5."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "Você só somou. Falta dobrar o número que entrou."
+                        },
+                        {
+                          "value": 21,
+                          "feedback": "Dobrar é multiplicar por 2. Você fez 4 × 4."
+                        }
+                      ],
+                      "explanation": "Primeiro 2 × 4 = 8. Depois 8 + 5 = 13."
                     },
                     "representationTools": "math-board"
                   }
@@ -5298,10 +5887,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma máquina dobra a entrada e soma 6. Qual saída produz a entrada 6?",
+                    "prompt": "Uma máquina dobra o número que entra e depois soma 6. Se entra 2, que número sai?",
                     "hints": [
-                      "Registre o estado a cada ação e respeite a ordem e a parada.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "No quadro, ponha 2 na entrada. O que a máquina faz primeiro?",
+                      "O dobro de 2 é 4. Falta somar 6."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5309,10 +5898,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 18.0,
+                      "value": 10,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Primeiro 2×6, depois +6: 18."
+                      "misreads": [
+                        {
+                          "value": 16,
+                          "feedback": "Você somou 6 antes de dobrar. Primeiro dobre, depois some."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "Você só dobrou. Falta somar 6."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "Você só somou. Falta dobrar o número que entrou."
+                        }
+                      ],
+                      "explanation": "Primeiro 2 × 2 = 4. Depois 4 + 6 = 10."
                     },
                     "representationTools": "math-board"
                   }

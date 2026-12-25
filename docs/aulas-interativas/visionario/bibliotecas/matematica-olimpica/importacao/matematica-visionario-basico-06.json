@@ -87,8 +87,8 @@
                     "version": 1,
                     "prompt": "Qual é o maior número de três algarismos formado usando 0, 5 e 6 uma única vez?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "A centena é a casa que vale mais. Qual algarismo deve ficar nela?",
+                      "O 6 fica na centena. Agora escolha entre 5 e 0 para a dezena."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -98,8 +98,25 @@
                     "solution": {
                       "value": 650.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "A centena recebe 6, a dezena 5 e a unidade zero."
+                      "misreads": [
+                        {
+                          "value": 605,
+                          "feedback": "O 6 na centena está certo. Na dezena cabe um algarismo maior que 0."
+                        },
+                        {
+                          "value": 560,
+                          "feedback": "Comece pela casa que vale mais, a centena. Qual é o maior dos três algarismos?"
+                        },
+                        {
+                          "value": 506,
+                          "feedback": "Esse é o menor número de três algarismos. A pergunta pede o maior."
+                        },
+                        {
+                          "value": 65,
+                          "feedback": "Esse número tem só dois algarismos. Use também o 0."
+                        }
+                      ],
+                      "explanation": "A centena recebe 6, a dezena recebe 5 e a unidade recebe 0: 650."
                     },
                     "representationTools": "math-board"
                   }
@@ -240,8 +257,8 @@
                     "version": 1,
                     "prompt": "Qual é o maior número de três algarismos formado usando 0, 6 e 7 uma única vez?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "A centena é a casa que vale mais. Qual algarismo deve ficar nela?",
+                      "O 7 fica na centena. Agora escolha entre 6 e 0 para a dezena."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -251,8 +268,25 @@
                     "solution": {
                       "value": 760.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "A centena recebe 7, a dezena 6 e a unidade zero."
+                      "misreads": [
+                        {
+                          "value": 706,
+                          "feedback": "O 7 na centena está certo. Na dezena cabe um algarismo maior que 0."
+                        },
+                        {
+                          "value": 670,
+                          "feedback": "Comece pela casa que vale mais, a centena. Qual é o maior dos três algarismos?"
+                        },
+                        {
+                          "value": 607,
+                          "feedback": "Esse é o menor número de três algarismos. A pergunta pede o maior."
+                        },
+                        {
+                          "value": 76,
+                          "feedback": "Esse número tem só dois algarismos. Use também o 0."
+                        }
+                      ],
+                      "explanation": "A centena recebe 7, a dezena recebe 6 e a unidade recebe 0: 760."
                     },
                     "representationTools": "math-board"
                   }
@@ -391,10 +425,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Calcule 1237+2338, mostrando as trocas entre ordens.",
+                    "prompt": "Quanto é 1237 + 2338? Monte a conta no quadro, coluna por coluna.",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Comece pelas unidades: 7 + 8 = 15. O que fica nas unidades e o que vai para as dezenas?",
+                      "Nas dezenas, some 3 + 3 e mais 1 que veio das unidades."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -404,8 +438,21 @@
                     "solution": {
                       "value": 3575.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Unidades: 7+8=15, que se trocam por uma dezena e cinco unidades. Somando as ordens, o total é 3575."
+                      "misreads": [
+                        {
+                          "value": 3565,
+                          "feedback": "Nas unidades, 7 + 8 = 15. Faltou levar uma dezena para a coluna do lado."
+                        },
+                        {
+                          "value": 1101,
+                          "feedback": "Essa é a diferença entre os dois números. A pergunta é a soma."
+                        },
+                        {
+                          "value": 35615,
+                          "feedback": "Você escreveu o 15 inteiro na casa das unidades. Ali cabe só um algarismo."
+                        }
+                      ],
+                      "explanation": "Unidades: 7 + 8 = 15, que são 1 dezena e 5 unidades. Somando as outras colunas, o total é 3575."
                     },
                     "representationTools": "math-board"
                   }
@@ -544,10 +591,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Calcule 1247+2348, mostrando as trocas entre ordens.",
+                    "prompt": "Quanto é 1247 + 2348? Monte a conta no quadro, coluna por coluna.",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Comece pelas unidades: 7 + 8 = 15. O que fica nas unidades e o que vai para as dezenas?",
+                      "Nas dezenas, some 4 + 4 e mais 1 que veio das unidades."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -557,8 +604,21 @@
                     "solution": {
                       "value": 3595.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Unidades: 7+8=15, que se trocam por uma dezena e cinco unidades. Somando as ordens, o total é 3595."
+                      "misreads": [
+                        {
+                          "value": 3585,
+                          "feedback": "Nas unidades, 7 + 8 = 15. Faltou levar uma dezena para a coluna do lado."
+                        },
+                        {
+                          "value": 1101,
+                          "feedback": "Essa é a diferença entre os dois números. A pergunta é a soma."
+                        },
+                        {
+                          "value": 35815,
+                          "feedback": "Você escreveu o 15 inteiro na casa das unidades. Ali cabe só um algarismo."
+                        }
+                      ],
+                      "explanation": "Unidades: 7 + 8 = 15, que são 1 dezena e 5 unidades. Somando as outras colunas, o total é 3595."
                     },
                     "representationTools": "math-board"
                   }
@@ -697,10 +757,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Calcule 1257+2358, mostrando as trocas entre ordens.",
+                    "prompt": "Quanto é 1257 + 2358? Monte a conta no quadro, coluna por coluna.",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Comece pelas unidades: 7 + 8 = 15. O que fica nas unidades e o que vai para as dezenas?",
+                      "Nas dezenas, some 5 + 5 e mais 1 que veio das unidades."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -710,8 +770,29 @@
                     "solution": {
                       "value": 3615.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Unidades: 7+8=15, que se trocam por uma dezena e cinco unidades. Somando as ordens, o total é 3615."
+                      "misreads": [
+                        {
+                          "value": 3605,
+                          "feedback": "Nas unidades, 7 + 8 = 15. Faltou levar uma dezena para a coluna do lado."
+                        },
+                        {
+                          "value": 3515,
+                          "feedback": "Nas dezenas, 5 + 5 + 1 = 11. Faltou levar uma centena para a coluna do lado."
+                        },
+                        {
+                          "value": 3505,
+                          "feedback": "Quando a coluna passa de 9, o 1 vai para a coluna do lado. Você deixou de levar esse 1."
+                        },
+                        {
+                          "value": 1101,
+                          "feedback": "Essa é a diferença entre os dois números. A pergunta é a soma."
+                        },
+                        {
+                          "value": 36015,
+                          "feedback": "Você escreveu o 15 inteiro na casa das unidades. Ali cabe só um algarismo."
+                        }
+                      ],
+                      "explanation": "Unidades: 7 + 8 = 15, que são 1 dezena e 5 unidades. Somando as outras colunas, o total é 3615."
                     },
                     "representationTools": "math-board"
                   }
@@ -850,10 +931,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Calcule 1267+2368, mostrando as trocas entre ordens.",
+                    "prompt": "Quanto é 1267 + 2368? Monte a conta no quadro, coluna por coluna.",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Comece pelas unidades: 7 + 8 = 15. O que fica nas unidades e o que vai para as dezenas?",
+                      "Nas dezenas, some 6 + 6 e mais 1 que veio das unidades."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -863,8 +944,29 @@
                     "solution": {
                       "value": 3635.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Unidades: 7+8=15, que se trocam por uma dezena e cinco unidades. Somando as ordens, o total é 3635."
+                      "misreads": [
+                        {
+                          "value": 3625,
+                          "feedback": "Nas unidades, 7 + 8 = 15. Faltou levar uma dezena para a coluna do lado."
+                        },
+                        {
+                          "value": 3535,
+                          "feedback": "Nas dezenas, 6 + 6 + 1 = 13. Faltou levar uma centena para a coluna do lado."
+                        },
+                        {
+                          "value": 3525,
+                          "feedback": "Quando a coluna passa de 9, o 1 vai para a coluna do lado. Você deixou de levar esse 1."
+                        },
+                        {
+                          "value": 1101,
+                          "feedback": "Essa é a diferença entre os dois números. A pergunta é a soma."
+                        },
+                        {
+                          "value": 36215,
+                          "feedback": "Você escreveu o 15 inteiro na casa das unidades. Ali cabe só um algarismo."
+                        }
+                      ],
+                      "explanation": "Unidades: 7 + 8 = 15, que são 1 dezena e 5 unidades. Somando as outras colunas, o total é 3635."
                     },
                     "representationTools": "math-board"
                   }
@@ -1003,11 +1105,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Calcule 23×13 decompondo o segundo fator em 10+3.",
-                    "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
-                    ],
+                    "prompt": "Quanto é 23 × 13? Separe o 13 em 10 + 3.",
+                    "hints": ["Quanto é 23 × 10?", "23 × 10 = 230. Agora calcule 23 × 3 e some."],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
@@ -1016,8 +1115,29 @@
                     "solution": {
                       "value": 299.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "23×10=230 e 23×3=69; total 299."
+                      "misreads": [
+                        {
+                          "value": 233,
+                          "feedback": "Você multiplicou o 23 só por 10 e somou 3. O 3 também multiplica o 23."
+                        },
+                        {
+                          "value": 230,
+                          "feedback": "Essa é só a parte 23 × 10. Falta 23 × 3."
+                        },
+                        {
+                          "value": 69,
+                          "feedback": "Essa é só a parte 23 × 3. Falta 23 × 10."
+                        },
+                        {
+                          "value": 36,
+                          "feedback": "Você somou os dois números. A conta é de multiplicar."
+                        },
+                        {
+                          "value": 209,
+                          "feedback": "Você multiplicou só dezena com dezena e unidade com unidade. Faltam os cruzamentos."
+                        }
+                      ],
+                      "explanation": "23 × 10 = 230 e 23 × 3 = 69. O total é 299."
                     },
                     "representationTools": "math-board"
                   }
@@ -1156,11 +1276,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Calcule 24×14 decompondo o segundo fator em 10+4.",
-                    "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
-                    ],
+                    "prompt": "Quanto é 24 × 14? Separe o 14 em 10 + 4.",
+                    "hints": ["Quanto é 24 × 10?", "24 × 10 = 240. Agora calcule 24 × 4 e some."],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
@@ -1169,8 +1286,29 @@
                     "solution": {
                       "value": 336.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "24×10=240 e 24×4=96; total 336."
+                      "misreads": [
+                        {
+                          "value": 244,
+                          "feedback": "Você multiplicou o 24 só por 10 e somou 4. O 4 também multiplica o 24."
+                        },
+                        {
+                          "value": 240,
+                          "feedback": "Essa é só a parte 24 × 10. Falta 24 × 4."
+                        },
+                        {
+                          "value": 96,
+                          "feedback": "Essa é só a parte 24 × 4. Falta 24 × 10."
+                        },
+                        {
+                          "value": 38,
+                          "feedback": "Você somou os dois números. A conta é de multiplicar."
+                        },
+                        {
+                          "value": 216,
+                          "feedback": "Você multiplicou só dezena com dezena e unidade com unidade. Faltam os cruzamentos."
+                        }
+                      ],
+                      "explanation": "24 × 10 = 240 e 24 × 4 = 96. O total é 336."
                     },
                     "representationTools": "math-board"
                   }
@@ -1309,11 +1447,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Calcule 25×15 decompondo o segundo fator em 10+5.",
-                    "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
-                    ],
+                    "prompt": "Quanto é 25 × 15? Separe o 15 em 10 + 5.",
+                    "hints": ["Quanto é 25 × 10?", "25 × 10 = 250. Agora calcule 25 × 5 e some."],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
@@ -1322,8 +1457,29 @@
                     "solution": {
                       "value": 375.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "25×10=250 e 25×5=125; total 375."
+                      "misreads": [
+                        {
+                          "value": 255,
+                          "feedback": "Você multiplicou o 25 só por 10 e somou 5. O 5 também multiplica o 25."
+                        },
+                        {
+                          "value": 250,
+                          "feedback": "Essa é só a parte 25 × 10. Falta 25 × 5."
+                        },
+                        {
+                          "value": 125,
+                          "feedback": "Essa é só a parte 25 × 5. Falta 25 × 10."
+                        },
+                        {
+                          "value": 40,
+                          "feedback": "Você somou os dois números. A conta é de multiplicar."
+                        },
+                        {
+                          "value": 225,
+                          "feedback": "Você multiplicou só dezena com dezena e unidade com unidade. Faltam os cruzamentos."
+                        }
+                      ],
+                      "explanation": "25 × 10 = 250 e 25 × 5 = 125. O total é 375."
                     },
                     "representationTools": "math-board"
                   }
@@ -1462,11 +1618,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Calcule 26×16 decompondo o segundo fator em 10+6.",
-                    "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
-                    ],
+                    "prompt": "Quanto é 26 × 16? Separe o 16 em 10 + 6.",
+                    "hints": ["Quanto é 26 × 10?", "26 × 10 = 260. Agora calcule 26 × 6 e some."],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
@@ -1475,8 +1628,29 @@
                     "solution": {
                       "value": 416.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "26×10=260 e 26×6=156; total 416."
+                      "misreads": [
+                        {
+                          "value": 266,
+                          "feedback": "Você multiplicou o 26 só por 10 e somou 6. O 6 também multiplica o 26."
+                        },
+                        {
+                          "value": 260,
+                          "feedback": "Essa é só a parte 26 × 10. Falta 26 × 6."
+                        },
+                        {
+                          "value": 156,
+                          "feedback": "Essa é só a parte 26 × 6. Falta 26 × 10."
+                        },
+                        {
+                          "value": 42,
+                          "feedback": "Você somou os dois números. A conta é de multiplicar."
+                        },
+                        {
+                          "value": 236,
+                          "feedback": "Você multiplicou só dezena com dezena e unidade com unidade. Faltam os cruzamentos."
+                        }
+                      ],
+                      "explanation": "26 × 10 = 260 e 26 × 6 = 156. O total é 416."
                     },
                     "representationTools": "math-board"
                   }
@@ -1615,10 +1789,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é o quociente inteiro de 1063 dividido por 7?",
+                    "prompt": "Quantos grupos completos de 7 cabem em 1063?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "150 × 7 = 1.050. Quanto falta de 1.050 até 1.063?",
+                      "1.063 − 1.050 = 13. Quantos grupos de 7 ainda cabem em 13?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1628,8 +1802,33 @@
                     "solution": {
                       "value": 151.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "1063=7×151+6; o resto é menor que sete."
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "6 é o que sobra. A pergunta é quantos grupos de 7 cabem."
+                        },
+                        {
+                          "value": 152,
+                          "feedback": "152 × 7 = 1.064, que passa de 1.063."
+                        },
+                        {
+                          "value": 150,
+                          "feedback": "150 × 7 = 1.050. No que sobra ainda cabe mais um grupo de 7."
+                        },
+                        {
+                          "value": 151.9,
+                          "feedback": "A pergunta pede só o número inteiro de grupos, sem a parte depois da vírgula."
+                        },
+                        {
+                          "value": 151.86,
+                          "feedback": "A pergunta pede só o número inteiro de grupos, sem a parte depois da vírgula."
+                        },
+                        {
+                          "value": 151.857,
+                          "feedback": "A pergunta pede só o número inteiro de grupos, sem a parte depois da vírgula."
+                        }
+                      ],
+                      "explanation": "1.063 = 7 × 151 + 6. O resto 6 é menor que 7."
                     },
                     "representationTools": "math-board"
                   }
@@ -1768,10 +1967,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é o quociente inteiro de 1084 dividido por 7?",
+                    "prompt": "Quantos grupos completos de 7 cabem em 1084?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "150 × 7 = 1.050. Quanto falta de 1.050 até 1.084?",
+                      "1.084 − 1.050 = 34. Quantos grupos de 7 ainda cabem em 34?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1781,8 +1980,33 @@
                     "solution": {
                       "value": 154.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "1084=7×154+6; o resto é menor que sete."
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "6 é o que sobra. A pergunta é quantos grupos de 7 cabem."
+                        },
+                        {
+                          "value": 155,
+                          "feedback": "155 × 7 = 1.085, que passa de 1.084."
+                        },
+                        {
+                          "value": 153,
+                          "feedback": "153 × 7 = 1.071. No que sobra ainda cabe mais um grupo de 7."
+                        },
+                        {
+                          "value": 154.9,
+                          "feedback": "A pergunta pede só o número inteiro de grupos, sem a parte depois da vírgula."
+                        },
+                        {
+                          "value": 154.86,
+                          "feedback": "A pergunta pede só o número inteiro de grupos, sem a parte depois da vírgula."
+                        },
+                        {
+                          "value": 154.857,
+                          "feedback": "A pergunta pede só o número inteiro de grupos, sem a parte depois da vírgula."
+                        }
+                      ],
+                      "explanation": "1.084 = 7 × 154 + 6. O resto 6 é menor que 7."
                     },
                     "representationTools": "math-board"
                   }
@@ -1921,10 +2145,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é o quociente inteiro de 1105 dividido por 7?",
+                    "prompt": "Quantos grupos completos de 7 cabem em 1105?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "150 × 7 = 1.050. Quanto falta de 1.050 até 1.105?",
+                      "1.105 − 1.050 = 55. Quantos grupos de 7 ainda cabem em 55?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1934,8 +2158,33 @@
                     "solution": {
                       "value": 157.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "1105=7×157+6; o resto é menor que sete."
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "6 é o que sobra. A pergunta é quantos grupos de 7 cabem."
+                        },
+                        {
+                          "value": 158,
+                          "feedback": "158 × 7 = 1.106, que passa de 1.105."
+                        },
+                        {
+                          "value": 156,
+                          "feedback": "156 × 7 = 1.092. No que sobra ainda cabe mais um grupo de 7."
+                        },
+                        {
+                          "value": 157.9,
+                          "feedback": "A pergunta pede só o número inteiro de grupos, sem a parte depois da vírgula."
+                        },
+                        {
+                          "value": 157.86,
+                          "feedback": "A pergunta pede só o número inteiro de grupos, sem a parte depois da vírgula."
+                        },
+                        {
+                          "value": 157.857,
+                          "feedback": "A pergunta pede só o número inteiro de grupos, sem a parte depois da vírgula."
+                        }
+                      ],
+                      "explanation": "1.105 = 7 × 157 + 6. O resto 6 é menor que 7."
                     },
                     "representationTools": "math-board"
                   }
@@ -2074,10 +2323,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é o quociente inteiro de 1126 dividido por 7?",
+                    "prompt": "Quantos grupos completos de 7 cabem em 1126?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "150 × 7 = 1.050. Quanto falta de 1.050 até 1.126?",
+                      "1.126 − 1.050 = 76. Quantos grupos de 7 ainda cabem em 76?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2087,8 +2336,33 @@
                     "solution": {
                       "value": 160.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "1126=7×160+6; o resto é menor que sete."
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "6 é o que sobra. A pergunta é quantos grupos de 7 cabem."
+                        },
+                        {
+                          "value": 161,
+                          "feedback": "161 × 7 = 1.127, que passa de 1.126."
+                        },
+                        {
+                          "value": 159,
+                          "feedback": "159 × 7 = 1.113. No que sobra ainda cabe mais um grupo de 7."
+                        },
+                        {
+                          "value": 160.9,
+                          "feedback": "A pergunta pede só o número inteiro de grupos, sem a parte depois da vírgula."
+                        },
+                        {
+                          "value": 160.86,
+                          "feedback": "A pergunta pede só o número inteiro de grupos, sem a parte depois da vírgula."
+                        },
+                        {
+                          "value": 160.857,
+                          "feedback": "A pergunta pede só o número inteiro de grupos, sem a parte depois da vírgula."
+                        }
+                      ],
+                      "explanation": "1.126 = 7 × 160 + 6. O resto 6 é menor que 7."
                     },
                     "representationTools": "math-board"
                   }
@@ -2229,8 +2503,8 @@
                     "version": 1,
                     "prompt": "Um quadrado mágico tem soma 18. Uma linha contém 8 e 1. Qual é o terceiro número?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "A linha tem três números, e a soma deles é 18. Quanto já dão 8 e 1?",
+                      "8 + 1 = 9. Quanto falta de 9 até 18?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2240,8 +2514,21 @@
                     "solution": {
                       "value": 9.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "18−8−1=9."
+                      "misreads": [
+                        {
+                          "value": 10,
+                          "feedback": "Você tirou só o 8. Falta tirar o 1 também."
+                        },
+                        {
+                          "value": 17,
+                          "feedback": "Você tirou só o 1. Falta tirar o 8 também."
+                        },
+                        {
+                          "value": 27,
+                          "feedback": "Você somou tudo. A linha inteira, com o terceiro número, dá 18."
+                        }
+                      ],
+                      "explanation": "18 − 8 − 1 = 9."
                     },
                     "representationTools": "math-board"
                   }
@@ -2382,8 +2669,8 @@
                     "version": 1,
                     "prompt": "Um quadrado mágico tem soma 19. Uma linha contém 8 e 1. Qual é o terceiro número?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "A linha tem três números, e a soma deles é 19. Quanto já dão 8 e 1?",
+                      "8 + 1 = 9. Quanto falta de 9 até 19?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2393,8 +2680,25 @@
                     "solution": {
                       "value": 10.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "19−8−1=10."
+                      "misreads": [
+                        {
+                          "value": 9,
+                          "feedback": "9 é 8 + 1. Quanto falta para chegar a 19?"
+                        },
+                        {
+                          "value": 11,
+                          "feedback": "Você tirou só o 8. Falta tirar o 1 também."
+                        },
+                        {
+                          "value": 18,
+                          "feedback": "Você tirou só o 1. Falta tirar o 8 também."
+                        },
+                        {
+                          "value": 28,
+                          "feedback": "Você somou tudo. A linha inteira, com o terceiro número, dá 19."
+                        }
+                      ],
+                      "explanation": "19 − 8 − 1 = 10."
                     },
                     "representationTools": "math-board"
                   }
@@ -2535,8 +2839,8 @@
                     "version": 1,
                     "prompt": "Um quadrado mágico tem soma 20. Uma linha contém 8 e 1. Qual é o terceiro número?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "A linha tem três números, e a soma deles é 20. Quanto já dão 8 e 1?",
+                      "8 + 1 = 9. Quanto falta de 9 até 20?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2546,8 +2850,25 @@
                     "solution": {
                       "value": 11.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "20−8−1=11."
+                      "misreads": [
+                        {
+                          "value": 9,
+                          "feedback": "9 é 8 + 1. Quanto falta para chegar a 20?"
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "Você tirou só o 8. Falta tirar o 1 também."
+                        },
+                        {
+                          "value": 19,
+                          "feedback": "Você tirou só o 1. Falta tirar o 8 também."
+                        },
+                        {
+                          "value": 29,
+                          "feedback": "Você somou tudo. A linha inteira, com o terceiro número, dá 20."
+                        }
+                      ],
+                      "explanation": "20 − 8 − 1 = 11."
                     },
                     "representationTools": "math-board"
                   }
@@ -2688,8 +3009,8 @@
                     "version": 1,
                     "prompt": "Um quadrado mágico tem soma 21. Uma linha contém 8 e 1. Qual é o terceiro número?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "A linha tem três números, e a soma deles é 21. Quanto já dão 8 e 1?",
+                      "8 + 1 = 9. Quanto falta de 9 até 21?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2699,8 +3020,25 @@
                     "solution": {
                       "value": 12.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "21−8−1=12."
+                      "misreads": [
+                        {
+                          "value": 9,
+                          "feedback": "9 é 8 + 1. Quanto falta para chegar a 21?"
+                        },
+                        {
+                          "value": 13,
+                          "feedback": "Você tirou só o 8. Falta tirar o 1 também."
+                        },
+                        {
+                          "value": 20,
+                          "feedback": "Você tirou só o 1. Falta tirar o 8 também."
+                        },
+                        {
+                          "value": 30,
+                          "feedback": "Você somou tudo. A linha inteira, com o terceiro número, dá 21."
+                        }
+                      ],
+                      "explanation": "21 − 8 − 1 = 12."
                     },
                     "representationTools": "math-board"
                   }
@@ -2855,10 +3193,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Antes de montar, as peças têm, respectivamente, 6, 8, 6, 7 unidades. Quantas unidades há ao todo? Conte todas as camadas.",
+                    "prompt": "As quatro peças têm 6, 8, 6 e 7 cubos. Quantos cubos há ao todo?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Some os cubos das quatro peças: 6, 8, 6 e 7.",
+                      "6 + 8 = 14 e 6 + 7 = 13. Junte os dois."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2868,8 +3206,29 @@
                     "solution": {
                       "value": 27.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Some as células de cada peça. O alvo completo tem 3×3×3=27 unidades."
+                      "misreads": [
+                        {
+                          "value": 21,
+                          "feedback": "Faltou contar uma peça de 6 cubos. Há duas."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "9 é uma camada só do cubo grande. Some os cubos de todas as peças."
+                        },
+                        {
+                          "value": 19,
+                          "feedback": "Faltou contar a peça de 8 cubos."
+                        },
+                        {
+                          "value": 20,
+                          "feedback": "Faltou contar a peça de 7 cubos."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "4 é o número de peças. A pergunta é quantos cubos elas têm."
+                        }
+                      ],
+                      "explanation": "6 + 8 + 6 + 7 = 27, os mesmos 27 do cubo de 3 × 3 × 3."
                     },
                     "representationTools": "math-board",
                     "figure": {
@@ -3330,10 +3689,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Duas construções diferentes podem ter a mesma vista de frente? Mostre um exemplo e diga qual outra informação ajudaria a distingui-las.",
+                    "prompt": "Duas construções diferentes podem ter a mesma vista de frente? Dê um exemplo. Que outra vista mostra a diferença?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Olhe a frente com 1 fileira. Depois ponha 2 fileiras. A frente muda?",
+                      "A fileira de trás fica escondida na frente. Toque em “Topo”."
                     ],
                     "kind": "justification",
                     "config": {
@@ -3341,13 +3700,13 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Sim. Uma fileira de dois cubos e duas fileiras idênticas colocadas uma atrás da outra têm a mesma vista frontal de altura um. Uma vista superior ou lateral pode revelar a profundidade.",
+                      "sampleResponse": "Sim. Uma fileira de cubos e duas fileiras iguais, uma atrás da outra, têm a mesma frente. A vista de cima mostra quantas fileiras há.",
                       "rubric": [
-                        "Constrói ou descreve dois exemplos válidos.",
-                        "Confere a mesma projeção frontal.",
-                        "Aponta uma informação que distingue os exemplos."
+                        "Disse que sim e deu um exemplo?",
+                        "As duas construções do exemplo têm a mesma frente?",
+                        "Disse que outra vista mostra a diferença?"
                       ],
-                      "explanation": "Sim. Uma fileira de dois cubos e duas fileiras idênticas colocadas uma atrás da outra têm a mesma vista frontal de altura um. Uma vista superior ou lateral pode revelar a profundidade."
+                      "explanation": "Sim. Uma fileira de cubos e duas fileiras iguais, uma atrás da outra, têm a mesma frente. A vista de cima mostra quantas fileiras há."
                     },
                     "representationTools": "math-board"
                   }

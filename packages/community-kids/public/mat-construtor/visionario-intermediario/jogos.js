@@ -1,11 +1,1587 @@
 function initialBoard() {
   return structuredClone(D.lab || {})
 }
-function firstHint() {
-  return guidance()[0]
+const neg = (x) => fmt(x).replace('-', '−')
+const poly2 = ({ a, b, c }) =>
+  [
+    [a, 'x²'],
+    [b, 'x'],
+    [c, ''],
+  ]
+    .filter(([n]) => n)
+    .map(
+      ([n, x], k) =>
+        (n < 0 ? (k ? ' − ' : '−') : k ? ' + ' : '') +
+        (Math.abs(n) === 1 && x ? '' : neg(Math.abs(n))) +
+        x,
+    )
+    .join('') || '0'
+const reta = (a, b) => poly2({ a: 0, b: a, c: b })
+/** `x − 2`, `x + 1` ou só `x`: o que dá zero quando x vale r. */
+const menos = (r) => reta(1, -r)
+const alto = (n) => [...String(n)].map((d) => (d === '-' ? '⁻' : '⁰¹²³⁴⁵⁶⁷⁸⁹'[d])).join('')
+/** A regra de f(x) como se lê no quadro, sem `1x`, `0x` nem `+ −3`. */
+function regra({ a, b, c, shape }) {
+  if (D.i === 66 || D.i === 69 || (D.i === 74 && shape === 'linear')) return reta(a, b)
+  if (![71, 74].includes(D.i)) return poly2({ a, b, c })
+  if (!a) return neg(c)
+  const vezes = Math.abs(a) === 1 ? '' : Math.abs(a),
+    parte = D.i === 74 ? '√' + (b ? '(' + menos(b) + ')' : 'x') : b ? '(' + menos(b) + ')²' : 'x²'
+  return (a < 0 ? '−' : '') + vezes + parte + (c ? sig(c).replace('-', '−') : '')
 }
-function nextHint() {
-  return guidance()[1]
+const chance = (s) => (s.replacement ? 'volta' : 'não volta') + ' para a urna'
+const jeito = (u) => Math.sin((u * Math.PI) / 180)
+/** O valor certo do laboratório, para reconhecer quem só arredondou. */
+function labValue(s) {
+  const n = s.red + s.blue,
+    out = Number(!s.replacement),
+    u = (s.angle * Math.PI) / 180,
+    pi = Math.PI,
+    { width: w, depth: d, height: h, radius: r } = s,
+    pares = () => range(36).map((k) => [1 + (k % 6), 1 + Math.floor(k / 6)]),
+    soma = () => pares().filter(([x, y]) => x + y === s.sum)
+  return {
+    49: () => (s.sideA * s.far) / s.near,
+    50: () => Math.hypot(s.target.x - s.start.x, s.target.y - s.start.y),
+    52: () => Math.log(s.b) / Math.log(s.a),
+    81: () => {
+      const all = cardOutcomes(s).filter(({ red }) => s.given !== 'red' || red)
+      return (
+        all.filter(({ red, rank }) => rank % 2 === 0 && (s.event === 'even' || red)).length /
+        all.length
+      )
+    },
+    82: () => s.red / (n - out),
+    83: () => (s.red * (s.red - 1)) / (n * (n - 1)),
+    84: () => soma().filter((p) => p.includes(s.face)).length / soma().length,
+    85: () => soma().length / 36,
+    86: () => (2 * s.red * s.blue) / (n * (n - out)),
+    90: () => s.distance * Math.tan(u),
+    91: () => Math.sin(u),
+    92: () => (s.a * s.b * Math.sin(u)) / 2,
+    93: () => Math.sqrt(s.distance ** 2 - s.radius ** 2),
+    94: () =>
+      ({
+        circumference: 2 * pi * r,
+        area: pi * r * r,
+        arc: r * u,
+        sector: (r * r * u) / 2,
+        inscribed: s.angle / 2,
+      })[s.circleMetric],
+    95: () => {
+      const p = (s.a + s.b + s.c) / 2
+      return Math.sqrt(p * (p - s.a) * (p - s.b) * (p - s.c))
+    },
+    96: () =>
+      s.law === 'senos'
+        ? (s.a * jeito(s.secondAngle)) / Math.sin(u)
+        : Math.sqrt(s.a ** 2 + s.b ** 2 - 2 * s.a * s.b * Math.cos(u)),
+    97: () =>
+      ({
+        sum: 180 * (s.sides - 2),
+        regular: (180 * (s.sides - 2)) / s.sides,
+        exterior: 360 / s.sides,
+        missing: 180 - s.firstAngle - s.secondAngle,
+      })[s.polygonMetric],
+    98: () =>
+      ({
+        seno: s.a / Math.hypot(s.a, s.b),
+        cosseno: s.b / Math.hypot(s.a, s.b),
+        tangente: s.a / s.b,
+      })[s.ratio],
+    101: () =>
+      ({
+        bloco: 2 * (w * d + w * h + d * h),
+        cilindro: 2 * pi * r * (r + h),
+        cone: pi * r * (r + Math.hypot(r, h)),
+        esfera: 4 * pi * r * r,
+        piramide: w * d + w * Math.hypot(h, d / 2) + d * Math.hypot(h, w / 2),
+        'prisma-triangular': w * d + h * (w + d + Math.hypot(w, d)),
+      })[s.shape],
+    102: () =>
+      ({
+        bloco: w * d * h,
+        cilindro: pi * r * r * h,
+        cone: (pi * r * r * h) / 3,
+        esfera: (4 * pi * r ** 3) / 3,
+        piramide: (w * d * h) / 3,
+        'prisma-triangular': (w * d * h) / 2,
+      })[s.shape],
+  }[D.i]?.()
+}
+/** O sólido do quadro por extenso, com as medidas. */
+function solido({ shape, width: w, depth: d, height: h, radius: r }) {
+  return {
+    bloco: 'um bloco de ' + w + ' × ' + d + ' × ' + h + ' cm',
+    cilindro: 'um cilindro de raio ' + r + ' cm e altura ' + h + ' cm',
+    cone: 'um cone de raio ' + r + ' cm e altura ' + h + ' cm',
+    esfera: 'uma esfera de raio ' + r + ' cm',
+    piramide: 'uma pirâmide de base ' + w + ' × ' + d + ' cm e altura ' + h + ' cm',
+    'prisma-triangular':
+      'um prisma de altura ' + h + ' cm, com base em triângulo reto de ' + w + ' e ' + d + ' cm',
+  }[shape]
+}
+/** Quantas casas pedir, só quando a conta não termina. */
+function casas(s) {
+  const n = [50, 101, 102].includes(D.i) ? 4 : 3,
+    v = labValue(s)
+  return Math.abs(v * 10 ** n - Math.round(v * 10 ** n)) < 1e-6
+    ? ''
+    : ' Arredonde para ' + n + ' casas.'
+}
+/** A pergunta do laboratório, com os números que estão no quadro. */
+function labQuestion(s) {
+  const at = ({ x, y }) => '(' + neg(x) + ', ' + neg(y) + ')',
+    f = regra(s),
+    g = reta(s.secondSlope, s.secondIntercept),
+    lados = 'Dois lados medem ' + s.a + ' e ' + s.b + ' e formam ' + s.angle + '°. '
+  return {
+    49: () =>
+      'As retas verdes são paralelas. A de cima fica a ' +
+      s.near +
+      ' do topo e mede ' +
+      s.sideA +
+      '. A de baixo fica a ' +
+      s.far +
+      ' do topo. Quanto ela mede?',
+    50: () =>
+      'A está em ' +
+      at(s.start) +
+      ' e B está em ' +
+      at(s.target) +
+      '. Qual é a distância em linha reta entre eles?' +
+      casas(s),
+    51: () => 'Divida ' + poly2(s) + ' por ' + menos(s.p) + '. Qual é o resto?',
+    52: () => 'Que expoente x faz ' + s.a + 'ˣ dar ' + s.b + '?' + casas(s),
+    53: () =>
+      '(' +
+      menos(s.p) +
+      ')(' +
+      menos(s.q) +
+      ') tem duas raízes' +
+      (s.p === s.q ? ' iguais' : '') +
+      '. Quanto elas somam?',
+    54: () =>
+      'Abra (x + ' + s.p + ')² e junte os termos iguais. Que número fica multiplicando o x?',
+    55: () => 'Para quais valores de x vale ' + reta(s.a, s.b) + ' < ' + s.c + '?',
+    56: () =>
+      'Divida x' +
+      (s.exponent === 1 ? '' : alto(s.exponent)) +
+      ' − 1 por ' +
+      menos(s.root) +
+      '. Qual é o resto?',
+    57: () => 'Quais valores de x fazem ' + poly2(s) + ' dar zero?',
+    58: () => 'x + y = ' + s.c + ' e x − y = ' + s.f + '. Quanto valem x e y?',
+    59: () =>
+      'O 1º termo é ' +
+      s.start +
+      '. Cada termo é o anterior vezes ' +
+      s.ratio +
+      '. Quanto vale o ' +
+      s.position +
+      'º?',
+    60: () =>
+      'O 1º termo é ' +
+      s.start +
+      '. Cada termo é o anterior vezes ' +
+      s.ratio +
+      '. ' +
+      (s.showSum
+        ? 'Quanto dá a soma dos ' + s.position + ' primeiros?'
+        : 'Quanto vale o ' + s.position + 'º?'),
+    61: () =>
+      'Os dois primeiros termos são ' +
+      s.start +
+      ' e ' +
+      s.second +
+      '. Cada termo novo soma os dois anteriores. Quanto vale o ' +
+      s.position +
+      'º?',
+    63: () => 'Como se escreve ' + s.n + ' na base ' + s.base + '?',
+    64: () =>
+      'Qual é o ' +
+      (s.findLcm ? 'menor múltiplo comum (MMC)' : 'maior divisor comum (MDC)') +
+      ' de ' +
+      s.n +
+      ' e ' +
+      s.other +
+      '?',
+    65: () => 'Quantos divisores positivos o ' + s.n + ' tem?',
+    66: () => 'f(x) = ' + f + '. Quanto vale f(' + neg(s.input) + ')?',
+    67: () =>
+      'A circunferência tem centro ' +
+      at({ x: s.a, y: s.b }) +
+      ' e raio ' +
+      s.c +
+      '. O ponto P ' +
+      at({ x: s.input, y: s.secondIntercept }) +
+      ' fica dentro, sobre ou fora dela?',
+    68: () => 'f(x) = ' + f + ' e g(x) = ' + g + '. Em quais valores de x elas são iguais?',
+    70: () => 'f(x) = ' + f + '. Em x = ' + neg(s.input) + ', f(x) é positiva, negativa ou zero?',
+    72: () =>
+      'Quais valores de x fazem ' +
+      f +
+      ' dar zero?' +
+      (raizes(s)?.some((x) => !Number.isInteger(x * 1000)) ? ' Arredonde para 3 casas.' : ''),
+    75: () => 'Numa função, cada x tem uma saída só. Os pares do quadro formam uma função?',
+    76: () => {
+      const p = poly2(s),
+        alta = s.a < 0
+      return s.target === 'type'
+        ? 'A parábola ' + p + ' tem um ponto mais alto (máximo) ou mais baixo (mínimo)?'
+        : s.target === 'x'
+          ? 'Em qual x a parábola ' + p + ' chega ao ponto mais ' + (alta ? 'alto?' : 'baixo?')
+          : 'Qual é ' + (alta ? 'a maior' : 'a menor') + ' altura da parábola ' + p + '?'
+    },
+    77: () =>
+      s.ordered
+        ? 'Num grupo de ' +
+          s.size +
+          ', uma pessoa vira capitã e outra vira vice. De quantos jeitos?'
+        : 'Num grupo de ' +
+          s.size +
+          ', duas pessoas formam uma dupla, sem cargos. Quantas duplas há?',
+    78: () => 'Há ' + s.boxes + ' caixas. Quantas fichas garantem uma caixa com duas ou mais?',
+    79: () =>
+      'Com ' +
+      range(s.size)
+        .map((k) => letters[k])
+        .join(', ')
+        .replace(/, (?=.$)/, ' e ') +
+      ', monte filas de duas pessoas. Marque as filas que têm A. Quantas são?',
+    80: () =>
+      'A ala A tem ' +
+      s.first +
+      ' atrações e a B tem ' +
+      s.second +
+      '. O ingresso vale para uma atração só. Quantas escolhas há?',
+    81: () =>
+      s.given === 'red'
+        ? 'A carta sorteada é vermelha. Marque as vermelhas que são pares. Qual é a chance de ser uma delas?'
+        : 'Marque as cartas que são vermelhas e pares. Qual é a chance de tirar uma delas deste baralho de ' +
+          4 * s.ranks +
+          ' cartas?',
+    82: () =>
+      'A primeira ficha saiu azul e ' +
+      (s.replacement ? 'voltou para a urna' : 'ficou de fora') +
+      '. Qual é a chance de a segunda ser vermelha?',
+    83: () =>
+      'Saem duas fichas, sem voltar para a urna. Qual é a chance de as duas serem vermelhas?',
+    84: () =>
+      'Dois dados somaram ' + s.sum + '. Qual é a chance de algum deles mostrar ' + s.face + '?',
+    85: () => 'Você lança dois dados. Qual é a chance de a soma dar ' + s.sum + '?',
+    86: () =>
+      'Sai uma ficha, que ' +
+      chance(s) +
+      '. Depois sai outra. Qual é a chance de sair exatamente uma vermelha?',
+    87: () => 'Arrume os animais até as duas pistas valerem. Quem tem o gato?',
+    88: () =>
+      'P é ' +
+      (s.p ? 'verdadeira' : 'falsa') +
+      ' e Q é ' +
+      (s.q ? 'verdadeira' : 'falsa') +
+      '. “Não (P e Q)” e “não P ou não Q” têm o mesmo valor. Verdadeiro ou falso?',
+    89: () => 'Arrume a fila até as duas pistas valerem. Quem fica no meio?',
+    90: () =>
+      'Você está a ' +
+      s.distance +
+      ' m da torre e vê o topo com um ângulo de ' +
+      s.angle +
+      '°. Quantos metros ela sobe acima dos seus olhos?' +
+      casas(s),
+    91: () => 'Quanto vale o seno de ' + s.angle + '°?' + casas(s),
+    92: () => lados + 'Qual é a área do triângulo?' + casas(s),
+    93: () =>
+      'O raio mede ' +
+      s.radius +
+      ' e o ponto P está a ' +
+      s.distance +
+      ' do centro. Quanto mede a tangente rosa?' +
+      casas(s),
+    94: () =>
+      'O raio mede ' +
+      s.radius +
+      '. ' +
+      {
+        circumference: 'Quanto mede o contorno do círculo?',
+        area: 'Qual é a área do círculo?',
+        arc: 'Quanto mede o arco de ' + s.angle + '°?',
+        sector: 'Qual é a área do setor (fatia) de ' + s.angle + '°?',
+        inscribed:
+          'O ângulo no centro tem ' + s.angle + '°. Quanto tem o ângulo na borda, no mesmo arco?',
+      }[s.circleMetric] +
+      casas(s),
+    95: () =>
+      'Um triângulo tem lados ' +
+      s.a +
+      ', ' +
+      s.b +
+      ' e ' +
+      s.c +
+      '. Qual é a área dele?' +
+      casas(s),
+    96: () =>
+      s.law === 'senos'
+        ? 'A mede ' +
+          s.angle +
+          '° e B mede ' +
+          s.secondAngle +
+          '°. O lado em frente a A mede ' +
+          s.a +
+          '. Quanto mede o lado em frente a B?' +
+          casas(s)
+        : lados + 'Quanto mede o lado em frente a esse ângulo?' + casas(s),
+    97: () =>
+      s.polygonMetric === 'missing'
+        ? 'Num triângulo, A mede ' +
+          s.firstAngle +
+          '° e B mede ' +
+          s.secondAngle +
+          '°. Quantos graus mede C?'
+        : 'Um polígono tem ' +
+          s.sides +
+          ' lados iguais e ângulos iguais. ' +
+          {
+            sum: 'Quantos graus somam os ângulos de dentro?',
+            regular: 'Quantos graus tem cada ângulo de dentro?',
+            exterior: 'Quantos graus tem cada ângulo de fora?',
+          }[s.polygonMetric] +
+          casas(s),
+    98: () =>
+      'Em frente ao ângulo A há um cateto de ' +
+      s.a +
+      '. O outro cateto mede ' +
+      s.b +
+      '. Quanto vale ' +
+      (s.ratio === 'tangente' ? 'a ' : 'o ') +
+      s.ratio +
+      ' de A?' +
+      casas(s),
+    99: () =>
+      'Quantos cubos de aresta ' +
+      s.packing +
+      ' cm cabem inteiros num bloco de ' +
+      [s.width, s.depth, s.height].join(' × ') +
+      ' cm?',
+    100: () => 'O plano corta este bloco. Quantos lados tem o contorno amarelo?',
+    101: () => 'Some as faces de ' + solido(s) + '. Qual é a área total, em cm²?' + casas(s),
+    102: () => 'Qual é o volume de ' + solido(s) + ', em cm³?' + casas(s),
+  }[{ 62: 61, 69: 68, 71: 66, 74: 66, 73: 72 }[D.i] ?? D.i]()
+}
+/** Onde f(x) dá zero, ou onde encontra g(x). `null` quando todo x serve. */
+function raizes(s) {
+  const linha = D.i === 69,
+    outra = [68, 69].includes(D.i),
+    A = linha ? 0 : s.a,
+    B = (linha ? s.a : s.b) - (outra ? s.secondSlope : 0),
+    C = (linha ? s.b : s.c) - (outra ? s.secondIntercept : 0)
+  if (!A) return B ? [-C / B] : C ? [] : null
+  const k = B * B - 4 * A * C
+  if (k < 0) return []
+  return [...new Set([-1, 1].map((m) => (-B + m * Math.sqrt(k)) / (2 * A)))]
+}
+/** Troca o x numa conta de reta: primeiro a multiplicação, depois o número sozinho. */
+const passosDaReta = ({ a, b, input }) => [
+  Math.abs(a) === 1
+    ? 'Troque o x por ' + neg(input) + '.'
+    : neg(a) + 'x quer dizer ' + neg(a) + ' × x. Quanto é ' + neg(a) + ' × ' + neg(input) + '?',
+  b
+    ? 'Agora ' + (b < 0 ? 'tire ' + -b : 'some ' + b) + '.'
+    : 'Não há mais nada para somar. Escreva o que deu.',
+]
+/** Os dois próximos passos do laboratório, com os números que estão no quadro. */
+function labHints(s) {
+  const n = s.red + s.blue,
+    out = Number(!s.replacement),
+    f = regra(s),
+    x = neg(s.input ?? 0)
+  return {
+    49: () => [
+      'De ' + s.near + ' para ' + s.far + ', a distância até o topo cresceu quantas vezes?',
+      'A largura cresce o mesmo tanto. Multiplique ' +
+        s.sideA +
+        ' por ' +
+        s.far +
+        ' ÷ ' +
+        s.near +
+        '.',
+    ],
+    50: () => [
+      'De A até B, quanto se anda para o lado? E para cima ou para baixo?',
+      'Esses dois números são os catetos. Some os quadrados e tire a raiz.',
+    ],
+    51: () => [
+      'Que valor de x faz ' + menos(s.p) + ' dar zero?',
+      'Ponha esse valor no lugar do x em ' + poly2(s) + '.',
+    ],
+    52: () => [
+      'Faça ' + s.a + '¹, ' + s.a + '², ' + s.a + '³… até chegar perto de ' + s.b + '.',
+      Number.isInteger(+labValue(s).toFixed(9))
+        ? 'Conte quantas vezes o ' + s.a + ' se multiplica para dar ' + s.b + '.'
+        : 'O expoente é log ' + s.b + ' ÷ log ' + s.a + '. Use a calculadora.',
+    ],
+    53: () => [
+      'Que valor de x zera o primeiro parêntese? E o segundo?',
+      'Esses dois valores são as raízes. Some os dois.',
+    ],
+    54: () => [
+      'No quadro, cada retângulo verde vale ' + s.p + 'x. Quantos retângulos verdes há?',
+      'Some os retângulos verdes. Que número acompanha o x?',
+    ],
+    55: () => [
+      (s.b < 0 ? 'Some ' + -s.b + ' nos' : 'Tire ' + s.b + ' dos') + ' dois lados. O que sobra?',
+      s.a < 0
+        ? 'Divida os dois lados por ' + neg(s.a) + '. Com número negativo, o sinal vira.'
+        : 'Divida os dois lados por ' + s.a + '.',
+    ],
+    56: () => [
+      'Que valor de x faz ' + menos(s.root) + ' dar zero? Ponha esse valor no lugar do x.',
+      'O −1 se multiplica ' + s.exponent + ' vezes. O resultado fica positivo ou negativo?',
+    ],
+    57: () => [
+      'Mude “Teste x” no quadro. Em quais valores a conta dá zero?',
+      'Procure dois números com soma ' + neg(-s.b / s.a) + ' e produto ' + neg(s.c / s.a) + '.',
+    ],
+    58: () => [
+      'Some as duas contas. O y some, e sobra 2x.',
+      '2x = ' + neg(s.c + s.f) + '. Ache x e ponha em x + y = ' + s.c + '.',
+    ],
+    59: () => [
+      'Do 1º ao ' + s.position + 'º termo, quantas vezes você multiplica por ' + s.ratio + '?',
+      'Comece em ' + s.start + ' e multiplique por ' + s.ratio + ' esse número de vezes.',
+    ],
+    60: () =>
+      s.showSum
+        ? [
+            'Escreva os ' + s.position + ' termos, multiplicando sempre por ' + s.ratio + '.',
+            'Some todos, do 1º ao ' + s.position + 'º.',
+          ]
+        : [
+            'Do 1º ao ' +
+              s.position +
+              'º termo, quantas vezes você multiplica por ' +
+              s.ratio +
+              '?',
+            'Comece em ' + s.start + ' e multiplique por ' + s.ratio + ' esse número de vezes.',
+          ],
+    61: () => [
+      'O 3º termo é ' + s.start + ' + ' + s.second + '. E o 4º?',
+      'Escreva um termo por vez, até o ' + s.position + 'º. Some sempre os dois últimos.',
+    ],
+    63: () => [
+      'Divida ' + s.n + ' por ' + s.base + ' e guarde o resto. Divida de novo o que deu.',
+      'Quando der zero, leia os restos do último para o primeiro.',
+    ],
+    64: () =>
+      s.findLcm
+        ? [
+            'Escreva os múltiplos de ' + Math.max(s.n, s.other) + '.',
+            'Qual é o primeiro deles que também é múltiplo de ' + Math.min(s.n, s.other) + '?',
+          ]
+        : [
+            'Escreva os divisores de ' + Math.min(s.n, s.other) + '.',
+            'Qual é o maior deles que também divide ' + Math.max(s.n, s.other) + '?',
+          ],
+    65: () => [
+      'Todo número se divide por 1 e por ele mesmo. Que outros dividem ' + s.n + '?',
+      'Teste no quadro os divisores 2, 3, 5 e 7. Cada um que serve traz um par.',
+    ],
+    66: () => passosDaReta(s),
+    67: () => [
+      'A que distância P está do centro?',
+      'Compare essa distância com o raio, que é ' + s.c + '.',
+    ],
+    68: () => [
+      'Escreva ' +
+        f +
+        ' = ' +
+        reta(s.secondSlope, s.secondIntercept) +
+        ' e leve tudo para um lado.',
+      'Mude “Entrada” no quadro. Em quais valores f(x) e g(x) ficam iguais?',
+    ],
+    70: () => [
+      'Troque o x por ' + x + ' em ' + f + '.',
+      'O resultado ficou acima de zero, abaixo de zero ou igual a zero?',
+    ],
+    71: () => [
+      s.b
+        ? 'Troque o x por ' + x + '. Faça antes a conta de dentro dos parênteses.'
+        : 'Troque o x por ' + x + ' e eleve ao quadrado.',
+      'Eleve ao quadrado. Só no fim ' + (s.c < 0 ? 'tire ' + -s.c : 'some ' + s.c) + '.',
+    ],
+    72: () => [
+      'Mude “Entrada” no quadro. Onde o gráfico toca o eixo deitado?',
+      s.b
+        ? 'Procure dois números com soma ' + neg(-s.b / s.a) + ' e produto ' + neg(s.c / s.a) + '.'
+        : 'Deixe o x² sozinho: x² = ' + neg(-s.c / s.a) + '. Lembre do valor negativo também.',
+    ],
+    74: () =>
+      s.shape === 'linear'
+        ? passosDaReta(s)
+        : [
+            'Troque o x por ' + x + '. Que número fica dentro da raiz?',
+            'Tire a raiz. Só no fim ' + (s.c < 0 ? 'tire ' + -s.c : 'some ' + s.c) + '.',
+          ],
+    75: () => [
+      'Olhe só os valores de x. Algum aparece duas vezes?',
+      'Se um x se repete, as saídas dele são iguais ou diferentes?',
+    ],
+    76: () =>
+      s.target === 'type'
+        ? [
+            'Olhe o número que multiplica o x²: ' + neg(s.a) + '. Ele é positivo ou negativo?',
+            'Com número positivo, a parábola abre para cima. Aí ela tem fundo ou topo?',
+          ]
+        : [
+            'A ponta da parábola fica em x = −b ÷ (2 × a), com a = ' +
+              neg(s.a) +
+              ' e b = ' +
+              neg(s.b) +
+              '.',
+            s.target === 'x'
+              ? 'Faça ' + neg(-s.b) + ' ÷ ' + neg(2 * s.a) + '.'
+              : 'Ponha esse x no lugar do x em ' + poly2(s) + '.',
+          ],
+    77: () =>
+      s.ordered
+        ? [
+            'Quantas pessoas podem ser a capitã? Depois disso, quantas podem ser a vice?',
+            'Multiplique os dois números.',
+          ]
+        : [
+            'Escolhendo em ordem, são ' + s.size + ' × ' + (s.size - 1) + '.',
+            'A e B é a mesma dupla que B e A. Então divida por 2.',
+          ],
+    78: () => [
+      'Tente evitar: ponha uma ficha em cada caixa. Quantas são?',
+      'E a próxima ficha, onde ela cai?',
+    ],
+    79: () => [
+      'Marque as filas que começam por A. Quantas são?',
+      'Marque também as filas em que A fica atrás.',
+    ],
+    80: () => [
+      'O ingresso vale na ala A ou na ala B. Dá para ir às duas?',
+      'Conte juntas as atrações das duas alas.',
+    ],
+    81: () => [
+      s.given === 'red'
+        ? 'Olhe só copas e ouros. Quantas cartas são?'
+        : 'Olhe só copas e ouros, que são vermelhas. Marque os números pares.',
+      s.given === 'red'
+        ? 'Quantas dessas são pares? Divida pelo total de vermelhas.'
+        : 'Divida as marcadas pelas ' + 4 * s.ranks + ' cartas.',
+    ],
+    82: () => [
+      'Quantas fichas há na urna na hora da segunda retirada?',
+      'Quantas dessas são vermelhas? Divida.',
+    ],
+    83: () => [
+      'A primeira é vermelha com chance ' +
+        s.red +
+        '/' +
+        n +
+        '. Quantas vermelhas sobram? E quantas fichas?',
+      'Multiplique a chance da primeira pela da segunda.',
+    ],
+    84: () => [
+      'Marque no quadro só as casas de soma ' + s.sum + '. Quantas são?',
+      'Em quantas dessas um dos dados mostra ' + s.face + '?',
+    ],
+    85: () => [
+      'O quadro tem 36 casas. Em quantas a soma é ' + s.sum + '?',
+      'Divida essa quantidade por 36.',
+    ],
+    86: () => [
+      'Vermelha e depois azul: ' +
+        s.red +
+        '/' +
+        n +
+        ' × ' +
+        s.blue +
+        '/' +
+        (n - out) +
+        '. Quanto dá?',
+      'Some com azul e depois vermelha.',
+    ],
+    87: () => [
+      'Comece pela pista que diz quem tem o peixe.',
+      'Com o peixe no lugar, veja quem não pode ficar com o outro animal.',
+    ],
+    88: () => [
+      'Olhe no quadro o valor de “não (P e Q)”.',
+      'Agora olhe o valor de “não P ou não Q”. São iguais?',
+    ],
+    89: () => [
+      'Arrume a fila pela primeira pista.',
+      'Confira a segunda pista sem desfazer a primeira.',
+    ],
+    90: () => [
+      'A tangente é a altura ÷ a distância no chão.',
+      'Então a altura é ' + s.distance + ' × tg ' + s.angle + '°. Use a calculadora.',
+    ],
+    91: () => [
+      'O seno é o cateto em frente ao ângulo ÷ a hipotenusa.',
+      'Leia os dois números embaixo do desenho e divida.',
+    ],
+    92: () => [
+      'A altura é ' + s.b + ' × sen ' + s.angle + '°. Quanto dá?',
+      'Agora faça ' + s.a + ' × altura ÷ 2.',
+    ],
+    93: () => [
+      'O raio encontra a tangente em ângulo reto. A hipotenusa é a distância ' + s.distance + '.',
+      'Faça ' + s.distance + '² − ' + s.radius + '² e tire a raiz.',
+    ],
+    94: () =>
+      ({
+        circumference: [
+          'O contorno é 2 × π × raio.',
+          'Faça 2 × ' + s.radius + ' e multiplique por π.',
+        ],
+        area: [
+          'A área é π × raio × raio.',
+          'Faça ' + s.radius + ' × ' + s.radius + ' e multiplique por π.',
+        ],
+        arc: [
+          'O contorno inteiro é 2 × π × ' + s.radius + '.',
+          'O arco é ' + s.angle + '/360 desse contorno.',
+        ],
+        sector: [
+          'O círculo inteiro tem área π × ' + s.radius + '².',
+          'A fatia é ' + s.angle + '/360 dessa área.',
+        ],
+        inscribed: [
+          'O vértice foi do centro para a borda. O ângulo abre ou fecha?',
+          'O ângulo na borda é metade do ângulo no centro.',
+        ],
+      })[s.circleMetric],
+    95: () => {
+      const p = (s.a + s.b + s.c) / 2
+      return s.a ** 2 + s.b ** 2 === s.c ** 2
+        ? [
+            'Compare ' + s.a + '² + ' + s.b + '² com ' + s.c + '². Que ângulo esse triângulo tem?',
+            'Com ângulo reto entre ' +
+              s.a +
+              ' e ' +
+              s.b +
+              ', um lado é a base e o outro é a altura.',
+          ]
+        : [
+            'Some os três lados e divida por 2. Dá ' + neg(p) + '.',
+            'Multiplique ' +
+              neg(p) +
+              ' × ' +
+              [s.a, s.b, s.c].map((x) => neg(p - x)).join(' × ') +
+              ' e tire a raiz.',
+          ]
+    },
+    96: () =>
+      s.law === 'senos'
+        ? [
+            'Lei dos senos: ' +
+              s.a +
+              ' ÷ sen ' +
+              s.angle +
+              '° = lado ÷ sen ' +
+              s.secondAngle +
+              '°.',
+            'Multiplique ' +
+              s.a +
+              ' por sen ' +
+              s.secondAngle +
+              '° e divida por sen ' +
+              s.angle +
+              '°.',
+          ]
+        : [
+            'Lei dos cossenos: some ' +
+              s.a +
+              '² e ' +
+              s.b +
+              '² e tire 2 × ' +
+              s.a +
+              ' × ' +
+              s.b +
+              ' × cos ' +
+              s.angle +
+              '°.',
+            'Esse resultado é o quadrado do lado. Tire a raiz.',
+          ],
+    97: () =>
+      ({
+        sum: [
+          'De um vértice, corte o polígono em triângulos. Quantos aparecem?',
+          'Cada triângulo soma 180°. Some todos.',
+        ],
+        regular: [
+          'De um vértice, corte o polígono em triângulos. Cada um soma 180°.',
+          'Divida a soma pelos ' + s.sides + ' ângulos.',
+        ],
+        exterior: [
+          'Dando a volta no polígono, você gira 360° ao todo.',
+          'Essa volta se divide em ' + s.sides + ' giros iguais.',
+        ],
+        missing: [
+          'Os três ângulos de um triângulo somam 180°.',
+          'Some ' + s.firstAngle + ' e ' + s.secondAngle + '. Quanto falta para 180?',
+        ],
+      })[s.polygonMetric],
+    98: () => [
+      s.ratio === 'tangente'
+        ? 'A tangente é o cateto em frente ÷ o cateto vizinho.'
+        : 'Ache a hipotenusa: some ' + s.a + '² e ' + s.b + '² e tire a raiz.',
+      s.ratio === 'tangente'
+        ? 'Divida ' + s.a + ' por ' + s.b + '.'
+        : s.ratio === 'seno'
+          ? 'O seno é o cateto em frente ÷ a hipotenusa.'
+          : 'O cosseno é o cateto vizinho ÷ a hipotenusa.',
+    ],
+    99: () => [
+      'Quantos cubos de ' +
+        s.packing +
+        ' cm cabem na largura ' +
+        s.width +
+        '? Só os inteiros contam.',
+      'Faça o mesmo com o fundo ' +
+        s.depth +
+        ' e com a altura ' +
+        s.height +
+        '. Multiplique os três.',
+    ],
+    100: () => [
+      'Comece numa ponta do contorno amarelo e dê a volta.',
+      'Conte cada lado até voltar à mesma ponta.',
+    ],
+    101: () =>
+      ({
+        bloco: [
+          'As faces medem ' +
+            s.width +
+            ' × ' +
+            s.depth +
+            ', ' +
+            s.width +
+            ' × ' +
+            s.height +
+            ' e ' +
+            s.depth +
+            ' × ' +
+            s.height +
+            '.',
+          'Some as três e dobre: cada face tem outra igual do lado oposto.',
+        ],
+        cilindro: [
+          'Cada tampa tem área π × ' + s.radius + '². São duas.',
+          'A lateral é um retângulo: 2 × π × ' + s.radius + ' por ' + s.height + '. Some tudo.',
+        ],
+        cone: [
+          'Ache o lado inclinado: some ' + s.radius + '² e ' + s.height + '² e tire a raiz.',
+          'A lateral é π × ' + s.radius + ' × esse lado. Some com a base, π × ' + s.radius + '².',
+        ],
+        esfera: [
+          'A área da esfera é 4 × π × raio².',
+          'Faça 4 × ' + s.radius + ' × ' + s.radius + ' e multiplique por π.',
+        ],
+        piramide: [
+          'Ache a altura de cada triângulo da lateral, com Pitágoras.',
+          'Some a base ' + s.width + ' × ' + s.depth + ' com os quatro triângulos.',
+        ],
+        'prisma-triangular': [
+          'Ache o terceiro lado da base: some ' + s.width + '² e ' + s.depth + '² e tire a raiz.',
+          'Some os dois triângulos e os três retângulos de altura ' + s.height + '.',
+        ],
+      })[s.shape],
+    102: () =>
+      ({
+        bloco: [
+          'Quantos cubinhos cabem no chão do bloco?',
+          'Multiplique pelas ' + s.height + ' camadas.',
+        ],
+        cilindro: [
+          'A base é um círculo: π × ' + s.radius + '².',
+          'Multiplique a base pela altura ' + s.height + '.',
+        ],
+        cone: [
+          'Ache antes o cilindro de mesma base e altura: π × ' + s.radius + '² × ' + s.height + '.',
+          'Três cones iguais enchem esse cilindro.',
+        ],
+        esfera: [
+          'O volume da esfera é 4 × π × raio³ ÷ 3.',
+          'Quanto é ' + s.radius + ' × ' + s.radius + ' × ' + s.radius + '?',
+        ],
+        piramide: [
+          'Ache antes o bloco de mesma base e altura: ' +
+            s.width +
+            ' × ' +
+            s.depth +
+            ' × ' +
+            s.height +
+            '.',
+          'Três pirâmides iguais enchem esse bloco.',
+        ],
+        'prisma-triangular': [
+          'A base é um triângulo: ' + s.width + ' × ' + s.depth + ' ÷ 2.',
+          'Multiplique a base pela altura ' + s.height + '.',
+        ],
+      })[s.shape],
+  }[{ 62: 61, 69: 68, 73: 72 }[D.i] ?? D.i]()
+}
+/** O que esta resposta do laboratório confundiu. Vazio quando não há engano conhecido. */
+function labMiss(s, x) {
+  const say = (...pairs) => pairs.find(([yes]) => yes)?.[1] ?? '',
+    v = labValue(s),
+    perto = (y) => Math.abs(x - y) < Math.max(0.006, Math.abs(y) * 0.0006),
+    n = s.red + s.blue,
+    out = Number(!s.replacement),
+    text = String(ans).trim().toLowerCase(),
+    f = regra(s),
+    u = (s.angle * Math.PI) / 180,
+    { width: w, depth: d, height: h, radius: r } = s,
+    prob = [81, 82, 83, 84, 85, 86].includes(D.i)
+  // Resposta certa, só que arredondada: as casas escritas batem com as do valor certo.
+  const escritas = /^-?\d*[.,](\d+)%?$/.exec(String(ans).trim())?.[1].length ?? 0,
+    arredondou = (y, k = escritas) => k > 0 && x !== y && Math.abs(x - y) < 10 ** -k
+  if (v !== undefined && Number.isFinite(x) && Math.abs(x - v) > 1e-6) {
+    if (prob && Math.abs(x - 100 * v) < 1e-9)
+      return 'A conta está certa. Escreva ' + ans + ' com o sinal de % ou use uma fração.'
+    if (
+      prob &&
+      (arredondou(v, String(ans).includes('%') ? 2 : escritas) || Math.abs(x - 100 * v) < 0.7)
+    )
+      return 'A conta está certa, só que arredondada. Escreva em fração.'
+    if (!prob && casas(s) && arredondou(v) && Math.abs(x - v) > 0.0009)
+      return (
+        'A conta está certa. Agora escreva com ' +
+        ([50, 101, 102].includes(D.i) ? 4 : 3) +
+        ' casas decimais.'
+      )
+  }
+  const lista = () => {
+    const bons = raizes(s),
+      vals = String(ans).split(';').map(number),
+      dois = [68, 69].includes(D.i),
+      conta = (t) => (D.i === 69 ? s.a * t + s.b : s.a * t * t + s.b * t + s.c),
+      outra = (t) => s.secondSlope * t + s.secondIntercept
+    if (['nenhuma', 'nenhum'].includes(text))
+      return dois
+        ? 'Os dois gráficos se encontram. Olhe onde.'
+        : 'O gráfico toca o eixo deitado. Olhe onde.'
+    if (text === 'todos') return 'Nem todo x serve. Mude o x no quadro e compare.'
+    if (bons === null) return 'As duas retas são uma só. Quantos valores de x servem?'
+    if (vals.some((t) => !Number.isFinite(t)))
+      return 'Escreva só os valores de x, separados por ponto e vírgula.'
+    const perto = (b, t) => Math.abs(b - t) < (Number.isInteger(b * 1000) ? 0.0006 : 0.06),
+      ruim = vals.find((t) => !bons.some((b) => perto(b, t)))
+    if (ruim !== undefined)
+      return dois
+        ? 'Com x = ' +
+            neg(ruim) +
+            ', f(x) dá ' +
+            neg(conta(ruim)) +
+            ' e g(x) dá ' +
+            neg(outra(ruim)) +
+            '.'
+        : 'Com x = ' + neg(ruim) + ', a conta dá ' + neg(conta(ruim)) + ', e não zero.'
+    if (vals.some((t) => !bons.some((b) => Math.abs(b - t) < 0.0006)))
+      return 'Os valores estão certos. Agora escreva com 3 casas decimais.'
+    if (vals.length < bons.length) return neg(vals[0]) + ' é um deles. Falta outro valor.'
+    return vals.length > bons.length ? 'Escreva cada valor uma vez só.' : ''
+  }
+  const daReta = () => {
+    const t = s.input
+    if (text === 'fora do domínio')
+      return 'Essa conta existe para todo x. Troque o x por ' + neg(t) + '.'
+    return say(
+      [t && x === Number(s.a + '' + Math.abs(t)) && t > 0, s.a + 'x quer dizer ' + s.a + ' × x.'],
+      [x === s.a + t + s.b, s.a + 'x é uma multiplicação. Você somou.'],
+      [s.b && x === s.a * t, 'Falta a última parte da conta: ' + sig(s.b).trim() + '.'],
+      [x === t, 'Esse é o x. Falta fazer a conta com ele.'],
+      [x === -s.a * t + s.b, 'Confira o sinal da multiplicação.'],
+    )
+  }
+  return {
+    49: () =>
+      say(
+        [
+          x === s.sideA + s.far - s.near,
+          'Você somou ' + (s.far - s.near) + '. Aqui as medidas crescem multiplicando.',
+        ],
+        [
+          x === (s.sideA * s.near) / s.far,
+          'Você dividiu ao contrário. A reta de baixo é maior que a de cima.',
+        ],
+        [x === s.sideA, 'Essa é a reta de cima. A de baixo é maior.'],
+        [x === s.far, 'Essa é a distância até o topo. A pergunta é a medida da reta.'],
+        [
+          x === s.sideA * s.far,
+          'Falta dividir pela distância da reta de cima, que é ' + s.near + '.',
+        ],
+      ),
+    50: () => {
+      const X = Math.abs(s.target.x - s.start.x),
+        Y = Math.abs(s.target.y - s.start.y)
+      return say(
+        [x === X + Y, 'Esse é o caminho pelos lados. A linha reta é mais curta.'],
+        [x === X * X + Y * Y, 'Essa é a soma dos quadrados. Falta tirar a raiz.'],
+        [x === Math.abs(X - Y), 'Você subtraiu os dois lados. Some os quadrados deles.'],
+      )
+    },
+    51: () => {
+      const P = (t) => s.a * t * t + s.b * t + s.c
+      return say(
+        [
+          s.p && x === P(-s.p),
+          'Você usou x = ' + neg(-s.p) + '. Esse valor faz ' + menos(s.p) + ' dar zero?',
+        ],
+        [x === s.c, 'Esse é o valor com x = 0. Ele faz ' + menos(s.p) + ' dar zero?'],
+        [x === s.p, 'Esse é o valor de x. Falta fazer a conta com ele.'],
+      )
+    },
+    52: () =>
+      say(
+        [
+          x === s.b / s.a && Math.abs(v - x) > 1e-9,
+          'Você dividiu ' +
+            s.b +
+            ' por ' +
+            s.a +
+            '. O expoente conta quantas vezes o ' +
+            s.a +
+            ' se multiplica.',
+        ],
+        [
+          Number.isInteger(x) && x > 0 && x < 9,
+          s.a + alto(x) + ' dá ' + neg(s.a ** x) + ', e não ' + s.b + '.',
+        ],
+      ),
+    53: () =>
+      say(
+        [x === -(s.p + s.q), 'O sinal está trocado. Em ' + menos(s.p) + ', que x dá zero?'],
+        [x === s.p * s.q, 'Você multiplicou as raízes. A pergunta é a soma.'],
+        [x === s.p || x === s.q, 'Essa é uma raiz só. Some as duas.'],
+      ),
+    54: () =>
+      say(
+        [x === s.p, 'Esse é um retângulo verde só. Quantos há no quadro?'],
+        [x === s.p * s.p, 'Esse é o quadrado amarelo. O x está nos retângulos verdes.'],
+        [x === 1, 'O 1 é do x². A pergunta é o número do x.'],
+        [x === 0, 'Faltaram os retângulos verdes. Cada um vale ' + s.p + 'x.'],
+      ),
+    55: () => {
+      const m = /^x\s*([<>])(=?)\s*(.+)$/.exec(text.replace('≤', '<=').replace('≥', '>=')),
+        L = (s.c - s.b) / s.a
+      if (!m) return 'Escreva o x, o sinal e o número, como em x < 1.'
+      const t = number(m[3])
+      return say(
+        [
+          t === L && m[2],
+          'Com x = ' + neg(L) + ', os dois lados ficam iguais. Esse valor não entra.',
+        ],
+        [
+          t === L,
+          s.a < 0
+            ? 'O número está certo. Ao dividir por número negativo, o sinal vira.'
+            : 'O número está certo. Teste x = ' + neg(m[1] === '>' ? L + 1 : L - 1) + ' na conta.',
+        ],
+        [
+          t === (s.c + s.b) / s.a,
+          'Para o ' + Math.abs(s.b) + ' sair da esquerda, faça a conta contrária nos dois lados.',
+        ],
+        [t === s.c - s.b, 'Falta dividir por ' + neg(s.a) + '.'],
+        [t === -L, 'Confira o sinal: a divisão é por ' + neg(s.a) + '.'],
+      )
+    },
+    56: () => {
+      const y = s.root ** s.exponent
+      return say(
+        [x === y, 'Esse é o valor de (−1)' + alto(s.exponent) + '. Falta tirar 1.'],
+        [
+          x === -y - 1,
+          s.exponent % 2
+            ? 'Com expoente ímpar, sobra um sinal de menos. Refaça a potência.'
+            : 'Com expoente par, os sinais de menos se cancelam. Refaça a potência.',
+        ],
+        [x === -s.exponent || x === -s.exponent - 1, 'Elevar não é multiplicar pelo expoente.'],
+      )
+    },
+    57: lista,
+    58: () => {
+      const [p, q, z] = String(ans).split(';').map(number)
+      if (z !== undefined || !Number.isFinite(p) || !Number.isFinite(q))
+        return 'Escreva os dois valores nesta ordem: x; y.'
+      return say(
+        [
+          p + q === s.c && q - p === s.f,
+          'Os números estão certos, na ordem trocada. Escreva x; y.',
+        ],
+        [p + q !== s.c, neg(p) + ' + ' + neg(q) + ' dá ' + neg(p + q) + ', e não ' + s.c + '.'],
+        [p - q !== s.f, neg(p) + ' − ' + neg(q) + ' dá ' + neg(p - q) + ', e não ' + s.f + '.'],
+      )
+    },
+    59: () => {
+      const k = s.position,
+        termo = s.start * s.ratio ** (k - 1),
+        todos = sum(range(k).map((j) => s.start * s.ratio ** j))
+      return say(
+        [s.showSum && x === termo, 'Esse é o ' + k + 'º termo. A pergunta é a soma de todos.'],
+        [
+          !s.showSum && x === todos && x !== termo,
+          'Essa é a soma de todos. A pergunta é só o ' + k + 'º termo.',
+        ],
+        [x === s.start * s.ratio ** k, 'Você foi um termo além. Conte de novo a partir do 1º.'],
+        [x === s.start * s.ratio ** (k - 2), 'Você parou um termo antes.'],
+        [
+          x === s.start + s.ratio * (k - 1),
+          'Você somou ' +
+            s.ratio +
+            ' a cada vez. Aqui cada termo é multiplicado por ' +
+            s.ratio +
+            '.',
+        ],
+        [
+          x === s.start * s.ratio * k || x === s.start * s.ratio * (k - 1),
+          'O ' + s.ratio + ' multiplica de novo a cada termo, e não uma vez só.',
+        ],
+      )
+    },
+    61: () => {
+      const a = [s.start, s.second]
+      while (a.length <= s.position) a.push(a.at(-1) + a.at(-2))
+      return say(
+        [x === a[s.position - 2], 'Esse é o ' + (s.position - 1) + 'º termo. Falta mais um.'],
+        [x === a[s.position], 'Esse é o ' + (s.position + 1) + 'º termo. Você passou um.'],
+        [
+          x === sum(a.slice(0, s.position)),
+          'Você somou todos os termos. Cada termo soma só os dois anteriores.',
+        ],
+        [
+          x === s.start + (s.position - 1) * (s.second - s.start),
+          'Você somou sempre ' +
+            (s.second - s.start) +
+            '. Aqui se somam os dois termos anteriores.',
+        ],
+      )
+    },
+    63: () => {
+      const certo = s.n.toString(s.base)
+      if (!/^\d+$/.test(text)) return 'Escreva só os algarismos, sem espaço.'
+      return say(
+        [text === String(s.n), 'Esse é o número na base 10. Troque para a base ' + s.base + '.'],
+        [
+          text === [...certo].reverse().join(''),
+          'Você leu os restos ao contrário. Comece pelo último.',
+        ],
+        [
+          [...text].some((k) => +k >= s.base),
+          'Na base ' + s.base + ', os algarismos vão só até ' + (s.base - 1) + '.',
+        ],
+        [
+          true,
+          'Na base ' +
+            s.base +
+            ', ' +
+            text +
+            ' vale ' +
+            Number.parseInt(text, s.base) +
+            ', e não ' +
+            s.n +
+            '.',
+        ],
+      )
+    },
+    64: () => {
+      const p = s.n,
+        q = s.other
+      if (!Number.isInteger(x) || x < 1) return ''
+      if (s.findLcm)
+        return say(
+          [x % p || x % q, neg(x) + ' não é múltiplo de ' + (x % p ? p : q) + '.'],
+          [true, neg(x) + ' é múltiplo dos dois. Há um menor.'],
+        )
+      return say(
+        [p % x || q % x, neg(x) + ' não divide ' + (p % x ? p : q) + ' sem sobra.'],
+        [true, neg(x) + ' divide os dois. Há um maior.'],
+      )
+    },
+    65: () => {
+      const primos = new Set(factorize(s.n).split(' × ')).size,
+        total = range(s.n).filter((k) => s.n % (k + 1) === 0).length
+      return say(
+        [x === primos, 'Você contou só os primos. O 1 também divide ' + s.n + '.'],
+        [x === total - 1, 'Faltou um. O 1 e o próprio ' + s.n + ' também contam.'],
+        [x === total - 2, 'O 1 e o próprio ' + s.n + ' também contam.'],
+        [x === 2 * total, 'Conte só os positivos.'],
+      )
+    },
+    66: daReta,
+    67: () => {
+      const dist = Math.hypot(s.input - s.a, s.secondIntercept - s.b)
+      return (
+        'Você disse “' +
+        text +
+        '”. De P até o centro são ' +
+        neg(dist) +
+        ', e o raio é ' +
+        s.c +
+        '.'
+      )
+    },
+    68: lista,
+    70: () =>
+      ({
+        positiva: 'Positiva seria com o ponto acima do eixo deitado.',
+        negativa: 'Negativa seria com o ponto abaixo do eixo deitado.',
+        zero: 'Zero seria com o ponto em cima do eixo deitado.',
+      })[text] ?? 'Essa conta existe para todo x. Troque o x por ' + neg(s.input) + '.',
+    71: () => {
+      const t = s.input - s.b
+      if (text === 'fora do domínio')
+        return 'Essa conta existe para todo x. Troque o x por ' + neg(s.input) + '.'
+      return say(
+        [
+          x === s.a * t * 2 + s.c,
+          'Elevar ao quadrado é multiplicar o número por ele mesmo, e não por 2.',
+        ],
+        [
+          s.c && x === s.a * t * t,
+          'Falta a última parte da conta: ' + sig(s.c).trim().replace('-', '−') + '.',
+        ],
+        [
+          s.b && x === s.a * (s.input ** 2 - s.b ** 2) + s.c,
+          'Você elevou cada número sozinho. Faça antes a conta dos parênteses.',
+        ],
+        [
+          s.b && x === s.a * (s.input + s.b) ** 2 + s.c,
+          'Dentro dos parênteses a conta é ' + neg(s.input) + ' − ' + neg(s.b) + '.',
+        ],
+        [x === s.a * t + s.c, 'Faltou elevar ao quadrado.'],
+      )
+    },
+    72: lista,
+    74: () => {
+      const q = s.input - s.b
+      if (s.shape === 'linear') return daReta()
+      if (text === 'fora do domínio')
+        return 'Dentro da raiz fica ' + neg(q) + '. A raiz desse número existe.'
+      if (q < 0) return 'Dentro da raiz fica ' + neg(q) + '. Existe raiz real de número negativo?'
+      return say(
+        [
+          s.c && x === s.a * Math.sqrt(q),
+          'Essa é só a parte da raiz. Falta ' + (s.c < 0 ? 'tirar ' + -s.c : 'somar ' + s.c) + '.',
+        ],
+        [q !== 1 && x === s.a * q + s.c, 'Faltou tirar a raiz de ' + neg(q) + '.'],
+        [q !== 4 && x === (s.a * q) / 2 + s.c, 'A raiz não é a metade.'],
+      )
+    },
+    75: () => {
+      const dup = s.pairs.find((p) => s.pairs.some((z) => z.x === p.x && z.y !== p.y))
+      return text === 'sim' && dup
+        ? 'O x = ' + neg(dup.x) + ' aparece mais de uma vez. Olhe as saídas dele.'
+        : 'Duas entradas podem ter a mesma saída. Algum x tem duas saídas diferentes?'
+    },
+    76: () => {
+      const vx = -s.b / (2 * s.a),
+        vy = s.a * vx * vx + s.b * vx + s.c
+      if (s.target === 'type')
+        return s.a < 0
+          ? 'O número do x² é negativo. A parábola abre para baixo.'
+          : 'O número do x² é positivo. A parábola abre para cima.'
+      return s.target === 'x'
+        ? say(
+            [x === vy, 'Essa é a altura. A pergunta é o x.'],
+            [x === -vx, 'O sinal está trocado. A conta começa por −b.'],
+            [x === 2 * vx, 'Faltou dividir por 2.'],
+            [x === s.b, 'Esse é o número do x na conta. Ainda falta dividir.'],
+          )
+        : say(
+            [x === vx, 'Esse é o x. A pergunta é a altura.'],
+            [
+              x === s.c,
+              'Essa é a altura em x = 0. A parábola ainda ' +
+                (s.a < 0 ? 'sobe' : 'desce') +
+                ' depois.',
+            ],
+            [x === -vy, 'O tamanho está certo. Confira o sinal.'],
+          )
+    },
+    77: () => {
+      const k = s.size,
+        certa = s.ordered ? k * (k - 1) : (k * (k - 1)) / 2
+      return say(
+        [x === certa, 'A conta está certa. Complete as marcas do quadro ou limpe todas.'],
+        [
+          s.ordered && x === (k * (k - 1)) / 2,
+          'Trocar a capitã com a vice dá outro resultado. Conte os dois.',
+        ],
+        [!s.ordered && x === k * (k - 1), 'Cada dupla entrou duas vezes, uma em cada ordem.'],
+        [x === k * k, 'A mesma pessoa não pode ser escolhida duas vezes.'],
+        [
+          x === 2 * k - 1 || x === 2 * k,
+          'Você somou. Cada primeira pessoa combina com todas as outras.',
+        ],
+      )
+    },
+    78: () =>
+      say(
+        [x === s.boxes, s.boxes + ' fichas ainda cabem uma em cada caixa.'],
+        [x === 2 * s.boxes, 'Assim todas as caixas teriam duas. Basta uma.'],
+        [x === 2, 'Duas fichas podem cair em caixas diferentes.'],
+      ),
+    79: () => {
+      const k = s.size
+      return say(
+        [
+          x === 2 * (k - 1),
+          'A conta está certa. No quadro, marque só as filas com A, e todas elas.',
+        ],
+        [x === k - 1, 'A pessoa A pode ficar na frente ou atrás. Conte os dois casos.'],
+        [x === k * (k - 1), 'Essas são todas as filas. Só valem as que têm A.'],
+        [s.selected.some((id) => !id.includes('A')), 'Há uma fila marcada sem a pessoa A.'],
+        [s.selected.length < 2 * (k - 1), 'Ainda falta marcar alguma fila com A.'],
+      )
+    },
+    80: () =>
+      say(
+        [
+          x === s.first + s.second,
+          'A conta está certa. Complete as marcas do quadro ou limpe todas.',
+        ],
+        [
+          x === s.first * s.second,
+          'Multiplicar serve para visitar as duas alas. O ingresso vale para uma atração só.',
+        ],
+        [x === s.first || x === s.second, 'Essa é uma ala só. O ingresso vale nas duas.'],
+      ),
+    81: () => {
+      const all = cardOutcomes(s),
+        boas = all.filter((k) => k.red && k.rank % 2 === 0),
+        ruim = all.find((k) => s.selected.includes(k.id) && !boas.includes(k)),
+        base = s.given === 'red' ? all.length / 2 : all.length
+      return say(
+        [ruim, ruim?.label + ' ' + (ruim?.red ? 'não é par.' : 'não é vermelha.')],
+        [s.selected.length < boas.length, 'Falta marcar uma carta vermelha e par.'],
+        [x === boas.length, 'Essas são as que servem. Falta comparar com as ' + base + ' cartas.'],
+        [
+          s.given === 'red' && x === boas.length / all.length,
+          'Você dividiu por todas as cartas. Já se sabe que ela é vermelha.',
+        ],
+        [x === 1 / 2, 'Metade das cartas é vermelha. Falta também ser par.'],
+      )
+    },
+    82: () =>
+      say(
+        [out && x === s.red / n, 'A azul que saiu não voltou. Quantas fichas sobraram?'],
+        [!out && x === s.red / (n - 1), 'A ficha voltou. A urna tem de novo ' + n + ' fichas.'],
+        [x === (s.red - 1) / (n - 1), 'Quem saiu foi uma azul. As vermelhas continuam todas lá.'],
+        [
+          Math.abs(x - (s.red * s.blue) / (n * (n - out))) < 1e-9,
+          'A primeira já saiu azul. Olhe só a segunda retirada.',
+        ],
+        [Math.abs(x - (1 - v)) < 1e-9, 'Essa é a chance de sair azul.'],
+      ),
+    83: () =>
+      say(
+        [
+          Math.abs(x - (s.red / n) ** 2) < 1e-9,
+          'Assim a primeira ficha teria voltado para a urna.',
+        ],
+        [x === s.red / n, 'Essa é a chance da primeira. Falta a segunda.'],
+        [x === (s.red - 1) / (n - 1), 'Essa é a chance da segunda. Falta a primeira.'],
+      ),
+    84: () => {
+      const casos = range(36)
+          .map((k) => [1 + (k % 6), 1 + Math.floor(k / 6)])
+          .filter(([p, q]) => p + q === s.sum),
+        bons = casos.filter((p) => p.includes(s.face)).length
+      return say(
+        [
+          x === bons / 36,
+          'A soma já saiu ' + s.sum + '. Divida só pelos pares que somam ' + s.sum + '.',
+        ],
+        [x === 11 / 36, 'Essa conta esquece a soma. Use só os pares que somam ' + s.sum + '.'],
+        [x === 1 / casos.length, 'Troque a ordem dos dados: aparece outro par.'],
+        [
+          x === bons,
+          'Esses são os pares que servem. Falta comparar com todos os de soma ' + s.sum + '.',
+        ],
+      )
+    },
+    85: () => {
+      const k = 36 * v
+      return say(
+        [x === 1 / 11, 'As somas vão de 2 a 12, mas não têm a mesma chance. Conte as casas.'],
+        [x === Math.round(k), 'Essas são as casas que servem. Falta comparar com as 36.'],
+        [x === Math.ceil(k / 2) / 36, 'Conte também com os dados na ordem trocada.'],
+        [x === Math.ceil(k / 2) / 21, 'Assim a ordem dos dados não conta. Use as 36 casas.'],
+      )
+    },
+    86: () =>
+      say(
+        [
+          Math.abs(x - v / 2) < 1e-9,
+          'Você contou uma ordem só. A vermelha pode ser a primeira ou a segunda.',
+        ],
+        [Math.abs(x - (1 - v)) < 1e-9, 'Essa é a chance de saírem duas da mesma cor.'],
+        [
+          Math.abs(x - (2 * s.red * s.blue) / (n * (n - 1 + out))) < 1e-9,
+          out
+            ? 'A primeira não volta. Na segunda há uma ficha a menos.'
+            : 'A primeira volta. Na segunda há ' + n + ' fichas de novo.',
+        ],
+        [x === s.red / n, 'Essa é a chance de a primeira ser vermelha. Falta olhar a segunda.'],
+      ),
+    87: () => 'No quadro, ' + ans + ' está com o ' + s.pets[D.o.indexOf(ans)] + '.',
+    88: () => 'Olhe as duas últimas linhas do quadro. Os valores são iguais ou diferentes?',
+    89: () =>
+      'No quadro, ' +
+      (ans === 'Raposa' ? 'a raposa' : 'o ' + ans.toLowerCase()) +
+      ' está em ' +
+      (s.order.indexOf(ans) + 1) +
+      'º lugar.',
+    90: () =>
+      say(
+        [
+          perto(s.distance * Math.sin(u)),
+          'Você usou o seno. Ele pede o lado inclinado, que aqui não se conhece.',
+        ],
+        [perto(s.distance * Math.cos(u)), 'Você usou o cosseno. Ele não envolve a altura.'],
+        [
+          perto(s.distance / Math.tan(u)),
+          'Você dividiu pela tangente. Aqui ela multiplica a distância.',
+        ],
+        [x === s.distance, 'Essa é a distância no chão. Seria igual à altura só com 45°.'],
+      ),
+    91: () =>
+      say(
+        [x === s.angle, 'Esse é o ângulo. O seno é uma divisão de dois lados.'],
+        [perto(Math.cos(u)), 'Esse é o cosseno, com o cateto vizinho.'],
+        [perto(Math.tan(u)), 'Essa é a tangente. O seno divide pela hipotenusa.'],
+        [perto(s.b * Math.sin(u)), 'Esse é o cateto em frente. Falta dividir pela hipotenusa.'],
+        [perto(1 / Math.sin(u)), 'Você inverteu a divisão. O seno nunca passa de 1.'],
+      ),
+    92: () =>
+      say(
+        [x === (s.a * s.b) / 2, 'Assim seria com ângulo reto. Aqui são ' + s.angle + '°.'],
+        [perto(2 * v), 'Essa é a área do paralelogramo. O triângulo é metade dele.'],
+        [perto((s.a * s.b * Math.cos(u)) / 2), 'Você usou o cosseno. A altura sai do seno.'],
+        [perto(s.b * Math.sin(u)), 'Essa é a altura. Falta calcular a área.'],
+        [x === s.a * s.b, 'Você multiplicou os lados. Entra a altura, e depois divide por 2.'],
+      ),
+    93: () =>
+      say(
+        [x === s.distance - r, 'Você tirou o raio da distância. Subtraia os quadrados.'],
+        [x === s.distance ** 2 - r * r, 'Esse é o quadrado da tangente. Falta tirar a raiz.'],
+        [
+          perto(Math.hypot(s.distance, r)),
+          'Você somou os quadrados. A distância até o centro é a hipotenusa.',
+        ],
+      ),
+    94: () => {
+      const volta = 2 * Math.PI * r,
+        area = Math.PI * r * r
+      return {
+        circumference: () =>
+          say(
+            [perto(area), 'Essa é a área. A pergunta é o contorno.'],
+            [perto(volta / 2), 'Você usou π × raio. A volta inteira é o dobro.'],
+            [x === 2 * r, 'Esse é o diâmetro. Falta multiplicar por π.'],
+          ),
+        area: () =>
+          say(
+            [perto(volta), 'Esse é o contorno. A pergunta é a área.'],
+            [x === r * r, 'Falta multiplicar por π.'],
+            [perto(area * 4), 'Você usou o diâmetro no lugar do raio.'],
+          ),
+        arc: () =>
+          say(
+            [perto(volta), 'Esse é o contorno inteiro. O arco é uma parte dele.'],
+            [perto((area * s.angle) / 360), 'Essa é a área da fatia. A pergunta é o arco.'],
+          ),
+        sector: () =>
+          say(
+            [perto(area), 'Esse é o círculo inteiro. A fatia é uma parte dele.'],
+            [perto((volta * s.angle) / 360), 'Esse é o arco. A pergunta é a área da fatia.'],
+          ),
+        inscribed: () =>
+          say(
+            [x === s.angle, 'Esse é o ângulo no centro. Na borda ele é menor.'],
+            [x === 2 * s.angle, 'Na borda o ângulo fecha, e não abre.'],
+            [x === 180 - s.angle, 'Você completou 180°. A relação é com o ângulo no centro.'],
+          ),
+      }[s.circleMetric]()
+    },
+    95: () =>
+      say(
+        [x === s.a + s.b + s.c, 'Esse é o contorno. A pergunta é a área.'],
+        [perto(2 * v), 'Faltou dividir por 2.'],
+        [
+          [s.a * s.c, s.b * s.c, s.a * s.b].some((k) => x === k / 2),
+          'Um dos lados que você usou é inclinado. Ele não é a altura.',
+        ],
+      ),
+    96: () =>
+      s.law === 'senos'
+        ? say(
+            [
+              perto((s.a * Math.sin(u)) / jeito(s.secondAngle)),
+              'Você inverteu a divisão. O maior ângulo fica em frente ao maior lado.',
+            ],
+            [
+              perto((s.a * s.secondAngle) / s.angle),
+              'Você usou os ângulos na conta. Entram os senos deles.',
+            ],
+            [x === s.a, 'Os ângulos são diferentes. Os lados também são.'],
+          )
+        : say(
+            [perto(Math.hypot(s.a, s.b)), 'Você usou Pitágoras. O ângulo não é reto.'],
+            [perto(v * v), 'Esse é o quadrado do lado. Falta tirar a raiz.'],
+            [x === s.a + s.b, 'Somar os lados serve só quando eles ficam em linha reta.'],
+            [x === Math.abs(s.a - s.b), 'Subtrair serve só quando os lados têm a mesma direção.'],
+          ),
+    97: () => {
+      const k = s.sides,
+        todos = 180 * (k - 2)
+      return {
+        sum: () =>
+          say(
+            [
+              x === 180 * k,
+              'Contando do centro, sobra uma volta de 360° que não é ângulo do polígono.',
+            ],
+            [x === 360, 'Essa é a soma dos ângulos de fora.'],
+            [perto(todos / k), 'Esse é um ângulo só. A pergunta é a soma dos ' + k + '.'],
+          ),
+        regular: () =>
+          say(
+            [x === todos, 'Essa é a soma dos ' + k + ' ângulos. A pergunta é um só.'],
+            [perto(360 / k), 'Esse é o ângulo de fora.'],
+          ),
+        exterior: () =>
+          say(
+            [perto(todos / k), 'Esse é o ângulo de dentro.'],
+            [x === 360, 'Essa é a soma dos de fora. A pergunta é um só.'],
+          ),
+        missing: () =>
+          say(
+            [
+              x === s.firstAngle + s.secondAngle,
+              'Essa é a soma de A e B. Falta o que completa 180°.',
+            ],
+            [
+              x === 360 - s.firstAngle - s.secondAngle,
+              'Você completou 360°. Os ângulos do triângulo somam 180°.',
+            ],
+          ),
+      }[s.polygonMetric]()
+    },
+    98: () => {
+      const H = Math.hypot(s.a, s.b)
+      return say(
+        [
+          s.ratio !== 'seno' && perto(s.a / H),
+          'Esse é o seno, com o cateto em frente e a hipotenusa.',
+        ],
+        [
+          s.ratio !== 'cosseno' && perto(s.b / H),
+          'Esse é o cosseno, com o cateto vizinho e a hipotenusa.',
+        ],
+        [s.ratio !== 'tangente' && perto(s.a / s.b), 'Essa é a tangente. Falta usar a hipotenusa.'],
+        [perto(1 / v), 'Você inverteu a divisão.'],
+        [perto(H), 'Essa é a hipotenusa. Falta fazer a divisão.'],
+      )
+    },
+    99: () => {
+      const k = s.packing,
+        [A, B, C] = [w, d, h].map((t) => Math.floor(t / k))
+      return say(
+        [x === w * d * h, 'Esse é o volume em cm³. Cada cubo tem aresta ' + k + ' cm.'],
+        [
+          x === Math.floor((w * d * h) / k ** 3) || x === (w * d * h) / k ** 3,
+          'Você dividiu os volumes. Assim entram pedaços de cubo que não cabem.',
+        ],
+        [x === A * B, 'Essa é uma camada só. Quantas cabem na altura?'],
+        [x === A + B + C, 'Você somou as três direções. Elas se multiplicam.'],
+      )
+    },
+    100: () =>
+      Number.isFinite(x)
+        ? 'Você contou ' + neg(x) + '. Marque uma ponta do contorno e dê a volta a partir dela.'
+        : '',
+    101: () =>
+      say(
+        [s.shape === 'bloco' && x === w * d * h, 'Esse é o volume. A pergunta é a área das faces.'],
+        [
+          s.shape === 'bloco' && x === v / 2,
+          'Você contou três faces. Cada uma tem outra igual do lado oposto.',
+        ],
+        [s.shape === 'bloco' && x === 2 * h * (w + d), 'Faltaram a face de cima e a de baixo.'],
+        [
+          s.shape === 'cilindro' && perto(2 * Math.PI * r * h),
+          'Essa é a lateral. Faltam as duas tampas.',
+        ],
+        [
+          s.shape === 'cilindro' && perto(Math.PI * r * r * h),
+          'Esse é o volume. A pergunta é a área.',
+        ],
+        [
+          s.shape === 'cone' && perto(Math.PI * r * Math.hypot(r, h)),
+          'Essa é a lateral. Falta a base.',
+        ],
+        [
+          s.shape === 'esfera' && perto(Math.PI * r * r),
+          'Essa é a área de um círculo. A esfera tem quatro vezes isso.',
+        ],
+      ),
+    102: () =>
+      say(
+        [
+          s.shape === 'cone' && perto(3 * v),
+          'Esse é o volume do cilindro de mesma base e altura. O cone ocupa um terço dele.',
+        ],
+        [
+          s.shape === 'piramide' && perto(3 * v),
+          'Esse é o volume do bloco de mesma base e altura. A pirâmide ocupa um terço dele.',
+        ],
+        [
+          s.shape === 'cone' && perto(1.5 * v),
+          'Você dividiu por 2. Quantos cones enchem o cilindro?',
+        ],
+        [
+          s.shape === 'cilindro' && perto(2 * Math.PI * r * h),
+          'Essa é a área da lateral. O volume usa a área da base.',
+        ],
+        [s.shape === 'cilindro' && perto(Math.PI * r * h), 'O raio entra duas vezes: raio × raio.'],
+        [s.shape === 'cilindro' && x === r * r * h, 'Falta multiplicar por π.'],
+        [
+          s.shape === 'bloco' && x === 2 * (w * d + w * h + d * h),
+          'Essa é a área das faces. A pergunta é o volume.',
+        ],
+      ),
+  }[{ 60: 59, 62: 61, 69: 68, 73: 72 }[D.i] ?? D.i]()
+}
+/** O engano que o servidor não reconhece: laboratório, porcentagem, denominador e decimal arredondado. */
+function responseTip() {
+  const x = number(cleanAnswer(ans))
+  if (D.lab) return labMiss(S, x)
+  if (D.unit === '%' && x > 0 && x < 1)
+    return 'Você escreveu a chance entre 0 e 1. Como ela fica em porcentagem?'
+  if (D.format === 'Denominador' && String(ans).includes('/'))
+    return 'A pergunta pede só o número de baixo da fração. Simplifique e escreva esse número.'
+  return rounded() ? 'O valor está certo, só que arredondado. Escreva em fração.' : ''
+}
+function guidance() {
+  return D.lab ? labHints(S) : D.hints
+}
+/** A linha acima do campo: como escrever a resposta. */
+const labForm = {
+  55: 'Escreva o x, o sinal e o número.',
+  57: 'Separe com ; ou escreva nenhuma.',
+  58: 'Escreva x; y, nessa ordem.',
+  68: 'Separe com ; ou escreva nenhuma ou todos.',
+  69: 'Separe com ; ou escreva nenhuma ou todos.',
+  72: 'Separe com ; ou escreva nenhuma.',
+  73: 'Separe com ; ou escreva nenhuma.',
+  74: 'Se a raiz não existir, escreva fora do domínio.',
 }
 function fillAnswer(x) {
   ans = x
@@ -15,7 +1591,8 @@ function fillAnswer(x) {
 function evidence() {
   return get('board').querySelector('.meterText')?.innerText || ''
 }
-const numbers = () => D.q.match(/\d+(?:,\d+)?/g)?.map((x) => Number(x.replace(',', '.'))) || []
+const numbers = () =>
+  D.ns || D.q.match(/\d+(?:,\d+)?/g)?.map((x) => Number(x.replace(',', '.'))) || []
 const row = (...v) => flex(v.join('')),
   noteV = (t) => '<div class="meterText">' + t + '</div>',
   join = (n, f) => range(n).map(f).join(''),
@@ -309,8 +1886,8 @@ const gm = (n, a, b) =>
       secondSlope: 'Inclinação g',
       secondIntercept: 'Início g',
       exponent: 'Expoente',
-      red: 'Fichas R',
-      blue: 'Fichas A',
+      red: 'Vermelhas',
+      blue: 'Azuis',
       sum: 'Soma',
       face: 'Face',
     }[n] || n,
@@ -330,18 +1907,14 @@ function inputSetup() {
       55: 'Ex. x < 3',
       57: 'Ex. 1; 4',
       58: 'Ex. 2; 5',
-      63: 'Algarismos da base',
       68: 'Ex. −1; 4',
-      69: 'Valor ou todos',
+      69: 'Ex. −1',
       72: 'Ex. −1; 4',
       73: 'Ex. −1; 4',
-      79: 'Total de filas',
     }[D.i] ||
     (/chance|probabilidade/i.test(D.q) && !/(denominador|numerador)/i.test(D.q)
       ? 'Ex. 2/5'
-      : D.lab
-        ? 'Sua previsão'
-        : 'Sua resposta')
+      : 'Sua resposta')
   const value = get('board').querySelector('[data-send]')?.dataset.send
   if (value && ans !== value)
     x.insertAdjacentHTML(
@@ -354,65 +1927,6 @@ function inputSetup() {
     )
 }
 const send = (v) => '<span data-send="' + esc(v) + '"></span>'
-function guidance() {
-  const pair = hintPair()
-  if (pair[0] === pair[1])
-    pair[1] =
-      D.kind === 'ordering'
-        ? 'Procure a etapa que depende das informações de todas as outras.'
-        : D.o?.length
-          ? 'Elimine uma alternativa com um exemplo que a contradiga.'
-          : 'Substitua sua previsão nas condições do enunciado e confira o resultado.'
-  return pair
-}
-function hintPair() {
-  const clean = (D.hints || [])
-    .filter(
-      (h) =>
-        !/^Separe os dados|^Represente as quantidades|^Procure a relação|^Explique por que a ideia/.test(
-          h,
-        ),
-    )
-    .map((h) => h.replace(/^Retome a ideia da missão. /, ''))
-  if (D.lab) return [labHint[D.i - 49], prompts[game] + (D.hint ? ' ' + D.hint : '')]
-  if (D.i === 269)
-    return [
-      tip,
-      D.j === 1
-        ? 'Na peça 4, localize a coluna de três cubos. Reserve uma aresta inteira para ela.'
-        : D.j
-          ? 'Compare de frente e de cima depois de mudar as fileiras.'
-          : 'Compare o total com o número de posições de uma camada vezes a altura.',
-    ]
-  const extra = taskHint[D.t]
-  if (extra) return [clean[0] || tip || prompts[game], extra]
-  const h1 = clean[0] || tip || prompts[game],
-    h2 = clean[1] || (D.lab && D.hint) || tip || prompts[game]
-  return [h1, h2 === h1 ? prompts[game] : h2]
-}
-function responseTip() {
-  const focus = feedbackError()
-  if (focus) return focus
-  if (D.lab && [79, 81].includes(D.i))
-    return D.i === 79
-      ? 'Confira todas as filas com A, nas duas posições. Marque apenas as válidas e conte-as.'
-      : 'Confira as cartas marcadas e o denominador. Use apenas as cartas que respeitam a condição.'
-  if (D.lab && D.i === 87)
-    return 'As duas pistas já valem no painel. Ao lado de qual nome está o gato?'
-  if (D.lab && D.i === 89)
-    return 'As duas pistas já valem no painel. Quem está no 2º lugar da fila?'
-  if (D.lab && [57, 68, 69, 72, 73].includes(D.i))
-    return 'Liste cada solução real uma vez, separando valores com ponto e vírgula. Observe também se as curvas coincidem ou não se cruzam.'
-  if (D.i === 55)
-    return 'Indique o sentido da desigualdade junto com o limite, por exemplo x > 2. Ao dividir por um negativo, inverta o sinal.'
-  if (D.i === 58)
-    return 'Escreva primeiro x e depois y, separados por ponto e vírgula. Substitua nas duas linhas.'
-  if (D.t === 'divisao-euclidiana' && number(ans) >= 7)
-    return 'O resto precisa ser menor do que o divisor 7. Confira o que sobra depois dos grupos completos.'
-  if (D.t === 'semelhanca' && number(ans) === 2 * numbers().at(-1))
-    return 'Você dobrou um lado. O que acontece com a outra dimensão?'
-  return null
-}
 function orderTool() {
   const seq = S.seq || []
   return panel(
@@ -435,7 +1949,6 @@ function orderTool() {
   )
 }
 function desk() {
-  tip = prompts[game]
   if (D.kind === 'ordering') return orderTool()
   if (D.i === 269) return workshop(D.j)
   if (D.lab) return labDesk()
@@ -739,138 +2252,12 @@ function addReadouts() {
   if (review && get('written')) get('written').readOnly = true
 }
 
-const labHint = [
-  'A razão entre as larguras é a mesma que entre as distâncias ao vértice.',
-  'Subtraia as coordenadas em cada eixo. A hipotenusa dá a distância direta.',
-  'Qual entrada anula x − p? Teste esse valor em P.',
-  'Aumente o expoente até encontrar duas potências que cerquem o alvo.',
-  'Expanda os fatores e observe o sinal do termo em x.',
-  'Um retângulo de lados x e p aparece em duas posições.',
-  'Isole o termo em x. Verifique o sinal do número pelo qual vai dividir.',
-  'Compare o valor de (−1) elevado a um expoente par e a um ímpar.',
-  'Cada cruzamento com o eixo horizontal dá uma raiz. Conte uma raiz dupla apenas uma vez.',
-  'Some as duas equações para eliminar y. Depois teste o par.',
-  'A posição inicial exige zero multiplicações. Conte as etapas seguintes.',
-  'No modo Soma, acumule os valores desde o primeiro termo até a posição escolhida.',
-  'Registre os dois últimos termos antes de calcular o próximo.',
-  'Faça uma tabela com a posição e o termo. Compare as duas últimas posições.',
-  'Anote cada resto ao dividir pela base e leia os restos do último para o primeiro.',
-  'Decomponha ambos em primos. No MDC compare os menores expoentes, no MMC os maiores.',
-  'Para cada fator primo de expoente e, há e + 1 escolhas, contando o expoente zero.',
-  'Multiplique a entrada pela inclinação e acrescente o valor inicial.',
-  'Compare a distância ao quadrado do ponto ao centro com o quadrado do raio.',
-  'Iguale as duas expressões e teste cada solução nas duas curvas.',
-  'Retas com o mesmo coeficiente angular podem ser distintas ou coincidir. Confira os termos constantes.',
-  'Compare a altura do gráfico com zero na entrada indicada.',
-  'A diferença dentro dos parênteses é calculada antes da potência.',
-  'Procure valores de x para os quais a saída é zero. Confira se estão no intervalo.',
-  'Aproxime o gráfico do eixo horizontal. Procure cruzamentos e pontos de tangência.',
-  'Olhe primeiro para a regra. Uma raiz quadrada exige radicando não negativo.',
-  'Siga cada entrada até sua saída. Procure uma entrada associada a duas saídas diferentes.',
-  'Use −b/(2a) para localizar o eixo de simetria. Teste essa entrada para obter a altura.',
-  'Troque as duas pessoas de lugar. O resultado muda quando existem cargos?',
-  'Distribua uma ficha em cada caixa antes de começar a repetir.',
-  'Separe as filas que começam por A das filas que terminam em A.',
-  'Um único ingresso permite uma escolha. Verifique se faz sentido combinar as alas.',
-  'Primeiro restrinja o baralho à condição. Só então identifique as cartas favoráveis.',
-  'Reconte as fichas depois da primeira retirada. Ela voltou à urna?',
-  'A chance de duas fichas R depende de quantas R restam após a primeira.',
-  'Considere apenas a diagonal da soma dada. Nela, conte os pares que contêm a face indicada.',
-  'Cada casa representa um par ordenado. Conte as casas com a soma que interessa.',
-  'Considere as duas ordens possíveis para retirar fichas de cores diferentes.',
-  'Posicione primeiro o animal indicado com certeza. Elimine as possibilidades incompatíveis.',
-  'Calcule cada lado da equivalência separadamente. Compare os dois valores.',
-  'Monte a fila com uma pista e confira se a outra continua valendo.',
-  'A tangente do ângulo de elevação relaciona a altura à distância horizontal.',
-  'Compare o cateto oposto com a hipotenusa e preserve a precisão até o fim.',
-  'Obtenha a altura multiplicando o lado inclinado pelo seno do ângulo.',
-  'O raio até o ponto de contato é perpendicular ao segmento tangente.',
-  'Para arcos e setores, use a fração de volta. Para o ângulo inscrito, compare com o central.',
-  'A altura divide a base em dois segmentos. Use Pitágoras nos dois triângulos.',
-  'Identifique se conhece dois lados e o ângulo entre eles ou um par de ângulos e um lado.',
-  'Conte os triângulos que partem de um vértice. Para um ângulo regular divida a soma pelo número de lados.',
-  'Identifique o lado oposto e o adjacente ao ângulo A. Compare a razão pedida.',
-  'Conte os cubos inteiros em cada dimensão antes de multiplicar as quantidades.',
-  'Conte as mudanças de direção do contorno amarelo. Observe quando ele passa por um vértice.',
-  'Relacione as bases e faces laterais. Confira se incluiu também as faces ocultas.',
-  'Identifique a área da base e a altura. Compare o sólido com o prisma ou cilindro correspondente.',
-]
-const taskHint = {
-  decimal:
-    'Compare os valores que um mesmo algarismo pode representar quando ocupa a centena ou a unidade.',
-  'trocas-posicionais':
-    'Some sua diferença ao segundo número. Se passar do primeiro, diminua a estimativa.',
-  'multiplicar-decompor':
-    'Multiplique cada parte de um lado por cada uma das duas partes do outro. Marque quatro regiões.',
-  'divisao-euclidiana':
-    'Se sobram sete ou mais unidades, cabe mais um grupo. Se o resultado ficou negativo, retire um grupo.',
-  divisibilidade:
-    'Escreva o número como 5k + 2. Observe qual parcela é divisível por 5 após a transformação.',
-  ciclo:
-    'Procure o múltiplo de três mais próximo que não ultrapasse a posição. Qual símbolo fecha o ciclo?',
-  mdc: 'Marque os múltiplos de um dos intervalos. Procure o primeiro número positivo que aparece nas duas listas.',
-  'quadrados-magicos': 'Distribua a soma dos nove números em três linhas com o mesmo total.',
-  fracoes:
-    'Na segunda retirada, o inteiro que você deve considerar é apenas o que restou da primeira.',
-  operacoes:
-    'Uma única peça que fique de fora exige mais uma caixa. Compare duas quantidades consecutivas de caixas.',
-  'medidas-unidades': 'Um quilograma tem mil gramas. Calcule a diferença na mesma unidade.',
-  calendario:
-    'Descubra quantos minutos faltam para as 10h e subtraia esse intervalo da duração total.',
-  proporcao:
-    'A escala indica quantos centímetros reais correspondem a 1 cm no mapa. Depois divida por 100 para converter em metros.',
-  recorrencia: 'O terceiro termo soma o primeiro e o segundo. Qual par produz o quarto?',
-  sistemas: 'Subtraia o valor do pacote menor do valor do pacote maior. Qual ingresso sobra?',
-  equacao: 'Tire a diferença da soma: sobram dois números iguais ao menor.',
-  igualdade: 'Retire as unidades avulsas do total. Quantas partes iguais ainda restam?',
-  algoritmos:
-    'Para desfazer as operações, comece pela última. Subtraia a parcela adicionada e desfaça a duplicação.',
-  funcao: 'Encontre uma entrada em que as alturas dos dois gráficos coincidam.',
-  funcional: 'Escreva a entrada como uma soma de unidades. Use a regra várias vezes.',
-  polinomio: 'Dividir por x − 2 equivale a procurar o valor constante que sobra quando x vale 2.',
-  fila: 'Converta a posição da direita em uma posição da esquerda. Exclua os dois extremos da contagem.',
-  gavetas:
-    'Coloque três peças em cada caixa. Ainda há alguma caixa que pode receber uma peça sem formar um grupo de quatro?',
-  contagem: 'Multiplique o número de linhas pelo de colunas e retire o único par proibido.',
-  caminhos: 'Escolha quais posições da sequência serão ocupadas pelos dois passos para cima.',
-  combinatoria:
-    'Fixe a quantidade da caixa A. Varie a da caixa B e deixe o restante em C. Depois aumente A em um.',
-  'repeticao-combinatoria':
-    'Escreva uma sequência com as peças e dois separadores. As posições dos separadores determinam os três grupos.',
-  conjuntos: 'Quem usa os dois serviços entra duas vezes na soma. Desconte uma vez a interseção.',
-  dados: 'Ordene as três medidas. A mediana deixa uma medida de cada lado.',
-  probabilidade:
-    'Depois de retirar uma peça A, reduza em um tanto o total de peças quanto o de peças A.',
-  condicional:
-    'Conte quantos resultados não têm nenhuma cara. Compare essa chance com a de obter pelo menos uma.',
-  coordenadas:
-    'Eleve cada deslocamento ao quadrado. A distância é a raiz da soma desses quadrados.',
-  semelhanca: 'A razão linear atua na base e na altura. Aplique o fator duas vezes.',
-  pitagoras: 'Retire o quadrado do lado conhecido do quadrado da diagonal antes de extrair a raiz.',
-  area: 'Calcule os dois produtos separadamente e só então retire do maior a parte recortada.',
-  extremos: 'Procure pares de fatores de 12. Compare as somas dos lados antes de dobrá-las.',
-  angulos:
-    'Cada triângulo acrescenta 180 graus. Quantos triângulos você obtém de um mesmo vértice?',
-  circulo: 'O setor de 90 graus é um quarto do disco. Ao dividir por π sobra apenas o coeficiente.',
-  trigonometria:
-    'Calcule a altura com o seno do ângulo entre os lados. Multiplique pela base e divida por dois.',
-  cubos: 'Conte as camadas sem esquecer as posições escondidas. Compare com a soma das alturas.',
-  espacial: 'A pirâmide preenche um terço do prisma com a mesma base e a mesma altura.',
-  analitica3d: 'Some os três coeficientes de t e compare o produto com o valor pedido no plano.',
-  'oficina-pecas':
-    'Na montagem, experimente primeiro a peça 4 junto a uma aresta externa. Encaixe a menor peça por último.',
-}
 // Representações para o palco isolado. O Core avalia a resposta e os dois estados fora do iframe.
 function graphModel(i, { a, b, c, shape }) {
-  if (i === 66 || i === 69 || (i === 74 && shape === 'linear'))
-    return [(x) => a * x + b, a + 'x' + sig(b)]
-  if (i === 74)
-    return [
-      (x) => (x < b ? undefined : a * Math.sqrt(x - b) + c),
-      a + '·√(x' + sig(-b) + ')' + sig(c),
-    ]
-  if (i === 71) return [(x) => a * (x - b) ** 2 + c, a + '·(x' + sig(-b) + ')²' + sig(c)]
-  return [(x) => a * x * x + b * x + c, a + 'x²' + sig(b) + 'x' + sig(c)]
+  if (i === 66 || i === 69 || (i === 74 && shape === 'linear')) return (x) => a * x + b
+  if (i === 74) return (x) => (x < b ? undefined : a * Math.sqrt(x - b) + c)
+  if (i === 71) return (x) => a * (x - b) ** 2 + c
+  return (x) => a * x * x + b * x + c
 }
 function countCases(s) {
   if (s.kind === 'tree')
@@ -885,6 +2272,8 @@ function countCases(s) {
       .map((b) => ({ id: a + b, label: a + ' → ' + b })),
   )
 }
+const fichas = (v, a) =>
+  v + (v === 1 ? ' vermelha e ' : ' vermelhas e ') + a + (a === 1 ? ' azul' : ' azuis')
 function cardOutcomes(s) {
   return [
     ['copas', 'Copas', '♥'],
@@ -1029,7 +2418,6 @@ function labDesk() {
     { a, b, c, p, q, angle: u, radius: r, distance: d } = s,
     x = s.test ?? 0
   const model = (t, h, ctrl) => panel(t, h, row(ctrl))
-  tip = D.hint || prompts[game]
   if (i === 49) {
     const y = 24 + (140 * s.near) / s.far,
       w = (142 * s.near) / s.far
@@ -1075,11 +2463,9 @@ function labDesk() {
   if (i === 51 || i === 57) {
     const fn = (t) => a * t * t + b * t + c
     return model(
-      i === 51 ? 'Divisor  x − (' + p + ')' : 'Procure os zeros',
+      i === 51 ? 'Divisor: ' + menos(p) : 'Procure onde a conta dá zero',
       graph(fn, null, s.probe) +
-        noteV(
-          'P(x) = ' + a + 'x²' + sig(b) + 'x' + sig(c) + '  ·  P(' + s.probe + ') = ' + fn(s.probe),
-        ),
+        noteV(poly2(s) + '<br>Com x = ' + neg(s.probe) + ', dá ' + neg(fn(s.probe))),
       gm('b', -8, 8) + gm('c', -12, 12) + (i === 51 ? gm('p', -5, 5) : '') + gm('probe', -8, 8),
     )
   }
@@ -1097,7 +2483,7 @@ function labDesk() {
     return model(
       'Compare a forma fatorada',
       graph((t) => (t - p) * (t - q), null, p) +
-        noteV('(x − ' + p + ')(x − ' + q + ')  =  x²' + sig(-p - q) + 'x' + sig(p * q)),
+        noteV('(' + menos(p) + ')(' + menos(q) + ') = ' + poly2({ a: 1, b: -p - q, c: p * q })),
       gm('p', 1, 6) + gm('q', 1, 6),
     )
   if (i === 54)
@@ -1114,7 +2500,7 @@ function labDesk() {
   if (i === 55)
     return model(
       'Teste os dois lados',
-      big(a + 'x' + sig(b) + ' &lt; ' + c) +
+      big(reta(a, b) + ' &lt; ' + c) +
         calc(['Esquerda', a * s.probe + b], ['Direita', c]) +
         noteV(
           a * s.probe + b < c
@@ -1125,7 +2511,7 @@ function labDesk() {
     )
   if (i === 56)
     return model(
-      'Divisor x − (' + s.root + ')',
+      'Divisor: ' + menos(s.root),
       big('P(x) = x<sup>' + s.exponent + '</sup> − 1') +
         calc(['Potência par', '(−1)² = 1'], ['Potência ímpar', '(−1)³ = −1']),
       step('exponent', 'Expoente', s.exponent, 1, 120),
@@ -1225,20 +2611,22 @@ function labDesk() {
     )
   }
   if (i <= 74) {
-    const [f, desc] = graphModel(i, s),
-      g = [68, 69].includes(i) ? (t) => s.secondSlope * t + s.secondIntercept : null
+    const f = graphModel(i, s),
+      g = [68, 69].includes(i) ? (t) => s.secondSlope * t + s.secondIntercept : null,
+      // Quando a pergunta é o valor de f(x), o quadro só mostra o número depois do acerto.
+      pedido = !win && [66, 70, 71, 74].includes(i)
     return model(
-      'Domínio de −8 a 8 · verifique restrições',
+      'Gráfico de f(x), com x de −8 a 8',
       graph(f, g, s.input) +
         noteV(
           'f(x) = ' +
-            desc +
-            (g ? '　 g(x) = ' + s.secondSlope + 'x' + sig(s.secondIntercept) : '') +
+            regra(s) +
+            (g ? '　 g(x) = ' + reta(s.secondSlope, s.secondIntercept) : '') +
             '<br>x = ' +
-            s.input +
+            neg(s.input) +
             '　 f(x) = ' +
-            (f(s.input) == null ? 'fora do domínio' : dec(f(s.input))) +
-            (g ? '　 g(x) = ' + dec(g(s.input)) : ''),
+            (pedido ? '?' : f(s.input) == null ? 'fora do domínio' : neg(f(s.input))) +
+            (g ? '　 g(x) = ' + neg(g(s.input)) : ''),
         ),
       gm('a', -4, 4) +
         gm('b', -6, 6) +
@@ -1277,9 +2665,9 @@ function labDesk() {
   }
   if (i === 76)
     return model(
-      'f(x) = ' + a + 'x²' + sig(b) + 'x' + sig(c),
+      'f(x) = ' + poly2(s),
       graph((t) => a * t * t + b * t + c, null, -b / (2 * a), 12) +
-        opts('target', { x: 'Entrada x', y: 'Altura y', type: 'Máximo ou mínimo' }),
+        opts('target', { x: 'O x da ponta', y: 'A altura', type: 'Máximo ou mínimo' }),
       pick(
         'a',
         [-3, -2, -1, 1, 2, 3].map((n) => [n, 'a = ' + n]),
@@ -1343,7 +2731,9 @@ function labDesk() {
   if (i === 81) {
     if (!s.selected.length) ready = 'Falta marcar as cartas no painel. Toque em cada carta pedida.'
     return panel(
-      f ? 'Vermelha ou par · só cartas pares' : 'Vermelha e par · baralho completo',
+      s.given === 'red'
+        ? 'Já se sabe: a carta é vermelha'
+        : 'Baralho de ' + 4 * s.ranks + ' cartas',
       vmGrid(
         s.ranks,
         cardOutcomes(s).map((v) =>
@@ -1382,16 +2772,21 @@ function labDesk() {
   if ([82, 83, 86].includes(i)) {
     const n = s.red + s.blue
     return model(
-      s.replacement ? 'Com reposição' : 'Sem reposição',
-      flex(dots(s.red, 0, 'R') + dots(s.blue, 1, 'A')) +
+      s.replacement ? 'A ficha volta para a urna' : 'A ficha não volta para a urna',
+      flex(dots(s.red, 0, 'V') + dots(s.blue, 1, 'A')) +
         calc(
-          ['Após R', s.red - Number(!s.replacement) + ' R · ' + s.blue + ' A'],
-          ['Após A', s.red + ' R · ' + (s.blue - Number(!s.replacement)) + ' A'],
+          ['Se sair vermelha, ficam', fichas(s.red - Number(!s.replacement), s.blue)],
+          ['Se sair azul, ficam', fichas(s.red, s.blue - Number(!s.replacement))],
         ) +
         noteV('Início · ' + n + ' fichas'),
       gm('red', 1, 6) +
         gm('blue', 1, 6) +
-        (i === 83 ? '' : btn('Trocar reposição', 'edit({replacement:!S.replacement})')),
+        (i === 83
+          ? ''
+          : btn(
+              s.replacement ? 'Deixar a ficha fora' : 'Devolver a ficha',
+              'edit({replacement:!S.replacement})',
+            )),
     )
   }
   if (i === 87 || i === 89) {
@@ -1402,8 +2797,8 @@ function labDesk() {
       place = (name) => s.order.indexOf(name),
       both = pets
         ? f
-          ? has('Fábio') !== 'cão' && has('Duda') === 'peixe'
-          : has('Ana') !== 'gato' && has('Bruno') === 'peixe'
+          ? has(D.o[2]) !== 'cão' && has(D.o[0]) === 'peixe'
+          : has(D.o[0]) !== 'gato' && has(D.o[1]) === 'peixe'
         : f
           ? place('Panda') < place('Raposa') && place('Raposa') < place('Gato')
           : place('Gato') < place('Panda') && place('Panda') < place('Raposa')
@@ -1416,11 +2811,11 @@ function labDesk() {
       noteV(
         pets
           ? f
-            ? 'Fábio não tem o cão. Duda tem o peixe.'
-            : 'Ana não tem o gato. Bruno tem o peixe.'
+            ? D.o[2] + ' não tem o cão. ' + D.o[0] + ' tem o peixe.'
+            : D.o[0] + ' não tem o gato. ' + D.o[1] + ' tem o peixe.'
           : f
-            ? 'Panda antes de Raposa. Gato depois de Raposa.'
-            : 'Gato antes de Panda. Raposa depois de Panda.',
+            ? 'O panda fica antes da raposa. O gato fica depois da raposa.'
+            : 'O gato fica antes do panda. A raposa fica depois do panda.',
       ) + big(s[k].map((v, j) => names[j] + ' · ' + v).join('<br>')),
       row(
         ...[
@@ -1604,31 +2999,293 @@ function solidLab() {
     round ? row(gm('radius', 1, 6), t === 'esfera' ? '' : gm('height', 1, 8)) : dims,
   )
 }
+const simNao = (t) => (t ? 'sim' : 'não')
+/** As partes da afirmação que ligam e desligam, e as frases que respondem V ou F. */
+const frasesDoCaso = {
+  '30.0': [['A', 'B'], (a, b) => [['A e B', a && b]]],
+  30.1: [['A', 'B'], (a, b) => [['Se A, então B', !a || b]]],
+  30.3: [
+    ['A', 'B'],
+    (a, b) => [
+      ['A e B', a && b],
+      ['Não A e não B', !a && !b],
+      ['A ou B', a || b],
+      ['Não A ou não B', !a || !b],
+    ],
+  ],
+  30.5: [
+    ['Chove', 'Levo'],
+    (a, b) => [
+      ['Se chover, levo', !a || b],
+      ['Não chove ou levo', !a || b],
+      ['Se levo, chove', !b || a],
+      ['Chove e levo', a && b],
+    ],
+  ],
+  30.7: [
+    ['A'],
+    (a) => [
+      ['Não A', !a],
+      ['A ou não A', true],
+    ],
+  ],
+  '34.0': [
+    ['P', 'Q'],
+    (p, q) => [
+      ['P ou Q', p || q],
+      ['Não P', !p],
+      ['(P ou Q) e não P', (p || q) && !p],
+    ],
+  ],
+  34.2: [['Estudei', 'Aprendi'], (a, b) => [['A regra vale?', !a || b]]],
+  '35.0': [['P', 'Q'], (p, q) => [['Se P, então Q', !p || q]]],
+  0.3: [['Chove', 'Rua molhada'], (a, b) => [['A regra vale?', !a || b]]],
+  0.4: [['Chove', 'Rua molhada'], (a, b) => [['A regra vale?', !a || b]]],
+  '2.0': [['x > 5', 'f(x) > 2'], (a, b) => [['A frase vale?', !a || b]]],
+  '33.0': [['Estudei', 'Passei'], (a, b) => [['A regra vale?', !a || b]]],
+  33.1: [['Estudei', 'Passei'], (a, b) => [['A regra vale?', !a || b]]],
+  33.3: [['A', 'B'], (a, b) => [['Se A, então B', !a || b]]],
+  33.5: [['A', 'B'], (a, b) => [['A ou B', a || b]]],
+  33.9: [['Estudei', 'Passei'], (a, b) => [['A regra vale?', !a || b]]],
+}
+/** Um conjunto dentro do outro, ou os dois separados, com o nome de cada um. */
+const conjuntos = (fora, dentro, junto = true) =>
+  svg(
+    junto
+      ? circle(200, 95, 88, blue) +
+          circle(200, 122, 50, pink) +
+          txt(200, 42, fora) +
+          txt(200, 127, dentro)
+      : circle(105, 95, 76, blue) +
+          circle(295, 95, 76, pink) +
+          txt(105, 100, fora) +
+          txt(295, 100, dentro),
+  )
+/** Duas frases de um argumento, uma por vez, em desenho. */
+const duasFrases = (a, b) =>
+  panel(
+    S.frase ? b[0] : a[0],
+    conjuntos(...(S.frase ? b : a).slice(1)),
+    toggleRow('frase', ['1ª frase', '2ª frase'], S.frase ?? 0),
+  )
+/** O quadro de lógica fala do assunto do caso, e abre fora da resposta. */
 function logicTool() {
-  const p = S.p ?? true,
-    q = S.q ?? false,
-    v = (t) => (t ? 'V' : 'F')
-  let rows = [
-    ['P', p],
-    ['Q', q],
-    ['P e Q', p && q],
-    ['P ou Q', p || q],
-    ['P ⇒ Q', !p || q],
-    ['Q ⇒ P', !q || p],
-  ]
-  if (D.i === 88)
-    rows = [
-      ['P', p],
-      ['Q', q],
-      ['não (P e Q)', !(p && q)],
-      ['não P ou não Q', !p || !q],
-    ]
+  const caso = D.i + '.' + D.j,
+    cabe = (t) => (t ? 'V' : 'F'),
+    legenda = noteV('V · verdadeiro　 F · falso'),
+    n = S.n,
+    marcados = S.marks || [],
+    turma = (titulo, sim, nao, linhas, quantos = 8) =>
+      panel(
+        titulo,
+        vmGrid(
+          4,
+          range(quantos).map((k) =>
+            btn(
+              letters[k] + '<br>' + (marcados.includes(k) ? sim : nao),
+              "mark('marks'," + k + ')',
+              marcados.includes(k),
+            ),
+          ),
+        ) + calc(...linhas(marcados.length, quantos)),
+      )
+  if (D.i === 88) {
+    const { p, q } = S
+    return panel(
+      'Mude P e Q e compare',
+      calc(
+        ['P', cabe(p)],
+        ['Q', cabe(q)],
+        ['não (P e Q)', cabe(!(p && q))],
+        ['não P ou não Q', cabe(!p || !q)],
+      ) + legenda,
+      row(
+        btn('P = ' + cabe(p), 'edit({p:' + !p + '})', p),
+        btn('Q = ' + cabe(q), 'edit({q:' + !q + '})', q),
+      ),
+    )
+  }
+  switch (caso) {
+    case '31.0':
+      return turma('Quem passou?', 'passou', 'não passou', (k, total) => [
+        ['Passaram', k],
+        ['Não passaram', total - k],
+        ['Todos passaram?', simNao(k === total)],
+      ])
+    case '31.4':
+      return turma(
+        'Quais peixes andam?',
+        'anda',
+        'não anda',
+        (k, total) => [
+          ['Andam', k],
+          ['Nenhum anda?', simNao(!k)],
+          ['Algum não anda?', simNao(k < total)],
+        ],
+        4,
+      )
+    case '33.4':
+      return panel(
+        'Você conhece A, B e C',
+        vmGrid(
+          4,
+          range(8).map((k) =>
+            k < 3
+              ? btn(letters[k] + '<br>torce', '', true, 'disabled')
+              : btn(
+                  letters[k] + '<br>' + (marcados.includes(k) ? 'torce' : 'não torce'),
+                  "mark('marks'," + k + ')',
+                  marcados.includes(k),
+                ),
+          ),
+        ) + calc(['Torcem', 3 + marcados.length], ['Não torcem', 5 - marcados.length]),
+      )
+    case '31.1': {
+      const pares = [2, 4, 6, 8, 10, 12, 14, 16]
+      return panel(
+        'Marque os pares que são primos',
+        vmGrid(
+          4,
+          pares.map((x, k) =>
+            btn(
+              x + (marcados.includes(k) ? ' ✓' : ''),
+              "mark('marks'," + k + ')',
+              marcados.includes(k),
+            ),
+          ),
+        ) + noteV('Um primo só se divide por 1 e por ele mesmo.'),
+      )
+    }
+    case '31.2':
+      return panel(
+        S.frase ? 'Assim as duas frases também valem' : 'Assim as duas frases valem',
+        svg(
+          circle(200, 95, 90, blue) +
+            circle(150, 105, 38, pink) +
+            circle(S.frase ? 210 : 300, 105, 44, gold) +
+            txt(200, 28, 'mamíferos') +
+            txt(144, 110, 'gatos') +
+            txt(S.frase ? 218 : 312, 110, 'voam'),
+        ),
+        toggleRow('frase', ['Um jeito', 'Outro jeito'], S.frase ?? 0),
+      )
+    case '34.1': {
+      const x = S.x ?? 3,
+        y = S.y ?? 1
+      return panel(
+        'Escolha x. Depois procure um y maior',
+        calc(['x', neg(x)], ['y', neg(y)], ['y é maior que x?', simNao(y > x)]),
+        row(num('x', 'x', x, -100, 100), num('y', 'y', y, -100, 100)),
+      )
+    }
+    case '31.5':
+      return duasFrases(
+        ['Todo quadrado é losango', 'losangos', 'quadrados'],
+        ['Todo losango é paralelogramo', 'paralelogramos', 'losangos'],
+      )
+    case '35.2':
+      return duasFrases(['Todo A é B', 'B', 'A'], ['Nenhum B é C', 'B', 'C', false])
+    case '33.2':
+    case '32.9':
+      return duasFrases(
+        ['Todo pássaro voa', 'voam', 'pássaros'],
+        ['O pinguim é um pássaro', 'pássaros', 'pinguim'],
+      )
+    case '31.7': {
+      const x = n ?? 3
+      return panel(
+        'Teste um número ímpar',
+        big(x) +
+          calc([
+            'Divide-se por',
+            range(x)
+              .map((k) => k + 1)
+              .filter((k) => x % k === 0)
+              .join(', '),
+          ]) +
+          noteV('Um primo só se divide por 1 e por ele mesmo.'),
+        step('n', 'Ímpar', x, 3, 25, 2),
+      )
+    }
+    case '0.6': {
+      const k = S.k ?? 0
+      return panel(
+        'Escolha uma figura',
+        svg(
+          k === 2
+            ? circle(200, 95, 70, blue)
+            : poly(k ? '80,45 320,45 320,145 80,145' : '135,30 265,30 265,160 135,160', blue),
+        ) + calc(['É quadrado?', simNao(k === 0)], ['É retângulo?', simNao(k < 2)]),
+        toggleRow('k', ['Figura 1', 'Figura 2', 'Figura 3'], k),
+      )
+    }
+    case '0.7': {
+      const x = n ?? 1
+      return panel(
+        'Frase de teste: n + 5 é menor que 12',
+        big(x + ' + 5 = ' + (x + 5)) + calc(['A frase vale para este n?', simNao(x + 5 < 12)]),
+        step('n', 'n', x, 1, 20),
+      )
+    }
+    case '0.0':
+    case '0.1':
+    case '1.0': {
+      const m = D.i ? 6 : 4,
+        x = n ?? 2 * m
+      return panel(
+        'Teste um número',
+        big(x) +
+          calc(['Múltiplo de ' + m + '?', simNao(x % m === 0)], ['É par?', simNao(x % 2 === 0)]),
+        step('n', 'Número', x, 1, 40),
+      )
+    }
+    case '1.1': {
+      const x = n ?? 3
+      return panel(
+        'Teste um número inteiro',
+        big(neg(x) + ' × ' + (x < -1 ? '(' + neg(x + 1) + ')' : neg(x + 1)) + ' = ' + x * (x + 1)) +
+          calc(
+            ['n', neg(x)],
+            ['n é', x % 2 ? 'ímpar' : 'par'],
+            ['n + 1 é', x % 2 ? 'par' : 'ímpar'],
+          ),
+        step('n', 'n', x, -12, 12),
+      )
+    }
+    case '2.2': {
+      const x = n ?? 3
+      return panel(
+        'Mude a. O b muda junto',
+        calc(['a', x], ['b', x], ['a − b', 0], ['a + b', 2 * x]),
+        step('n', 'a', x, 1, 20),
+      )
+    }
+    case '33.7': {
+      const k = S.k ?? 0
+      return panel(
+        k ? 'Todo peixe voa. O salmão é peixe' : 'Todo cachorro late. Rex é um cachorro',
+        big(k ? 'Logo, o salmão voa.' : 'Logo, Rex late.') +
+          noteV('A forma do raciocínio mudou de um exemplo para o outro?'),
+        toggleRow('k', ['Exemplo 1', 'Exemplo 2'], k),
+      )
+    }
+  }
+  const [partes, frases] = frasesDoCaso[caso],
+    valores = partes.map((_, k) => S['pq'[k]] ?? true)
   return panel(
-    'Teste uma linha da tabela',
-    calc(...rows.map(([t, x]) => [t, v(x)])) + noteV('V · verdadeiro　 F · falso'),
+    partes[1] ? 'Mude as partes e veja as frases' : 'Mude A e veja as frases',
+    calc(
+      ...partes.map((nome, k) => [nome, cabe(valores[k])]),
+      ...frases(...valores).map(([texto, vale]) => [texto, cabe(vale)]),
+    ) + legenda,
     row(
-      btn('P = ' + v(p), 'edit({p:' + !p + '})', p),
-      btn('Q = ' + v(q), 'edit({q:' + !q + '})', q),
+      ...partes.map((nome, k) =>
+        btn(
+          nome + ' = ' + cabe(valores[k]),
+          'edit({' + 'pq'[k] + ':' + !valores[k] + '})',
+          valores[k],
+        ),
+      ),
     ),
   )
 }
@@ -2232,9 +3889,9 @@ function practice(i, j) {
         'Compare a idade do pai com o triplo da idade do filho.',
       )
     const names = [
-        ['Ana', 'Bruno', 'Caio'],
-        ['Ana', 'Bia', 'Caio', 'Dudu'],
-        ['Ana', 'Bia', 'Caio', 'Dudu'],
+        ['Helena', 'Júlio', 'Dedé'],
+        ['Júlio', 'Dedé', 'Helena', 'Debinha'],
+        ['Dedé', 'Júlio', 'Helena', 'Debinha'],
         ['1', '2', '3', '4', '5'],
         ['Bolas', 'Cubos', 'Mista'],
         [],
@@ -2257,41 +3914,13 @@ function practice(i, j) {
     )
   }
   if (i < 3 || (i >= 30 && i <= 35)) {
-    if (/todos|todo |cada|existe|algum/i.test(q))
-      return panel(
-        'Teste uma afirmação sobre o grupo',
-        vmGrid(
-          4,
-          range(8).map((j) =>
-            btn(
-              letters[j] + (s.marks?.includes(j) ? ' ✓' : ' ·'),
-              "mark('marks'," + j + ')',
-              s.marks?.includes(j),
-            ),
-          ),
-        ) +
-          noteV('Marque quem atende à condição.') +
-          calc(['Atendem', s.marks?.length || 0], ['Não atendem', 8 - (s.marks?.length || 0)]),
-      )
     return logicTool()
   }
   if (i <= 8) {
-    const n =
-        s.n ??
-        {
-          3: [10, 5, 3, 5, 26, 4, 9, 3],
-          4: [10, 8, 12, 7, 15, 6, 5, 5],
-          7: [12, 6, 6],
-          8: [14, 2, 6],
-        }[i]?.[j] ??
-        Math.min(a || 6, 15),
-      r =
-        s.r ??
-        { 3: [4, 3, 3, 3, 3, 4, 3, 2], 4: [3, 3, 2, 2, 2, 3, 2, 5], 7: [3, 2, 3], 8: [4, 2, 4] }[
-          i
-        ]?.[j] ??
-        Math.min(3, n),
-      mode = s.mode ?? (i === 3 ? [0, 1, 0, 1, 0, 1, 0, 1][j] : 2)
+    // O quadro abre em outro exemplo: quem joga põe os números do enunciado.
+    const n = s.n ?? 3,
+      r = s.r ?? 2,
+      mode = s.mode ?? 1
     const fac = (n) => (n ? fac(n - 1) * n : 1),
       factors = range(r).map((k) => (mode ? n - k : n)),
       den = mode === 2 ? fac(r) : 1
@@ -2454,27 +4083,30 @@ function practice(i, j) {
   }
   if (i === 21 || i === 24) {
     const f =
-      i === 24
-        ? (t) => (t - 3) ** 2 + 1
-        : [
-            (t) => 3 * t - 5,
-            (t) => t * t - 2 * t,
-            (t) => 2 * t + 1,
-            null,
-            (t) => 1 / (t - 3),
-            (t) => t * t + 1,
-            (t) => (t + 2) ** 2,
-          ][j]
+        i === 24
+          ? (t) => (t - 3) ** 2 + 1
+          : [
+              (t) => 3 * t - 5,
+              (t) => t * t - 2 * t,
+              (t) => 2 * t + 1,
+              null,
+              (t) => 1 / (t - 3),
+              (t) => t * t + 1,
+              (t) => (t + 2) ** 2,
+            ][j],
+      // O valor pedido no enunciado aparece depois do acerto.
+      pedido = !win && i === 21 && j === 6 && x === 1
     return demo(
       'Observe a saída em cada entrada',
-      graph(f, null, x, 16) + big(x + ' → ' + (Number.isFinite(f(x)) ? dec(f(x)) : 'indefinida')),
+      graph(f, null, x, 16) +
+        big(neg(x) + ' → ' + (pedido ? '?' : Number.isFinite(f(x)) ? neg(f(x)) : 'não existe')),
       step('x', 'Entrada', x, -12, 12),
     )
   }
   if (i === 22) {
     const args = [
       [1, 3, 0, 11],
-      [-2, 7, 0, 1],
+      [1, 0, 0, 1],
       [3, 5, 0, 35],
       [-1, 2, 0, 0],
       [2, -6, 0, 0],
@@ -2510,13 +4142,13 @@ function practice(i, j) {
     )
   }
   if (i === 25) {
-    const n = s.n ?? 2
+    const n = s.n ?? 1
     return demo(
       'Amplie sem deformar',
       svg(
         poly('40,125 108,125 40,74', blue) +
           poly('157,160 ' + (157 + 50 * n) + ',160 157,' + (160 - 37.5 * n), teal),
-      ) + calc(['Fator dos lados', n], ['Fator de área', n * n]),
+      ) + calc(['Lados ×', n], ['Área ×', n * n]),
       step('n', 'Razão', n, 1, 4),
     )
   }
@@ -2594,8 +4226,8 @@ function practice(i, j) {
   }
   if (i <= 39) {
     if (i === 37 || (i === 38 && j === 2) || (i === 39 && j === 2)) {
-      const u = s.x ?? (j === 0 ? 101 : 8),
-        v = s.y ?? (j === 0 ? 99 : 3)
+      const u = s.x ?? (j === 0 ? 5 : 8),
+        v = s.y ?? 3
       return demo(
         'Duas formas de calcular',
         calc(
@@ -2663,7 +4295,7 @@ function practice(i, j) {
       return panel(
         'Marque os pares de lugares vizinhos',
         flex(join(5, (u) => chip(u + 1))) +
-          noteV('Ana e Bia ocupam dois destes cinco lugares.') +
+          noteV('Helena e Júlio ocupam dois destes cinco lugares.') +
           vmGrid(
             5,
             pairs.map((p, u) =>
@@ -2727,7 +4359,7 @@ function practice(i, j) {
   if (i === 48) {
     A = s.a ?? (j === 1 ? 4 : 6)
     B = s.b ?? (j === 1 ? 4 : 10)
-    u = s.angle ?? (j === 1 ? 120 : 30)
+    u = s.angle ?? 90
   }
   return demo(
     'Compare lados e ângulo incluído',
@@ -2784,7 +4416,7 @@ function twoLines(a, b, c, d) {
       (v) => t * v + r,
       x,
       Math.max(10, Math.abs(b), Math.abs(d)),
-    ) + calc([m + 'x' + sig(n), m * x + n], [t + 'x' + sig(r), t * x + r]),
+    ) + calc([reta(m, n), neg(m * x + n)], [reta(t, r), neg(t * x + r)]),
     row(
       num('m', 'a', m, -30, 30),
       num('n', 'b', n, -200, 200),
@@ -2914,7 +4546,7 @@ function custom(i, j) {
     return panel(
       'Centro e raio',
       big('(x' + sig(-a) + ')² + (y' + sig(-b) + ')² = ' + v * v) +
-        noteV('Centro (' + a + ', ' + b + ') · altere o raio.'),
+        noteV('Mude o raio. O centro sai do lugar?'),
       step('v', 'Raio', v, 1, 12),
     )
   }
@@ -3112,14 +4744,13 @@ function responseLabel() {
         : D.unit
           ? 'Resposta em ' + D.unit
           : ''
-  if (D.lab && D.label && D.label !== 'Sua resposta' && D.i !== 78 && D.i !== 79) return D.label
+  if (D.lab) {
+    if (D.i === 76 && S.target === 'type') return 'Escreva máximo ou mínimo.'
+    if (D.i === 74 && S.shape === 'linear') return 'Sua resposta'
+    if ([81, 82, 83, 84, 85, 86].includes(D.i)) return 'Fração, decimal ou porcentagem'
+    return labForm[D.i] ?? (options.length ? 'Escolha sua resposta.' : 'Sua resposta')
+  }
   if (D.format || unit) return [D.format, unit].filter(Boolean).join(' · ')
-  if (D.i === 79) return 'Quantas filas você marcou?'
-  if (D.i === 78) return 'Mínimo para garantir uma repetição'
-  if (D.i === 58) return 'Par ordenado · x e y'
-  if (D.i === 76 && S.target === 'type') return 'Máximo ou mínimo?'
-  if (D.kind === 'lab' && !options.length && D.label === 'Sua resposta')
-    return 'Qual é sua previsão?'
   if (D.fraction) return 'Use uma fração exata'
   return D.label
 }
@@ -3140,37 +4771,6 @@ function rounded() {
   const k = 10 ** places.length,
     x = Math.trunc(number(cleanAnswer(ans)) * k + 1e-9)
   return x === Math.round(near * k) || x === Math.trunc(near * k + 1e-9)
-}
-function feedbackError() {
-  const x = number(cleanAnswer(ans))
-  if (D.errors?.length && Number.isFinite(x)) {
-    const known = D.errors.find((m) => Math.abs(m.value - x) < 1e-10)
-    if (known) return known.feedback
-  }
-  if (D.unit === '%' && x > 0 && x < 1)
-    return 'Você escreveu a chance entre 0 e 1. Como ela fica em porcentagem?'
-  if (D.format === 'Denominador' && String(ans).includes('/'))
-    return 'A pergunta pede apenas o denominador. Simplifique a fração e registre o número de baixo.'
-  if (rounded()) return 'O valor está certo, só que arredondado. Escreva em fração.'
-  if (D.miss) return D.miss
-  if (D.i === 269 && D.j === 0)
-    return 'Some as unidades das cinco peças. Compare o total com três camadas de nove posições.'
-  if (D.i === 78)
-    return 'A pergunta pede a primeira repetição garantida. Tente ocupar todas as caixas com apenas uma ficha em cada uma.'
-  if ([77, 80].includes(D.i) && S.selected.length)
-    return 'Se marcar casos, complete a lista. Para responder apenas pelo cálculo, limpe as marcas.'
-  if (D.kind === 'lab' && ![55, 57, 58, 68, 69, 72, 73, 79, 81, 87, 89].includes(D.i))
-    return labHint[D.i - 49]
-  return ''
-}
-function supportHint() {
-  book.aid ??= {}
-  const pair = guidance(),
-    count = book.aid[id] ?? 0
-  const idx = get('feedback').textContent === 'Dica 1 de 2 · ' + pair[0] ? 1 : 0
-  book.aid[id] = Math.max(count, idx + 1)
-  save()
-  msg('Dica ' + (idx + 1) + ' de 2 · ' + pair[idx])
 }
 function stageEvidence() {
   const board = get('board')
@@ -3385,26 +4985,12 @@ function annotate() {
     n.setAttribute('aria-label', responseLabel() || 'Resposta')
     if (D.unit === '%') n.placeholder = 'Ex. 12,5%'
     if (D.format === 'Denominador') n.placeholder = 'Número inteiro'
-    if (D.unit === 'π') n.placeholder = 'Somente o coeficiente'
+    if (D.unit === 'π') n.placeholder = 'Só o número'
     if (D.unit === 'graus') n.placeholder = 'Ângulo em graus'
     if (D.fraction) n.placeholder = 'Ex. 3/8'
   }
 }
 
-function shortQuestion() {
-  if (!D.lab) return ''
-  if ([66, 71, 74].includes(D.i))
-    return 'Qual é f(x) na entrada indicada? Confira o domínio. Se a entrada for inválida, responda “fora do domínio”.'
-  return (
-    {
-      76: 'Altere os coeficientes e determine o que foi pedido sobre o vértice da parábola.',
-      90: 'Qual é a altura da torre acima da linha de visão horizontal? Use a distância e o ângulo indicados.',
-      94: 'Ajuste o raio e o ângulo central. Calcule a medida escolhida, usando três casas decimais se precisar.',
-      96: 'Com a lei dos senos, encontre b. Com a dos cossenos, encontre o terceiro lado. Use três casas decimais se precisar.',
-      98: 'Calcule a razão escolhida para o ângulo A. O lado a é o oposto, e b é o adjacente.',
-    }[D.i] || ''
-  )
-}
 function circleChoice(r, u) {
   if (S.circleMetric !== 'inscribed') return sector(r, u)
   const pt = (t) => [200 + 78 * Math.cos(rad(t)), 96 + 78 * Math.sin(rad(t))],
@@ -3655,7 +5241,10 @@ function coordsPanel(j) {
             txt(
               x + (x < 148 ? -25 : 26),
               y > 150 ? y + 17 : y - 7,
-              labels[t] + ' (' + vs[t].join(',') + ')',
+              labels[t] +
+                (j === 5 && t === 2 && !win
+                  ? ' (?)'
+                  : ' (' + vs[t].join(', ').replaceAll('-', '−') + ')'),
             ),
         )
         .join(''),
@@ -3665,7 +5254,7 @@ function coordsPanel(j) {
     view + calc(['Δx', vs[b][0] - vs[a][0]], ['Δy', vs[b][1] - vs[a][1]]),
     toggleRow(
       'segment',
-      pts.map((p, j) => labels[j] + labels[(j + 1) % pts.length]),
+      (j === 5 ? pts.slice(0, 2) : pts).map((p, u) => labels[u] + labels[(u + 1) % pts.length]),
       k,
     ),
   )
@@ -3848,8 +5437,8 @@ function anglesLab(i, j) {
       [5, 8, 60],
       [5, 8, 90],
       null,
-      [7, 8, 120],
-      [3, 5, 120],
+      [7, 8, 90],
+      [3, 5, 90],
       null,
       [3, 8, 60],
       [4, 7, 60],
@@ -3937,13 +5526,18 @@ function anglesLab(i, j) {
         )
       : tri(a, dx, h, names)
   return panel(
-    'Lados ' + a + ' e ' + b + ' · ângulo de ' + t + '°',
+    i === 46 && j === 3
+      ? 'Mude o ângulo e compare os lados'
+      : 'Lados ' + a + ' e ' + b + ' · ângulo de ' + t + '°',
     view +
       calc(
         i === 46
           ? ['Lado oposto ≈', [0, 6].includes(j) && !win ? '?' : dec(op)]
           : ['Altura ≈', dec(h)],
-        [i === 46 ? 'Cosseno ≈' : 'Seno ≈', dec(i === 46 ? Math.cos(rad(t)) : Math.sin(rad(t)))],
+        [
+          i === 46 ? 'Cosseno ≈' : 'Seno ≈',
+          neg(+(i === 46 ? Math.cos(rad(t)) : Math.sin(rad(t))).toFixed(3)),
+        ],
       ),
     pick('degrees', [
       [30, '30°'],
@@ -4551,13 +6145,12 @@ function probabilityModel(i, j) {
 window.addEventListener('message', (event) => {
   if (event.source !== parent || port || !event.ports[0]) return
   port = event.ports[0]
-  const { progress, stored, completed, labs } = event.data
+  const { progress, stored, completed } = event.data
   narracao = event.data.narracao === true
   get('audio').hidden = get('readagain').hidden = !narracao
   if (stored && progress?.done && progress.draft && progress.notes && progress.last) book = progress
   book.retests ??= {}
   for (const k of completed) book.done[k] = true
-  for (const k of labs ?? []) if (data[k]) activeLabs.add(k)
   port.onmessage = (event) => result(event.data)
   menu()
 })

@@ -48,8 +48,6 @@ function matches(cells, target) {
   return false
 }
 function workshop(j) {
-  tip =
-    'Observe as três camadas. Comece pela peça 2, com oito cubos. Gire a base e compare as duas vistas antes de encaixar as demais.'
   if (!j)
     return panel(
       'Previsão · quatro peças',
@@ -126,11 +124,10 @@ function workshop(j) {
   )
 }
 function compareBlocks() {
-  tip = 'Mude a profundidade e observe de frente. Depois, confira de cima.'
   const v = S.face || 0,
     u = S.u || 1
   return panel(
-    'Mesmo perfil, volumes diferentes?',
+    'A frente muda com mais fileiras?',
     v === 0 ? blocks(3, u, 2) : grid(3, v === 1 ? 2 : u, () => '<span class="sq fill"></span>'),
     flex(
       ['Perspectiva', 'Frente', 'Topo']
@@ -610,14 +607,12 @@ function resetTest() {
   } else enter(id, true)
 }
 function readQuestion(one) {
-  const board = get('board')
-  const labs = speakBoard()
   const spoken = [
-    D.q,
-    labs,
+    asked(),
+    win ? '' : options.join('. '),
     get('feedback').textContent,
     one ? '' : get('instruction').innerText,
-    one ? '' : options.join('. '),
+    one ? '' : speakBoard(),
     review ? 'Uma resposta possível. ' + D.e : '',
     review ? stepCriteria().join('. ') : '',
   ]
@@ -727,7 +722,7 @@ function addLiveTools() {
         'beforebegin',
         flex(
           btn(
-            'Reusar previsão · ' + esc(String(S.previous).slice(0, 16)),
+            'Reusar resposta · ' + esc(String(S.previous).slice(0, 16)),
             'fillAnswer(S.previous)',
             false,
             'data-reuse',
@@ -735,7 +730,7 @@ function addLiveTools() {
         ),
       )
     input.maxLength = 40
-    input.placeholder = D.lab ? 'Sua previsão' : 'Sua resposta'
+    input.placeholder = 'Sua resposta'
   }
   if (D.kind === 'pieces' && win) {
     const board = get('board')
@@ -762,19 +757,7 @@ function addLiveTools() {
 }
 
 function stepCriteria() {
-  if (D.i === 91)
-    return [
-      'Comparei um total par e um ímpar antes e depois da retirada.',
-      'Expliquei por que retirar um par preserva o resto na divisão por dois.',
-    ]
-  if (D.i === 92)
-    return [
-      'Usei a regra a partir do formato do cartão.',
-      'Distingui a regra original da afirmação inversa.',
-    ]
-  return D.rubric.length
-    ? D.rubric
-    : ['Expliquei a regra.', 'Mostrei um caso que comprova minha conclusão.']
+  return D.rubric
 }
 function summaryEvidence() {
   return boardText()
@@ -787,21 +770,38 @@ function traceDisplay(r) {
 function normalizedAnswer() {
   return String(ans).trim().replaceAll('−', '-')
 }
-function clue() {
-  if (tip) return tip
-  if (D.kind === 'ordering') return D.hint
-  if (D.lab) return null || prompts[game]
-  return D.hint?.startsWith('Represente as quantidades') ? prompts[game] : D.hint || prompts[game]
-}
+// As duas dicas na ordem. A que o recado do erro já mostrou não volta primeiro.
 function learnHint() {
-  let a = firstHint() || clue(),
-    b = nextHint() || D.hint || prompts[game]
-  if (b === a || b.startsWith('Teste um caso pequeno')) b = prompts[game]
-  msg(get('feedback').textContent === a ? b : a)
+  const pair = guidance()
+  S.said ??= []
+  let k = pair.findIndex((t) => !S.said.includes(t))
+  if (k < 0) k = S.said.lastIndexOf(pair[0]) > S.said.lastIndexOf(pair[1]) ? 1 : 0
+  S.said.push(pair[k])
+  book.aid ??= {}
+  book.aid[id] = Math.max(book.aid[id] ?? 0, k + 1)
+  save()
+  msg('Dica ' + (k + 1) + ' de 2 · ' + pair[k])
 }
-
-function labMistake() {
-  return 'Revise sua previsão. ' + (firstHint() || clue())
+// 1º erro: só o engano. Do 2º em diante: o próximo passo, sem repetir a frase de antes.
+// Na escolha, o recado do gabarito traz o engano e, depois da linha em branco, a conta inteira.
+function mistake(feedback) {
+  const [why, sum] =
+      !feedback || feedback.startsWith('Seu valor ficou') ? [] : feedback.split('\n\n'),
+    own = responseTip(why) || why,
+    steps = [sum, ...guidance()].filter(Boolean)
+  S.said ??= []
+  S.tries = (S.tries || 0) + 1
+  const last = S.said.at(-1),
+    out = own && !S.said.includes(own) ? [own] : []
+  if (!out.length || (sum && S.tries > 1))
+    out.push(steps.find((t) => !S.said.includes(t)) ?? steps.find((t) => t !== last))
+  S.said.push(...out)
+  save()
+  return (
+    (own || options.length || !['numeric', 'lab'].includes(D.kind)
+      ? ''
+      : 'Ainda não é ' + ans + '. ') + out.join(' ')
+  )
 }
 function finishStage() {
   const { i, j } = D
@@ -826,7 +826,7 @@ function finishStage() {
   if (!get('feedback').hasAttribute('aria-live'))
     get('feedback').setAttribute('aria-live', 'polite')
 
-  if (win || review)
+  if ((win && !parked) || review)
     active.querySelectorAll('button').forEach((b) => {
       b.setAttribute('tabindex', '-1')
     })
@@ -958,38 +958,38 @@ function mobileCheck() {
   if (c.textContent !== label) c.textContent = label
   c.setAttribute('aria-label', jump ? 'Ir para a resposta' : label.replace(' →', ''))
 }
+// A frase que pergunta: a última com “?” ou, sem nenhuma, a última do enunciado.
+function mainQuestion() {
+  const parts = asked().split(/(?<=[.?!:])\s+/)
+  return parts.findLast((t) => t.endsWith('?')) ?? parts.at(-1)
+}
 function updateSpeech() {
   const s = get('speech'),
     f = get('feedback'),
-    n = get('normal')
+    n = get('normal'),
+    over = () => s.scrollHeight > s.clientHeight + 3
   s.classList.remove('trim')
   get('expandQ').hidden = true
-  n.textContent = D.q
-  const short = concisePrompt()
-  const long = s.scrollHeight > s.clientHeight + 3
-  if (long) {
-    if (f.hidden) {
-      const split = D.q.split('\n\n')
-      if (short) n.textContent = short
-    } else n.textContent = ''
+  get('readagain').hidden = !narracao
+  n.textContent = asked()
+  s.scrollTop = 0
+  if (!over()) return
+  // Sem lugar para o enunciado inteiro, a pergunta fica e o recado entra embaixo dela.
+  n.textContent = mainQuestion()
+  get('expandQ').hidden = false
+  get('readagain').hidden = true
+  if (!f.hidden || !over()) return
+  s.classList.add('trim')
+  const words = n.textContent.split(' ')
+  let l = 0,
+    h = words.length
+  while (l < h) {
+    const m = Math.ceil((h + l) / 2)
+    n.textContent = words.slice(0, m).join(' ') + '…'
+    if (over()) h = m - 1
+    else l = m
   }
-  get('expandQ').hidden = !long
-  if (long) {
-    s.classList.add('trim')
-    s.scrollTop = 0
-    if (f.hidden && s.scrollHeight > s.clientHeight + 3) {
-      let words = n.textContent.split(' '),
-        l = 0,
-        h = words.length
-      while (l < h) {
-        const m = Math.ceil((h + l) / 2)
-        n.textContent = words.slice(0, m).join(' ') + '…'
-        if (s.scrollHeight > s.clientHeight + 2) h = m - 1
-        else l = m
-      }
-      n.textContent = words.slice(0, l).join(' ') + '…'
-    }
-  } else s.scrollTop = 0
+  n.textContent = words.slice(0, l).join(' ') + '…'
 }
 function fullQuestion() {
   const f = get('feedback')
@@ -997,7 +997,7 @@ function fullQuestion() {
     '<h2>' +
       games[game][0] +
       '</h2><p class="originalText">' +
-      esc(D.q) +
+      esc(asked()) +
       '</p>' +
       (!f.hidden ? '<p class="expandedReply">' + esc(f.textContent) + '</p>' : '') +
       flex(

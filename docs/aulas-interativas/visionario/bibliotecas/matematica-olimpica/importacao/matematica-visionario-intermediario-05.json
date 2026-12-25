@@ -85,10 +85,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma sequência tem a1=1, a2=3; depois cada termo é a soma dos dois anteriores. Qual é a5?",
+                    "prompt": "Uma sequência começa com 1 e 3. Depois, cada termo é a soma dos dois anteriores. Qual é o 5º termo?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "O 3º termo é 1 + 3. Quanto dá?",
+                      "O 4º soma o 2º e o 3º. O 5º soma o 3º e o 4º."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -98,8 +98,25 @@
                     "solution": {
                       "value": 11.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "a3=4; a4=7; a5=11."
+                      "misreads": [
+                        {
+                          "value": 7,
+                          "feedback": "7 é o 4º termo. Falta mais um passo."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "4 é o 3º termo. Faltam dois passos."
+                        },
+                        {
+                          "value": 18,
+                          "feedback": "18 é o 6º termo. Você passou um."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "Você somou 2 em cada passo. A regra é somar os dois termos anteriores."
+                        }
+                      ],
+                      "explanation": "A sequência é 1, 3, 4, 7, 11."
                     },
                     "representationTools": "math-board"
                   }
@@ -238,10 +255,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma sequência tem a1=1, a2=4; depois cada termo é a soma dos dois anteriores. Qual é a5?",
+                    "prompt": "Uma sequência começa com 1 e 4. Depois, cada termo é a soma dos dois anteriores. Qual é o 5º termo?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "O 3º termo é 1 + 4. Quanto dá?",
+                      "O 4º soma o 2º e o 3º. O 5º soma o 3º e o 4º."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -251,8 +268,25 @@
                     "solution": {
                       "value": 14.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "a3=5; a4=9; a5=14."
+                      "misreads": [
+                        {
+                          "value": 9,
+                          "feedback": "9 é o 4º termo. Falta mais um passo."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "5 é o 3º termo. Faltam dois passos."
+                        },
+                        {
+                          "value": 23,
+                          "feedback": "23 é o 6º termo. Você passou um."
+                        },
+                        {
+                          "value": 13,
+                          "feedback": "Você somou 3 em cada passo. A regra é somar os dois termos anteriores."
+                        }
+                      ],
+                      "explanation": "A sequência é 1, 4, 5, 9, 14."
                     },
                     "representationTools": "math-board"
                   }
@@ -391,10 +425,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma sequência tem a1=1, a2=5; depois cada termo é a soma dos dois anteriores. Qual é a5?",
+                    "prompt": "Uma sequência começa com 1 e 5. Depois, cada termo é a soma dos dois anteriores. Qual é o 5º termo?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "O 3º termo é 1 + 5. Quanto dá?",
+                      "O 4º soma o 2º e o 3º. O 5º soma o 3º e o 4º."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -404,8 +438,21 @@
                     "solution": {
                       "value": 17.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "a3=6; a4=11; a5=17."
+                      "misreads": [
+                        {
+                          "value": 11,
+                          "feedback": "11 é o 4º termo. Falta mais um passo."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 é o 3º termo. Faltam dois passos."
+                        },
+                        {
+                          "value": 28,
+                          "feedback": "28 é o 6º termo. Você passou um."
+                        }
+                      ],
+                      "explanation": "A sequência é 1, 5, 6, 11, 17."
                     },
                     "representationTools": "math-board"
                   }
@@ -544,10 +591,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma sequência tem a1=1, a2=6; depois cada termo é a soma dos dois anteriores. Qual é a5?",
+                    "prompt": "Uma sequência começa com 1 e 6. Depois, cada termo é a soma dos dois anteriores. Qual é o 5º termo?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "O 3º termo é 1 + 6. Quanto dá?",
+                      "O 4º soma o 2º e o 3º. O 5º soma o 3º e o 4º."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -557,8 +604,25 @@
                     "solution": {
                       "value": 20.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "a3=7; a4=13; a5=20."
+                      "misreads": [
+                        {
+                          "value": 13,
+                          "feedback": "13 é o 4º termo. Falta mais um passo."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "7 é o 3º termo. Faltam dois passos."
+                        },
+                        {
+                          "value": 33,
+                          "feedback": "33 é o 6º termo. Você passou um."
+                        },
+                        {
+                          "value": 21,
+                          "feedback": "Você somou 5 em cada passo. A regra é somar os dois termos anteriores."
+                        }
+                      ],
+                      "explanation": "A sequência é 1, 6, 7, 13, 20."
                     },
                     "representationTools": "math-board"
                   }
@@ -697,10 +761,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Prove o passo de indução da soma dos primeiros n ímpares: suponha que a soma até k é k² e mostre a soma até k+1.",
+                    "prompt": "A soma dos k primeiros ímpares vale k². Mostre que a soma dos k + 1 primeiros vale (k + 1)².",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Qual é o próximo ímpar depois de 2k − 1?",
+                      "Some esse ímpar a k² e compare com (k + 1)²."
                     ],
                     "kind": "justification",
                     "config": {
@@ -708,13 +772,13 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "O termo novo é 2k+1. A soma fica k²+2k+1=(k+1)².",
+                      "sampleResponse": "O próximo ímpar é 2k + 1. A soma fica k² + 2k + 1, que é (k + 1)².",
                       "rubric": [
-                        "Identifica o termo novo.",
-                        "Usa a hipótese somente na soma antiga.",
-                        "Obtém a expressão para k+1."
+                        "Disse qual é o ímpar que entra?",
+                        "Usei k² só para a soma antiga?",
+                        "Cheguei a (k + 1)²?"
                       ],
-                      "explanation": "O termo novo é 2k+1. A soma fica k²+2k+1=(k+1)²."
+                      "explanation": "k² + (2k + 1) = (k + 1)²."
                     },
                     "representationTools": "math-board"
                   }
@@ -853,10 +917,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Distribua 3 objetos idênticos entre três caixas identificadas, permitindo caixas vazias. Quantas distribuições existem?",
+                    "prompt": "3 objetos iguais vão para as caixas A, B e C. Uma caixa pode ficar vazia. De quantos jeitos dá para repartir?",
                     "hints": [
-                      "Confira ordem, repetição e restrições antes de escolher uma contagem.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Sem nada na caixa A, de quantos jeitos dá para repartir entre B e C?",
+                      "Repita com 1, 2, até 3 na caixa A. Depois some."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -866,8 +930,25 @@
                     "solution": {
                       "value": 10.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Objetos e dois separadores: escolher duas posições em 5, total 10."
+                      "misreads": [
+                        {
+                          "value": 27,
+                          "feedback": "27 trata as peças como diferentes. Elas são iguais."
+                        },
+                        {
+                          "value": 1,
+                          "feedback": "Assim nenhuma caixa fica vazia. Aqui pode ficar."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "4 é só com a caixa A vazia."
+                        },
+                        {
+                          "value": 20,
+                          "feedback": "20 conta cada jeito duas vezes."
+                        }
+                      ],
+                      "explanation": "Com 0, 1, 2… até 3 na caixa A, sobram 4 + 3 + 2 + 1 = 10 jeitos."
                     },
                     "representationTools": "math-board"
                   }
@@ -1006,10 +1087,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Distribua 4 objetos idênticos entre três caixas identificadas, permitindo caixas vazias. Quantas distribuições existem?",
+                    "prompt": "4 objetos iguais vão para as caixas A, B e C. Uma caixa pode ficar vazia. De quantos jeitos dá para repartir?",
                     "hints": [
-                      "Confira ordem, repetição e restrições antes de escolher uma contagem.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Sem nada na caixa A, de quantos jeitos dá para repartir entre B e C?",
+                      "Repita com 1, 2, até 4 na caixa A. Depois some."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1019,8 +1100,25 @@
                     "solution": {
                       "value": 15.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Objetos e dois separadores: escolher duas posições em 6, total 15."
+                      "misreads": [
+                        {
+                          "value": 81,
+                          "feedback": "81 trata as peças como diferentes. Elas são iguais."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "Assim nenhuma caixa fica vazia. Aqui pode ficar."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "5 é só com a caixa A vazia."
+                        },
+                        {
+                          "value": 30,
+                          "feedback": "30 conta cada jeito duas vezes."
+                        }
+                      ],
+                      "explanation": "Com 0, 1, 2… até 4 na caixa A, sobram 5 + 4 + 3 + 2 + 1 = 15 jeitos."
                     },
                     "representationTools": "math-board"
                   }
@@ -1159,10 +1257,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Distribua 5 objetos idênticos entre três caixas identificadas, permitindo caixas vazias. Quantas distribuições existem?",
+                    "prompt": "5 objetos iguais vão para as caixas A, B e C. Uma caixa pode ficar vazia. De quantos jeitos dá para repartir?",
                     "hints": [
-                      "Confira ordem, repetição e restrições antes de escolher uma contagem.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Sem nada na caixa A, de quantos jeitos dá para repartir entre B e C?",
+                      "Repita com 1, 2, até 5 na caixa A. Depois some."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1172,8 +1270,21 @@
                     "solution": {
                       "value": 21.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Objetos e dois separadores: escolher duas posições em 7, total 21."
+                      "misreads": [
+                        {
+                          "value": 243,
+                          "feedback": "243 trata as peças como diferentes. Elas são iguais."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "Assim nenhuma caixa fica vazia. Aqui pode ficar."
+                        },
+                        {
+                          "value": 42,
+                          "feedback": "42 conta cada jeito duas vezes."
+                        }
+                      ],
+                      "explanation": "Com 0, 1, 2… até 5 na caixa A, sobram 6 + 5 + 4 + 3 + 2 + 1 = 21 jeitos."
                     },
                     "representationTools": "math-board"
                   }
@@ -1312,10 +1423,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Distribua 6 objetos idênticos entre três caixas identificadas, permitindo caixas vazias. Quantas distribuições existem?",
+                    "prompt": "6 objetos iguais vão para as caixas A, B e C. Uma caixa pode ficar vazia. De quantos jeitos dá para repartir?",
                     "hints": [
-                      "Confira ordem, repetição e restrições antes de escolher uma contagem.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Sem nada na caixa A, de quantos jeitos dá para repartir entre B e C?",
+                      "Repita com 1, 2, até 6 na caixa A. Depois some."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1325,8 +1436,25 @@
                     "solution": {
                       "value": 28.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Objetos e dois separadores: escolher duas posições em 8, total 28."
+                      "misreads": [
+                        {
+                          "value": 729,
+                          "feedback": "729 trata as peças como diferentes. Elas são iguais."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "Assim nenhuma caixa fica vazia. Aqui pode ficar."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "7 é só com a caixa A vazia."
+                        },
+                        {
+                          "value": 56,
+                          "feedback": "56 conta cada jeito duas vezes."
+                        }
+                      ],
+                      "explanation": "Com 0, 1, 2… até 6 na caixa A, sobram 7 + 6 + 5 + 4 + 3 + 2 + 1 = 28 jeitos."
                     },
                     "representationTools": "math-board"
                   }
@@ -1465,10 +1593,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma urna tem 3 peças A e 3 peças B. Retiram-se duas sem reposição. Qual é a chance de ambas serem A?",
+                    "prompt": "Uma urna tem 3 peças A e 3 peças B. Saem duas, sem voltar para a urna. Qual é a chance de as duas serem A? Responda com uma fração.",
                     "hints": [
-                      "Defina os resultados possíveis e confira se têm a mesma chance.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "A primeira é A com chance 3/6. Quantas peças A sobram? E quantas ao todo?",
+                      "Multiplique a chance da primeira pela da segunda."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1481,14 +1609,18 @@
                       "misreads": [
                         {
                           "value": 0.25,
-                          "feedback": "Você multiplicou 3/6 por 3/6, como se a primeira peça voltasse. Ela não volta: quantas peças A sobram?"
+                          "feedback": "Você multiplicou 3/6 por 3/6, como se a primeira peça voltasse para a urna."
                         },
                         {
                           "value": 0.5,
-                          "feedback": "Essa é a chance de a primeira peça ser A. Falta a segunda."
+                          "feedback": "Essa é a chance de a primeira ser A. Falta a segunda."
+                        },
+                        {
+                          "value": 0.4,
+                          "feedback": "Essa é a chance da segunda peça. Falta a primeira."
                         }
                       ],
-                      "explanation": "Primeira A: 3/6. Segunda A, após A: 2/5. Multiplique."
+                      "explanation": "3/6 × 2/5 = 6/30, que é 1/5."
                     },
                     "representationTools": "math-board"
                   }
@@ -1627,10 +1759,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma urna tem 4 peças A e 4 peças B. Retiram-se duas sem reposição. Qual é a chance de ambas serem A? Use uma fração exata.",
+                    "prompt": "Uma urna tem 4 peças A e 4 peças B. Saem duas, sem voltar para a urna. Qual é a chance de as duas serem A? Responda com uma fração.",
                     "hints": [
-                      "Defina os resultados possíveis e confira se têm a mesma chance.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "A primeira é A com chance 4/8. Quantas peças A sobram? E quantas ao todo?",
+                      "Multiplique a chance da primeira pela da segunda."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1643,11 +1775,11 @@
                       "misreads": [
                         {
                           "value": 0.25,
-                          "feedback": "Você multiplicou 4/8 por 4/8, como se a primeira peça voltasse. Ela não volta: quantas peças A sobram?"
+                          "feedback": "Você multiplicou 4/8 por 4/8, como se a primeira peça voltasse para a urna."
                         },
                         {
                           "value": 0.5,
-                          "feedback": "Essa é a chance de a primeira peça ser A. Falta a segunda."
+                          "feedback": "Essa é a chance de a primeira ser A. Falta a segunda."
                         },
                         {
                           "value": 0.2143,
@@ -1666,7 +1798,7 @@
                           "feedback": "O valor está certo, só que arredondado. Escreva em fração."
                         }
                       ],
-                      "explanation": "Primeira A: 4/8. Segunda A, após A: 3/7. Multiplique."
+                      "explanation": "4/8 × 3/7 = 12/56, que é 3/14."
                     },
                     "representationTools": "math-board"
                   }
@@ -1805,10 +1937,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma urna tem 5 peças A e 5 peças B. Retiram-se duas sem reposição. Qual é a chance de ambas serem A? Use uma fração exata.",
+                    "prompt": "Uma urna tem 5 peças A e 5 peças B. Saem duas, sem voltar para a urna. Qual é a chance de as duas serem A? Responda com uma fração.",
                     "hints": [
-                      "Defina os resultados possíveis e confira se têm a mesma chance.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "A primeira é A com chance 5/10. Quantas peças A sobram? E quantas ao todo?",
+                      "Multiplique a chance da primeira pela da segunda."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1821,11 +1953,15 @@
                       "misreads": [
                         {
                           "value": 0.25,
-                          "feedback": "Você multiplicou 5/10 por 5/10, como se a primeira peça voltasse. Ela não volta: quantas peças A sobram?"
+                          "feedback": "Você multiplicou 5/10 por 5/10, como se a primeira peça voltasse para a urna."
                         },
                         {
                           "value": 0.5,
-                          "feedback": "Essa é a chance de a primeira peça ser A. Falta a segunda."
+                          "feedback": "Essa é a chance de a primeira ser A. Falta a segunda."
+                        },
+                        {
+                          "value": 0.4444444444444444,
+                          "feedback": "Essa é a chance da segunda peça. Falta a primeira."
                         },
                         {
                           "value": 0.2222,
@@ -1840,7 +1976,7 @@
                           "feedback": "O valor está certo, só que arredondado. Escreva em fração."
                         }
                       ],
-                      "explanation": "Primeira A: 5/10. Segunda A, após A: 4/9. Multiplique."
+                      "explanation": "5/10 × 4/9 = 20/90, que é 2/9."
                     },
                     "representationTools": "math-board"
                   }
@@ -1979,10 +2115,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma urna tem 6 peças A e 6 peças B. Retiram-se duas sem reposição. Qual é a chance de ambas serem A? Use uma fração exata.",
+                    "prompt": "Uma urna tem 6 peças A e 6 peças B. Saem duas, sem voltar para a urna. Qual é a chance de as duas serem A? Responda com uma fração.",
                     "hints": [
-                      "Defina os resultados possíveis e confira se têm a mesma chance.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "A primeira é A com chance 6/12. Quantas peças A sobram? E quantas ao todo?",
+                      "Multiplique a chance da primeira pela da segunda."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1995,11 +2131,11 @@
                       "misreads": [
                         {
                           "value": 0.25,
-                          "feedback": "Você multiplicou 6/12 por 6/12, como se a primeira peça voltasse. Ela não volta: quantas peças A sobram?"
+                          "feedback": "Você multiplicou 6/12 por 6/12, como se a primeira peça voltasse para a urna."
                         },
                         {
                           "value": 0.5,
-                          "feedback": "Essa é a chance de a primeira peça ser A. Falta a segunda."
+                          "feedback": "Essa é a chance de a primeira ser A. Falta a segunda."
                         },
                         {
                           "value": 0.2273,
@@ -2018,7 +2154,7 @@
                           "feedback": "O valor está certo, só que arredondado. Escreva em fração."
                         }
                       ],
-                      "explanation": "Primeira A: 6/12. Segunda A, após A: 5/11. Multiplique."
+                      "explanation": "6/12 × 5/11 = 30/132, que é 5/22."
                     },
                     "representationTools": "math-board"
                   }
@@ -2157,10 +2293,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dois lançamentos independentes de uma moeda justa são feitos. Qual é a chance de pelo menos uma cara?",
+                    "prompt": "Uma moeda é lançada duas vezes. Qual é a chance de sair pelo menos uma cara?",
                     "hints": [
-                      "Atualize o conjunto de possibilidades pela informação recebida.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Escreva os 4 resultados possíveis dos dois lançamentos.",
+                      "Em quantos deles aparece pelo menos uma cara?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2170,8 +2306,21 @@
                     "solution": {
                       "value": 0.75,
                       "tolerance": 1e-9,
-                      "misreads": [],
-                      "explanation": "O contrário é nenhuma cara, com chance 1/4. Logo, 1−1/4=3/4."
+                      "misreads": [
+                        {
+                          "value": 0.25,
+                          "feedback": "1/4 é a chance de não sair nenhuma cara."
+                        },
+                        {
+                          "value": 0.5,
+                          "feedback": "1/2 é a chance em um lançamento só. São dois."
+                        },
+                        {
+                          "value": 1,
+                          "feedback": "Podem sair duas coroas."
+                        }
+                      ],
+                      "explanation": "Dos 4 resultados, só coroa-coroa não serve: 3/4."
                     },
                     "representationTools": "math-board"
                   }
@@ -2310,10 +2459,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um triângulo tem lados 6 e 6 formando ângulo de 30°. Qual é a área?",
+                    "prompt": "Dois lados de um triângulo medem 6 e formam 30°. Qual é a área?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "A altura é 6 × sen 30°. O seno de 30° é 1/2.",
+                      "Agora faça base × altura ÷ 2."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2323,8 +2472,21 @@
                     "solution": {
                       "value": 9.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "A=ab·senθ/2; aqui (6)×(6)×(1/2)/2=9."
+                      "misreads": [
+                        {
+                          "value": 18,
+                          "feedback": "Essa é a área do paralelogramo. O triângulo é metade dele."
+                        },
+                        {
+                          "value": 36,
+                          "feedback": "36 é a área de um quadrado de lado 6."
+                        },
+                        {
+                          "value": 540,
+                          "feedback": "Você pôs o 30 na conta. Quem entra é o seno de 30°."
+                        }
+                      ],
+                      "explanation": "A altura é 6 ÷ 2 = 3. A área é 6 × 3 ÷ 2 = 9."
                     },
                     "representationTools": "math-board"
                   }
@@ -2463,10 +2625,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um triângulo tem lados 8 e 8 formando ângulo de 30°. Qual é a área?",
+                    "prompt": "Dois lados de um triângulo medem 8 e formam 30°. Qual é a área?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "A altura é 8 × sen 30°. O seno de 30° é 1/2.",
+                      "Agora faça base × altura ÷ 2."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2476,8 +2638,21 @@
                     "solution": {
                       "value": 16.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "A=ab·senθ/2; aqui (8)×(8)×(1/2)/2=16."
+                      "misreads": [
+                        {
+                          "value": 32,
+                          "feedback": "Essa é a área do paralelogramo. O triângulo é metade dele."
+                        },
+                        {
+                          "value": 64,
+                          "feedback": "64 é a área de um quadrado de lado 8."
+                        },
+                        {
+                          "value": 960,
+                          "feedback": "Você pôs o 30 na conta. Quem entra é o seno de 30°."
+                        }
+                      ],
+                      "explanation": "A altura é 8 ÷ 2 = 4. A área é 8 × 4 ÷ 2 = 16."
                     },
                     "representationTools": "math-board"
                   }
@@ -2616,10 +2791,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um triângulo tem lados 10 e 10 formando ângulo de 30°. Qual é a área?",
+                    "prompt": "Dois lados de um triângulo medem 10 e formam 30°. Qual é a área?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "A altura é 10 × sen 30°. O seno de 30° é 1/2.",
+                      "Agora faça base × altura ÷ 2."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2629,8 +2804,21 @@
                     "solution": {
                       "value": 25.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "A=ab·senθ/2; aqui (10)×(10)×(1/2)/2=25."
+                      "misreads": [
+                        {
+                          "value": 50,
+                          "feedback": "Essa é a área do paralelogramo. O triângulo é metade dele."
+                        },
+                        {
+                          "value": 100,
+                          "feedback": "100 é a área de um quadrado de lado 10."
+                        },
+                        {
+                          "value": 1500,
+                          "feedback": "Você pôs o 30 na conta. Quem entra é o seno de 30°."
+                        }
+                      ],
+                      "explanation": "A altura é 10 ÷ 2 = 5. A área é 10 × 5 ÷ 2 = 25."
                     },
                     "representationTools": "math-board"
                   }
@@ -2769,10 +2957,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um triângulo tem lados 12 e 12 formando ângulo de 30°. Qual é a área?",
+                    "prompt": "Dois lados de um triângulo medem 12 e formam 30°. Qual é a área?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "A altura é 12 × sen 30°. O seno de 30° é 1/2.",
+                      "Agora faça base × altura ÷ 2."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2782,8 +2970,21 @@
                     "solution": {
                       "value": 36.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "A=ab·senθ/2; aqui (12)×(12)×(1/2)/2=36."
+                      "misreads": [
+                        {
+                          "value": 72,
+                          "feedback": "Essa é a área do paralelogramo. O triângulo é metade dele."
+                        },
+                        {
+                          "value": 144,
+                          "feedback": "144 é a área de um quadrado de lado 12."
+                        },
+                        {
+                          "value": 2160,
+                          "feedback": "Você pôs o 30 na conta. Quem entra é o seno de 30°."
+                        }
+                      ],
+                      "explanation": "A altura é 12 ÷ 2 = 6. A área é 12 × 6 ÷ 2 = 36."
                     },
                     "representationTools": "math-board"
                   }
@@ -2922,10 +3123,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma pirâmide tem área da base 27 e altura 2. Qual é seu volume?",
+                    "prompt": "Uma pirâmide tem área da base 27 e altura 2. Qual é o volume?",
                     "hints": [
-                      "Identifique base, altura perpendicular e a grandeza pedida.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Ache antes o volume do prisma: base × altura.",
+                      "Três pirâmides iguais enchem esse prisma."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2935,8 +3136,25 @@
                     "solution": {
                       "value": 18.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "V=Ab×h/3=27×2/3=18."
+                      "misreads": [
+                        {
+                          "value": 54,
+                          "feedback": "Esse é o volume do prisma. A pirâmide de mesma base e altura ocupa só uma parte dele."
+                        },
+                        {
+                          "value": 27,
+                          "feedback": "Você dividiu por 2. Dois não bastam: quantas pirâmides enchem o prisma?"
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "Faltou multiplicar pela altura."
+                        },
+                        {
+                          "value": 162,
+                          "feedback": "Você multiplicou por 3. A pirâmide é menor que o prisma."
+                        }
+                      ],
+                      "explanation": "O prisma tem 27 × 2 = 54. A pirâmide é um terço: 54 ÷ 3 = 18."
                     },
                     "representationTools": "math-board"
                   }
@@ -3075,10 +3293,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma pirâmide tem área da base 48 e altura 2. Qual é seu volume?",
+                    "prompt": "Uma pirâmide tem área da base 48 e altura 2. Qual é o volume?",
                     "hints": [
-                      "Identifique base, altura perpendicular e a grandeza pedida.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Ache antes o volume do prisma: base × altura.",
+                      "Três pirâmides iguais enchem esse prisma."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3088,8 +3306,25 @@
                     "solution": {
                       "value": 32.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "V=Ab×h/3=48×2/3=32."
+                      "misreads": [
+                        {
+                          "value": 96,
+                          "feedback": "Esse é o volume do prisma. A pirâmide de mesma base e altura ocupa só uma parte dele."
+                        },
+                        {
+                          "value": 48,
+                          "feedback": "Você dividiu por 2. Dois não bastam: quantas pirâmides enchem o prisma?"
+                        },
+                        {
+                          "value": 16,
+                          "feedback": "Faltou multiplicar pela altura."
+                        },
+                        {
+                          "value": 288,
+                          "feedback": "Você multiplicou por 3. A pirâmide é menor que o prisma."
+                        }
+                      ],
+                      "explanation": "O prisma tem 48 × 2 = 96. A pirâmide é um terço: 96 ÷ 3 = 32."
                     },
                     "representationTools": "math-board"
                   }
@@ -3228,10 +3463,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma pirâmide tem área da base 75 e altura 2. Qual é seu volume?",
+                    "prompt": "Uma pirâmide tem área da base 75 e altura 2. Qual é o volume?",
                     "hints": [
-                      "Identifique base, altura perpendicular e a grandeza pedida.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Ache antes o volume do prisma: base × altura.",
+                      "Três pirâmides iguais enchem esse prisma."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3241,8 +3476,25 @@
                     "solution": {
                       "value": 50.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "V=Ab×h/3=75×2/3=50."
+                      "misreads": [
+                        {
+                          "value": 150,
+                          "feedback": "Esse é o volume do prisma. A pirâmide de mesma base e altura ocupa só uma parte dele."
+                        },
+                        {
+                          "value": 75,
+                          "feedback": "Você dividiu por 2. Dois não bastam: quantas pirâmides enchem o prisma?"
+                        },
+                        {
+                          "value": 25,
+                          "feedback": "Faltou multiplicar pela altura."
+                        },
+                        {
+                          "value": 450,
+                          "feedback": "Você multiplicou por 3. A pirâmide é menor que o prisma."
+                        }
+                      ],
+                      "explanation": "O prisma tem 75 × 2 = 150. A pirâmide é um terço: 150 ÷ 3 = 50."
                     },
                     "representationTools": "math-board"
                   }
@@ -3381,10 +3633,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma pirâmide tem área da base 108 e altura 2. Qual é seu volume?",
+                    "prompt": "Uma pirâmide tem área da base 108 e altura 2. Qual é o volume?",
                     "hints": [
-                      "Identifique base, altura perpendicular e a grandeza pedida.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Ache antes o volume do prisma: base × altura.",
+                      "Três pirâmides iguais enchem esse prisma."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3394,8 +3646,25 @@
                     "solution": {
                       "value": 72.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "V=Ab×h/3=108×2/3=72."
+                      "misreads": [
+                        {
+                          "value": 216,
+                          "feedback": "Esse é o volume do prisma. A pirâmide de mesma base e altura ocupa só uma parte dele."
+                        },
+                        {
+                          "value": 108,
+                          "feedback": "Você dividiu por 2. Dois não bastam: quantas pirâmides enchem o prisma?"
+                        },
+                        {
+                          "value": 36,
+                          "feedback": "Faltou multiplicar pela altura."
+                        },
+                        {
+                          "value": 648,
+                          "feedback": "Você multiplicou por 3. A pirâmide é menor que o prisma."
+                        }
+                      ],
+                      "explanation": "O prisma tem 108 × 2 = 216. A pirâmide é um terço: 216 ÷ 3 = 72."
                     },
                     "representationTools": "math-board"
                   }
@@ -3534,10 +3803,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na reta (x,y,z)=(0,0,0)+t(1,2,3), qual t produz um ponto no plano x+y+z=18?",
+                    "prompt": "Um ponto sai de (0, 0, 0). A cada segundo, anda 1 em x, 2 em y e 3 em z. Em que segundo x + y + z chega a 18?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Em 1 segundo, x + y + z cresce 1 + 2 + 3.",
+                      "Quantos segundos leva para chegar a 18?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3547,8 +3816,17 @@
                     "solution": {
                       "value": 3.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "t+2t+3t=18; t=3."
+                      "misreads": [
+                        {
+                          "value": 18,
+                          "feedback": "18 é o valor de x + y + z. A pergunta é o segundo."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 é quanto a soma cresce em 1 segundo."
+                        }
+                      ],
+                      "explanation": "A soma cresce 6 por segundo: 18 ÷ 6 = 3. O ponto fica em (3, 6, 9)."
                     },
                     "representationTools": "math-board"
                   }
@@ -3687,10 +3965,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na reta (x,y,z)=(0,0,0)+t(1,2,3), qual t produz um ponto no plano x+y+z=24?",
+                    "prompt": "Um ponto sai de (0, 0, 0). A cada segundo, anda 1 em x, 2 em y e 3 em z. Em que segundo x + y + z chega a 24?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Em 1 segundo, x + y + z cresce 1 + 2 + 3.",
+                      "Quantos segundos leva para chegar a 24?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3700,8 +3978,21 @@
                     "solution": {
                       "value": 4.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "t+2t+3t=24; t=4."
+                      "misreads": [
+                        {
+                          "value": 24,
+                          "feedback": "24 é o valor de x + y + z. A pergunta é o segundo."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 é quanto a soma cresce em 1 segundo."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "Você dividiu por 3. A cada segundo a soma cresce 1 + 2 + 3."
+                        }
+                      ],
+                      "explanation": "A soma cresce 6 por segundo: 24 ÷ 6 = 4. O ponto fica em (4, 8, 12)."
                     },
                     "representationTools": "math-board"
                   }
@@ -3840,10 +4131,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na reta (x,y,z)=(0,0,0)+t(1,2,3), qual t produz um ponto no plano x+y+z=30?",
+                    "prompt": "Um ponto sai de (0, 0, 0). A cada segundo, anda 1 em x, 2 em y e 3 em z. Em que segundo x + y + z chega a 30?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Em 1 segundo, x + y + z cresce 1 + 2 + 3.",
+                      "Quantos segundos leva para chegar a 30?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3853,8 +4144,21 @@
                     "solution": {
                       "value": 5.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "t+2t+3t=30; t=5."
+                      "misreads": [
+                        {
+                          "value": 30,
+                          "feedback": "30 é o valor de x + y + z. A pergunta é o segundo."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 é quanto a soma cresce em 1 segundo."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "Você dividiu por 3. A cada segundo a soma cresce 1 + 2 + 3."
+                        }
+                      ],
+                      "explanation": "A soma cresce 6 por segundo: 30 ÷ 6 = 5. O ponto fica em (5, 10, 15)."
                     },
                     "representationTools": "math-board"
                   }
@@ -3993,10 +4297,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na reta (x,y,z)=(0,0,0)+t(1,2,3), qual t produz um ponto no plano x+y+z=36?",
+                    "prompt": "Um ponto sai de (0, 0, 0). A cada segundo, anda 1 em x, 2 em y e 3 em z. Em que segundo x + y + z chega a 36?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Em 1 segundo, x + y + z cresce 1 + 2 + 3.",
+                      "Quantos segundos leva para chegar a 36?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4006,8 +4310,17 @@
                     "solution": {
                       "value": 6.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "t+2t+3t=36; t=6."
+                      "misreads": [
+                        {
+                          "value": 36,
+                          "feedback": "36 é o valor de x + y + z. A pergunta é o segundo."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "Você dividiu por 3. A cada segundo a soma cresce 1 + 2 + 3."
+                        }
+                      ],
+                      "explanation": "A soma cresce 6 por segundo: 36 ÷ 6 = 6. O ponto fica em (6, 12, 18)."
                     },
                     "representationTools": "math-board"
                   }
@@ -4146,10 +4459,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "f é definida nos inteiros, satisfaz f(x+y)=f(x)+f(y) e f(1)=3. Quanto vale f(3)?",
+                    "prompt": "Para inteiros, f(x + y) = f(x) + f(y), e f(1) = 3. Quanto vale f(3)?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "2 = 1 + 1, então f(2) = f(1) + f(1) = 6.",
+                      "3 é uma soma de 3 parcelas iguais a 1. Some f(1) esse número de vezes."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4159,8 +4472,21 @@
                     "solution": {
                       "value": 9.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Somar 1 a si mesmo 3 vezes dá f(3)=3f(1)=9."
+                      "misreads": [
+                        {
+                          "value": 3,
+                          "feedback": "3 é f(1). Ainda falta chegar a f(3)."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 é f(2) = f(1) + f(1). Continue."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "Você somou 1 em cada passo. A cada passo entra mais um f(1), que vale 3."
+                        }
+                      ],
+                      "explanation": "f(3) é f(1) somado 3 vezes: 3 × 3 = 9."
                     },
                     "representationTools": "math-board"
                   }
@@ -4299,10 +4625,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "f é definida nos inteiros, satisfaz f(x+y)=f(x)+f(y) e f(1)=4. Quanto vale f(4)?",
+                    "prompt": "Para inteiros, f(x + y) = f(x) + f(y), e f(1) = 4. Quanto vale f(4)?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "2 = 1 + 1, então f(2) = f(1) + f(1) = 8.",
+                      "4 é uma soma de 4 parcelas iguais a 1. Some f(1) esse número de vezes."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4312,8 +4638,21 @@
                     "solution": {
                       "value": 16.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Somar 1 a si mesmo 4 vezes dá f(4)=4f(1)=16."
+                      "misreads": [
+                        {
+                          "value": 4,
+                          "feedback": "4 é f(1). Ainda falta chegar a f(4)."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "8 é f(2) = f(1) + f(1). Continue."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "Você somou 1 em cada passo. A cada passo entra mais um f(1), que vale 4."
+                        }
+                      ],
+                      "explanation": "f(4) é f(1) somado 4 vezes: 4 × 4 = 16."
                     },
                     "representationTools": "math-board"
                   }
@@ -4452,10 +4791,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "f é definida nos inteiros, satisfaz f(x+y)=f(x)+f(y) e f(1)=5. Quanto vale f(5)?",
+                    "prompt": "Para inteiros, f(x + y) = f(x) + f(y), e f(1) = 5. Quanto vale f(5)?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "2 = 1 + 1, então f(2) = f(1) + f(1) = 10.",
+                      "5 é uma soma de 5 parcelas iguais a 1. Some f(1) esse número de vezes."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4465,8 +4804,21 @@
                     "solution": {
                       "value": 25.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Somar 1 a si mesmo 5 vezes dá f(5)=5f(1)=25."
+                      "misreads": [
+                        {
+                          "value": 5,
+                          "feedback": "5 é f(1). Ainda falta chegar a f(5)."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "10 é f(2) = f(1) + f(1). Continue."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "Você somou 1 em cada passo. A cada passo entra mais um f(1), que vale 5."
+                        }
+                      ],
+                      "explanation": "f(5) é f(1) somado 5 vezes: 5 × 5 = 25."
                     },
                     "representationTools": "math-board"
                   }
@@ -4605,10 +4957,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "f é definida nos inteiros, satisfaz f(x+y)=f(x)+f(y) e f(1)=6. Quanto vale f(6)?",
+                    "prompt": "Para inteiros, f(x + y) = f(x) + f(y), e f(1) = 6. Quanto vale f(6)?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "2 = 1 + 1, então f(2) = f(1) + f(1) = 12.",
+                      "6 é uma soma de 6 parcelas iguais a 1. Some f(1) esse número de vezes."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4618,8 +4970,21 @@
                     "solution": {
                       "value": 36.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Somar 1 a si mesmo 6 vezes dá f(6)=6f(1)=36."
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "6 é f(1). Ainda falta chegar a f(6)."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "12 é f(2) = f(1) + f(1). Continue."
+                        },
+                        {
+                          "value": 11,
+                          "feedback": "Você somou 1 em cada passo. A cada passo entra mais um f(1), que vale 6."
+                        }
+                      ],
+                      "explanation": "f(6) é f(1) somado 6 vezes: 6 × 6 = 36."
                     },
                     "representationTools": "math-board"
                   }
@@ -4758,10 +5123,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Você começa com 5 peças e cada jogada acrescenta ou retira duas. Pode chegar a 12? Justifique.",
+                    "prompt": "Você começa com 5 peças. Cada jogada põe ou tira 2. Dá para chegar a 12? Justifique.",
                     "hints": [
-                      "Compare uma operação com a propriedade que ela pode preservar.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Faça três jogadas e anote as quantidades: todas são pares ou todas ímpares?",
+                      "Pôr ou tirar 2 muda um número ímpar em par?"
                     ],
                     "kind": "justification",
                     "config": {
@@ -4769,13 +5134,13 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Não. Todas as quantidades alcançadas são ímpares; 12 é par.",
+                      "sampleResponse": "Não. O 5 é ímpar. Pôr ou tirar 2 mantém o número ímpar. O 12 é par, então nunca aparece.",
                       "rubric": [
-                        "Identifica a propriedade inicial.",
-                        "Mostra conservação em ambas as jogadas.",
-                        "Compara com o objetivo."
+                        "Disse que 5 é ímpar?",
+                        "Mostrei que pôr ou tirar 2 mantém o número ímpar?",
+                        "Comparei com o 12, que é par?"
                       ],
-                      "explanation": "Não. Todas as quantidades alcançadas são ímpares; 12 é par."
+                      "explanation": "Não dá. Todas as quantidades são ímpares, e 12 é par."
                     },
                     "representationTools": "math-board"
                   }
@@ -4914,10 +5279,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Todos os cartões triangulares são listrados. Um cartão é listrado. Ele precisa ser triangular? Dê uma justificativa.",
+                    "prompt": "Todos os cartões triangulares são listrados. Um cartão é listrado. Ele precisa ser triangular? Justifique.",
                     "hints": [
-                      "Confira cada pista sem trocar possível por necessário.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "A regra fala dos cartões triangulares. Ela proíbe um quadrado listrado?",
+                      "Invente um cartão listrado que não seja triangular. A regra foi quebrada?"
                     ],
                     "kind": "justification",
                     "config": {
@@ -4925,10 +5290,10 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Não. Pode existir cartão quadrado listrado; isso respeita a regra sobre os triângulos.",
+                      "sampleResponse": "Não. Um cartão quadrado também pode ser listrado. A regra só fala dos triangulares.",
                       "rubric": [
-                        "Não inverte a implicação.",
-                        "Constrói um contraexemplo permitido."
+                        "Respondi que não precisa?",
+                        "Mostrei um cartão listrado de outra forma, sem quebrar a regra?"
                       ],
                       "explanation": "Não. Pode existir cartão quadrado listrado; isso respeita a regra sobre os triângulos."
                     },
@@ -5071,8 +5436,8 @@
                     "version": 1,
                     "prompt": "As medidas são 3, 5 e 10. Qual é a mediana?",
                     "hints": [
-                      "Leia categorias, unidade e escala antes de comparar números.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Ponha as medidas em ordem.",
+                      "A mediana deixa a mesma quantidade de medidas de cada lado."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5082,8 +5447,25 @@
                     "solution": {
                       "value": 5.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Os valores estão em ordem; a mediana é o central."
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "6 é a média. A mediana é a medida do meio."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "7 é a diferença entre a maior e a menor."
+                        },
+                        {
+                          "value": 18,
+                          "feedback": "18 é a soma das três."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "10 é a maior medida."
+                        }
+                      ],
+                      "explanation": "Em ordem, 5 fica no meio: uma medida antes e uma depois."
                     },
                     "representationTools": "math-board"
                   }
@@ -5224,8 +5606,8 @@
                     "version": 1,
                     "prompt": "As medidas são 4, 6 e 11. Qual é a mediana?",
                     "hints": [
-                      "Leia categorias, unidade e escala antes de comparar números.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Ponha as medidas em ordem.",
+                      "A mediana deixa a mesma quantidade de medidas de cada lado."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5235,8 +5617,21 @@
                     "solution": {
                       "value": 6.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Os valores estão em ordem; a mediana é o central."
+                      "misreads": [
+                        {
+                          "value": 7,
+                          "feedback": "7 é a média. A mediana é a medida do meio."
+                        },
+                        {
+                          "value": 21,
+                          "feedback": "21 é a soma das três."
+                        },
+                        {
+                          "value": 11,
+                          "feedback": "11 é a maior medida."
+                        }
+                      ],
+                      "explanation": "Em ordem, 6 fica no meio: uma medida antes e uma depois."
                     },
                     "representationTools": "math-board"
                   }
@@ -5377,8 +5772,8 @@
                     "version": 1,
                     "prompt": "As medidas são 5, 7 e 12. Qual é a mediana?",
                     "hints": [
-                      "Leia categorias, unidade e escala antes de comparar números.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Ponha as medidas em ordem.",
+                      "A mediana deixa a mesma quantidade de medidas de cada lado."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5388,8 +5783,21 @@
                     "solution": {
                       "value": 7.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Os valores estão em ordem; a mediana é o central."
+                      "misreads": [
+                        {
+                          "value": 8,
+                          "feedback": "8 é a média. A mediana é a medida do meio."
+                        },
+                        {
+                          "value": 24,
+                          "feedback": "24 é a soma das três."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "12 é a maior medida."
+                        }
+                      ],
+                      "explanation": "Em ordem, 7 fica no meio: uma medida antes e uma depois."
                     },
                     "representationTools": "math-board"
                   }

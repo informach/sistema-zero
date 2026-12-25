@@ -2427,10 +2427,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma figura é ampliada com todos os comprimentos dobrados. Um colega diz que a área também dobra. Mostre se isso é correto e explique.",
+                    "prompt": "Todos os lados de uma figura dobram. O Júlio diz que a área também dobra. Ele tem razão? Explique.",
                     "hints": [
-                      "Mantenha as grandezas e a unidade identificadas ao comparar a razão.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Escolha um retângulo 3 × 2. Qual é a área? E a do 6 × 4?",
+                      "Quantas vezes o retângulo pequeno cabe no grande?"
                     ],
                     "kind": "justification",
                     "config": {
@@ -2438,13 +2438,13 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Não: a área quadruplica. Um retângulo de lados x,y passa a 2x,2y e sua área vira 4xy; a decomposição em unidades quadradas mostra o mesmo fator.",
+                      "sampleResponse": "Não. Um retângulo 3 × 2 tem área 6. Com os lados dobrados, 6 × 4 tem área 24, que é 4 vezes 6. Dobram a largura e a altura: 2 × 2 = 4. O mesmo vale para qualquer figura.",
                       "rubric": [
-                        "Distingue comprimento e área.",
-                        "Apresenta uma demonstração ou decomposição.",
-                        "Explica o fator quadrático."
+                        "Calculei a área antes e depois?",
+                        "Comparei as duas áreas?",
+                        "Expliquei que os dois lados dobram?"
                       ],
-                      "explanation": "Não: a área quadruplica. Um retângulo de lados x,y passa a 2x,2y e sua área vira 4xy; a decomposição em unidades quadradas mostra o mesmo fator."
+                      "explanation": "A área fica 4 vezes maior. Em 3 × 2 e 6 × 4, são 6 e 24."
                     },
                     "representationTools": "math-board"
                   }
@@ -4603,10 +4603,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Os pontos A=(0,0), B=(4,0), C=(4,3) formam um triângulo. Encontre o ponto médio de AC e explique por que ele equidista dos três vértices.",
+                    "prompt": "A é (0, 0), B é (4, 0) e C é (4, 3). Qual é o ponto do meio de AC? Mostre que ele está à mesma distância de A, B e C.",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "O ponto do meio tem a média das coordenadas. Qual é ele?",
+                      "Meça dele até A e até B. Use 2 e 1,5."
                     ],
                     "kind": "justification",
                     "config": {
@@ -4614,13 +4614,13 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "M=(2; 1,5), onde 1,5 é a coordenada vertical. MA=MC=2,5; MB também é raiz de 2²+1,5²=2,5. É o ponto médio da hipotenusa de um triângulo retângulo.",
+                      "sampleResponse": "O meio de AC é (2; 1,5). Dele até A, a distância é a raiz de 4 + 2,25, que é 2,5. Até C também. Até B, também são 2 na horizontal e 1,5 na vertical: 2,5. As três são iguais.",
                       "rubric": [
-                        "Calcula o ponto médio.",
-                        "Compara as três distâncias.",
-                        "Explica a relação geométrica ou algébrica."
+                        "Achei o ponto (2; 1,5)?",
+                        "Calculei as três distâncias?",
+                        "Disse que as três dão 2,5?"
                       ],
-                      "explanation": "M=(2; 1,5), onde 1,5 é a coordenada vertical. MA=MC=2,5; MB também é raiz de 2²+1,5²=2,5. É o ponto médio da hipotenusa de um triângulo retângulo."
+                      "explanation": "O meio é (2; 1,5), e as três distâncias são a raiz de 4 + 2,25 = 6,25, que é 2,5."
                     },
                     "representationTools": "math-board"
                   }
@@ -4759,10 +4759,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma vista de frente mostra alturas 2 e 2; uma vista de lado também mostra 2 e 2. O alvo é uma base 2×2, sem cubos suspensos. As vistas obrigam a existência de oito cubos? Dê duas montagens e justifique.",
+                    "prompt": "De frente e de lado, você vê alturas 2 e 2. A base é 2 × 2. São sempre 8 cubos? Mostre duas montagens.",
                     "hints": [
-                      "Diferencie cubos, faces e vistas; confira o que pode ficar escondido.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Tire cubos sem mudar a pilha mais alta de cada vista.",
+                      "Deixe duas pilhas em cantos opostos. As duas vistas mudam?"
                     ],
                     "kind": "justification",
                     "config": {
@@ -4770,13 +4770,13 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Não. Quatro colunas de altura 2 usam oito cubos. Duas colunas de altura 2 em cantos diagonais e as outras vazias usam quatro e produzem as mesmas alturas máximas em cada vista.",
+                      "sampleResponse": "Não. Quatro pilhas de 2 dão 8 cubos. Duas pilhas de 2 em cantos opostos dão 4 cubos e mostram as mesmas vistas de frente e de lado.",
                       "rubric": [
-                        "Constrói duas montagens sem cubos suspensos.",
-                        "Confere as duas projeções.",
-                        "Distingue informação de vista e contagem total."
+                        "Mostrei uma montagem com 8 cubos?",
+                        "Mostrei outra com as mesmas vistas?",
+                        "Contei os cubos das duas?"
                       ],
-                      "explanation": "Não. Quatro colunas de altura 2 usam oito cubos. Duas colunas de altura 2 em cantos diagonais e as outras vazias usam quatro e produzem as mesmas alturas máximas em cada vista."
+                      "explanation": "Quatro pilhas de 2 são 8 cubos. Duas pilhas em cantos opostos são 4 e mostram as mesmas vistas."
                     },
                     "representationTools": "math-board"
                   }

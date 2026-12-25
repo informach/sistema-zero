@@ -7031,7 +7031,7 @@
       "contentVersion": 3,
       "content": {
         "title": "Uma fala sobre quem a diz",
-        "description": "Lógica, argumentos e provas. Ana diz “eu sempre minto”; Beto diz “Ana fala a verdade”. P afirma que Ana fala a verdade e Q que Beto fala a verdade. A atribuição selecionada é coerente com ambas as falas, supondo que cada pessoa sempre mente ou sempre fala a verdade?",
+        "description": "Lógica, argumentos e provas. Helena diz “eu sempre minto”; Júlio diz “Helena fala a verdade”. P afirma que Helena fala a verdade e Q que Júlio fala a verdade. A atribuição selecionada é coerente com ambas as falas, supondo que cada pessoa sempre mente ou sempre fala a verdade?",
         "objectives": [
           {
             "key": "investigar",
@@ -7058,7 +7058,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Ana diz “eu sempre minto”; Beto diz “Ana fala a verdade”. P afirma que Ana fala a verdade e Q que Beto fala a verdade. A atribuição selecionada é coerente com ambas as falas, supondo que cada pessoa sempre mente ou sempre fala a verdade?\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
+        "startingInstructions": "Helena diz “eu sempre minto”; Júlio diz “Helena fala a verdade”. P afirma que Helena fala a verdade e Q que Júlio fala a verdade. A atribuição selecionada é coerente com ambas as falas, supondo que cada pessoa sempre mente ou sempre fala a verdade?\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -7109,7 +7109,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Ana diz “eu sempre minto”; Beto diz “Ana fala a verdade”. P afirma que Ana fala a verdade e Q que Beto fala a verdade. A atribuição selecionada é coerente com ambas as falas, supondo que cada pessoa sempre mente ou sempre fala a verdade?",
+                    "prompt": "Helena diz “eu sempre minto”; Júlio diz “Helena fala a verdade”. P afirma que Helena fala a verdade e Q que Júlio fala a verdade. A atribuição selecionada é coerente com ambas as falas, supondo que cada pessoa sempre mente ou sempre fala a verdade?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -7121,7 +7121,7 @@
                       },
                       "activity": {
                         "title": "Uma fala sobre quem a diz",
-                        "prompt": "Ana diz “eu sempre minto”; Beto diz “Ana fala a verdade”. P afirma que Ana fala a verdade e Q que Beto fala a verdade. A atribuição selecionada é coerente com ambas as falas, supondo que cada pessoa sempre mente ou sempre fala a verdade?",
+                        "prompt": "Helena diz “eu sempre minto”; Júlio diz “Helena fala a verdade”. P afirma que Helena fala a verdade e Q que Júlio fala a verdade. A atribuição selecionada é coerente com ambas as falas, supondo que cada pessoa sempre mente ou sempre fala a verdade?",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -7143,7 +7143,7 @@
                         },
                         "activity": {
                           "title": "Uma fala sobre quem a diz",
-                          "prompt": "Ana diz “eu sempre minto”; Beto diz “Ana fala a verdade”. P afirma que Ana fala a verdade e Q que Beto fala a verdade. A atribuição selecionada é coerente com ambas as falas, supondo que cada pessoa sempre mente ou sempre fala a verdade?",
+                          "prompt": "Helena diz “eu sempre minto”; Júlio diz “Helena fala a verdade”. P afirma que Helena fala a verdade e Q que Júlio fala a verdade. A atribuição selecionada é coerente com ambas as falas, supondo que cada pessoa sempre mente ou sempre fala a verdade?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -7228,7 +7228,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Ana diz “eu sempre minto”; Beto diz “Ana fala a verdade”. P afirma que Ana fala a verdade e Q que Beto fala a verdade. A atribuição selecionada é coerente com ambas as falas, supondo que cada pessoa sempre mente ou sempre fala a verdade?",
+                    "prompt": "Helena diz “eu sempre minto”; Júlio diz “Helena fala a verdade”. P afirma que Helena fala a verdade e Q que Júlio fala a verdade. A atribuição selecionada é coerente com ambas as falas, supondo que cada pessoa sempre mente ou sempre fala a verdade?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -7240,7 +7240,7 @@
                       },
                       "activity": {
                         "title": "Uma fala sobre quem a diz",
-                        "prompt": "Ana diz “eu sempre minto”; Beto diz “Ana fala a verdade”. P afirma que Ana fala a verdade e Q que Beto fala a verdade. A atribuição selecionada é coerente com ambas as falas, supondo que cada pessoa sempre mente ou sempre fala a verdade?",
+                        "prompt": "Helena diz “eu sempre minto”; Júlio diz “Helena fala a verdade”. P afirma que Helena fala a verdade e Q que Júlio fala a verdade. A atribuição selecionada é coerente com ambas as falas, supondo que cada pessoa sempre mente ou sempre fala a verdade?",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -7262,7 +7262,7 @@
                         },
                         "activity": {
                           "title": "Uma fala sobre quem a diz",
-                          "prompt": "Ana diz “eu sempre minto”; Beto diz “Ana fala a verdade”. P afirma que Ana fala a verdade e Q que Beto fala a verdade. A atribuição selecionada é coerente com ambas as falas, supondo que cada pessoa sempre mente ou sempre fala a verdade?",
+                          "prompt": "Helena diz “eu sempre minto”; Júlio diz “Helena fala a verdade”. P afirma que Helena fala a verdade e Q que Júlio fala a verdade. A atribuição selecionada é coerente com ambas as falas, supondo que cada pessoa sempre mente ou sempre fala a verdade?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -7336,7 +7336,7 @@
               },
               "status": "reviewed",
               "rationale": "Analisa consistência entre valores de verdade e enunciados que se referem aos próprios falantes.",
-              "objective": "Investigar a situação proposta: Ana diz “eu sempre minto”; Beto diz “Ana fala a verdade”. P afirma que Ana fala a verdade e Q que Beto fala a verdade. A atribuição selecionada é coerente com ambas as falas, supondo que cada pessoa sempre mente ou sempre fala a verdade?",
+              "objective": "Investigar a situação proposta: Helena diz “eu sempre minto”; Júlio diz “Helena fala a verdade”. P afirma que Helena fala a verdade e Q que Júlio fala a verdade. A atribuição selecionada é coerente com ambas as falas, supondo que cada pessoa sempre mente ou sempre fala a verdade?",
               "prerequisites": [
                 "Compreender as pistas ou hipóteses fornecidas e distinguir uma afirmação de sua negação."
               ],
@@ -8387,7 +8387,7 @@
       "contentVersion": 3,
       "content": {
         "title": "As falas combinam com os falantes?",
-        "description": "Lógica, argumentos e provas. Ana diz: “Beto mente”. Beto diz: “Ana e eu mentimos”. P indica que Ana fala a verdade e Q indica que Beto fala a verdade. A atribuição selecionada é coerente com as duas falas?",
+        "description": "Lógica, argumentos e provas. Helena diz: “Júlio mente”. Júlio diz: “Helena e eu mentimos”. P indica que Helena fala a verdade e Q indica que Júlio fala a verdade. A atribuição selecionada é coerente com as duas falas?",
         "objectives": [
           {
             "key": "investigar",
@@ -8414,7 +8414,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Ana diz: “Beto mente”. Beto diz: “Ana e eu mentimos”. P indica que Ana fala a verdade e Q indica que Beto fala a verdade. A atribuição selecionada é coerente com as duas falas?\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
+        "startingInstructions": "Helena diz: “Júlio mente”. Júlio diz: “Helena e eu mentimos”. P indica que Helena fala a verdade e Q indica que Júlio fala a verdade. A atribuição selecionada é coerente com as duas falas?\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -8465,7 +8465,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Ana diz: “Beto mente”. Beto diz: “Ana e eu mentimos”. P indica que Ana fala a verdade e Q indica que Beto fala a verdade. A atribuição selecionada é coerente com as duas falas?",
+                    "prompt": "Helena diz: “Júlio mente”. Júlio diz: “Helena e eu mentimos”. P indica que Helena fala a verdade e Q indica que Júlio fala a verdade. A atribuição selecionada é coerente com as duas falas?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -8477,7 +8477,7 @@
                       },
                       "activity": {
                         "title": "As falas combinam com os falantes?",
-                        "prompt": "Ana diz: “Beto mente”. Beto diz: “Ana e eu mentimos”. P indica que Ana fala a verdade e Q indica que Beto fala a verdade. A atribuição selecionada é coerente com as duas falas?",
+                        "prompt": "Helena diz: “Júlio mente”. Júlio diz: “Helena e eu mentimos”. P indica que Helena fala a verdade e Q indica que Júlio fala a verdade. A atribuição selecionada é coerente com as duas falas?",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -8499,7 +8499,7 @@
                         },
                         "activity": {
                           "title": "As falas combinam com os falantes?",
-                          "prompt": "Ana diz: “Beto mente”. Beto diz: “Ana e eu mentimos”. P indica que Ana fala a verdade e Q indica que Beto fala a verdade. A atribuição selecionada é coerente com as duas falas?",
+                          "prompt": "Helena diz: “Júlio mente”. Júlio diz: “Helena e eu mentimos”. P indica que Helena fala a verdade e Q indica que Júlio fala a verdade. A atribuição selecionada é coerente com as duas falas?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -8584,7 +8584,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Ana diz: “Beto mente”. Beto diz: “Ana e eu mentimos”. P indica que Ana fala a verdade e Q indica que Beto fala a verdade. A atribuição selecionada é coerente com as duas falas?",
+                    "prompt": "Helena diz: “Júlio mente”. Júlio diz: “Helena e eu mentimos”. P indica que Helena fala a verdade e Q indica que Júlio fala a verdade. A atribuição selecionada é coerente com as duas falas?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -8596,7 +8596,7 @@
                       },
                       "activity": {
                         "title": "As falas combinam com os falantes?",
-                        "prompt": "Ana diz: “Beto mente”. Beto diz: “Ana e eu mentimos”. P indica que Ana fala a verdade e Q indica que Beto fala a verdade. A atribuição selecionada é coerente com as duas falas?",
+                        "prompt": "Helena diz: “Júlio mente”. Júlio diz: “Helena e eu mentimos”. P indica que Helena fala a verdade e Q indica que Júlio fala a verdade. A atribuição selecionada é coerente com as duas falas?",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -8618,7 +8618,7 @@
                         },
                         "activity": {
                           "title": "As falas combinam com os falantes?",
-                          "prompt": "Ana diz: “Beto mente”. Beto diz: “Ana e eu mentimos”. P indica que Ana fala a verdade e Q indica que Beto fala a verdade. A atribuição selecionada é coerente com as duas falas?",
+                          "prompt": "Helena diz: “Júlio mente”. Júlio diz: “Helena e eu mentimos”. P indica que Helena fala a verdade e Q indica que Júlio fala a verdade. A atribuição selecionada é coerente com as duas falas?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -8692,7 +8692,7 @@
               },
               "status": "reviewed",
               "rationale": "Relaciona a veracidade dos falantes aos conteúdos negados ou conjuntos de suas falas e testa consistência simultânea.",
-              "objective": "Investigar a situação proposta: Ana diz: “Beto mente”. Beto diz: “Ana e eu mentimos”. P indica que Ana fala a verdade e Q indica que Beto fala a verdade. A atribuição selecionada é coerente com as duas falas?",
+              "objective": "Investigar a situação proposta: Helena diz: “Júlio mente”. Júlio diz: “Helena e eu mentimos”. P indica que Helena fala a verdade e Q indica que Júlio fala a verdade. A atribuição selecionada é coerente com as duas falas?",
               "prerequisites": [
                 "Compreender as pistas ou hipóteses fornecidas e distinguir uma afirmação de sua negação."
               ],
@@ -12116,7 +12116,7 @@
       "contentVersion": 3,
       "content": {
         "title": "Cruzar pessoas, animais e pistas",
-        "description": "Lógica, argumentos e provas. Cada pessoa tem exatamente um animal diferente. Ana não tem o gato. Bruno tem o peixe. Monte a associação e conclua quem tem o gato.",
+        "description": "Lógica, argumentos e provas. Cada pessoa tem exatamente um animal diferente. Helena não tem o gato. Júlio tem o peixe. Monte a associação e conclua quem tem o gato.",
         "objectives": [
           {
             "key": "investigar",
@@ -12143,7 +12143,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Cada pessoa tem exatamente um animal diferente. Ana não tem o gato. Bruno tem o peixe. Monte a associação e conclua quem tem o gato.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
+        "startingInstructions": "Cada pessoa tem exatamente um animal diferente. Helena não tem o gato. Júlio tem o peixe. Monte a associação e conclua quem tem o gato.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -12194,7 +12194,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Cada pessoa tem exatamente um animal diferente. Ana não tem o gato. Bruno tem o peixe. Monte a associação e conclua quem tem o gato.",
+                    "prompt": "Cada pessoa tem exatamente um animal diferente. Helena não tem o gato. Júlio tem o peixe. Monte a associação e conclua quem tem o gato.",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -12206,12 +12206,12 @@
                       },
                       "activity": {
                         "title": "Cruzar pessoas, animais e pistas",
-                        "prompt": "Cada pessoa tem exatamente um animal diferente. Ana não tem o gato. Bruno tem o peixe. Monte a associação e conclua quem tem o gato.",
+                        "prompt": "Cada pessoa tem exatamente um animal diferente. Helena não tem o gato. Júlio tem o peixe. Monte a associação e conclua quem tem o gato.",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
                         "answerLabel": "Quem tem o gato?",
-                        "choices": ["Ana", "Bruno", "Caio"]
+                        "choices": ["Helena", "Júlio", "Dedé"]
                       },
                       "initialState": {
                         "pets": ["gato", "cão", "peixe"],
@@ -12226,12 +12226,12 @@
                         },
                         "activity": {
                           "title": "Cruzar pessoas, animais e pistas",
-                          "prompt": "Cada pessoa tem exatamente um animal diferente. Fábio não tem o cão. Duda tem o peixe. Monte a associação e conclua quem tem o gato.",
+                          "prompt": "Cada pessoa tem exatamente um animal diferente. Júlio não tem o cão. Debinha tem o peixe. Monte a associação e conclua quem tem o gato.",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
                           "answerLabel": "Quem tem o gato?",
-                          "choices": ["Duda", "Eli", "Fábio"]
+                          "choices": ["Debinha", "Helena", "Júlio"]
                         },
                         "initialState": {
                           "pets": ["gato", "cão", "peixe"],
@@ -12309,7 +12309,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Cada pessoa tem exatamente um animal diferente. Ana não tem o gato. Bruno tem o peixe. Monte a associação e conclua quem tem o gato.",
+                    "prompt": "Cada pessoa tem exatamente um animal diferente. Helena não tem o gato. Júlio tem o peixe. Monte a associação e conclua quem tem o gato.",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -12321,12 +12321,12 @@
                       },
                       "activity": {
                         "title": "Cruzar pessoas, animais e pistas",
-                        "prompt": "Cada pessoa tem exatamente um animal diferente. Ana não tem o gato. Bruno tem o peixe. Monte a associação e conclua quem tem o gato.",
+                        "prompt": "Cada pessoa tem exatamente um animal diferente. Helena não tem o gato. Júlio tem o peixe. Monte a associação e conclua quem tem o gato.",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
                         "answerLabel": "Quem tem o gato?",
-                        "choices": ["Ana", "Bruno", "Caio"]
+                        "choices": ["Helena", "Júlio", "Dedé"]
                       },
                       "initialState": {
                         "pets": ["gato", "cão", "peixe"],
@@ -12341,12 +12341,12 @@
                         },
                         "activity": {
                           "title": "Cruzar pessoas, animais e pistas",
-                          "prompt": "Cada pessoa tem exatamente um animal diferente. Fábio não tem o cão. Duda tem o peixe. Monte a associação e conclua quem tem o gato.",
+                          "prompt": "Cada pessoa tem exatamente um animal diferente. Júlio não tem o cão. Debinha tem o peixe. Monte a associação e conclua quem tem o gato.",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
                           "answerLabel": "Quem tem o gato?",
-                          "choices": ["Duda", "Eli", "Fábio"]
+                          "choices": ["Debinha", "Helena", "Júlio"]
                         },
                         "initialState": {
                           "pets": ["gato", "cão", "peixe"],
@@ -12413,7 +12413,7 @@
               },
               "status": "reviewed",
               "rationale": "Coordena exclusões e correspondência de um para um para deduzir uma associação que respeite todas as pistas.",
-              "objective": "Investigar a situação proposta: Cada pessoa tem exatamente um animal diferente. Ana não tem o gato. Bruno tem o peixe. Monte a associação e conclua quem tem o gato.",
+              "objective": "Investigar a situação proposta: Cada pessoa tem exatamente um animal diferente. Helena não tem o gato. Júlio tem o peixe. Monte a associação e conclua quem tem o gato.",
               "prerequisites": [
                 "Compreender as pistas ou hipóteses fornecidas e distinguir uma afirmação de sua negação."
               ],

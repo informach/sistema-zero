@@ -67654,7 +67654,7 @@
           },
           "status": "reviewed",
           "rationale": "Coordena exclusões e correspondência de um para um para deduzir uma associação que respeite todas as pistas.",
-          "objective": "Investigar a situação proposta: Cada pessoa tem exatamente um animal diferente. Ana não tem o gato. Bruno tem o peixe. Monte a associação e conclua quem tem o gato.",
+          "objective": "Investigar a situação proposta: Cada pessoa tem exatamente um animal diferente. Helena não tem o gato. Júlio tem o peixe. Monte a associação e conclua quem tem o gato.",
           "prerequisites": [
             "Compreender as pistas ou hipóteses fornecidas e distinguir uma afirmação de sua negação."
           ],
@@ -67688,7 +67688,7 @@
       ],
       "bnccNote": "Os códigos descrevem recortes efetivamente mobilizados nesta investigação. A marcação não afirma cobertura integral, domínio do estudante ou equivalência entre ano escolar e dificuldade.",
       "contentNotes": [],
-      "reviewedContentSha256": "fb21ca666ba97ed24401f2f955c2ce4b9c78bed21041fce4dbdc4ca4ef2374fc"
+      "reviewedContentSha256": "2b5fec1a59746ee3858c9cf6fd77150bec375afe059fb8e0514c0cce44149c51"
     },
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
@@ -67717,7 +67717,7 @@
           },
           "status": "reviewed",
           "rationale": "Analisa consistência entre valores de verdade e enunciados que se referem aos próprios falantes.",
-          "objective": "Investigar a situação proposta: Ana diz “eu sempre minto”; Beto diz “Ana fala a verdade”. P afirma que Ana fala a verdade e Q que Beto fala a verdade. A atribuição selecionada é coerente com ambas as falas, supondo que cada pessoa sempre mente ou sempre fala a verdade?",
+          "objective": "Investigar a situação proposta: Helena diz “eu sempre minto”; Júlio diz “Helena fala a verdade”. P afirma que Helena fala a verdade e Q que Júlio fala a verdade. A atribuição selecionada é coerente com ambas as falas, supondo que cada pessoa sempre mente ou sempre fala a verdade?",
           "prerequisites": [
             "Compreender as pistas ou hipóteses fornecidas e distinguir uma afirmação de sua negação."
           ],
@@ -67751,7 +67751,7 @@
       ],
       "bnccNote": "Os códigos descrevem recortes efetivamente mobilizados nesta investigação. A marcação não afirma cobertura integral, domínio do estudante ou equivalência entre ano escolar e dificuldade.",
       "contentNotes": [],
-      "reviewedContentSha256": "ccdba6b2720a50f3efbd18ce9cdf888c82d4568411458b611f1b46013a6c6d9b"
+      "reviewedContentSha256": "b8221816d18a43e5cfdcf82711a6c7a97f0cb26c4e8c3da38406ad1563c64637"
     },
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
@@ -70476,7 +70476,7 @@
           },
           "status": "reviewed",
           "rationale": "Relaciona a veracidade dos falantes aos conteúdos negados ou conjuntos de suas falas e testa consistência simultânea.",
-          "objective": "Investigar a situação proposta: Ana diz: “Beto mente”. Beto diz: “Ana e eu mentimos”. P indica que Ana fala a verdade e Q indica que Beto fala a verdade. A atribuição selecionada é coerente com as duas falas?",
+          "objective": "Investigar a situação proposta: Helena diz: “Júlio mente”. Júlio diz: “Helena e eu mentimos”. P indica que Helena fala a verdade e Q indica que Júlio fala a verdade. A atribuição selecionada é coerente com as duas falas?",
           "prerequisites": [
             "Compreender as pistas ou hipóteses fornecidas e distinguir uma afirmação de sua negação."
           ],
@@ -70510,7 +70510,7 @@
       ],
       "bnccNote": "Os códigos descrevem recortes efetivamente mobilizados nesta investigação. A marcação não afirma cobertura integral, domínio do estudante ou equivalência entre ano escolar e dificuldade.",
       "contentNotes": [],
-      "reviewedContentSha256": "8e25af2c30928d2db20d384d1903a6235fb5d6568add8c6663cca5905a3c0820"
+      "reviewedContentSha256": "59f6bb0550e7d65fbfd3847880c1e19163ee2114837eeec51b8e803f87fe647a"
     },
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",

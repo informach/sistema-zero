@@ -3,12 +3,6 @@ function initialBoard() {
   if (D.i === 53) return { ...D.lab, p: true, q: !!D.transfer }
   return structuredClone(D.lab || projectModel(D.i))
 }
-function firstHint() {
-  return guidance()[0]
-}
-function nextHint() {
-  return guidance()[1]
-}
 function fillAnswer(x) {
   ans = x
   save()
@@ -17,7 +11,8 @@ function fillAnswer(x) {
 function evidence() {
   return get('board').querySelector('.meterText')?.innerText || ''
 }
-const numbers = () => D.q.match(/\d+(?:,\d+)?/g)?.map((x) => Number(x.replace(',', '.'))) || []
+const numbers = () =>
+  D.ns || D.q.match(/\d+(?:,\d+)?/g)?.map((x) => Number(x.replace(',', '.'))) || []
 const row = (...v) => flex(v.join('')),
   noteV = (t) => '<div class="meterText">' + t + '</div>',
   join = (n, f) => range(n).map(f).join(''),
@@ -287,50 +282,6 @@ const algebra = (...terms) =>
 const sq = (x) => x * x,
   rad = (x) => (x * Math.PI) / 180,
   dec = (x) => Number(x.toFixed(4)).toLocaleString('pt-BR', { maximumFractionDigits: 4 })
-const gm = (n, a, b) =>
-  num(
-    n,
-    {
-      near: 'Próxima',
-      far: 'Distante',
-      first: 'Ala A',
-      a: 'a',
-      b: 'b',
-      c: 'c',
-      p: 'p',
-      q: 'q',
-      x: 'x',
-      y: 'y',
-      probe: 'Teste x',
-      start: 'Início',
-      second: '2º termo',
-      ratio: 'Razão',
-      position: 'Posição',
-      base: 'Base',
-      n: 'n',
-      input: 'Entrada',
-      other: '2º número',
-      radius: 'Raio',
-      sides: 'Lados',
-      angle: 'Ângulo (°)',
-      width: 'Largura',
-      height: 'Altura',
-      depth: 'Fundo',
-      cut: 'Corte (%)',
-      packing: 'Aresta',
-      distance: 'Distância',
-      secondSlope: 'Inclinação g',
-      secondIntercept: 'Início g',
-      exponent: 'Expoente',
-      red: 'Fichas R',
-      blue: 'Fichas A',
-      sum: 'Soma',
-      face: 'Face',
-    }[n] || n,
-    S[n],
-    a,
-    b,
-  )
 const send = (v) => '<span data-send="' + esc(v) + '"></span>'
 function orderTool() {
   const seq = S.seq || []
@@ -578,22 +529,6 @@ function cleanAnswer(x) {
     t = t.slice(0, -D.unit.length)
   return t.trim()
 }
-function supportHint() {
-  book.aid ??= {}
-  const pair = guidance(),
-    count = book.aid[id] ?? 0
-  const idx = get('feedback').textContent === 'Dica 1 de 2 · ' + pair[0] ? 1 : 0
-  if (pair[0] === pair[1])
-    pair[1] =
-      D.kind === 'ordering'
-        ? 'Procure a etapa que depende das informações de todas as outras.'
-        : D.o?.length
-          ? 'Elimine uma alternativa com um exemplo que a contradiga.'
-          : 'Substitua sua previsão nas condições do enunciado e confira o resultado.'
-  book.aid[id] = Math.max(count, idx + 1)
-  save()
-  msg('Dica ' + (idx + 1) + ' de 2 · ' + pair[idx])
-}
 function stageEvidence() {
   const board = get('board')
   const pairs = [...board.querySelectorAll('.vmCalc div')].map((n) =>
@@ -758,84 +693,6 @@ function annotate() {
   }
 }
 
-const projectExamples = [
-  [
-    'Um cardápio com 3 pratos e 2 bebidas permite 3 × 2 = 6 pares.',
-    'Se um prato não combina com uma bebida específica, há 6 − 1 = 5 pares.',
-    'Nos outros dois pratos cabem duas bebidas e no restrito uma. Assim, 2 + 2 + 1 = 5.',
-  ],
-  [
-    'Exemplos para testar: √(x+2)=x, |x−1|=2 e x²=a. A primeira tem raiz 2, a segunda tem −1 e 3. A terceira depende do sinal de a.',
-    'Ao elevar a primeira ao quadrado surge −1 como candidato. No módulo, ignorar a possibilidade negativa perderia −1. Para a negativo não há raiz real.',
-    'Na primeira, √1 difere de −1. Na segunda, |−1−1|=2. Na terceira, considere separadamente a positivo, nulo ou negativo.',
-  ],
-  [
-    'Para 12, os pares são 1 e 12, 2 e 6, 3 e 4. São seis divisores. Compare com 16.',
-    'Os divisores formam pares. Só num quadrado perfeito há um par de fatores iguais, que deve ser contado uma única vez.',
-    '60 = 2² × 3 × 5 tem 3 × 2 × 2 divisores. Para justificar que é o menor até 60, confira a tabela dos números anteriores.',
-  ],
-  [
-    'Um cômodo de 3 m por 4 m mede 6 cm por 8 cm na escala 1 para 50.',
-    'Para um recorte de 1 m por 2 m no canto, calcule 3 × 4 − 1 × 2. Compare com a soma das áreas das partes que sobraram.',
-    'A contagem de quadrados inteiros subestima uma borda inclinada. Estime as frações e registre a precisão das medidas.',
-  ],
-  [
-    'Em 48 × 52, use (50 − 2)(50 + 2) = 50² − 2² = 2496.',
-    'Na distributiva, 48 × 50 + 48 × 2 = 2400 + 96.',
-    'Em 37 × 82, a média é 59,5. Trabalhar com seus quadrados pode dar mais trabalho do que a distributiva.',
-  ],
-  [
-    'Para o período zero com 2000, compare A(n)=2000+100n e B(n)=2000 × 1,05ⁿ.',
-    'Para n=0,1,2, os valores de A são 2000, 2100 e 2200. Os de B são 2000, 2100 e 2205. Repita até n=9.',
-    'Com esses parâmetros, B passa A no período 2. Prever períodos seguintes supõe que a taxa e a parcela se mantenham.',
-  ],
-]
-function localTip() {
-  if (D.why || D.kind === 'ordering') return D.hint
-  const assisted = preciseHint()
-  if (assisted) return assisted
-  const { i, j } = D
-  if (i >= 102 && i <= 105)
-    return 'Escolha primeiro a centena. Fixe essa escolha e troque as duas últimas posições. Depois repita com outra centena.'
-  if (i >= 128 && i <= 130)
-    return 'Divida a rota em duas partes no ponto amarelo. Cada começo pode ser ligado a cada final.'
-  if (i >= 76 && i <= 79)
-    return 'Compare o termo constante com o quadrado da metade do coeficiente de x.'
-  if (i >= 82 && i <= 85)
-    return 'Conte todos os trios. Depois separe aqueles que incluem as duas pessoas incompatíveis.'
-  if (i >= 60 && i <= 63)
-    return 'Procure interseções dos dois lados do eixo vertical. Que números opostos têm o mesmo quadrado?'
-  if (i >= 64 && i <= 67)
-    return 'Eleve a resposta proposta ao quadrado. O resultado precisa ser exatamente o radicando.'
-  if (i === 1 && j === 7)
-    return 'Combine um salto à esquerda com alguns saltos à direita. Quanto falta para chegar ao alvo?'
-  if (i === 1 && j === 4)
-    return 'Compare a soma de todos os termos antes e depois de apagar um par.'
-  if (i === 1 && j === 5)
-    return 'Passar da soma à diferença absoluta retira duas vezes o menor termo. O que acontece com a paridade?'
-  return {
-    18: 'Depois de encaixar o L central, conte as casas indisponíveis em cada quadrante.',
-    19: 'Aplique o fator tanto à base quanto à altura antes de comparar as áreas.',
-    20: 'Expanda o quadrado ou o cubo da soma e identifique onde aparece o produto.',
-    21: 'Teste primeiro os dois extremos. A igualdade faz parte da pergunta?',
-    22: 'Antes de elevar ao quadrado, verifique se o lado direito pode ser negativo.',
-    23: 'Na divisão por x − a, compare o resto com P(a).',
-    24: 'Verifique se a expressão fora da raiz é não negativa em cada candidato.',
-    25: 'Conte cada raiz repetida com sua multiplicidade.',
-    26: 'Tente expressar y em função de x. Cada par precisa atender às duas condições.',
-    27: 'Resolva primeiro em t. Para cada t real, volte a x e confira as raízes.',
-    28: 'Quando uma das três parcelas n−1, n−2 e n−3 se anula, o produto desaparece.',
-    29: 'Separe a última parcela e compare o total anterior com o novo.',
-    30: 'Para mover o maior disco, onde precisam ficar todos os menores?',
-    33: 'Use o resto anterior para a próxima multiplicação. Reduza de novo pelo módulo.',
-    34: 'Marque as raízes e teste o sinal nos intervalos. Inclua as fronteiras só quando permitido.',
-    35: 'Na composição, aplique g primeiro. Na inversa, desfaça a soma antes de desfazer o produto.',
-    39: 'Calcule a chance de não sair nenhuma vermelha e use o complementar.',
-    40: 'Multiplique o prêmio pela chance de duas vermelhas e desconte o custo de entrada.',
-    93: 'Qual é a menor alteração que torna falsa a frase sobre todos os cartões?',
-    148: 'Some a linha, a coluna e as duas diagonais que passam pelo centro. Quantas vezes o centro entrou?',
-  }[i]
-}
 for (const d of data) {
   if (d.lab?.kind === 'proof') {
     const scene = d.scene
@@ -844,77 +701,1642 @@ for (const d of data) {
     d.e = scene.cards.join(' ')
   }
   if (d.i === 16 && d.kind === 'numeric') d.unit = '%'
-  if (d.i >= 10 && d.i <= 15) d.e = projectExamples[d.i - 10][d.j]
 }
 const tool = (title, art, ...controls) => panel(title, art, controls.length ? row(...controls) : '')
 const knob = (k, label, v, min = 0, max = 20) => step(k, label, S[k] ?? v, min, max)
 const fieldA = (k, label, min = -10, max = 10) => num(k, label, S[k], min, max)
 const mod = (a, m) => ((a % m) + m) % m
-function guidance() {
-  const a = localTip() || tip || prompts[game],
-    b =
-      (D.hints || []).find(
-        (t) =>
-          t !== a &&
-          !/^(Separe os dados|Represente as quantidades|Procure a relação|Explique por que)/.test(
-            t,
-          ),
-      ) ||
-      D.rubric?.[0] ||
-      prompts[game]
-  return [a, b === a ? 'Compare dois testes no diário. Em que condição sua resposta mudaria?' : b]
+const neg = (x) => fmt(x).replace('-', '−'),
+  par = (x) => (x < 0 ? '(' + neg(x) + ')' : neg(x))
+const alto = (n) => [...String(n)].map((d) => (d === '-' ? '⁻' : '⁰¹²³⁴⁵⁶⁷⁸⁹'[d])).join('')
+const juntar = (list) =>
+  list.length > 1 ? list.slice(0, -1).join(', ') + ' e ' + list.at(-1) : (list[0] ?? '')
+/** Fração exata de um quociente simples: 3/6 vira 1/2 e 6/3 vira 2. */
+function emFracao(n, d) {
+  const mdc = (a, b) => (b ? mdc(b, a % b) : Math.abs(a)),
+    k = mdc(n, d) * (d < 0 ? -1 : 1)
+  return d / k === 1 ? neg(n / k) : neg(n / k) + '/' + d / k
 }
-function responseTip(feedback = '') {
-  if (D.kind === 'lab') {
-    if (D.i === 18 && S.tilingStep < (4 ** S.tilingPower - 1) / 3)
-      return 'Complete a cobertura. Depois conte as peças em L.'
-    if (D.i === 37)
-      return 'Equilibre as caixas para que a mais cheia tenha a menor ocupação possível. Confira a quantidade.'
-    if (D.i === 38 && S.selected.length)
-      return 'Se usar marcas, marque todas as distribuições. Para responder pelo cálculo, limpe as marcas.'
-    if ([21, 22, 24, 27, 34].includes(D.i))
-      return 'Confira os extremos e os sinais. Use ponto e vírgula entre valores e respeite o domínio.'
-    return tip || D.hint
+/** Raízes reais de ax² + bx + c, da menor para a maior. Serve também quando a é zero. */
+function raizes(a, b, c) {
+  if (!a) return b ? [-c / b || 0] : []
+  const D2 = b * b - 4 * a * c
+  if (D2 < 0) return []
+  return [...new Set([-1, 1].map((t) => (-b + t * Math.sqrt(D2)) / (2 * a) || 0))].sort(
+    (x, y) => x - y,
+  )
+}
+const quadratica = (a, b, c) => algebra([a, 'x²'], [b, 'x'], [c, '']),
+  valorEm = (list, x) => list.reduceRight((v, n) => v * x + n, 0)
+/** Divide dois polinômios, do número sem x em diante. */
+function dividir(list, by) {
+  const rest = list.slice(),
+    top = by.findLastIndex((n) => n),
+    out = Array(6).fill(0)
+  for (let k = 5; k >= top; k--) {
+    const f = rest[k] / by[top]
+    if (!f) continue
+    out[k - top] = f
+    by.forEach((n, j) => {
+      if (j <= top) rest[k - top + j] -= f * n
+    })
   }
-  if (D.kind === 'choice' || D.kind === 'ordering') return null
-  // O engano conhecido tem recado próprio. O recado geral só diz para que lado o valor saiu.
-  if (D.kind === 'numeric' && feedback)
-    return feedback.startsWith('Seu valor ficou')
-      ? feedback.split('. ')[0] + '. ' + firstHint()
-      : feedback
-  return firstHint()
+  return { q: out, r: rest.map((n) => (Math.abs(n) < 1e-9 ? 0 : n)) }
 }
-function responseLabel() {
-  if (openQ()) return D.open ? 'Escreva ou explique seu argumento.' : 'Justifique sua conclusão.'
-  if (D.unit === '%') return 'Porcentagem (%)'
-  if (D.i === 40) return 'Ganho líquido esperado (R$)'
-  return D.label
+/** Os números do quadro nas equações com raiz ou módulo: um lado, o outro e o que fica dentro. */
+function doisLados(s) {
+  if (D.i === 24)
+    return {
+      dentro: (x) => s.a * x + s.b,
+      fora: (x) => s.c * x + s.d,
+      raiz: true,
+      A: algebra([s.a, 'x'], [s.b, '']),
+      B: algebra([s.c, 'x'], [s.d, '']),
+    }
+  const mod = D.i === 21
+  return {
+    dentro: (x) => (mod ? s.a * x + s.b : x + s.a),
+    fora: () => (mod ? s.radius : s.b),
+    raiz: !mod && s.domainKind === 'raiz',
+    A: mod ? algebra([s.a, 'x'], [s.b, '']) : algebra([1, 'x'], [s.a, '']),
+    B: neg(mod ? s.radius : s.b),
+  }
 }
-function shortQuestion() {
-  if (D.q.includes('\n\n')) return D.q.split('\n\n').at(-1)
+const cerca = (s) => {
+  const { A, raiz } = doisLados(s)
+  return raiz ? (A === 'x' ? '√x' : '√(' + A + ')') : '|' + A + '|'
+}
+const parcela = (rule, k, f) =>
+  ({
+    squares: k + '²',
+    products: k + ' × ' + (k + 1),
+    odds: '' + (2 * k - 1),
+    multiples: '' + f * k,
+    telescoping: '1/(' + k + ' × ' + (k + 1) + ')',
+  })[rule]
+/** Chances da urna: a primeira ficha volta ou não volta. */
+function urna({ red: r, blue: b, replacement: volta }) {
+  const n = r + b,
+    m = volta ? n : n - 1,
+    k = volta ? 0 : 1
+  return {
+    n,
+    m,
+    um: r / n,
+    duas: (r * (r - k)) / (n * m),
+    nenhuma: (b * (b - k)) / (n * m),
+    azuis: emFracao(b, n) + ' × ' + (b - k ? emFracao(b - k, m) : '0'),
+    vermelhas: emFracao(r, n) + ' × ' + (r - k ? emFracao(r - k, m) : '0'),
+    chance: emFracao(r * (r - k), n * m),
+  }
+}
+const reais = (c) => 'R$ ' + (c % 100 ? (c / 100).toFixed(2).replace('.', ',') : c / 100)
+/** As duas falas de 22.2 na linha marcada: o que a linha diz e o que a fala dá. */
+const falas = ({ p, q }) =>
+  D.i === 42
+    ? [
+        ['a Helena', p, 'eu sempre minto', !p],
+        ['o Júlio', q, 'a Helena fala a verdade', p],
+      ]
+    : [
+        ['a Helena', p, 'o Júlio mente', !q],
+        ['o Júlio', q, 'nós dois mentimos', !p && !q],
+      ]
+/** O valor que o servidor espera. Número, lista de números, pares ou texto. */
+function labValue(s) {
+  const { a, b, c } = s
+  switch (D.i) {
+    case 18:
+      return (4 ** s.tilingPower - 1) / 3
+    case 19:
+      return s.sideA * s.sideB * s.scale ** 2
+    case 20:
+      return {
+        squares: s.sum ** 2 - 2 * s.product,
+        cubes: s.sum ** 3 - 3 * s.product * s.sum,
+        difference: s.sum ** 2 - 4 * s.product,
+        'difference-squares': s.left ** 2 - s.right ** 2,
+      }[s.target]
+    case 21:
+      if (s.target === 'minimum') return Math.abs(s.p - s.q)
+      return s.target === 'equation' ? raizes(a * a, 2 * a * b, b * b - s.radius ** 2) : null
+    case 22:
+      if (b < 0) return []
+      return s.domainKind === 'raiz' ? [b * b - a] : raizes(1, 2 * a, a * a - b * b)
+    case 24:
+      return raizes(c * c, 2 * c * s.d - a, s.d ** 2 - b).filter(
+        (x) => a * x + b > -1e-9 && c * x + s.d > -1e-9,
+      )
+    case 23: {
+      if (s.target === 'degree') return s.coefficients.findLastIndex((n) => n)
+      if (s.target === 'coefficient-sum') return sum(s.coefficients)
+      if (s.target === 'value') return valorEm(s.coefficients, s.input)
+      if (s.target === 'candidates') return candidatas(s.coefficients)
+      const { q, r } = dividir(s.coefficients, s.divisor)
+      return valorEm(s.target === 'quotient' ? q : r, s.input)
+    }
+    case 25: {
+      const [x, y, z] = s.roots,
+        pares = x * y + x * z + y * z
+      return {
+        pairs: pares,
+        coefficient: pares,
+        product: x * y * z,
+        sum: x + y + z,
+        squares: x * x + y * y + z * z,
+      }[s.target]
+    }
+    case 26: {
+      const list = pontos(s)
+      return s.target === 'count' ? list.length : list
+    }
+    case 27:
+      return [
+        ...new Set(
+          raizes(1, b, c)
+            .flatMap((t) => raizes(1, s.innerLinear, -t))
+            .map((x) => +x.toFixed(9)),
+        ),
+      ].sort((x, y) => x - y)
+    case 28:
+      return sequenceTerm(s, s.position, true)
+    case 29:
+      return sum(range(s.count).map((k) => sumTerm(s, k + 1)))
+    case 30:
+      return 2 ** s.disks - 1
+    case 31:
+    case 32:
+      return mod(s.n - s.other, s.step) ? 'não' : 'sim'
+    case 33:
+      return range(s.exponent).reduce((v) => (v * s.n) % s.modulus, 1)
+    case 35: {
+      const m = s.operation === 'compose' ? s.secondSlope * s.input + s.secondIntercept : 0
+      if (s.operation === 'inverse' && !a) return 'sem inversa'
+      const y = s.operation === 'compose' ? m : (s.input - b) / a
+      if (Math.abs(y) > 8) return 'fora do domínio'
+      return s.operation === 'compose' ? a * y + b : y
+    }
+    case 36:
+      return s.boxes * (s.quota - 1) + 1
+    case 37:
+      return Math.ceil(s.positions.length / s.boxes)
+    case 38:
+      return countCases(s).length
+    case 39:
+      return 1 - urna(s).nenhuma
+    case 40:
+      return (urna(s).duas * s.prizeCents - s.ticketCents) / 100
+    case 42:
+    case 54:
+      return falas(s).every(([, dito, , fala]) => dito === fala) ? 'Verdadeiro' : 'Falso'
+    case 53:
+      return !((!s.p || s.q) && s.q) || s.p ? 'Verdadeiro' : 'Falso'
+  }
+  return null
+}
+function pontos(s) {
+  if (s.model === 'sum-product')
+    return raizes(1, -s.sum, s.product).map((x) => ({ x, y: s.sum - x }))
+  const { slope: m, intercept: k } = s
+  return raizes(1 + m * m, 2 * m * k, k * k - s.radius ** 2).map((x) => ({ x, y: m * x + k }))
+}
+/** Frações que podem ser raiz: em cima, um divisor do número sem x; embaixo, do número do maior expoente. */
+function candidatas(list) {
+  const first = list.findIndex((n) => n),
+    top = list.findLastIndex((n) => n)
+  if (top < 1) return []
+  const div = (n) => range(Math.abs(n)).flatMap((k) => (n % (k + 1) ? [] : [k + 1]))
+  return [
+    ...new Set([
+      ...(first ? [0] : []),
+      ...div(list[first]).flatMap((n) => div(list[top]).flatMap((d) => [n / d, -n / d])),
+    ]),
+  ].sort((x, y) => x - y)
+}
+/** A pergunta com os números que estão no quadro. */
+function labQuestion(s) {
+  if (D.open) return ''
+  const { a, b, c } = s,
+    para = (t) => 'Para que x a conta ' + t + ' dá certo?'
+  switch (D.i) {
+    case 18: {
+      const n = 2 ** s.tilingPower
+      return (
+        'Cubra o tabuleiro ' +
+        n +
+        ' × ' +
+        n +
+        ' com peças em L, menos a casa marcada. Quantas peças são?'
+      )
+    }
+    case 19:
+      return (
+        'Um retângulo tem lados ' +
+        s.sideA +
+        ' e ' +
+        s.sideB +
+        '. Você multiplica os dois lados por ' +
+        s.scale +
+        '. Qual é a área nova?'
+      )
+    case 20:
+      return s.target === 'difference-squares'
+        ? 'Quanto dá ' + par(s.left) + '² − ' + par(s.right) + '²?'
+        : 'a + b = ' +
+            neg(s.sum) +
+            ' e a × b = ' +
+            neg(s.product) +
+            '. Quanto dá ' +
+            { squares: 'a² + b²', cubes: 'a³ + b³', difference: '(a − b)²' }[s.target] +
+            '?'
+    case 21:
+      if (s.target === 'minimum')
+        return (
+          'Mude o x. Qual é o menor valor de |' +
+          algebra([1, 'x'], [-s.p, '']) +
+          '| + |' +
+          algebra([1, 'x'], [-s.q, '']) +
+          '|?'
+        )
+      return s.target === 'equation'
+        ? para(cerca(s) + ' = ' + s.radius)
+        : 'Para que valores de x vale ' +
+            cerca(s) +
+            (s.target === 'closed' ? ' ≤ ' : ' < ') +
+            s.radius +
+            '?'
+    case 22:
+    case 24:
+      return para(cerca(s) + ' = ' + doisLados(s).B)
+    case 23: {
+      const P = polynomialText(s.coefficients),
+        divisao = 'Divida ' + P + ' por ' + polynomialText(s.divisor) + '.',
+        linear = !s.divisor[2]
+      return {
+        value: 'Troque x por ' + neg(s.input) + ' em ' + P + '. Quanto dá?',
+        degree: 'Qual é o maior expoente de x em ' + P + '?',
+        'coefficient-sum': 'Quanto dá a soma dos coeficientes de ' + P + '?',
+        remainder:
+          divisao +
+          (linear ? ' Qual é o resto?' : ' Quanto vale o resto com x = ' + neg(s.input) + '?'),
+        quotient: divisao + ' Quanto vale o quociente com x = ' + neg(s.input) + '?',
+        candidates: 'Que números inteiros ou frações podem ser raiz de ' + P + '? Liste todos.',
+      }[s.target]
+    }
+    case 25: {
+      const lista = juntar(s.roots.map(neg))
+      return {
+        pairs: 'As raízes são ' + lista + '. Multiplique de duas em duas e some. Quanto dá?',
+        coefficient: 'Abra ' + fatores(s) + '. Que número multiplica o x?',
+        product: 'As raízes são ' + lista + '. Quanto dá o produto das três?',
+        sum: 'As raízes são ' + lista + '. Quanto dá a soma das três?',
+        squares: 'As raízes são ' + lista + '. Quanto dá a soma dos quadrados?',
+      }[s.target]
+    }
+    case 26: {
+      const pares = s.target === 'pairs'
+      return s.model === 'sum-product'
+        ? (pares ? 'Quais pares (x, y) têm soma ' : 'Quantos pares (x, y) têm soma ') +
+            neg(s.sum) +
+            ' e produto ' +
+            neg(s.product) +
+            '?'
+        : 'Em ' +
+            (pares ? 'quais' : 'quantos') +
+            ' pontos a reta y = ' +
+            algebra([s.slope, 'x'], [s.intercept, '']) +
+            ' encontra o círculo x² + y² = ' +
+            s.radius ** 2 +
+            '?'
+    }
+    case 27:
+      return (
+        't = ' +
+        quadratica(1, s.innerLinear, 0) +
+        ' e ' +
+        algebra([1, 't²'], [b, 't'], [c, '']) +
+        ' = 0. Que valores de x servem?'
+      )
+    case 28:
+      return (
+        'A regra A começa em ' +
+        s.start +
+        ' e soma ' +
+        s.step +
+        ' por vez. B é A mais (n − 1)(n − 2)(n − 3). Quanto dá B na posição ' +
+        s.position +
+        '?'
+      )
+    case 29: {
+      const t = (k) => parcela(s.rule, k, s.factor),
+        n = s.count
+      return n === 1
+        ? 'Quanto dá ' + t(1) + '?'
+        : 'Quanto dá ' +
+            (n < 5
+              ? range(n)
+                  .map((k) => t(k + 1))
+                  .join(' + ')
+              : t(1) + ' + ' + t(2) + ' + … + ' + t(n)) +
+            '?'
+    }
+    case 30:
+      return s.disks === 1
+        ? 'Leve o disco para a haste 3. Qual é o menor número de movimentos?'
+        : 'Leve a torre de ' +
+            s.disks +
+            ' discos para a haste 3. Qual é o menor número de movimentos?'
+    case 33:
+      return 'Qual é o resto de ' + s.n + alto(s.exponent) + ' na divisão por ' + s.modulus + '?'
+    case 34:
+      return 'Para que valores de x vale ' + quadratica(a, b, c) + ' ' + s.relation + ' 0?'
+    case 35: {
+      const f = 'f(x) = ' + algebra([a, 'x'], [b, ''])
+      return s.operation === 'compose'
+        ? f +
+            ' e g(x) = ' +
+            algebra([s.secondSlope, 'x'], [s.secondIntercept, '']) +
+            '. Quanto dá f(g(' +
+            neg(s.input) +
+            '))?'
+        : f + '. A inversa desfaz f. Quanto dá f⁻¹(' + neg(s.input) + ')?'
+    }
+    case 36:
+      return (
+        'Há ' +
+        s.boxes +
+        ' caixas. Qual é o menor número de fichas que garante uma caixa com ' +
+        s.quota +
+        ' ou mais?'
+      )
+    case 37:
+      return (
+        'Você põe ' +
+        s.positions.length +
+        ' fichas em ' +
+        s.boxes +
+        ' caixas. A caixa mais cheia tem pelo menos quantas?'
+      )
+    case 38:
+      return (
+        'Você divide ' +
+        s.balls +
+        ' fichas iguais em ' +
+        s.boxes +
+        ' caixas. Quantas divisões diferentes há? Uma caixa pode ficar vazia.'
+      )
+    case 39:
+      return (
+        'Saem duas fichas, e a primeira ' +
+        (s.replacement ? 'volta' : 'não volta') +
+        ' para a urna. Qual é a chance de sair pelo menos uma vermelha?'
+      )
+    case 40:
+      return (
+        'A rodada custa ' +
+        reais(s.ticketCents) +
+        '. Se saírem duas vermelhas, o prêmio é ' +
+        reais(s.prizeCents) +
+        '. Quanto se ganha, em média, por rodada?'
+      )
+  }
+  return ''
+}
+const fatores = (s) =>
+  s.roots.map((r) => (r ? '(' + algebra([1, 'x'], [-r, '']) + ')' : 'x')).join('')
+/** Raiz ou módulo de um lado e um número do outro. */
+function dicasDaIgualdade(s) {
+  const { A, B, raiz, fora } = doisLados(s),
+    R = fora(0)
+  if (R < 0)
+    return raiz
+      ? [
+          'Uma raiz quadrada pode dar um número negativo?',
+          cerca(s) + ' nunca é menor que zero. Ela pode dar ' + B + '?',
+        ]
+      : [
+          'O módulo é uma distância. Ela pode ser negativa?',
+          cerca(s) + ' nunca é menor que zero. Ele pode dar ' + B + '?',
+        ]
+  if (raiz)
+    return [
+      'Que número tem raiz quadrada ' + B + '?',
+      A + ' precisa ser ' + R * R + '. Quanto vale o x?',
+    ]
+  return R
+    ? [
+        'Que números têm módulo ' + B + '? São dois.',
+        A + ' pode ser ' + R + ' ou −' + R + '. Resolva os dois casos.',
+      ]
+    : ['Que número tem módulo zero?', A + ' precisa ser 0. Quanto vale o x?']
+}
+/** Duas dicas com os números do quadro: o próximo passo e o seguinte. */
+function labHints(s) {
+  const { a, b, c } = s,
+    ache = (r) => juntar(r.map(neg)).replace(' e ', ' ou ')
+  switch (D.i) {
+    case 18: {
+      const n = 4 ** s.tilingPower
+      return [
+        'São ' + n + ' casas. Quantas sobram sem a casa marcada?',
+        'Cada peça cobre 3 casas. Divida ' + (n - 1) + ' por 3.',
+      ]
+    }
+    case 19:
+      return [
+        'Quanto mede cada lado novo? Multiplique ' +
+          s.sideA +
+          ' e ' +
+          s.sideB +
+          ' por ' +
+          s.scale +
+          '.',
+        'Agora multiplique ' + s.sideA * s.scale + ' por ' + s.sideB * s.scale + '.',
+      ]
+    case 20: {
+      const q = s.sum ** 2
+      return {
+        squares: [
+          '(a + b)² é a² + 2ab + b². Quanto dá ' + par(s.sum) + '²?',
+          'Dá ' + q + '. Agora tire 2ab, que é 2 × ' + par(s.product) + '.',
+        ],
+        cubes: [
+          '(a + b)³ é a³ + b³ + 3ab(a + b). Quanto dá ' + par(s.sum) + '³?',
+          'Dá ' + neg(s.sum ** 3) + '. Agora tire 3 × ' + par(s.product) + ' × ' + par(s.sum) + '.',
+        ],
+        difference: [
+          '(a − b)² é (a + b)² menos 4ab. Quanto dá ' + par(s.sum) + '²?',
+          'Dá ' + q + '. Agora tire 4 × ' + par(s.product) + '.',
+        ],
+        'difference-squares': [
+          'a² − b² é o mesmo que (a − b) × (a + b).',
+          'Faça ' +
+            neg(s.left) +
+            ' − ' +
+            par(s.right) +
+            ' e ' +
+            neg(s.left) +
+            ' + ' +
+            par(s.right) +
+            '. Depois multiplique os dois.',
+        ],
+      }[s.target]
+    }
+    case 21:
+      if (s.target === 'minimum')
+        return s.p === s.q
+          ? [
+              'Ponha o x em ' + neg(s.p) + '. Quanto dá cada módulo?',
+              'Um módulo pode ser menor que zero?',
+            ]
+          : [
+              'Ponha o x entre ' +
+                neg(Math.min(s.p, s.q)) +
+                ' e ' +
+                neg(Math.max(s.p, s.q)) +
+                '. Quanto dá a soma?',
+              'Agora ponha o x fora desse trecho. A soma aumenta ou diminui?',
+            ]
+      if (s.target !== 'equation') {
+        const L = pontas(s)
+        if (!s.radius)
+          return [
+            'Um módulo pode ser menor que zero?',
+            s.target === 'strict'
+              ? 'Então ' + cerca(s) + ' < 0 acontece para algum x? Se não, escreva vazio.'
+              : 'Só serve o x que faz ' +
+                doisLados(s).A +
+                ' dar zero. Escreva as duas pontas iguais.',
+          ]
+        return [
+          'Ache as pontas: quais x fazem ' + cerca(s) + ' dar ' + s.radius + '?',
+          'As pontas são ' +
+            juntar(L.map(neg)) +
+            '. Na ponta a conta dá ' +
+            s.radius +
+            '. O sinal ' +
+            (s.target === 'closed' ? '≤' : '<') +
+            ' aceita?',
+        ]
+      }
+      return dicasDaIgualdade(s)
+    case 22:
+      return dicasDaIgualdade(s)
+    case 23:
+      return dicasDoPolinomio(s)
+    case 24: {
+      const { A, B } = doisLados(s),
+        q = quadratica(c * c, 2 * c * s.d - a, s.d ** 2 - b)
+      if (!c && s.d < 0)
+        return [
+          'Uma raiz quadrada pode dar um número negativo?',
+          cerca(s) + ' nunca é menor que zero. Ela pode dar ' + B + '?',
+        ]
+      return [
+        'Eleve os dois lados ao quadrado. A raiz some e fica ' +
+          A +
+          ' = ' +
+          (c ? (s.d ? '(' + B + ')²' : c === 1 ? 'x²' : c * c + 'x²') : s.d ** 2) +
+          '.',
+        c
+          ? 'Ache o x em ' + q + ' = 0. Depois teste cada um na conta do começo.'
+          : 'Ache o x e teste na conta do começo.',
+      ]
+    }
+    case 25: {
+      const [x, y, z] = s.roots
+      return {
+        pairs: [
+          'São três pares. O primeiro é ' + par(x) + ' × ' + par(y) + '.',
+          'Some ' + [x * y, x * z, y * z].map(par).join(' + ') + ', um número de cada par.',
+        ],
+        coefficient: [
+          'Multiplique os dois primeiros parênteses. Depois, o terceiro.',
+          'O número do x é a soma das raízes multiplicadas de duas em duas: ' +
+            [x * y, x * z, y * z].map(par).join(' + ') +
+            '.',
+        ],
+        product: [
+          'Comece por ' + par(x) + ' × ' + par(y) + '. Quanto dá?',
+          'Dá ' + neg(x * y) + '. Multiplique por ' + par(z) + '.',
+        ],
+        sum: [
+          'Comece por ' + par(x) + ' + ' + par(y) + '. Quanto dá?',
+          'Dá ' + neg(x + y) + '. Some ' + par(z) + '.',
+        ],
+        squares: [
+          'Faça o quadrado de cada raiz antes de somar.',
+          'Os quadrados são ' + juntar([x * x, y * y, z * z].map(neg)) + '. Some os três.',
+        ],
+      }[s.target]
+    }
+    case 26:
+      return dicasDosPontos(s)
+    case 27: {
+      const T = raizes(1, b, c),
+        E = algebra([1, 't²'], [b, 't'], [c, '']) + ' = 0',
+        X = quadratica(1, s.innerLinear, 0)
+      return [
+        'Ache primeiro o t em ' + E + '.',
+        T.length
+          ? 't pode ser ' +
+            ache(T) +
+            '. ' +
+            (T.length > 1
+              ? 'Resolva ' + X + ' = ' + neg(T[0]) + ' e depois o outro.'
+              : 'Agora resolva ' + X + ' = ' + neg(T[0]) + '.')
+          : 'Não há número real que faça isso dar zero. Então existe algum x?',
+      ]
+    }
+    case 28: {
+      const n = s.position,
+        A = s.start + (n - 1) * s.step
+      return [
+        'Quanto dá a regra A na posição ' +
+          n +
+          '? Comece em ' +
+          s.start +
+          ' e some ' +
+          s.step +
+          ', ' +
+          (n - 1) +
+          (n === 2 ? ' vez.' : ' vezes.'),
+        'A dá ' + A + '. Some ' + [n - 1, n - 2, n - 3].map(par).join(' × ') + '.',
+      ]
+    }
+    case 29: {
+      const n = s.count,
+        antes = sum(range(n - 1).map((k) => sumTerm(s, k + 1))),
+        t = parcela(s.rule, n, s.factor)
+      if (s.rule === 'telescoping')
+        return n === 1
+          ? ['Multiplique 1 por 2.', 'Agora divida 1 por esse número.']
+          : [
+              '1/(1 × 2) é 1 − 1/2, e 1/(2 × 3) é 1/2 − 1/3. O que se cancela na soma?',
+              'Do começo sobra 1. Do fim sobra −1/' + (n + 1) + '. Quanto dá?',
+            ]
+      return n === 1
+        ? ['Só há uma parcela.', 'Faça ' + t + '.']
+        : [
+            'Some primeiro as parcelas até ' + parcela(s.rule, n - 1, s.factor) + '.',
+            'Até aí dá ' + antes + '. Falta somar ' + t + '.',
+          ]
+    }
+    case 30: {
+      const d = s.disks
+      return d === 1
+        ? ['Há um disco só, e nada em cima dele.', 'Leve o disco direto para a haste 3.']
+        : [
+            'Para mover o disco ' + d + ', onde precisam estar os menores?',
+            'Os menores mudam de lugar duas vezes, com ' +
+              (2 ** (d - 1) - 1) +
+              (d === 2 ? ' movimento' : ' movimentos') +
+              ' em cada uma. O disco ' +
+              d +
+              ' anda uma vez.',
+          ]
+    }
+    case 31:
+    case 32:
+      return [
+        'Divida ' + s.n + ' e ' + s.other + ' por ' + s.step + '. Que resto cada um deixa?',
+        'Some ' + s.step + ' ao ' + s.n + '. O resto na divisão por ' + s.step + ' mudou?',
+      ]
+    case 33: {
+      const r = s.n % s.modulus,
+        v = range(s.exponent - 1).reduce((t) => (t * s.n) % s.modulus, 1)
+      return s.exponent === 1
+        ? ['Quantas vezes ' + s.modulus + ' cabe em ' + s.n + '?', 'O que sobra é o resto.']
+        : [
+            'Troque o ' +
+              s.n +
+              ' pelo resto dele: ' +
+              s.n +
+              ' dividido por ' +
+              s.modulus +
+              ' deixa ' +
+              r +
+              '.',
+            s.n +
+              alto(s.exponent - 1) +
+              ' deixa resto ' +
+              v +
+              '. Multiplique por ' +
+              r +
+              ' e divida por ' +
+              s.modulus +
+              ' de novo.',
+          ]
+    }
+    case 34: {
+      const R = raizes(a, b, c),
+        E = quadratica(a, b, c),
+        lado = a > 0 ? 'maior' : 'menor',
+        aceita = '≤≥'.includes(s.relation)
+      if (!R.length)
+        return [
+          'A curva encosta no eixo deitado? Troque x por 0 e veja quanto dá.',
+          'A conta é sempre ' + lado + ' que zero. Vale para todos os x ou para nenhum?',
+        ]
+      return R.length > 1
+        ? [
+            'Quais x fazem ' + E + ' dar zero? Esses são as pontas.',
+            'As pontas são ' + juntar(R.map(neg)) + '. Teste um x entre elas e um x fora.',
+          ]
+        : [
+            'Qual x faz ' + E + ' dar zero? É um só.',
+            'Só em x = ' +
+              neg(R[0]) +
+              ' dá zero. Nos outros x a conta é ' +
+              lado +
+              ' que zero. O sinal ' +
+              s.relation +
+              (aceita ? ' aceita o zero.' : ' não aceita o zero.'),
+          ]
+    }
+    case 35: {
+      if (s.operation === 'compose') {
+        const y = s.secondSlope * s.input + s.secondIntercept
+        return [
+          'Comece por dentro. Quanto dá g(' + neg(s.input) + ')?',
+          Math.abs(y) > 8
+            ? 'g dá ' + neg(y) + '. O f aceita só de −8 a 8.'
+            : 'g dá ' + neg(y) + '. Agora faça f(' + neg(y) + ').',
+        ]
+      }
+      if (!a)
+        return [
+          'f(x) dá sempre ' + neg(b) + '. Dá para saber de que x veio?',
+          'Se não dá para voltar, escreva sem inversa.',
+        ]
+      return [
+        'Que x faz ' + algebra([a, 'x'], [b, '']) + ' dar ' + neg(s.input) + '?',
+        (b ? (b > 0 ? 'Tire ' : 'Some ') + Math.abs(b) + ' e depois divida' : 'Divida') +
+          ' por ' +
+          neg(a) +
+          (b ? '.' : ': só isso desfaz f.'),
+      ]
+    }
+    case 36: {
+      const cheias = s.boxes * (s.quota - 1)
+      return [
+        'Ponha ' + (s.quota - 1) + ' em cada caixa. Quantas fichas são?',
+        'São ' + cheias + ', e nenhuma caixa tem ' + s.quota + '. O que acontece com mais uma?',
+      ]
+    }
+    case 37: {
+      const n = s.positions.length,
+        k = s.boxes,
+        q = Math.floor(n / k)
+      return [
+        'Espalhe as fichas do jeito mais igual que der.',
+        'Com ' + q + ' em cada caixa cabem ' + q * k + '. Onde entram as que faltam?',
+      ]
+    }
+    case 38:
+      return [
+        'Ponha as ' +
+          s.balls +
+          ' na caixa A. Quantos jeitos há? E com ' +
+          (s.balls - 1) +
+          ' na caixa A?',
+        'Com ' +
+          s.balls +
+          ' em A há 1 jeito, e com ' +
+          (s.balls - 1) +
+          ' há 2. Continue até A ficar vazia e some.',
+      ]
+    case 39: {
+      const u = urna(s)
+      return [
+        'O contrário é não sair nenhuma vermelha. Qual é a chance de a primeira ser azul?',
+        'Duas azuis: ' + u.azuis + '. Tire esse valor de 1.',
+      ]
+    }
+    case 40: {
+      const u = urna(s)
+      return [
+        'Qual é a chance de saírem duas vermelhas? Faça ' + u.vermelhas + '.',
+        'A chance é ' +
+          u.chance +
+          '. Multiplique por ' +
+          dec(s.prizeCents / 100) +
+          ' e tire ' +
+          dec(s.ticketCents / 100) +
+          '.',
+      ]
+    }
+    case 42:
+      return [
+        'Na linha marcada, a Helena ' +
+          (s.p ? 'fala a verdade' : 'mente') +
+          '. Então a fala dela precisa ser ' +
+          (s.p ? 'verdadeira.' : 'falsa.'),
+        s.p
+          ? 'Quem fala sempre a verdade diria “eu sempre minto”?'
+          : 'Se ela mente sempre, “eu sempre minto” é verdade. Quem mente diria uma verdade?',
+      ]
+    case 53:
+      return [
+        'P → Q só é falsa quando P é verdadeiro e Q é falso.',
+        'A frase toda só é falsa quando o começo é verdadeiro e o P do fim é falso.',
+      ]
+    case 54:
+      return [
+        'Na linha marcada, o Júlio ' +
+          (s.q ? 'fala a verdade' : 'mente') +
+          '. A fala da Helena, “o Júlio mente”, é verdadeira?',
+        'Agora veja a do Júlio: “nós dois mentimos”. Ela combina com o que a linha diz dele?',
+      ]
+  }
+  return D.hints
+}
+const pontas = (s) => [(-s.radius - s.b) / s.a, (s.radius - s.b) / s.a].sort((x, y) => x - y)
+function dicasDoPolinomio(s) {
+  const L = s.coefficients,
+    x = s.input,
+    first = L.findIndex((n) => n),
+    top = L.findLastIndex((n) => n),
+    r = -s.divisor[0] / s.divisor[1],
+    P = polynomialText(L)
+  if (s.target === 'value')
+    return x
+      ? [
+          'Troque cada x por ' + par(x) + '.',
+          'Faça primeiro as potências de ' + par(x) + '. Depois multiplique e some.',
+        ]
+      : ['Todo termo com x vira zero.', 'Com x = 0, sobra só o número sem x.']
+  if (s.target === 'degree')
+    return top < 0
+      ? ['Sobrou algum x em P?', 'Sem nenhum termo, não há maior expoente. Escreva indefinido.']
+      : [
+          'Olhe os expoentes de x, um por um.',
+          top > 1
+            ? 'Um x sem expoente vale x¹. Qual expoente é o maior?'
+            : 'Um x sem expoente vale x¹. Um número sem x vale x⁰.',
+        ]
+  if (s.target === 'coefficient-sum')
+    return [
+      'Os coeficientes são os números que multiplicam x, mais o número sem x.',
+      'Aqui são ' +
+        juntar(
+          L.filter((n) => n)
+            .reverse()
+            .map(neg),
+        ) +
+        '. Some com os sinais.',
+    ]
+  if (s.target === 'candidates')
+    return [
+      'Em cima vai um divisor de ' +
+        Math.abs(L[first] ?? 0) +
+        '. Embaixo, um divisor de ' +
+        Math.abs(L[top] ?? 0) +
+        '.',
+      'Cada um entra com mais e com menos.' +
+        (first > 0 ? ' O zero também entra, porque todo termo tem x.' : ''),
+    ]
+  if (s.target === 'remainder' && !s.divisor[2])
+    return [
+      'Que x faz ' + polynomialText(s.divisor) + ' dar zero?',
+      'É ' +
+        emFracao(-s.divisor[0], s.divisor[1]) +
+        '. Ponha esse x em ' +
+        P +
+        '. O resultado é o resto.',
+    ]
+  const t = (l) => {
+      const k = l.findLastIndex((n) => n)
+      return polynomialText(l.map((n, j) => (j === k ? n : 0)))
+    },
+    { q } = dividir(L, s.divisor)
+  return [
+    'Comece pelos maiores expoentes: ' + t(L) + ' dividido por ' + t(s.divisor) + '.',
+    s.target === 'quotient'
+      ? 'Continue até sobrar um grau menor que o do divisor. Depois troque x por ' + neg(x) + '.'
+      : 'Tire o que já dividiu e repita. O resto tem grau menor que 2. Depois troque x por ' +
+        neg(x) +
+        '.',
+  ]
+}
+function dicasDosPontos(s) {
+  const fim =
+    s.target === 'count' ? 'Quantos valores de x servem?' : 'Ache cada x e depois o y dele.'
+  if (s.model === 'sum-product')
+    return [
+      'Se a soma é ' +
+        neg(s.sum) +
+        ', então y = ' +
+        algebra([s.sum, ''], [-1, 'x']) +
+        '. Troque o y no produto.',
+      'Fica ' + quadratica(1, -s.sum, s.product) + ' = 0. ' + fim,
+    ]
+  const { slope: m, intercept: k, radius: r } = s,
+    y = algebra([m, 'x'], [k, ''])
+  return [
+    'No círculo, troque y por ' + y + '.',
+    'Fica ' + quadratica(1 + m * m, 2 * m * k, k * k - r * r) + ' = 0. ' + fim,
+  ]
+}
+/** Intervalos escritos na resposta: [começo, fim, inclui o começo, inclui o fim]. Null se não dá para ler. */
+function intervalos(texto, certas) {
+  const v = texto.replaceAll('−', '-').replace(/\s/g, '').toLowerCase()
+  if (['vazio', '∅', '{}'].includes(v)) return []
+  if (['reais', 'todos', 'r', 'ℝ'].includes(v)) return [[-Infinity, Infinity, false, false]]
+  const ponta = (t) => {
+      if (['-∞', '-infinito'].includes(t)) return -Infinity
+      if (['∞', '+∞', 'infinito', '+infinito'].includes(t)) return Infinity
+      const x = number(t)
+      return certas.find((c) => Math.abs(c - x) <= 0.001) ?? x
+    },
+    out = []
+  for (const parte of v.split(/∪|u/)) {
+    const m = /^([[\]])(.+);(.+)([[\]])$/.exec(parte)
+    if (!m) return null
+    const de = ponta(m[2]),
+      ate = ponta(m[3])
+    if (Number.isNaN(de) || Number.isNaN(ate) || de > ate) return null
+    out.push([de, ate, m[1] === '[', m[4] === ']'])
+  }
+  return out
+}
+/** Acha um x em que a resposta e a conta discordam e mostra esse x. */
+function erroNoIntervalo(conta, sinal, alvo, certas) {
+  const list = intervalos(String(ans), certas)
+  if (!list)
+    return 'Escreva um intervalo, como ]1; 4[ ou [1; 4]. Se nenhum x servir, escreva vazio.'
+  const dela = list.flatMap(([l, r]) => [l, r]).filter(Number.isFinite),
+    torta = dela.find((x) =>
+      certas.some((c) => x !== c && !Number.isInteger(c * 1000) && Math.abs(c - x) < 0.06),
+    )
+  if (torta !== undefined)
+    return 'A ponta ' + neg(torta) + ' está quase certa. Use 3 casas decimais.'
+  const tem = (x) =>
+      list.some(([l, r, L, R]) => (x > l || (L && x === l)) && (x < r || (R && x === r))),
+    valor = (x) => +conta(x).toFixed(6),
+    serve = (x) =>
+      ({
+        '<': valor(x) < alvo,
+        '≤': valor(x) <= alvo,
+        '>': valor(x) > alvo,
+        '≥': valor(x) >= alvo,
+      })[sinal],
+    todos = [...certas, ...range(31).map((k) => (k % 2 ? -(k + 1) / 2 : k / 2)), ...dela],
+    ordem = [...todos].sort((x, y) => x - y),
+    x = [...todos, ...ordem.slice(1).map((y, k) => (y + ordem[k]) / 2)].find(
+      (y) => tem(y) !== serve(y),
+    )
+  if (x === undefined) return ''
+  const v = neg(valor(x))
+  return (
+    'Sua resposta ' +
+    (tem(x) ? 'inclui x = ' + neg(x) : 'deixa x = ' + neg(x) + ' de fora') +
+    '. Nele a conta dá ' +
+    v +
+    ', e ' +
+    v +
+    ' ' +
+    sinal +
+    ' ' +
+    alvo +
+    (tem(x) ? ' é falso.' : ' é verdade.')
+  )
+}
+/** Lista de valores de x: mostra o primeiro que não serve ou diz que falta outro. */
+function erroNaLista(certas, erro) {
+  const texto = String(ans).trim().toLowerCase()
+  if (['nenhuma', 'nenhum'].includes(texto))
+    return certas.length ? 'Há pelo menos um x que serve. Teste valores na conta.' : ''
+  const vals = texto.split(';').map(number)
+  if (vals.some((x) => !Number.isFinite(x)))
+    return 'Escreva só os valores de x, separados por ponto e vírgula. Se não houver, escreva nenhuma.'
+  const perto = (c, x) => Math.abs(c - x) < (Number.isInteger(c * 1000) ? 0.0011 : 0.06),
+    ruim = vals.find((x) => !certas.some((c) => perto(c, x)))
+  if (ruim !== undefined) return erro(ruim)
+  if (vals.some((x) => !certas.some((c) => Math.abs(c - x) <= 0.001)))
+    return 'O valor está quase certo. Use 3 casas decimais.'
+  if (new Set(vals).size < vals.length) return 'Escreva cada valor uma vez só.'
+  const faltam = certas.length - vals.length
+  return faltam > 0
+    ? (vals.length > 1 ? 'Esses valores servem. ' : neg(vals[0]) + ' serve. ') +
+        (faltam > 1 ? 'Ainda faltam ' + faltam + '.' : 'Ainda falta um.')
+    : ''
+}
+/** Põe cada x da resposta nos dois lados e mostra quanto dá. */
+function enganoNaIgualdade(s, v) {
+  return erroNaLista(v, (t) => {
+    const { dentro, fora, raiz } = doisLados(s),
+      d = dentro(t)
+    if (raiz && d < 0)
+      return (
+        'Com x = ' +
+        neg(t) +
+        ', dentro da raiz fica ' +
+        neg(d) +
+        '. Essa raiz não existe nos reais.'
+      )
+    return (
+      'Com x = ' +
+      neg(t) +
+      (raiz ? ', a raiz dá ' + neg(Math.sqrt(d)) : ', o módulo dá ' + neg(Math.abs(d))) +
+      (D.i === 24 ? ', e o outro lado dá ' : ', e não ') +
+      neg(fora(t)) +
+      '.'
+    )
+  })
+}
+/** O engano nos laboratórios, com os números do quadro. Texto vazio: engano sem nome. */
+function labMiss(s) {
+  if (D.open) return ''
+  const diga = (...pares) => pares.find(([sim]) => sim)?.[1] ?? '',
+    x = number(cleanAnswer(ans)),
+    v = labValue(s),
+    texto = String(ans).trim().toLowerCase(),
+    { a, b, c } = s
+  // Resposta certa, só que arredondada: o valor exato não cabe em decimal.
+  if (
+    typeof v === 'number' &&
+    x !== v &&
+    Math.abs(x - v) < 0.006 &&
+    Math.abs(v - +v.toFixed(6)) > 1e-9
+  )
+    return 'A conta está certa, só que arredondada. Escreva em fração.'
+  if ([18, 30, 36, 37, 38].includes(D.i) && Number.isFinite(x) && !Number.isInteger(x))
+    return 'Aqui a resposta é um número inteiro.'
+  switch (D.i) {
+    case 18: {
+      const n = 4 ** s.tilingPower
+      return diga(
+        [x === n, 'Esse é o total de casas. Cada peça cobre 3.'],
+        [x === n - 1, 'Essas são as casas cobertas. Cada peça cobre 3.'],
+      )
+    }
+    case 19: {
+      const A = s.sideA,
+        B = s.sideB,
+        k = s.scale
+      return diga(
+        [k > 1 && x === A * B, 'Essa é a área antes de aumentar.'],
+        [x === A * B * k, 'Assim só um lado ficou ' + k + ' vezes maior. Os dois aumentam.'],
+        [x === 2 * k * (A + B), 'Esse é o contorno. A área é um lado vezes o outro.'],
+        [x === k * (A + B), 'Você somou os lados novos. A área é um lado vezes o outro.'],
+      )
+    }
+    case 20: {
+      const S1 = s.sum,
+        P = s.product,
+        l = s.left,
+        r = s.right
+      if (s.target === 'difference-squares')
+        return diga(
+          [
+            x === (l - r) ** 2,
+            'Você subtraiu antes de elevar. Aqui cada número é elevado sozinho.',
+          ],
+          [x === l * l + r * r, 'Você somou os quadrados. O sinal é de menos.'],
+          [x === l - r, 'Falta multiplicar por ' + neg(l + r) + ', que é a soma dos dois.'],
+          [x === l + r, 'Falta multiplicar por ' + neg(l - r) + ', que é a diferença dos dois.'],
+          [x === r * r - l * l, 'Você trocou a ordem da subtração.'],
+        )
+      if (s.target === 'cubes')
+        return diga(
+          [x === S1 ** 3, 'Esse é (a + b)³. Ele tem 3ab(a + b) a mais.'],
+          [x === S1 ** 3 - 3 * P, 'Falta multiplicar por a + b: o que sai é 3 × ab × (a + b).'],
+          [x === S1 ** 3 + 3 * P * S1, 'Você somou 3ab(a + b). Essa parte precisa sair.'],
+          [x === S1 * S1 - 2 * P, 'Esse é a² + b². A pergunta é dos cubos.'],
+        )
+      return s.target === 'squares'
+        ? diga(
+            [x === S1 * S1, 'Esse é (a + b)². Ele tem 2ab a mais.'],
+            [x === S1 * S1 - P, 'Você tirou ab uma vez só. Em (a + b)² ele aparece duas.'],
+            [x === S1 * S1 + 2 * P, 'Você somou 2ab. Essa parte precisa sair.'],
+            [x === S1, 'Essa é a soma de a e b, sem os quadrados.'],
+          )
+        : diga(
+            [x === S1 * S1, 'Esse é (a + b)². O sinal agora é de menos.'],
+            [x === S1 * S1 - 2 * P, 'Esse é a² + b². Falta tirar mais 2ab.'],
+            [x === S1 * S1 + 4 * P, 'Você somou 4ab. Essa parte precisa sair.'],
+          )
+    }
+    case 21:
+      if (s.target === 'minimum') {
+        const m = Math.min(s.p, s.q),
+          M = Math.max(s.p, s.q)
+        return diga(
+          [
+            Number.isFinite(x) && x < v,
+            'A soma nunca fica tão pequena. Com x = ' + neg(m) + ', ela dá ' + neg(M - m) + '.',
+          ],
+          [
+            x > v,
+            m === M
+              ? 'Dá para conseguir menos. Ponha o x em ' + neg(m) + '.'
+              : 'Dá para conseguir menos. Ponha o x entre ' + neg(m) + ' e ' + neg(M) + '.',
+          ],
+        )
+      }
+      if (s.target !== 'equation')
+        return erroNoIntervalo(
+          (t) => Math.abs(a * t + b),
+          s.target === 'closed' ? '≤' : '<',
+          s.radius,
+          pontas(s),
+        )
+      return enganoNaIgualdade(s, v)
+    case 22:
+    case 24:
+      return enganoNaIgualdade(s, v)
+    case 23:
+      return enganoDoPolinomio(s, x, v)
+    case 25: {
+      const [p, q, r] = s.roots,
+        prod = p * q * r,
+        soma = p + q + r,
+        pares = [p * q, p * r, q * r]
+      return {
+        pairs: () =>
+          diga(
+            [x === soma, 'Essa é a soma das raízes. Aqui cada par é multiplicado antes.'],
+            [x === prod, 'Esse é o produto das três. Aqui elas se multiplicam de duas em duas.'],
+            [pares.some((y) => y && x === v - y), 'Falta um par. São três ao todo.'],
+            [x === -v, 'Confira os sinais de cada produto.'],
+          ),
+        coefficient: () =>
+          diga(
+            [x === -v, 'O número está certo, mas o sinal está trocado.'],
+            [x === -soma, 'Esse é o número do x². A pergunta é o do x.'],
+            [x === -prod, 'Esse é o número sem x. A pergunta é o que multiplica o x.'],
+            [x === 1, 'Esse é o número do x³. A pergunta é o do x.'],
+            [
+              pares.some((y) => y && x === v - y),
+              'Falta uma multiplicação. O x aparece em três delas.',
+            ],
+          ),
+        product: () =>
+          diga(
+            [x === soma, 'Você somou. A pergunta é o produto.'],
+            [x === -v, 'Em ' + fatores(s) + ', a raiz tem o sinal contrário ao do parêntese.'],
+          ),
+        sum: () =>
+          diga(
+            [x === prod, 'Você multiplicou. A pergunta é a soma.'],
+            [x === -v, 'Em ' + fatores(s) + ', a raiz tem o sinal contrário ao do parêntese.'],
+            [x === sum([...new Set(s.roots)]), 'Uma raiz aparece duas vezes. Ela conta as duas.'],
+          ),
+        squares: () =>
+          diga(
+            [x === soma ** 2, 'Você somou antes de elevar. Eleve cada raiz sozinha.'],
+            [x === soma, 'Essa é a soma sem os quadrados.'],
+            [
+              x === sum([...new Set(s.roots)].map((y) => y * y)),
+              'Uma raiz aparece duas vezes. Ela conta as duas.',
+            ],
+          ),
+      }[s.target]()
+    }
+    case 26:
+      return enganoDosPontos(s, x, texto)
+    case 27:
+      return erroNaLista(v, (y) => {
+        const T = raizes(1, b, c),
+          t = y * y + s.innerLinear * y
+        return T.some((n) => Math.abs(n - y) < 0.001)
+          ? neg(y) + ' é um valor de t. Falta achar o x.'
+          : 'Com x = ' +
+              neg(y) +
+              ', t dá ' +
+              neg(t) +
+              '. Aí ' +
+              algebra([1, 't²'], [b, 't'], [c, '']) +
+              ' dá ' +
+              neg(t * t + b * t + c) +
+              ', e não zero.'
+      })
+    case 28: {
+      const n = s.position,
+        A = s.start + (n - 1) * s.step,
+        P = (n - 1) * (n - 2) * (n - 3)
+      return diga(
+        [
+          P && x === A,
+          'Esse é o valor de A. Falta somar ' + [n - 1, n - 2, n - 3].join(' × ') + '.',
+        ],
+        [P && x === P, 'Essa é só a parte a mais. Falta somar o valor de A.'],
+        [
+          x === v + s.step,
+          'Até a posição ' +
+            n +
+            ', o ' +
+            s.step +
+            ' entrou ' +
+            (n - 1) +
+            ' vezes, e não ' +
+            n +
+            '.',
+        ],
+        [
+          P && x === s.start + P,
+          'Falta contar os ' + (n - 1) + ' aumentos de ' + s.step + ' da regra A.',
+        ],
+      )
+    }
+    case 29: {
+      const n = s.count,
+        t = (k) => sumTerm(s, k),
+        ate = (k) => sum(range(k).map((j) => t(j + 1))),
+        igual = (y) => Math.abs(x - y) < 1e-9
+      return diga(
+        [n > 1 && igual(t(n)), 'Essa é só a última parcela. Some todas.'],
+        [
+          n > 1 && igual(ate(n - 1)),
+          'Falta a última parcela: ' + parcela(s.rule, n, s.factor) + '.',
+        ],
+        [igual(ate(n + 1)), 'Você somou uma parcela a mais.'],
+        [
+          s.rule === 'squares' && n > 1 && x === ((n * (n + 1)) / 2) ** 2,
+          'Você somou antes de elevar. Cada número é elevado sozinho.',
+        ],
+        [
+          s.rule === 'squares' && n > 1 && x === n * (n + 1),
+          '4² é 4 × 4, e não 4 × 2. Confira cada quadrado.',
+        ],
+      )
+    }
+    case 30: {
+      const d = s.disks
+      return diga(
+        [x === v + 1, 'Falta tirar 1: são ' + 2 ** d + ' menos 1.'],
+        [
+          x > v,
+          x === s.moves.length
+            ? 'Você usou ' + x + ' movimentos no quadro. Dá para fazer com menos.'
+            : 'Dá para fazer com menos movimentos.',
+        ],
+        [
+          x > 0 && x < v,
+          'Com ' +
+            x +
+            ' não dá. Conte os movimentos dos menores antes e depois do disco ' +
+            d +
+            '.',
+        ],
+      )
+    }
+    case 31:
+    case 32: {
+      const r = s.n % s.step,
+        o = s.other % s.step
+      return texto === 'sim'
+        ? 'Você disse sim. Na divisão por ' +
+            s.step +
+            ', o ' +
+            s.n +
+            ' deixa resto ' +
+            r +
+            ' e o ' +
+            s.other +
+            ' deixa resto ' +
+            o +
+            '. Somar ' +
+            s.step +
+            ' muda esse resto?'
+        : 'Você disse não. Os dois deixam o mesmo resto na divisão por ' +
+            s.step +
+            '. Conte os passos.'
+    }
+    case 33: {
+      const r = s.n % s.modulus,
+        antes = range(s.exponent - 1).reduce((t) => (t * s.n) % s.modulus, 1),
+        e = s.exponent
+      return diga(
+        [
+          e > 1 && x === (s.n * e) % s.modulus && x !== v,
+          'Você multiplicou por ' +
+            e +
+            '. O expoente diz quantas vezes o ' +
+            s.n +
+            ' se multiplica.',
+        ],
+        [
+          e > 1 && x === antes,
+          'Esse é o resto de ' + s.n + alto(e - 1) + '. Falta multiplicar mais uma vez.',
+        ],
+        [e > 1 && x === r, 'Esse é o resto de ' + s.n + '. Falta fazer a potência.'],
+        [
+          e > 1 && x === r * antes,
+          'Falta dividir ' + x + ' por ' + s.modulus + ' e pegar o resto.',
+        ],
+        [x === s.n ** e, 'Esse é o valor da potência. A pergunta é o resto.'],
+        [x >= s.modulus, 'O resto é sempre menor que ' + s.modulus + '.'],
+        [x < 0, 'Aqui o resto nunca é negativo.'],
+      )
+    }
+    case 34:
+      return erroNoIntervalo((t) => a * t * t + b * t + c, s.relation, 0, raizes(a, b, c))
+    case 35:
+      return enganoDaFuncao(s, x, v, texto)
+    case 36:
+      return diga(
+        [
+          x === v - 1,
+          'Com ' + x + ', todas as caixas ainda podem ficar com ' + (s.quota - 1) + '.',
+        ],
+        [x === s.boxes * s.quota, 'Com ' + x + ' garante, mas com menos também.'],
+        [x > v, 'Com ' + x + ' garante, mas com menos também.'],
+        [x > 0 && x < v, 'Com ' + x + ', dá para deixar todas com menos de ' + s.quota + '.'],
+      )
+    case 37: {
+      const n = s.positions.length,
+        k = s.boxes,
+        cheia = Math.max(...range(k).map((j) => s.positions.filter((y) => y === j).length))
+      return diga(
+        [
+          x === v && cheia > v,
+          'A resposta está certa. No quadro, espalhe as fichas até a mais cheia ter ' + v + '.',
+        ],
+        [x === n, 'Assim todas ficariam numa caixa só. Dá para espalhar.'],
+        [
+          x > 0 && x < v,
+          'Com ' + x + ' em cada caixa cabem só ' + x * k + '. São ' + n + ' fichas.',
+        ],
+        [x > v, 'Dá para deixar a mais cheia com menos. Espalhe mais.'],
+      )
+    }
+    case 38: {
+      const n = s.balls,
+        k = s.boxes
+      return diga(
+        [
+          x === v && s.selected.length,
+          'A resposta está certa. Você marcou ' +
+            s.selected.length +
+            ' de ' +
+            v +
+            ' divisões. Marque todas ou limpe as marcas.',
+        ],
+        [x === k ** n, 'Assim cada ficha seria diferente das outras. Elas são iguais.'],
+        [
+          x === ((n - 1) * (n - 2)) / 2,
+          'Você deixou de fora as divisões com caixa vazia. Elas contam.',
+        ],
+        [x === n * k, 'Multiplicar não conta as divisões. Fixe a caixa A e veja o que sobra.'],
+        [
+          x === s.selected.length && x > 0 && x < v,
+          'Você marcou ' + x + '. Ainda há outras no quadro.',
+        ],
+      )
+    }
+    case 39: {
+      const u = urna(s),
+        o = urna({ ...s, replacement: !s.replacement }),
+        igual = (y) => Math.abs(x - y) < 0.005
+      if (texto.includes('%') || Math.abs(x - 100 * v) < 0.6)
+        return 'Esse valor está em porcentagem. Escreva de 0 a 1, ou em fração.'
+      return diga(
+        [x > 1, 'Uma chance nunca passa de 1.'],
+        [igual(v), ''],
+        [igual(u.nenhuma), 'Essa é a chance de não sair nenhuma vermelha. Tire esse valor de 1.'],
+        [igual(u.duas), 'Essa é a chance de saírem duas vermelhas. Uma só também serve.'],
+        [igual(u.um), 'Essa é a chance em uma retirada. São duas.'],
+        [igual(v - u.duas), 'Falta o caso em que as duas são vermelhas.'],
+        [igual(2 * u.um), 'Somar conta duas vezes o caso em que as duas são vermelhas.'],
+        [
+          igual(1 - o.nenhuma),
+          s.replacement
+            ? 'A primeira ficha volta. Na segunda vez há ' + u.n + ' fichas de novo.'
+            : 'A primeira ficha não volta. Na segunda vez há ' + u.m + ' fichas.',
+        ],
+      )
+    }
+    case 40: {
+      const u = urna(s),
+        o = urna({ ...s, replacement: !s.replacement }),
+        premio = s.prizeCents / 100,
+        preco = s.ticketCents / 100,
+        igual = (y) => Math.abs(x - y) < 0.005
+      return diga(
+        [igual(v), ''],
+        [igual(u.duas * premio), 'Falta tirar o preço da rodada, que é pago sempre.'],
+        [
+          igual(premio - preco),
+          'Isso é o que se ganha quando saem duas vermelhas. Nem toda rodada é assim.',
+        ],
+        [
+          igual(u.duas * (premio - preco)),
+          'O preço é pago em toda rodada, e não só quando se ganha.',
+        ],
+        [igual(u.duas), 'Essa é a chance de ganhar. Falta multiplicar pelo prêmio.'],
+        [igual(-v), 'Confira o sinal: o prêmio médio entra, e o preço sai.'],
+        [
+          igual(o.duas * premio - preco),
+          s.replacement
+            ? 'A primeira ficha volta. Na segunda vez há ' + u.n + ' fichas de novo.'
+            : 'A primeira ficha não volta. Na segunda vez há ' + u.m + ' fichas.',
+        ],
+        [igual(u.um * premio - preco), 'Você usou a chance de uma vermelha. São precisas duas.'],
+      )
+    }
+    case 42:
+    case 54: {
+      if (texto === 'falso')
+        return 'Confira as duas falas: cada uma dá o que a linha diz de quem falou.'
+      const [quem, dito, fala, da] = falas(s).find(([, q, , r]) => q !== r) || falas(s)[0]
+      return (
+        'A linha diz que ' +
+        quem +
+        (dito ? ' fala a verdade' : ' mente') +
+        '. Mas “' +
+        fala +
+        '”, nessa linha, é ' +
+        (da ? 'verdade.' : 'falso.')
+      )
+    }
+    case 53:
+      return texto === 'verdadeiro'
+        ? 'Nesta linha, (P → Q) e Q é verdadeiro, e o P do fim é falso. Verdadeiro → falso dá o quê?'
+        : ''
+  }
+  return ''
+}
+function enganoDoPolinomio(s, x, v) {
+  const L = s.coefficients,
+    P = (t) => valorEm(L, t),
+    r = -s.divisor[0] / s.divisor[1],
+    diga = (...pares) => pares.find(([sim]) => sim)?.[1] ?? ''
+  if (s.target === 'candidates')
+    return erroNaLista(v, (y) =>
+      y
+        ? neg(y) +
+          ' não entra. O número de cima precisa dividir ' +
+          Math.abs(L[L.findIndex((n) => n)]) +
+          ', e o de baixo, ' +
+          Math.abs(L[L.findLastIndex((n) => n)]) +
+          '.'
+        : 'O zero só entra quando todo termo tem x.',
+    )
+  return {
+    value: () =>
+      diga(
+        [s.input && x === P(-s.input), 'Você usou x = ' + neg(-s.input) + '. Confira o sinal.'],
+        [
+          s.input && x === L[0],
+          'Esse é o número sem x. Falta trocar os outros x por ' + neg(s.input) + '.',
+        ],
+        [x === s.input, 'Esse é o x. Falta fazer a conta com ele.'],
+        [x === P(1), 'Você usou x = 1. O x do quadro é ' + neg(s.input) + '.'],
+      ),
+    degree: () =>
+      diga(
+        [x === L.filter((n) => n).length, 'Você contou os termos. A pergunta é o maior expoente.'],
+        [x === 5, 'O número do x⁵ é zero. Ele não aparece.'],
+        [x === L[v], 'Esse é o número que multiplica. A pergunta é o expoente.'],
+      ),
+    'coefficient-sum': () =>
+      diga(
+        [x === sum(L.map(Math.abs)), 'Você somou sem os sinais de menos.'],
+        [x === sum(L) - L[0], 'Falta o número sem x.'],
+        [x === P(s.input), 'Essa é a conta com x = ' + neg(s.input) + '. Some só os coeficientes.'],
+      ),
+    remainder: () =>
+      s.divisor[2]
+        ? diga([x === P(s.input), 'Esse é o valor de P. A pergunta é o resto da divisão.'])
+        : diga(
+            [
+              s.divisor[0] && x === P(-r),
+              'Você usou x = ' +
+                emFracao(s.divisor[0], s.divisor[1]) +
+                '. Que x faz ' +
+                polynomialText(s.divisor) +
+                ' dar zero?',
+            ],
+            [
+              x === L[0],
+              'Esse é o número sem x. Falta trocar o x por ' +
+                emFracao(-s.divisor[0], s.divisor[1]) +
+                '.',
+            ],
+            [x === r, 'Esse é o x que zera o divisor. Ponha ele em ' + polynomialText(L) + '.'],
+          ),
+    quotient: () =>
+      diga(
+        [x === P(s.input), 'Esse é o valor de P. Falta dividir.'],
+        [
+          x === valorEm(dividir(L, s.divisor).r, s.input),
+          'Esse é o resto. A pergunta é o quociente.',
+        ],
+      ),
+  }[s.target]()
+}
+function enganoDosPontos(s, x, texto) {
+  const P = pontos(s),
+    sp = s.model === 'sum-product',
+    diga = (...pares) => pares.find(([sim]) => sim)?.[1] ?? '',
+    reta = (t) => s.slope * t + s.intercept
+  if (s.target === 'count')
+    return diga(
+      [
+        x > 2,
+        sp
+          ? 'A conta do x tem no máximo duas raízes.'
+          : 'Uma reta corta um círculo em dois pontos, no máximo.',
+      ],
+      [
+        !P.length,
+        sp
+          ? 'Com soma ' + neg(s.sum) + ', o maior produto possível é ' + neg(s.sum ** 2 / 4) + '.'
+          : 'A reta fica a mais de ' + s.radius + ' do centro. Ela encosta no círculo?',
+      ],
+      [x === 0, 'Há pelo menos um. Tente achar o x.'],
+      [
+        P.length === 2,
+        sp
+          ? 'Trocar x por y dá outro par. Os dois contam.'
+          : 'A reta entra no círculo por um ponto e sai por outro.',
+      ],
+      [
+        P.length === 1,
+        sp
+          ? 'Aqui x e y são iguais. Trocar os dois dá o mesmo par.'
+          : 'A reta só encosta no círculo.',
+      ],
+    )
+  if (texto === 'nenhuma') return P.length ? 'Há pelo menos um. Tente achar o x.' : ''
+  const lidos = texto.split('|').map((t) =>
+    t
+      .trim()
+      .replace(/^\(|\)$/g, '')
+      .split(';')
+      .map(number),
+  )
+  if (lidos.some((p) => p.length !== 2 || p.some((n) => !Number.isFinite(n))))
+    return 'Escreva x; y. Separe um par do outro com |, como em 2; 3 | 3; 2.'
+  for (const [X, Y] of lidos) {
+    const perto = P.some((p) => Math.abs(p.x - X) < 0.06 && Math.abs(p.y - Y) < 0.06)
+    if (perto) continue
+    if (sp)
+      return Math.abs(X + Y - s.sum) > 0.01
+        ? neg(X) + ' + ' + par(Y) + ' dá ' + neg(X + Y) + ', e não ' + neg(s.sum) + '.'
+        : neg(X) + ' × ' + par(Y) + ' dá ' + neg(X * Y) + ', e não ' + neg(s.product) + '.'
+    return Math.abs(reta(X) - Y) > 0.01
+      ? 'Com x = ' + neg(X) + ', a reta dá y = ' + neg(reta(X)) + ', e não ' + neg(Y) + '.'
+      : 'Em (' +
+          neg(X) +
+          '; ' +
+          neg(Y) +
+          '), x² + y² dá ' +
+          neg(X * X + Y * Y) +
+          ', e não ' +
+          s.radius ** 2 +
+          '.'
+  }
+  return lidos.length < P.length
+    ? 'Esse par serve. Ainda falta outro.'
+    : 'Os pares estão quase certos. Use 3 casas decimais e escreva cada par uma vez.'
+}
+function enganoDaFuncao(s, x, v, texto) {
+  const f = (t) => s.a * t + s.b,
+    g = (t) => s.secondSlope * t + s.secondIntercept,
+    t = s.input,
+    diga = (...pares) => pares.find(([sim]) => sim)?.[1] ?? ''
+  if (s.operation === 'compose') {
+    const y = g(t)
+    if (v === 'fora do domínio')
+      return 'g(' + neg(t) + ') dá ' + neg(y) + '. O f aceita só de −8 a 8.'
+    if (['fora do domínio', 'fora do dominio'].includes(texto))
+      return 'g(' + neg(t) + ') dá ' + neg(y) + ', que está entre −8 e 8. Dá para continuar.'
+    return diga(
+      [texto === 'sem inversa', 'A pergunta não é a inversa. Faça g e depois f.'],
+      [x === g(f(t)), 'Você fez f primeiro. Comece pelo g, que está dentro.'],
+      [x === y, 'Esse é g(' + neg(t) + '). Falta passar por f.'],
+      [x === f(t), 'Esse é f(' + neg(t) + '). Comece pelo g, que está dentro.'],
+      [x === f(t) * y, 'Você multiplicou os dois resultados. O que sai de g entra em f.'],
+      [x === f(t) + y, 'Você somou os dois resultados. O que sai de g entra em f.'],
+    )
+  }
+  if (v === 'sem inversa')
+    return 'f(x) dá sempre ' + neg(s.b) + '. Não dá para saber de que x veio.'
+  if (v === 'fora do domínio')
+    return (
+      'O x que faz f dar ' + neg(t) + ' é ' + neg((t - s.b) / s.a) + '. O f aceita só de −8 a 8.'
+    )
+  return diga(
+    [
+      ['fora do domínio', 'fora do dominio', 'sem inversa'].includes(texto),
+      'Existe um x entre −8 e 8 que faz f dar ' + neg(t) + '.',
+    ],
+    [x === f(t), 'Você fez f(' + neg(t) + '). A inversa faz o caminho de volta.'],
+    [Math.abs(x - 1 / f(t)) < 0.005, 'A inversa não é 1 dividido por f. Ela desfaz a conta.'],
+    [
+      s.b && x === (t + s.b) / s.a,
+      'Para desfazer ' + sig(s.b).trim() + ', faça a conta contrária.',
+    ],
+    [s.b && x === t / s.a - s.b, 'Você dividiu antes. Desfaça primeiro a última conta de f.'],
+    [s.b && x === t - s.b, 'Falta dividir por ' + neg(s.a) + '.'],
+  )
+}
+/** A linha acima do campo: como escrever a resposta. */
+function labForm(s) {
+  const lista = 'Separe com ; ou escreva nenhuma.',
+    intervalo = 'Escreva o intervalo, reais ou vazio.'
   return (
     {
-      18: 'Remova uma casa e cubra o restante com peças em L. Quantas peças usou?',
-      23: 'Ajuste P e D. Calcule a tarefa indicada no painel para a entrada x.',
-      26: 'Quantas soluções reais tem o sistema? Para listar pares, use x; y | x; y.',
-      34: 'Resolva a inequação em intervalos. Use ]a; b[ para extremos abertos e [a; b] para fechados.',
-    }[D.i] || ''
+      21: { equation: lista, minimum: 'Sua resposta' }[s.target] ?? intervalo,
+      22: lista,
+      23:
+        { candidates: 'Separe com ;' }[s.target] ??
+        (s.target === 'degree' && !s.coefficients.some((n) => n)
+          ? 'Se não houver, escreva indefinido.'
+          : 'Sua resposta'),
+      24: lista,
+      26: s.target === 'pairs' ? 'Escreva x; y | x; y ou nenhuma.' : 'Sua resposta',
+      27: lista,
+      34: intervalo,
+      35: 'Número, sem inversa ou fora do domínio.',
+      39: 'Fração ou decimal de 0 a 1',
+      40: 'Em reais. Perda leva o sinal −',
+    }[D.i] ?? (options.length ? 'Escolha sua resposta.' : 'Sua resposta')
   )
+}
+/** O exemplo dentro do campo. Precisa caber no campo do tablet. */
+function labExample(s) {
+  const lista = 'Ex. −1; 4'
+  return (
+    {
+      21: { equation: lista, minimum: '' }[s.target] ?? 'Ex. ]−1; 4[',
+      22: lista,
+      23: s.target === 'candidates' ? lista : '',
+      24: lista,
+      26: s.target === 'pairs' ? 'Ex. 2; 3 | 3; 2' : '',
+      27: lista,
+      34: 'Ex. ]−1; 4[',
+      39: 'Ex. 3/8',
+      40: 'Ex. 1,25',
+    }[D.i] || 'Sua resposta'
+  )
+}
+function guidance() {
+  return D.lab ? labHints(S) : D.hints
+}
+/** O recado próprio do engano. Vazio: vale o recado do gabarito. */
+function responseTip() {
+  if (D.lab) return labMiss(S)
+  const x = number(cleanAnswer(ans))
+  if (D.unit === '%' && x > 0 && x < 1)
+    return 'Você escreveu a chance entre 0 e 1. Como ela fica em porcentagem?'
+  if (D.format === 'Denominador' && String(ans).includes('/'))
+    return 'A pergunta pede só o número de baixo da fração. Simplifique e escreva esse número.'
+  return ''
+}
+function responseLabel() {
+  if (openQ()) return D.open ? 'Escreva ou explique a sua ideia.' : 'Explique a sua conclusão.'
+  if (D.lab) return labForm(S)
+  if (D.unit === '%') return 'Porcentagem (%)'
+  return D.label
 }
 function inputSetup() {
   const n = get('num')
   if (!n) return
-  if (D.lab)
-    n.placeholder =
-      {
-        21: 'Ex. −1; 2 ou ]−1; 2[',
-        22: 'Soluções ou nenhuma',
-        24: 'Separe com ;',
-        27: 'Separe com ;',
-        34: 'Intervalo ou vazio',
-        39: 'Fração ou decimal',
-        40: 'Ex. 1,25',
-      }[D.i] || 'Sua previsão'
+  if (D.lab) n.placeholder = labExample(S)
   if ([21, 34].includes(D.i))
     n.insertAdjacentHTML(
       'afterend',
@@ -923,7 +2345,6 @@ function inputSetup() {
 }
 function desk() {
   const { i, j } = D
-  tip = prompts[game]
   if (D.order) return orderTool()
   const added = revised(i, j)
   if (added != null) return added
@@ -937,6 +2358,7 @@ function tileBoard() {
     n = 2 ** s.tilingPower,
     tiles = tileDeficientBoard(s.tilingPower, { x: s.missingColumn, y: s.missingRow }),
     k = s.tilingStep
+  if (k < tiles.length) ready = 'Cubra o tabuleiro inteiro. Depois diga quantas peças você usou.'
   const vals = Array(n * n).fill(-1)
   tiles.slice(0, k).forEach((tile, v) => {
     tile.forEach((p) => {
@@ -944,7 +2366,7 @@ function tileBoard() {
     })
   })
   return tool(
-    'Toque para mudar a casa removida',
+    'Toque para mudar a casa marcada',
     '<div class="tileBoard" style="--side:' +
       n +
       '">' +
@@ -970,7 +2392,7 @@ function tileBoard() {
         })
         .join('') +
       '</div>' +
-      noteV(k + ' peças colocadas'),
+      noteV(k + (k === 1 ? ' peça colocada' : ' peças colocadas')),
     ...[1, 2, 3].map((m) =>
       btn(
         2 ** m + ' × ' + 2 ** m,
@@ -1030,7 +2452,7 @@ function tower() {
       '</div>' +
       noteV(
         S.moves.length +
-          ' movimentos' +
+          (S.moves.length === 1 ? ' movimento' : ' movimentos') +
           (towers[2].length === S.disks ? ' · torre transferida' : ''),
       ),
     btn(
@@ -1057,7 +2479,6 @@ function proof() {
   const p = D.scene,
     cards = p.givenSteps || p.cards,
     seq = S.steps
-  tip = p.rubric[0]
   const ix = range(cards.length)
   if (!p.givenSteps) {
     let seed = 233 + id * 137
@@ -1070,12 +2491,12 @@ function proof() {
     if (review || win) ix.splice(0, ix.length, ...seq, ...ix.filter((k) => !seq.includes(k)))
   }
   return tool(
-    p.givenSteps ? 'Marque a primeira passagem inválida' : 'Toque para ordenar as ideias',
+    p.givenSteps ? 'Marque a primeira linha errada' : 'Toque para pôr as ideias em ordem',
     vmGrid(
       1,
       ix.map((k) =>
         btn(
-          (seq.includes(k) ? seq.indexOf(k) + 1 + ' · ' : '') + esc(cards[k]),
+          (!p.givenSteps && seq.includes(k) ? seq.indexOf(k) + 1 + ' · ' : '') + esc(cards[k]),
           p.givenSteps ? 'edit({steps:[' + k + ']})' : "mark('steps'," + k + ')',
           seq.includes(k),
         ),
@@ -1229,20 +2650,6 @@ function polynomialText(coefficients) {
   )
 }
 
-function advancedEquationSummary(state) {
-  switch (state.kind) {
-    case 'identity':
-      return state.target === 'difference-squares'
-        ? `a=${state.left}, b=${state.right}; a²−b²=(a−b)(a+b).`
-        : `a+b=${state.sum}; ab=${state.product}. Investigar ${state.target === 'cubes' ? 'a³+b³' : state.target === 'difference' ? '(a−b)²' : 'a²+b²'}.`
-    case 'absolute':
-      return state.target === 'minimum'
-        ? `Distâncias |${algebra([1, 'x'], [-state.p, ''])}| + |${algebra([1, 'x'], [-state.q, ''])}|; ponto móvel x = ${algebra([state.probe, ''])}; soma atual ${Math.abs(state.probe - state.p) + Math.abs(state.probe - state.q)}.`
-        : `|${algebra([state.a, 'x'], [state.b, ''])}| ${state.target === 'equation' ? '=' : state.target === 'closed' ? '≤' : '<'} ${state.radius}. Módulo é distância, portanto nunca negativo.`
-    case 'polynomial':
-      return `P(x)=${polynomialText(state.coefficients)}; D(x)=${polynomialText(state.divisor)}; entrada x=${state.input}.`
-  }
-}
 function sequenceTerm(s, n, alternative = false) {
   const linear = s.start + (n - 1) * s.step
   return alternative ? linear + (n - 1) * (n - 2) * (n - 3) : linear
@@ -1272,8 +2679,12 @@ function laboratory(i) {
   if (i === 19) return scalePanel(s.sideA, s.sideB, s.scale, true)
   if (i === 20)
     return tool(
-      'Escolha a expressão',
-      big(esc(advancedEquationSummary(s))) +
+      'Escolha a conta',
+      big(
+        s.target === 'difference-squares'
+          ? 'a = ' + neg(s.left) + '　b = ' + neg(s.right)
+          : 'a + b = ' + neg(s.sum) + '　a × b = ' + neg(s.product),
+      ) +
         opts('target', {
           squares: 'a² + b²',
           cubes: 'a³ + b³',
@@ -1289,8 +2700,19 @@ function laboratory(i) {
     )
   if (i === 21)
     return tool(
-      'Módulo como distância',
-      big(esc(advancedEquationSummary(s).split('. ')[0])) +
+      'O módulo é uma distância',
+      big(
+        s.target === 'minimum'
+          ? '|' +
+              algebra([1, 'x'], [-s.p, '']) +
+              '| + |' +
+              algebra([1, 'x'], [-s.q, '']) +
+              '| com x = ' +
+              neg(s.probe) +
+              ' dá ' +
+              (Math.abs(s.probe - s.p) + Math.abs(s.probe - s.q))
+          : cerca(s) + ({ equation: ' = ', closed: ' ≤ ' }[s.target] ?? ' < ') + s.radius,
+      ) +
         (s.target === 'minimum'
           ? graph((t) => Math.abs(t - s.p) + Math.abs(t - s.q), null, s.probe, 14)
           : graph(
@@ -1299,76 +2721,77 @@ function laboratory(i) {
               s.probe,
               9,
             )) +
-        opts('target', { equation: '=', strict: '<', closed: '≤', minimum: 'Mínimo' }),
+        opts('target', { equation: '=', strict: '<', closed: '≤', minimum: 'Menor soma' }),
       ...(s.target === 'minimum'
         ? [f('p', 'p', -6, 6), f('q', 'q', -6, 6), f('probe', 'x', -8, 8)]
         : [
             pick(
               'a',
-              [-3, -2, -1, 1, 2, 3].map((v) => [v, 'a=' + v]),
+              [-3, -2, -1, 1, 2, 3].map((v) => [v, 'a = ' + neg(v)]),
             ),
             f('b', 'b', -6, 6),
-            f('radius', 'Raio', 0, 8),
+            f('radius', 'Distância', 0, 8),
           ]),
     )
   if (i === 22 || i === 24) {
-    const root = i === 24 || s.domainKind === 'raiz',
-      A = i === 24 ? a : 1,
-      B = i === 24 ? b : a,
-      C = i === 24 ? c : 0,
-      E = i === 24 ? d : b
+    const { dentro, fora, raiz, B } = doisLados(s)
     return tool(
-      'Interseções reais',
-      big(
-        (root ? '√(' : '|') +
-          algebra([A, 'x'], [B, '']) +
-          (root ? ')' : '|') +
-          ' = ' +
-          algebra([C, 'x'], [E, '']),
-      ) +
+      'Onde os dois lados ficam iguais?',
+      big(cerca(s) + ' = ' + B) +
         graph(
-          (t) => (root ? Math.sqrt(A * t + B) : Math.abs(A * t + B)),
-          (t) => C * t + E,
+          (t) => (raiz ? Math.sqrt(dentro(t)) : Math.abs(dentro(t))),
+          (t) => fora(t),
           s.probe,
           12,
         ),
       ...(i === 22
         ? [
             opts('domainKind', { raiz: 'Raiz', modulo: 'Módulo' }),
-            f('a', 'a', -6, 6),
-            f('b', 'b', -6, 6),
+            f('a', 'Dentro', -6, 6),
+            f('b', 'Do outro lado', -6, 6),
           ]
         : [
             f('b', 'Dentro da raiz', -12, 12),
-            f('c', 'Inclinação', -3, 3),
-            f('d', 'Intercepto', -12, 12),
+            f('c', 'Vezes o x', -3, 3),
+            f('d', 'Número sem x', -12, 12),
           ]),
     )
   }
   if (i === 23)
     return tool(
-      'Coeficientes de P · do constante ao grau 5',
-      noteV(esc(advancedEquationSummary(s).split('. ')[0])) +
-        row(arrayFields('coefficients', ['1', 'x', 'x²', 'x³', 'x⁴', 'x⁵'], -20, 20)) +
+      'Que número multiplica cada x?',
+      noteV(
+        'P(x) = ' +
+          polynomialText(s.coefficients) +
+          (['remainder', 'quotient'].includes(s.target)
+            ? '　Dividir por ' + polynomialText(s.divisor)
+            : ''),
+      ) +
+        row(arrayFields('coefficients', ['Sem x', 'x', 'x²', 'x³', 'x⁴', 'x⁵'], -20, 20)) +
         opts('target', {
           value: 'P(x)',
           degree: 'Grau',
-          remainder: 'R(x)',
-          quotient: 'Q(x)',
-          candidates: 'Candidatos',
+          remainder: 'Resto',
+          quotient: 'Quociente',
+          candidates: 'Possíveis raízes',
           'coefficient-sum': 'Soma dos coeficientes',
         }),
-      arrayFields('divisor', ['D: 1', 'D: x', 'D: x²'], -6, 6),
-      f('input', 'x', -5, 5),
+      ...(['remainder', 'quotient'].includes(s.target)
+        ? [arrayFields('divisor', ['Divisor: sem x', 'x', 'x²'], -6, 6)]
+        : []),
+      // O resto por um divisor como x − 2 é um número só: o x da conta não muda nada.
+      ...(['value', 'quotient'].includes(s.target) || (s.target === 'remainder' && s.divisor[2])
+        ? [f('input', 'Trocar x por', -5, 5)]
+        : []),
     )
   if (i === 25)
     return tool(
-      'Fatores e raízes',
-      big(s.roots.map((r) => '(x' + sig(-r) + ')').join(' ')) +
+      'Cada raiz faz um parêntese dar zero',
+      big(fatores(s)) +
         graph((t) => s.roots.reduce((v, r) => v * (t - r), 1), null, 0, 6) +
         opts('target', {
-          pairs: 'Soma dos produtos aos pares',
-          coefficient: 'Coeficiente de x',
+          pairs: 'De duas em duas',
+          coefficient: 'Número do x',
           product: 'Produto',
           sum: 'Soma',
           squares: 'Soma dos quadrados',
@@ -1381,7 +2804,7 @@ function laboratory(i) {
       'Pontos comuns',
       big(
         m
-          ? 'x + y = ' + s.sum + '　xy = ' + s.product
+          ? 'x + y = ' + neg(s.sum) + '　x × y = ' + neg(s.product)
           : 'y = ' + algebra([s.slope, 'x'], [s.intercept, '']) + '　x² + y² = ' + s.radius ** 2,
       ) +
         opts('model', { 'sum-product': 'Soma e produto', 'line-circle': 'Reta e círculo' }) +
@@ -1390,14 +2813,14 @@ function laboratory(i) {
         ? [f('sum', 'Soma'), f('product', 'Produto')]
         : [
             f('slope', 'Inclinação', -3, 3),
-            f('intercept', 'Intercepto', -6, 6),
+            f('intercept', 'Número sem x', -6, 6),
             f('radius', 'Raio', 1, 8),
           ]),
     )
   }
   if (i === 27)
     return tool(
-      'Substituição em duas etapas',
+      'Primeiro o t, depois o x',
       big('t = ' + algebra([1, 'x²'], [s.innerLinear, 'x'])) +
         big(algebra([1, 't²'], [b, 't'], [c, '']) + ' = 0') +
         graph(
@@ -1409,13 +2832,13 @@ function laboratory(i) {
           0,
           6,
         ),
-      f('innerLinear', 'k', -4, 4),
-      f('b', 'b'),
-      f('c', 'c'),
+      f('innerLinear', 'Vezes o x', -4, 4),
+      f('b', 'Vezes o t'),
+      f('c', 'Número sem t'),
     )
   if (i === 28)
     return tool(
-      'B soma (n−1)(n−2)(n−3) à regra A',
+      'B = A + (n − 1)(n − 2)(n − 3)',
       vmGrid(
         3,
         [
@@ -1435,20 +2858,22 @@ function laboratory(i) {
     )
   if (i === 29)
     return tool(
-      'Soma das camadas',
+      'Some todas as parcelas',
       big(
         range(s.count)
-          .map((k) => dec(sumTerm(s, k + 1)))
+          .map((k) =>
+            s.rule === 'telescoping' ? '1/' + (k + 1) * (k + 2) : dec(sumTerm(s, k + 1)),
+          )
           .join(' + '),
       ) +
         opts('rule', {
           squares: 'Quadrados',
-          products: 'k(k+1)',
+          products: 'n × (n + 1)',
           odds: 'Ímpares',
           multiples: 'Múltiplos',
-          telescoping: '1 / [k(k+1)]',
+          telescoping: '1/(n × (n + 1))',
         }),
-      knob('count', 'Termos', s.count, 1, 10),
+      knob('count', 'Parcelas', s.count, 1, 10),
       s.rule === 'multiples' ? f('factor', 'Fator', 1, 9) : '',
     )
   if (i === 30) return tower()
@@ -1475,52 +2900,54 @@ function laboratory(i) {
   if (i === 33) {
     let v = 1
     return tool(
-      'Restos sucessivos',
-      big(s.n + '^' + s.exponent + ' (mod ' + s.modulus + ')') +
+      'O resto de cada potência',
+      big(s.n + alto(s.exponent) + ' ÷ ' + s.modulus) +
         row(
           ...range(s.exponent).map((_, j) => {
             v = (v * s.n) % s.modulus
-            return chip('k=' + (j + 1) + ' → ' + (j + 1 === s.exponent ? '?' : v))
+            return chip(s.n + alto(j + 1) + ' → ' + (j + 1 === s.exponent ? '?' : v))
           }),
         ),
       f('n', 'Base', 1, 60),
       f('exponent', 'Expoente', 1, 9),
-      f('modulus', 'Módulo', 2, 12),
+      f('modulus', 'Dividir por', 2, 12),
     )
   }
   if (i === 34)
     return tool(
-      'Estude o sinal',
+      'Onde a curva está acima ou abaixo de zero?',
       big(algebra([a, 'x²'], [b, 'x'], [c, '']) + ' ' + s.relation + ' 0') +
         graph((t) => a * t * t + b * t + c, null, 0, 7) +
         opts('relation', { '<': '<', '≤': '≤', '>': '>', '≥': '≥' }),
       pick(
         'a',
-        [-2, -1, 1, 2].map((v) => [v, 'a=' + v]),
+        [-2, -1, 1, 2].map((v) => [v, 'a = ' + neg(v)]),
       ),
       f('b', 'b'),
       f('c', 'c'),
     )
-  if (i === 35)
+  if (i === 35) {
+    const duas = s.operation === 'compose'
     return tool(
-      'Domínio de f · de −8 a 8',
+      'f aceita x de −8 a 8',
       big(
         'f(x) = ' +
           algebra([a, 'x'], [b, '']) +
-          '　g(x) = ' +
-          algebra([s.secondSlope, 'x'], [s.secondIntercept, '']),
+          (duas ? '　g(x) = ' + algebra([s.secondSlope, 'x'], [s.secondIntercept, '']) : ''),
       ) +
-        opts('operation', { compose: 'f(g(x))', inverse: 'f⁻¹(x)' }) +
-        noteV('Entrada x = ' + x),
-      f('a', 'a', -4, 4),
-      f('b', 'b', -6, 6),
+        opts('operation', { compose: 'f(g(x))', inverse: 'Inversa de f' }) +
+        noteV('x = ' + neg(x)),
+      f('a', 'f: vezes o x', -4, 4),
+      f('b', 'f: sem x', -6, 6),
       f('input', 'x', -8, 8),
-      f('secondSlope', 'Inclinação g', -4, 4),
-      f('secondIntercept', 'Início g', -6, 6),
+      ...(duas
+        ? [f('secondSlope', 'g: vezes o x', -4, 4), f('secondIntercept', 'g: sem x', -6, 6)]
+        : []),
     )
+  }
   if (i === 36)
     return tool(
-      'Cota de ' + s.quota + ' fichas por caixa',
+      s.extra ? 'Agora uma caixa tem ' + s.quota : 'Nenhuma caixa tem ' + s.quota + ' ainda',
       vmGrid(
         s.boxes,
         range(s.boxes).map((j) =>
@@ -1528,7 +2955,7 @@ function laboratory(i) {
         ),
       ),
       btn(s.extra ? 'Retirar ficha' : 'Adicionar uma ficha', 'edit({extra:!S.extra})'),
-      f('quota', 'Cota', 2, 6),
+      f('quota', 'Fichas na caixa', 2, 6),
     )
   if (i === 37)
     return tool(
@@ -1557,31 +2984,29 @@ function laboratory(i) {
         countCases(native()).map((v) =>
           btn(v.label, "mark('selected','" + v.id + "')", s.selected.includes(v.id)),
         ),
-      ) + noteV('Marcados · ' + s.selected.length),
+      ) + noteV('Marcadas · ' + s.selected.length),
       btn('Limpar marcas', 'edit({selected:[]})'),
     )
   if (i === 39 || i === 40) {
     const k = s.sample
     return tool(
-      'Duas retiradas ' + (s.replacement ? 'com' : 'sem') + ' reposição',
+      'Saem duas · a primeira ' + (s.replacement ? 'volta' : 'não volta'),
       row(
         ...range(s.red + s.blue).map(
           (j) =>
             '<strong class="ball ' +
             (j < s.red ? 'red' : '') +
             '">' +
-            (j < s.red ? 'R' : 'A') +
+            (j < s.red ? 'V' : 'A') +
             '</strong>',
         ),
       ) +
         (i === 40
-          ? noteV(
-              'Prêmio R$ ' + dec(s.prizeCents / 100) + '　Entrada R$ ' + dec(s.ticketCents / 100),
-            )
+          ? noteV('Prêmio ' + reais(s.prizeCents) + '　Preço da rodada ' + reais(s.ticketCents))
           : '') +
         noteV(
           k
-            ? (i === 40 ? 'Duas R' : 'Ao menos uma R') +
+            ? (i === 40 ? 'Duas vermelhas' : 'Pelo menos uma vermelha') +
                 ' em ' +
                 k.hit +
                 ' de ' +
@@ -1589,30 +3014,18 @@ function laboratory(i) {
                 ' testes · ' +
                 dec((100 * k.hit) / k.total) +
                 '%'
-            : 'Compare uma amostra com o cálculo exato.',
+            : 'Simule e compare com a sua conta.',
         ),
       btn('Simular 50 vezes', 'sampleBag()'),
       btn('Zerar', 'edit({sample:null})'),
-      btn('Mudar reposição', 'edit({replacement:!S.replacement})'),
-      f('red', 'R', 1, 6),
-      f('blue', 'A', 1, 6),
+      btn(
+        s.replacement ? 'Não devolver a primeira' : 'Devolver a primeira',
+        'edit({replacement:!S.replacement})',
+      ),
+      f('red', 'Vermelhas', 1, 6),
+      f('blue', 'Azuis', 1, 6),
     )
   }
-  return tool(
-    i === 53 ? '((P → Q) e Q) → P' : 'Teste os dois depoimentos',
-    vmGrid(
-      2,
-      [true, false].flatMap((p) =>
-        [true, false].map((q) =>
-          btn(
-            'P ' + (p ? 'V' : 'F') + ' · Q ' + (q ? 'V' : 'F'),
-            'edit({p:' + p + ',q:' + q + '})',
-            s.p === p && s.q === q,
-          ),
-        ),
-      ),
-    ) + noteV('V = verdadeiro · F = falso'),
-  )
 }
 function arrangements(n) {
   const s = S,
@@ -1733,14 +3146,6 @@ function project(i, j) {
     b = s.b ?? 4,
     n = s.n ?? 12,
     k = s.k ?? 1
-  tip = [
-    'Delimite as etapas e liste um caso pequeno.',
-    'Confira o domínio antes de manipular a equação.',
-    'Anote os pares de fatores. Em qual situação um fator faz par consigo mesmo?',
-    'Use a mesma unidade para a medida real e a medida desenhada.',
-    'Escreva os números ao redor de uma base comum.',
-    'Escolha a mesma unidade de tempo nos dois modelos.',
-  ][i - 10]
   let body = ''
   if (i === 10)
     body = tool(
@@ -3163,23 +4568,17 @@ function proofCheck(p, s) {
   return noteV(
     p.givenSteps
       ? !s.length
-        ? 'Compare as passagens com o exemplo.'
+        ? 'Você não marcou nenhuma linha.'
         : s[0] === 3
-          ? 'Você marcou a divisão. Quanto vale o divisor?'
-          : 'Antes de aceitar a linha ' +
-            (s[0] + 1) +
-            ', confira onde se divide por uma expressão nula.'
-      : s.length === 0
-        ? 'Confira se uma etapa depende da anterior.'
+          ? 'Você marcou a divisão. Quanto vale a − b?'
+          : 'Você marcou a linha ' + (s[0] + 1) + '. Em qual linha se divide por a − b?'
+      : !s.length
+        ? 'Você não pôs as ideias em ordem.'
         : s.length < p.cards.length
-          ? 'Sua sequência usa ' +
-            s.length +
-            ' de ' +
-            p.cards.length +
-            ' cartões. Qual ligação falta?'
+          ? 'Você usou ' + s.length + ' de ' + p.cards.length + ' ideias. Qual falta?'
           : s.every((x, k) => x === k)
-            ? 'A ordem coincide com o exemplo. Justifique cada passagem.'
-            : 'Sua ordem difere do exemplo. Verifique se cada conclusão usa apenas hipóteses ou resultados anteriores.',
+            ? 'A sua ordem é a mesma do exemplo.'
+            : 'A sua ordem é diferente da do exemplo. Cada ideia usa só o que veio antes?',
   )
 }
 function arcMark(x, y, start, end, r, c) {
@@ -3601,7 +5000,7 @@ function roomModel() {
     ? dec(a - C) + ' × ' + dec(F) + ' + ' + dec(a) + ' × ' + dec(b - F)
     : dec(a) + ' × ' + dec(b) + ' − ' + dec(C) + ' × ' + dec(F)
   return tool(
-    'Planta em metros · confira as medidas no papel',
+    'Planta da sala · mude as medidas',
     svg(art) + noteV((cut ? rule : dec(a) + ' × ' + dec(b)) + ' = ' + dec(a * b - C * F) + ' m²'),
     num('a', 'Largura', a, 1, 15, 0.1),
     num('b', 'Fundo', b, 1, 15, 0.1),
@@ -3625,185 +5024,52 @@ function roomModel() {
     btn(cut ? 'Sem recorte' : 'Incluir recorte', 'edit({cut:!(' + cut + ')})'),
     ...(cut
       ? [
-          num('c', 'Larg. recorte', +c.toFixed(1), 0.1, +(a - 0.1).toFixed(1), 0.1),
-          num('d', 'Fundo recorte', +d.toFixed(1), 0.1, +(b - 0.1).toFixed(1), 0.1),
+          num('c', 'Recorte: largura', +c.toFixed(1), 0.1, +(a - 0.1).toFixed(1), 0.1),
+          num('d', 'Recorte: fundo', +d.toFixed(1), 0.1, +(b - 0.1).toFixed(1), 0.1),
           btn(S.bySum ? 'Subtrair recorte' : 'Somar partes', 'edit({bySum:!S.bySum})'),
         ]
       : []),
   )
 }
-function preciseHint() {
-  const hints = [
-    {
-      2: 'Se o quadrado de um inteiro é par, o que se conclui sobre o inteiro? Aplique a mesma ideia duas vezes.',
-      4: 'Liste os restos possíveis, incluindo o zero e parando antes do divisor.',
-    },
-    {
-      0: 'Tente preencher um calendário sem repetir o mês. O que ocorre com a pessoa seguinte?',
-      2: 'Forme pares com os extremos da lista. Quantos números é possível escolher evitando todo par completo?',
-      6: 'Poderia haver no mesmo grupo alguém sem amigos e alguém amigo de todos?',
-    },
-    { 3: 'Qual é o grau do polinômio? Cada raiz distinta exige um fator linear.' },
-    {
-      0: 'Trocar dois As ou dois Ns gera um novo anagrama? Corrija as permutações que contam a mesma palavra.',
-      2: 'Fixe R no início e observe em quais posições o outro R pode ficar.',
-      4: 'Escolha as duas posições da letra A. Trocar a ordem dessas escolhas muda a sequência?',
-      6: 'Fixe uma pessoa como referência para eliminar as rotações da mesa.',
-    },
-    [
-      'Escreva o número como 10 + u e a soma como 1 + u. Compare as duas expressões.',
-      'Qual múltiplo de 9 pode ser obtido somando 5, d e 3?',
-      'Da direita para a esquerda, as posições valem 1, 2, 4 e 8. Quais posições estão ativas?',
-      'Compare 10a + b com 10b + a e coloque a diferença em evidência.',
-      'Separe os casos pela centena e distribua a soma restante entre as outras ordens.',
-      'O último algarismo na base 5 é o resto da divisão por 5.',
-      'Conte o 7 nas unidades e nas dezenas separadamente. Como contar a página 77?',
-      'Compare os pesos das posições decimais usando o resto de 10 na divisão por 11.',
-    ],
-    [
-      'Marque os dois zeros da receita. Em que ponto fica o eixo de simetria da parábola?',
-      'Desfaça primeiro a última operação aplicada a x.',
-      'Compare a diferença por minuto com a taxa fixa do primeiro plano.',
-      'Aplique f antes de usar o resultado como entrada de g.',
-      'Desfaça a soma de 32 antes de dividir por 1,8.',
-      'Fatore a expressão da altura. Descarte o instante do lançamento.',
-      'Compare as alturas em instantes simétricos entre a partida e a volta ao chão.',
-      'Em que intervalo os dados sustentam a hipótese de crescimento constante?',
-    ],
-    [
-      'Procure um lado comum e compare os ângulos entre ele e os lados iguais.',
-      'Mude o ângulo mantendo os lados iguais. O quadrilátero continua sendo um quadrado?',
-      'Teste os dois extremos. A igualdade formaria um triângulo ou um segmento?',
-      'Compare as medidas AC e AD. O ângulo conhecido está entre os lados de medidas fixas?',
-      'Conte as diagonais que partem de cada vértice. Quantas vezes contou cada uma?',
-      'Identifique um lado comum e dois ângulos retos. Quais lados opostos têm a mesma medida?',
-      'Compare os dois triângulos menores por semelhança. Procure uma proporção que envolva h duas vezes.',
-      'Meça dois desenhos quase iguais. O que garante uma medida exata numa prova?',
-    ],
-    {
-      0: 'Some os cinco quadrados e depois substitua n por 5 na fórmula.',
-      2: 'Use como n o primeiro fator do último produto.',
-      4: 'Calcule apenas 1 + nx. O lado esquerdo tem outro papel.',
-      6: 'Faça uma tabela em ordem crescente. Pare na primeira desigualdade estrita.',
-    },
-    {
-      0: 'Cada disco extra exige mover a torre menor duas vezes e o disco maior uma vez.',
-      2: 'Calcule o lado antes da área. Desconte a casa vazia e agrupe o restante de três em três.',
-      4: 'Uma reta que cruza cinco outras em pontos distintos fica dividida em quantas partes?',
-      6: 'Considere apenas os jogos que envolvem o novo time.',
-    },
-    {
-      1: 'Aproxime n + 1 de 41 e procure um fator comum nos termos n(n + 1) e 41.',
-      4: 'Procure três valores consecutivos que possam ser pagos. Depois, acrescente uma nota de 3.',
-      6: 'Um único número com fator próprio já contradiz a afirmação universal. Identifique seu índice.',
-    },
-  ]
-  hints[16] = [
-    'Calcule a chance de um dia sem chuva. O que a independência permite fazer com os dois dias?',
-    'Observe o caminho sem nenhum 6. Qual é o evento complementar?',
-    'Se somar os grupos, quantas vezes contará as pessoas bilíngues?',
-    'Serem exclusivos significa que a interseção é vazia. Como fica a união?',
-    'A máquina funciona somente quando as duas peças funcionam. Comece por esse caminho.',
-    'Se A ocorre, muda a chance de B? Use essa ideia para obter a interseção.',
-    'Separe acerto seguido de erro e erro seguido de acerto. Por que somar esses caminhos?',
-    'Compare a interseção de eventos exclusivos com o produto de duas probabilidades positivas.',
-    null,
-    'Distinga as duas moedas. Quantas ordens produzem uma cara e uma coroa?',
-  ]
-  hints[17] = {
-    1: 'Emparelhe o primeiro e o último depósito. Quantos pares de mesma soma existem?',
-    3: 'Volte um dia a partir da cobertura completa e desfaça a duplicação.',
-    5: 'Qual fração do preço anterior permanece a cada ano? Aplique o fator três vezes.',
-  }
-  return (
-    hints[D.i]?.[D.j] ||
-    {
-      42: 'Se P for verdadeiro, a afirmação de Ana também será? Repita para P falso.',
-      53: 'Em que situação uma implicação com premissa verdadeira é falsa?',
-      54: 'Calcule primeiro o valor de cada fala. Depois compare com a veracidade atribuída a quem falou.',
-      68: 'Prolongue um lado e compare o ângulo externo com seu suplementar.',
-      71: 'Compare base e altura separadamente antes de multiplicar as razões.',
-      86: 'Trocar a ordem dos dados muda o par? Compare (1, 1) com (1, 6).',
-      133: 'Retire cubos sem alterar a pilha mais alta de cada linha e coluna. Guarde duas montagens.',
-    }[D.i]
-  )
-}
-const projectReview = [
-  [
-    ['Descrevi as escolhas em cada etapa.', 'Expliquei por que posso multiplicar as quantidades.'],
-    ['Identifiquei a restrição.', 'Contei os casos permitidos sem repetir nenhum.'],
-    [
-      'Listei todos os casos de um exemplo menor.',
-      'Comparei a lista com minha estratégia de contagem.',
-    ],
-  ],
-  [
-    ['Resolvi as três equações.', 'Indiquei o domínio e os casos do parâmetro.'],
-    ['Localizei o passo que pode gerar o erro.', 'Mostrei o efeito desse erro na resposta.'],
-    [
-      'Substituí os candidatos nas equações originais.',
-      'Expliquei quais valores descartei e por quê.',
-    ],
-  ],
-  [
-    ['Registrei as fatorações de 1 a 60.', 'Relacionei cada expoente ao número de divisores.'],
-    ['Agrupei divisores em pares.', 'Justifiquei quando um fator faz par consigo mesmo.'],
-    ['Apresentei um número com 12 divisores.', 'Descartei todos os candidatos menores.'],
-  ],
-  [
-    ['Registrei as medidas com unidade.', 'Mostrei como a escala transforma cada comprimento.'],
-    ['Calculei a área somando partes.', 'Conferi o resultado tirando as sobras da figura maior.'],
-    [
-      'Comparei a contagem da malha com as duas contas.',
-      'Estimei o erro e indiquei uma possível causa.',
-    ],
-  ],
-  [
-    ['Identifiquei a expressão usada em cada conta.', 'Mostrei quais valores substituí.'],
-    ['Refiz a conta por outro método.', 'Comparei os dois resultados.'],
-    [
-      'Mostrei uma conta sem simplificação imediata.',
-      'Expliquei a limitação das identidades que testei.',
-    ],
-  ],
-  [
-    ['Defini os valores iniciais e a unidade de tempo.', 'Escrevi o termo geral dos dois modelos.'],
-    ['Calculei dez termos de cada sequência.', 'Comparei as séries em um mesmo gráfico.'],
-    [
-      'Indiquei se houve ultrapassagem e quando.',
-      'Expliquei quais dados faltam para prever além do décimo termo.',
-    ],
-  ],
-]
-for (const d of data) if (projectReview[d.i - 10]) d.rubric = projectReview[d.i - 10][d.j]
 function truthModel(i) {
   const { p, q } = S,
-    v = (b) => (b ? 'V' : 'F')
-  const title = i === 53 ? '((P → Q) e Q) → P' : 'Teste os dois depoimentos'
-  if (i === 53 && !(q && !p))
+    v = (b) => (b ? 'V' : 'F'),
+    frase = i === 53,
+    [a, b] = frase ? ['P', 'Q'] : ['Helena', 'Júlio']
+  if (frase && !(q && !p))
     ready = 'Nesta linha a frase dá verdadeiro. Procure uma linha em que ela dá falso.'
   return tool(
-    title,
+    frase ? '((P → Q) e Q) → P' : 'Quem fala a verdade e quem mente?',
     vmGrid(
       2,
-      [true, false].flatMap((a) =>
-        [true, false].map((b) =>
-          btn('P ' + v(a) + ' · Q ' + v(b), 'edit({p:' + a + ',q:' + b + '})', p === a && q === b),
+      [true, false].flatMap((x) =>
+        [true, false].map((y) =>
+          btn(
+            a + ' ' + v(x) + ' · ' + b + ' ' + v(y),
+            'edit({p:' + x + ',q:' + y + '})',
+            p === x && q === y,
+          ),
         ),
       ),
     ) +
-      (i === 53
+      (frase
         ? calc(['P → Q', v(!p || q)], ['(P → Q) e Q', v((!p || q) && q)], ['P', v(p)])
         : calc(
-            ['Fala de Ana', i === 42 ? '¬P = ' + v(!p) : '¬Q = ' + v(!q)],
-            ['Fala de Beto', i === 42 ? 'P = ' + v(p) : '¬P e ¬Q = ' + v(!p && !q)],
+            ...falas(S).map(([quem, , fala, da]) => [
+              (quem === 'a Helena' ? 'Helena' : 'Júlio') + ' · “' + fala + '”',
+              v(da),
+            ]),
           )) +
       noteV(
-        i === 53
-          ? 'Compare a premissa com a conclusão P.'
-          : 'As falas de Ana e Beto precisam coincidir com P e Q, respectivamente.',
+        frase
+          ? 'Compare (P → Q) e Q com o P do fim.'
+          : 'Cada fala precisa dar o mesmo V ou F de quem falou.',
       ) +
-      noteV('V = verdadeiro · F = falso'),
+      noteV(
+        frase
+          ? 'V = verdadeiro · F = falso'
+          : 'V = fala a verdade ou é verdade · F = mente ou é falso',
+      ),
   )
 }
 function collectGroups(i) {
@@ -3930,7 +5196,7 @@ function modelEvidence() {
       S.steps
         .map(
           (k, t) =>
-            (p.givenSteps ? 'Passagem marcada · ' : t + 1 + '. ') + (p.givenSteps || p.cards)[k],
+            (p.givenSteps ? 'Linha marcada · ' : t + 1 + '. ') + (p.givenSteps || p.cards)[k],
         )
         .join(' / '),
     )
@@ -3941,13 +5207,12 @@ function modelEvidence() {
 window.addEventListener('message', (event) => {
   if (event.source !== parent || port || !event.ports[0]) return
   port = event.ports[0]
-  const { progress, stored, completed, labs } = event.data
+  const { progress, stored, completed } = event.data
   narracao = event.data.narracao === true
   get('audio').hidden = get('readagain').hidden = !narracao
   if (stored && progress?.done && progress.draft && progress.notes && progress.last) book = progress
   book.retests ??= {}
   for (const k of completed) book.done[k] = true
-  for (const k of labs ?? []) if (data[k]) activeLabs.add(k)
   port.onmessage = (event) => result(event.data)
   menu()
 })
