@@ -1,4 +1,4 @@
-import { Botao } from '@sistemazero/ui/kids'
+import { Botao, usePainelAberto } from '@sistemazero/ui/kids'
 import { Flag } from 'lucide-react'
 import { type JSX, lazy, type ReactNode, Suspense, useEffect, useRef, useState } from 'react'
 import type { ImperativePanelGroupHandle } from 'react-resizable-panels'
@@ -12,7 +12,6 @@ import { useProjectStore } from '../../state/projectStore'
 import { type ProRunActions, proRunLabelKey, useProRun, useProRunApi } from '../../state/proRun'
 import { useUIStore } from '../../state/uiStore'
 import { useStudioConfig } from '../../studio/config'
-import { useStudioHostChrome } from '../../studio/host-chrome'
 import { useT } from '../../studio/i18n'
 import { useStudioLayout } from '../../studio/layoutContext'
 import { proLayoutTier } from '../layout/layoutBreakpoints'
@@ -117,7 +116,8 @@ export function ClassicStage({
   const held = state?.held === true
   const pill = stagePillFor(state)
   const opcoes = useUIStore((s) => s.maisOpcoes)
-  const coberto = useStudioHostChrome()?.askHelp?.open || opcoes
+  const daPlataforma = usePainelAberto()
+  const coberto = daPlataforma || opcoes
   // Os painéis abrem no lugar do jogo, com a largura dele (`.sz-lugar-do-painel`).
   useEffect(() => {
     const trabalho = claro && width > 0 ? card.current?.closest('main') : null
