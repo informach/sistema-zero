@@ -724,8 +724,8 @@ export function figuraEsquinas(config: Config): ReactNode {
     const st = emPe ? 62 : 88
     const ox = emPe ? 171 - (nx * st) / 2 : 552 - (nx * st) / 2
     const oy = emPe ? 214 : 238
-    const rr = emPe ? 14 : 18
-    const lf = emPe ? 16 : 22
+    const rr = emPe ? 14 : 20
+    const lf = emPe ? 16 : 26
     const quad: ReactNode[] = []
     for (let i = 0; i < nx; i++)
       for (let j = 0; j < ny; j++)

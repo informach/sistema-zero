@@ -55,6 +55,7 @@ export function I3Quadro({
   return (
     <div
       ref={caixa}
+      data-fg-quadro=""
       className="relative max-w-full"
       style={{ width: largura, minWidth: 0, flexShrink: 1, aspectRatio: `${largura} / ${altura}` }}
     >
@@ -66,6 +67,7 @@ export function I3Quadro({
           transform: escala === null ? 'scale(0)' : escala < 1 ? `scale(${escala})` : undefined,
           visibility: escala === null ? 'hidden' : undefined,
           transformOrigin: 'top left',
+          ['--fg-quadro' as string]: escala ?? 1,
         }}
       >
         <FaiscaEscala.Provider value={fora * (escala ?? 1)}>{children}</FaiscaEscala.Provider>

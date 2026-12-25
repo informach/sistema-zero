@@ -1107,15 +1107,15 @@ export function GirosCartao({ config }: Readonly<{ config: FaiscaGameConfigOf<'g
       ) : (
         <svg role="img" aria-label={aria} viewBox="0 67 1104 195" className="h-auto w-full">
           <rect y={67} width={1104} height={195} rx={22} fill="#f2f8f4" />
-          <g transform="translate(250 92) scale(1.5)">
+          <g transform="translate(180 92) scale(1.5)">
             <BotaFigura cor={cor.cor} escura={cor.escura} />
           </g>
           {giro(470, 110, 100)}
-          {texto(520, 240, 20, '1. girar um quarto de volta', true)}
-          {espelho(690, 92, 64, 130)}
-          {texto(722, 256, 20, '2. espelhar', true)}
+          {texto(520, 248, 24, '1. girar um quarto de volta', true)}
+          {espelho(752, 84, 64, 130)}
+          {texto(784, 248, 24, '2. espelhar', true)}
           <text
-            x={880}
+            x={930}
             y={196}
             textAnchor="middle"
             fontFamily={BALOO}

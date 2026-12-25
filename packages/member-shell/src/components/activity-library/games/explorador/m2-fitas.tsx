@@ -571,7 +571,7 @@ function ReguaSvg({ x0, y, cm, n }: Readonly<{ x0: number; y: number; cm: number
       <rect
         x={x0 - 36}
         y={y}
-        width={n * cm + 72}
+        width={n * cm + 98}
         height="94"
         rx="10"
         fill="#ffd666"
@@ -596,11 +596,11 @@ function ReguaSvg({ x0, y, cm, n }: Readonly<{ x0: number; y: number; cm: number
         </text>
       ))}
       <text
-        x={x0 + n * cm + 22}
+        x={x0 + n * cm + 23}
         y={y + 76}
         fontFamily={NUNITO}
         fontWeight="900"
-        fontSize="18"
+        fontSize="24"
         fill="#7a5a2b"
       >
         cm

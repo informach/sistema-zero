@@ -423,8 +423,8 @@ function EncherR2({
           x={retrato ? 8 : 36}
           y={retrato ? 324 : 328}
           w={retrato ? 350 : 320}
-          h={retrato ? 60 : 68}
-          size={retrato ? 20 : 22}
+          h={retrato ? 60 : 80}
+          size={retrato ? 20 : 26}
         />
         {cheias >= primeira.caixas ? (
           <Cartas4
@@ -564,8 +564,8 @@ function AzarBrinquedo({
         x={retrato ? 8 : 392}
         y={retrato ? 320 : 398}
         w={retrato ? 350 : 320}
-        h={retrato ? 60 : 68}
-        size={retrato ? 20 : 22}
+        h={retrato ? 60 : 80}
+        size={retrato ? 20 : 26}
       />
     </Palco4>
   )

@@ -641,7 +641,7 @@ function Torres({
         {aberta ? (
           <div style={{ ...em(L.placa.x, L.placa.y, L.placa.w), zIndex: 35 }}>
             <PlacaConferir
-              className="[&_button]:whitespace-nowrap [&_button]:!min-h-[68px]"
+              className="[&_button]:whitespace-nowrap"
               placa={placa}
               disabled={parado}
               onResponder={responder}
@@ -778,14 +778,14 @@ export function VistasCartao({ plan }: Readonly<{ plan: readonly number[] }>) {
     <div ref={medida}>
       <svg role="img" aria-label={aria} viewBox="0 37 1104 225" className="h-auto w-full">
         <rect y="37" width="1104" height="225" rx="22" fill={COR.fundo} />
-        {planta(440, 62, 74, 8, 44, 22)}
+        {planta(440, 62, 74, 8, 44, 24)}
         {olho(601, 238, 0.7)}
         <text
           x="636"
           y="245"
           fontFamily="Nunito, sans-serif"
           fontWeight="900"
-          fontSize="20"
+          fontSize="24"
           fill={COR.cinzaTexto}
         >
           olhe daqui

@@ -797,11 +797,11 @@ export function VoltasCartao({ config }: Readonly<{ config: FaiscaGameConfigOf<'
       ) : (
         <svg role="img" aria-label={q} viewBox="0 74 1104 188" className="h-auto w-full">
           <rect y={74} width={1104} height={188} rx={22} fill={COR.fundo} />
-          {desenhaSeta(290, 96, 150)}
-          {giro(500, 120, 90)}
-          {t(545, 240, 20, '1 passo = 1/4 de volta', COR.cinza)}
-          {t(760, 190, 72, String(seta.passos), '#06472f', BALOO, 800)}
-          {t(760, 226, 22, 'passos', '#06472f')}
+          {desenhaSeta(210, 96, 150)}
+          {giro(500, 112, 90)}
+          {t(545, 246, 24, '1 passo = 1/4 de volta', COR.cinza)}
+          {t(820, 190, 72, String(seta.passos), '#06472f', BALOO, 800)}
+          {t(820, 226, 24, 'passos', '#06472f')}
         </svg>
       )}
     </div>

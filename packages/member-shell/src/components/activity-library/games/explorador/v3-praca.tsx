@@ -111,14 +111,14 @@ function geo(config: Config, emPe: boolean): Geo {
   if (config.stage === 'objeto')
     return emPe
       ? { step: 120, ox: 63, oy: 280, s: 60, ls: 30, T: 56 }
-      : { step: 150, ox: 156, oy: 340, s: 72, ls: 48, T: 64 }
+      : { step: 192, ox: 72, oy: 466, s: 96, ls: 48, T: 92 }
   if (config.stage === 'desenho')
     return emPe
       ? { step: 76, ox: 31, oy: 236, s: 56, ls: 30, T: 0 }
-      : { step: 150, ox: 56, oy: 408, s: 72, ls: 48, T: 0 }
+      : { step: 150, ox: 62, oy: 408, s: 88, ls: 48, T: 0 }
   return emPe
     ? { step: 96, ox: 39, oy: 246, s: 56, ls: 30, T: 0 }
-    : { step: 160, ox: 86, oy: 418, s: 72, ls: 48, T: 0 }
+    : { step: 160, ox: 92, oy: 418, s: 88, ls: 48, T: 0 }
 }
 
 export function PracaGame({
@@ -535,10 +535,10 @@ export function PracaGame({
           h: 140,
           gx: 230,
           gy: 150,
-          lx: 542,
-          lw: 118,
+          lx: 530,
+          lw: 132,
           hy: 12,
-          fs: 22,
+          fs: 28,
           isz: 34,
         }
     const tp = emPe ? 14 : 20
@@ -692,8 +692,8 @@ export function PracaGame({
           label="Achei todos"
           onClick={acheiTodos}
           disabled={disabled}
-          fonte={emPe ? 16 : 26}
-          style={emPe ? { ...em(4, 314, 80, 56), padding: 0 } : em(666, 360, 220, 76)}
+          fonte={emPe ? 16 : 28}
+          style={emPe ? { ...em(4, 314, 80, 56), padding: 0 } : em(666, 360, 220, 92)}
         >
           Achei todos
         </I3Botao>

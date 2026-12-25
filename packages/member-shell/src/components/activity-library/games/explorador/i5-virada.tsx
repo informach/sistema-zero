@@ -717,10 +717,10 @@ function RelogioFig({
         <text
           key={k}
           x={(cx + r * 0.66 * Math.sin(rad(k * 30))).toFixed(1)}
-          y={(cy - r * 0.66 * Math.cos(rad(k * 30)) + r * 0.08).toFixed(1)}
+          y={(cy - r * 0.66 * Math.cos(rad(k * 30)) + r * 0.1).toFixed(1)}
           textAnchor="middle"
           fontWeight="800"
-          fontSize={Math.round(r * 0.22)}
+          fontSize={Math.round(r * 0.28)}
           fill={TINTA}
           style={{ fontFamily: BALOO.fontFamily }}
         >

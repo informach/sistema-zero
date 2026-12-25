@@ -753,7 +753,6 @@ function Troco({ config, play, disabled, marks, onPlay, onSay, retrato }: Props)
       ) : config.placa ? (
         <div style={{ ...(retrato ? em(6, 272, 328) : em(60, 388, 1000)), zIndex: 35 }}>
           <PlacaConferir
-            className="[&_button]:min-h-[60px]"
             placa={config.placa}
             disabled={disabled}
             onResponder={(veredito) => {

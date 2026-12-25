@@ -986,9 +986,9 @@ export function NaoFaltaCartao({ digits }: Readonly<{ digits: readonly number[] 
             </text>
           </g>
         ))}
-        <path d="M580 165 h40" stroke={COR.cinzaTexto} strokeWidth="4" strokeLinecap="round" />
+        <path d="M562 165 h40" stroke={COR.cinzaTexto} strokeWidth="4" strokeLinecap="round" />
         <path
-          d="M610 153 l14 12 -14 12"
+          d="M592 153 l14 12 -14 12"
           fill="none"
           stroke={COR.cinzaTexto}
           strokeWidth="4"
@@ -1006,7 +1006,7 @@ export function NaoFaltaCartao({ digits }: Readonly<{ digits: readonly number[] 
               strokeWidth="3"
               strokeDasharray="10 8"
             />
-            <text x="60" y="142" textAnchor="middle" {...texto} fontSize="22" fill={COR.noite}>
+            <text x="60" y="142" textAnchor="middle" {...texto} fontSize="24" fill={COR.noite}>
               {n}
             </text>
           </g>

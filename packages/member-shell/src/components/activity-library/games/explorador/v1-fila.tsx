@@ -914,13 +914,13 @@ export function FilaCartao({ lugar, direita }: Readonly<{ lugar: number; direita
           y="110"
           textAnchor="middle"
           {...algarismo}
-          fontSize="22"
+          fontSize="24"
           fill={LARANJA_ESCURO}
         >
           Dedé
         </text>
-        {seta(140, 540, 226, 340, 254, `${lugar}º da esquerda`, 22)}
-        {seta(964, 564, 226, 764, 254, `${direita}º da direita`, 22)}
+        {seta(140, 540, 226, 340, 254, `${lugar}º da esquerda`, 24)}
+        {seta(964, 564, 226, 764, 254, `${direita}º da direita`, 24)}
       </svg>
     </div>
   )

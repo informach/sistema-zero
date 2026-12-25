@@ -119,10 +119,10 @@ function Bandejas({
                       onPointerMove={ligar.onPointerMove}
                       onPointerUp={ligar.onPointerUp}
                       onPointerCancel={ligar.onPointerCancel}
-                      className="grid size-[62px] cursor-grab touch-none place-items-center @max-[1083px]/band:size-[76px]"
+                      className="grid size-[72px] cursor-grab touch-none place-items-center @max-[1083px]/band:size-[76px]"
                       style={ligar.style}
                     >
-                      <span className="size-14 @max-[1083px]/band:size-[70px]">
+                      <span className="size-[66px] @max-[1083px]/band:size-[70px]">
                         <Biscoito size="100%" />
                       </span>
                     </button>

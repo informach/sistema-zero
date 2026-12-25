@@ -972,8 +972,8 @@ export function MedidasCartao({ config }: Readonly<{ config: FaiscaGameConfigOf<
         <svg role="img" aria-label={aria} viewBox="0 61 1104 201" className="h-auto w-full">
           <rect y={61} width={1104} height={201} rx={22} fill="#f2f8f4" />
           {desenho(520, 86, 110, 168, 466, 46, 650)}
-          {legenda(420, 176, 20, 'palmos do Dedé', 'end')}
-          {legenda(716, 220, 20, 'palmo do pai', 'start')}
+          {legenda(420, 176, 24, 'palmos do Dedé', 'end')}
+          {legenda(716, 220, 24, 'palmo do pai', 'start')}
         </svg>
       )}
     </div>

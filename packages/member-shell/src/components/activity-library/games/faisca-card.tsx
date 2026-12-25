@@ -11,6 +11,7 @@ import {
   faiscaCardReading,
   isExploradorGame,
 } from '@sistemazero/core/activity-games'
+import type { CSSProperties } from 'react'
 import { cn } from '../../../lib/cn'
 import { ZappyStill } from '../../lesson-ui/mascot'
 import { ZappyOuvirButton } from '../../zappy-ouvir-button'
@@ -31,15 +32,15 @@ export function FaiscaCardOptions({
   disabled,
   marks,
   onChoose,
-  alvoDoOuvir = null,
+  semOuvir = false,
 }: Readonly<{
   config: FaiscaGameConfig
   choice: number | null
   disabled: boolean
   marks: ReadonlySet<string>
   onChoose: (index: number) => void
-  /** Explorador: o lado do Ouvir das alternativas, já desfazendo a escala do palco (56 px na tela). */
-  alvoDoOuvir?: number | null
+  /** Explorador: o Ouvir das alternativas fica junto do Testar, fora daqui (`CartaoOuvir`). */
+  semOuvir?: boolean
 }>) {
   const card = config.card
   if (!card) return null
@@ -48,13 +49,11 @@ export function FaiscaCardOptions({
       <legend className="sr-only">
         Escolha uma alternativa, de A até {FAISCA_CARD_LETTERS[card.options.length - 1]}
       </legend>
-      <div className="flex justify-end">
-        <ZappyOuvirButton
-          textos={[leituraDoCartao(config, card)]}
-          rotulo="Ouvir as alternativas"
-          style={alvoDoOuvir ? { height: alvoDoOuvir, minWidth: alvoDoOuvir } : undefined}
-        />
-      </div>
+      {semOuvir ? null : (
+        <div className="flex justify-end">
+          <CartaoOuvir config={config} card={card} />
+        </div>
+      )}
       <div
         className={cn(
           'grid grid-cols-3 gap-2 sm:gap-3',
@@ -94,6 +93,25 @@ export function FaiscaCardOptions({
         })}
       </div>
     </fieldset>
+  )
+}
+
+/** O Ouvir que lê as alternativas do cartão. */
+export function CartaoOuvir({
+  config,
+  card,
+  style,
+}: Readonly<{
+  config: FaiscaGameConfig
+  card: NonNullable<FaiscaGameConfig['card']>
+  style?: CSSProperties
+}>) {
+  return (
+    <ZappyOuvirButton
+      textos={[leituraDoCartao(config, card)]}
+      rotulo="Ouvir as alternativas"
+      style={style}
+    />
   )
 }
 
@@ -172,7 +190,11 @@ function OptionDrawing({
           </>
         )
       return (
-        <span className="flex flex-col items-center gap-2 text-violet-800" aria-hidden="true">
+        <span
+          data-fg-pontos
+          className="flex flex-col items-center gap-2 text-violet-800"
+          aria-hidden="true"
+        >
           {option.value > 0 ? <Dots count={option.value} /> : <span className="h-3" />}
           <span className="text-3xl font-black leading-none">{option.value}</span>
         </span>
@@ -451,8 +473,15 @@ function OptionDrawing({
     case 'caixa':
       return <CaixaDrawing w={option.w} d={option.d} h={option.h} />
     case 'texto':
-      // Número grande, hora ou uma letra: do mesmo tamanho das cartas de número.
-      if (!option.figura && option.label.length <= 5)
+      // Número grande, hora ou uma letra: do mesmo tamanho das cartas de número. Só quando todas as
+      // alternativas são assim (ou números): uma palavra curta maior que as outras pareceria a resposta certa.
+      if (
+        config.card?.options.every(
+          (cada) =>
+            cada.kind === 'numero' ||
+            (cada.kind === 'texto' && !cada.figura && cada.label.length <= 5),
+        )
+      )
         return (
           <span className="text-4xl font-black leading-none text-violet-800" aria-hidden="true">
             {option.label}
@@ -460,6 +489,7 @@ function OptionDrawing({
         )
       return (
         <span
+          data-fg-texto={option.figura ? 'figura' : 'so'}
           className="flex flex-col items-center gap-1 text-center text-xl leading-tight font-black text-slate-800 sm:text-2xl"
           aria-hidden="true"
         >

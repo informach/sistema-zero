@@ -205,7 +205,7 @@ function Trem({
             if (!blocos) onSay(`Cada bloco tem ${block.length} vagões: ${nomes}.`)
           }}
           style={{
-            ...(retrato ? em(W - 22 - 250, 54, 250, 72) : em(872, 14, 252, 64)),
+            ...(retrato ? em(W - 22 - 250, 54, 250, 72) : em(872, 8, 252, 76)),
             position: 'absolute',
           }}
         >
@@ -645,7 +645,7 @@ function Reta({ config, play, disabled, marks, onPlay, onSay }: ExploradorGamePr
               onClick={() => tirar(i)}
               className={cn(ruim && 'fg-wrong')}
               style={{
-                ...em(X(n, t) - 42, Y + 20, 84, 64),
+                ...em(X(n, t) - 42, Y + 18, 84, 72),
                 ...BALOO,
                 borderRadius: 16,
                 boxSizing: 'border-box',

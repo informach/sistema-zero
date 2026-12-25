@@ -99,6 +99,61 @@ new MutationObserver(() => port?.postMessage({ type: 'tela', jogo: !get('play').
   }
 }
 
+// Quando o jogo é mais alto que a caixa dele (tablet deitado, notebook com a barra do navegador), quem
+// cede primeiro é o espaço vazio, depois o desenho, e só então a caixa rola. Se ainda sobrar alguma
+// coisa embaixo, uma sombra com a seta avisa, e o toque nela desce. Cada conta parte do tamanho
+// inteiro, então o resultado é sempre o mesmo e a tela não fica mudando de tamanho.
+{
+  const caixa = document.querySelector('article')
+  const jogo = get('play')
+  const quadro = get('board')
+  const menorDesenho = 0.72
+  const larga = matchMedia('(min-width: 741px)')
+  const aviso = document.createElement('div')
+  aviso.id = 'maisEmbaixo'
+  aviso.hidden = true
+  aviso.innerHTML = '<button type="button">Mais embaixo <span aria-hidden="true">↓</span></button>'
+  aviso.firstElementChild.onclick = () =>
+    caixa.scrollBy({
+      top: caixa.clientHeight * 0.7,
+      behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+    })
+  jogo.append(aviso)
+
+  const passa = () => caixa.scrollHeight - caixa.clientHeight
+  const avisar = () => {
+    const tem = !jogo.hidden && passa() - caixa.scrollTop > 12
+    aviso.hidden = !tem
+    if (!tem) return
+    const { left, bottom, width } = caixa.getBoundingClientRect()
+    aviso.style.left = `${left}px`
+    aviso.style.width = `${width}px`
+    aviso.style.top = `${bottom}px`
+  }
+  const assentar = () => {
+    const desenhos = [...quadro.querySelectorAll('svg')].filter((el) => !el.closest('button'))
+    jogo.classList.remove('apertado')
+    for (const el of desenhos) el.style.removeProperty('max-height')
+    if (!jogo.hidden && larga.matches && passa() > 4) {
+      jogo.classList.add('apertado')
+      for (const el of desenhos) {
+        const falta = passa()
+        const alto = el.getBoundingClientRect().height
+        if (falta <= 0 || alto < 120) continue
+        const novo = Math.floor(Math.max(alto * menorDesenho, alto - falta))
+        el.style.maxHeight = `${novo}px`
+      }
+    }
+    avisar()
+  }
+  new MutationObserver(assentar).observe(quadro, { childList: true, subtree: true })
+  new MutationObserver(assentar).observe(jogo, { attributes: true, attributeFilter: ['hidden'] })
+  const medidas = new ResizeObserver(assentar)
+  for (const el of [caixa, get('inside')]) medidas.observe(el)
+  caixa.addEventListener('scroll', avisar, { passive: true })
+  document.fonts.ready.then(assentar)
+}
+
 // “Ver exemplo”: um caso parecido, com outro número, resolvido em três passos. O desenho é o do próprio
 // jogo: só enquanto desenha, ele recebe o caso do exemplo; depois volta tudo o que era da criança. Por
 // isso o exemplo não muda a resposta nem a montagem dela. Cada nível guarda os seus no `exemplos.js`;

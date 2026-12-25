@@ -428,7 +428,7 @@ function Tabela({
 
   const T = emPe
     ? { x: 8, y: 8, w: 180, hh: 40, c1: 70, fsh: 15, fs: 26, ry: 54, rh: 60, gy: 66 }
-    : { x: 46, y: 24, w: 360, hh: 54, c1: 150, fsh: 24, fs: 38, ry: 86, rh: 64, gy: 72 }
+    : { x: 46, y: 24, w: 360, hh: 54, c1: 150, fsh: 24, fs: 38, ry: 88, rh: 80, gy: 92 }
   const oito = etapa === 3 && play.escolha !== null
   let linhaDoTempo: ReactNode = null
   if (oito) {
@@ -537,7 +537,7 @@ function Tabela({
         )
       })}
       {cartas ? (
-        <div style={{ ...(emPe ? em(8, 372) : em(476, 394)), zIndex: 30 }}>
+        <div style={{ ...(emPe ? em(8, 372) : em(476, 420)), zIndex: 30 }}>
           <I3Cartas
             key={etapa}
             options={cartas}
@@ -565,7 +565,7 @@ export function figuraToques(config: Config): ReactNode {
   const desenho = (cel: boolean) => {
     const [bx, by, bs, a, b, y, tk, lab] = cel
       ? ([16, 112, 90, 136, 322, 172, 16, 15] as const)
-      : ([80, 104, 130, 300, 1000, 180, 24, 22] as const)
+      : ([80, 104, 130, 300, 1000, 180, 24, 24] as const)
     const st = (b - a) / (N - 1)
     const m0 = a + st / 2
     return (

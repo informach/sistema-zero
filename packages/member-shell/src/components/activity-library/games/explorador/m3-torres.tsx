@@ -317,10 +317,10 @@ function Torres({ config, play, disabled, marks, onPlay, onSay }: ExploradorGame
               className="touch-none border-0 bg-transparent p-1"
               style={{
                 position: 'absolute',
-                left: xCesta + 18 + (k % 3) * 60,
-                top: CHAO - 216 + Math.floor(k / 3) * 54,
-                width: 58,
-                height: 58,
+                left: xCesta + 9 + (k % 3) * 64,
+                top: CHAO - 236 + Math.floor(k / 3) * 58,
+                width: 64,
+                height: 62,
                 zIndex: 20,
                 ...bind.style,
               }}

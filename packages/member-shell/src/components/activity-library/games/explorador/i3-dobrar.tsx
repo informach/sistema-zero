@@ -778,17 +778,17 @@ export function figuraDobrar(config: Config): ReactNode {
         {seta(sx + 12 * u + 84)}
         <text
           x={sx + 4 * u}
-          y={sy + 5 * u + 34}
+          y={sy + 5 * u + 36}
           textAnchor="middle"
-          style={{ ...nunito, fontSize: 18, fill: '#46536e' }}
+          style={{ ...nunito, fontSize: 24, fill: '#46536e' }}
         >
           a folha
         </text>
         <text
           x={sx + 8 * u + 64 + 2 * u}
-          y={sy + 5 * u + 34}
+          y={sy + 5 * u + 36}
           textAnchor="middle"
-          style={{ ...nunito, fontSize: 18, fill: '#46536e' }}
+          style={{ ...nunito, fontSize: 24, fill: '#46536e' }}
         >
           1 dobra
         </text>
@@ -809,17 +809,17 @@ export function figuraDobrar(config: Config): ReactNode {
           strokeLinecap="round"
         />
         <path d={tri(cx, cy, direita, bu, bx, by)} fill={FURO} />
-        <text x={bx + 4 * bu + 24} y={by + 30} style={{ ...nunito, fontSize: 18, fill: '#8b6cc4' }}>
+        <text x={bx + 4 * bu + 24} y={by + 34} style={{ ...nunito, fontSize: 24, fill: '#8b6cc4' }}>
           dobras: em cima
         </text>
-        <text x={bx + 4 * bu + 24} y={by + 54} style={{ ...nunito, fontSize: 18, fill: '#8b6cc4' }}>
+        <text x={bx + 4 * bu + 24} y={by + 64} style={{ ...nunito, fontSize: 24, fill: '#8b6cc4' }}>
           e à esquerda
         </text>
         <text
           x={bx + 2 * bu}
           y={by + 2.5 * bu + 26}
           textAnchor="middle"
-          style={{ ...nunito, fontSize: 18, fill: '#46536e' }}
+          style={{ ...nunito, fontSize: 24, fill: '#46536e' }}
         >
           2 dobras e o corte
         </text>

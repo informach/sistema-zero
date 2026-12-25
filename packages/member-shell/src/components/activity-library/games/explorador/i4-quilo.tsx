@@ -177,14 +177,14 @@ const LAY_R0 = {
     maxOff: 24,
     bh: 16,
     sz: (g: number) =>
-      (g >= 500 ? [100, 84] : g >= 200 ? [86, 72] : [74, 62]) as readonly [number, number],
+      (g >= 500 ? [100, 92] : g >= 200 ? [90, 84] : [80, 78]) as readonly [number, number],
     mesa: [[0, 1, 2, 3, 4, 5, 6, 7, 8]],
     mbot: [536],
     mgap: [14],
     pkw: 140,
     pkh: 112,
     ach: [24, 44, 520, 64] as const,
-    conferir: [24, 128, 200, 72] as const,
+    conferir: [24, 126, 200, 78] as const,
     pilar: 46,
     H: PALCO.largo.H,
   },
@@ -571,7 +571,7 @@ function MedidorGame({
         gh: 48,
         tuboTopo: 70,
         cont: [524, 128, 300, 104] as const,
-        tirar: [524, 408, 300, 68] as const,
+        tirar: [524, 402, 300, 80] as const,
         fsMarca: [17, 20] as const,
         H: PALCO.largo.H,
       }
@@ -1033,8 +1033,8 @@ function GarrafaGame({
         x={retrato ? 192 : 656}
         y={retrato ? 352 : 350}
         w={retrato ? 162 : 300}
-        h={retrato ? 86 : 68}
-        size={retrato ? 20 : 22}
+        h={retrato ? 86 : 80}
+        size={retrato ? 20 : 26}
       />
     </Palco4>
   )

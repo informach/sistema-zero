@@ -614,7 +614,7 @@ function QuadroCDU({
               disabled={disabled}
               onResponder={responder}
               className={cn(
-                '[&_button]:whitespace-nowrap [&_button]:!min-h-[68px]',
+                '[&_button]:whitespace-nowrap',
                 !retrato && '[&>div:last-child]:!w-full',
               )}
             />
@@ -965,7 +965,7 @@ export function FabricaCartao({ digits }: Readonly<{ digits: readonly number[] }
               strokeWidth="3"
               strokeDasharray="10 8"
             />
-            <text x="60" y="160" textAnchor="middle" {...texto} fontSize="22" fill={COR.noite}>
+            <text x="60" y="160" textAnchor="middle" {...texto} fontSize="24" fill={COR.noite}>
               {n}
             </text>
           </g>

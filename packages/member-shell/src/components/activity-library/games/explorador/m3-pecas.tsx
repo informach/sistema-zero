@@ -131,6 +131,7 @@ export function M3Quadro({
   return (
     <div
       ref={caixa}
+      data-fg-quadro=""
       className={cn('relative max-w-full', className)}
       style={{
         width: largura,
@@ -147,6 +148,7 @@ export function M3Quadro({
           height: altura,
           transform: escala < 1 ? `scale(${escala})` : undefined,
           transformOrigin: 'top left',
+          ['--fg-quadro' as string]: escala,
         }}
       >
         <FaiscaEscala.Provider value={fora * escala}>{children}</FaiscaEscala.Provider>

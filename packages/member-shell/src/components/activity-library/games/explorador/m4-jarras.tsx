@@ -530,7 +530,7 @@ export function jarrasFigura(config: Config) {
         textAnchor="middle"
         style={{ fontFamily: "var(--font-nunito, 'Nunito'), sans-serif" }}
         fontWeight="900"
-        fontSize="22"
+        fontSize="24"
         fill={M4.funda}
       >
         1 palito = {per} clipes

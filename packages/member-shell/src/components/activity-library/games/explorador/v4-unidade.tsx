@@ -398,8 +398,8 @@ function FitaR1({
             x={retrato ? 216 : 36}
             y={retrato ? 54 : 320}
             w={retrato ? 142 : 330}
-            h={retrato ? 80 : 68}
-            size={retrato ? 20 : 22}
+            h={80}
+            size={retrato ? 20 : 26}
             style={{ lineHeight: 1.05 }}
           >
             {retrato ? (
@@ -417,8 +417,8 @@ function FitaR1({
             x={retrato ? 216 : 386}
             y={retrato ? 178 : 320}
             w={retrato ? 142 : 330}
-            h={retrato ? 80 : 68}
-            size={retrato ? 20 : 22}
+            h={80}
+            size={retrato ? 20 : 26}
             style={{ lineHeight: 1.05 }}
           >
             {retrato ? (
@@ -896,18 +896,18 @@ function BalancaBrinquedo({
             disabled={travado}
             onClick={por}
             x={276}
-            y={400}
+            y={392}
             w={320}
-            h={68}
+            h={82}
           />
           <Botao4
             label="Tirar um"
             disabled={travado}
             onClick={tirar}
             x={626}
-            y={400}
+            y={392}
             w={220}
-            h={68}
+            h={82}
           />
           <Texto x={276} y={488} size={26} live>
             {`Pesos de ${peso} g: ${n} · ${g} gramas`}
@@ -936,7 +936,7 @@ function pesoFig(x: number, y: number, s: number, gramas: number, key: string) {
         y="44"
         textAnchor="middle"
         fontWeight="800"
-        fontSize="17"
+        fontSize="23"
         style={{ fontFamily: BALOO4.fontFamily, fill: TINTA }}
       >
         {gramas}

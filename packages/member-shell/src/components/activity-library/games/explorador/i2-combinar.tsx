@@ -855,10 +855,10 @@ export function CombinarCartao({ config }: Readonly<{ config: FaiscaGameConfigOf
       ) : (
         <svg role="img" aria-label={q} viewBox="0 75 1104 187" className="h-auto w-full">
           <rect y={75} width={1104} height={187} rx={22} fill={COR.fundo} />
-          {t(100, 140, 18, 'adesivos', COR.cinza, 'end')}
-          {t(100, 226, 18, 'molduras', COR.cinza, 'end')}
-          {quadros.adesivos.map((n, i) => g(140 + i * 90, 100, 60, n, CORES[n] ?? '#fff'))}
-          {quadros.molduras.map((n, i) => g(140 + i * 90, 186, 60, n, '#fff'))}
+          {t(128, 140, 24, 'adesivos', COR.cinza, 'end')}
+          {t(128, 226, 24, 'molduras', COR.cinza, 'end')}
+          {quadros.adesivos.map((n, i) => g(152 + i * 90, 100, 60, n, CORES[n] ?? '#fff'))}
+          {quadros.molduras.map((n, i) => g(152 + i * 90, 186, 60, n, '#fff'))}
           {g(790, 104, 110, proibM, '#fff')}
           {g(817, 131, 56, proibA, CORES[proibA] ?? '#fff')}
           <path
@@ -867,7 +867,7 @@ export function CombinarCartao({ config }: Readonly<{ config: FaiscaGameConfigOf
             strokeWidth={7}
             strokeLinecap="round"
           />
-          {t(845, 250, 18, 'proibido', COR.vermelho)}
+          {t(845, 252, 24, 'proibido', COR.vermelho)}
         </svg>
       )}
     </div>

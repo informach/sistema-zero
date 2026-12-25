@@ -1170,10 +1170,17 @@ export function QuadroPintar({ q, v, travado, marks, mudar }: PropsDoQuadro<'pin
 // ── Separar, ordenar e pistas ───────────────────────────────────────────────────────────────
 
 export function Pistas({ pistas }: Readonly<{ pistas: readonly string[] }>) {
+  // O palco encolhe em tela baixa: o Ouvir cresce na mesma medida e fica com 56 px no dedo.
   return (
     <div
       className="flex w-full max-w-[46rem] items-center gap-3 p-3"
-      style={{ ...cartao, background: COR.amareloClaro }}
+      style={
+        {
+          ...cartao,
+          background: COR.amareloClaro,
+          '--alvo-pistas': 'max(56px, calc(56px / var(--fg-escala, 1)))',
+        } as CSSProperties
+      }
     >
       <ol className="m-0 flex flex-1 list-none flex-col gap-1 p-0">
         {pistas.map((pista, i) => (
@@ -1189,7 +1196,7 @@ export function Pistas({ pistas }: Readonly<{ pistas: readonly string[] }>) {
       <ZappyOuvirButton
         textos={[...pistas]}
         rotulo="Ouvir as pistas"
-        className="min-h-14 min-w-14"
+        className="h-[var(--alvo-pistas)] min-w-[var(--alvo-pistas)]"
       />
     </div>
   )
@@ -1794,7 +1801,7 @@ export function QuadroPesquisa({ q, v, travado, parado, marks, mudar }: PropsDoQ
                   claro
                   disabled={travado || !v[i]}
                   onClick={() => mudar(troca(v, i, (v[i] ?? 0) - 1))}
-                  style={{ minWidth: 48, padding: 0 }}
+                  style={{ minWidth: 54, minHeight: 72, padding: 0 }}
                 >
                   −
                 </Botao>
@@ -1802,7 +1809,7 @@ export function QuadroPesquisa({ q, v, travado, parado, marks, mudar }: PropsDoQ
                   label={`Pôr na coluna ${nomeDoItem(item)}`}
                   disabled={travado || (v[i] ?? 0) >= 20}
                   onClick={() => mudar(troca(v, i, (v[i] ?? 0) + 1))}
-                  style={{ minWidth: 48, padding: 0 }}
+                  style={{ minWidth: 54, minHeight: 72, padding: 0 }}
                 >
                   +
                 </Botao>

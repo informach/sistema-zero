@@ -378,10 +378,10 @@ function SacoGame({
         disabled={disabled}
         onClick={tirar}
         x={retrato ? 8 : 416}
-        y={retrato ? 452 : 454}
+        y={retrato ? 452 : 450}
         w={retrato ? 350 : 300}
-        h={retrato ? 80 : 68}
-        size={retrato ? 20 : 22}
+        h={80}
+        size={retrato ? 20 : 26}
       />
     </Palco4>
   )
@@ -643,8 +643,8 @@ function CaixasGame({
             x={retrato ? 8 : 36}
             y={retrato ? 344 : 408}
             w={retrato ? 350 : 320}
-            h={retrato ? 84 : 68}
-            size={retrato ? 20 : 22}
+            h={retrato ? 84 : 80}
+            size={retrato ? 20 : 26}
           />
           <Botao4
             label="Mais uma bola"
@@ -654,8 +654,8 @@ function CaixasGame({
             x={retrato ? 8 : 376}
             y={retrato ? 442 : 408}
             w={retrato ? 350 : 300}
-            h={retrato ? 84 : 68}
-            size={retrato ? 20 : 22}
+            h={retrato ? 84 : 80}
+            size={retrato ? 20 : 26}
           />
         </>
       ) : null}

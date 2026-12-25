@@ -1079,7 +1079,7 @@ export function PesquisaCartao({ config }: Readonly<{ config: FaiscaGameConfigOf
           className="h-auto w-full"
         >
           <rect y={53} width={1104} height={209} rx={22} fill={COR.fundo} />
-          {tab(250, 60, 150, 160, 64, 40, 22)}
+          {tab(250, 60, 150, 160, 64, 40, 24)}
         </svg>
       )}
     </div>

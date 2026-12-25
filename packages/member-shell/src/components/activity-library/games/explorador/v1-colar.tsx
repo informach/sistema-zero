@@ -969,7 +969,7 @@ export function ColarCartao({
               y="200"
               textAnchor="middle"
               {...algarismo}
-              fontSize="22"
+              fontSize="24"
               fill={COR.noite}
             >
               {i + 1}

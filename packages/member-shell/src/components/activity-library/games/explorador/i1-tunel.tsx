@@ -802,7 +802,7 @@ function Sapo({ config, play, disabled, marks, onPlay, onSay }: ExploradorGamePr
         ) : (
           <div style={em(L.placa.x, L.placa.y, L.placa.w)}>
             <PlacaConferir
-              className="[&_button]:whitespace-nowrap [&_button]:!min-h-[68px]"
+              className="[&_button]:whitespace-nowrap"
               placa={config.placa ?? { quem: 'dede', texto: '' }}
               disabled={disabled}
               onResponder={responder}
@@ -941,17 +941,19 @@ export function TunelCartao({
     <div ref={medida}>
       <svg role="img" aria-label={aria} viewBox="0 57 1104 205" className="h-auto w-full">
         <rect y="57" width="1104" height="205" rx="22" fill={COR.fundo} />
-        <path d="M20 172 L1084 172" stroke="#8a5a2b" strokeWidth="5" />
-        <g transform="translate(24 92)">
-          <Locomotiva w={96} h={82} />
+        <g transform="translate(18 6) scale(0.965)">
+          <path d="M20 172 L1084 172" stroke="#8a5a2b" strokeWidth="5" />
+          <g transform="translate(24 92)">
+            <Locomotiva w={96} h={82} />
+          </g>
+          {seq.map((item, i) => vagaoSvg(130 + i * 84, 96, item, i + 1, 74, 24))}
+          <g fill={COR.noite}>
+            <circle cx="642" cy="136" r="7" />
+            <circle cx="664" cy="136" r="7" />
+            <circle cx="686" cy="136" r="7" />
+          </g>
+          {tampados.map((n, i) => vagaoSvg(700 + i * 82, 96, null, n, 74, 26))}
         </g>
-        {seq.map((item, i) => vagaoSvg(130 + i * 84, 96, item, i + 1, 74, 22))}
-        <g fill={COR.noite}>
-          <circle cx="642" cy="136" r="7" />
-          <circle cx="664" cy="136" r="7" />
-          <circle cx="686" cy="136" r="7" />
-        </g>
-        {tampados.map((n, i) => vagaoSvg(700 + i * 82, 96, null, n, 74, 26))}
       </svg>
     </div>
   )

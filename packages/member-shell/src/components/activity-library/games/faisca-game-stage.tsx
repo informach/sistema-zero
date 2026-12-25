@@ -33,7 +33,7 @@ import {
   SEM_PEDIDOS,
 } from './explorador/pedido-da-vez'
 import { LEITURA_DA_PLACA } from './faisca-av-kit'
-import { FaiscaCardOptions, leituraDoCartao } from './faisca-card'
+import { CartaoOuvir, FaiscaCardOptions, leituraDoCartao } from './faisca-card'
 import { faiscaCardFigure } from './faisca-card-figure'
 import {
   dicasDaParte,
@@ -64,7 +64,8 @@ const BAIXA = {
   balao:
     '[@media(max-height:800px)]:min-h-0 [@media(max-height:800px)]:py-2 [@media(max-height:800px)]:text-lg sm:[@media(max-height:800px)]:py-2 sm:[@media(max-height:800px)]:text-2xl',
   painel: '[@media(max-height:800px)]:p-2 sm:[@media(max-height:800px)]:p-4',
-  controles: '[@media(max-height:800px)]:gap-2 sm:[@media(max-height:800px)]:gap-3',
+  controles:
+    '[@media(max-height:800px)]:mt-1.5 [@media(max-height:800px)]:gap-2 sm:[@media(max-height:800px)]:gap-3',
   controle:
     '[@media(max-height:800px)]:h-16 [@media(max-height:800px)]:w-16 sm:[@media(max-height:800px)]:size-16',
   conferir:
@@ -132,10 +133,15 @@ export function larguraQuePassa(inner: HTMLElement): number {
   return Math.ceil(lado * 2)
 }
 
-/** Dentro de uma caixa que recorta ou rola: não aparece fora do desenho. */
+/**
+ * Dentro de uma caixa que recorta ou rola: não aparece fora do desenho. O quadro que tem escala
+ * própria (`data-fg-quadro`) conta como recortado: na hora da medida, o de dentro ainda está com a
+ * escala da largura anterior, e contar com ele fazia o jogo trocar de tamanho a cada quadro.
+ */
 function recortada(peca: Element, inner: Element): boolean {
   for (let acima = peca.parentElement; acima && acima !== inner; acima = acima.parentElement)
-    if (getComputedStyle(acima).overflowX !== 'visible') return true
+    if (acima.dataset.fgQuadro !== undefined || getComputedStyle(acima).overflowX !== 'visible')
+      return true
   return false
 }
 
@@ -186,9 +192,12 @@ function usePreencher(
       const abaixo = fundoDoPalco - caixa.bottom
       const topo = caixa.top + window.scrollY
       const sobra = window.innerHeight - topo - abaixo - FOLGA - padY - extra.current.px
-      // A altura do desenho montado numa largura (medida na hora, sem a escala, e desfeita).
+      // A altura do desenho montado numa largura (medida na hora, sem a escala, e desfeita). As
+      // letras e os botões que desfazem a escala leem `--fg-escala`: cada tentativa é medida com a
+      // escala dela, senão o tamanho de um muda o do outro e a tela fica oscilando.
       const estiloAntes = inner.style.cssText
-      const altoCom = (montagem: number) => {
+      const altoCom = (montagem: number, cada: number) => {
+        inner.style.setProperty('--fg-escala', String(cada))
         inner.style.width = `${montagem}px`
         inner.style.transform = 'none'
         inner.style.marginLeft = '0px'
@@ -197,12 +206,18 @@ function usePreencher(
       // A largura só limita o crescer (no celular, o desenho começa do tamanho dele); a altura
       // limita os dois lados.
       const teto = Math.min(ESCALA_MAX, Math.max(1, largura / LARGURA_BASE))
-      const naLargura = Math.max(ESCALA_MIN, Math.min(teto, sobra / altoCom(largura)))
+      const maiorQueCabe = (alto: number) => Math.max(ESCALA_MIN, Math.min(teto, sobra / alto))
+      let naLargura = maiorQueCabe(altoCom(largura, 1))
+      for (let passo = 0; passo < 7; passo++) {
+        const antes = naLargura
+        naLargura = maiorQueCabe(altoCom(largura, antes))
+        if (Math.abs(naLargura - antes) < 0.004) break
+      }
       let escala = naLargura
       let montagem = largura
       if (naLargura >= 1) {
         // Para crescer, o desenho é montado mais estreito (largura ÷ escala) e ampliado.
-        escala = Math.max(1, Math.min(teto, sobra / altoCom(largura / naLargura)))
+        escala = Math.max(1, Math.min(teto, sobra / altoCom(largura / naLargura, naLargura)))
         montagem = largura / escala
       } else {
         // Para diminuir há dois jeitos: montar na largura (o desenho fica mais estreito, no meio) ou
@@ -210,7 +225,7 @@ function usePreencher(
         // cabe é achada por busca (o que corre em linhas fica mais baixo quando alarga: os cartões).
         // Fica o que deixa o jogo maior; o da largura serve ao que tem a altura presa à largura (a
         // folha de desenhar em pé, as malhas).
-        const cabe = (cada: number) => altoCom(largura / cada) * cada <= sobra
+        const cabe = (cada: number) => altoCom(largura / cada, cada) * cada <= sobra
         if (cabe(ESCALA_MIN)) {
           let baixo = ESCALA_MIN
           let acima = 1
@@ -227,15 +242,21 @@ function usePreencher(
       }
       // O desenho de largura fixa que não cabe na montagem (as cobrinhas com as setas) passaria da
       // caixa: ele é montado na largura de que precisa e diminui na mesma medida.
-      let alto = altoCom(montagem)
+      let alto = altoCom(montagem, escala)
       for (let passo = 0; passo < 3; passo++) {
         const passa = larguraQuePassa(inner)
         if (passa <= 1) break
         montagem += passa
         escala = Math.min(escala, largura / montagem)
-        alto = altoCom(montagem)
+        alto = altoCom(montagem, escala)
         if (alto * escala > sobra) escala = Math.max(ESCALA_MIN, sobra / alto)
         if (montagem * escala > largura) escala = largura / montagem
+      }
+      // A letra que cresceu para desfazer a escala pode ter deixado o desenho mais alto.
+      for (let passo = 0; passo < 5; passo++) {
+        alto = altoCom(montagem, escala)
+        if (alto * escala <= sobra + 0.5 || escala <= ESCALA_MIN) break
+        escala = Math.max(ESCALA_MIN, sobra / alto)
       }
       inner.style.cssText = estiloAntes
       const altura = alto * escala
@@ -435,15 +456,20 @@ function GameStage({
   const dentro = useRef<HTMLDivElement>(null)
   const area = usePreencher(preencher, passed, palco, painel, dentro)
   /**
-   * No Explorador o palco encolhe no celular em pé: os botões do cartão (Testar, Voltar e o Ouvir
-   * das alternativas) crescem na mesma medida para ficarem com pelo menos 56 px na tela, a meta dos
-   * canvas do Explorador. A Faísca não muda.
+   * Na página da biblioteca o palco encolhe em tela baixa: os botões do cartão (Testar, Voltar e o
+   * Ouvir das alternativas) e a letra deles crescem na mesma medida, para ficarem com pelo menos
+   * 56 px e letra de 17 px na tela, e os dois ficam juntos. Dentro da aula o palco não encolhe, e o
+   * cartão da Faísca continua como nos vídeos gravados.
    */
   const explorador = isExploradorGame(config)
-  // A altura respeita o mínimo do tema: `height` (e não `minHeight`) não troca o mínimo do tema por
-  // um menor, o que fazia o botão encolher e disparava outra medição a cada quadro.
-  const alvoReal = explorador && area && area.escala < 1 ? Math.ceil(56 / area.escala) : null
-  const alvoDoCartao = alvoReal ? { height: alvoReal } : undefined
+  const comandosJuntos = explorador || preencher
+  // As duas medidas desfazem a escala pelo CSS (`--fg-escala`, ver `usePreencher`), e não por um
+  // número do React: assim cada tentativa de escala já é medida com o botão e a letra dela. É
+  // `height`, e não `minHeight`, para não trocar o mínimo do tema por um menor.
+  const medidasDoCartao = preencher
+  const alvoDoCartao: CSSProperties | undefined = medidasDoCartao
+    ? { fontSize: 'var(--fg-letra)', height: 'var(--fg-ouvir)' }
+    : undefined
   const marks = new Set(
     !delayed && result?.result === 'not_yet' ? (result.marks ?? []) : delayed ? [] : partes,
   )
@@ -573,7 +599,7 @@ function GameStage({
       <div
         ref={painel}
         className={cn(
-          'relative flex flex-col justify-center rounded-[1.75rem] bg-white p-3 sm:rounded-[2.25rem] sm:p-6',
+          'fg-painel relative flex flex-col justify-center rounded-[1.75rem] bg-white p-3 sm:rounded-[2.25rem] sm:p-6',
           preencher && BAIXA.painel,
           passed && 'pointer-events-none',
         )}
@@ -600,13 +626,14 @@ function GameStage({
             data-fg-escala={area ? area.escala.toFixed(2) : undefined}
             style={
               area && area.escala !== 1
-                ? {
+                ? ({
+                    '--fg-escala': area.escala,
                     width: area.montagem,
                     marginLeft: (area.largura - area.montagem * area.escala) / 2,
                     transform: `scale(${area.escala})`,
                     transformOrigin: 'top left',
                     transitionProperty: 'none',
-                  }
+                  } as CSSProperties)
                 : { transitionProperty: 'none' }
             }
           >
@@ -615,9 +642,15 @@ function GameStage({
                 {card ? (
                   <div
                     className="fg-cartao flex flex-col gap-4"
-                    data-fg-expedicao={explorador && !toy ? '' : undefined}
+                    data-fg-expedicao={comandosJuntos && !toy ? '' : undefined}
+                    data-fg-brinquedo={comandosJuntos && toy ? '' : undefined}
                     style={
-                      alvoReal ? ({ '--fg-ouvir': `${alvoReal}px` } as CSSProperties) : undefined
+                      medidasDoCartao
+                        ? ({
+                            '--fg-ouvir': 'max(56px, calc(56px / var(--fg-escala, 1)))',
+                            '--fg-letra': 'calc(17px / var(--fg-escala, 1))',
+                          } as CSSProperties)
+                        : undefined
                     }
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
@@ -649,9 +682,12 @@ function GameStage({
                           }}
                         >
                           <ToyBrick className="size-6" aria-hidden="true" />{' '}
-                          {explorador ? 'Testar' : 'Testar no brinquedo'}
+                          {comandosJuntos ? 'Testar' : 'Testar no brinquedo'}
                         </GameButton>
                       )}
+                      {comandosJuntos && !toy ? (
+                        <CartaoOuvir config={config} card={card} style={alvoDoCartao} />
+                      ) : null}
                     </div>
                     <div data-fg-view={toy ? 'brinquedo' : 'cartao'}>
                       {(!toy && faiscaCardFigure(config)) || (
@@ -681,7 +717,7 @@ function GameStage({
                         disabled={locked}
                         marks={marks}
                         onChoose={(choice) => play({ ...state, choice })}
-                        alvoDoOuvir={alvoReal}
+                        semOuvir={comandosJuntos}
                       />
                     )}
                   </div>

@@ -1084,7 +1084,7 @@ function DiasdatasFigura({ config }: Readonly<{ config: Config }>) {
   ] as const
   const M = retrato
     ? { cw: 44, ch: 22, g: 2, nfs: 14, hfs: 11, rx: 6, dx: 5, W: 342, Y: 54, H: 182 }
-    : { cw: 64, ch: 40, g: 4, nfs: 22, hfs: 15, rx: 10, dx: 9, W: 1104, Y: 80, H: 182 }
+    : { cw: 64, ch: 40, g: 4, nfs: 24, hfs: 24, rx: 10, dx: 9, W: 1104, Y: 80, H: 182 }
   /** Onde fica o bloco de cada mês (x, y) e qual é a 1ª semana desenhada. */
   const bloco = (mes: 0 | 1, linhas: number) =>
     retrato

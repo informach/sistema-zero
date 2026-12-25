@@ -401,12 +401,12 @@ function Trens({
     ? { x: 0, y: 66, w: 160, cols: [64, 48, 48], hh: 24, rh: 60, gap: 6, porColuna: 3, colGap: 10 }
     : {
         x: 776,
-        y: 28,
+        y: 12,
         w: 350,
         cols: [130, 110, 110],
-        hh: 40,
-        rh: 60,
-        gap: 8,
+        hh: 36,
+        rh: 70,
+        gap: 6,
         porColuna: 99,
         colGap: 0,
       }
@@ -421,7 +421,7 @@ function Trens({
     onSay(`Dia ${nd}: azul ${azul(nd)}, verde ${verde(nd)}.`)
   }
   const W = emPe ? I3_RETRATO : 1152
-  const H = emPe ? 362 : 490
+  const H = emPe ? 362 : 506
   const linhaY = (k: number) => TB.y + TB.hh + 4 + (k % TB.porColuna) * (TB.rh + TB.gap)
   const linhaX = (k: number) => TB.x + Math.floor(k / TB.porColuna) * (TB.w + TB.colGap)
   const trens = [
@@ -714,9 +714,9 @@ export function figuraLanafrente(config: Config): ReactNode {
           {L(1, 300, 220, 40)}
           {L(2, 440, 220, 40)}
           {L(3, 620, 220, 40)}
-          {rotulo(320, 250, 'figura 1', 19)}
-          {rotulo(480, 250, 'figura 2', 19)}
-          {rotulo(680, 250, 'figura 3', 19)}
+          {rotulo(320, 250, 'figura 1', 24)}
+          {rotulo(480, 250, 'figura 2', 24)}
+          {rotulo(680, 250, 'figura 3', 24)}
           {reticencias(840, 200, 44)}
         </>
       }

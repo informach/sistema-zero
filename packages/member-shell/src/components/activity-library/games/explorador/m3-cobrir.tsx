@@ -505,12 +505,13 @@ type GeoComparar = Readonly<{
   fonteBotao: number
 }>
 const COMPARAR_LARGO: GeoComparar = {
-  Q: 64,
-  x0: 80,
-  vao: 176,
+  Q: 74,
+  x0: 72,
+  vao: 150,
   W: (fim) => Math.max(640, fim + 75),
-  base: () => 404,
-  H: () => 510,
+  // A coluna mais alta (6) começa no alto do quadro; os nomes ficam logo embaixo.
+  base: () => 452,
+  H: () => 552,
   botao: [170, 76, 22],
   fonte: 32,
   fonteBotao: 26,

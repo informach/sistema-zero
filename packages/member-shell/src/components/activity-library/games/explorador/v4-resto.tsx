@@ -578,10 +578,10 @@ function AlbumR2({
         disabled={disabled}
         onClick={guardar}
         x={retrato ? 8 : 36}
-        y={retrato ? 366 : 324}
+        y={retrato ? 366 : 318}
         w={retrato ? 350 : 300}
-        h={retrato ? 60 : 68}
-        size={retrato ? 20 : 22}
+        h={retrato ? 60 : 80}
+        size={retrato ? 20 : 26}
       />
       <Botao4
         label="Achei todos"
@@ -817,7 +817,7 @@ function RestoFigura({ config }: Readonly<{ config: Config }>) {
             <TextoSvg x={975} y={180} size={90} baloo cor="#b98100">
               ?
             </TextoSvg>
-            <TextoSvg x={975} y={226} size={22} baloo cor={I4.marrom}>
+            <TextoSvg x={975} y={226} size={24} baloo cor={I4.marrom}>
               soltas
             </TextoSvg>
           </>
