@@ -2035,7 +2035,7 @@ export const coinSourceTypeEnum = members.enum('coin_source_type', [
   'challenge_bonus',
   'challenge_extra',
   'band_gift',
-  // Marco B (B5): as moedas do baú da unidade da trilha (no teto diário, como as da trilha completa).
+  // Marco B (B5): as moedas do baú da unidade da trilha (fora do teto diário, como as do baú do curso).
   'track_chest',
 ])
 
