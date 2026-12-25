@@ -211,6 +211,8 @@ export function frasesDaGaleria(ferramenta: FerramentaDeCriar) {
     apagou: `Apaguei ${este} ${um}.`,
     naoTirou: `Não deu para tirar agora. ${maiuscula(o)} ${um} continua aqui.`,
     voltou: `${maiuscula(o)} ${um} voltou.`,
+    naoCriou: `Não deu para criar ${feminino ? 'uma ideia nova' : `o ${um}`} agora`,
+    cheia: `Tire ${feminino ? 'uma' : 'um'} ${um} que você não usa mais. ${Ele} espera 30 dias na caixa.`,
     repetido: `Você já tem ${feminino ? 'uma' : 'um'} ${um} com esse nome. Escolha outro.`,
     mexeu: `Você mexeu n${ele} `,
     nenhum: `${maiuscula(nenhum)} ${um}`,
@@ -267,8 +269,8 @@ export function regrasDaGaleria(ferramenta: FerramentaDeCriar, faixa: AgeBand) {
       : faixa === 'faisca'
         ? null
         : BUSCA_A_PARTIR_DE,
-    /** Até o Explorador, as primeiras e o "Ver mais". */
-    primeiras: jovem ? Number.POSITIVE_INFINITY : 6,
+    /** Quantas criações aparecem de cada vez. Até o Explorador, o "Ver mais" mostra todas. */
+    porVez: jovem ? 60 : 6,
     /** A caixa "Tirei daqui". Na Faísca quem traz de volta é um adulto, pela Família. */
     caixa: faixa !== 'faisca',
     /** No "⋯", com a palavra embaixo de cada criação, ou só dentro da ferramenta (o Pensa). */

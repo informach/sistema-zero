@@ -41,6 +41,23 @@ export function Passos({
   )
 }
 
+/** Em uma janela de poucas perguntas: "Passo 2 de 3" e uma barrinha para cada uma. */
+export function QualPasso({ atual, total }: { atual: number; total: number }) {
+  return (
+    <div className="kz-qual-passo">
+      <p className="kz-apoio">
+        Passo {atual} de {total}
+      </p>
+      <span aria-hidden>
+        {Array.from({ length: total }, (_, i) => (
+          // biome-ignore lint/suspicious/noArrayIndexKey: os passos não mudam de ordem.
+          <i key={i} data-feito={i < atual || undefined} />
+        ))}
+      </span>
+    </div>
+  )
+}
+
 /** A bola azul com o número, ao lado de cada passo de uma explicação que está toda à vista. */
 export function Numero({
   numero,

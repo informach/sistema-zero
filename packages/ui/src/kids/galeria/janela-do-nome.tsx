@@ -1,6 +1,6 @@
 'use client'
 
-import { Check, Sparkles } from 'lucide-react'
+import { ArrowLeft, Check, Sparkles } from 'lucide-react'
 import { type ReactNode, useMemo, useRef, useState } from 'react'
 import { useExploradorHost } from '../../components/ui/creator-gallery-band-host'
 import {
@@ -14,6 +14,7 @@ import { AvisoDeFalha } from '../avisos'
 import { Botao } from '../botao'
 import { Campo } from '../campo'
 import { Janela } from '../janela'
+import { QualPasso } from '../passos'
 import type { Icone } from '../tipos'
 import { type FerramentaDeCriar, frasesDaGaleria } from './assunto'
 import { Dizer } from './partes'
@@ -36,6 +37,9 @@ export function JanelaDoNome({
   primeiros = [],
   usados,
   rotulo = comSugestoes ? 'Ou do seu jeito' : 'Nome',
+  ajuda,
+  passo,
+  aoVoltar,
   botao,
   icone = Check,
   max = 60,
@@ -60,6 +64,12 @@ export function JanelaDoNome({
   usados: Iterable<string>
   /** O nome do campo. */
   rotulo?: string
+  /** Embaixo do campo: como a ferramenta escreve o nome. */
+  ajuda?: string
+  /** É o último passo de criar: o de agora e quantos são. */
+  passo?: readonly [atual: number, total: number]
+  /** O passo anterior, no lugar do "Agora não". */
+  aoVoltar?: () => void
   botao: string
   icone?: Icone
   max?: number
@@ -88,7 +98,7 @@ export function JanelaDoNome({
         : [],
     [comSugestoes, tema, outros, giro, atual, primeiros],
   )
-  const [nome, setNome] = useState(() => atual ?? doTema[0] ?? '')
+  const [nome, setNome] = useState(() => atual ?? doTema[0] ?? primeiros[0] ?? '')
   const [erro, setErro] = useState<string | null>(null)
   const [parecidos, setParecidos] = useState<string[] | null>(null)
   const campo = useRef<HTMLInputElement>(null)
@@ -130,6 +140,7 @@ export function JanelaDoNome({
           guardar()
         }}
       >
+        {passo ? <QualPasso atual={passo[0]} total={passo[1]} /> : null}
         {comSugestoes ? (
           <fieldset aria-label="Sugestões de nome" className="kz-sugestoes">
             {(parecidos ?? doTema).map((sugestao) => (
@@ -159,6 +170,7 @@ export function JanelaDoNome({
         <Campo
           ref={campo}
           rotulo={rotulo}
+          ajuda={ajuda}
           value={nome}
           maxLength={max}
           autoComplete="off"
@@ -185,8 +197,13 @@ export function JanelaDoNome({
             <Botao papel="seguir" grande icone={icone} type="submit">
               {botao}
             </Botao>
-            <Botao papel="outro" grande onClick={onFechar}>
-              Agora não
+            <Botao
+              papel="outro"
+              grande
+              icone={aoVoltar ? ArrowLeft : null}
+              onClick={aoVoltar ?? onFechar}
+            >
+              {aoVoltar ? 'Voltar' : 'Agora não'}
             </Botao>
           </div>
         )}

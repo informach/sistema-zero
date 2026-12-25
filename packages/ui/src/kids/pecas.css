@@ -903,11 +903,33 @@
     .kz-escolhas--foto {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
+    .kz-escolhas--foto[data-colunas="1"] {
+      grid-template-columns: minmax(0, 1fr);
+    }
     .kz-escolhas--foto[data-colunas="2"] {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
     .kz-escolhas--foto[data-colunas="4"] {
       grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  /* Os grupos com ordem, lado a lado quando cabe. */
+  .kz-niveis {
+    display: grid;
+    align-items: start;
+    gap: calc(var(--fx-vao) * 0.7);
+    width: 100%;
+    text-align: start;
+  }
+  .kz-niveis > section {
+    display: grid;
+    gap: 0.6em;
+    min-width: 0;
+  }
+  @media (width >= 40rem) {
+    .kz-niveis {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
 
@@ -1055,6 +1077,25 @@
   .kz-passos__bola > svg {
     width: 50%;
     height: 50%;
+  }
+  .kz-qual-passo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .kz-qual-passo > span {
+    display: flex;
+    gap: 0.375rem;
+  }
+  .kz-qual-passo i {
+    width: 2.125rem;
+    height: 0.4375rem;
+    border-radius: 999px;
+    background: var(--sz-ground-alt);
+  }
+  .kz-qual-passo i[data-feito] {
+    background: var(--kz-azul);
   }
   .kz-passos > [aria-current] > .kz-passos__bola {
     background: var(--sz-action);
@@ -3672,6 +3713,14 @@
   .kz-pe-da-tela > .kz-carta {
     flex-wrap: wrap;
     padding: 0.5rem;
+  }
+  .kz-pe-da-tela > .kz-pacote {
+    width: min(38.75rem, 100%);
+    height: auto;
+    padding: calc(var(--fx-vao) * 0.55) calc(var(--fx-vao) * 0.7);
+  }
+  .kz-pacote .kz-progresso {
+    margin-top: 0.4em;
   }
   .kz-pe-da-tela .kz-falha {
     flex: 1 1 14rem;

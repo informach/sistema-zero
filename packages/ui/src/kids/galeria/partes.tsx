@@ -1,9 +1,14 @@
 'use client'
 
+import { Download, Square } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { useExploradorHost } from '../../components/ui/creator-gallery-band-host'
+import { Botao } from '../botao'
 import { type JeitoDoZappy, ZappyDaCasa } from '../contexto'
 import { Janela, type PropsDaJanela } from '../janela'
+import { Ladrilho } from '../ladrilho'
+import { Progresso } from '../progresso'
+import type { CorDeFuncao } from '../regua'
 import { type EstadoDoGuardado, Guardado } from '../selo'
 
 /** O Ouvir da plataforma. Sem ela (a Família, a Escola), não há o que tocar. */
@@ -43,6 +48,36 @@ export function JanelaDoZappy({
       figura={<ZappyDaCasa jeito={jeito} />}
       ouvir={<Dizer frases={[titulo, frase]} />}
     />
+  )
+}
+
+/** No pé da galeria, enquanto o "Baixar tudo" junta as criações. */
+export function PacoteSendoFeito({
+  feito,
+  total,
+  cor,
+  children,
+  onParar,
+}: {
+  feito: number
+  total: number
+  cor: CorDeFuncao
+  /** "Os céus demoram um pouquinho." */
+  children?: ReactNode
+  onParar: () => void
+}) {
+  return (
+    <div role="status" className="kz-carta kz-item kz-pacote">
+      <Ladrilho icone={Download} cor={cor} />
+      <div className="kz-item__texto">
+        <b className="kz-nome">Preparando o seu pacote</b>
+        {children ? <span className="kz-apoio">{children}</span> : null}
+        <Progresso feito={feito} total={total} rotulo="Pacote sendo preparado" cor={cor} />
+      </div>
+      <Botao papel="tirar" icone={Square} onClick={onParar}>
+        Parar
+      </Botao>
+    </div>
   )
 }
 
