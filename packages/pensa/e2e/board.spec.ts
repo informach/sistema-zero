@@ -174,9 +174,12 @@ test('quadro da Faísca: figura, ação, balão, apagar e desfazer, história e 
   // Começar de uma história: a janela com as quatro, também na tela pequena.
   await page.setViewportSize({ width: 320, height: 568 })
   await page.getByRole('button', { name: /^Começar de uma história/ }).click()
-  await expect(page.getByRole('dialog').getByRole('button', { name: /^O .+ n[ao] / })).toHaveCount(
-    4,
-  )
+  await expect(
+    page
+      .getByRole('dialog')
+      .getByRole('group', { name: 'Escolha uma história' })
+      .getByRole('button'),
+  ).toHaveCount(4)
   expect(await page.locator('body').evaluate((el) => el.scrollWidth <= innerWidth)).toBe(true)
   await page.screenshot({ path: info.outputPath('faisca-historias-320.png'), fullPage: true })
   await page.keyboard.press('Escape')
