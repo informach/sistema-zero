@@ -153,3 +153,98 @@ dbTest(
   },
   60_000,
 )
+
+dbTest(
+  'MP-14 (Passo 2): o limite do dia tira da sala viva só aquela pessoa; quem hospeda e os colegas seguem jogando',
+  async () => {
+    // A criança que entrou pelo convite chega ao limite do dia no meio da partida (o Members nega a
+    // reconferência do lugar dela, como a chave dos pais: `daily_limit` vira `ACCESS_ENDED`).
+    const limited = new Set<string>()
+    const team = new ConstructionTeamPolicy()
+    // Quem entra pelo convite é uma pessoa comum (a equipe é dispensada da reconferência do lugar);
+    // a regra dela é a do Members: participar permitido, reconferido de pouco em pouco.
+    const participating = (): HostingDecision => ({
+      allowed: true,
+      policyVersion: 2,
+      rightsEpoch: 0,
+      accessEnd: null,
+      recheckAt: new Date(Date.now() + 500),
+    })
+    const harness = await startRooms({
+      policy: {
+        authorizeRoom: (input) => team.authorizeRoom(input),
+        authorizeContinuation: () => team.authorizeContinuation(),
+        authorizeSeat: async (input) =>
+          input.admitted ? participating() : team.authorizeSeat(input),
+        authorizeParticipation: async () => participating(),
+        authorizeParticipationContinuation: async (input) =>
+          limited.has(input.participant.profileId)
+            ? { allowed: false, reason: 'ACCESS_ENDED' }
+            : participating(),
+      },
+    })
+    harnesses.push(harness)
+    const manifest = manifestFor(race2d, harness.kernelHash)
+    harness.artifacts.register(manifest.rulesHash, race2d)
+    const invitedId = crypto.randomUUID()
+    const invited = new Player(harness, {
+      subjectId: invitedId,
+      accountId: invitedId,
+      role: 'customer',
+      delegatedSession: false,
+    })
+    // A sala é da família de quem é convidado (o pedido não espera outro responsável).
+    const binding = harness.publications.register(manifest, { accountId: invited.actor.subjectId })
+    const host = new Player(harness)
+    const created = await post<{ room: { roomId: string; generation: number } }>(
+      harness,
+      '/v1/rooms',
+      host.actor,
+      { origin: publicationRequest(binding) },
+      { 'idempotency-key': key() },
+    )
+    if (created.status !== 201) throw new Error(`sala recusada: ${created.body.error?.code}`)
+    const { roomId, generation } = created.body.room
+    await host.join(roomId, generation)
+    const colleague = await new Player(harness).join(roomId, generation)
+    const issued = await post<{ invitation: { code: string } }>(
+      harness,
+      `/v1/rooms/${roomId}/invitations`,
+      host.actor,
+      {},
+    )
+    const asked = await post<{ request: { id: string } }>(
+      harness,
+      '/v1/invitations/request',
+      invited.actor,
+      { code: issued.body.invitation.code },
+    )
+    const approved = await post(
+      harness,
+      `/v1/rooms/${roomId}/admissions/${asked.body.request.id}/approve`,
+      host.actor,
+      {},
+    )
+    expect(approved.status).toBe(200)
+    await invited.join(roomId, generation)
+    const players = [host, colleague, invited]
+    for (const player of players) player.send(ROOM_CLIENT_MESSAGES.ready)
+    await until(() => players.every((p) => p.info?.ready.length === 3), 'todos prontos')
+    host.send(ROOM_CLIENT_MESSAGES.start)
+    await until(() => players.every((p) => p.snapshots.length > 0), 'primeiro estado')
+    // O dia acabou só para quem foi convidado.
+    limited.add(invited.actor.subjectId)
+    await until(() => invited.closedWith !== null, 'só quem chegou ao limite sai', 15_000)
+    expect(invited.closedWith).toBe(ROOM_CLOSE_CODES.ended)
+    expect(invited.refused.map((refusal) => refusal.code)).toContain('ACCESS_ENDED')
+    // A sala segue: quem hospeda e o colega continuam conectados e o jogo continua confirmando.
+    const before = host.snapshots.length
+    colleague.send(ROOM_CLIENT_MESSAGES.command, collect(uuidN(31)))
+    await until(() => host.snapshots.length > before + 2, 'o jogo continua')
+    expect([host.closedWith, colleague.closedWith]).toEqual([null, null])
+    const [room] = await harness.rig.db.sql<{ status: string }[]>`
+      select status from multiplayer.rooms where id=${roomId}`
+    expect(room?.status).not.toBe('closed')
+  },
+  60_000,
+)

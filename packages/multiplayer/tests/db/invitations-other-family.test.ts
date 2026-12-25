@@ -405,6 +405,41 @@ dbTest(
   },
 )
 
+dbTest(
+  'MP-15 (Passo 2): gerar outro convite derruba o pedido do convidado, esperando o responsável ou quem hospeda',
+  async () => {
+    const { invitations, host, room, invitation, guardian, directory } = await setup()
+    const waitingGuardian = freeGuest(guardian.accountId, 'Raposa Roxa 21')
+    const waitingHost = freeGuest(guardian.accountId, 'Panda Azul 22')
+    for (const guest of [waitingGuardian, waitingHost])
+      directory.guardians.add(`${guardian.accountId}:${guest.subjectId}`)
+    const first = await invitations.request(waitingGuardian, invitation.code)
+    const second = await invitations.request(waitingHost, invitation.code)
+    await invitations.guardianDecide(guardian, second.request.id, 'approve')
+    expect((await invitations.pending(host, room.roomId)).requests.map((r) => r.id)).toEqual([
+      second.request.id,
+    ])
+    // O convite girou: nenhum dos dois pedidos é mais aprovável, por ninguém.
+    await invitations.issue(host, room.roomId)
+    for (const [guest, asked] of [
+      [waitingGuardian, first],
+      [waitingHost, second],
+    ] as const)
+      expect((await invitations.status(guest, asked.request.id)).request.status).toBe('revoked')
+    expect((await invitations.pending(host, room.roomId)).requests).toEqual([])
+    expect(
+      (await invitations.decide(host, room.roomId, second.request.id, 'approve')).request.status,
+    ).toBe('revoked')
+    expect(
+      (await invitations.guardianPending(guardian, waitingGuardian.subjectId)).requests,
+    ).toEqual([])
+    // O código antigo também não serve para o convidado pedir de novo.
+    expect(await refusalCode(invitations.request(waitingGuardian, invitation.code))).toBe(
+      'INVITE_INVALID',
+    )
+  },
+)
+
 async function reasonOf(promise: Promise<unknown>): Promise<[string, string | undefined]> {
   try {
     await promise

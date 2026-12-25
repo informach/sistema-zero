@@ -262,6 +262,7 @@ import { DrizzleActivityAttemptObjectsRepository } from './infrastructure/persis
 import { DrizzleActivityAttemptRepository } from './infrastructure/persistence/drizzle/activity-attempts.repository'
 import { DrizzleActivityDemoPrivateRepository } from './infrastructure/persistence/drizzle/activity-demo-private.repository'
 import { DrizzleActivityLibraryRepository } from './infrastructure/persistence/drizzle/activity-library.repository'
+import { familyPackageIntervalsOn } from './infrastructure/persistence/drizzle/adult-family-package'
 import { DrizzleAdultProfileRepository } from './infrastructure/persistence/drizzle/adult-profile.repository'
 import { DrizzleAdultRemovalPeerRepository } from './infrastructure/persistence/drizzle/adult-removal-peer.repository'
 import { DrizzleAiUsageRepository } from './infrastructure/persistence/drizzle/ai-usage.repository'
@@ -1662,14 +1663,25 @@ export async function createApplication(env: Env): Promise<Application> {
   // Pensa (planejador de jogos — plano + Cartões de Criação + progresso externo)
   const adultCreationsRepo = new DrizzleCreationsRepository(db, 'adult')
   const listCreations = new ListCreationsService(creationsRepo)
+  // MP-11 (Passo 2): a continuidade do projeto do Estúdio (editar até T + 30 dias, abrir e
+  // exportar até T + 90) lê as fontes do mesmo escopo do jogo hospedado. O serviço do jogo nasce
+  // mais abaixo; a leitura só acontece por requisição, depois do boot.
+  const studioContinuity = {
+    intervalsOf: (audience: 'kids' | 'adult', subjectId: string, accountId: string, now: Date) =>
+      hostedPlay.intervalsOf(audience, subjectId, accountId, now),
+  }
   const reserveCreationUpload = new ReserveCreationUploadService(
     creationsRepo,
     accessCheck,
     clock,
     new LessonDraftAccessService(courses, checkAccess, progress, sectionProgression),
-  )
+  ).withStudioContinuity(studioContinuity)
   const commitCreationUpload = new CommitCreationUploadService(creationsRepo, clock)
-  const getCreationDownload = new GetCreationDownloadService(creationsRepo)
+  const getCreationDownload = new GetCreationDownloadService(creationsRepo, {
+    accessCheck,
+    sources: studioContinuity,
+    clock,
+  })
   const deleteCreation = new DeleteCreationService(creationsRepo, clock)
   // One project aggregate: accepted definition, functional plan and team progress.
   const pensaRepo = new DrizzlePensaProjectRepository(db, clock)
@@ -2237,11 +2249,26 @@ export async function createApplication(env: Env): Promise<Application> {
   // para a sala. A regra só decide na staging com `MULTIPLAYER_HOSTED_PLAY_RULE=enforced`
   // (`hostedPlayRuleMode`); sem a chave e nos outros ambientes, é observada.
   const accessRightsRows = new DrizzleAccessRightsRepository(db)
+  // MP-11 (Passo 2): o pacote da Família do adulto entra no T do jogo dele (as famílias pela prova
+  // do Auth; sem o Auth, o adulto não tem pacote a somar, como no editor).
+  const hostedPlayFamilyAuthority = familyCommerceAuthority({ env, clock })
   const hostedPlay = new HostedPlayService({
     hub,
     kidsRegistry,
     entitlements,
     profileEvidence: (profileId) => accessRightsRows.profileEvidence(profileId),
+    ...(hostedPlayFamilyAuthority
+      ? {
+          adultFamilyPackage: {
+            async familiesOf(accountId: string) {
+              const scope = await hostedPlayFamilyAuthority.adultCommunityScope(accountId)
+              if (scope.accountId !== accountId) throw new Error('Prova da família de outra conta.')
+              return scope.familyIds
+            },
+            intervals: (familyIds: readonly string[]) => familyPackageIntervalsOn(db, familyIds),
+          },
+        }
+      : {}),
     clock,
     rule: hostedPlayRuleMode(process.env),
   })
@@ -2696,9 +2723,13 @@ export async function createApplication(env: Env): Promise<Application> {
           clock,
           new LessonDraftAccessService(courses, checkAccess, progress, sectionProgression),
           adultTools,
-        ),
+        ).withStudioContinuity(studioContinuity),
         commitUpload: new CommitCreationUploadService(adultCreationsRepo, clock),
-        getDownload: new GetCreationDownloadService(adultCreationsRepo),
+        getDownload: new GetCreationDownloadService(adultCreationsRepo, {
+          accessCheck,
+          sources: studioContinuity,
+          clock,
+        }),
         remove: new DeleteCreationService(adultCreationsRepo, clock),
       },
       list: listCreations,

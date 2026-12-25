@@ -15,7 +15,13 @@ import {
   createDbConnection,
   type DbConnection,
 } from '../../src/infrastructure/persistence/drizzle/db'
-import { sponsoredPlayGuestCodes } from '../../src/infrastructure/persistence/drizzle/schema'
+import {
+  profiles,
+  sponsoredPlayGuestCodes,
+  sponsoredPlayGuestSessions,
+  sponsoredPlayGuests,
+  users as userRows,
+} from '../../src/infrastructure/persistence/drizzle/schema'
 import { DrizzleSponsoredPlayRepository } from '../../src/infrastructure/persistence/drizzle/sponsored-play.repository'
 import { DrizzleSubjectStandingRepository } from '../../src/infrastructure/persistence/drizzle/subject-standing.repository'
 import { DrizzleUserRepository } from '../../src/infrastructure/persistence/drizzle/user.repository'
@@ -177,6 +183,50 @@ suite('convidados gratuitos (5.4) no PostgreSQL', () => {
     expect(await failure(service.remove(sponsor, guest.id))).toBeInstanceOf(
       SponsoredGuestNotFoundError,
     )
+  })
+
+  test('MP-15 (Passo 2): o convidado não ganha direito nenhum: nem conta, nem perfil, nem condição de criança', async () => {
+    const sponsor = await adult()
+    const guest = await service.create(sponsor, {
+      nickname: { animal: 'gato', color: 'roxo', number: 41 },
+    })
+    await service.exchange((await service.issueCode(sponsor, guest.id)).code)
+    // Nenhuma conta e nenhum perfil de aprendizagem com o id do convidado: nada a que a matrícula,
+    // a licença ou o editor se prendam.
+    expect(await conn.db.select().from(userRows).where(eq(userRows.id, guest.id))).toEqual([])
+    expect(await conn.db.select().from(profiles).where(eq(profiles.id, guest.id))).toEqual([])
+    const standing = new DrizzleSubjectStandingRepository(conn.db, () => now)
+    // Como convidado ele vale; como criança da conta (perfil de aprendizagem), não existe.
+    expect(
+      (await standing.read({ accountId: sponsor, profileId: guest.id, audience: 'guest' })).state,
+    ).toBe('active')
+    expect(
+      (await standing.read({ accountId: sponsor, profileId: guest.id, audience: 'kids' })).state,
+    ).toBe('inactive')
+  })
+
+  test('MP-15 (Passo 2): a purga tira de vez só o convidado apagado, com os códigos e as sessões', async () => {
+    const sponsor = await adult()
+    const gone = await service.create(sponsor, {
+      nickname: { animal: 'lontra', color: 'verde', number: 42 },
+    })
+    const alive = await service.create(sponsor, {
+      nickname: { animal: 'lontra', color: 'azul', number: 43 },
+    })
+    await service.exchange((await service.issueCode(sponsor, gone.id)).code)
+    await service.remove(sponsor, gone.id)
+    const pending = await repository.deletedGuests(1000)
+    expect(pending.map((row) => row.id)).toContain(gone.id)
+    expect(pending.map((row) => row.id)).not.toContain(alive.id)
+    // O vivo nunca sai por aqui, mesmo pedido junto.
+    expect(await repository.erase([gone.id, alive.id])).toBe(1)
+    for (const table of [sponsoredPlayGuestCodes, sponsoredPlayGuestSessions])
+      expect(await conn.db.select().from(table).where(eq(table.guestId, gone.id))).toEqual([])
+    expect(
+      await conn.db.select().from(sponsoredPlayGuests).where(eq(sponsoredPlayGuests.id, gone.id)),
+    ).toEqual([])
+    expect((await service.list(sponsor)).guests.map((guest) => guest.id)).toEqual([alive.id])
+    expect(await repository.erase([gone.id])).toBe(0)
   })
 
   test('responsável de outra conta não vê, não apaga nem gera código para convidado alheio', async () => {

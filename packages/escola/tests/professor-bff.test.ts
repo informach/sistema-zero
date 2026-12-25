@@ -388,6 +388,8 @@ describe('D2: o Python e o Pro do mural da turma no BFF do Escola', () => {
         context: unknown
       }
     }
+    // Os 30 segundos contam de uma só leitura do relógio, como no Members.
+    const issuedAt = Date.now()
     return {
       version: 1,
       actor: { userId: body.viewer.userId, accountId: body.viewer.userId },
@@ -407,8 +409,8 @@ describe('D2: o Python e o Pro do mural da turma no BFF do Escola', () => {
         url: `https://runtime.test/v1/runtimes/${body.request.subject.runtime.manifestSha256}/frame.html`,
         allowedOrigins: ['https://runtime.test'],
       },
-      issuedAt: Date.now(),
-      expiresAt: Date.now() + 30_000,
+      issuedAt,
+      expiresAt: issuedAt + 30_000,
     }
   }
 

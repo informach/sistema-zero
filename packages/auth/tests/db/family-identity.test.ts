@@ -177,6 +177,7 @@ import {
 } from '../../src/infrastructure/persistence/drizzle/db'
 import { DrizzleDesktopSessionRepository } from '../../src/infrastructure/persistence/drizzle/desktop-session.repository'
 import { DrizzleFamilyRepository } from '../../src/infrastructure/persistence/drizzle/family.repository'
+import { DrizzleFamilyCommerceAuthorityRepository } from '../../src/infrastructure/persistence/drizzle/family-commerce-authority.repository'
 import { DrizzleFamilyIdentityBackfillRepository } from '../../src/infrastructure/persistence/drizzle/family-identity-backfill.repository'
 import { DrizzleGuardianAuthorizationRepository } from '../../src/infrastructure/persistence/drizzle/guardian-authorization.repository'
 import { DrizzleGuardianInvitationRepository } from '../../src/infrastructure/persistence/drizzle/guardian-invitation.repository'
@@ -2618,6 +2619,40 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
     expect(await state(home.principalId, home.principalId, 'adult')).toBe('inactive')
     // A conta que não existe.
     expect(await state(randomUUID(), randomUUID(), 'adult')).toBe('inactive')
+  }, 30_000)
+
+  test('MP-14 (Passo 2): o segundo adulto responde pela criança no Multiplayer; o responsável sem a permissão, não', async () => {
+    const standing = new DrizzleSubjectStandingRepository(current().db, () => now)
+    const state = async (accountId: string, profileId: string, audience: 'kids' | 'adult') =>
+      (await standing.read({ accountId, profileId, audience })).state
+    const home = await household()
+    // O segundo adulto confirmado, com a permissão de organizar as atividades da criança: aprova os
+    // pedidos e reconfere o lugar dela pelo aparelho dele, como a responsável principal.
+    const second = await companion(home.profileId, ['read_progress', 'organize_activities'])
+    expect(await state(second.userId, home.profileId, 'kids')).toBe('active')
+    expect(await state(home.principalId, home.profileId, 'kids')).toBe('active')
+    // Ele é a própria conta como adulto, sem herdar a criança como autor adulto.
+    expect(await state(second.userId, second.userId, 'adult')).toBe('active')
+    expect(await state(second.userId, home.profileId, 'adult')).toBe('inactive')
+    // Um terceiro responsável que só acompanha o progresso não responde pela criança no jogo.
+    const third = await companion(home.profileId, ['read_progress'])
+    expect(await state(third.userId, home.profileId, 'kids')).toBe('inactive')
+    // Terceiro responsável legítimo sem vaga paga: guarda não é pertença à família, então não
+    // recebe o pacote (sem família no escopo do Mural/ferramentas adultas) nem hospeda obra própria.
+    const commerce = new DrizzleFamilyCommerceAuthorityRepository(current().db, () => now)
+    expect(
+      await commerce.answer({ op: 'adult_community_scope', accountId: third.userId }, now),
+    ).toMatchObject({ familyIds: [] })
+    expect(
+      await commerce.answer({ op: 'adult_community_scope', accountId: home.principalId }, now),
+    ).toMatchObject({ familyIds: [home.family.id] })
+    // A guarda do segundo adulto retirada: a reconferência para de valer na hora.
+    await current()
+      .db.update(guardianAuthorities)
+      .set({ state: 'revoked' })
+      .where(eq(guardianAuthorities.id, second.authorityId))
+    expect(await state(second.userId, home.profileId, 'kids')).toBe('inactive')
+    expect(await state(home.principalId, home.profileId, 'kids')).toBe('active')
   }, 30_000)
 
   test('irmãos na sessão de estudo: só os outros perfis prontos da mesma família ativa, pelo apelido', async () => {

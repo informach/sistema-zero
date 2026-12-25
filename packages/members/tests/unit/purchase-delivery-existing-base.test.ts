@@ -188,6 +188,56 @@ describe('proposta Família: criança extra numa base vigente', () => {
   })
 })
 
+describe('MP-13 (Passo 2): a extra da base encerrada a pedido', () => {
+  const ended = { baseSubscriptionEnded: true }
+  const versioned = (version: number): ExistingFamilyBase => ({
+    ...base,
+    source: { ...(base.source as NonNullable<ExistingFamilyBase['source']>), version },
+  })
+  test('a versão de agora pode ser posterior à cotada (o encerramento subiu a versão)', () => {
+    expect(purchaseDeliveryPlan(command(), versioned(3), ended).status).toBe('ready')
+    expect(purchaseDeliveryPlan(command(), versioned(2), ended).status).toBe('ready')
+  })
+  test('nunca anterior à cotada, nem base revogada ou de outra família', () => {
+    expect(purchaseDeliveryPlan(command(), versioned(1), ended)).toMatchObject({
+      status: 'needs_review',
+    })
+    expect(
+      purchaseDeliveryPlan(
+        command(),
+        {
+          ...base,
+          source: {
+            ...(base.source as NonNullable<ExistingFamilyBase['source']>),
+            version: 3,
+            state: 'revoked',
+          },
+        },
+        ended,
+      ),
+    ).toMatchObject({ status: 'needs_review' })
+    expect(
+      purchaseDeliveryPlan(
+        command(),
+        {
+          ...base,
+          source: {
+            ...(base.source as NonNullable<ExistingFamilyBase['source']>),
+            version: 3,
+            beneficiaryId: randomUUID(),
+          },
+        },
+        ended,
+      ),
+    ).toMatchObject({ status: 'needs_review' })
+  })
+  test('sem a marca, a versão posterior continua indo para revisão', () => {
+    expect(purchaseDeliveryPlan(command(), versioned(3))).toMatchObject({
+      status: 'needs_review',
+    })
+  })
+})
+
 describe('proposta Família: carência de 7 dias após o fim pago', () => {
   const grace = '2027-01-08T12:05:00.000Z'
 

@@ -211,6 +211,13 @@
       "when": 1798109837868,
       "tag": "0029_privacidade_cerca",
       "breakpoints": true
+    },
+    {
+      "idx": 30,
+      "version": "7",
+      "when": 1798159749099,
+      "tag": "0030_autor_tipado_e_convidado",
+      "breakpoints": true
     }
   ]
 }

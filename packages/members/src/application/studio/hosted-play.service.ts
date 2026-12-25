@@ -1,3 +1,5 @@
+import { grantResourceCovers } from '@sistemazero/core/access-rights'
+import { creativeToolAccessRef } from '@sistemazero/core/creations'
 import { DomainError } from '@sistemazero/core/errors'
 import {
   HOSTED_PLAY_ARTIFACT_ACCESS_MS,
@@ -32,15 +34,34 @@ export interface HostedPlayAuthorLookup {
 }
 
 /**
+ * O pacote da Família do ADULTO (MP-11, Passo 2): o adulto usa o pacote vigente da família sem
+ * ocupar vaga de criança, a mesma regra do editor (`AccessCheckService.adultPackageUntil`). Aqui
+ * entram os PERÍODOS do pacote (vigentes e passados), para o T do jogo dele.
+ */
+export interface HostedPlayAdultFamilyPackage {
+  /** As famílias do adulto agora (prova do Auth). Erro: o Auth não respondeu. */
+  familiesOf(accountId: string): Promise<readonly string[]>
+  /** Os períodos do pacote base (compra conferida ou a experiência gratuita) dessas famílias. */
+  intervals(familyIds: readonly string[]): Promise<readonly RightsInterval[]>
+}
+
+/**
  * MP-26: a autorização comum de todo player hospedado de um jogo individual do Mural.
  *
- * - Visível e dono: o post visível no Hub (a mesma fonte do `/jogar`) e a conta do autor. Post
- *   antigo de criança sem a conta guardada: a conta vem do registro do perfil (a linha da
- *   admissão). Conta do post divergente do registro, ou perfil fora do registro: dono NÃO
- *   comprovado (`unresolved`), sem adivinhar.
- * - As fontes do autor: as matrículas da conta (qualquer estado, menos a pendente) e, na criança,
- *   as licenças confirmadas do próprio perfil (modelo novo). Fontes independentes continuam
- *   independentes; a conta é a de `resolveHostedPlayRule` (T + 12 meses de calendário).
+ * - Visível e dono: o post visível no Hub (a mesma fonte do `/jogar`) e o autor TIPADO (MP-10,
+ *   Passo 2): no público Kids, o perfil (`learner_profile`) que está no registro, com a conta
+ *   que o criou (instantâneo imutável, o mesmo do post); a criança que muda de família continua
+ *   autora. No público adulto, a conta (`adult_account`): um id que é perfil infantil no registro
+ *   nunca vira dono adulto. Conta do post divergente do registro, ou perfil fora do registro: dono
+ *   NÃO comprovado (`unresolved`), sem adivinhar.
+ * - As fontes do autor são só as do ESCOPO da publicação (MP-11, Passo 2; vale o 11 §4 que a dona
+ *   confirmou, no lugar da união de todas as fontes da conta da decisão 2 da MP-26): as que dão o
+ *   Estúdio Completo a este sujeito, como o editor lê. Criança: as matrículas do Estúdio da conta
+ *   (`estudio-completo`, curso ou comunidade) e as licenças do próprio perfil que cobrem a
+ *   ferramenta do Estúdio (a vaga do pacote da Família entra pela alocação ao perfil). Adulto: as
+ *   matrículas do Estúdio adulto (`adult-estudio-completo`) e o pacote da Família de agora (sem
+ *   vaga). Qualquer estado, menos a pendente. Fontes independentes continuam independentes; a
+ *   conta é a de `resolveHostedPlayRule` (T + 12 meses de calendário).
  * - `dormant` só decide quando a regra está ligada (`enforced`); observada, o jogo segue aberto e a
  *   resposta diz o que aconteceria. Ambíguo nunca recebe prazo.
  */
@@ -57,6 +78,8 @@ export class HostedPlayService {
       entitlements: { listByUserId(userId: string): Promise<{ toSnapshot(): EntitlementState }[]> }
       /** As licenças do perfil no modelo novo (Família). */
       profileEvidence: (profileId: string) => Promise<readonly GrantEvidence[]>
+      /** O pacote da Família do adulto; ausente (sem Auth), o adulto não tem pacote a somar. */
+      adultFamilyPackage?: HostedPlayAdultFamilyPackage
       clock: () => Date
       rule: 'enforced' | 'observed'
     },
@@ -155,16 +178,6 @@ export class HostedPlayService {
     if (!check.visible || !check.authorId) return { visible: false }
     const authorId = check.authorId.toLowerCase()
     const posted = check.authorAccountId ? check.authorAccountId.toLowerCase() : null
-    if (audience === 'adult') {
-      // No adulto, o perfil é a própria conta.
-      const accountId = posted ?? authorId
-      return {
-        visible: true,
-        authorId,
-        accountId,
-        ownership: accountId === authorId ? 'verified' : 'unresolved',
-      }
-    }
     let owners: readonly { userId: string; accountId: string | null }[]
     try {
       owners = await this.deps.kidsRegistry.owners([authorId])
@@ -172,6 +185,17 @@ export class HostedPlayService {
       throw new HostedPlayUnavailableError()
     }
     const registered = owners.find((owner) => owner.userId.toLowerCase() === authorId)
+    if (audience === 'adult') {
+      // No adulto, o perfil é a própria conta. Um id que o registro conhece como perfil infantil
+      // não é conta adulta (MP-10): o post não comprova dono, mesmo com a conta igual ao id.
+      const accountId = posted ?? authorId
+      return {
+        visible: true,
+        authorId,
+        accountId,
+        ownership: accountId === authorId && !registered ? 'verified' : 'unresolved',
+      }
+    }
     const accountId = registered?.accountId?.toLowerCase() ?? null
     return {
       visible: true,
@@ -182,7 +206,11 @@ export class HostedPlayService {
     }
   }
 
-  /** As fontes do autor como a regra as lê (a prévia da MP-28 mostra cada uma). */
+  /**
+   * As fontes do autor no ESCOPO da publicação (o Estúdio Completo deste sujeito), como a regra as
+   * lê (a prévia da MP-28 mostra cada uma). Usada também pela continuidade do projeto do Estúdio
+   * (edição até T + 30 dias, consulta e exportação até T + 90).
+   */
   async intervalsOf(
     audience: 'kids' | 'adult',
     authorId: string,
@@ -191,19 +219,51 @@ export class HostedPlayService {
   ): Promise<RightsInterval[]> {
     let entitlements: EntitlementState[]
     let evidence: readonly GrantEvidence[] = []
+    let familyPackage: readonly RightsInterval[] = []
     try {
       entitlements = (await this.deps.entitlements.listByUserId(accountId)).map((entry) =>
         entry.toSnapshot(),
       )
       if (audience === 'kids') evidence = await this.deps.profileEvidence(authorId)
+      else if (this.deps.adultFamilyPackage) {
+        const families = await this.deps.adultFamilyPackage.familiesOf(accountId)
+        if (families.length) familyPackage = await this.deps.adultFamilyPackage.intervals(families)
+      }
     } catch {
       throw new HostedPlayUnavailableError()
     }
     return [
-      ...entitlements.flatMap((entry) => entitlementInterval(entry, now)),
-      ...evidence.flatMap((item) => evidenceInterval(item)),
+      ...entitlements
+        .filter((entry) => entitlementInStudioScope(entry, audience))
+        .flatMap((entry) => entitlementInterval(entry, now)),
+      ...evidence.filter(evidenceInStudioScope).flatMap((item) => evidenceInterval(item)),
+      ...familyPackage,
     ]
   }
+}
+
+/** A ref do Estúdio Completo de cada público (a mesma que o editor pede). */
+export function studioScopeRef(audience: 'kids' | 'adult'): string {
+  return creativeToolAccessRef('estudio-completo', audience)
+}
+
+/** A matrícula dá o Estúdio Completo a este público (curso ou comunidade da ref dele)? */
+export function entitlementInStudioScope(
+  entry: Pick<EntitlementState, 'accessType' | 'courseRef'>,
+  audience: 'kids' | 'adult',
+): boolean {
+  return (
+    (entry.accessType === 'course' || entry.accessType === 'community') &&
+    entry.courseRef === studioScopeRef(audience)
+  )
+}
+
+/** A licença cobre a ferramenta do Estúdio (iniciar trabalho nela), como o editor confere. */
+export function evidenceInStudioScope(item: GrantEvidence): boolean {
+  return (
+    grantResourceCovers(item.grant.resource, { kind: 'free_tool', tool: 'studio' }) &&
+    item.grant.actions.includes('start')
+  )
 }
 
 const benefits = { singlePlayer: true, multiplayer: false } as const

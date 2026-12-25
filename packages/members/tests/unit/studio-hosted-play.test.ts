@@ -68,9 +68,18 @@ function setup(
     entitlements?: { toSnapshot(): EntitlementState }[]
     evidence?: GrantEvidence[]
     rule?: 'enforced' | 'observed'
+    /** MP-11: as famílias do adulto agora (Auth) e os períodos do pacote de cada uma. */
+    adultFamilies?: readonly string[] | 'down'
+    familyPackage?: { startsAt: string; endsAt: string | null }[]
   } = {},
 ) {
-  const calls = { hub: 0, entitlements: [] as string[], evidence: [] as string[] }
+  const calls = {
+    hub: 0,
+    entitlements: [] as string[],
+    evidence: [] as string[],
+    families: [] as string[],
+    packages: [] as string[][],
+  }
   const service = new HostedPlayService({
     hub: {
       async checkPlay() {
@@ -100,6 +109,22 @@ function setup(
     profileEvidence: async (profileId) => {
       calls.evidence.push(profileId)
       return options.evidence ?? []
+    },
+    adultFamilyPackage: {
+      async familiesOf(accountId) {
+        calls.families.push(accountId)
+        if (options.adultFamilies === 'down') throw new Error('Auth fora')
+        return options.adultFamilies ?? []
+      },
+      async intervals(familyIds) {
+        calls.packages.push([...familyIds])
+        return (options.familyPackage ?? []).map((period, n) => ({
+          ...period,
+          sourceId: `family-package:${n}`,
+          sourceVersion: 1,
+          benefits: { singlePlayer: true, multiplayer: false },
+        }))
+      },
     },
     clock: () => NOW,
     rule: options.rule ?? 'enforced',
@@ -265,8 +290,8 @@ describe('MP-26: jogo no ar', () => {
         id: grantId,
         beneficiary: { kind: 'profile', profileId: child },
         source: { kind: 'manual', id: crypto.randomUUID() },
-        resource: { kind: 'course', courseId: crypto.randomUUID() },
-        actions: ['use'],
+        resource: { kind: 'free_tool', tool: 'studio' },
+        actions: ['start', 'edit'],
         startsAt: '2027-01-01T00:00:00.000Z',
         endsAt: '2027-12-01T00:00:00.000Z',
         policyVersion: 1,
@@ -303,12 +328,167 @@ describe('MP-26: jogo no ar', () => {
   test('adulto: o perfil é a própria conta; post antigo sem conta guardada continua comprovado', async () => {
     const { service, calls } = setup({
       authorId: adult,
-      entitlements: [entitlement({ userId: adult })],
+      entitlements: [entitlement({ userId: adult, courseRef: 'adult-estudio-completo' })],
     })
     const decision = await service.decide(request({ audience: 'adult' }))
     expect(decision.binding).toMatchObject({ accountId: adult, ownership: 'verified' })
     expect(calls.entitlements).toEqual([adult])
     expect(calls.evidence).toEqual([])
+  })
+})
+
+describe('MP-10 (Passo 2): autoria pelo sujeito tipado', () => {
+  test('post adulto com o id de um perfil infantil não vira dono (nenhuma fonte é lida)', async () => {
+    const { service, calls } = setup({
+      authorId: child,
+      entitlements: [entitlement({ userId: child, courseRef: 'adult-estudio-completo' })],
+    })
+    const decision = await service.decide(request({ audience: 'adult' }))
+    expect(decision.binding).toMatchObject({ authorId: child, ownership: 'unresolved' })
+    expect(decision.execution).toMatchObject({ state: 'ambiguous', rightsEnd: null })
+    expect(calls.entitlements).toEqual([])
+    expect(
+      (await service.publicationAuthor({ publicationId: playId, audience: 'adult' })).accountId,
+    ).toBeNull()
+  })
+
+  test('o registro fora do ar também não comprova o post adulto', async () => {
+    const { service } = setup({ authorId: adult, registry: 'down' })
+    await expect(service.decide(request({ audience: 'adult' }))).rejects.toBeInstanceOf(
+      HostedPlayUnavailableError,
+    )
+  })
+
+  test('criança que muda de família conserva a autoria; a cobertura é a da família de agora', async () => {
+    // O post guarda a conta que criou o perfil (instantâneo imutável, a mesma do registro). A
+    // família nova cobre a criança pela vaga do pacote dela (alocação ao perfil).
+    const newFamily = crypto.randomUUID()
+    const seat = {
+      grant: {
+        id: crypto.randomUUID(),
+        beneficiary: { kind: 'family', familyId: newFamily },
+        source: { kind: 'purchase', id: crypto.randomUUID(), version: 1 },
+        resource: { kind: 'free_tool', tool: 'studio' },
+        actions: ['start', 'edit'],
+        startsAt: '2027-05-01T00:00:00.000Z',
+        endsAt: '2027-07-01T00:00:00.000Z',
+        policyVersion: 'purchase',
+        status: 'active',
+      },
+      allocation: {
+        startsAt: '2027-05-10T00:00:00.000Z',
+        endsAt: null,
+        version: 2,
+      },
+      source: { kind: 'purchase', id: crypto.randomUUID(), state: 'confirmed' },
+    } as unknown as GrantEvidence
+    const { service, calls } = setup({ authorAccountId: family, evidence: [seat] })
+    const decision = await service.decide(request())
+    expect(decision.binding).toMatchObject({
+      authorId: child,
+      accountId: family,
+      ownership: 'verified',
+    })
+    expect(decision.execution).toMatchObject({
+      state: 'covered',
+      rightsEnd: '2027-07-01T00:00:00.000Z',
+    })
+    expect(calls.evidence).toEqual([child])
+  })
+})
+
+describe('MP-11 (Passo 2): T por escopo da publicação', () => {
+  test('matrícula de outro curso da conta não entra no T do jogo do Estúdio', async () => {
+    const { service } = setup({
+      entitlements: [
+        entitlement({ courseRef: 'curso-de-matematica' }),
+        entitlement({ accessType: 'all_kids_courses', courseRef: null }),
+      ],
+    })
+    expect((await service.decide(request())).execution?.state).toBe('ambiguous')
+  })
+
+  test('a licença de outra coisa do perfil (biblioteca, curso) não entra no T', async () => {
+    const other = {
+      grant: {
+        id: crypto.randomUUID(),
+        beneficiary: { kind: 'profile', profileId: child },
+        source: { kind: 'manual', id: crypto.randomUUID(), version: 1 },
+        resource: { kind: 'course', courseId: crypto.randomUUID() },
+        actions: ['read', 'start'],
+        startsAt: '2027-01-01T00:00:00.000Z',
+        endsAt: '2030-01-01T00:00:00.000Z',
+        policyVersion: 'manual',
+        status: 'active',
+      },
+      allocation: null,
+      source: { kind: 'manual', id: crypto.randomUUID(), state: 'confirmed' },
+    } as unknown as GrantEvidence
+    const { service } = setup({ evidence: [other] })
+    expect((await service.decide(request())).execution?.state).toBe('ambiguous')
+  })
+
+  test('a matrícula do Estúdio da criança no adulto não cobre o jogo adulto (e vice-versa)', async () => {
+    const adultPlay = setup({
+      authorId: adult,
+      entitlements: [entitlement({ userId: adult, courseRef: 'estudio-completo' })],
+    })
+    expect((await adultPlay.service.decide(request({ audience: 'adult' }))).execution?.state).toBe(
+      'ambiguous',
+    )
+    const kidsPlay = setup({ entitlements: [entitlement({ courseRef: 'adult-estudio-completo' })] })
+    expect((await kidsPlay.service.decide(request())).execution?.state).toBe('ambiguous')
+  })
+
+  test('adulto coberto só pelo pacote da Família: o pacote entra no T', async () => {
+    const familyId = crypto.randomUUID()
+    const { service, calls } = setup({
+      authorId: adult,
+      adultFamilies: [familyId],
+      familyPackage: [{ startsAt: '2027-01-01T00:00:00.000Z', endsAt: '2027-08-01T00:00:00.000Z' }],
+    })
+    const decision = await service.decide(request({ audience: 'adult' }))
+    expect(decision.execution).toMatchObject({
+      state: 'covered',
+      rightsEnd: '2027-08-01T00:00:00.000Z',
+    })
+    expect(calls.families).toEqual([adult])
+    expect(calls.packages).toEqual([[familyId]])
+  })
+
+  test('pacote da Família encerrado: o jogo adulto segue até T + 12 meses e adormece depois', async () => {
+    const familyId = crypto.randomUUID()
+    const tail = setup({
+      authorId: adult,
+      adultFamilies: [familyId],
+      familyPackage: [{ startsAt: '2026-01-01T00:00:00.000Z', endsAt: '2027-02-01T00:00:00.000Z' }],
+    })
+    expect((await tail.service.decide(request({ audience: 'adult' }))).execution).toMatchObject({
+      state: 'tail',
+      rightsEnd: '2027-02-01T00:00:00.000Z',
+      singlePlayerEnd: '2028-02-01T00:00:00.000Z',
+    })
+    const dormant = setup({
+      authorId: adult,
+      adultFamilies: [familyId],
+      familyPackage: [{ startsAt: '2025-01-01T00:00:00.000Z', endsAt: '2026-05-01T00:00:00.000Z' }],
+    })
+    expect((await dormant.service.decide(request({ audience: 'adult' }))).displayState).toBe(
+      'dormant',
+    )
+  })
+
+  test('o Auth fora do ar ao ler as famílias do adulto não vira "sem fonte"', async () => {
+    const { service } = setup({ authorId: adult, adultFamilies: 'down' })
+    await expect(service.decide(request({ audience: 'adult' }))).rejects.toBeInstanceOf(
+      HostedPlayUnavailableError,
+    )
+  })
+
+  test('a criança não lê o pacote do adulto (a vaga dela vem da alocação ao perfil)', async () => {
+    const { service, calls } = setup({ entitlements: [entitlement()] })
+    await service.decide(request())
+    expect(calls.families).toEqual([])
   })
 })
 
