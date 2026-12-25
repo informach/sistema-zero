@@ -5,8 +5,10 @@ leva só as telas: **texto e questão novos aparecem depois de importar e public
 
 ## Antes
 
-1. Os textos estão prontos e o `contentVersion` dos manifestos mudados subiu. Sem isso o Admin acusa
-   conflito.
+1. Os textos estão prontos. O `contentVersion` não precisa subir: a importação compara o conteúdo de
+   verdade com o que está no banco e com a última importação (`activity-manifests.repository.ts`). Só
+   vira conflito quando o arquivo traz uma versão **menor** que a última importada, ou quando alguém
+   editou a atividade no Admin. Subir o número serve para marcar uma edição nova do acervo.
 2. O deploy terminou, nesta ordem: Members, depois Kids, Família e Admin. Um app antigo recusa o
    simulado novo.
 3. O Admin da staging está aberto e logado no Chrome com a extensão do Claude. A senha é digitada pela

@@ -3,7 +3,7 @@
 - producao/finalizar.py: refazer vozes/zappy (catálogo e textos) de todas as faixas.
 - activity-labs/{client,engine}/reasoning/probability.ts: "R" de vermelha vira "V" (mat-inventor).
 - Missão Saber (prática, snapshot/teaching): 432 alternativas genéricas, só se as missões estiverem publicadas.
-- contentVersion: subir todos os manifestos mudados de uma vez.
+- contentVersion: conferido em 25/12, não precisa subir. A importação compara o conteúdo; só a versão menor que a última importada vira conflito (ver `docs/operations/publicar-bibliotecas.md`).
 - Provas do Arquiteto: pedidos 1#7, 1#11, 1#31, 1#32, 1#39, 1#40 (mat-arquiteto) → rodada 4.
 - Ordem ao publicar: deploy do Kids primeiro, importar e publicar logo depois (o `tipo` de várias etapas mudou; a tela recusa tipo diferente do publicado). Vale na staging e depois na produção.
 - Não rodar `producao/gerar_conteudo.py`: traria o texto antigo.
