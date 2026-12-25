@@ -186,6 +186,14 @@ interface Conexao {
   morta: boolean
 }
 
+/** Um fechamento do socket da sala: quem fechou, o código e quando (ms desde a rede ligada). */
+export interface Fechamento {
+  readonly lado: 'pagina' | 'servidor' | 'queda'
+  readonly code: number | undefined
+  readonly reason: string | undefined
+  readonly ms: number
+}
+
 export interface RedeEmulada {
   readonly perfil: PerfilDeRede
   /** A rede some: o socket da sala cai e nada novo passa até `voltar()`. */
@@ -195,6 +203,8 @@ export interface RedeEmulada {
   piscar(ms: number): void
   /** Sockets da sala abertos por este aparelho (cada volta abre um novo). */
   readonly sockets: () => number
+  /** Cada fechamento do socket da sala, para o diagnóstico. */
+  readonly fechamentos: () => readonly Fechamento[]
   readonly contagem: () => { subida: ContagemDoEnlace; descida: ContagemDoEnlace }
 }
 
@@ -221,6 +231,10 @@ export async function emularRede(
   }
   let fora = false
   let sockets = 0
+  const ligada = performance.now()
+  const fechamentos: Fechamento[] = []
+  const anotar = (lado: Fechamento['lado'], code: number | undefined, reason: string | undefined) =>
+    fechamentos.push({ lado, code, reason, ms: Math.round(performance.now() - ligada) })
 
   function largar(conexao: Conexao) {
     if (!conexoes.delete(conexao)) return
@@ -259,6 +273,7 @@ export async function emularRede(
       servidor.onMessage((dado) => conexao.descida.enviar(dado))
       pagina.onClose((code, reason) => {
         if (conexao.morta) return
+        anotar('pagina', code, reason)
         conexao.morta = true
         conexao.descida.parar()
         conexao.subida.fechar(() => {
@@ -268,6 +283,7 @@ export async function emularRede(
       })
       servidor.onClose((code, reason) => {
         if (conexao.morta) return
+        anotar('servidor', code, reason)
         conexao.morta = true
         conexao.subida.parar()
         conexao.descida.fechar(() => {
@@ -284,6 +300,7 @@ export async function emularRede(
       fora = true
       await contexto.setOffline(true)
       for (const conexao of [...conexoes]) {
+        anotar('queda', 1006, '')
         conexao.morta = true
         conexao.subida.parar()
         conexao.descida.parar()
@@ -305,6 +322,7 @@ export async function emularRede(
       }
     },
     sockets: () => sockets,
+    fechamentos: () => [...fechamentos],
     contagem() {
       const subida = { ...encerradas.subida }
       const descida = { ...encerradas.descida }

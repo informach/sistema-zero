@@ -335,7 +335,7 @@ async function andar(pessoa: PessoaNoAparelho, browserName: string, nome: string
         .getAttribute('data-toque-real')
         .catch(() => null)
       throw new Error(
-        `${String(error)}\nantes: ${JSON.stringify(antes)}\ndepois: ${JSON.stringify(depois)}\ndireita apertada: ${apertado}; toque real no jogo: ${toque}\nrede: ${JSON.stringify(pessoa.rede.contagem())}; sockets: ${pessoa.rede.sockets()}`,
+        `${String(error)}\nantes: ${JSON.stringify(antes)}\ndepois: ${JSON.stringify(depois)}\ndireita apertada: ${apertado}; toque real no jogo: ${toque}\nrede: ${JSON.stringify(pessoa.rede.contagem())}; sockets: ${pessoa.rede.sockets()}; fechamentos: ${JSON.stringify(pessoa.rede.fechamentos())}`,
       )
     }
     medir(nome, inicio)
@@ -530,7 +530,10 @@ test('MP-57: a criança no tablet e o convidado no celular, com toque, em duas r
   visitor.rede.piscar(3_000)
   await visitor.page.waitForTimeout(3_500)
   await andar(visitor, browserName, 'convidado_toque_depois_da_piscada_ms')
-  expect(visitor.rede.sockets(), 'a piscada não derruba o socket').toBe(socketsDoConvidado)
+  expect(
+    visitor.rede.sockets(),
+    `a piscada não derruba o socket (fechamentos: ${JSON.stringify(visitor.rede.fechamentos())})`,
+  ).toBe(socketsDoConvidado)
 
   // A rede da criança cai no meio da partida e fica 10 s fora. A sala segue: quem abriu continua
   // jogando e o convidado anda. Ela volta ao MESMO lugar e joga de novo.
@@ -611,7 +614,10 @@ test('MP-57: a criança no tablet e o convidado no celular, com toque, em duas r
   medir('convidado_sala_fechou_ms', inicio)
   await semBarreiras(visitor.page, 'body', 'a sala fechou, no celular')
 
-  const trafego = { crianca: kid.rede.contagem(), convidado: visitor.rede.contagem() }
+  const trafego = {
+    crianca: { ...kid.rede.contagem(), fechamentos: kid.rede.fechamentos() },
+    convidado: { ...visitor.rede.contagem(), fechamentos: visitor.rede.fechamentos() },
+  }
   const resultado = { medidas, trafego }
   console.log(`[MP-57 medidas] ${JSON.stringify(resultado)}`)
   writeFileSync(testInfo.outputPath('medidas-mp57.json'), `${JSON.stringify(resultado, null, 2)}\n`)
