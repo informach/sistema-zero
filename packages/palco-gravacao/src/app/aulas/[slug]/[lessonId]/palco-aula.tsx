@@ -21,6 +21,7 @@ import {
   LessonSections,
   useLessonLearning,
 } from '@sistemazero/member-shell/components/lesson-sections'
+import { LessonCelebration } from '@sistemazero/member-shell/components/lesson-ui/celebration'
 import { CheckCircle2 } from 'lucide-react'
 import { useCallback, useMemo, useRef, useState } from 'react'
 import { KidsBackButton } from '@/components/kids/back-button'
@@ -29,7 +30,6 @@ import { KidsLessonBlocks } from '@/components/kids/kids-lesson-blocks'
 import { KidsLessonCopy } from '@/components/kids/kids-lesson-copy'
 import { KidsLessonProgress } from '@/components/kids/kids-lesson-progress'
 import { LessonActionEvidence } from '@/components/kids/lesson-action-evidence'
-import { LessonCelebration } from '@/components/kids/lesson-celebration'
 import { LessonCompletionRefreshProvider } from '@/components/kids/lesson-completion-refresh'
 import { KidsMascotAnimated } from '@/components/kids/mascot-animated'
 import type { PosicaoNaAula } from '@/lib/lesson-progress'

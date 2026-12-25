@@ -10,6 +10,7 @@ import {
   type LessonPreviewContextValue,
   LessonPreviewProvider,
 } from '@sistemazero/member-shell/components/lesson-preview-context'
+import { LessonQuiz } from '@sistemazero/member-shell/components/lesson-ui/quiz'
 import { SceneActivityView } from '@sistemazero/member-shell/components/scene-activity'
 import { KIDS_LESSON_COPY } from '@sistemazero/member-shell/lib/lesson-copy-kids'
 import { useState } from 'react'
@@ -17,7 +18,6 @@ import { createRoot } from 'react-dom/client'
 import aula1 from '../../../../docs/aulas-interativas/arquivados/cade-todo-mundo/cade-todo-mundo-aula-1.manifesto.json'
 import aula2 from '../../../../docs/aulas-interativas/arquivados/cade-todo-mundo/cade-todo-mundo-aula-2.manifesto.json'
 import certificado from '../../../../docs/aulas-interativas/arquivados/cade-todo-mundo/cade-todo-mundo-certificado.manifesto.json'
-import { KidsQuiz } from '../../src/components/kids/kids-quiz'
 import { KidsMascot } from '../../src/components/kids/mascot'
 
 /** Real components, real manifests and the explicit author-rehearsal boundary; no account. */
@@ -76,7 +76,7 @@ function Preview() {
             <output data-completed-quiz>{grade}</output>
             <div key={part} className="sz-lesson-block">
               {part === 'quiz' ? (
-                <KidsQuiz blockId="quiz" content={quiz as never} quizState={null} />
+                <LessonQuiz blockId="quiz" content={quiz as never} quizState={null} />
               ) : (
                 <SceneActivityView
                   block={{ id: part, kind: 'interactive', sortOrder: 0, content } as never}
