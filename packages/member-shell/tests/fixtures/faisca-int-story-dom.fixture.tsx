@@ -122,7 +122,12 @@ test('as rodadas 10 a 12 aparecem sem levar a solução para a tela', () => {
         />,
       )
       // Como nos canvas: só os jogos de montar e arrumar têm o Conferir; os outros respondem no toque.
-      expect(html.includes('aria-label="Conferir"')).toBe(faiscaGameHasCheckButton(item.config))
+      // O saquinho de arrumar traz o Conferir dentro da própria tela.
+      const { config } = item
+      const naTela = config.mechanic === 'sorteio' && Boolean(config.equalize || config.compareWith)
+      expect(html.includes('aria-label="Conferir"')).toBe(
+        faiscaGameHasCheckButton(config) || naTela,
+      )
       expect(html).not.toContain(item.solution.explanation)
       for (const reason of item.solution.card?.reasons ?? [])
         if (reason) expect(html).not.toContain(reason)

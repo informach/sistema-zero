@@ -124,7 +124,7 @@ export const EXPLORADOR_M1_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
           mechanic: 'figurinhas',
           answer: 34,
           whys: [
-            { value: 43, text: 'Quatro são as soltas. Os envelopes são as dezenas: três!' },
+            { value: 43, text: 'Olhe de novo: os envelopes cheios vêm antes das soltas.' },
             { value: 7, text: 'Sete é contar os grupos. Cada envelope vale dez!' },
             { value: 30, text: 'Trinta são os envelopes. E as soltas?' },
           ],

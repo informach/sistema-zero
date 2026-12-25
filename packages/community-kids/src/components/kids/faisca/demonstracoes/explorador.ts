@@ -157,7 +157,7 @@ const soQuadro = (quadro: unknown) =>
 
 /** Nestes jogos o brinquedo só abre depois do palpite: a mão começa pela placa. */
 const PLACA_DE_EXEMPLO = { quem: 'debinha', sim: 'Vale sempre', nao: 'Não vale' } as const
-const PALPITE = toca(/^Não vale/, 'Primeiro, dê o seu palpite. Errar aqui não tem problema!')
+const PALPITE = toca(/^Não (vale|está)/, 'Primeiro, dê o seu palpite. Errar aqui não tem problema!')
 
 /** As demonstrações do Explorador (7–8 anos). */
 export const DEMONSTRACOES_DO_EXPLORADOR: RoteirosPorMecanica = {
@@ -473,11 +473,11 @@ export const DEMONSTRACOES_DO_EXPLORADOR: RoteirosPorMecanica = {
       direita: 5,
       placa: { ...(config.placa ?? PLACA_DE_EXEMPLO), texto: 'é só somar. A fila tem 8.' },
     },
-    passos: [aponta(/^Vale sempre/, 'Pense e olhe a fila.'), PALPITE],
+    passos: [aponta(/^(Vale sempre|Está certo)/, 'Pense e olhe a fila.'), PALPITE],
   }),
   medidas: (config) => ({
     exemplo: { ...config, mesa: 60, pecas: [10, 20] },
-    passos: [aponta(/^Vale sempre/, 'Pense: isso vale sempre?'), PALPITE],
+    passos: [aponta(/^(Vale sempre|Está certo)/, 'Pense: isso está certo?'), PALPITE],
   }),
   giros: (config) => ({
     exemplo: { ...config, bota: 'esquerda' },

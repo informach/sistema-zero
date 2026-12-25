@@ -14,6 +14,7 @@ import {
 import { type ReactNode, useEffect, useRef, useState } from 'react'
 import { cn } from '../../../../lib/cn'
 import { em, I3_TEXTO, I3Botao, I3Cartas, I3Figura, I3Texto, useRetrato } from './i3-pecas'
+import { usePedidoDaVez } from './pedido-da-vez'
 import type { ExploradorGameProps } from './tipos'
 import { V3_COR, V3Palco, V3Porque } from './v3-pecas'
 
@@ -244,7 +245,9 @@ export function PracaGame({
       onSay(
         i === 0 && j === 0
           ? 'Aqui é a casa, onde tudo começa.'
-          : `Nesta esquina chegam ${v} caminhos.`,
+          : v === 1
+            ? 'Nesta esquina chega 1 caminho.'
+            : `Nesta esquina chegam ${v} caminhos.`,
       )
       return
     }
@@ -271,9 +274,7 @@ export function PracaGame({
       return
     }
     if (config.stage === 'desenho') {
-      onSay(
-        `Na escola, ${soma}! Até a praça chegam ${conta.chegar}; da praça à escola, ${conta.sair}. Quantos evitam a praça?`,
-      )
+      onSay(`Na escola chegam ${soma} caminhos ao todo.`)
       return
     }
     onSay(
@@ -666,6 +667,11 @@ export function PracaGame({
     return out
   }
 
+  usePedidoDaVez(
+    config.stage === 'desenho' && escolaValor !== undefined
+      ? `Até a praça chegam ${conta.chegar}. Da praça até a escola há ${conta.sair} jeitos. Quantos caminhos evitam a praça?`
+      : null,
+  )
   let lado: ReactNode = null
   if (config.stage === 'objeto') {
     const painel = (
@@ -695,35 +701,17 @@ export function PracaGame({
       </>
     )
   } else if (config.stage === 'desenho') {
-    const ins =
-      escolaValor === undefined
-        ? 'Toque numa esquina: ela soma a de baixo e a da esquerda.'
-        : `Na escola chegam ${escolaValor} caminhos.`
-    const perg =
-      escolaValor === undefined
-        ? ''
-        : `Até a praça chegam ${conta.chegar}. Da praça até a escola há ${conta.sair} jeitos. Quantos caminhos evitam a praça?`
     lado = (
       <>
-        <I3Texto
-          nunito
-          tamanho={emPe ? 16 : 24}
-          style={{ ...(emPe ? em(8, 8, 290) : em(716, 28, 420)), lineHeight: 1.25 }}
-        >
-          {ins}
-        </I3Texto>
-        {perg ? (
+        {escolaValor === undefined ? null : (
           <I3Texto
             nunito
-            tamanho={emPe ? 18 : 24}
-            style={{
-              ...(emPe ? { ...em(8, 300, 350), textAlign: 'center' as const } : em(716, 120, 420)),
-              lineHeight: 1.25,
-            }}
+            tamanho={emPe ? 16 : 24}
+            style={{ ...(emPe ? em(8, 8, 290) : em(716, 28, 420)), lineHeight: 1.25 }}
           >
-            {perg}
+            {`Na escola chegam ${escolaValor} caminhos.`}
           </I3Texto>
-        ) : null}
+        )}
         {escolaValor !== undefined && config.cartas ? (
           <div style={{ ...(emPe ? em(8, 382) : em(716, 238)), zIndex: 30 }}>
             <I3Cartas
@@ -744,28 +732,16 @@ export function PracaGame({
     )
   } else {
     lado = (
-      <>
-        <I3Botao
-          branco={play.filtro}
-          label={play.filtro ? 'Mostrar todas as ruas' : 'Só pela praça'}
-          onClick={alternar}
-          disabled={disabled}
-          fonte={emPe ? 22 : 30}
-          style={emPe ? em(8, 316, 350, 60) : em(676, 48, 440, 90)}
-        >
-          {play.filtro ? 'Mostrar todas as ruas' : 'Só pela praça'}
-        </I3Botao>
-        <I3Texto
-          nunito
-          tamanho={emPe ? 17 : 26}
-          style={{
-            ...(emPe ? { ...em(8, 390, 350), textAlign: 'center' as const } : em(676, 174, 440)),
-            lineHeight: 1.25,
-          }}
-        >
-          Cada esquina soma as que chegam nela. Vá até a escola.
-        </I3Texto>
-      </>
+      <I3Botao
+        branco={play.filtro}
+        label={play.filtro ? 'Mostrar todas as ruas' : 'Só pela praça'}
+        onClick={alternar}
+        disabled={disabled}
+        fonte={emPe ? 22 : 30}
+        style={emPe ? em(8, 316, 350, 60) : em(676, 48, 440, 90)}
+      >
+        {play.filtro ? 'Mostrar todas as ruas' : 'Só pela praça'}
+      </I3Botao>
     )
   }
 
@@ -817,34 +793,8 @@ export function figuraPraca(config: Config): ReactNode {
           ),
         )
       }
-    const linhas = cel
-      ? [
-          `Na malha ${nx} por ${ny}, só para a direita ou`,
-          'para cima, quantos caminhos da casa à',
-          'escola passam pela praça?',
-        ]
-      : [
-          `Na malha ${nx} por ${ny}, só para a direita ou para cima, quantos caminhos`,
-          'da casa à escola passam pela praça?',
-        ]
     return (
       <>
-        {linhas.map((l, i) => (
-          <text
-            key={l}
-            x={cel ? 171 : 552}
-            y={cel ? 20 + i * 19 : 36 + i * 34}
-            textAnchor="middle"
-            style={{
-              fontFamily: 'var(--font-nunito, Nunito), sans-serif',
-              fontWeight: 900,
-              fontSize: cel ? 15 : 26,
-              fill: i === linhas.length - 1 ? '#3a1a9e' : '#0f1a33',
-            }}
-          >
-            {l}
-          </text>
-        ))}
         <path d={d} stroke="#c9cfdb" strokeWidth={sw} fill="none" strokeLinecap="round" />
         {pts}
         <svg x={ox - r - ic - 4} y={oy - ic / 2} width={ic} height={ic} viewBox="0 0 24 24">
@@ -864,6 +814,7 @@ export function figuraPraca(config: Config): ReactNode {
   }
   return (
     <I3Figura
+      topo={[60, 78]}
       label={`Malha de ${nx} quarteirões para a direita e ${ny} para cima, da casa à escola, com a praça na esquina ${px} para a direita e ${py} para cima. Na malha ${nx} por ${ny}, só para a direita ou para cima, quantos caminhos da casa à escola passam pela praça?`}
       largo={desenho(false)}
       retrato={desenho(true)}

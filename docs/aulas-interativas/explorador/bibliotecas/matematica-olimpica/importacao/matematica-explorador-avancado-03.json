@@ -96,7 +96,10 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Forme todos os números de três algarismos, sem repetir carta. Guarde cada um no álbum.",
-                    "hints": ["Ponha o 5 na frente e ache os dois números. Depois o 6."],
+                    "hints": [
+                      "Ponha o 5 na frente e ache os dois números. Depois o 6.",
+                      "O zero pode ir na frente? Conte os jeitos para cada carta da frente."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "naofalta",
@@ -144,7 +147,10 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "O 1 099 ganha mais 1. O Dedé diz: somar 1 sempre muda só o algarismo das unidades. Vale sempre?",
-                    "hints": ["Dez pontos não cabem nas unidades. E dez barras?"],
+                    "hints": [
+                      "Dez pontos não cabem nas unidades. E dez barras?",
+                      "Olhe as casas que estavam com 9 antes de somar 1."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "naofalta",
@@ -255,7 +261,7 @@
                         "reasons": [
                           "Seis seria sem o zero. O zero não pode ir na frente.",
                           "",
-                          "Faltou um: dois com 3 na frente e dois com 4.",
+                          "Faltou um. Conte os que começam com 3 e os que começam com 4.",
                           "Esses são só os que começam com 3.",
                           "Assim repetiria carta. Cada carta vai uma vez."
                         ]
@@ -407,7 +413,11 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Invente o seu colar: escolha um bloco de 3 contas. Toque nas contas embaixo.",
-                    "hints": ["Até onde chegam os blocos inteiros antes do 20?"],
+                    "hints": [
+                      "Toque em três contas. Use pelo menos duas cores.",
+                      "Até onde chegam os blocos inteiros antes do 20?",
+                      "Conte de 3 em 3 sem passar do 20. Quantas contas sobram?"
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "meucolar",
@@ -456,7 +466,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A posição 21 é quadrado. Toque nas casas de 21 a 26 que também são quadrado. Depois, Pronto.",
+                    "prompt": "A casa 21 é um quadrado. Quais outras também são? Toque nelas, até a 26. Depois, em Pronto.",
                     "hints": ["Do quadrado até o próximo quadrado são 3 passos."],
                     "kind": "faisca_game",
                     "config": {
@@ -699,8 +709,11 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "De frente, 2 e 2. De lado, 2 e 2. O Dedé diz: com essas vistas, precisa de 8 cubos. Vale sempre?",
-                    "hints": ["Uma torre de 2 na frente pode esconder a casa de trás."],
+                    "prompt": "De frente, 2 e 2. De lado, 2 e 2. O Dedé diz: com essas vistas, precisa de 8 cubos. Está certo?",
+                    "hints": [
+                      "Uma torre de 2 na frente pode esconder a casa de trás.",
+                      "Olhe as casas vazias da planta. Por que elas não aparecem de frente nem de lado?"
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "menoscubos",
@@ -711,9 +724,7 @@
                       "lado": [2, 2],
                       "placa": {
                         "quem": "dede",
-                        "texto": "com essas vistas, precisa de 8 cubos.",
-                        "sim": "Vale sempre",
-                        "nao": "Não vale"
+                        "texto": "com essas vistas, precisa de 8 cubos."
                       },
                       "porque": {
                         "pergunta": "Por que 4 cubos bastam?",
@@ -759,7 +770,10 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Monte essa vista de frente com o menor número de cubos. O tracejado é o que tem que aparecer.",
-                    "hints": ["De frente, só a torre mais alta de cada coluna aparece."],
+                    "hints": [
+                      "De frente, só a torre mais alta de cada coluna aparece.",
+                      "Olhe de frente: que torre cada coluna precisa mostrar?"
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "menoscubos",
@@ -1018,8 +1032,11 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A Debinha é a 5ª da esquerda e a 7ª da direita. O Dedé diz: é só somar, a fila tem 12. Vale sempre?",
-                    "hints": ["Conte da direita até a Debinha. Ela conta nas duas pontas."],
+                    "prompt": "A Debinha é a 5ª da esquerda e a 7ª da direita. O Dedé diz: é só somar e tirar 1. Está certo?",
+                    "hints": [
+                      "Conte da direita até a Debinha. Ela conta nas duas pontas.",
+                      "Quem entrou na contagem da esquerda e na da direita?"
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "duasvezes",
@@ -1030,9 +1047,7 @@
                       "direita": 7,
                       "placa": {
                         "quem": "dede",
-                        "texto": "é só somar. A fila tem 12.",
-                        "sim": "Vale sempre",
-                        "nao": "Não vale"
+                        "texto": "é só somar 5 e 7 e tirar 1."
                       },
                       "options": [10, 11, 12, 13],
                       "porque": {
@@ -1050,7 +1065,7 @@
                       "whys": [
                         {
                           "value": 12,
-                          "text": "Esse é o do Dedé: a Debinha entrou duas vezes."
+                          "text": "Somou 5 e 7 e contou a Debinha duas vezes."
                         },
                         {
                           "value": 13,
@@ -1061,13 +1076,14 @@
                           "text": "Tirou a Debinha: ela está na fila."
                         }
                       ],
-                      "agree": "Será? Monte a fila e conte.",
+                      "agree": "Isso! Agora mostre: monte a fila e conte.",
+                      "falaCerta": true,
                       "explanation": "Ela está nas duas contagens: 5 + 7 − 1 = 11.",
                       "porque": {
                         "certo": 2,
                         "falas": [
                           "Numa fila curta também acontece: conte a Debinha.",
-                          "As duas contagens valem. O problema é a Debinha contada duas vezes.",
+                          "As duas contagens valem. Mas a Debinha entrou nas duas.",
                           "Ela está nas duas contagens: 5 + 7 − 1 = 11."
                         ]
                       }
@@ -1321,8 +1337,11 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A mesa tem 120 cm. Com peças de 10 deu 12; com peças de 15 deu 8. O que o Dedé diz vale sempre?",
-                    "hints": ["Encha a trilha de cima com as amarelas. Depois a de baixo."],
+                    "prompt": "A mesa deu 12 peças de 10 e 8 peças de 15. O Dedé diz: um dos dois errou. Está certo?",
+                    "hints": [
+                      "Encha a trilha de cima com as amarelas. Depois a de baixo.",
+                      "Compare as duas peças: qual cobre mais mesa de cada vez?"
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "medidas",
@@ -1331,9 +1350,7 @@
                       "pecas": [10, 15],
                       "placa": {
                         "quem": "dede",
-                        "texto": "os números são diferentes, então um dos dois errou.",
-                        "sim": "Vale sempre",
-                        "nao": "Não vale"
+                        "texto": "os números são diferentes, então um dos dois errou."
                       },
                       "porque": {
                         "pergunta": "Por que com a peça maior o número é menor?",
@@ -1617,8 +1634,11 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A: girar e depois espelhar. B: espelhar e depois girar. O que a Debinha diz vale sempre?",
-                    "hints": ["Faça o caminho A até o fim. Depois o B."],
+                    "prompt": "A Debinha diz: girar e espelhar dá igual a espelhar e girar. Está certo?",
+                    "hints": [
+                      "Faça o caminho A até o fim. Depois o B.",
+                      "Para ser sempre igual, todos os casos precisam dar igual."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "giros",
@@ -1627,9 +1647,7 @@
                       "caminhos": [["girar", "espelhar"], ["espelhar", "girar"]],
                       "placa": {
                         "quem": "debinha",
-                        "texto": "a ordem não importa. Sempre dá a mesma bota.",
-                        "sim": "Vale sempre",
-                        "nao": "Não vale"
+                        "texto": "girar e espelhar dá igual a espelhar e girar."
                       },
                       "porque": {
                         "pergunta": "O que mostra que a Debinha errou?",
@@ -1646,12 +1664,12 @@
                       "porque": {
                         "certo": 2,
                         "falas": [
-                          "Não precisa: um só caso já mostra que não é sempre.",
+                          "Não precisa: um caso diferente já mostra que não é igual.",
                           "Com um círculo daria igual. A bota mostra para onde virou.",
-                          "Girar e espelhar: bico para baixo. Espelhar e girar: bico para cima. Um caso derruba o 'sempre'!"
+                          "Girar e espelhar: bico para baixo. Espelhar e girar: bico para cima. Não é igual!"
                         ]
                       },
-                      "explanation": "Girar e espelhar: bico para baixo. Espelhar e girar: bico para cima. Um caso derruba o 'sempre'!"
+                      "explanation": "Girar e espelhar: bico para baixo. Espelhar e girar: bico para cima. Não é igual!"
                     }
                   }
                 },
@@ -1913,7 +1931,10 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Forme todos os códigos de duas letras diferentes. AB e BA são diferentes. Guarde cada um na tabela.",
-                    "hints": ["Comece pelos códigos com A na frente: AB, AC, AD."],
+                    "hints": [
+                      "Comece pelos códigos com A na frente: AB, AC, AD.",
+                      "Conte os códigos que começam com A. Quantas letras podem ficar na frente?"
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "codigos",
@@ -1961,7 +1982,10 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "E se a ordem não importar? AB e BA viram a mesma dupla. Toque num código e depois no seu par.",
-                    "hints": ["Ache o espelho do código: AB e BA."],
+                    "hints": [
+                      "Ache o espelho do código: AB e BA.",
+                      "Cada dupla aparece em dois códigos: AB e BA."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "codigos",
@@ -2201,7 +2225,11 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "As plantas mediram 7, 12 e 5 cubos. Nivele as torres: toque numa torre alta e depois numa baixa.",
-                    "hints": ["Passe cubos da torre de 12 para a de 5."],
+                    "hints": [
+                      "Passe cubos da torre de 12 para a de 5.",
+                      "Nivele de novo. Depois olhe quem ficou no meio da fila.",
+                      "Olhe a fila em ordem. Onde fica a planta que cresceu?"
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "nivelar",
@@ -2798,7 +2826,10 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Só para a direita ou para cima. Ache todos os caminhos da casa à escola que passam pela praça.",
-                    "hints": ["Primeiro chegue à praça por um lado. Depois saia pelos dois."],
+                    "hints": [
+                      "Primeiro chegue à praça por um lado. Depois saia pelos dois.",
+                      "Conte os jeitos até a praça. Quantos jeitos de sair há para cada um?"
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "praca",
@@ -2848,7 +2879,10 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "As esquinas da borda já têm 1. Toque nas outras: cada uma soma a de baixo com a da esquerda.",
-                    "hints": ["Cada esquina soma a de baixo com a da esquerda."],
+                    "hints": [
+                      "Cada esquina soma a de baixo com a da esquerda.",
+                      "Primeiro ache quantos passam pela praça. Depois tire do total."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "praca",
@@ -3091,7 +3125,10 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Um retângulo de 4 por 3. Toque nele para contar os quadradinhos. Depois corte na diagonal.",
-                    "hints": ["Corte e ponha um triângulo em cima do outro."],
+                    "hints": [
+                      "Corte e ponha um triângulo em cima do outro.",
+                      "Junte os dois triângulos. Que figura eles formam?"
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "metade",
@@ -3154,8 +3191,11 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Mesma base e mesma altura do retângulo. O Dedé diz: esse torto tem área diferente. Vale sempre?",
-                    "hints": ["Corte o retângulo em dois pela linha da ponta."],
+                    "prompt": "O triângulo tem a base e a altura do retângulo. O Dedé diz: mesmo torto, ele é a metade. Está certo?",
+                    "hints": [
+                      "Corte o retângulo em dois pela linha da ponta.",
+                      "Corte na linha da ponta. Depois junte as duas metades."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "metade",
@@ -3165,15 +3205,14 @@
                       "ponta": 1,
                       "placa": {
                         "quem": "dede",
-                        "texto": "esse triângulo torto tem área diferente, porque é torto.",
-                        "sim": "Vale sempre",
-                        "nao": "Não vale"
+                        "texto": "mesmo torto, este triângulo é a metade do retângulo."
                       },
                       "cartas": [6, 12, 4, 9]
                     },
                     "solution": {
                       "mechanic": "metade",
-                      "agree": "Será? Corte o retângulo na linha da ponta.",
+                      "agree": "Isso! Agora mostre: corte o retângulo na linha da ponta.",
+                      "falaCerta": true,
                       "whys": [
                         {
                           "value": 12,
@@ -3188,7 +3227,7 @@
                           "text": "9 é só o retângulo da direita."
                         }
                       ],
-                      "explanation": "Cada pedaço é metade do seu retângulo: o torto também tem 6!"
+                      "explanation": "Cada pedaço é metade do seu retângulo: o torto também tem 6. O Dedé acertou!"
                     }
                   }
                 },
@@ -3404,8 +3443,11 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O sinal toca 7 vezes, de 3 em 3 segundos. O Dedé diz: 7 vezes 3, 21 segundos. Vale sempre?",
-                    "hints": ["Conte os espaços entre os toques, não os toques."],
+                    "prompt": "O sinal toca 7 vezes, de 3 em 3 segundos. O Dedé diz: 7 vezes 3, passam 21 segundos. Está certo?",
+                    "hints": [
+                      "Conte os espaços entre os toques, não os toques.",
+                      "Conte os toques e os espaços entre eles. São iguais?"
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "toques",
@@ -3414,9 +3456,7 @@
                       "segundos": 3,
                       "placa": {
                         "quem": "dede",
-                        "texto": "é só fazer 7 vezes 3. Passam 21 segundos.",
-                        "sim": "Vale sempre",
-                        "nao": "Não vale"
+                        "texto": "é só fazer 7 vezes 3. Passam 21 segundos."
                       },
                       "cartas": [18, 21, 24, 15],
                       "porque": {
@@ -3450,7 +3490,7 @@
                         "falas": [
                           "Seis intervalos de 3 segundos: 18.",
                           "Todos os toques são iguais. Conte os intervalos.",
-                          "Com 10 segundos também seria 6 intervalos."
+                          "Com 10 segundos também seriam 6 intervalos."
                         ]
                       },
                       "explanation": "Entre 7 toques há 6 intervalos: 6 vezes 3, 18 segundos."
@@ -3734,7 +3774,10 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "A Debinha quer 3 numa caixa. O Dedé diz: com 10 bolinhas, sempre uma caixa fica com 3. Vale sempre?",
-                    "hints": ["Ponha 2 em cada caixa."],
+                    "hints": [
+                      "Ponha 2 em cada caixa.",
+                      "Com 2 em cada caixa, quantas bolinhas cabem? E a próxima?"
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "piorcaso",
@@ -3901,7 +3944,7 @@
                       "card": {
                         "answer": 1,
                         "reasons": [
-                          "Com 9 já garante: 4 e 4 mais uma.",
+                          "Dez garante, mas dá com menos. A pergunta é o mínimo.",
                           "",
                           "Com 8 dá 4 e 4: nenhuma tem 5.",
                           "Com 5 dá 3 e 2.",
@@ -4055,7 +4098,10 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "No quintal há 5 animais e 14 patas. Toque para trocar galinha e cachorro. Quantos cachorros?",
-                    "hints": ["Comece com todas galinhas: 10 patas."],
+                    "hints": [
+                      "Comece com todas galinhas: 10 patas.",
+                      "Troque uma galinha por um cachorro. O que muda nas patas?"
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "provar",
@@ -4104,7 +4150,10 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "A Debinha diz: todo cartão triangular é listrado. Vale sempre?",
-                    "hints": ["Só os triângulos podem derrubar a frase."],
+                    "hints": [
+                      "Só os triângulos podem derrubar a frase.",
+                      "Quantos cartões bastam para a frase deixar de valer?"
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "provar",
@@ -4388,8 +4437,11 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "São 15 balas em pratinhos de 3. O Dedé diz: 4 pratos de 3 e sobram 3. Pronto, terminei. Vale sempre?",
-                    "hints": ["As balas soltas dão para mais um prato?"],
+                    "prompt": "São 15 balas em pratinhos de 3. O Dedé diz: 4 pratos de 3 e sobram 3. Pronto, terminei. Está certo?",
+                    "hints": [
+                      "As balas soltas dão para mais um prato?",
+                      "Cada prato leva 3. O que dá para fazer com 3 soltas?"
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "resto",
@@ -4398,9 +4450,7 @@
                       "total": 15,
                       "placa": {
                         "quem": "dede",
-                        "texto": "4 pratos de 3 e sobram 3. Pronto, terminei.",
-                        "sim": "Vale sempre",
-                        "nao": "Não vale"
+                        "texto": "4 pratos de 3 e sobram 3. Pronto, terminei."
                       },
                       "opcoes": [
                         {
@@ -4481,7 +4531,10 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Grupos de 5. Mude o total de balas e guarde o resto. Quais restos podem sobrar?",
-                    "hints": ["Mude o total de um em um e veja as soltas."],
+                    "hints": [
+                      "Mude o total de um em um e veja as soltas.",
+                      "Junte 5 balas soltas. O que elas formam?"
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "resto",
@@ -4724,7 +4777,10 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Meça a fita: toque em Medir com pequenos e em Medir com grandes.",
-                    "hints": ["Ponha um bloco grande sobre os pequenos."],
+                    "hints": [
+                      "Ponha um bloco grande sobre os pequenos.",
+                      "Veja quantos pequenos cabem em um grande. Depois conte para todos os grandes."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "unidade",
@@ -4793,8 +4849,11 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A leva 8 copinhos; B, 5 canecas. A Debinha diz: a que leva mais medidas é sempre maior. Vale sempre?",
-                    "hints": ["Para comparar, meça as duas com o mesmo copinho."],
+                    "prompt": "A jarra A leva 8 copinhos. A jarra B leva 5 canecas de 3 copinhos. A Debinha diz: a B é maior. Está certo?",
+                    "hints": [
+                      "Para comparar, meça as duas com o mesmo copinho.",
+                      "O que leva mais: a caneca ou o copinho?"
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "unidade",
@@ -4804,9 +4863,7 @@
                       "porCaneca": 3,
                       "placa": {
                         "quem": "debinha",
-                        "texto": "a jarra que leva mais medidas é sempre a maior.",
-                        "sim": "Vale sempre",
-                        "nao": "Não vale"
+                        "texto": "cada caneca vale 3 copinhos, então a jarra B é a maior."
                       },
                       "porque": {
                         "pergunta": "Por que a B é maior, se levou menos medidas?",
@@ -4819,7 +4876,8 @@
                     },
                     "solution": {
                       "mechanic": "unidade",
-                      "agree": "Será? Encha as duas com o mesmo copinho.",
+                      "agree": "Isso! Agora mostre: despeje as canecas em copinhos.",
+                      "falaCerta": true,
                       "porque": {
                         "certo": 1,
                         "falas": [
@@ -5046,8 +5104,11 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O Dedé diz: de 28 de abril a 3 de maio são 6 dias, porque são 6 datas. Vale sempre?",
-                    "hints": ["Conte os pulos, não os quadradinhos."],
+                    "prompt": "O Dedé diz: de 28 de abril a 3 de maio há 6 datas, mas só passam 5 dias. Está certo?",
+                    "hints": [
+                      "Conte os pulos, não os quadradinhos.",
+                      "Olhe a data da partida. O sapo já tinha pulado ali?"
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "diasdatas",
@@ -5063,9 +5124,7 @@
                       "firstWeekday": 3,
                       "placa": {
                         "quem": "dede",
-                        "texto": "de 28 de abril a 3 de maio são 6 dias, porque são 6 datas.",
-                        "sim": "Vale sempre",
-                        "nao": "Não vale"
+                        "texto": "de 28 de abril a 3 de maio há 6 datas, mas só passam 5 dias."
                       },
                       "options": [5, 6, 7, 4],
                       "porque": {
@@ -5083,7 +5142,7 @@
                       "whys": [
                         {
                           "value": 6,
-                          "text": "Esse é o do Dedé: ele contou as datas."
+                          "text": "Seis são as datas. Conte os pulos de uma para a outra."
                         },
                         {
                           "value": 7,
@@ -5094,7 +5153,8 @@
                           "text": "Faltou um pulo: do 2 para o 3."
                         }
                       ],
-                      "agree": "Será? Pule de dia em dia, da partida até a chegada.",
+                      "agree": "Isso! Agora mostre: pule de dia em dia até a chegada.",
+                      "falaCerta": true,
                       "porque": {
                         "certo": 1,
                         "falas": [
@@ -5103,7 +5163,7 @@
                           "Todo mês começa no 1. O que conta são os pulos."
                         ]
                       },
-                      "explanation": "Seis datas, cinco pulos: passaram 5 dias."
+                      "explanation": "Seis datas, cinco pulos: passaram 5 dias. O Dedé acertou!"
                     }
                   }
                 },
@@ -5126,7 +5186,10 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Da partida, 27 de maio, até a chegada, 4 de junho: quantos dias? Primeiro pule até o fim do mês.",
-                    "hints": ["Primeiro até o fim de maio. Depois o resto."],
+                    "hints": [
+                      "Primeiro até o fim de maio. Depois o resto.",
+                      "Some os pulos de maio com os pulos de junho."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "diasdatas",
@@ -5147,7 +5210,7 @@
                       "whys": [
                         {
                           "value": 9,
-                          "text": "Contou as datas: são 9 datas e 8 pulos."
+                          "text": "Nove são as datas. Conte os pulos de uma para a outra."
                         },
                         {
                           "value": 7,
@@ -5231,7 +5294,7 @@
                           "4 são as datas: 29, 30, 1 e 2. Os dias são os pulos.",
                           "",
                           "Fez 29 − 2: o mês virou.",
-                          "São só 3 pulos: 30, 1 e 2.",
+                          "Abril acaba no dia 30. Conte os pulos de novo.",
                           "31 é quanto tem um mês grande."
                         ]
                       }
@@ -5383,8 +5446,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A Debinha achou o 3 por 6, de contorno 18, e diz que é o menor. Prove: ache todos os retângulos com 18 quadradinhos.",
-                    "hints": ["Comece com largura 1."],
+                    "prompt": "Com 18 quadradinhos, faça todos os retângulos. Qual tem o menor contorno?",
+                    "hints": ["Comece com largura 1.", "Que larguras você testou? Falta alguma?"],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "perimetro",
@@ -5399,7 +5462,7 @@
                         "itens": [
                           "Achar um com 18 já prova",
                           "Porque 18 é par",
-                          "Testei todas as larguras até 3"
+                          "Testei 1, 2 e 3. A 4 e a 5 não fecham, e a 6 repete a 3"
                         ]
                       }
                     },
@@ -5411,7 +5474,7 @@
                         "falas": [
                           "Achar um não prova. Precisa ver todos.",
                           "Ser par não prova. A lista completa prova.",
-                          "Contornos 38, 22 e 18. Testou todos: o 3 por 6 é o menor!"
+                          "Os contornos são 38, 22 e 18. As larguras 4 e 5 não fecham, e a 6 repete o 3 por 6. O menor é 18!"
                         ]
                       },
                       "explanation": "1 por 18, 2 por 9 e 3 por 6: o menor contorno é 18."
@@ -5437,7 +5500,10 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "O retângulo 3 por 4 tem contorno 14. O Dedé diz: tirar um quadradinho sempre diminui o contorno. Vale sempre?",
-                    "hints": ["Experimente tirar o quadradinho de um canto."],
+                    "hints": [
+                      "Experimente tirar o quadradinho de um canto.",
+                      "Conte os palitos que saíram e os que entraram."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "perimetro",
@@ -5536,7 +5602,7 @@
                           "Contou deitado e em pé como diferentes.",
                           "12 são os quadradinhos.",
                           "",
-                          "Faltou um: 1 por 12, 2 por 6 e 3 por 4.",
+                          "Faltou um. Teste as larguras 1, 2, 3 e 4.",
                           "Com largura 5 sobra quadradinho: não fecha."
                         ]
                       }
@@ -5723,7 +5789,10 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Agora do maior para o menor. Toque nos números.",
-                    "hints": ["O milhar é igual em todos. Vá para a casa seguinte."],
+                    "hints": [
+                      "O milhar é igual em todos. Vá para a casa seguinte.",
+                      "Do 2034 ao 2040 são 6. E do 2040 ao 2043?"
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "aula_exp_ano",
@@ -6015,7 +6084,10 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "O sapo só salta de 60 em 60. Leve-o até a bandeira e conte os saltos.",
-                    "hints": ["Conte em voz alta a cada salto."],
+                    "hints": [
+                      "Conte em voz alta a cada salto.",
+                      "Conte de novo: 60, 120, 180… até o 480."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "aula_exp_ano",
@@ -6300,7 +6372,10 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Monte três contas de mais que dão 500. 300 + 200 e 200 + 300 contam como a mesma.",
-                    "hints": ["Aumente um número e diminua o outro do mesmo tanto."],
+                    "hints": [
+                      "Aumente um número e diminua o outro do mesmo tanto.",
+                      "Faça a conta de cada lado do sinal e compare."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "aula_exp_ano",
@@ -6598,7 +6673,8 @@
                     "version": 1,
                     "prompt": "Invente um problema de compra com duas contas: 4 vezes 6, menos 5.",
                     "hints": [
-                      "Primeiro, quantas coisas e o preço de cada uma. Depois, o que diminui o total."
+                      "Primeiro, quantas coisas e o preço de cada uma. Depois, o que diminui o total.",
+                      "Ache o total das bolas. Depois tire o desconto."
                     ],
                     "kind": "faisca_game",
                     "config": {
@@ -6851,7 +6927,7 @@
           "Lógica, raciocínio e resolver problemas: pergunte como ela pensou depois de cada rodada."
         ],
         "professionalGuidance": [
-          "R1: Reparta 36 bolinhas em 4 partes iguais. → Isso! 36 dividido por 4 dá 9. E 4 vezes 9 são 36. R2: Reparta 27 estrelas em 3 partes iguais. → Isso! 27 cabe certinho. As outras 2 não dão uma para cada parte: sobram. R3: Um pacote dá 8 biscoitos para cada uma de 5 crianças. Se fossem 4 crianças, quantos cada uma ganharia? → Isso! 5 vezes 8 são 40. 40 para 4 crianças dá 10.",
+          "R1: Reparta 36 bolinhas em 4 partes iguais. → Isso! 36 dividido por 4 dá 9. E 4 vezes 9 são 36. R2: Reparta 27 estrelas em 3 partes iguais. → Isso! 27 cabe certinho. As outras 2 não dão uma para cada parte: sobram. R3: 5 crianças dividiram um pacote. Cada uma ganhou 8 biscoitos. E se fossem só 4 crianças? Quantos cada uma ganharia? → Isso! 5 vezes 8 são 40. 40 para 4 crianças dá 10.",
           "Objetivo olímpico: dividir em partes iguais, dobro, metade, triplo, terça parte e problema inventado (EF02MA08, EF03MA08 e 09); “ficou com a metade do que sobrou” na Mirim 1.",
           "Observe: As partes ficam iguais? Troca a quantidade de partes pela quantidade dentro de cada parte?"
         ],
@@ -6920,7 +6996,10 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Reparta 27 estrelas em 3 partes iguais.",
-                    "hints": ["Se chegarem mais 2, dá uma para cada parte?"],
+                    "hints": [
+                      "Dê uma para cada parte, até acabar.",
+                      "Chegaram mais 2 estrelas. Dá uma para cada parte?"
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "aula_exp_ano",
@@ -6963,7 +7042,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um pacote dá 8 biscoitos para cada uma de 5 crianças. Se fossem 4 crianças, quantos cada uma ganharia?",
+                    "prompt": "5 crianças dividiram um pacote. Cada uma ganhou 8 biscoitos. E se fossem só 4 crianças? Quantos cada uma ganharia?",
                     "hints": ["Descubra primeiro quantos biscoitos há no pacote."],
                     "kind": "faisca_game",
                     "config": {
@@ -7197,7 +7276,10 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "São 20 quadrados. Pinte a décima parte deles.",
-                    "hints": ["Reparta 20 em 10 partes iguais."],
+                    "hints": [
+                      "Reparta 20 em 10 partes iguais.",
+                      "Quantas vezes esse pedaço cabe no inteiro?"
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "aula_exp_ano",
@@ -7439,7 +7521,10 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Quatro caixas abertas. Leve cada uma ao sólido que ela forma.",
-                    "hints": ["Comece pelas que têm círculo ou triângulo."],
+                    "hints": [
+                      "Comece pelas que têm círculo ou triângulo.",
+                      "Olhe um de cada vez: tem parte redonda? Termina numa ponta?"
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "aula_exp_ano",
@@ -7475,7 +7560,7 @@
                         ],
                         "unico": true
                       },
-                      "depois": "Quais destes são prismas?",
+                      "depois": "Prisma tem duas faces iguais, uma em cada ponta, e lados retangulares. Quais destes são prismas?",
                       "cartas": ["cubo e bloco retangular", "cone e cilindro", "pirâmide e cone"]
                     },
                     "solution": {
@@ -7510,7 +7595,10 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Quantos vértices tem cada sólido? Vértice é o canto onde as arestas se encontram.",
-                    "hints": ["Conte também os cantos escondidos atrás."],
+                    "hints": [
+                      "Conte também os cantos escondidos atrás.",
+                      "Conte as de cima, as de baixo e as que ligam as duas."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "aula_exp_ano",
@@ -7759,7 +7847,7 @@
           "Lógica, raciocínio e resolver problemas: pergunte como ela pensou depois de cada rodada."
         ],
         "professionalGuidance": [
-          "R1: Três lados, quatro lados ou mais? Separe as seis figuras. → Isso! Losango, trapézio e paralelogramo têm 4 lados. R2: Deslize a figura 5 casas para a direita e 1 para cima. → Isso! Só o lugar mudou. Lados, cantos e posição ficaram iguais: é uma translação. R3: Uma figura tem 2 fileiras com 2 quadradinhos. Quantos quadrados há nela, contando os de todos os tamanhos? → Isso! 4 pequenos e 1 grande: 5 quadrados.",
+          "R1: Três lados, quatro lados ou mais? Separe as seis figuras. → Isso! Losango, trapézio e paralelogramo têm 4 lados. R2: Deslize a figura 5 casas para a direita e 1 para cima. → Isso! Só o lugar mudou. Lados, cantos e posição ficaram iguais: é uma translação. R3: Quantos quadrados há nesta figura? Conte os pequenos e o grande. → Isso! 4 pequenos e 1 grande: 5 quadrados.",
           "Objetivo olímpico: figuras planas, lados paralelos e congruência (EF02MA15, EF03MA15 e 16); contar e compor figuras na Mirim 1 e no Canguru P.",
           "Observe: Muda o nome da figura quando ela está girada? Confere os lados e os cantos para dizer que duas figuras são iguais?"
         ],
@@ -7858,7 +7946,10 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Deslize a figura 5 casas para a direita e 1 para cima.",
-                    "hints": ["Leve uma casa por vez."],
+                    "hints": [
+                      "Leve uma casa por vez.",
+                      "Compare as duas: o tamanho, a forma e o lugar."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "aula_exp_ano",
@@ -7903,7 +7994,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma figura tem 2 fileiras com 2 quadradinhos. Quantos quadrados há nela, contando os de todos os tamanhos?",
+                    "prompt": "Quantos quadrados há nesta figura? Conte os pequenos e o grande.",
                     "hints": ["Não esqueça o quadrado grande."],
                     "kind": "faisca_game",
                     "config": {
@@ -8141,7 +8232,10 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Dobrei o papel na linha deitada e fiz 3 furos. Marque os outros.",
-                    "hints": ["Conte as casas até a dobra."],
+                    "hints": [
+                      "Conte as casas até a dobra.",
+                      "Com uma dobra, 3 furos viram 6. E com mais uma dobra?"
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "aula_exp_ano",
@@ -8433,7 +8527,10 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "É de noite. Leia os ponteiros e acerte o relógio digital.",
-                    "hints": ["De noite, some 12: 7 horas viram 19."],
+                    "hints": [
+                      "De noite, some 12: 7 horas viram 19.",
+                      "Volte 35 minutos e chegue às 19:00. Quantos ainda faltam voltar?"
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "aula_exp_ano",
@@ -8688,7 +8785,10 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Iguale a balança: 3 quilos e 250 gramas.",
-                    "hints": ["Quatro pesos de 250 gramas formam 1 quilo."],
+                    "hints": [
+                      "Quatro pesos de 250 gramas formam 1 quilo.",
+                      "São 2 gramas. Junte os miligramas de cada um."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "aula_exp_ano",
@@ -8708,7 +8808,7 @@
                           }
                         ]
                       },
-                      "depois": "Um rótulo diz: 2 g de sal. Quantos miligramas são?",
+                      "depois": "1 grama tem 1000 miligramas. No rótulo há 2 gramas de sal. Quantos miligramas são?",
                       "cartas": ["200", "2000", "1002"]
                     },
                     "solution": {
@@ -8742,7 +8842,10 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Encha o balde de 3 litros com potes de 500 mL.",
-                    "hints": ["Dois potes fazem 1 litro."],
+                    "hints": [
+                      "Dois potes fazem 1 litro.",
+                      "Em cada pote de 500 mL cabem 2 copos de 250 mL."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "aula_exp_ano",
@@ -9040,7 +9143,10 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Ponha 10 bolas. As duas cores precisam ter a mesma chance.",
-                    "hints": ["Reparta as 10 bolas entre as duas cores."],
+                    "hints": [
+                      "Reparta as 10 bolas entre as duas cores.",
+                      "A bola volta para o saco. A mesma cor pode sair de novo?"
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "aula_exp_ano",
@@ -9299,7 +9405,10 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Quantas crianças do 2º ano escolheram bola? Toque no número da tabela.",
-                    "hints": ["Ache a linha da bola e desça pela coluna do 2º ano."],
+                    "hints": [
+                      "Ache a linha da bola e desça pela coluna do 2º ano.",
+                      "Desça pela coluna do 3º ano e procure o maior número."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "aula_exp_ano",
@@ -9360,7 +9469,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Monte o gráfico das frutas. Depois pense no que mudaria.",
-                    "hints": ["Some 3 só na coluna da banana."],
+                    "hints": ["Conte uma fruta de cada vez.", "Some 3 só na coluna da banana."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "aula_exp_ano",

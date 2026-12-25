@@ -85,7 +85,7 @@ describe('catálogo do Explorador Intermediário, acampamento 2', () => {
         const start = createFaiscaGameState(config)
         expect(parseFaiscaGameState(config, start)).toEqual(start)
         expect(isFaiscaGameAnswered(config, start)).toBe(false)
-        expect(item.hints).toHaveLength(1)
+        expect([1, 2, 3]).toContain(item.hints.length)
         // A pergunta do cartão do I06 é a do protótipo (25 palavras); as outras, até 22.
         expect(item.prompt.split(/\s+/).length).toBeLessThanOrEqual(25)
         const definition = ActivityInteractionDefinitionSchema.parse({
@@ -170,14 +170,14 @@ describe('I05 A fita do metro e o troco', () => {
     expect(decides(item, { postas: [0] }, { postas: [0, 1] })).toBe(false)
   })
 
-  test('R2 (conferir): “Está certo” devolve o porquê; o troco certo é contado na reta', () => {
+  test('R2 (conferir): “Está certo” pede para mostrar; o troco certo é contado na reta', () => {
     const item = at(5, 1)
     expect(decides(item, {}, { veredito: 'certo' })).toBe(true)
     expect(check(item, { veredito: 'certo' })).toEqual({
       result: 'not_yet',
-      feedback: 'Conte do 37 até o 50 com as moedas.',
+      feedback: 'Isso! Agora mostre: conte do 37 até o 50 com as moedas.',
       summary: 'Disse que está certo.',
-      marks: ['reta'],
+      marks: ['placa-certa'],
     })
     // “Não está” só libera as moedas.
     expect(decides(item, {}, { veredito: 'errado' })).toBe(false)
@@ -190,7 +190,7 @@ describe('I05 A fita do metro e o troco', () => {
     ).toBe(true)
     expect(check(item, { veredito: 'errado', moedas: [2, 1, 10] })).toMatchObject({
       result: 'passed',
-      feedback: 'Três até o 40, dez até o 50: o troco é 13 reais, não 23.',
+      feedback: 'Três até o 40, dez até o 50: o troco é 13 reais. O Dedé acertou!',
     })
     // Dois jeitos de montar o troco valem.
     expect(check(item, { veredito: 'certo', moedas: [1, 2, 5, 5] })).toMatchObject({

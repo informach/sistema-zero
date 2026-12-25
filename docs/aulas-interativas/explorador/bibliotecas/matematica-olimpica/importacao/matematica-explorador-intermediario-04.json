@@ -448,7 +448,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Em cada jogada, o sapo pula 10 e escorrega 2. O Dedé diz: depois de 4 jogadas, ele está no 40. Está certo?",
+                    "prompt": "Em cada jogada, o sapo pula 10 e escorrega 2. O Dedé diz: depois de 4 jogadas, ele está no 32. Está certo?",
                     "hints": ["Uma jogada é ir 10 e voltar 2."],
                     "kind": "faisca_game",
                     "config": {
@@ -460,7 +460,7 @@
                       "end": 40,
                       "placa": {
                         "quem": "dede",
-                        "texto": "depois de 4 jogadas, o sapo está no 40."
+                        "texto": "depois de 4 jogadas, o sapo está no 32."
                       },
                       "options": [32, 40, 36, 8]
                     },
@@ -470,7 +470,7 @@
                       "whys": [
                         {
                           "value": 40,
-                          "text": "Esse é o do Dedé: ele esqueceu os escorregões."
+                          "text": "Faltaram os escorregões: em cada jogada ele volta 2."
                         },
                         {
                           "value": 36,
@@ -481,8 +481,9 @@
                           "text": "Oito é quanto ele anda em cada jogada."
                         }
                       ],
-                      "agree": "Faça as jogadas e veja onde ele para.",
-                      "explanation": "Cada jogada anda 8. Quatro jogadas: 32. O Dedé esqueceu os escorregões!"
+                      "agree": "Isso! Agora mostre: faça as 4 jogadas.",
+                      "falaCerta": true,
+                      "explanation": "Cada jogada anda 8. Quatro jogadas: 32. O Dedé acertou!"
                     }
                   }
                 },
@@ -1067,7 +1068,10 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "A Lia tem 35 figurinhas. O Téo tem 12 a mais que ela. Primeiro monte a barra do Téo.",
-                    "hints": ["Primeiro descubra quanto o Téo tem."],
+                    "hints": [
+                      "Primeiro descubra quanto o Téo tem.",
+                      "Junte primeiro as dezenas das duas barras. Depois, as unidades."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "doispassos",
@@ -1310,7 +1314,10 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Ponha as duas fitas no metro. As duas juntas chegam a 1 metro? Quanto falta?",
-                    "hints": ["Ponha a azul no zero e a rosa logo depois dela."],
+                    "hints": [
+                      "Ponha a azul no zero e a rosa logo depois dela.",
+                      "Primeiro vá do 83 até o 90. Depois, até o 100."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "metro",
@@ -1365,7 +1372,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O lanche custa 37 reais. A Debinha pagou com 50. O Dedé, no caixa, deu 23 de troco. Está certo?",
+                    "prompt": "O lanche custa 37 reais. A Debinha pagou com 50. O Dedé, no caixa, deu 13 de troco. Está certo?",
                     "hints": ["Complete primeiro até o 40."],
                     "kind": "faisca_game",
                     "config": {
@@ -1377,13 +1384,14 @@
                       },
                       "placa": {
                         "quem": "dede",
-                        "texto": "o troco é 23 reais."
+                        "texto": "o troco é 13 reais."
                       }
                     },
                     "solution": {
                       "mechanic": "metro",
-                      "porque": "Conte do 37 até o 50 com as moedas.",
-                      "explanation": "Três até o 40, dez até o 50: o troco é 13 reais, não 23."
+                      "porque": "Isso! Agora mostre: conte do 37 até o 50 com as moedas.",
+                      "falaCerta": true,
+                      "explanation": "Três até o 40, dez até o 50: o troco é 13 reais. O Dedé acertou!"
                     }
                   }
                 },
@@ -1451,7 +1459,7 @@
                         "reasons": [
                           "Fez 335 menos 3. Mas 3 metros são 300 centímetros!",
                           "",
-                          "De 300 até 335 são 35.",
+                          "De 335 até 400 são 65. Mas 3 metros são 300 centímetros.",
                           "Somou. A pergunta é quanto uma tem a mais.",
                           "Olhou só o último algarismo."
                         ]
@@ -2177,7 +2185,10 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Ponha cada ficha na tabela: a camiseta diz a turma, a fruta diz a coluna.",
-                    "hints": ["Some cada coluna antes de comparar."],
+                    "hints": [
+                      "Olhe a camiseta para achar a turma. Depois procure a coluna da fruta.",
+                      "Some cada coluna antes de comparar."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "pesquisa",
@@ -2537,7 +2548,10 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Os sacos são iguais. Tire o mesmo dos dois lados até sobrar um saco sozinho.",
-                    "hints": ["Primeiro tire um saco de cada lado."],
+                    "hints": [
+                      "Primeiro tire um saco de cada lado.",
+                      "O saco sozinho pesa o mesmo que os cubos do outro prato. Conte os cubos."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "trocas",
@@ -3104,7 +3118,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "De um retângulo de 8 por 5, cortei um pedaço de 3 por 2. A Debinha diz que sobraram 40. Está certo?",
+                    "prompt": "De um retângulo de 8 por 5, cortei um pedaço de 3 por 2. A Debinha diz que sobraram 34. Está certo?",
                     "hints": ["Conte as fileiras de 8."],
                     "kind": "faisca_game",
                     "config": {
@@ -3114,7 +3128,7 @@
                       "pedaco": [3, 2],
                       "placa": {
                         "quem": "debinha",
-                        "texto": "sobraram 40."
+                        "texto": "sobraram 34."
                       },
                       "options": [34, 40, 6, 46]
                     },
@@ -3124,7 +3138,7 @@
                       "whys": [
                         {
                           "value": 40,
-                          "text": "Esse é o da Debinha: ela esqueceu o pedaço."
+                          "text": "Quarenta é o retângulo inteiro. Falta tirar o pedaço."
                         },
                         {
                           "value": 6,
@@ -3135,7 +3149,9 @@
                           "text": "Somou o pedaço em vez de tirar."
                         }
                       ],
-                      "explanation": "Cinco fileiras de 8 são 40. Menos o pedaço de 6: 34."
+                      "agree": "Isso! Agora mostre: conte o retângulo e tire o pedaço.",
+                      "falaCerta": true,
+                      "explanation": "Cinco fileiras de 8 são 40. Menos o pedaço de 6: 34. A Debinha acertou!"
                     }
                   }
                 },
@@ -3773,7 +3789,10 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Toque numa caixa para pôr uma bola. Ponha o máximo de bolas sem nenhuma caixa ficar com 4.",
-                    "hints": ["Espalhe igual: 3 em cada."],
+                    "hints": [
+                      "Espalhe igual: 3 em cada.",
+                      "Cada caixa já tem 3. Onde a próxima bola pode cair?"
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "certeza",
@@ -3867,7 +3886,7 @@
                           "",
                           "Vinte é cada caixa com 4: dá com menos.",
                           "Quatro bolas podem ir para caixas diferentes.",
-                          "Passou: com 16 já é certo."
+                          "Com 21 funciona, mas dá com menos."
                         ]
                       }
                     }
@@ -5041,7 +5060,7 @@
                           "Fez conta de número comum. Uma hora tem 60 minutos, não 100!",
                           "",
                           "Das 8h35 às 9h são 25 minutos, não 15.",
-                          "Conte de novo: 25 até as 9h, 60 até as 10h, mais 10.",
+                          "Passou. Das 8h35 às 10h35 já são 120 minutos, e ela termina antes.",
                           "Olhou só os minutos."
                         ]
                       }
@@ -5226,7 +5245,10 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Com 12 quadradinhos, faça todos os retângulos. Mude a largura e guarde cada um no álbum.",
-                    "hints": ["Tente larguras 1, 2, 3…"],
+                    "hints": [
+                      "Tente larguras 1, 2, 3…",
+                      "Compare quantos palitos cada retângulo do álbum tem em volta."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "melhor",
@@ -6053,7 +6075,10 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "De 203, tire 85. Não há dezenas: abra 1 centena.",
-                    "hints": ["A centena vira 10 dezenas. Abra uma delas em 10 unidades."],
+                    "hints": [
+                      "A centena vira 10 dezenas. Abra uma delas em 10 unidades.",
+                      "Junte o que saiu com o que sobrou. Tem que voltar ao 203."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "aula_exp_ano",
@@ -6353,7 +6378,10 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Monte 4 vezes 3.",
-                    "hints": ["Quatro fileiras com 3 em cada uma."],
+                    "hints": [
+                      "Quatro fileiras com 3 em cada uma.",
+                      "8 fileiras são duas vezes 4 fileiras."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "aula_exp_ano",
@@ -6772,7 +6800,10 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Invente um problema para a conta 30 dividido por 5.",
-                    "hints": ["O total vem primeiro. Depois, em quantas partes repartir."],
+                    "hints": [
+                      "O total vem primeiro. Depois, em quantas partes repartir.",
+                      "Junte as 5 partes iguais. Tem que voltar ao 30."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "aula_exp_ano",
@@ -7079,7 +7110,10 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Agora a mesma barra tem 10 partes iguais. Pinte a décima parte.",
-                    "hints": ["Mais partes na mesma barra: cada uma fica maior ou menor?"],
+                    "hints": [
+                      "Décima parte: uma das dez partes iguais.",
+                      "Mais partes na mesma barra: cada uma fica maior ou menor?"
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "aula_exp_ano",
@@ -7380,7 +7414,10 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Só faces planas ou com parte redonda? Separe os sólidos.",
-                    "hints": ["Passe o dedo em volta. Ele faz curva?"],
+                    "hints": [
+                      "Passe o dedo em volta. Ele faz curva?",
+                      "Conte a base e depois os triângulos em volta dela."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "aula_exp_ano",
@@ -7721,7 +7758,10 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Deslize a figura 4 casas para a direita e 1 para baixo.",
-                    "hints": ["Leve uma casa por vez, sempre com o mesmo caminho."],
+                    "hints": [
+                      "Leve uma casa por vez, sempre com o mesmo caminho.",
+                      "Compare as duas: o tamanho e a forma mudaram?"
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "aula_exp_ano",
@@ -8014,7 +8054,10 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Dobrei o papel ao meio e fiz 3 furos. Marque os furos do outro lado.",
-                    "hints": ["Conte as casas de cada furo até a dobra."],
+                    "hints": [
+                      "Conte as casas de cada furo até a dobra.",
+                      "Conte os furos dos dois lados da dobra."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "aula_exp_ano",
@@ -8296,7 +8339,10 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "É de tarde. Leia os ponteiros e acerte o relógio digital.",
-                    "hints": ["O ponteiro pequeno está quase no 5. O grande está no 10."],
+                    "hints": [
+                      "O ponteiro pequeno está quase no 5. O grande está no 10.",
+                      "Depois do meio-dia, tire 12 das horas."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "aula_exp_ano",
@@ -8503,7 +8549,7 @@
           "Lógica, raciocínio e resolver problemas: pergunte como ela pensou depois de cada rodada."
         ],
         "professionalGuidance": [
-          "R1: Iguale a balança: 2 quilos e 500 gramas. → Isso! 1 grama tem 1000 miligramas. O sal de um biscoito é tão pouco que vem em miligramas. R2: Junte fitas até ficar do tamanho de 5 centímetros. → Isso! 5 centímetros são 50 milímetros. R3: Uma garrafa tem 2 litros. Quantos copos de 250 mL ela enche? → Isso! 4 copos por litro: 8 copos em 2 litros.",
+          "R1: Iguale a balança: 2 quilos e 500 gramas. → Isso! 2 quilos são 2000 gramas. Com mais 500, são 2500 gramas. R2: Junte fitas até ficar do tamanho de 5 centímetros. → Isso! 5 centímetros são 50 milímetros. R3: Uma garrafa tem 2 litros. Quantos copos de 250 mL ela enche? → Isso! 4 copos por litro: 8 copos em 2 litros.",
           "Objetivo olímpico: comprimento, capacidade e massa com as unidades usuais (EF02MA16 e 17, EF03MA17 a 21); km, m, cm, kg e g no Canguru P.",
           "Observe: Escolhe a unidade que combina com o que está medindo? Põe tudo na mesma unidade antes de comparar?"
         ],
@@ -8536,7 +8582,10 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Iguale a balança: 2 quilos e 500 gramas.",
-                    "hints": ["Meio quilo são 500 gramas."],
+                    "hints": [
+                      "Meio quilo são 500 gramas.",
+                      "Um quilo tem 1000 gramas. E dois quilos?"
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "aula_exp_ano",
@@ -8556,18 +8605,18 @@
                           }
                         ]
                       },
-                      "depois": "No rótulo do biscoito, quanto sal faz sentido?",
-                      "cartas": ["90 quilos", "90 gramas", "90 miligramas"]
+                      "depois": "Quantos gramas pesa o pacote de 2 quilos e meio?",
+                      "cartas": ["250", "2005", "2500"]
                     },
                     "solution": {
                       "mechanic": "aula_exp_ano",
                       "resposta": 2,
                       "porques": [
-                        "Noventa quilos é o peso de uma pessoa grande.",
-                        "Seriam muitas colheradas de sal num biscoito.",
+                        "Um quilo só já tem 1000 gramas.",
+                        "Meio quilo são 500 gramas, não 5.",
                         ""
                       ],
-                      "explanation": "Isso! 1 grama tem 1000 miligramas. O sal de um biscoito é tão pouco que vem em miligramas."
+                      "explanation": "Isso! 2 quilos são 2000 gramas. Com mais 500, são 2500 gramas."
                     }
                   }
                 },
@@ -8590,7 +8639,10 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Junte fitas até ficar do tamanho de 5 centímetros.",
-                    "hints": ["Cada centímetro tem 10 milímetros."],
+                    "hints": [
+                      "Junte uma fita de cada vez, até chegar ao fim da medida.",
+                      "Cada centímetro tem 10 milímetros. Conte de 10 em 10."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "aula_exp_ano",
@@ -8813,7 +8865,7 @@
           "Lógica, raciocínio e resolver problemas: pergunte como ela pensou depois de cada rodada."
         ],
         "professionalGuidance": [
-          "R1: Ponha 6 bolas. As três cores precisam ter a mesma chance. → Isso! Duas de cada cor: a mesma chance para todas. R2: Ponha 8 bolas. Verde pode sair, mas com menos chance que azul. → Isso! Improvável quase nunca acontece. Impossível não pode acontecer. R3: Jogo um dado de 6 faces. O que é mais provável? → Isso! 1, 2, 3, 4 e 5 servem: são 5 das 6 faces.",
+          "R1: Ponha 6 bolas. As três cores precisam ter a mesma chance. → Isso! Duas de cada cor: a mesma chance para todas. R2: Ponha 8 bolas. Verde pode sair, mas com menos chance que azul. → Isso! Há mais bolas azuis. Com 99 azuis e 1 verde, sair a verde seria improvável: quase nunca acontece. R3: Jogo um dado de 6 faces. O que é mais provável? → Isso! 1, 2, 3, 4 e 5 servem: são 5 das 6 faces.",
           "Objetivo olímpico: o que é certo, provável, pouco provável e impossível (EF02MA21, EF03MA25).",
           "Observe: Diz “é certo” quando só há mais chance? Conta as bolas de cada cor ou escolhe a cor preferida?"
         ],
@@ -8883,7 +8935,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Ponha 8 bolas. Verde pode sair, mas com menos chance que azul.",
-                    "hints": ["Menos chance não é nenhuma."],
+                    "hints": ["Menos chance não é nenhuma.", "Conte as bolas de cada cor."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "aula_exp_ano",
@@ -8894,18 +8946,18 @@
                         "regra": "menos",
                         "cor": 1
                       },
-                      "depois": "Num pote com 99 bolas verdes e 1 azul, sair azul é…",
-                      "cartas": ["impossível", "muito provável", "improvável"]
+                      "depois": "Neste saco, qual cor tem mais chance?",
+                      "cartas": ["verde", "as duas igual", "azul"]
                     },
                     "solution": {
                       "mechanic": "aula_exp_ano",
                       "resposta": 2,
                       "porques": [
-                        "Há uma azul no pote. Ela pode sair.",
-                        "Quase todas são verdes.",
+                        "Há menos bolas verdes do que azuis.",
+                        "Seria igual com o mesmo número de bolas das duas cores.",
                         ""
                       ],
-                      "explanation": "Isso! Improvável quase nunca acontece. Impossível não pode acontecer."
+                      "explanation": "Isso! Há mais bolas azuis. Com 99 azuis e 1 verde, sair a verde seria improvável: quase nunca acontece."
                     }
                   }
                 },
@@ -9127,7 +9179,8 @@
                     "version": 1,
                     "prompt": "Quantas crianças do 3º ano escolheram peixe? Toque no número da tabela.",
                     "hints": [
-                      "Siga a linha do peixe e a coluna do 3º ano até elas se encontrarem."
+                      "Siga a linha do peixe e a coluna do 3º ano até elas se encontrarem.",
+                      "Ache os dois números na coluna do 3º ano. Quanto falta de um para o outro?"
                     ],
                     "kind": "faisca_game",
                     "config": {
@@ -9183,7 +9236,10 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "A turma votou na fruta do lanche. Monte o gráfico.",
-                    "hints": ["Não escolheu banana: escolheu outra fruta."],
+                    "hints": [
+                      "Conte uma fruta de cada vez.",
+                      "Não escolheu banana: escolheu outra fruta. Some as outras."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "aula_exp_ano",
@@ -9514,7 +9570,10 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Trace o caminho da entrada até a saída. Passe pelo bebedouro e pela mesa.",
-                    "hints": ["Toque num quadradinho vizinho de cada vez e desvie das árvores."],
+                    "hints": [
+                      "Toque num quadradinho vizinho de cada vez e desvie das árvores.",
+                      "Comece no bebedouro e ande até a mesa. Para que lados você foi?"
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "aula_exp_ano",

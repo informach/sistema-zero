@@ -97,7 +97,7 @@ describe('catálogo do Explorador Intermediário, acampamento 4', () => {
         expect(parseFaiscaGameState(config, start)).toEqual(start)
         expect(isFaiscaGameAnswered(config, start)).toBe(false)
         expect(item.prompt.split(/\s+/).length).toBeLessThanOrEqual(22)
-        expect(item.hints).toHaveLength(1)
+        expect([1, 2, 3]).toContain(item.hints.length)
         const definition = ActivityInteractionDefinitionSchema.parse({
           version: ACTIVITY_INTERACTION_VERSION,
           kind: 'faisca_game',

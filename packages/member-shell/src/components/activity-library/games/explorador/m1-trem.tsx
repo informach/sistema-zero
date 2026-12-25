@@ -8,17 +8,7 @@ import {
 import { type ReactNode, useState } from 'react'
 import { cn } from '../../../../lib/cn'
 import { useFaiscaDrag } from '../faisca-game-kit'
-import {
-  BALOO,
-  BotaoDaCena,
-  COR,
-  em,
-  Frase,
-  NUNITO,
-  Quadro,
-  SOMBRA_ERRADO,
-  useRetrato,
-} from './m1-pecas'
+import { BALOO, BotaoDaCena, COR, em, NUNITO, Quadro, SOMBRA_ERRADO, useRetrato } from './m1-pecas'
 import type { ExploradorGameProps } from './tipos'
 
 /**
@@ -207,9 +197,6 @@ function Trem({
   return (
     <div ref={medida}>
       <Quadro largura={W} altura={H}>
-        <Frase tamanho={retrato ? 26 : 30} style={em(retrato ? 22 : 28, retrato ? 12 : 22)}>
-          {`Complete o trem até o vagão ${wagons.length}.`}
-        </Frase>
         <BotaoDaCena
           label={blocos ? 'Tirar marcas' : 'Marcar blocos'}
           disabled={disabled}
@@ -524,10 +511,6 @@ function Reta({ config, play, disabled, marks, onPlay, onSay }: ExploradorGamePr
   return (
     <div ref={medida}>
       <Quadro largura={W} altura={H}>
-        <Frase
-          tamanho={retrato ? 26 : 30}
-          style={retrato ? em(22, 12, 456) : em(28, 22)}
-        >{`O sapo pula de ${line.step} em ${line.step}. Complete os buracos.`}</Frase>
         <svg
           aria-hidden="true"
           width={W}
@@ -770,26 +753,14 @@ export function TremCartao({
     </g>
   )
   const nomes = mostra.map((shape, i) => `vagão ${i + 1} ${TREM_SHAPE_NAMES[shape]}`).join(', ')
-  const bloco = (tremBlock(given) ?? given).map((shape) => TREM_SHAPE_NAMES[shape])
   return (
     <svg
       role="img"
       aria-label={`Um trem: ${nomes}, depois reticências e o vagão ${cars} com um ponto de interrogação.`}
-      viewBox="0 0 1104 262"
+      viewBox="0 67 1104 195"
       className="h-auto w-full"
     >
-      <rect x="0" y="0" width="1104" height="262" rx="22" fill={COR.fundo} />
-      <text
-        x="552"
-        y="44"
-        textAnchor="middle"
-        fontFamily="Nunito, sans-serif"
-        fontWeight="900"
-        fontSize="28"
-        fill={COR.tinta}
-      >
-        {`${bloco.map((nome, i) => (i ? nome : nome.charAt(0).toUpperCase() + nome.slice(1))).join(', ')} se repetem. Que figura está no vagão ${cars}?`}
-      </text>
+      <rect y="67" width="1104" height="195" rx="22" fill={COR.fundo} />
       <path d="M20 212 L1084 212" stroke="#8a5a2b" strokeWidth="5" />
       <path d="M120 150 L1010 150" stroke={COR.tinta} strokeWidth="4" />
       {mostra.map((shape, i) =>

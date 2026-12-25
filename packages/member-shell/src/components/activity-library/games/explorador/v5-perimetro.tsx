@@ -1,6 +1,7 @@
 'use client'
 
 import type { FaiscaGameConfigOf } from '@sistemazero/core/activity-games'
+import { exploradorPrimeiroAPlaca } from '@sistemazero/core/activity-games/explorador/base'
 import {
   perimetroBorda,
   perimetroChave,
@@ -13,6 +14,7 @@ import { type CSSProperties, type ReactNode, useState } from 'react'
 import { cn } from '../../../../lib/cn'
 import { em, extenso, maiuscula, Quadro, useRetrato } from './m1-pecas'
 import { M5_ANEL_ERRO, M5_COR, M5_NUNITO, M5_TEXTO } from './m5-pecas'
+import { usePedidoDaVez } from './pedido-da-vez'
 import { PlacaConferir } from './placa-conferir'
 import { PainelPorque, porqueAberto } from './porque'
 import type { ExploradorGameProps } from './tipos'
@@ -367,32 +369,31 @@ function Retangulos({
   })
   const n = play.album.length
   const aviso = config.aviso
-  const banner = aviso
-    ? aviso.texto
-    : `Com ${area} quadradinhos, ache todos os retângulos e guarde no álbum.`
 
   return (
     <div ref={medida} className="overflow-hidden">
       <Quadro largura={L.W} altura={H} fundo="transparent" borda={false}>
-        <div
-          className="flex items-center bg-white"
-          style={{
-            ...(retrato ? em(8, 4, 350, 64) : em(676, 12, 450)),
-            gap: retrato ? 10 : 14,
-            borderRadius: retrato ? 18 : 22,
-            padding: retrato ? '6px 10px 6px 8px' : '10px 12px',
-            boxShadow: `0 0 0 3px ${M5_COR.linha}`,
-            boxSizing: 'border-box',
-          }}
-        >
-          {aviso ? <Foto quem={aviso.quem} size={retrato ? 44 : 72} /> : null}
-          <span
-            className="min-w-0 flex-1"
-            style={{ ...BALOO, fontWeight: 700, fontSize: retrato ? 15 : 22, color: TINTA }}
+        {aviso ? (
+          <div
+            className="flex items-center bg-white"
+            style={{
+              ...(retrato ? em(8, 4, 350, 64) : em(676, 12, 450)),
+              gap: retrato ? 10 : 14,
+              borderRadius: retrato ? 18 : 22,
+              padding: retrato ? '6px 10px 6px 8px' : '10px 12px',
+              boxShadow: `0 0 0 3px ${M5_COR.linha}`,
+              boxSizing: 'border-box',
+            }}
           >
-            {banner}
-          </span>
-        </div>
+            <Foto quem={aviso.quem} size={retrato ? 44 : 72} />
+            <span
+              className="min-w-0 flex-1"
+              style={{ ...BALOO, fontWeight: 700, fontSize: retrato ? 15 : 22, color: TINTA }}
+            >
+              {aviso.texto}
+            </span>
+          </div>
+        ) : null}
         <Botao
           label="Largura menos um"
           onClick={() => largura(-1)}
@@ -553,6 +554,11 @@ function Malha({ config, play, disabled, marks, mode = 'play', onPlay, onDecide,
   const decidir = onDecide ?? onPlay
   const bloqueado = disabled || mode === 'still'
   const placaAberta = Boolean(config.placa) && play.veredito === null
+  usePedidoDaVez(
+    config.placa && !placaAberta
+      ? 'Tire um quadradinho da borda e conte o contorno. Ele diminui sempre?'
+      : null,
+  )
   const porqueVisivel = Boolean(config.porque) && porqueAberto(marks, play.porque)
   const tirado = play.tirado
   const antes = perimetroContorno(grade, null)
@@ -577,7 +583,7 @@ function Malha({ config, play, disabled, marks, mode = 'play', onPlay, onDecide,
   const tirar = (i: number) => {
     if (bloqueado) return
     if (placaAberta) {
-      onSay('Primeiro diga: vale sempre ou não vale?')
+      onSay(exploradorPrimeiroAPlaca(config.placa))
       return
     }
     if (porqueVisivel) {
@@ -717,7 +723,6 @@ function Malha({ config, play, disabled, marks, mode = 'play', onPlay, onDecide,
       <span style={{ ...NUNITO, fontSize: grande ? 19 : 13, color: '#46536e' }}>palitos</span>
     </div>
   )
-  const lembrete = 'Tire um quadradinho da borda. O contorno diminui sempre?'
 
   return (
     <div ref={medida} className="overflow-hidden">
@@ -742,19 +747,6 @@ function Malha({ config, play, disabled, marks, mode = 'play', onPlay, onDecide,
             >
               Antes: {antes}
             </span>
-            {!placaAberta && !porqueVisivel ? (
-              <span
-                style={{
-                  ...BALOO,
-                  ...em(8, 316, 350),
-                  fontSize: 18,
-                  lineHeight: 1.15,
-                  color: M5_COR.funda,
-                }}
-              >
-                {lembrete}
-              </span>
-            ) : null}
           </>
         ) : !placaAberta ? (
           <>
@@ -773,17 +765,6 @@ function Malha({ config, play, disabled, marks, mode = 'play', onPlay, onDecide,
                 {antes}
               </span>
             </div>
-            <span
-              style={{
-                ...BALOO,
-                ...em(676, 218, 450),
-                fontSize: 26,
-                lineHeight: 1.12,
-                color: M5_COR.funda,
-              }}
-            >
-              {lembrete}
-            </span>
           </>
         ) : null}
         {verDesfazer ? (
@@ -886,42 +867,19 @@ function PerimetroFigura({ config }: Readonly<{ config: Config }>) {
   const q2 = 'O deitado e o em pé contam como um.'
   const label = `${q1} ${q2} ${maiuscula(extenso(area))} quadradinhos soltos.`
   const W = retrato ? 342 : 1104
-  const H = retrato ? 236 : 262
+  const Y = retrato ? 69 : 75
+  const H = (retrato ? 236 : 262) - Y
   const s = retrato ? 30 : 48
-  const linhas: readonly { y: number; texto: string }[] = retrato
-    ? [
-        { y: 22, texto: `Com ${area} quadradinhos, quantos` },
-        { y: 42, texto: 'retângulos diferentes dá para montar?' },
-        { y: 62, texto: q2 },
-      ]
-    : [
-        { y: 40, texto: q1 },
-        { y: 76, texto: q2 },
-      ]
   return (
     <div ref={medida} className="overflow-hidden">
       <svg
         role="img"
         aria-label={label}
-        viewBox={`0 0 ${W} ${H}`}
+        viewBox={`0 ${Y} ${W} ${H}`}
         className="mx-auto block h-auto w-full"
         style={{ maxWidth: W }}
       >
-        <rect width={W} height={H} rx={retrato ? 18 : 22} style={{ fill: M5_COR.fundo }} />
-        {linhas.map(({ y, texto }) => (
-          <text
-            key={y}
-            x={W / 2}
-            y={y}
-            textAnchor="middle"
-            fontWeight="900"
-            fontSize={retrato ? 15 : 26}
-            fill={TINTA}
-            style={{ fontFamily: M5_NUNITO }}
-          >
-            {texto}
-          </text>
-        ))}
+        <rect y={Y} width={W} height={H} rx={retrato ? 18 : 22} style={{ fill: M5_COR.fundo }} />
         {soltos(area, retrato).map(([x, y, giro]) => (
           <rect
             key={`${x}-${y}`}

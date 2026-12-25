@@ -223,9 +223,6 @@ function Jarras({ config, play, disabled, marks, onPlay, onSay }: ExploradorGame
           </div>
         </div>
         <div className="flex w-[220px] flex-col items-center gap-8 pb-24 @max-[933px]/jarras:w-auto @max-[933px]/jarras:flex-row @max-[933px]/jarras:pb-0">
-          <span className="w-[220px]" style={{ ...BALOO_M4, fontSize: 32 }}>
-            Qual jarra guarda mais suco?
-          </span>
           <div
             className="flex h-[170px] w-[180px] flex-col items-center justify-center gap-1.5 rounded-3xl bg-white"
             style={{ boxShadow: `0 0 0 3px ${M4.borda}` }}
@@ -453,9 +450,6 @@ function Medida({
           )}
           {config.options && mode !== 'toy' && (!clipes || todos) ? (
             <div className="flex flex-wrap items-center gap-x-8 gap-y-3">
-              <span className="w-[220px]" style={{ ...BALOO_M4, fontSize: 30 }}>
-                {clipes ? 'Quantos clipes mede a fita?' : 'Com borrachas, quantas?'}
-              </span>
               <CartasM4
                 options={config.options}
                 value={play.answer}
@@ -483,7 +477,7 @@ export function jarrasFigura(config: Config) {
   return (
     <FiguraM4
       label={`Uma fita do tamanho de ${length} palitos. Cada palito tem o tamanho de ${per} clipes.`}
-      pergunta={`A fita mede ${length} palitos. Quantos clipes ela mede?`}
+      topo={7}
     >
       <g fill="#e8c27a" stroke="#8a5a2b" strokeWidth="3">
         {Array.from({ length }, (_, i) => (

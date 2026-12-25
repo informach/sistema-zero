@@ -229,8 +229,16 @@ const figurinhas = defineExplorador(
       const tens = Math.floor(solution.answer / 10)
       // Trocou dezenas e unidades (43, 7): os envelopes acendem; esqueceu as soltas (30): elas.
       const marks = [`carta-${answer}`, answer === tens * 10 ? 'soltas' : 'envelopes']
+      // Quem respondeu sem guardar nada ainda não viu os envelopes cheios.
+      const guardou = (play.packed ?? []).some((count, i) => i >= (config.full ?? 0) && count > 0)
+      if (!guardou && (config.loose ?? 0) >= 10)
+        return xnotYet(
+          'Guarde primeiro de 10 em 10. Depois conte os envelopes cheios.',
+          `Carta ${answer}.`,
+          marks,
+        )
       return xnotYet(
-        why ?? 'Conte os envelopes de dez e depois as soltas.',
+        why ?? 'Olhe de novo: os envelopes cheios vêm antes das soltas.',
         `Carta ${answer}.`,
         marks,
       )

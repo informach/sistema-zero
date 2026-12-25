@@ -103,13 +103,17 @@ test('as 51 rodadas validam no servidor, sem gabarito no conteúdo infantil', ()
       expect(evaluateFaiscaGame(config, solution, start).result).toBe('not_yet')
       if (config.card) {
         expect(config.card.options).toHaveLength(5)
+        const recados = new Set<string>()
         for (let choice = 0; choice < 5; choice++) {
           const end = { ...start, choice, tested: true }
           expect(faiscaGameDecides(config, start, end)).toBe(false)
-          expect(evaluateFaiscaGame(config, solution, end).result).toBe(
-            choice === solution.card?.answer ? 'passed' : 'not_yet',
-          )
+          const conferida = evaluateFaiscaGame(config, solution, end)
+          expect(conferida.result).toBe(choice === solution.card?.answer ? 'passed' : 'not_yet')
+          recados.add(conferida.feedback)
+          expect(round.hints).not.toContain(conferida.feedback)
         }
+        // Cada alternativa tem o seu recado.
+        expect(recados.size).toBe(5)
         continue
       }
       for (const [i, rule] of solution.rules.entries())
@@ -178,7 +182,11 @@ test('cada parte é conferida antes da seguinte: errada, volta com o recado dela
         if (solution.rules[i]?.accepted.some((row) => row[0] === k)) continue
         const errada = conferir(i, [...certas.slice(0, i), [k]])
         expect(errada.marks).toEqual([`etapa-${i}`])
-        expect(errada.feedback).toBe(solution.rules[i]?.hint ?? '')
+        const regra = solution.rules[i]
+        expect(errada.feedback).toBe(regra?.enganos?.[k] ?? regra?.hint ?? '')
+        // O recado do erro não repete a dica daquela parte.
+        if (config.steps.length === 1 || rounds[0].hints.length === config.steps.length)
+          expect(rounds[0].hints).not.toContain(errada.feedback)
         erros++
       }
     }

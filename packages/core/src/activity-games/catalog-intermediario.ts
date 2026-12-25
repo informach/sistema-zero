@@ -194,7 +194,7 @@ export const FAISCA_INTERMEDIARIO_ACTIVITIES: readonly FaiscaCatalogActivity[] =
         },
       ),
       round(
-        'No fim da viagem há seis pessoas. Na última parada entraram duas e ninguém saiu. Quantas havia antes?',
+        'Agora há seis pessoas no ônibus. Duas acabaram de entrar. Quantas havia antes?',
         'Volte o filme: tire do ônibus as duas que entraram.',
         {
           mechanic: 'barquinho',
@@ -250,7 +250,7 @@ export const FAISCA_INTERMEDIARIO_ACTIVITIES: readonly FaiscaCatalogActivity[] =
         },
       ),
       round(
-        'Uma melancia pesa o mesmo que três maçãs. Duas melancias pesam o mesmo que quantas maçãs?',
+        'Uma melancia pesa como três maçãs. Quantas maçãs pesam como duas melancias?',
         'Cada melancia vale três maçãs. Conte de três em três.',
         {
           mechanic: 'balanca',
@@ -706,7 +706,7 @@ export const FAISCA_INTERMEDIARIO_ACTIVITIES: readonly FaiscaCatalogActivity[] =
     home: 'Seis pequenos podem ser menos que quatro grandes: o número depende do bloco. Meçam a mesa com palmos de tamanhos diferentes.',
     rounds: [
       round(
-        'Cubra a fita de cima com blocos pequenos e a de baixo com grandes. Quantos grandes couberam?',
+        'Cubra as duas fitas com blocos.',
         'Ponha os blocos um depois do outro, sem buraco.',
         {
           mechanic: 'medir',
@@ -997,7 +997,7 @@ export const FAISCA_INTERMEDIARIO_ACTIVITIES: readonly FaiscaCatalogActivity[] =
         },
       ),
       round(
-        'Arrume o saquinho para estrela e lua terem a MESMA chance. Toque para tirar ou pôr.',
+        'Deixe o mesmo tanto de estrelas e de luas no saquinho.',
         'Tire estrelas ou ponha luas até ficar o mesmo tanto.',
         {
           mechanic: 'sorteio',
@@ -1013,7 +1013,7 @@ export const FAISCA_INTERMEDIARIO_ACTIVITIES: readonly FaiscaCatalogActivity[] =
         },
       ),
       round(
-        'No saquinho há três luas e uma estrela. Sem olhar, quantas preciso tirar para ter CERTEZA de pegar a estrela?',
+        'Olhe o saquinho. Vou tirar sem olhar. Quantas peças tiro para a estrela sair com certeza?',
         'Pense no azar: e se saírem todas as luas antes?',
         {
           mechanic: 'sorteio',
@@ -1081,7 +1081,7 @@ export const FAISCA_INTERMEDIARIO_ACTIVITIES: readonly FaiscaCatalogActivity[] =
         },
       ),
       round(
-        'Cada sorvete tem um sabor e uma cobertura. Há três sabores e duas coberturas. Quantos sorvetes diferentes?',
+        'Escolha um sabor e uma cobertura. Quantos sorvetes diferentes dá para fazer?',
         'Um sabor de cada vez, com cada cobertura.',
         {
           mechanic: 'combinacoes',

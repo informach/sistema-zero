@@ -879,8 +879,6 @@ export function CasasGameC({
             round={round}
             onSay={onSay}
             disabled={disabled || mode === 'still'}
-            mostre="Mostre dois jeitos diferentes que obedecem à pista. Arrume e guarde."
-            entaoMostre="Então mostre! Arrume os bichos obedecendo à pista e guarde."
           />
         </div>
       ) : null}

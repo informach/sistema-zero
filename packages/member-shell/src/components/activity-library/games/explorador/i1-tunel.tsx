@@ -10,6 +10,7 @@ import { type ReactNode, useEffect, useState } from 'react'
 import { cn } from '../../../../lib/cn'
 import { AcaoI, CartasI, QuadroI } from './i1-pecas'
 import { BALOO, COR, em, NUNITO, useRetrato } from './m1-pecas'
+import { usePedidoDaVez } from './pedido-da-vez'
 import { PlacaConferir } from './placa-conferir'
 import type { ExploradorGameProps } from './tipos'
 
@@ -245,7 +246,7 @@ function Trem({
   )
 
   const fig = (k: number) => tunelFigura(pattern, k)
-  const chegou = `Chegou na bandeira! Quantas ${FIGURA[ask].plural} há nos ${flag} vagões?`
+  const chegou = `Chegou na bandeira! Agora conte as ${FIGURA[ask].plural}.`
   function depois(cars: number) {
     if (toy) return onSay(`${cars} vagões.`)
     if (cars > flag) onSay('Passou da bandeira: tire o último vagão.')
@@ -396,20 +397,7 @@ function Trem({
         <span aria-hidden="true" style={em(L.lx, L.ly)}>
           <Locomotiva {...F.loco} />
         </span>
-        <span
-          aria-hidden="true"
-          style={{
-            ...BALOO,
-            ...em(L.qx, L.qy, L.qw),
-            fontSize: F.fq,
-            lineHeight: 1.12,
-            color: COR.noite,
-          }}
-        >
-          {toy
-            ? `Em qual vagão há um ${FIGURA[ask].nome}? Toque do ${config.window?.[0]} ao ${config.window?.[1]}.`
-            : `Quantas ${FIGURA[ask].plural} há nos ${flag} primeiros vagões?`}
-        </span>
+
         <div
           aria-hidden="true"
           style={{
@@ -534,8 +522,8 @@ const SAPO = {
     H: 500,
     x0: 66,
     u: 25.5,
-    y1: 334,
-    y2: 334,
+    y1: 320,
+    y2: 320,
     alto: 100,
     baixo: 34,
     sapo: [70, 60],
@@ -553,15 +541,15 @@ const SAPO = {
     H: 548,
     x0: 24,
     u: 16,
-    y1: 258,
-    y2: 370,
+    y1: 250,
+    y2: 362,
     alto: 52,
     baixo: 22,
     sapo: [44, 38],
     q: { x: 8, y: 6, fs: 19 },
     placa: { x: 8, y: 42, w: 350 },
-    b: { x: 8, y: 412, w: 170 },
-    c: { x: 8, y: 484, w: 80, h: 62, fs: 34, gap: 10 },
+    b: { x: 8, y: 404, w: 170 },
+    c: { x: 8, y: 476, w: 80, h: 62, fs: 34, gap: 10 },
     mfs: 17,
     my: 16,
     risco: [7, 13, 4, 3],
@@ -635,14 +623,14 @@ function Sapo({ config, play, disabled, marks, onPlay, onSay }: ExploradorGamePr
   }
   function umaJogada() {
     if (disabled) return
-    if (jogadas >= plays) return onSay(`Já foram as ${plays} jogadas. Onde o sapo parou?`)
+    if (jogadas >= plays) return onSay(`Já foram as ${plays} jogadas. Olhe onde o sapo parou.`)
     const a = pos + jump
     const c = a - slip
     onPlay({ ...play, jogadas: jogadas + 1 })
     setPulo(true)
     onSay(
       jogadas + 1 === plays
-        ? `${['', 'Uma', 'Duas', 'Três', 'Quatro', 'Cinco', 'Seis'][plays]} jogadas! Onde o sapo parou?`
+        ? `${['', 'Uma', 'Duas', 'Três', 'Quatro', 'Cinco', 'Seis'][plays]} jogadas! Olhe onde o sapo parou.`
         : `Pulou até o ${a} e escorregou até o ${c}.`,
     )
   }
@@ -714,26 +702,14 @@ function Sapo({ config, play, disabled, marks, onPlay, onSay }: ExploradorGamePr
   const onde = pulo ? pos + slip : pos
   const fp = ponto(onde)
   const [fw, fh] = L.sapo
-  const d40 = ponto(end)
+  // A bandeirinha com o nome fica no número que ele disse (o último da fala).
+  const dito = ponto(Number(/(\d+)\D*$/.exec(config.placa?.texto ?? '')?.[1] ?? end))
   const chegou = play.veredito != null
+  usePedidoDaVez(chegou ? 'Mostre com o sapo. Em que número ele para?' : null)
   const C = L.c
   return (
     <div ref={medida}>
       <QuadroI largura={L.W} altura={L.H} corte={retrato ? 38 : 0}>
-        <span
-          aria-hidden="true"
-          style={{
-            ...BALOO,
-            ...em(L.q.x, L.q.y, L.W - 2 * L.q.x),
-            fontSize: L.q.fs,
-            lineHeight: 1.12,
-            color: COR.noite,
-          }}
-        >
-          {retrato
-            ? `Cada jogada: pula ${jump} e escorrega ${slip}.`
-            : `Cada jogada: o sapo pula ${jump} para a frente e escorrega ${slip}.`}
-        </span>
         <svg
           aria-hidden="true"
           width={L.W}
@@ -772,7 +748,7 @@ function Sapo({ config, play, disabled, marks, onPlay, onSay }: ExploradorGamePr
           aria-hidden="true"
           style={{
             ...NUNITO,
-            ...em(d40.x - L.pino / 1.6, d40.y + L.pino, (L.pino / 1.6) * 2),
+            ...em(dito.x - L.pino / 1.6, dito.y + L.pino, (L.pino / 1.6) * 2),
             textAlign: 'center',
             padding: '2px 0',
             borderRadius: 10,
@@ -946,23 +922,11 @@ export function TunelCartao({
   const q2 = `Em qual vagão há um ${FIGURA[ask].nome}?`
   const seq = Array.from({ length: shown }, (_, i) => tunelFigura(pattern, i + 1))
   const aria = `${q1} ${q2} Vagões de 1 a ${shown}: ${seq.map((item) => FIGURA[item].nome).join(', ')}; depois reticências e ${tampados.length} vagões tampados: ${tampados.join(', ')}.`
-  const texto = {
-    fontFamily: 'Nunito, sans-serif',
-    fontWeight: 900,
-    textAnchor: 'middle' as const,
-    fill: COR.tinta,
-  }
   if (retrato)
     return (
       <div ref={medida}>
-        <svg role="img" aria-label={aria} viewBox="0 0 342 236" className="h-auto w-full">
-          <rect width="342" height="236" rx="18" fill={COR.fundo} />
-          <text x="171" y="26" {...texto} fontSize="17">
-            {q1}
-          </text>
-          <text x="171" y="49" {...texto} fontSize="17">
-            {q2}
-          </text>
+        <svg role="img" aria-label={aria} viewBox="0 47 342 189" className="h-auto w-full">
+          <rect y="47" width="342" height="189" rx="18" fill={COR.fundo} />
           {seq.map((item, i) => vagaoSvg(14 + i * 54, 64, item, i + 1, 48, 15))}
           <g fill={COR.noite}>
             <circle cx="24" cy="174" r="5" />
@@ -975,9 +939,8 @@ export function TunelCartao({
     )
   return (
     <div ref={medida}>
-      <svg role="img" aria-label={aria} viewBox="0 0 1104 262" className="h-auto w-full">
-        <rect width="1104" height="262" rx="22" fill={COR.fundo} />
-        <text x="552" y="46" {...texto} fontSize="28">{`${q1} ${q2}`}</text>
+      <svg role="img" aria-label={aria} viewBox="0 57 1104 205" className="h-auto w-full">
+        <rect y="57" width="1104" height="205" rx="22" fill={COR.fundo} />
         <path d="M20 172 L1084 172" stroke="#8a5a2b" strokeWidth="5" />
         <g transform="translate(24 92)">
           <Locomotiva w={96} h={82} />

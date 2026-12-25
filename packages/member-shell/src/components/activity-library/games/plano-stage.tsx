@@ -1,7 +1,9 @@
 'use client'
 import {
+  type EtapaDoPlano,
   type FaiscaGameConfigOf,
   faltaNoPlano,
+  NOMES_DO_PLANO,
   PARTE_CERTA,
 } from '@sistemazero/core/activity-games'
 import {
@@ -17,9 +19,10 @@ import {
 import { useEffect, useState } from 'react'
 import { ZappyStill } from '../../lesson-ui/mascot'
 import { ZappyOuvirButton } from '../../zappy-ouvir-button'
-import { FaiscaCardOptions } from './faisca-card'
+import { FaiscaCardOptions, leituraDoCartao } from './faisca-card'
 import type { GameStageProps } from './faisca-game-stage'
 import { PlanoDemo, PlanoGame } from './plano-game'
+import { useRecadoDoErro } from './recado-do-erro'
 
 const guidance = {
   cesta: 'Toque para colocar ou devolver.',
@@ -27,8 +30,18 @@ const guidance = {
   comparar: 'Toque em duas opções para comparar.',
   escolha: 'Toque em uma figura.',
   prever: 'Mostre o seu palpite.',
-  transferir: 'Arraste ou toque no destino.',
-  dividir: 'Toque na moeda e no destino.',
+  transferir: 'Arraste ou toque no lugar que vai receber.',
+  dividir: 'Toque na moeda e no lugar de guardar.',
+}
+
+/** As figuras da parte, lidas em voz alta: “A: maçã e sorvete. B: banana e sorvete.” */
+function leituraDaParte(part: EtapaDoPlano): string[] {
+  if (part.mode === 'cesta' || part.mode === 'plano' || part.mode === 'dividir') return []
+  return part.options.map(({ label, pieces }) =>
+    /^[A-E]$/.test(label)
+      ? `${label}: ${pieces.map(({ icon }) => NOMES_DO_PLANO[icon].toLowerCase()).join(' e ')}.`
+      : `${label}.`,
+  )
 }
 
 /** A primeira parte que ainda não passou, marcada pela conferência (`etapa-<i>`). */
@@ -69,23 +82,31 @@ export function PlanoStage({
   useEffect(() => {
     if (result) setSaid(null)
   }, [result])
-  if (state.play.mechanic !== 'planejamento') return null
   const checked = !delayed && !toy ? result : undefined
+  const marcadaAgora = checked?.result === 'not_yet' ? etapaMarcada(checked.marks) : null
+  const parteDaDica = marcadaAgora ?? (state.play.mechanic === 'planejamento' ? state.play.step : 0)
+  /** Na rodada com mais de uma parte, cada parte tem a sua dica. */
+  const dicas =
+    config.steps.length > 1 && hints.length === config.steps.length
+      ? hints.slice(parteDaDica, parteDaDica + 1)
+      : hints
+  const retorno = useRecadoDoErro(checked, dicas)
+  if (state.play.mechanic !== 'planejamento') return null
   const passed = checked?.result === 'passed'
-  const marcada = checked?.result === 'not_yet' ? etapaMarcada(checked.marks) : null
-  const play = marcada === null ? state.play : { ...state.play, step: marcada }
+  const play = marcadaAgora === null ? state.play : { ...state.play, step: marcadaAgora }
   const part = config.steps[play.step],
     move = play.moves[play.step]
   if (!part || !move) return null
   /** Passou de parte: a de antes está certa, e a nova ainda está por fazer. É avanço, não engano. */
   const seguiu = checked?.marks?.includes(PARTE_CERTA) ?? false
   const card = config.card
-  const asked = toy && card ? card.toyPrompt : play.step === 0 ? prompt : part.ask
+  const pergunta = toy && card ? card.toyPrompt : play.step === 0 ? prompt : part.ask
   /** A pergunta fica no alto do balão o tempo todo. O recado entra embaixo dela. */
-  const dito = said?.texto === part.ask ? null : said
-  const recado = dito?.texto ?? checked?.feedback ?? null
+  const dito = said?.texto === part.ask || said?.texto === pergunta ? null : said
+  const recado = dito?.texto ?? retorno
   const resposta = dito ? dito.tipo : recado ? (passed || seguiu ? 'certa' : 'quase') : undefined
-  const pergunta = recado && !(toy && card) ? part.ask : asked
+  /** A parte já feita sobe com ✓, e a de agora fica logo embaixo. */
+  const antes = play.step > 0 ? config.steps[play.step - 1] : undefined
   const locked = disabled || readOnly || passed
   const still = Boolean(card && !toy)
   const next = config.steps[play.step + 1]
@@ -134,18 +155,23 @@ export function PlanoStage({
         </button>
         <div data-status={seguiu ? 'passed' : checked?.result}>
           <div className="min-w-0 flex-1">
-            <p
-              className={recado && !seguiu ? 'mb-2 text-base font-bold text-slate-700' : undefined}
-            >
-              {pergunta}
-            </p>
+            {antes && <small className="block">✓ {antes.ask}</small>}
+            <p>{pergunta}</p>
             <div role="status" data-resposta={resposta}>
               {recado && <p>{recado}</p>}
             </div>
           </div>
           <ZappyOuvirButton
             key={`${pergunta} ${recado}`}
-            textos={recado ? [recado, pergunta] : [pergunta]}
+            textos={[
+              ...(recado ? [recado] : []),
+              ...(passed
+                ? []
+                : [
+                    pergunta,
+                    ...(still && card ? [leituraDoCartao(config, card)] : leituraDaParte(part)),
+                  ]),
+            ]}
             rotulo="Ouvir o Zappy"
           />
         </div>
@@ -179,10 +205,8 @@ export function PlanoStage({
                   disabled={locked}
                   marks={marks}
                   onChoose={(choice) => {
+                    say(null)
                     onChange({ ...state, choice })
-                    const option = card.options[choice]
-                    if (option?.kind === 'compra') say(option.label)
-                    if (option?.kind === 'numero') say(String(option.value))
                   }}
                 />
               )}
@@ -225,7 +249,7 @@ export function PlanoStage({
                   onClick={() => {
                     if (play !== state.play) onChange({ ...state, play })
                     if (hintCount < hints.length) onHint()
-                    say(hints[Math.min(hintCount, hints.length - 1)] ?? asked, 'dica')
+                    say(dicas[Math.min(hintCount, dicas.length - 1)] ?? pergunta, 'dica')
                   }}
                 >
                   <Lightbulb color="#b45309" />
@@ -283,7 +307,7 @@ export function PlanoStage({
                   onClick={() => (falta ? say(falta, 'quase') : onCheck())}
                 >
                   <Check />
-                  Pronto!
+                  Conferir
                 </button>
               )}
             </>

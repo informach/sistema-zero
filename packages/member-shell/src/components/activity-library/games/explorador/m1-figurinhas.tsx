@@ -119,9 +119,7 @@ function Loja({
         `Fechou mais um envelope! Conte: ${extenso(cheios)} dezenas e ${extenso(resto)} soltas. Volte ao cartão e escolha.`,
       )
     else if (resto < 10)
-      onSay(
-        `${maiuscula(extenso(cheios))} envelopes cheios! As que sobraram não fecham outro. Quantas figurinhas há?`,
-      )
+      onSay(`${maiuscula(extenso(cheios))} envelopes cheios! As que sobraram não fecham outro.`)
     else onSay('Fechou! Dez figurinhas.')
   }
 
@@ -318,20 +316,7 @@ function Loja({
             {packed.map((count, k) => envelope(count, k, { height: envH - 6 }, 40))}
           </div>
           {temCartas ? (
-            <div style={em(6, envRows * (envH + 18) + 8)}>
-              <span
-                style={{
-                  ...NUNITO,
-                  fontSize: 22,
-                  color: COR.noite,
-                  display: 'block',
-                  marginBottom: 14,
-                }}
-              >
-                Quantas figurinhas?
-              </span>
-              {cartas(98, 100, 46)}
-            </div>
+            <div style={em(6, envRows * (envH + 18) + 8)}>{cartas(98, 100, 46)}</div>
           ) : null}
         </Quadro>
       </Cena>
@@ -782,21 +767,10 @@ export function FigurinhasCartao({
     <svg
       role="img"
       aria-label={`${maiuscula(extenso(envelopes))} envelopes com dez figurinhas cada e ${soltas} figurinhas soltas.`}
-      viewBox="0 0 1104 262"
+      viewBox="0 53 1104 209"
       className="h-auto w-full"
     >
-      <rect x="0" y="0" width="1104" height="262" rx="22" fill={COR.fundo} />
-      <text
-        x="552"
-        y="44"
-        textAnchor="middle"
-        fontFamily="Nunito, sans-serif"
-        fontWeight="900"
-        fontSize="28"
-        fill={COR.tinta}
-      >
-        {`Qual número tem ${envelopes} dezenas e ${soltas} unidades?`}
-      </text>
+      <rect y="53" width="1104" height="209" rx="22" fill={COR.fundo} />
       <g fontFamily="'Baloo 2', sans-serif" fontWeight="800" fontSize="34" fill={COR.noite}>
         {Array.from({ length: envelopes }, (_, i) => (
           // biome-ignore lint/suspicious/noArrayIndexKey: envelopes iguais

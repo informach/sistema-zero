@@ -12,10 +12,16 @@ import type { FaiscaCardOption, FaiscaGameConfig, FaiscaGameSolution } from './s
  */
 const round = (
   prompt: string,
-  hint: string,
+  /** A dica; com mais de uma parte na rodada, uma lista: a da primeira, a da segunda… */
+  hint: string | readonly string[],
   config: FaiscaGameConfig,
   solution: FaiscaGameSolution,
-): FaiscaCatalogRound => ({ prompt, hints: [hint], config, solution })
+): FaiscaCatalogRound => ({
+  prompt,
+  hints: typeof hint === 'string' ? [hint] : hint,
+  config,
+  solution,
+})
 
 const numbers = (...values: number[]): FaiscaCardOption[] =>
   values.map((value) => ({ kind: 'numero', value }))
@@ -239,7 +245,7 @@ export const EXPLORADOR_M3_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
         {
           mechanic: 'cobrir',
           answer: 1,
-          explanation: 'Isso! A larga tem 7 quadradinhos. A alta tem só 6.',
+          explanation: 'Isso! A laranja tem 7 quadradinhos. A azul tem só 6.',
         },
       ),
       round(
@@ -293,7 +299,10 @@ export const EXPLORADOR_M3_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
       ),
       round(
         'Cada figura tem um quadrado de palitos a mais. Monte a figura 4: toque nos tracejados.',
-        'O quadrado novo usa o palito do vizinho. Quantos palitos ele precisa?',
+        [
+          'O quadrado novo usa o palito do vizinho. Quantos palitos ele precisa?',
+          'Olhe a tabela: 4, 7, 10. Quantos palitos chegam a cada figura?',
+        ],
         {
           mechanic: 'torres',
           stage: 'desenho',

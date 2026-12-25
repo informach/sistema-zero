@@ -21,6 +21,7 @@ import {
   m3Extenso,
   m3Maiuscula,
 } from './m3-pecas'
+import { usePedidoDaVez } from './pedido-da-vez'
 import type { ExploradorGameProps } from './tipos'
 
 /**
@@ -410,6 +411,7 @@ function Palitos({ config, play, disabled, marks, onPlay }: ExploradorGameProps<
   const alvo = config.target
   const lugares = exploradorTorresSticks(alvo)
   const pronto = play.sticks.length === lugares.total
+  usePedidoDaVez(pronto && config.options ? `Quantos palitos tem a figura ${alvo}?` : null)
   const mexer = (k: number) => {
     const sticks = play.sticks.includes(k)
       ? play.sticks.filter((s) => s !== k)
@@ -800,7 +802,7 @@ export function figuraTorres(config: Config): ReactNode {
   return (
     <M3FiguraCartao
       label={`Figuras de bolinhas em forma de V. ${valores.map((n, i) => `Figura ${i + 1} tem ${n} bolinhas`).join(', ')}. Quantas na figura ${config.target}?`}
-      pergunta={`${valores.map((n, i) => (i ? `Figura ${i + 1}: ${n}` : `Figura 1: ${n} bolinhas`)).join('. ')}. E a figura ${config.target}?`}
+      topo={39}
     >
       {prontas.map((n, i) => (
         <g key={n}>

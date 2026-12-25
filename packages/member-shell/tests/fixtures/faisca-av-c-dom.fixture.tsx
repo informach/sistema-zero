@@ -394,7 +394,7 @@ test('12 R2: a placa, as duas fotos que faltam; foto incompleta e a do álbum', 
   const game = await mount(round(12, 1))
   await expect(game.tap('Gato')).rejects.toThrow('Botão desligado')
   await game.tap('Não está')
-  expect(game.said.at(-1)).toBe('Mostre! Monte uma foto que falta e toque em Foto.')
+  expect(game.said.at(-1)).toBe('Vamos descobrir juntos!')
   await game.tap('Foto')
   expect(game.said.at(-1)).toBe('Ponha os três bichos nos lugares 1, 2 e 3.')
   // A fila 1-0-2 (cachorro, gato, coelho) já está no álbum.

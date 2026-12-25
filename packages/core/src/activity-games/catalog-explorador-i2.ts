@@ -13,10 +13,16 @@ import type { FaiscaCardOption, FaiscaGameConfig, FaiscaGameSolution } from './s
  */
 const round = (
   prompt: string,
-  hint: string,
+  /** A dica; com mais de uma parte na rodada, uma lista: a da primeira, a da segunda… */
+  hint: string | readonly string[],
   config: FaiscaGameConfig,
   solution: FaiscaGameSolution,
-): FaiscaCatalogRound => ({ prompt, hints: [hint], config, solution })
+): FaiscaCatalogRound => ({
+  prompt,
+  hints: typeof hint === 'string' ? [hint] : hint,
+  config,
+  solution,
+})
 
 const numbers = (...values: number[]): FaiscaCardOption[] =>
   values.map((value) => ({ kind: 'numero', value }))
@@ -41,7 +47,10 @@ export const EXPLORADOR_I2_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
     rounds: [
       round(
         'Ponha as duas fitas no metro. As duas juntas chegam a 1 metro? Quanto falta?',
-        'Ponha a azul no zero e a rosa logo depois dela.',
+        [
+          'Ponha a azul no zero e a rosa logo depois dela.',
+          'Primeiro vá do 83 até o 90. Depois, até o 100.',
+        ],
         {
           mechanic: 'metro',
           stage: 'objeto',
@@ -62,18 +71,19 @@ export const EXPLORADOR_I2_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
         },
       ),
       round(
-        'O lanche custa 37 reais. A Debinha pagou com 50. O Dedé, no caixa, deu 23 de troco. Está certo?',
+        'O lanche custa 37 reais. A Debinha pagou com 50. O Dedé, no caixa, deu 13 de troco. Está certo?',
         'Complete primeiro até o 40.',
         {
           mechanic: 'metro',
           stage: 'desenho',
           troco: { preco: 37, pago: 50 },
-          placa: { quem: 'dede', texto: 'o troco é 23 reais.' },
+          placa: { quem: 'dede', texto: 'o troco é 13 reais.' },
         },
         {
           mechanic: 'metro',
-          porque: 'Conte do 37 até o 50 com as moedas.',
-          explanation: 'Três até o 40, dez até o 50: o troco é 13 reais, não 23.',
+          porque: 'Isso! Agora mostre: conte do 37 até o 50 com as moedas.',
+          falaCerta: true,
+          explanation: 'Três até o 40, dez até o 50: o troco é 13 reais. O Dedé acertou!',
         },
       ),
       round(
@@ -96,7 +106,7 @@ export const EXPLORADOR_I2_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
             reasons: reasons(
               'Fez 335 menos 3. Mas 3 metros são 300 centímetros!',
               '',
-              'De 300 até 335 são 35.',
+              'De 335 até 400 são 65. Mas 3 metros são 300 centímetros.',
               'Somou. A pergunta é quanto uma tem a mais.',
               'Olhou só o último algarismo.',
             ),
@@ -257,7 +267,10 @@ export const EXPLORADOR_I2_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
     rounds: [
       round(
         'Ponha cada ficha na tabela: a camiseta diz a turma, a fruta diz a coluna.',
-        'Some cada coluna antes de comparar.',
+        [
+          'Olhe a camiseta para achar a turma. Depois procure a coluna da fruta.',
+          'Some cada coluna antes de comparar.',
+        ],
         {
           mechanic: 'pesquisa',
           stage: 'objeto',

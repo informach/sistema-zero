@@ -131,7 +131,7 @@ export const FAISCA_FINANCAS_BASICO_ACTIVITIES: readonly FaiscaFinCatalogActivit
     ...stop(2, 'mercadinho-do-piquenique'),
     rounds: [
       round(
-        'Escolha duas coisas diferentes para o piquenique que dá para pagar com cinco moedinhas.',
+        'Escolha duas coisas diferentes. Elas juntas podem custar até cinco moedinhas.',
         'Some as bolinhas dos dois preços. Precisa dar cinco ou menos.',
         {
           mechanic: 'mercado',
@@ -262,7 +262,7 @@ export const FAISCA_FINANCAS_BASICO_ACTIVITIES: readonly FaiscaFinCatalogActivit
         },
       ),
       round(
-        'Agora tem preço! Três moedinhas e lugar para duas coisas do lanche.',
+        'Você tem três moedinhas. Compre duas coisas para o lanche. Doce fica para outra hora.',
         'Escolha comida que cabe nas três moedinhas.',
         {
           mechanic: 'mochila',
@@ -280,7 +280,10 @@ export const FAISCA_FINANCAS_BASICO_ACTIVITIES: readonly FaiscaFinCatalogActivit
           mechanic: 'mochila',
           needs: ['pao', 'maca'],
           notes: notes(
-            ['pirulito', 'O pirulito cabe nas moedinhas, mas não mata a fome.'],
+            [
+              'pirulito',
+              'O pirulito é um doce. Doce fica para outra hora. Troque por outra coisa do lanche.',
+            ],
             ['carrinho', 'O carrinho é para brincar: no lanche, a gente precisa comer.'],
           ),
           explanation: 'Pão e maçã: comida que cabe nas três moedinhas.',
@@ -380,7 +383,7 @@ export const FAISCA_FINANCAS_BASICO_ACTIVITIES: readonly FaiscaFinCatalogActivit
         },
       ),
       round(
-        'O carrinho custa três. Chega uma moedinha por dia, e o sorvete fica no caminho.',
+        'Junte três moedinhas para comprar o carrinho. Cuidado com o sorvete!',
         'Uma moedinha por dia: em quantos dias o cofrinho chega a três?',
         {
           mechanic: 'cofrinho',
@@ -401,7 +404,7 @@ export const FAISCA_FINANCAS_BASICO_ACTIVITIES: readonly FaiscaFinCatalogActivit
         'Conte de dois em dois: dois, quatro, seis… E o sete?',
         {
           mechanic: 'cofrinho',
-          income: [2, 2, 2, 2],
+          income: [2, 2, 2, 2, 2],
           target: 'bola',
           items: [{ id: 'bola', product: 'bola', price: 7 }],
           ask: 'dias',
@@ -458,7 +461,7 @@ export const FAISCA_FINANCAS_BASICO_ACTIVITIES: readonly FaiscaFinCatalogActivit
         },
       ),
       round(
-        'A festa é no terceiro dia. Junte quatro moedinhas para o bolo.',
+        'Junte quatro moedinhas para o bolo da festa.',
         'Guarde um dia de cada vez. Conte as moedinhas do cofrinho.',
         {
           mechanic: 'cofrinho',
@@ -482,7 +485,7 @@ export const FAISCA_FINANCAS_BASICO_ACTIVITIES: readonly FaiscaFinCatalogActivit
     ...stop(7, 'cada-moedinha-num-lugar'),
     rounds: [
       round(
-        'Cinco moedinhas e três potes. O suco pede duas e a pipa também. E o resto?',
+        'Ponha duas no pote do lanche e duas no pote do brincar. O que sobrar vai para o cofrinho.',
         'Encha primeiro o lanche e o brincar. O que sobrar vai para o cofrinho.',
         {
           mechanic: 'potes',
@@ -500,7 +503,7 @@ export const FAISCA_FINANCAS_BASICO_ACTIVITIES: readonly FaiscaFinCatalogActivit
         },
       ),
       round(
-        'Seis moedinhas. O pão pede duas e o pirulito uma. Guarde o resto!',
+        'Agora são seis. Ponha duas no pote do lanche e uma no pote do brincar. O que sobrar vai para o cofrinho.',
         'Depois do lanche e do brincar, conte as que sobraram para o cofrinho.',
         {
           mechanic: 'potes',
@@ -518,7 +521,7 @@ export const FAISCA_FINANCAS_BASICO_ACTIVITIES: readonly FaiscaFinCatalogActivit
         },
       ),
       round(
-        'Quatro moedinhas. A maçã pede duas e a pipa três: não dá para as duas hoje!',
+        'Você tem quatro moedinhas. Primeiro pague a maçã, que custa duas. Guarde o resto.',
         'O lanche vem primeiro. O que sobra pode ir para a pipa ou para o cofrinho.',
         {
           mechanic: 'potes',
@@ -672,7 +675,7 @@ export const FAISCA_FINANCAS_BASICO_ACTIVITIES: readonly FaiscaFinCatalogActivit
         'Conte de três em três: três, seis… E depois?',
         {
           mechanic: 'cofrinho',
-          income: [3, 3, 3],
+          income: [3, 3, 3, 3],
           target: 'carrinho',
           items: [{ id: 'carrinho', product: 'carrinho', price: 8 }],
           ask: 'dias',

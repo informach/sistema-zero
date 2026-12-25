@@ -1,6 +1,7 @@
 'use client'
 
 import type { FaiscaGameConfigOf } from '@sistemazero/core/activity-games'
+import { exploradorPrimeiroAPlaca } from '@sistemazero/core/activity-games/explorador/base'
 import {
   EXPLORADOR_GIROS_CICLO,
   type ExploradorGirosBota,
@@ -11,6 +12,7 @@ import {
 } from '@sistemazero/core/activity-games/explorador/v2'
 import { cn } from '../../../../lib/cn'
 import { useRetratoI2 } from './i2-comum'
+import { usePedidoDaVez } from './pedido-da-vez'
 import { PlacaConferir } from './placa-conferir'
 import type { ExploradorGameProps } from './tipos'
 import {
@@ -397,15 +399,15 @@ function Caminhos({ config, play, disabled, marks, onPlay, onDecide, onSay, retr
   const caminhos = config.caminhos ?? []
   const feitos = play.feitos ?? [0, 0]
   const liberado = play.veredito != null
+  usePedidoDaVez(liberado ? 'Faça os dois caminhos e compare. Ficou igual?' : null)
   const completo = (f: readonly number[]) => caminhos.every((c, i) => (f[i] ?? 0) >= c.length)
   const fim = completo(feitos)
   const decide = onDecide ?? onPlay
-  const quem = config.placa?.quem === 'dede' ? 'o Dedé' : 'a Debinha'
 
   function passo(cam: number, k: number) {
     if (disabled) return
     if (!liberado) {
-      onSay(`Primeiro responda: o que ${quem} diz vale sempre?`)
+      onSay(exploradorPrimeiroAPlaca(config.placa))
       return
     }
     if (fim) {
@@ -705,6 +707,7 @@ function Quadrado({ config, play, disabled, marks, onPlay, onDecide, onSay, retr
   const vezes = config.vezes ?? 100
   const reps = play.reps ?? 0
   const fechou = reps >= EXPLORADOR_GIROS_CICLO
+  usePedidoDaVez(fechou ? `Depois de ${vezes} repetições, onde o robô está?` : null)
   const lado = config.malha ?? 5
   const G = retrato ? { x: 45, y: 110, c: 60 } : { x: 60, y: 136, c: 96 }
   const cantos = exploradorGirosCantos(robo, anda)
@@ -724,15 +727,13 @@ function Quadrado({ config, play, disabled, marks, onPlay, onDecide, onSay, retr
   function umaRep() {
     if (disabled) return
     if (fechou) {
-      onSay(`O quadrado já fechou. Agora escolha: e com ${vezes}?`)
+      onSay('O quadrado já fechou. Agora escolha embaixo.')
       return
     }
     const agora = reps + 1
     onPlay({ ...play, reps: agora })
     if (agora === EXPLORADOR_GIROS_CICLO)
-      onSay(
-        `Voltou ao começo: ${EXPLORADOR_GIROS_CICLO} repetições fecham o quadrado. Depois de ${vezes} repetições, onde ele está?`,
-      )
+      onSay(`Voltou ao começo: ${EXPLORADOR_GIROS_CICLO} repetições fecham o quadrado.`)
     else
       onSay(
         agora === 1
@@ -854,61 +855,50 @@ function Quadrado({ config, play, disabled, marks, onPlay, onDecide, onSay, retr
         </div>
       ) : null}
       {fechou ? (
-        <>
-          <Rotulo
-            at={retrato ? P(24, 416) : P(600, 274)}
-            largura={retrato ? undefined : 540}
-            tamanho={retrato ? 19 : 26}
-          >
-            {retrato
-              ? `E depois de ${vezes} repetições?`
-              : `Depois de ${vezes} repetições, onde ele está?`}
-          </Rotulo>
-          <fieldset disabled={disabled} className="m-0 min-w-0 border-0 p-0">
-            <legend className="sr-only">Escolha uma carta</legend>
-            {NOMES_CANTO.map((txt, i) => {
-              const on = play.canto === i
-              const ruim = on && marks.has(`carta-${i}`)
-              const x = retrato ? 24 + (i % 2) * 172 : 600 + (i % 2) * 279
-              const y = retrato ? 448 + Math.floor(i / 2) * 104 : 356 + Math.floor(i / 2) * 110
-              return (
-                <button
-                  key={txt}
-                  type="button"
-                  aria-label={txt}
-                  aria-pressed={on}
-                  onClick={() => decide({ ...play, canto: i })}
-                  className={cn('transition active:translate-y-1', ruim && 'fg-wrong')}
-                  style={{
-                    ...P(x, y, retrato ? 150 : 265, 96),
-                    zIndex: 30,
-                    border: 0,
-                    borderRadius: retrato ? 20 : 22,
-                    background: ruim ? COR.vermelhoClaro : on ? COR.amareloClaro : '#fff',
-                    boxShadow: ruim
-                      ? '0 0 0 5px #cf3f36, 0 7px 0 5px #9e2a22'
-                      : on
-                        ? `0 0 0 5px ${COR.amarelo}, 0 7px 0 5px ${COR.amareloEscuro}`
-                        : '0 0 0 3px #d6deea, 0 7px 0 3px #b9c6d9',
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: retrato ? 6 : 12,
-                    padding: retrato ? '0 6px' : '0 12px',
-                    textAlign: 'left',
-                    fontFamily: BALOO,
-                    fontWeight: 800,
-                    fontSize: retrato ? 16 : 20,
-                    lineHeight: 1.05,
-                    color: VERDE.texto,
-                  }}
-                >
-                  <MiniQuadrado s={retrato ? 58 : 76} canto={i} />
-                  <span style={retrato ? { width: 70 } : undefined}>{txt}</span>
-                </button>
-              )
-            })}
-          </fieldset>
-        </>
+        <fieldset disabled={disabled} className="m-0 min-w-0 border-0 p-0">
+          <legend className="sr-only">Escolha uma carta</legend>
+          {NOMES_CANTO.map((txt, i) => {
+            const on = play.canto === i
+            const ruim = on && marks.has(`carta-${i}`)
+            const x = retrato ? 24 + (i % 2) * 172 : 600 + (i % 2) * 279
+            const y = retrato ? 448 + Math.floor(i / 2) * 104 : 356 + Math.floor(i / 2) * 110
+            return (
+              <button
+                key={txt}
+                type="button"
+                aria-label={txt}
+                aria-pressed={on}
+                onClick={() => decide({ ...play, canto: i })}
+                className={cn('transition active:translate-y-1', ruim && 'fg-wrong')}
+                style={{
+                  ...P(x, y, retrato ? 150 : 265, 96),
+                  zIndex: 30,
+                  border: 0,
+                  borderRadius: retrato ? 20 : 22,
+                  background: ruim ? COR.vermelhoClaro : on ? COR.amareloClaro : '#fff',
+                  boxShadow: ruim
+                    ? '0 0 0 5px #cf3f36, 0 7px 0 5px #9e2a22'
+                    : on
+                      ? `0 0 0 5px ${COR.amarelo}, 0 7px 0 5px ${COR.amareloEscuro}`
+                      : '0 0 0 3px #d6deea, 0 7px 0 3px #b9c6d9',
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: retrato ? 6 : 12,
+                  padding: retrato ? '0 6px' : '0 12px',
+                  textAlign: 'left',
+                  fontFamily: BALOO,
+                  fontWeight: 800,
+                  fontSize: retrato ? 16 : 20,
+                  lineHeight: 1.05,
+                  color: VERDE.texto,
+                }}
+              >
+                <MiniQuadrado s={retrato ? 58 : 76} canto={i} />
+                <span style={retrato ? { width: 70 } : undefined}>{txt}</span>
+              </button>
+            )
+          })}
+        </fieldset>
       ) : (
         <AcaoV
           label="Uma repetição"
@@ -1091,16 +1081,10 @@ export function GirosCartao({ config }: Readonly<{ config: FaiscaGameConfigOf<'g
         <svg
           role="img"
           aria-label={aria}
-          viewBox="0 0 342 236"
+          viewBox="0 81 342 155"
           className="mx-auto h-auto w-full max-w-[342px]"
         >
-          <rect width={342} height={236} rx={18} fill="#f2f8f4" />
-          {[
-            'A bota aponta para a direita. Gire',
-            'um quarto de volta, como o relógio,',
-            'e depois espelhe no espelho em pé.',
-            'Como fica a bota?',
-          ].map((l, i) => texto(171, 22 + i * 20, 16, l))}
+          <rect y={81} width={342} height={155} rx={18} fill="#f2f8f4" />
           <g transform="translate(20 104)">
             <BotaFigura cor={cor.cor} escura={cor.escura} />
           </g>
@@ -1121,15 +1105,8 @@ export function GirosCartao({ config }: Readonly<{ config: FaiscaGameConfigOf<'g
           </text>
         </svg>
       ) : (
-        <svg role="img" aria-label={aria} viewBox="0 0 1104 262" className="h-auto w-full">
-          <rect width={1104} height={262} rx={22} fill="#f2f8f4" />
-          {texto(
-            552,
-            38,
-            24,
-            'A bota aponta para a direita. Gire um quarto de volta, como o relógio,',
-          )}
-          {texto(552, 70, 24, 'e depois espelhe no espelho em pé. Como fica a bota?')}
+        <svg role="img" aria-label={aria} viewBox="0 67 1104 195" className="h-auto w-full">
+          <rect y={67} width={1104} height={195} rx={22} fill="#f2f8f4" />
           <g transform="translate(250 92) scale(1.5)">
             <BotaFigura cor={cor.cor} escura={cor.escura} />
           </g>

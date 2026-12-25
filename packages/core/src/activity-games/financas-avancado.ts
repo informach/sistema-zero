@@ -137,16 +137,16 @@ export const PAGINAS_AVANCADAS: Readonly<Record<number, FaiscaPagina>> = {
   '7': {
     fala: 'Já temos quatro fichas para a bola.',
     rodadas: [
-      'Guarde um cartão de duas fichas.',
-      'Complete a fileira com cartões de duas fichas.',
-      'Complete o pote, duas fichas por vez.',
+      'Guarde mais duas fichas no cofrinho da bola.',
+      'Complete a fileira. Entram duas fichas de cada vez.',
+      'Complete o cofrinho. Entram duas fichas de cada vez.',
     ],
     ajudar: [
-      'Cada cartão acrescenta duas fichas à fileira.',
+      'Cada vez entram duas fichas na fileira.',
       'Convide a criança a prever e conferir com as peças.',
     ],
     observar: [
-      'Quantos cartões de duas você usou?',
+      'Quantas vezes você guardou duas fichas?',
       'Consegue explicar a escolha usando o desenho?',
     ],
   },
@@ -166,7 +166,7 @@ export const PAGINAS_AVANCADAS: Readonly<Record<number, FaiscaPagina>> = {
   '9': {
     fala: 'Há sete fichas. A bola custa duas.',
     rodadas: [
-      'Use quatro no suco e guarde duas no porquinho.',
+      'Use quatro no suco e guarde duas no cofrinho.',
       'Use quatro no suco e guarde duas para depois.',
       'Use três no pão e guarde duas para amanhã.',
     ],
@@ -180,11 +180,11 @@ export const PAGINAS_AVANCADAS: Readonly<Record<number, FaiscaPagina>> = {
     ],
   },
   '10': {
-    fala: 'A caixa B devolve mais. A festa é na rodada dois.',
+    fala: 'A caixa B devolve mais. A festa é daqui a dois dias.',
     rodadas: [
-      'Teste as duas caixas até a festa.',
-      'Teste outra vez. Quais abrem até a festa?',
-      'Veja os prazos e as fichas das caixas.',
+      'Toque nas duas caixas. Veja o dia em que cada uma abre.',
+      'Toque nas duas caixas outra vez.',
+      'Veja o dia e as fichas de cada caixa.',
     ],
     ajudar: [
       'A bandeira marca a hora em que você precisa das fichas.',
@@ -196,34 +196,34 @@ export const PAGINAS_AVANCADAS: Readonly<Record<number, FaiscaPagina>> = {
     ],
   },
   '11': {
-    fala: 'Uma caixa abre hoje. Outra, daqui a três rodadas.',
+    fala: 'Uma caixa abre hoje. A outra abre daqui a três dias.',
     rodadas: [
-      'Teste as duas caixas para a quarta rodada.',
-      'Confira quais abrem até a segunda rodada.',
-      'Teste as caixas para a segunda rodada.',
+      'Precisamos das fichas daqui a quatro dias. Toque nas duas caixas.',
+      'Toque nas duas caixas. Veja quais abrem até lá.',
+      'Precisamos das fichas daqui a dois dias. Toque nas duas caixas.',
     ],
     ajudar: [
       'A bandeira marca a hora em que você precisa das fichas.',
       'Convide a criança a prever e conferir com as peças.',
     ],
     observar: [
-      'Quantas fichas estão livres nessa rodada?',
+      'Quantas fichas dá para usar daqui a dois dias?',
       'Consegue explicar a escolha usando o desenho?',
     ],
   },
   '12': {
     fala: 'Dois empréstimos começam com quatro fichas cada.',
     rodadas: [
-      'Abra os cartões dos dois combinados.',
-      'Compare as duas datas de devolução.',
-      'Confira quanto volta e quando.',
+      'Toque nos dois combinados e veja o dia de cada um.',
+      'Toque nos dois combinados. Veja o dia em que cada um devolve.',
+      'Veja quantas fichas voltam e em que dia.',
     ],
     ajudar: [
       'Confira a data que cada um combinou para devolver.',
       'Convide a criança a prever e conferir com as peças.',
     ],
     observar: [
-      'Qual promete devolver mais até a quarta rodada?',
+      'Qual papel promete devolver mais fichas em até quatro dias?',
       'Consegue explicar a escolha usando o desenho?',
     ],
   },
@@ -276,9 +276,9 @@ export const PAGINAS_AVANCADAS: Readonly<Record<number, FaiscaPagina>> = {
     ],
   },
   '16': {
-    fala: 'Emprestar tem um combinado. Participar é virar sócio.',
+    fala: 'Quem compra uma ação fica dono de um pedacinho da empresa.',
     rodadas: [
-      'Teste os dois caminhos da participação.',
+      'A ação custou cinco. Teste os dois caminhos dela.',
       'Compare o caminho de três e o de sete.',
       'Veja o valor combinado e os dois caminhos da ação.',
     ],

@@ -267,9 +267,6 @@ function Faixas({ config, play, disabled, marks, onPlay, onSay }: ExploradorGame
     const maisCortes = mais && n > first ? cortes(first, n) : []
     return (
       <Quadro largura={W} altura={H}>
-        <Frase tamanho={24} style={em(x0, 10, W - 2 * x0)}>
-          Ana tem {first} balas. Beto tem {more} a mais.
-        </Frase>
         {Array.from({ length: pares }, (_, p) => (
           // biome-ignore lint/suspicious/noArrayIndexKey: o par de linhas é a posição
           <div key={p}>
@@ -429,10 +426,6 @@ function Faixas({ config, play, disabled, marks, onPlay, onSay }: ExploradorGame
   return (
     <div ref={medida}>
       <Quadro largura={1152} altura={552}>
-        <Frase style={em(28, 18, 1096)}>
-          Ana tem {first} balas. Beto tem {more} a mais.
-        </Frase>
-
         <Nome y={94}>Ana</Nome>
         <Faixa x={X1} y={84} w={largura} h={70} u={U} borda="#f6b6d2" />
         {Array.from({ length: first }, (_, i) => (
@@ -729,11 +722,6 @@ function Barras({
       <span style={{ ...em(x0, y), ...NUNITO, fontSize: 20, color: COR.noite }}>{texto}</span>
     )
     const fim = x0 + POR * UP
-    const frase = (texto: string) => (
-      <Frase tamanho={24} style={em(20, 10, W - 40)}>
-        {texto}
-      </Frase>
-    )
     const mm = (nome: string, y: number) => (
       <div style={{ ...em(0, y, W), display: 'flex', justifyContent: 'center' }}>
         <MaisMenos
@@ -780,9 +768,6 @@ function Barras({
       ]
       return (
         <Quadro largura={W} altura={H}>
-          {frase(
-            `${boxes === 2 ? 'Duas' : 'Três'} caixas iguais e mais ${loose} balas. Chegue no ${total}.`,
-          )}
           {rotulo('Balas', y - 22)}
           {faixaP(y, passo, casas, '#c9d3e3', 'balas')}
           {Array.from({ length: boxes }, (_, b) => filaP(b * k, k, y, passo, COR.azul, `c${b}`))}
@@ -844,7 +829,6 @@ function Barras({
     const cortesJuntos = cortes(0, soma)
     return (
       <Quadro largura={W} altura={H}>
-        {frase(`Juntos têm ${total} balas. Beto tem ${more} a mais que a Ana.`)}
         {rotulo('Ana', yAna - 22)}
         {faixaP(yAna, 50, config.max, '#f6b6d2', 'ana')}
         {filaP(0, k, yAna, 50, ROSA, 'ana')}
@@ -902,9 +886,6 @@ function Barras({
     return (
       <div ref={medida}>
         <Quadro largura={1152} altura={552}>
-          <Frase style={em(28, 18, 1096)}>
-            {boxes === 2 ? 'Duas' : 'Três'} caixas iguais e mais {loose} balas. Chegue no {total}.
-          </Frase>
           <Nome y={188}>Balas</Nome>
           <Faixa x={X2} y={184} w={largura} h={60} u={U} borda="#c9d3e3" />
           {Array.from({ length: boxes }, (_, b) =>
@@ -977,9 +958,6 @@ function Barras({
   return (
     <div ref={medida}>
       <Quadro largura={1152} altura={552}>
-        <Frase style={em(28, 18, 1096)}>
-          Juntos têm {total} balas. Beto tem {more} a mais que a Ana.
-        </Frase>
         <Nome y={86}>Ana</Nome>
         <Faixa x={X2} y={84} w={largura} h={52} u={U} borda="#f6b6d2" />
         {fila(k, X2, 84, U, ROSA, 'ana')}
@@ -1048,23 +1026,15 @@ export function HistoriaCartao({
   const U = Math.min(62, 744 / total)
   const X0 = 552 - (total * U) / 2
   const cada = (total - loose) / boxes
-  const nomeCaixas = boxes === 2 ? 'Duas' : 'Três'
-  const texto = { fontFamily: 'Nunito, sans-serif', fontWeight: 900 } as const
   const baloo = { fontFamily: "'Baloo 2', sans-serif", fontWeight: 800 } as const
   return (
     <svg
       role="img"
       aria-label={`Uma barra de ${total} balas dividida em partes: ${boxes} caixas iguais e ${loose} balas soltas.`}
-      viewBox="0 0 1104 262"
+      viewBox="0 55 1104 207"
       className="h-auto w-full"
     >
-      <rect x="0" y="0" width="1104" height="262" rx="22" fill={COR.fundo} />
-      <text x="552" y="38" textAnchor="middle" fontSize="26" fill={COR.tinta} {...texto}>
-        {nomeCaixas} caixas iguais e mais {loose} balas somam {total} balas.
-      </text>
-      <text x="552" y="72" textAnchor="middle" fontSize="26" fill={COR.tinta} {...texto}>
-        Quantas balas há em cada caixa?
-      </text>
+      <rect y="55" width="1104" height="207" rx="22" fill={COR.fundo} />
       <path
         d={`M${X0} 124 L${X0} 112 L${X0 + total * U} 112 L${X0 + total * U} 124`}
         stroke={COR.noite}

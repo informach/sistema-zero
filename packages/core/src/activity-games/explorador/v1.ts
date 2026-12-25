@@ -2,10 +2,13 @@ import { z } from 'zod'
 import { card, cardSolution, EXPLORADOR_SHAPES, type FaiscaCardOption } from '../comum'
 import {
   defineExplorador,
+  exploradorPrimeiroAPlaca,
   xachados,
+  xconcordaCom,
   xconcordou,
   xescolheuPorque,
   xexplanation,
+  xfalaCerta,
   xint,
   xnotYet,
   xok,
@@ -341,9 +344,9 @@ const naofalta = defineExplorador(
         )
       }
       if (play.veredito === 'certo')
-        return xnotYet(solution.agree ?? 'Será? Teste no quadro.', 'Disse que a frase vale sempre.')
+        return xnotYet(solution.agree ?? 'Será? Teste no quadro.', 'Concordou com a placa.')
       if (play.veredito == null)
-        return xnotYet('Primeiro decida: vale sempre ou não vale?', 'Sem resposta à placa.')
+        return xnotYet(exploradorPrimeiroAPlaca(config.placa), 'Sem resposta à placa.')
       return xnotYet('Escolha nas cartas: quanto ficou?', 'Sem carta.')
     },
     hasCheckButton: () => false,
@@ -941,12 +944,12 @@ const menoscubos = defineExplorador(
       if (config.stage === 'brinquedo')
         return xnotYet('Escolha uma das cartas, de A até E.', 'Brinquedo.')
       if (config.stage === 'objeto' && play.veredito == null)
-        return xnotYet('Primeiro decida: vale sempre ou não vale?', 'Sem resposta à placa.')
+        return xnotYet(exploradorPrimeiroAPlaca(config.placa), 'Sem resposta à placa.')
       const heights = play.heights ?? []
       const soma = menoscubosSoma(heights)
       if (soma === 0) {
         if (play.veredito === 'certo')
-          return xnotYet(solution.agree ?? 'Será? Teste na planta.', 'Disse que vale sempre.')
+          return xnotYet(solution.agree ?? 'Será? Teste na planta.', 'Concordou com a placa.')
         return xnotYet('Toque nas casas da planta para pôr cubos.', 'Planta vazia.')
       }
       const erro = menoscubosErro(config, heights)
@@ -1048,6 +1051,8 @@ const duasvezesSolution = z
     answer: xint(0, 999).optional(),
     whys: xwhys,
     agree: xshortText.optional(),
+    /** A fala da placa é verdadeira. */
+    falaCerta: xfalaCerta,
     explanation: xexplanation,
     porque: xporqueSolucao.optional(),
     card: cardSolution.optional(),
@@ -1237,9 +1242,13 @@ const duasvezes = defineExplorador(
         )
       }
       if (play.veredito === 'certo')
-        return xnotYet(solution.agree ?? 'Será? Monte a fila.', 'Disse que vale sempre.')
+        return xconcordaCom(
+          solution,
+          solution.agree ?? 'Será? Monte a fila.',
+          'Concordou com a placa.',
+        )
       if (play.veredito == null)
-        return xnotYet('Primeiro decida: vale sempre ou não vale?', 'Sem resposta à placa.')
+        return xnotYet(exploradorPrimeiroAPlaca(config.placa), 'Sem resposta à placa.')
       const Q = duasvezesQuem(config)
       return xnotYet(
         `Use mais e menos até ${Q.nome} ser ${Q.nome.slice(0, 1)} ${config.direita}${Q.o} da direita.`,

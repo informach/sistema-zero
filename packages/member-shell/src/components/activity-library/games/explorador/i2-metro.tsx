@@ -1,6 +1,7 @@
 'use client'
 
 import type { FaiscaGameConfigOf } from '@sistemazero/core/activity-games'
+import { exploradorPrimeiroAPlaca } from '@sistemazero/core/activity-games/explorador/base'
 import {
   EXPLORADOR_DINHEIRO,
   EXPLORADOR_METRO_CM,
@@ -23,6 +24,7 @@ import {
   useRetratoI2,
   VERDE,
 } from './i2-comum'
+import { usePedidoDaVez } from './pedido-da-vez'
 import { PlacaConferir } from './placa-conferir'
 import type { ExploradorGameProps } from './tipos'
 
@@ -216,6 +218,11 @@ function Fitas({ config, play, disabled, marks, onPlay, onSay, retrato }: Props)
   const postas = play.postas
   const cheio = postas.length === 2
   const soma = fitas.reduce((total, fita) => total + fita.cm, 0)
+  usePedidoDaVez(
+    cheio && soma < EXPLORADOR_METRO_CM
+      ? `Quanto falta do ${soma} até o ${EXPLORADOR_METRO_CM}?`
+      : null,
+  )
   const dezena = Math.ceil(soma / 10) * 10
   const falta = EXPLORADOR_METRO_CM - soma
   const inicio = (index: number) => {
@@ -251,7 +258,7 @@ function Fitas({ config, play, disabled, marks, onPlay, onSay, retrato }: Props)
     onPlay({ ...play, postas: next, answer: null })
     if (next.length === 1)
       onSay(`A ${FITA[fita.cor].nome} começa no zero. Agora a outra, logo depois dela.`)
-    else onSay(`As duas juntas chegam ao ${soma}. Quanto falta até o ${EXPLORADOR_METRO_CM}?`)
+    else onSay(`As duas juntas chegam ao ${soma}.`)
   }
   const drag = useFaiscaDrag((item, target) => {
     const index = Number(item.slice(5))
@@ -287,15 +294,6 @@ function Fitas({ config, play, disabled, marks, onPlay, onSay, retrato }: Props)
     <Tela largura={L.W} altura={L.H}>
       <div data-fg-drop="mesa" style={em(0, 0, L.W, L.H)} />
       <div data-fg-drop="metro" style={{ ...L.drop, zIndex: 1 }} />
-      {retrato ? (
-        <Texto tamanho={19} style={em(150, 6, 186)}>
-          As duas juntas chegam a 1 metro? Quanto falta?
-        </Texto>
-      ) : (
-        <Texto tamanho={30} style={em(36, 14)}>
-          As duas juntas chegam a 1 metro? Quanto falta?
-        </Texto>
-      )}
       <Metro retrato={retrato} />
       {cheio
         ? pulos
@@ -374,21 +372,16 @@ function Fitas({ config, play, disabled, marks, onPlay, onSay, retrato }: Props)
         </span>
       ) : null}
       {cheio ? (
-        <>
-          <Texto nunito tamanho={retrato ? 18 : 22} style={retrato ? em(150, 128) : em(66, 358)}>
-            {retrato ? 'Quanto falta?' : `Quanto falta do ${soma} até o ${EXPLORADOR_METRO_CM}?`}
-          </Texto>
-          <Cartas
-            options={config.options ?? []}
-            value={play.answer}
-            disabled={disabled}
-            marks={marks}
-            onPick={(answer) => onPlay({ ...play, answer })}
-            {...(retrato
-              ? { x: 150, y: 160, w: 88, h: 76, fs: 36, gap: 10, colunas: 2 }
-              : { x: 66, y: 398, w: 150, h: 100, fs: 50, gap: 16 })}
-          />
-        </>
+        <Cartas
+          options={config.options ?? []}
+          value={play.answer}
+          disabled={disabled}
+          marks={marks}
+          onPick={(answer) => onPlay({ ...play, answer })}
+          {...(retrato
+            ? { x: 150, y: 160, w: 88, h: 76, fs: 36, gap: 10, colunas: 2 }
+            : { x: 66, y: 398, w: 150, h: 100, fs: 50, gap: 16 })}
+        />
       ) : null}
     </Tela>
   )
@@ -465,6 +458,9 @@ function Troco({ config, play, disabled, marks, onPlay, onSay, retrato }: Props)
   const passos = fim - preco
   const chegou = exploradorMetroChegou(preco, play.moedas)
   const aberta = play.veredito !== null
+  usePedidoDaVez(
+    aberta ? `Conte o troco na reta: ponha moedas e notas do ${preco} até o ${pago}.` : null,
+  )
   const W = retrato ? EM_PE : LARGO
   const H = retrato ? 420 : 534
   const k = retrato ? Math.min(12, 216 / passos) : Math.min(58, 1044 / passos)
@@ -476,7 +472,7 @@ function Troco({ config, play, disabled, marks, onPlay, onSay, retrato }: Props)
   function porMoeda(valor: number) {
     if (disabled) return
     if (!aberta) {
-      onSay('Primeiro diga: o Dedé está certo?')
+      onSay(exploradorPrimeiroAPlaca(config.placa))
       return
     }
     if (chegou > pago) {
@@ -857,9 +853,6 @@ function Comparar({ config, play, disabled, onPlay, onSay, retrato }: Props) {
     const h = 76
     return (
       <Tela largura={LARGO} altura={440}>
-        <Texto tamanho={30} style={em(36, 14)}>
-          Uma fita mede {metros} metros. A outra, {centimetros} centímetros.
-        </Texto>
         {tr
           ? pecas.map((i) => bloco(em(x0 + i * 100 * k, ya, 100 * k, h), AZUL, '100 cm', `a${i}`))
           : bloco(em(x0 + 100, ya, cm * k, h), AZUL, `${metros} m`, 'a')}
@@ -1009,20 +1002,6 @@ export function MetroCartao({ config }: Readonly<{ config: FaiscaGameConfigOf<'m
       </text>
     </g>
   )
-  const linha = (x: number, y: number, fs: number, txt: string) => (
-    <text
-      key={txt}
-      x={x}
-      y={y}
-      textAnchor="middle"
-      fontFamily={NUNITO}
-      fontWeight={900}
-      fontSize={fs}
-      fill={TINTA}
-    >
-      {txt}
-    </text>
-  )
   const rotulo = `${q} Uma fita com a etiqueta ${metros} m e outra com a etiqueta ${centimetros} cm.`
   return (
     <div ref={ref} className="w-full">
@@ -1030,26 +1009,16 @@ export function MetroCartao({ config }: Readonly<{ config: FaiscaGameConfigOf<'m
         <svg
           role="img"
           aria-label={rotulo}
-          viewBox="0 0 342 236"
+          viewBox="0 77 342 159"
           className="mx-auto h-auto w-full max-w-[342px]"
         >
-          <rect width={342} height={236} rx={18} fill={COR.fundo} />
-          {linha(171, 28, 17, `Uma fita mede ${metros} metros. Outra mede`)}
-          {linha(171, 50, 17, `${centimetros} centímetros. Quantos centímetros`)}
-          {linha(171, 72, 17, 'uma tem a mais?')}
+          <rect y={77} width={342} height={159} rx={18} fill={COR.fundo} />
           {fita(20, 100, 270, 48, AZUL, `${metros} m`, 26)}
           {fita(20, 166, 302, 48, ROSA, `${centimetros} cm`, 26)}
         </svg>
       ) : (
-        <svg role="img" aria-label={rotulo} viewBox="0 0 1104 262" className="h-auto w-full">
-          <rect width={1104} height={262} rx={22} fill={COR.fundo} />
-          {linha(
-            552,
-            40,
-            27,
-            `Uma fita mede ${metros} metros. Outra mede ${centimetros} centímetros.`,
-          )}
-          {linha(552, 76, 27, 'Quantos centímetros uma tem a mais?')}
+        <svg role="img" aria-label={rotulo} viewBox="0 81 1104 181" className="h-auto w-full">
+          <rect y={81} width={1104} height={181} rx={22} fill={COR.fundo} />
           {fita(150, 106, 720, 58, AZUL, `${metros} m`, 32)}
           {fita(150, 182, 804, 58, ROSA, `${centimetros} cm`, 32)}
         </svg>

@@ -11,10 +11,16 @@ import type { FaiscaCardOption, FaiscaGameConfig, FaiscaGameSolution } from './s
  */
 const round = (
   prompt: string,
-  hint: string,
+  /** A dica; com mais de uma parte na rodada, uma lista: a da primeira, a da segunda… */
+  hint: string | readonly string[],
   config: FaiscaGameConfig,
   solution: FaiscaGameSolution,
-): FaiscaCatalogRound => ({ prompt, hints: [hint], config, solution })
+): FaiscaCatalogRound => ({
+  prompt,
+  hints: typeof hint === 'string' ? [hint] : hint,
+  config,
+  solution,
+})
 
 const numbers = (...values: number[]): FaiscaCardOption[] =>
   values.map((value) => ({ kind: 'numero', value }))
@@ -112,7 +118,7 @@ export const EXPLORADOR_M4_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
               'Com azar, as duas primeiras são verdes.',
               'Ainda podem vir só verdes.',
               '',
-              'Com 6 já é certo.',
+              'Com 7 funciona, mas dá com menos.',
               'Pode vir amarela, mas não é certeza.',
             ],
           },
@@ -189,7 +195,7 @@ export const EXPLORADOR_M4_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
               'Cinco é o coração.',
               '',
               'Oito é a pista toda.',
-              'Faça 8 menos 5.',
+              'Com 2, coração mais estrela daria 7, não 8.',
               'Somou. A estrela é o que falta para 8.',
             ],
           },
@@ -203,7 +209,10 @@ export const EXPLORADOR_M4_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
     rounds: [
       round(
         'Ponha 6 biscoitos em cada bandeja. Depois conte quantos são ao todo.',
-        'Toque nos biscoitos: eles vão para a bandeja que ainda não tem 6. Depois conte de 6 em 6.',
+        [
+          'Toque nos biscoitos: eles vão para a bandeja que ainda não tem 6. Depois conte de 6 em 6.',
+          'Conte de 6 em 6: um número para cada bandeja.',
+        ],
         {
           mechanic: 'bandejas',
           stage: 'objeto',
@@ -218,14 +227,14 @@ export const EXPLORADOR_M4_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
           mechanic: 'bandejas',
           answer: 24,
           whys: whys(
-            [10, 'Dez é 4 mais 6. São 4 bandejas de 6: conte 6, 12, 18, 24.'],
+            [10, 'Dez é 4 mais 6. São 4 bandejas com 6 em cada uma.'],
             [18, 'Dezoito são só 3 bandejas. Falta a última!'],
           ),
           explanation: 'Isso! Quatro bandejas de 6: 24 biscoitos.',
         },
       ),
       round(
-        'São 23 biscoitos e cada caixa leva 4. Guarde todos os biscoitos.',
+        'São 23 biscoitos e cada caixa leva 4. Encha as caixas.',
         'Encha as caixas. Os que sobram também precisam de uma caixa!',
         {
           mechanic: 'bandejas',
@@ -304,7 +313,7 @@ export const EXPLORADOR_M4_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
       ),
       round(
         'A mesa mede 6 palitos. E com borrachas, quantas?',
-        'Cubra a mesa com borrachas e conte. Cada palito cabe 2 borrachas.',
+        'Cubra a mesa com borrachas e conte. Em cada palito cabem 2 borrachas.',
         {
           mechanic: 'jarras',
           stage: 'desenho',

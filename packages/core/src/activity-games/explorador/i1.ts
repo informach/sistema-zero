@@ -2,9 +2,12 @@ import { z } from 'zod'
 import { card, cardSolution, EXPLORADOR_SHAPES, type FaiscaCardOption } from '../comum'
 import {
   defineExplorador,
+  exploradorPrimeiroAPlaca,
   xachados,
+  xconcordaCom,
   xconcordou,
   xexplanation,
+  xfalaCerta,
   xint,
   xnotYet,
   xok,
@@ -268,7 +271,7 @@ const centenas = defineExplorador(
           'unidades',
         ])
       if (config.stage === 'desenho' && play.veredito == null)
-        return xnotYet('Primeiro diga: o Dedé está certo?', 'Sem resposta à placa.')
+        return xnotYet(exploradorPrimeiroAPlaca(config.placa), 'Sem resposta à placa.')
       return xnotYet('Escolha o número nas cartas.', 'Sem carta.')
     },
     hasCheckButton: () => false,
@@ -336,6 +339,8 @@ const tunelSolution = z
     answer: xint(0, 999).optional(),
     whys: xwhys,
     agree: xshortText.optional(),
+    /** A fala da placa é verdadeira. */
+    falaCerta: xfalaCerta,
     explanation: xexplanation,
     card: cardSolution.optional(),
   })
@@ -473,11 +478,14 @@ const tunel = defineExplorador(
       }
       if (config.stage === 'desenho') {
         if (play.veredito === 'certo')
-          return xnotYet(solution.agree ?? 'Faça as jogadas.', 'Disse que o Dedé está certo.', [
-            'sapo',
-          ])
+          return xconcordaCom(
+            solution,
+            solution.agree ?? 'Faça as jogadas.',
+            'Disse que o Dedé está certo.',
+            ['sapo'],
+          )
         if (play.veredito == null)
-          return xnotYet('Primeiro diga: o Dedé está certo?', 'Sem resposta à placa.')
+          return xnotYet(exploradorPrimeiroAPlaca(config.placa), 'Sem resposta à placa.')
         return xnotYet(
           'Faça as jogadas e escolha nas cartas onde o sapo parou.',
           `Jogadas: ${play.jogadas ?? 0}.`,
@@ -709,7 +717,7 @@ const vistas = defineExplorador(
           'torres',
         ])
       if (play.veredito == null)
-        return xnotYet('Primeiro diga: a Debinha está certa?', 'Sem resposta à placa.')
+        return xnotYet(exploradorPrimeiroAPlaca(config.placa), 'Sem resposta à placa.')
       return xnotYet(
         play.separou ? 'Escolha nas cartas quantos cubos há.' : 'Toque em Separar as torres.',
         'Sem carta.',

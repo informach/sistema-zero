@@ -96,7 +96,7 @@ describe('catálogo do Explorador Avançado, acampamento 3', () => {
       for (const item of activity.rounds) {
         expect(item.prompt.length).toBeGreaterThan(0)
         expect(item.prompt.length).toBeLessThanOrEqual(110)
-        expect(item.hints).toHaveLength(1)
+        expect([1, 2, 3]).toContain(item.hints.length)
       }
     }
   })
@@ -444,13 +444,15 @@ describe('V11 Metade do retângulo', () => {
 
   test('R2 contraexemplo: “Vale sempre” devolve o engano; cortar, virar os dois e a carta 6', () => {
     const item = at(11, 1)
-    expect(JSON.stringify(item.config)).toContain('tem área diferente, porque é torto.')
-    expect(check(item, {})).toMatchObject({ feedback: 'Primeiro diga: vale sempre ou não vale?' })
+    expect(JSON.stringify(item.config)).toContain(
+      'mesmo torto, este triângulo é a metade do retângulo.',
+    )
+    expect(check(item, {})).toMatchObject({ feedback: 'Primeiro diga: está certo ou não está?' })
     expect(decides(item, {}, { veredito: 'certo' })).toBe(true)
     expect(decides(item, {}, { veredito: 'errado' })).toBe(false)
     expect(check(item, { veredito: 'certo' })).toMatchObject({
       result: 'not_yet',
-      feedback: 'Será? Corte o retângulo na linha da ponta.',
+      feedback: 'Isso! Agora mostre: corte o retângulo na linha da ponta.',
     })
     expect(check(item, { veredito: 'errado' })).toMatchObject({
       feedback: 'Corte o retângulo na linha da ponta.',
@@ -502,7 +504,7 @@ describe('V12 Toques e intervalos', () => {
     const item = at(12, 0)
     expect(faiscaGameHasCheckButton(item.config)).toBe(false)
     expect(JSON.stringify(item.config)).toContain('é só fazer 7 vezes 3.')
-    expect(check(item, {})).toMatchObject({ feedback: 'Primeiro diga: vale sempre ou não vale?' })
+    expect(check(item, {})).toMatchObject({ feedback: 'Primeiro diga: está certo ou não está?' })
     expect(decides(item, {}, { veredito: 'certo' })).toBe(true)
     expect(decides(item, {}, { veredito: 'errado' })).toBe(false)
     expect(check(item, { veredito: 'certo' })).toMatchObject({

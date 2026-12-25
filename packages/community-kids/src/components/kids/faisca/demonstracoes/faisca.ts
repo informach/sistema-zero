@@ -79,7 +79,7 @@ function doPlano(config: Plano): RoteiroDaDemonstracao {
           options: [opcao('cesta', 'Cesta', 0), opcao('bau', 'Caixa', 0)],
         }),
         passos: [
-          toca(/^Lia/, 'Toque no que a Lia tem.'),
+          toca(/^Debinha/, 'Toque no que a Debinha tem.'),
           toca(/Cesta/, 'Depois, toque no lugar. Foi para lá!'),
         ],
       }
@@ -138,14 +138,17 @@ function daDecisao(cena: CenaDecisao): RoteiroDaDemonstracao['passos'] {
     case 'pack':
       return [toca(/^A.*incluir$/, 'Toque na barraca: entra um pacote no pedido.')]
     case 'goal':
-      return [toca(/^Cartão/, 'Toque no cartão.'), toca(/\d de \d/, 'Depois, no cofrinho.')]
+      return [toca(/^Carteira/, 'Toque na carteira.'), toca(/\d de \d/, 'Depois, no cofrinho.')]
     case 'hold':
       return [toca(/Guardar 2|Avançar o tempo/, 'Toque aqui e veja o que muda.')]
     case 'time':
     case 'loan':
       return [toca(/^A.*(Testar prazo|Ver data)/, 'Toque e veja em que dia volta.')]
     case 'route':
-      return [toca(/^Lia/, 'Toque na ficha da Lia.'), aponta(/^Governo/, 'Depois, em quem recebe.')]
+      return [
+        toca(/^Debinha/, 'Toque na ficha da Debinha.'),
+        aponta(/^Governo/, 'Depois, em quem recebe.'),
+      ]
     case 'path':
       return [toca(/Caminho 1|Descobrir/, 'Toque para descobrir o que acontece.')]
     case 'trade':

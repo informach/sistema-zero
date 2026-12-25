@@ -179,11 +179,18 @@ describe('E01 A loja de figurinhas', () => {
     })
     expect(check(item, { answer: 43 })).toMatchObject({
       result: 'not_yet',
-      feedback: 'Quatro são as soltas. Os envelopes são as dezenas: três!',
+      feedback: 'Guarde primeiro de 10 em 10. Depois conte os envelopes cheios.',
       marks: ['carta-43', 'envelopes'],
     })
-    expect(check(item, { answer: 7 })).toMatchObject({
+    // Com os envelopes prontos, o recado é o engano daquela carta.
+    expect(check(item, { packed: [10, 10, 10, 4], answer: 43 })).toMatchObject({
+      feedback: 'Olhe de novo: os envelopes cheios vêm antes das soltas.',
+    })
+    expect(check(item, { packed: [10, 10, 10, 4], answer: 7 })).toMatchObject({
       feedback: 'Sete é contar os grupos. Cada envelope vale dez!',
+    })
+    expect(check(item, { answer: 7 })).toMatchObject({
+      feedback: 'Guarde primeiro de 10 em 10. Depois conte os envelopes cheios.',
     })
     expect(check(item, { answer: 30 })).toMatchObject({ marks: ['carta-30', 'soltas'] })
     // Mais figurinhas do que a mesa tinha, ou um envelope com 11: jogada impossível.

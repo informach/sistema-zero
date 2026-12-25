@@ -9,6 +9,10 @@ import { EXPLORADOR_I2_ACTIVITIES } from '@sistemazero/core/activity-games/catal
 import { evaluateFaiscaGame } from '@sistemazero/core/activity-games/evaluate'
 import { exploradorCardFigure } from '../../src/components/activity-library/games/explorador'
 import { I2_PACE } from '../../src/components/activity-library/games/explorador/i2-comum'
+import {
+  PedidoDaVez,
+  type PedidosDoJogo,
+} from '../../src/components/activity-library/games/explorador/pedido-da-vez'
 import { FaiscaGameFields } from '../../src/components/activity-library/games/faisca-game-fields'
 import type { FaiscaGameMode } from '../../src/components/activity-library/games/faisca-game-kit'
 
@@ -34,22 +38,29 @@ async function mount(item: FaiscaCatalogRound, mode: FaiscaGameMode = 'play') {
   const container = document.createElement('div')
   document.body.append(container)
   const root = createRoot(container)
+  // A pergunta da vez vai para o balão do Zappy; aqui ela fica guardada para conferir.
+  const pedidos: Record<keyof PedidosDoJogo, string | null> = { parte: null, porque: null }
+  const dizer = (qual: keyof PedidosDoJogo, pergunta: string | null) => {
+    pedidos[qual] = pergunta
+  }
   const render = () =>
     root.render(
-      <FaiscaGameFields
-        id="jogo"
-        config={item.config}
-        state={state}
-        disabled={false}
-        marks={marks}
-        mode={mode}
-        onChange={(next) => {
-          state = next
-          marks = new Set()
-          render()
-        }}
-        onSay={(text) => said.push(text)}
-      />,
+      <PedidoDaVez.Provider value={dizer}>
+        <FaiscaGameFields
+          id="jogo"
+          config={item.config}
+          state={state}
+          disabled={false}
+          marks={marks}
+          mode={mode}
+          onChange={(next) => {
+            state = next
+            marks = new Set()
+            render()
+          }}
+          onSay={(text) => said.push(text)}
+        />
+      </PedidoDaVez.Provider>,
     )
   await act(async () => render())
   const buttons = () => [...container.querySelectorAll<HTMLButtonElement>('button')]
@@ -90,6 +101,7 @@ async function mount(item: FaiscaCatalogRound, mode: FaiscaGameMode = 'play') {
   const noDots = () =>
     expect(container.querySelectorAll('.rounded-full.bg-current')).toHaveLength(0)
   return {
+    pedido: () => pedidos.porque ?? pedidos.parte,
     container,
     tap,
     carta,
@@ -140,7 +152,8 @@ test('I05 R1: as duas fitas no metro, depois quanto falta até o 100', async () 
   await game.tap('Fita azul')
   await game.tap('Fita rosa')
   expect(game.play<{ postas: number[] }>().postas).toEqual([0, 1])
-  expect(game.said.at(-1)).toBe('As duas juntas chegam ao 83. Quanto falta até o 100?')
+  expect(game.said.at(-1)).toBe('As duas juntas chegam ao 83.')
+  expect(game.pedido()).toBe('Quanto falta do 83 até o 100?')
   await game.carta(83)
   expect(game.evaluate()).toMatchObject({
     result: 'not_yet',
@@ -163,7 +176,7 @@ test('I05 R2 (conferir): “Está certo” mostra o porquê; o troco vai na reta
   await game.responder('Está certo')
   expect(game.evaluate()).toMatchObject({
     result: 'not_yet',
-    feedback: 'Conte do 37 até o 50 com as moedas.',
+    feedback: 'Isso! Agora mostre: conte do 37 até o 50 com as moedas.',
   })
   await game.tap('Nota de 2 reais', 0, true)
   await game.tap('Moeda de 1 real', 0, true)
@@ -184,7 +197,7 @@ test('I05 R2 (conferir): “Está certo” mostra o porquê; o troco vai na reta
   expect(game.play<{ moedas: number[] }>().moedas).toEqual([2, 1, 10])
   expect(game.evaluate()).toMatchObject({
     result: 'passed',
-    feedback: 'Três até o 40, dez até o 50: o troco é 13 reais, não 23.',
+    feedback: 'Três até o 40, dez até o 50: o troco é 13 reais. O Dedé acertou!',
   })
   await game.close()
 })
@@ -353,8 +366,9 @@ test('I08 R1: cada ficha na sua casa; depois, os totais', async () => {
   const fichas = item.config.mechanic === 'pesquisa' ? (item.config.fichas ?? []) : []
   for (const [turma, fruta] of fichas)
     await game.tap(`Turma ${turma ? 'B' : 'A'}, ${frutas[fruta]}`)
-  expect(game.said.at(-1)).toBe(
-    'Tabela pronta! Agora: somando as duas turmas, quantos votos a banana teve a mais que a maçã?',
+  expect(game.said.at(-1)).toBe('Tabela pronta!')
+  expect(game.pedido()).toBe(
+    'Somando as duas turmas, quantos votos a banana teve a mais que a maçã?',
   )
   await game.carta(1)
   expect(game.evaluate()).toMatchObject({
@@ -389,7 +403,7 @@ test('I08 R2: em ordem primeiro (o brinquedo confere), depois a do meio', async 
   await game.tap('Planta de 7')
   await game.tap('Lugar 2')
   await game.tap('Conferir a ordem')
-  expect(game.said.at(-1)).toBe('Em ordem! Quanto mede a do meio?')
+  expect(game.said.at(-1)).toBe('Em ordem! Agora olhe a do meio.')
   await game.carta(5)
   expect(game.evaluate()).toMatchObject({
     result: 'not_yet',

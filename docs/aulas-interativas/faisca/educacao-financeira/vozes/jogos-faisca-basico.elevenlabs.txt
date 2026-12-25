@@ -16,7 +16,7 @@
 
 [cheerful, celebrating voice] Pão, suco e duas maçãs: quatro moedinhas. Das seis, sobram duas.
 
-[warm, playful voice] Escolha duas coisas diferentes para o piquenique que dá para pagar com cinco moedinhas.
+[warm, playful voice] Escolha duas coisas diferentes. Elas juntas podem custar até cinco moedinhas.
 
 [gentle, encouraging voice] Some as bolinhas dos dois preços. Precisa dar cinco ou menos.
 
@@ -46,7 +46,7 @@
 
 [cheerful, celebrating voice] Isso! Suco, maçã e pão são do lanche. Você levou dois deles.
 
-[warm, playful voice] Agora tem preço! Três moedinhas e lugar para duas coisas do lanche.
+[warm, playful voice] Você tem três moedinhas. Compre duas coisas para o lanche. Doce fica para outra hora.
 
 [gentle, encouraging voice] Escolha comida que cabe nas três moedinhas.
 
@@ -76,7 +76,7 @@
 
 [cheerful, celebrating voice] Dois, quatro, seis: guardando três dias, dá para comprar a bola.
 
-[warm, playful voice] O carrinho custa três. Chega uma moedinha por dia, e o sorvete fica no caminho.
+[warm, playful voice] Junte três moedinhas para comprar o carrinho. Cuidado com o sorvete!
 
 [gentle, encouraging voice] Uma moedinha por dia: em quantos dias o cofrinho chega a três?
 
@@ -100,25 +100,25 @@
 
 [cheerful, celebrating voice] Isso! Duas de hoje e uma de amanhã: três moedinhas. Você não vai se molhar!
 
-[warm, playful voice] A festa é no terceiro dia. Junte quatro moedinhas para o bolo.
+[warm, playful voice] Junte quatro moedinhas para o bolo da festa.
 
 [gentle, encouraging voice] Guarde um dia de cada vez. Conte as moedinhas do cofrinho.
 
 [cheerful, celebrating voice] Guardando tudo: uma, mais uma, mais duas. No terceiro dia, quatro moedinhas pagam o bolo.
 
-[warm, playful voice] Cinco moedinhas e três potes. O suco pede duas e a pipa também. E o resto?
+[warm, playful voice] Ponha duas no pote do lanche e duas no pote do brincar. O que sobrar vai para o cofrinho.
 
 [gentle, encouraging voice] Encha primeiro o lanche e o brincar. O que sobrar vai para o cofrinho.
 
 [cheerful, celebrating voice] Duas no lanche, duas no brincar e uma guardada no cofrinho.
 
-[warm, playful voice] Seis moedinhas. O pão pede duas e o pirulito uma. Guarde o resto!
+[warm, playful voice] Agora são seis. Ponha duas no pote do lanche e uma no pote do brincar. O que sobrar vai para o cofrinho.
 
 [gentle, encouraging voice] Depois do lanche e do brincar, conte as que sobraram para o cofrinho.
 
 [cheerful, celebrating voice] Duas no lanche, uma no brincar e três guardadas no cofrinho.
 
-[warm, playful voice] Quatro moedinhas. A maçã pede duas e a pipa três: não dá para as duas hoje!
+[warm, playful voice] Você tem quatro moedinhas. Primeiro pague a maçã, que custa duas. Guarde o resto.
 
 [gentle, encouraging voice] O lanche vem primeiro. O que sobra pode ir para a pipa ou para o cofrinho.
 

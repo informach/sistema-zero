@@ -8,6 +8,10 @@ import type { FaiscaCatalogRound } from '@sistemazero/core/activity-games/catalo
 import { EXPLORADOR_M3_ACTIVITIES } from '@sistemazero/core/activity-games/catalog-explorador-m3'
 import { evaluateFaiscaGame } from '@sistemazero/core/activity-games/evaluate'
 import { exploradorCardFigure } from '../../src/components/activity-library/games/explorador'
+import {
+  PedidoDaVez,
+  type PedidosDoJogo,
+} from '../../src/components/activity-library/games/explorador/pedido-da-vez'
 import { FaiscaGameFields } from '../../src/components/activity-library/games/faisca-game-fields'
 import type { FaiscaGameMode } from '../../src/components/activity-library/games/faisca-game-kit'
 
@@ -36,22 +40,29 @@ async function mount(item: FaiscaCatalogRound, mode: FaiscaGameMode = 'play') {
   const container = document.createElement('div')
   document.body.append(container)
   const root = createRoot(container)
+  // A pergunta da vez vai para o balão do Zappy; aqui ela fica guardada para conferir.
+  const pedidos: Record<keyof PedidosDoJogo, string | null> = { parte: null, porque: null }
+  const dizer = (qual: keyof PedidosDoJogo, pergunta: string | null) => {
+    pedidos[qual] = pergunta
+  }
   const render = () =>
     root.render(
-      <FaiscaGameFields
-        id="jogo"
-        config={item.config}
-        state={state}
-        disabled={false}
-        marks={marks}
-        mode={mode}
-        onChange={(next) => {
-          state = next
-          marks = new Set()
-          render()
-        }}
-        onSay={(text) => said.push(text)}
-      />,
+      <PedidoDaVez.Provider value={dizer}>
+        <FaiscaGameFields
+          id="jogo"
+          config={item.config}
+          state={state}
+          disabled={false}
+          marks={marks}
+          mode={mode}
+          onChange={(next) => {
+            state = next
+            marks = new Set()
+            render()
+          }}
+          onSay={(text) => said.push(text)}
+        />
+      </PedidoDaVez.Provider>,
     )
   await act(async () => render())
   const buttons = () => [...container.querySelectorAll<HTMLButtonElement>('button')]
@@ -84,7 +95,18 @@ async function mount(item: FaiscaCatalogRound, mode: FaiscaGameMode = 'play') {
   /** Nenhum número como bolinha (o Explorador lê algarismos). */
   const noDots = () =>
     expect(container.querySelectorAll('.rounded-full.bg-current')).toHaveLength(0)
-  return { container, buttons, tap, said, state: () => state, evaluate, mark, close, noDots }
+  return {
+    pedido: () => pedidos.porque ?? pedidos.parte,
+    container,
+    buttons,
+    tap,
+    said,
+    state: () => state,
+    evaluate,
+    mark,
+    close,
+    noDots,
+  }
 }
 
 /**
@@ -356,7 +378,7 @@ test('E11 R2: contar os quadradinhos; a alta parece maior, a larga tem 7', async
   await game.tap('Escolher a figura alta')
   expect(game.evaluate()).toMatchObject({
     result: 'not_yet',
-    feedback: 'A alta parece maior, mas conte os quadradinhos: ela tem 6, a larga tem 7.',
+    feedback: 'A azul parece maior, mas conte os quadradinhos: ela tem 6, a laranja tem 7.',
     marks: ['contar', 'figura-0'],
   })
   await game.mark(['contar', 'figura-0'])
@@ -414,7 +436,9 @@ test('E12 R2: 13 palitos; o que falta pisca, e 16 seria com quadrados soltos', a
     feedback: 'Falta um palito: olhe o lugar piscando.',
     marks: ['palito-12'],
   })
+  expect(game.pedido()).toBeNull()
   await game.tap('Lugar de palito')
+  expect(game.pedido()).toBe('Quantos palitos tem a figura 4?')
   expect(game.evaluate()).toMatchObject({
     result: 'not_yet',
     feedback: 'Quatro quadrados! Quantos palitos você usou? Escolha a carta.',

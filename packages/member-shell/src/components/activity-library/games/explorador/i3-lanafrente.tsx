@@ -17,7 +17,6 @@ import {
   I3Cartas,
   I3Cena,
   I3Figura,
-  I3FiguraTexto,
   I3Texto,
   useRetrato,
 } from './i3-pecas'
@@ -351,9 +350,6 @@ function Casinhas({
       />
       {emPe ? (
         <>
-          <I3Texto nunito tamanho={17} style={{ ...em(0, 270, 150), lineHeight: 1.2 }}>
-            Quantos palitos para {target} casinhas?
-          </I3Texto>
           <Mais
             label="Mais uma casinha"
             onClick={mais}
@@ -365,9 +361,6 @@ function Casinhas({
         </>
       ) : (
         <>
-          <I3Texto nunito tamanho={26} style={em(66, 318)}>
-            Quantos palitos para {target} casinhas?
-          </I3Texto>
           <div style={em(66, 364)}>{cartas(140, 104, 52, 18)}</div>
           <Mais
             label="Mais uma casinha"
@@ -564,24 +557,13 @@ function Trens({
           />
         ) : null
       ) : (
-        <>
-          <I3Texto nunito tamanho={25} style={{ ...em(66, 258, 600), lineHeight: 1.3 }}>
-            Em que dia os dois ficam do mesmo tamanho? Toque na linha desse dia.
-            <br />
-            <span style={{ fontSize: 20, color: '#46536e' }}>
-              Azul: começa com {azul(0)} e ganha {azul(1) - azul(0)} por dia.
-              <br />
-              Verde: começa com {verde(0)} e ganha {verde(1) - verde(0)} por dia.
-            </span>
-          </I3Texto>
-          <Mais
-            label="Mais um dia"
-            onClick={mais}
-            disabled={disabled}
-            fonte={28}
-            style={em(66, 400, 280, 84)}
-          />
-        </>
+        <Mais
+          label="Mais um dia"
+          onClick={mais}
+          disabled={disabled}
+          fonte={28}
+          style={em(66, 400, 280, 84)}
+        />
       )}
     </M3Quadro>
   )
@@ -638,14 +620,9 @@ function FiguraL({ config, play, disabled: travado, mode = 'play', onPlay, onSay
           <span style={{ fontSize: 18, color: '#46536e' }}>{qtd}</span>
         </I3Texto>
       ) : (
-        <>
-          <I3Texto nunito tamanho={26} style={{ ...em(446, 48, 680), lineHeight: 1.3 }}>
-            Qual figura tem {config.target} quadradinhos? Toque em +1 figura.
-          </I3Texto>
-          <I3Texto tamanho={40} style={em(446, 268, 680)}>
-            Figura {n}: <span style={{ color: '#46536e' }}>{qtd}</span>
-          </I3Texto>
-        </>
+        <I3Texto tamanho={40} style={em(446, 268, 680)}>
+          Figura {n}: <span style={{ color: '#46536e' }}>{qtd}</span>
+        </I3Texto>
       )}
       <Tabela
         T={T}
@@ -730,10 +707,10 @@ export function figuraLanafrente(config: Config): ReactNode {
   )
   return (
     <I3Figura
+      topo={[75, 100]}
       label={texto}
       largo={
         <>
-          <I3FiguraTexto linhas={[texto]} retrato={false} />
           {L(1, 300, 220, 40)}
           {L(2, 440, 220, 40)}
           {L(3, 620, 220, 40)}
@@ -745,14 +722,6 @@ export function figuraLanafrente(config: Config): ReactNode {
       }
       retrato={
         <>
-          <I3FiguraTexto
-            linhas={[
-              `A figura 1 tem ${v(1)} ${nome(1)}, a 2 tem ${v(2)},`,
-              `a 3 tem ${v(3)}. Qual figura tem`,
-              `${config.target} quadradinhos?`,
-            ]}
-            retrato
-          />
           {L(1, 30, 196, 26)}
           {L(2, 104, 196, 26)}
           {L(3, 204, 196, 26)}

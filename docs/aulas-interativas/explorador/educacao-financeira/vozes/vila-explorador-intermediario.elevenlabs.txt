@@ -158,7 +158,7 @@
 
 [warm, playful voice] As moedas funcionaram porque Léo as aceita e pode comprar suco depois.
 
-[warm, playful voice] Abra as duas pistas e compare.
+[warm, playful voice] Veja quanto vale a moeda de Léo e as moedas de Lia.
 
 [warm, playful voice] Quem tem mais dinheiro?
 
@@ -194,7 +194,7 @@
 
 [warm, playful voice] A volta custa 2
 
-[warm, playful voice] A carteira começou com oito. Separe as duas da volta antes de escolher.
+[warm, playful voice] Olhe as duas etiquetas que estão na cesta.
 
 [warm, playful voice] Duas escolhas diferentes podem deixar dinheiro para a volta.
 
@@ -214,6 +214,8 @@
 
 [warm, playful voice] Cobre os riscos combinados
 
+[warm, playful voice] Quanto há na conta
+
 [warm, playful voice] Saldo
 
 [warm, playful voice] Quanto há na conta.
@@ -222,11 +224,13 @@
 
 [warm, playful voice] Pode oferecer a conta.
 
-[warm, playful voice] Coloque as duas placas nos lugares certos.
+[warm, playful voice] Leia cada frase. Leve a placa para a frase que combina. Uma frase vai sobrar.
 
-[warm, playful voice] Faz o pagamento. Cobre os riscos combinados.
+[warm, playful voice] Leia de novo: “Faz o pagamento”. Qual placa combina?
 
 [warm, playful voice] As duas placas conferem! Pix. Faz o pagamento. Seguro. Cobre os riscos combinados.
+
+[warm, playful voice] Veja o que Lia precisa e o que Léo precisa.
 
 [warm, playful voice] Quem pode usar o Pix para seu pedido?
 
@@ -244,7 +248,7 @@
 
 [warm, playful voice] Lia pode pagar por Pix. Léo precisa consultar um seguro.
 
-[warm, playful voice] Toque nas pistas ou leve a lupa até elas.
+[warm, playful voice] Leia o recibo e o contrato. Procure o que o contrato cobre.
 
 [warm, playful voice] A bicicleta quebrou. Há cobertura aqui?
 
@@ -286,6 +290,8 @@
 
 [warm, playful voice] Tem uma boa e quer outra cor
 
+[warm, playful voice] Convida a comprar
+
 [warm, playful voice] Propaganda
 
 [warm, playful voice] Convida a comprar.
@@ -294,9 +300,11 @@
 
 [warm, playful voice] Depende da situação.
 
-[warm, playful voice] Sem ela, não chega à escola. Tem uma boa e quer outra cor.
+[warm, playful voice] Leia de novo: “Sem ela, não chega à escola”. Qual placa combina?
 
 [warm, playful voice] As duas placas conferem! Prioridade. Sem ela, não chega à escola. Desejo. Tem uma boa e quer outra cor.
+
+[warm, playful voice] Veja como Lia e Léo usam a bicicleta.
 
 [warm, playful voice] Para quem a bicicleta é prioridade?
 
@@ -307,6 +315,8 @@
 [warm, playful voice] Quem ficaria sem ir à escola?
 
 [warm, playful voice] Lia depende da bicicleta para se deslocar.
+
+[warm, playful voice] Compare a bicicleta de Léo antes e hoje.
 
 [warm, playful voice] O conserto pode virar prioridade?
 
@@ -396,7 +406,7 @@
 
 [warm, playful voice] Some o frete de cada banca uma vez.
 
-[warm, playful voice] Quanto A custa a menos que B?
+[warm, playful voice] Já com o frete, quanto a banca A custa a menos que a B?
 
 [warm, playful voice] 3
 
@@ -518,6 +528,8 @@
 
 [warm, playful voice] Quatro com quatro formam oito.
 
+[warm, playful voice] Veja a coleção toda e um dos grupos.
+
 [warm, playful voice] Quanto é 10% de 20?
 
 [warm, playful voice] 10
@@ -564,7 +576,7 @@
 
 [warm, playful voice] Aplique as duas etiquetas em ordem.
 
-[warm, playful voice] Quantas moedas mudaram em cada passo?
+[warm, playful voice] Cada etiqueta mudou o preço em quantas moedas?
 
 [warm, playful voice] Veja o tamanho de cada mudança, não o preço final.
 
@@ -660,7 +672,7 @@
 
 [warm, playful voice] Os dois grupos começam com 2.
 
-[warm, playful voice] Na primeira rodada, os dois chegaram a 4.
+[warm, playful voice] Agora a segunda rodada. Uma trilha vai crescer mais.
 
 [warm, playful voice] A nova partida começa com 3 em cada grupo.
 
@@ -688,7 +700,7 @@
 
 [warm, playful voice] Observe os dois acréscimos da segunda rodada.
 
-[warm, playful voice] Quanto o verde ganhou a mais que o azul nessa vez?
+[warm, playful voice] Na segunda rodada, quanto o verde ganhou a mais que o azul?
 
 [warm, playful voice] Veja quanto entrou em cada grupo na segunda rodada.
 
@@ -824,6 +836,8 @@
 
 [warm, playful voice] Mede a variação de preços
 
+[warm, playful voice] Mede a produção de um lugar
+
 [warm, playful voice] PIB
 
 [warm, playful voice] Mede a produção.
@@ -832,9 +846,11 @@
 
 [warm, playful voice] Decide a meta da Selic.
 
-[warm, playful voice] Meta de juros definida pelo Copom. Mede a variação de preços.
+[warm, playful voice] Leia de novo: “Meta de juros definida pelo Copom”. Qual placa combina?
 
 [warm, playful voice] As duas placas conferem! Selic. Meta de juros definida pelo Copom. IPCA. Mede a variação de preços.
+
+[warm, playful voice] Abra as duas notícias. Uma fala de juros.
 
 [warm, playful voice] Qual notícia trata da meta de juros?
 
@@ -849,6 +865,8 @@
 [warm, playful voice] Encontre quem decide a meta.
 
 [warm, playful voice] O Copom decide a meta da Selic. O preço da cesta é outra informação.
+
+[warm, playful voice] Veja o que já foi anunciado e o que ainda falta.
 
 [warm, playful voice] Já sabemos a inflação do mês?
 
@@ -886,9 +904,13 @@
 
 [warm, playful voice] Dinheiro recebido pela família
 
-[warm, playful voice] Pães feitos na vila. Dinheiro recebido pela família.
+[warm, playful voice] Brinquedo usado que trocou de dono
+
+[warm, playful voice] Leia de novo: “Pães feitos na vila”. Qual placa combina?
 
 [warm, playful voice] As duas placas conferem! Produção. Pães feitos na vila. Renda. Dinheiro recebido pela família.
+
+[warm, playful voice] Veja o que mudou na padaria e na família.
 
 [warm, playful voice] O que aumentou neste caso?
 
@@ -905,6 +927,8 @@
 [warm, playful voice] Veja onde mudou a quantidade.
 
 [warm, playful voice] A padaria fez mais pães. Essa família recebeu o mesmo valor.
+
+[warm, playful voice] Compare a vila toda com uma das casas.
 
 [warm, playful voice] Os dois fatos cabem na mesma vila?
 
@@ -938,6 +962,8 @@
 
 [warm, playful voice] Ganho pela regra da aplicação
 
+[warm, playful voice] Alguém tira dinheiro
+
 [warm, playful voice] Prazo
 
 [warm, playful voice] Quando vou precisar do dinheiro?
@@ -946,9 +972,11 @@
 
 [warm, playful voice] O que pode dar errado?
 
-[warm, playful voice] Alguém coloca dinheiro. Ganho pela regra da aplicação.
+[warm, playful voice] Leia de novo: “Alguém coloca dinheiro”. Qual placa combina?
 
 [warm, playful voice] As duas placas conferem! Depósito. Alguém coloca dinheiro. Rendimento. Ganho pela regra da aplicação.
+
+[warm, playful voice] Veja quem colocou moedas e se o cofre rende.
 
 [warm, playful voice] O que aumentou o saldo?
 
@@ -964,7 +992,9 @@
 
 [warm, playful voice] As cinco moedas vieram da Lia. O cofre chegou a quinze.
 
-[warm, playful voice] De onde veio a moeda a mais?
+[warm, playful voice] Veja se alguém colocou moedas e o que diz a regra.
+
+[warm, playful voice] O cofre passou de 10 para 11. De onde veio essa moeda?
 
 [warm, playful voice] Troco
 
@@ -1052,6 +1082,8 @@
 
 [warm, playful voice] Junta taxa fixa e um número
 
+[warm, playful voice] A taxa já está definida
+
 [warm, playful voice] Segue um número, como o CDI.
 
 [warm, playful voice] Junta taxa fixa e um número.
@@ -1066,9 +1098,11 @@
 
 [warm, playful voice] Número que pode variar.
 
-[warm, playful voice] Segue um número, como o CDI. Junta taxa fixa e um número.
+[warm, playful voice] Leia de novo: “Segue um número, como o CDI”. Qual placa combina?
 
 [warm, playful voice] As duas placas conferem! Pós-fixada. Segue um número, como o CDI. Híbrida. Junta taxa fixa e um número.
+
+[warm, playful voice] Leia o contrato e o cartão do CDI. Procure o que pode mudar.
 
 [warm, playful voice] O que já se conhece hoje?
 
@@ -1087,6 +1121,8 @@
 [warm, playful voice] Qual informação está escrita no contrato?
 
 [warm, playful voice] Sabemos a regra. O CDI do futuro ainda pode mudar.
+
+[warm, playful voice] Compare a taxa do papel A com a do papel B.
 
 [warm, playful voice] Qual tem taxa definida desde o início?
 
@@ -1118,15 +1154,19 @@
 
 [warm, playful voice] Referência de juros da economia
 
+[warm, playful voice] O placar de um grupo de ações
+
 [warm, playful voice] IGP-M
 
 [warm, playful voice] Índice de preços.
 
 [warm, playful voice] Referência de juros.
 
-[warm, playful voice] Inflação de uma cesta de consumo. Referência de juros da economia.
+[warm, playful voice] Leia de novo: “Inflação de uma cesta de consumo”. Qual placa combina?
 
 [warm, playful voice] As duas placas conferem! IPCA. Inflação de uma cesta de consumo. Selic. Referência de juros da economia.
+
+[warm, playful voice] Veja o que cada sigla acompanha. Uma delas é de juros.
 
 [warm, playful voice] Qual deve ir para a pasta de juros?
 
@@ -1139,6 +1179,8 @@
 [warm, playful voice] Procure a pista sobre bancos.
 
 [warm, playful voice] O CDI é usado como referência de juros. O IPCA mede inflação.
+
+[warm, playful voice] Veja o que cada sigla mede.
 
 [warm, playful voice] Qual sigla manter na notícia da inflação?
 
@@ -1172,6 +1214,8 @@
 
 [warm, playful voice] Dia de receber o rendimento
 
+[warm, playful voice] Separar dinheiro para depois
+
 [warm, playful voice] Poupar
 
 [warm, playful voice] Separar dinheiro para depois.
@@ -1180,9 +1224,11 @@
 
 [warm, playful voice] Aplicação com regras próprias.
 
-[warm, playful voice] Retirada do dinheiro. Dia de receber o rendimento.
+[warm, playful voice] Leia de novo: “Retirada do dinheiro”. Qual placa combina?
 
 [warm, playful voice] As duas placas conferem! Saque. Retirada do dinheiro. Aniversário. Dia de receber o rendimento.
+
+[warm, playful voice] Compare o dia do saque com o dia do aniversário.
 
 [warm, playful voice] O saque de hoje ocorre quando?
 
@@ -1202,7 +1248,9 @@
 
 [warm, playful voice] No dia 8 já dá para sacar. A data de crédito é dia 10.
 
-[warm, playful voice] Esse depósito rende neste mês?
+[warm, playful voice] Veja quanto ficou no cofre e qual saldo a regra conta.
+
+[warm, playful voice] Lia tirou tudo antes do aniversário. O depósito rende neste mês?
 
 [warm, playful voice] Rende em dobro
 
@@ -1236,6 +1284,8 @@
 
 [warm, playful voice] Pagamentos mensais por 20 anos
 
+[warm, playful voice] Data final do título
+
 [warm, playful voice] Título público
 
 [warm, playful voice] É um empréstimo ao governo.
@@ -1252,9 +1302,11 @@
 
 [warm, playful voice] Programa para comprar títulos públicos pela internet.
 
-[warm, playful voice] Pagamentos mensais por 5 anos. Pagamentos mensais por 20 anos.
+[warm, playful voice] Leia de novo: “Pagamentos mensais por 5 anos”. Qual placa combina?
 
 [warm, playful voice] As duas placas conferem! Educa+. Pagamentos mensais por 5 anos. RendA+. Pagamentos mensais por 20 anos.
+
+[warm, playful voice] Veja por quantos anos cada plano paga.
 
 [warm, playful voice] Qual desenho combina com o Educa+?
 
@@ -1269,6 +1321,8 @@
 [warm, playful voice] Procure cinco anos, e não cinco meses.
 
 [warm, playful voice] O Educa+ prevê pagamentos mensais por cinco anos a partir da data escolhida.
+
+[warm, playful voice] Veja o que o título faz e o que a escola pede.
 
 [warm, playful voice] Comprar o título garante uma vaga?
 
@@ -1308,6 +1362,8 @@
 
 [warm, playful voice] Participação na empresa
 
+[warm, playful voice] Empréstimo ao banco
+
 [warm, playful voice] CDB
 
 [warm, playful voice] Empréstimo ao banco.
@@ -1316,9 +1372,11 @@
 
 [warm, playful voice] Empréstimo à empresa.
 
-[warm, playful voice] Dívida da empresa. Participação na empresa.
+[warm, playful voice] Leia de novo: “Dívida da empresa”. Qual placa combina?
 
 [warm, playful voice] As duas placas conferem! Debênture. Dívida da empresa. Ação. Participação na empresa.
+
+[warm, playful voice] Leia o contrato e veja o que a empresa deve fazer.
 
 [warm, playful voice] Quem comprou a debênture é o quê?
 
@@ -1337,6 +1395,8 @@
 [warm, playful voice] Procure a obrigação de devolver.
 
 [warm, playful voice] O credor emprestou dinheiro à empresa. Ainda há risco de não receber.
+
+[warm, playful voice] Veja o que Lia comprou e o que pode acontecer.
 
 [warm, playful voice] Agora qual é o papel de Lia?
 
@@ -1378,9 +1438,13 @@
 
 [warm, playful voice] Protege certos créditos com limites
 
-[warm, playful voice] Onde os papéis são oferecidos. Protege certos créditos com limites.
+[warm, playful voice] Decide a meta da Selic
+
+[warm, playful voice] Leia de novo: “Onde os papéis são oferecidos”. Qual placa combina?
 
 [warm, playful voice] As duas placas conferem! Corretora. Onde os papéis são oferecidos. FGC. Protege certos créditos com limites.
+
+[warm, playful voice] Leia o cartão do CDB e o do fundo. Procure a palavra FGC.
 
 [warm, playful voice] Qual pode ter a proteção do FGC?
 
@@ -1396,7 +1460,9 @@
 
 [warm, playful voice] Certos CDBs podem ter cobertura do FGC, dentro das regras e limites.
 
-[warm, playful voice] O FGC cobre essa debênture comum?
+[warm, playful voice] Veja o que a vitrine vende e o que é a debênture.
+
+[warm, playful voice] O FGC cobre a debênture que a corretora ofereceu?
 
 [warm, playful voice] Só pelo aplicativo
 
@@ -1480,7 +1546,7 @@
 
 [warm, playful voice] A bolsa de valores do Brasil
 
-[warm, playful voice] O placar de um grupo de ações
+[warm, playful voice] Fundo que busca seguir um índice
 
 [warm, playful voice] A bolsa de valores do Brasil.
 
@@ -1494,9 +1560,11 @@
 
 [warm, playful voice] Fundo que busca seguir um índice.
 
-[warm, playful voice] A bolsa de valores do Brasil. O placar de um grupo de ações.
+[warm, playful voice] Leia de novo: “A bolsa de valores do Brasil”. Qual placa combina?
 
 [warm, playful voice] As duas placas conferem! B3. A bolsa de valores do Brasil. Ibovespa. O placar de um grupo de ações.
+
+[warm, playful voice] Veja o que há na escolha A e na escolha B.
 
 [warm, playful voice] Qual opção busca seguir o índice?
 
@@ -1511,6 +1579,8 @@
 [warm, playful voice] Procure um fundo com essa referência.
 
 [warm, playful voice] O ETF procura acompanhar o índice sem a pessoa escolher cada papel.
+
+[warm, playful voice] Veja o que é o índice e o que o fundo tem de diferente.
 
 [warm, playful voice] O resultado precisa ser idêntico?
 
@@ -1562,21 +1632,17 @@
 
 [warm, playful voice] Some três meses e confira o pedido da loja A.
 
-[warm, playful voice] Qual custa menos? E como proteger Lia?
+[warm, playful voice] Em três meses, qual custa menos?
 
-[warm, playful voice] B e pedir ajuda
+[warm, playful voice] Envia para ganhar o desconto
 
-[warm, playful voice] B e enviar a senha
+[warm, playful voice] Não envia e chama um adulto
 
-[warm, playful voice] A e pedir ajuda
+[warm, playful voice] A loja A pediu a senha. O que Lia faz?
 
-[warm, playful voice] Só importa o preço do anúncio
+[warm, playful voice] Some os três meses da loja A. Depois compare com os 9 da loja B.
 
-[warm, playful voice] B custa 9 e a senha é secreta
-
-[warm, playful voice] Compare os totais e proteja a senha de Lia.
-
-[warm, playful voice] A custa dez e B custa nove. Lia não deve enviar a senha. Ela pode chamar um adulto.
+[warm, playful voice] A custa dez e B custa nove. Lia não envia a senha. Ela chama um adulto.
 
 [warm, playful voice] Sem depósitos, o cofre recebeu juros duas vezes.
 
@@ -1640,6 +1706,8 @@
 
 [warm, playful voice] Supervisiona o mercado de ações
 
+[warm, playful voice] Supervisiona seguradoras
+
 [warm, playful voice] Susep
 
 [warm, playful voice] Supervisiona seguradoras.
@@ -1648,9 +1716,11 @@
 
 [warm, playful voice] Cuida de alguns planos de aposentadoria.
 
-[warm, playful voice] Supervisiona bancos. Supervisiona o mercado de ações.
+[warm, playful voice] Leia de novo: “Supervisiona bancos”. Qual placa combina?
 
 [warm, playful voice] As duas placas conferem! Banco Central. Supervisiona bancos. CVM. Supervisiona o mercado de ações.
+
+[warm, playful voice] Veja de que assunto cada grupo cuida.
 
 [warm, playful voice] Quem acompanha uma seguradora?
 
@@ -1662,7 +1732,9 @@
 
 [warm, playful voice] A Susep supervisiona as seguradoras. A Previc acompanha entidades fechadas de previdência.
 
-[warm, playful voice] A quem se liga esse assunto?
+[warm, playful voice] Veja de que assunto cada um cuida.
+
+[warm, playful voice] O assunto é uma ação da bolsa. Quem cuida dele?
 
 [warm, playful voice] O assunto é uma ação
 
@@ -1688,13 +1760,17 @@
 
 [warm, playful voice] Medida de inflação
 
+[warm, playful voice] Valor do que foi produzido
+
 [warm, playful voice] TR
 
 [warm, playful voice] Taxa Referencial.
 
-[warm, playful voice] Referência de juros. Medida de inflação.
+[warm, playful voice] Leia de novo: “Referência de juros”. Qual placa combina?
 
 [warm, playful voice] As duas placas conferem! CDI. Referência de juros. IPCA. Medida de inflação.
+
+[warm, playful voice] Veja para que serve cada sigla. Uma delas fala de preços.
 
 [warm, playful voice] Qual ajuda a estudar a inflação?
 
@@ -1708,7 +1784,9 @@
 
 [warm, playful voice] O IPCA acompanha a variação dos preços de uma cesta.
 
-[warm, playful voice] Podemos trocar TR por IPCA nessa regra?
+[warm, playful voice] Veja o que cada sigla quer dizer.
+
+[warm, playful voice] A regra da poupança usa a TR. Dá para usar o IPCA no lugar dela?
 
 [warm, playful voice] Só no fim do mês
 
@@ -1736,9 +1814,13 @@
 
 [warm, playful voice] Crédito previsto para outra data
 
-[warm, playful voice] Já pode sacar. Crédito previsto para outra data.
+[warm, playful voice] Dinheiro que já foi gasto
+
+[warm, playful voice] Leia de novo: “Já pode sacar”. Qual placa combina?
 
 [warm, playful voice] As duas placas conferem! Disponível. Já pode sacar. Agendado. Crédito previsto para outra data.
+
+[warm, playful voice] Veja o dia do saque e o dia do rendimento.
 
 [warm, playful voice] No dia 3, o que está liberado?
 
@@ -1753,6 +1835,8 @@
 [warm, playful voice] Coloque o dia 3 entre o 2 e o 5.
 
 [warm, playful voice] O saque está livre. O crédito do dia 5 ainda não chegou.
+
+[warm, playful voice] Compare o saldo com o extrato. Procure o que é novo.
 
 [warm, playful voice] Onde confirmar que o dinheiro entrou?
 
@@ -1792,15 +1876,19 @@
 
 [warm, playful voice] Segue a Selic
 
+[warm, playful voice] IPCA mais uma taxa fixa
+
 [warm, playful voice] Tesouro IPCA+
 
 [warm, playful voice] IPCA mais uma taxa fixa.
 
 [warm, playful voice] Vender antes pode mudar o resultado.
 
-[warm, playful voice] Taxa definida na compra. Segue a Selic.
+[warm, playful voice] Leia de novo: “Taxa definida na compra”. Qual placa combina?
 
 [warm, playful voice] As duas placas conferem! Prefixado. Taxa definida na compra. Tesouro Selic. Segue a Selic.
+
+[warm, playful voice] Leia a regra de cada título. Uma delas tem duas partes.
 
 [warm, playful voice] Qual acompanha o IPCA mais uma taxa?
 
@@ -1812,11 +1900,11 @@
 
 [warm, playful voice] O IPCA+ combina a variação do IPCA com uma taxa definida.
 
+[warm, playful voice] Veja o que cada título já deixa combinado.
+
 [warm, playful voice] Em qual dá para prever o total antes dos impostos?
 
 [warm, playful voice] Os dois do mesmo jeito
-
-[warm, playful voice] A taxa já está definida
 
 [warm, playful voice] A Selic nunca muda
 
@@ -1840,9 +1928,13 @@
 
 [warm, playful voice] 20 anos de renda mensal
 
-[warm, playful voice] 5 anos de renda mensal. 20 anos de renda mensal.
+[warm, playful voice] Um pagamento só, no fim
+
+[warm, playful voice] Leia de novo: “5 anos de renda mensal”. Qual placa combina?
 
 [warm, playful voice] As duas placas conferem! Educa+. 5 anos de renda mensal. RendA+. 20 anos de renda mensal.
+
+[warm, playful voice] Conte os blocos de cada plano.
 
 [warm, playful voice] Qual paga por mais tempo?
 
@@ -1855,6 +1947,8 @@
 [warm, playful voice] Compare a quantidade de blocos.
 
 [warm, playful voice] Quatro blocos de cinco anos formam vinte anos.
+
+[warm, playful voice] Veja quantos blocos ainda faltam em cada plano.
 
 [warm, playful voice] Quantos anos faltam no RendA+?
 
@@ -1890,9 +1984,11 @@
 
 [warm, playful voice] Interrupção temporária
 
-[warm, playful voice] Serviço em funcionamento. Interrupção temporária.
+[warm, playful voice] Leia de novo: “Serviço em funcionamento”. Qual placa combina?
 
 [warm, playful voice] As duas placas conferem! Operação. Serviço em funcionamento. Manutenção. Interrupção temporária.
+
+[warm, playful voice] Leia as condições de acesso e o aviso.
 
 [warm, playful voice] Dá para prometer acesso sem pausas?
 
@@ -1909,6 +2005,8 @@
 [warm, playful voice] Confira o que pode interromper o serviço.
 
 [warm, playful voice] Uma janela de manutenção pode interromper o acesso por um tempo.
+
+[warm, playful voice] Veja o que cada título diz sobre horários.
 
 [warm, playful voice] O que fazer antes de precisar do dinheiro?
 
@@ -1948,9 +2046,13 @@
 
 [warm, playful voice] Crédito do agronegócio
 
-[warm, playful voice] Crédito imobiliário. Crédito do agronegócio.
+[warm, playful voice] Empréstimo a uma empresa
+
+[warm, playful voice] Leia de novo: “Crédito imobiliário”. Qual placa combina?
 
 [warm, playful voice] As duas placas conferem! LCI. Crédito imobiliário. LCA. Crédito do agronegócio.
+
+[warm, playful voice] Veja o que é a LCI e o que é a escritura.
 
 [warm, playful voice] Comprar a LCI é comprar a casa?
 
@@ -1965,6 +2067,8 @@
 [warm, playful voice] Uma letra de crédito dá a chave da casa?
 
 [warm, playful voice] A LCI se liga ao crédito imobiliário. Ela não dá a propriedade da casa.
+
+[warm, playful voice] Compare a LCA com a fazenda.
 
 [warm, playful voice] Quem compra LCA recebe o quê?
 
@@ -2004,15 +2108,19 @@
 
 [warm, playful voice] Depósito bancário neste caso
 
+[warm, playful voice] Parte de uma empresa
+
 [warm, playful voice] FGCoop
 
 [warm, playful voice] Certos créditos em cooperativas.
 
 [warm, playful voice] Certos créditos em bancos associados.
 
-[warm, playful voice] Depósito na cooperativa. Depósito bancário neste caso.
+[warm, playful voice] Leia de novo: “Depósito na cooperativa”. Qual placa combina?
 
 [warm, playful voice] As duas placas conferem! RDC. Depósito na cooperativa. RDB. Depósito bancário neste caso.
+
+[warm, playful voice] Veja quem emitiu cada recibo.
 
 [warm, playful voice] Qual recibo corresponde à cooperativa?
 
@@ -2023,6 +2131,8 @@
 [warm, playful voice] Confira a última letra e quem emitiu.
 
 [warm, playful voice] Aqui, o RDC é da cooperativa. O RDB veio do banco.
+
+[warm, playful voice] Veja quais depósitos cada fundo protege.
 
 [warm, playful voice] Que regras consultar para o RDC da cooperativa?
 
@@ -2050,11 +2160,13 @@
 
 [warm, playful voice] Dinheiro emprestado ao banco
 
-[warm, playful voice] Parte de uma empresa
+[warm, playful voice] Dinheiro emprestado ao governo
 
-[warm, playful voice] Dinheiro emprestado ao banco. Parte de uma empresa.
+[warm, playful voice] Leia de novo: “Dinheiro emprestado ao banco”. Qual placa combina?
 
 [warm, playful voice] As duas placas conferem! CDB. Dinheiro emprestado ao banco. Ação. Parte de uma empresa.
+
+[warm, playful voice] Veja o que vale para o CDB e o que vale para a ação.
 
 [warm, playful voice] Qual pode ter proteção do FGC?
 
@@ -2068,7 +2180,9 @@
 
 [warm, playful voice] O CDB elegível pode ter cobertura limitada. A ação não tem essa garantia.
 
-[warm, playful voice] O FGC repõe essa queda?
+[warm, playful voice] Veja o que o aplicativo mostra e que risco a ação tem.
+
+[warm, playful voice] O preço da ação caiu. O FGC devolve o que Lia perdeu?
 
 [warm, playful voice] Quando cai muito
 
@@ -2102,9 +2216,13 @@
 
 [warm, playful voice] Negócios ligados ao campo
 
-[warm, playful voice] Ativos imobiliários. Negócios ligados ao campo.
+[warm, playful voice] Fundo que segue um índice
+
+[warm, playful voice] Leia de novo: “Ativos imobiliários”. Qual placa combina?
 
 [warm, playful voice] As duas placas conferem! FII. Ativos imobiliários. Fiagro. Negócios ligados ao campo.
+
+[warm, playful voice] Veja a que cada carteira está ligada.
 
 [warm, playful voice] Qual tem a pista do agronegócio?
 
@@ -2119,6 +2237,8 @@
 [warm, playful voice] Procure o destino ligado ao campo.
 
 [warm, playful voice] O crédito para a colheita é uma pista do agronegócio.
+
+[warm, playful voice] Veja para onde vai o dinheiro de cada fundo.
 
 [warm, playful voice] O que mostra a proposta de cada fundo?
 
@@ -2150,13 +2270,13 @@
 
 [warm, playful voice] BDR
 
-[warm, playful voice] Fundo que segue um índice
-
 [warm, playful voice] Certificado de ativo do exterior
 
-[warm, playful voice] Fundo que segue um índice. Certificado de ativo do exterior.
+[warm, playful voice] Leia de novo: “Fundo que segue um índice”. Qual placa combina?
 
 [warm, playful voice] As duas placas conferem! ETF. Fundo que segue um índice. BDR. Certificado de ativo do exterior.
+
+[warm, playful voice] Veja o que é o ETF e o que é o BDR.
 
 [warm, playful voice] Qual é o certificado deste exemplo?
 
@@ -2167,6 +2287,8 @@
 [warm, playful voice] Procure o ativo representado.
 
 [warm, playful voice] O BDR representa um ativo do exterior e é negociado no Brasil.
+
+[warm, playful voice] Veja qual índice cada fundo segue.
 
 [warm, playful voice] As carteiras são iguais só pelo nome?
 
@@ -2208,7 +2330,7 @@
 
 [warm, playful voice] Quanto foi recebido ao todo?
 
-[warm, playful voice] Junte os dois recebimentos antes de comparar.
+[warm, playful voice] Lia recebeu duas vezes: na venda e na distribuição. Junte as duas.
 
 [warm, playful voice] Cinco da venda mais dois da distribuição totalizam sete.
 
@@ -2258,7 +2380,7 @@
 
 [warm, playful voice] Quantas ficam livres?
 
-[warm, playful voice] Separe os dois grupos da mesma carteira.
+[warm, playful voice] Conte só o que ficou na carteira.
 
 [warm, playful voice] De oito saem quatro para o almoço e duas para a meta. Duas ficam livres.
 
@@ -2277,8 +2399,6 @@
 [warm, playful voice] Só 8 saíram da carteira
 
 [warm, playful voice] A meta conta como livre
-
-[warm, playful voice] Comece com três em cada lugar. Escolha onde pôr as outras duas.
 
 [warm, playful voice] Usar oito das dez sempre deixa duas livres.
 

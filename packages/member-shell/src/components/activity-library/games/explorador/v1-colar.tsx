@@ -16,6 +16,7 @@ import { cn } from '../../../../lib/cn'
 import { FAISCA_PACE } from '../faisca-game-kit'
 import { QuadroI } from './i1-pecas'
 import { BALOO, COR, em, maiuscula, NUNITO, useRetrato } from './m1-pecas'
+import { usePedidoDaVez } from './pedido-da-vez'
 import { porqueAberto } from './porque'
 import type { ExploradorGameProps } from './tipos'
 import { PorqueNoPalco, TextoV } from './v1-pecas'
@@ -164,6 +165,7 @@ function MeuColar({
   const ate = montou ? alvo : montado
   const verPorque = Boolean(config.porque) && (montou || porqueAberto(marks, play.porque))
   const fins = marks.has('fins')
+  usePedidoDaVez(valido ? `Qual é a ${alvo}ª conta do seu colar?` : null)
 
   const pronto = () => onSay('Seu colar está pronto. Confira montando.')
   function porConta(k: Conta) {
@@ -179,9 +181,7 @@ function MeuColar({
       setIguais(true)
       return onSay('Assim não dá para ver o padrão. Use pelo menos duas cores.')
     }
-    onSay(
-      `Seu colar está pronto! As contas de ${3 * b + 1} a ${alvo} estão no saquinho. Qual é a ${alvo}ª conta?`,
-    )
+    onSay(`Seu colar está pronto! As contas de ${3 * b + 1} a ${alvo} estão no saquinho.`)
   }
   function tirar(i: number) {
     if (disabled) return
@@ -279,9 +279,6 @@ function MeuColar({
   return (
     <div ref={medida}>
       <QuadroI largura={W} altura={H}>
-        <TextoV tamanho={L.frase.fs} style={em(L.frase.x, L.frase.y)}>
-          {L.frase.texto}
-        </TextoV>
         {L.sacos.map((s) => (
           <span
             key={`${s.x}-${s.y}`}
@@ -387,49 +384,39 @@ function MeuColar({
           )
         })}
         {valido ? (
-          <>
-            <TextoV
-              tamanho={L.pergunta.fs}
-              style={{
-                ...em(L.pergunta.x, L.pergunta.y, L.pergunta.w),
-                textAlign: L.pergunta.align,
-              }}
-            >
-              Qual é a {alvo}ª conta do seu colar?
-            </TextoV>
-            <fieldset disabled={disabled || montou || montando} className="m-0 border-0 p-0">
-              <legend className="sr-only">Qual é a {alvo}ª conta do seu colar?</legend>
-              {bloco.map((k, i) => {
-                if (!k) return null
-                const c = CONTA[k]
-                const on = play.answer === i
-                const ok = on && acertou
-                const ruim = on && !acertou
-                return (
-                  <button
-                    // biome-ignore lint/suspicious/noArrayIndexKey: os lugares fixos do bloco
-                    key={i}
-                    type="button"
-                    aria-label={`A ${i + 1}ª do bloco: conta ${c.nome}`}
-                    aria-pressed={on}
-                    onClick={() => onPlay({ ...play, answer: i })}
-                    className={cn(
-                      'grid place-items-center active:translate-y-1',
-                      ruim && marks.has(`carta-${i}`) && 'fg-wrong',
-                    )}
-                    style={{
-                      ...em(K.x + i * (K.w + K.gap), K.y, K.w, K.w),
-                      borderRadius: 24,
-                      background: ok ? COR.verdeClaro : ruim ? COR.vermelhoClaro : '#fff',
-                      boxShadow: ok ? ANEL_OK : ruim ? ANEL_RUIM : ANEL_BRANCO,
-                    }}
-                  >
-                    <Forma d={c.d} cor={c.cor} tamanho={K.s} />
-                  </button>
-                )
-              })}
-            </fieldset>
-          </>
+          <fieldset disabled={disabled || montou || montando} className="m-0 border-0 p-0">
+            <legend className="sr-only">Qual é a {alvo}ª conta do seu colar?</legend>
+            {bloco.map((k, i) => {
+              // A conta repetida no bloco aparece uma vez só nas cartas.
+              if (!k || bloco.indexOf(k) !== i) return null
+              const c = CONTA[k]
+              const on = play.answer === i
+              const ok = on && acertou
+              const ruim = on && !acertou
+              return (
+                <button
+                  // biome-ignore lint/suspicious/noArrayIndexKey: os lugares fixos do bloco
+                  key={i}
+                  type="button"
+                  aria-label={`A ${i + 1}ª do bloco: conta ${c.nome}`}
+                  aria-pressed={on}
+                  onClick={() => onPlay({ ...play, answer: i })}
+                  className={cn(
+                    'grid place-items-center active:translate-y-1',
+                    ruim && marks.has(`carta-${i}`) && 'fg-wrong',
+                  )}
+                  style={{
+                    ...em(K.x + i * (K.w + K.gap), K.y, K.w, K.w),
+                    borderRadius: 24,
+                    background: ok ? COR.verdeClaro : ruim ? COR.vermelhoClaro : '#fff',
+                    boxShadow: ok ? ANEL_OK : ruim ? ANEL_RUIM : ANEL_BRANCO,
+                  }}
+                >
+                  <Forma d={c.d} cor={c.cor} tamanho={K.s} />
+                </button>
+              )
+            })}
+          </fieldset>
         ) : null}
         {acertou && !verPorque ? (
           <button
@@ -613,13 +600,14 @@ function Faixa({ config, play, disabled, marks, onPlay, onSay }: ExploradorGameP
   const marcadas = play.marcadas ?? []
   const abertas = play.abertas ?? []
   const achou = Boolean(play.achou)
+  usePedidoDaVez(achou ? `E a casa ${longe}? Qual figura fica nela?` : null)
   const figuraDe = (n: number): MeucolarForma => meucolarFigura(padrao, n) ?? 'estrela'
   const nomeDe = (n: number) => MEUCOLAR_NOME[figuraDe(n)]
   const [treme, tremer] = usePiscada(700)
 
   function tocar(n: number) {
     if (disabled) return
-    if (achou) return onSay(`A ${n} é ${nomeDe(n)}. E a posição ${longe}?`)
+    if (achou) return onSay(`A ${n} é ${nomeDe(n)}.`)
     const on = marcadas.includes(n)
     onPlay({ ...play, marcadas: on ? marcadas.filter((x) => x !== n) : [...marcadas, n] })
   }
@@ -630,7 +618,7 @@ function Faixa({ config, play, disabled, marks, onPlay, onSay }: ExploradorGameP
       onPlay({ ...play, achou: true, abertas: janela })
       const passo = padrao.length
       return onSay(
-        `Isso: ${certas.join(' e ')}! De ${passo} em ${passo} o ${nomeDe(mostra)} volta. E a posição ${longe}?`,
+        `Isso: ${certas.join(' e ')}! De ${passo} em ${passo} o ${nomeDe(mostra)} volta.`,
       )
     }
     if (erro.ruins.length)
@@ -680,10 +668,6 @@ function Faixa({ config, play, disabled, marks, onPlay, onSay }: ExploradorGameP
   return (
     <div ref={medida}>
       <QuadroI largura={W} altura={H}>
-        <TextoV tamanho={L.frase.fs} style={em(L.frase.x, L.frase.y, L.frase.w)}>
-          A posição {mostra} é {nomeDe(mostra)}. Toque nas casas de {janela[0]} a {janela.at(-1)}{' '}
-          que também são {nomeDe(mostra)}.
-        </TextoV>
         {padrao.map((k, i) => {
           const f = FIGURA[k]
           const x = L.ini.x + i * (L.ini.w + L.ini.gap)
@@ -733,44 +717,36 @@ function Faixa({ config, play, disabled, marks, onPlay, onSay }: ExploradorGameP
           onTocar={tocar}
         />
         {achou ? (
-          <>
-            <TextoV tamanho={L.e2.fs} style={em(L.e2.x, L.e2.y)}>
-              E a posição {longe}?
-            </TextoV>
-            <fieldset disabled={disabled} className="m-0 border-0 p-0">
-              <legend className="sr-only">E a posição {longe}?</legend>
-              {(config.figuras ?? padrao).map((k, i) => {
-                const f = FIGURA[k]
-                const on = play.figura === k
-                const ruim = on && marks.has(`figura-${k}`)
-                return (
-                  <button
-                    key={k}
-                    type="button"
-                    aria-label={MEUCOLAR_NOME[k]}
-                    aria-pressed={on}
-                    onClick={() => onPlay({ ...play, figura: k })}
-                    className={cn(
-                      'grid place-items-center active:translate-y-1',
-                      ruim && 'fg-wrong',
-                    )}
-                    style={{
-                      ...em(F.x + i * F.gap, F.y, F.w, F.h),
-                      borderRadius: 22,
-                      background: ruim ? COR.vermelhoClaro : on ? COR.fundo3 : '#fff',
-                      boxShadow: ruim
-                        ? ANEL_RUIM
-                        : on
-                          ? `0 0 0 5px ${COR.ilha}, 0 7px 0 5px ${COR.ilhaEscura}`
-                          : ANEL_BRANCO,
-                    }}
-                  >
-                    <Forma d={f.d} cor={f.cor} tamanho={F.s} />
-                  </button>
-                )
-              })}
-            </fieldset>
-          </>
+          <fieldset disabled={disabled} className="m-0 border-0 p-0">
+            <legend className="sr-only">E a posição {longe}?</legend>
+            {(config.figuras ?? padrao).map((k, i) => {
+              const f = FIGURA[k]
+              const on = play.figura === k
+              const ruim = on && marks.has(`figura-${k}`)
+              return (
+                <button
+                  key={k}
+                  type="button"
+                  aria-label={MEUCOLAR_NOME[k]}
+                  aria-pressed={on}
+                  onClick={() => onPlay({ ...play, figura: k })}
+                  className={cn('grid place-items-center active:translate-y-1', ruim && 'fg-wrong')}
+                  style={{
+                    ...em(F.x + i * F.gap, F.y, F.w, F.h),
+                    borderRadius: 22,
+                    background: ruim ? COR.vermelhoClaro : on ? COR.fundo3 : '#fff',
+                    boxShadow: ruim
+                      ? ANEL_RUIM
+                      : on
+                        ? `0 0 0 5px ${COR.ilha}, 0 7px 0 5px ${COR.ilhaEscura}`
+                        : ANEL_BRANCO,
+                  }}
+                >
+                  <Forma d={f.d} cor={f.cor} tamanho={F.s} />
+                </button>
+              )
+            })}
+          </fieldset>
         ) : (
           <button
             type="button"
@@ -875,11 +851,6 @@ function FaixaQueRevela({
   return (
     <div ref={medida}>
       <QuadroI largura={W} altura={H}>
-        <TextoV tamanho={L.frase.fs} style={em(L.frase.x, L.frase.y, L.frase.w)}>
-          {retrato
-            ? `A ${mostra} é ${nomeDe(mostra)}. Toque numa casa para ver a figura.`
-            : `${maiuscula(padrao.map((k) => MEUCOLAR_NOME[k]).join(', '))} se repetem. A ${mostra} é ${nomeDe(mostra)}. Toque numa casa para ver a figura.`}
-        </TextoV>
         <Casas
           casas={casas}
           forma={L.forma}
@@ -962,25 +933,8 @@ export function ColarCartao({
   if (retrato)
     return (
       <div ref={medida}>
-        <svg role="img" aria-label={aria} viewBox="0 0 342 236" className="h-auto w-full">
-          <rect width="342" height="236" rx="18" fill={COR.fundo} />
-          {[
-            `${Lista} se repetem.`,
-            `A posição ${janela[0]} é ${nome}. Qual destas`,
-            `posições também é ${nome}?`,
-          ].map((linha, i) => (
-            <text
-              key={linha}
-              x="171"
-              y={22 + i * 21}
-              textAnchor="middle"
-              {...texto}
-              fontSize="15"
-              fill={COR.tinta}
-            >
-              {linha}
-            </text>
-          ))}
+        <svg role="img" aria-label={aria} viewBox="0 67 342 169" className="h-auto w-full">
+          <rect y="67" width="342" height="169" rx="18" fill={COR.fundo} />
           {casas.map((n, i) => casa(12 + i * 54, 86, 48, n, i === 0, 17))}
           <text x="100" y="202" textAnchor="end" {...texto} fontSize="13" fill={COR.cinzaTexto}>
             o bloco:
@@ -1005,14 +959,8 @@ export function ColarCartao({
     )
   return (
     <div ref={medida}>
-      <svg role="img" aria-label={aria} viewBox="0 0 1104 262" className="h-auto w-full">
-        <rect width="1104" height="262" rx="22" fill={COR.fundo} />
-        <text x="552" y="40" textAnchor="middle" {...texto} fontSize="26" fill={COR.tinta}>
-          {`${Lista} se repetem. A posição ${janela[0]} é ${nome}.`}
-        </text>
-        <text x="552" y="76" textAnchor="middle" {...texto} fontSize="26" fill={COR.tinta}>
-          {`Qual destas posições também é ${nome}?`}
-        </text>
+      <svg role="img" aria-label={aria} viewBox="0 76 1104 186" className="h-auto w-full">
+        <rect y="76" width="1104" height="186" rx="22" fill={COR.fundo} />
         {padrao.map((k, i) => (
           <g key={k}>
             {forma(40 + i * 66, 120, 50, k)}

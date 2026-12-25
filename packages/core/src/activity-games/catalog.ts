@@ -164,7 +164,7 @@ export const FAISCA_BASICO_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
         { mechanic: 'balanca', explanation: 'Balança reta! Quatro de cada lado.' },
       ),
       round(
-        'Passe maçãs de um prato para o outro até a balança ficar reta.',
+        'Agora tem mais maçãs! Deixe a balança reta de novo.',
         'Passe uma de cada vez e olhe a balança.',
         { mechanic: 'balanca', left: 6, right: 2 },
         { mechanic: 'balanca', explanation: 'Balança reta! Quatro de cada lado.' },
@@ -436,8 +436,8 @@ export const FAISCA_BASICO_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
         },
       ),
       round(
-        'Três peças! Uma precisa girar. Toque nela.',
-        'A peça roxa fica em pé. Toque nela para girar.',
+        'Cubra o retângulo com as três peças. Se precisar, gire uma delas.',
+        'Ponha a peça verde primeiro. Depois veja onde a roxa cabe.',
         {
           mechanic: 'montagem',
           target: [
@@ -468,7 +468,7 @@ export const FAISCA_BASICO_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
             { id: 'roxa', x: 2, y: 0, turns: 1 },
             { id: 'amarela', x: 1, y: 1, turns: 0 },
           ],
-          explanation: 'Isso! A peça roxa girou e ficou em pé.',
+          explanation: 'Isso! As três peças cobriram o retângulo todo.',
         },
       ),
     ],
@@ -715,7 +715,7 @@ export const FAISCA_BASICO_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
         },
       ),
       round(
-        'Arrume o saquinho para ter certeza de que vai sair estrela. Toque para tirar ou pôr de volta.',
+        'Deixe o saquinho de um jeito que só saia estrela.',
         'Toque nas luas para tirar do saquinho.',
         {
           mechanic: 'sorteio',
@@ -741,8 +741,8 @@ export const FAISCA_BASICO_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
     home: 'Desenhar é um jeito de explicar o que pensou, sem precisar escrever. Peça para a criança contar o que desenhou.',
     rounds: [
       round(
-        'Faça rodinhas em volta das maçãs: cada rodinha com 2 maçãs.',
-        'Faça uma roda em volta de 2 maçãs. Depois mais 2...',
+        'Toque em duas maçãs para fazer uma rodinha. Se quiser, desenhe com o dedo.',
+        'Escolha duas maçãs. Depois mais duas, até acabar.',
         {
           mechanic: 'desenho',
           items: items('maca', [
@@ -758,8 +758,8 @@ export const FAISCA_BASICO_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
         { mechanic: 'desenho', explanation: 'Isso! Três rodinhas de duas maçãs.' },
       ),
       round(
-        'Agora faça rodinhas de 3 estrelas. Quantas vão sobrar?',
-        'Faça rodas em volta de 3 estrelas.',
+        'Agora faça rodinhas de três estrelas. Quantas estrelas vão sobrar?',
+        'Toque em três estrelas para fazer uma rodinha. Depois faça outra.',
         {
           mechanic: 'desenho',
           items: items('estrela', [
@@ -780,8 +780,8 @@ export const FAISCA_BASICO_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
         },
       ),
       round(
-        'Tem mais gatinhos ou mais peixinhos? Ligue cada gatinho a um peixinho com uma linha.',
-        'Risque uma linha de um gatinho até um peixinho.',
+        'Tem mais gatinhos ou mais peixinhos? Ligue cada gatinho a um peixinho.',
+        'Toque em um gatinho e depois em um peixinho.',
         {
           mechanic: 'desenho',
           items: [

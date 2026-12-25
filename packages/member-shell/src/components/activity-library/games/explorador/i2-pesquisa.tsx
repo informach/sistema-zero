@@ -28,6 +28,7 @@ import {
   VERDE,
 } from './i2-comum'
 import { useTreme } from './m2-comum'
+import { usePedidoDaVez } from './pedido-da-vez'
 import type { ExploradorGameProps } from './tipos'
 
 /**
@@ -248,11 +249,8 @@ function Fichas({ config, play, disabled, marks, onPlay, onSay, retrato }: Props
     }
     const lugares = [...play.lugares, row * 3 + col]
     onPlay({ ...play, lugares })
-    if (lugares.length === fichas.length)
-      onSay(
-        `Tabela pronta! Agora: somando as duas turmas, quantos votos a ${NOME_FRUTA[fruta(mais)]} teve a mais que a ${NOME_FRUTA[fruta(menos)]}?`,
-      )
-    else onSay(`${TURMA[row]?.nome.toLowerCase()}, ${NOME_FRUTA[fruta(col)]}.`)
+    if (lugares.length === fichas.length) onSay('Tabela pronta!')
+    else onSay(`${TURMA[row]?.nome}, ${NOME_FRUTA[fruta(col)]}.`)
   }
   const drag = useFaiscaDrag((_, target) => {
     const [row, col] = target.slice(5).split('-').map(Number)
@@ -261,6 +259,7 @@ function Fichas({ config, play, disabled, marks, onPlay, onSay, retrato }: Props
   const atual = fichas[Math.min(i, fichas.length - 1)] ?? [0, 0]
   const b = drag.bind('ficha', disabled || cheia)
   const pergunta = `Somando as duas turmas, quantos votos a ${NOME_FRUTA[fruta(mais)]} teve a mais que a ${NOME_FRUTA[fruta(menos)]}?`
+  usePedidoDaVez(cheia ? pergunta : null)
   const totais = play.answer !== null || marks.has('totais')
   return (
     <Tela largura={retrato ? EM_PE : LARGO} altura={retrato ? 410 : 500}>
@@ -387,21 +386,16 @@ function Fichas({ config, play, disabled, marks, onPlay, onSay, retrato }: Props
         </>
       ) : null}
       {cheia ? (
-        <>
-          <Texto tamanho={retrato ? 20 : 25} style={retrato ? em(6, 2, 328) : em(32, 28, 260)}>
-            {pergunta}
-          </Texto>
-          <Cartas
-            options={config.options ?? []}
-            value={play.answer}
-            disabled={disabled}
-            marks={marks}
-            onPick={(answer) => onPlay({ ...play, answer })}
-            {...(retrato
-              ? { x: 6, y: 76, w: 77, h: 66, fs: 36, gap: 8 }
-              : { x: 32, y: 274, w: 122, h: 100, fs: 50, gap: 14, colunas: 2 })}
-          />
-        </>
+        <Cartas
+          options={config.options ?? []}
+          value={play.answer}
+          disabled={disabled}
+          marks={marks}
+          onPick={(answer) => onPlay({ ...play, answer })}
+          {...(retrato
+            ? { x: 6, y: 76, w: 77, h: 66, fs: 36, gap: 8 }
+            : { x: 32, y: 274, w: 122, h: 100, fs: 50, gap: 14, colunas: 2 })}
+        />
       ) : (
         <>
           <Texto nunito tamanho={retrato ? 15 : 20} style={retrato ? em(6, 12, 90) : em(46, 20)}>
@@ -535,7 +529,7 @@ function Plantas({ config, play, disabled, marks, onPlay, onSay, retrato }: Prop
       return
     }
     onPlay({ ...play, ordem: true })
-    onSay('Em ordem! Quanto mede a do meio?')
+    onSay('Em ordem! Agora olhe a do meio.')
   }
   const drag = useFaiscaDrag((item, target) => {
     const b = Number(item.slice(7))
@@ -678,24 +672,16 @@ function Plantas({ config, play, disabled, marks, onPlay, onSay, retrato }: Prop
         )
       })}
       {ordem ? (
-        <>
-          <Texto
-            tamanho={retrato ? 24 : 30}
-            style={retrato ? { ...em(6, 8, 328), textAlign: 'center' } : em(46, 428, 480)}
-          >
-            Quanto mede a do meio?
-          </Texto>
-          <Cartas
-            options={config.options ?? []}
-            value={play.answer}
-            disabled={disabled}
-            marks={marks}
-            onPick={(answer) => onPlay({ ...play, answer })}
-            {...(retrato
-              ? { x: 6, y: 50, w: 77, h: 72, fs: 36, gap: 8 }
-              : { x: 576, y: 428, w: 120, h: 96, fs: 50, gap: 14 })}
-          />
-        </>
+        <Cartas
+          options={config.options ?? []}
+          value={play.answer}
+          disabled={disabled}
+          marks={marks}
+          onPick={(answer) => onPlay({ ...play, answer })}
+          {...(retrato
+            ? { x: 6, y: 50, w: 77, h: 72, fs: 36, gap: 8 }
+            : { x: 576, y: 428, w: 120, h: 96, fs: 50, gap: 14 })}
+        />
       ) : todas ? (
         <BotaoI2
           label="Conferir a ordem"
@@ -1079,53 +1065,20 @@ export function PesquisaCartao({ config }: Readonly<{ config: FaiscaGameConfigOf
         <svg
           role="img"
           aria-label={`${q} Tabela: ${descricao}`}
-          viewBox="0 0 342 236"
+          viewBox="0 68 342 168"
           className="mx-auto h-auto w-full max-w-[342px]"
         >
-          <rect width={342} height={236} rx={18} fill={COR.fundo} />
-          <text
-            x={171}
-            y={28}
-            textAnchor="middle"
-            fontFamily={NUNITO}
-            fontWeight={900}
-            fontSize={17}
-            fill={TINTA}
-          >
-            {`Na turma há ${turma.total} crianças.`}
-          </text>
-          <text
-            x={171}
-            y={52}
-            textAnchor="middle"
-            fontFamily={NUNITO}
-            fontWeight={900}
-            fontSize={17}
-            fill={TINTA}
-          >
-            {q.slice(q.indexOf('Quantas'))}
-          </text>
+          <rect y={68} width={342} height={168} rx={18} fill={COR.fundo} />
           {tab(4, 68, 86, 80, 54, 30, 15)}
         </svg>
       ) : (
         <svg
           role="img"
           aria-label={`${q} Tabela: ${descricao}`}
-          viewBox="0 0 1104 262"
+          viewBox="0 53 1104 209"
           className="h-auto w-full"
         >
-          <rect width={1104} height={262} rx={22} fill={COR.fundo} />
-          <text
-            x={552}
-            y={42}
-            textAnchor="middle"
-            fontFamily={NUNITO}
-            fontWeight={900}
-            fontSize={28}
-            fill={TINTA}
-          >
-            {q}
-          </text>
+          <rect y={53} width={1104} height={209} rx={22} fill={COR.fundo} />
           {tab(250, 60, 150, 160, 64, 40, 22)}
         </svg>
       )}

@@ -126,7 +126,7 @@ describe('catálogo do Explorador Avançado, acampamento 4', () => {
         expect(parseFaiscaGameState(config, start)).toEqual(start)
         expect(isFaiscaGameAnswered(config, start)).toBe(false)
         expect(item.prompt.length).toBeLessThanOrEqual(110)
-        expect(item.hints).toHaveLength(1)
+        expect([1, 2, 3]).toContain(item.hints.length)
         const definition = ActivityInteractionDefinitionSchema.parse({
           version: ACTIVITY_INTERACTION_VERSION,
           kind: 'faisca_game',
@@ -378,7 +378,7 @@ describe('V15 O resto que não pode', () => {
     if (item.config.mechanic !== 'resto') throw new Error('mecânica')
     expect(faiscaGameHasCheckButton(item.config)).toBe(false)
     expect(restoConta(item.config)).toEqual({ pratos: 5, sobram: 0 })
-    expect(check(item, {})).toMatchObject({ feedback: 'Primeiro diga: vale sempre ou não vale?' })
+    expect(check(item, {})).toMatchObject({ feedback: 'Primeiro diga: está certo ou não está?' })
     expect(decides(item, {}, { veredito: 'certo' })).toBe(true)
     expect(decides(item, {}, { veredito: 'errado' })).toBe(false)
     expect(check(item, { veredito: 'certo' })).toMatchObject({
@@ -489,13 +489,13 @@ describe('V16 Unidade grande, número pequeno', () => {
 
   test('R2: a placa; despejar as 5 canecas derruba a frase; o porquê', () => {
     const item = at(16, 1)
-    expect(check(item, {})).toMatchObject({ feedback: 'Primeiro diga: vale sempre ou não vale?' })
+    expect(check(item, {})).toMatchObject({ feedback: 'Primeiro diga: está certo ou não está?' })
     expect(valid(item, { despejadas: [0] })).toBe(false)
     expect(decides(item, {}, { veredito: 'certo' })).toBe(true)
     expect(decides(item, {}, { veredito: 'errado' })).toBe(false)
     expect(check(item, { veredito: 'certo' })).toMatchObject({
       result: 'not_yet',
-      feedback: 'Será? Encha as duas com o mesmo copinho.',
+      feedback: 'Isso! Agora mostre: despeje as canecas em copinhos.',
     })
     expect(check(item, { veredito: 'errado', despejadas: [0, 1] })).toMatchObject({
       feedback: 'Para comparar, meça as duas com o mesmo copinho.',

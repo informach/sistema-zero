@@ -523,8 +523,8 @@ export function FaiscaAdultoConteudo({
         {cartoes ? (
           <p>
             A última rodada é um cartão de desafio, como nas provas: uma figura e cinco alternativas
-            (A a E). Tocar numa alternativa já responde. O Testar no brinquedo abre a mesma
-            brincadeira para experimentar antes; conta como uma ajuda.
+            (A a E). Tocar numa alternativa já responde. O botão Testar abre a mesma brincadeira
+            para experimentar antes; conta como uma ajuda.
           </p>
         ) : null}
       </section>

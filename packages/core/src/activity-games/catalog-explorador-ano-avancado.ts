@@ -28,7 +28,10 @@ const JOGOS: readonly (readonly [string, readonly RodadaEscrita[]])[] = [
       ],
       [
         'Agora do maior para o menor. Toque nos números.',
-        'O milhar é igual em todos. Vá para a casa seguinte.',
+        [
+          'O milhar é igual em todos. Vá para a casa seguinte.',
+          'Do 2034 ao 2040 são 6. E do 2040 ao 2043?',
+        ],
         rodadaDoAno(
           { tipo: 'ordenar', itens: textos('2034', '2304', '2043', '2340') },
           'Isso! De 2034 até 2043 são 9: do 34 ao 43.',
@@ -87,7 +90,7 @@ const JOGOS: readonly (readonly [string, readonly RodadaEscrita[]])[] = [
       ],
       [
         'O sapo só salta de 60 em 60. Leve-o até a bandeira e conte os saltos.',
-        'Conte em voz alta a cada salto.',
+        ['Conte em voz alta a cada salto.', 'Conte de novo: 60, 120, 180… até o 480.'],
         rodadaDoAno(
           {
             tipo: 'reta',
@@ -160,7 +163,10 @@ const JOGOS: readonly (readonly [string, readonly RodadaEscrita[]])[] = [
       ],
       [
         'Monte três contas de mais que dão 500. 300 + 200 e 200 + 300 contam como a mesma.',
-        'Aumente um número e diminua o outro do mesmo tanto.',
+        [
+          'Aumente um número e diminua o outro do mesmo tanto.',
+          'Faça a conta de cada lado do sinal e compare.',
+        ],
         rodadaDoAno(
           { tipo: 'contas', op: '+', alvo: 500, quantas: 3, max: 500, passo: 50 },
           'Isso! Se um número ganha 50 e o outro perde 50, o total não muda.',
@@ -216,7 +222,10 @@ const JOGOS: readonly (readonly [string, readonly RodadaEscrita[]])[] = [
       ],
       [
         'Invente um problema de compra com duas contas: 4 vezes 6, menos 5.',
-        'Primeiro, quantas coisas e o preço de cada uma. Depois, o que diminui o total.',
+        [
+          'Primeiro, quantas coisas e o preço de cada uma. Depois, o que diminui o total.',
+          'Ache o total das bolas. Depois tire o desconto.',
+        ],
         rodadaDoAno(
           {
             tipo: 'problema',
@@ -299,7 +308,10 @@ const JOGOS: readonly (readonly [string, readonly RodadaEscrita[]])[] = [
       ],
       [
         'Reparta 27 estrelas em 3 partes iguais.',
-        'Se chegarem mais 2, dá uma para cada parte?',
+        [
+          'Dê uma para cada parte, até acabar.',
+          'Chegaram mais 2 estrelas. Dá uma para cada parte?',
+        ],
         rodadaDoAno(
           { tipo: 'partes', figura: 'estrela', total: 27, partes: 3 },
           'Isso! 27 cabe certinho. As outras 2 não dão uma para cada parte: sobram.',
@@ -314,7 +326,7 @@ const JOGOS: readonly (readonly [string, readonly RodadaEscrita[]])[] = [
         ),
       ],
       [
-        'Um pacote dá 8 biscoitos para cada uma de 5 crianças. Se fossem 4 crianças, quantos cada uma ganharia?',
+        '5 crianças dividiram um pacote. Cada uma ganhou 8 biscoitos. E se fossem só 4 crianças? Quantos cada uma ganharia?',
         'Descubra primeiro quantos biscoitos há no pacote.',
         rodadaDoAno(
           { tipo: 'partes', figura: 'bolinha', total: 40, partes: 4 },
@@ -348,7 +360,7 @@ const JOGOS: readonly (readonly [string, readonly RodadaEscrita[]])[] = [
       ],
       [
         'São 20 quadrados. Pinte a décima parte deles.',
-        'Reparta 20 em 10 partes iguais.',
+        ['Reparta 20 em 10 partes iguais.', 'Quantas vezes esse pedaço cabe no inteiro?'],
         rodadaDoAno(
           { tipo: 'pintar', forma: 'malha', partes: 20, alvo: 2, colunas: 5 },
           'Isso! A décima parte é 2. Duas décimas partes são 4, e 4 é a quinta parte de 20.',
@@ -389,7 +401,10 @@ const JOGOS: readonly (readonly [string, readonly RodadaEscrita[]])[] = [
     [
       [
         'Quatro caixas abertas. Leve cada uma ao sólido que ela forma.',
-        'Comece pelas que têm círculo ou triângulo.',
+        [
+          'Comece pelas que têm círculo ou triângulo.',
+          'Olhe um de cada vez: tem parte redonda? Termina numa ponta?',
+        ],
         rodadaDoAno(
           {
             tipo: 'separar',
@@ -405,7 +420,8 @@ const JOGOS: readonly (readonly [string, readonly RodadaEscrita[]])[] = [
           'Isso! O prisma tem duas faces iguais, uma em cima e outra embaixo, e só faces planas.',
           {
             certo: [2, 3, 0, 1],
-            depois: 'Quais destes são prismas?',
+            depois:
+              'Prisma tem duas faces iguais, uma em cada ponta, e lados retangulares. Quais destes são prismas?',
             cartas: [
               ['cubo e bloco retangular', ''],
               ['cone e cilindro', 'O prisma não tem parte redonda.'],
@@ -416,7 +432,10 @@ const JOGOS: readonly (readonly [string, readonly RodadaEscrita[]])[] = [
       ],
       [
         'Quantos vértices tem cada sólido? Vértice é o canto onde as arestas se encontram.',
-        'Conte também os cantos escondidos atrás.',
+        [
+          'Conte também os cantos escondidos atrás.',
+          'Conte as de cima, as de baixo e as que ligam as duas.',
+        ],
         rodadaDoAno(
           {
             tipo: 'separar',
@@ -490,7 +509,7 @@ const JOGOS: readonly (readonly [string, readonly RodadaEscrita[]])[] = [
       ],
       [
         'Deslize a figura 5 casas para a direita e 1 para cima.',
-        'Leve uma casa por vez.',
+        ['Leve uma casa por vez.', 'Compare as duas: o tamanho, a forma e o lugar.'],
         rodadaDoAno(
           {
             tipo: 'malha',
@@ -512,7 +531,7 @@ const JOGOS: readonly (readonly [string, readonly RodadaEscrita[]])[] = [
         ),
       ],
       [
-        'Uma figura tem 2 fileiras com 2 quadradinhos. Quantos quadrados há nela, contando os de todos os tamanhos?',
+        'Quantos quadrados há nesta figura? Conte os pequenos e o grande.',
         'Não esqueça o quadrado grande.',
         rodadaDoAno(
           { tipo: 'pintar', forma: 'malha', partes: 4, alvo: 4, colunas: 2 },
@@ -553,7 +572,7 @@ const JOGOS: readonly (readonly [string, readonly RodadaEscrita[]])[] = [
       ],
       [
         'Dobrei o papel na linha deitada e fiz 3 furos. Marque os outros.',
-        'Conte as casas até a dobra.',
+        ['Conte as casas até a dobra.', 'Com uma dobra, 3 furos viram 6. E com mais uma dobra?'],
         rodadaDoAno(
           { tipo: 'malha', modo: 'dobra', colunas: 6, linhas: 6, modelo: [1, 9, 16], eixo: 'h' },
           'Isso! Duas dobras fazem 4 camadas: 3 vezes 4 são 12.',
@@ -619,7 +638,10 @@ const JOGOS: readonly (readonly [string, readonly RodadaEscrita[]])[] = [
       ],
       [
         'É de noite. Leia os ponteiros e acerte o relógio digital.',
-        'De noite, some 12: 7 horas viram 19.',
+        [
+          'De noite, some 12: 7 horas viram 19.',
+          'Volte 35 minutos e chegue às 19:00. Quantos ainda faltam voltar?',
+        ],
         rodadaDoAno(
           {
             tipo: 'relogio',
@@ -674,7 +696,10 @@ const JOGOS: readonly (readonly [string, readonly RodadaEscrita[]])[] = [
     [
       [
         'Iguale a balança: 3 quilos e 250 gramas.',
-        'Quatro pesos de 250 gramas formam 1 quilo.',
+        [
+          'Quatro pesos de 250 gramas formam 1 quilo.',
+          'São 2 gramas. Junte os miligramas de cada um.',
+        ],
         rodadaDoAno(
           {
             tipo: 'medidas',
@@ -685,7 +710,8 @@ const JOGOS: readonly (readonly [string, readonly RodadaEscrita[]])[] = [
           },
           'Isso! 1 grama tem 1000 miligramas: 2 gramas são 2000 miligramas.',
           {
-            depois: 'Um rótulo diz: 2 g de sal. Quantos miligramas são?',
+            depois:
+              '1 grama tem 1000 miligramas. No rótulo há 2 gramas de sal. Quantos miligramas são?',
             cartas: [
               ['200', 'Um grama já tem 1000 miligramas.'],
               ['2000', ''],
@@ -696,7 +722,7 @@ const JOGOS: readonly (readonly [string, readonly RodadaEscrita[]])[] = [
       ],
       [
         'Encha o balde de 3 litros com potes de 500 mL.',
-        'Dois potes fazem 1 litro.',
+        ['Dois potes fazem 1 litro.', 'Em cada pote de 500 mL cabem 2 copos de 250 mL.'],
         rodadaDoAno(
           {
             tipo: 'medidas',
@@ -765,7 +791,10 @@ const JOGOS: readonly (readonly [string, readonly RodadaEscrita[]])[] = [
       ],
       [
         'Ponha 10 bolas. As duas cores precisam ter a mesma chance.',
-        'Reparta as 10 bolas entre as duas cores.',
+        [
+          'Reparta as 10 bolas entre as duas cores.',
+          'A bola volta para o saco. A mesma cor pode sair de novo?',
+        ],
         rodadaDoAno(
           { tipo: 'saco', cores: ['verde', 'roxo'], total: 10, regra: 'igual', cor: 0 },
           'Isso! Chance igual não promete resultado igual. Às vezes sai mais de uma cor.',
@@ -810,7 +839,10 @@ const JOGOS: readonly (readonly [string, readonly RodadaEscrita[]])[] = [
     [
       [
         'Quantas crianças do 2º ano escolheram bola? Toque no número da tabela.',
-        'Ache a linha da bola e desça pela coluna do 2º ano.',
+        [
+          'Ache a linha da bola e desça pela coluna do 2º ano.',
+          'Desça pela coluna do 3º ano e procure o maior número.',
+        ],
         rodadaDoAno(
           {
             tipo: 'tabela',
@@ -842,7 +874,7 @@ const JOGOS: readonly (readonly [string, readonly RodadaEscrita[]])[] = [
       ],
       [
         'Monte o gráfico das frutas. Depois pense no que mudaria.',
-        'Some 3 só na coluna da banana.',
+        ['Conte uma fruta de cada vez.', 'Some 3 só na coluna da banana.'],
         rodadaDoAno(
           {
             tipo: 'pesquisa',

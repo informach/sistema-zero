@@ -3,6 +3,7 @@
 import {
   type EtapaDoPlano,
   type FaiscaGameConfigOf,
+  faiscaNumberWord,
   gastoDoPlano,
   type Movimento,
   movimentoVazio,
@@ -37,18 +38,18 @@ function moveItem(step: EtapaDoPlano, m: Movimento, i: number) {
         move: m,
         text:
           left === -1
-            ? 'Falta uma moeda. Experimente uma troca.'
-            : 'Faltam duas moedas. Tente outra escolha.',
+            ? 'Falta uma moedinha. Experimente uma troca.'
+            : 'Faltam duas moedinhas. Tente outra escolha.',
       }
     return {
       move: { ...m, picks },
       text: remove
         ? 'A compra foi desfeita. O dinheiro voltou.'
         : left === 0
-          ? 'Usou todas as moedas.'
+          ? 'Usou todas as moedinhas.'
           : left === 1
-            ? 'Sobrou uma moeda.'
-            : `Sobraram ${left} moedas.`,
+            ? 'Sobrou uma moedinha.'
+            : `Sobraram ${faiscaNumberWord(left, true)} moedinhas.`,
     }
   }
   const trials = step.mode === 'comparar' && !m.trials.includes(i) ? [...m.trials, i] : m.trials
@@ -64,7 +65,7 @@ function transfer(step: EtapaDoPlano, m: Movimento, i: number, delta: number) {
     move: { ...m, amounts },
     text:
       delta < 0
-        ? 'A moeda voltou à carteira.'
+        ? 'A moedinha voltou para a carteira.'
         : count === limit
           ? 'Este destino está completo.'
           : 'Conte o que ainda falta.',
@@ -156,7 +157,7 @@ function Board({ step, move, id, disabled, still, onMove }: Props) {
                   type="button"
                   key={label}
                   disabled={disabled}
-                  aria-label={`${label}, ${p.value}${p.value === 1 ? ' moeda' : ' moedas'}`}
+                  aria-label={`${label}, ${p.value}${p.value === 1 ? ' moedinha' : ' moedinhas'}`}
                   aria-pressed={picked}
                   onClick={drag.tap(() => choose(i))}
                   {...(!picked ? drag.bind(`buy${i}`, disabled) : {})}
@@ -514,7 +515,7 @@ function preview(step: EtapaDoPlano, frame: number) {
   let text = {
     cesta: 'Toque na maçã.',
     plano: 'Junte um brinquedo e um lanche. Observe a carteira.',
-    dividir: 'Arraste uma moeda até um espaço vazio. Toque nela para devolver.',
+    dividir: 'Arraste uma moedinha até um espaço vazio. Toque nela para devolver.',
     comparar: 'Toque em duas opções e veja o que muda.',
     escolha: 'Toque em uma figura e veja o que acontece.',
     prever: 'Dê um palpite. Depois, vamos contar juntos.',
@@ -532,7 +533,8 @@ function preview(step: EtapaDoPlano, frame: number) {
     m = change.move
     text = change.text
     if (step.mode === 'cesta')
-      text = n === 1 ? 'A maçã entrou na cesta. Saiu uma moeda.' : 'A maçã voltou. A moeda também!'
+      text =
+        n === 1 ? 'A maçã entrou na cesta. Saiu uma moedinha.' : 'A maçã voltou. A moedinha também!'
   }
   return { move: m, text }
 }

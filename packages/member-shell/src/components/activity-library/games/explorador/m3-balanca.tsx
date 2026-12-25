@@ -968,7 +968,7 @@ export function figuraPesos(config: Config): ReactNode {
   return (
     <M3FiguraCartao
       label={`Balança equilibrada: ${m3Extenso(n)} bolas iguais de um lado e ${cubos} cubos do outro.`}
-      pergunta={`${m3Maiuscula(m3Extenso(n))} bolas iguais pesam o mesmo que ${cubos} cubos. Quanto pesa uma bola?`}
+      topo={45}
     >
       <path
         d="M552 80 V 236"

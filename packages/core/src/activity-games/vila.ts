@@ -134,8 +134,12 @@ export function vilaBoard(config: VilaConfig, play: VilaPlay) {
     idea < opts.length &&
     (idea === -1 || (third && !['bag', 'offer', 'file', 'proof', 'read', 'path'].includes(mode)))
   if (pair) {
-    valid = valid && a + b + c === 0 && answer === -1 && (left < 0 || left !== right)
-    const matched = valid && left >= 0 && right >= 0
+    // Do intermediário em diante uma frase sobra: `c` guarda a placa posta nela (1 ou 2).
+    const sobra = mode === 'match' && config.tier !== undefined ? 2 : 0
+    const postas = [left, right, c - 1].filter((placa) => placa >= 0)
+    valid =
+      valid && a + b === 0 && c <= sobra && answer === -1 && new Set(postas).size === postas.length
+    const matched = valid && postas.length === 2
     return { valid, decided: matched, ready: matched }
   }
   valid = valid && left === -1 && right === -1 && (c === 0 || mode === 'bag')

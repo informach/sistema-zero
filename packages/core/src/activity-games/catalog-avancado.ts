@@ -13,10 +13,16 @@ import type { FaiscaCardOption, FaiscaGameConfig, FaiscaGameSolution } from './s
  */
 const round = (
   prompt: string,
-  hint: string,
+  /** A dica; na rodada que troca de pedido no meio, uma lista: a do primeiro e a do segundo. */
+  hint: string | readonly string[],
   config: FaiscaGameConfig,
   solution: FaiscaGameSolution,
-): FaiscaCatalogRound => ({ prompt, hints: [hint], config, solution })
+): FaiscaCatalogRound => ({
+  prompt,
+  hints: typeof hint === 'string' ? [hint] : hint,
+  config,
+  solution,
+})
 
 const numbers = (...values: number[]): FaiscaCardOption[] =>
   values.map((value) => ({ kind: 'numero', value }))
@@ -70,7 +76,7 @@ export const FAISCA_AVANCADO_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
     slug: 'ninguem-fica-de-fora',
     rounds: [
       round(
-        'Sete crianças vão na montanha-russa. Cada carrinho leva duas. Sente todas usando o MENOR número de carrinhos.',
+        'Sente as sete crianças. Cabem duas em cada carrinho. Use o menor número de carrinhos.',
         'Encha cada carrinho antes de usar outro.',
         {
           mechanic: 'ninhos',
@@ -87,14 +93,14 @@ export const FAISCA_AVANCADO_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
         },
       ),
       round(
-        'A fila de cima é mais comprida, então tem mais crianças. Acertei? Ligue os pares para conferir.',
+        'A fila de cima é mais comprida. Eu acho que ela tem mais crianças. Está certo?',
         'Toque numa criança de cima e numa de baixo para fazer um par.',
         {
           mechanic: 'filas',
           top: 5,
           bottom: 6,
           longer: 'top',
-          claim: 'A fila de cima é mais comprida, então tem mais crianças.',
+          claim: 'A fila de cima tem mais crianças.',
         },
         {
           mechanic: 'filas',
@@ -139,7 +145,7 @@ export const FAISCA_AVANCADO_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
     slug: 'o-elevador-da-debinha',
     rounds: [
       round(
-        'O elevador sai com 2 pessoas e para em 2 andares. Em cada andar, alguém entra ou sai. Faça ele chegar com 5. Depois, de OUTRO jeito.',
+        'O elevador saiu com duas pessoas. Faça ele chegar com cinco.',
         'Do 2 até o 5 faltam 3. Quantos entram em cada andar?',
         {
           mechanic: 'barquinho',
@@ -220,7 +226,7 @@ export const FAISCA_AVANCADO_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
     slug: 'as-balancas-do-mercado',
     rounds: [
       round(
-        'A melancia pesa como dois abacaxis. O abacaxi pesa como duas maçãs. Ponha maçãs até a balança ficar reta.',
+        'Olhe as duas balanças pequenas. Ponha maçãs até a balança grande ficar reta.',
         'Melancia vale dois abacaxis. E cada abacaxi vale duas maçãs.',
         {
           mechanic: 'balanca',
@@ -250,7 +256,7 @@ export const FAISCA_AVANCADO_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
         },
       ),
       round(
-        'A caixa grande pesa como duas médias. A média pesa como três pequenas. A grande pesa como quantas pequenas?',
+        'Olhe as duas balanças com cadeado. Quantas caixas pequenas pesam como a caixa grande?',
         'A grande vale duas médias. Cada média vale três pequenas.',
         {
           mechanic: 'balanca',
@@ -301,8 +307,11 @@ export const FAISCA_AVANCADO_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
         },
       ),
       round(
-        'Invente um colar de 9 contas com um bloco de 3 que se repete, de duas cores. A 7ª conta tem que ser vermelha. Depois, invente OUTRO.',
-        'Conte 1, 2, 3, 1, 2, 3, 1. A 7ª é igual a qual conta do bloco?',
+        'Pinte as três primeiras contas com duas cores. O colar repete sozinho.',
+        [
+          'Escolha uma cor e toque em uma conta. Troque a cor antes da última.',
+          'Conte 1, 2, 3, 1, 2, 3, 1. A 7ª é igual a qual conta do bloco?',
+        ],
         {
           mechanic: 'colar',
           colors: ['vermelho', 'azul', 'amarelo'],
@@ -355,7 +364,7 @@ export const FAISCA_AVANCADO_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
     slug: 'quantos-quadrados-voce-ve',
     rounds: [
       round(
-        'Quantos quadrados tem esta figura? Ponha a moldura em cada quadrado e guarde. Quando achar todos, aperte Achei todos.',
+        'Ache todos os quadrados, pequenos e grandes. Encaixe a moldura em cada um.',
         'Ponha a moldura pequena em cada casa. E a grande?',
         {
           mechanic: 'molduras',
@@ -424,7 +433,7 @@ export const FAISCA_AVANCADO_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
     slug: 'o-programa-com-defeito',
     rounds: [
       round(
-        'Meu programa leva para casa. Acertei? Aperte Voar e veja. Se não leva, troque SÓ UMA seta.',
+        'Olhe as setas que eu pus. Eu acho que elas me levam para casa. Está certo?',
         'Ande com o dedo seta por seta. Onde bate?',
         {
           mechanic: 'caminho',
@@ -439,7 +448,7 @@ export const FAISCA_AVANCADO_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
           maxCommands: 5,
           given: ['right', 'right', 'up', 'right', 'up'],
           fix: true,
-          claim: 'Meu programa leva para casa.',
+          claim: 'As setas levam o Zappy para casa.',
         },
         {
           mechanic: 'caminho',
@@ -533,12 +542,13 @@ export const FAISCA_AVANCADO_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
         },
       ),
       round(
-        'Dá para cobrir tudo com dominós. Acertei? Tente. Se não der, aperte Não dá!',
+        'A figura tem nove casas. Eu acho que não dá para cobrir tudo com dominós. Está certo?',
         'Cada dominó cobre duas casas. Conte de dois em dois: 2, 4, 6, 8... e 9?',
-        { mechanic: 'dominos', cells: rect(3, 3), claim: 'Dá para cobrir tudo com dominós.' },
+        { mechanic: 'dominos', cells: rect(3, 3), claim: 'Não dá para cobrir tudo com dominós.' },
         {
           mechanic: 'dominos',
-          explanation: 'Isso! Nove casas: dominó cobre de dois em dois. Sempre sobra uma.',
+          explanation:
+            'Isso! Eu acertei: o dominó cobre de dois em dois. Com nove casas, sempre sobra uma.',
         },
       ),
       round(
@@ -614,7 +624,7 @@ export const FAISCA_AVANCADO_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
         },
       ),
       round(
-        'As duas têm 4 quadradinhos, então a volta da formiga é igual. Acertei? Conte a volta e toque na figura de volta maior.',
+        'As duas figuras têm quatro quadradinhos. Eu acho que a volta das duas é igual. Está certo?',
         'Toque em cada lado da borda. A formiga conta a volta.',
         {
           mechanic: 'contorno',
@@ -622,7 +632,7 @@ export const FAISCA_AVANCADO_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
             { id: 'quadrado', name: 'o quadrado', cells: rect(2, 2) },
             { id: 'fila', name: 'a fila', cells: rect(4, 1) },
           ],
-          claim: 'As duas têm 4 quadradinhos, então a volta da formiga é igual.',
+          claim: 'A volta das duas figuras é igual.',
         },
         {
           mechanic: 'contorno',
@@ -765,7 +775,7 @@ export const FAISCA_AVANCADO_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
         },
       ),
       round(
-        'Com essa pista já dá para saber onde cada um mora. Acertei? Mostre dois jeitos que cumprem a pista.',
+        'Só tem uma pista. Eu acho que dá para arrumar os bichos de mais de um jeito. Está certo?',
         'Ponha o gato na casa amarela ou na verde. Guarde. Depois troque.',
         {
           mechanic: 'casas',
@@ -774,12 +784,12 @@ export const FAISCA_AVANCADO_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
           clues: [{ item: 'gato', rule: 'nao_em', slot: 0 }],
           goal: 'criar',
           ways: 2,
-          claim: 'Com essa pista já dá para saber onde cada um mora.',
+          claim: 'Dá para arrumar os bichos de mais de um jeito.',
         },
         {
           mechanic: 'casas',
           slots: [1, 0, 2],
-          explanation: 'Viu? Dois jeitos. Falta pista! Eu me enganei.',
+          explanation: 'Isso! Eu acertei: a pista serve para mais de um jeito. Falta outra pista.',
         },
       ),
       round(
@@ -844,7 +854,7 @@ export const FAISCA_AVANCADO_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
         },
       ),
       round(
-        'Na gaveta há três meias azuis e três vermelhas. Sem olhar, quantas tirar para ter CERTEZA de um par da mesma cor?',
+        'Olhe a gaveta. Vou tirar sem olhar. Quantas meias tiro para sair com certeza um par da mesma cor?',
         'Toque em: E se der azar? Veja as duas primeiras.',
         {
           mechanic: 'sorteio',
@@ -868,7 +878,7 @@ export const FAISCA_AVANCADO_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
         },
       ),
       round(
-        'Na caixa há duas bolas vermelhas e três azuis. Sem olhar, quantas tirar para ter CERTEZA de pegar as duas cores?',
+        'Olhe a caixa. Vou tirar sem olhar. Quantas bolas tiro para sair com certeza uma de cada cor?',
         'E se saírem todas as azuis antes?',
         {
           mechanic: 'sorteio',
@@ -917,7 +927,7 @@ export const FAISCA_AVANCADO_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
         { mechanic: 'combinacoes', explanation: 'Seis bandeiras! A tabela encheu: são todas.' },
       ),
       round(
-        'Achei todas as fotos diferentes! Acertei? Tire as fotos que faltam no meu álbum.',
+        'Olhe o meu álbum. Eu acho que ainda falta foto diferente. Está certo?',
         'Olhe quem está na frente em cada foto.',
         {
           mechanic: 'fotos',
@@ -928,9 +938,9 @@ export const FAISCA_AVANCADO_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
             [2, 1, 0],
             [0, 2, 1],
           ],
-          claim: 'Achei todas as fotos diferentes!',
+          claim: 'Ainda falta foto diferente no álbum.',
         },
-        { mechanic: 'fotos', explanation: 'Isso! Faltavam duas fotos. Eu me enganei!' },
+        { mechanic: 'fotos', explanation: 'Isso! Eu acertei: faltavam duas fotos.' },
       ),
       round(
         'Quatro amigos. Cada um bate um toca-aqui com cada outro, uma vez. Quantos toca-aqui?',

@@ -10,13 +10,13 @@ Sorvete
 
 Bolo
 
-[gentle, encouraging voice] Compare as bolinhas dos preços com as moedas da carteira.
+[gentle, encouraging voice] Compare as bolinhas dos preços com as moedinhas da carteira.
 
 [cheerful, celebrating voice] O lanche coube na carteira!
 
-[warm, playful voice] Vamos guardar para a volta. Que cesta tem fruta e doce e deixa uma moeda?
+[warm, playful voice] Vamos guardar para a volta. Que cesta tem fruta e doce e deixa uma moedinha?
 
-Que cesta tem fruta e doce e deixa uma moeda?
+Que cesta tem fruta e doce e deixa uma moedinha?
 
 Maçã e sorvete custam três. Sobra uma.
 
@@ -28,11 +28,11 @@ Maçã e bolo também gastam as quatro.
 
 [cheerful, celebrating voice] Seu lanche está na cesta e a volta está garantida!
 
-[warm, playful voice] Qual fruta cabe com o bolo se usarmos as quatro moedas?
+[warm, playful voice] Qual fruta cabe com o bolo se usarmos as quatro moedinhas?
 
 A banana e o bolo juntos passam de quatro.
 
-A maçã usa uma moeda e o bolo usa as outras três.
+A maçã usa uma moedinha e o bolo usa as outras três.
 
 Aqui tem maçã e sorvete. E o bolo?
 
@@ -40,11 +40,11 @@ A, Banana. B, Maçã. C, Sorvete. D, Bolo. E, Pão.
 
 [gentle, encouraging voice] O bolo custa três. Qual das frutas custa uma?
 
-[cheerful, celebrating voice] Só a maçã custa uma moeda e completa a compra.
+[cheerful, celebrating voice] Só a maçã custa uma moedinha e completa a compra.
 
-[warm, playful voice] Vamos de carro. Parte do dinheiro é para a volta.
+[warm, playful voice] Vamos de ônibus. Parte do dinheiro é para a volta.
 
-[warm, playful voice] Antes do lanche, separe duas moedas para a viagem.
+[warm, playful voice] Antes do lanche, separe duas moedinhas para a viagem.
 
 Viagem
 
@@ -58,11 +58,13 @@ Sorvete
 
 Bolo
 
-[gentle, encouraging voice] Das cinco moedas, leve duas para o carro.
+[gentle, encouraging voice] Toque em uma moedinha da carteira. Ela vai para o ônibus.
+
+[gentle, encouraging voice] Olhe primeiro qual é a fruta mais barata.
 
 [cheerful, celebrating voice] Duas para a viagem. As três que ficaram pagaram o lanche!
 
-[warm, playful voice] A passagem mudou. Agora custa três moedas. Qual lanche cabe depois de separar a passagem?
+[warm, playful voice] A passagem mudou. Agora custa três moedinhas. Qual lanche cabe depois de separar a passagem?
 
 Qual lanche cabe depois de separar a passagem?
 
@@ -74,11 +76,11 @@ Duas maçãs custam duas. A viagem está paga.
 
 [gentle, encouraging voice] Separe três das cinco. Conte as que ficaram.
 
-[cheerful, celebrating voice] O lanche coube nas duas moedas que ficaram depois da passagem.
+[cheerful, celebrating voice] O lanche coube nas duas moedinhas que ficaram depois da passagem.
 
-[warm, playful voice] Se levar só uma maçã de uma moeda e pagar a viagem, quantas sobram?
+[warm, playful voice] Se levar só uma maçã de uma moedinha e pagar a viagem, quantas sobram?
 
-Das cinco, três vão para o carro e uma para a maçã.
+Das cinco, três vão para o ônibus e uma para a maçã.
 
 Se levar duas maçãs, não sobra nada.
 
@@ -94,9 +96,9 @@ A, zero. B, um. C, dois. D, três. E, quatro.
 
 [warm, playful voice] Toque no cartão para pagar o suco.
 
-A conta está vazia. Passe duas moedas da carteira para a conta.
+A conta está vazia. Passe duas moedinhas da carteira para a conta.
 
-Passe duas moedas da carteira para a conta.
+Passe duas moedinhas da carteira para a conta.
 
 Conta
 
@@ -104,11 +106,15 @@ Agora toque no cartão para pagar o suco.
 
 Duas saíram da conta para pagar o suco.
 
-[gentle, encouraging voice] O cartão usa o dinheiro da conta. Experimente pagar.
+[gentle, encouraging voice] Toque no cartão e veja o que a conta mostra.
 
-[cheerful, celebrating voice] O cartão usou as duas moedas que você colocou!
+[gentle, encouraging voice] O suco custa duas. Leve duas moedinhas para a conta.
 
-[warm, playful voice] O novo suco custa três. Já há uma moeda na conta. Quanto passar da carteira para pagar sem deixar sobra na conta?
+[gentle, encouraging voice] Agora a conta tem duas. Toque no cartão.
+
+[cheerful, celebrating voice] O cartão usou as duas moedinhas que você colocou!
+
+[warm, playful voice] O novo suco custa três. Já há uma moedinha na conta. Quanto passar da carteira para pagar sem deixar sobra na conta?
 
 Quanto passar da carteira para pagar sem deixar sobra na conta?
 
@@ -136,7 +142,7 @@ A, zero. B, dois. C, quatro. D, três. E, um.
 
 [cheerful, celebrating voice] Havia quatro na conta. O suco custou três. Ficou uma.
 
-[warm, playful voice] Choveu no parque. A Debinha tem quatro moedas para se proteger.
+[warm, playful voice] Choveu no parque. A Debinha tem quatro moedinhas para se proteger.
 
 [warm, playful voice] O que protege a Debinha da chuva?
 
@@ -150,11 +156,13 @@ Sobra 1
 
 Sobra 0
 
-[gentle, encouraging voice] Veja se ela já tem uma capa.
+[gentle, encouraging voice] Procure o que ela pode vestir.
+
+[gentle, encouraging voice] Procure o brinquedo.
 
 [cheerful, celebrating voice] Na chuva, a Debinha comprou a capa. Depois, comprou a bola!
 
-[warm, playful voice] A Debinha ainda não tem capa. Ela precisa de uma moeda para voltar. O que protege da chuva e deixa a passagem paga?
+[warm, playful voice] A Debinha ainda não tem capa. Ela precisa de uma moedinha para voltar. O que protege da chuva e deixa a passagem paga?
 
 O que protege da chuva e deixa a passagem paga?
 
@@ -164,7 +172,7 @@ A capa protege, mas faltou a passagem.
 
 O guarda-chuva protege e sobra uma para voltar.
 
-[gentle, encouraging voice] Confira a proteção e a moeda da volta.
+[gentle, encouraging voice] Confira a proteção e a moedinha da volta.
 
 [cheerful, celebrating voice] A Debinha ficou protegida e ainda pode voltar para casa!
 
@@ -208,7 +216,7 @@ Na rosa, cinco mais uma. Não sobra nada.
 
 [cheerful, celebrating voice] O suco mais barato não ganhou. A entrega mudou o total!
 
-[warm, playful voice] Na barraca azul, quantas moedas vão para o suco e a entrega juntos?
+[warm, playful voice] Na barraca azul, quantas moedinhas vão para o suco e a entrega juntos?
 
 Na verde, três mais uma. Sobram duas.
 
@@ -218,7 +226,7 @@ Na rosa, cinco mais uma. Não sobra nada.
 
 A, dois. B, três. C, quatro. D, cinco. E, seis.
 
-[gentle, encouraging voice] Na azul o suco custa duas. O carro leva mais três.
+[gentle, encouraging voice] Na azul o suco custa duas. A entrega leva mais três.
 
 [cheerful, celebrating voice] O total é cinco. O preço do suco era só uma parte.
 
@@ -236,7 +244,9 @@ Sobra 1
 
 Sobra 0
 
-[gentle, encouraging voice] Teste as duas barracas. Conte também a moeda da entrega.
+[gentle, encouraging voice] Teste as duas barracas. Conte também a moedinha da entrega.
+
+[gentle, encouraging voice] Teste as duas barracas outra vez. Agora são duas maçãs.
 
 [cheerful, celebrating voice] Para uma maçã, sobrou mais na azul. Para duas, sobrou mais na verde!
 
@@ -248,29 +258,29 @@ Duas maçãs por quatro. Falta uma maçã.
 
 Três por seis. A carteira fica vazia.
 
-Três por cinco. Sobra uma moeda.
+Três por cinco. Sobra uma moedinha.
 
 [gentle, encouraging voice] Veja primeiro se há três maçãs. Depois compare os preços.
 
-[cheerful, celebrating voice] Três amigos, três maçãs e uma moeda livre!
+[cheerful, celebrating voice] Três amigos, três maçãs e uma moedinha livre!
 
-[warm, playful voice] Se comprar o grupo de três mais barato, quanto sobra das seis moedas?
+[warm, playful voice] Se comprar o grupo de três mais barato, quanto sobra das seis moedinhas?
 
 Duas maçãs por quatro. Falta uma maçã.
 
 Três por seis. A carteira fica vazia.
 
-Três por cinco. Sobra uma moeda.
+Três por cinco. Sobra uma moedinha.
 
 A, zero. B, dois. C, três. D, um. E, quatro.
 
-[gentle, encouraging voice] Olhe o grupo com três maçãs e uma delas por uma moeda.
+[gentle, encouraging voice] Olhe o grupo com três maçãs e uma delas por uma moedinha.
 
 [cheerful, celebrating voice] As três custam cinco. Das seis, sobra uma.
 
-[warm, playful voice] Já guardamos quatro moedas. A bola custa seis.
+[warm, playful voice] Já guardamos quatro moedinhas. A bola custa seis.
 
-[warm, playful voice] Quantas moedas faltam? Mostre antes de guardar.
+[warm, playful voice] Quantas moedinhas faltam? Mostre antes de guardar.
 
 Uma
 
@@ -278,11 +288,13 @@ Duas
 
 Três
 
-Guarde as moedas que faltam.
+Guarde as moedinhas que faltam.
 
 Guardar
 
-[gentle, encouraging voice] Cada espaço vazio precisa de uma moeda. Quantos espaços você vê?
+[gentle, encouraging voice] Cada espaço vazio precisa de uma moedinha. Quantos espaços você vê?
+
+[gentle, encouraging voice] Leve as moedinhas da carteira para os espaços vazios.
 
 [cheerful, celebrating voice] As quatro de antes e mais duas completaram a meta!
 
@@ -298,7 +310,7 @@ Três e uma são quatro. Faltam duas.
 
 [gentle, encouraging voice] Junte cada grupo às três já guardadas.
 
-[cheerful, celebrating voice] A meta da bola ficou completa. Cada moeda contou!
+[cheerful, celebrating voice] A meta da bola ficou completa. Cada moedinha contou!
 
 [warm, playful voice] Há três no cofrinho. Se guardar mais duas, quantas faltarão para a bola?
 
@@ -328,9 +340,11 @@ Sobra 0
 
 Falta 1
 
-[gentle, encouraging voice] Separe duas para amanhã. O lanche precisa caber no que sobrou.
+[gentle, encouraging voice] Leve duas moedinhas da carteira para o cofrinho.
 
-[cheerful, celebrating voice] As duas moedas da carteira agora estão no cofrinho. A pipa de amanhã está garantida!
+[gentle, encouraging voice] Experimente um lanche mais barato.
+
+[cheerful, celebrating voice] As duas moedinhas da carteira agora estão no cofrinho. A pipa de amanhã está garantida!
 
 [warm, playful voice] A pipa ficou mais cara. Agora custa três. Qual lanche deixa dinheiro suficiente para a pipa?
 
@@ -342,11 +356,11 @@ Com o pão sobram três. Dá para a pipa.
 
 Com o bolo só sobram duas. Falta uma para a pipa.
 
-[gentle, encouraging voice] Compare a sobra com as três moedas da pipa.
+[gentle, encouraging voice] Compare a sobra com as três moedinhas da pipa.
 
 [cheerful, celebrating voice] Você escolheu um lanche sem gastar o dinheiro da pipa!
 
-[warm, playful voice] Qual lanche deixa uma moeda livre depois de pagar a pipa de três?
+[warm, playful voice] Qual lanche deixa uma moedinha livre depois de pagar a pipa de três?
 
 Com a maçã e a pipa, você gasta quatro.
 
@@ -390,11 +404,17 @@ Duas
 
 Três
 
-[gentle, encouraging voice] Complete as bolinhas de cada destino. Depois, veja o que ficou livre.
+[gentle, encouraging voice] Complete as bolinhas de cada destino.
+
+[gentle, encouraging voice] Olhe só a carteira e conte o que ficou nela.
+
+[gentle, encouraging voice] Primeiro encha o lugar do bolo. Depois, o da pipa.
+
+[gentle, encouraging voice] Olhe só a carteira e conte o que ficou nela.
 
 [cheerful, celebrating voice] O que foi usado ou guardado saiu da carteira!
 
-[warm, playful voice] Agora há seis moedas. Queremos suco, pipa e uma moeda livre. Qual divisão paga os dois e deixa uma livre?
+[warm, playful voice] Agora há seis moedinhas. Queremos suco, pipa e uma moedinha livre. Qual divisão paga os dois e deixa uma livre?
 
 Qual divisão paga os dois e deixa uma livre?
 
@@ -406,7 +426,7 @@ Três e três. Foi uma a mais para o suco. Não sobrou nada.
 
 [gentle, encouraging voice] O suco custa duas. Para a pipa vão três ao cofrinho.
 
-[cheerful, celebrating voice] Os dois planos deram certo e uma moeda ficou livre!
+[cheerful, celebrating voice] Os dois planos deram certo e uma moedinha ficou livre!
 
 [warm, playful voice] Se o suco custar três e a pipa também, quanto ficará livre?
 
@@ -438,11 +458,13 @@ A caixa B abre no dia quatro.
 
 As duas caixas
 
-[gentle, encouraging voice] Olhe o dia de cada caixa. Ela já abriu no dia da festa?
+[gentle, encouraging voice] Olhe o dia escrito em cada caixa.
+
+[gentle, encouraging voice] Olhe os dois dias. Algum passa do dia cinco?
 
 [cheerful, celebrating voice] No dia cinco, as duas caixas já estão abertas!
 
-[warm, playful voice] A festa será no dia três. O bolo custa quatro moedas. Que caixa abre a tempo e tem o suficiente para o bolo?
+[warm, playful voice] A festa será no dia três. O bolo custa quatro moedinhas. Que caixa abre a tempo e tem o suficiente para o bolo?
 
 Que caixa abre a tempo e tem o suficiente para o bolo?
 
@@ -452,7 +474,7 @@ Tem cinco, mas abre depois da festa.
 
 Abre no dia dois e tem quatro. Dá para o bolo.
 
-[gentle, encouraging voice] Olhe o dia de abrir e conte as moedas da caixa.
+[gentle, encouraging voice] Olhe o dia de abrir e conte as moedinhas da caixa.
 
 [cheerful, celebrating voice] O bolo está garantido! Você conferiu o valor e a data.
 
@@ -466,7 +488,7 @@ Abriu no dia dois e tem quatro. Dá para o bolo.
 
 A, Só a caixa A. B, Só a caixa B. C, Só a caixa C. D, As três. E, Caixas B e C.
 
-[gentle, encouraging voice] No dia cinco as três já abriram. Agora conte as moedas de cada uma.
+[gentle, encouraging voice] No dia cinco as três já abriram. Agora conte as moedinhas de cada uma.
 
 [cheerful, celebrating voice] A caixa B tem cinco e a C tem quatro. As duas pagam o bolo!
 
@@ -478,11 +500,11 @@ Dia um. Voltam três.
 
 Dia três. Voltam duas.
 
-[gentle, encouraging voice] Vire os dois cartões para ver quantas moedas voltam.
+[gentle, encouraging voice] Vire os dois cartões para ver quantas moedinhas voltam.
 
 [cheerful, celebrating voice] Você conferiu o dia e o combinado!
 
-[warm, playful voice] Agora o passeio será no dia três. Você guardou três moedas. Quem devolve as três até o passeio?
+[warm, playful voice] Agora o passeio será no dia três. Você guardou três moedinhas. Quem devolve as três até o passeio?
 
 Quem devolve as três até o passeio?
 
@@ -492,11 +514,11 @@ Devolve no dia um, mas só duas.
 
 Devolve as três no próprio dia do passeio.
 
-[gentle, encouraging voice] Cheque as moedas e depois a data. O próprio dia vale.
+[gentle, encouraging voice] Cheque as moedinhas e depois a data. O próprio dia vale.
 
 [cheerful, celebrating voice] As três voltam bem no dia do passeio!
 
-[warm, playful voice] Hoje é o dia dois. Quem já devolveu as três moedas?
+[warm, playful voice] Hoje é o dia dois. Quem já devolveu as três moedinhas?
 
 Devolve as três só no dia quatro. Ainda não chegou.
 
@@ -506,13 +528,13 @@ Devolve as três só no dia três. Ainda não chegou.
 
 A, Só o A. B, Só o B. C, Só o C. D, Ninguém ainda. E, Os três.
 
-[gentle, encouraging voice] Veja quem devolve até o dia dois. Depois conte as moedas dele.
+[gentle, encouraging voice] Veja quem devolve até o dia dois. Depois conte as moedinhas dele.
 
-[cheerful, celebrating voice] Ninguém ainda! O B já devolveu, mas foram só duas moedas.
+[cheerful, celebrating voice] Ninguém ainda! O B já devolveu, mas foram só duas moedinhas.
 
-[warm, playful voice] A Debinha pode emprestar as moedas. Ela precisa delas de volta para a feira.
+[warm, playful voice] A Debinha pode emprestar as moedinhas. Ela precisa delas de volta para a feira.
 
-[warm, playful voice] A feira é no dia três. Qual combinado devolve as moedas a tempo?
+[warm, playful voice] A feira é no dia três. Qual combinado devolve as moedinhas a tempo?
 
 Depois
 
@@ -526,11 +548,13 @@ Esse devolve no dia dois.
 
 Os dois combinados
 
-[gentle, encouraging voice] Confira o dia de devolver. O valor é o mesmo.
+[gentle, encouraging voice] Olhe o dia escrito em cada combinado.
+
+[gentle, encouraging voice] Olhe os dois dias. Algum passa do dia cinco?
 
 [cheerful, celebrating voice] Com a feira no dia cinco, os dois combinados servem!
 
-[warm, playful voice] A feira é no dia quatro. A Debinha precisa de duas moedas de volta. Qual combinado devolve as duas antes do dia da feira?
+[warm, playful voice] A feira é no dia quatro. A Debinha precisa de duas moedinhas de volta. Qual combinado devolve as duas antes do dia da feira?
 
 Qual combinado devolve as duas antes do dia da feira?
 
@@ -544,7 +568,7 @@ Volta só uma no dia dois. Falta outra.
 
 [cheerful, celebrating voice] A Debinha vai receber as duas antes da feira!
 
-[warm, playful voice] A Debinha precisa das duas moedas até o dia quatro. Que combinados servem?
+[warm, playful voice] A Debinha precisa das duas moedinhas até o dia quatro. Que combinados servem?
 
 Devolve as duas no dia quatro. Dá tempo!
 
@@ -554,25 +578,27 @@ Devolve só uma no dia dois. Falta uma.
 
 A, Só o A. B, Só o B. C, Só o C. D, A e B. E, Os três.
 
-[gentle, encouraging voice] O dia quatro também vale. Conte as moedas de cada combinado.
+[gentle, encouraging voice] O dia quatro também vale. Conte as moedinhas de cada combinado.
 
 [cheerful, celebrating voice] O A devolve as duas no dia quatro. O B devolve as duas no dia três. Os dois servem!
 
 [warm, playful voice] Num título público, a pessoa empresta ao governo.
 
-[warm, playful voice] O governo pediu uma moeda emprestada. Leve a moeda da Debinha até ele.
+[warm, playful voice] O governo pediu uma moedinha emprestada. Leve a moedinha da Debinha até ele.
 
-A moeda foi para o cofrinho.
+A moedinha foi para o cofrinho.
 
-A moeda foi para o governo.
+A moedinha foi para o governo.
 
-Quem combinou devolver a moeda para a Debinha?
+Quem combinou devolver a moedinha para a Debinha?
 
 Debinha
 
 Governo
 
-[gentle, encouraging voice] Veja quem pediu a moeda emprestada. Quem pede emprestado devolve.
+[gentle, encouraging voice] Procure o prédio do governo.
+
+[gentle, encouraging voice] Quem pede emprestado é quem devolve.
 
 [cheerful, celebrating voice] A Debinha emprestou ao governo. O governo combinou devolver!
 
@@ -586,11 +612,11 @@ Do governo para a Debinha é a devolução.
 
 Da Debinha para o cofrinho é guardar.
 
-[gentle, encouraging voice] A Debinha emprestou. Na volta a moeda chega até ela.
+[gentle, encouraging voice] A Debinha emprestou. Na volta a moedinha chega até ela.
 
-[cheerful, celebrating voice] Na devolução a moeda faz o caminho de volta.
+[cheerful, celebrating voice] Na devolução a moedinha faz o caminho de volta.
 
-[warm, playful voice] A Debinha comprou um título público. Quem combinou devolver a moeda?
+[warm, playful voice] A Debinha comprou um título público. Quem combinou devolver a moedinha?
 
 Da Debinha para o governo foi o empréstimo.
 
@@ -600,7 +626,7 @@ Da Debinha para o cofrinho é guardar.
 
 A, Debinha. B, Bolsa. C, Governo. D, Cofrinho. E, Dedé.
 
-[gentle, encouraging voice] Siga a seta da devolução até descobrir de onde a moeda sai.
+[gentle, encouraging voice] Siga a seta da devolução até descobrir de onde a moedinha sai.
 
 [cheerful, celebrating voice] O governo recebeu o empréstimo da Debinha e combinou devolver.
 
@@ -618,7 +644,9 @@ Sim
 
 Não
 
-[gentle, encouraging voice] Compare cada resultado com as cinco moedas do começo.
+[gentle, encouraging voice] Toque nos dois caminhos e compare com cinco.
+
+[gentle, encouraging voice] Algum dos dois preços ficou menor do que cinco?
 
 [cheerful, celebrating voice] O valor pode subir ou cair. Ninguém garante que vai subir!
 
@@ -636,7 +664,7 @@ Cinco é igual a cinco. O valor não mudou.
 
 [cheerful, celebrating voice] O valor também pode ficar igual!
 
-[warm, playful voice] Se a ação valia cinco ontem, qual preço mostra uma queda de uma moeda?
+[warm, playful voice] Se a ação valia cinco ontem, qual preço mostra uma queda de uma moedinha?
 
 Quatro é menos que cinco. Caiu uma.
 
@@ -658,7 +686,7 @@ A ação foi para o governo.
 
 A ação foi para a bolsa.
 
-A Debinha vendeu a ação e recebeu cinco moedas. Quem comprou a ação?
+A Debinha vendeu a ação e recebeu cinco moedinhas. Quem comprou a ação?
 
 Debinha
 
@@ -670,23 +698,27 @@ Sim
 
 Não
 
-[gentle, encouraging voice] Na bolsa, uma pessoa vende e outra compra. Olhe quem ficou com cada coisa.
+[gentle, encouraging voice] Procure o painel com a seta que sobe e desce.
+
+[gentle, encouraging voice] Quem compra dá as moedinhas e fica com a ação.
+
+[gentle, encouraging voice] Compare o preço de antes com o de depois.
 
 [cheerful, celebrating voice] A troca aconteceu na bolsa. Depois, o preço caiu!
 
-[warm, playful voice] O Dedé comprou uma ação da Debinha na bolsa por cinco moedas. Na hora da compra, quem ficou com a ação?
+[warm, playful voice] O Dedé comprou uma ação da Debinha na bolsa por cinco moedinhas. Na hora da compra, quem ficou com a ação?
 
 Na hora da compra, quem ficou com a ação?
 
-O Dedé pagou cinco moedas.
+O Dedé pagou cinco moedinhas.
 
 A Debinha vendeu a ação e recebeu cinco.
 
 A bolsa é o lugar da troca. Ela não comprou a ação.
 
-[gentle, encouraging voice] Quem pagou as cinco moedas? Foi essa pessoa que comprou.
+[gentle, encouraging voice] Quem pagou as cinco moedinhas? Foi essa pessoa que comprou.
 
-[cheerful, celebrating voice] A Debinha ficou com as moedas e o Dedé ficou com a ação.
+[cheerful, celebrating voice] A Debinha ficou com as moedinhas e o Dedé ficou com a ação.
 
 [warm, playful voice] O Dedé comprou a ação da Debinha. Depois, o preço caiu para quatro. De quem é a ação agora?
 
@@ -700,11 +732,11 @@ A, Debinha. B, Governo. C, Bolsa. D, Dedé. E, Cofrinho.
 
 [gentle, encouraging voice] Quem comprou continua com a ação no outro dia.
 
-[cheerful, celebrating voice] A ação é do Dedé. Agora ela vale uma moeda a menos.
+[cheerful, celebrating voice] A ação é do Dedé. Agora ela vale uma moedinha a menos.
 
 [warm, playful voice] Vamos comparar um empréstimo e uma pequena parte da loja.
 
-[warm, playful voice] Empréstimo ou ação? Em qual deles alguém combina devolver a moeda?
+[warm, playful voice] Empréstimo ou ação? Em qual deles alguém combina devolver a moedinha?
 
 Ação
 
@@ -716,7 +748,9 @@ Sim
 
 Não
 
-[gentle, encouraging voice] Emprestar tem combinado de devolução. Uma ação pode mudar de valor.
+[gentle, encouraging voice] Quem pede emprestado combina devolver.
+
+[gentle, encouraging voice] Um preço que subiu hoje pode cair amanhã?
 
 [cheerful, celebrating voice] O empréstimo tem devolução combinada. O preço da ação pode mudar!
 
@@ -734,7 +768,7 @@ Guardar no cofrinho não dá uma parte da loja.
 
 [cheerful, celebrating voice] Agora a Debinha tem um pedacinho da loja. O preço dele pode mudar.
 
-[warm, playful voice] Em qual destes alguém combina devolver a moeda?
+[warm, playful voice] Em qual destes alguém combina devolver a moedinha?
 
 O empréstimo tem devolução combinada.
 
@@ -742,27 +776,15 @@ A ação representa uma parte da loja. Pode subir ou cair.
 
 Guardar no cofrinho não dá uma parte da loja.
 
-A, Cofrinho. B, Ação. C, Moeda. D, Bolsa. E, Empréstimo.
+A, Cofrinho. B, Ação. C, Moedinha. D, Bolsa. E, Empréstimo.
 
 [gentle, encouraging voice] Quem pede emprestado combina devolver.
 
 [cheerful, celebrating voice] No empréstimo se combina a devolução. Na ação o preço pode variar.
 
-[warm, playful voice] Um passeio no parque com seis moedas. Vamos fazer um plano?
+[warm, playful voice] Um passeio no parque com seis moedinhas. Vamos fazer um plano?
 
-[warm, playful voice] Escolha um brinquedo e um lanche com seis moedas.
-
-Pipa
-
-Bola
-
-Maçã
-
-Suco
-
-Bolo
-
-Os dois brinquedos ficaram uma moeda mais caros. Reveja seu plano.
+[warm, playful voice] Escolha um brinquedo e um lanche com seis moedinhas.
 
 Pipa
 
@@ -774,13 +796,27 @@ Suco
 
 Bolo
 
-[gentle, encouraging voice] Compare as bolinhas. Qual brinquedo deixa mais moedas para o lanche?
+Os dois brinquedos ficaram uma moedinha mais caros. Reveja seu plano.
 
-[cheerful, celebrating voice] O novo plano coube nas seis moedas. Você abriu o baú!
+Pipa
 
-[warm, playful voice] O parque tem ingresso. Agora precisamos reservar uma moeda para entrar. Que plano leva brinquedo, lanche e ainda dá para entrar?
+Bola
 
-Que plano leva brinquedo, lanche e ainda dá para entrar?
+Maçã
+
+Suco
+
+Bolo
+
+[gentle, encouraging voice] Compare as bolinhas. Qual brinquedo deixa mais moedinhas para o lanche?
+
+[gentle, encouraging voice] Os preços mudaram. Junte de novo o brinquedo e o lanche.
+
+[cheerful, celebrating voice] O novo plano coube nas seis moedinhas. Você abriu o baú!
+
+[warm, playful voice] O parque tem ingresso. Ele custa uma moedinha. Que plano tem brinquedo e lanche e ainda deixa moedinha para entrar? Dois servem.
+
+Que plano tem brinquedo e lanche e ainda deixa moedinha para entrar? Dois servem.
 
 Bola e suco gastam seis. Faltou a entrada.
 
@@ -792,13 +828,13 @@ Bola e maçã gastam cinco. A última paga a entrada.
 
 [cheerful, celebrating voice] Seu plano inclui a entrada, o brinquedo e o lanche!
 
-[warm, playful voice] Que plano com brinquedo e lanche deixa uma moeda livre depois da entrada?
+[warm, playful voice] Que plano com brinquedo e lanche deixa uma moedinha livre depois da entrada?
 
 Bola e suco gastam seis, sem contar o ingresso.
 
 Pipa, maçã e ingresso gastam cinco. Conte a sobra.
 
-Bola, maçã e ingresso usam todas as moedas.
+Bola, maçã e ingresso usam todas as moedinhas.
 
 A, Bola e suco. B, Pipa e maçã. C, Bola e maçã. D, Bola sem lanche. E, Só o suco.
 

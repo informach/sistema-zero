@@ -70,7 +70,7 @@
           }
         ],
         "explanation": "Banco. Oferece um CDB. Copom. Decide a meta da Selic.",
-        "hint": "Oferece um CDB. Decide a meta da Selic."
+        "hint": "Leia de novo: “Oferece um CDB”. Qual placa combina?"
       },
       {
         "mechanic": "vila",
@@ -448,7 +448,7 @@
           }
         ],
         "explanation": "O grupo foi de 3 para 5 e para 7. Cada salto vale 2.",
-        "hint": "Compare o que entrou em cada passo com o total do grupo."
+        "hint": "Olhe só o que entrou em cada vez."
       },
       {
         "mechanic": "vila",
@@ -464,7 +464,7 @@
           }
         ],
         "explanation": "A sequência é 4, 7 e 10. Os dois aumentos valem 3.",
-        "hint": "Compare o que entrou em cada passo com o total do grupo."
+        "hint": "Entra sempre o mesmo tanto em cada rodada."
       },
       {
         "mechanic": "vila",
@@ -664,7 +664,7 @@
           }
         ],
         "explanation": "Selic. Referência para os juros. Contrato. Mostra a taxa combinada.",
-        "hint": "Referência para os juros. Mostra a taxa combinada."
+        "hint": "Leia de novo: “Referência para os juros”. Qual placa combina?"
       },
       {
         "mechanic": "vila",
@@ -718,7 +718,7 @@
           }
         ],
         "explanation": "As duas fornadas têm 4 pães. Só o preço subiu.",
-        "hint": "Separe o número de pães do valor em moedas."
+        "hint": "Conte os pães de antes e os de depois."
       },
       {
         "mechanic": "vila",
@@ -805,7 +805,7 @@
           }
         ],
         "explanation": "As duas abrem a tempo. Só B tem pelo menos 8 moedas.",
-        "hint": "Veja primeiro se pode retirar o dinheiro a tempo."
+        "hint": "Veja se a caixa abre a tempo. Depois veja se as moedas bastam."
       }
     ]
   },
@@ -826,7 +826,7 @@
           }
         ],
         "explanation": "Crédito. Risco de não receber. Mercado. Risco de queda do preço.",
-        "hint": "Risco de não receber. Risco de queda do preço."
+        "hint": "Leia de novo: “Risco de não receber”. Qual placa combina?"
       },
       {
         "mechanic": "vila",
@@ -880,7 +880,7 @@
           }
         ],
         "explanation": "Vencimento. Data final combinada. Venda antes. Usa o preço do dia.",
-        "hint": "Data final combinada. Usa o preço do dia."
+        "hint": "Leia de novo: “Data final combinada”. Qual placa combina?"
       },
       {
         "mechanic": "vila",
@@ -934,7 +934,7 @@
           }
         ],
         "explanation": "CDI. Referência de juros. IPCA. Índice de preços.",
-        "hint": "Referência de juros. Índice de preços."
+        "hint": "Leia de novo: “Referência de juros”. Qual placa combina?"
       },
       {
         "mechanic": "vila",
@@ -988,7 +988,7 @@
           }
         ],
         "explanation": "Na poupança, a faixa da meta da Selic ajuda a definir a regra de rendimento.",
-        "hint": "Ajuda a definir a regra. Tem regra de rendimento."
+        "hint": "Leia de novo: “Ajuda a definir a regra”. Qual placa combina?"
       },
       {
         "mechanic": "vila",
@@ -1042,7 +1042,7 @@
           }
         ],
         "explanation": "Tesouro Nacional. Recebe o empréstimo. Resgate. Hora de retirar o valor.",
-        "hint": "Recebe o empréstimo. Hora de retirar o valor."
+        "hint": "Leia de novo: “Recebe o empréstimo”. Qual placa combina?"
       },
       {
         "mechanic": "vila",
@@ -1096,7 +1096,7 @@
           }
         ],
         "explanation": "CDB. Emitido por um banco. RDC. Emitido por cooperativa de crédito.",
-        "hint": "Emitido por um banco. Emitido por cooperativa de crédito."
+        "hint": "Leia de novo: “Emitido por um banco”. Qual placa combina?"
       },
       {
         "mechanic": "vila",
@@ -1150,7 +1150,7 @@
           }
         ],
         "explanation": "CDB. Pode ter proteção do FGC. Fundo. Cota sem proteção do FGC.",
-        "hint": "Pode ter proteção do FGC. Cota sem proteção do FGC."
+        "hint": "Leia de novo: “Pode ter proteção do FGC”. Qual placa combina?"
       },
       {
         "mechanic": "vila",
@@ -1258,7 +1258,7 @@
           }
         ],
         "explanation": "B3. A bolsa de valores do Brasil. Ibovespa. O placar de um grupo de ações.",
-        "hint": "A bolsa de valores do Brasil. O placar de um grupo de ações."
+        "hint": "Leia de novo: “A bolsa de valores do Brasil”. Qual placa combina?"
       },
       {
         "mechanic": "vila",
@@ -1312,7 +1312,7 @@
           }
         ],
         "explanation": "Alerta. Alguém pediu seu código. Proteção. Chamar um adulto de confiança.",
-        "hint": "Alguém pediu seu código. Chamar um adulto de confiança."
+        "hint": "Leia de novo: “Alguém pediu seu código”. Qual placa combina?"
       },
       {
         "mechanic": "vila",
@@ -1366,7 +1366,7 @@
           }
         ],
         "explanation": "Pergunta. Mostra o que descobrir. Conferência. Testa a resposta.",
-        "hint": "Mostra o que descobrir. Testa a resposta."
+        "hint": "Leia de novo: “Mostra o que descobrir”. Qual placa combina?"
       },
       {
         "mechanic": "vila",
@@ -1420,7 +1420,7 @@
           }
         ],
         "explanation": "Banco. Oferece contas e depósitos. Banco Central. Supervisiona os bancos.",
-        "hint": "Oferece contas e depósitos. Supervisiona os bancos."
+        "hint": "Leia de novo: “Oferece contas e depósitos”. Qual placa combina?"
       },
       {
         "mechanic": "vila",
@@ -1474,7 +1474,7 @@
           }
         ],
         "explanation": "O anúncio usa o CDI como base. Os 110% se referem ao CDI.",
-        "hint": "Serve de referência. Usa o CDI como base."
+        "hint": "Leia de novo: “Serve de referência”. Qual placa combina?"
       },
       {
         "mechanic": "vila",
@@ -1582,7 +1582,7 @@
           }
         ],
         "explanation": "IPCA. Mostra como variam os preços. IPCA+. Combina inflação e taxa fixa.",
-        "hint": "Mostra como variam os preços. Combina inflação e taxa fixa."
+        "hint": "Leia de novo: “Mostra como variam os preços”. Qual placa combina?"
       },
       {
         "mechanic": "vila",
@@ -1636,7 +1636,7 @@
           }
         ],
         "explanation": "Educa+. Pagamentos por 5 anos. RendA+. Pagamentos por 20 anos.",
-        "hint": "Pagamentos por 5 anos. Pagamentos por 20 anos."
+        "hint": "Leia de novo: “Pagamentos por 5 anos”. Qual placa combina?"
       },
       {
         "mechanic": "vila",
@@ -1690,7 +1690,7 @@
           }
         ],
         "explanation": "100% da Selic. Regra de rendimento. Disponibilidade. Quando é possível retirar.",
-        "hint": "Regra de rendimento. Quando é possível retirar."
+        "hint": "Leia de novo: “Regra de rendimento”. Qual placa combina?"
       },
       {
         "mechanic": "vila",
@@ -1744,7 +1744,7 @@
           }
         ],
         "explanation": "LCI. Crédito imobiliário. LCA. Crédito do agronegócio.",
-        "hint": "Crédito imobiliário. Crédito do agronegócio."
+        "hint": "Leia de novo: “Crédito imobiliário”. Qual placa combina?"
       },
       {
         "mechanic": "vila",
@@ -1798,7 +1798,7 @@
           }
         ],
         "explanation": "FGC. Pode proteger CDB de banco. FGCoop. Pode proteger RDC de cooperativa.",
-        "hint": "Pode proteger CDB de banco. Pode proteger RDC de cooperativa."
+        "hint": "Leia de novo: “Pode proteger CDB de banco”. Qual placa combina?"
       },
       {
         "mechanic": "vila",
@@ -1852,7 +1852,7 @@
           }
         ],
         "explanation": "Instituição. Pode emitir um depósito. Conglomerado. Grupo de instituições.",
-        "hint": "Pode emitir um depósito. Grupo de instituições."
+        "hint": "Leia de novo: “Pode emitir um depósito”. Qual placa combina?"
       },
       {
         "mechanic": "vila",
@@ -1906,7 +1906,7 @@
           }
         ],
         "explanation": "FII. Fundo imobiliário. Fiagro. Fundo do agronegócio.",
-        "hint": "Fundo imobiliário. Fundo do agronegócio."
+        "hint": "Leia de novo: “Fundo imobiliário”. Qual placa combina?"
       },
       {
         "mechanic": "vila",
@@ -1960,7 +1960,7 @@
           }
         ],
         "explanation": "ETF. Fundo que segue um índice. BDR. Representa um ativo do exterior.",
-        "hint": "Fundo que segue um índice. Representa um ativo do exterior."
+        "hint": "Leia de novo: “Fundo que segue um índice”. Qual placa combina?"
       },
       {
         "mechanic": "vila",
@@ -2014,7 +2014,7 @@
           }
         ],
         "explanation": "Preço. Valor da ação no dia. Dividendo. Parte do lucro distribuída.",
-        "hint": "Valor da ação no dia. Parte do lucro distribuída."
+        "hint": "Leia de novo: “Valor da ação no dia”. Qual placa combina?"
       },
       {
         "mechanic": "vila",

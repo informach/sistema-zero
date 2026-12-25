@@ -12,10 +12,16 @@ import type { FaiscaCardOption, FaiscaGameConfig, FaiscaGameSolution } from './s
  */
 const round = (
   prompt: string,
-  hint: string,
+  /** A dica; com mais de uma parte na rodada, uma lista: a da primeira, a da segunda… */
+  hint: string | readonly string[],
   config: FaiscaGameConfig,
   solution: FaiscaGameSolution,
-): FaiscaCatalogRound => ({ prompt, hints: [hint], config, solution })
+): FaiscaCatalogRound => ({
+  prompt,
+  hints: typeof hint === 'string' ? [hint] : hint,
+  config,
+  solution,
+})
 
 const numbers = (...values: number[]): FaiscaCardOption[] =>
   values.map((value) => ({ kind: 'numero', value }))
@@ -47,14 +53,17 @@ export const EXPLORADOR_V2_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
     slug: 'medidas-que-nao-brigam',
     rounds: [
       round(
-        'A mesa tem 120 cm. Com peças de 10 deu 12; com peças de 15 deu 8. O que o Dedé diz vale sempre?',
-        'Encha a trilha de cima com as amarelas. Depois a de baixo.',
+        'A mesa deu 12 peças de 10 e 8 peças de 15. O Dedé diz: um dos dois errou. Está certo?',
+        [
+          'Encha a trilha de cima com as amarelas. Depois a de baixo.',
+          'Compare as duas peças: qual cobre mais mesa de cada vez?',
+        ],
         {
           mechanic: 'medidas',
           stage: 'objeto',
           mesa: 120,
           pecas: [10, 15],
-          placa: geral('dede', 'os números são diferentes, então um dos dois errou.'),
+          placa: { quem: 'dede', texto: 'os números são diferentes, então um dos dois errou.' },
           porque: {
             pergunta: 'Por que com a peça maior o número é menor?',
             itens: [
@@ -125,8 +134,11 @@ export const EXPLORADOR_V2_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
     slug: 'a-ordem-dos-giros',
     rounds: [
       round(
-        'A: girar e depois espelhar. B: espelhar e depois girar. O que a Debinha diz vale sempre?',
-        'Faça o caminho A até o fim. Depois o B.',
+        'A Debinha diz: girar e espelhar dá igual a espelhar e girar. Está certo?',
+        [
+          'Faça o caminho A até o fim. Depois o B.',
+          'Para ser sempre igual, todos os casos precisam dar igual.',
+        ],
         {
           mechanic: 'giros',
           stage: 'objeto',
@@ -135,7 +147,7 @@ export const EXPLORADOR_V2_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
             ['girar', 'espelhar'],
             ['espelhar', 'girar'],
           ],
-          placa: geral('debinha', 'a ordem não importa. Sempre dá a mesma bota.'),
+          placa: { quem: 'debinha', texto: 'girar e espelhar dá igual a espelhar e girar.' },
           porque: {
             pergunta: 'O que mostra que a Debinha errou?',
             itens: [
@@ -151,13 +163,13 @@ export const EXPLORADOR_V2_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
           porque: {
             certo: 2,
             falas: [
-              'Não precisa: um só caso já mostra que não é sempre.',
+              'Não precisa: um caso diferente já mostra que não é igual.',
               'Com um círculo daria igual. A bota mostra para onde virou.',
-              "Girar e espelhar: bico para baixo. Espelhar e girar: bico para cima. Um caso derruba o 'sempre'!",
+              'Girar e espelhar: bico para baixo. Espelhar e girar: bico para cima. Não é igual!',
             ],
           },
           explanation:
-            "Girar e espelhar: bico para baixo. Espelhar e girar: bico para cima. Um caso derruba o 'sempre'!",
+            'Girar e espelhar: bico para baixo. Espelhar e girar: bico para cima. Não é igual!',
         },
       ),
       round(
@@ -219,7 +231,10 @@ export const EXPLORADOR_V2_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
     rounds: [
       round(
         'Forme todos os códigos de duas letras diferentes. AB e BA são diferentes. Guarde cada um na tabela.',
-        'Comece pelos códigos com A na frente: AB, AC, AD.',
+        [
+          'Comece pelos códigos com A na frente: AB, AC, AD.',
+          'Conte os códigos que começam com A. Quantas letras podem ficar na frente?',
+        ],
         {
           mechanic: 'codigos',
           stage: 'objeto',
@@ -249,7 +264,7 @@ export const EXPLORADOR_V2_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
       ),
       round(
         'E se a ordem não importar? AB e BA viram a mesma dupla. Toque num código e depois no seu par.',
-        'Ache o espelho do código: AB e BA.',
+        ['Ache o espelho do código: AB e BA.', 'Cada dupla aparece em dois códigos: AB e BA.'],
         { mechanic: 'codigos', stage: 'desenho', letras: 4, outras: 5, options: [10, 20, 25, 5] },
         {
           mechanic: 'codigos',
@@ -297,7 +312,11 @@ export const EXPLORADOR_V2_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
     rounds: [
       round(
         'As plantas mediram 7, 12 e 5 cubos. Nivele as torres: toque numa torre alta e depois numa baixa.',
-        'Passe cubos da torre de 12 para a de 5.',
+        [
+          'Passe cubos da torre de 12 para a de 5.',
+          'Nivele de novo. Depois olhe quem ficou no meio da fila.',
+          'Olhe a fila em ordem. Onde fica a planta que cresceu?',
+        ],
         {
           mechanic: 'nivelar',
           stage: 'objeto',

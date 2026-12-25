@@ -5,6 +5,7 @@ import {
   DEMOS_DECISOES,
   type FaiscaGameConfigOf,
   type FaiscaGamePlayOf,
+  faltaNaDecisao,
   JOGOS_AVANCADOS,
   limitePacotes,
   mesaDecisao,
@@ -27,6 +28,7 @@ import { ZappyStill } from '../../lesson-ui/mascot'
 import { ZappyOuvirButton } from '../../zappy-ouvir-button'
 import { face, MesaDecisao, Progresso, sign } from './decisao-mesa'
 import type { GameStageProps } from './faisca-game-stage'
+import { useRecadoDoErro } from './recado-do-erro'
 
 type Config = FaiscaGameConfigOf<'decisoes'>
 type PlayState = FaiscaGamePlayOf<'decisoes'>
@@ -168,6 +170,7 @@ function Board({
   setMode,
   wrong,
   help,
+  resolvida,
 }: {
   config: Config
   play: PlayState
@@ -178,6 +181,7 @@ function Board({
   setMode: (m: Mode) => void
   wrong?: boolean
   help?: boolean
+  resolvida?: boolean
 }) {
   const s = cenaDecisao(config)
   const [selected, select] = useState(false)
@@ -236,9 +240,10 @@ function Board({
       selected={selected}
       disabled={disabled || predict}
       highlight={help && !practice ? target : undefined}
+      resolvida={resolvida}
       onSelect={() => {
         select(!selected)
-        say(!selected ? 'Agora toque no destino.' : null)
+        say(!selected ? (PARA_ONDE[s.mode] ?? 'Agora toque onde vai guardar.') : null)
       }}
       onMove={update}
     >
@@ -255,7 +260,7 @@ function Board({
               }}
             >
               <ArrowLeft />
-              Voltar ao cartão
+              Voltar à pergunta
             </button>
           </>
         ) : predict || ready ? (
@@ -353,6 +358,13 @@ export function DecisaoFields({
     </div>
   )
 }
+/** Depois de tocar em quem paga ou guarda: para onde vai, com o nome da coisa. */
+const PARA_ONDE: Partial<Record<string, string>> = {
+  pay: 'Agora toque no que vai pagar.',
+  goal: 'Agora toque no cofrinho.',
+  route: 'Agora toque em quem vai receber a ficha.',
+}
+
 export function DecisaoStage({
   config,
   state,
@@ -370,12 +382,15 @@ export function DecisaoStage({
   preencher,
 }: GameStageProps & { config: Config }) {
   const [mode, show] = useState<Mode>('play')
-  const [message, say] = useState<string | null>(null)
+  const [dito, falar] = useState<{ texto: string; tipo?: 'dica' | 'quase' } | null>(null)
+  const say = (texto: string | null, tipo?: 'dica' | 'quase') =>
+    falar(texto === null ? null : { texto, tipo })
   const [key, reset] = useState(0)
   const [help, mark] = useState(false)
   useEffect(() => {
-    if (result) say(null)
+    if (result) falar(null)
   }, [result])
+  const retorno = useRecadoDoErro(delayed ? undefined : result, hints)
   const play = state.play
   if (play.mechanic !== 'decisoes') return null
   const scene = cenaDecisao(config)
@@ -385,15 +400,21 @@ export function DecisaoStage({
   const passed = checked?.result === 'passed'
   const wrong = checked?.result === 'not_yet'
   const locked = disabled || passed || readOnly
-  const ask =
-    mode === 'predict' || (mode === 'play' && ready)
-      ? scene.question
-      : scene.mode === 'time' && scene.trip && counts[0] && counts[1] && mode === 'play'
-        ? 'Toque no carro para separar duas fichas para a volta.'
-        : config.round > 1 && !play.moves.length && mode === 'play'
-          ? `${scene.intro} ${scene.ask}`
-          : scene.ask
-  const text = message ?? (checked?.feedback || ask)
+  /** A mesa ficou pronta: a tarefa dela sobe com ✓ e a pergunta entra embaixo. */
+  const segunda = mode === 'predict' || (mode === 'play' && ready)
+  const antes = ready ? `✓ ${scene.ask}` : scene.intro
+  const pergunta = segunda || mode === 'practice' ? scene.question : scene.ask
+  /** A volta da festa tem um passo a mais: ele aparece quando as duas caixas já foram testadas. */
+  const passo =
+    mode === 'play' && !ready && scene.mode === 'time' && scene.trip && counts[0] && counts[1]
+      ? 'Agora toque no ônibus. Separe duas fichas para a volta.'
+      : null
+  const recado = dito?.texto ?? (checked ? retorno : null) ?? passo
+  const resposta = dito ? dito.tipo : passed ? 'certa' : wrong ? 'quase' : undefined
+  /** O que falta para conferir: o botão não fica desligado, ele responde. */
+  const falta =
+    faltaNaDecisao(scene, counts) ??
+    (play.answer === null ? 'Falta escolher a resposta. Toque em uma delas.' : null)
   const guide =
     mode === 'predict'
       ? 'Escolha antes de testar.'
@@ -402,7 +423,7 @@ export function DecisaoStage({
         : ready
           ? play.prediction !== null
             ? `Sua ideia era ${scene.options[play.prediction]}. E agora?`
-            : 'Escolha e toque em Pronto!'
+            : 'Escolha a sua resposta.'
           : 'Toque nas figuras para testar.'
   function setMode(m: Mode) {
     show(m)
@@ -416,17 +437,26 @@ export function DecisaoStage({
       aria-label="Jogo"
     >
       <div className="fp-ask">
-        <button type="button" aria-label="Mostrar a pergunta de novo" onClick={() => say(ask)}>
+        <button type="button" aria-label="Mostrar a pergunta de novo" onClick={() => say(null)}>
           <ZappyStill
-            expression={passed ? 'celebrating' : message ? 'speaking' : 'thinking'}
+            expression={passed ? 'celebrating' : dito ? 'speaking' : 'thinking'}
             className="size-full"
           />
         </button>
-        <div role="status" data-status={checked?.result}>
-          <p>{text}</p>
+        <div data-status={checked?.result}>
+          <div className="min-w-0 flex-1">
+            <small className="block">{antes}</small>
+            <p>{pergunta}</p>
+            <div role="status" data-resposta={resposta}>
+              {recado && <p>{recado}</p>}
+            </div>
+          </div>
           <ZappyOuvirButton
-            key={text}
-            textos={[text, ...(text === scene.question ? scene.options : [])]}
+            key={`${antes} ${pergunta} ${recado}`}
+            textos={[
+              ...(recado ? [recado] : []),
+              ...(passed ? [] : segunda ? [pergunta, ...scene.options] : [scene.intro, pergunta]),
+            ]}
             rotulo="Ouvir o Zappy"
           />
         </div>
@@ -439,6 +469,7 @@ export function DecisaoStage({
             key={key}
             {...{ config, play, mode, setMode, wrong, help }}
             disabled={locked}
+            resolvida={passed}
             say={(s) => {
               say(s)
               mark(false)
@@ -474,11 +505,6 @@ export function DecisaoStage({
                 <Pointer />
                 {guide}
               </span>
-              {(message || wrong) && text !== ask && (
-                <button type="button" onClick={() => say(ask)}>
-                  Ver missão
-                </button>
-              )}
               {!delayed && hints.length > 0 && (
                 <button
                   type="button"
@@ -486,7 +512,13 @@ export function DecisaoStage({
                   disabled={disabled}
                   onClick={() => {
                     if (hintCount < hints.length) onHint()
-                    say(hints[Math.min(hintCount, hints.length - 1)] ?? ask)
+                    // Antes de a mesa ficar pronta, o próximo passo é dela, e não da pergunta.
+                    say(
+                      faltaNaDecisao(scene, counts) ??
+                        hints[Math.min(hintCount, hints.length - 1)] ??
+                        null,
+                      'dica',
+                    )
                     mark(true)
                   }}
                 >
@@ -518,14 +550,14 @@ export function DecisaoStage({
                   className="fp-next"
                   type="button"
                   aria-label="Conferir"
-                  disabled={disabled || !canCheck || !ready || play.answer === null}
+                  disabled={disabled || (!falta && !canCheck)}
                   onClick={() => {
-                    say(null)
-                    onCheck()
+                    say(falta, 'quase')
+                    if (!falta) onCheck()
                   }}
                 >
                   <Check />
-                  Pronto!
+                  Conferir
                 </button>
               )}
             </>

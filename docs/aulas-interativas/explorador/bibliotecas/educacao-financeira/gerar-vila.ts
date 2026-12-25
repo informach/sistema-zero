@@ -59,6 +59,7 @@ for (const tier of ['basico', 'intermediario', 'avancado'] as const) {
       ...(game.terms ?? []),
       ...(game.labels ?? []),
       ...('samples' in game ? (game.samples ?? []) : []),
+      ...('sobra' in game ? game.sobra.slice(1) : []),
       ...('dictionary' in game ? game.dictionary.flatMap((card) => card.slice(1)) : []),
     ])
       lines.add(s)
@@ -107,6 +108,7 @@ for (const tier of ['basico', 'intermediario', 'avancado'] as const) {
                 scene.q,
                 ...scene.opts,
                 ...('proof' in scene ? scene.proof : []),
+                ...('proofAsk' in scene ? [scene.proofAsk] : []),
                 ...('cards' in scene ? (scene.cards?.flatMap((card) => card.slice(1)) ?? []) : []),
                 ...round.hints,
                 round.solution.explanation,

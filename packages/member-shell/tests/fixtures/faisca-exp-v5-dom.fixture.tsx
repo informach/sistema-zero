@@ -8,6 +8,10 @@ import type { FaiscaCatalogRound } from '@sistemazero/core/activity-games/catalo
 import { EXPLORADOR_V5_ACTIVITIES } from '@sistemazero/core/activity-games/catalog-explorador-v5'
 import { evaluateFaiscaGame } from '@sistemazero/core/activity-games/evaluate'
 import { exploradorCardFigure } from '../../src/components/activity-library/games/explorador'
+import {
+  PedidoDaVez,
+  type PedidosDoJogo,
+} from '../../src/components/activity-library/games/explorador/pedido-da-vez'
 import { FaiscaGameFields } from '../../src/components/activity-library/games/faisca-game-fields'
 import type { FaiscaGameMode } from '../../src/components/activity-library/games/faisca-game-kit'
 
@@ -31,22 +35,29 @@ async function mount(item: FaiscaCatalogRound, mode: FaiscaGameMode = 'play') {
   const container = document.createElement('div')
   document.body.append(container)
   const root = createRoot(container)
+  // A pergunta da vez vai para o balão do Zappy; aqui ela fica guardada para conferir.
+  const pedidos: Record<keyof PedidosDoJogo, string | null> = { parte: null, porque: null }
+  const dizer = (qual: keyof PedidosDoJogo, pergunta: string | null) => {
+    pedidos[qual] = pergunta
+  }
   const render = () =>
     root.render(
-      <FaiscaGameFields
-        id="jogo"
-        config={item.config}
-        state={state}
-        disabled={disabled}
-        marks={marks}
-        mode={mode}
-        onChange={(next) => {
-          state = next
-          marks = new Set()
-          render()
-        }}
-        onSay={(text) => said.push(text)}
-      />,
+      <PedidoDaVez.Provider value={dizer}>
+        <FaiscaGameFields
+          id="jogo"
+          config={item.config}
+          state={state}
+          disabled={disabled}
+          marks={marks}
+          mode={mode}
+          onChange={(next) => {
+            state = next
+            marks = new Set()
+            render()
+          }}
+          onSay={(text) => said.push(text)}
+        />
+      </PedidoDaVez.Provider>,
     )
   await act(async () => render())
   const buttons = () => [...container.querySelectorAll<HTMLButtonElement>('button')]
@@ -85,6 +96,7 @@ async function mount(item: FaiscaCatalogRound, mode: FaiscaGameMode = 'play') {
   const noDots = () =>
     expect(container.querySelectorAll('.rounded-full.bg-current')).toHaveLength(0)
   return {
+    pedido: () => pedidos.porque ?? pedidos.parte,
     container,
     buttons,
     tap,
@@ -125,15 +137,15 @@ test('V17 R1: “Vale sempre” diz o engano; o sapinho pula do 28 de abril ao 3
   // Antes da placa, o sapinho não pula (a placa cobre o botão de pular).
   expect(game.buttons().some((b) => b.getAttribute('aria-label') === 'Pular um dia')).toBe(false)
   await game.tap('29 de abril')
-  expect(game.said.at(-1)).toBe('Primeiro diga: vale sempre ou não vale?')
+  expect(game.said.at(-1)).toBe('Primeiro diga: está certo ou não está?')
   expect(game.state().play).toMatchObject({ pulos: 0 })
   expect(game.has('28 de abril, partida')).toBe(true)
   expect(game.has('3 de maio, chegada')).toBe(true)
-  await game.tapText('Vale sempre')
+  await game.tapText('Está certo')
   expect(game.state().play).toMatchObject({ veredito: 'certo' })
   expect(game.evaluate()).toMatchObject({
     result: 'not_yet',
-    feedback: 'Será? Pule de dia em dia, da partida até a chegada.',
+    feedback: 'Isso! Agora mostre: pule de dia em dia até a chegada.',
   })
   expect(game.buttons().some((b) => b.textContent === 'Não vale')).toBe(false)
   // Pulo fora de ordem: explica e acende o dia seguinte.
@@ -154,7 +166,8 @@ test('V17 R1: “Vale sempre” diz o engano; o sapinho pula do 28 de abril ao 3
   )
   await game.tap('Pular um dia')
   await game.tap('Pular um dia')
-  expect(game.said.at(-1)).toBe('Pulo 5. Chegou no 3 de maio! Quantos dias se passaram?')
+  expect(game.said.at(-1)).toBe('Pulo 5. Chegou no 3 de maio!')
+  expect(game.pedido()).toBe('Quantos dias se passaram?')
   expect(game.has('2 de maio, pulo 4')).toBe(true)
   expect(game.has('3 de maio, chegada, pulo 5')).toBe(true)
   expect(game.container.querySelectorAll('svg path[stroke="#2e9d57"]')).toHaveLength(7)
@@ -168,7 +181,7 @@ test('V17 R1: “Vale sempre” diz o engano; o sapinho pula do 28 de abril ao 3
   const seis = game.evaluate()
   expect(seis).toMatchObject({
     result: 'not_yet',
-    feedback: 'Esse é o do Dedé: ele contou as datas.',
+    feedback: 'Seis são as datas. Conte os pulos de uma para a outra.',
     marks: ['carta-6', 'datas'],
   })
   await game.mark(seis.marks)
@@ -183,7 +196,7 @@ test('V17 R1: “Vale sempre” diz o engano; o sapinho pula do 28 de abril ao 3
   const cinco = game.evaluate()
   expect(cinco).toMatchObject({ result: 'not_yet', marks: ['porque'] })
   await game.mark(cinco.marks)
-  expect(game.container.textContent).toContain('Por que 6 datas e só 5 dias?')
+  expect(game.pedido()).toBe('Por que 6 datas e só 5 dias?')
   expect(game.buttons().some((b) => b.getAttribute('aria-label') === 'Pular um dia')).toBe(false)
   expect(game.buttons().some((b) => b.getAttribute('aria-label') === 'Carta 5')).toBe(false)
   await game.tapText('Porque abril tem 31 dias')
@@ -206,7 +219,7 @@ test('V17 R1: “Vale sempre” diz o engano; o sapinho pula do 28 de abril ao 3
 
 test('V17 R1: “Não vale” só libera o calendário', async () => {
   const game = await mount(round(17, 0))
-  await game.tapText('Não vale')
+  await game.tapText('Não está')
   expect(game.state().play).toMatchObject({ veredito: 'errado' })
   expect(game.said.at(-1)).toBe('Vamos ver. Pule de dia em dia, da partida até a chegada.')
   expect(game.evaluate()).toMatchObject({
@@ -224,21 +237,22 @@ test('V17 R1: “Não vale” só libera o calendário', async () => {
 test('V17 R2: a reta pula até o fim de maio e depois até a chegada; 8 passa', async () => {
   const game = await mount(round(17, 1))
   game.noDots()
-  expect(game.container.textContent).toContain('partida, 27 de maio')
   expect(game.has('27 de maio, partida')).toBe(true)
   expect(game.has('4 de junho, chegada')).toBe(true)
   await game.tap('Pular até o fim do mês')
-  expect(game.said.at(-1)).toBe('Do 27 ao 31: 4 dias. Maio acabou! Agora pule até a chegada.')
+  expect(game.said.at(-1)).toBe('Do 27 ao 31: 4 dias. Maio acabou!')
+  expect(game.pedido()).toBe('Agora pule até a chegada.')
   expect(game.container.textContent).toContain('4 dias')
   expect(game.state().play).toMatchObject({ etapa: 1 })
   await game.tap('Pular até a chegada')
-  expect(game.said.at(-1)).toBe('Do 31 de maio ao 4 de junho: mais 4 dias. Quantos dias ao todo?')
+  expect(game.said.at(-1)).toBe('Do 31 de maio ao 4 de junho: mais 4 dias.')
+  expect(game.pedido()).toBe('Quantos dias se passaram, do 27 de maio até o 4 de junho?')
   expect(game.state().play).toMatchObject({ etapa: 2 })
   await game.tap('Carta 9')
   const nove = game.evaluate()
   expect(nove).toMatchObject({
     result: 'not_yet',
-    feedback: 'Contou as datas: são 9 datas e 8 pulos.',
+    feedback: 'Nove são as datas. Conte os pulos de uma para a outra.',
   })
   await game.mark(nove.marks)
   expect(game.wrong()).toBe(10)
@@ -347,10 +361,11 @@ test('V18 R1: os três retângulos de 18 no álbum, “Achei todos” e o porqu�
   expect(errado).toMatchObject({ feedback: 'Achar um não prova. Precisa ver todos.' })
   await game.mark(errado.marks)
   expect(game.wrong()).toBe(1)
-  await game.tapText('Testei todas as larguras até 3')
+  await game.tapText('Testei 1, 2 e 3.')
   expect(game.evaluate()).toMatchObject({
     result: 'passed',
-    feedback: 'Contornos 38, 22 e 18. Testou todos: o 3 por 6 é o menor!',
+    feedback:
+      'Os contornos são 38, 22 e 18. As larguras 4 e 5 não fecham, e a 6 repete o 3 por 6. O menor é 18!',
   })
   await game.close()
 })
@@ -419,7 +434,7 @@ test('V18 R2: “Não vale” só libera a malha', async () => {
   await game.tapText('Não vale')
   expect(game.state().play).toMatchObject({ veredito: 'errado' })
   expect(game.said.at(-1)).toBe('Então teste: tire um quadradinho da borda e conte o contorno.')
-  expect(game.container.textContent).toContain('O contorno diminui sempre?')
+  expect(game.pedido()).toBe('Tire um quadradinho da borda e conte o contorno. Ele diminui sempre?')
   await game.tap('Quadradinho 1 da coluna 1')
   expect(game.evaluate()).toMatchObject({ marks: ['porque'] })
   await game.close()
@@ -433,9 +448,6 @@ test('V18 R3: o cartão (3) e o álbum do brinquedo com 12 quadradinhos', async 
   await still.close()
   const toy = await mount(item, 'toy')
   toy.noDots()
-  expect(toy.container.textContent).toContain(
-    'Com 12 quadradinhos, ache todos os retângulos e guarde no álbum.',
-  )
   expect(toy.buttons().some((b) => b.getAttribute('aria-label') === 'Achei todos')).toBe(false)
   await toy.tap('Guardar no álbum')
   for (let i = 0; i < 3; i++) await toy.tap('Largura mais um')

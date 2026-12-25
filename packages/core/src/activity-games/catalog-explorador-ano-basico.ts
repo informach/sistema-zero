@@ -195,7 +195,7 @@ const JOGOS: readonly (readonly [string, readonly RodadaEscrita[]])[] = [
       ],
       [
         'Invente um problema para a conta 5 vezes 2.',
-        'São 5 grupos, com 2 em cada um.',
+        ['São 5 grupos, com 2 em cada um.', 'Some o 2 uma vez para cada grupo.'],
         rodadaDoAno(
           {
             tipo: 'problema',
@@ -272,7 +272,7 @@ const JOGOS: readonly (readonly [string, readonly RodadaEscrita[]])[] = [
       ],
       [
         'Reparta 15 laranjas em 3 cestas iguais.',
-        'Use o botão de dar uma para cada parte.',
+        ['Use o botão de dar uma para cada parte.', 'Conte as laranjas de uma cesta só.'],
         rodadaDoAno(
           { tipo: 'partes', figura: 'laranja', total: 15, partes: 3 },
           'Isso! 15 repartido em 3 dá 5 para cada um. É a terça parte.',
@@ -321,7 +321,10 @@ const JOGOS: readonly (readonly [string, readonly RodadaEscrita[]])[] = [
       ],
       [
         'Agora são 4 partes iguais. Pinte a quarta parte da pizza.',
-        'Quarta parte: uma das quatro partes iguais.',
+        [
+          'Quarta parte: uma das quatro partes iguais.',
+          'Junte as 4 partes da pizza. Falta algum pedaço?',
+        ],
         rodadaDoAno(
           { tipo: 'pintar', forma: 'roda', partes: 4, alvo: 1 },
           'Isso! 4 quartas partes formam a pizza inteira. Duas formam a metade.',
@@ -529,7 +532,7 @@ const JOGOS: readonly (readonly [string, readonly RodadaEscrita[]])[] = [
       ],
       [
         'O papel foi dobrado e furado uma vez. Marque o furo do outro lado.',
-        'O furo atravessou as duas camadas.',
+        ['O furo atravessou as duas camadas.', 'Conte os furos dos dois lados da dobra.'],
         rodadaDoAno(
           { tipo: 'malha', modo: 'dobra', colunas: 6, linhas: 4, modelo: [7], eixo: 'v' },
           'Isso! Duas camadas, dois furos.',
@@ -654,7 +657,10 @@ const JOGOS: readonly (readonly [string, readonly RodadaEscrita[]])[] = [
       ],
       [
         'Ponha pesos até igualar 1 quilo.',
-        'O quilo tem 1000 gramas.',
+        [
+          'Ponha um peso de cada vez, até os dois pratos ficarem iguais.',
+          'Some os pesos que você pôs no prato.',
+        ],
         rodadaDoAno(
           {
             tipo: 'medidas',
@@ -715,7 +721,7 @@ const JOGOS: readonly (readonly [string, readonly RodadaEscrita[]])[] = [
       ],
       [
         'Ponha 5 bolas. Amarelo pode sair, mas com menos chance que as outras cores.',
-        'Precisa ter pelo menos uma amarela.',
+        ['Precisa ter pelo menos uma amarela.', 'Conte as amarelas. Depois conte as outras bolas.'],
         rodadaDoAno(
           { tipo: 'saco', cores: ['azul', 'amarelo', 'verde'], total: 5, regra: 'menos', cor: 1 },
           'Isso! Pouca chance não é impossível: a amarela está lá.',
@@ -769,7 +775,7 @@ const JOGOS: readonly (readonly [string, readonly RodadaEscrita[]])[] = [
       ],
       [
         'Qual é a sua fruta preferida? Conte as respostas e monte o gráfico.',
-        'Uma coluna para cada fruta.',
+        ['Uma coluna para cada fruta.', 'Procure a coluna mais alta do gráfico.'],
         rodadaDoAno(
           {
             tipo: 'pesquisa',
@@ -823,7 +829,7 @@ const JOGOS: readonly (readonly [string, readonly RodadaEscrita[]])[] = [
     [
       [
         'Forme pares com os peixes.',
-        'Junte de dois em dois. Sobrou algum?',
+        ['Junte de dois em dois. Sobrou algum?', 'No par, ninguém fica sozinho. Olhe os peixes.'],
         rodadaDoAno(
           { tipo: 'pares', figura: 'peixe', quantos: 8 },
           'Isso! Ninguém ficou sozinho: 8 é par.',

@@ -464,15 +464,11 @@ export function semolharFigura(config: Config) {
   const pecas = config.items.flatMap((item) =>
     Array.from({ length: item.count ?? 0 }, () => item.color),
   )
-  const want = config.want === 'par' ? 'um par' : `uma ${config.want}`
   const partes = config.items
     .map((item) => `${item.count} ${plural(item.color, item.count ?? 2)}`)
     .join(' e ')
   return (
-    <FiguraM4
-      label={`Uma caixa fechada. Dentro dela há ${partes}.`}
-      pergunta={`${partes.charAt(0).toUpperCase()}${partes.slice(1)}. Quantas tirar, sem olhar, para ter certeza de ${want}?`}
-    >
+    <FiguraM4 label={`Uma caixa fechada. Dentro dela há ${partes}.`} topo={51}>
       <g transform="translate(150 58) scale(.58)">
         <CaixaDesenho />
       </g>

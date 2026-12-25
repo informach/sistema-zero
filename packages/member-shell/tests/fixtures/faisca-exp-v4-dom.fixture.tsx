@@ -8,6 +8,10 @@ import type { FaiscaCatalogRound } from '@sistemazero/core/activity-games/catalo
 import { EXPLORADOR_V4_ACTIVITIES } from '@sistemazero/core/activity-games/catalog-explorador-v4'
 import { evaluateFaiscaGame } from '@sistemazero/core/activity-games/evaluate'
 import { exploradorCardFigure } from '../../src/components/activity-library/games/explorador'
+import {
+  PedidoDaVez,
+  type PedidosDoJogo,
+} from '../../src/components/activity-library/games/explorador/pedido-da-vez'
 import { FaiscaGameFields } from '../../src/components/activity-library/games/faisca-game-fields'
 import type { FaiscaGameMode } from '../../src/components/activity-library/games/faisca-game-kit'
 
@@ -30,22 +34,29 @@ async function mount(item: FaiscaCatalogRound, mode: FaiscaGameMode = 'play') {
   const container = document.createElement('div')
   document.body.append(container)
   const root = createRoot(container)
+  // A pergunta da vez vai para o balão do Zappy; aqui ela fica guardada para conferir.
+  const pedidos: Record<keyof PedidosDoJogo, string | null> = { parte: null, porque: null }
+  const dizer = (qual: keyof PedidosDoJogo, pergunta: string | null) => {
+    pedidos[qual] = pergunta
+  }
   const render = () =>
     root.render(
-      <FaiscaGameFields
-        id="jogo"
-        config={item.config}
-        state={state}
-        disabled={false}
-        marks={marks}
-        mode={mode}
-        onChange={(next) => {
-          state = next
-          marks = new Set()
-          render()
-        }}
-        onSay={(text) => said.push(text)}
-      />,
+      <PedidoDaVez.Provider value={dizer}>
+        <FaiscaGameFields
+          id="jogo"
+          config={item.config}
+          state={state}
+          disabled={false}
+          marks={marks}
+          mode={mode}
+          onChange={(next) => {
+            state = next
+            marks = new Set()
+            render()
+          }}
+          onSay={(text) => said.push(text)}
+        />
+      </PedidoDaVez.Provider>,
     )
   await act(async () => render())
   const buttons = () => [...container.querySelectorAll<HTMLButtonElement>('button')]
@@ -98,6 +109,7 @@ async function mount(item: FaiscaCatalogRound, mode: FaiscaGameMode = 'play') {
   const wrong = () => container.querySelectorAll('.fg-wrong').length
   const has = (label: string) => container.querySelectorAll(`[aria-label^="${label}"]`).length > 0
   return {
+    pedido: () => pedidos.porque ?? pedidos.parte,
     container,
     buttons,
     tap,
@@ -207,9 +219,9 @@ test('V13 R2: encher o pior caso; 18 e 24 mostram o porquê; 19 passa às 3 caix
   expect(game.said.at(-1)).toBe('15 bolinhas.')
   expect(game.has('18')).toBe(false)
   await game.tap('Encher o pior caso')
-  expect(game.said.at(-1)).toBe(
-    'Seis caixas com 3: 18 bolinhas e nenhuma com 4. Quantas garantem 4?',
-  )
+  expect(game.said.at(-1)).toBe('Seis caixas com 3: 18 bolinhas e nenhuma com 4.')
+  // A pergunta da rodada continua valendo: nada de segunda pergunta.
+  expect(game.pedido()).toBeNull()
   await game.carta(18)
   expect(game.said.at(-1)).toBe('Com 18 ainda dá para ter 3 em cada. Falta uma.')
   expect(game.wrong()).toBeGreaterThanOrEqual(19)
@@ -219,11 +231,10 @@ test('V13 R2: encher o pior caso; 18 e 24 mostram o porquê; 19 passa às 3 caix
   await game.carta(10)
   expect(game.said.at(-1)).toBe('Somou 6 e 4.')
   await game.carta(19)
-  expect(game.said.at(-1)).toBe(
-    'Seis caixas com 3 são 18. Mais uma: 19. E 6 numa mesma caixa, com 3 caixas?',
-  )
+  expect(game.said.at(-1)).toBe('Seis caixas com 3 são 18. Mais uma: 19.')
   expect(game.has('Caixa 1 com 4 bolinhas')).toBe(true)
   await game.wait(2300)
+  expect(game.pedido()).toBe('E para garantir 6 numa mesma caixa, com 3 caixas? Quantas bolinhas?')
   expect(game.has('Caixa 3 com 0 bolinhas')).toBe(true)
   expect(game.has('Caixa 4')).toBe(false)
   await game.carta(15)
@@ -338,7 +349,7 @@ test('V14 R2: a placa; círculo e triângulo listrado não derrubam; o liso derr
 
   const outra = await mount(item)
   await outra.tapText('Não vale')
-  expect(outra.said.at(-1)).toBe('Então procure: vire os cartões e ache o caso.')
+  expect(outra.said.at(-1)).toBe('Então procure. Vire os cartões, um por um.')
   await outra.close()
 })
 
@@ -368,9 +379,9 @@ test('V15 R1: a placa; as 3 soltas viram o 5º prato; a carta e o porquê', asyn
   expect(exploradorCardFigure(item.config)).toBeNull()
   expect(game.has('Lugar para mais um prato, vazio')).toBe(true)
   await game.tap('3 balas soltas')
-  expect(game.said.at(-1)).toBe('Primeiro diga: vale sempre ou não vale?')
+  expect(game.said.at(-1)).toBe('Primeiro diga: está certo ou não está?')
   expect(game.state().play).toMatchObject({ quinto: false })
-  await game.tapText('Vale sempre')
+  await game.tapText('Está certo')
   const engano = game.evaluate()
   expect(engano).toMatchObject({
     result: 'not_yet',
@@ -381,7 +392,8 @@ test('V15 R1: a placa; as 3 soltas viram o 5º prato; a carta e o porquê', asyn
   expect(game.wrong()).toBeGreaterThanOrEqual(3)
   expect(game.has('Fazer mais um prato')).toBe(true)
   await game.tap('3 balas soltas')
-  expect(game.said.at(-1)).toBe('Mais um prato! Quantos pratos e quantas sobram?')
+  expect(game.said.at(-1)).toBe('Mais um prato!')
+  expect(game.pedido()).toBe('Quantos pratos ficaram cheios? E quantas balas sobram?')
   expect(game.has('Prato 5 com 3 balas')).toBe(true)
   await game.tap('4 pratos, sobram 3')
   const dede = game.evaluate()
@@ -400,7 +412,7 @@ test('V15 R1: a placa; as 3 soltas viram o 5º prato; a carta e o porquê', asyn
   await game.close()
 
   const outra = await mount(item)
-  await outra.tapText('Não vale')
+  await outra.tapText('Não está')
   expect(outra.said.at(-1)).toBe(
     'Então mostre: as 3 soltas dão para mais um prato? Arraste ou toque.',
   )
@@ -484,7 +496,8 @@ test('V16 R1: medir com os dois blocos; 6 e 18 explicam; 2 passa à outra fita e
   expect(game.has('Bloco grande')).toBe(false)
   expect(game.has('2')).toBe(false)
   await game.tap('Medir com grandes')
-  expect(game.said.at(-1)).toBe('6 blocos grandes. Um bloco grande vale quantos pequenos?')
+  expect(game.said.at(-1)).toBe('6 blocos grandes.')
+  expect(game.pedido()).toBe('Um bloco grande vale quantos pequenos?')
   await game.tap('Bloco grande 1')
   expect(game.said.at(-1)).toBe('Este grande abre em dois pequenos.')
   expect(game.has('Bloco grande 1, aberto em dois pequenos')).toBe(true)
@@ -495,9 +508,8 @@ test('V16 R1: medir com os dois blocos; 6 e 18 explicam; 2 passa à outra fita e
   await game.carta(18)
   expect(game.said.at(-1)).toBe('Somou 12 e 6.')
   await game.carta(2)
-  expect(game.said.at(-1)).toBe(
-    'Um grande cobre dois pequenos! Outra fita mede 10 grandes. Quantos pequenos ela mede?',
-  )
+  expect(game.said.at(-1)).toBe('Um grande cobre dois pequenos!')
+  expect(game.pedido()).toBe('Outra fita mede 10 blocos grandes. Quantos pequenos ela mede?')
   expect(game.has('Outra fita, que mede 10 blocos grandes')).toBe(true)
   expect(game.has('Bloco grande')).toBe(false)
   await game.carta(10)
@@ -520,11 +532,11 @@ test('V16 R2: a placa; despejar as canecas em copinhos; com as 5, o porquê', as
   const game = await mount(item)
   game.noDots()
   await game.tap('Caneca 1')
-  expect(game.said.at(-1)).toBe('Primeiro diga: vale sempre ou não vale?')
-  await game.tapText('Vale sempre')
+  expect(game.said.at(-1)).toBe('Primeiro diga: está certo ou não está?')
+  await game.tapText('Está certo')
   expect(game.evaluate()).toMatchObject({
     result: 'not_yet',
-    feedback: 'Será? Encha as duas com o mesmo copinho.',
+    feedback: 'Isso! Agora mostre: despeje as canecas em copinhos.',
   })
   await game.tap('Caneca 1')
   expect(game.said.at(-1)).toBe('Uma caneca são 3 copinhos. Já são 3.')
@@ -546,7 +558,7 @@ test('V16 R2: a placa; despejar as canecas em copinhos; com as 5, o porquê', as
   await game.close()
 
   const outra = await mount(item)
-  await outra.tapText('Não vale')
+  await outra.tapText('Não está')
   expect(outra.said.at(-1)).toBe('Então compare: despeje cada caneca da jarra B em copinhos.')
   await outra.close()
 })

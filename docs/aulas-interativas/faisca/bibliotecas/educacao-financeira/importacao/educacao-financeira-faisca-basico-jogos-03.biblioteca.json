@@ -413,7 +413,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Escolha duas coisas diferentes para o piquenique que dá para pagar com cinco moedinhas.",
+                    "prompt": "Escolha duas coisas diferentes. Elas juntas podem custar até cinco moedinhas.",
                     "hints": ["Some as bolinhas dos dois preços. Precisa dar cinco ou menos."],
                     "kind": "faisca_game",
                     "config": {
@@ -868,7 +868,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Agora tem preço! Três moedinhas e lugar para duas coisas do lanche.",
+                    "prompt": "Você tem três moedinhas. Compre duas coisas para o lanche. Doce fica para outra hora.",
                     "hints": ["Escolha comida que cabe nas três moedinhas."],
                     "kind": "faisca_game",
                     "config": {
@@ -905,7 +905,7 @@
                       "notes": [
                         {
                           "id": "pirulito",
-                          "text": "O pirulito cabe nas moedinhas, mas não mata a fome."
+                          "text": "O pirulito é um doce. Doce fica para outra hora. Troque por outra coisa do lanche."
                         },
                         {
                           "id": "carrinho",
@@ -1423,7 +1423,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O carrinho custa três. Chega uma moedinha por dia, e o sorvete fica no caminho.",
+                    "prompt": "Junte três moedinhas para comprar o carrinho. Cuidado com o sorvete!",
                     "hints": ["Uma moedinha por dia: em quantos dias o cofrinho chega a três?"],
                     "kind": "faisca_game",
                     "config": {
@@ -1472,7 +1472,7 @@
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "cofrinho",
-                      "income": [2, 2, 2, 2],
+                      "income": [2, 2, 2, 2, 2],
                       "items": [
                         {
                           "id": "bola",
@@ -1738,7 +1738,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A festa é no terceiro dia. Junte quatro moedinhas para o bolo.",
+                    "prompt": "Junte quatro moedinhas para o bolo da festa.",
                     "hints": ["Guarde um dia de cada vez. Conte as moedinhas do cofrinho."],
                     "kind": "faisca_game",
                     "config": {
@@ -1914,7 +1914,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Cinco moedinhas e três potes. O suco pede duas e a pipa também. E o resto?",
+                    "prompt": "Ponha duas no pote do lanche e duas no pote do brincar. O que sobrar vai para o cofrinho.",
                     "hints": [
                       "Encha primeiro o lanche e o brincar. O que sobrar vai para o cofrinho."
                     ],
@@ -1963,7 +1963,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Seis moedinhas. O pão pede duas e o pirulito uma. Guarde o resto!",
+                    "prompt": "Agora são seis. Ponha duas no pote do lanche e uma no pote do brincar. O que sobrar vai para o cofrinho.",
                     "hints": [
                       "Depois do lanche e do brincar, conte as que sobraram para o cofrinho."
                     ],
@@ -2012,7 +2012,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Quatro moedinhas. A maçã pede duas e a pipa três: não dá para as duas hoje!",
+                    "prompt": "Você tem quatro moedinhas. Primeiro pague a maçã, que custa duas. Guarde o resto.",
                     "hints": [
                       "O lanche vem primeiro. O que sobra pode ir para a pipa ou para o cofrinho."
                     ],
@@ -2632,7 +2632,7 @@
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "cofrinho",
-                      "income": [3, 3, 3],
+                      "income": [3, 3, 3, 3],
                       "items": [
                         {
                           "id": "carrinho",

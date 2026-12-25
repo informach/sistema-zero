@@ -188,7 +188,7 @@ test('05 R3: o cartão dos oito quadrados; o brinquedo guarda e responde ali mes
 test('06 R1: a placa, o voo que bate e a troca de uma seta só', async () => {
   const game = await mount(round(6, 0))
   await game.tap('Seta 3')
-  expect(game.said.at(-1)).toBe('Primeiro me diga se acertei.')
+  expect(game.said.at(-1)).toBe('Primeiro me diga: está certo ou não está?')
   await game.tap('Não está')
   expect(game.state().verdict).toBe('errado')
   // Voar sem trocar: bate na pedra e o Zappy pede para trocar uma seta.
@@ -308,7 +308,7 @@ test('07 R1: dois jeitos de cobrir; o repetido treme e a casa solta pisca', asyn
 test('07 R2: a placa do Zappy; Não dá! só quando sobra uma casa', async () => {
   const game = await mount(round(7, 1))
   await game.tap('Casa 1, 1')
-  expect(game.said.at(-1)).toBe('Primeiro me diga se acertei.')
+  expect(game.said.at(-1)).toBe('Primeiro me diga: está certo ou não está?')
   await game.tap('Não está')
   expect(game.state().verdict).toBe('errado')
   await domino(game.tap, [1, 1], [2, 1])
@@ -377,7 +377,7 @@ test('08 R1: contar os pulinhos da fita e tocar na carta', async () => {
 test('08 R2: a placa, a volta das duas figuras e a de volta maior', async () => {
   const game = await mount(round(8, 1))
   await game.tap('Lado 1 da borda do quadrado')
-  expect(game.said.at(-1)).toBe('Primeiro me diga se acertei.')
+  expect(game.said.at(-1)).toBe('Primeiro me diga: está certo ou não está?')
   await game.tap('Não está')
   expect(game.state().verdict).toBe('errado')
   // Escolher antes de contar: os lados piscam e nada é decidido.

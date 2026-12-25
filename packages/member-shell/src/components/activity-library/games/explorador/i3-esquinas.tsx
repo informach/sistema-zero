@@ -17,7 +17,6 @@ import {
   I3Cartas,
   I3Cena,
   I3Figura,
-  I3FiguraTexto,
   I3Texto,
   useRetrato,
 } from './i3-pecas'
@@ -198,7 +197,9 @@ export function EsquinasGame({
       onSay(
         i === 0 && j === 0
           ? 'Aqui é o A, onde tudo começa.'
-          : `Nesta esquina chegam ${v} caminhos.`,
+          : v === 1
+            ? 'Nesta esquina chega 1 caminho.'
+            : `Nesta esquina chegam ${v} caminhos.`,
       )
       return
     }
@@ -228,7 +229,7 @@ export function EsquinasGame({
     }
     setSel([i, j])
     setErrada(null)
-    onSay('Quantos caminhos chegam nesta esquina?')
+    onSay('Escolha o número desta esquina.')
   }
   const escolher = (n: number) => {
     if (!sel) return
@@ -609,7 +610,7 @@ export function EsquinasGame({
     })
   }
 
-  // ── Desenho: a pergunta e as cartas da esquina escolhida ──
+  // ── Desenho: as cartas da esquina escolhida ──
   const opcoes = (() => {
     if (!sel || config.stage !== 'desenho') return null
     const [i, j] = sel
@@ -637,9 +638,6 @@ export function EsquinasGame({
         gap={gap}
       />
     ) : null
-  const pergunta = opcoes
-    ? 'Quantos caminhos chegam nesta esquina?'
-    : 'Toque numa esquina sem número.'
 
   let lado: ReactNode = null
   if (config.stage === 'objeto') {
@@ -690,13 +688,6 @@ export function EsquinasGame({
   } else if (config.stage === 'desenho') {
     lado = emPe ? (
       <>
-        <I3Texto
-          nunito
-          tamanho={18}
-          style={{ ...em(0, 302, g.W), textAlign: 'center', lineHeight: 1.15 }}
-        >
-          {pergunta}
-        </I3Texto>
         {opcoes ? (
           <div style={em(9, 350)}>{cartas(96, 76, 40, 12)}</div>
         ) : (
@@ -706,31 +697,11 @@ export function EsquinasGame({
     ) : (
       <>
         <Regra x={666} y={28} emPe={false} />
-        <I3Texto nunito tamanho={26} style={{ ...em(666, 128, 460), lineHeight: 1.25 }}>
-          {pergunta}
-        </I3Texto>
         <div style={em(666, 218)}>{cartas(136, 116, 56, 18)}</div>
       </>
     )
   } else {
-    lado = emPe ? (
-      <>
-        <I3Texto
-          nunito
-          tamanho={18}
-          style={{ ...em(0, 268, g.W), textAlign: 'center', lineHeight: 1.25 }}
-        >
-          Toque numa esquina: ela soma as duas que chegam nela.
-        </I3Texto>
-      </>
-    ) : (
-      <>
-        <Regra x={756} y={38} emPe={false} />
-        <I3Texto nunito tamanho={25} style={{ ...em(756, 148, 370), lineHeight: 1.25 }}>
-          Toque numa esquina: ela soma as duas que chegam nela.
-        </I3Texto>
-      </>
-    )
+    lado = emPe ? null : <Regra x={756} y={38} emPe={false} />
   }
 
   return (
@@ -790,14 +761,6 @@ export function figuraEsquinas(config: Config): ReactNode {
     )
     return (
       <>
-        <I3FiguraTexto
-          linhas={
-            emPe
-              ? ['Indo só para a direita e para cima,', 'quantos caminhos curtos levam de A até B?']
-              : ['Indo só para a direita e para cima, quantos caminhos curtos levam de A até B?']
-          }
-          retrato={emPe}
-        />
         {quad}
         <path
           d={d}
@@ -830,6 +793,7 @@ export function figuraEsquinas(config: Config): ReactNode {
   }
   return (
     <I3Figura
+      topo={[19, 57]}
       label={`Malha de ${nx} quarteirões para a direita e ${ny} para cima, de A até B. Indo só para a direita e para cima, quantos caminhos curtos levam de A até B?`}
       largo={desenho(false)}
       retrato={desenho(true)}

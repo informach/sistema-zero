@@ -1,5 +1,6 @@
 'use client'
 
+import { exploradorPrimeiroAPlaca } from '@sistemazero/core/activity-games/explorador/base'
 import {
   menoscubosFrente,
   menoscubosLado,
@@ -9,6 +10,7 @@ import { type ReactNode, useEffect, useRef, useState } from 'react'
 import { cn } from '../../../../lib/cn'
 import { QuadroI } from './i1-pecas'
 import { BALOO, COR, em, useRetrato } from './m1-pecas'
+import { usePedidoDaVez } from './pedido-da-vez'
 import { PlacaConferir } from './placa-conferir'
 import { porqueAberto } from './porque'
 import type { ExploradorGameProps } from './tipos'
@@ -322,6 +324,11 @@ function Planta({
   const heights = play.heights ?? Array.from({ length: 2 * colunas }, () => 0)
   const placa = config.placa
   const decidiu = !contra || play.veredito != null
+  usePedidoDaVez(
+    contra && decidiu
+      ? `Monte na planta, com menos de ${2 * colunas * max} cubos, para ver as mesmas vistas.`
+      : null,
+  )
   const verPorque = Boolean(config.porque) && porqueAberto(marks, play.porque)
   // No celular, a planta some enquanto a placa do Dedé está à vista (o protótipo).
   const verPlanta = !(retrato && !decidiu)
@@ -336,7 +343,7 @@ function Planta({
   }
   function tocar(i: number) {
     if (disabled || verPorque) return
-    if (!decidiu) return onSay('Primeiro decida: vale sempre ou não vale?')
+    if (!decidiu) return onSay(exploradorPrimeiroAPlaca(config.placa))
     onPlay({ ...play, heights: heights.map((v, k) => (k === i ? (v + 1) % (max + 1) : v)) })
   }
 
@@ -355,9 +362,6 @@ function Planta({
   return (
     <div ref={medida}>
       <QuadroI largura={W} altura={H}>
-        <TextoV tamanho={L.fs} style={em(retrato ? 12 : 36, retrato ? 0 : 6, L.fw)}>
-          {L.frase}
-        </TextoV>
         {L.pers ? (
           <span
             aria-hidden="true"
@@ -714,9 +718,6 @@ function Camadas({
   return (
     <div ref={medida}>
       <QuadroI largura={W} altura={H}>
-        <TextoV tamanho={L.frase.fs} style={em(L.frase.x, L.frase.y)}>
-          {L.frase.texto}
-        </TextoV>
         {camadas.map((camada, l) => {
           const pos = L.cam[l] ?? L.cam[0]
           const nome = l === 0 ? 'Camada de baixo' : 'Camada de cima'
@@ -851,37 +852,17 @@ export function CubosCartao({ pecas }: Readonly<{ pecas: readonly number[] }>) {
   const lista = pecas.join(', ').replace(/, (\d)$/, ' e $1')
   const q = `As peças têm ${lista} cubinhos. Qual caixa elas enchem, sem sobrar nem faltar espaço?`
   const aria = `${q} Desenho: uma peça em L de 3 cubinhos, duas barrinhas de 2 e um cubinho sozinho.`
-  const texto = { fontFamily: 'Nunito, sans-serif', fontWeight: 900 } as const
   const W = retrato ? 342 : 1104
-  const Hc = retrato ? 236 : 262
+  const Yc = retrato ? 96 : 69
+  const Hc = (retrato ? 236 : 262) - Yc
   const s = retrato ? 26 : 48
   const base = retrato ? 180 : 214
   const xs = retrato ? [14, 112, 196, 280] : [200, 420, 620, 840]
   const lab = retrato ? 214 : 250
-  const linhas = retrato
-    ? [
-        `As peças têm ${lista} cubinhos.`,
-        'Qual caixa elas enchem, sem sobrar',
-        'nem faltar espaço?',
-      ]
-    : [`As peças têm ${lista} cubinhos.`, 'Qual caixa elas enchem, sem sobrar nem faltar espaço?']
   return (
     <div ref={medida}>
-      <svg role="img" aria-label={aria} viewBox={`0 0 ${W} ${Hc}`} className="h-auto w-full">
-        <rect width={W} height={Hc} rx={retrato ? 18 : 22} fill={COR.fundo} />
-        {linhas.map((linha, i) => (
-          <text
-            key={linha}
-            x={W / 2}
-            y={retrato ? 22 + i * 21 : 40 + i * 36}
-            textAnchor="middle"
-            {...texto}
-            fontSize={retrato ? 15 : 26}
-            fill={COR.tinta}
-          >
-            {linha}
-          </text>
-        ))}
+      <svg role="img" aria-label={aria} viewBox={`0 ${Yc} ${W} ${Hc}`} className="h-auto w-full">
+        <rect y={Yc} width={W} height={Hc} rx={retrato ? 18 : 22} fill={COR.fundo} />
         {pecas.map((tam, i) => {
           const forma = FIG_PECAS[tam] ?? FIG_PECAS[1] ?? []
           const x0 = xs[i] ?? 0

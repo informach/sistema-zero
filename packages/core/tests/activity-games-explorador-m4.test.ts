@@ -55,7 +55,7 @@ describe('catálogo do acampamento 4', () => {
       expect(activity.rounds[1].config.card).toBeUndefined()
       for (const item of activity.rounds) {
         expect(item.prompt.length).toBeGreaterThan(0)
-        expect(item.hints).toHaveLength(1)
+        expect([1, 2, 3]).toContain(item.hints.length)
       }
     }
   })

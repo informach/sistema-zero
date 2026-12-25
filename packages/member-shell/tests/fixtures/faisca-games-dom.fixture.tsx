@@ -93,7 +93,14 @@ test('as 39 rodadas aparecem sem levar a solução para a tela', () => {
         />,
       )
       // Como nos canvas: só os jogos de montar e arrumar têm o Conferir; os outros respondem no toque.
-      expect(html.includes('aria-label="Conferir"')).toBe(faiscaGameHasCheckButton(item.config))
+      // Rodinhas e saquinho de arrumar trazem o Conferir dentro da própria tela.
+      const { config } = item
+      const naTela =
+        (config.mechanic === 'desenho' && config.rule.kind === 'grupos') ||
+        ('arrange' in config && Boolean(config.arrange))
+      expect(html.includes('aria-label="Conferir"')).toBe(
+        faiscaGameHasCheckButton(config) || naTela,
+      )
       expect(html).not.toContain(item.solution.explanation)
     }
 })
@@ -191,14 +198,14 @@ test('histórias: sequência, pistas e sorteio só com toques', async () => {
   expect(
     await play(round('o-que-vai-sair-do-saquinho', 2), async (tap) => {
       for (let i = 0; i < 3; i++) await tap('Lua no saquinho')
-      for (let i = 0; i < 3; i++) await tap('Tirar do saquinho')
+      for (let i = 0; i < 3; i++) await tap('Sortear')
     }),
   ).toMatchObject({ result: 'passed' })
   expect(
     await play(round('o-que-vai-sair-do-saquinho', 0), async (tap) => {
       await tap('Com certeza')
       await tap('Não tem como')
-      for (let i = 0; i < 3; i++) await tap('Tirar do saquinho')
+      for (let i = 0; i < 3; i++) await tap('Sortear')
     }),
   ).toMatchObject({ result: 'passed' })
 })
@@ -213,7 +220,7 @@ test('desenho e cubos: rodinhas e pares por toque, e contar os cubinhos', async 
         for (const star of group) await tap('estrela', star)
         await tap('Fazer uma rodinha')
       }
-      await tap('Mostrar')
+      await tap('Conferir')
       await tap('1')
     }),
   ).toMatchObject({ result: 'passed' })

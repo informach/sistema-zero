@@ -8,6 +8,10 @@ import type { FaiscaCatalogRound } from '@sistemazero/core/activity-games/catalo
 import { EXPLORADOR_I5_ACTIVITIES } from '@sistemazero/core/activity-games/catalog-explorador-i5'
 import { evaluateFaiscaGame } from '@sistemazero/core/activity-games/evaluate'
 import { exploradorCardFigure } from '../../src/components/activity-library/games/explorador'
+import {
+  PedidoDaVez,
+  type PedidosDoJogo,
+} from '../../src/components/activity-library/games/explorador/pedido-da-vez'
 import { FaiscaGameFields } from '../../src/components/activity-library/games/faisca-game-fields'
 import type { FaiscaGameMode } from '../../src/components/activity-library/games/faisca-game-kit'
 
@@ -31,22 +35,29 @@ async function mount(item: FaiscaCatalogRound, mode: FaiscaGameMode = 'play') {
   const container = document.createElement('div')
   document.body.append(container)
   const root = createRoot(container)
+  // A pergunta da vez vai para o balão do Zappy; aqui ela fica guardada para conferir.
+  const pedidos: Record<keyof PedidosDoJogo, string | null> = { parte: null, porque: null }
+  const dizer = (qual: keyof PedidosDoJogo, pergunta: string | null) => {
+    pedidos[qual] = pergunta
+  }
   const render = () =>
     root.render(
-      <FaiscaGameFields
-        id="jogo"
-        config={item.config}
-        state={state}
-        disabled={disabled}
-        marks={marks}
-        mode={mode}
-        onChange={(next) => {
-          state = next
-          marks = new Set()
-          render()
-        }}
-        onSay={(text) => said.push(text)}
-      />,
+      <PedidoDaVez.Provider value={dizer}>
+        <FaiscaGameFields
+          id="jogo"
+          config={item.config}
+          state={state}
+          disabled={disabled}
+          marks={marks}
+          mode={mode}
+          onChange={(next) => {
+            state = next
+            marks = new Set()
+            render()
+          }}
+          onSay={(text) => said.push(text)}
+        />
+      </PedidoDaVez.Provider>,
     )
   await act(async () => render())
   const buttons = () => [...container.querySelectorAll<HTMLButtonElement>('button')]
@@ -76,7 +87,19 @@ async function mount(item: FaiscaCatalogRound, mode: FaiscaGameMode = 'play') {
   /** Nenhum número como bolinha (o Explorador lê algarismos). */
   const noDots = () =>
     expect(container.querySelectorAll('.rounded-full.bg-current')).toHaveLength(0)
-  return { container, buttons, tap, said, state: () => state, evaluate, mark, lock, close, noDots }
+  return {
+    pedido: () => pedidos.porque ?? pedidos.parte,
+    container,
+    buttons,
+    tap,
+    said,
+    state: () => state,
+    evaluate,
+    mark,
+    lock,
+    close,
+    noDots,
+  }
 }
 
 const enabled = (buttons: HTMLButtonElement[]) =>
@@ -267,7 +290,8 @@ test('I18 R2: os três retângulos no álbum; o 3 por 4 tem o menor contorno', a
   await game.tap('Largura menos um')
   expect(game.container.textContent).toContain('Contorno: 14 palitos')
   await game.tap('Guardar no álbum')
-  expect(game.said.at(-1)).toBe('Achou todos! Qual tem o menor contorno? Toque no álbum.')
+  expect(game.said.at(-1)).toBe('Achou todos!')
+  expect(game.pedido()).toBe('Qual retângulo tem o menor contorno? Toque nele no álbum.')
   expect(game.state().play).toMatchObject({ album: ['1x12', '2x6', '3x4'] })
   await game.tap('Retângulo 1 por 12')
   expect(game.evaluate()).toMatchObject({

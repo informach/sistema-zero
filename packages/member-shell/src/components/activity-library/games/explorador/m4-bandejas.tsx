@@ -5,6 +5,7 @@ import { BANDEJA_LOTADA } from '@sistemazero/core/activity-games/explorador/m4'
 import { cn } from '../../../../lib/cn'
 import { useFaiscaDrag } from '../faisca-game-kit'
 import { ANEL, BALOO_M4, CartasM4, FiguraM4, M4, NUNITO_M4, PalcoM4 } from './m4-comum'
+import { usePedidoDaVez } from './pedido-da-vez'
 import type { ExploradorGameProps } from './tipos'
 
 /**
@@ -43,6 +44,8 @@ function Bandejas({
   const naMesa = config.total - soma(play.fill)
   const conta = naMesa === 0 && play.fill.every((n) => n === config.size)
   const quantos = config.size
+  const acertou = play.answer === config.total
+  usePedidoDaVez(conta ? 'Quantos biscoitos são ao todo?' : null)
 
   function por(k: number) {
     if (disabled || naMesa <= 0 || conta) return
@@ -54,7 +57,7 @@ function Bandejas({
     onPlay({ ...play, fill, answer: null })
     if (config.total - soma(fill) === 0 && fill.every((n) => n === quantos))
       onSay(
-        `${quantos === 6 ? 'Seis' : quantos} em cada bandeja! Conte de ${quantos} em ${quantos}: ${fill.map((_, i) => (i + 1) * quantos).join(', ')}. Quantos biscoitos ao todo?`,
+        `${quantos === 6 ? 'Seis' : quantos} em cada bandeja! Conte de ${quantos} em ${quantos}.`,
       )
   }
   function tocar() {
@@ -88,12 +91,6 @@ function Bandejas({
         >
           {conta ? (
             <div className="flex flex-wrap items-center justify-center gap-x-10 gap-y-3 py-2">
-              <span
-                className="w-[420px] max-w-full"
-                style={{ ...BALOO_M4, fontSize: 40, color: M4.funda }}
-              >
-                Quantos biscoitos ao todo?
-              </span>
               <CartasM4
                 options={config.options ?? []}
                 value={play.answer}
@@ -208,7 +205,8 @@ function Bandejas({
                       visibility: conta ? 'visible' : 'hidden',
                     }}
                   >
-                    {acumulado}
+                    {/* O último número é a resposta: fica “?” até a criança dizer. */}
+                    {k < play.fill.length - 1 || acertou ? acumulado : '?'}
                   </span>
                   <span className="absolute inset-0 grid place-items-center">
                     {n > 0 && !conta ? (
@@ -257,6 +255,7 @@ function Caixas({
   const cheias = play.fill.filter((n) => n === cap).length
   const parciais = play.fill.filter((n) => n > 0 && n < cap).length
   const verCartas = mode !== 'toy' && Boolean(config.options) && (sobra === 0 || atual < 0)
+  usePedidoDaVez(verCartas ? 'Quantas caixas são para guardar todos os biscoitos?' : null)
   const pilhaRuim = marks.has('pilha')
 
   function depois(fill: readonly number[]) {
@@ -268,7 +267,7 @@ function Caixas({
         onSay(
           `Todos guardados: ${cheiasAgora} caixas cheias${parc ? ' e mais uma' : ''}, ${cheiasAgora + parc} caixas. Volte ao cartão e escolha.`,
         )
-      } else onSay('Todos guardados! Quantas caixas para guardar todos?')
+      } else onSay('Todos guardados!')
       return
     }
     if (fill.findIndex((n) => n < cap) < 0) onSay(`Sobraram ${sob}. E agora?`)
@@ -423,9 +422,6 @@ function Caixas({
           ) : null}
           {verCartas ? (
             <div className="flex flex-wrap items-center gap-x-8 gap-y-3">
-              <span className="w-[260px]" style={{ ...BALOO_M4, fontSize: 30 }}>
-                Quantas caixas para guardar todos?
-              </span>
               <CartasM4
                 options={config.options ?? []}
                 value={play.answer}
@@ -452,7 +448,7 @@ export function bandejasFigura(config: Config) {
   return (
     <FiguraM4
       label={`${config.total} biscoitos soltos e uma caixa vazia de ${cap} lugares.`}
-      pergunta={`${config.total} biscoitos em caixas de ${cap}. Quantas caixas, no mínimo?`}
+      topo={59}
     >
       <g stroke="#7a4a1f" strokeWidth="3" fill="#e0a25a">
         {Array.from({ length: n }, (_, i) => (

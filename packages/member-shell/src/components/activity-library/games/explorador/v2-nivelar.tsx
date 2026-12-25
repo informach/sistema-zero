@@ -1,6 +1,7 @@
 'use client'
 
 import type { FaiscaGameConfigOf } from '@sistemazero/core/activity-games'
+import { exploradorPrimeiroAPlaca } from '@sistemazero/core/activity-games/explorador/base'
 import {
   exploradorDoMeio,
   exploradorNivelada,
@@ -11,6 +12,7 @@ import { type CSSProperties, useEffect, useRef, useState } from 'react'
 import { cn } from '../../../../lib/cn'
 import { useFaiscaDrag } from '../faisca-game-kit'
 import { useRetratoI2 } from './i2-comum'
+import { usePedidoDaVez } from './pedido-da-vez'
 import { PlacaConferir } from './placa-conferir'
 import type { ExploradorGameProps } from './tipos'
 import {
@@ -141,6 +143,13 @@ function Torres({ config, play, disabled, marks, onPlay, onDecide, onSay, retrat
   const meio = e2 && play.ordem ? (ord[1] ?? -1) : -1
   const posX = (i: number) => L.tx[e2 && play.ordem ? ord.indexOf(i) : i] ?? 0
   const quem = config.placa?.quem === 'debinha' ? 'a Debinha' : 'o Dedé'
+  usePedidoDaVez(
+    e2
+      ? liberado
+        ? `A planta de ${torres[cresce.torre]} cresceu para ${cresce.para}. Nivele de novo e ponha em ordem. A do meio mudou?`
+        : `A planta de ${torres[cresce.torre]} cresceu para ${cresce.para}. O que ${quem} diz vale sempre?`
+      : null,
+  )
 
   function passar(i: number, j: number) {
     if (i === j || !(alt[i] ?? 0)) return
@@ -151,9 +160,6 @@ function Torres({ config, play, disabled, marks, onPlay, onDecide, onSay, retrat
       onSay(`Niveladas! A nivelada é ${n1}. A do meio é ${m1}.`)
       timer.current = setTimeout(() => {
         onPlay({ ...play, alturas: next, segunda: true })
-        onSay(
-          `A planta de ${torres[cresce.torre]} cresceu: agora mede ${cresce.para}. O que ${quem} diz vale sempre?`,
-        )
       }, V2_PACE.etapa)
     }
   }
@@ -163,7 +169,7 @@ function Torres({ config, play, disabled, marks, onPlay, onDecide, onSay, retrat
       onSay(
         liberado
           ? 'Use os botões: Nivelar de novo e Pôr em ordem.'
-          : `Primeiro responda: o que ${quem} diz vale sempre?`,
+          : exploradorPrimeiroAPlaca(config.placa),
       )
       return
     }
@@ -192,7 +198,7 @@ function Torres({ config, play, disabled, marks, onPlay, onDecide, onSay, retrat
   function nivelar() {
     if (disabled) return
     if (!liberado) {
-      onSay(`Primeiro responda: o que ${quem} diz vale sempre?`)
+      onSay(exploradorPrimeiroAPlaca(config.placa))
       return
     }
     if (play.nivelou) {
@@ -211,7 +217,7 @@ function Torres({ config, play, disabled, marks, onPlay, onDecide, onSay, retrat
   function ordenar() {
     if (disabled) return
     if (!liberado) {
-      onSay(`Primeiro responda: o que ${quem} diz vale sempre?`)
+      onSay(exploradorPrimeiroAPlaca(config.placa))
       return
     }
     if (play.ordem) {
@@ -232,7 +238,7 @@ function Torres({ config, play, disabled, marks, onPlay, onDecide, onSay, retrat
     ? [P(214, 200, 156, 52), P(214, 260, 156, 52)]
     : [P(620, 220, 250, 80), P(890, 220, 250, 80)]
   const instr = !e2
-    ? 'Nivele as torres: deixe todas da mesma altura.'
+    ? null
     : fim
       ? 'A nivelada mudou. A do meio, não.'
       : `A planta de ${torres[cresce.torre]} cresceu: agora mede ${cresce.para}.`
@@ -569,6 +575,7 @@ function Grafico({ config, play, disabled, marks, onPlay, onDecide, onSay, retra
   const decide = onDecide ?? onPlay
   const ultima = plantas.length - 1
   const fechou = toques >= toquesPedidos
+  usePedidoDaVez(fechou ? `Se a maior medir ${maior}, quanto fica a do meio?` : null)
   const pergunta = plantas.map((v, i) => (i === ultima ? maior : v))
   const certo = exploradorDoMeio(pergunta)
   const mostraMaior = play.answer === certo
@@ -589,10 +596,8 @@ function Grafico({ config, play, disabled, marks, onPlay, onDecide, onSay, retra
     const m = cols[ultima] ?? 0
     const nv = exploradorNivelada(cols)
     if (agora === toquesPedidos)
-      onSay(
-        `A maior mede ${m}. A nivelada é ${nv} e a do meio continua ${exploradorDoMeio(cols)}. Se a maior medir ${maior}, quanto fica a do meio?`,
-      )
-    else onSay(`A maior mede ${m}. A nivelada subiu para ${nv}. E a do meio?`)
+      onSay(`A maior mede ${m}. A nivelada é ${nv} e a do meio continua ${exploradorDoMeio(cols)}.`)
+    else onSay(`A maior mede ${m}. A nivelada subiu para ${nv}. Olhe a do meio.`)
   }
 
   return (
@@ -673,26 +678,17 @@ function Grafico({ config, play, disabled, marks, onPlay, onDecide, onSay, retra
         retrato={retrato}
       />
       {fechou ? (
-        <>
-          <Rotulo
-            at={retrato ? P(24, 500) : P(760, 296)}
-            largura={retrato ? 342 : 390}
-            tamanho={retrato ? 17 : 26}
-          >
-            Se a maior medir {maior}, quanto fica a do meio?
-          </Rotulo>
-          <CartasV
-            options={config.options ?? []}
-            disabled={disabled}
-            onPick={(answer) => decide({ ...play, answer })}
-            tom={(carta) =>
-              carta !== play.answer ? 'nada' : marks.has(`carta-${carta}`) ? 'ruim' : 'escolhida'
-            }
-            {...(retrato
-              ? { at: P(23, 552), w: 80, h: 70, fs: 36, gap: 8 }
-              : { at: P(760, 380), w: 90, h: 96, fs: 44, gap: 10 })}
-          />
-        </>
+        <CartasV
+          options={config.options ?? []}
+          disabled={disabled}
+          onPick={(answer) => decide({ ...play, answer })}
+          tom={(carta) =>
+            carta !== play.answer ? 'nada' : marks.has(`carta-${carta}`) ? 'ruim' : 'escolhida'
+          }
+          {...(retrato
+            ? { at: P(23, 552), w: 80, h: 70, fs: 36, gap: 8 }
+            : { at: P(760, 380), w: 90, h: 96, fs: 44, gap: 10 })}
+        />
       ) : (
         <AcaoV
           label={`+${mais} na maior`}
@@ -800,13 +796,6 @@ function Fila({ config, play, disabled, onPlay, onSay, retrato }: Props) {
 
   return (
     <Palco retrato={retrato}>
-      <Rotulo
-        at={retrato ? P(24, 112) : P(200, 124)}
-        largura={retrato ? 342 : undefined}
-        tamanho={retrato ? 18 : 26}
-      >
-        Ponha as notas em ordem. Depois toque no lugar do meio.
-      </Rotulo>
       <Rotulo
         at={retrato ? P(20, 452) : P(200, 482)}
         tamanho={retrato ? 15 : 20}
@@ -948,20 +937,6 @@ export function NivelarCartao({ config }: Readonly<{ config: FaiscaGameConfigOf<
       </text>
     </g>
   )
-  const texto = (x: number, y: number, fs: number, txt: string) => (
-    <text
-      key={`${y}-${txt}`}
-      x={x}
-      y={y}
-      textAnchor="middle"
-      fontFamily={NUNITO}
-      fontWeight={900}
-      fontSize={fs}
-      fill={TINTA}
-    >
-      {txt}
-    </text>
-  )
   const soltas = SOLTAS.map(([i, rot]) => [notas[i] ?? 0, rot] as const)
   return (
     <div ref={ref} className="w-full">
@@ -969,12 +944,10 @@ export function NivelarCartao({ config }: Readonly<{ config: FaiscaGameConfigOf<
         <svg
           role="img"
           aria-label={aria}
-          viewBox="0 0 342 236"
+          viewBox="0 65 342 171"
           className="mx-auto h-auto w-full max-w-[342px]"
         >
-          <rect width={342} height={236} rx={18} fill="#f2f8f4" />
-          {texto(171, 28, 18, `As notas foram ${lista}.`)}
-          {texto(171, 52, 18, 'Pondo em ordem, qual é a do meio?')}
+          <rect y={65} width={342} height={171} rx={18} fill="#f2f8f4" />
           {(
             [
               [20, 90],
@@ -989,9 +962,8 @@ export function NivelarCartao({ config }: Readonly<{ config: FaiscaGameConfigOf<
           })}
         </svg>
       ) : (
-        <svg role="img" aria-label={aria} viewBox="0 0 1104 262" className="h-auto w-full">
-          <rect width={1104} height={262} rx={22} fill="#f2f8f4" />
-          {texto(552, 48, 28, q)}
+        <svg role="img" aria-label={aria} viewBox="0 63 1104 199" className="h-auto w-full">
+          <rect y={63} width={1104} height={199} rx={22} fill="#f2f8f4" />
           {(
             [
               [250, 96],

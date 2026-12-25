@@ -59,7 +59,7 @@
           }
         ],
         "explanation": "Duas escolhas diferentes podem deixar dinheiro para a volta.",
-        "hint": "A carteira começou com oito. Separe as duas da volta antes de escolher."
+        "hint": "Olhe as duas etiquetas que estão na cesta."
       }
     ]
   },
@@ -80,7 +80,7 @@
           }
         ],
         "explanation": "As duas placas conferem! Pix. Faz o pagamento. Seguro. Cobre os riscos combinados.",
-        "hint": "Faz o pagamento. Cobre os riscos combinados."
+        "hint": "Leia de novo: “Faz o pagamento”. Qual placa combina?"
       },
       {
         "mechanic": "vila",
@@ -134,7 +134,7 @@
           }
         ],
         "explanation": "As duas placas conferem! Prioridade. Sem ela, não chega à escola. Desejo. Tem uma boa e quer outra cor.",
-        "hint": "Sem ela, não chega à escola. Tem uma boa e quer outra cor."
+        "hint": "Leia de novo: “Sem ela, não chega à escola”. Qual placa combina?"
       },
       {
         "mechanic": "vila",
@@ -674,7 +674,7 @@
           }
         ],
         "explanation": "As duas placas conferem! Selic. Meta de juros definida pelo Copom. IPCA. Mede a variação de preços.",
-        "hint": "Meta de juros definida pelo Copom. Mede a variação de preços."
+        "hint": "Leia de novo: “Meta de juros definida pelo Copom”. Qual placa combina?"
       },
       {
         "mechanic": "vila",
@@ -728,7 +728,7 @@
           }
         ],
         "explanation": "As duas placas conferem! Produção. Pães feitos na vila. Renda. Dinheiro recebido pela família.",
-        "hint": "Pães feitos na vila. Dinheiro recebido pela família."
+        "hint": "Leia de novo: “Pães feitos na vila”. Qual placa combina?"
       },
       {
         "mechanic": "vila",
@@ -782,7 +782,7 @@
           }
         ],
         "explanation": "As duas placas conferem! Depósito. Alguém coloca dinheiro. Rendimento. Ganho pela regra da aplicação.",
-        "hint": "Alguém coloca dinheiro. Ganho pela regra da aplicação."
+        "hint": "Leia de novo: “Alguém coloca dinheiro”. Qual placa combina?"
       },
       {
         "mechanic": "vila",
@@ -890,7 +890,7 @@
           }
         ],
         "explanation": "As duas placas conferem! Pós-fixada. Segue um número, como o CDI. Híbrida. Junta taxa fixa e um número.",
-        "hint": "Segue um número, como o CDI. Junta taxa fixa e um número."
+        "hint": "Leia de novo: “Segue um número, como o CDI”. Qual placa combina?"
       },
       {
         "mechanic": "vila",
@@ -944,7 +944,7 @@
           }
         ],
         "explanation": "As duas placas conferem! IPCA. Inflação de uma cesta de consumo. Selic. Referência de juros da economia.",
-        "hint": "Inflação de uma cesta de consumo. Referência de juros da economia."
+        "hint": "Leia de novo: “Inflação de uma cesta de consumo”. Qual placa combina?"
       },
       {
         "mechanic": "vila",
@@ -998,7 +998,7 @@
           }
         ],
         "explanation": "As duas placas conferem! Saque. Retirada do dinheiro. Aniversário. Dia de receber o rendimento.",
-        "hint": "Retirada do dinheiro. Dia de receber o rendimento."
+        "hint": "Leia de novo: “Retirada do dinheiro”. Qual placa combina?"
       },
       {
         "mechanic": "vila",
@@ -1052,7 +1052,7 @@
           }
         ],
         "explanation": "As duas placas conferem! Educa+. Pagamentos mensais por 5 anos. RendA+. Pagamentos mensais por 20 anos.",
-        "hint": "Pagamentos mensais por 5 anos. Pagamentos mensais por 20 anos."
+        "hint": "Leia de novo: “Pagamentos mensais por 5 anos”. Qual placa combina?"
       },
       {
         "mechanic": "vila",
@@ -1106,7 +1106,7 @@
           }
         ],
         "explanation": "As duas placas conferem! Debênture. Dívida da empresa. Ação. Participação na empresa.",
-        "hint": "Dívida da empresa. Participação na empresa."
+        "hint": "Leia de novo: “Dívida da empresa”. Qual placa combina?"
       },
       {
         "mechanic": "vila",
@@ -1160,7 +1160,7 @@
           }
         ],
         "explanation": "As duas placas conferem! Corretora. Onde os papéis são oferecidos. FGC. Protege certos créditos com limites.",
-        "hint": "Onde os papéis são oferecidos. Protege certos créditos com limites."
+        "hint": "Leia de novo: “Onde os papéis são oferecidos”. Qual placa combina?"
       },
       {
         "mechanic": "vila",
@@ -1268,7 +1268,7 @@
           }
         ],
         "explanation": "As duas placas conferem! B3. A bolsa de valores do Brasil. Ibovespa. O placar de um grupo de ações.",
-        "hint": "A bolsa de valores do Brasil. O placar de um grupo de ações."
+        "hint": "Leia de novo: “A bolsa de valores do Brasil”. Qual placa combina?"
       },
       {
         "mechanic": "vila",
@@ -1349,13 +1349,13 @@
             "b": 1,
             "c": 0,
             "links": [-1, -1],
-            "answer": 0,
+            "answer": 1,
             "idea": -1,
             "why": 1
           }
         ],
-        "explanation": "A custa dez e B custa nove. Lia não deve enviar a senha. Ela pode chamar um adulto.",
-        "hint": "Compare os totais e proteja a senha de Lia."
+        "explanation": "A custa dez e B custa nove. Lia não envia a senha. Ela chama um adulto.",
+        "hint": "Some os três meses da loja A. Depois compare com os 9 da loja B."
       }
     ]
   },
@@ -1430,7 +1430,7 @@
           }
         ],
         "explanation": "As duas placas conferem! Banco Central. Supervisiona bancos. CVM. Supervisiona o mercado de ações.",
-        "hint": "Supervisiona bancos. Supervisiona o mercado de ações."
+        "hint": "Leia de novo: “Supervisiona bancos”. Qual placa combina?"
       },
       {
         "mechanic": "vila",
@@ -1484,7 +1484,7 @@
           }
         ],
         "explanation": "As duas placas conferem! CDI. Referência de juros. IPCA. Medida de inflação.",
-        "hint": "Referência de juros. Medida de inflação."
+        "hint": "Leia de novo: “Referência de juros”. Qual placa combina?"
       },
       {
         "mechanic": "vila",
@@ -1538,7 +1538,7 @@
           }
         ],
         "explanation": "As duas placas conferem! Disponível. Já pode sacar. Agendado. Crédito previsto para outra data.",
-        "hint": "Já pode sacar. Crédito previsto para outra data."
+        "hint": "Leia de novo: “Já pode sacar”. Qual placa combina?"
       },
       {
         "mechanic": "vila",
@@ -1592,7 +1592,7 @@
           }
         ],
         "explanation": "As duas placas conferem! Prefixado. Taxa definida na compra. Tesouro Selic. Segue a Selic.",
-        "hint": "Taxa definida na compra. Segue a Selic."
+        "hint": "Leia de novo: “Taxa definida na compra”. Qual placa combina?"
       },
       {
         "mechanic": "vila",
@@ -1646,7 +1646,7 @@
           }
         ],
         "explanation": "As duas placas conferem! Educa+. 5 anos de renda mensal. RendA+. 20 anos de renda mensal.",
-        "hint": "5 anos de renda mensal. 20 anos de renda mensal."
+        "hint": "Leia de novo: “5 anos de renda mensal”. Qual placa combina?"
       },
       {
         "mechanic": "vila",
@@ -1700,7 +1700,7 @@
           }
         ],
         "explanation": "As duas placas conferem! Operação. Serviço em funcionamento. Manutenção. Interrupção temporária.",
-        "hint": "Serviço em funcionamento. Interrupção temporária."
+        "hint": "Leia de novo: “Serviço em funcionamento”. Qual placa combina?"
       },
       {
         "mechanic": "vila",
@@ -1754,7 +1754,7 @@
           }
         ],
         "explanation": "As duas placas conferem! LCI. Crédito imobiliário. LCA. Crédito do agronegócio.",
-        "hint": "Crédito imobiliário. Crédito do agronegócio."
+        "hint": "Leia de novo: “Crédito imobiliário”. Qual placa combina?"
       },
       {
         "mechanic": "vila",
@@ -1808,7 +1808,7 @@
           }
         ],
         "explanation": "As duas placas conferem! RDC. Depósito na cooperativa. RDB. Depósito bancário neste caso.",
-        "hint": "Depósito na cooperativa. Depósito bancário neste caso."
+        "hint": "Leia de novo: “Depósito na cooperativa”. Qual placa combina?"
       },
       {
         "mechanic": "vila",
@@ -1862,7 +1862,7 @@
           }
         ],
         "explanation": "As duas placas conferem! CDB. Dinheiro emprestado ao banco. Ação. Parte de uma empresa.",
-        "hint": "Dinheiro emprestado ao banco. Parte de uma empresa."
+        "hint": "Leia de novo: “Dinheiro emprestado ao banco”. Qual placa combina?"
       },
       {
         "mechanic": "vila",
@@ -1916,7 +1916,7 @@
           }
         ],
         "explanation": "As duas placas conferem! FII. Ativos imobiliários. Fiagro. Negócios ligados ao campo.",
-        "hint": "Ativos imobiliários. Negócios ligados ao campo."
+        "hint": "Leia de novo: “Ativos imobiliários”. Qual placa combina?"
       },
       {
         "mechanic": "vila",
@@ -1970,7 +1970,7 @@
           }
         ],
         "explanation": "As duas placas conferem! ETF. Fundo que segue um índice. BDR. Certificado de ativo do exterior.",
-        "hint": "Fundo que segue um índice. Certificado de ativo do exterior."
+        "hint": "Leia de novo: “Fundo que segue um índice”. Qual placa combina?"
       },
       {
         "mechanic": "vila",
@@ -2024,7 +2024,7 @@
           }
         ],
         "explanation": "Cinco da venda mais dois da distribuição totalizam sete.",
-        "hint": "Junte os dois recebimentos antes de comparar."
+        "hint": "Lia recebeu duas vezes: na venda e na distribuição. Junte as duas."
       },
       {
         "mechanic": "vila",
@@ -2078,7 +2078,7 @@
           }
         ],
         "explanation": "De oito saem quatro para o almoço e duas para a meta. Duas ficam livres.",
-        "hint": "Separe os dois grupos da mesma carteira."
+        "hint": "Conte só o que ficou na carteira."
       },
       {
         "mechanic": "vila",
@@ -2131,7 +2131,7 @@
           }
         ],
         "explanation": "Usar oito das dez sempre deixa duas livres.",
-        "hint": "Comece com três em cada lugar. Escolha onde pôr as outras duas."
+        "hint": "Conte só o que ficou na carteira."
       }
     ]
   },

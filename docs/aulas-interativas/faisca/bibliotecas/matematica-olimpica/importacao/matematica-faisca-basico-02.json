@@ -603,7 +603,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Passe maçãs de um prato para o outro até a balança ficar reta.",
+                    "prompt": "Agora tem mais maçãs! Deixe a balança reta de novo.",
                     "hints": ["Passe uma de cada vez e olhe a balança."],
                     "kind": "faisca_game",
                     "config": {
@@ -1690,8 +1690,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Três peças! Uma precisa girar. Toque nela.",
-                    "hints": ["A peça roxa fica em pé. Toque nela para girar."],
+                    "prompt": "Cubra o retângulo com as três peças. Se precisar, gire uma delas.",
+                    "hints": ["Ponha a peça verde primeiro. Depois veja onde a roxa cabe."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "montagem",
@@ -1736,7 +1736,7 @@
                           "turns": 0
                         }
                       ],
-                      "explanation": "Isso! A peça roxa girou e ficou em pé."
+                      "explanation": "Isso! As três peças cobriram o retângulo todo."
                     }
                   }
                 },
@@ -2905,7 +2905,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Arrume o saquinho para ter certeza de que vai sair estrela. Toque para tirar ou pôr de volta.",
+                    "prompt": "Deixe o saquinho de um jeito que só saia estrela.",
                     "hints": ["Toque nas luas para tirar do saquinho."],
                     "kind": "faisca_game",
                     "config": {
@@ -3065,8 +3065,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Faça rodinhas em volta das maçãs: cada rodinha com 2 maçãs.",
-                    "hints": ["Faça uma roda em volta de 2 maçãs. Depois mais 2..."],
+                    "prompt": "Toque em duas maçãs para fazer uma rodinha. Se quiser, desenhe com o dedo.",
+                    "hints": ["Escolha duas maçãs. Depois mais duas, até acabar."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "desenho",
@@ -3138,8 +3138,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Agora faça rodinhas de 3 estrelas. Quantas vão sobrar?",
-                    "hints": ["Faça rodas em volta de 3 estrelas."],
+                    "prompt": "Agora faça rodinhas de três estrelas. Quantas estrelas vão sobrar?",
+                    "hints": ["Toque em três estrelas para fazer uma rodinha. Depois faça outra."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "desenho",
@@ -3219,8 +3219,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Tem mais gatinhos ou mais peixinhos? Ligue cada gatinho a um peixinho com uma linha.",
-                    "hints": ["Risque uma linha de um gatinho até um peixinho."],
+                    "prompt": "Tem mais gatinhos ou mais peixinhos? Ligue cada gatinho a um peixinho.",
+                    "hints": ["Toque em um gatinho e depois em um peixinho."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "desenho",

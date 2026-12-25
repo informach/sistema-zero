@@ -255,14 +255,9 @@ function Album({ config, play, disabled, marks, onPlay, onDecide, onSay, retrato
     <Tela largura={retrato ? EM_PE : LARGO} altura={retrato ? 450 : 510}>
       <div data-fg-drop="mesa" style={em(0, 0, retrato ? EM_PE : LARGO, retrato ? 450 : 510)} />
       {retrato ? null : (
-        <>
-          <Texto tamanho={26} style={em(36, 16)}>
-            Forme números com cartas diferentes
-          </Texto>
-          <Texto tamanho={28} style={em(666, 20)}>
-            Álbum
-          </Texto>
-        </>
+        <Texto tamanho={28} style={em(666, 20)}>
+          Álbum
+        </Texto>
       )}
       {[0, 1].map((k) => (
         <button
@@ -586,14 +581,9 @@ function Arvore({ config, play, disabled, marks, onPlay, onSay, retrato }: Props
           {conta}
         </Texto>
       ) : (
-        <>
-          <Texto tamanho={26} style={em(926, 28, 200)}>
-            Quantos lanches diferentes?
-          </Texto>
-          <Texto nunito tamanho={19} style={em(926, 358, 200)}>
-            {conta}
-          </Texto>
-        </>
+        <Texto nunito tamanho={19} style={em(926, 358, 200)}>
+          {conta}
+        </Texto>
       )}
       <Cartas
         options={config.options ?? []}
@@ -675,11 +665,6 @@ function Quadros({ config, play, disabled, onPlay, onSay, retrato }: Props) {
   }
   return (
     <Tela largura={retrato ? EM_PE : LARGO} altura={retrato ? 350 : 532}>
-      {retrato ? null : (
-        <Texto nunito tamanho={20} style={em(36, 28, 220)}>
-          Toque para acender cada quadro.
-        </Texto>
-      )}
       {quadros.molduras.map((m, j) => (
         <span
           key={m}
@@ -850,18 +835,10 @@ export function CombinarCartao({ config }: Readonly<{ config: FaiscaGameConfigOf
         <svg
           role="img"
           aria-label={q}
-          viewBox="0 0 342 236"
+          viewBox="0 66 342 170"
           className="mx-auto h-auto w-full max-w-[342px]"
         >
-          <rect width={342} height={236} rx={18} fill={COR.fundo} />
-          {t(
-            171,
-            24,
-            16,
-            `Há ${quadros.adesivos.length} adesivos e ${quadros.molduras.length} molduras. O adesivo`,
-          )}
-          {t(171, 45, 16, `de ${NOMES[proibA]} não pode ir na moldura`)}
-          {t(171, 66, 16, `${NOMES[proibM]}. Quantos quadros diferentes?`)}
+          <rect y={66} width={342} height={170} rx={18} fill={COR.fundo} />
           {quadros.adesivos.map((n, i) => g(30 + i * 58, 82, 40, n, CORES[n] ?? '#fff'))}
           {quadros.molduras.map((n, i) => g(30 + i * 58, 140, 40, n, '#fff'))}
           {g(234, 136, 56, proibM, '#fff')}
@@ -876,15 +853,8 @@ export function CombinarCartao({ config }: Readonly<{ config: FaiscaGameConfigOf
           {t(262, 214, 13, 'proibido', COR.vermelho)}
         </svg>
       ) : (
-        <svg role="img" aria-label={q} viewBox="0 0 1104 262" className="h-auto w-full">
-          <rect width={1104} height={262} rx={22} fill={COR.fundo} />
-          {t(
-            552,
-            40,
-            26,
-            `Há ${quadros.adesivos.length} adesivos e ${quadros.molduras.length} molduras. O adesivo de ${NOMES[proibA]} não pode ir na moldura ${NOMES[proibM]}.`,
-          )}
-          {t(552, 76, 26, 'Quantos quadros diferentes?')}
+        <svg role="img" aria-label={q} viewBox="0 75 1104 187" className="h-auto w-full">
+          <rect y={75} width={1104} height={187} rx={22} fill={COR.fundo} />
           {t(100, 140, 18, 'adesivos', COR.cinza, 'end')}
           {t(100, 226, 18, 'molduras', COR.cinza, 'end')}
           {quadros.adesivos.map((n, i) => g(140 + i * 90, 100, 60, n, CORES[n] ?? '#fff'))}

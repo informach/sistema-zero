@@ -95,7 +95,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Sete crianças vão na montanha-russa. Cada carrinho leva duas. Sente todas usando o MENOR número de carrinhos.",
+                    "prompt": "Sente as sete crianças. Cabem duas em cada carrinho. Use o menor número de carrinhos.",
                     "hints": ["Encha cada carrinho antes de usar outro."],
                     "kind": "faisca_game",
                     "config": {
@@ -131,7 +131,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A fila de cima é mais comprida, então tem mais crianças. Acertei? Ligue os pares para conferir.",
+                    "prompt": "A fila de cima é mais comprida. Eu acho que ela tem mais crianças. Está certo?",
                     "hints": ["Toque numa criança de cima e numa de baixo para fazer um par."],
                     "kind": "faisca_game",
                     "config": {
@@ -139,7 +139,7 @@
                       "top": 5,
                       "bottom": 6,
                       "longer": "top",
-                      "claim": "A fila de cima é mais comprida, então tem mais crianças."
+                      "claim": "A fila de cima tem mais crianças."
                     },
                     "solution": {
                       "mechanic": "filas",
@@ -363,7 +363,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O elevador sai com 2 pessoas e para em 2 andares. Em cada andar, alguém entra ou sai. Faça ele chegar com 5. Depois, de OUTRO jeito.",
+                    "prompt": "O elevador saiu com duas pessoas. Faça ele chegar com cinco.",
                     "hints": ["Do 2 até o 5 faltam 3. Quantos entram em cada andar?"],
                     "kind": "faisca_game",
                     "config": {
@@ -661,7 +661,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A melancia pesa como dois abacaxis. O abacaxi pesa como duas maçãs. Ponha maçãs até a balança ficar reta.",
+                    "prompt": "Olhe as duas balanças pequenas. Ponha maçãs até a balança grande ficar reta.",
                     "hints": ["Melancia vale dois abacaxis. E cada abacaxi vale duas maçãs."],
                     "kind": "faisca_game",
                     "config": {
@@ -738,7 +738,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A caixa grande pesa como duas médias. A média pesa como três pequenas. A grande pesa como quantas pequenas?",
+                    "prompt": "Olhe as duas balanças com cadeado. Quantas caixas pequenas pesam como a caixa grande?",
                     "hints": ["A grande vale duas médias. Cada média vale três pequenas."],
                     "kind": "faisca_game",
                     "config": {
@@ -975,8 +975,11 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Invente um colar de 9 contas com um bloco de 3 que se repete, de duas cores. A 7ª conta tem que ser vermelha. Depois, invente OUTRO.",
-                    "hints": ["Conte 1, 2, 3, 1, 2, 3, 1. A 7ª é igual a qual conta do bloco?"],
+                    "prompt": "Pinte as três primeiras contas com duas cores. O colar repete sozinho.",
+                    "hints": [
+                      "Escolha uma cor e toque em uma conta. Troque a cor antes da última.",
+                      "Conte 1, 2, 3, 1, 2, 3, 1. A 7ª é igual a qual conta do bloco?"
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "colar",
@@ -1228,7 +1231,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Quantos quadrados tem esta figura? Ponha a moldura em cada quadrado e guarde. Quando achar todos, aperte Achei todos.",
+                    "prompt": "Ache todos os quadrados, pequenos e grandes. Encaixe a moldura em cada um.",
                     "hints": ["Ponha a moldura pequena em cada casa. E a grande?"],
                     "kind": "faisca_game",
                     "config": {
@@ -1490,7 +1493,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Meu programa leva para casa. Acertei? Aperte Voar e veja. Se não leva, troque SÓ UMA seta.",
+                    "prompt": "Olhe as setas que eu pus. Eu acho que elas me levam para casa. Está certo?",
                     "hints": ["Ande com o dedo seta por seta. Onde bate?"],
                     "kind": "faisca_game",
                     "config": {
@@ -1518,7 +1521,7 @@
                       "maxCommands": 5,
                       "given": ["right", "right", "up", "right", "up"],
                       "fix": true,
-                      "claim": "Meu programa leva para casa."
+                      "claim": "As setas levam o Zappy para casa."
                     },
                     "solution": {
                       "mechanic": "caminho",
@@ -1841,7 +1844,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dá para cobrir tudo com dominós. Acertei? Tente. Se não der, aperte Não dá!",
+                    "prompt": "A figura tem nove casas. Eu acho que não dá para cobrir tudo com dominós. Está certo?",
                     "hints": [
                       "Cada dominó cobre duas casas. Conte de dois em dois: 2, 4, 6, 8... e 9?"
                     ],
@@ -1859,11 +1862,11 @@
                         [1, 2],
                         [2, 2]
                       ],
-                      "claim": "Dá para cobrir tudo com dominós."
+                      "claim": "Não dá para cobrir tudo com dominós."
                     },
                     "solution": {
                       "mechanic": "dominos",
-                      "explanation": "Isso! Nove casas: dominó cobre de dois em dois. Sempre sobra uma."
+                      "explanation": "Isso! Eu acertei: o dominó cobre de dois em dois. Com nove casas, sempre sobra uma."
                     }
                   }
                 },
@@ -2132,7 +2135,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "As duas têm 4 quadradinhos, então a volta da formiga é igual. Acertei? Conte a volta e toque na figura de volta maior.",
+                    "prompt": "As duas figuras têm quatro quadradinhos. Eu acho que a volta das duas é igual. Está certo?",
                     "hints": ["Toque em cada lado da borda. A formiga conta a volta."],
                     "kind": "faisca_game",
                     "config": {
@@ -2149,7 +2152,7 @@
                           "cells": [[0, 0], [1, 0], [2, 0], [3, 0]]
                         }
                       ],
-                      "claim": "As duas têm 4 quadradinhos, então a volta da formiga é igual."
+                      "claim": "A volta das duas figuras é igual."
                     },
                     "solution": {
                       "mechanic": "contorno",
@@ -2725,7 +2728,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Com essa pista já dá para saber onde cada um mora. Acertei? Mostre dois jeitos que cumprem a pista.",
+                    "prompt": "Só tem uma pista. Eu acho que dá para arrumar os bichos de mais de um jeito. Está certo?",
                     "hints": ["Ponha o gato na casa amarela ou na verde. Guarde. Depois troque."],
                     "kind": "faisca_game",
                     "config": {
@@ -2741,12 +2744,12 @@
                       ],
                       "goal": "criar",
                       "ways": 2,
-                      "claim": "Com essa pista já dá para saber onde cada um mora."
+                      "claim": "Dá para arrumar os bichos de mais de um jeito."
                     },
                     "solution": {
                       "mechanic": "casas",
                       "slots": [1, 0, 2],
-                      "explanation": "Viu? Dois jeitos. Falta pista! Eu me enganei."
+                      "explanation": "Isso! Eu acertei: a pista serve para mais de um jeito. Falta outra pista."
                     }
                   }
                 },
@@ -3015,7 +3018,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na gaveta há três meias azuis e três vermelhas. Sem olhar, quantas tirar para ter CERTEZA de um par da mesma cor?",
+                    "prompt": "Olhe a gaveta. Vou tirar sem olhar. Quantas meias tiro para sair com certeza um par da mesma cor?",
                     "hints": ["Toque em: E se der azar? Veja as duas primeiras."],
                     "kind": "faisca_game",
                     "config": {
@@ -3063,7 +3066,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na caixa há duas bolas vermelhas e três azuis. Sem olhar, quantas tirar para ter CERTEZA de pegar as duas cores?",
+                    "prompt": "Olhe a caixa. Vou tirar sem olhar. Quantas bolas tiro para sair com certeza uma de cada cor?",
                     "hints": ["E se saírem todas as azuis antes?"],
                     "kind": "faisca_game",
                     "config": {
@@ -3293,18 +3296,18 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Achei todas as fotos diferentes! Acertei? Tire as fotos que faltam no meu álbum.",
+                    "prompt": "Olhe o meu álbum. Eu acho que ainda falta foto diferente. Está certo?",
                     "hints": ["Olhe quem está na frente em cada foto."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fotos",
                       "animals": ["gato", "cachorro", "coelho"],
                       "album": [[1, 0, 2], [0, 1, 2], [2, 1, 0], [0, 2, 1]],
-                      "claim": "Achei todas as fotos diferentes!"
+                      "claim": "Ainda falta foto diferente no álbum."
                     },
                     "solution": {
                       "mechanic": "fotos",
-                      "explanation": "Isso! Faltavam duas fotos. Eu me enganei!"
+                      "explanation": "Isso! Eu acertei: faltavam duas fotos."
                     }
                   }
                 },

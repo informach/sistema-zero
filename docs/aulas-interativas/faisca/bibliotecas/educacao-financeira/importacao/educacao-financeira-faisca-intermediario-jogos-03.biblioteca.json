@@ -96,7 +96,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Coloque uma fruta e um doce na cesta.",
-                    "hints": ["Compare as bolinhas dos preços com as moedas da carteira."],
+                    "hints": ["Compare as bolinhas dos preços com as moedinhas da carteira."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "planejamento",
@@ -185,7 +185,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Vamos guardar para a volta. Que cesta tem fruta e doce e deixa uma moeda?",
+                    "prompt": "Vamos guardar para a volta. Que cesta tem fruta e doce e deixa uma moedinha?",
                     "hints": ["Conte o que ficou na carteira depois de cada compra."],
                     "kind": "faisca_game",
                     "config": {
@@ -193,7 +193,7 @@
                       "steps": [
                         {
                           "mode": "comparar",
-                          "ask": "Que cesta tem fruta e doce e deixa uma moeda?",
+                          "ask": "Que cesta tem fruta e doce e deixa uma moedinha?",
                           "scene": [
                             {
                               "icon": "carteira",
@@ -255,7 +255,12 @@
                       "rules": [
                         {
                           "accepted": [[0]],
-                          "hint": "Conte o que ficou na carteira depois de cada compra."
+                          "hint": "Conte o que ficou na carteira depois de cada compra.",
+                          "enganos": [
+                            "Ainda não. Maçã e sorvete custam três. Sobra uma.",
+                            "Ainda não. Banana e sorvete gastam as quatro.",
+                            "Ainda não. Maçã e bolo também gastam as quatro."
+                          ]
                         }
                       ],
                       "explanation": "Seu lanche está na cesta e a volta está garantida!"
@@ -280,7 +285,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual fruta cabe com o bolo se usarmos as quatro moedas?",
+                    "prompt": "Qual fruta cabe com o bolo se usarmos as quatro moedinhas?",
                     "hints": ["O bolo custa três. Qual das frutas custa uma?"],
                     "kind": "faisca_game",
                     "config": {
@@ -288,7 +293,7 @@
                       "steps": [
                         {
                           "mode": "comparar",
-                          "ask": "Qual fruta cabe com o bolo se usarmos as quatro moedas?",
+                          "ask": "Qual fruta cabe com o bolo se usarmos as quatro moedinhas?",
                           "scene": [
                             {
                               "icon": "carteira",
@@ -324,7 +329,7 @@
                               ],
                               "label": "B",
                               "effect": "Sobra 0",
-                              "speech": "A maçã usa uma moeda e o bolo usa as outras três."
+                              "speech": "A maçã usa uma moedinha e o bolo usa as outras três."
                             },
                             {
                               "pieces": [
@@ -392,21 +397,21 @@
                             ]
                           }
                         ],
-                        "toyPrompt": "Qual fruta cabe com o bolo se usarmos as quatro moedas?"
+                        "toyPrompt": "Qual fruta cabe com o bolo se usarmos as quatro moedinhas?"
                       }
                     },
                     "solution": {
                       "mechanic": "planejamento",
                       "rules": [],
-                      "explanation": "Só a maçã custa uma moeda e completa a compra.",
+                      "explanation": "Só a maçã custa uma moedinha e completa a compra.",
                       "card": {
                         "answer": 1,
                         "reasons": [
-                          "O bolo custa três. Qual das frutas custa uma?",
+                          "A banana custa duas. Com o bolo, passa das quatro.",
                           "",
-                          "O bolo custa três. Qual das frutas custa uma?",
-                          "O bolo custa três. Qual das frutas custa uma?",
-                          "O bolo custa três. Qual das frutas custa uma?"
+                          "O sorvete é um doce. Procure uma fruta.",
+                          "O bolo já está na compra. Procure uma fruta.",
+                          "O pão não é uma fruta."
                         ]
                       }
                     }
@@ -516,7 +521,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Vamos de carro. Parte do dinheiro é para a volta.",
+        "startingInstructions": "Vamos de ônibus. Parte do dinheiro é para a volta.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -558,22 +563,25 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Antes do lanche, separe duas moedas para a viagem.",
-                    "hints": ["Das cinco moedas, leve duas para o carro."],
+                    "prompt": "Antes do lanche, separe duas moedinhas para a viagem.",
+                    "hints": [
+                      "Toque em uma moedinha da carteira. Ela vai para o ônibus.",
+                      "Olhe primeiro qual é a fruta mais barata."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "planejamento",
                       "steps": [
                         {
                           "mode": "dividir",
-                          "ask": "Antes do lanche, separe duas moedas para a viagem.",
+                          "ask": "Antes do lanche, separe duas moedinhas para a viagem.",
                           "scene": [],
                           "coins": 5,
                           "options": [
                             {
                               "pieces": [
                                 {
-                                  "icon": "carrinho",
+                                  "icon": "onibus",
                                   "value": 2
                                 }
                               ],
@@ -588,7 +596,7 @@
                           "ask": "Agora compre uma fruta e um doce com as três que ficaram.",
                           "scene": [
                             {
-                              "icon": "carrinho",
+                              "icon": "onibus",
                               "value": 2
                             }
                           ],
@@ -647,7 +655,7 @@
                       "rules": [
                         {
                           "accepted": [[2]],
-                          "hint": "Das cinco moedas, leve duas para o carro."
+                          "hint": "Das cinco moedinhas, leve duas para o ônibus."
                         },
                         {
                           "accepted": [[0, 2]],
@@ -676,7 +684,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A passagem mudou. Agora custa três moedas. Qual lanche cabe depois de separar a passagem?",
+                    "prompt": "A passagem mudou. Agora custa três moedinhas. Qual lanche cabe depois de separar a passagem?",
                     "hints": ["Separe três das cinco. Conte as que ficaram."],
                     "kind": "faisca_game",
                     "config": {
@@ -691,7 +699,7 @@
                               "value": 5
                             },
                             {
-                              "icon": "carrinho",
+                              "icon": "onibus",
                               "value": 3
                             }
                           ],
@@ -750,10 +758,15 @@
                       "rules": [
                         {
                           "accepted": [[2]],
-                          "hint": "Separe três das cinco. Conte as que ficaram."
+                          "hint": "Separe três das cinco. Conte as que ficaram.",
+                          "enganos": [
+                            "Ainda não. Banana e maçã custam três. Faltou uma.",
+                            "Ainda não. Bolo e sorvete custam cinco. Faltaram três.",
+                            "Ainda não. Duas maçãs custam duas. A viagem está paga."
+                          ]
                         }
                       ],
-                      "explanation": "O lanche coube nas duas moedas que ficaram depois da passagem."
+                      "explanation": "O lanche coube nas duas moedinhas que ficaram depois da passagem."
                     }
                   }
                 },
@@ -775,7 +788,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Se levar só uma maçã de uma moeda e pagar a viagem, quantas sobram?",
+                    "prompt": "Se levar só uma maçã de uma moedinha e pagar a viagem, quantas sobram?",
                     "hints": ["Comece com cinco. Tire três e depois uma."],
                     "kind": "faisca_game",
                     "config": {
@@ -783,14 +796,14 @@
                       "steps": [
                         {
                           "mode": "comparar",
-                          "ask": "Se levar só uma maçã de uma moeda e pagar a viagem, quantas sobram?",
+                          "ask": "Se levar só uma maçã de uma moedinha e pagar a viagem, quantas sobram?",
                           "scene": [
                             {
                               "icon": "carteira",
                               "value": 5
                             },
                             {
-                              "icon": "carrinho",
+                              "icon": "onibus",
                               "value": 3
                             }
                           ],
@@ -804,7 +817,7 @@
                               ],
                               "label": "A",
                               "effect": "Sobra 1",
-                              "speech": "Das cinco, três vão para o carro e uma para a maçã."
+                              "speech": "Das cinco, três vão para o ônibus e uma para a maçã."
                             },
                             {
                               "pieces": [
@@ -858,7 +871,7 @@
                             "value": 4
                           }
                         ],
-                        "toyPrompt": "Se levar só uma maçã de uma moeda e pagar a viagem, quantas sobram?"
+                        "toyPrompt": "Se levar só uma maçã de uma moedinha e pagar a viagem, quantas sobram?"
                       }
                     },
                     "solution": {
@@ -868,11 +881,11 @@
                       "card": {
                         "answer": 1,
                         "reasons": [
-                          "Comece com cinco. Tire três e depois uma.",
+                          "Zero é quando leva duas maçãs. Aqui é uma só.",
                           "",
-                          "Comece com cinco. Tire três e depois uma.",
-                          "Comece com cinco. Tire três e depois uma.",
-                          "Comece com cinco. Tire três e depois uma."
+                          "Duas é o que fica depois da viagem. A maçã também custa uma.",
+                          "Três é o preço da viagem. A pergunta é quanto sobra.",
+                          "Quatro é tudo o que gastou. A pergunta é quanto sobra."
                         ]
                       }
                     }
@@ -985,14 +998,14 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Aponte de onde vieram as moedas do suco.",
+          "Aponte de onde vieram as moedinhas do suco.",
           "Deixe a criança tocar e tentar de novo: o jogo mostra onde olhar. Se ela pedir, toque em Dica juntos; não conte a resposta.",
           "As moedinhas do jogo valem 1. Em casa, tampinhas ou botões servem de moedinha para brincar de feira."
         ],
         "professionalGuidance": [
           "Acompanhar, numa imagem, que o pagamento movimenta um saldo e não cria dinheiro.",
           "Preparação para a OLITEF. Observe como a criança revê uma escolha quando uma condição muda.",
-          "Aponte de onde vieram as moedas do suco."
+          "Aponte de onde vieram as moedinhas do suco."
         ],
         "variants": [
           {
@@ -1023,7 +1036,11 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Toque no cartão para pagar o suco.",
-                    "hints": ["O cartão usa o dinheiro da conta. Experimente pagar."],
+                    "hints": [
+                      "Toque no cartão e veja o que a conta mostra.",
+                      "O suco custa duas. Leve duas moedinhas para a conta.",
+                      "Agora a conta tem duas. Toque no cartão."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "planejamento",
@@ -1054,13 +1071,13 @@
                               ],
                               "label": "Pagar",
                               "effect": "Conta vazia",
-                              "speech": "A conta está vazia. Passe duas moedas da carteira para a conta."
+                              "speech": "A conta está vazia. Passe duas moedinhas da carteira para a conta."
                             }
                           ]
                         },
                         {
                           "mode": "dividir",
-                          "ask": "Passe duas moedas da carteira para a conta.",
+                          "ask": "Passe duas moedinhas da carteira para a conta.",
                           "scene": [
                             {
                               "icon": "suco",
@@ -1126,7 +1143,7 @@
                           "hint": "Agora toque no cartão para pagar o suco."
                         }
                       ],
-                      "explanation": "O cartão usou as duas moedas que você colocou!"
+                      "explanation": "O cartão usou as duas moedinhas que você colocou!"
                     }
                   }
                 },
@@ -1148,7 +1165,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O novo suco custa três. Já há uma moeda na conta. Quanto passar da carteira para pagar sem deixar sobra na conta?",
+                    "prompt": "O novo suco custa três. Já há uma moedinha na conta. Quanto passar da carteira para pagar sem deixar sobra na conta?",
                     "hints": ["Já há uma na conta. Junte apenas o que falta."],
                     "kind": "faisca_game",
                     "config": {
@@ -1214,7 +1231,12 @@
                       "rules": [
                         {
                           "accepted": [[1]],
-                          "hint": "Já há uma na conta. Junte apenas o que falta."
+                          "hint": "Já há uma na conta. Junte apenas o que falta.",
+                          "enganos": [
+                            "Ainda não. Com mais uma, a conta fica com duas. Ainda falta.",
+                            "Ainda não. Com mais duas, a conta fica com três. Dá certinho.",
+                            "Ainda não. Com mais três, a conta fica com quatro. Sobra uma na conta."
+                          ]
                         }
                       ],
                       "explanation": "Você completou o que faltava na conta, sem passar do preço."
@@ -1332,10 +1354,10 @@
                       "card": {
                         "answer": 4,
                         "reasons": [
-                          "Some uma às três. Tire o preço do suco.",
-                          "Some uma às três. Tire o preço do suco.",
-                          "Some uma às três. Tire o preço do suco.",
-                          "Some uma às três. Tire o preço do suco.",
+                          "Zero é quando passa só o que falta. Aqui passaram as três.",
+                          "Conte de novo. Havia uma na conta e entraram três.",
+                          "Quatro é a conta antes de pagar o suco.",
+                          "Três é o preço do suco. A pergunta é quanto fica na conta.",
                           ""
                         ]
                       }
@@ -1446,7 +1468,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Choveu no parque. A Debinha tem quatro moedas para se proteger.",
+        "startingInstructions": "Choveu no parque. A Debinha tem quatro moedinhas para se proteger.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -1489,7 +1511,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "O que protege a Debinha da chuva?",
-                    "hints": ["Veja se ela já tem uma capa."],
+                    "hints": ["Procure o que ela pode vestir.", "Procure o brinquedo."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "planejamento",
@@ -1578,11 +1600,11 @@
                       "rules": [
                         {
                           "accepted": [[0]],
-                          "hint": "A bola não protege da chuva. O que a Debinha veste?"
+                          "hint": "A bola é para brincar. Ela não protege da chuva."
                         },
                         {
                           "accepted": [[1]],
-                          "hint": "A Debinha já tem uma capa. O que serve para brincar?"
+                          "hint": "A Debinha já tem uma capa. Agora ela quer brincar."
                         }
                       ],
                       "explanation": "Na chuva, a Debinha comprou a capa. Depois, comprou a bola!"
@@ -1607,8 +1629,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A Debinha ainda não tem capa. Ela precisa de uma moeda para voltar. O que protege da chuva e deixa a passagem paga?",
-                    "hints": ["Confira a proteção e a moeda da volta."],
+                    "prompt": "A Debinha ainda não tem capa. Ela precisa de uma moedinha para voltar. O que protege da chuva e deixa a passagem paga?",
+                    "hints": ["Confira a proteção e a moedinha da volta."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "planejamento",
@@ -1622,7 +1644,7 @@
                               "value": 4
                             },
                             {
-                              "icon": "carrinho",
+                              "icon": "onibus",
                               "value": 1
                             }
                           ],
@@ -1669,7 +1691,12 @@
                       "rules": [
                         {
                           "accepted": [[2]],
-                          "hint": "Confira a proteção e a moeda da volta."
+                          "hint": "Confira a proteção e a moedinha da volta.",
+                          "enganos": [
+                            "Ainda não. A bola deixa duas, mas não protege da chuva.",
+                            "Ainda não. A capa protege, mas faltou a passagem.",
+                            "Ainda não. O guarda-chuva protege e sobra uma para voltar."
+                          ]
                         }
                       ],
                       "explanation": "A Debinha ficou protegida e ainda pode voltar para casa!"
@@ -1712,7 +1739,7 @@
                               "value": 4
                             },
                             {
-                              "icon": "carrinho",
+                              "icon": "onibus",
                               "value": 1
                             }
                           ],
@@ -1787,7 +1814,7 @@
                             "label": "Passagem",
                             "pieces": [
                               {
-                                "icon": "carrinho"
+                                "icon": "onibus"
                               }
                             ]
                           },
@@ -1811,11 +1838,11 @@
                       "card": {
                         "answer": 2,
                         "reasons": [
-                          "A proteção já está resolvida. Procure o brinquedo.",
-                          "A proteção já está resolvida. Procure o brinquedo.",
+                          "A Debinha já tem capa. Agora ela quer brincar.",
+                          "O guarda-chuva protege da chuva. Agora ela quer brincar.",
                           "",
-                          "A proteção já está resolvida. Procure o brinquedo.",
-                          "A proteção já está resolvida. Procure o brinquedo."
+                          "A passagem paga a volta. Escolha também o brinquedo.",
+                          "A carteira guarda as moedinhas. Ela não é brinquedo."
                         ]
                       }
                     }
@@ -1988,7 +2015,7 @@
                                   "value": 3
                                 },
                                 {
-                                  "icon": "carrinho",
+                                  "icon": "moto",
                                   "value": 2
                                 }
                               ],
@@ -2003,7 +2030,7 @@
                                   "value": 4
                                 },
                                 {
-                                  "icon": "carrinho",
+                                  "icon": "moto",
                                   "value": 0
                                 }
                               ],
@@ -2068,7 +2095,7 @@
                                   "value": 3
                                 },
                                 {
-                                  "icon": "carrinho",
+                                  "icon": "moto",
                                   "value": 1
                                 }
                               ],
@@ -2083,7 +2110,7 @@
                                   "value": 2
                                 },
                                 {
-                                  "icon": "carrinho",
+                                  "icon": "moto",
                                   "value": 3
                                 }
                               ],
@@ -2098,7 +2125,7 @@
                                   "value": 5
                                 },
                                 {
-                                  "icon": "carrinho",
+                                  "icon": "moto",
                                   "value": 1
                                 }
                               ],
@@ -2115,7 +2142,12 @@
                       "rules": [
                         {
                           "accepted": [[0]],
-                          "hint": "Compare a sobra depois de juntar suco e entrega."
+                          "hint": "Compare a sobra depois de juntar suco e entrega.",
+                          "enganos": [
+                            "Ainda não. Na verde, três mais uma. Sobram duas.",
+                            "Ainda não. Na azul, duas mais três. Sobra uma.",
+                            "Ainda não. Na rosa, cinco mais uma. Não sobra nada."
+                          ]
                         }
                       ],
                       "explanation": "O suco mais barato não ganhou. A entrega mudou o total!"
@@ -2140,15 +2172,15 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na barraca azul, quantas moedas vão para o suco e a entrega juntos?",
-                    "hints": ["Na azul o suco custa duas. O carro leva mais três."],
+                    "prompt": "Na barraca azul, quantas moedinhas vão para o suco e a entrega juntos?",
+                    "hints": ["Na azul o suco custa duas. A entrega leva mais três."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "planejamento",
                       "steps": [
                         {
                           "mode": "comparar",
-                          "ask": "Na barraca azul, quantas moedas vão para o suco e a entrega juntos?",
+                          "ask": "Na barraca azul, quantas moedinhas vão para o suco e a entrega juntos?",
                           "scene": [
                             {
                               "icon": "carteira",
@@ -2163,7 +2195,7 @@
                                   "value": 3
                                 },
                                 {
-                                  "icon": "carrinho",
+                                  "icon": "moto",
                                   "value": 1
                                 }
                               ],
@@ -2178,7 +2210,7 @@
                                   "value": 2
                                 },
                                 {
-                                  "icon": "carrinho",
+                                  "icon": "moto",
                                   "value": 3
                                 }
                               ],
@@ -2193,7 +2225,7 @@
                                   "value": 5
                                 },
                                 {
-                                  "icon": "carrinho",
+                                  "icon": "moto",
                                   "value": 1
                                 }
                               ],
@@ -2227,7 +2259,7 @@
                             "value": 6
                           }
                         ],
-                        "toyPrompt": "Na barraca azul, quantas moedas vão para o suco e a entrega juntos?"
+                        "toyPrompt": "Na barraca azul, quantas moedinhas vão para o suco e a entrega juntos?"
                       }
                     },
                     "solution": {
@@ -2237,11 +2269,11 @@
                       "card": {
                         "answer": 3,
                         "reasons": [
-                          "Na azul o suco custa duas. O carro leva mais três.",
-                          "Na azul o suco custa duas. O carro leva mais três.",
-                          "Na azul o suco custa duas. O carro leva mais três.",
+                          "Duas é só o preço do suco. Junte também a entrega.",
+                          "Três é só a entrega. Junte também o suco.",
+                          "Quatro é pouco. Conte de novo o suco e a entrega.",
                           "",
-                          "Na azul o suco custa duas. O carro leva mais três."
+                          "Seis é tudo o que há na carteira. A pergunta é da barraca azul."
                         ]
                       }
                     }
@@ -2392,7 +2424,10 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Queremos uma maçã. Na barraca verde só vende o saquinho com duas. Onde sobra mais?",
-                    "hints": ["Teste as duas barracas. Conte também a moeda da entrega."],
+                    "hints": [
+                      "Teste as duas barracas. Conte também a moedinha da entrega.",
+                      "Teste as duas barracas outra vez. Agora são duas maçãs."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "planejamento",
@@ -2414,7 +2449,7 @@
                                   "value": 4
                                 },
                                 {
-                                  "icon": "carrinho",
+                                  "icon": "moto",
                                   "value": 1
                                 }
                               ],
@@ -2429,7 +2464,7 @@
                                   "value": 3
                                 },
                                 {
-                                  "icon": "carrinho",
+                                  "icon": "moto",
                                   "value": 0
                                 }
                               ],
@@ -2456,7 +2491,7 @@
                                   "value": 4
                                 },
                                 {
-                                  "icon": "carrinho",
+                                  "icon": "moto",
                                   "value": 1
                                 }
                               ],
@@ -2475,7 +2510,7 @@
                                   "value": 3
                                 },
                                 {
-                                  "icon": "carrinho",
+                                  "icon": "moto",
                                   "value": 0
                                 }
                               ],
@@ -2588,7 +2623,7 @@
                               ],
                               "label": "C",
                               "effect": "3 por 5",
-                              "speech": "Três por cinco. Sobra uma moeda."
+                              "speech": "Três por cinco. Sobra uma moedinha."
                             }
                           ]
                         }
@@ -2599,10 +2634,15 @@
                       "rules": [
                         {
                           "accepted": [[2]],
-                          "hint": "Veja primeiro se há três maçãs. Depois compare os preços."
+                          "hint": "Veja primeiro se há três maçãs. Depois compare os preços.",
+                          "enganos": [
+                            "Ainda não. Duas maçãs por quatro. Falta uma maçã.",
+                            "Ainda não. Três por seis. A carteira fica vazia.",
+                            "Ainda não. Três por cinco. Sobra uma moedinha."
+                          ]
                         }
                       ],
-                      "explanation": "Três amigos, três maçãs e uma moeda livre!"
+                      "explanation": "Três amigos, três maçãs e uma moedinha livre!"
                     }
                   }
                 },
@@ -2624,15 +2664,15 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Se comprar o grupo de três mais barato, quanto sobra das seis moedas?",
-                    "hints": ["Olhe o grupo com três maçãs e uma delas por uma moeda."],
+                    "prompt": "Se comprar o grupo de três mais barato, quanto sobra das seis moedinhas?",
+                    "hints": ["Olhe o grupo com três maçãs e uma delas por uma moedinha."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "planejamento",
                       "steps": [
                         {
                           "mode": "comparar",
-                          "ask": "Se comprar o grupo de três mais barato, quanto sobra das seis moedas?",
+                          "ask": "Se comprar o grupo de três mais barato, quanto sobra das seis moedinhas?",
                           "scene": [
                             {
                               "icon": "carteira",
@@ -2691,7 +2731,7 @@
                               ],
                               "label": "C",
                               "effect": "3 por 5",
-                              "speech": "Três por cinco. Sobra uma moeda."
+                              "speech": "Três por cinco. Sobra uma moedinha."
                             }
                           ]
                         }
@@ -2719,7 +2759,7 @@
                             "value": 4
                           }
                         ],
-                        "toyPrompt": "Se comprar o grupo de três mais barato, quanto sobra das seis moedas?"
+                        "toyPrompt": "Se comprar o grupo de três mais barato, quanto sobra das seis moedinhas?"
                       }
                     },
                     "solution": {
@@ -2729,11 +2769,11 @@
                       "card": {
                         "answer": 3,
                         "reasons": [
-                          "Olhe o grupo com três maçãs e uma delas por uma moeda.",
-                          "Olhe o grupo com três maçãs e uma delas por uma moeda.",
-                          "Olhe o grupo com três maçãs e uma delas por uma moeda.",
+                          "Esse é o grupo que custa seis. Outro grupo de três maçãs custa menos.",
+                          "Esse grupo só tem duas maçãs. Precisamos de três.",
+                          "Três é o número de maçãs. A pergunta é quanto sobra.",
                           "",
-                          "Olhe o grupo com três maçãs e uma delas por uma moeda."
+                          "Quatro é o preço de duas maçãs. A pergunta é quanto sobra."
                         ]
                       }
                     }
@@ -2843,19 +2883,19 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Já guardamos quatro moedas. A bola custa seis.",
+        "startingInstructions": "Já guardamos quatro moedinhas. A bola custa seis.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Mostre quais moedas chegaram depois.",
+          "Mostre quais moedinhas chegaram depois.",
           "Deixe a criança tocar e tentar de novo: o jogo mostra onde olhar. Se ela pedir, toque em Dica juntos; não conte a resposta.",
           "As moedinhas do jogo valem 1. Em casa, tampinhas ou botões servem de moedinha para brincar de feira."
         ],
         "professionalGuidance": [
           "Relacionar o que já foi guardado ao que falta numa meta visual.",
           "Preparação para a OLITEF. Observe como a criança revê uma escolha quando uma condição muda.",
-          "Mostre quais moedas chegaram depois."
+          "Mostre quais moedinhas chegaram depois."
         ],
         "variants": [
           {
@@ -2885,15 +2925,18 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Quantas moedas faltam? Mostre antes de guardar.",
-                    "hints": ["Cada espaço vazio precisa de uma moeda. Quantos espaços você vê?"],
+                    "prompt": "Quantas moedinhas faltam? Mostre antes de guardar.",
+                    "hints": [
+                      "Cada espaço vazio precisa de uma moedinha. Quantos espaços você vê?",
+                      "Leve as moedinhas da carteira para os espaços vazios."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "planejamento",
                       "steps": [
                         {
                           "mode": "prever",
-                          "ask": "Quantas moedas faltam? Mostre antes de guardar.",
+                          "ask": "Quantas moedinhas faltam? Mostre antes de guardar.",
                           "scene": [
                             {
                               "icon": "cofrinho",
@@ -2942,7 +2985,7 @@
                         },
                         {
                           "mode": "dividir",
-                          "ask": "Guarde as moedas que faltam.",
+                          "ask": "Guarde as moedinhas que faltam.",
                           "scene": [
                             {
                               "icon": "cofrinho",
@@ -2975,11 +3018,11 @@
                       "rules": [
                         {
                           "accepted": [[0], [1], [2]],
-                          "hint": "Cada espaço vazio precisa de uma moeda. Quantos espaços você vê?"
+                          "hint": "Cada espaço vazio precisa de uma moedinha. Quantos espaços você vê?"
                         },
                         {
                           "accepted": [[2]],
-                          "hint": "Use as moedas da carteira para preencher os espaços."
+                          "hint": "Use as moedinhas da carteira para preencher os espaços."
                         }
                       ],
                       "explanation": "As quatro de antes e mais duas completaram a meta!"
@@ -3066,10 +3109,15 @@
                       "rules": [
                         {
                           "accepted": [[1]],
-                          "hint": "Junte cada grupo às três já guardadas."
+                          "hint": "Junte cada grupo às três já guardadas.",
+                          "enganos": [
+                            "Ainda não. Três e duas são cinco. Falta uma.",
+                            "Ainda não. Três e três são seis. A meta ficou completa.",
+                            "Ainda não. Três e uma são quatro. Faltam duas."
+                          ]
                         }
                       ],
-                      "explanation": "A meta da bola ficou completa. Cada moeda contou!"
+                      "explanation": "A meta da bola ficou completa. Cada moedinha contou!"
                     }
                   }
                 },
@@ -3180,10 +3228,10 @@
                       "card": {
                         "answer": 4,
                         "reasons": [
-                          "Junte duas às três. Compare com o preço da bola.",
-                          "Junte duas às três. Compare com o preço da bola.",
-                          "Junte duas às três. Compare com o preço da bola.",
-                          "Junte duas às três. Compare com o preço da bola.",
+                          "Com mais duas, o cofrinho ainda não chega a seis.",
+                          "Duas é o que você vai guardar. A pergunta é quanto ainda falta.",
+                          "Três é o que faltava antes de guardar as duas.",
+                          "Quatro é muito. Conte os espaços depois de guardar as duas.",
                           ""
                         ]
                       }
@@ -3297,14 +3345,14 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Mostre um lanche que deixaria uma moeda livre.",
+          "Mostre um lanche que deixaria uma moedinha livre.",
           "Deixe a criança tocar e tentar de novo: o jogo mostra onde olhar. Se ela pedir, toque em Dica juntos; não conte a resposta.",
           "As moedinhas do jogo valem 1. Em casa, tampinhas ou botões servem de moedinha para brincar de feira."
         ],
         "professionalGuidance": [
           "Reconhecer que uma nova ficha pode vir de um novo aporte, e não da caixa.",
           "Preparação para a OLITEF. Observe como a criança revê uma escolha quando uma condição muda.",
-          "Mostre um lanche que deixaria uma moeda livre."
+          "Mostre um lanche que deixaria uma moedinha livre."
         ],
         "variants": [
           {
@@ -3335,7 +3383,10 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Separe duas para a pipa de amanhã.",
-                    "hints": ["Separe duas para amanhã. O lanche precisa caber no que sobrou."],
+                    "hints": [
+                      "Leve duas moedinhas da carteira para o cofrinho.",
+                      "Experimente um lanche mais barato."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "planejamento",
@@ -3424,10 +3475,10 @@
                         },
                         {
                           "accepted": [[0], [1]],
-                          "hint": "O bolo deixa só uma para a pipa. Experimente um lanche mais barato."
+                          "hint": "O bolo custa três. Na carteira só há duas."
                         }
                       ],
-                      "explanation": "As duas moedas da carteira agora estão no cofrinho. A pipa de amanhã está garantida!"
+                      "explanation": "As duas moedinhas da carteira agora estão no cofrinho. A pipa de amanhã está garantida!"
                     }
                   }
                 },
@@ -3450,7 +3501,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "A pipa ficou mais cara. Agora custa três. Qual lanche deixa dinheiro suficiente para a pipa?",
-                    "hints": ["Compare a sobra com as três moedas da pipa."],
+                    "hints": ["Compare a sobra com as três moedinhas da pipa."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "planejamento",
@@ -3511,7 +3562,12 @@
                       "rules": [
                         {
                           "accepted": [[0], [1]],
-                          "hint": "Compare a sobra com as três moedas da pipa."
+                          "hint": "Compare a sobra com as três moedinhas da pipa.",
+                          "enganos": [
+                            "Ainda não. Com a maçã sobram quatro. Dá para a pipa e ainda sobra uma.",
+                            "Ainda não. Com o pão sobram três. Dá para a pipa.",
+                            "Ainda não. Com o bolo só sobram duas. Falta uma para a pipa."
+                          ]
                         }
                       ],
                       "explanation": "Você escolheu um lanche sem gastar o dinheiro da pipa!"
@@ -3536,7 +3592,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual lanche deixa uma moeda livre depois de pagar a pipa de três?",
+                    "prompt": "Qual lanche deixa uma moedinha livre depois de pagar a pipa de três?",
                     "hints": ["Você precisa deixar quatro na carteira antes de pagar a pipa."],
                     "kind": "faisca_game",
                     "config": {
@@ -3544,7 +3600,7 @@
                       "steps": [
                         {
                           "mode": "comparar",
-                          "ask": "Qual lanche deixa uma moeda livre depois de pagar a pipa de três?",
+                          "ask": "Qual lanche deixa uma moedinha livre depois de pagar a pipa de três?",
                           "scene": [
                             {
                               "icon": "carteira",
@@ -3640,7 +3696,7 @@
                             ]
                           }
                         ],
-                        "toyPrompt": "Qual lanche deixa uma moeda livre depois de pagar a pipa de três?"
+                        "toyPrompt": "Qual lanche deixa uma moedinha livre depois de pagar a pipa de três?"
                       }
                     },
                     "solution": {
@@ -3650,11 +3706,11 @@
                       "card": {
                         "answer": 1,
                         "reasons": [
-                          "Você precisa deixar quatro na carteira antes de pagar a pipa.",
+                          "O pão e a pipa gastam as cinco. Não fica nenhuma livre.",
                           "",
-                          "Você precisa deixar quatro na carteira antes de pagar a pipa.",
-                          "Você precisa deixar quatro na carteira antes de pagar a pipa.",
-                          "Você precisa deixar quatro na carteira antes de pagar a pipa."
+                          "Com o bolo sobram só duas. A pipa custa três.",
+                          "A pipa não é lanche. Procure um lanche.",
+                          "A carteira guarda as moedinhas. Procure um lanche."
                         ]
                       }
                     }
@@ -3808,7 +3864,10 @@
                     "version": 1,
                     "prompt": "Use duas no suco e guarde duas para a pipa. Quanto sobra?",
                     "hints": [
-                      "Complete as bolinhas de cada destino. Depois, veja o que ficou livre."
+                      "Complete as bolinhas de cada destino.",
+                      "Olhe só a carteira e conte o que ficou nela.",
+                      "Primeiro encha o lugar do bolo. Depois, o da pipa.",
+                      "Olhe só a carteira e conte o que ficou nela."
                     ],
                     "kind": "faisca_game",
                     "config": {
@@ -4024,7 +4083,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Agora há seis moedas. Queremos suco, pipa e uma moeda livre. Qual divisão paga os dois e deixa uma livre?",
+                    "prompt": "Agora há seis moedinhas. Queremos suco, pipa e uma moedinha livre. Qual divisão paga os dois e deixa uma livre?",
                     "hints": ["O suco custa duas. Para a pipa vão três ao cofrinho."],
                     "kind": "faisca_game",
                     "config": {
@@ -4102,10 +4161,15 @@
                       "rules": [
                         {
                           "accepted": [[1]],
-                          "hint": "O suco custa duas. Para a pipa vão três ao cofrinho."
+                          "hint": "O suco custa duas. Para a pipa vão três ao cofrinho.",
+                          "enganos": [
+                            "Ainda não. Duas e duas. Sobram duas, mas falta uma para a pipa.",
+                            "Ainda não. Duas e três. O suco e a pipa estão pagos e sobra uma.",
+                            "Ainda não. Três e três. Foi uma a mais para o suco. Não sobrou nada."
+                          ]
                         }
                       ],
-                      "explanation": "Os dois planos deram certo e uma moeda ficou livre!"
+                      "explanation": "Os dois planos deram certo e uma moedinha ficou livre!"
                     }
                   }
                 },
@@ -4232,11 +4296,11 @@
                       "card": {
                         "answer": 3,
                         "reasons": [
-                          "O novo preço do suco é três. A pipa custa três também.",
-                          "O novo preço do suco é três. A pipa custa três também.",
-                          "O novo preço do suco é três. A pipa custa três também.",
+                          "Uma era a sobra de antes. Agora o suco custa três.",
+                          "Duas é a sobra quando cada um leva duas. Agora são três para cada.",
+                          "Três é a sobra depois do suco. A pipa também custa três.",
                           "",
-                          "O novo preço do suco é três. A pipa custa três também."
+                          "Quatro é muito. O suco e a pipa levam três cada um."
                         ]
                       }
                     }
@@ -4351,14 +4415,14 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Mostre por que a caixa com mais moedas nem sempre serve.",
+          "Mostre por que a caixa com mais moedinhas nem sempre serve.",
           "Deixe a criança tocar e tentar de novo: o jogo mostra onde olhar. Se ela pedir, toque em Dica juntos; não conte a resposta.",
           "As moedinhas do jogo valem 1. Em casa, tampinhas ou botões servem de moedinha para brincar de feira."
         ],
         "professionalGuidance": [
           "Uma taxa maior não resolve uma data de acesso incompatível.",
           "Preparação para a OLITEF. Observe como a criança revê uma escolha quando uma condição muda.",
-          "Mostre por que a caixa com mais moedas nem sempre serve."
+          "Mostre por que a caixa com mais moedinhas nem sempre serve."
         ],
         "variants": [
           {
@@ -4389,7 +4453,10 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "A festa é no dia dois. Qual caixa abre a tempo?",
-                    "hints": ["Olhe o dia de cada caixa. Ela já abriu no dia da festa?"],
+                    "hints": [
+                      "Olhe o dia escrito em cada caixa.",
+                      "Olhe os dois dias. Algum passa do dia cinco?"
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "planejamento",
@@ -4535,8 +4602,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A festa será no dia três. O bolo custa quatro moedas. Que caixa abre a tempo e tem o suficiente para o bolo?",
-                    "hints": ["Olhe o dia de abrir e conte as moedas da caixa."],
+                    "prompt": "A festa será no dia três. O bolo custa quatro moedinhas. Que caixa abre a tempo e tem o suficiente para o bolo?",
+                    "hints": ["Olhe o dia de abrir e conte as moedinhas da caixa."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "planejamento",
@@ -4609,7 +4676,12 @@
                       "rules": [
                         {
                           "accepted": [[2]],
-                          "hint": "Olhe o dia de abrir e conte as moedas da caixa."
+                          "hint": "Olhe o dia de abrir e conte as moedinhas da caixa.",
+                          "enganos": [
+                            "Ainda não. Abre no dia um, mas só tem três. Falta uma.",
+                            "Ainda não. Tem cinco, mas abre depois da festa.",
+                            "Ainda não. Abre no dia dois e tem quatro. Dá para o bolo."
+                          ]
                         }
                       ],
                       "explanation": "O bolo está garantido! Você conferiu o valor e a data."
@@ -4636,7 +4708,7 @@
                     "version": 1,
                     "prompt": "A festa é no dia cinco e o bolo custa quatro. Que caixas servem?",
                     "hints": [
-                      "No dia cinco as três já abriram. Agora conte as moedas de cada uma."
+                      "No dia cinco as três já abriram. Agora conte as moedinhas de cada uma."
                     ],
                     "kind": "faisca_game",
                     "config": {
@@ -4774,10 +4846,10 @@
                       "card": {
                         "answer": 4,
                         "reasons": [
-                          "No dia cinco as três já abriram. Agora conte as moedas de cada uma.",
-                          "No dia cinco as três já abriram. Agora conte as moedas de cada uma.",
-                          "No dia cinco as três já abriram. Agora conte as moedas de cada uma.",
-                          "No dia cinco as três já abriram. Agora conte as moedas de cada uma.",
+                          "A caixa A só tem três moedinhas. O bolo custa quatro.",
+                          "A caixa B serve. Veja se outra também serve.",
+                          "A caixa C serve. Veja se outra também serve.",
+                          "Uma das caixas não paga o bolo. Conte as moedinhas de cada uma.",
                           ""
                         ]
                       }
@@ -4929,7 +5001,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Teste as caixas. Qual devolve as três até o dia quatro?",
-                    "hints": ["Vire os dois cartões para ver quantas moedas voltam."],
+                    "hints": ["Vire os dois cartões para ver quantas moedinhas voltam."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "planejamento",
@@ -5010,8 +5082,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Agora o passeio será no dia três. Você guardou três moedas. Quem devolve as três até o passeio?",
-                    "hints": ["Cheque as moedas e depois a data. O próprio dia vale."],
+                    "prompt": "Agora o passeio será no dia três. Você guardou três moedinhas. Quem devolve as três até o passeio?",
+                    "hints": ["Cheque as moedinhas e depois a data. O próprio dia vale."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "planejamento",
@@ -5021,7 +5093,7 @@
                           "ask": "Quem devolve as três até o passeio?",
                           "scene": [
                             {
-                              "icon": "carrinho",
+                              "icon": "onibus",
                               "value": 3
                             },
                             {
@@ -5084,7 +5156,12 @@
                       "rules": [
                         {
                           "accepted": [[2]],
-                          "hint": "Cheque as moedas e depois a data. O próprio dia vale."
+                          "hint": "Cheque as moedinhas e depois a data. O próprio dia vale.",
+                          "enganos": [
+                            "Ainda não. Devolve três, mas só no dia quatro.",
+                            "Ainda não. Devolve no dia um, mas só duas.",
+                            "Ainda não. Devolve as três no próprio dia do passeio."
+                          ]
                         }
                       ],
                       "explanation": "As três voltam bem no dia do passeio!"
@@ -5109,18 +5186,18 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Hoje é o dia dois. Quem já devolveu as três moedas?",
-                    "hints": ["Veja quem devolve até o dia dois. Depois conte as moedas dele."],
+                    "prompt": "Hoje é o dia dois. Quem já devolveu as três moedinhas?",
+                    "hints": ["Veja quem devolve até o dia dois. Depois conte as moedinhas dele."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "planejamento",
                       "steps": [
                         {
                           "mode": "comparar",
-                          "ask": "Hoje é o dia dois. Quem já devolveu as três moedas?",
+                          "ask": "Hoje é o dia dois. Quem já devolveu as três moedinhas?",
                           "scene": [
                             {
-                              "icon": "carrinho",
+                              "icon": "onibus",
                               "value": 3
                             },
                             {
@@ -5246,21 +5323,21 @@
                             ]
                           }
                         ],
-                        "toyPrompt": "Hoje é o dia dois. Quem já devolveu as três moedas?"
+                        "toyPrompt": "Hoje é o dia dois. Quem já devolveu as três moedinhas?"
                       }
                     },
                     "solution": {
                       "mechanic": "planejamento",
                       "rules": [],
-                      "explanation": "Ninguém ainda! O B já devolveu, mas foram só duas moedas.",
+                      "explanation": "Ninguém ainda! O B já devolveu, mas foram só duas moedinhas.",
                       "card": {
                         "answer": 3,
                         "reasons": [
-                          "Veja quem devolve até o dia dois. Depois conte as moedas dele.",
-                          "Veja quem devolve até o dia dois. Depois conte as moedas dele.",
-                          "Veja quem devolve até o dia dois. Depois conte as moedas dele.",
+                          "O A devolve três, mas só no dia quatro.",
+                          "O B já devolveu, mas foram só duas.",
+                          "O C devolve três, mas só no dia três.",
                           "",
-                          "Veja quem devolve até o dia dois. Depois conte as moedas dele."
+                          "Hoje é o dia dois. Só um deles já devolveu."
                         ]
                       }
                     }
@@ -5368,7 +5445,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "A Debinha pode emprestar as moedas. Ela precisa delas de volta para a feira.",
+        "startingInstructions": "A Debinha pode emprestar as moedinhas. Ela precisa delas de volta para a feira.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -5410,15 +5487,18 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A feira é no dia três. Qual combinado devolve as moedas a tempo?",
-                    "hints": ["Confira o dia de devolver. O valor é o mesmo."],
+                    "prompt": "A feira é no dia três. Qual combinado devolve as moedinhas a tempo?",
+                    "hints": [
+                      "Olhe o dia escrito em cada combinado.",
+                      "Olhe os dois dias. Algum passa do dia cinco?"
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "planejamento",
                       "steps": [
                         {
                           "mode": "escolha",
-                          "ask": "A feira é no dia três. Qual combinado devolve as moedas a tempo?",
+                          "ask": "A feira é no dia três. Qual combinado devolve as moedinhas a tempo?",
                           "scene": [
                             {
                               "icon": "loja",
@@ -5559,7 +5639,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A feira é no dia quatro. A Debinha precisa de duas moedas de volta. Qual combinado devolve as duas antes do dia da feira?",
+                    "prompt": "A feira é no dia quatro. A Debinha precisa de duas moedinhas de volta. Qual combinado devolve as duas antes do dia da feira?",
                     "hints": ["Antes do dia quatro é até o dia três. Confira o valor."],
                     "kind": "faisca_game",
                     "config": {
@@ -5633,7 +5713,12 @@
                       "rules": [
                         {
                           "accepted": [[1]],
-                          "hint": "Antes do dia quatro é até o dia três. Confira o valor."
+                          "hint": "Antes do dia quatro é até o dia três. Confira o valor.",
+                          "enganos": [
+                            "Ainda não. Voltam duas no dia da feira. A Debinha precisa antes.",
+                            "Ainda não. Voltam duas no dia três, antes da feira.",
+                            "Ainda não. Volta só uma no dia dois. Falta outra."
+                          ]
                         }
                       ],
                       "explanation": "A Debinha vai receber as duas antes da feira!"
@@ -5658,15 +5743,15 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A Debinha precisa das duas moedas até o dia quatro. Que combinados servem?",
-                    "hints": ["O dia quatro também vale. Conte as moedas de cada combinado."],
+                    "prompt": "A Debinha precisa das duas moedinhas até o dia quatro. Que combinados servem?",
+                    "hints": ["O dia quatro também vale. Conte as moedinhas de cada combinado."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "planejamento",
                       "steps": [
                         {
                           "mode": "comparar",
-                          "ask": "A Debinha precisa das duas moedas até o dia quatro. Que combinados servem?",
+                          "ask": "A Debinha precisa das duas moedinhas até o dia quatro. Que combinados servem?",
                           "scene": [
                             {
                               "icon": "loja",
@@ -5800,7 +5885,7 @@
                             ]
                           }
                         ],
-                        "toyPrompt": "A Debinha precisa das duas moedas até o dia quatro. Que combinados servem?"
+                        "toyPrompt": "A Debinha precisa das duas moedinhas até o dia quatro. Que combinados servem?"
                       }
                     },
                     "solution": {
@@ -5810,11 +5895,11 @@
                       "card": {
                         "answer": 3,
                         "reasons": [
-                          "O dia quatro também vale. Conte as moedas de cada combinado.",
-                          "O dia quatro também vale. Conte as moedas de cada combinado.",
-                          "O dia quatro também vale. Conte as moedas de cada combinado.",
+                          "O A serve. Veja se outro também serve.",
+                          "O B serve. Veja se outro também serve.",
+                          "O C devolve só uma moedinha. Ela precisa de duas.",
                           "",
-                          "O dia quatro também vale. Conte as moedas de cada combinado."
+                          "Um deles devolve só uma moedinha. Olhe os três de novo."
                         ]
                       }
                     }
@@ -5964,15 +6049,18 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O governo pediu uma moeda emprestada. Leve a moeda da Debinha até ele.",
-                    "hints": ["Veja quem pediu a moeda emprestada. Quem pede emprestado devolve."],
+                    "prompt": "O governo pediu uma moedinha emprestada. Leve a moedinha da Debinha até ele.",
+                    "hints": [
+                      "Procure o prédio do governo.",
+                      "Quem pede emprestado é quem devolve."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "planejamento",
                       "steps": [
                         {
                           "mode": "transferir",
-                          "ask": "O governo pediu uma moeda emprestada. Leve a moeda da Debinha até ele.",
+                          "ask": "O governo pediu uma moedinha emprestada. Leve a moedinha da Debinha até ele.",
                           "scene": [
                             {
                               "icon": "moeda"
@@ -5987,7 +6075,7 @@
                               ],
                               "label": "Cofrinho",
                               "effect": "Cofrinho",
-                              "speech": "A moeda foi para o cofrinho."
+                              "speech": "A moedinha foi para o cofrinho."
                             },
                             {
                               "pieces": [
@@ -5997,13 +6085,13 @@
                               ],
                               "label": "Governo",
                               "effect": "Governo",
-                              "speech": "A moeda foi para o governo."
+                              "speech": "A moedinha foi para o governo."
                             }
                           ]
                         },
                         {
                           "mode": "escolha",
-                          "ask": "Quem combinou devolver a moeda para a Debinha?",
+                          "ask": "Quem combinou devolver a moedinha para a Debinha?",
                           "scene": [
                             {
                               "icon": "lia"
@@ -6045,11 +6133,11 @@
                       "rules": [
                         {
                           "accepted": [[1]],
-                          "hint": "No cofrinho a moeda só fica guardada. Quem pediu a moeda emprestada?"
+                          "hint": "No cofrinho a moedinha só fica guardada. Quem pediu a moedinha emprestada?"
                         },
                         {
                           "accepted": [[1]],
-                          "hint": "A Debinha emprestou a moeda. Quem recebeu e combinou devolver?"
+                          "hint": "A Debinha emprestou a moedinha. Quem recebeu e combinou devolver?"
                         }
                       ],
                       "explanation": "A Debinha emprestou ao governo. O governo combinou devolver!"
@@ -6075,7 +6163,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Agora chegou o dia de devolver o empréstimo do título público. Qual caminho mostra a devolução para a Debinha?",
-                    "hints": ["A Debinha emprestou. Na volta a moeda chega até ela."],
+                    "hints": ["A Debinha emprestou. Na volta a moedinha chega até ela."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "planejamento",
@@ -6143,10 +6231,15 @@
                       "rules": [
                         {
                           "accepted": [[1]],
-                          "hint": "A Debinha emprestou. Na volta a moeda chega até ela."
+                          "hint": "A Debinha emprestou. Na volta a moedinha chega até ela.",
+                          "enganos": [
+                            "Ainda não. Da Debinha para o governo foi o empréstimo.",
+                            "Ainda não. Do governo para a Debinha é a devolução.",
+                            "Ainda não. Da Debinha para o cofrinho é guardar."
+                          ]
                         }
                       ],
-                      "explanation": "Na devolução a moeda faz o caminho de volta."
+                      "explanation": "Na devolução a moedinha faz o caminho de volta."
                     }
                   }
                 },
@@ -6168,15 +6261,15 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A Debinha comprou um título público. Quem combinou devolver a moeda?",
-                    "hints": ["Siga a seta da devolução até descobrir de onde a moeda sai."],
+                    "prompt": "A Debinha comprou um título público. Quem combinou devolver a moedinha?",
+                    "hints": ["Siga a seta da devolução até descobrir de onde a moedinha sai."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "planejamento",
                       "steps": [
                         {
                           "mode": "comparar",
-                          "ask": "A Debinha comprou um título público. Quem combinou devolver a moeda?",
+                          "ask": "A Debinha comprou um título público. Quem combinou devolver a moedinha?",
                           "scene": [
                             {
                               "icon": "lia"
@@ -6279,7 +6372,7 @@
                             ]
                           }
                         ],
-                        "toyPrompt": "A Debinha comprou um título público. Quem combinou devolver a moeda?"
+                        "toyPrompt": "A Debinha comprou um título público. Quem combinou devolver a moedinha?"
                       }
                     },
                     "solution": {
@@ -6289,11 +6382,11 @@
                       "card": {
                         "answer": 2,
                         "reasons": [
-                          "Siga a seta da devolução até descobrir de onde a moeda sai.",
-                          "Siga a seta da devolução até descobrir de onde a moeda sai.",
+                          "A Debinha emprestou. Ela vai receber de volta.",
+                          "Na bolsa as pessoas trocam ações. Aqui foi um empréstimo.",
                           "",
-                          "Siga a seta da devolução até descobrir de onde a moeda sai.",
-                          "Siga a seta da devolução até descobrir de onde a moeda sai."
+                          "No cofrinho a moedinha só fica guardada.",
+                          "O Dedé não entrou neste empréstimo."
                         ]
                       }
                     }
@@ -6444,7 +6537,10 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Quanto pode valer essa parte? Teste os dois caminhos.",
-                    "hints": ["Compare cada resultado com as cinco moedas do começo."],
+                    "hints": [
+                      "Toque nos dois caminhos e compare com cinco.",
+                      "Algum dos dois preços ficou menor do que cinco?"
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "planejamento",
@@ -6524,7 +6620,7 @@
                       "rules": [
                         {
                           "accepted": [[0], [1]],
-                          "hint": "Compare cada resultado com as cinco moedas do começo."
+                          "hint": "Compare cada resultado com as cinco moedinhas do começo."
                         },
                         {
                           "accepted": [[1]],
@@ -6611,7 +6707,12 @@
                       "rules": [
                         {
                           "accepted": [[2]],
-                          "hint": "Compare o preço de hoje com as cinco de ontem."
+                          "hint": "Compare o preço de hoje com as cinco de ontem.",
+                          "enganos": [
+                            "Ainda não. Quatro é menos que cinco. Caiu uma.",
+                            "Ainda não. Seis é mais que cinco. Subiu uma.",
+                            "Ainda não. Cinco é igual a cinco. O valor não mudou."
+                          ]
                         }
                       ],
                       "explanation": "O valor também pode ficar igual!"
@@ -6636,7 +6737,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Se a ação valia cinco ontem, qual preço mostra uma queda de uma moeda?",
+                    "prompt": "Se a ação valia cinco ontem, qual preço mostra uma queda de uma moedinha?",
                     "hints": ["Comece em cinco e retire uma."],
                     "kind": "faisca_game",
                     "config": {
@@ -6644,7 +6745,7 @@
                       "steps": [
                         {
                           "mode": "comparar",
-                          "ask": "Se a ação valia cinco ontem, qual preço mostra uma queda de uma moeda?",
+                          "ask": "Se a ação valia cinco ontem, qual preço mostra uma queda de uma moedinha?",
                           "scene": [
                             {
                               "icon": "acao",
@@ -6711,7 +6812,7 @@
                             "value": 6
                           }
                         ],
-                        "toyPrompt": "Se a ação valia cinco ontem, qual preço mostra uma queda de uma moeda?"
+                        "toyPrompt": "Se a ação valia cinco ontem, qual preço mostra uma queda de uma moedinha?"
                       }
                     },
                     "solution": {
@@ -6721,11 +6822,11 @@
                       "card": {
                         "answer": 2,
                         "reasons": [
-                          "Comece em cinco e retire uma.",
-                          "Comece em cinco e retire uma.",
+                          "De cinco para duas, a queda é de três. Aqui caiu só uma.",
+                          "De cinco para três, a queda é de duas. Aqui caiu só uma.",
                           "",
-                          "Comece em cinco e retire uma.",
-                          "Comece em cinco e retire uma."
+                          "Cinco é o preço de ontem. Assim não caiu nada.",
+                          "Seis é mais do que cinco. Assim o preço subiu."
                         ]
                       }
                     }
@@ -6877,7 +6978,9 @@
                     "version": 1,
                     "prompt": "Leve a ação da Debinha para a bolsa.",
                     "hints": [
-                      "Na bolsa, uma pessoa vende e outra compra. Olhe quem ficou com cada coisa."
+                      "Procure o painel com a seta que sobe e desce.",
+                      "Quem compra dá as moedinhas e fica com a ação.",
+                      "Compare o preço de antes com o de depois."
                     ],
                     "kind": "faisca_game",
                     "config": {
@@ -6916,7 +7019,7 @@
                         },
                         {
                           "mode": "escolha",
-                          "ask": "A Debinha vendeu a ação e recebeu cinco moedas. Quem comprou a ação?",
+                          "ask": "A Debinha vendeu a ação e recebeu cinco moedinhas. Quem comprou a ação?",
                           "scene": [
                             {
                               "icon": "lia",
@@ -6996,7 +7099,7 @@
                         },
                         {
                           "accepted": [[1]],
-                          "hint": "A Debinha ficou com as moedas. Quem ficou com a ação?"
+                          "hint": "A Debinha ficou com as moedinhas. Quem ficou com a ação?"
                         },
                         {
                           "accepted": [[1]],
@@ -7025,8 +7128,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O Dedé comprou uma ação da Debinha na bolsa por cinco moedas. Na hora da compra, quem ficou com a ação?",
-                    "hints": ["Quem pagou as cinco moedas? Foi essa pessoa que comprou."],
+                    "prompt": "O Dedé comprou uma ação da Debinha na bolsa por cinco moedinhas. Na hora da compra, quem ficou com a ação?",
+                    "hints": ["Quem pagou as cinco moedinhas? Foi essa pessoa que comprou."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "planejamento",
@@ -7055,7 +7158,7 @@
                               ],
                               "label": "A",
                               "effect": "Comprou",
-                              "speech": "O Dedé pagou cinco moedas."
+                              "speech": "O Dedé pagou cinco moedinhas."
                             },
                             {
                               "pieces": [
@@ -7086,10 +7189,15 @@
                       "rules": [
                         {
                           "accepted": [[0]],
-                          "hint": "Quem pagou as cinco moedas? Foi essa pessoa que comprou."
+                          "hint": "Quem pagou as cinco moedinhas? Foi essa pessoa que comprou.",
+                          "enganos": [
+                            "Ainda não. O Dedé pagou cinco moedinhas.",
+                            "Ainda não. A Debinha vendeu a ação e recebeu cinco.",
+                            "Ainda não. A bolsa é o lugar da troca. Ela não comprou a ação."
+                          ]
                         }
                       ],
-                      "explanation": "A Debinha ficou com as moedas e o Dedé ficou com a ação."
+                      "explanation": "A Debinha ficou com as moedinhas e o Dedé ficou com a ação."
                     }
                   }
                 },
@@ -7220,15 +7328,15 @@
                     "solution": {
                       "mechanic": "planejamento",
                       "rules": [],
-                      "explanation": "A ação é do Dedé. Agora ela vale uma moeda a menos.",
+                      "explanation": "A ação é do Dedé. Agora ela vale uma moedinha a menos.",
                       "card": {
                         "answer": 3,
                         "reasons": [
-                          "Quem comprou continua com a ação no outro dia.",
-                          "Quem comprou continua com a ação no outro dia.",
-                          "Quem comprou continua com a ação no outro dia.",
+                          "A Debinha vendeu a ação e ficou com as moedinhas.",
+                          "O governo não entrou nesta troca.",
+                          "A bolsa é o lugar da troca. Ela não comprou a ação.",
                           "",
-                          "Quem comprou continua com a ação no outro dia."
+                          "O cofrinho guarda moedinhas. Ele não comprou a ação."
                         ]
                       }
                     }
@@ -7378,9 +7486,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Empréstimo ou ação? Em qual deles alguém combina devolver a moeda?",
+                    "prompt": "Empréstimo ou ação? Em qual deles alguém combina devolver a moedinha?",
                     "hints": [
-                      "Emprestar tem combinado de devolução. Uma ação pode mudar de valor."
+                      "Quem pede emprestado combina devolver.",
+                      "Um preço que subiu hoje pode cair amanhã?"
                     ],
                     "kind": "faisca_game",
                     "config": {
@@ -7388,7 +7497,7 @@
                       "steps": [
                         {
                           "mode": "escolha",
-                          "ask": "Empréstimo ou ação? Em qual deles alguém combina devolver a moeda?",
+                          "ask": "Empréstimo ou ação? Em qual deles alguém combina devolver a moedinha?",
                           "scene": [
                             {
                               "icon": "moeda"
@@ -7460,7 +7569,7 @@
                       "rules": [
                         {
                           "accepted": [[1]],
-                          "hint": "A ação é um pedacinho da loja. Nela ninguém combina devolver a moeda. E no outro?"
+                          "hint": "A ação é um pedacinho da loja. Nela ninguém combina devolver a moedinha. E no outro?"
                         },
                         {
                           "accepted": [[1]],
@@ -7546,7 +7655,12 @@
                       "rules": [
                         {
                           "accepted": [[1]],
-                          "hint": "Procure a parte da loja que pode mudar de preço."
+                          "hint": "Procure a parte da loja que pode mudar de preço.",
+                          "enganos": [
+                            "Ainda não. O empréstimo tem devolução combinada.",
+                            "Ainda não. A ação representa uma parte da loja. Pode subir ou cair.",
+                            "Ainda não. Guardar no cofrinho não dá uma parte da loja."
+                          ]
                         }
                       ],
                       "explanation": "Agora a Debinha tem um pedacinho da loja. O preço dele pode mudar."
@@ -7571,7 +7685,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Em qual destes alguém combina devolver a moeda?",
+                    "prompt": "Em qual destes alguém combina devolver a moedinha?",
                     "hints": ["Quem pede emprestado combina devolver."],
                     "kind": "faisca_game",
                     "config": {
@@ -7579,7 +7693,7 @@
                       "steps": [
                         {
                           "mode": "comparar",
-                          "ask": "Em qual destes alguém combina devolver a moeda?",
+                          "ask": "Em qual destes alguém combina devolver a moedinha?",
                           "scene": [
                             {
                               "icon": "lia"
@@ -7644,7 +7758,7 @@
                           },
                           {
                             "kind": "compra",
-                            "label": "Moeda",
+                            "label": "Moedinha",
                             "pieces": [
                               {
                                 "icon": "moeda"
@@ -7670,7 +7784,7 @@
                             ]
                           }
                         ],
-                        "toyPrompt": "Em qual destes alguém combina devolver a moeda?"
+                        "toyPrompt": "Em qual destes alguém combina devolver a moedinha?"
                       }
                     },
                     "solution": {
@@ -7680,10 +7794,10 @@
                       "card": {
                         "answer": 4,
                         "reasons": [
-                          "Quem pede emprestado combina devolver.",
-                          "Quem pede emprestado combina devolver.",
-                          "Quem pede emprestado combina devolver.",
-                          "Quem pede emprestado combina devolver.",
+                          "No cofrinho você guarda a sua moedinha. Ninguém combina devolver.",
+                          "A ação é um pedacinho da loja. O preço dela pode mudar.",
+                          "A moedinha é o dinheiro. A pergunta é onde há um combinado.",
+                          "Na bolsa as pessoas trocam ações.",
                           ""
                         ]
                       }
@@ -7794,7 +7908,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Um passeio no parque com seis moedas. Vamos fazer um plano?",
+        "startingInstructions": "Um passeio no parque com seis moedinhas. Vamos fazer um plano?",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -7836,9 +7950,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Escolha um brinquedo e um lanche com seis moedas.",
+                    "prompt": "Escolha um brinquedo e um lanche com seis moedinhas.",
                     "hints": [
-                      "Compare as bolinhas. Qual brinquedo deixa mais moedas para o lanche?"
+                      "Compare as bolinhas. Qual brinquedo deixa mais moedinhas para o lanche?",
+                      "Os preços mudaram. Junte de novo o brinquedo e o lanche."
                     ],
                     "kind": "faisca_game",
                     "config": {
@@ -7846,7 +7961,7 @@
                       "steps": [
                         {
                           "mode": "plano",
-                          "ask": "Escolha um brinquedo e um lanche com seis moedas.",
+                          "ask": "Escolha um brinquedo e um lanche com seis moedinhas.",
                           "scene": [],
                           "coins": 6,
                           "options": [
@@ -7909,7 +8024,7 @@
                         },
                         {
                           "mode": "plano",
-                          "ask": "Os dois brinquedos ficaram uma moeda mais caros. Reveja seu plano.",
+                          "ask": "Os dois brinquedos ficaram uma moedinha mais caros. Reveja seu plano.",
                           "scene": [],
                           "coins": 6,
                           "options": [
@@ -7984,7 +8099,7 @@
                           "hint": "Confira o preço do brinquedo antes do lanche."
                         }
                       ],
-                      "explanation": "O novo plano coube nas seis moedas. Você abriu o baú!"
+                      "explanation": "O novo plano coube nas seis moedinhas. Você abriu o baú!"
                     }
                   }
                 },
@@ -8006,7 +8121,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O parque tem ingresso. Agora precisamos reservar uma moeda para entrar. Que plano leva brinquedo, lanche e ainda dá para entrar?",
+                    "prompt": "O parque tem ingresso. Ele custa uma moedinha. Que plano tem brinquedo e lanche e ainda deixa moedinha para entrar? Dois servem.",
                     "hints": ["Depois de escolher o lanche e o brinquedo, confira a entrada."],
                     "kind": "faisca_game",
                     "config": {
@@ -8014,7 +8129,7 @@
                       "steps": [
                         {
                           "mode": "comparar",
-                          "ask": "Que plano leva brinquedo, lanche e ainda dá para entrar?",
+                          "ask": "Que plano tem brinquedo e lanche e ainda deixa moedinha para entrar? Dois servem.",
                           "scene": [
                             {
                               "icon": "carteira",
@@ -8080,7 +8195,12 @@
                       "rules": [
                         {
                           "accepted": [[1], [2]],
-                          "hint": "Depois de escolher o lanche e o brinquedo, confira a entrada."
+                          "hint": "Depois de escolher o lanche e o brinquedo, confira a entrada.",
+                          "enganos": [
+                            "Ainda não. Bola e suco gastam seis. Faltou a entrada.",
+                            "Ainda não. Pipa e maçã gastam quatro. Sobram duas, e uma paga a entrada.",
+                            "Ainda não. Bola e maçã gastam cinco. A última paga a entrada."
+                          ]
                         }
                       ],
                       "explanation": "Seu plano inclui a entrada, o brinquedo e o lanche!"
@@ -8105,7 +8225,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Que plano com brinquedo e lanche deixa uma moeda livre depois da entrada?",
+                    "prompt": "Que plano com brinquedo e lanche deixa uma moedinha livre depois da entrada?",
                     "hints": [
                       "Separe a entrada e mais uma livre. O plano completo pode custar quatro."
                     ],
@@ -8115,7 +8235,7 @@
                       "steps": [
                         {
                           "mode": "comparar",
-                          "ask": "Que plano com brinquedo e lanche deixa uma moeda livre depois da entrada?",
+                          "ask": "Que plano com brinquedo e lanche deixa uma moedinha livre depois da entrada?",
                           "scene": [
                             {
                               "icon": "carteira",
@@ -8170,7 +8290,7 @@
                               ],
                               "label": "C",
                               "effect": "Livre 0",
-                              "speech": "Bola, maçã e ingresso usam todas as moedas."
+                              "speech": "Bola, maçã e ingresso usam todas as moedinhas."
                             }
                           ]
                         }
@@ -8232,7 +8352,7 @@
                             ]
                           }
                         ],
-                        "toyPrompt": "Que plano com brinquedo e lanche deixa uma moeda livre depois da entrada?"
+                        "toyPrompt": "Que plano com brinquedo e lanche deixa uma moedinha livre depois da entrada?"
                       }
                     },
                     "solution": {
@@ -8242,11 +8362,11 @@
                       "card": {
                         "answer": 1,
                         "reasons": [
-                          "Separe a entrada e mais uma livre. O plano completo pode custar quatro.",
+                          "Bola e suco gastam as seis. Não sobra para a entrada.",
                           "",
-                          "Separe a entrada e mais uma livre. O plano completo pode custar quatro.",
-                          "Separe a entrada e mais uma livre. O plano completo pode custar quatro.",
-                          "Separe a entrada e mais uma livre. O plano completo pode custar quatro."
+                          "Bola e maçã custam cinco. Com a entrada, não fica nenhuma livre.",
+                          "Neste plano não tem lanche.",
+                          "Neste plano não tem brinquedo."
                         ]
                       }
                     }

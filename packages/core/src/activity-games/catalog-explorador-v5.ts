@@ -11,10 +11,16 @@ import type { FaiscaCardOption, FaiscaGameConfig, FaiscaGameSolution } from './s
  */
 const round = (
   prompt: string,
-  hint: string,
+  /** A dica; com mais de uma parte na rodada, uma lista: a da primeira, a da segunda… */
+  hint: string | readonly string[],
   config: FaiscaGameConfig,
   solution: FaiscaGameSolution,
-): FaiscaCatalogRound => ({ prompt, hints: [hint], config, solution })
+): FaiscaCatalogRound => ({
+  prompt,
+  hints: typeof hint === 'string' ? [hint] : hint,
+  config,
+  solution,
+})
 
 const numbers = (...values: number[]): FaiscaCardOption[] =>
   values.map((value) => ({ kind: 'numero', value }))
@@ -35,8 +41,11 @@ export const EXPLORADOR_V5_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
     slug: 'dias-e-datas',
     rounds: [
       round(
-        'O Dedé diz: de 28 de abril a 3 de maio são 6 dias, porque são 6 datas. Vale sempre?',
-        'Conte os pulos, não os quadradinhos.',
+        'O Dedé diz: de 28 de abril a 3 de maio há 6 datas, mas só passam 5 dias. Está certo?',
+        [
+          'Conte os pulos, não os quadradinhos.',
+          'Olhe a data da partida. O sapo já tinha pulado ali?',
+        ],
         {
           mechanic: 'diasdatas',
           stage: 'objeto',
@@ -46,9 +55,7 @@ export const EXPLORADOR_V5_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
           firstWeekday: 3,
           placa: {
             quem: 'dede',
-            texto: 'de 28 de abril a 3 de maio são 6 dias, porque são 6 datas.',
-            sim: 'Vale sempre',
-            nao: 'Não vale',
+            texto: 'de 28 de abril a 3 de maio há 6 datas, mas só passam 5 dias.',
           },
           options: [5, 6, 7, 4],
           porque: {
@@ -64,11 +71,12 @@ export const EXPLORADOR_V5_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
           mechanic: 'diasdatas',
           answer: 5,
           whys: [
-            { value: 6, text: 'Esse é o do Dedé: ele contou as datas.' },
+            { value: 6, text: 'Seis são as datas. Conte os pulos de uma para a outra.' },
             { value: 7, text: 'Passou da chegada: pare no 3.' },
             { value: 4, text: 'Faltou um pulo: do 2 para o 3.' },
           ],
-          agree: 'Será? Pule de dia em dia, da partida até a chegada.',
+          agree: 'Isso! Agora mostre: pule de dia em dia até a chegada.',
+          falaCerta: true,
           porque: {
             certo: 1,
             falas: [
@@ -77,12 +85,15 @@ export const EXPLORADOR_V5_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
               'Todo mês começa no 1. O que conta são os pulos.',
             ],
           },
-          explanation: 'Seis datas, cinco pulos: passaram 5 dias.',
+          explanation: 'Seis datas, cinco pulos: passaram 5 dias. O Dedé acertou!',
         },
       ),
       round(
         'Da partida, 27 de maio, até a chegada, 4 de junho: quantos dias? Primeiro pule até o fim do mês.',
-        'Primeiro até o fim de maio. Depois o resto.',
+        [
+          'Primeiro até o fim de maio. Depois o resto.',
+          'Some os pulos de maio com os pulos de junho.',
+        ],
         {
           mechanic: 'diasdatas',
           stage: 'desenho',
@@ -94,7 +105,7 @@ export const EXPLORADOR_V5_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
           mechanic: 'diasdatas',
           answer: 8,
           whys: [
-            { value: 9, text: 'Contou as datas: são 9 datas e 8 pulos.' },
+            { value: 9, text: 'Nove são as datas. Conte os pulos de uma para a outra.' },
             { value: 7, text: 'Faltou um pulo: maio tem 31.' },
             { value: 23, text: 'Fez 27 − 4: o mês virou.' },
           ],
@@ -125,7 +136,7 @@ export const EXPLORADOR_V5_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
               '4 são as datas: 29, 30, 1 e 2. Os dias são os pulos.',
               '',
               'Fez 29 − 2: o mês virou.',
-              'São só 3 pulos: 30, 1 e 2.',
+              'Abril acaba no dia 30. Conte os pulos de novo.',
               '31 é quanto tem um mês grande.',
             ),
           },
@@ -138,8 +149,8 @@ export const EXPLORADOR_V5_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
     slug: 'ninguem-tem-contorno-menor',
     rounds: [
       round(
-        'A Debinha achou o 3 por 6, de contorno 18, e diz que é o menor. Prove: ache todos os retângulos com 18 quadradinhos.',
-        'Comece com largura 1.',
+        'Com 18 quadradinhos, faça todos os retângulos. Qual tem o menor contorno?',
+        ['Comece com largura 1.', 'Que larguras você testou? Falta alguma?'],
         {
           mechanic: 'perimetro',
           stage: 'objeto',
@@ -154,7 +165,7 @@ export const EXPLORADOR_V5_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
             itens: [
               'Achar um com 18 já prova',
               'Porque 18 é par',
-              'Testei todas as larguras até 3',
+              'Testei 1, 2 e 3. A 4 e a 5 não fecham, e a 6 repete a 3',
             ],
           },
         },
@@ -166,7 +177,7 @@ export const EXPLORADOR_V5_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
             falas: [
               'Achar um não prova. Precisa ver todos.',
               'Ser par não prova. A lista completa prova.',
-              'Contornos 38, 22 e 18. Testou todos: o 3 por 6 é o menor!',
+              'Os contornos são 38, 22 e 18. As larguras 4 e 5 não fecham, e a 6 repete o 3 por 6. O menor é 18!',
             ],
           },
           explanation: '1 por 18, 2 por 9 e 3 por 6: o menor contorno é 18.',
@@ -174,7 +185,10 @@ export const EXPLORADOR_V5_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
       ),
       round(
         'O retângulo 3 por 4 tem contorno 14. O Dedé diz: tirar um quadradinho sempre diminui o contorno. Vale sempre?',
-        'Experimente tirar o quadradinho de um canto.',
+        [
+          'Experimente tirar o quadradinho de um canto.',
+          'Conte os palitos que saíram e os que entraram.',
+        ],
         {
           mechanic: 'perimetro',
           stage: 'desenho',
@@ -229,7 +243,7 @@ export const EXPLORADOR_V5_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
               'Contou deitado e em pé como diferentes.',
               '12 são os quadradinhos.',
               '',
-              'Faltou um: 1 por 12, 2 por 6 e 3 por 4.',
+              'Faltou um. Teste as larguras 1, 2, 3 e 4.',
               'Com largura 5 sobra quadradinho: não fecha.',
             ),
           },

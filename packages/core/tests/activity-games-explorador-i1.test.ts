@@ -83,7 +83,7 @@ describe('catálogo do Explorador Intermediário, acampamento 1', () => {
         expect(parseFaiscaGameState(config, start)).toEqual(start)
         expect(isFaiscaGameAnswered(config, start)).toBe(false)
         expect(item.prompt.split(/\s+/).length).toBeLessThanOrEqual(24)
-        expect(item.hints).toHaveLength(1)
+        expect([1, 2, 3]).toContain(item.hints.length)
         const definition = ActivityInteractionDefinitionSchema.parse({
           version: ACTIVITY_INTERACTION_VERSION,
           kind: 'faisca_game',
@@ -224,17 +224,17 @@ describe('I02 · O trem que entra no túnel', () => {
     expect(() => check(item, { cars: 25 })).toThrow()
   })
 
-  test('R2 (conferir): o sapo anda 8 por jogada e para no 32; 40 é o do Dedé', () => {
+  test('R2 (conferir): o sapo anda 8 por jogada e para no 32; concordar com o Dedé pede para mostrar', () => {
     const item = at(2, 1)
     if (item.config.mechanic !== 'tunel') throw new Error('mecânica')
     expect(tunelSapo(item.config, 4)).toBe(32)
     expect(decides(item, {}, { veredito: 'certo' })).toBe(true)
     expect(check(item, { veredito: 'certo' })).toMatchObject({
       result: 'not_yet',
-      feedback: 'Faça as jogadas e veja onde ele para.',
+      feedback: 'Isso! Agora mostre: faça as 4 jogadas.',
     })
     expect(check(item, { veredito: 'errado', jogadas: 4, answer: 40 })).toMatchObject({
-      feedback: 'Esse é o do Dedé: ele esqueceu os escorregões.',
+      feedback: 'Faltaram os escorregões: em cada jogada ele volta 2.',
     })
     expect(check(item, { veredito: 'errado', jogadas: 4, answer: 32 })).toMatchObject({
       result: 'passed',

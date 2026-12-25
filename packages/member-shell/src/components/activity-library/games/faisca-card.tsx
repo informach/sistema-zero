@@ -46,7 +46,7 @@ export function FaiscaCardOptions({
       <legend className="sr-only">Escolha uma alternativa, de A até E</legend>
       <div className="flex justify-end">
         <ZappyOuvirButton
-          textos={[faiscaCardReading(card, eitherOf(config))]}
+          textos={[leituraDoCartao(config, card)]}
           rotulo="Ouvir as alternativas"
           style={alvoDoOuvir ? { height: alvoDoOuvir, minWidth: alvoDoOuvir } : undefined}
         />
@@ -86,6 +86,14 @@ export function FaiscaCardOptions({
       </div>
     </fieldset>
   )
+}
+
+/** As alternativas lidas em voz alta: “A, cinco. B, sete.” */
+export function leituraDoCartao(
+  config: FaiscaGameConfig,
+  card: NonNullable<FaiscaGameConfig['card']>,
+): string {
+  return faiscaCardReading(card, eitherOf(config))
 }
 
 /** Nas cadeiras (Avançado), duas pessoas na mesma alternativa se leem “A ou B”. */

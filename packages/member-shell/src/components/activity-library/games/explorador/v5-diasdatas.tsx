@@ -1,6 +1,7 @@
 'use client'
 
 import type { FaiscaGameConfigOf } from '@sistemazero/core/activity-games'
+import { exploradorPrimeiroAPlaca } from '@sistemazero/core/activity-games/explorador/base'
 import {
   viradaDiasDo,
   viradaNome,
@@ -11,6 +12,7 @@ import { type CSSProperties, type ReactNode, useState } from 'react'
 import { cn } from '../../../../lib/cn'
 import { em, extenso, maiuscula, Quadro, useRetrato } from './m1-pecas'
 import { CartaM5, M5_ANEL_ERRO, M5_COR, M5_NUNITO, M5_TEXTO, Sapo } from './m5-pecas'
+import { usePedidoDaVez } from './pedido-da-vez'
 import { PlacaConferir } from './placa-conferir'
 import { PainelPorque, porqueAberto } from './porque'
 import type { ExploradorGameProps } from './tipos'
@@ -273,6 +275,15 @@ function Calendario({
     ? 0
     : Math.max(0, ...lista0.map((c) => c.y - (L.meses[0].y0 + 4 * (L.ch + L.gy))))
 
+  usePedidoDaVez(
+    brinquedo || placaAberta
+      ? null
+      : chegou
+        ? 'Quantos dias se passaram?'
+        : config.placa
+          ? `Pule de dia em dia, do ${nomeDe(0, partida.day)} até a chegada.`
+          : null,
+  )
   const responder = (veredito: 'certo' | 'errado') => {
     if (bloqueado) return
     if (veredito === 'certo') {
@@ -285,7 +296,7 @@ function Calendario({
   const pular = () => {
     if (bloqueado) return
     if (placaAberta) {
-      onSay('Primeiro diga: vale sempre ou não vale?')
+      onSay(exploradorPrimeiroAPlaca(config.placa))
       return
     }
     if (pulos >= total) {
@@ -304,8 +315,7 @@ function Calendario({
       })
       const quantos = `${maiuscula(extenso(total))} ${total === 1 ? 'pulo' : 'pulos'}`
       onSay(`${quantos}: ${lista(dias)}! Volte ao cartão e escolha.`)
-    } else if (p === total)
-      onSay(`Pulo ${p}. Chegou no ${diasdatasNome(chegada)}! Quantos dias se passaram?`)
+    } else if (p === total) onSay(`Pulo ${p}. Chegou no ${diasdatasNome(chegada)}!`)
     else
       onSay(
         vira
@@ -316,7 +326,7 @@ function Calendario({
   const tocarDia = (offset: number) => {
     if (bloqueado) return
     if (placaAberta) {
-      onSay('Primeiro diga: vale sempre ou não vale?')
+      onSay(exploradorPrimeiroAPlaca(config.placa))
       return
     }
     if (offset > total) {
@@ -671,31 +681,19 @@ function Calendario({
           </BotaoCheio>
         ) : null}
         {verCartas ? (
-          <>
-            <span
-              style={{
-                ...BALOO,
-                ...(retrato ? em(8, 364, 350) : em(688, 392 + desce, 440)),
-                fontSize: retrato ? 19 : 26,
-                color: M5_COR.funda,
-              }}
-            >
-              Quantos dias se passaram?
-            </span>
-            <Cartas
-              options={config.options ?? []}
-              value={play.answer}
-              marks={marks}
-              disabled={bloqueado}
-              onPick={escolher}
-              left={retrato ? 8 : 596}
-              top={retrato ? 394 : 444 + desce}
-              w={retrato ? 80 : 116}
-              h={retrato ? 70 : 92}
-              gap={retrato ? 10 : 14}
-              fontSize={retrato ? 36 : 48}
-            />
-          </>
+          <Cartas
+            options={config.options ?? []}
+            value={play.answer}
+            marks={marks}
+            disabled={bloqueado}
+            onPick={escolher}
+            left={retrato ? 8 : 596}
+            top={retrato ? 394 : 444 + desce}
+            w={retrato ? 80 : 116}
+            h={retrato ? 70 : 92}
+            gap={retrato ? 10 : 14}
+            fontSize={retrato ? 36 : 48}
+          />
         ) : null}
         {placaAberta && config.placa ? (
           <div style={{ ...(retrato ? em(8, 282, 350) : em(24, 384 + desce, 1104)), zIndex: 35 }}>
@@ -782,6 +780,13 @@ function Reta({ config, play, disabled, marks, mode = 'play', onPlay, onDecide, 
   const etapa = play.etapa
   const n1 = diasA - partida.day
   const n2 = chegada.day
+  usePedidoDaVez(
+    etapa === 0
+      ? null
+      : etapa === 1
+        ? 'Agora pule até a chegada.'
+        : `Quantos dias se passaram, do ${diasdatasNome(partida)} até o ${diasdatasNome(chegada)}?`,
+  )
 
   /** O ponto `i` da reta: no retrato, o fim do mês abre também a 2ª linha (`seg`). */
   const pt = (i: number, seg: boolean) =>
@@ -812,8 +817,8 @@ function Reta({ config, play, disabled, marks, mode = 'play', onPlay, onDecide, 
     onPlay({ ...play, etapa: etapa + 1 })
     onSay(
       etapa === 0
-        ? `Do ${partida.day} ao ${diasA}: ${n1} dias. ${maiuscula(viradaNome(mesA))} acabou! Agora pule até a chegada.`
-        : `Do ${diasA} de ${viradaNome(mesA)} ao ${diasdatasNome(chegada)}: mais ${n2} dias. Quantos dias ao todo?`,
+        ? `Do ${partida.day} ao ${diasA}: ${n1} dias. ${maiuscula(viradaNome(mesA))} acabou!`
+        : `Do ${diasA} de ${viradaNome(mesA)} ao ${diasdatasNome(chegada)}: mais ${n2} dias.`,
     )
   }
   const escolher = (n: number) => {
@@ -833,29 +838,12 @@ function Reta({ config, play, disabled, marks, mode = 'play', onPlay, onDecide, 
   const nw = retrato ? 38 : 52
   const nh = retrato ? 26 : 36
   const x31 = R.x0 + iFim * R.u
-  const pergunta = (
-    <>
-      Da <b style={{ color: M5_COR.ilha }}>partida, {diasdatasNome(partida)}</b>, até a{' '}
-      <b style={{ color: VERDE }}>chegada, {diasdatasNome(chegada)}</b>: quantos dias?
-    </>
-  )
   const xPart = pt(iPart, false).x
   const pCheg = pt(iCheg, true)
 
   return (
     <div ref={medida} className="overflow-hidden">
       <Quadro largura={R.W} altura={R.H} fundo="transparent" borda={false}>
-        <span
-          style={{
-            ...BALOO,
-            ...(retrato ? em(8, 2, 350) : em(28, 8, 1096)),
-            fontSize: retrato ? 18 : 30,
-            lineHeight: 1.12,
-            color: TINTA,
-          }}
-        >
-          {pergunta}
-        </span>
         {retrato ? (
           <>
             <span style={{ ...em(10, R.y1 - 2, 346, 4), borderRadius: 2, background: TINTA }} />
@@ -1095,8 +1083,8 @@ function DiasdatasFigura({ config }: Readonly<{ config: Config }>) {
     { mes: 1, dias: viradaDiasDo(mesB), inicio: (inicioA + diasA) % 7 },
   ] as const
   const M = retrato
-    ? { cw: 44, ch: 22, g: 2, nfs: 14, hfs: 11, rx: 6, dx: 5, W: 342, H: 236 }
-    : { cw: 64, ch: 40, g: 4, nfs: 22, hfs: 15, rx: 10, dx: 9, W: 1104, H: 262 }
+    ? { cw: 44, ch: 22, g: 2, nfs: 14, hfs: 11, rx: 6, dx: 5, W: 342, Y: 54, H: 182 }
+    : { cw: 64, ch: 40, g: 4, nfs: 22, hfs: 15, rx: 10, dx: 9, W: 1104, Y: 80, H: 182 }
   /** Onde fica o bloco de cada mês (x, y) e qual é a 1ª semana desenhada. */
   const bloco = (mes: 0 | 1, linhas: number) =>
     retrato
@@ -1176,40 +1164,22 @@ function DiasdatasFigura({ config }: Readonly<{ config: Config }>) {
       </text>
     )),
   )
-  const linhasTexto: readonly { y: number; texto: string }[] = retrato
-    ? [
-        { y: 22, texto: `${quem} começou dia ${diasdatasNome(partida)}` },
-        { y: 42, texto: `e acabou dia ${diasdatasNome(chegada)}. Quantos dias` },
-        { y: 62, texto: 'se passaram do começo ao fim?' },
-      ]
-    : [
-        { y: 40, texto: q1 },
-        { y: 74, texto: q2 },
-      ]
   return (
     <div ref={medida} className="overflow-hidden">
       <svg
         role="img"
         aria-label={label}
-        viewBox={`0 0 ${M.W} ${M.H}`}
+        viewBox={`0 ${M.Y} ${M.W} ${M.H}`}
         className="mx-auto block h-auto w-full"
         style={{ maxWidth: M.W }}
       >
-        <rect width={M.W} height={M.H} rx={retrato ? 18 : 22} style={{ fill: M5_COR.fundo }} />
-        {linhasTexto.map(({ y, texto }) => (
-          <text
-            key={y}
-            x={M.W / 2}
-            y={y}
-            textAnchor="middle"
-            fontWeight="900"
-            fontSize={retrato ? 15 : 26}
-            fill={TINTA}
-            style={{ fontFamily: M5_NUNITO }}
-          >
-            {texto}
-          </text>
-        ))}
+        <rect
+          y={M.Y}
+          width={M.W}
+          height={M.H}
+          rx={retrato ? 18 : 22}
+          style={{ fill: M5_COR.fundo }}
+        />
         {cabecalho}
         {celulasFig}
         {nomes}

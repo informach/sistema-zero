@@ -10,7 +10,7 @@ import {
   faiscaPicturePlural,
   faiscaPointInStroke,
 } from '@sistemazero/core/activity-games'
-import { CircleDashed, Eraser, Eye, Undo2 } from 'lucide-react'
+import { Check, CircleDashed, Eraser, Undo2 } from 'lucide-react'
 import { type PointerEvent, useEffect, useRef, useState } from 'react'
 import { cn } from '../../../lib/cn'
 import {
@@ -97,7 +97,7 @@ export function DesenhoGame({
   const gesto = useRef<{ dedo: number; traco: Traco } | null>(null)
   const [drawing, setDrawing] = useState<Traco | null>(null)
   const [chosen, setChosen] = useState<string[]>([])
-  /** Depois do Mostrar, a pergunta de quantas sobraram fica na tela. */
+  /** Depois do Conferir, a pergunta de quantas sobraram fica na tela. */
   const [showed, setShowed] = useState(false)
   const groups = config.rule.kind === 'grupos'
   const rule = config.rule
@@ -135,6 +135,15 @@ export function DesenhoGame({
     }
     return { used, pairs }
   }
+  /** O que falta para a rodinha, com o nome da figura e o tamanho do grupo. */
+  const daRodinha = config.items[0]?.picture ?? 'estrela'
+  const quantasNaRodinha =
+    rule.kind === 'grupos' && rule.size === 2
+      ? faiscaPictureIsFeminine(daRodinha)
+        ? 'duas'
+        : 'dois'
+      : 'três'
+  const faltaRodinha = `Falta fazer uma rodinha. Toque em ${quantasNaRodinha} ${faiscaPicturePlural(daRodinha)}.`
   const countOf = (picture: string) =>
     config.items.filter((item) => item.picture === picture).length
   const fewer = rule.kind === 'pares' && countOf(rule.from) > countOf(rule.to) ? 'to' : 'from'
@@ -350,8 +359,9 @@ export function DesenhoGame({
           <GameButton
             label="Fazer uma rodinha em volta das escolhidas"
             tone="green"
-            disabled={disabled || chosen.length === 0}
+            disabled={disabled}
             onClick={() => {
+              if (chosen.length === 0) return onSay(faltaRodinha)
               const points = chosen
                 .map((id) => config.items.find((item) => item.id === id))
                 .flatMap((item) => (item ? [[item.x, item.y] as Point] : []))
@@ -380,16 +390,17 @@ export function DesenhoGame({
         </GameButton>
         {groups && mode === 'play' ? (
           <GameButton
-            label="Mostrar"
+            label="Conferir"
             tone="green"
-            disabled={disabled || play.strokes.length === 0}
+            disabled={disabled}
             onClick={() => {
+              if (play.strokes.length === 0) return onSay(faltaRodinha)
               setShowed(true)
               ;(onDecide ?? onPlay)(play)
             }}
             className="px-6 text-xl"
           >
-            <Eye className="size-7" aria-hidden="true" /> Mostrar
+            <Check className="size-7" aria-hidden="true" /> Conferir
           </GameButton>
         ) : null}
       </div>

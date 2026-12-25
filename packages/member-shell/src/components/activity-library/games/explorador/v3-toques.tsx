@@ -1,10 +1,12 @@
 'use client'
 
 import type { FaiscaGameConfigOf } from '@sistemazero/core/activity-games'
+import { exploradorPrimeiroAPlaca } from '@sistemazero/core/activity-games/explorador/base'
 import { exploradorToquesTempo } from '@sistemazero/core/activity-games/explorador/v3'
 import { type ReactNode, useState } from 'react'
 import { cn } from '../../../../lib/cn'
 import { em, I3_TEXTO, I3Cartas, I3Figura, I3Texto, useRetrato } from './i3-pecas'
+import { usePedidoDaVez } from './pedido-da-vez'
 import { PlacaConferir } from './placa-conferir'
 import type { ExploradorGameProps } from './tipos'
 import { V3_COR, V3Camada, V3Palco, V3Porque } from './v3-pecas'
@@ -20,7 +22,6 @@ import { V3_COR, V3Camada, V3Palco, V3Porque } from './v3-pecas'
 
 type Config = FaiscaGameConfigOf<'toques'>
 
-const PRIMEIRO = 'Primeiro diga: vale sempre ou não vale?'
 const PISCA = 'fg-m3-pisca'
 
 function Sino() {
@@ -213,7 +214,7 @@ function SinoJogo({
 
   const tocarSino = () => {
     if (placaAberta) {
-      onSay(PRIMEIRO)
+      onSay(exploradorPrimeiroAPlaca(config.placa))
       return
     }
     if (play.n >= N) {
@@ -236,7 +237,7 @@ function SinoJogo({
       )
       return
     }
-    onSay(`${N} toques! Quanto tempo do primeiro ao último toque?`)
+    onSay(`${N} toques!`)
   }
   const escolher = (n: number) => {
     if (play.escolha === tempo) {
@@ -257,6 +258,13 @@ function SinoJogo({
     ? { vert: true, eixo: 218, a: 22, b: 298, iw: 72, nw: 36, tw: 0, th: 0, ny: 0, iy: 0 }
     : { vert: false, eixo: 298, a: 86, b: 1066, iw: 104, nw: 44, tw: 10, th: 30, ny: 36, iy: 80 }
   const cheio = objeto && play.n === N
+  usePedidoDaVez(
+    cheio
+      ? 'Quanto tempo passa do primeiro ao último toque?'
+      : objeto && !placaAberta
+        ? `Toque o sino ${N} vezes e conte os intervalos.`
+        : null,
+  )
   const info = objeto
     ? emPe
       ? `${D} s entre um toque e o próximo`
@@ -334,35 +342,22 @@ function SinoJogo({
         </>
       )}
       {cheio ? (
-        <>
-          <I3Texto
-            nunito
-            tamanho={L.perg.fs}
-            style={{
-              ...em(L.perg.x, L.perg.y, L.perg.w),
-              lineHeight: 1.25,
-              ...(emPe ? { textAlign: 'center' as const } : {}),
-            }}
-          >
-            Quanto tempo do primeiro ao último toque?
-          </I3Texto>
-          {config.cartas ? (
-            <div style={{ ...em(L.cartas.x, L.cartas.y), zIndex: 30 }}>
-              <I3Cartas
-                options={config.cartas}
-                value={play.escolha}
-                marks={marks}
-                disabled={disabled}
-                label="Quanto tempo do primeiro ao último toque?"
-                onPick={escolher}
-                w={L.cartas.w}
-                h={L.cartas.h}
-                fonte={L.cartas.fs}
-                gap={L.cartas.gap}
-              />
-            </div>
-          ) : null}
-        </>
+        config.cartas ? (
+          <div style={{ ...em(L.cartas.x, L.cartas.y), zIndex: 30 }}>
+            <I3Cartas
+              options={config.cartas}
+              value={play.escolha}
+              marks={marks}
+              disabled={disabled}
+              label="Quanto tempo do primeiro ao último toque?"
+              onPick={escolher}
+              w={L.cartas.w}
+              h={L.cartas.h}
+              fonte={L.cartas.fs}
+              gap={L.cartas.gap}
+            />
+          </div>
+        ) : null
       ) : null}
       {placaAberta && config.placa ? (
         <V3Camada x={L.placa.x} y={L.placa.y} w={L.placa.w} z={35}>
@@ -414,19 +409,14 @@ function Tabela({
       return
     }
     const vistas = play.vistas.includes(k) ? play.vistas : [...play.vistas, k]
-    const fim = linhas.every((_, i) => vistas.includes(i))
     onPlay({ ...play, vistas })
-    onSay(
-      `${n} toques, ${n - 1} ${n === 2 ? 'intervalo.' : 'intervalos.'}${fim ? ` E com ${longe} toques, quantos intervalos?` : ''}`,
-    )
+    onSay(`${n} toques, ${n - 1} ${n === 2 ? 'intervalo.' : 'intervalos.'}`)
   }
   const escolherLonge = (n: number) => {
     if (n === longe - 1) {
       setAtual(null)
       onPlay({ ...play, longe: n, escolha: null })
-      onSay(
-        `Sempre um a menos: ${longe - 1}! Um sinal toca ${N} vezes, de ${D} em ${D} segundos. Quanto tempo?`,
-      )
+      onSay(`Sempre um a menos: ${longe - 1}!`)
       return
     }
     decidir({ ...play, longe: n, escolha: null })
@@ -471,8 +461,9 @@ function Tabela({
     etapa === 2
       ? `E com ${longe} toques, quantos intervalos?`
       : etapa === 3
-        ? `Um sinal toca ${N} vezes, de ${D} em ${D} segundos. Quanto tempo?`
+        ? `Um sinal toca ${N} vezes, de ${D} em ${D} segundos. Quanto tempo passa do primeiro ao último toque?`
         : ''
+  usePedidoDaVez(perg || null)
   const cartas = etapa === 2 ? config.cartasLonge : etapa === 3 ? config.cartas : undefined
   return (
     <V3Palco medida={medida} emPe={emPe}>
@@ -545,18 +536,6 @@ function Tabela({
           </button>
         )
       })}
-      {perg ? (
-        <I3Texto
-          nunito
-          tamanho={emPe ? 18 : 24}
-          style={{
-            ...(emPe ? { ...em(8, 320, 350), textAlign: 'center' as const } : em(46, 388, 400)),
-            lineHeight: 1.25,
-          }}
-        >
-          {perg}
-        </I3Texto>
-      ) : null}
       {cartas ? (
         <div style={{ ...(emPe ? em(8, 372) : em(476, 394)), zIndex: 30 }}>
           <I3Cartas
@@ -589,35 +568,8 @@ export function figuraToques(config: Config): ReactNode {
       : ([80, 104, 130, 300, 1000, 180, 24, 22] as const)
     const st = (b - a) / (N - 1)
     const m0 = a + st / 2
-    const linhas = cel
-      ? [
-          `Um sinal toca ${N} vezes, com ${D} segundos`,
-          'entre um toque e o próximo. Quanto',
-          'tempo passa do primeiro ao último',
-          'toque?',
-        ]
-      : [
-          `Um sinal toca ${N} vezes, com ${D} segundos entre um toque e o próximo.`,
-          'Quanto tempo passa do primeiro ao último toque?',
-        ]
     return (
       <>
-        {linhas.map((l, i) => (
-          <text
-            key={l}
-            x={cel ? 171 : 552}
-            y={cel ? 20 + i * 19 : 38 + i * 36}
-            textAnchor="middle"
-            style={{
-              fontFamily: 'var(--font-nunito, Nunito), sans-serif',
-              fontWeight: 900,
-              fontSize: cel ? 15 : 26,
-              fill: (cel ? i >= 2 : i === 1) ? '#3a1a9e' : '#0f1a33',
-            }}
-          >
-            {l}
-          </text>
-        ))}
         <svg x={bx} y={by} width={bs} height={bs} viewBox="0 0 64 64">
           <Sino />
         </svg>
@@ -662,6 +614,7 @@ export function figuraToques(config: Config): ReactNode {
   }
   return (
     <I3Figura
+      topo={[76, 87]}
       label={`Um sinal toca ${N} vezes, com ${D} segundos entre um toque e o próximo. Quanto tempo passa do primeiro ao último toque? Desenho: o sino e uma linha do tempo com ${N} marcas.`}
       largo={desenho(false)}
       retrato={desenho(true)}

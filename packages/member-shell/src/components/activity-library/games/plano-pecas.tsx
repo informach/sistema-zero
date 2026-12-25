@@ -16,6 +16,39 @@ const extras = {
       <path d="M60 57v7" stroke="#8a5a1c" />
     </g>
   ),
+  /** A volta para casa. O carrinho é só brinquedo. */
+  onibus: (
+    <g>
+      <path d="M8 34q0-14 14-14h78q12 0 12 14v56H8Z" fill="#ffc928" />
+      <path d="M8 74h104v16H8z" fill="#eda91c" />
+      <path d="M8 74h104" stroke="#fff3c4" strokeWidth="5" />
+      <rect x="16" y="32" width="22" height="26" rx="5" fill="#bfe3ff" />
+      <rect x="44" y="32" width="22" height="26" rx="5" fill="#bfe3ff" />
+      <rect x="73" y="32" width="26" height="50" rx="5" fill="#e6f1ff" />
+      <path d="M86 32v50" stroke="#8aa0c2" />
+      <circle cx="33" cy="92" r="14" fill="#24345c" />
+      <circle cx="33" cy="92" r="6" fill="#c3d0e4" />
+      <circle cx="86" cy="92" r="14" fill="#24345c" />
+      <circle cx="86" cy="92" r="6" fill="#c3d0e4" />
+    </g>
+  ),
+  /** A entrega: a moto com a caixa atrás. */
+  moto: (
+    <g>
+      <rect x="6" y="18" width="46" height="42" rx="7" fill="#dcae6e" />
+      <path d="M6 32h46" stroke="#a9763a" />
+      <path d="M22 18h14v18H22z" fill="#f3d58a" />
+      <path d="M14 66h50q10 0 14-10l4-12h10l10 34" stroke="#ef4444" strokeWidth="13" />
+      <path d="M80 40V26h16" stroke="#24345c" strokeWidth="8" />
+      <path d="M34 64h32q-2 12-14 12H34Z" fill="#24345c" />
+      <circle cx="28" cy="92" r="18" fill="#24345c" />
+      <circle cx="28" cy="92" r="8" fill="#c3d0e4" />
+      <circle cx="98" cy="92" r="18" fill="#24345c" />
+      <circle cx="98" cy="92" r="8" fill="#c3d0e4" />
+      <path d="M46 92h34" stroke="#8aa0c2" strokeWidth="8" />
+      <circle cx="96" cy="48" r="6" fill="#ffc928" />
+    </g>
+  ),
   ingresso: (
     <g transform="rotate(-14 60 60)">
       <path d="M8 27h104v20a13 13 0 0 0 0 26v20H8V73a13 13 0 0 0 0-26Z" fill="#ffb02e" />
@@ -261,7 +294,7 @@ export function Preco({ value, day = false }: { value: number; day?: boolean }) 
       <b>{value}</b>
       {!day && (
         <>
-          <span className="sr-only">{value === 1 ? ' moeda' : ' moedas'}</span>
+          <span className="sr-only">{value === 1 ? ' moedinha' : ' moedinhas'}</span>
           {dots.slice(0, value).map((n) => (
             <i key={n} />
           ))}

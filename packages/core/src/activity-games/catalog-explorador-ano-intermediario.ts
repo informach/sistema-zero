@@ -144,7 +144,10 @@ const JOGOS: readonly (readonly [string, readonly RodadaEscrita[]])[] = [
       ],
       [
         'De 203, tire 85. Não há dezenas: abra 1 centena.',
-        'A centena vira 10 dezenas. Abra uma delas em 10 unidades.',
+        [
+          'A centena vira 10 dezenas. Abra uma delas em 10 unidades.',
+          'Junte o que saiu com o que sobrou. Tem que voltar ao 203.',
+        ],
         rodadaDoAno(
           {
             tipo: 'blocos',
@@ -208,7 +211,7 @@ const JOGOS: readonly (readonly [string, readonly RodadaEscrita[]])[] = [
       ],
       [
         'Monte 4 vezes 3.',
-        'Quatro fileiras com 3 em cada uma.',
+        ['Quatro fileiras com 3 em cada uma.', '8 fileiras são duas vezes 4 fileiras.'],
         rodadaDoAno(
           { tipo: 'grupos', figura: 'flor', grupos: 4, cada: 3, mexe: 'ambos' },
           'Isso! O dobro de fileiras dá o dobro do total: 24.',
@@ -265,7 +268,10 @@ const JOGOS: readonly (readonly [string, readonly RodadaEscrita[]])[] = [
       ],
       [
         'Invente um problema para a conta 30 dividido por 5.',
-        'O total vem primeiro. Depois, em quantas partes repartir.',
+        [
+          'O total vem primeiro. Depois, em quantas partes repartir.',
+          'Junte as 5 partes iguais. Tem que voltar ao 30.',
+        ],
         rodadaDoAno(
           {
             tipo: 'problema',
@@ -334,7 +340,10 @@ const JOGOS: readonly (readonly [string, readonly RodadaEscrita[]])[] = [
       ],
       [
         'Agora a mesma barra tem 10 partes iguais. Pinte a décima parte.',
-        'Mais partes na mesma barra: cada uma fica maior ou menor?',
+        [
+          'Décima parte: uma das dez partes iguais.',
+          'Mais partes na mesma barra: cada uma fica maior ou menor?',
+        ],
         rodadaDoAno(
           { tipo: 'pintar', forma: 'barra', partes: 10, alvo: 1 },
           'Isso! A quinta parte é maior. Cortar em mais partes deixa cada uma menor.',
@@ -398,7 +407,10 @@ const JOGOS: readonly (readonly [string, readonly RodadaEscrita[]])[] = [
       ],
       [
         'Só faces planas ou com parte redonda? Separe os sólidos.',
-        'Passe o dedo em volta. Ele faz curva?',
+        [
+          'Passe o dedo em volta. Ele faz curva?',
+          'Conte a base e depois os triângulos em volta dela.',
+        ],
         rodadaDoAno(
           {
             tipo: 'separar',
@@ -470,7 +482,10 @@ const JOGOS: readonly (readonly [string, readonly RodadaEscrita[]])[] = [
       ],
       [
         'Deslize a figura 4 casas para a direita e 1 para baixo.',
-        'Leve uma casa por vez, sempre com o mesmo caminho.',
+        [
+          'Leve uma casa por vez, sempre com o mesmo caminho.',
+          'Compare as duas: o tamanho e a forma mudaram?',
+        ],
         rodadaDoAno(
           {
             tipo: 'malha',
@@ -538,7 +553,7 @@ const JOGOS: readonly (readonly [string, readonly RodadaEscrita[]])[] = [
       ],
       [
         'Dobrei o papel ao meio e fiz 3 furos. Marque os furos do outro lado.',
-        'Conte as casas de cada furo até a dobra.',
+        ['Conte as casas de cada furo até a dobra.', 'Conte os furos dos dois lados da dobra.'],
         rodadaDoAno(
           { tipo: 'malha', modo: 'dobra', colunas: 8, linhas: 4, modelo: [3, 9, 26], eixo: 'v' },
           'Isso! Cada furo aparece duas vezes: 3 viram 6.',
@@ -595,7 +610,10 @@ const JOGOS: readonly (readonly [string, readonly RodadaEscrita[]])[] = [
       ],
       [
         'É de tarde. Leia os ponteiros e acerte o relógio digital.',
-        'O ponteiro pequeno está quase no 5. O grande está no 10.',
+        [
+          'O ponteiro pequeno está quase no 5. O grande está no 10.',
+          'Depois do meio-dia, tire 12 das horas.',
+        ],
         rodadaDoAno(
           {
             tipo: 'relogio',
@@ -650,7 +668,7 @@ const JOGOS: readonly (readonly [string, readonly RodadaEscrita[]])[] = [
     [
       [
         'Iguale a balança: 2 quilos e 500 gramas.',
-        'Meio quilo são 500 gramas.',
+        ['Meio quilo são 500 gramas.', 'Um quilo tem 1000 gramas. E dois quilos?'],
         rodadaDoAno(
           {
             tipo: 'medidas',
@@ -659,20 +677,23 @@ const JOGOS: readonly (readonly [string, readonly RodadaEscrita[]])[] = [
             rotulo: '2 kg e 500 g',
             pecas: pecas([1000, '1 kg'], [500, '500 g']),
           },
-          'Isso! 1 grama tem 1000 miligramas. O sal de um biscoito é tão pouco que vem em miligramas.',
+          'Isso! 2 quilos são 2000 gramas. Com mais 500, são 2500 gramas.',
           {
-            depois: 'No rótulo do biscoito, quanto sal faz sentido?',
+            depois: 'Quantos gramas pesa o pacote de 2 quilos e meio?',
             cartas: [
-              ['90 quilos', 'Noventa quilos é o peso de uma pessoa grande.'],
-              ['90 gramas', 'Seriam muitas colheradas de sal num biscoito.'],
-              ['90 miligramas', ''],
+              ['250', 'Um quilo só já tem 1000 gramas.'],
+              ['2005', 'Meio quilo são 500 gramas, não 5.'],
+              ['2500', ''],
             ],
           },
         ),
       ],
       [
         'Junte fitas até ficar do tamanho de 5 centímetros.',
-        'Cada centímetro tem 10 milímetros.',
+        [
+          'Junte uma fita de cada vez, até chegar ao fim da medida.',
+          'Cada centímetro tem 10 milímetros. Conte de 10 em 10.',
+        ],
         rodadaDoAno(
           {
             tipo: 'medidas',
@@ -739,16 +760,16 @@ const JOGOS: readonly (readonly [string, readonly RodadaEscrita[]])[] = [
       ],
       [
         'Ponha 8 bolas. Verde pode sair, mas com menos chance que azul.',
-        'Menos chance não é nenhuma.',
+        ['Menos chance não é nenhuma.', 'Conte as bolas de cada cor.'],
         rodadaDoAno(
           { tipo: 'saco', cores: ['azul', 'verde'], total: 8, regra: 'menos', cor: 1 },
-          'Isso! Improvável quase nunca acontece. Impossível não pode acontecer.',
+          'Isso! Há mais bolas azuis. Com 99 azuis e 1 verde, sair a verde seria improvável: quase nunca acontece.',
           {
-            depois: 'Num pote com 99 bolas verdes e 1 azul, sair azul é…',
+            depois: 'Neste saco, qual cor tem mais chance?',
             cartas: [
-              ['impossível', 'Há uma azul no pote. Ela pode sair.'],
-              ['muito provável', 'Quase todas são verdes.'],
-              ['improvável', ''],
+              ['verde', 'Há menos bolas verdes do que azuis.'],
+              ['as duas igual', 'Seria igual com o mesmo número de bolas das duas cores.'],
+              ['azul', ''],
             ],
           },
         ),
@@ -787,7 +808,10 @@ const JOGOS: readonly (readonly [string, readonly RodadaEscrita[]])[] = [
     [
       [
         'Quantas crianças do 3º ano escolheram peixe? Toque no número da tabela.',
-        'Siga a linha do peixe e a coluna do 3º ano até elas se encontrarem.',
+        [
+          'Siga a linha do peixe e a coluna do 3º ano até elas se encontrarem.',
+          'Ache os dois números na coluna do 3º ano. Quanto falta de um para o outro?',
+        ],
         rodadaDoAno(
           {
             tipo: 'tabela',
@@ -813,7 +837,10 @@ const JOGOS: readonly (readonly [string, readonly RodadaEscrita[]])[] = [
       ],
       [
         'A turma votou na fruta do lanche. Monte o gráfico.',
-        'Não escolheu banana: escolheu outra fruta.',
+        [
+          'Conte uma fruta de cada vez.',
+          'Não escolheu banana: escolheu outra fruta. Some as outras.',
+        ],
         rodadaDoAno(
           {
             tipo: 'pesquisa',
@@ -890,7 +917,10 @@ const JOGOS: readonly (readonly [string, readonly RodadaEscrita[]])[] = [
       ],
       [
         'Trace o caminho da entrada até a saída. Passe pelo bebedouro e pela mesa.',
-        'Toque num quadradinho vizinho de cada vez e desvie das árvores.',
+        [
+          'Toque num quadradinho vizinho de cada vez e desvie das árvores.',
+          'Comece no bebedouro e ande até a mesa. Para que lados você foi?',
+        ],
         rodadaDoAno(
           {
             tipo: 'planta',

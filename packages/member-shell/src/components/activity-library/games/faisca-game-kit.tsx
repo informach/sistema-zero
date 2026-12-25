@@ -52,7 +52,7 @@ export type FaiscaGameProps<M extends FaiscaGameMechanic> = Readonly<{
   marks: ReadonlySet<string>
   onPlay: (play: FaiscaGamePlayOf<M>) => void
   /**
-   * O botão que decide a rodada (Voar!, Mostrar, Pronto!, Medir com dois blocos): muda a jogada e
+   * O botão que decide a rodada (Voar!, Conferir, Medir com dois blocos): muda a jogada e
    * confere na hora. Fora de um palco que confere, é o mesmo que `onPlay`.
    */
   onDecide?: (play: FaiscaGamePlayOf<M>) => void

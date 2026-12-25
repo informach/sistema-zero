@@ -110,7 +110,7 @@ describe('catálogo do Explorador Avançado, acampamento 2', () => {
         expect(faiscaGameHasCheckButton(config)).toBe(
           config.mechanic === 'nivelar' && 'stage' in config && config.stage === 'objeto',
         )
-        expect(item.hints).toHaveLength(1)
+        expect([1, 2, 3]).toContain(item.hints.length)
         expect(item.prompt.length).toBeLessThanOrEqual(130)
         const definition = ActivityInteractionDefinitionSchema.parse({
           version: ACTIVITY_INTERACTION_VERSION,
@@ -168,7 +168,7 @@ describe('V05 Medidas que não brigam', () => {
     expect(decides(item, {}, { veredito: 'errado' })).toBe(false)
     expect(check(item, {})).toMatchObject({
       result: 'not_yet',
-      feedback: 'Primeiro responda: o que o Dedé diz vale sempre?',
+      feedback: 'Primeiro diga: está certo ou não está?',
     })
   })
 
@@ -293,7 +293,7 @@ describe('V06 A ordem dos giros', () => {
     })
     expect(decides(item, {}, { veredito: 'errado' })).toBe(false)
     expect(check(item, {})).toMatchObject({
-      feedback: 'Primeiro responda: o que a Debinha diz vale sempre?',
+      feedback: 'Primeiro diga: está certo ou não está?',
     })
     expect(check(item, { veredito: 'errado', feitos: [1, 0] })).toMatchObject({
       feedback: 'Termine o caminho A.',
@@ -313,8 +313,8 @@ describe('V06 A ordem dos giros', () => {
       { veredito: 'errado', feitos: [2, 2] },
       2,
       0,
-      'Não precisa: um só caso já mostra que não é sempre.',
-      "Girar e espelhar: bico para baixo. Espelhar e girar: bico para cima. Um caso derruba o 'sempre'!",
+      'Não precisa: um caso diferente já mostra que não é igual.',
+      'Girar e espelhar: bico para baixo. Espelhar e girar: bico para cima. Não é igual!',
     )
     expect(check(item, { veredito: 'errado', feitos: [2, 2], porque: 1 })).toMatchObject({
       feedback: 'Com um círculo daria igual. A bota mostra para onde virou.',
@@ -452,7 +452,7 @@ describe('V08 Nivelar ou pegar a do meio', () => {
       feedback: 'Será? Nivele de novo e olhe a do meio.',
     })
     expect(check(item, e2)).toMatchObject({
-      feedback: 'Primeiro responda: o que o Dedé diz vale sempre?',
+      feedback: 'Primeiro diga: vale sempre ou não vale?',
     })
     const solto = { ...e2, veredito: 'errado' }
     expect(decides(item, e2, solto)).toBe(false)

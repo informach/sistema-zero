@@ -152,18 +152,9 @@ export function AlgarismosGame({
     mode === 'play' &&
     formado !== null &&
     formado === extremo(config.cards, config.goal)
-  const forte = config.goal === 'maior' ? 'MAIOR' : 'MENOR'
 
   return (
     <div className="flex flex-wrap items-start justify-center gap-x-10 gap-y-4">
-      <p className="m-0 w-[270px] max-w-full pt-6" style={{ ...M5_TEXTO, fontSize: 34 }}>
-        <span style={{ color: M5_COR.tinta }}>Forme o </span>
-        <b style={{ color: M5_COR.ilha }}>{forte}</b>
-        <span style={{ color: M5_COR.tinta }}>
-          {' '}
-          {config.stage === 'objeto' ? 'número com duas cartas.' : 'número de dois algarismos.'}
-        </span>
-      </p>
       <Encolhe largura={BANDEJA_L} altura={36 + CASA_A + 28 + BANDEJA_A}>
         <div className="flex flex-col items-center" style={{ width: BANDEJA_L }}>
           <div className="flex gap-[30px]">
@@ -289,19 +280,9 @@ export function algarismosCartao(config: Config) {
   const inicio = 552 - (config.cards.length * 150 - 30) / 2
   return (
     <QuadroM5
+      topo={47}
       label={`${config.cards.length === 3 ? 'Três' : config.cards.length} cartas. ${pergunta}`}
     >
-      <text
-        x="552"
-        y="46"
-        textAnchor="middle"
-        fontWeight="900"
-        fontSize="28"
-        fill={M5_COR.tinta}
-        style={{ fontFamily: M5_NUNITO }}
-      >
-        {pergunta}
-      </text>
       {config.cards.map((value, i) => (
         <g
           // biome-ignore lint/suspicious/noArrayIndexKey: cartas na ordem

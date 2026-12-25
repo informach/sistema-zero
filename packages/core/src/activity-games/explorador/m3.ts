@@ -689,13 +689,13 @@ const cobrir = defineExplorador(
       if (config.stage === 'desenho') {
         const figures = config.figures ?? []
         if (play.pick === null)
-          return xnotYet('Toque em Esta embaixo da figura que ocupa mais lugar.', 'Sem escolha.')
+          return xnotYet('Toque no nome da figura que ocupa mais lugar.', 'Sem escolha.')
         const chosen = figures[play.pick]
         const other = figures[1 - play.pick]
         const summary = `Escolheu a ${chosen?.name ?? ''}; contou ${play.counted.length} quadradinhos.`
         if (play.pick === solution.answer) return xok(solution.explanation, summary)
         return xnotYet(
-          `A ${chosen?.name} parece maior, mas conte os quadradinhos: ela tem ${chosen?.cells.length}, a ${other?.name} tem ${other?.cells.length}.`,
+          `A ${chosen?.color} parece maior, mas conte os quadradinhos: ela tem ${chosen?.cells.length}, a ${other?.color} tem ${other?.cells.length}.`,
           summary,
           ['contar', `figura-${play.pick}`],
         )

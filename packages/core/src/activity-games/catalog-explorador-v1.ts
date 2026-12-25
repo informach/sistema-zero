@@ -13,10 +13,16 @@ import type { FaiscaCardOption, FaiscaGameConfig, FaiscaGameSolution } from './s
  */
 const round = (
   prompt: string,
-  hint: string,
+  /** A dica; com mais de uma parte na rodada, uma lista: a da primeira, a da segunda… */
+  hint: string | readonly string[],
   config: FaiscaGameConfig,
   solution: FaiscaGameSolution,
-): FaiscaCatalogRound => ({ prompt, hints: [hint], config, solution })
+): FaiscaCatalogRound => ({
+  prompt,
+  hints: typeof hint === 'string' ? [hint] : hint,
+  config,
+  solution,
+})
 
 const numbers = (...values: number[]): FaiscaCardOption[] =>
   values.map((value) => ({ kind: 'numero', value }))
@@ -40,7 +46,10 @@ export const EXPLORADOR_V1_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
     rounds: [
       round(
         'Forme todos os números de três algarismos, sem repetir carta. Guarde cada um no álbum.',
-        'Ponha o 5 na frente e ache os dois números. Depois o 6.',
+        [
+          'Ponha o 5 na frente e ache os dois números. Depois o 6.',
+          'O zero pode ir na frente? Conte os jeitos para cada carta da frente.',
+        ],
         {
           mechanic: 'naofalta',
           stage: 'objeto',
@@ -69,7 +78,10 @@ export const EXPLORADOR_V1_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
       ),
       round(
         'O 1 099 ganha mais 1. O Dedé diz: somar 1 sempre muda só o algarismo das unidades. Vale sempre?',
-        'Dez pontos não cabem nas unidades. E dez barras?',
+        [
+          'Dez pontos não cabem nas unidades. E dez barras?',
+          'Olhe as casas que estavam com 9 antes de somar 1.',
+        ],
         {
           mechanic: 'naofalta',
           stage: 'desenho',
@@ -131,7 +143,7 @@ export const EXPLORADOR_V1_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
             reasons: reasons(
               'Seis seria sem o zero. O zero não pode ir na frente.',
               '',
-              'Faltou um: dois com 3 na frente e dois com 4.',
+              'Faltou um. Conte os que começam com 3 e os que começam com 4.',
               'Esses são só os que começam com 3.',
               'Assim repetiria carta. Cada carta vai uma vez.',
             ),
@@ -146,7 +158,11 @@ export const EXPLORADOR_V1_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
     rounds: [
       round(
         'Invente o seu colar: escolha um bloco de 3 contas. Toque nas contas embaixo.',
-        'Até onde chegam os blocos inteiros antes do 20?',
+        [
+          'Toque em três contas. Use pelo menos duas cores.',
+          'Até onde chegam os blocos inteiros antes do 20?',
+          'Conte de 3 em 3 sem passar do 20. Quantas contas sobram?',
+        ],
         {
           mechanic: 'meucolar',
           stage: 'objeto',
@@ -177,7 +193,7 @@ export const EXPLORADOR_V1_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
         },
       ),
       round(
-        'A posição 21 é quadrado. Toque nas casas de 21 a 26 que também são quadrado. Depois, Pronto.',
+        'A casa 21 é um quadrado. Quais outras também são? Toque nelas, até a 26. Depois, em Pronto.',
         'Do quadrado até o próximo quadrado são 3 passos.',
         {
           mechanic: 'meucolar',
@@ -234,8 +250,11 @@ export const EXPLORADOR_V1_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
     slug: 'menos-cubos-mesma-vista',
     rounds: [
       round(
-        'De frente, 2 e 2. De lado, 2 e 2. O Dedé diz: com essas vistas, precisa de 8 cubos. Vale sempre?',
-        'Uma torre de 2 na frente pode esconder a casa de trás.',
+        'De frente, 2 e 2. De lado, 2 e 2. O Dedé diz: com essas vistas, precisa de 8 cubos. Está certo?',
+        [
+          'Uma torre de 2 na frente pode esconder a casa de trás.',
+          'Olhe as casas vazias da planta. Por que elas não aparecem de frente nem de lado?',
+        ],
         {
           mechanic: 'menoscubos',
           stage: 'objeto',
@@ -246,8 +265,6 @@ export const EXPLORADOR_V1_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
           placa: {
             quem: 'dede',
             texto: 'com essas vistas, precisa de 8 cubos.',
-            sim: 'Vale sempre',
-            nao: 'Não vale',
           },
           porque: {
             pergunta: 'Por que 4 cubos bastam?',
@@ -276,7 +293,10 @@ export const EXPLORADOR_V1_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
       ),
       round(
         'Monte essa vista de frente com o menor número de cubos. O tracejado é o que tem que aparecer.',
-        'De frente, só a torre mais alta de cada coluna aparece.',
+        [
+          'De frente, só a torre mais alta de cada coluna aparece.',
+          'Olhe de frente: que torre cada coluna precisa mostrar?',
+        ],
         {
           mechanic: 'menoscubos',
           stage: 'desenho',
@@ -348,8 +368,11 @@ export const EXPLORADOR_V1_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
     slug: 'contado-duas-vezes',
     rounds: [
       round(
-        'A Debinha é a 5ª da esquerda e a 7ª da direita. O Dedé diz: é só somar, a fila tem 12. Vale sempre?',
-        'Conte da direita até a Debinha. Ela conta nas duas pontas.',
+        'A Debinha é a 5ª da esquerda e a 7ª da direita. O Dedé diz: é só somar e tirar 1. Está certo?',
+        [
+          'Conte da direita até a Debinha. Ela conta nas duas pontas.',
+          'Quem entrou na contagem da esquerda e na da direita?',
+        ],
         {
           mechanic: 'duasvezes',
           stage: 'objeto',
@@ -359,9 +382,7 @@ export const EXPLORADOR_V1_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
           direita: 7,
           placa: {
             quem: 'dede',
-            texto: 'é só somar. A fila tem 12.',
-            sim: 'Vale sempre',
-            nao: 'Não vale',
+            texto: 'é só somar 5 e 7 e tirar 1.',
           },
           options: [10, 11, 12, 13],
           porque: {
@@ -377,17 +398,18 @@ export const EXPLORADOR_V1_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
           mechanic: 'duasvezes',
           answer: 11,
           whys: [
-            { value: 12, text: 'Esse é o do Dedé: a Debinha entrou duas vezes.' },
+            { value: 12, text: 'Somou 5 e 7 e contou a Debinha duas vezes.' },
             { value: 13, text: 'Contou uma criança a mais.' },
             { value: 10, text: 'Tirou a Debinha: ela está na fila.' },
           ],
-          agree: 'Será? Monte a fila e conte.',
+          agree: 'Isso! Agora mostre: monte a fila e conte.',
+          falaCerta: true,
           explanation: 'Ela está nas duas contagens: 5 + 7 − 1 = 11.',
           porque: {
             certo: 2,
             falas: [
               'Numa fila curta também acontece: conte a Debinha.',
-              'As duas contagens valem. O problema é a Debinha contada duas vezes.',
+              'As duas contagens valem. Mas a Debinha entrou nas duas.',
               'Ela está nas duas contagens: 5 + 7 − 1 = 11.',
             ],
           },

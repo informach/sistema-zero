@@ -12,10 +12,16 @@ import type { FaiscaCardOption, FaiscaGameConfig, FaiscaGameSolution } from './s
  */
 const round = (
   prompt: string,
-  hint: string,
+  /** A dica; com mais de uma parte na rodada, uma lista: a da primeira, a da segunda… */
+  hint: string | readonly string[],
   config: FaiscaGameConfig,
   solution: FaiscaGameSolution,
-): FaiscaCatalogRound => ({ prompt, hints: [hint], config, solution })
+): FaiscaCatalogRound => ({
+  prompt,
+  hints: typeof hint === 'string' ? [hint] : hint,
+  config,
+  solution,
+})
 
 const numbers = (...values: number[]): FaiscaCardOption[] =>
   values.map((value) => ({ kind: 'numero', value }))
@@ -116,7 +122,10 @@ export const EXPLORADOR_V3_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
     rounds: [
       round(
         'Só para a direita ou para cima. Ache todos os caminhos da casa à escola que passam pela praça.',
-        'Primeiro chegue à praça por um lado. Depois saia pelos dois.',
+        [
+          'Primeiro chegue à praça por um lado. Depois saia pelos dois.',
+          'Conte os jeitos até a praça. Quantos jeitos de sair há para cada um?',
+        ],
         {
           mechanic: 'praca',
           stage: 'objeto',
@@ -147,7 +156,10 @@ export const EXPLORADOR_V3_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
       ),
       round(
         'As esquinas da borda já têm 1. Toque nas outras: cada uma soma a de baixo com a da esquerda.',
-        'Cada esquina soma a de baixo com a da esquerda.',
+        [
+          'Cada esquina soma a de baixo com a da esquerda.',
+          'Primeiro ache quantos passam pela praça. Depois tire do total.',
+        ],
         {
           mechanic: 'praca',
           stage: 'desenho',
@@ -203,7 +215,10 @@ export const EXPLORADOR_V3_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
     rounds: [
       round(
         'Um retângulo de 4 por 3. Toque nele para contar os quadradinhos. Depois corte na diagonal.',
-        'Corte e ponha um triângulo em cima do outro.',
+        [
+          'Corte e ponha um triângulo em cima do outro.',
+          'Junte os dois triângulos. Que figura eles formam?',
+        ],
         {
           mechanic: 'metade',
           stage: 'objeto',
@@ -238,8 +253,11 @@ export const EXPLORADOR_V3_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
         },
       ),
       round(
-        'Mesma base e mesma altura do retângulo. O Dedé diz: esse torto tem área diferente. Vale sempre?',
-        'Corte o retângulo em dois pela linha da ponta.',
+        'O triângulo tem a base e a altura do retângulo. O Dedé diz: mesmo torto, ele é a metade. Está certo?',
+        [
+          'Corte o retângulo em dois pela linha da ponta.',
+          'Corte na linha da ponta. Depois junte as duas metades.',
+        ],
         {
           mechanic: 'metade',
           stage: 'desenho',
@@ -248,21 +266,21 @@ export const EXPLORADOR_V3_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
           ponta: 1,
           placa: {
             quem: 'dede',
-            texto: 'esse triângulo torto tem área diferente, porque é torto.',
-            sim: 'Vale sempre',
-            nao: 'Não vale',
+            texto: 'mesmo torto, este triângulo é a metade do retângulo.',
           },
           cartas: [6, 12, 4, 9],
         },
         {
           mechanic: 'metade',
-          agree: 'Será? Corte o retângulo na linha da ponta.',
+          agree: 'Isso! Agora mostre: corte o retângulo na linha da ponta.',
+          falaCerta: true,
           whys: [
             { value: 12, text: '12 é o retângulo todo.' },
             { value: 4, text: 'Some as duas metades: 1 e meio mais 4 e meio.' },
             { value: 9, text: '9 é só o retângulo da direita.' },
           ],
-          explanation: 'Cada pedaço é metade do seu retângulo: o torto também tem 6!',
+          explanation:
+            'Cada pedaço é metade do seu retângulo: o torto também tem 6. O Dedé acertou!',
         },
       ),
       round(
@@ -301,8 +319,11 @@ export const EXPLORADOR_V3_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
     slug: 'toques-e-intervalos',
     rounds: [
       round(
-        'O sinal toca 7 vezes, de 3 em 3 segundos. O Dedé diz: 7 vezes 3, 21 segundos. Vale sempre?',
-        'Conte os espaços entre os toques, não os toques.',
+        'O sinal toca 7 vezes, de 3 em 3 segundos. O Dedé diz: 7 vezes 3, passam 21 segundos. Está certo?',
+        [
+          'Conte os espaços entre os toques, não os toques.',
+          'Conte os toques e os espaços entre eles. São iguais?',
+        ],
         {
           mechanic: 'toques',
           stage: 'objeto',
@@ -311,8 +332,6 @@ export const EXPLORADOR_V3_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
           placa: {
             quem: 'dede',
             texto: 'é só fazer 7 vezes 3. Passam 21 segundos.',
-            sim: 'Vale sempre',
-            nao: 'Não vale',
           },
           cartas: [18, 21, 24, 15],
           porque: {
@@ -337,7 +356,7 @@ export const EXPLORADOR_V3_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
             falas: [
               'Seis intervalos de 3 segundos: 18.',
               'Todos os toques são iguais. Conte os intervalos.',
-              'Com 10 segundos também seria 6 intervalos.',
+              'Com 10 segundos também seriam 6 intervalos.',
             ],
           },
           explanation: 'Entre 7 toques há 6 intervalos: 6 vezes 3, 18 segundos.',

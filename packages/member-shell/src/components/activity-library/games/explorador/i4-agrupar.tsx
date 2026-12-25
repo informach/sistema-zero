@@ -512,9 +512,7 @@ function PratosGame({
           </button>
         )
       })}
-      <Texto x={L.q[0]} y={L.q[1]} w={retrato ? 350 : 360} size={L.qFs}>
-        {`Quantos pratos ficam cheios?`}
-      </Texto>
+
       <Cartas4
         options={config.options ?? []}
         escolha={play.resposta}
@@ -658,9 +656,7 @@ function AuditorioGame({
               {pill(`Cadeiras contadas: ${cadeirasTxt}`, true, fundoCmp, comparar)}
             </span>
           </div>
-          <Texto x={656} y={178} size={26}>
-            Sobram ou faltam cadeiras?
-          </Texto>
+
           <Texto x={656} y={322} size={26}>
             Quantas?
           </Texto>
@@ -952,18 +948,9 @@ function AgruparFigura({ config }: Readonly<{ config: Config }>) {
   )
   return (
     <div ref={medida}>
-      <FiguraI4 retrato={retrato} label={q}>
+      <FiguraI4 retrato={retrato} recorte={retrato ? [63, 236] : [74, 262]} label={q}>
         {retrato ? (
           <>
-            <TextoSvg x={171} y={26} size={16}>
-              {`Uma escola tem ${turmas} turmas de ${por} alunos.`}
-            </TextoSvg>
-            <TextoSvg x={171} y={48} size={16}>
-              {`Cada van leva ${van} alunos. Quantas vans,`}
-            </TextoSvg>
-            <TextoSvg x={171} y={70} size={16}>
-              no mínimo, para levar todos?
-            </TextoSvg>
             {Array.from({ length: turmas }, (_, i) => turma(14 + i * 70, 92, 62, 70, 30, i))}
             <g transform="translate(232 92) scale(.96)">
               <VanPaths />
@@ -974,18 +961,9 @@ function AgruparFigura({ config }: Readonly<{ config: Config }>) {
             <TextoSvg x={115} y={198} size={15} cor={I4.cinza}>
               {`${turmas} turmas`}
             </TextoSvg>
-            <TextoSvg x={171} y={226} size={20} baloo>
-              Quantas vans?
-            </TextoSvg>
           </>
         ) : (
           <>
-            <TextoSvg x={552} y={40} size={26}>
-              {`Uma escola tem ${turmas} turmas de ${por} alunos. Cada van leva ${van} alunos.`}
-            </TextoSvg>
-            <TextoSvg x={552} y={76} size={26}>
-              Quantas vans, no mínimo, para levar todos?
-            </TextoSvg>
             {Array.from({ length: turmas }, (_, i) => turma(150 + i * 150, 104, 130, 130, 56, i))}
             <path
               d="M620 170h70M674 154l18 16-18 16"

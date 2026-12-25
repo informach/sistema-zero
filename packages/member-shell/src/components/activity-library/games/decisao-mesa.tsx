@@ -6,6 +6,7 @@ import {
   limitePacotes,
   mesaDecisao,
   prontaDecisao,
+  segredoDaDecisao,
 } from '@sistemazero/core/activity-games'
 import { BUILTIN_ART } from '@sistemazero/edisvg/builtins'
 import { ArrowRight, Check, RotateCcw, Undo2 } from 'lucide-react'
@@ -20,6 +21,7 @@ const icons = {
   juice: 'suco',
   cake: 'bolo',
   car: 'carrinho',
+  bus: 'onibus',
   pig: 'cofrinho',
   coat: 'capa',
   bank: 'governo',
@@ -44,7 +46,7 @@ const names: Record<string, string> = {
   bread: 'Pão',
   juice: 'Suco',
   cake: 'Bolo',
-  car: 'Volta',
+  bus: 'Volta',
   pig: 'Cofrinho',
   coat: 'Capa',
   book: 'Caderno',
@@ -168,6 +170,9 @@ const tag = (n: number | string, label = '') => (
 export const sign = (t: ReactNode, c = '') => <span className={`sign ${c}`}>{t}</span>
 const arrow = <ArrowRight aria-hidden />
 const short = (n: number) => (n === 1 ? 'Falta 1' : `Faltam ${n}`)
+/** A régua da mesa conta os dias a partir de hoje. */
+const daquiA = (n: number) => `daqui a ${n} ${n === 1 ? 'dia' : 'dias'}`
+const maiuscula = (texto: string) => texto.charAt(0).toUpperCase() + texto.slice(1)
 const both = [0, 1] as const
 const ab = (i: number) => <span className="ab">{'AB'[i]}</span>
 const lit = (test: unknown) => (test ? 'lit' : '')
@@ -183,6 +188,8 @@ type Props = {
   onMove?: (moves: readonly number[]) => void
   children?: ReactNode
   highlight?: string
+  /** A pergunta já foi acertada: os números que respondem a ela aparecem. */
+  resolvida?: boolean
 }
 export function MesaDecisao({
   scene: s,
@@ -196,6 +203,7 @@ export function MesaDecisao({
   onMove,
   children,
   highlight,
+  resolvida = false,
 }: Props) {
   const root = useRef<HTMLDivElement>(null)
   const drag = useRef<{
@@ -212,6 +220,7 @@ export function MesaDecisao({
   const { counts } = mesaDecisao(s, moves)
   const [a, b, c] = counts
   const ready = prontaDecisao(s, counts)
+  const segredo = resolvida ? null : segredoDaDecisao(game, round)
   function change(next: readonly number[]) {
     if (disabled) return
     onMove?.(next)
@@ -337,7 +346,7 @@ export function MesaDecisao({
         <strong>{desc}</strong>
         {chips(n, total, 2.05)}
       </div>
-      {tag(n)}
+      {tag(segredo === 'resto' ? '?' : n)}
     </div>
   )
   // A mesma transição liga a prateleira e a cesta na demonstração e no jogo.
@@ -380,10 +389,16 @@ export function MesaDecisao({
           {stock(Math.max(left, 0), s.balance, left < 0 ? 'Fichas livres' : 'Na carteira')}
           <div className="cash">
             <strong>Na cesta</strong>
-            {tag(sum)}
+            {tag(segredo === 'soma' && sum ? '?' : sum)}
             {left < 0
-              ? sign(short(-left), 'warn')
-              : sign(left === 1 ? 'Sobra 1' : `Sobram ${left}`)}
+              ? sign(segredo === 'falta' ? '?' : short(-left), 'warn')
+              : sign(
+                  segredo === 'resto' && sum
+                    ? 'Sobram ?'
+                    : left === 1
+                      ? 'Sobra 1'
+                      : `Sobram ${left}`,
+                )}
           </div>
         </>
       )
@@ -450,7 +465,7 @@ export function MesaDecisao({
         <>
           <div className="cash">
             <strong>Fichas livres</strong>
-            {tag(rest)}
+            {tag(segredo === 'resto' ? '?' : rest)}
             {chips(rest, s.balance, 2.15)}
           </div>
           {game === 9 && (
@@ -467,7 +482,7 @@ export function MesaDecisao({
           {source(
             'wallet',
             'Carteira',
-            <small>{selected ? 'Escolha o destino' : 'Toque ou arraste'}</small>,
+            <small>{selected ? 'Escolha onde guardar' : 'Toque ou arraste'}</small>,
           )}
           {arrow}
           {both.map((i) => {
@@ -520,7 +535,16 @@ export function MesaDecisao({
             <h2>{names[icon]}</h2>
             {tag(price)}
             {used ? (
-              sign(ok ? 'Pago' : left ? short(price - left) : 'Sem saldo', ok ? '' : 'warn')
+              sign(
+                ok
+                  ? 'Pago'
+                  : !left
+                    ? 'Sem saldo'
+                    : segredo === 'falta'
+                      ? 'Falta ?'
+                      : short(price - left),
+                ok ? '' : 'warn',
+              )
             ) : (
               <small>Pagar</small>
             )}
@@ -625,7 +649,9 @@ export function MesaDecisao({
                       {n * q} {n * q === 1 ? 'maçã' : 'maçãs'}
                     </small>
                   )}
-                  {n ? tag(total, 'no total') : sign(pack ? '+ Pacote' : '+ Entrega', 'soft')}
+                  {n
+                    ? tag(segredo === 'total' ? '?' : total, 'no total')
+                    : sign(pack ? '+ Pacote' : '+ Entrega', 'soft')}
                 </div>
                 {n ? chips(total, total, pack ? 1.37 : 1.95) : <small>Toque para incluir</small>}
               </>,
@@ -672,7 +698,7 @@ export function MesaDecisao({
       )
       body = (
         <>
-          {source('paper', 'Cartão', chips(s.step))}
+          {source('wallet', 'Carteira', chips(s.step))}
           {arrow}
           {tile(
             0,
@@ -684,10 +710,17 @@ export function MesaDecisao({
                 </h2>
               </div>
               {chips(now, s.target, 2.5)}
-              {sign(
-                `${a + (a === 1 ? ' cartão' : ' cartões')} · ${s.target - now} a guardar`,
-                ready ? '' : 'soft',
+              {/* Uma pecinha por vez que guardou: é o que a criança conta. */}
+              {a > 0 && (
+                <div className="row">
+                  {indices.slice(0, a).map((i) => (
+                    <span key={i} className="sign soft">
+                      {chips(s.step, s.step, 1.4)}
+                    </span>
+                  ))}
+                </div>
               )}
+              {!ready && sign(`${s.target - now} a guardar`, 'soft')}
             </>,
             `goalbox ${lit(ready)}`,
             '',
@@ -736,7 +769,7 @@ export function MesaDecisao({
         <>
           <div className="cash">
             {face('calendar', 3.4)}
-            <h2>Preciso na rodada {s.deadline}</h2>
+            <h2>Preciso {daquiA(s.deadline)}</h2>
             {sign(`⚑ ${s.deadline}`, 'gold')}
           </div>
           {s.trip &&
@@ -745,15 +778,17 @@ export function MesaDecisao({
             tile(
               2,
               <>
-                {face('car', 2.65)}
+                {face('bus', 2.65)}
                 <small>Volta</small>
                 {chips(c, 2, 1.85)}
                 <small>Livres</small>
-                {tag(6 - c)}
+                {segredo ? chips(6 - c, 6, 1.85) : tag(6 - c)}
               </>,
               `reserveAct ${lit(c === 2)}`,
               '',
-              `Volta, ${c} de 2 fichas separadas. ${6 - c} livres.`,
+              segredo
+                ? `Volta, ${c} de 2 fichas separadas.`
+                : `Volta, ${c} de 2 fichas separadas. ${6 - c} livres.`,
             )}
         </>
       )
@@ -770,7 +805,7 @@ export function MesaDecisao({
               {face(loan ? 'paper' : open && early ? 'open' : 'chest', 4.6)}
               <div className="col">
                 <small>{loan ? 'Empresto 4' : 'Abre'}</small>
-                <h2>{when ? `Rodada ${when}` : 'Hoje'}</h2>
+                <h2>{when ? maiuscula(daquiA(when)) : 'Hoje'}</h2>
               </div>
             </div>
             <div className="timeline">
@@ -859,7 +894,7 @@ export function MesaDecisao({
               <>
                 <div className="row">
                   {sign(n > s.initial ? '↗ Subiu' : '↘ Caiu', n > s.initial ? '' : 'warn')}
-                  {tag(n)}
+                  {tag(segredo === 'chegada' ? '?' : n)}
                 </div>
                 {chips(n)}
               </>
@@ -987,14 +1022,14 @@ export function Progresso({ scene: s, counts }: { scene: CenaDecisao; counts: Co
     need: 'Pistas',
     deal: 'Barracas',
     pack: 'Pacotes',
-    goal: 'Cartões',
+    goal: 'Cofrinho',
     hold: 'Passos',
     time: 'Caixas',
     loan: 'Combinados',
     route: 'Ficha entregue',
     path: 'Caminhos',
     trade: 'Passos',
-    pair: 'Cartões',
+    pair: 'Papéis',
   }
   let goal = 2
   switch (s.mode) {
@@ -1013,7 +1048,7 @@ export function Progresso({ scene: s, counts }: { scene: CenaDecisao; counts: Co
                   : `Sobraram ${delta} a mais`,
               'warn',
             )}
-            {face('car', 3)}
+            {face('bus', 3)}
           </>
         )
       }
@@ -1026,8 +1061,12 @@ export function Progresso({ scene: s, counts }: { scene: CenaDecisao; counts: Co
       if (a > s.goals[0] || b > s.goals[1]) return sign('Passou da marca. Tire uma ficha.', 'warn')
       break
     case 'goal':
-      goal = (s.target - s.initial) / s.step
-      break
+      return (
+        <>
+          <strong>{labels.goal}</strong>
+          {sign(short(s.target - s.initial - a * s.step), 'soft')}
+        </>
+      )
     case 'pack':
       goal = s.offers.reduce((sum, o) => sum + limitePacotes(s.order, o.quantity), 0)
       break
@@ -1041,7 +1080,7 @@ export function Progresso({ scene: s, counts }: { scene: CenaDecisao; counts: Co
             <strong>Para a festa</strong>
             {chips(6 - c, 6, 2.25)}
             {arrow}
-            {face('car', 3)}
+            {face('bus', 3)}
             {chips(c, 2, 2.25)}
           </>
         )

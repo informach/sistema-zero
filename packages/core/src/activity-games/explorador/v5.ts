@@ -3,10 +3,13 @@ import { card, cardSolution } from '../comum'
 import type { FaiscaGameEvaluation } from '../evaluate'
 import {
   defineExplorador,
+  exploradorPrimeiroAPlaca,
   xachados,
+  xconcordaCom,
   xconcordou,
   xescolheuPorque,
   xexplanation,
+  xfalaCerta,
   xint,
   xnotYet,
   xok,
@@ -130,6 +133,8 @@ const diasdatasSolution = z
     whys: xwhys,
     /** O porquê de “Vale sempre” (o engano do Dedé). */
     agree: xshortText.optional(),
+    /** A fala da placa é verdadeira. */
+    falaCerta: xfalaCerta,
     porque: xporqueSolucao.optional(),
     explanation: xexplanation,
     card: cardSolution.optional(),
@@ -264,11 +269,12 @@ const diasdatas = defineExplorador(
       const answer = play.answer
       if (answer === null) {
         if (config.placa && play.veredito === null)
-          return xnotYet('Primeiro diga: vale sempre ou não vale?', 'Sem resposta à placa.')
+          return xnotYet(exploradorPrimeiroAPlaca(config.placa), 'Sem resposta à placa.')
         if (play.veredito === 'certo')
-          return xnotYet(
+          return xconcordaCom(
+            solution,
             solution.agree ?? 'Será? Pule de dia em dia.',
-            'Disse que a frase vale sempre.',
+            'Concordou com a placa.',
           )
         if (config.stage === 'desenho')
           return xnotYet(
@@ -490,14 +496,11 @@ const perimetro = defineExplorador(
       const grade = config.grade
       if (grade) {
         if (play.veredito === null && play.tirado === null)
-          return xnotYet('Primeiro diga: vale sempre ou não vale?', 'Sem resposta à placa.')
+          return xnotYet(exploradorPrimeiroAPlaca(config.placa), 'Sem resposta à placa.')
         const antes = perimetroContorno(grade, null)
         if (play.tirado === null)
           return play.veredito === 'certo'
-            ? xnotYet(
-                solution.agree ?? 'Será? Tire um quadradinho.',
-                'Disse que a frase vale sempre.',
-              )
+            ? xnotYet(solution.agree ?? 'Será? Tire um quadradinho.', 'Concordou com a placa.')
             : xnotYet('Tire um quadradinho da borda e veja o contorno.', 'Nada tirado.')
         const agora = perimetroContorno(grade, play.tirado)
         const summary = `Tirou o quadradinho ${play.tirado + 1}: contorno ${agora}.`

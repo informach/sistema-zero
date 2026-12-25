@@ -1,6 +1,7 @@
 'use client'
 
 import type { FaiscaGameConfigOf } from '@sistemazero/core/activity-games'
+import { exploradorPrimeiroAPlaca } from '@sistemazero/core/activity-games/explorador/base'
 import type { CertezaCor } from '@sistemazero/core/activity-games/explorador/i4'
 import {
   piorcasoEspalha,
@@ -13,9 +14,10 @@ import { SaquinhoArte } from '../faisca-arte'
 import { Bola } from './i4-certeza'
 import { BALOO4, Botao4, Cartas4, FiguraI4, I4, PALCO, Palco4, Texto, TextoSvg } from './i4-comum'
 import { em, useRetrato } from './m1-pecas'
+import { usePedidoDaVez } from './pedido-da-vez'
 import { PlacaConferir } from './placa-conferir'
 import type { ExploradorGameProps } from './tipos'
-import { PorqueV4, TituloV4, useMomento } from './v4-comum'
+import { PorqueV4, useMomento } from './v4-comum'
 
 /**
  * V13 · O pior caso das caixas (protótipos `V13-PiorCaso` e `V13-PiorCaso-celular`). R1 a placa
@@ -188,10 +190,18 @@ function AzarR1({
           : 'porque'
   const W = retrato ? PALCO.retrato.W : PALCO.largo.W
 
+  usePedidoDaVez(
+    fase === 'espalhar'
+      ? `Espalhe ${espalha} bolinhas. Nenhuma caixa pode ficar com ${quer}.`
+      : fase === 'onze'
+        ? `Agora ponha a ${espalha + 1}ª bolinha onde quiser. O que acontece?`
+        : null,
+  )
+
   function porBola(k: number) {
     if (disabled) return
     if (fase === 'placa') {
-      onSay('Primeiro diga: vale sempre ou não vale?')
+      onSay(exploradorPrimeiroAPlaca(config.placa))
       return
     }
     if (fase === 'porque') {
@@ -244,11 +254,6 @@ function AzarR1({
 
   return (
     <Palco4 medida={medida} largura={W} altura={PALCO.largo.H}>
-      <TituloV4 retrato={retrato} w={retrato ? 226 : 860}>
-        {retrato
-          ? `Garantir ${quer} numa mesma caixa`
-          : `A Debinha quer garantir ${quer} bolinhas numa mesma caixa.`}
-      </TituloV4>
       <Contador retrato={retrato}>{`Usadas: ${total}`}</Contador>
       {caixas.map((q, i) => (
         <Caixa
@@ -329,20 +334,25 @@ function EncherR2({
   const certa1 = piorcasoPrimeiraCerta(config)
   const cheias = play.cheias ?? 0
   const etapa2 = play.primeira != null && play.primeira === certa1 && !passando
+  usePedidoDaVez(
+    etapa2
+      ? `E para garantir ${config.quer} numa mesma caixa, com ${config.caixas} caixas? Quantas bolinhas?`
+      : null,
+  )
   const W = retrato ? PALCO.retrato.W : PALCO.largo.W
 
   function encher() {
     if (disabled) return
     const q = primeira.quer - 1
     if (cheias >= primeira.caixas) {
-      onSay(`Já está: ${q} em cada caixa. Quantas bolinhas garantem ${primeira.quer}?`)
+      onSay(`Já está: ${q} em cada caixa. Agora escolha o número.`)
       return
     }
     const n = cheias + 1
     onPlay({ ...play, cheias: n, primeira: null })
     onSay(
       n === primeira.caixas
-        ? `${EXTENSO[n] ?? n} caixas com ${q}: ${n * q} bolinhas e nenhuma com ${primeira.quer}. Quantas garantem ${primeira.quer}?`
+        ? `${EXTENSO[n] ?? n} caixas com ${q}: ${n * q} bolinhas e nenhuma com ${primeira.quer}.`
         : `${n * q} bolinhas.`,
     )
   }
@@ -357,7 +367,7 @@ function EncherR2({
     const q = primeira.quer - 1
     mostrarMomento(true, 2200)
     onSay(
-      `${EXTENSO[primeira.caixas] ?? primeira.caixas} caixas com ${q} são ${primeira.caixas * q}. Mais uma: ${n}. E ${config.quer} numa mesma caixa, com ${config.caixas} caixas?`,
+      `${EXTENSO[primeira.caixas] ?? primeira.caixas} caixas com ${q} são ${primeira.caixas * q}. Mais uma: ${n}.`,
     )
   }
 
@@ -390,9 +400,6 @@ function EncherR2({
         : { x: 36 + i * 180, y: 84, w: 160, h: 220, bw: 56, g: 12, cols: 2, ox: 18, oy: 40 }
     return (
       <Palco4 medida={medida} largura={W} altura={retrato ? 476 : PALCO.largo.H}>
-        <TituloV4 retrato={retrato} w={retrato ? 226 : 860}>
-          {`Para garantir ${primeira.quer} numa mesma caixa, quantas bolinhas?`}
-        </TituloV4>
         <Contador retrato={retrato}>{`Total: ${cheias * q + (comExtra ? 1 : 0)}`}</Contador>
         {Array.from({ length: primeira.caixas }, (_, i) => (
           <Caixa
@@ -450,9 +457,6 @@ function EncherR2({
       : { x: 36 + i * 260, y: 84, w: 230, h: 220, bw: 56, g: 12, cols: 3, ox: 19, oy: 40 }
   return (
     <Palco4 medida={medida} largura={W} altura={retrato ? 476 : PALCO.largo.H}>
-      <TituloV4 retrato={retrato} w={retrato ? 226 : 860}>
-        {`E ${config.quer} numa mesma caixa, com ${config.caixas} caixas?`}
-      </TituloV4>
       <Contador retrato={retrato}>{`Total: ${q * config.caixas + (comExtra ? 1 : 0)}`}</Contador>
       {Array.from({ length: config.caixas }, (_, i) => (
         <Caixa
@@ -538,11 +542,6 @@ function AzarBrinquedo({
 
   return (
     <Palco4 medida={medida} largura={W} altura={retrato ? 396 : 486}>
-      <TituloV4 retrato={retrato} w={retrato ? 226 : 860}>
-        {retrato
-          ? `${caixas.length} caixas: quando uma fica com ${quer}?`
-          : `${caixas.length} caixas. Faça o Azar: quando alguma caixa fica com ${quer}?`}
-      </TituloV4>
       <Contador retrato={retrato}>{`Total: ${total}`}</Contador>
       {caixas.map((q, i) => (
         <Caixa
@@ -599,18 +598,9 @@ function PiorcasoFigura({ config }: Readonly<{ config: Config }>) {
   const label = `${q} ${EXTENSO[n] ?? n} caixas vazias e um saco fechado com um ponto de interrogação.`
   return (
     <div ref={medida}>
-      <FiguraI4 retrato={retrato} label={label}>
+      <FiguraI4 retrato={retrato} recorte={retrato ? [69, 236] : [52, 262]} label={label}>
         {retrato ? (
           <>
-            <TextoSvg x={171} y={26} size={17}>
-              {`Em ${n} caixas, quantas bolinhas,`}
-            </TextoSvg>
-            <TextoSvg x={171} y={48} size={17}>
-              {`no mínimo, garantem ${config.quer}`}
-            </TextoSvg>
-            <TextoSvg x={171} y={70} size={17}>
-              numa mesma caixa?
-            </TextoSvg>
             {Array.from({ length: n }, (_, i) =>
               caixaFig(171 - (n * 106 + (n - 1) * 18) / 2 + i * 124, 88, 106, 84, i),
             )}
@@ -620,12 +610,6 @@ function PiorcasoFigura({ config }: Readonly<{ config: Config }>) {
           </>
         ) : (
           <>
-            <TextoSvg x={552} y={40} size={26}>
-              {`Em ${n} caixas, quantas bolinhas, no mínimo,`}
-            </TextoSvg>
-            <TextoSvg x={552} y={74} size={26}>
-              {`garantem ${config.quer} numa mesma caixa?`}
-            </TextoSvg>
             {Array.from({ length: n }, (_, i) =>
               caixaFig(340 - (n * 170 + (n - 1) * 40) / 2 + i * 210, 100, 170, 120, i),
             )}
@@ -635,9 +619,6 @@ function PiorcasoFigura({ config }: Readonly<{ config: Config }>) {
             <svg x="752" y="72" width="176" height="162" aria-hidden="true">
               <SaquinhoArte segredo className="size-full" />
             </svg>
-            <TextoSvg x={840} y={256} size={22} baloo cor={I4.marrom}>
-              quantas bolinhas?
-            </TextoSvg>
           </>
         )}
       </FiguraI4>

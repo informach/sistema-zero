@@ -10,11 +10,13 @@ export const NOMES_DO_PLANO = {
   pipa: 'Pipa',
   bola: 'Bola',
   carrinho: 'Transporte',
+  onibus: 'Passagem de ônibus',
+  moto: 'Entrega',
   capa: 'Capa',
   guardachuva: 'Guarda-chuva',
   carteira: 'Carteira',
   cofrinho: 'Cofrinho',
-  moeda: 'Moeda',
+  moeda: 'Moedinha',
   cesta: 'Cesta',
   acao: 'Ação',
   ingresso: 'Entrada',
@@ -50,6 +52,8 @@ export const pecaDoPlano = z
       'pipa',
       'bola',
       'carrinho',
+      'onibus',
+      'moto',
       'capa',
       'guardachuva',
       'carteira',
@@ -128,6 +132,8 @@ export const regraDoPlano = z
   .strictObject({
     accepted: z.array(z.array(numero).min(1).max(4).readonly()).min(1).max(8).readonly(),
     hint: texto,
+    /** Um recado por opção, quando a parte é escolher uma. Na falta dele, vale o `hint`. */
+    enganos: z.array(texto).max(5).readonly().optional(),
   })
   .readonly()
 
@@ -200,7 +206,7 @@ export function faltaNoPlano(step: EtapaDoPlano, m: Movimento): string | null {
         ? 'Falta testar a outra. Toque nela.'
         : 'Falta testar. Toque em cada uma.'
     case 'dividir':
-      return 'Falta moeda. Encha todos os espaços vazios.'
+      return 'Falta moedinha. Encha todos os espaços vazios.'
     case 'transferir':
       return 'Falta levar. Toque no lugar que vai receber.'
     default:

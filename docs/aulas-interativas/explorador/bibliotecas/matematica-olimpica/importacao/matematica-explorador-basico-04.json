@@ -113,7 +113,7 @@
                       "whys": [
                         {
                           "value": 43,
-                          "text": "Quatro são as soltas. Os envelopes são as dezenas: três!"
+                          "text": "Olhe de novo: os envelopes cheios vêm antes das soltas."
                         },
                         {
                           "value": 7,
@@ -2117,7 +2117,10 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Cada cartão é o voto de uma criança. Leve cada cartão para a coluna da fruta.",
-                    "hints": ["Olhe a fruta de cada cartão e leve para a coluna dela."],
+                    "hints": [
+                      "Olhe a fruta de cada cartão e leve para a coluna dela.",
+                      "Ache a coluna mais alta. Depois veja quanto ela passa da banana."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "grafico",
@@ -3049,7 +3052,7 @@
                     "solution": {
                       "mechanic": "cobrir",
                       "answer": 1,
-                      "explanation": "Isso! A larga tem 7 quadradinhos. A alta tem só 6."
+                      "explanation": "Isso! A laranja tem 7 quadradinhos. A azul tem só 6."
                     }
                   }
                 },
@@ -3305,7 +3308,8 @@
                     "version": 1,
                     "prompt": "Cada figura tem um quadrado de palitos a mais. Monte a figura 4: toque nos tracejados.",
                     "hints": [
-                      "O quadrado novo usa o palito do vizinho. Quantos palitos ele precisa?"
+                      "O quadrado novo usa o palito do vizinho. Quantos palitos ele precisa?",
+                      "Olhe a tabela: 4, 7, 10. Quantos palitos chegam a cada figura?"
                     ],
                     "kind": "faisca_game",
                     "config": {
@@ -3687,7 +3691,7 @@
                           "Com azar, as duas primeiras são verdes.",
                           "Ainda podem vir só verdes.",
                           "",
-                          "Com 6 já é certo.",
+                          "Com 7 funciona, mas dá com menos.",
                           "Pode vir amarela, mas não é certeza."
                         ]
                       }
@@ -3986,7 +3990,7 @@
                           "Cinco é o coração.",
                           "",
                           "Oito é a pista toda.",
-                          "Faça 8 menos 5.",
+                          "Com 2, coração mais estrela daria 7, não 8.",
                           "Somou. A estrela é o que falta para 8."
                         ]
                       }
@@ -4138,7 +4142,8 @@
                     "version": 1,
                     "prompt": "Ponha 6 biscoitos em cada bandeja. Depois conte quantos são ao todo.",
                     "hints": [
-                      "Toque nos biscoitos: eles vão para a bandeja que ainda não tem 6. Depois conte de 6 em 6."
+                      "Toque nos biscoitos: eles vão para a bandeja que ainda não tem 6. Depois conte de 6 em 6.",
+                      "Conte de 6 em 6: um número para cada bandeja."
                     ],
                     "kind": "faisca_game",
                     "config": {
@@ -4157,7 +4162,7 @@
                       "whys": [
                         {
                           "value": 10,
-                          "text": "Dez é 4 mais 6. São 4 bandejas de 6: conte 6, 12, 18, 24."
+                          "text": "Dez é 4 mais 6. São 4 bandejas com 6 em cada uma."
                         },
                         {
                           "value": 18,
@@ -4186,7 +4191,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "São 23 biscoitos e cada caixa leva 4. Guarde todos os biscoitos.",
+                    "prompt": "São 23 biscoitos e cada caixa leva 4. Encha as caixas.",
                     "hints": ["Encha as caixas. Os que sobram também precisam de uma caixa!"],
                     "kind": "faisca_game",
                     "config": {
@@ -4474,7 +4479,9 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "A mesa mede 6 palitos. E com borrachas, quantas?",
-                    "hints": ["Cubra a mesa com borrachas e conte. Cada palito cabe 2 borrachas."],
+                    "hints": [
+                      "Cubra a mesa com borrachas e conte. Em cada palito cabem 2 borrachas."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "jarras",
@@ -4861,8 +4868,8 @@
                           "Contou o dia de hoje como pulo.",
                           "",
                           "Essa é com 7 dias.",
-                          "Passou.",
-                          "Passou."
+                          "Sábado é daqui a 10 dias. Contou um pulo a mais.",
+                          "Domingo é daqui a 11 dias. Contou dois pulos a mais."
                         ]
                       }
                     }
@@ -6166,7 +6173,10 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Invente um problema para a conta 5 vezes 2.",
-                    "hints": ["São 5 grupos, com 2 em cada um."],
+                    "hints": [
+                      "São 5 grupos, com 2 em cada um.",
+                      "Some o 2 uma vez para cada grupo."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "aula_exp_ano",
@@ -6496,7 +6506,10 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Reparta 15 laranjas em 3 cestas iguais.",
-                    "hints": ["Use o botão de dar uma para cada parte."],
+                    "hints": [
+                      "Use o botão de dar uma para cada parte.",
+                      "Conte as laranjas de uma cesta só."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "aula_exp_ano",
@@ -6768,7 +6781,10 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Agora são 4 partes iguais. Pinte a quarta parte da pizza.",
-                    "hints": ["Quarta parte: uma das quatro partes iguais."],
+                    "hints": [
+                      "Quarta parte: uma das quatro partes iguais.",
+                      "Junte as 4 partes da pizza. Falta algum pedaço?"
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "aula_exp_ano",
@@ -7730,7 +7746,10 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "O papel foi dobrado e furado uma vez. Marque o furo do outro lado.",
-                    "hints": ["O furo atravessou as duas camadas."],
+                    "hints": [
+                      "O furo atravessou as duas camadas.",
+                      "Conte os furos dos dois lados da dobra."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "aula_exp_ano",
@@ -8303,7 +8322,10 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Ponha pesos até igualar 1 quilo.",
-                    "hints": ["O quilo tem 1000 gramas."],
+                    "hints": [
+                      "Ponha um peso de cada vez, até os dois pratos ficarem iguais.",
+                      "Some os pesos que você pôs no prato."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "aula_exp_ano",
@@ -8596,7 +8618,10 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Ponha 5 bolas. Amarelo pode sair, mas com menos chance que as outras cores.",
-                    "hints": ["Precisa ter pelo menos uma amarela."],
+                    "hints": [
+                      "Precisa ter pelo menos uma amarela.",
+                      "Conte as amarelas. Depois conte as outras bolas."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "aula_exp_ano",
@@ -8883,7 +8908,10 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Qual é a sua fruta preferida? Conte as respostas e monte o gráfico.",
-                    "hints": ["Uma coluna para cada fruta."],
+                    "hints": [
+                      "Uma coluna para cada fruta.",
+                      "Procure a coluna mais alta do gráfico."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "aula_exp_ano",
@@ -9147,7 +9175,10 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Forme pares com os peixes.",
-                    "hints": ["Junte de dois em dois. Sobrou algum?"],
+                    "hints": [
+                      "Junte de dois em dois. Sobrou algum?",
+                      "No par, ninguém fica sozinho. Olhe os peixes."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "aula_exp_ano",

@@ -2108,6 +2108,11 @@ export function QuadroContas({ q, v, travado, parado, marks, mudar }: PropsDoQua
 }
 
 export function QuadroProblema({ q, v, travado, parado, marks, mudar }: PropsDoQuadro<'problema'>) {
+  /** Um pedaço por vez: o que a conferência apontou, o que a criança reabriu ou o próximo vazio. */
+  const [reaberto, reabrir] = useState<number | null>(null)
+  const apontado = v.findIndex((_, i) => marks.has(`lacuna-${i}`))
+  const vazio = v.indexOf(-1)
+  const atual = apontado >= 0 ? apontado : (reaberto ?? (vazio >= 0 ? vazio : v.length - 1))
   let lacuna = -1
   const partes = q.partes.map((parte) => {
     if ('opcoes' in parte) lacuna++
@@ -2140,8 +2145,14 @@ export function QuadroProblema({ q, v, travado, parado, marks, mudar }: PropsDoQ
               {i < 0 ? (
                 texto
               ) : (
-                <span
+                <button
+                  type="button"
+                  aria-label={texto ? `Trocar: ${texto}` : `Pedaço ${i + 1}, ainda vazio`}
+                  disabled={travado || parado || !texto}
+                  onClick={() => reabrir(i)}
+                  className="border-0 text-left"
                   style={{
+                    font: 'inherit',
                     display: 'inline-block',
                     padding: '0 10px',
                     borderRadius: 10,
@@ -2151,7 +2162,7 @@ export function QuadroProblema({ q, v, travado, parado, marks, mudar }: PropsDoQ
                   }}
                 >
                   {texto ?? i + 1}
-                </span>
+                </button>
               )}
             </span>
           ))}
@@ -2165,9 +2176,9 @@ export function QuadroProblema({ q, v, travado, parado, marks, mudar }: PropsDoQ
         ) : null}
       </div>
       {parado ? null : (
-        <div className="grid w-full max-w-[52rem] grid-cols-1 gap-2.5 sm:grid-cols-2">
+        <div className="grid w-full max-w-[52rem] grid-cols-1 gap-2.5">
           {partes.map(({ parte, i }) =>
-            'opcoes' in parte ? (
+            'opcoes' in parte && i === atual ? (
               <div
                 key={i}
                 role="group"
@@ -2193,7 +2204,11 @@ export function QuadroProblema({ q, v, travado, parado, marks, mudar }: PropsDoQ
                       aria-label={texto}
                       aria-pressed={v[i] === n}
                       disabled={travado}
-                      onClick={() => mudar(troca(v, i, n))}
+                      onClick={() => {
+                        // Com tudo escolhido, o pedaço continua aberto: dá para mudar de ideia.
+                        reabrir(v.some((escolha, k) => k !== i && escolha < 0) ? null : i)
+                        mudar(troca(v, i, n))
+                      }}
                       className="flex-auto cursor-pointer border-0 px-2.5"
                       style={{
                         ...BALOO,

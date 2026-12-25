@@ -141,7 +141,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Abra as duas pistas e compare.",
+                    "prompt": "Veja quanto vale a moeda de Léo e as moedas de Lia.",
                     "hints": ["Junte 50 centavos com 50 centavos."],
                     "kind": "faisca_game",
                     "config": {
@@ -187,9 +187,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Monte uma dupla e guarde pelo menos 2 para voltar.",
-                    "hints": [
-                      "A carteira começou com oito. Separe as duas da volta antes de escolher."
-                    ],
+                    "hints": ["Olhe as duas etiquetas que estão na cesta."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "vila",
@@ -222,7 +220,7 @@
                         }
                       ],
                       "explanation": "Duas escolhas diferentes podem deixar dinheiro para a volta.",
-                      "hint": "A carteira começou com oito. Separe as duas da volta antes de escolher."
+                      "hint": "Olhe as duas etiquetas que estão na cesta."
                     }
                   }
                 },
@@ -361,8 +359,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Coloque as duas placas nos lugares certos.",
-                    "hints": ["Faz o pagamento. Cobre os riscos combinados."],
+                    "prompt": "Leia cada frase. Leve a placa para a frase que combina. Uma frase vai sobrar.",
+                    "hints": ["Leia de novo: “Faz o pagamento”. Qual placa combina?"],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "vila",
@@ -384,7 +382,7 @@
                         }
                       ],
                       "explanation": "As duas placas conferem! Pix. Faz o pagamento. Seguro. Cobre os riscos combinados.",
-                      "hint": "Faz o pagamento. Cobre os riscos combinados."
+                      "hint": "Leia de novo: “Faz o pagamento”. Qual placa combina?"
                     }
                   }
                 },
@@ -406,7 +404,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Abra as duas pistas e compare.",
+                    "prompt": "Veja o que Lia precisa e o que Léo precisa.",
                     "hints": ["Procure quem precisa transferir dinheiro."],
                     "kind": "faisca_game",
                     "config": {
@@ -451,7 +449,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Toque nas pistas ou leve a lupa até elas.",
+                    "prompt": "Leia o recibo e o contrato. Procure o que o contrato cobre.",
                     "hints": ["Leia o risco escrito no contrato."],
                     "kind": "faisca_game",
                     "config": {
@@ -614,8 +612,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Coloque as duas placas nos lugares certos.",
-                    "hints": ["Sem ela, não chega à escola. Tem uma boa e quer outra cor."],
+                    "prompt": "Leia cada frase. Leve a placa para a frase que combina. Uma frase vai sobrar.",
+                    "hints": ["Leia de novo: “Sem ela, não chega à escola”. Qual placa combina?"],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "vila",
@@ -637,7 +635,7 @@
                         }
                       ],
                       "explanation": "As duas placas conferem! Prioridade. Sem ela, não chega à escola. Desejo. Tem uma boa e quer outra cor.",
-                      "hint": "Sem ela, não chega à escola. Tem uma boa e quer outra cor."
+                      "hint": "Leia de novo: “Sem ela, não chega à escola”. Qual placa combina?"
                     }
                   }
                 },
@@ -659,7 +657,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Abra as duas pistas e compare.",
+                    "prompt": "Veja como Lia e Léo usam a bicicleta.",
                     "hints": ["Quem ficaria sem ir à escola?"],
                     "kind": "faisca_game",
                     "config": {
@@ -704,7 +702,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Toque nas pistas ou leve a lupa até elas.",
+                    "prompt": "Compare a bicicleta de Léo antes e hoje.",
                     "hints": ["Compare como Léo chega à escola antes e agora."],
                     "kind": "faisca_game",
                     "config": {
@@ -1669,7 +1667,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Abra as duas pistas e compare.",
+                    "prompt": "Veja a coleção toda e um dos grupos.",
                     "hints": ["Reparta 20 fichas em dez grupos iguais. Conte um grupo."],
                     "kind": "faisca_game",
                     "config": {
@@ -3140,8 +3138,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Coloque as duas placas nos lugares certos.",
-                    "hints": ["Meta de juros definida pelo Copom. Mede a variação de preços."],
+                    "prompt": "Leia cada frase. Leve a placa para a frase que combina. Uma frase vai sobrar.",
+                    "hints": [
+                      "Leia de novo: “Meta de juros definida pelo Copom”. Qual placa combina?"
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "vila",
@@ -3163,7 +3163,7 @@
                         }
                       ],
                       "explanation": "As duas placas conferem! Selic. Meta de juros definida pelo Copom. IPCA. Mede a variação de preços.",
-                      "hint": "Meta de juros definida pelo Copom. Mede a variação de preços."
+                      "hint": "Leia de novo: “Meta de juros definida pelo Copom”. Qual placa combina?"
                     }
                   }
                 },
@@ -3185,7 +3185,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Abra as duas pistas e compare.",
+                    "prompt": "Abra as duas notícias. Uma fala de juros.",
                     "hints": ["Encontre quem decide a meta."],
                     "kind": "faisca_game",
                     "config": {
@@ -3230,7 +3230,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Toque nas pistas ou leve a lupa até elas.",
+                    "prompt": "Veja o que já foi anunciado e o que ainda falta.",
                     "hints": ["Uma meta e uma medida contam coisas diferentes."],
                     "kind": "faisca_game",
                     "config": {
@@ -3393,8 +3393,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Coloque as duas placas nos lugares certos.",
-                    "hints": ["Pães feitos na vila. Dinheiro recebido pela família."],
+                    "prompt": "Leia cada frase. Leve a placa para a frase que combina. Uma frase vai sobrar.",
+                    "hints": ["Leia de novo: “Pães feitos na vila”. Qual placa combina?"],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "vila",
@@ -3416,7 +3416,7 @@
                         }
                       ],
                       "explanation": "As duas placas conferem! Produção. Pães feitos na vila. Renda. Dinheiro recebido pela família.",
-                      "hint": "Pães feitos na vila. Dinheiro recebido pela família."
+                      "hint": "Leia de novo: “Pães feitos na vila”. Qual placa combina?"
                     }
                   }
                 },
@@ -3438,7 +3438,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Abra as duas pistas e compare.",
+                    "prompt": "Veja o que mudou na padaria e na família.",
                     "hints": ["Veja onde mudou a quantidade."],
                     "kind": "faisca_game",
                     "config": {
@@ -3483,7 +3483,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Toque nas pistas ou leve a lupa até elas.",
+                    "prompt": "Compare a vila toda com uma das casas.",
                     "hints": ["O PIB mostra como a renda foi dividida?"],
                     "kind": "faisca_game",
                     "config": {
@@ -3646,8 +3646,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Coloque as duas placas nos lugares certos.",
-                    "hints": ["Alguém coloca dinheiro. Ganho pela regra da aplicação."],
+                    "prompt": "Leia cada frase. Leve a placa para a frase que combina. Uma frase vai sobrar.",
+                    "hints": ["Leia de novo: “Alguém coloca dinheiro”. Qual placa combina?"],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "vila",
@@ -3669,7 +3669,7 @@
                         }
                       ],
                       "explanation": "As duas placas conferem! Depósito. Alguém coloca dinheiro. Rendimento. Ganho pela regra da aplicação.",
-                      "hint": "Alguém coloca dinheiro. Ganho pela regra da aplicação."
+                      "hint": "Leia de novo: “Alguém coloca dinheiro”. Qual placa combina?"
                     }
                   }
                 },
@@ -3691,7 +3691,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Abra as duas pistas e compare.",
+                    "prompt": "Veja quem colocou moedas e se o cofre rende.",
                     "hints": ["Veja se alguém pôs moedas de fora."],
                     "kind": "faisca_game",
                     "config": {
@@ -3736,7 +3736,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Toque nas pistas ou leve a lupa até elas.",
+                    "prompt": "Veja se alguém colocou moedas e o que diz a regra.",
                     "hints": ["Compare a regra com os depósitos."],
                     "kind": "faisca_game",
                     "config": {
@@ -4152,8 +4152,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Coloque as duas placas nos lugares certos.",
-                    "hints": ["Segue um número, como o CDI. Junta taxa fixa e um número."],
+                    "prompt": "Leia cada frase. Leve a placa para a frase que combina. Uma frase vai sobrar.",
+                    "hints": ["Leia de novo: “Segue um número, como o CDI”. Qual placa combina?"],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "vila",
@@ -4175,7 +4175,7 @@
                         }
                       ],
                       "explanation": "As duas placas conferem! Pós-fixada. Segue um número, como o CDI. Híbrida. Junta taxa fixa e um número.",
-                      "hint": "Segue um número, como o CDI. Junta taxa fixa e um número."
+                      "hint": "Leia de novo: “Segue um número, como o CDI”. Qual placa combina?"
                     }
                   }
                 },
@@ -4197,7 +4197,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Abra as duas pistas e compare.",
+                    "prompt": "Leia o contrato e o cartão do CDI. Procure o que pode mudar.",
                     "hints": ["Qual informação está escrita no contrato?"],
                     "kind": "faisca_game",
                     "config": {
@@ -4242,7 +4242,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Toque nas pistas ou leve a lupa até elas.",
+                    "prompt": "Compare a taxa do papel A com a do papel B.",
                     "hints": ["Procure o número que fica combinado."],
                     "kind": "faisca_game",
                     "config": {
@@ -4405,8 +4405,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Coloque as duas placas nos lugares certos.",
-                    "hints": ["Inflação de uma cesta de consumo. Referência de juros da economia."],
+                    "prompt": "Leia cada frase. Leve a placa para a frase que combina. Uma frase vai sobrar.",
+                    "hints": [
+                      "Leia de novo: “Inflação de uma cesta de consumo”. Qual placa combina?"
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "vila",
@@ -4428,7 +4430,7 @@
                         }
                       ],
                       "explanation": "As duas placas conferem! IPCA. Inflação de uma cesta de consumo. Selic. Referência de juros da economia.",
-                      "hint": "Inflação de uma cesta de consumo. Referência de juros da economia."
+                      "hint": "Leia de novo: “Inflação de uma cesta de consumo”. Qual placa combina?"
                     }
                   }
                 },
@@ -4450,7 +4452,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Abra as duas pistas e compare.",
+                    "prompt": "Veja o que cada sigla acompanha. Uma delas é de juros.",
                     "hints": ["Procure a pista sobre bancos."],
                     "kind": "faisca_game",
                     "config": {
@@ -4495,7 +4497,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Toque nas pistas ou leve a lupa até elas.",
+                    "prompt": "Veja o que cada sigla mede.",
                     "hints": ["Compare o que cada régua acompanha."],
                     "kind": "faisca_game",
                     "config": {
@@ -4658,8 +4660,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Coloque as duas placas nos lugares certos.",
-                    "hints": ["Retirada do dinheiro. Dia de receber o rendimento."],
+                    "prompt": "Leia cada frase. Leve a placa para a frase que combina. Uma frase vai sobrar.",
+                    "hints": ["Leia de novo: “Retirada do dinheiro”. Qual placa combina?"],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "vila",
@@ -4681,7 +4683,7 @@
                         }
                       ],
                       "explanation": "As duas placas conferem! Saque. Retirada do dinheiro. Aniversário. Dia de receber o rendimento.",
-                      "hint": "Retirada do dinheiro. Dia de receber o rendimento."
+                      "hint": "Leia de novo: “Retirada do dinheiro”. Qual placa combina?"
                     }
                   }
                 },
@@ -4703,7 +4705,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Abra as duas pistas e compare.",
+                    "prompt": "Compare o dia do saque com o dia do aniversário.",
                     "hints": ["Compare os dias 8 e 10."],
                     "kind": "faisca_game",
                     "config": {
@@ -4748,7 +4750,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Toque nas pistas ou leve a lupa até elas.",
+                    "prompt": "Veja quanto ficou no cofre e qual saldo a regra conta.",
                     "hints": ["Procure o menor saldo desse ciclo."],
                     "kind": "faisca_game",
                     "config": {
@@ -4911,8 +4913,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Coloque as duas placas nos lugares certos.",
-                    "hints": ["Pagamentos mensais por 5 anos. Pagamentos mensais por 20 anos."],
+                    "prompt": "Leia cada frase. Leve a placa para a frase que combina. Uma frase vai sobrar.",
+                    "hints": ["Leia de novo: “Pagamentos mensais por 5 anos”. Qual placa combina?"],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "vila",
@@ -4934,7 +4936,7 @@
                         }
                       ],
                       "explanation": "As duas placas conferem! Educa+. Pagamentos mensais por 5 anos. RendA+. Pagamentos mensais por 20 anos.",
-                      "hint": "Pagamentos mensais por 5 anos. Pagamentos mensais por 20 anos."
+                      "hint": "Leia de novo: “Pagamentos mensais por 5 anos”. Qual placa combina?"
                     }
                   }
                 },
@@ -4956,7 +4958,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Abra as duas pistas e compare.",
+                    "prompt": "Veja por quantos anos cada plano paga.",
                     "hints": ["Procure cinco anos, e não cinco meses."],
                     "kind": "faisca_game",
                     "config": {
@@ -5001,7 +5003,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Toque nas pistas ou leve a lupa até elas.",
+                    "prompt": "Veja o que o título faz e o que a escola pede.",
                     "hints": ["Compare receber dinheiro e entrar na escola."],
                     "kind": "faisca_game",
                     "config": {
@@ -5164,8 +5166,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Coloque as duas placas nos lugares certos.",
-                    "hints": ["Dívida da empresa. Participação na empresa."],
+                    "prompt": "Leia cada frase. Leve a placa para a frase que combina. Uma frase vai sobrar.",
+                    "hints": ["Leia de novo: “Dívida da empresa”. Qual placa combina?"],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "vila",
@@ -5187,7 +5189,7 @@
                         }
                       ],
                       "explanation": "As duas placas conferem! Debênture. Dívida da empresa. Ação. Participação na empresa.",
-                      "hint": "Dívida da empresa. Participação na empresa."
+                      "hint": "Leia de novo: “Dívida da empresa”. Qual placa combina?"
                     }
                   }
                 },
@@ -5209,7 +5211,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Abra as duas pistas e compare.",
+                    "prompt": "Leia o contrato e veja o que a empresa deve fazer.",
                     "hints": ["Procure a obrigação de devolver."],
                     "kind": "faisca_game",
                     "config": {
@@ -5254,7 +5256,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Toque nas pistas ou leve a lupa até elas.",
+                    "prompt": "Veja o que Lia comprou e o que pode acontecer.",
                     "hints": ["Compare participação e empréstimo."],
                     "kind": "faisca_game",
                     "config": {
@@ -5417,10 +5419,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Coloque as duas placas nos lugares certos.",
-                    "hints": [
-                      "Onde os papéis são oferecidos. Protege certos créditos com limites."
-                    ],
+                    "prompt": "Leia cada frase. Leve a placa para a frase que combina. Uma frase vai sobrar.",
+                    "hints": ["Leia de novo: “Onde os papéis são oferecidos”. Qual placa combina?"],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "vila",
@@ -5442,7 +5442,7 @@
                         }
                       ],
                       "explanation": "As duas placas conferem! Corretora. Onde os papéis são oferecidos. FGC. Protege certos créditos com limites.",
-                      "hint": "Onde os papéis são oferecidos. Protege certos créditos com limites."
+                      "hint": "Leia de novo: “Onde os papéis são oferecidos”. Qual placa combina?"
                     }
                   }
                 },
@@ -5464,7 +5464,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Abra as duas pistas e compare.",
+                    "prompt": "Leia o cartão do CDB e o do fundo. Procure a palavra FGC.",
                     "hints": ["Procure o papel que segue as regras do FGC."],
                     "kind": "faisca_game",
                     "config": {
@@ -5509,7 +5509,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Toque nas pistas ou leve a lupa até elas.",
+                    "prompt": "Veja o que a vitrine vende e o que é a debênture.",
                     "hints": ["Quem emitiu o papel? Qual é o produto?"],
                     "kind": "faisca_game",
                     "config": {
@@ -5925,8 +5925,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Coloque as duas placas nos lugares certos.",
-                    "hints": ["A bolsa de valores do Brasil. O placar de um grupo de ações."],
+                    "prompt": "Leia cada frase. Leve a placa para a frase que combina. Uma frase vai sobrar.",
+                    "hints": ["Leia de novo: “A bolsa de valores do Brasil”. Qual placa combina?"],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "vila",
@@ -5948,7 +5948,7 @@
                         }
                       ],
                       "explanation": "As duas placas conferem! B3. A bolsa de valores do Brasil. Ibovespa. O placar de um grupo de ações.",
-                      "hint": "A bolsa de valores do Brasil. O placar de um grupo de ações."
+                      "hint": "Leia de novo: “A bolsa de valores do Brasil”. Qual placa combina?"
                     }
                   }
                 },
@@ -5970,7 +5970,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Abra as duas pistas e compare.",
+                    "prompt": "Veja o que há na escolha A e na escolha B.",
                     "hints": ["Procure um fundo com essa referência."],
                     "kind": "faisca_game",
                     "config": {
@@ -6015,7 +6015,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Toque nas pistas ou leve a lupa até elas.",
+                    "prompt": "Veja o que é o índice e o que o fundo tem de diferente.",
                     "hints": ["Pense no que acontece com os custos."],
                     "kind": "faisca_game",
                     "config": {
@@ -6269,7 +6269,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Some três meses e confira o pedido da loja A.",
-                    "hints": ["Compare os totais e proteja a senha de Lia."],
+                    "hints": ["Some os três meses da loja A. Depois compare com os 9 da loja B."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "vila",
@@ -6286,13 +6286,13 @@
                           "b": 1,
                           "c": 0,
                           "links": [-1, -1],
-                          "answer": 0,
+                          "answer": 1,
                           "idea": -1,
                           "why": 1
                         }
                       ],
-                      "explanation": "A custa dez e B custa nove. Lia não deve enviar a senha. Ela pode chamar um adulto.",
-                      "hint": "Compare os totais e proteja a senha de Lia."
+                      "explanation": "A custa dez e B custa nove. Lia não envia a senha. Ela chama um adulto.",
+                      "hint": "Some os três meses da loja A. Depois compare com os 9 da loja B."
                     }
                   }
                 },
@@ -6684,8 +6684,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Coloque as duas placas nos lugares certos.",
-                    "hints": ["Supervisiona bancos. Supervisiona o mercado de ações."],
+                    "prompt": "Leia cada frase. Leve a placa para a frase que combina. Uma frase vai sobrar.",
+                    "hints": ["Leia de novo: “Supervisiona bancos”. Qual placa combina?"],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "vila",
@@ -6707,7 +6707,7 @@
                         }
                       ],
                       "explanation": "As duas placas conferem! Banco Central. Supervisiona bancos. CVM. Supervisiona o mercado de ações.",
-                      "hint": "Supervisiona bancos. Supervisiona o mercado de ações."
+                      "hint": "Leia de novo: “Supervisiona bancos”. Qual placa combina?"
                     }
                   }
                 },
@@ -6729,7 +6729,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Abra as duas pistas e compare.",
+                    "prompt": "Veja de que assunto cada grupo cuida.",
                     "hints": ["Encontre a palavra seguros."],
                     "kind": "faisca_game",
                     "config": {
@@ -6774,7 +6774,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Toque nas pistas ou leve a lupa até elas.",
+                    "prompt": "Veja de que assunto cada um cuida.",
                     "hints": ["Veja qual cartão fala de ações."],
                     "kind": "faisca_game",
                     "config": {
@@ -6935,8 +6935,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Coloque as duas placas nos lugares certos.",
-                    "hints": ["Referência de juros. Medida de inflação."],
+                    "prompt": "Leia cada frase. Leve a placa para a frase que combina. Uma frase vai sobrar.",
+                    "hints": ["Leia de novo: “Referência de juros”. Qual placa combina?"],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "vila",
@@ -6958,7 +6958,7 @@
                         }
                       ],
                       "explanation": "As duas placas conferem! CDI. Referência de juros. IPCA. Medida de inflação.",
-                      "hint": "Referência de juros. Medida de inflação."
+                      "hint": "Leia de novo: “Referência de juros”. Qual placa combina?"
                     }
                   }
                 },
@@ -6980,7 +6980,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Abra as duas pistas e compare.",
+                    "prompt": "Veja para que serve cada sigla. Uma delas fala de preços.",
                     "hints": ["Procure a cesta de consumo."],
                     "kind": "faisca_game",
                     "config": {
@@ -7025,7 +7025,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Toque nas pistas ou leve a lupa até elas.",
+                    "prompt": "Veja o que cada sigla quer dizer.",
                     "hints": ["Veja qual referência foi escrita."],
                     "kind": "faisca_game",
                     "config": {
@@ -7186,8 +7186,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Coloque as duas placas nos lugares certos.",
-                    "hints": ["Já pode sacar. Crédito previsto para outra data."],
+                    "prompt": "Leia cada frase. Leve a placa para a frase que combina. Uma frase vai sobrar.",
+                    "hints": ["Leia de novo: “Já pode sacar”. Qual placa combina?"],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "vila",
@@ -7209,7 +7209,7 @@
                         }
                       ],
                       "explanation": "As duas placas conferem! Disponível. Já pode sacar. Agendado. Crédito previsto para outra data.",
-                      "hint": "Já pode sacar. Crédito previsto para outra data."
+                      "hint": "Leia de novo: “Já pode sacar”. Qual placa combina?"
                     }
                   }
                 },
@@ -7231,7 +7231,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Abra as duas pistas e compare.",
+                    "prompt": "Veja o dia do saque e o dia do rendimento.",
                     "hints": ["Coloque o dia 3 entre o 2 e o 5."],
                     "kind": "faisca_game",
                     "config": {
@@ -7276,7 +7276,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Toque nas pistas ou leve a lupa até elas.",
+                    "prompt": "Compare o saldo com o extrato. Procure o que é novo.",
                     "hints": ["Procure o registro de entrada."],
                     "kind": "faisca_game",
                     "config": {
@@ -7437,8 +7437,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Coloque as duas placas nos lugares certos.",
-                    "hints": ["Taxa definida na compra. Segue a Selic."],
+                    "prompt": "Leia cada frase. Leve a placa para a frase que combina. Uma frase vai sobrar.",
+                    "hints": ["Leia de novo: “Taxa definida na compra”. Qual placa combina?"],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "vila",
@@ -7460,7 +7460,7 @@
                         }
                       ],
                       "explanation": "As duas placas conferem! Prefixado. Taxa definida na compra. Tesouro Selic. Segue a Selic.",
-                      "hint": "Taxa definida na compra. Segue a Selic."
+                      "hint": "Leia de novo: “Taxa definida na compra”. Qual placa combina?"
                     }
                   }
                 },
@@ -7482,7 +7482,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Abra as duas pistas e compare.",
+                    "prompt": "Leia a regra de cada título. Uma delas tem duas partes.",
                     "hints": ["Procure uma regra com duas partes."],
                     "kind": "faisca_game",
                     "config": {
@@ -7527,7 +7527,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Toque nas pistas ou leve a lupa até elas.",
+                    "prompt": "Veja o que cada título já deixa combinado.",
                     "hints": ["Considere a taxa na compra e o prazo até o fim."],
                     "kind": "faisca_game",
                     "config": {
@@ -7688,8 +7688,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Coloque as duas placas nos lugares certos.",
-                    "hints": ["5 anos de renda mensal. 20 anos de renda mensal."],
+                    "prompt": "Leia cada frase. Leve a placa para a frase que combina. Uma frase vai sobrar.",
+                    "hints": ["Leia de novo: “5 anos de renda mensal”. Qual placa combina?"],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "vila",
@@ -7711,7 +7711,7 @@
                         }
                       ],
                       "explanation": "As duas placas conferem! Educa+. 5 anos de renda mensal. RendA+. 20 anos de renda mensal.",
-                      "hint": "5 anos de renda mensal. 20 anos de renda mensal."
+                      "hint": "Leia de novo: “5 anos de renda mensal”. Qual placa combina?"
                     }
                   }
                 },
@@ -7733,7 +7733,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Abra as duas pistas e compare.",
+                    "prompt": "Conte os blocos de cada plano.",
                     "hints": ["Compare a quantidade de blocos."],
                     "kind": "faisca_game",
                     "config": {
@@ -7778,7 +7778,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Toque nas pistas ou leve a lupa até elas.",
+                    "prompt": "Veja quantos blocos ainda faltam em cada plano.",
                     "hints": ["Some os três blocos restantes."],
                     "kind": "faisca_game",
                     "config": {
@@ -7939,8 +7939,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Coloque as duas placas nos lugares certos.",
-                    "hints": ["Serviço em funcionamento. Interrupção temporária."],
+                    "prompt": "Leia cada frase. Leve a placa para a frase que combina. Uma frase vai sobrar.",
+                    "hints": ["Leia de novo: “Serviço em funcionamento”. Qual placa combina?"],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "vila",
@@ -7962,7 +7962,7 @@
                         }
                       ],
                       "explanation": "As duas placas conferem! Operação. Serviço em funcionamento. Manutenção. Interrupção temporária.",
-                      "hint": "Serviço em funcionamento. Interrupção temporária."
+                      "hint": "Leia de novo: “Serviço em funcionamento”. Qual placa combina?"
                     }
                   }
                 },
@@ -7984,7 +7984,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Abra as duas pistas e compare.",
+                    "prompt": "Leia as condições de acesso e o aviso.",
                     "hints": ["Confira o que pode interromper o serviço."],
                     "kind": "faisca_game",
                     "config": {
@@ -8029,7 +8029,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Toque nas pistas ou leve a lupa até elas.",
+                    "prompt": "Veja o que cada título diz sobre horários.",
                     "hints": ["O nome Tesouro garante o mesmo horário?"],
                     "kind": "faisca_game",
                     "config": {
@@ -8190,8 +8190,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Coloque as duas placas nos lugares certos.",
-                    "hints": ["Crédito imobiliário. Crédito do agronegócio."],
+                    "prompt": "Leia cada frase. Leve a placa para a frase que combina. Uma frase vai sobrar.",
+                    "hints": ["Leia de novo: “Crédito imobiliário”. Qual placa combina?"],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "vila",
@@ -8213,7 +8213,7 @@
                         }
                       ],
                       "explanation": "As duas placas conferem! LCI. Crédito imobiliário. LCA. Crédito do agronegócio.",
-                      "hint": "Crédito imobiliário. Crédito do agronegócio."
+                      "hint": "Leia de novo: “Crédito imobiliário”. Qual placa combina?"
                     }
                   }
                 },
@@ -8235,7 +8235,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Abra as duas pistas e compare.",
+                    "prompt": "Veja o que é a LCI e o que é a escritura.",
                     "hints": ["Uma letra de crédito dá a chave da casa?"],
                     "kind": "faisca_game",
                     "config": {
@@ -8280,7 +8280,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Toque nas pistas ou leve a lupa até elas.",
+                    "prompt": "Compare a LCA com a fazenda.",
                     "hints": ["Compare crédito com propriedade."],
                     "kind": "faisca_game",
                     "config": {
@@ -8441,8 +8441,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Coloque as duas placas nos lugares certos.",
-                    "hints": ["Depósito na cooperativa. Depósito bancário neste caso."],
+                    "prompt": "Leia cada frase. Leve a placa para a frase que combina. Uma frase vai sobrar.",
+                    "hints": ["Leia de novo: “Depósito na cooperativa”. Qual placa combina?"],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "vila",
@@ -8464,7 +8464,7 @@
                         }
                       ],
                       "explanation": "As duas placas conferem! RDC. Depósito na cooperativa. RDB. Depósito bancário neste caso.",
-                      "hint": "Depósito na cooperativa. Depósito bancário neste caso."
+                      "hint": "Leia de novo: “Depósito na cooperativa”. Qual placa combina?"
                     }
                   }
                 },
@@ -8486,7 +8486,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Abra as duas pistas e compare.",
+                    "prompt": "Veja quem emitiu cada recibo.",
                     "hints": ["Confira a última letra e quem emitiu."],
                     "kind": "faisca_game",
                     "config": {
@@ -8531,7 +8531,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Toque nas pistas ou leve a lupa até elas.",
+                    "prompt": "Veja quais depósitos cada fundo protege.",
                     "hints": ["Identifique primeiro a instituição."],
                     "kind": "faisca_game",
                     "config": {
@@ -8692,8 +8692,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Coloque as duas placas nos lugares certos.",
-                    "hints": ["Dinheiro emprestado ao banco. Parte de uma empresa."],
+                    "prompt": "Leia cada frase. Leve a placa para a frase que combina. Uma frase vai sobrar.",
+                    "hints": ["Leia de novo: “Dinheiro emprestado ao banco”. Qual placa combina?"],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "vila",
@@ -8715,7 +8715,7 @@
                         }
                       ],
                       "explanation": "As duas placas conferem! CDB. Dinheiro emprestado ao banco. Ação. Parte de uma empresa.",
-                      "hint": "Dinheiro emprestado ao banco. Parte de uma empresa."
+                      "hint": "Leia de novo: “Dinheiro emprestado ao banco”. Qual placa combina?"
                     }
                   }
                 },
@@ -8737,7 +8737,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Abra as duas pistas e compare.",
+                    "prompt": "Veja o que vale para o CDB e o que vale para a ação.",
                     "hints": ["Procure o tipo de crédito e o emissor."],
                     "kind": "faisca_game",
                     "config": {
@@ -8782,7 +8782,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Toque nas pistas ou leve a lupa até elas.",
+                    "prompt": "Veja o que o aplicativo mostra e que risco a ação tem.",
                     "hints": ["Confira se a perda veio de uma queda na bolsa."],
                     "kind": "faisca_game",
                     "config": {
@@ -8943,8 +8943,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Coloque as duas placas nos lugares certos.",
-                    "hints": ["Ativos imobiliários. Negócios ligados ao campo."],
+                    "prompt": "Leia cada frase. Leve a placa para a frase que combina. Uma frase vai sobrar.",
+                    "hints": ["Leia de novo: “Ativos imobiliários”. Qual placa combina?"],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "vila",
@@ -8966,7 +8966,7 @@
                         }
                       ],
                       "explanation": "As duas placas conferem! FII. Ativos imobiliários. Fiagro. Negócios ligados ao campo.",
-                      "hint": "Ativos imobiliários. Negócios ligados ao campo."
+                      "hint": "Leia de novo: “Ativos imobiliários”. Qual placa combina?"
                     }
                   }
                 },
@@ -8988,7 +8988,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Abra as duas pistas e compare.",
+                    "prompt": "Veja a que cada carteira está ligada.",
                     "hints": ["Procure o destino ligado ao campo."],
                     "kind": "faisca_game",
                     "config": {
@@ -9033,7 +9033,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Toque nas pistas ou leve a lupa até elas.",
+                    "prompt": "Veja para onde vai o dinheiro de cada fundo.",
                     "hints": ["Veja em que o dinheiro do fundo é aplicado."],
                     "kind": "faisca_game",
                     "config": {
@@ -9194,8 +9194,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Coloque as duas placas nos lugares certos.",
-                    "hints": ["Fundo que segue um índice. Certificado de ativo do exterior."],
+                    "prompt": "Leia cada frase. Leve a placa para a frase que combina. Uma frase vai sobrar.",
+                    "hints": ["Leia de novo: “Fundo que segue um índice”. Qual placa combina?"],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "vila",
@@ -9217,7 +9217,7 @@
                         }
                       ],
                       "explanation": "As duas placas conferem! ETF. Fundo que segue um índice. BDR. Certificado de ativo do exterior.",
-                      "hint": "Fundo que segue um índice. Certificado de ativo do exterior."
+                      "hint": "Leia de novo: “Fundo que segue um índice”. Qual placa combina?"
                     }
                   }
                 },
@@ -9239,7 +9239,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Abra as duas pistas e compare.",
+                    "prompt": "Veja o que é o ETF e o que é o BDR.",
                     "hints": ["Procure o ativo representado."],
                     "kind": "faisca_game",
                     "config": {
@@ -9284,7 +9284,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Toque nas pistas ou leve a lupa até elas.",
+                    "prompt": "Veja qual índice cada fundo segue.",
                     "hints": ["Compare os índices escolhidos."],
                     "kind": "faisca_game",
                     "config": {
@@ -9446,7 +9446,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Receba a venda e a distribuição.",
-                    "hints": ["Junte os dois recebimentos antes de comparar."],
+                    "hints": ["Lia recebeu duas vezes: na venda e na distribuição. Junte as duas."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "vila",
@@ -9468,7 +9468,7 @@
                         }
                       ],
                       "explanation": "Cinco da venda mais dois da distribuição totalizam sete.",
-                      "hint": "Junte os dois recebimentos antes de comparar."
+                      "hint": "Lia recebeu duas vezes: na venda e na distribuição. Junte as duas."
                     }
                   }
                 },
@@ -9697,7 +9697,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Use 4 no almoço e guarde 2 na meta.",
-                    "hints": ["Separe os dois grupos da mesma carteira."],
+                    "hints": ["Conte só o que ficou na carteira."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "vila",
@@ -9719,7 +9719,7 @@
                         }
                       ],
                       "explanation": "De oito saem quatro para o almoço e duas para a meta. Duas ficam livres.",
-                      "hint": "Separe os dois grupos da mesma carteira."
+                      "hint": "Conte só o que ficou na carteira."
                     }
                   }
                 },
@@ -9787,7 +9787,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Divida 8 moedas. Ponha 3 ou mais em cada lugar.",
-                    "hints": ["Comece com três em cada lugar. Escolha onde pôr as outras duas."],
+                    "hints": ["Conte só o que ficou na carteira."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "vila",
@@ -9830,7 +9830,7 @@
                         }
                       ],
                       "explanation": "Usar oito das dez sempre deixa duas livres.",
-                      "hint": "Comece com três em cada lugar. Escolha onde pôr as outras duas."
+                      "hint": "Conte só o que ficou na carteira."
                     }
                   }
                 },

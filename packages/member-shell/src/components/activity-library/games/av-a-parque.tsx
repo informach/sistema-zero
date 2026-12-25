@@ -414,8 +414,6 @@ export function FilasView({
         round={round}
         onSay={onSay}
         disabled={disabled}
-        mostre="Mostre! Ligue cada criança de cima com uma de baixo."
-        entaoMostre="Então mostre! Ligue cada criança de cima com uma de baixo."
         className="relative z-10 w-full max-w-[1104px]"
       />
       {/*

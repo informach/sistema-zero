@@ -325,25 +325,9 @@ function BalancaGame({
   return (
     <Palco4 medida={medida} largura={W} altura={L.H}>
       {retrato ? null : (
-        <>
-          <span
-            style={{
-              ...BALOO4,
-              ...em(616, 38, 500),
-              textAlign: 'right',
-              fontSize: 30,
-              lineHeight: 1.15,
-              color: I4.tinta,
-            }}
-          >
-            Equilibre o <b style={{ color: I4.ilha }}>1 kg</b> com os pesos.
-            <br />
-            Depois, ache <b style={{ color: I4.ilha }}>outro jeito</b>.
-          </span>
-          <span style={{ ...NUNITO4, ...em(24, 14), fontSize: 20, color: I4.funda }}>
-            Jeitos achados
-          </span>
-        </>
+        <span style={{ ...NUNITO4, ...em(24, 14), fontSize: 20, color: I4.funda }}>
+          Jeitos achados
+        </span>
       )}
       <ol
         aria-label="Jeitos achados"
@@ -663,18 +647,6 @@ function MedidorGame({
 
   return (
     <Palco4 medida={medida} largura={W} altura={L.H}>
-      <span
-        style={{
-          ...BALOO4,
-          ...(retrato ? em(8, 6, 350) : em(524, 26, 590)),
-          fontSize: retrato ? 19 : 32,
-          lineHeight: 1.12,
-          color: I4.tinta,
-        }}
-      >
-        A sacola aguenta <b style={{ color: I4.ilha }}>1 kg</b> e já tem{' '}
-        <b style={{ color: I4.ilha }}>{`${tem} g`}</b>. Quanto ainda cabe?
-      </span>
       {retrato ? null : (
         <svg aria-hidden="true" width="190" height="210" viewBox="0 0 190 210" style={em(46, 288)}>
           <path
@@ -1105,19 +1077,11 @@ function QuiloFigura({ config }: Readonly<{ config: Config }>) {
     <div ref={medida}>
       <FiguraI4
         retrato={retrato}
+        recorte={retrato ? [65, 236] : [64, 262]}
         label={`${q} Uma garrafa de 1 litro e um copo de ${copo} mililitros.`}
       >
         {retrato ? (
           <>
-            <TextoSvg x={171} y={28} size={17}>
-              Uma garrafa tem 1 litro. Cada copo
-            </TextoSvg>
-            <TextoSvg x={171} y={50} size={17}>
-              {`tem ${copo} mililitros. Quantos copos`}
-            </TextoSvg>
-            <TextoSvg x={171} y={72} size={17}>
-              enchem a garrafa?
-            </TextoSvg>
             <g transform="translate(60 84) scale(.27)">{gar}</g>
             <TextoSvg x={82} y={228} size={20} baloo cor={I4.funda}>
               1 litro
@@ -1129,12 +1093,6 @@ function QuiloFigura({ config }: Readonly<{ config: Config }>) {
           </>
         ) : (
           <>
-            <TextoSvg x={552} y={42} size={27}>
-              {`Uma garrafa tem 1 litro. Cada copo tem ${copo} mililitros.`}
-            </TextoSvg>
-            <TextoSvg x={552} y={78} size={27}>
-              Quantos copos enchem a garrafa?
-            </TextoSvg>
             <g transform="translate(370 92) scale(.3)">{gar}</g>
             <TextoSvg x={476} y={190} size={34} baloo cor={I4.funda} anchor="start">
               1 litro

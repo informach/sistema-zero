@@ -4,14 +4,17 @@ import type { ActivityInteractionView } from '@sistemazero/core/activity-attempt
 import {
   type ActivityFaiscaGameState,
   type FaiscaGameConfig,
+  faiscaGameClaim,
   faiscaGameDecides,
   faiscaGameHasCheckButton,
   isExploradorGame,
+  isFaiscaGameAnswered,
 } from '@sistemazero/core/activity-games'
 import { ArrowLeft, Check, Lightbulb, RotateCcw, Star, ToyBrick } from 'lucide-react'
 import {
   type CSSProperties,
   type RefObject,
+  useCallback,
   useEffect,
   useLayoutEffect,
   useRef,
@@ -21,12 +24,28 @@ import { cn } from '../../../lib/cn'
 import { ZappyStill } from '../../lesson-ui/mascot'
 import { ZappyOuvirButton } from '../../zappy-ouvir-button'
 import { DecisaoStage } from './decisao-stage'
-import { FaiscaCardOptions } from './faisca-card'
+import {
+  avancouNoExplorador,
+  marcasQueAbrem,
+  PedidoDaVez,
+  type PedidosDoJogo,
+  SEM_PEDIDOS,
+} from './explorador/pedido-da-vez'
+import { LEITURA_DA_PLACA } from './faisca-av-kit'
+import { FaiscaCardOptions, leituraDoCartao } from './faisca-card'
 import { faiscaCardFigure } from './faisca-card-figure'
-import { falaDaRodada } from './faisca-fala'
+import {
+  dicasDaParte,
+  falaDaRodada,
+  faltaNoJogo,
+  palavraSolta,
+  pedidoDaVez,
+  pedidoDoExplorador,
+} from './faisca-fala'
 import { FaiscaGameFields } from './faisca-game-fields'
 import { FaiscaEscala, GameButton } from './faisca-game-kit'
 import { PlanoStage } from './plano-stage'
+import { useRecadoDoErro } from './recado-do-erro'
 
 /** Dica e Recomeçar: os quadrados grandes do canvas (72 × 80 no celular, 84 no computador). */
 const CONTROLE =
@@ -298,7 +317,22 @@ function GameStage({
   onDecide,
   preencher = false,
 }: GameStageProps) {
-  const [said, setSaid] = useState<string | null>(null)
+  const [said, falar] = useState<string | null>(null)
+  /** O que o Zappy disse por último: a pista e o que falta contam como recado marcado. */
+  const [tipo, setTipo] = useState<'dica' | 'quase' | undefined>()
+  /**
+   * Nas bibliotecas a pergunta fica no alto do balão o tempo todo e o recado entra embaixo. As
+   * peças das aulas (`aula_*`) seguem com a fala no lugar da pergunta: os vídeos já mostram assim.
+   * Os jogos do ano do Explorador (`aula_exp_ano`) são da biblioteca, apesar do nome.
+   */
+  const doAno = config.mechanic === 'aula_exp_ano'
+  const fixa = doAno || !config.mechanic.startsWith('aula_')
+  const setSaid = (texto: string | null, novo?: 'dica' | 'quase') => {
+    // Uma palavra solta ("bola", "3") já está no desenho: no balão ela não diz nada.
+    if (fixa && texto !== null && palavraSolta(texto)) return
+    falar(texto)
+    setTipo(novo)
+  }
   const card = config.card
   /** No cartão de desafio: a criança está no cartão ou testando no brinquedo. */
   const [view, setView] = useState<'cartao' | 'brinquedo'>('cartao')
@@ -315,7 +349,23 @@ function GameStage({
     config.mechanic === 'aula_exp_financas' ||
     config.mechanic === 'aula_exp_ano' ||
     config.mechanic === 'aula_ct_financas'
-  const segundoGesto = aulaPorEtapas && result?.marks?.includes('etapa-2')
+  /**
+   * A parte aberta pela última conferência (a segunda pergunta, o porquê) não fecha quando a criança
+   * pede a dica: a dica apaga o resultado, mas a jogada é a mesma.
+   */
+  const aberta = useRef<Readonly<{ play: unknown; marks: readonly string[] }> | null>(null)
+  if (fixa && result?.marks)
+    aberta.current = { play: state.play, marks: marcasQueAbrem(result.marks) }
+  const partes = fixa && !result && aberta.current?.play === state.play ? aberta.current.marks : []
+  /** As perguntas que o próprio jogo pôs no balão (`usePedidoDaVez`). */
+  const [pedidos, setPedidos] = useState<PedidosDoJogo>(SEM_PEDIDOS)
+  const pedir = useCallback(
+    (qual: keyof PedidosDoJogo, texto: string | null) =>
+      setPedidos((antes) => (antes[qual] === texto ? antes : { ...antes, [qual]: texto })),
+    [],
+  )
+  const segundoGesto =
+    aulaPorEtapas && (result?.marks?.includes('etapa-2') || partes.includes('etapa-2'))
   const prever =
     config.mechanic === 'aula_ct_financas' &&
     config.previsao &&
@@ -338,12 +388,47 @@ function GameStage({
   const passed = !delayed && result?.result === 'passed'
   const checked = !delayed && (result?.result === 'passed' || result?.result === 'not_yet')
   useEffect(() => {
-    if (checked && result?.feedback) setSaid(null)
+    if (checked && result?.feedback) falar(null)
   }, [checked, result?.feedback])
   const balloon =
     said ?? (checked && result?.feedback && !toy ? falaDaRodada(result.feedback) : asked)
   /** A primeira parte está certa e falta o resto: é avanço, não engano (`avancouNaAula`). */
-  const avancou = checked && !passed && avancouNaAula(config.mechanic, result?.marks ?? [])
+  const avancou =
+    checked &&
+    !passed &&
+    (avancouNaAula(config.mechanic, result?.marks ?? []) ||
+      avancouNoExplorador(result?.marks ?? [], pedidos.porque !== null))
+  // No jogo do ano, a dica da segunda pergunta é outra: a do quadro já não serve.
+  const noAno =
+    doAno && state.play.mechanic === 'aula_exp_ano' && 'depois' in config && config.depois
+  const segundaDoAno =
+    noAno &&
+    (segundoGesto || (state.play.mechanic === 'aula_exp_ano' && state.play.resposta !== null))
+      ? noAno
+      : null
+  // Na Faísca, a rodada que troca de pedido no meio também pode trazer a dica do segundo.
+  const segundoPedido = fixa ? pedidoDaVez(config, state) : null
+  const dicas =
+    segundaDoAno || (segundoPedido && hints.length > 1)
+      ? hints.slice(1)
+      : dicasDaParte(config, hints, pedidos)
+  const retorno = useRecadoDoErro(checked ? result : undefined, dicas, avancou)
+  const etapa = !fixa
+    ? null
+    : segundaDoAno
+      ? { feita: falaDaRodada(prompt), pergunta: segundaDoAno }
+      : (pedidoDoExplorador(config, state, prompt, pedidos) ?? segundoPedido)
+  const pergunta = etapa?.pergunta ?? falaDaRodada(prompt)
+  const dito = said === pergunta ? null : said
+  const devolvido = checked && retorno && retorno !== pergunta ? falaDaRodada(retorno) : null
+  const recado = toy ? (dito ?? asked) : (dito ?? devolvido)
+  const resposta = dito
+    ? tipo
+    : !toy && checked && recado
+      ? passed || avancou
+        ? 'certa'
+        : 'quase'
+      : undefined
   const palco = useRef<HTMLElement>(null)
   const painel = useRef<HTMLDivElement>(null)
   const dentro = useRef<HTMLDivElement>(null)
@@ -358,7 +443,9 @@ function GameStage({
   // um menor, o que fazia o botão encolher e disparava outra medição a cada quadro.
   const alvoReal = explorador && area && area.escala < 1 ? Math.ceil(56 / area.escala) : null
   const alvoDoCartao = alvoReal ? { height: alvoReal } : undefined
-  const marks = new Set(!delayed && result?.result === 'not_yet' ? (result.marks ?? []) : [])
+  const marks = new Set(
+    !delayed && result?.result === 'not_yet' ? (result.marks ?? []) : delayed ? [] : partes,
+  )
   if (aulaPorEtapas && passed) {
     marks.add('concluida')
     if (config.mechanic === 'aula_ct_financas' && config.previsao) {
@@ -380,10 +467,22 @@ function GameStage({
     if (retornoLocal && !disabled) retornoRef.current?.scrollIntoView?.({ block: 'nearest' })
   }, [retornoLocal, disabled])
   const locked = disabled || readOnly || passed
+  /** A última jogada devolvida e quando: o toque duplo não troca o recado antes da leitura. */
+  const devolvida = useRef<Readonly<{ jogada: string; em: number }> | null>(null)
+  const jogada = JSON.stringify(state)
+  useEffect(() => {
+    if (checked && !passed && result?.recordedAt) devolvida.current = { jogada, em: Date.now() }
+  }, [checked, passed, result?.recordedAt, jogada])
   /** Cada mudança do jogo: a que decide já confere (no brinquedo do cartão, nada confere). */
   function play(next: ActivityFaiscaGameState, decided = false) {
+    // A mesma resposta de novo, depois de devolvida: confere outra vez, em vez de só apagar o recado.
+    // Nos jogos com Conferir nada mudou: o recado fica, e o botão é que confere de novo.
+    const deNovo = fixa && devolvida.current?.jogada === jogada && JSON.stringify(next) === jogada
+    if (deNovo && faiscaGameHasCheckButton(config)) return
+    if (deNovo && checked && Date.now() - (devolvida.current?.em ?? 0) < 1200) return
     setSaid(null)
-    if (!delayed && !toy && (decided || faiscaGameDecides(config, state, next))) onDecide(next)
+    if (!delayed && !toy && (decided || deNovo || faiscaGameDecides(config, state, next)))
+      onDecide(next)
     else onChange(next)
   }
   return (
@@ -407,7 +506,7 @@ function GameStage({
               ? 'Mostrar a pergunta de novo'
               : 'Ouvir a pergunta de novo'
           }
-          onClick={() => setSaid(asked)}
+          onClick={() => setSaid(fixa ? null : asked)}
           className="fg-zappy shrink-0 rounded-full"
         >
           <ZappyStill
@@ -420,7 +519,7 @@ function GameStage({
           />
         </button>
         <div
-          role="status"
+          role={fixa ? undefined : 'status'}
           className={cn(
             'fg-balloon sz-display relative flex min-h-20 min-w-0 flex-1 flex-wrap items-center gap-3 rounded-3xl border-4 bg-white p-3 text-xl leading-[1.15] sm:px-6 sm:py-4 sm:text-[1.75rem]',
             preencher && BAIXA.balao,
@@ -432,15 +531,36 @@ function GameStage({
           )}
         >
           {/* A palavra comprida nunca entra embaixo do Ouvir: sem espaço, o botão desce de linha. */}
-          <p className="min-w-min flex-1">
-            {config.mechanic === 'aula_ct_financas' && !passed && balloon !== asked && (
-              <span className="mb-2 block text-base font-bold text-slate-700">{asked}</span>
-            )}
-            {balloon}
-          </p>
+          {fixa ? (
+            <div className="min-w-min flex-1">
+              {etapa && !passed && <small className="block">✓ {etapa.feita}</small>}
+              <p className={recado ? 'mb-2 text-base font-bold text-slate-700' : undefined}>
+                {pergunta}
+              </p>
+              <div role="status" data-resposta={resposta}>
+                {recado && <p>{recado}</p>}
+              </div>
+            </div>
+          ) : (
+            <p className="min-w-min flex-1">
+              {config.mechanic === 'aula_ct_financas' && !passed && balloon !== asked && (
+                <span className="mb-2 block text-base font-bold text-slate-700">{asked}</span>
+              )}
+              {balloon}
+            </p>
+          )}
           <ZappyOuvirButton
-            key={balloon}
-            textos={[balloon]}
+            key={fixa ? `${pergunta} ${recado}` : balloon}
+            textos={
+              fixa
+                ? [
+                    ...(recado ? [recado] : []),
+                    ...(passed ? [] : [pergunta]),
+                    ...(faiscaGameClaim(config) && !state.verdict ? [LEITURA_DA_PLACA] : []),
+                    ...(card && !toy && !passed ? [leituraDoCartao(config, card)] : []),
+                  ]
+                : [balloon]
+            }
             rotulo="Ouvir o Zappy"
             className={explorador ? 'min-h-14 min-w-14' : undefined}
           />
@@ -486,92 +606,95 @@ function GameStage({
                 : { transitionProperty: 'none' }
             }
           >
-            <FaiscaEscala.Provider value={area?.escala ?? 1}>
-              {card ? (
-                <div
-                  className="fg-cartao flex flex-col gap-4"
-                  data-fg-expedicao={explorador && !toy ? '' : undefined}
-                  style={
-                    alvoReal ? ({ '--fg-ouvir': `${alvoReal}px` } as CSSProperties) : undefined
-                  }
-                >
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="rounded-full bg-violet-100 px-4 py-1 text-base font-black text-violet-700">
-                      {toy ? 'Brinquedo do cartão' : 'Cartão de desafio'}
-                    </span>
-                    {toy ? (
-                      <GameButton
-                        label="Voltar ao cartão"
-                        tone="violet"
-                        style={alvoDoCartao}
-                        onClick={() => setView('cartao')}
-                      >
-                        <ArrowLeft className="size-6" aria-hidden="true" /> Voltar ao cartão
-                      </GameButton>
-                    ) : (
-                      <GameButton
-                        label="Testar no brinquedo"
-                        tone="violet"
-                        style={alvoDoCartao}
-                        disabled={locked}
-                        onClick={() => {
-                          setSaid(null)
-                          setView('brinquedo')
-                          if (!state.tested) {
-                            onChange({ ...state, tested: true })
-                            onHint()
-                          }
-                        }}
-                      >
-                        <ToyBrick className="size-6" aria-hidden="true" /> Testar no brinquedo
-                      </GameButton>
-                    )}
-                  </div>
-                  <div data-fg-view={toy ? 'brinquedo' : 'cartao'}>
-                    {(!toy && faiscaCardFigure(config)) || (
-                      <FaiscaGameFields
-                        id={stepId}
+            <PedidoDaVez.Provider value={fixa ? pedir : null}>
+              <FaiscaEscala.Provider value={area?.escala ?? 1}>
+                {card ? (
+                  <div
+                    className="fg-cartao flex flex-col gap-4"
+                    data-fg-expedicao={explorador && !toy ? '' : undefined}
+                    style={
+                      alvoReal ? ({ '--fg-ouvir': `${alvoReal}px` } as CSSProperties) : undefined
+                    }
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="rounded-full bg-violet-100 px-4 py-1 text-base font-black text-violet-700">
+                        {toy ? 'Brinquedo do cartão' : 'Cartão de desafio'}
+                      </span>
+                      {toy ? (
+                        <GameButton
+                          label="Voltar ao cartão"
+                          tone="violet"
+                          style={alvoDoCartao}
+                          onClick={() => setView('cartao')}
+                        >
+                          <ArrowLeft className="size-6" aria-hidden="true" /> Voltar ao cartão
+                        </GameButton>
+                      ) : (
+                        <GameButton
+                          label="Testar no brinquedo"
+                          tone="violet"
+                          style={alvoDoCartao}
+                          disabled={locked}
+                          onClick={() => {
+                            setSaid(null)
+                            setView('brinquedo')
+                            if (!state.tested) {
+                              onChange({ ...state, tested: true })
+                              onHint()
+                            }
+                          }}
+                        >
+                          <ToyBrick className="size-6" aria-hidden="true" />{' '}
+                          {explorador ? 'Testar' : 'Testar no brinquedo'}
+                        </GameButton>
+                      )}
+                    </div>
+                    <div data-fg-view={toy ? 'brinquedo' : 'cartao'}>
+                      {(!toy && faiscaCardFigure(config)) || (
+                        <FaiscaGameFields
+                          id={stepId}
+                          config={config}
+                          state={state}
+                          disabled={locked}
+                          marks={toy ? new Set() : marks}
+                          mode={toy ? 'toy' : 'still'}
+                          onChange={(next) => {
+                            setSaid(null)
+                            onChange(next)
+                          }}
+                          onDecide={(next) => {
+                            setSaid(null)
+                            onChange(next)
+                          }}
+                          onSay={setSaid}
+                        />
+                      )}
+                    </div>
+                    {toy ? null : (
+                      <FaiscaCardOptions
                         config={config}
-                        state={state}
+                        choice={state.choice ?? null}
                         disabled={locked}
-                        marks={toy ? new Set() : marks}
-                        mode={toy ? 'toy' : 'still'}
-                        onChange={(next) => {
-                          setSaid(null)
-                          onChange(next)
-                        }}
-                        onDecide={(next) => {
-                          setSaid(null)
-                          onChange(next)
-                        }}
-                        onSay={setSaid}
+                        marks={marks}
+                        onChoose={(choice) => play({ ...state, choice })}
+                        alvoDoOuvir={alvoReal}
                       />
                     )}
                   </div>
-                  {toy ? null : (
-                    <FaiscaCardOptions
-                      config={config}
-                      choice={state.choice ?? null}
-                      disabled={locked}
-                      marks={marks}
-                      onChoose={(choice) => play({ ...state, choice })}
-                      alvoDoOuvir={alvoReal}
-                    />
-                  )}
-                </div>
-              ) : (
-                <FaiscaGameFields
-                  id={stepId}
-                  config={config}
-                  state={state}
-                  disabled={locked}
-                  marks={marks}
-                  onChange={(next) => play(next)}
-                  onDecide={(next) => play(next, true)}
-                  onSay={setSaid}
-                />
-              )}
-            </FaiscaEscala.Provider>
+                ) : (
+                  <FaiscaGameFields
+                    id={stepId}
+                    config={config}
+                    state={state}
+                    disabled={locked}
+                    marks={marks}
+                    onChange={(next) => play(next)}
+                    onDecide={(next) => play(next, true)}
+                    onSay={setSaid}
+                  />
+                )}
+              </FaiscaEscala.Provider>
+            </PedidoDaVez.Provider>
           </div>
         </div>
         {passed ? (
@@ -624,9 +747,9 @@ function GameStage({
                         ? 2
                         : 1
                       : 0
-                    : Math.min(hintCount, hints.length - 1)
+                    : Math.min(hintCount, dicas.length - 1)
                 if (hintCount < hints.length) onHint()
-                setSaid(hints[index] ?? null)
+                setSaid((segundoGesto ? hints : dicas)[index] ?? null, 'dica')
               }}
             >
               <Lightbulb className="size-9 sm:size-10" aria-hidden="true" />
@@ -651,8 +774,13 @@ function GameStage({
             <GameButton
               label="Conferir"
               tone="ilha"
-              disabled={!canCheck || toy}
-              onClick={onCheck}
+              disabled={fixa ? disabled || toy : !canCheck || toy}
+              onClick={() => {
+                // Ligado sempre: antes da jogada ele diz o que falta.
+                if (fixa && !isFaiscaGameAnswered(config, state))
+                  setSaid(faltaNoJogo(config, state), 'quase')
+                else if (canCheck) onCheck()
+              }}
               className={cn(
                 'sz-display min-h-20 min-w-0 flex-1 rounded-[1.6rem] px-4 text-3xl max-[480px]:px-2 max-[480px]:text-[1.4rem] sm:min-h-24 sm:max-w-[24rem] sm:rounded-[2rem] sm:px-8 sm:text-[2.5rem]',
                 preencher && BAIXA.conferir,
