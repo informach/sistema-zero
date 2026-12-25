@@ -1,7 +1,11 @@
+import { AvisoNoPalco, Botao, usePecasDoKids } from '@sistemazero/ui/kids'
+import { Flag, LocateFixed, Play, RefreshCw } from 'lucide-react'
 import type { JSX, ReactNode } from 'react'
 import { IconPlay, IconRefresh } from '#ui'
 import type { ProRunState } from '../../state/proRun'
+import { useStudioConfig } from '../../studio/config'
 import { useT } from '../../studio/i18n'
+import { OuvirFrase } from '../OuvirFrase'
 
 /** Quem roda: o dev-server local (WebContainer), o compilador remoto (BFF) ou o Python. */
 export type ProStageFlavor = 'local' | 'remote' | 'python' | 'classic'
@@ -46,6 +50,29 @@ export function ProStageState({
   children?: ReactNode
 }): JSX.Element | null {
   const t = useT()
+  const kids = usePecasDoKids()
+  const { faisca, explorador } = useStudioConfig()
+  const primeiras = faisca || explorador
+  if (kids && state.phase === 'idle')
+    return (
+      <AvisoNoPalco
+        titulo={t(`pro.stage.idle.${subject}`)}
+        ouvir={primeiras ? <OuvirFrase texto={t(`pro.stage.idle.${subject}`)} /> : null}
+        acoes={
+          // Verde com a bandeira nas duas primeiras faixas e azul com o play depois, como o Rodar.
+          <Botao
+            papel={primeiras ? 'terminar' : 'projeto'}
+            icone={primeiras ? Flag : Play}
+            disabled={!state.canRun || !onRun}
+            onClick={onRun}
+          >
+            {t(`pro.stage.idle.action.${subject}`)}
+          </Botao>
+        }
+      >
+        {t(idleHintKey)}
+      </AvisoNoPalco>
+    )
   if (state.phase === 'idle') {
     return (
       <div role="status" className="sz-pro-stage-state">
@@ -109,14 +136,54 @@ export function ProStageState({
     // O jogo que ABRIU e parou no meio (clássico): "Opa, o jogo parou", a dica do erro em
     // português e "Rodar de novo". Sem `errorKind`, o cartão de sempre ("não conseguiu abrir").
     const runtime = state.errorKind === 'runtime'
+    const titulo = t(runtime ? `stage.error.stopped.${subject}` : `pro.stage.error.${subject}`)
+    const dica = runtime
+      ? (state.errorHint ?? t('stage.error.stopped.hint'))
+      : t('pro.stage.error.hint')
+    // No clássico o texto técnico ("O que o computador disse") começa fechado: a frase de cima já
+    // diz o que fazer.
+    const tecnico =
+      state.error || children ? (
+        <details className="sz-pro-stage-state__details" open={!runtime}>
+          <summary>{t(runtime ? 'stage.error.technical' : 'pro.stage.details')}</summary>
+          {state.error ? <pre className="sz-pro-stage-state__tech">{state.error}</pre> : null}
+          {children}
+        </details>
+      ) : null
+    if (kids)
+      return (
+        <AvisoNoPalco
+          urgente
+          titulo={titulo}
+          // A dica do erro pode citar um nome que a criança escreveu: a voz lê só a frase fixa.
+          ouvir={
+            primeiras ? (
+              <OuvirFrase texto={state.errorHint ? titulo : `${titulo}. ${dica}`} />
+            ) : null
+          }
+          acoes={
+            <>
+              {onRun ? (
+                <Botao papel="denovo" icone={RefreshCw} disabled={!state.canRun} onClick={onRun}>
+                  {t(runtime ? 'run.runAgain' : 'pro.stage.retry')}
+                </Botao>
+              ) : null}
+              {onSeeProblem ? (
+                <Botao papel="outro" icone={LocateFixed} onClick={onSeeProblem}>
+                  {t(seeProblemKey)}
+                </Botao>
+              ) : null}
+            </>
+          }
+          depois={tecnico}
+        >
+          {dica}
+        </AvisoNoPalco>
+      )
     return (
       <div role="alert" className="sz-pro-stage-state">
-        <p className="sz-pro-stage-state__title">
-          {t(runtime ? `stage.error.stopped.${subject}` : `pro.stage.error.${subject}`)}
-        </p>
-        <p className="sz-pro-stage-state__hint">
-          {runtime ? (state.errorHint ?? t('stage.error.stopped.hint')) : t('pro.stage.error.hint')}
-        </p>
+        <p className="sz-pro-stage-state__title">{titulo}</p>
+        <p className="sz-pro-stage-state__hint">{dica}</p>
         <div className="sz-pro-stage-state__actions">
           {onRun ? (
             <button
@@ -135,18 +202,16 @@ export function ProStageState({
             </button>
           ) : null}
         </div>
-        {state.error || children ? (
-          // No clássico o texto técnico ("O que o computador disse") começa fechado: a frase de
-          // cima já diz o que fazer.
-          <details className="sz-pro-stage-state__details" open={!runtime}>
-            <summary>{t(runtime ? 'stage.error.technical' : 'pro.stage.details')}</summary>
-            {state.error ? <pre className="sz-pro-stage-state__tech">{state.error}</pre> : null}
-            {children}
-          </details>
-        ) : null}
+        {tecnico}
       </div>
     )
   }
+  if (kids && state.phase === 'unsupported')
+    return (
+      <AvisoNoPalco titulo={t('pro.stage.unsupported.title')}>
+        {t('pro.stage.unsupported.hint')}
+      </AvisoNoPalco>
+    )
   if (state.phase === 'unsupported') {
     return (
       <div role="status" className="sz-pro-stage-state">

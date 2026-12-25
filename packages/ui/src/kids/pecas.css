@@ -3886,6 +3886,41 @@
     }
   }
 
+  /* ── O recado no lugar do jogo ── */
+  .kz-no-palco {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    overflow: auto;
+    padding: calc(var(--fx-vao) * 0.6);
+    border-radius: var(--fx-raio);
+    background: var(--sz-ground);
+    color: var(--sz-ink);
+    font-weight: 700;
+    font-size: var(--fx-texto);
+    line-height: 1.35;
+    text-align: center;
+  }
+  .kz-no-palco > div {
+    display: grid;
+    justify-items: center;
+    gap: calc(var(--fx-vao) * 0.45);
+    max-width: 100%;
+    margin: auto;
+  }
+  .kz-no-palco p {
+    max-width: 34ch;
+    margin: 0;
+    text-wrap: balance;
+  }
+  .kz-no-palco__acoes {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: calc(var(--fx-vao) * 0.45);
+  }
+
   /* ── Lembrar de uma coisa, dentro da janela ou embaixo do trabalho ── */
   .kz-lembrete {
     display: flex;
@@ -4236,6 +4271,20 @@
   }
 
   /* ── O lugar do painel que vem de fora da ferramenta (a ajuda) ── */
+  .kz-com-painel {
+    display: flex;
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 0;
+    height: 100%;
+  }
+  .kz-com-painel > :first-child {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+  }
   .kz-lugar-do-painel {
     display: contents;
   }
@@ -4260,6 +4309,38 @@
       border-radius: var(--fx-raio-carta) var(--fx-raio-carta) 0 0;
       box-shadow: 0 -2px 0 var(--sz-line);
     }
+  }
+
+  /* O painel que acompanha o trabalho, fechado: uma linha no pé da ferramenta. */
+  .kz-resumo-do-painel {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    gap: calc(var(--fx-vao) * 0.4);
+    padding: calc(var(--fx-vao) * 0.35) calc(var(--fx-vao) * 0.85);
+    background: var(--sz-card);
+    box-shadow: 0 -2px 0 var(--sz-line);
+    color: var(--sz-ink);
+  }
+  .kz-resumo-do-painel > div:last-child {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--fx-vao) * 0.6);
+  }
+  .kz-resumo-do-painel__texto {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: calc(var(--fx-vao) * 0.5);
+    min-width: 0;
+  }
+  .kz-resumo-do-painel__texto > .kz-nome {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .kz-resumo-do-painel__texto > :not(.kz-nome) {
+    flex: none;
   }
 
   /* Os três passos da ajuda da Faísca, lado a lado na janela. */

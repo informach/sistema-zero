@@ -1,4 +1,4 @@
-import { Play, Star } from 'lucide-react'
+import { createLucideIcon, Play, Star } from 'lucide-react'
 import type { Icone } from './tipos'
 
 /** Só estes dois são cheios. O resto é traço, sem preenchimento (regra de acabamento 1). */
@@ -14,3 +14,8 @@ export function Desenho({ icone: Icone, traco = 2.6 }: { icone: Icone; traco?: n
     />
   )
 }
+
+/** O quadrado cheio do Parar. O `Square` vazado é o selo "Parado". */
+export const IconeParar: Icone = createLucideIcon('parar', [
+  ['rect', { x: 5, y: 5, width: 14, height: 14, rx: 2.5, fill: 'currentColor', key: 'parar' }],
+])

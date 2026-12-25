@@ -244,6 +244,45 @@ export function AvisoDeFalha({
 }
 
 /**
+ * O recado que ocupa o lugar do jogo, dentro de uma ferramenta: aperte Rodar, o jogo parou, travou,
+ * não abriu. O trabalho continua à vista ao lado, por isso não é janela.
+ */
+export function AvisoNoPalco({
+  titulo,
+  urgente = false,
+  ouvir,
+  acoes,
+  children,
+  depois,
+}: {
+  titulo: ReactNode
+  /** O leitor de tela conta na hora. */
+  urgente?: boolean
+  ouvir?: ReactNode
+  /** A principal vem primeiro. */
+  acoes?: ReactNode
+  children?: ReactNode
+  /** O que fica embaixo dos botões, dobrado: "O que o computador disse". */
+  depois?: ReactNode
+}) {
+  return (
+    <div role={urgente ? 'alert' : 'status'} className="kz-no-palco">
+      <div>
+        <p className="kz-nome">{titulo}</p>
+        {children ? <p>{children}</p> : null}
+        {acoes || ouvir ? (
+          <div className="kz-no-palco__acoes">
+            {acoes}
+            {ouvir}
+          </div>
+        ) : null}
+        {depois}
+      </div>
+    </div>
+  )
+}
+
+/**
  * O que a pessoa precisa saber do próprio trabalho, sem parar o que está fazendo: foi enviado, mudou
  * depois de enviar, não guardou, está igual ao começo. Fica ali mesmo, com um ladrilho, a frase e no
  * máximo dois botões.
