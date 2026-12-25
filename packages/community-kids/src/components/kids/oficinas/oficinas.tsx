@@ -121,9 +121,12 @@ export function Agenda({
       ) : outros.length ? (
         <Parte id="oficinas-encontros" titulo="Os encontros" ouvir={['Os encontros']}>
           <Grade colunas={3}>
-            {outros.map((item) => (
-              <CartaoDoEncontro key={item.id} encontro={item} />
-            ))}
+            {/* Primeiro o que vem; depois o que já foi, do mais novo para o mais antigo. */}
+            {[...outros.filter((item) => !jaFoi(item)), ...outros.filter(jaFoi).reverse()].map(
+              (item) => (
+                <CartaoDoEncontro key={item.id} encontro={item} />
+              ),
+            )}
           </Grade>
         </Parte>
       ) : null}
@@ -212,7 +215,7 @@ function Encontro({ encontro }: { encontro: LearnerMeeting }) {
       aria-labelledby="proxima-oficina"
       className="grid overflow-hidden p-0 md:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)]"
     >
-      <span className="grid place-items-end justify-center bg-(--cor-teal) px-4 pt-4">
+      <span className="grid place-items-end justify-center bg-(--kz-teal) px-4 pt-4">
         <img
           src={HELENA}
           alt=""
@@ -222,7 +225,7 @@ function Encontro({ encontro }: { encontro: LearnerMeeting }) {
       <div className="flex min-w-0 flex-col items-start justify-center gap-[calc(var(--fx-vao)*.5)] p-(--fx-vao)">
         <EstadoDoEncontro encontro={encontro} proximo />
         <span className="kz-linha">
-          <h2 id="proxima-oficina" className="kz-secao m-0 [overflow-wrap:anywhere]">
+          <h2 id="proxima-oficina" className="kz-titulo m-0 [overflow-wrap:anywhere]">
             {encontro.title}
           </h2>
           {crianca ? <ZappyOuvirButton textos={[fala]} compacto /> : null}
