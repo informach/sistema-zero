@@ -375,7 +375,6 @@ function Fixture() {
                           },
                         })}
                         creations={state === 'start' ? [] : arqCriacoes}
-                        gamification={state === 'start' ? null : arqGamification}
                         semana={{
                           xpSemana: 340,
                           diasSeguidos: 12,
