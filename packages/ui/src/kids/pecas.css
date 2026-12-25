@@ -2624,10 +2624,16 @@
     min-height: var(--fx-ouvir);
     box-shadow: none;
   }
-  /* Quem ainda não lê acha a parte pelo desenho. */
+  /* Quem ainda não lê acha a parte pelo desenho. Do Arquiteto em diante basta a palavra. */
   [data-band="faisca"] .kz-abas-da-tela button > svg {
     width: 1.7em;
     height: 1.7em;
+  }
+  :is([data-band="arquiteto"], [data-band="visionario"], [data-band="realizador"])
+    .kz-abas-da-tela
+    button
+    > svg {
+    display: none;
   }
 
   /* ── Filtro e procurar, no alto de uma lista ── */
