@@ -2,21 +2,22 @@ import { PecasDoKids } from '@sistemazero/ui/kids'
 import { AppRouterContext } from 'next/dist/shared/lib/app-router-context.shared-runtime'
 import type { ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
-import { ExploradorAvisos } from '../../src/components/kids/explorador/convivio-avisos'
 import {
   ClubeDesligado,
   ClubeFechado,
   MuralFechado,
-} from '../../src/components/kids/explorador/convivio-fechado'
+} from '../../src/components/kids/convivio/fechado'
 import {
   ExploradorMeIncomodou,
   ExploradorPedirAjuda,
   ExploradorRecadoAberto,
   ExploradorRecados,
 } from '../../src/components/kids/explorador/convivio-recados'
-import { ExploradorPedidosDoMural } from '../../src/components/kids/explorador/mural-mostrar'
 import { KidsBand } from '../../src/components/kids/kids-band'
 import { KidsSpaceViewClient } from '../../src/components/kids/kids-space-view-client'
+import { PaginaDosAvisos } from '../../src/components/kids/mural/avisos'
+import { PedidosDoMural } from '../../src/components/kids/mural/pedidos'
+import { EspacoFechado, PerfilPublico } from '../../src/components/kids/mural/perfil-publico'
 import { PlatformSupports } from '../../src/components/kids/platform-supports'
 import type { HubThreadView, TeacherThreadSummaryView } from '../../src/lib/types'
 import {
@@ -28,15 +29,17 @@ import {
   pedido,
   publicacao,
   resposta,
-} from '../support/convivio-explorador'
+} from '../support/convivio'
 
 /**
- * Mural, Clube e Recados do Explorador, sozinhos: `?tela=<mural|clube|…>&cena=<cheia|vazia|falha>`.
+ * O Mural da Faísca e do Explorador, e o Clube e os Recados do Explorador, sozinhos:
+ * `?faixa=<faisca|explorador>&tela=<mural|clube|…>&cena=<cheia|vazia|falha>`.
  * O orquestrador e as telas são os do app; o hub, o members e as pessoas são de mentira.
  */
 const params = new URLSearchParams(location.search)
 const tela = params.get('tela') ?? 'mural'
 const cena = params.get('cena') ?? 'cheia'
+const faixa = params.get('faixa') === 'faisca' ? 'faisca' : 'explorador'
 const arte = (nome: string) => `/ilustra/explorador/${nome}.svg`
 const JOGO = '10000000-0000-4000-8000-000000000001'
 const jogo = (n: number, title: string, capa: string, extra: Partial<HubThreadView> = {}) =>
@@ -53,8 +56,8 @@ const jogo = (n: number, title: string, capa: string, extra: Partial<HubThreadVi
 
 const jogos = [
   jogo(1, 'O sapo feliz', 'c-sapo2'),
-  jogo(2, 'Decola, foguete!', 'c-decola', { authorDisplayName: 'Téo' }),
-  jogo(3, 'A festa dos sinos', 'c-sinos', { authorDisplayName: 'Nina' }),
+  jogo(2, 'Decola, foguete!', 'c-decola', { authorDisplayName: 'Téo', challengeKey: '2026-12' }),
+  jogo(3, 'A festa dos sinos', 'c-sinos', { authorDisplayName: 'Nina', challengeKey: '2026-12' }),
   jogo(4, 'Gato na praia', 'c-gatopraia', { authorId: EU, authorDisplayName: 'Lia' }),
   jogo(5, 'O robô que anda até o foguete sem cair', 'c-robo', { isTeamGame: true }),
 ]
@@ -167,6 +170,7 @@ const recados = [
 ]
 
 const hub = hubDeMentira({
+  faixa,
   canais:
     tela === 'clube'
       ? [
@@ -259,7 +263,7 @@ const pedidos =
 
 const dados = convivio({ criacoes, pedidos, voz: true })
 const pagina = (conteudo: ReactNode) => (
-  <KidsBand tone="creme" innerClassName="flex flex-col gap-8">
+  <KidsBand tone="creme" innerClassName="flex flex-col gap-(--fx-vao)">
     {conteudo}
   </KidsBand>
 )
@@ -269,7 +273,8 @@ const TELAS: Record<string, () => ReactNode> = {
       slug="mural-dos-criadores"
       viewerId={EU}
       mode="wall"
-      faixa="explorador"
+      faixa={faixa}
+      challenge={{ key: '2026-12', title: 'noite', emoji: '' }}
       remixTier={{ pro: false, allowedExtensions: [] } as never}
       convivio={cena === 'falha' ? { ...dados, pedidos: [] } : dados}
     />
@@ -284,7 +289,7 @@ const TELAS: Record<string, () => ReactNode> = {
   ),
   pedidos: () =>
     pagina(
-      <ExploradorPedidosDoMural
+      <PedidosDoMural
         viewerId={EU}
         fonte={dados.fonte}
         autor="Lia"
@@ -292,8 +297,36 @@ const TELAS: Record<string, () => ReactNode> = {
         comAEquipe={[]}
       />,
     ),
-  avisos: () => pagina(<ExploradorAvisos viewerId={EU} voz projetos={{ [JOGO]: 'gato' }} />),
+  avisos: () => pagina(<PaginaDosAvisos viewerId={EU} voz projetos={{ [JOGO]: 'gato' }} />),
   'mural-fechado': () => <MuralFechado />,
+  perfil: () =>
+    pagina(
+      <PerfilPublico
+        viewerId={EU}
+        profile={
+          {
+            profileId: '44444444-4444-4444-8444-444444444444',
+            name: 'Beto',
+            avatarPhotoUrl: '/ilustra/dede-flat-rosto.webp',
+            room: null,
+          } as never
+        }
+        portfolio={
+          {
+            profileId: '44444444-4444-4444-8444-444444444444',
+            nextCursor: null,
+            items: (cena === 'vazia' ? [] : jogos.slice(0, 3)).map((item) => ({
+              publicationKey: item.id,
+              title: item.title,
+              playId: item.playId,
+              coverUrl: item.coverImageUrl,
+              ageBand: faixa,
+            })),
+          } as never
+        }
+      />,
+    ),
+  'perfil-fechado': () => pagina(<EspacoFechado />),
   'clube-fechado': () => <ClubeFechado />,
   'clube-desligado': () => <ClubeDesligado />,
   recados: () => (
@@ -322,7 +355,7 @@ const montar = TELAS[tela]
 if (!montar) throw Error(`Tela desconhecida: ${tela}`)
 
 const router = {
-  bfcacheId: 'explorador-convivio-qa',
+  bfcacheId: 'convivio-qa',
   back() {},
   forward() {},
   refresh() {},
@@ -334,12 +367,12 @@ const router = {
 const root = document.getElementById('root')
 if (!root) throw Error('Missing visual qualification root')
 // A faixa na raiz, como o menu faz no app: o CSS comum das faixas depende dela.
-document.documentElement.dataset.szFaixaPlataforma = 'explorador'
+document.documentElement.dataset.szFaixaPlataforma = faixa
 
 createRoot(root).render(
   <PecasDoKids>
     <AppRouterContext.Provider value={router}>
-      <PlatformSupports band="explorador" viewerId={EU} readOnly={false}>
+      <PlatformSupports band={faixa} viewerId={EU} readOnly={false}>
         {/* O lugar do menu lateral no computador, para a página ter a largura do app. */}
         <main data-sz-pagina data-tela={tela} className="min-h-dvh bg-background lg:pl-[17.5rem]">
           {montar()}

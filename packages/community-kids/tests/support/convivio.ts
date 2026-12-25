@@ -1,8 +1,8 @@
 import type { PedidoMural } from '@sistemazero/core/mural/pedidos'
-import type { ConvivioExplorador } from '../../src/components/kids/explorador/convivio-tipos'
+import type { ConvivioDoMural } from '../../src/components/kids/convivio/tipos'
 import type { HubChannelView, HubCommentView, HubThreadView } from '../../src/lib/types'
 
-/** O hub de mentira do Mural e do Clube do Explorador, para os testes e a prova no navegador. */
+/** O hub de mentira do Mural e do Clube, para os testes e a prova no navegador. */
 
 export const EU = '00000000-0000-4000-8000-0000000000aa'
 export const CAPA = 'data:image/png;base64,iVBORw0KGgo='
@@ -83,13 +83,13 @@ export const pedido = (
   ...extra,
 })
 
-export const convivio = (extra: Partial<ConvivioExplorador> = {}): ConvivioExplorador => ({
+export const convivio = (extra: Partial<ConvivioDoMural> = {}): ConvivioDoMural => ({
   criacoes: [
     { projetoId: 'gato-na-praia', titulo: 'Gato na praia', capa: CAPA, atualizadoEm: '2026-12-11' },
   ],
   pedidos: [],
   comAEquipe: [],
-  fonte: 'legacy' as ConvivioExplorador['fonte'],
+  fonte: 'legacy' as ConvivioDoMural['fonte'],
   voz: false,
   autor: 'Lia',
   clube: true,
@@ -109,6 +109,8 @@ export interface HubDeMentira {
   respostas?: HubCommentView[]
   meus?: unknown[]
   avisos?: unknown
+  /** A faixa de quem lê. Sem ela, Explorador. */
+  faixa?: 'faisca' | 'explorador'
   /** A primeira resposta que servir vence o hub de mentira. */
   antes?: (chamada: Chamada) => Response | null
 }
@@ -116,6 +118,7 @@ export interface HubDeMentira {
 /** Um `fetch` que responde como o hub e guarda cada escrita. */
 export function hubDeMentira(hub: HubDeMentira) {
   const chamadas: Chamada[] = []
+  const { faixa = 'explorador' } = hub
   const responder = async (input: RequestInfo | URL, init?: RequestInit): Promise<Response> => {
     const url = new URL(String(input instanceof Request ? input.url : input), 'http://localhost')
     const chamada: Chamada = {
@@ -127,7 +130,7 @@ export function hubDeMentira(hub: HubDeMentira) {
     const pronta = hub.antes?.(chamada)
     if (pronta) return pronta
     const pagina = (items: unknown[]) =>
-      Response.json({ items, audienceBand: 'explorador', nextCursor: null, hasMore: false })
+      Response.json({ items, audienceBand: faixa, nextCursor: null, hasMore: false })
     const { pathname } = url
     if (chamada.metodo !== 'GET') return Response.json({ ok: true, pending: true })
     if (/^\/api\/hub\/spaces\/[^/]+$/.test(pathname))
@@ -138,13 +141,20 @@ export function hubDeMentira(hub: HubDeMentira) {
         description: null,
         iconUrl: null,
         audience: 'kids',
-        audienceBand: 'explorador',
+        audienceBand: faixa,
         locked: false,
         canInteract: true,
       })
     if (pathname.endsWith('/channels')) return Response.json({ items: hub.canais })
     const doCanal = /^\/api\/hub\/channels\/([^/]+)\/threads$/.exec(pathname)?.[1]
-    if (doCanal) return pagina(hub.publicacoes.filter((item) => item.channelId === doCanal))
+    if (doCanal) {
+      const tema = url.searchParams.get('challenge')
+      return pagina(
+        hub.publicacoes.filter(
+          (item) => item.channelId === doCanal && (!tema || item.challengeKey === tema),
+        ),
+      )
+    }
     if (pathname.endsWith('/comments')) return pagina(hub.respostas ?? [])
     const uma = /^\/api\/hub\/threads\/([^/]+)$/.exec(pathname)?.[1]
     if (uma) return Response.json(hub.publicacoes.find((item) => item.id === uma))

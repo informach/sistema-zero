@@ -13,22 +13,22 @@ type ReportTarget = {
 /**
  * Estado e comando da denúncia; mantém a moderação fora do orquestrador do espaço.
  *
- * `naTela` (Explorador, 24/12/2026): a janela dela mostra o "Obrigado por avisar" e a falha, no lugar
- * do aviso flutuante. O motivo vem pronto em `onSubmitReason` (a opção tocada e o que ela contou).
+ * `naTela` (Faísca e Explorador): a janela mostra o "Obrigado por avisar" e a falha, no lugar do
+ * aviso flutuante. O motivo vem pronto em `onSubmitReason`: a figura tocada e o que a criança contou.
  */
 export function useKidsSpaceReport(naTela = false) {
   const [target, setTarget] = useState<ReportTarget | null>(null)
   const [reason, setReason] = useState('')
   const [busy, setBusy] = useState(false)
   const [foi, setFoi] = useState(false)
-  const [erro, setErro] = useState<string | null>(null)
+  const [falhou, setFalhou] = useState(false)
   const submitted = useRef<{ operationId: string; reason: string } | null>(null)
 
   const onReport = useCallback((kind: ReportTarget['target'], id: string) => {
     submitted.current = null
     setReason('')
     setFoi(false)
-    setErro(null)
+    setFalhou(false)
     setTarget({ target: kind, id, operationId: crypto.randomUUID() })
   }, [])
 
@@ -42,7 +42,7 @@ export function useKidsSpaceReport(naTela = false) {
     const intent = submitted.current ?? { operationId: target.operationId, reason: trimmedReason }
     submitted.current = intent
     setBusy(true)
-    setErro(null)
+    setFalhou(false)
     try {
       await apiSend(`/api/hub/${target.target}/${encodeURIComponent(target.id)}/report`, 'POST', {
         operationId: intent.operationId,
@@ -55,7 +55,7 @@ export function useKidsSpaceReport(naTela = false) {
       toast.success('Avisamos a equipe. Obrigado! 💙')
       setTarget(null)
     } catch (error) {
-      if (naTela) setErro('Não deu para avisar agora. Tente de novo ou chame um adulto.')
+      if (naTela) setFalhou(true)
       else toast.error((error as ApiError).message ?? 'Não consegui avisar.')
     } finally {
       setBusy(false)
@@ -78,7 +78,7 @@ export function useKidsSpaceReport(naTela = false) {
       onSubmitReport: () => void submit(reason),
       onSubmitReason: (value: string) => void submit(value),
       reportFoi: foi,
-      reportErro: erro,
+      reportFalhou: falhou,
     },
   }
 }

@@ -25,7 +25,6 @@ import { DoMeuJeito } from '../../src/components/kids/explorador/espaco/do-meu-j
 import { LigaDoExplorador } from '../../src/components/kids/explorador/espaco/liga'
 import { MeuEspaco } from '../../src/components/kids/explorador/espaco/meu-espaco'
 import { Agenda } from '../../src/components/kids/explorador/espaco/oficinas'
-import { PerfilPublico } from '../../src/components/kids/explorador/espaco/perfil-publico'
 import { KidsBand } from '../../src/components/kids/kids-band'
 import { AltoDaPagina } from '../../src/components/kids/moldura/alto-da-pagina'
 import { PlatformSupports } from '../../src/components/kids/platform-supports'
@@ -387,34 +386,6 @@ const TELAS: Record<string, () => ReactNode> = {
   liga: () => <LigaDoExplorador estado="ok" ranking={RANKING} liga={LIGA} podePublicar />,
   'liga-desligada': () => (
     <LigaDoExplorador estado="desligada" ranking={null} liga={null} podePublicar={false} />
-  ),
-  perfil: () => (
-    <PerfilPublico
-      viewerId={EU}
-      profile={
-        {
-          profileId: '44444444-4444-4444-8444-444444444444',
-          name: 'Theo',
-          avatar: { style: 'pack', slots: {} },
-          avatarPhotoUrl: '/ilustra/dede-flat-rosto.webp',
-          room: null,
-        } as never
-      }
-      portfolio={
-        {
-          profileId: '44444444-4444-4444-8444-444444444444',
-          nextCursor: null,
-          items: ['Robô da lua', 'Peixe veloz', 'Meu primeiro jogo'].map((title, i) => ({
-            publicationKey: String(i).repeat(64),
-            title,
-            playId: `jogo-${i}`,
-            coverUrl: `${location.origin}/ilustra/explorador/${['c-robo', 'c-peixe', 'c-meujogo'][i]}.svg`,
-            publishedAt: '2026-12-20T12:00:00.000Z',
-            ageBand: 'explorador',
-          })),
-        } as never
-      }
-    />
   ),
   ajuda: () => (
     <Pagina>

@@ -153,7 +153,7 @@ type KidsSpaceReport = {
   /** Explorador (24/12/2026): o motivo pronto, e o "foi" e a falha ditos na própria janela. */
   onSubmitReason?: (reason: string) => void
   reportFoi?: boolean
-  reportErro?: string | null
+  reportFalhou?: boolean
 }
 
 export type KidsSpaceContentProps = {

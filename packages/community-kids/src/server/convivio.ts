@@ -2,10 +2,7 @@ import 'server-only'
 import { creationSourceFromServer } from '@sistemazero/member-shell/lib/canonical-creations-cloud'
 import { studyCoursesOf } from '@sistemazero/member-shell/lib/course-view'
 import { isVoiceInputConfigured } from '@sistemazero/member-shell/server/voice-transcribe'
-import type {
-  ConvivioExplorador,
-  FiguraDoRecado,
-} from '@/components/kids/explorador/convivio-tipos'
+import type { ConvivioDoMural, FiguraDoRecado } from '@/components/kids/convivio/tipos'
 import type { HubMyThreadView, TeacherThreadSummaryView } from '@/lib/types'
 import { getHomeCourseCollection } from './home-data'
 import { checkChallengeAccessReadonly, checkCreativeToolsAccessReadonly } from './members'
@@ -43,7 +40,7 @@ const LISTA_DO_HUB = 30
  * criança tem no ar. Sem a lista, nenhum: vale o estado do pedido.
  */
 async function pedidosComAEquipe(): Promise<
-  [ConvivioExplorador['pedidos'], ConvivioExplorador['comAEquipe']]
+  [ConvivioDoMural['pedidos'], ConvivioDoMural['comAEquipe']]
 > {
   const pedidos = await pedidosDoMural()
   const enviados = pedidos?.filter((pedido) => pedido.estado === 'publicado' && pedido.playId) ?? []
@@ -57,11 +54,11 @@ async function pedidosComAEquipe(): Promise<
   return [pedidos, enviados.filter(({ playId }) => !noAr.has(playId ?? null)).map(({ id }) => id)]
 }
 
-/** O que o Mural do Explorador lê no servidor. Cada leitura que falha tira só o pedaço dela. */
+/** O que o Mural da Faísca e do Explorador lê no servidor. Cada leitura que falha tira só o pedaço dela. */
 export async function convivioDoMural(
   session: SessaoDoKids,
-  abrir: ConvivioExplorador['abrir'],
-): Promise<ConvivioExplorador> {
+  abrir: ConvivioDoMural['abrir'],
+): Promise<ConvivioDoMural> {
   const [criacoes, [pedidos, comAEquipe], voz, ferramentas, clube] = await Promise.all([
     criacoesParaMostrar(),
     pedidosComAEquipe(),

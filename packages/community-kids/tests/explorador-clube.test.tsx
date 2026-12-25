@@ -7,7 +7,7 @@ import {
   hubDeMentira,
   publicacao,
   resposta,
-} from './support/convivio-explorador'
+} from './support/convivio'
 import { renderNoExplorador as render } from './support/no-explorador'
 
 // O Clube próprio do Explorador (proposta de 24/12/2026): os assuntos com figura, a conversa em
@@ -19,10 +19,9 @@ mock.module('next/navigation', () => ({
   useRouter: () => ({ push() {}, replace() {}, refresh() {}, back() {} }),
 }))
 const { KidsSpaceViewClient } = await import('../src/components/kids/kids-space-view-client')
-const { ClubeDesligado, ClubeFechado } = await import(
-  '../src/components/kids/explorador/convivio-fechado'
-)
-const { figuraDoCanal, novidadeDoCanal, semMarcas } = await import(
+const { ClubeDesligado, ClubeFechado } = await import('../src/components/kids/convivio/fechado')
+const { semMarcas } = await import('../src/components/kids/convivio/mensagem')
+const { figuraDoCanal, novidadeDoCanal } = await import(
   '../src/components/kids/explorador/convivio-clube'
 )
 
@@ -89,22 +88,22 @@ test('os assuntos com o que há de novo; o da equipe só se lê', async () => {
   expect(figuraDoCanal('criado-pela-equipe', 7).icone).toBeTruthy()
 })
 
-test('a conversa em balões: o jogo citado, os meus à direita e avisar a equipe no menu', async () => {
+test('a conversa em balões: o jogo citado, os meus à direita e o escudo para avisar a equipe', async () => {
   const { view, escritas } = clube()
   fireEvent.click(await view.findByRole('button', { name: 'Meu peixe não para de pular!' }))
-  await view.findByText('Que legal!', { selector: '.cv-fala *' })
+  await view.findByText('Que legal!', { selector: '.kz-fala *' })
   expect(view.getByRole('link', { name: 'Jogar O sapo feliz' }).getAttribute('href')).toBe(
     `/jogar/${JOGO}`,
   )
-  // A mensagem da criança não tem menu; as das outras duas têm.
-  expect(view.getAllByRole('button', { name: /Opções da mensagem/ })).toHaveLength(2)
-  fireEvent.click(view.getAllByRole('button', { name: 'Opções da mensagem de Bia' })[1]!)
-  fireEvent.click(view.getByRole('button', { name: 'Avisar a equipe' }))
+  // A mensagem da criança não tem escudo; as das outras duas têm.
+  const escudos = view.getAllByRole('button', { name: 'Algo me incomodou na mensagem de Bia' })
+  expect(escudos).toHaveLength(2)
+  fireEvent.click(escudos[1]!)
   const janela = view.getByRole('dialog')
   expect(janela.textContent).toContain('Quem escreveu não fica sabendo que foi você.')
-  fireEvent.click(within(janela).getByRole('radio', { name: 'Falou de um jeito ruim' }))
+  fireEvent.click(within(janela).getByRole('button', { name: 'Falou de um jeito ruim' }))
   fireEvent.click(within(janela).getByRole('button', { name: 'Avisar a equipe' }))
-  await view.findByText('Obrigado por avisar.')
+  await view.findByRole('dialog', { name: 'Obrigado por avisar' })
   expect(escritas().find((item) => item.caminho.endsWith('/report'))?.caminho).toBe(
     '/api/hub/comments/r1/report',
   )

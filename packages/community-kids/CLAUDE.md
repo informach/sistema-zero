@@ -340,7 +340,8 @@ design system. Entre as faixas muda só o tamanho, a frase (do Construtor em dia
   Arquiteto em diante eles moram no menu, e a Faísca não vê contagem. É componente de SERVIDOR: tela
   `'use client'` recebe pronto, em `numeros` ou `numerosDoAlto`.
 - **No celular** o Ouvir e os Apoios ficam só com o desenho, a frase e a ação descem e os números
-  ficam na barra de cima. No tablet a ação, quando existe, toma o lugar dos números.
+  ficam na barra de cima. No tablet a ação, quando existe, toma o lugar dos números; com mais de uma,
+  todas descem juntas para a linha de baixo.
 - ⚠️ É `'use client'`: página do servidor passa texto e elemento pronto, nunca função. O `onClick` do
   Voltar só de componente do navegador.
 - ⚠️ Usa os Apoios: no teste, `render(ui, { wrapper: naFaixa('inventor') })`, de
@@ -5227,19 +5228,37 @@ diante. Texto que muda de faixa fica dentro da peça, nunca numa cópia dela.
 - Prova: `node tests/avisos-browser.mjs` (sete faixas, três larguras, fotos em
   `.cache/fase1-familias/avisos`). Só algumas: `FAIXA=faisca TELA=curso,bau-aberto`.
 
-## Mural, Clube e Recados do Explorador (24/12/2026)
+## Mural da Faísca e do Explorador (25/12/2026)
 
-- `KidsSpaceViewClient` recebe `convivio`: só com `faixa === 'explorador'` e sem equipe ele desenha
-  `explorador/convivio-espaco.tsx`. O estado é o mesmo das outras faixas.
-- O orquestrador tem teto de 625 linhas (`component-boundaries`): a reação mora em
-  `use-space-reactions.ts`; os envios do Explorador, em `convivio-espaco.tsx`.
+Uma implementação só, em `components/kids/mural/`. A faixa vem de `useFaixa()` dentro da tela.
+
+- `mural.tsx` (a lista, os pedidos e as janelas), `jogo.tsx` (um jogo aberto), `mostrar.tsx` (escolher,
+  combinar e pedir), `pedidos.tsx`, `avisos.tsx`, `perfil-publico.tsx` (o espaço de outra criança),
+  `janelas.tsx`, `cartao.tsx`, `linha.tsx` e `enderecos.ts` (endereços e o nome do convite).
+- **O que muda entre as duas:** a Faísca não vê ordem, tema do mês, Clube, número de "Gostei" nem
+  mensagens; o recadinho e o "Algo me incomodou" são figuras, sem caixa de texto nem microfone. Quem
+  pede para mostrar é a criança; quem decide é um adulto da família, nas duas.
+- `components/kids/convivio/` tem o que o Mural e o Clube dividem: `EspacoDaCrianca` (escolhe a tela),
+  `JanelaIncomodou`, `CampoComFala`, `OuvirTexto`, `Rosto`, `MensagemDaConversa`, `MuralFechado`,
+  `ClubeFechado` e `ClubeDesligado`.
+- `KidsSpaceViewClient` recebe `convivio` do servidor (`server/convivio.ts`): só com ele, e sem ser a
+  equipe, desenha estas telas. O estado (lista, reação, conversa, aviso) é o mesmo das outras faixas. O
+  orquestrador tem teto de 625 linhas (`component-boundaries`).
+- Texto escrito por pessoa (nome do jogo, recado) usa `OuvirTexto`, a voz do aparelho; nunca o `ouvir`.
+- Espaço de outra criança fechado, apagado ou com endereço errado mostra a mesma tela em todas as
+  faixas, sem dizer de quem é.
 - `?jogo=<playId>` e `?thread=<id>` abrem a publicação depois da primeira lista, uma vez por visita.
 - "Pôr no Mural" sai do navegador (`lib/publicar-pedido.ts`); quem autoriza é o servidor.
-- Páginas só do Explorador (as outras faixas são redirecionadas): `/mural-dos-criadores/pedidos`,
-  `/mural-dos-criadores/avisos`, `/recados/pedir-ajuda` e `/recados/me-incomodou`.
-- Texto escrito por pessoa usa `OuvirTexto` (voz do aparelho), nunca o serviço de voz.
-- CSS em `explorador-convivio.css`; o que disputa com o botão da ui fica fora de camada.
-- Prova: `node tests/explorador-convivio-browser.mjs --fotos [--so=clube]`.
+- Nas outras faixas, `/mural-dos-criadores/pedidos` e `/avisos` ainda redirecionam (lote 7).
+- Prova: `node tests/convivio-browser.mjs --fotos [--faixa=faisca] [--so=mural]`.
+
+## Clube e Recados do Explorador (24/12/2026)
+
+- `explorador/convivio-clube.tsx` e `convivio-recados.tsx` ainda usam as peças antigas
+  (`convivio-pecas.tsx` e `explorador-convivio.css`); passam para o design system no lote 7.
+- Páginas só do Explorador (as outras faixas são redirecionadas): `/recados/pedir-ajuda` e
+  `/recados/me-incomodou`.
+- Prova: a mesma do Mural, com `--so=clube` ou `--so=recados`.
 
 ## Criar e as galerias do Explorador (24/12/2026)
 

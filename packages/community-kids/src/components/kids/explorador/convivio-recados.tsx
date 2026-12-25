@@ -42,8 +42,10 @@ import { voltarPara } from '@/components/kids/nav'
 import { type ApiError, apiGet, apiSend } from '@/lib/api'
 import { cn } from '@/lib/cn'
 import type { TeacherThreadContext, TeacherThreadSummaryView, TeacherThreadView } from '@/lib/types'
+import { semMarcas } from '../convivio/mensagem'
+import { OuvirTexto } from '../convivio/quem-fez'
+import type { FiguraDoRecado } from '../convivio/tipos'
 import { ChamarAdulto } from '../moldura/chamar-adulto'
-import { semMarcas } from './convivio-clube'
 import {
   CaixaComFala,
   CapaDoJogo,
@@ -52,10 +54,8 @@ import {
   EstadoDaLista,
   JanelaConvivio,
   OpcoesComFigura,
-  OuvirTexto,
   RostoDaEquipe,
 } from './convivio-pecas'
-import type { FiguraDoRecado } from './convivio-tipos'
 import { ExploradorSecao, Ladrilho, OuvirRedondo, tom } from './pagina'
 
 /**
@@ -574,7 +574,7 @@ export function ExploradorRecadoAberto({
                     <div className="fx-balao flex min-w-0 flex-1 items-center gap-4 px-5 py-4">
                       <div className="min-w-0 flex-1">
                         <p className="m-0 font-extrabold text-(--sz-ink-muted)">A equipe</p>
-                        <div className="lesson-prose cv-fala">{renderMarkdown(mensagem.body)}</div>
+                        <div className="lesson-prose kz-fala">{renderMarkdown(mensagem.body)}</div>
                       </div>
                       <OuvirTexto texto={semMarcas(mensagem.body)} rotulo="Ouvir o recado" />
                     </div>
@@ -686,7 +686,6 @@ function Responder({
         {voz ? (
           <VoiceInputButton
             teamMessage
-            className="cv-falar cv-falar--rosa"
             viewerId={viewerId}
             value={texto}
             maxLength={1000}

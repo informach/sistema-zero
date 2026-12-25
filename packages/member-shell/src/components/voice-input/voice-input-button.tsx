@@ -1,6 +1,7 @@
 'use client'
 
 import { Button } from '@sistemazero/ui/button'
+import { Botao, BotaoComFigura, usePecasDoKids } from '@sistemazero/ui/kids'
 import { Loader2, Mic, Square } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { cn } from '../../lib/cn'
@@ -19,6 +20,8 @@ import { ZappyOuvirButton } from '../zappy-ouvir-button'
  * Só aparece onde o app passa a capacidade (no Kids, com a fala ligada pelos pais) e num
  * navegador que grava. Quem usa este botão marca a mensagem como falada (`onSpoken`), e é por
  * isso que a equipe vê o chip "falado" no Admin.
+ *
+ * No Kids o botão é a peça `BotaoComFigura` do design system; no Família e na Escola, o da casa.
  *
  * ⚠️ O formulário precisa ouvir `onBusyChange` e segurar o "Enviar" enquanto a fala ainda vira
  * texto: enviando no meio, o recado saía sem a fala (o diálogo fechava e abortava a transcrição)
@@ -112,6 +115,7 @@ export function VoiceInputButton({
   /** No Faísca, o microfone é a principal alternativa à escrita. */
   destaque?: boolean
 }) {
+  const pecasDoKids = usePecasDoKids()
   const [ultimoFalado, setUltimoFalado] = useState('')
   const [cortado, setCortado] = useState(false)
   const [cheio, setCheio] = useState(false)
@@ -185,45 +189,69 @@ export function VoiceInputButton({
       ? 'O texto ficou grande e o fim foi cortado. Confira antes de enviar.'
       : 'Confira se ficou certo. Se não ficou, fale de novo ou arrume o texto.'
 
+  const palavra = gravando ? 'Parar' : label
+  const doBotao = {
+    'aria-label': gravando ? 'Parar de gravar' : 'Falar em vez de escrever',
+    'aria-disabled': !gravando && bloqueado ? (true as const) : undefined,
+    onClick: () => {
+      if (gravando) voz.stop()
+      else if (!bloqueado) voz.start()
+    },
+  }
+
   return (
     <div className={cn('flex flex-col gap-2', className)} data-sz-voice-input>
       <div className="flex flex-wrap items-center gap-2">
         {/* O MESMO botão vira "Parar": o foco não se perde ao trocar de estado. Ocupado ele fica
             `aria-disabled` e não `disabled`, que tiraria o foco de quem acabou de apertar. */}
-        <Button
-          type="button"
-          variant={destaque ? 'default' : 'outline'}
-          className={cn(
-            'min-h-11 gap-2 rounded-full',
-            destaque && 'min-h-12 px-5 text-base [&_svg]:size-5',
-            bloqueado && !gravando && 'cursor-not-allowed opacity-50',
-          )}
-          aria-label={gravando ? 'Parar de gravar' : 'Falar em vez de escrever'}
-          aria-disabled={!gravando && bloqueado ? true : undefined}
-          onClick={() => {
-            if (gravando) voz.stop()
-            else if (!bloqueado) voz.start()
-          }}
-        >
-          {gravando ? (
-            <Square className="size-4 fill-current" aria-hidden />
-          ) : ocupado ? (
-            <Loader2 className="size-4 animate-spin" aria-hidden />
-          ) : (
-            <Mic className="size-4" aria-hidden />
-          )}
-          {gravando ? 'Parar' : label}
-        </Button>
-        {abrindo ? (
-          // O pedido de permissão pode ficar escondido (o aviso do navegador): sempre há saída.
+        {pecasDoKids ? (
+          <BotaoComFigura
+            {...(gravando
+              ? ({ icone: Square, cor: 'vermelho' } as const)
+              : ({ acao: 'falar' } as const))}
+            {...doBotao}
+            grande={destaque}
+            aria-busy={ocupado || undefined}
+          >
+            {palavra}
+          </BotaoComFigura>
+        ) : (
           <Button
             type="button"
-            variant="ghost"
-            className="min-h-11 rounded-full"
-            onClick={voz.cancel}
+            variant={destaque ? 'default' : 'outline'}
+            className={cn(
+              'min-h-11 gap-2 rounded-full',
+              destaque && 'min-h-12 px-5 text-base [&_svg]:size-5',
+              bloqueado && !gravando && 'cursor-not-allowed opacity-50',
+            )}
+            {...doBotao}
           >
-            Cancelar
+            {gravando ? (
+              <Square className="size-4 fill-current" aria-hidden />
+            ) : ocupado ? (
+              <Loader2 className="size-4 animate-spin" aria-hidden />
+            ) : (
+              <Mic className="size-4" aria-hidden />
+            )}
+            {palavra}
           </Button>
+        )}
+        {abrindo ? (
+          // O pedido de permissão pode ficar escondido (o aviso do navegador): sempre há saída.
+          pecasDoKids ? (
+            <Botao papel="outro" onClick={voz.cancel}>
+              Cancelar
+            </Botao>
+          ) : (
+            <Button
+              type="button"
+              variant="ghost"
+              className="min-h-11 rounded-full"
+              onClick={voz.cancel}
+            >
+              Cancelar
+            </Button>
+          )
         ) : null}
         {gravando ? (
           <span className="flex items-center gap-2 text-sm tabular-nums">
@@ -256,7 +284,12 @@ export function VoiceInputButton({
       <p
         role="status"
         aria-live="polite"
-        className={cn('text-sm', voz.problem ? 'text-destructive' : 'text-muted-foreground')}
+        className={
+          pecasDoKids
+            ? 'kz-campo__ajuda m-0'
+            : cn('text-sm', voz.problem ? 'text-destructive' : 'text-muted-foreground')
+        }
+        data-erro={pecasDoKids && voz.problem ? '' : undefined}
       >
         {aviso}
       </p>

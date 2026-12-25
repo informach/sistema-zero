@@ -17,8 +17,8 @@ import type {
   HubSpaceView,
   HubThreadView,
 } from '@/lib/types'
-import { EspacoDoExplorador } from './explorador/convivio-espaco'
-import type { ConvivioComum, ConvivioExplorador } from './explorador/convivio-tipos'
+import { EspacoDaCrianca } from './convivio/espaco'
+import type { ConvivioComum, ConvivioDoMural } from './convivio/tipos'
 import { KidsLockedSpace } from './kids-locked-space'
 import { KidsSpaceContent, type KidsSpaceContentProps } from './kids-space-content'
 import { ComunidadeDaFaixa } from './kids-space-detail'
@@ -97,18 +97,18 @@ export function KidsSpaceViewClient({
   /** A faixa da proposta visual: o espaço no desenho `fx-*` (redesenho por faixa). */
   faixa?: BandVisual | null
   /**
-   * O Mural e o Clube próprios do Explorador (24/12/2026), com o que a página leu no servidor. A
-   * equipe segue na tela de sempre. `null` = as telas das outras faixas.
+   * O Mural da Faísca e do Explorador e o Clube do Explorador, com o que a página leu no servidor.
+   * A equipe segue na tela de sempre. `null` = as telas das outras faixas.
    */
-  convivio?: ConvivioComum | ConvivioExplorador | null
+  convivio?: ConvivioComum | ConvivioDoMural | null
   /**
    * O "Mostrar uma criação" das outras faixas quando a idade pede o sim de um adulto (24/12/2026).
-   * `null` = o publicar de sempre. O Explorador tem o dele no `convivio`.
+   * `null` = o publicar de sempre. A Faísca e o Explorador têm o deles no `convivio`.
    */
   mostrarNoMural?: ReactNode
 }) {
   const isWall = mode === 'wall'
-  const proprio = faixa === 'explorador' && !isStaff ? convivio : null
+  const proprio = isStaff ? null : convivio
   const [space, setSpace] = useState<HubSpaceView | null>(null)
   const [channels, setChannels] = useState<HubChannelView[]>([])
   const [channel, setChannel] = useState<HubChannelView | null>(null)
@@ -591,7 +591,7 @@ export function KidsSpaceViewClient({
 
   if (proprio)
     return (
-      <EspacoDoExplorador
+      <EspacoDaCrianca
         conteudo={contentProps}
         convivio={proprio}
         onRecarregar={() => contentProps.feed.onRetry?.()}

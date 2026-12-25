@@ -1,7 +1,7 @@
 import { afterEach, expect, mock, test } from 'bun:test'
 import { cleanup, fireEvent, waitFor } from '@testing-library/react'
 import type { TeacherThreadSummaryView } from '../src/lib/types'
-import { type Chamada, EU } from './support/convivio-explorador'
+import { type Chamada, EU } from './support/convivio'
 import { renderNoExplorador as render } from './support/no-explorador'
 
 // Os Recados próprios do Explorador (proposta de 24/12/2026, página "14"): a lista com a figura de

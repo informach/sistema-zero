@@ -1,31 +1,31 @@
 'use client'
 
 import { useEffect } from 'react'
-import { KidsBand } from '@/components/kids/kids-band'
-import type { KidsSpaceContentProps } from '@/components/kids/kids-space-content'
-import { postingError } from '@/components/kids/space-posting-error'
 import { type ApiError, apiGet, apiSend } from '@/lib/api'
 import type { HubCommentView, HubMyThreadView, HubThreadView } from '@/lib/types'
-import { type ConversaNova, ExploradorClube, type MensagemNova } from './convivio-clube'
-import { ExploradorMural } from './convivio-mural'
-import type { ConvivioComum, ConvivioExplorador } from './convivio-tipos'
+import { type ConversaNova, ExploradorClube, type MensagemNova } from '../explorador/convivio-clube'
+import { KidsBand } from '../kids-band'
+import type { KidsSpaceContentProps } from '../kids-space-content'
+import { Mural } from '../mural/mural'
+import { postingError } from '../space-posting-error'
+import type { ConvivioComum, ConvivioDoMural } from './tipos'
 
 /** Os pedidos do endereço já atendidos: uma tela remontada (tentar de novo) não reabre a mesma. */
 const atendidos = new WeakSet<object>()
 
 /**
- * O Mural e o Clube próprios do Explorador (24/12/2026) sobre o MESMO estado do espaço das outras
+ * O Mural da Faísca e do Explorador, e o Clube do Explorador, sobre o MESMO estado do espaço das outras
  * faixas (`KidsSpaceViewClient`): aqui moram só o que o endereço pede para abrir e os envios que já
  * vêm prontos da tela (uma frase, uma fala, um jogo).
  */
-export function EspacoDoExplorador({
+export function EspacoDaCrianca({
   conteudo,
   convivio,
   onRecarregar,
   onRecarregarRespostas,
 }: {
   conteudo: KidsSpaceContentProps
-  convivio: ConvivioComum | ConvivioExplorador
+  convivio: ConvivioComum | ConvivioDoMural
   /** Busca de novo as publicações do canal aberto. */
   onRecarregar: () => void
   /** Busca de novo as respostas de uma publicação. */
@@ -96,9 +96,9 @@ export function EspacoDoExplorador({
   }
 
   return (
-    <KidsBand tone="creme" innerClassName="flex flex-col gap-8">
+    <KidsBand tone="creme" innerClassName="flex flex-col gap-(--fx-vao)">
       {'pedidos' in convivio ? (
-        <ExploradorMural
+        <Mural
           conteudo={conteudo}
           convivio={convivio}
           onRecarregar={onRecarregar}

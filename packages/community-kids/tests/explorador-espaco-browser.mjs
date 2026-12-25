@@ -27,7 +27,6 @@ const TELAS = [
   'acervo-vazio',
   'liga',
   'liga-desligada',
-  'perfil',
   'ajuda',
   'ajuda-assunto',
   'ajuda-passos',

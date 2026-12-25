@@ -1,7 +1,6 @@
 import { kidsPageCopy } from '@sistemazero/core/kids-platform'
 import {
   ArrowRight,
-  GraduationCap,
   Lightbulb,
   Mail,
   MessageCircle,
@@ -22,6 +21,7 @@ import { KidsFeatureCard } from '@/components/kids/kids-feature-card'
 import { KidsSectionHeader } from '@/components/kids/kids-section-header'
 import { AltoDaPagina } from '@/components/kids/moldura/alto-da-pagina'
 import { NumerosDaPagina } from '@/components/kids/moldura/numeros-da-pagina'
+import { CREATORS_WALL_HREF } from '@/components/kids/nav'
 import { bandTheme, bandVisual, jeitoDeProjeto } from '@/lib/band-visual'
 import { comecosDoComentario } from '@/lib/comecos-de-comentario'
 import { creatorsNotInPlan } from '@/lib/kids-walls-screens'
@@ -90,30 +90,7 @@ async function lerSelos(): Promise<{ recados: string | null; conquistas: string 
 export default async function ComunidadePage() {
   const { presentationBand: band } = await getKidsPlatformContext()
   const copy = kidsPageCopy(band)
-  if (band === 'explorador') redirect('/mural-dos-criadores')
-  if (band === 'faisca')
-    // A Faísca não tem Comunidade no menu; quem chega pelo endereço vê o convite no jeito dela.
-    return (
-      <KidsBand tone="creme" innerClassName="flex flex-col gap-8">
-        <AltoDaPagina titulo="Criar junto" fala={['Criar junto', copy.community]} />
-        <div className="grid gap-6 sm:grid-cols-2">
-          <FaixaCartao
-            visual="faisca"
-            href="/trilhas"
-            titulo="Aprender"
-            parte="aprender"
-            icone={<GraduationCap className="size-10" strokeWidth={2.25} aria-hidden />}
-          />
-          <FaixaCartao
-            visual="faisca"
-            href="/recados"
-            titulo="Falar com a equipe"
-            parte="inicio"
-            icone={<Mail className="size-10" strokeWidth={2.25} aria-hidden />}
-          />
-        </div>
-      </KidsBand>
-    )
+  if (band === 'faisca' || band === 'explorador') redirect(CREATORS_WALL_HREF)
   if (band === null)
     return (
       <KidsBand tone="creme">

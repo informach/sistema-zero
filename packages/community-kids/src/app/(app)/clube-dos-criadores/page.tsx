@@ -1,9 +1,9 @@
-import { ClubeDesligado, ClubeFechado } from '@/components/kids/explorador/convivio-fechado'
-import { abrirDoEndereco } from '@/components/kids/explorador/convivio-tipos'
+import { ClubeDesligado, ClubeFechado } from '@/components/kids/convivio/fechado'
+import { abrirDoEndereco } from '@/components/kids/convivio/tipos'
 import { KidsClubeOffByParent } from '@/components/kids/kids-clube-off'
 import { KidsLockedClube } from '@/components/kids/kids-locked-clube'
 import { KidsSpaceViewClient } from '@/components/kids/kids-space-view-client'
-import { bandVisual, jeitoDeProjeto } from '@/lib/band-visual'
+import { bandVisual, jeitoDeProjeto, jeitoPequeno } from '@/lib/band-visual'
 import { vozDaCrianca } from '@/server/convivio'
 import { getKidsPlatformContext } from '@/server/platform-context'
 import { getSession } from '@/server/session'
@@ -46,20 +46,21 @@ export default async function ClubePage({
 }) {
   const [session, platform] = await Promise.all([getSession(), getKidsPlatformContext()])
   const faixa = bandVisual(platform.presentationBand)
-  const explorador = faixa === 'explorador'
-  const desligado = explorador ? <ClubeDesligado /> : <KidsClubeOffByParent />
+  const pequenos = jeitoPequeno(faixa)
+  const desligado = pequenos ? <ClubeDesligado /> : <KidsClubeOffByParent />
   if (session?.activeProfile && (await clubeOffByParent())) return desligado
   // O Clube próprio do Explorador (24/12/2026): a fala segue a escolha da família.
-  const convivio = explorador
-    ? { voz: await vozDaCrianca(session), abrir: abrirDoEndereco(await searchParams) }
-    : null
+  const convivio =
+    faixa === 'explorador'
+      ? { voz: await vozDaCrianca(session), abrir: abrirDoEndereco(await searchParams) }
+      : null
   return (
     <KidsSpaceViewClient
       slug={CLUBE_SLUG}
       viewerId={session?.id ?? ''}
       mode="forum"
       isStaff={Boolean(session && !session.kids && STAFF_ROLES.has(session.role ?? ''))}
-      lockedView={explorador ? <ClubeFechado /> : <KidsLockedClube />}
+      lockedView={pequenos ? <ClubeFechado /> : <KidsLockedClube />}
       parentOffView={desligado}
       construtor={jeitoDeProjeto(faixa)}
       faixa={faixa}

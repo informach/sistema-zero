@@ -1,15 +1,11 @@
 'use client'
 
 import { FRASES_DO_CLUBE } from '@sistemazero/core/mural/frases'
-import { AttachmentList } from '@sistemazero/member-shell/components/attachment-list'
 import { EsqueletoDeLinhas } from '@sistemazero/member-shell/components/estados/esqueletos-de-lista'
-import { renderUgcMarkdown } from '@sistemazero/member-shell/lib/markdown'
 import {
   BookOpen,
   Check,
   CircleHelp,
-  Clock,
-  Ellipsis,
   Gamepad2,
   HandHeart,
   Heart,
@@ -19,32 +15,25 @@ import {
   Megaphone,
   MessageCircle,
   Mic,
-  Play,
   RotateCw,
   Send,
   Shield,
   Undo2,
   X,
 } from 'lucide-react'
-import { useEffect, useMemo, useRef, useState } from 'react'
-import { AvatarWithAura } from '@/components/kids/avatar-with-aura'
+import { useEffect, useRef, useState } from 'react'
 import { ClubeActivityBell } from '@/components/kids/clube-activity-bell'
 import { combinadosDoClubeKey } from '@/components/kids/clube-combinados'
+import { JanelaIncomodou } from '@/components/kids/convivio/incomodou'
+import { MensagemDaConversa, SeloDaEquipe, semMarcas } from '@/components/kids/convivio/mensagem'
+import { OuvirTexto } from '@/components/kids/convivio/quem-fez'
 import type { KidsSpaceContentProps } from '@/components/kids/kids-space-content'
 import { KidsMascot } from '@/components/kids/mascot'
 import { AltoDaPagina } from '@/components/kids/moldura/alto-da-pagina'
+import { AvisosDaEquipe } from '@/components/kids/mural/avisos'
 import { voltarPara } from '@/components/kids/nav'
-import { type AuthorItem, authorText } from '@/components/kids/space-author'
 import { cn } from '@/lib/cn'
-import type {
-  HubAttachmentView,
-  HubChannelView,
-  HubJogoCitado,
-  HubMyThreadView,
-  HubThreadView,
-} from '@/lib/types'
-import { AvisosDaEquipe } from './convivio-avisos'
-import { JanelaIncomodou } from './convivio-incomodo'
+import type { HubChannelView, HubMyThreadView, HubThreadView } from '@/lib/types'
 import {
   CaixaComFala,
   CapaDoJogo,
@@ -53,9 +42,7 @@ import {
   EstadoDaLista,
   JanelaConvivio,
   OpcoesComFigura,
-  OuvirTexto,
   QuemFez,
-  SeloDeEstado,
 } from './convivio-pecas'
 import { Ladrilho, OuvirRedondo, tom } from './pagina'
 
@@ -102,14 +89,6 @@ export function novidadeDoCanal(
   return canal.unreadCount === 1 ? '1 nova' : `${canal.unreadCount} novas`
 }
 
-/** O texto de uma pessoa sem os sinais de formatação, para o Ouvir. */
-export const semMarcas = (texto: string) =>
-  texto
-    .replace(/!?\[([^\]]*)\]\([^)]*\)/g, '$1')
-    .replace(/[*_#>`~]/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim()
-
 const EQUIPE_LE = 'A equipe lê todas as conversas. Fale com carinho!'
 
 export function ExploradorClube({
@@ -138,7 +117,7 @@ export function ExploradorClube({
       foi={report.reportFoi === true}
       ocupado={report.reportBusy}
       travado={report.reportReasonLocked === true}
-      erro={report.reportErro ?? null}
+      falhou={report.reportFalhou === true}
       viewerId={viewerId}
       voz={voz}
       onEnviar={(motivo) => report.onSubmitReason?.(motivo)}
@@ -450,7 +429,7 @@ function LinhaDaConversa({
           </button>
         </h3>
         {thread.pending ? (
-          <SeloDaEspera />
+          <SeloDaEquipe />
         ) : (
           <span className="font-bold text-(--sz-ink-muted)">{respostas(thread.commentCount)}</span>
         )}
@@ -478,141 +457,6 @@ function LinhaDaConversa({
 
 const respostas = (total: number) =>
   total === 0 ? 'Ninguém respondeu ainda' : total === 1 ? '1 resposta' : `${total} respostas`
-
-function SeloDaEspera() {
-  return (
-    <SeloDeEstado
-      selo={{ rotulo: 'A equipe está olhando', icone: Clock, fundo: '#e2ebff', tinta: '#1343b8' }}
-    />
-  )
-}
-
-/** Um balão da conversa, com o Ouvir e o menu de avisar a equipe. O meu fica à direita, azul. */
-export function MensagemDaConversa({
-  mensagem,
-  texto,
-  viewerId,
-  onIncomodou,
-}: {
-  mensagem: AuthorItem & {
-    pending: boolean
-    jogo?: HubJogoCitado
-    attachments: HubAttachmentView[]
-  }
-  texto: string
-  viewerId: string
-  onIncomodou: () => void
-}) {
-  const minha = mensagem.authorId === viewerId
-  const corpo = useMemo(() => renderUgcMarkdown(texto), [texto])
-  return (
-    <li
-      className={cn(
-        'flex max-w-[48rem] items-start gap-3',
-        minha ? 'flex-row-reverse self-end' : 'self-start',
-      )}
-    >
-      <AvatarWithAura
-        photoUrl={mensagem.authorAvatarUrl ?? null}
-        name={mensagem.authorDisplayName ?? null}
-        size="md"
-      />
-      <div
-        className={cn(
-          'flex min-w-0 flex-col gap-2.5 rounded-3xl px-4 py-3.5 md:px-5',
-          minha
-            ? 'bg-[#dde7fb] shadow-[0_0_0_2px_#b1c7f3]'
-            : 'bg-white shadow-[0_0_0_2px_var(--sz-line)]',
-        )}
-      >
-        <div className="flex items-center gap-3">
-          <span className="min-w-0 flex-1 text-lg">
-            {minha ? (
-              <b className="font-black">Você</b>
-            ) : (
-              <QuemFez item={mensagem} viewerId={viewerId} semRosto />
-            )}
-          </span>
-          <OuvirTexto texto={semMarcas(texto)} rotulo="Ouvir a mensagem" />
-          {minha ? null : (
-            <OpcoesDaMensagem quem={authorText(mensagem, viewerId)} onIncomodou={onIncomodou} />
-          )}
-        </div>
-        <div className="lesson-prose cv-fala">{corpo}</div>
-        {mensagem.jogo ? <JogoCitado jogo={mensagem.jogo} /> : null}
-        <AttachmentList attachments={mensagem.attachments} />
-        {mensagem.pending ? <SeloDaEspera /> : null}
-      </div>
-    </li>
-  )
-}
-
-function JogoCitado({ jogo }: { jogo: HubJogoCitado }) {
-  return (
-    <a
-      href={`/jogar/${encodeURIComponent(jogo.playId)}`}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="relative block w-full max-w-80 overflow-hidden rounded-2xl focus-visible:outline-4 focus-visible:outline-(--sz-ink) focus-visible:outline-offset-4"
-    >
-      <CapaDoJogo capa={jogo.capa} className="aspect-[3/2] w-full" />
-      <span className="absolute inset-x-2 bottom-2 flex items-center gap-2 rounded-xl bg-white px-3 py-2 font-black">
-        <Play className="size-5 shrink-0" strokeWidth={2.8} aria-hidden />
-        <span className="min-w-0 truncate">Jogar {jogo.titulo}</span>
-      </span>
-    </a>
-  )
-}
-
-function OpcoesDaMensagem({ quem, onIncomodou }: { quem: string; onIncomodou: () => void }) {
-  const [aberto, setAberto] = useState(false)
-  const caixa = useRef<HTMLSpanElement>(null)
-  const botao = useRef<HTMLButtonElement>(null)
-  useEffect(() => {
-    if (!aberto) return
-    const fora = (event: PointerEvent) => {
-      if (!caixa.current?.contains(event.target as Node)) setAberto(false)
-    }
-    const tecla = (event: KeyboardEvent) => {
-      if (event.key !== 'Escape') return
-      setAberto(false)
-      botao.current?.focus()
-    }
-    document.addEventListener('pointerdown', fora)
-    document.addEventListener('keydown', tecla)
-    return () => {
-      document.removeEventListener('pointerdown', fora)
-      document.removeEventListener('keydown', tecla)
-    }
-  }, [aberto])
-  return (
-    <span ref={caixa} className="relative">
-      <button
-        ref={botao}
-        type="button"
-        aria-label={`Opções da mensagem de ${quem}`}
-        aria-expanded={aberto}
-        onClick={() => setAberto((atual) => !atual)}
-        className="grid size-12 place-items-center rounded-2xl text-(--sz-ink) hover:bg-[#eff3f9]"
-      >
-        <Ellipsis className="size-6" strokeWidth={3} aria-hidden />
-      </button>
-      {aberto ? (
-        <button
-          type="button"
-          onClick={() => {
-            setAberto(false)
-            onIncomodou()
-          }}
-          className="absolute top-full right-0 z-20 mt-1 flex min-h-14 w-max items-center gap-3 rounded-2xl bg-white px-4 font-black text-lg shadow-[0_0_0_2px_var(--sz-line),0_6px_0_2px_var(--sz-card-step)]"
-        >
-          <Shield className="size-5 text-[#c8246f]" strokeWidth={2.6} aria-hidden />
-          Avisar a equipe
-        </button>
-      ) : null}
-    </span>
-  )
-}
 
 function ConversaDoClube({
   conteudo,

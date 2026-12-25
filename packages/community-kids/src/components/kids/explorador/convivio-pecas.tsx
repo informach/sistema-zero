@@ -1,7 +1,6 @@
 'use client'
 
 import { VoiceInputButton } from '@sistemazero/member-shell/components/voice-input/voice-input-button'
-import { ZappyOuvirButton } from '@sistemazero/member-shell/components/zappy-ouvir-button'
 import { useModalA11y } from '@sistemazero/ui/use-modal-a11y'
 import { Gamepad2, type LucideIcon, UserRound, X } from 'lucide-react'
 import Link from 'next/link'
@@ -14,17 +13,11 @@ import { cn } from '@/lib/cn'
 import { Ladrilho, OuvirRedondo } from './pagina'
 
 /**
- * As peças do Mural, do Clube e dos Recados do Explorador (7 e 8 anos, proposta de 24/12/2026): a
- * janela, as opções grandes com figura, a caixa com o Falar, a
- * capa do jogo e o selo de estado. O Ouvir daqui lê só frases da plataforma.
+ * As peças que o Clube e os Recados do Explorador ainda usam. O Mural já usa só o design system; elas
+ * saem quando essas duas telas passarem para ele.
  */
 
 export type CorDaPeca = FaiscaParte | `#${string}`
-
-/** O Ouvir de um texto que uma pessoa escreveu: fica na voz do aparelho, nunca no serviço de voz. */
-export function OuvirTexto({ texto, rotulo = 'Ouvir' }: { texto: string; rotulo?: string }) {
-  return <ZappyOuvirButton textos={[texto]} rotulo={rotulo} textoLivre compacto />
-}
 
 /** A janela da convivência: o cartão branco no meio, com a figura, o título, o Ouvir e o fechar. */
 export function JanelaConvivio({
@@ -104,7 +97,7 @@ export function JanelaConvivio({
   )
 }
 
-export interface OpcaoComFigura<V extends string> {
+interface OpcaoComFigura<V extends string> {
   valor: V
   rotulo: string
   icone: LucideIcon
@@ -210,7 +203,6 @@ export function CaixaComFala({
         {voz ? (
           <VoiceInputButton
             teamMessage={paraEquipe}
-            className={cn('cv-falar', linhas > 1 && 'cv-falar--alto')}
             viewerId={viewerId}
             value={valor}
             maxLength={maximo}
@@ -240,26 +232,6 @@ export function CapaDoJogo({ capa, className }: { capa: string | null; className
       ) : (
         <Gamepad2 className="size-10 text-(--sz-ink-muted)" aria-hidden />
       )}
-    </span>
-  )
-}
-
-export interface Selo {
-  rotulo: string
-  icone: LucideIcon
-  fundo: string
-  tinta: string
-}
-
-export function SeloDeEstado({ selo }: { selo: Selo }) {
-  const Icone = selo.icone
-  return (
-    <span
-      className="inline-flex min-h-8 w-fit items-center gap-1.5 rounded-full px-3 py-1 font-extrabold text-base"
-      style={{ background: selo.fundo, color: selo.tinta }}
-    >
-      <Icone className="size-4 shrink-0" strokeWidth={2.8} aria-hidden />
-      {selo.rotulo}
     </span>
   )
 }

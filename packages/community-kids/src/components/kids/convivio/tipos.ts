@@ -2,7 +2,7 @@ import type { PedidoMural } from '@sistemazero/core/mural/pedidos'
 import type { CreationSource } from '@sistemazero/member-shell/lib/canonical-creations-cloud'
 import type { CriacaoParaMostrar } from '@/lib/mural-criacoes'
 
-/** O que a página entrega ao Mural e ao Clube do Explorador (24/12/2026). */
+/** O que a página entrega ao Mural e ao Clube da Faísca e do Explorador. */
 export interface ConvivioComum {
   /** A família ligou o falar em vez de escrever. */
   voz: boolean
@@ -11,7 +11,7 @@ export interface ConvivioComum {
 }
 
 /** O que só o Mural lê: as criações, os pedidos ao adulto e o caminho para o Clube. */
-export interface ConvivioExplorador extends ConvivioComum {
+export interface ConvivioDoMural extends ConvivioComum {
   /** Os jogos do Estúdio guardados na conta (nome e miniatura). */
   criacoes: readonly CriacaoParaMostrar[]
   /** Os pedidos recentes; `null` = não deu para ler agora. */
@@ -32,7 +32,7 @@ const UUID = /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i
 export function abrirDoEndereco(params: {
   jogo?: string | string[]
   thread?: string | string[]
-}): ConvivioExplorador['abrir'] {
+}): ConvivioDoMural['abrir'] {
   const id = (valor: string | string[] | undefined) =>
     typeof valor === 'string' && UUID.test(valor) ? valor : undefined
   const jogo = id(params.jogo)

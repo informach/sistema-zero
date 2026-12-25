@@ -3,12 +3,12 @@ import { muralExigePedido } from '@sistemazero/core/mural/pedidos'
 import { pilotoMural } from '@sistemazero/core/mural/triagem'
 import { saoPauloDayKey } from '@sistemazero/core/time'
 import { creationSourceFromServer } from '@sistemazero/member-shell/lib/canonical-creations-cloud'
-import { MuralFechado } from '@/components/kids/explorador/convivio-fechado'
-import { abrirDoEndereco } from '@/components/kids/explorador/convivio-tipos'
+import { MuralFechado } from '@/components/kids/convivio/fechado'
+import { abrirDoEndereco } from '@/components/kids/convivio/tipos'
 import { KidsLockedMural } from '@/components/kids/kids-locked-mural'
 import { KidsSpaceViewClient } from '@/components/kids/kids-space-view-client'
 import { MuralMostrarFaixas } from '@/components/kids/mural-mostrar-faixas'
-import { bandTheme, bandVisual, jeitoDeProjeto } from '@/lib/band-visual'
+import { bandTheme, bandVisual, jeitoDeProjeto, jeitoPequeno } from '@/lib/band-visual'
 import { convivioDoMural } from '@/server/convivio'
 import { checkCreativeToolsAccessReadonly, getChallengeReadonly } from '@/server/members'
 import { criacoesParaMostrar, pedidosDoMural } from '@/server/mural-pedidos'
@@ -49,11 +49,11 @@ export default async function MuralPage({
           .catch(() => false)
       : false
   const faixa = bandVisual(platform.presentationBand)
-  // O Explorador já recebe as próprias criações na leitura de convívio.
-  const convivio =
-    faixa === 'explorador'
-      ? await convivioDoMural(session, abrirDoEndereco(await searchParams))
-      : null
+  // A Faísca e o Explorador têm o Mural deles, que já lê as próprias criações.
+  const pequenos = jeitoPequeno(faixa)
+  const convivio = pequenos
+    ? await convivioDoMural(session, abrirDoEndereco(await searchParams))
+    : null
   const profile = mine?.status === 200 ? mine.body?.profile : null
   const nascimento = profile?.id === session?.id ? profile?.birthDate : null
   const hoje = saoPauloDayKey()
@@ -86,7 +86,7 @@ export default async function MuralPage({
         session && !session.kids && ['superadmin', 'admin', 'staff'].includes(session.role ?? ''),
       )}
       mode="wall"
-      lockedView={faixa === 'explorador' ? <MuralFechado /> : <KidsLockedMural />}
+      lockedView={pequenos ? <MuralFechado /> : <KidsLockedMural />}
       remixTier={remixTier}
       challenge={challenge}
       turma={turma}
