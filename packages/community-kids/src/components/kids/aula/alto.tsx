@@ -3,7 +3,6 @@
 import {
   BarraDePartes,
   Botao,
-  BotaoComFigura,
   desde,
   type EstadoDaParte,
   Estrelas,
@@ -12,27 +11,8 @@ import {
 } from '@sistemazero/member-shell/components/kids'
 import { CircleHelp, Coins, ListChecks } from 'lucide-react'
 import Link from 'next/link'
-import { useRouter } from 'next/navigation'
 import { XP_SOURCE_VALUES } from '@/lib/xp-sources'
 import { useFaixa } from '../moldura/faixa'
-
-/** O "Me ajuda" e o "Preciso de ajuda": abre o pedido desta parte. */
-function PedirAjuda({ nome, aoPedir }: { nome: string; aoPedir: () => boolean }) {
-  const router = useRouter()
-  // A aula que não oferece o pedido leva à página da ajuda.
-  const pedir = () => {
-    if (!aoPedir()) router.push('/como-fazer')
-  }
-  return (
-    <BotaoComFigura
-      acao="ajuda"
-      emPeNoCelular={nome === 'Me ajuda' ? true : 'Ajuda'}
-      onClick={pedir}
-    >
-      {nome}
-    </BotaoComFigura>
-  )
-}
 
 /** Abre em outra aba, e a aula fica onde estava. */
 function ComoFazer() {
@@ -69,9 +49,10 @@ function VerAulas({ aberta, onAbrir }: { aberta: boolean; onAbrir: () => void })
 }
 
 /**
- * O alto da aula, o mesmo nas sete faixas: sair, quanto falta e a ajuda. A Faísca vê a barra inteira
- * e três estrelas, e a ajuda dela fica no pé. Do Explorador em diante a barra tem um pedaço por parte;
- * do Construtor em diante entra o nome da aula e, do Arquiteto em diante, "Parte 2 de 5".
+ * O alto da aula, o mesmo nas sete faixas: sair e quanto falta. A Faísca vê a barra inteira e três
+ * estrelas. Do Explorador em diante a barra tem um pedaço por parte; do Construtor em diante entra o
+ * nome da aula e, do Arquiteto em diante, "Parte 2 de 5" e o "Como fazer". Pedir ajuda é no pé, ao
+ * lado do botão de seguir (`BotaoDeAjuda` do member-shell).
  */
 export function AltoDaAula({
   curso,
@@ -80,7 +61,6 @@ export function AltoDaAula({
   percentual,
   estrelas,
   moedas,
-  aoPedirAjuda,
   aulas,
 }: {
   curso: { readonly href: string; readonly titulo: string }
@@ -91,8 +71,6 @@ export function AltoDaAula({
   estrelas: number
   /** `null` esconde. */
   moedas: number | null
-  /** Abre o pedido de ajuda da parte; `false` quando a aula não oferece. */
-  aoPedirAjuda: () => boolean
   /** A lista de aulas do curso, na tela menor. */
   aulas: { readonly aberta: boolean; readonly onAbrir: () => void }
 }) {
@@ -140,14 +118,7 @@ export function AltoDaAula({
           +{XP_SOURCE_VALUES.aula} XP<span className="sr-only"> ao concluir esta aula</span>
         </b>
       ) : null}
-      {faisca ? null : jovem ? (
-        <ComoFazer />
-      ) : (
-        <PedirAjuda
-          nome={faixa === 'explorador' ? 'Me ajuda' : 'Preciso de ajuda'}
-          aoPedir={aoPedirAjuda}
-        />
-      )}
+      {jovem ? <ComoFazer /> : null}
       <VerAulas {...aulas} />
     </header>
   )

@@ -201,11 +201,9 @@ export interface LessonPlayerContextValue {
   helpOrigin?: { kind: 'workshop_occurrence'; occurrenceId: string } | null
   /**
    * O pedido de ajuda desenhado pelo app (a janela do Kids, 24/12/2026), no lugar do formulário do
-   * rodapé. Quem abre é o "Preciso de ajuda" do rodapé; com `helpOpener`, é o app.
+   * rodapé. Quem abre é o "Preciso de ajuda" do rodapé.
    */
   renderHelpForm?: (form: LessonHelpFormView) => ReactNode
-  /** O `LessonSections` põe aqui a função que abre o pedido (`null` quando a aula não oferece). */
-  helpOpener?: { current: (() => void) | null }
   /**
    * `false` desenha os links do "Como fazer" (`/como-fazer/<slug>`) como TEXTO. A biblioteca de
    * ajuda é da área da criança: nos cursos para pais do Kids a sessão do responsável não a abre.

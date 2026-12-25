@@ -575,17 +575,6 @@ function LessonSectionsContent({
     observer.observe(form)
     return () => observer.disconnect()
   }, [helpOpen, player?.creatorBand])
-  const helpOpener = player?.helpOpener
-  const helpByApp =
-    Boolean(player?.renderHelpForm) && !preview && !controlled && player?.helpRequests !== false
-  useEffect(() => {
-    if (!helpOpener || !helpByApp) return
-    const open = () => setHelpOpen(true)
-    helpOpener.current = open
-    return () => {
-      if (helpOpener.current === open) helpOpener.current = null
-    }
-  }, [helpOpener, helpByApp])
   const [help, setHelp] = useState('')
   const [helpStatus, setHelpStatus] = useState('')
   const [helpThreadId, setHelpThreadId] = useState<string | null>(null)
@@ -1427,14 +1416,13 @@ function LessonSectionsContent({
   // botões de ajuda na mesma tela confundiam. O app sem Recados (`helpRequests: false`, o Escola)
   // não oferece o pedido: a resposta não teria onde aparecer.
   const offersHelp = !preview && !controlled && player?.helpRequests !== false
-  const helpButton =
-    offersHelp && !(appHelpForm && helpOpener) ? (
-      <BotaoDeAjuda
-        faixa={player?.creatorBand}
-        aberta={helpOpen}
-        onClick={() => setHelpOpen((open) => !open)}
-      />
-    ) : null
+  const helpButton = offersHelp ? (
+    <BotaoDeAjuda
+      faixa={player?.creatorBand}
+      aberta={helpOpen}
+      onClick={() => setHelpOpen((open) => !open)}
+    />
+  ) : null
   /**
    * A faixa do rodapé: os itens tipados da parte ATUAL (`pendingItems`, do members), o estado
    * "pronto" quando ela fechou e, sem itens (aula legada, conta de equipe), a razão de o "Concluir

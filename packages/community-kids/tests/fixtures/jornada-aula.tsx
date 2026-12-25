@@ -7,7 +7,7 @@ import { LessonPlayerProvider } from '@sistemazero/member-shell/components/lesso
 import { LessonSections } from '@sistemazero/member-shell/components/lesson-sections'
 import { LessonQuiz } from '@sistemazero/member-shell/components/lesson-ui/quiz'
 import { PathnameContext } from 'next/dist/shared/lib/hooks-client-context.shared-runtime'
-import { type ReactNode, useRef } from 'react'
+import type { ReactNode } from 'react'
 import { AltoDaAula } from '../../src/components/kids/aula/alto'
 import { Conte } from '../../src/components/kids/aula/conte'
 import { FimDaAula } from '../../src/components/kids/aula/fim'
@@ -349,9 +349,6 @@ function DentroDaAula({ faixa, cena }: { faixa: AgeBand; cena: string }): ReactN
   const posicao = { index: { video: 0, ultima: 2 }[cena] ?? 1, total: 3 }
   const { outlineCollapsed, toggleOutline } = useFocusMode()
   const cumpriu = cena === 'certa' ? true : cena === 'falta' ? false : null
-  // Como no app: do Explorador ao Inventor a ajuda abre pelo alto; nas outras, pelo pé.
-  const helpOpener = useRef<(() => void) | null>(null)
-  const ajudaNoAlto = ['explorador', 'construtor', 'inventor'].includes(faixa)
   return (
     <FaixaDaAula band={faixa}>
       <KidsLessonCopy>
@@ -365,7 +362,6 @@ function DentroDaAula({ faixa, cena }: { faixa: AgeBand; cena: string }): ReactN
             creatorBand: faixa,
             creatorZappyVoice: true,
             renderHelpForm: (form) => <AjudaDaAula form={form} />,
-            ...(ajudaNoAlto ? { helpOpener } : {}),
           }}
         >
           <div className="flex min-w-0 flex-col gap-6" data-band={faixa}>
@@ -376,10 +372,6 @@ function DentroDaAula({ faixa, cena }: { faixa: AgeBand; cena: string }): ReactN
               percentual={partesFeitas(lesson.sectionProgress, posicao)}
               estrelas={1}
               moedas={120}
-              aoPedirAjuda={() => {
-                helpOpener.current?.()
-                return true
-              }}
               aulas={{ aberta: !outlineCollapsed, onAbrir: toggleOutline }}
             />
             <LessonSections
