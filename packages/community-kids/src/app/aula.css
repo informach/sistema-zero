@@ -21,6 +21,9 @@
   min-width: 0;
   max-width: 34%;
 }
+.kz-aula-alto__nome:last-child {
+  max-width: none;
+}
 .kz-aula-alto .kz-numero {
   color: var(--kz-quase-texto);
   font-weight: 900;
@@ -28,6 +31,12 @@
 }
 .kz-aula-alto :is(.kz-botao, .kz-numero, .kz-estrelas) {
   flex: none;
+}
+/* O fundo da aula é o cinza da trilha. */
+.kz-aula-alto .kz-progresso__trilho {
+  height: calc(var(--fx-ladrilho) * 0.45);
+  background: var(--sz-card);
+  box-shadow: inset 0 0 0 2px var(--sz-card-step);
 }
 @media (width < 40rem) {
   .kz-aula-alto__nome {
@@ -113,8 +122,16 @@
   .sz-lesson-nav-inner:has(.kz-botao) .sz-lesson-nav-prev:disabled {
     display: none;
   }
+  /* Sem o aviso no meio, os três botões cabem numa linha: a "Próxima parte" quebra em duas. */
+  .sz-lesson-nav-inner:has(.kz-botao):not(:has(.sz-lesson-status, .sz-lesson-live-wait)) {
+    flex-wrap: nowrap;
+  }
+  .sz-lesson-nav-inner:has(.kz-botao) > div:last-child {
+    min-width: 0;
+  }
   /* No celular, Anterior e a ajuda viram o quadrado com o desenho. O nome fica para o leitor. */
   .sz-lesson-nav-inner :is(.sz-lesson-nav-prev, .sz-lesson-nav-help).kz-botao {
+    flex: none;
     width: var(--fx-toque);
     padding-inline: 0;
   }

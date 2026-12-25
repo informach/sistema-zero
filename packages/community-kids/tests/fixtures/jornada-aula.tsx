@@ -1,4 +1,5 @@
 import { AGE_BANDS, type AgeBand } from '@sistemazero/core/age-bands'
+import { chaveDeVoz, roteiroDoZappy } from '@sistemazero/core/learning/scene'
 import { CertificateBlockView } from '@sistemazero/member-shell/components/certificate-block'
 import { Botao } from '@sistemazero/member-shell/components/kids'
 import type { LessonGame } from '@sistemazero/member-shell/components/lesson-player-context'
@@ -23,6 +24,7 @@ import { arte, EU } from './jornada-dados'
 
 const curso = { href: '/cursos/guarda-estrelas', titulo: 'Guarda-estrelas' }
 const NOME = 'A festa das três estrelas'
+const FALA = 'Leve o robô até as três estrelas. Depois conte quantas ele pegou.'
 const partes = ['Assista', 'Faça você', 'Crie'].map((title, i) => ({
   id: `parte-${i + 1}`,
   title,
@@ -62,8 +64,9 @@ const lesson = {
       sortOrder: i * 2,
       content: {
         kind: 'dialogue',
-        text: 'Leve o robô até as três estrelas. Depois conte quantas ele pegou.',
+        text: FALA,
         pose: 'speaking',
+        vozes: { [chaveDeVoz(roteiroDoZappy(FALA))]: 'https://exemplo.test/fala.mp3' },
       },
     },
     {

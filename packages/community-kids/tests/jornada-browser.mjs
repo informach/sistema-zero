@@ -118,7 +118,8 @@ await runKidsComponentBrowser(
               )
               .first()
               .waitFor()
-            await page.waitForTimeout(250)
+            // A espera só aparece depois de 0,4 s.
+            await page.waitForTimeout(tela === 'retomada' ? 900 : 250)
             if (abrir) {
               await page.locator(`[data-tela] [aria-label^="${abrir}"]`).first().click()
               await page.locator('[role="dialog"], dialog[open]').first().waitFor()

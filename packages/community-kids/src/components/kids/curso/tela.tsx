@@ -108,10 +108,11 @@ export function Curso(dados: DadosDoCurso) {
         />
       )}
       {prazo ? (
-        <p className="m-0 flex flex-wrap items-center gap-x-2.5 gap-y-1">
+        <p className="m-0 flex items-center gap-2.5">
           <Desenho icone={CalendarDays} />
-          <span>{prazo.data}</span>
-          {prazo.falta ? <b>{prazo.falta}</b> : null}
+          <span>
+            {prazo.data} {prazo.falta ? <b>{prazo.falta}</b> : null}
+          </span>
         </p>
       ) : null}
       {jovem && agora ? <ComoAprender faixa={faixa} aberto={!comecou} /> : null}

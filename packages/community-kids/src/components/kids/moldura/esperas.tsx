@@ -200,10 +200,11 @@ const UMA_AULA = ['video', 'studio', 'conheca', 'quiz', 'fim']
 function Retomada({
   aula,
   voltar,
-  partes = 0,
+  partes,
   children,
 }: Pick<Partial<RetomarAulaProps>, 'aula' | 'voltar'> & {
-  partes?: number
+  /** `null` depois da falha: não há barra. Sem dizer, ainda não se sabe quantas são. */
+  partes?: number | null
   children: ReactNode
 }) {
   const faixa = useFaixa()
@@ -218,13 +219,15 @@ function Retomada({
             <b className="kz-nome">{aula}</b>
           </div>
         ) : null}
-        <span className="contents" aria-hidden>
-          {partes > 1 && faixa !== 'faisca' ? (
-            <BarraDePartes estados={Array.from({ length: partes }, () => 'depois')} />
-          ) : (
-            <Progresso feito={0} total={100} rotulo="Quanto da aula você já fez" />
-          )}
-        </span>
+        {partes === null ? null : (
+          <span className="contents" aria-hidden>
+            {partes && partes > 1 && faixa !== 'faisca' ? (
+              <BarraDePartes estados={Array.from({ length: partes }, () => 'depois')} />
+            ) : (
+              <Progresso feito={0} total={100} rotulo="Quanto da aula você já fez" />
+            )}
+          </span>
+        )}
       </div>
       {children}
       {/* O pé da aula, parado enquanto ela não chega. */}
@@ -253,7 +256,7 @@ export function RetomarKids({ estado, aula, conteudos, voltar, tentarDeNovo }: R
       ? 'O que você fez continua guardado. Vamos tentar de novo?'
       : 'O que você fez continua guardado. Tente de novo para abrir a aula.'
     return (
-      <Retomada aula={aula} voltar={voltar}>
+      <Retomada aula={aula} voltar={voltar} partes={null}>
         <Recado
           falha
           daPagina="verde"

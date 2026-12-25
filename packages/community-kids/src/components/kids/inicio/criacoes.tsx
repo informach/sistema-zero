@@ -1,4 +1,4 @@
-import { Comeco, desde, Grade, passo } from '@sistemazero/member-shell/components/kids'
+import { Comeco, desde, Grade, passo, VerMais } from '@sistemazero/member-shell/components/kids'
 import { Palette } from 'lucide-react'
 import Link from 'next/link'
 import type { DadosDoInicio } from '@/lib/inicio'
@@ -24,7 +24,19 @@ export function MinhasCriacoes({
       id="inicio-criacoes"
       titulo="Minhas criações"
       ouvir={desde(faixa, 'construtor') ? null : ['Minhas criações.']}
-      ver={criacoes.length ? { href: '/criar', nome: 'Ver todas' } : null}
+      lado={
+        criacoes.length ? (
+          // No celular da Faísca, quem leva a todas é o Criar, logo acima.
+          <VerMais
+            como={Link}
+            href="/criar"
+            prefetch={false}
+            className={faixa === 'faisca' ? 'max-sm:hidden' : undefined}
+          >
+            Ver todas
+          </VerMais>
+        ) : null
+      }
     >
       {criacoes.length ? (
         <Grade
