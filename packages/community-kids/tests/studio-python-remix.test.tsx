@@ -2,7 +2,7 @@ import { afterAll, afterEach, expect, mock, spyOn, test } from 'bun:test'
 import { canonicalJson, sha256Hex } from '@sistemazero/core/creations'
 import { StudioFreeRuntimeRequestSchema } from '@sistemazero/core/studio/runtime-authorization'
 import { pythonRemixCapabilities } from '@sistemazero/member-shell/lib/studio-python-remix'
-import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { IDBFactory } from 'fake-indexeddb'
 import { StrictMode } from 'react'
 import { toast } from 'sonner'
@@ -13,20 +13,19 @@ import { listAllProjects } from '../../studio/src/state/persistence'
 import { getProjectStorageScope } from '../../studio/src/state/projectStorageRuntime'
 import { loadSanitizedProjectById } from '../../studio/src/state/projectStore'
 import type { HubThreadView } from '../src/lib/types'
+import { convivio } from './support/convivio'
 import { naFaixa } from './support/plataforma'
+import { fingirNavegacao } from './support/rota'
 
-const navigation = { ...(await import('next/navigation')) }
 const push = mock(() => {})
-mock.module('next/navigation', () => ({
-  ...navigation,
+await fingirNavegacao({
   useRouter: () => ({ push, replace() {}, refresh() {}, back() {} }),
-}))
+})
 const { KidsSpaceViewClient } = await import('../src/components/kids/kids-space-view-client')
 const originalFetch = globalThis.fetch
 const idbDescriptor = Object.getOwnPropertyDescriptor(globalThis, 'indexedDB')
 Object.defineProperty(globalThis, 'indexedDB', { value: new IDBFactory(), configurable: true })
 afterAll(() => {
-  mock.module('next/navigation', () => navigation)
   if (idbDescriptor) Object.defineProperty(globalThis, 'indexedDB', idbDescriptor)
   else Reflect.deleteProperty(globalThis, 'indexedDB')
 })
@@ -159,8 +158,11 @@ async function setup(kind: 'classic' | 'pro' = 'classic') {
             },
           ],
         })
-      if (path === '/api/hub/channels/wall/threads')
+      if (path.split('?')[0] === '/api/hub/channels/wall/threads')
         return Response.json({ items: [thread], hasMore: false, nextCursor: null })
+      if (path === '/api/hub/threads/game') return Response.json(thread)
+      if (path === '/api/hub/threads/game/comments')
+        return Response.json({ items: [], hasMore: false, nextCursor: null })
       if (path === `/api/studio/play/${thread.playId}?remix=1`) {
         const response = await play()
         response.headers.set('X-Studio-Remix', 'original')
@@ -179,7 +181,14 @@ async function setup(kind: 'classic' | 'pro' = 'classic') {
     allowedExtensions: [],
     python: await pythonRemixCapabilities(options),
   }
-  const props = { slug: 'mural', viewerId, mode: 'wall' as const, remixTier: tier }
+  const props = {
+    slug: 'mural',
+    viewerId,
+    mode: 'wall' as const,
+    remixTier: tier,
+    lockedView: <p>Ainda não liberado</p>,
+    convivio: convivio(),
+  }
   return {
     ...f,
     viewerId,
@@ -202,16 +211,39 @@ async function setup(kind: 'classic' | 'pro' = 'classic') {
   }
 }
 
+/** Abre o jogo, pede a cópia e diz que sim na janela que explica o que vai acontecer. */
+async function fazerAMinhaVersao() {
+  fireEvent.click(await screen.findByRole('button', { name: 'Abrir Jogo Python' }))
+  fireEvent.click(await screen.findByRole('button', { name: 'Fazer a minha versão' }))
+  const janela = within(screen.getByRole('dialog'))
+  fireEvent.click(janela.getByRole('button', { name: 'Fazer a minha versão' }))
+}
+
+/**
+ * No navegador o "fechou" da janela chega depois. No happy-dom chega na hora, e o StrictMode, que
+ * monta, desmonta e monta de novo, a fecharia antes de a pessoa ver.
+ */
+function janelaFechaComoNoNavegador() {
+  spyOn(HTMLDialogElement.prototype, 'close').mockImplementation(function (
+    this: HTMLDialogElement,
+  ) {
+    if (!this.open) return
+    this.removeAttribute('open')
+    setTimeout(() => this.dispatchEvent(new Event('close')), 0)
+  })
+}
+
 for (const kind of ['classic', 'pro'] as const)
   test(`Mural imports a fresh Python ${kind} private copy in the viewer namespace, including StrictMode`, async () => {
     const f = await setup(kind)
+    janelaFechaComoNoNavegador()
     render(
       <StrictMode>
         <KidsSpaceViewClient {...f.props} />
       </StrictMode>,
       { wrapper: naFaixa('construtor') },
     )
-    fireEvent.click(await screen.findByRole('button', { name: 'Fazer a minha versão' }))
+    await fazerAMinhaVersao()
     await waitFor(() => expect(push).toHaveBeenCalledWith('/estudio'))
     const copies = await listAllProjects(getProjectStorageScope(f.viewerId))
     expect(copies).toHaveLength(1)
@@ -239,7 +271,7 @@ test('an access denial after loading the Mural creates no project and does not n
   f.authorize(async () => Response.json({ error: { code: 'ACCESS_DENIED' } }, { status: 403 }))
   const error = spyOn(toast, 'error')
   render(<KidsSpaceViewClient {...f.props} />, { wrapper: naFaixa('construtor') })
-  fireEvent.click(await screen.findByRole('button', { name: 'Fazer a minha versão' }))
+  await fazerAMinhaVersao()
   await waitFor(() => expect(error).toHaveBeenCalledTimes(1))
   expect(await listAllProjects(getProjectStorageScope(f.viewerId))).toEqual([])
   expect(push).not.toHaveBeenCalled()
@@ -251,7 +283,7 @@ test('legacy JavaScript remix keeps its source and does not request a Python per
   source.files['script.js'] = 'console.log("meu jogo")'
   f.play(async () => Response.json(source))
   render(<KidsSpaceViewClient {...f.props} />, { wrapper: naFaixa('construtor') })
-  fireEvent.click(await screen.findByRole('button', { name: 'Fazer a minha versão' }))
+  await fazerAMinhaVersao()
   await waitFor(() => expect(push).toHaveBeenCalledWith('/estudio'))
   const copies = await listAllProjects(getProjectStorageScope(f.viewerId))
   expect(copies).toHaveLength(1)
@@ -267,7 +299,7 @@ test('JavaScript remix rechecks a revoked language achievement before importing'
   f.discovery(async () => Response.json({ ...f.options, canCreateJavaScript: false }))
   const error = spyOn(toast, 'error')
   render(<KidsSpaceViewClient {...f.props} />, { wrapper: naFaixa('construtor') })
-  fireEvent.click(await screen.findByRole('button', { name: 'Fazer a minha versão' }))
+  await fazerAMinhaVersao()
   await waitFor(() => expect(error).toHaveBeenCalledTimes(1))
   expect(f.requests).toContain('/api/studio/free-options')
   expect(f.requests).not.toContain('/api/studio/free-runtime')
@@ -286,7 +318,7 @@ test('profile A→B→A during download cancels the old copy even if the transpo
   )
   const error = spyOn(toast, 'error')
   const view = render(<KidsSpaceViewClient {...f.props} />, { wrapper: naFaixa('construtor') })
-  fireEvent.click(await screen.findByRole('button', { name: 'Fazer a minha versão' }))
+  await fazerAMinhaVersao()
   await waitFor(() => expect(finish).toBeDefined())
   const second = crypto.randomUUID()
   view.rerender(<KidsSpaceViewClient {...f.props} viewerId={second} />)
@@ -313,7 +345,7 @@ test('a session change while authorization is pending prevents import and late n
   )
   const error = spyOn(toast, 'error')
   render(<KidsSpaceViewClient {...f.props} />, { wrapper: naFaixa('construtor') })
-  fireEvent.click(await screen.findByRole('button', { name: 'Fazer a minha versão' }))
+  await fazerAMinhaVersao()
   await waitFor(() => expect(finish).toBeDefined())
   await act(async () => {
     window.dispatchEvent(new Event('sz:session-changed'))
@@ -338,7 +370,7 @@ for (const loss of ['all', 'pro', 'runtime'] as const)
     const error = spyOn(toast, 'error')
     const success = spyOn(toast, 'success')
     const view = render(<KidsSpaceViewClient {...f.props} />, { wrapper: naFaixa('construtor') })
-    fireEvent.click(await screen.findByRole('button', { name: 'Fazer a minha versão' }))
+    await fazerAMinhaVersao()
     await waitFor(() => expect(finish).toBeDefined())
     const remixTier =
       loss === 'all'
@@ -367,7 +399,7 @@ test('equivalent refreshed remix rights preserve a pending operation', async () 
       }),
   )
   const view = render(<KidsSpaceViewClient {...f.props} />, { wrapper: naFaixa('construtor') })
-  fireEvent.click(await screen.findByRole('button', { name: 'Fazer a minha versão' }))
+  await fazerAMinhaVersao()
   await waitFor(() => expect(finish).toBeDefined())
   view.rerender(<KidsSpaceViewClient {...f.props} remixTier={structuredClone(f.props.remixTier)} />)
   await act(async () => {
@@ -389,7 +421,7 @@ for (const locked of [false, true])
     )
     const success = spyOn(toast, 'success')
     const view = render(<KidsSpaceViewClient {...f.props} />, { wrapper: naFaixa('construtor') })
-    fireEvent.click(await screen.findByRole('button', { name: 'Fazer a minha versão' }))
+    await fazerAMinhaVersao()
     await waitFor(() => expect(finish).toBeDefined())
     f.denyHub(locked)
     view.rerender(<KidsSpaceViewClient {...f.props} mode="forum" />)

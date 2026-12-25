@@ -10,7 +10,8 @@ import {
   microfone,
   parar,
 } from './helpers/fake-microphone'
-import { naFaixa } from './support/plataforma'
+import { naFaixa, renderNaFaixa } from './support/plataforma'
+import { ComRota } from './support/rota'
 
 /**
  * Responder nos Recados falando (14/10/2026): o botão só aparece com a fala ligada pelos pais, e
@@ -100,9 +101,11 @@ describe('Recados: responder falando', () => {
 describe('Recados: pedir ajuda falando', () => {
   const abrir = (voz: boolean) => {
     instalarMicrofone(async () => Response.json({ requests: [] }))
-    render(<Recados recados={[]} proxima={null} viewerId={VIEWER} voz={voz} />, {
-      wrapper: naFaixa('explorador'),
-    })
+    renderNaFaixa('explorador')(
+      <ComRota>
+        <Recados recados={[]} proxima={null} viewerId={VIEWER} voz={voz} />
+      </ComRota>,
+    )
   }
   const FALAR = { name: 'Falar em vez de escrever' }
 
