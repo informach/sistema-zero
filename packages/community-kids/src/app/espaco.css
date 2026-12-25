@@ -631,7 +631,7 @@
   .kz-certificado__botoes > .kz-botao {
     padding-inline: 0.7em;
   }
-  .kz-certificado-vago {
+  .kz-grade > .kz-certificado-vago {
     display: flex;
     flex-direction: column;
     align-items: center;

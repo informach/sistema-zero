@@ -25,7 +25,7 @@ import { useState } from 'react'
 import { toast } from 'sonner'
 import { dataPorExtenso } from '@/lib/data-por-extenso'
 import { ChamarAdulto } from '../moldura/chamar-adulto'
-import { useCrianca, useFaixa } from '../moldura/faixa'
+import { useFaixa } from '../moldura/faixa'
 import { Familia } from '../moldura/familia'
 import { NaoAbriu } from '../moldura/nao-abriu'
 
@@ -54,7 +54,6 @@ export function MeusCertificados({
   proximo: ProximoCertificado | null
 }) {
   const faixa = useFaixa()
-  const crianca = useCrianca()
   const lido = useOwnCertificates()
   const [aberto, setAberto] = useState<OwnCertificate | null>(null)
   const naFaisca = faixa === 'faisca'
@@ -132,12 +131,10 @@ export function MeusCertificados({
             </h2>
             <p className="kz-apoio">{faltamAulas(proximo.faltam)}</p>
           </div>
-          {crianca ? (
-            <ZappyOuvirButton
-              textos={[`O próximo: ${proximo.titulo}.`, faltamAulas(proximo.faltam)]}
-              compacto
-            />
-          ) : null}
+          <ZappyOuvirButton
+            textos={[`O próximo: ${proximo.titulo}.`, faltamAulas(proximo.faltam)]}
+            compacto
+          />
           <Botao como={Link} href={proximo.href} prefetch={false} papel="seguir">
             {proximo.comecado ? 'Continuar o curso' : 'Começar o curso'}
           </Botao>

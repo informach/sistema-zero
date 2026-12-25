@@ -199,7 +199,7 @@ function JanelaDoNome({ profileId, foto, voz, onFechar }: Props & { onFechar: ()
         )
       }
       pose={problema && !jovem ? 'thinking' : undefined}
-      ouvir={crianca ? [titulo, SO_O_APELIDO] : null}
+      ouvir={[titulo, SO_O_APELIDO]}
       presa={guardando}
       onFechar={onFechar}
       acoes={(fechar) => (

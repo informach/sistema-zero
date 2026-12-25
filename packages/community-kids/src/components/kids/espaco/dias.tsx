@@ -29,7 +29,6 @@ const contar = (n: number) => (n === 1 ? '1 dia' : `${n} dias`)
 
 const COMO_ACENDE = 'Uma aula ou uma criação já acende o fogo do dia.'
 const PROTETOR = 'Se você faltar um dia, ele segura o seu fogo.'
-const PERGUNTA = 'Quantos dias você vai descansar?'
 const BOAS_FERIAS = ['Boas férias!', 'Seus dias seguidos ficam guardados até você voltar.'] as const
 
 /** O período das férias: começa hoje (dia civil de São Paulo) e conta `dias` dias, com o de hoje. */
@@ -106,20 +105,21 @@ function VouViajar({
   const [periodo, setPeriodo] = useState<Periodo>({ inicio: null, fim: null })
   const inicio = periodo.inicio
   const fim = periodo.fim ?? inicio
+  const pergunta = crianca
+    ? 'Quantos dias você vai descansar?'
+    : 'Toque no primeiro e no último dia da viagem.'
   const total = crianca ? dias : inicio && fim ? tamanhoDo(inicio, fim) : null
   return (
     <Cartao como="section" aria-labelledby="vou-viajar" className="kz-dias-parte">
       <div className="kz-linha">
         <Ladrilho icone={Sun} cor="laranja" />
         <div className="min-w-0 flex-1">
-          <TituloDaParte id="vou-viajar" ouvir={crianca ? ['Vou viajar', PERGUNTA] : null}>
+          <TituloDaParte id="vou-viajar" ouvir={['Vou viajar', pergunta]}>
             Vou viajar
           </TituloDaParte>
         </div>
       </div>
-      <p id="vou-viajar-pergunta">
-        {crianca ? PERGUNTA : 'Toque no primeiro e no último dia da viagem.'}
-      </p>
+      <p id="vou-viajar-pergunta">{pergunta}</p>
       {crianca ? (
         <fieldset aria-labelledby="vou-viajar-pergunta" className="kz-quantos">
           {DIAS_DE_FERIAS.map((n) => (
@@ -179,17 +179,13 @@ function ProtetorEViagem({
   /** Em vez do aviso curto, quando a tela tem outro jeito de contar. */
   aoGuardar?: () => void
 }) {
-  const crianca = useCrianca()
   return (
     <div className="grid items-start gap-[calc(var(--fx-vao)*0.8)] md:grid-cols-2">
       <Cartao como="section" aria-labelledby="protetor-de-dias" className="kz-dias-parte">
         <div className="kz-linha">
           <Ladrilho icone={Shield} cor="azul" />
           <div className="min-w-0 flex-1">
-            <TituloDaParte
-              id="protetor-de-dias"
-              ouvir={crianca ? ['Protetor de dias', PROTETOR] : null}
-            >
+            <TituloDaParte id="protetor-de-dias" ouvir={['Protetor de dias', PROTETOR]}>
               Protetor de dias
             </TituloDaParte>
           </div>
@@ -218,7 +214,6 @@ function DeFerias({
   somenteLeitura: boolean
 }) {
   const faixa = useFaixa()
-  const crianca = useCrianca()
   const { guardar, ocupado } = useFerias(somenteLeitura)
   const ate = fogo.feriasAte ? ` até ${diaDoMes(fogo.feriasAte.slice(0, 10))}` : ''
   const naFaisca = faixa === 'faisca'
@@ -227,10 +222,7 @@ function DeFerias({
     <Cartao como="section" solto aria-labelledby="ferias" className="kz-ferias">
       <Familia arte="ferias" faixa={faixa} />
       <div>
-        <TituloDaParte
-          id="ferias"
-          ouvir={crianca ? [titulo, 'O seu fogo fica guardado até você voltar.'] : null}
-        >
+        <TituloDaParte id="ferias" ouvir={[titulo, 'O seu fogo fica guardado até você voltar.']}>
           {titulo}
         </TituloDaParte>
         <p>
