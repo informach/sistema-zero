@@ -152,6 +152,9 @@ async function measure(scenario: Scenario, kernel: { path: string; hash: string 
     refusedInputs: 0,
   }
   const stepMs: number[] = []
+  // MP-58: o passo dentro do kernel (a CPU por tick da sala), sem a ida e volta ao processo.
+  const workMs: number[] = []
+  const cpuMs: number[] = []
   let recording = false
   let stopAt = 0
   const perRoomTicks: number[] = rooms.map(() => 0)
@@ -197,6 +200,8 @@ async function measure(scenario: Scenario, kernel: { path: string; hash: string 
       const elapsed = performance.now() - startedAt
       if (recording && report) {
         stepMs.push(elapsed)
+        if (report.kernelWorkMs !== undefined) workMs.push(report.kernelWorkMs)
+        if (report.kernelCpuMs !== undefined) cpuMs.push(report.kernelCpuMs)
         totals.ticks++
         perRoomTicks[index] = (perRoomTicks[index] ?? 0) + 1
         if (report.irreversible) totals.irreversibleTicks++
@@ -224,6 +229,8 @@ async function measure(scenario: Scenario, kernel: { path: string; hash: string 
   stopAt = performance.now() + WARMUP_SECONDS * 1000
   await Promise.all(rooms.map(roomLoop))
   const pids = pool.stats().pids
+  // MP-58: como as salas ficaram nos processos (espalhadas, não oito na fila de um só).
+  const placement = [...pool.stats().roomsPerProcess]
   const sum = (values: (number | null)[]) =>
     values.some((value) => value === null)
       ? null
@@ -265,15 +272,17 @@ async function measure(scenario: Scenario, kernel: { path: string; hash: string 
   const cpuSeconds = kernelCpuSeconds + (serviceCpu.user + serviceCpu.system) / 1e6
   const memoryPerRoom = ((kernelRss ?? 0) + serviceRssDelta) / ROOMS
   const runningSeconds = totals.ticks / limits.authoritativeHz
-  // Um lote por segundo de movimento, mais um por tick com efeito, mais os checkpoints.
-  const journalWrites =
-    (runningSeconds * 1000) / JOURNAL_FLUSH_MS + totals.irreversibleTicks + totals.checkpoints
+  // MP-58: o diário (um lote por segundo de movimento e um por tick com efeito) vai ao banco, na
+  // transação da posse; o armazenamento privado (R2) recebe só os checkpoints.
+  const journalTailRows = (runningSeconds * 1000) / JOURNAL_FLUSH_MS + totals.irreversibleTicks
+  const journalWrites = totals.checkpoints
   return {
     name: scenario.name,
     rooms: ROOMS,
     playersPerRoom: PLAYERS.length,
     seconds: Math.round(seconds * 10) / 10,
     ticks: totals.ticks,
+    roomsPerProcess: placement,
     refusedSteps: totals.refusedSteps,
     refusedInputs: totals.refusedInputs,
     complete,
@@ -284,6 +293,16 @@ async function measure(scenario: Scenario, kernel: { path: string; hash: string 
     perRoomTicks,
     perRoomCheckpoints,
     finalStatuses,
+    kernelCpuMs: {
+      p50: percentile(cpuMs, 0.5),
+      p95: percentile(cpuMs, 0.95),
+      p99: percentile(cpuMs, 0.99),
+    },
+    kernelWorkMs: {
+      p50: percentile(workMs, 0.5),
+      p95: percentile(workMs, 0.95),
+      p99: percentile(workMs, 0.99),
+    },
     stepMs: {
       p50: percentile(stepMs, 0.5),
       p95: percentile(stepMs, 0.95),
@@ -315,6 +334,7 @@ async function measure(scenario: Scenario, kernel: { path: string; hash: string 
           egressBytes: totals.egressBytes / roomHours,
           journalBytes: (totals.journalBytes + totals.checkpointBytes) / roomHours,
           journalWrites: journalWrites / roomHours,
+          journalTailRows: journalTailRows / roomHours,
         }
       : null,
   }
@@ -369,11 +389,11 @@ await writeFile(out, `${JSON.stringify(report, null, 2)}\n`)
 const summary = [
   '### Multiplayer: medição de capacidade e custo (MP-54)',
   '',
-  '| Cenário | Completo | Ticks | Hz por sala | Passo p95 (ms) | Passo p99 (ms) | CPU s / sala-hora | GB-s / sala-hora | Saída MB / sala-hora | Quedas e eventos do pool |',
-  '| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |',
+  '| Cenário | Completo | Ticks | Hz por sala | Salas por processo | CPU do kernel p95 (ms) | Passo p95 (ms) | Passo p99 (ms) | CPU s / sala-hora | GB-s / sala-hora | Saída MB / sala-hora | Quedas e eventos do pool |',
+  '| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |',
   ...scenarios.map(
     (item) =>
-      `| ${item.name} | ${item.complete ? 'sim' : 'não'} | ${item.ticks} | ${item.achievedHz} | ${item.stepMs.p95} | ${item.stepMs.p99} | ${item.perRoomHour?.cpuSeconds.toFixed(1) ?? 'sem dado'} | ${item.perRoomHour?.memoryGbSeconds.toFixed(1) ?? 'sem dado'} | ${item.perRoomHour ? (item.perRoomHour.egressBytes / 1e6).toFixed(1) : 'sem dado'} | ${JSON.stringify({ ...item.roomFailures, ...item.poolEvents })} |`,
+      `| ${item.name} | ${item.complete ? 'sim' : 'não'} | ${item.ticks} | ${item.achievedHz} | ${item.roomsPerProcess.join('/')} | ${item.kernelCpuMs.p95} | ${item.stepMs.p95} | ${item.stepMs.p99} | ${item.perRoomHour?.cpuSeconds.toFixed(1) ?? 'sem dado'} | ${item.perRoomHour?.memoryGbSeconds.toFixed(1) ?? 'sem dado'} | ${item.perRoomHour ? (item.perRoomHour.egressBytes / 1e6).toFixed(1) : 'sem dado'} | ${JSON.stringify({ ...item.roomFailures, ...item.poolEvents })} |`,
   ),
   '',
 ].join('\n')

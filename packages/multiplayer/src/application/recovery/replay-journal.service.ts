@@ -39,7 +39,10 @@ async function read(
   row: JournalRows['batches'][number] | NonNullable<JournalRows['checkpoint']>,
   truncated: RecoveryRefusal['reason'],
 ): Promise<Uint8Array> {
-  const stored = await blobs.get(row.blobRef)
+  // MP-58: a cauda do diário vem na própria linha do banco; o lote antigo e o checkpoint, do
+  // armazenamento privado. Os dois passam pelo mesmo lacre (hash, chave e autenticação).
+  const inline = 'inline' in row ? (row.inline ?? null) : null
+  const stored = inline ?? (await blobs.get(row.blobRef))
   if (!stored) throw new RecoveryRefusal(truncated)
   try {
     return cipher.open(stored, row, row.blobRef)

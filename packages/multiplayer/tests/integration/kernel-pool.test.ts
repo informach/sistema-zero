@@ -27,7 +27,12 @@ const empty = (tick: number): KernelFrame => ({
 
 let pools: KernelProcessPool[] = []
 async function pool(
-  options: { entry?: string; events?: KernelPoolEvent[]; maxRooms?: number } = {},
+  options: {
+    entry?: string
+    events?: KernelPoolEvent[]
+    maxRooms?: number
+    maxProcesses?: number
+  } = {},
 ) {
   const kernel = await loadCommittedKernel()
   const created = new KernelProcessPool({
@@ -35,6 +40,7 @@ async function pool(
     kernelHash: kernel.hash,
     entry: options.entry,
     maxRoomsPerProcess: options.maxRooms,
+    maxProcesses: options.maxProcesses,
     onEvent: (event) => options.events?.push(event),
   })
   pools.push(created)
@@ -91,15 +97,36 @@ describe('pool de processos do kernel', () => {
     expect(JSON.stringify(env)).not.toContain('segredo')
   })
 
-  test('oito salas por processo; a nona abre outro processo, com afinidade', async () => {
-    const kernels = await pool({ maxRooms: 2 })
+  test('teto de salas por processo; com todos os processos abertos, a seguinte é recusada', async () => {
+    const kernels = await pool({ maxRooms: 2, maxProcesses: 2 })
     const rooms = await Promise.all(
       [1, 2, 3].map(() => open(kernels.forRoom({ roomId: crypto.randomUUID(), generation: 1 }))),
     )
     expect(kernels.stats()).toMatchObject({ processes: 2, rooms: 3 })
     expect([...kernels.stats().roomsPerProcess].sort()).toEqual([1, 2])
+    rooms.push(await open(kernels.forRoom({ roomId: crypto.randomUUID(), generation: 1 })))
+    expect(
+      await codeOf(open(kernels.forRoom({ roomId: crypto.randomUUID(), generation: 1 }))),
+    ).toBe('CAPACITY_REACHED')
     for (const room of rooms) await room.dispose()
   }, 30_000)
+
+  test('MP-58: as salas se espalham pelos processos antes de dividir a fila de um deles', async () => {
+    const kernels = await pool({ maxProcesses: 4 })
+    const rooms = []
+    for (let n = 0; n < 6; n++)
+      rooms.push(await open(kernels.forRoom({ roomId: crypto.randomUUID(), generation: 1 })))
+    // Seis salas em quatro processos: 2, 2, 1, 1 (nunca seis na fila de um só).
+    expect(kernels.stats().processes).toBe(4)
+    expect([...kernels.stats().roomsPerProcess].sort()).toEqual([1, 1, 2, 2])
+    // Um processo que esvaziou recebe a próxima antes de qualquer outro dividir a fila.
+    await rooms.shift()!.dispose()
+    await rooms.shift()!.dispose()
+    rooms.push(await open(kernels.forRoom({ roomId: crypto.randomUUID(), generation: 1 })))
+    expect(Math.max(...kernels.stats().roomsPerProcess)).toBe(2)
+    expect(kernels.stats().processes).toBe(4)
+    for (const room of rooms) await room.dispose()
+  }, 60_000)
 
   test('uma chamada em voo por sala: a segunda simultânea é recusada', async () => {
     const kernels = await pool()
@@ -228,7 +255,8 @@ describe('pool de processos do kernel', () => {
 
   test('processo travado é morto: a sala travada acaba por orçamento e é a culpada, a vizinha perde o processo e é avisada como vizinha', async () => {
     const events: KernelPoolEvent[] = []
-    const kernels = await pool({ entry: fixture('hang'), events })
+    // As duas no MESMO processo (um processo só): a vizinha divide a fila da travada.
+    const kernels = await pool({ entry: fixture('hang'), events, maxProcesses: 1 })
     const stuckFactory = kernels.forRoom({ roomId: crypto.randomUUID(), generation: 1 })
     const neighbourFactory = kernels.forRoom({ roomId: crypto.randomUUID(), generation: 1 })
     const lost: string[] = []

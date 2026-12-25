@@ -736,6 +736,11 @@ jobs:
           path: .cache/multiplayer-capacity/medicao.json
           if-no-files-found: error
           retention-days: 30
+      # MP-58: só a parte rápida da certificação de carga entra aqui (o avaliador do relatório e os
+      # testes de unidade da cauda do diário e da projeção). Carga, soak e caos rodam no workflow
+      # próprio (`multiplayer-carga.yml`, manual), nunca no CI comum.
+      - name: Multiplayer (avaliador da carga e cauda do diário, MP-58)
+        run: bun --no-env-file test packages/multiplayer/tests/unit/load-report.test.ts packages/multiplayer/tests/unit/journal-tail.test.ts packages/multiplayer/tests/unit/recipient-projection.test.ts
       # MP-55: a volta longa do fuzz (socket da sala, quadro do kernel, corpo HTTP, bilhete, avisos e
       # artefato da ABI). A volta curta roda junto com as suítes; esta só aumenta as voltas.
       - name: Multiplayer (fuzz longo dos analisadores de entrada)

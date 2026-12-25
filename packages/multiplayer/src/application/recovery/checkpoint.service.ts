@@ -17,6 +17,13 @@ import type { JournalCipher, SealedBlob } from '../../infrastructure/storage/jou
  */
 export const CHECKPOINT_FORMAT_VERSION = 1
 export const JOURNAL_FORMAT_VERSION = 1
+/**
+ * Onde o diário mora (MP-58): 1 = um objeto por lote no armazenamento privado; 2 = a cauda no banco
+ * (`room_input_batches.inline_blob`) e só os checkpoints no armazenamento. O conteúdo do lote não
+ * mudou (`JOURNAL_FORMAT_VERSION`): o nó novo lê os lotes antigos. O registro dos nós anuncia esta
+ * versão, e a drenagem só passa sala a um nó que leia o mesmo diário (o nó antigo não lê a cauda).
+ */
+export const JOURNAL_STORAGE_VERSION = 2
 /** O checkpoint inteiro (retrato da autoridade e estado interno do solver), comprimido: 2 MiB. */
 export const MAX_CHECKPOINT_PLAIN_BYTES = 2 * 1024 * 1024
 /** Descomprimido, nenhum objeto da retomada passa disto (o kernel limita o checkpoint a 2 MiB). */
@@ -245,6 +252,11 @@ export interface JournalCommandRow {
 }
 
 export type SealedBlobRow = Omit<SealedBlob, 'stored'> & { blobRef: string }
+/**
+ * Um lote do diário como o banco o guarda (MP-58): os metadados do lacre e, na cauda, os próprios
+ * bytes cifrados (`inline`). `null`: lote antigo, cujo objeto mora no armazenamento privado.
+ */
+export type JournalBlobRow = SealedBlobRow & { inline?: Uint8Array | null }
 
 /** O que o diário grava no banco (o `RoomRuntimeStore`), sempre com a posse conferida. */
 export interface JournalStore {
@@ -253,7 +265,7 @@ export interface JournalStore {
     generation: number
     firstSeq: number
     lastSeq: number
-    blob: SealedBlobRow
+    blob: JournalBlobRow
     commands: JournalCommandRow[]
   }): Promise<void>
   recordCheckpoint(input: {
@@ -291,12 +303,18 @@ function commandsOf(frames: readonly JournalFrame[]): JournalCommandRow[] {
 }
 
 /**
- * O diário durável de UMA sala nesta geração (6.5, MP-23). Os quadros ficam na memória até o
- * `commit` (antes de qualquer confirmação) ou a descarga periódica; cada lote é cifrado, gravado no
- * armazenamento privado, RELIDO e conferido pelo hash, e só então registrado no banco com as
- * ações confirmadas, na mesma transação que confere a posse e a posição. O checkpoint segue a
- * mesma ordem e nunca passa na frente do diário. Um checkpoint de troca de rodada que falhou fica
- * pendente: os quadros depois dele esperam por ele (a rodada sempre tem o próprio ponto de partida).
+ * O diário durável de UMA sala nesta geração (6.5, MP-23; cauda no banco desde a MP-58). Os quadros
+ * ficam na memória até o `commit` (antes de qualquer confirmação) ou a descarga periódica; cada lote
+ * é cifrado e gravado NO BANCO (a cauda), com as ações confirmadas, na mesma transação que confere a
+ * posse e sobe a posição durável: o commit do Postgres é a durabilidade do ACK. O armazenamento
+ * privado (R2) recebe só os checkpoints (gravados, RELIDOS e conferidos pelo hash antes do registro);
+ * a compactação depois de cada checkpoint apaga a cauda que ele cobre. O checkpoint nunca passa na
+ * frente do diário. Um checkpoint de troca de rodada que falhou fica pendente: os quadros depois
+ * dele esperam por ele (a rodada sempre tem o próprio ponto de partida).
+ *
+ * Por que não um objeto por lote (como até a MP-54): cada tick com efeito virava uma gravação e
+ * uma releitura no R2 (81% do custo de uma sala) e o tick seguinte esperava a ida e volta ao R2.
+ * A medição da escolha está em `docs/qa/multiplayer/MP-58-CARGA-20261224.md`.
  */
 export class RoomJournalWriter implements RoomDurability {
   readonly durable = true
@@ -310,6 +328,13 @@ export class RoomJournalWriter implements RoomDurability {
     since: number
   }[] = []
   #chain: Promise<unknown> = Promise.resolve()
+  /**
+   * Os lotes duráveis que nenhum checkpoint cobre ainda: a última posição de cada um e quando ficou
+   * durável (a idade da cauda conta do mais antigo).
+   */
+  #tail: { lastSeq: number; at: number }[] = []
+  /** O checkpoint periódico em curso (um por vez: o R2 lento não empilha capturas). */
+  #periodic: Promise<void> | null = null
 
   constructor(
     private readonly deps: {
@@ -331,6 +356,10 @@ export class RoomJournalWriter implements RoomDurability {
 
   get durableSeq(): number {
     return this.#durableSeq
+  }
+
+  get tailSince(): number | null {
+    return this.#tail[0]?.at ?? null
   }
 
   get pendingSince(): number | null {
@@ -375,12 +404,23 @@ export class RoomJournalWriter implements RoomDurability {
       this.#required.push({ capture, captured: null, since: this.deps.now() })
       return this.#serialized(() => this.#drainRequired())
     }
-    return this.#serialized(async () => {
-      await this.#drainRequired()
-      const captured = await capture()
-      await this.#flush(captured.snapshot.seq)
-      await this.#writeCheckpoint(captured)
+    // MP-58: o periódico só passa pela fila do diário para capturar e descarregar até a posição
+    // dele; o envio ao armazenamento (R2) corre FORA da fila, para o R2 lento não segurar os ACKs
+    // (eles dependem só do banco). Um por vez: enquanto um voa, o seguinte não nasce.
+    this.#periodic ??= (async () => {
+      const captured = await this.#serialized(async () => {
+        await this.#drainRequired()
+        const taken = await capture()
+        await this.#flush(taken.snapshot.seq)
+        return taken
+      })
+      const blob = await this.#uploadCheckpoint(captured)
+      // O registro volta à fila: nunca cruza com uma gravação do diário da mesma sala.
+      await this.#serialized(() => this.#recordCheckpoint(captured, blob))
+    })().finally(() => {
+      this.#periodic = null
     })
+    return this.#periodic
   }
 
   async #upload(key: (hash: string) => string, plain: Uint8Array) {
@@ -402,10 +442,13 @@ export class RoomJournalWriter implements RoomDurability {
     const ready = this.#frames.filter((frame) => frame.seq <= Math.min(limit, barrier))
     if (!ready.length) return
     const { roomId, generation } = this.deps
-    const blob = await this.#upload(
-      (hash) => blobKeys.journal(roomId, generation, ready[0]!.seq, ready.at(-1)!.seq, hash),
-      encodeJournalBatch(roomId, ready),
-    )
+    // A cauda vai ao banco, cifrada com a chave lógica do lote como dado autenticado (o mesmo lacre
+    // de um objeto do armazenamento): nenhuma ida ao R2 antes do ACK.
+    const plain = encodeJournalBatch(roomId, ready)
+    const hash = createHash('sha256').update(plain).digest('hex')
+    const blobRef = blobKeys.journal(roomId, generation, ready[0]!.seq, ready.at(-1)!.seq, hash)
+    const { stored, ...meta } = this.deps.cipher.seal(plain, blobRef)
+    const blob: JournalBlobRow = { ...meta, blobRef, inline: stored }
     await this.deps.store.appendJournal({
       roomId,
       generation,
@@ -415,13 +458,18 @@ export class RoomJournalWriter implements RoomDurability {
       commands: commandsOf(ready),
     })
     this.#durableSeq = ready.at(-1)!.seq
+    this.#tail.push({ lastSeq: this.#durableSeq, at: this.deps.now() })
     this.#frames = this.#frames.filter((frame) => frame.seq > this.#durableSeq)
     this.#pendingSince = this.#frames.length ? this.deps.now() : null
   }
 
   async #writeCheckpoint(captured: { snapshot: AuthoritySnapshot; kernel: Uint8Array | null }) {
+    await this.#recordCheckpoint(captured, await this.#uploadCheckpoint(captured))
+  }
+
+  #uploadCheckpoint(captured: { snapshot: AuthoritySnapshot; kernel: Uint8Array | null }) {
     const { roomId, generation } = this.deps
-    const blob = await this.#upload(
+    return this.#upload(
       (hash) => blobKeys.checkpoint(roomId, generation, captured.snapshot.seq, hash),
       encodeCheckpoint({
         roomId,
@@ -431,6 +479,13 @@ export class RoomJournalWriter implements RoomDurability {
         kernel: captured.kernel,
       }),
     )
+  }
+
+  async #recordCheckpoint(
+    captured: { snapshot: AuthoritySnapshot; kernel: Uint8Array | null },
+    blob: SealedBlobRow,
+  ) {
+    const { roomId, generation } = this.deps
     await this.deps.store.recordCheckpoint({
       roomId,
       generation,
@@ -438,6 +493,8 @@ export class RoomJournalWriter implements RoomDurability {
       blob,
     })
     this.#durableSeq = Math.max(this.#durableSeq, captured.snapshot.seq)
+    // O checkpoint cobre a cauda até ele; o que ficou durável depois dele continua contando.
+    this.#tail = this.#tail.filter((entry) => entry.lastSeq > captured.snapshot.seq)
     this.deps.afterCheckpoint?.(roomId)
   }
 }
@@ -450,6 +507,9 @@ export class VolatileDurability implements RoomDurability {
     return this.#seq
   }
   get pendingSince(): number | null {
+    return null
+  }
+  get tailSince(): number | null {
     return null
   }
   record(frame: JournalFrame): void {
