@@ -232,9 +232,7 @@ function Player({
   const acertos = correcao?.filter((c) => c.acertou).length ?? 0
   // Em Computação cada linha leva o nome do jogo: três cabem na caixa.
   const daComputacao = ehDeComputacao(simulado)
-  const treinarTexto = correcao
-    ? valeTreinar(simulado, correcao, retrato || daComputacao ? 3 : 5)
-    : ''
+  const treinarTexto = correcao ? valeTreinar(simulado, correcao, 3) : ''
   const faltamTxt = daComputacao ? `${quaisFaltam(resp)}.` : faltamTexto(faltam)
   const corr = correcao?.[q]
   const suaResposta = corr ? textoDaSuaResposta(questao, corr) : ''

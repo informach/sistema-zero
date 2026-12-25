@@ -750,22 +750,26 @@ export function faltamTexto(faltam: number) {
   return faltam === 1 ? 'Falta 1 questão.' : `Faltam ${faltam} questões.`
 }
 
-/** Os temas que valem treinar, até `limite`, e "e mais N". */
+/** Os temas que valem treinar, um por linha, até `limite`, e "e mais N". */
 export function valeTreinar(
   simulado: Simulado,
   correcao: readonly Correcao[],
   limite: number,
 ): string {
-  const erradas = simulado.questoes.flatMap((questao, i) =>
-    correcao[i]?.acertou
-      ? []
-      : [
-          `${questao.numero}. ${questao.tema ?? `Questão ${questao.numero}`}${correcao[i]?.jogo ? ` · jogo ${correcao[i]?.jogo?.titulo}` : missaoNoResumo(correcao[i])}`,
-        ],
-  )
+  const erradas = simulado.questoes.flatMap((questao, i) => {
+    const c = correcao[i]
+    if (c?.acertou) return []
+    // Em Matemática o jogo já tem o nome curto ("jogo 19 do Intermediário").
+    const jogo = c?.jogo && (c.jogo.curto ?? `jogo ${c.jogo.titulo}`)
+    const tema = questao.tema ?? `Questão ${questao.numero}`
+    return [`${questao.numero}. ${tema}${jogo ? ` · ${jogo}` : missaoNoResumo(c)}`]
+  })
   if (!erradas.length) return 'Nada! Você acertou todas.'
   const mais = erradas.length - limite
-  return `${erradas.slice(0, limite).join(' · ')}${mais > 0 ? ` e mais ${mais}` : ''}`
+  return [
+    ...erradas.slice(0, limite),
+    ...(mais > 0 ? [`e mais ${mais}: veja na correção`] : []),
+  ].join('\n')
 }
 
 // ── O tempo e as leituras de cada questão (medidos no aparelho) ─────────────────────────────

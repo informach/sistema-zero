@@ -619,7 +619,14 @@ export function TelaResultado({
         }}
       >
         <b style={{ ...BALOO, fontSize: retrato ? 19 : 24, color: T.laranja }}>Vale treinar</b>
-        <span style={{ fontSize: retrato ? 14 : 17, fontWeight: 800, lineHeight: 1.35 }}>
+        <span
+          style={{
+            fontSize: retrato ? 14 : 17,
+            fontWeight: 800,
+            lineHeight: 1.35,
+            whiteSpace: 'pre-line',
+          }}
+        >
           {treinar}
         </span>
       </div>

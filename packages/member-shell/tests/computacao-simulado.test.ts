@@ -142,6 +142,17 @@ test('a correção de Computação só aparece após a entrega e diferencia acer
   expect(valeTreinar(simulado, correcao, 3)).toContain(
     '2. Repetir os passos · jogo O trem dos carimbos',
   )
+  // Em Matemática o destino já traz "jogo 19 do Intermediário": a palavra não se repete.
+  const deMatematica = correcao.map((c) => ({
+    ...c,
+    jogo: c.jogo && { ...c.jogo, curto: 'jogo 19 do Intermediário' },
+  }))
+  expect(valeTreinar(simulado, deMatematica, 3).split('\n')).toEqual([
+    '2. Repetir os passos · jogo 19 do Intermediário',
+    expect.stringMatching(/^3\. .+ · jogo 19 do Intermediário$/),
+    expect.stringMatching(/^4\. .+ · jogo 19 do Intermediário$/),
+    'e mais 11: veja na correção',
+  ])
   // O porquê é o da alternativa marcada, e não o "como pensar".
   const porque = second.interaction.solution.feedbackByChoiceId?.[wrong!.id]
   expect(porque).toBeTruthy()
