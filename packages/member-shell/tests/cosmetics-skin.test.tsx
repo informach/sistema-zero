@@ -5,7 +5,6 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { AdultAvatarConfigurator } from '../src/components/cosmetics/avatar3d/configurator-adult'
 import type { AvatarEditor } from '../src/components/cosmetics/avatar3d/use-avatar-editor'
 import { moradaTrophyHint } from '../src/components/cosmetics/room/morada-trophy-hint'
-import { RoomBuilderView } from '../src/components/cosmetics/room/room-builder-view'
 import { AdultRoomBuilderView } from '../src/components/cosmetics/room/room-builder-view-adult'
 import {
   ADULT_AVATAR_COPY,
@@ -117,7 +116,7 @@ describe('pele adulta — nada só na cor', () => {
   })
 })
 
-function roomProps(): ComponentProps<typeof RoomBuilderView> {
+function roomProps(): ComponentProps<typeof AdultRoomBuilderView> {
   return {
     wallet: { balance: 120, unlimited: false },
     saving: false,
@@ -134,18 +133,7 @@ function roomProps(): ComponentProps<typeof RoomBuilderView> {
   }
 }
 
-describe('as duas telas do espaço', () => {
-  test('a pele Kids conserva o gradiente, as categorias e o painel ao lado', () => {
-    const html = renderToStaticMarkup(<RoomBuilderView {...roomProps()} />)
-    expect(html).toContain('Salvar quarto')
-    expect(html).toContain('Em cima…')
-    expect(html).toContain('sz-btn-gradient')
-    expect(html).toContain('grid-cols-4')
-    expect(html).toContain('Itens do quarto')
-    expect(html).not.toContain('sz-cos-')
-    expect(html).not.toContain('Comprar por')
-  })
-
+describe('a tela do espaço', () => {
   test('a pele adulta conserva tokens próprios, moedas, atalhos e dez abas sem emoji', () => {
     const props = roomProps()
     const html = renderToStaticMarkup(
@@ -252,10 +240,8 @@ describe('AdultAvatarConfigurator', () => {
   })
 })
 
-test('a biblioteca Morada não apresenta compra de arte antiga nas peles', () => {
-  for (const View of [RoomBuilderView, AdultRoomBuilderView]) {
-    const html = renderToStaticMarkup(<View {...roomProps()} />)
-    expect(html).not.toContain('Comprar por')
-    expect(html).not.toContain('Desbloquear por')
-  }
+test('a biblioteca Morada não apresenta compra de arte antiga na pele adulta', () => {
+  const html = renderToStaticMarkup(<AdultRoomBuilderView {...roomProps()} />)
+  expect(html).not.toContain('Comprar por')
+  expect(html).not.toContain('Desbloquear por')
 })

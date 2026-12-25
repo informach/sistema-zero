@@ -1,7 +1,7 @@
 'use client'
 
 import type { AgeBand } from '@sistemazero/core/age-bands'
-import { Eye, Redo2, Undo2 } from 'lucide-react'
+import { Eye, Redo2 } from 'lucide-react'
 import type { ComponentProps, KeyboardEventHandler, ReactNode } from 'react'
 import {
   BarraDoEditor,
@@ -104,16 +104,7 @@ export function MesaDoKids({
         >
           {moedas}
           {naFaisca ? <span className="kz-editor__guardado">{guardado}</span> : null}
-          {refazer ? (
-            <BotaoDeDesenho
-              rotulo="Desfazer"
-              icone={Undo2}
-              disabled={!desfazer.pode}
-              onClick={desfazer.fazer}
-            />
-          ) : (
-            <BotaoComFigura acao="desfazer" disabled={!desfazer.pode} onClick={desfazer.fazer} />
-          )}
+          <BotaoComFigura acao="desfazer" disabled={!desfazer.pode} onClick={desfazer.fazer} />
           {refazer ? (
             <BotaoDeDesenho
               rotulo="Refazer"

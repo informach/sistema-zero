@@ -4,8 +4,9 @@ import { MORADA_CATALOG } from '@sistemazero/core/morada'
 import {
   coresQueMudam,
   fraseDoQuarto,
+  nomeDaParte,
   nomeDaPeca,
-} from '../src/components/cosmetics/room/quarto-explorador-textos'
+} from '../src/components/cosmetics/room/quarto-textos'
 import { nextRoomTurn, ROOM_TURN } from '../src/components/cosmetics/room/room-zoom'
 import { AVATAR_TABS } from '../src/lib/avatar-pack'
 import {
@@ -70,6 +71,15 @@ describe('Meu quarto', () => {
     expect(nomeDaPeca('Armário (verde_agua)')).toBe('Armário (verde agua)')
     for (const { label } of Object.values(MORADA_CATALOG.pieces))
       expect(nomeDaPeca(label)).not.toMatch(/_|\(\)|pacote\)/)
+  })
+  test('toda parte de peça do catálogo tem nome de gente', () => {
+    expect(nomeDaParte('face_a')).toBe('Parede por dentro')
+    expect(nomeDaParte('madeira_media')).toBe('Madeira média')
+    const nomes = Object.values(MORADA_CATALOG.pieces).flatMap(({ colors, materials }) => [
+      ...colors,
+      ...materials.map(({ name }) => name),
+    ])
+    for (const nome of new Set(nomes)) expect(nomeDaParte(nome)).toMatch(/^\p{Lu}[^_]*$/u)
   })
   test('pintar muda a família da primeira cor viva e deixa a madeira', () => {
     expect(coresQueMudam(['madeira_clara', 'rosa_bebe', 'rosa_claro', 'azul'])).toEqual([

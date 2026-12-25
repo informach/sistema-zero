@@ -4320,6 +4320,22 @@
     color: #fff;
     cursor: pointer;
   }
+  /* "Outra cor": o seletor do aparelho por baixo do botão inteiro. */
+  .kz-amostras__outra {
+    position: relative;
+  }
+  .kz-amostras__outra > input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+  }
+  .kz-amostras__outra:focus-within {
+    outline: 3px solid var(--sz-action);
+    outline-offset: 3px;
+  }
   .kz-amostra[data-clara] {
     color: var(--sz-ink);
   }
@@ -4502,6 +4518,26 @@
     width: var(--fx-icone);
     height: var(--fx-icone);
     color: var(--sz-ink-muted);
+  }
+  /* Dois botões do mesmo tamanho por linha. */
+  .kz-dois {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: calc(var(--fx-vao) * 0.5);
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  /* A figura de uma peça ao lado do nome dela. */
+  .kz-item__peca {
+    flex: none;
+    width: var(--fx-toque);
+    height: var(--fx-toque);
+    object-fit: contain;
+  }
+  .kz-janela__retrato {
+    max-width: 26rem;
   }
   .kz-janela__peca {
     width: calc(var(--fx-toque) * 2.4);

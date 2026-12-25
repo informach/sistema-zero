@@ -1,9 +1,8 @@
 import type { MoradaPiece } from '@sistemazero/core/morada'
 
 /**
- * As frases e as cores do quarto do Explorador (7–8 anos, 24/12/2026). Puro, para o teste. O motivo
- * de um gesto recusado vem do core em frase de editor ("Ocupa o lugar de cama."); aqui ele vira a
- * frase curta da faixa.
+ * As frases e as cores do quarto do Kids, nas sete faixas. Puro, para o teste. O motivo de um gesto
+ * recusado vem do core em frase de editor ("Ocupa o lugar de cama."); aqui ele vira a frase curta.
  */
 export function fraseDoQuarto(motivo: string): string {
   const ocupa = /^(?:Ocupa o lugar de|Encosta em) (.+)\.$/.exec(motivo)
@@ -37,12 +36,46 @@ export function ondeVai(onde: MoradaPiece['mount']): string {
   return 'Toque no lugar para pôr.'
 }
 
+const ACENTOS: Readonly<Record<string, string>> = {
+  aco: 'aço',
+  agua: 'água',
+  carvao: 'carvão',
+  colchao: 'colchão',
+  latao: 'latão',
+  lencol: 'lençol',
+  limao: 'limão',
+  louca: 'louça',
+  media: 'média',
+  medio: 'médio',
+  pessego: 'pêssego',
+  petroleo: 'petróleo',
+  plastico: 'plástico',
+  salmao: 'salmão',
+}
+const PARTES: Readonly<Record<string, string>> = {
+  borda: 'Acabamento',
+  cumeeira: 'Alto do telhado',
+  face_a: 'Parede por dentro',
+  face_b: 'Parede por fora',
+  telha: 'Telhado',
+}
+/** O nome de uma parte da peça, a partir do nome da cor ou do material no modelo. */
+export function nomeDaParte(id: string): string {
+  if (PARTES[id]) return PARTES[id]
+  if (id.startsWith('estampa')) return 'Estampa'
+  const nome = id
+    .split('_')
+    .map((palavra) => ACENTOS[palavra] ?? palavra)
+    .join(' ')
+  return nome.charAt(0).toUpperCase() + nome.slice(1)
+}
+
 /** As cinco cores que a criança escolhe para a peça. */
 export const CORES_DA_PECA = [
   { hex: '#1b5cf3', nome: 'Azul' },
   { hex: '#c8246f', nome: 'Rosa' },
   { hex: '#0b7a54', nome: 'Verde' },
-  { hex: '#ffc02e', nome: 'Amarelo' },
+  { hex: '#ffc02e', nome: 'Amarelo', clara: true },
   { hex: '#6d3bf5', nome: 'Roxo' },
 ] as const
 

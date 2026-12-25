@@ -2,7 +2,6 @@
 
 import { Espera } from '@sistemazero/member-shell/components/kids'
 import { usePathname } from 'next/navigation'
-import { cn } from '@/lib/cn'
 import { KidsBand } from '../kids-band'
 import { AltoDaPagina } from './alto-da-pagina'
 import { DEMORA, RetomarKids, Saidas, useRelogioDaEspera } from './esperas'
@@ -12,7 +11,7 @@ import { altoDoCaminho, aulaDoCaminho, lugarDoCaminho } from './lugares'
 const recarregar = () => window.location.reload()
 
 /** O título (e o Voltar, já funcionando) da página que chega, com a espera na cor dela. */
-function Chegando({ caminho, area }: { caminho: string; area?: string }) {
+function Chegando({ caminho }: { caminho: string }) {
   const faixa = useFaixa()
   const jovem = useJovem()
   const { demorando, jaVista } = useRelogioDaEspera()
@@ -23,10 +22,7 @@ function Chegando({ caminho, area }: { caminho: string; area?: string }) {
   return (
     <KidsBand
       tone="creme"
-      innerClassName={cn(
-        'flex min-h-[calc(100dvh-var(--kids-barra))] flex-col gap-(--fx-vao)',
-        area,
-      )}
+      innerClassName="flex min-h-[calc(100dvh-var(--kids-barra))] flex-col gap-(--fx-vao)"
     >
       <AltoDaPagina titulo={titulo} fala={titulo ? [titulo] : null} voltar={voltar} />
       <Espera
@@ -47,14 +43,9 @@ function Chegando({ caminho, area }: { caminho: string; area?: string }) {
  * Qualquer página do Kids chegando, pelo endereço. O menu e o título já aparecem; só o miolo espera.
  * A aula usa a mesma espera da retomada, que vem logo depois: as duas são uma só para quem olha.
  */
-export function PaginaChegando({
-  area,
-}: {
-  /** A faixa da página, quando ela é mais larga que as outras. */
-  area?: string
-}) {
+export function PaginaChegando() {
   const caminho = usePathname() ?? '/'
   const curso = aulaDoCaminho(caminho)
-  if (!curso) return <Chegando caminho={caminho} area={area} />
+  if (!curso) return <Chegando caminho={caminho} />
   return <RetomarKids estado="lendo" aula="" voltar={curso} tentarDeNovo={recarregar} />
 }
