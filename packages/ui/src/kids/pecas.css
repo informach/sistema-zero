@@ -4556,6 +4556,53 @@
   .kz-festa-aberta::backdrop {
     background: none;
   }
+
+  /* ── Tela cheia: o conteúdo rola e o pé fica ── */
+  .kz-cheia {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    outline: none;
+    background: var(--sz-ground);
+    color: var(--sz-ink);
+  }
+  .kz-cheia__miolo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: calc(var(--fx-vao) * 0.8);
+    width: min(100% - 2rem, 51.25rem);
+    margin: auto;
+    padding-block: calc(var(--fx-vao) * 0.9);
+  }
+  .kz-cheia__miolo.kz-carta {
+    width: min(100% - 2rem, 50rem);
+    padding: calc(var(--fx-vao) * 1.5);
+  }
+  .kz-cheia__pe {
+    position: sticky;
+    bottom: 0;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: calc(var(--fx-vao) * 0.5);
+    padding: calc(var(--fx-vao) * 0.6) clamp(1rem, 4vw, 3.75rem);
+    background: var(--sz-card);
+    box-shadow: 0 -2px 0 var(--sz-line);
+  }
+  @media (width < 40rem) {
+    .kz-cheia__miolo.kz-carta {
+      padding: calc(var(--fx-vao) * 0.9);
+    }
+    .kz-cheia__pe {
+      flex-direction: column-reverse;
+      align-items: stretch;
+    }
+  }
   .kz-festa__fechar {
     position: absolute;
     top: calc(var(--fx-vao) * 1);

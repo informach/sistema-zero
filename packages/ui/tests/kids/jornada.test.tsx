@@ -9,6 +9,7 @@ import {
   Feitos,
   Ganhos,
   RotuloDaAtividade,
+  TelaCheia,
 } from '../../src/kids'
 
 /** O que as telas do Início, de Aprender, do curso e da aula pedem às peças. */
@@ -90,4 +91,18 @@ test('o rótulo da atividade leva a cor da função', () => {
       </RotuloDaAtividade>,
     ),
   ).toContain('var(--kz-roxo)')
+})
+
+test('a tela cheia é uma janela com nome, e o cartão é só de quem pede', () => {
+  const tela = (emCartao: boolean) =>
+    html(
+      <TelaCheia aria-labelledby="fim" emCartao={emCartao} onFechar={nada} pe={<b>Continuar</b>}>
+        <h2 id="fim">Aula concluída!</h2>
+      </TelaCheia>,
+    )
+  expect(tela(false)).toContain('role="dialog"')
+  expect(tela(false)).toContain('aria-labelledby="fim"')
+  expect(tela(false)).not.toContain('kz-carta')
+  expect(tela(true)).toContain('kz-cheia__miolo kz-carta')
+  expect(tela(true).indexOf('Aula concluída!')).toBeLessThan(tela(true).indexOf('Continuar'))
 })

@@ -85,6 +85,7 @@ export {
   Selo,
   Semana,
   Tabela,
+  TelaCheia,
   tinta,
   useChamarAdulto,
   usePecasDoKids,
