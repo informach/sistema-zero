@@ -532,6 +532,13 @@ describe('as variações do Início', () => {
     expect(porta).toContain('Aprender')
   })
 
+  test('sem arte, a porta com a mão mostra o desenho do lugar em cima', () => {
+    const porta = html(<Porta href="/criar" nome="Criar" icone={Lightbulb} cor="roxo" comMao />)
+    expect(porta).toContain('kz-porta__arte')
+    expect(porta).toContain('lucide-lightbulb')
+    expect(porta).toContain('lucide-pointer')
+  })
+
   test('a porta cheia tem a cor nas sete faixas e guarda o desenho do assunto ao lado da mão', () => {
     const porta = (comMao: boolean) =>
       html(

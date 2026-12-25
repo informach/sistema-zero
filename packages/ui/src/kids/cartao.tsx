@@ -106,8 +106,8 @@ export function Porta<C extends ElementType = 'a'>({
   | 'children'
 >) {
   const Etiqueta = etiqueta(como, 'a')
-  // Com a mão no quadrado, o desenho do assunto cheio passa para o lugar da arte.
-  const emCima = arte ?? (cheia && comMao ? <Ladrilho icone={icone} cor={cor} /> : null)
+  // Com a mão no quadrado, o desenho do lugar passa para o lugar da arte.
+  const emCima = arte ?? (comMao ? <Ladrilho icone={icone} cor={cor} /> : null)
   return (
     <Etiqueta
       {...resto}

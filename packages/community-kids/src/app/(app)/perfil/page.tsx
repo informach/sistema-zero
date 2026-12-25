@@ -153,12 +153,7 @@ export default async function MeuEspacoPage() {
         ) : null}
         <Adesivos cursos={cursos} />
         {gamification ? <ConquistasNaFaisca medalhas={medalhas} comDias={comDias} /> : null}
-        {trilhas ? (
-          <MinhasFaixas
-            faixas={minhasFaixas(trilhas, catalogo)}
-            ouvir={['Minhas faixas', 'Quando você fizer aniversário, a próxima faixa abre.']}
-          />
-        ) : null}
+        {trilhas ? <MinhasFaixas faixas={minhasFaixas(trilhas, catalogo)} /> : null}
         <nav aria-label="As partes do meu espaço">
           <Grade colunas={2}>
             <li>

@@ -96,7 +96,13 @@
   }
   @media (width >= 64rem) {
     .kz-eu {
-      grid-template-columns: 15.625rem minmax(0, 1fr) 21.25rem;
+      grid-template-columns: 14rem minmax(0, 1fr) 19rem;
+    }
+    .kz-eu__personagem {
+      min-height: 17rem;
+    }
+    .kz-eu__nome {
+      padding-inline: calc(var(--fx-vao) * 0.9);
     }
     .kz-eu__quarto {
       flex-direction: column;
@@ -549,7 +555,8 @@
     overflow-wrap: anywhere;
   }
   /* ── Certificados: a moldura amarela e o diploma aberto ── */
-  .kz-certificado {
+  .kz-certificado,
+  .kz-grade > .kz-certificado {
     display: flex;
     flex-direction: column;
     gap: calc(var(--fx-vao) * 0.5);
@@ -618,7 +625,7 @@
   }
   .kz-certificado__botoes {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr));
     gap: calc(var(--fx-vao) * 0.35);
   }
   .kz-certificado__botoes > .kz-botao {
@@ -704,6 +711,9 @@
     margin: 0;
     overflow-wrap: anywhere;
   }
+  .kz-janela .kz-diploma ~ .kz-acoes {
+    justify-content: center;
+  }
   .kz-diploma__logo {
     width: 11.875rem;
     height: auto;
@@ -781,13 +791,14 @@
   .kz-ligas > li {
     display: flex;
     align-items: center;
-    gap: 0.6em;
+    gap: 0.45em;
     min-width: 0;
-    padding: 0.5em 0.7em;
+    padding: 0.5em;
     border-radius: calc(var(--fx-raio) + 2px);
   }
   .kz-ligas > li > .kz-ladrilho {
-    background: var(--kz-cor);
+    --kz-cor: inherit;
+    --kz-lado: min(2.5rem, var(--fx-ladrilho));
   }
   .kz-ligas > li > b {
     font-weight: 900;

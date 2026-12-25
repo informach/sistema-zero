@@ -35,7 +35,7 @@ function useConquistas(medalhas: Medalhas, comDias: boolean) {
 /** Quantas de "Para descobrir" abrem a página: a lista inteira passa de trinta. */
 const PRIMEIRAS = 4
 
-const frases = (faixa: string | null, ...textos: string[]) =>
+export const frases = (faixa: string | null, ...textos: string[]) =>
   faixa === 'faisca' || faixa === 'explorador' ? textos : null
 
 /** As últimas três conquistas, em Meu espaço. */

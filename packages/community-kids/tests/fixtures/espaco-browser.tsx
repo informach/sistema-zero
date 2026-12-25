@@ -1,4 +1,4 @@
-import { isAgeBand } from '@sistemazero/core/age-bands'
+import { AGE_BAND_DEFINITIONS, isAgeBand } from '@sistemazero/core/age-bands'
 import { AVATAR_CATALOG, drawAvatar } from '@sistemazero/core/avatar'
 import { createMoradaHouse, MORADA_CATALOG, moradaPrice } from '@sistemazero/core/morada'
 import { desde, Porta, Selo } from '@sistemazero/member-shell/components/kids'
@@ -249,7 +249,7 @@ const eu = {
   profileId: EU,
   nome: 'Ana',
   foto: FOTO,
-  nomeDaFaixa: faixa.charAt(0).toUpperCase() + faixa.slice(1),
+  nomeDaFaixa: AGE_BAND_DEFINITIONS[faixa].defaultName,
   voz: false,
 }
 const cursoDoAdesivo = (n: number, title: string, done: boolean) =>
@@ -277,7 +277,7 @@ const TELAS: Record<string, () => ReactNode> = {
           ]}
         />
         <ConquistasNaFaisca medalhas={medalhas} comDias />
-        <MinhasFaixas faixas={FAIXAS} ouvir={['Minhas faixas']} />
+        <MinhasFaixas faixas={FAIXAS} />
         <ul className="m-0 grid list-none gap-5 p-0 md:grid-cols-2">
           <li>
             <Porta como="a" href="#" nome="Minhas criações" icone={Palette} cor="roxo" comMao />
@@ -288,7 +288,7 @@ const TELAS: Record<string, () => ReactNode> = {
         </ul>
         <MinhasGavetas gavetas={GAVETAS} abreOEstudio />
         <FogoNaFaisca fogo={FOGO} somenteLeitura={false} />
-        <DoMeuJeitoNaFaisca viewerId={EU} paleta={null} />
+        <DoMeuJeitoNaFaisca viewerId={EU} paleta="blue" />
       </Pagina>
     ) : (
       <Pagina>
@@ -324,7 +324,7 @@ const TELAS: Record<string, () => ReactNode> = {
       {alto(
         'Minhas conquistas',
         'O que você já ganhou e o que falta.',
-        <Selo tipo="premio" icone={Medal}>
+        <Selo tipo="premio" icone={Medal} className="whitespace-nowrap">
           {vazia ? 0 : 6} de 37
         </Selo>,
       )}
@@ -351,7 +351,7 @@ const TELAS: Record<string, () => ReactNode> = {
   jeito: () => (
     <Pagina>
       {alto('Do meu jeito', 'As mudanças valem na hora, em todos os lugares.')}
-      <DoMeuJeito viewerId={EU} paleta={null} />
+      <DoMeuJeito viewerId={EU} paleta="blue" />
     </Pagina>
   ),
   diario: () => (

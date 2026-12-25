@@ -51,6 +51,11 @@
   .kz-solto {
     margin-inline-start: auto;
   }
+  @media (width < 40rem) {
+    .kz-linha:has(> .kz-secao ~ .kz-solto) {
+      flex-wrap: wrap;
+    }
+  }
   .kz-so-leitor {
     position: absolute;
     width: 1px;
@@ -702,6 +707,9 @@
     display: grid;
     grid-area: arte;
     place-items: center;
+  }
+  [data-band="faisca"] .kz-porta--mao .kz-porta__arte > .kz-ladrilho {
+    color: var(--kz-cor);
   }
   [data-band="faisca"] .kz-porta--mao .kz-porta__texto {
     grid-area: nome;

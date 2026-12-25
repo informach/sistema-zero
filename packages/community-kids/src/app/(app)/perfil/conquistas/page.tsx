@@ -60,7 +60,7 @@ export default async function ConquistasPage() {
         fala={['Minhas conquistas', 'Veja o que você já ganhou e o que ainda dá para descobrir.']}
         voltar={voltarPara('/perfil')}
       >
-        <Selo tipo="premio" icone={Medal}>
+        <Selo tipo="premio" icone={Medal} className="whitespace-nowrap">
           {ganhas.length} de {total}
         </Selo>
       </AltoDaPagina>
