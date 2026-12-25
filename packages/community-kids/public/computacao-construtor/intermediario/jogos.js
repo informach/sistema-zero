@@ -1794,7 +1794,7 @@ function embroidery() {
           ? ''
           : btn(
               'pick:' + i + ':' + (n ? 0 : 1),
-              nome + ', ' + ['dentro', 'fora'][n],
+              nome + ', ' + (['dentro', 'fora'][n] ?? 'ainda sem lugar no programa'),
               icon(k) + nome,
               error === i ? 'bad' : '',
             ),

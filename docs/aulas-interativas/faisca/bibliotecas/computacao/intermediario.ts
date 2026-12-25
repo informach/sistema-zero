@@ -1,6 +1,6 @@
 import {
   cues,
-  label,
+  figuras as label,
 } from '../../../../../packages/community-kids/public/computacao-faisca/intermediario/roteiro.json'
 
 const names: Record<string, string> = {
