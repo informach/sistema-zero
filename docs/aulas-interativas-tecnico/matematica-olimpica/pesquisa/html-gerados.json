@@ -8,13 +8,6 @@
   },
   {
     "band": "explorador",
-    "stem": "apostila",
-    "html": "docs/aulas-interativas/explorador/matematica-olimpica/materiais/apostila.html",
-    "conteudo": "docs/aulas-interativas/explorador/matematica-olimpica/materiais/apostila.conteudo.json",
-    "output": "docs/aulas-interativas/explorador/matematica-olimpica/materiais/apostila.pdf"
-  },
-  {
-    "band": "explorador",
     "stem": "cadernos-de-prova",
     "html": "docs/aulas-interativas/explorador/matematica-olimpica/simulados/cadernos-de-prova.html",
     "conteudo": "docs/aulas-interativas/explorador/matematica-olimpica/simulados/cadernos-de-prova.conteudo.json",
@@ -117,19 +110,5 @@
     "html": "docs/aulas-interativas/realizador/matematica-olimpica/materiais/apostila.html",
     "conteudo": "docs/aulas-interativas/realizador/matematica-olimpica/materiais/apostila.conteudo.json",
     "output": "docs/aulas-interativas/realizador/matematica-olimpica/materiais/apostila.pdf"
-  },
-  {
-    "band": "pais",
-    "stem": "apostila",
-    "html": "docs/aulas-interativas/pais/apoiar-a-preparacao-matematica/materiais/apostila.html",
-    "conteudo": "docs/aulas-interativas/pais/apoiar-a-preparacao-matematica/materiais/apostila.conteudo.json",
-    "output": "docs/aulas-interativas/pais/apoiar-a-preparacao-matematica/materiais/apostila.pdf"
-  },
-  {
-    "band": "professores",
-    "stem": "apostila",
-    "html": "docs/aulas-interativas/professores/ensinar-matematica-olimpica/materiais/apostila.html",
-    "conteudo": "docs/aulas-interativas/professores/ensinar-matematica-olimpica/materiais/apostila.conteudo.json",
-    "output": "docs/aulas-interativas/professores/ensinar-matematica-olimpica/materiais/apostila.pdf"
   }
 ]

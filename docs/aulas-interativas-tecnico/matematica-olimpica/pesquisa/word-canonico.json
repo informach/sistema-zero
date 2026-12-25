@@ -9,14 +9,6 @@
   },
   {
     "course": "explorador",
-    "book": "apostila",
-    "arquivo": "docs\\aulas-interativas\\explorador\\matematica-olimpica\\materiais\\apostila.docx",
-    "paginasPlanejadas": 91,
-    "rodapeReservadoMm": 26,
-    "receita": "caderno-visual adaptado em OOXML; texto editável e capa ilustrada"
-  },
-  {
-    "course": "explorador",
     "book": "cadernos-de-prova",
     "arquivo": "docs\\aulas-interativas\\explorador\\matematica-olimpica\\simulados\\cadernos-de-prova.docx",
     "paginasPlanejadas": 19,
@@ -132,22 +124,6 @@
     "book": "apostila",
     "arquivo": "docs\\aulas-interativas\\realizador\\matematica-olimpica\\materiais\\apostila.docx",
     "paginasPlanejadas": 294,
-    "rodapeReservadoMm": 26,
-    "receita": "caderno-visual adaptado em OOXML; texto editável e capa ilustrada"
-  },
-  {
-    "course": "pais",
-    "book": "apostila",
-    "arquivo": "docs\\aulas-interativas\\pais\\apoiar-a-preparacao-matematica\\materiais\\apostila.docx",
-    "paginasPlanejadas": 19,
-    "rodapeReservadoMm": 26,
-    "receita": "caderno-visual adaptado em OOXML; texto editável e capa ilustrada"
-  },
-  {
-    "course": "professores",
-    "book": "apostila",
-    "arquivo": "docs\\aulas-interativas\\professores\\ensinar-matematica-olimpica\\materiais\\apostila.docx",
-    "paginasPlanejadas": 23,
     "rodapeReservadoMm": 26,
     "receita": "caderno-visual adaptado em OOXML; texto editável e capa ilustrada"
   }

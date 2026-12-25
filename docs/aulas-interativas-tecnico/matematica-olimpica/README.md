@@ -11,7 +11,7 @@ O conteúdo completo de ensino foi escrito para os vídeos. A prática principal
 | Público | Aulas | Curso e roteiros | Word e PDF | Trilha |
 | --- | ---: | --- | --- | --- |
 | Faísca · 5–6 anos | 12 | [Abrir](../../aulas-interativas/faisca/matematica-olimpica/README.md) | [Word](../../aulas-interativas/faisca/matematica-olimpica/materiais/apostila.docx) · [PDF](../../aulas-interativas/faisca/matematica-olimpica/materiais/apostila.pdf) | [Percurso](../../aulas-interativas/faisca/matematica-olimpica/trilha.md) |
-| Explorador · 7–8 anos | 18 | [Abrir](../../aulas-interativas/explorador/matematica-olimpica/README.md) | [Word](../../aulas-interativas/explorador/matematica-olimpica/materiais/apostila.docx) · [PDF](../../aulas-interativas/explorador/matematica-olimpica/materiais/apostila.pdf) | [Percurso](../../aulas-interativas/explorador/matematica-olimpica/trilha.md) |
+| Explorador · 7–8 anos | 32 | [Abrir](../../aulas-interativas/explorador/matematica-olimpica/README.md) | [Word](../../aulas-interativas/explorador/matematica-olimpica/materiais/apostila.docx) · [PDF](../../aulas-interativas/explorador/matematica-olimpica/materiais/apostila.pdf) | [Percurso](../../aulas-interativas/explorador/matematica-olimpica/trilha.md) |
 | Construtor · 9–10 anos | 25 | [Abrir](../../aulas-interativas/construtor/matematica-olimpica/README.md) | [Word](../../aulas-interativas/construtor/matematica-olimpica/materiais/apostila.docx) · [PDF](../../aulas-interativas/construtor/matematica-olimpica/materiais/apostila.pdf) | [Percurso](../../aulas-interativas/construtor/matematica-olimpica/trilha.md) |
 | Inventor · 11–12 anos | 32 | [Abrir](../../aulas-interativas/inventor/matematica-olimpica/README.md) | [Word](../../aulas-interativas/inventor/matematica-olimpica/materiais/apostila.docx) · [PDF](../../aulas-interativas/inventor/matematica-olimpica/materiais/apostila.pdf) | [Percurso](../../aulas-interativas/inventor/matematica-olimpica/trilha.md) |
 | Arquiteto · 13–14 anos | 38 | [Abrir](../../aulas-interativas/arquiteto/matematica-olimpica/README.md) | [Word](../../aulas-interativas/arquiteto/matematica-olimpica/materiais/apostila.docx) · [PDF](../../aulas-interativas/arquiteto/matematica-olimpica/materiais/apostila.pdf) | [Percurso](../../aulas-interativas/arquiteto/matematica-olimpica/trilha.md) |
@@ -22,11 +22,11 @@ O conteúdo completo de ensino foi escrito para os vídeos. A prática principal
 
 ## O que foi preparado
 
-- Nove cursos, 253 aulas e 1214 partes de vídeo com fala completa planejada.
+- Nove cursos, 267 aulas e 692 partes de vídeo com fala completa planejada.
 - As sete trilhas de alunos do [catálogo de staging](producao/catalogo-staging.json) selecionam 21 bibliotecas de prática com 2.616 atividades. Faísca tem 39, Explorador 54, Construtor 359, Inventor 494, Arquiteto 558, Visionário 614 e Realizador 498.
 - As mesmas trilhas selecionam 25 simulados, com 526 etapas no total. Uma questão discursiva pode ocupar várias etapas. Faísca tem avaliação formativa de base. O [Realizador](../../aulas-interativas/realizador/matematica-olimpica/trilha.md) tem seis simulados. As adaptações antigas fora das trilhas não entram nessa contagem.
 - O [validador nativo](producao/validar-nativo.ts) confere os manifestos das trilhas e também as 21 oficinas avulsas. Elas já estão incluídas na prática e não devem ser importadas em duplicidade.
-- Apostilas e simulados em Word e PDF; [Caderno da família](PRODUCAO-E-VALIDACAO.md) do Faísca e do Explorador em PDF; Caderno de desafios e Resoluções do Construtor ao Realizador em PDF e Word. A prática principal é na plataforma, e o papel é apoio opcional.
+- Apostilas e simulados em Word e PDF. As apostilas do Explorador, da família e de quem ensina seguem [as aulas de hoje](PRODUCAO-E-VALIDACAO.md), com duas páginas por aula; [Caderno da família](PRODUCAO-E-VALIDACAO.md) do Faísca e do Explorador em PDF; Caderno de desafios e Resoluções do Construtor ao Realizador em PDF e Word. A prática principal é na plataforma, e o papel é apoio opcional.
 - 253 ilustrações de aula e imagens de apoio a questões; Dedé e Debinha oficiais no Faísca e uma referência de evolução adolescente/adulta.
 - Quatro laboratórios HTML locais e 21 oficinas já no formato nativo de peças, incluídas nas bibliotecas.
 - Catálogos de texto do Zappy para geração com a voz do Zap no ElevenLabs; 4383 falas únicas por faixa antes de eventual unificação entre faixas.

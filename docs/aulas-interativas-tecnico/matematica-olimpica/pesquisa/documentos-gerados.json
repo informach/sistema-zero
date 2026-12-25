@@ -6,11 +6,6 @@
   },
   {
     "course": "explorador",
-    "book": "apostila",
-    "pages": 91
-  },
-  {
-    "course": "explorador",
     "book": "cadernos-de-prova",
     "pages": 19
   },
@@ -83,15 +78,5 @@
     "course": "realizador",
     "book": "apostila",
     "pages": 294
-  },
-  {
-    "course": "pais",
-    "book": "apostila",
-    "pages": 19
-  },
-  {
-    "course": "professores",
-    "book": "apostila",
-    "pages": 23
   }
 ]

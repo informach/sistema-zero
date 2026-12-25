@@ -33,7 +33,18 @@ python $D/word.py construtor        # Word; mede no Word instalado e mantém um 
 
 `no-papel.json` guarda o que muda ao sair da tela: botões que não vão para a foto, desenhos que mostram só o começo de uma ferramenta (e por isso não vão) e as rodadas de montagem livre reescritas com números fixos.
 
-O gerador usa diretamente [visual.ts](../recursos/caderno-visual/visual.ts) e a [receita de capa e seções](../recursos/caderno-visual/README.md): `capaHtml`, `cssDoCaderno`, `cabecalho`, `caixa`, `passo`, `nota`, `entrega`, `icone` e `rodape`. A capa conserva arte superior, painel, pílula, título em duas cores e marca canônica. O nome do material é Apostila do curso, porque a preparação não é um projeto de jogo. As marcas adultas usam os arquivos canônicos correspondentes, sem recolorir.
+**As apostilas do Explorador, da família e de quem ensina** (`materiais/apostila.pdf` e `.docx`) têm gerador próprio. São duas páginas por aula, com os números, os desenhos e os exemplos do vídeo. A do Explorador traz a explicação, um engano comum, três perguntas e as respostas no fim: a criança lê e resolve sozinha. As dos adultos trazem a história da aula, as três ideias, dois casos para decidir e um quadro para a semana. O texto e os desenhos ficam em `aulas/*.ts`, escritos a partir do `curso-editorial.json`, dos roteiros e dos storyboards. Mudou uma aula desses três cursos? Corrija a página dela e refaça:
+
+```bash
+A=docs/aulas-interativas-tecnico/matematica-olimpica/producao/apostilas
+bun $A/gerar.ts explorador          # ou familia, professores
+python $A/imprimir.py explorador    # PDF, capa e fotos dos desenhos; não grava se algo passar da página ou encostar
+python $A/word.py explorador        # Word; mede no Word instalado e mantém a mesma numeração do PDF
+```
+
+Depois de imprimir, olhe todas as páginas. A conferência automática pega texto fora da página, desenho pequeno e linha sobre texto, mas não pega um desenho errado.
+
+As outras apostilas e os simulados usam o gerador comum. Ele usa diretamente [visual.ts](../recursos/caderno-visual/visual.ts) e a [receita de capa e seções](../recursos/caderno-visual/README.md): `capaHtml`, `cssDoCaderno`, `cabecalho`, `caixa`, `passo`, `nota`, `entrega`, `icone` e `rodape`. A capa conserva arte superior, painel, pílula, título em duas cores e marca canônica. O nome do material é Apostila do curso, porque a preparação não é um projeto de jogo. As marcas adultas usam os arquivos canônicos correspondentes, sem recolorir.
 
 A adaptação por perfil altera densidade, fonte, apoio visual, mediação e forma de resposta. Faísca tem ilustração dominante e comando curto. Nas faixas seguintes, diagramas conectam casos, registros e relações. No Realizador, a apresentação e o tratamento são adultos. [Didática por perfil](PERFIS-E-DIDATICA.md), [continuidade dos personagens](IDENTIDADE-E-PERSONAGENS.md).
 

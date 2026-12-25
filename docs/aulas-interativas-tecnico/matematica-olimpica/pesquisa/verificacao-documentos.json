@@ -1,7 +1,7 @@
 {
-  "documentos": 19,
-  "paginasPDF": 1564,
-  "paginasWord": 1564,
+  "documentos": 16,
+  "paginasPDF": 1431,
+  "paginasWord": 1431,
   "errors": 0,
   "resultados": [
     {
@@ -14,19 +14,6 @@
       "word": {
         "paginas": 26,
         "menorIntervaloRodapePt": 88.63,
-        "errors": []
-      }
-    },
-    {
-      "arquivo": "docs/aulas-interativas/explorador/matematica-olimpica/materiais/apostila.pdf",
-      "pdf": {
-        "paginas": 91,
-        "menorIntervaloRodapePt": 56.62,
-        "errors": []
-      },
-      "word": {
-        "paginas": 91,
-        "menorIntervaloRodapePt": 39.71,
         "errors": []
       }
     },
@@ -222,32 +209,6 @@
       "word": {
         "paginas": 294,
         "menorIntervaloRodapePt": 98.8,
-        "errors": []
-      }
-    },
-    {
-      "arquivo": "docs/aulas-interativas/pais/apoiar-a-preparacao-matematica/materiais/apostila.pdf",
-      "pdf": {
-        "paginas": 19,
-        "menorIntervaloRodapePt": 102.66,
-        "errors": []
-      },
-      "word": {
-        "paginas": 19,
-        "menorIntervaloRodapePt": 105.15,
-        "errors": []
-      }
-    },
-    {
-      "arquivo": "docs/aulas-interativas/professores/ensinar-matematica-olimpica/materiais/apostila.pdf",
-      "pdf": {
-        "paginas": 23,
-        "menorIntervaloRodapePt": 75.19,
-        "errors": []
-      },
-      "word": {
-        "paginas": 23,
-        "menorIntervaloRodapePt": 117.4,
         "errors": []
       }
     }

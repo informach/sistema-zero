@@ -1,12 +1,15 @@
 """Apostilas e provas: páginas compostas e conferência de limites.
 
 O Caderno de desafios e as Resoluções saem de `caderno-de-desafios/`; o do Faísca e do Explorador, de `caderno-da-familia/`.
+As apostilas do Explorador, da família e de quem ensina saem de `apostilas/`.
 """
 from pathlib import Path
 import json
 from gerar_conteudo import ROOT,COMMON,BANDS,folder,dump
 from ilustracoes import concept,question_figure,save_png
 from linguagem import short_caption
+
+APOSTILAS_NOVAS=('explorador','pais','professores')
 
 def para(text,**kw):return dict(type='text',text=text,**kw)
 def pic(path,height=270,alt=''):return dict(type='image',path=Path(path).relative_to(ROOT).as_posix(),height=height,alt=alt)
@@ -72,7 +75,8 @@ def main():
     catalog=json.loads((COMMON/'catalogo-cursos.json').read_text(encoding='utf-8'));counts=[]
     for meta in catalog:
         out=ROOT/meta['pasta'];c=json.loads((out/'curso-editorial.json').read_text(encoding='utf-8'));b=c['band']
-        pages=course_pages(c);n=compose(out/'materiais','apostila',c['curso'],c['nome']+' · '+c['idade'],pages,b);counts.append(dict(course=b,book='apostila',pages=n));print(b,'apostila',n,flush=True)
+        if b not in APOSTILAS_NOVAS:
+            pages=course_pages(c);n=compose(out/'materiais','apostila',c['curso'],c['nome']+' · '+c['idade'],pages,b);counts.append(dict(course=b,book='apostila',pages=n));print(b,'apostila',n,flush=True)
         if b in BANDS:
             if list((out/'simulados').glob('*.privado.json')):
                 for sol,stem in [(False,'cadernos-de-prova'),(True,'correcao-comentada')]:
