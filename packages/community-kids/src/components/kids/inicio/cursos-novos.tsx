@@ -50,6 +50,7 @@ function Novidade({ faixa, course }: { faixa: AgeBand; course: MyCourseView }) {
         href={doInicio(course)}
         prefetch={false}
         aria-label={`Ver o curso ${course.title}`}
+        className="max-sm:flex-1"
       >
         {crianca ? 'Ver' : 'Ver o curso'}
       </Botao>

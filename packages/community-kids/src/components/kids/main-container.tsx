@@ -100,7 +100,7 @@ export function MainContainer({ children }: { children: ReactNode }) {
         // por cima). A aula é do member-shell, compartilhada com a comunidade
         // adulta, então tudo o que é kids ali entra por CSS a partir daqui.
         // A sala põe a margem da faixa por dentro (`LiveRoomClient`), onde a faixa já é conhecida.
-        className={`kids-aula w-full flex-1 pt-6 pb-40 md:pt-8 md:pb-32 ${SEM_BARRA} ${
+        className={`kids-aula w-full flex-1 pt-3 pb-16 md:pt-8 md:pb-32 ${SEM_BARRA} ${
           onLesson
             ? 'px-4 md:px-(--kids-lesson-gutter) md:[--kids-lesson-gutter:2.5rem] lg:[--kids-lesson-gutter:2.75rem]'
             : ''

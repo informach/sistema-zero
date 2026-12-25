@@ -6,6 +6,11 @@
  * também estão fora, e uma regra em camada perderia para eles.
  */
 
+/* No Kids a aula não tem o alto do celular: o vídeo que acompanha a rolagem gruda no topo da tela. */
+.kids-aula {
+  --sz-lesson-stage-top: 0.75rem;
+}
+
 /* ── O alto ── */
 .kz-aula-alto {
   display: flex;

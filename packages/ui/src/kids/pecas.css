@@ -776,6 +776,9 @@
       padding-block: calc(var(--fx-vao) * 0.5);
       text-align: start;
     }
+    [data-band="faisca"] .kz-porta--mao .kz-porta__texto > .kz-nome {
+      font-size: calc(var(--fx-secao) * 1.1);
+    }
   }
 
   .kz-escolhas {
@@ -1244,6 +1247,9 @@
     min-width: 0;
     padding: var(--fx-vao);
   }
+  .kz-destaque__texto > * {
+    max-width: 100%;
+  }
   .kz-destaque__texto > p,
   .kz-destaque__sobre > p {
     margin: 0;
@@ -1614,18 +1620,24 @@
   }
   .kz-bolinhas {
     --kz-lado: calc(var(--fx-ladrilho) * 0.88);
+    --kz-entre: calc(var(--fx-vao) * 0.7);
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
-    gap: calc(var(--fx-vao) * 0.4) calc(var(--fx-vao) * 0.7);
+    gap: var(--kz-entre);
+    max-width: 100%;
+  }
+  /* A fila fica sempre numa linha só: com muitas etapas o vão diminui, e a bolinha encolhe se precisar. */
+  .kz-bolinhas:has(> :nth-child(7)) {
+    --kz-entre: calc(var(--fx-vao) * 0.4);
   }
   .kz-bolinhas > i {
     position: relative;
     display: grid;
-    flex: none;
+    flex: 0 1 auto;
     place-items: center;
     width: var(--kz-lado);
-    height: var(--kz-lado);
+    min-width: 0;
+    aspect-ratio: 1;
     border-radius: 999px;
     background: rgb(15 26 51 / 0.25);
     color: #fff;
@@ -1635,7 +1647,7 @@
   }
   .kz-bolinhas > i > svg {
     width: 52%;
-    height: 52%;
+    height: auto;
   }
   .kz-bolinhas > i[data-estado="feito"] {
     background: var(--kz-amarelo);
@@ -1644,14 +1656,13 @@
   }
   .kz-bolinhas > i[data-estado="agora"] {
     width: calc(var(--kz-lado) * 1.2);
-    height: calc(var(--kz-lado) * 1.2);
     background: var(--sz-action);
     box-shadow: 0 0 0 4px #fff;
   }
   .kz-bolinhas > i:not(:last-child)::after {
     position: absolute;
-    inset-inline-start: calc(100% + var(--fx-vao) * 0.15);
-    width: calc(var(--fx-vao) * 0.4);
+    inset-inline-start: calc(100% + var(--kz-entre) * 0.2);
+    width: calc(var(--kz-entre) * 0.6);
     height: 4px;
     border-radius: 9px;
     background: rgb(255 255 255 / 0.5);
@@ -1662,11 +1673,12 @@
   }
   .kz-bolinhas--menor {
     --kz-lado: max(1rem, calc(var(--fx-ladrilho) * 0.35));
-    gap: calc(var(--kz-lado) * 0.4);
+  }
+  .kz-bolinhas.kz-bolinhas--menor {
+    --kz-entre: calc(var(--kz-lado) * 0.4);
   }
   .kz-bolinhas--menor > i:is([data-estado="agora"], [data-estado="depois"]) {
     width: var(--kz-lado);
-    height: var(--kz-lado);
     background: rgb(255 255 255 / 0.35);
     box-shadow: none;
   }
