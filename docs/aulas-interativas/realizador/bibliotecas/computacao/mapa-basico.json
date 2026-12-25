@@ -8,7 +8,7 @@
       "bncc": ["EM13CO01", "EM13CO02"],
       "evidencias": [
         "Ordenar as ações de Reservas sem duplicar e justificar a dependência.",
-        "Há 12 lugares e 5 inscrições válidas. Encontre o maior lote extra que cabe.",
+        "Há 12 lugares e 5 inscritos. Cada novo pedido é de um casal, que ocupa 2 lugares. Quantos pedidos ainda cabem?",
         "Justificar uma decisão no novo cenário. Outra sala tem 18 lugares e 14 inscrições. O que muda no programa?"
       ]
     },
@@ -18,7 +18,7 @@
       "bncc": ["EM13CO12", "EM13CO13"],
       "evidencias": [
         "Ordenar as ações de A lista de presença e justificar a dependência.",
-        "Em 18 leituras, 4 são repetições além da primeira. Remova só as repetições.",
+        "Em 18 leituras aparecem 14 cartões diferentes. Quantas leituras são repetidas?",
         "Justificar uma decisão no novo cenário. Os códigos são A, B, A, C e B. Que resumo publicar?"
       ]
     },
@@ -38,7 +38,7 @@
       "bncc": ["EM13CO14", "EM13CO20"],
       "evidencias": [
         "Ordenar as ações de O aviso corrigido e justificar a dependência.",
-        "A primeira versão chegou a 6 grupos. Dois já receberam a errata. Complete a cobertura sem repetir grupos.",
+        "O aviso errado foi para 6 grupos e 2 já receberam a correção. Cada envio alcança 2 grupos. Quantos envios faltam?",
         "Justificar uma decisão no novo cenário. Qual é a melhor atualização no mural simulado?"
       ]
     },
@@ -48,7 +48,7 @@
       "bncc": ["EM13CO15", "EM13CO21"],
       "evidencias": [
         "Ordenar as ações de Um painel para todos e justificar a dependência.",
-        "Há 7 barras. Só 2 já têm rótulo. Complete as demais sem duplicar textos.",
+        "Das 7 barras, 2 já têm rótulo. Cada uma das outras precisa de um nome e de um valor. Quantos textos faltam?",
         "Justificar uma decisão no novo cenário. A barra de terça registra 12 e a de quarta 8 atendimentos. Qual descrição ajuda?"
       ]
     },

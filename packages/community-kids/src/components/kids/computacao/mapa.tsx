@@ -62,10 +62,10 @@ export function MapaComputacao({
   voltar: string
 }) {
   const nivel = mapaDeComputacao(items)
-  const active = useRef<{ id: number; port: MessagePort } | null>(null)
+  const active = useRef<{ id: number; port: MessagePort; partes: number[] } | null>(null)
   const onPart = useCallback((index: number) => {
     const request = active.current
-    request?.port.postMessage({ type: 'voice', id: request.id, index })
+    request?.port.postMessage({ type: 'voice', id: request.id, index: request.partes[index] })
   }, [])
   const voice = useNarracaoZappy(false, onPart)
   const narracao = voice.hospedada && voice.temVoz
@@ -152,20 +152,18 @@ export function MapaComputacao({
         }
         if (data.type === 'narrate') {
           const { texts, id } = data
-          if (
-            !narracao ||
-            !Number.isSafeInteger(id) ||
-            !Array.isArray(texts) ||
-            !texts.length ||
-            texts.length > 8 ||
-            !texts.every((t) => falas.has(t))
-          ) {
+          const textos: unknown[] = Array.isArray(texts) && texts.length <= 40 ? texts : []
+          // O que não é texto do jogo fica de fora, e o resto da fala continua.
+          const partes = textos.flatMap((t, i) =>
+            typeof t === 'string' && falas.has(t) ? [i] : [],
+          )
+          if (!narracao || !Number.isSafeInteger(id) || !partes.length) {
             channel.port1.postMessage({ type: 'voice', id, done: true })
             return
           }
-          active.current = { id, port: channel.port1 }
+          active.current = { id, port: channel.port1, partes }
           setRequest(id)
-          latest.current.falar(texts)
+          latest.current.falar(partes.map((i) => String(textos[i])))
           return
         }
         const mostra = nivel === 'arquiteto-avancado'

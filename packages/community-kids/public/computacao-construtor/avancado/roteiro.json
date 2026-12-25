@@ -26,7 +26,12 @@
           "Doze peças! A borda encerrou cada fileira. A contagem encerrou o piso."
         ]
       ],
-      "ask": "Se a largura mudar, qual parte do programa continua funcionando sem ajustes?"
+      "ask": "Se a largura mudar, qual parte do programa continua funcionando sem ajustes?",
+      "exemplos": [
+        "Exemplo: uma fileira tem 5 casas. Com 4 peças, sobra uma casa vazia. Com 5 peças, a fileira fica completa.",
+        "Exemplo: para 4 fileiras de 2, repita 4 vezes: coloque 2 peças e volte ao início. São 4 vezes 2, ou seja, 8 peças.",
+        "Exemplo: numa fileira de 6 casas, “só cinco vezes” deixa 1 casa vazia. “Até a borda” preenche as 6, e também serviria para 9."
+      ]
     },
     {
       "title": "A feira em quatro vistas",
@@ -47,12 +52,17 @@
         ],
         [
           "Posição e caminho",
-          "Ache Arte na grade e marque sua posição. Na rede, escolha a parada entre a entrada e Arte.",
-          "Leia a coluna e a linha. Depois siga as ligações na rede, começando em Entrada.",
+          "Ache Arte na grade e toque na casa dela.",
+          "Leia o nome em cada casa. A letra mostra a coluna e o número mostra a linha.",
           "A matriz mostra a posição B2. O grafo mostra que o caminho passa pelo jardim."
         ]
       ],
-      "ask": "Qual vista usaria para saber se uma banca abriu? E para saber como chegar até ela?"
+      "ask": "Qual vista usaria para saber se uma banca abriu? E para saber como chegar até ela?",
+      "exemplos": [
+        "Exemplo: numa outra banca, “Suco” vai em Nome, “12” vai em Número e “Não” vai em Aberta.",
+        "Exemplo: Dança abre às 13h, Jogos às 11h e Lanche às 12h. A ordem é Jogos, Lanche e Dança.",
+        "Exemplo: Livros fica na coluna B, linha 1. Em outra rede, a seta sai do Portão, passa pela Fonte e chega ao Palco. A parada do meio é a Fonte."
+      ]
     },
     {
       "title": "Atendimento da feira",
@@ -61,8 +71,8 @@
       "rounds": [
         [
           "Organize a recepção",
-          "Monte os passos para receber uma pessoa. Só indique o caminho depois de ler o ingresso e verificar a validade.",
-          "Primeiro leia o ingresso. Depois confira a data e indique o caminho.",
+          "Chegou uma pessoa. Em que ordem a recepção trabalha para ninguém entrar com ingresso vencido?",
+          "Dá para verificar a data antes de ler o ingresso?",
           "Uma sequência dá a cada instrução a sua vez."
         ],
         [
@@ -78,7 +88,12 @@
           "Só Bia entrou. Léo tinha ingresso, mas a data já tinha passado."
         ]
       ],
-      "ask": "Como testar a regra se chegar alguém sem ingresso no meio da fila?"
+      "ask": "Como testar a regra se chegar alguém sem ingresso no meio da fila?",
+      "exemplos": [
+        "Exemplo: no correio, primeiro pegue a carta, depois leia o endereço e só então entregue. Sem ler, não dá para saber aonde ir.",
+        "Exemplo: na biblioteca, quem tem cartão leva o livro. Quem não tem vai ao cadastro. A regra olha cada pessoa, uma por vez.",
+        "Exemplo: o cartão da biblioteca valia até junho, e hoje é agosto. A pessoa tem o cartão, mas ele venceu. Ela não leva o livro."
+      ]
     },
     {
       "title": "Montagem em equipe",
@@ -94,17 +109,22 @@
         [
           "O aviso pode sair?",
           "O palco está pronto. Prepare o cabo, teste o som e decida quando avisar a turma.",
-          "Verifique o cabo antes do teste. Um palco montado sozinho não garante o som.",
+          "O que falta para o som chegar às caixas? E quando a equipe tem certeza de que ele funciona?",
           "Agora há um resultado do teste. Com o som confirmado, a equipe pode enviar o aviso."
         ],
         [
           "Mudança de palco",
           "O palco mudou de sala. Refaça o plano na ordem em que as equipes podem trabalhar.",
-          "A equipe monta o palco novo, a revisão testa o som ali e a comunicação avisa a turma.",
+          "Dá para testar o som antes de o palco estar lá?",
           "Você juntou as partes na ordem certa e atualizou o aviso depois do teste."
         ]
       ],
-      "ask": "Se o cabo falhar no teste, qual parte você refaz e qual pode aproveitar?"
+      "ask": "Se o cabo falhar no teste, qual parte você refaz e qual pode aproveitar?",
+      "exemplos": [
+        "Exemplo: numa peça de teatro, quem costura cuida da roupa, quem ilumina cuida da luz e quem convida cuida do cartaz.",
+        "Exemplo: a equipe troca a lâmpada, acende para conferir e só depois avisa que a sala está pronta.",
+        "Exemplo: o lanche mudou de mesa. Primeiro arrume a mesa nova, depois confira se cabe tudo e por fim chame a turma."
+      ]
     },
     {
       "title": "O mapa em trânsito",
@@ -130,7 +150,12 @@
           "A nova grade recuperou o caminho. Para ler as setas, você precisou da partida."
         ]
       ],
-      "ask": "Por que as mesmas setas podem levar a outro lugar se a bandeira mudar de posição?"
+      "ask": "Por que as mesmas setas podem levar a outro lugar se a bandeira mudar de posição?",
+      "exemplos": [
+        "Exemplo: o caminho passa pela segunda e pela terceira casa da linha. O código dessa linha é 0 1 1. Casa vazia vale 0.",
+        "Exemplo: para ir duas casas para baixo e uma para a direita, envie Descer, Descer, Direita.",
+        "Exemplo: a seta aponta para baixo. Saia da casa em que você está e toque na casa logo abaixo. A próxima seta parte dali."
+      ]
     },
     {
       "title": "O boato da feira",
@@ -146,7 +171,7 @@
         [
           "Uma segunda fonte",
           "Abra os dois resultados. Qual deles conferiu o dia da feira por conta própria?",
-          "Uma cópia repete a postagem. Uma visita ao local pode trazer outra evidência.",
+          "Leia como cada um ficou sabendo. Qual deles foi olhar de perto?",
           "A rádio foi ao local e viu a programação. O blog apenas repetiu o boato."
         ],
         [
@@ -156,7 +181,12 @@
           "O sábado está confirmado. A promessa de brindes continua sem confirmação."
         ]
       ],
-      "ask": "Que outra fonte você consultaria com um adulto antes de repassar a mensagem?"
+      "ask": "Que outra fonte você consultaria com um adulto antes de repassar a mensagem?",
+      "exemplos": [
+        "Exemplo: um recado sem nome diz que a aula acaba mais cedo. O site da escola tem nome, data e telefone. É nele que dá para conferir.",
+        "Exemplo: dois jornais falam de um buraco na rua. Um foi lá e tirou foto. O outro só repetiu a notícia. Quem foi lá conferiu.",
+        "Exemplo: duas fontes dizem que o jogo é às 10h. Só uma fala em sorteio, e diz “talvez”. O horário está confirmado. O sorteio, não."
+      ]
     },
     {
       "title": "Um trabalho que mudou",
@@ -166,13 +196,13 @@
         [
           "Entreviste Joana",
           "Faça as duas perguntas à fotógrafa. Depois escolha a cena que mostra como era o trabalho antes.",
-          "Joana usava um rolo e esperava a revelação para ver a foto.",
+          "O que Joana precisava esperar antes? Em qual cena isso acontece?",
           "O filme precisava ser revelado. Isso mudava o tempo de espera das famílias."
         ],
         [
           "O que mudou?",
           "Ouça os dois lados da mudança. Escolha um ganho da câmera digital e um cuidado novo.",
-          "A tela ajuda a conferir a foto. Um arquivo sem cópia pode se perder.",
+          "Releia as duas respostas de Joana. O que ficou mais rápido? O que ela já perdeu uma vez?",
           "Joana vê a foto na hora, mas agora precisa proteger os arquivos."
         ],
         [
@@ -182,7 +212,12 @@
           "Sua história mostra o que ficou mais rápido e o que pode se perder. Conte o final para alguém."
         ]
       ],
-      "ask": "Quem ganhou tempo com a câmera digital? Quem teve de aprender uma tarefa nova?"
+      "ask": "Quem ganhou tempo com a câmera digital? Quem teve de aprender uma tarefa nova?",
+      "exemplos": [
+        "Exemplo: antes, quem mandava uma carta esperava dias pela resposta. Hoje a mensagem chega na hora. Procure a cena em que alguém espera.",
+        "Exemplo: no mapa do celular, o ganho é saber o caminho na hora. O cuidado é a bateria, que pode acabar.",
+        "Exemplo: na história “A carta que virou mensagem”, a avó passa a ter notícias todo dia. O final mostra o que mudou para alguém."
+      ]
     },
     {
       "title": "Ferramenta certa",
@@ -192,23 +227,28 @@
         [
           "Dois mapas na entrada",
           "Teste os dois mapas com rede. Qual deles mostra a mudança de portão no momento em que ela acontece?",
-          "A versão salva é de ontem. Compare as datas antes de escolher.",
+          "Veja a data de cada mapa. Qual deles pode saber de uma mudança que aconteceu agora?",
           "Com conexão, o mapa em rede trouxe o novo aviso do portão."
         ],
         [
           "A rede caiu",
           "Desligue a rede, teste os dois mapas e escolha o que ainda abre no pátio.",
-          "Teste os dois depois de desligar. O mapa salvo fica no aparelho.",
+          "Teste os dois depois de desligar. Onde está guardado o mapa que continua abrindo?",
           "O mapa salvo abriu sem rede. Mas ainda mostrava o portão antigo."
         ],
         [
           "Prepare a visita",
-          "Atualize a cópia enquanto há rede. Depois desligue a rede e teste o mapa salvo. Explique a escolha.",
-          "Primeiro atualize. Desligue a rede, abra a cópia e escolha a vantagem que você testou.",
+          "No pátio não há rede, e o portão mudou hoje. Prepare o mapa salvo para mostrar o portão certo e diga por que usar a cópia.",
+          "Com a rede desligada, dá para buscar o mapa de hoje? O que precisa vir antes?",
           "A cópia atualizada trouxe o portão B mesmo sem rede. Ela precisa ser atualizada de novo se algo mudar."
         ]
       ],
-      "ask": "Quando seria melhor usar o mapa em rede do que a cópia salva?"
+      "ask": "Quando seria melhor usar o mapa em rede do que a cópia salva?",
+      "exemplos": [
+        "Exemplo: o jornal de ontem dizia sol. A página ao vivo mostra que começou a chover agora. Só ela soube da mudança na hora.",
+        "Exemplo: sem internet, a música do site não toca, e a música baixada toca. Teste as duas depois de desligar a rede.",
+        "Exemplo: baixe a lista de músicas nova enquanto há rede. Depois, sem rede, ela toca inteira. Mas a lista baixada não muda sozinha."
+      ]
     },
     {
       "title": "Guia do visitante",
@@ -218,7 +258,7 @@
         [
           "Busque uma rota sem escadas",
           "Uma visitante usa cadeira de rodas. Pesquise um caminho sem escadas até Arte e escolha uma orientação.",
-          "Procure a entrada com rampa no mapa de acesso. O programa de shows trata de outro assunto.",
+          "O que impede a cadeira de rodas de passar? Qual dos dois cartões fala das entradas?",
           "A rampa fica no portão B. Agora falta conferir o horário da oficina."
         ],
         [
@@ -234,7 +274,12 @@
           "Seu guia está pronto para a revisão. Ele mostra caminho, horário e fontes."
         ]
       ],
-      "ask": "Siga apenas o seu guia. Que informação ajudaria quem está com pressa?"
+      "ask": "Siga apenas o seu guia. Que informação ajudaria quem está com pressa?",
+      "exemplos": [
+        "Exemplo: quem leva um carrinho de bebê precisa do elevador. O mapa do prédio mostra onde ele fica. A lista de filmes não mostra.",
+        "Exemplo: um aviso do dia 3 diz 14h. Outro, do dia 8, diz 15h. Vale o do dia 8, que é mais novo.",
+        "Exemplo: no guia do museu, a entrada é a do elevador e o horário é o do aviso mais novo. O visual você escolhe."
+      ]
     },
     {
       "title": "Revisão antes da mostra",
@@ -250,7 +295,7 @@
         [
           "Uma foto da turma",
           "A foto tem autorização apenas para a turma. Ajuste a versão pública e escolha o motivo.",
-          "O público mudou. Use uma imagem que não identifique pessoas.",
+          "Quem pode ver a foto, segundo o aviso? E quem vai receber o guia?",
           "A versão pública usa uma ilustração. A autorização da foto não cobre a internet."
         ],
         [
@@ -260,7 +305,12 @@
           "Revisão completa! O guia respeita as permissões e pode ser baixado. Nada foi publicado na internet."
         ]
       ],
-      "ask": "Se a pessoa da foto autorizou só a turma, o que precisa mudar para um mural público?"
+      "ask": "Se a pessoa da foto autorizou só a turma, o que precisa mudar para um mural público?",
+      "exemplos": [
+        "Exemplo: uma foto diz “só para a família”. Ela não pode ir para um cartaz na rua, mesmo com o nome de quem tirou.",
+        "Exemplo: um vídeo foi liberado só para os pais. Na página aberta da escola, use uma animação sem o rosto de ninguém.",
+        "Exemplo: um livro de receitas vai para a praça. Use um desenho liberado para todos, ponha o nome de quem fez e marque o público certo."
+      ]
     }
   ],
   "groups": ["Prepare a feira", "Investigue e crie", "Receba a turma"],
@@ -367,8 +417,8 @@
     "run": "Acompanhe a execução do programa.",
     "record": "Revise o campo marcado. Ele pede um número, uma palavra ou uma resposta de sim ou não?",
     "order": "Toque no primeiro passo errado para retirá-lo. Reorganize o que vem depois.",
-    "matrix": "A banca está na coluna B. Veja em qual linha ela aparece.",
-    "graph": "Comece na entrada e siga a linha até a próxima parada.",
+    "matrix": "Essa casa não é a de Arte. Leia o nome que está nela.",
+    "graph": "Por Livros você chega à Saída, e não a Arte.",
     "loop": "A regra parou na primeira pessoa. Quem ainda está esperando?",
     "gate": "Veja quem foi encaminhado ao lugar errado. Qual condição falta na regra?",
     "guess": "O teste terminou. Compare quem entrou com a sua previsão.",
@@ -396,7 +446,11 @@
     "image": "A turma e o público da feira são grupos diferentes. Revise a autorização.",
     "public": "Confira o público, o desenho autorizado e o crédito da autora.",
     "read": "Abra os dois cartões para comparar as informações.",
-    "source": "Consulte o mapa de acesso antes de escolher a rota."
+    "source": "Consulte o mapa de acesso antes de escolher a rota.",
+    "path": "Agora vá da entrada até Arte. Por onde você passa?",
+    "found": "Achou! Arte fica na coluna B, linha 2.",
+    "gridTip": "Leia o nome em cada casa. A letra mostra a coluna e o número mostra a linha.",
+    "pathTip": "Comece em Entrada e siga cada seta até o fim. Qual delas termina em Arte?"
   },
   "sources": {
     "5": [

@@ -31,6 +31,11 @@
           "A segunda consulta já encontra zero. Cada reserva atualiza o estoque antes da próxima.",
           "Duas confirmações para uma bicicleta indicam que os dois pedidos leram o mesmo saldo."
         ]
+      ],
+      "exemplos": [
+        "Exemplo: para emprestar um livro, importa ter o cartão e haver um exemplar na estante. A cor da capa não muda a decisão.",
+        "Exemplo: no caixa, confira o cartão, veja se há saldo, desconte e avise. Se uma conferência falhar, pare ali e não desconte.",
+        "Exemplo: há 1 ingresso e dois compradores. Se os dois leem “1 livre” antes de alguém baixar, os dois compram. Com a leitura e a baixa juntas, só um compra."
       ]
     },
     {
@@ -62,6 +67,11 @@
           "Na quarta consulta são 27 contra 28. A cópia ainda consome mais energia no modelo e precisa ser atualizada se a lista mudar.",
           "Aumente as consultas até a primeira inversão. Compare também o que precisa ser mantido."
         ]
+      ],
+      "exemplos": [
+        "Exemplo: em 3, 8, 12, 20, 25, busque o 20. Olhando um por um, são 4 comparações. Pelo meio, compare com 12 e depois com 20. São 2.",
+        "Exemplo: a busca direta faz 9 comparações. A outra faz 4, mas gasta 20 para ordenar. Na primeira consulta, são 24 contra 9.",
+        "Exemplo: a direta gasta 9 por consulta. A outra gasta 4, mais 20 no começo. Na quarta consulta, 36 e 36. Na quinta, 45 e 40."
       ]
     },
     {
@@ -75,7 +85,7 @@
         [
           "Conexão com o mapa",
           "O celular ainda está desconectado. Ordene o acesso ao mapa pelo nome, sem endereço salvo.",
-          "Primeiro entre na rede. Depois descubra o endereço do serviço e peça o mapa por uma conexão protegida.",
+          "O celular ainda está fora da rede e só sabe o nome do serviço. Qual destes passos ele já consegue fazer agora?",
           "O roteador encaminha o tráfego. O DNS resolve o nome e o HTTPS protege a consulta ao serviço.",
           "Sem o endereço do serviço, o navegador ainda não consegue pedir o mapa por HTTPS."
         ],
@@ -93,6 +103,11 @@
           "A reserva de DNS respondeu na falha. Quatro testes bem-sucedidos não garantem disponibilidade futura.",
           "Se o nome não vira um endereço, ter mais servidores de mapas não ajuda."
         ]
+      ],
+      "exemplos": [
+        "Exemplo: numa cidade nova, primeiro chegue à cidade, depois descubra o endereço pelo nome da loja e só então faça o pedido.",
+        "Exemplo: a entrada passa 50 pessoas por minuto e a escada, 20. Abrir outra entrada não ajuda. Quem limita é a escada.",
+        "Exemplo: a agenda que troca nomes por telefones sumiu. Comprar outro telefone não resolve. É preciso uma segunda agenda."
       ]
     },
     {
@@ -124,6 +139,11 @@
           "A IA pode sugerir bicicletas, mas uma interdição exige bloquear o trajeto e rever a rota.",
           "A confiança na classe prevista não informa se o caminho continua aberto."
         ]
+      ],
+      "exemplos": [
+        "Exemplo: para dia de chuva, os exemplos são 4 guarda-chuvas e 1 boné. O guarda-chuva vence por 4 a 1. Os dias de sol não votam.",
+        "Exemplo: há 1 voto para A e 4 para B. Com mais 3 em A, empata em 4. Com mais 4, A vence por 5 a 4.",
+        "Exemplo: o aplicativo sugere o parque porque faz sol. Um aviso diz que o parque está em obra. O modelo não recebeu esse aviso."
       ]
     },
     {
@@ -155,6 +175,11 @@
           "Às 17 horas foram registradas 563 passagens. A conclusão vale para o período analisado.",
           "Diferencie o pico do recorte de uma regra geral sobre a cidade."
         ]
+      ],
+      "exemplos": [
+        "Exemplo: a tabela tem Entraram 40, Saíram 25 e Movimento 65. Movimento já soma os dois. Somar tudo contaria cada passagem duas vezes.",
+        "Exemplo: “segunda, 9h, 80” aparece duas vezes. Tire uma. “Terça, 9h, 80” tem o mesmo total e é outra medição, então fica.",
+        "Exemplo: medi quatro horas de um domingo, e o pico foi às 10h. Posso falar desse domingo. Não posso dizer “todo domingo”."
       ]
     },
     {
@@ -186,6 +211,11 @@
           "A mesma ação funcionou pelo foco e pelo botão da prévia. Nenhuma reserva real foi feita.",
           "Falta concluir a reserva pelos dois caminhos na mesma versão."
         ]
+      ],
+      "exemplos": [
+        "Exemplo: numa página, o foco passa por Nome e Telefone e volta ao Nome. Quem só usa o teclado nunca chega ao botão Salvar.",
+        "Exemplo: um botão de 30 pixels escrito “OK” é pequeno e não diz o que faz. Com 48 pixels e “Enviar foto”, resolve as duas coisas.",
+        "Exemplo: com o teclado, avance até Enviar foto e ative. Depois toque no mesmo botão com o dedo. Os dois caminhos precisam funcionar."
       ]
     },
     {
@@ -217,6 +247,11 @@
           "O convite expirou, a equipe mantém a edição e a sugestão continua documentada.",
           "Não é preciso apagar o projeto nem interromper o trabalho de quem continua responsável."
         ]
+      ],
+      "exemplos": [
+        "Exemplo: quem só lê o texto recebe “ver”. Quem reescreve recebe “editar”. Quem dá sugestões recebe o que fica no meio.",
+        "Exemplo: a música pode ser usada com o nome da cantora. O telefone dela não foi liberado. Ponha o nome e tire o telefone.",
+        "Exemplo: o estágio de uma pessoa acabou. Recolha o crachá dela, deixe a equipe trabalhando e guarde o que ela fez."
       ]
     },
     {
@@ -248,6 +283,11 @@
           "A nova versão preserva o histórico e avisa o mesmo grupo da mudança.",
           "Confira quantos dos 18 inscritos receberão a atualização e se o aviso original foi corrigido."
         ]
+      ],
+      "exemplos": [
+        "Exemplo: um boletim assinado diz “rua fechada das 8h às 10h”. Um post diz “fechada o dia todo”. O boletim só confirma das 8h às 10h.",
+        "Exemplo: “Ponto do mercado fechado hoje. Use o da praça.” O aviso diz o que fazer e vai só para quem pega esse ônibus.",
+        "Exemplo: a reunião voltou para as 14h. Corrija o cartaz e mande um recado a quem já tinha lido 15h."
       ]
     },
     {
@@ -279,6 +319,11 @@
           "Um canal presencial pode incluir outras vozes. A comparação precisa acompanhar a participação do bairro.",
           "Mais cliques não mostram se o bairro sem conexão foi ouvido."
         ]
+      ],
+      "exemplos": [
+        "Exemplo: escreveram Rui, Ana, Rui, Rui e Léo. São 5 mensagens e 3 pessoas. Quem mais escreveu foi Rui, com 3.",
+        "Exemplo: nas 3 primeiras posições, uma regra mostra Ana, Ana e Rui: 2 pessoas. A outra mostra Ana, Rui e Léo: 3 pessoas.",
+        "Exemplo: quem não tem internet pode responder por telefone. Para saber se funcionou, conte quantos moradores participaram antes e depois."
       ]
     },
     {
@@ -310,6 +355,11 @@
           "A moderação simulada recebeu a referência 42. Somente a pessoa atingida recebeu a oferta de apoio.",
           "Revise se o relato expõe dados de outras pessoas ou se o apoio chama atenção pública para o caso."
         ]
+      ],
+      "exemplos": [
+        "Exemplo: “Sábado você não pode? Sem problema, não precisa explicar. Vamos achar outro jeito de ouvir você.” Acolhe sem pedir detalhes.",
+        "Exemplo: num jogo, toque no nome de quem ofendeu, escolha silenciar e depois denunciar. Não mande a captura para os amigos.",
+        "Exemplo: “Mensagem 17, grupo de xadrez” basta para a equipe achar o caso. E para quem sofreu, “Quer conversar?”, só entre vocês."
       ]
     }
   ],

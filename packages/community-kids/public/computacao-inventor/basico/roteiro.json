@@ -29,7 +29,12 @@
           "As duas partidas começaram em zero. O apelido ficou guardado e cada total usou só seus próprios lances."
         ]
       ],
-      "ask": "Se o placar zerasse a cada lance, quantos pontos sobrariam no fim da segunda partida? Como você sabe?"
+      "ask": "Se o placar zerasse a cada lance, quantos pontos sobrariam no fim da segunda partida? Como você sabe?",
+      "exemplos": [
+        "Exemplo: “12B” entre aspas é texto. + 8 é número, porque entra na conta. “Passou de fase?” recebe sim ou não.",
+        "Exemplo: os lances são 4, 2 com estrela e 5. A soma vai a 4, depois 4 + 2 + 2 = 8 e depois 8 + 5 = 13. Só a estrela ganha 2 a mais.",
+        "Exemplo: a primeira partida somou 9. Se o total não volta a zero, a segunda começa em 9, e todos os resultados saem 9 a mais."
+      ]
     },
     {
       "title": "A foto em pacotes",
@@ -58,7 +63,12 @@
           "O pacote que faltava completou a foto. Foi suficiente reenviar só aquela parte."
         ]
       ],
-      "ask": "Se os pacotes viessem sem número, como você saberia onde encaixar um pedaço de céu?"
+      "ask": "Se os pacotes viessem sem número, como você saberia onde encaixar um pedaço de céu?",
+      "exemplos": [
+        "Exemplo: numa foto de 6 pacotes, três vão por um caminho e três pelo outro. A base só monta a foto quando os 6 chegam.",
+        "Exemplo: chegaram 3, 1, 4, 2. Toque no 1, depois no 2, no 3 e no 4. Vale o número da etiqueta, e não a ordem de chegada.",
+        "Exemplo: a foto tem 5 partes e chegaram 2, 5, 1, 2, 4. Contando de 1 a 5, falta o 3. O 2 repetido não ocupa o lugar dele."
+      ]
     },
     {
       "title": "Revisão entre colegas",
@@ -87,7 +97,12 @@
           "Você reconheceu a contribuição de Iara, informou o resultado e combinou outro teste."
         ]
       ],
-      "ask": "Como você contaria o mesmo problema a alguém que ainda não conhece a pista?"
+      "ask": "Como você contaria o mesmo problema a alguém que ainda não conhece a pista?",
+      "exemplos": [
+        "Exemplo: um botão some quando a frase é comprida. Para achar o problema, teste a mesma frase nas duas telas e mude uma coisa por vez.",
+        "Exemplo: “Testei no celular pequeno. O botão Sair ficou fora da tela. Que tal subir um pouco?” Diz onde testou, o que viu e o que sugere.",
+        "Exemplo: “Obrigado, Léo! O botão agora aparece no celular. Falta olhar no tablet.” Agradece, conta o resultado e combina o próximo teste."
+      ]
     },
     {
       "title": "Duas opiniões",
@@ -116,7 +131,12 @@
           "Na simulação, o grupo percebeu o fim e conseguiu ler a pontuação. Sua proposta atende às duas necessidades."
         ]
       ],
-      "ask": "O que faria se uma pessoa ainda tivesse dificuldade para ler a pontuação?"
+      "ask": "O que faria se uma pessoa ainda tivesse dificuldade para ler a pontuação?",
+      "exemplos": [
+        "Exemplo: “Quero a música alta” é a preferência. “Assim escuto da arquibancada” é o motivo. Procure o motivo de cada pessoa.",
+        "Exemplo: “Entendo que a música alta incomoda quem está perto. Prefiro assim porque ajuda quem está longe.” Primeiro o outro, depois a sua razão.",
+        "Exemplo: numa sala escura, um toque curto avisa o fim sem cobrir a tela. Para avaliar, pergunte a três colegas se perceberam e se leram os pontos."
+      ]
     }
   ],
   "evidence": [

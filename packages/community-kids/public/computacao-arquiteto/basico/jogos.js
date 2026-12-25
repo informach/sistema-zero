@@ -279,7 +279,7 @@ function nextAction() {
     label + (progress ? ', ' + filled + ' de ' + count + ' escolhas feitas' : ''),
     icon(busy ? 'clock' : actionIcon()) + '<span>' + label + '</span>' + progress,
     'main' + (progress ? ' waiting' : ''),
-    busy || blocked,
+    busy,
   )
 }
 function restoreFeedback() {
@@ -317,11 +317,18 @@ function speak(...texts) {
   voiceUI(true)
   port.postMessage({ type: 'narrate', id: voice, texts })
 }
-function narration() {
+// Ao abrir a rodada, a fala é curta. O botão Ouvir lê também as alternativas.
+function narration(completa = true) {
   if (modal.open) return [games[id].ask]
   if (id < 0) return [title, total() === 18 ? msg.finish : msg.intro, ...games.map((g) => g.title)]
-  if (tone || say !== row()[1]) return [say]
-  return [row()[0], say, ...(voiceCase[id * 3 + r] || [])]
+  if (s.won) return fala.ler(row()[1], say)
+  return fala.ler(
+    row()[0],
+    row()[1],
+    voiceCase[id * 3 + r],
+    completa && fala.opcoes(root.querySelector('.arena')),
+    say,
+  )
 }
 const listen = () =>
   !initial.narracao ? '' : tool('listen', 'Ouvir', 'volume-2', 'sun listen', busy)
@@ -454,7 +461,7 @@ function start(state, silent = false) {
       root.querySelector('.bad:enabled') || (h.offsetHeight ? h : root.querySelector('.back'))
     ).focus()
   }
-  if (!silent && data.auto) speak(...narration())
+  if (!silent && data.auto) speak(...narration(false))
 }
 function render() {
   const prev = document.activeElement?.dataset.go,
@@ -483,10 +490,10 @@ function render() {
     listen() +
     '</div></header><div class="say">' +
     zap(win ? 'celebrating' : tone ? 'thinking' : 'speaking') +
-    '<div role="status" class="bubble ' +
+    '<div class="bubble ' +
     tone +
     '">' +
-    say +
+    fala.balao(row()[1], say, tone) +
     '</div></div><section class="stage"><div class="stageTitle"><h2 tabindex="-1">' +
     row()[0] +
     '</h2>' +
@@ -508,13 +515,8 @@ function render() {
             : id === 2 && r === 2
               ? tool('lab', 'Laboratório', 'flask-conical')
               : ''
-          : tool(
-              'hint',
-              tone === 'tip' ? (s.feedback ? 'Rever' : 'Tarefa') : 'Dica',
-              tone === 'tip' ? 'clipboard' : 'lightbulb',
-              'sun',
-              busy,
-            ) +
+          : tool('hint', 'Dica', 'lightbulb', 'sun', busy) +
+            tool('exemplo', 'Ver exemplo', 'play', 'recover', busy) +
             (resetUndo
               ? tool('recover', 'Desfazer', 'undo-2', 'recover')
               : btn(
@@ -557,8 +559,10 @@ function tell(t, kind = 'tip', mark = '') {
   tone = kind
   bad = mark
   render()
-  if (data.auto && t !== msg.run) speak(t)
+  if (data.auto && t !== msg.run) speak(...[].concat(t))
 }
+const exemplo = () => games[id].exemplos[r]
+const engano = (t) => fala.engano(id + '.' + r, t, row()[2], exemplo())
 function log(ok, t) {
   data.log.push({ id, r, ok, t, move: describe() })
   data.log = data.log.slice(-90)
@@ -568,7 +572,7 @@ function fail(t, k = '') {
   s.feedback = { text: t, mark: k }
   persist()
   log(false, t)
-  tell(t, 'oops', k)
+  tell(engano(t), 'oops', k)
 }
 // A API recebe apenas a escolha ou a ordem resultante da jogada.
 function answer(i, j, state) {
@@ -763,18 +767,18 @@ function act(cmd) {
   if (k === 'hint') {
     s.helped = true
     persist()
-    if (tone === 'tip') {
-      restoreFeedback()
-      return tell(say, tone, bad)
-    }
-    return tell(row()[2])
+    return tell(row()[2], 'tip', bad)
+  }
+  if (k === 'exemplo') {
+    s.helped = true
+    persist()
+    return tell(exemplo(), 'tip', bad)
   }
   if (k === 'check') {
-    if (ready()) {
-      resetUndo = null
-      delete s.feedback
-      check()
-    }
+    if (!ready()) return tell(falta(), 'info')
+    resetUndo = null
+    delete s.feedback
+    check()
     return
   }
 
@@ -1567,8 +1571,8 @@ function register() {
       table(columns, rows) +
       note('Nova linha · marque a célula inválida') +
       '<div class="cells">' +
-      ['052', 'Sim', 'Não']
-        .map((v, i) => choice('pick:0:' + i, columns[i] + ' ' + v, a === i))
+      ['Código 052', 'Lugares Sim', 'Confirmado Não']
+        .map((v, i) => choice('pick:0:' + i, v, a === i))
         .join('') +
       '</div>',
     group(
@@ -1867,6 +1871,26 @@ function completion() {
 const ready = () => {
   const [n, t] = completion()
   return n >= t
+}
+// O que falta para o botão principal agir, com o nome que está na tela.
+function falta() {
+  const vazio = (xs) => [0, 1, 2].find((i) => xs[i] == null || xs[i] < 0)
+  if ((!id && r === 1) || (id === 4 && !r)) return fala.lugar(vazio(s.list))
+  if (((id === 1 || id === 2) && !r) || (id === 3 && r === 1))
+    return [
+      'Falta definir:',
+      root.querySelectorAll('.assignment button b')[vazio(s.targets)].textContent,
+    ]
+  if (id === 1 && r === 2 && s.picks[0] < 0) return 'Falta marcar a célula inválida da nova linha.'
+  if (id === 2 && r === 1 && s.picks[0] >= 0)
+    return [
+      'Falta prever a resposta para 2 pessoas.',
+      'Falta prever a resposta para 3 pessoas.',
+      'Falta prever a resposta para 4 pessoas.',
+    ][vazio(s.targets)]
+  if (id === 3 && !r) return 'Falta escolher pelo menos um campo do ingresso.'
+  if (id === 5 && !r) return 'Falta escolher uma das três mensagens.'
+  return fala.grupo(root.querySelector('.controls'), (n) => s.picks[n] >= 0)
 }
 function move(k, a, b) {
   if (k === 'pick') s.picks[a] = b

@@ -348,7 +348,7 @@
                     "version": 1,
                     "prompt": "Que tipo de dado é esse? Selecione cada campo e atribua seu tipo. O código precisa manter os zeros. A quantidade entra em contas.",
                     "hints": [
-                      "Texto preserva a escrita. Inteiro serve para contar. Lógico registra sim ou não."
+                      "Se 007 virasse número, o que aconteceria com os zeros? E qual campo só tem duas respostas possíveis?"
                     ],
                     "kind": "choice",
                     "config": {
@@ -366,7 +366,7 @@
                     "solution": {
                       "answerId": "typed",
                       "feedbackByChoiceId": {
-                        "other": "Texto preserva a escrita. Inteiro serve para contar. Lógico registra sim ou não."
+                        "other": "Se 007 virasse número, o que aconteceria com os zeros? E qual campo só tem duas respostas possíveis?"
                       },
                       "explanation": "O código manteve os zeros, os lugares podem ser somados e a confirmação tem dois valores possíveis."
                     }
@@ -588,7 +588,7 @@
                     "version": 1,
                     "prompt": "O que a função recebe? Defina os tipos das duas entradas e da saída. A função vai responder se o grupo inteiro cabe na oficina.",
                     "hints": [
-                      "Conte vagas e pessoas com números inteiros. A resposta pode ser só sim ou não."
+                      "Olhe o exemplo: 3 vagas, 2 pessoas, Sim. Quantas respostas diferentes podem sair dessa função?"
                     ],
                     "kind": "choice",
                     "config": {
@@ -606,7 +606,7 @@
                     "solution": {
                       "answerId": "contract",
                       "feedbackByChoiceId": {
-                        "other": "Conte vagas e pessoas com números inteiros. A resposta pode ser só sim ou não."
+                        "other": "Olhe o exemplo: 3 vagas, 2 pessoas, Sim. Quantas respostas diferentes podem sair dessa função?"
                       },
                       "explanation": "Duas contagens entram. A função devolve um valor lógico, que indica se o pedido cabe."
                     }
@@ -870,7 +870,7 @@
                     "version": 1,
                     "prompt": "Riscos diferentes Relacione cada dado ao tipo de informação que ele pode revelar. Use uma descrição por campo.",
                     "hints": [
-                      "Uma alergia informa sobre saúde. Um endereço pode localizar a pessoa. Um apelido ligado à conta também pode identificar."
+                      "Imagine que só esse dado vazou. O que alguém passa a saber da pessoa?"
                     ],
                     "kind": "choice",
                     "config": {
@@ -888,7 +888,7 @@
                     "solution": {
                       "answerId": "risks",
                       "feedbackByChoiceId": {
-                        "other": "Uma alergia informa sobre saúde. Um endereço pode localizar a pessoa. Um apelido ligado à conta também pode identificar."
+                        "other": "Imagine que só esse dado vazou. O que alguém passa a saber da pessoa?"
                       },
                       "explanation": "Um apelido pode identificar alguém. A localização pode expor sua rotina. Informações de saúde são dados sensíveis."
                     }
@@ -1067,9 +1067,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Reconstrua o incidente Organize os relatos do computador do palco, da primeira ocorrência ao alerta. Não há arquivos reais aqui.",
-                    "hints": [
-                      "O convite antecede a abertura. O aviso de comportamento suspeito veio depois da abertura."
-                    ],
+                    "hints": ["Qual relato não poderia acontecer sem outro antes dele?"],
                     "kind": "ordering",
                     "config": {
                       "steps": [

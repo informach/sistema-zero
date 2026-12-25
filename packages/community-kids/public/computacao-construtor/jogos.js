@@ -440,8 +440,8 @@ function listen() {
               : id === 2
                 ? selectedParts().map((i) => tasks[i])
                 : []
-  if (s.won) return speak(say)
-  speak(...new Set([row()[0], row()[1], say, ...options]))
+  if (s.won) return speak(...fala.ler(row()[1], say))
+  speak(...fala.ler(row()[0], row()[1], options, fala.opcoes(root.querySelector('.arena')), say))
 }
 const listenBtn = () =>
   !initial.narracao ? '' : tool('listen', 'Ouvir', 'volume-2', 'sunny listen', busy)
@@ -602,7 +602,7 @@ function render() {
           id === 3 ? 'Testar' : 'Conferir',
           icon(id === 3 ? 'play' : 'check') + (id === 3 ? 'Testar' : 'Conferir'),
           'main',
-          busy || !ready(),
+          busy,
         )
   root.className = 'play game' + id + ' round' + r + (done ? ' won' : '')
   root.innerHTML =
@@ -618,6 +618,7 @@ function render() {
     counter(r + (done ? 1 : 0), !done) +
     '<div class="tools">' +
     tool('hint', 'Dica', 'lightbulb', 'hint', busy || done || !!pending) +
+    tool('exemplo', 'Ver exemplo', 'play', 'hint', busy || done || !!pending) +
     listenBtn() +
     '</div></header><section class="stage"><h2 tabindex="-1">' +
     (s.lab ? 'Laboratório da cabine' : row()[0]) +
@@ -625,10 +626,10 @@ function render() {
     challenge() +
     '</div></section><footer>' +
     zappy(done ? 'celebrating' : tone ? 'thinking' : 'speaking') +
-    '<p role="status" class="bubble ' +
+    '<p class="bubble ' +
     tone +
     '">' +
-    say +
+    fala.balao(s.lab ? msg.experiment : row()[1], say, tone) +
     '</p><div class="actions">' +
     (again
       ? r === 2
@@ -666,11 +667,12 @@ function feedback(t, kind = 'tip', read = true) {
   say = t
   tone = kind
   render()
-  if (read && data.auto) speak(t)
+  if (read && data.auto) speak(...[].concat(t))
 }
+const exemplo = () => games[id].exemplos[r]
 function fail(t, e = -1) {
   error = e
-  feedback(t, 'oops')
+  feedback(fala.engano(id + '.' + r, t, row()[2], exemplo()), 'oops')
 }
 // Cada resposta deriva da jogada. O serviço valida o resultado com o manifesto.
 function answer(i, j, state) {
@@ -901,8 +903,15 @@ function act(cmd) {
     draft()
     return feedback(row()[2])
   }
+  if (k === 'exemplo') {
+    s.helped = true
+    draft()
+    error = -1
+    return feedback(exemplo())
+  }
   if (k === 'check') {
-    if (ready()) check()
+    if (!ready()) return feedback(falta(), 'info')
+    check()
     return
   }
   const prevList =
@@ -1159,8 +1168,8 @@ function queueView() {
               .map((v) => '<span>' + pic(stuff[v]) + materials[v] + '</span>')
               .join(icon('chevron-right')) +
             '</div><div class="pair">' +
-            tool('lift:-1', 'Subir', 'arrow-up', '', s.focus <= 0) +
-            tool('lift:1', 'Descer', 'arrow-down', '', s.focus === -1 || s.focus === 3) +
+            tool('lift:-1', 'Subir', 'arrow-up', '', s.focus === 0) +
+            tool('lift:1', 'Descer', 'arrow-down', '', s.focus === 3) +
             '</div>',
     )
   )
@@ -1550,6 +1559,47 @@ function manual() {
 function challenge() {
   return [plant, queueView, components, testRoom, sources, manual][id]()
 }
+/** O que ainda falta fazer antes de conferir, com o nome da coisa. */
+function falta() {
+  switch (id) {
+    case 0:
+      return [
+        'Falta tocar na casa da planta.',
+        'Falta ajustar a ficha da banca.',
+        'Falta mover a banca F2.',
+      ][r]
+    case 1:
+      return [
+        'Falta escolher o lugar da fita.',
+        'Falta retirar uma das cópias.',
+        'Falta mudar um material de lugar.',
+      ][r]
+    case 2:
+      return ['Falta escolher a peça para:', tasks[selectedParts().find((i) => s.links[i] < 0)]]
+    case 3:
+      return !r
+        ? 'Falta colocar uma peça no caminho da foto.'
+        : s.off < 0
+          ? 'Falta desligar uma peça.'
+          : 'Falta escolher a sua previsão.'
+    case 4:
+      return !r
+        ? s.proof.length
+          ? 'Falta marcar mais uma pista na página.'
+          : 'Falta marcar duas pistas na página.'
+        : s.which < 0
+          ? 'Falta escolher uma das páginas.'
+          : 'Falta escolher o motivo.'
+    case 5:
+      return !r
+        ? 'Falta escolher uma frase para o guia.'
+        : r === 1
+          ? ['Falta escolher a figura para:', steps[s.stamp.indexOf(-1)]]
+          : s.lines.length < 4
+            ? 'Falta escolher a frase do último passo.'
+            : 'Falta escolher a figura do último passo.'
+  }
+}
 function ready() {
   switch (id) {
     case 0:
@@ -1629,6 +1679,7 @@ function move(k, a, b) {
     s.list = fresh().list
     s.changed = false
   }
+  if (k === 'lift' && s.focus < 0) return infoText('Falta tocar no material que vai mudar.', 'info')
   if (k === 'lift') {
     const i = s.focus,
       j = i + a

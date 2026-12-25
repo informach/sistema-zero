@@ -32,6 +32,11 @@
           "Uma equipe esperou. Assim as duas usaram o pátio sem ocupar a mesma passagem no mesmo turno.",
           "Verifique se as duas passam por P e se entram em turnos diferentes."
         ]
+      ],
+      "exemplos": [
+        "Exemplo: de casa saem ruas para a padaria e a escola. Visite as duas primeiro. Só depois vá ao parque, que fica depois da escola.",
+        "Exemplo: dois carrinhos querem a mesma ponte. Um passa às 8h e o outro às 8h05, ou um deles vai por outra ponte.",
+        "Exemplo: com uma escada só, a turma A desce primeiro e a turma B espera uma vez. O caminho é o mesmo, e a hora é diferente."
       ]
     },
     {
@@ -64,6 +69,11 @@
           "Cada chamada retorna ao ponto que a iniciou. A pasta vazia não alterou o total.",
           "Conte os arquivos diretos e acrescente os totais das subpastas, de dentro para fora."
         ]
+      ],
+      "exemplos": [
+        "Exemplo: uma função conta só lápis. Para um lápis, ela devolve 1. Para um estojo sem nada dentro, devolve 0.",
+        "Exemplo: para contar os lápis de uma mochila, abra cada estojo, conte o que há dentro e some. Se houver estojo dentro de estojo, repita.",
+        "Exemplo: a pasta C tem 2 arquivos. A B tem 1 arquivo e a pasta C: 1 + 2 = 3. A A tem 4 arquivos e a pasta B: 4 + 3 = 7."
       ]
     },
     {
@@ -96,6 +106,11 @@
           "A função tratou listas diferentes sem mudar o código, inclusive uma lista vazia.",
           "A pergunta pede novas entradas. Quem já estava na sala ocupa vaga, mas não é uma nova entrada."
         ]
+      ],
+      "exemplos": [
+        "Exemplo: numa lanchonete, um anota o pedido, outro confere se há pão e o terceiro avisa o cliente. Cada um usa o que o anterior fez.",
+        "Exemplo: a sala tem 30 lugares e 29 ocupados. Entra 1 pessoa e o contador vai a 30. A próxima é recusada e o contador não muda.",
+        "Exemplo: a sala tem 10 lugares e 7 ocupados. Sobram 3. Se chegam 5 pedidos, entram 3. Se chegam 2, entram 2."
       ]
     },
     {
@@ -116,8 +131,8 @@
         ],
         [
           "A última vaga",
-          "Dois pedidos chegam quase juntos. Monte uma operação indivisível para reservar a vaga sem vender duas vezes.",
-          "Bloqueie o acesso, confira e atualize o saldo na mesma operação. Depois libere.",
+          "Dois pedidos chegam quase juntos. Monte a reserva de um jeito que ninguém entre no meio e a vaga não seja vendida duas vezes.",
+          "Se as duas bilheterias olharem a vaga ao mesmo tempo, o que cada uma vai ver?",
           "O segundo pedido consultou o saldo atualizado. Só uma reserva foi confirmada.",
           "Se liberar o acesso antes de atualizar o saldo, a segunda venda ainda pode passar."
         ],
@@ -128,6 +143,11 @@
           "A confirmação ficou pendente. Ao reconectar, o Sul recebeu a versão mais recente com zero vagas.",
           "A tela local pode estar atrasada. Quem pode confirmar a reserva agora?"
         ]
+      ],
+      "exemplos": [
+        "Exemplo: dois caixas podem ler produtos diferentes ao mesmo tempo. Mas o último pão da cesta só pode ser vendido por um caixa de cada vez.",
+        "Exemplo: alguém tranca o cofre, conta o dinheiro, anota o novo valor e destranca. Se destrancar antes de anotar, outra pessoa conta o valor antigo.",
+        "Exemplo: sem telefone, a loja anota “pedido em espera” e não promete o produto. Quando a linha volta, ela confere o estoque e responde."
       ]
     },
     {
@@ -155,11 +175,16 @@
         ],
         [
           "Conecte ao painel",
-          "Um módulo simulado recebe a média e a cobertura. Escolha o pacote e a conclusão que os dados sustentam.",
+          "O painel mostra a média e quantas leituras deram certo. O que ele deve mostrar? E a média vale para onde?",
           "Duas medições no pátio representam um lugar e um período limitados.",
           "O painel indica a média, o local e a lacuna. Os dados não descrevem a cidade inteira.",
           "Mostre a falha de coleta e limite a conclusão ao ponto observado."
         ]
+      ],
+      "exemplos": [
+        "Exemplo: “21 graus” sozinho diz pouco. “Cozinha, 9h, 21 graus” diz onde, quando e quanto.",
+        "Exemplo: as leituras foram 10, 14 e uma falha. Some 10 + 14 = 24 e divida por 2. A média é 12. A falha não vira zero.",
+        "Exemplo: dois termômetros na cozinha deram média 21. Dá para falar da cozinha naquela hora. Não dá para falar da cidade."
       ]
     },
     {
@@ -192,6 +217,11 @@
           "C ficou como única alternativa. A decisão mudou com a nova medição de B.",
           "Use a versão mais recente e mantenha os dois critérios de passagem."
         ]
+      ],
+      "exemplos": [
+        "Exemplo: a rua X tem 200 m e escada. A Y tem 260 m e a Z, 310 m, sem escada. Tire a X e escolha a menor das que sobraram: a Y.",
+        "Exemplo: a mala precisa ter até 10 kg E caber na caixa. Uma de 10 kg serve, porque está no limite. Uma de 8 kg que não cabe na caixa não serve.",
+        "Exemplo: uma porta tinha 90 cm e, com a reforma, ficou com 70. O mínimo é 80. Vale a medida nova, então procure outra porta."
       ]
     },
     {
@@ -220,10 +250,15 @@
         [
           "Refaça a publicação",
           "Configure um gráfico de barras para as famílias com escala proporcional e um título que os registros confirmam.",
-          "Mostre as entradas de sexta e sábado e comece as barras no zero.",
+          "Compare a altura das barras com os números 100 e 110. O desenho exagera? E o que a portaria contou: fãs ou entradas?",
           "A escala preserva a proporção e o título diz quem foi contado e quando.",
           "O título deve falar de entradas. Para comparar comprimentos, mostre o zero."
         ]
+      ],
+      "exemplos": [
+        "Exemplo: são 50 e 55 livros. Se o eixo começa em 45, uma barra parece o dobro da outra. Começando no zero, elas são quase iguais.",
+        "Exemplo: para saber quantos comeram, conte os pratos usados. A lista de convidados diz quem foi chamado. E o anúncio do bufê quer vender.",
+        "Exemplo: são 50 e 55 livros. Com o eixo no zero e o título “Livros emprestados em maio e junho”, o gráfico diz só o que foi contado."
       ]
     },
     {
@@ -256,6 +291,11 @@
           "A escola Sul tem três travessias sem rampa. Uma nova vistoria mostra se a intervenção melhorou o acesso.",
           "Procure o local com mais travessias sem rampa e um indicador que possa ser medido de novo."
         ]
+      ],
+      "exemplos": [
+        "Exemplo: em 12,40% e 9,15%, a maior é 12,40. A diferença é 12,40 − 9,15 = 3,25 pontos percentuais.",
+        "Exemplo: “8 de cada 10 ruas do bairro têm luz” não diz se a sua rua tem. Para saber, é preciso ir até lá e olhar.",
+        "Exemplo: a praça A tem 3 bancos quebrados e a B tem 9. Comece pela B e conte de novo os bancos quebrados depois do conserto."
       ]
     },
     {
@@ -288,6 +328,11 @@
           "Reparar o que ainda serve e capacitar a equipe local combina menor descarte com trabalho de apoio.",
           "Verifique o destino dos aparelhos e o que acontece com a equipe."
         ]
+      ],
+      "exemplos": [
+        "Exemplo: a vila pode pagar R$ 20 por mês, e o pacote custa R$ 35. O serviço precisa de uma opção que caiba em R$ 20.",
+        "Exemplo: um programa recusou um desenho por engano. Alguém da cidade precisa poder olhar o caso e mudar a decisão.",
+        "Exemplo: com R$ 300 dá para trocar 1 cadeira ou consertar 5. O conserto joga menos no lixo e mantém o trabalho de quem conserta."
       ]
     },
     {
@@ -302,7 +347,7 @@
         [
           "Antes da primeira tela",
           "Ordene as etapas que tornam possível o uso de um tablet na mostra.",
-          "Os materiais precisam existir antes da fabricação das peças. Só então o aparelho é montado e transportado.",
+          "Escolha uma etapa e pergunte: o que precisa existir antes dela?",
           "A produção consome recursos antes do primeiro uso. Prolongar a vida útil pode evitar uma nova compra.",
           "A montagem depende das peças, e as peças dependem dos materiais."
         ],
@@ -316,10 +361,15 @@
         [
           "Depois da mostra",
           "Escolha o que fazer com os dois aparelhos. Preserve os dados pessoais e evite riscos durante o descarte.",
-          "Reutilize o que está seguro. Uma bateria danificada requer assistência especializada, sem manuseio pela criança.",
+          "Reaproveite o que está seguro. Bateria estufada pode pegar fogo: não toque nela e peça ajuda.",
           "O tablet seguro pode voltar ao uso após a limpeza de dados. Um adulto deve acionar assistência especializada para a bateria.",
           "Não ligue nem abra o aparelho danificado. Verifique se o outro precisa mesmo ser descartado."
         ]
+      ],
+      "exemplos": [
+        "Exemplo: para um pão chegar à padaria, é preciso colher o trigo, fazer a farinha, assar e levar. Cada etapa usa o que a anterior fez.",
+        "Exemplo: a mochila de R$ 90 dura 3 anos: 30 por ano. A de R$ 60 dura 1 ano: 60 por ano. A de R$ 90 custa menos por ano.",
+        "Exemplo: um celular bom pode ser doado depois de apagar as fotos. Um que esquenta sozinho não se liga nem se abre: vai para a assistência."
       ]
     }
   ],
@@ -587,7 +637,11 @@
   "tasks": [
     {
       "goal": [1, 2, 0],
-      "cards": ["Incluir vizinhos inéditos", "Marcar A e criar fila", "Retirar a primeira sala"]
+      "cards": [
+        "Pôr na fila os vizinhos ainda não visitados",
+        "Marcar A e criar fila",
+        "Retirar a primeira sala"
+      ]
     },
     {
       "goal": [0, 2],
@@ -673,7 +727,7 @@
     {
       "goal": [1, 1],
       "groups": [
-        ["Enviar ao painel", ["15 · 3 de 3", "15 · 2 de 3"]],
+        ["Enviar ao painel", ["Média 15, com 3 de 3 leituras", "Média 15, com 2 de 3 leituras"]],
         ["Alcance da média", ["Cidade inteira", "Pátio · período lido"]]
       ]
     },
@@ -751,7 +805,10 @@
       "goal": [1, 0],
       "groups": [
         ["Decisões sobre trabalho", ["Exibir só a nota", "Revisão humana"]],
-        ["Línguas e tradições", ["Curadoria regional", "Traduzir só os hits"]]
+        [
+          "Línguas e tradições",
+          ["Oficinas escolhidas pela região", "Só as mais famosas, traduzidas"]
+        ]
       ]
     },
     {

@@ -148,7 +148,7 @@
                     "version": 1,
                     "prompt": "O modelo gera a função que calcula 200 × (1 − taxa ÷ 100). Encontre a taxa inteira que devolve R$ 174.",
                     "hints": [
-                      "Cada ponto percentual desconta dois reais. Gere uma nova função antes de aplicar o desconto."
+                      "Cada 1% de desconto tira 2 reais dos R$ 200. Quantos reais faltam tirar para chegar a R$ 174?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -159,7 +159,7 @@
                       "value": 13,
                       "tolerance": 0,
                       "misreads": [],
-                      "explanation": "Taxa em porcentagem = 13. Cada ponto percentual desconta dois reais. Gere uma nova função antes de aplicar o desconto."
+                      "explanation": "Taxa em porcentagem = 13. 200 − 174 = 26 reais de desconto. Com 2 reais por ponto, a taxa é 13%."
                     }
                   }
                 },
@@ -377,7 +377,7 @@
                     "version": 1,
                     "prompt": "O teste tem 46 ms. Preparar a busca leva 6 ms e cada passo mais 3 ms. Ache o maior número de passos dentro do orçamento.",
                     "hints": [
-                      "Inclua a preparação. Aumentar o limite pode mudar o resultado de um caso."
+                      "Tire dos 46 ms os 6 da preparação. Depois veja quantos passos de 3 ms cabem no que sobrou."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -388,7 +388,7 @@
                       "value": 13,
                       "tolerance": 0,
                       "misreads": [],
-                      "explanation": "Passos executados = 13. Inclua a preparação. Aumentar o limite pode mudar o resultado de um caso."
+                      "explanation": "Passos executados = 13. 6 + 13 × 3 = 45 ms. Com mais um passo, seriam 48 ms."
                     }
                   }
                 },
@@ -606,7 +606,7 @@
                     "version": 1,
                     "prompt": "A frenagem consome 3 m. O carrinho deve parar a pelo menos 2 m da parede. Ache a menor distância segura para acionar o freio.",
                     "hints": [
-                      "Subtraia o percurso de frenagem da distância de acionamento. A carga pode mudar essa medida."
+                      "O carrinho ainda anda 3 m depois de frear. Junte a distância que precisa sobrar."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -617,7 +617,7 @@
                       "value": 5,
                       "tolerance": 0,
                       "misreads": [],
-                      "explanation": "Distância de acionamento em m = 5. Subtraia o percurso de frenagem da distância de acionamento. A carga pode mudar essa medida."
+                      "explanation": "Distância de acionamento em m = 5. 3 + 2 = 5. Freando a 5 m, o carrinho para a 2 m da parede."
                     }
                   }
                 },
@@ -841,7 +841,7 @@
                     "version": 1,
                     "prompt": "Entram 4 registros por minuto. Pode haver perda de no máximo 22 registros desde a cópia. Determine o maior intervalo inteiro seguro.",
                     "hints": [
-                      "Modele o pior instante imediatamente antes da próxima cópia, com taxa constante."
+                      "Cada minuto soma 4 registros. Multiplique até chegar perto de 22 sem passar."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -852,7 +852,7 @@
                       "value": 5,
                       "tolerance": 0,
                       "misreads": [],
-                      "explanation": "Intervalo entre cópias em min = 5. Modele o pior instante imediatamente antes da próxima cópia, com taxa constante."
+                      "explanation": "Intervalo entre cópias em min = 5. 4 × 5 = 20 registros em risco. Com 6 minutos seriam 24, acima de 22."
                     }
                   }
                 },
@@ -1078,7 +1078,7 @@
                     "version": 1,
                     "prompt": "No grupo A houve 6 erros em 60 casos. No B há 20 casos. Teste quantos erros em B igualam as taxas.",
                     "hints": [
-                      "Divida os erros de B por 20 e multiplique por 100. Compare com 6 em 60."
+                      "Ache a taxa de A: 6 erros em 60 casos. Depois procure a mesma taxa em 20 casos."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1089,7 +1089,7 @@
                       "value": 2,
                       "tolerance": 0,
                       "misreads": [],
-                      "explanation": "Erros no grupo B = 2. Divida os erros de B por 20 e multiplique por 100. Compare com 6 em 60."
+                      "explanation": "Erros no grupo B = 2. 6 erros em 60 casos são 10%. Em 20 casos, 10% são 2 erros."
                     }
                   }
                 },
@@ -1321,7 +1321,7 @@
                     "version": 1,
                     "prompt": "O roteiro leva 3 dias. Áudio e ilustração começam juntos depois dele. A ilustração leva 4 dias. A revisão final leva 2 dias. Quantos dias pode durar o áudio, no máximo, para concluir em 11 dias?",
                     "hints": [
-                      "Some o roteiro, a maior duração entre as etapas paralelas e a revisão."
+                      "Tire dos 11 dias o roteiro e a revisão. O áudio corre nos dias que sobram, junto com a ilustração."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1332,7 +1332,7 @@
                       "value": 6,
                       "tolerance": 0,
                       "misreads": [],
-                      "explanation": "Duração do áudio em dias = 6. Some o roteiro, a maior duração entre as etapas paralelas e a revisão."
+                      "explanation": "Duração do áudio em dias = 6. 3 + 6 + 2 = 11 dias. A ilustração, de 4 dias, fica pronta antes do áudio."
                     }
                   }
                 },

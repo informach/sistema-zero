@@ -665,16 +665,16 @@ function chirp() {
   } catch {}
 }
 function listen() {
-  if (phrases.length || !recording.paused) {
+  if (phrases.length) {
     stopVoice()
     return
   }
   if (modal.open && modal.dataset.kind === 'won')
     return speak(missions[id][0], missions[id][1], ...(total() === 18 ? [done] : []))
   if (view === 'map') return speak(say, ...games.map((g) => g.title))
-  if (state.won) return speak(say, r === 2 ? words.end : words.next)
+  if (state.won) return speak(...fala.ler(ask(), say, r === 2 ? words.end : words.next))
   const opts = Array.from(root.querySelectorAll('[data-voice]')).map((x) => x.dataset.voice)
-  speak(...new Set([row()[0], guide(), say, ...opts.filter(Boolean), ready() ? instruction() : '']))
+  speak(...fala.ler(row()[0], ask(), guide(), say, opts, instruction()))
 }
 function map() {
   stop()
@@ -862,10 +862,47 @@ function instruction() {
 }
 function hint() {
   if (id === 4 && state.stage) return msg.forwardHint
-  if (id === 2 && r === 2 && state.stage) return state.file === 'text' ? msg.wordHint : msg.needText
+  if (id === 2 && r === 2 && state.stage) return state.file === 'text' ? msg.wordHint : msg.textHint
   if (id === 3 && r === 2 && state.stage)
     return state.opened && targetPage() ? msg.compare : msg.sourceHint
   return row()[2]
+}
+/** As perguntas da rodada: a segunda aparece junto da primeira. */
+function ask() {
+  const s = state,
+    q = row()[1]
+  if (id === 1 && r > 0 && s.passed) return [q, msg.turn]
+  if (id === 2 && r === 2 && s.stage) return [fala.feita(q), msg.edit]
+  if (id === 3 && s.stage) return [q, s.opened && targetPage() ? msg.compare : msg.againSearch]
+  if (id === 4 && s.stage) return [fala.feita(q), msg.forward]
+  return [q]
+}
+/** O que falta fazer antes de testar ou conferir. */
+function falta() {
+  const s = state
+  if (id === 0)
+    return r === 2 ? 'Falta escolher a primeira ação.' : 'Falta escolher onde o robô para.'
+  if (id === 1) {
+    if (!r) return s.order.length ? msg.second : 'Falta escolher a primeira tarefa.'
+    return s.direction ? 'Falta escolher quando o sino toca.' : 'Falta escolher uma seta.'
+  }
+  if (id === 2) {
+    if (r === 1 && !s.fruit) return 'Falta escolher a fruta.'
+    if (r === 1) return s.files.length === 2 ? msg.one : msg.save
+    return s.stage && s.file ? 'Falta escolher a nova palavra.' : 'Falta abrir um arquivo.'
+  }
+  if (id === 3) {
+    if (s.opened) return targetPage() ? 'Falta marcar a resposta da página.' : msg.badSearch
+    if (s.found) return 'Falta abrir a página que a busca encontrou.'
+    if (!s.animal) return 'Falta escolher a ave.'
+    if (!s.topic) return 'Falta escolher o assunto.'
+    return 'Falta tocar em Buscar.'
+  }
+  if (id === 4)
+    return s.stage ? 'Falta escolher o que ainda aparece.' : 'Falta escolher quem pode ver a foto.'
+  if (!s.light) return 'Falta escolher a cor das luzes.'
+  if (r === 2 && !s.direction) return 'Falta escolher a direção.'
+  return s.target ? 'Falta escolher quando acender.' : 'Falta escolher onde o robô para.'
 }
 function program() {
   return id === 0 || id === 1 || id === 5
@@ -875,7 +912,7 @@ function guide() {
   if (id === 1 && r > 0 && s.direction)
     return s.passed ? (s.when ? msg.readyPair : msg.turn) : msg.pair
   if (id === 2 && r === 2 && s.stage && s.file === 'text') return s.verb ? msg.changed : msg.change
-  if (id === 2 && r === 2 && !s.stage && s.file === 'picture') return msg.colorHint
+  if (id === 2 && r !== 1 && !s.stage && s.file) return msg.verifyChoice
   if (id === 2 && r === 1 && s.files.length === 3) return msg.readyFiles
   if (id === 3 && s.choice) return msg.verifyChoice
   if (id === 3 && s.stage && s.opened && targetPage()) return msg.compare
@@ -900,12 +937,11 @@ function start(d) {
   say = guide()
   tone = ''
   render()
-  if (auto) speak(row()[0], say)
+  if (auto) speak(...fala.ler(row()[0], ask(), say))
   if (keyboard) root.querySelector('.stage h2')?.focus({ preventScroll: true })
 }
 function render() {
   const { won } = state,
-    ok = ready(),
     plan = program()
   root.className = 'play g' + id + ' r' + r + (busy ? ' running' : '')
   const focus = document.activeElement?.dataset?.go
@@ -924,7 +960,7 @@ function render() {
     ? cta('retry', saving ? 'Guardando…' : 'Tentar de novo', 'rotate-ccw', saving)
     : won
       ? cta('next', r === 2 ? words.end : words.next, 'arrow-right', busy)
-      : cta('check', instruction(), plan ? 'play' : 'check', busy || !ok)
+      : cta('check', instruction(), plan ? 'play' : 'check', busy)
   root.innerHTML =
     '<header>' +
     back() +
@@ -942,6 +978,13 @@ function render() {
       'btn hint',
       won || busy || pending ? 'disabled' : '',
     ) +
+    btn(
+      'exemplo',
+      'Ver exemplo',
+      icon('play') + '<span>Ver exemplo</span>',
+      'btn hint',
+      won || busy || pending ? 'disabled' : '',
+    ) +
     sound() +
     '</header><section class="stage"><h2 tabindex="-1">' +
     row()[0] +
@@ -951,8 +994,8 @@ function render() {
     tone +
     '">' +
     zappy(won ? 'celebrating' : tone ? 'thinking' : 'speaking') +
-    '<p role="status">' +
-    say +
+    '<p>' +
+    fala.balao(ask(), say, tone) +
     '</p><div class="space"></div>' +
     '<div class="actions">' +
     replay +
@@ -984,8 +1027,9 @@ function feedback(t, kind = 'tip', speakIt = true) {
   say = t
   tone = kind
   render()
-  if (speakIt && auto) speak(t)
+  if (speakIt && auto) speak(...[].concat(t))
 }
+const exemplo = () => game().exemplos[r]
 // O manifesto registra a escolha autoral primeiro nas ordens livres.
 // A fruta e a luz serão recuperadas pelo identificador da etapa.
 function answer(game, round, s) {
@@ -1063,7 +1107,8 @@ port.onmessage = ({ data: reply }) => {
 function result(err = '') {
   busy = false
   if (err) {
-    feedback(err, 'oops')
+    const etapa = id + '.' + r + '.' + (state.stage || state.passed)
+    feedback(fala.engano(etapa, err, hint(), exemplo()), 'oops')
     if (keyboard)
       (
         root.querySelector('.stage .opt:not(:disabled)') ||
@@ -1181,8 +1226,14 @@ function handle(command) {
     draft()
     return feedback(hint())
   }
+  if (cmd === 'exemplo') {
+    state.helped = true
+    draft()
+    return feedback(exemplo())
+  }
   if (cmd === 'check') {
     if (ready()) check()
+    else feedback(falta(), '')
     return
   }
   if (cmd === 'reset') {
@@ -1250,6 +1301,8 @@ const marks = {
   left: 'arrow-left',
   right: 'arrow-right',
   last: 'flag',
+  before: 'arrow-left',
+  road: 'arrow-right',
   each: 'repeat-2',
   pass: 'users',
   back: 'arrow-right-left',
@@ -1391,7 +1444,10 @@ function plans() {
       title('Meu plano', true) +
       (r === 2
         ? block('1 · Antes de andar', options(['walk', 'look'], s.step))
-        : block('1 · Andar até…', options(r ? ['two', 'bell'] : ['bell', 'flag'], s.target))) +
+        : block(
+            '1 · Andar até…',
+            options(r ? ['two', 'bell'] : ['bell', 'flag', 'road'], s.target),
+          )) +
       '<div class="fixed">' +
       (r === 2 ? icon('repeat-2') + 'Até o sino ' + icon('arrow-right') : '') +
       fig('ring') +
@@ -1424,7 +1480,7 @@ function plans() {
               'btn reset swapDir',
             ) +
             '</div>' +
-            block('Quando tocar?', options(['each', 'last'], s.when))
+            block('Quando tocar?', options(['each', 'last', 'before'], s.when))
           : block('Andar até o sino', options(['left', 'right'], s.direction)) +
             '<div class="fixed nextRole">' +
             icon('users') +
@@ -1440,9 +1496,13 @@ function plans() {
           : '') +
       block(
         'Andar até…',
-        options(r === 1 ? ['two', 'star'] : ['star', 'flag'], s.target, r === 2 ? 'inline' : ''),
+        options(
+          r === 0 ? ['star', 'flag', 'road'] : r === 1 ? ['two', 'star'] : ['star', 'flag'],
+          s.target,
+          r === 2 ? 'inline' : '',
+        ),
       ) +
-      (r ? block('Acender', options(['last', 'each'], s.when, 'inline')) : '')
+      (r ? block('Acender', options(['last', 'each', 'before'], s.when, 'inline')) : '')
   return field() + '<section class="work">' + out + '</section>'
 }
 const extension = { sound: 'MP3', picture: 'PNG', text: 'TXT' }
@@ -1495,7 +1555,11 @@ function story() {
               : '<span>' + stories[fruit || 'apple'] + '</span>'
             : '') +
           '</div>'
-        : drawing
+        : r === 2 && !s.stage && !file
+          ? '<div class="paper">' +
+            icon('file-text') +
+            '<strong>Escolha um arquivo para abrir</strong></div>'
+          : drawing
   return (
     '<section class="fileview">' +
     content +
@@ -1550,12 +1614,7 @@ function story() {
                     '</small>' +
                     (r === 1 && s.files.includes(k) ? '<i>' + icon('check') + '</i>' : ''),
                   'btn opt ' + (k === file ? 'on ' : '') + k,
-                  'data-voice="' +
-                    words[k] +
-                    '" aria-pressed="' +
-                    (file === k) +
-                    '" ' +
-                    (!fruit ? 'disabled' : ''),
+                  'data-voice="' + words[k] + '" aria-pressed="' + (file === k) + '"',
                 ),
               )
               .join('') +
@@ -1701,7 +1760,7 @@ function search() {
           words.find,
           icon('search') + words.find,
           'btn sunny',
-          'data-voice="Buscar" ' + (a && k ? '' : 'disabled'),
+          'data-voice="Buscar"',
         )
       : !both && (s.found || a)
         ? pick('more', false, 'againSearch')
@@ -1823,6 +1882,8 @@ function move(cmd, k) {
   const s = state
   if (cmd === 'hear') return playStory(s.fruit || 'apple')
   if (cmd !== 'pick') return
+  if (k === 'find' && !(s.animal && s.topic)) return feedback(falta(), '')
+  if (id === 2 && r === 1 && !s.fruit && !fruitKeys.includes(k)) return feedback(falta(), '')
   let talk = words[k],
     extra = ''
   clearRun()
@@ -1832,8 +1893,8 @@ function move(cmd, k) {
       s.direction = k
       if (id === 1) extra = msg.pair
     }
-    if (['last', 'each'].includes(k)) s.when = k
-    if (['bell', 'star', 'flag', 'two'].includes(k)) s.target = k
+    if (['last', 'each', 'before'].includes(k)) s.when = k
+    if (['bell', 'star', 'flag', 'two', 'road'].includes(k)) s.target = k
     if (['look', 'walk'].includes(k)) s.step = k
     if (['go', 'ring'].includes(k)) {
       s.order = s.order.filter((v) => v !== k)
@@ -1916,7 +1977,7 @@ async function check(replay = false) {
       s.stage = 1
       s.file = ''
       draft()
-      return feedback(msg.edit)
+      return feedback(msg.edit, 'yes')
     }
     return result(s.file === 'text' ? '' : msg.needText)
   }
@@ -1927,7 +1988,7 @@ async function check(replay = false) {
       clearLookup()
       s.stage = 1
       draft()
-      return feedback(msg.againSearch)
+      return feedback(msg.againSearch, 'yes')
     }
     return result()
   }
@@ -1937,7 +1998,7 @@ async function check(replay = false) {
       s.stage = 1
       s.choice = ''
       draft()
-      return feedback(msg.forward)
+      return feedback(msg.forward, 'yes')
     }
     if (r && !s.covered) return result(r === 1 ? msg.leo : msg.address)
     return result(
@@ -1962,9 +2023,10 @@ async function check(replay = false) {
   const first = id === 1 && !r && s.order[0] === 'ring'
   const direction = s.direction === 'left' ? -1 : 1
   let goal = s.target === 'flag' ? flagPos() : s.target === 'two' ? 2 : dest()
-  if (s.step === 'walk') goal = 4
+  if (s.step === 'walk' || s.target === 'road') goal = 4
   const wrongSide = direction * (goal - s.pos) < 0
-  if (first) {
+  const before = !route && s.when === 'before'
+  if (first || before) {
     s.bells++
     note(875)
     render()
@@ -1986,11 +2048,11 @@ async function check(replay = false) {
     busy = false
     s.passed = true
     draft()
-    feedback(msg.turn)
+    feedback(msg.turn, 'yes')
     if (keyboard) root.querySelector('.opts .opt')?.focus({ preventScroll: true })
     return
   }
-  if (!wrongSide && !first && s.when !== 'each' && s.step !== 'walk') {
+  if (!wrongSide && !first && !before && s.when !== 'each' && s.step !== 'walk') {
     s.bells = 1
     note(880)
     render()
@@ -2005,7 +2067,16 @@ async function check(replay = false) {
   if (first) return result(msg.order)
   if (wrongSide) return result(msg.other)
   if (!stop)
-    return result(s.step === 'walk' ? msg.early : s.target === 'two' ? msg.short : msg.wrong)
+    return result(
+      s.step === 'walk'
+        ? msg.early
+        : s.target === 'two'
+          ? msg.short
+          : s.target === 'road'
+            ? msg.past
+            : msg.wrong,
+    )
+  if (before) return result(id === 5 ? msg.before : msg.beforeRing)
   if (s.bells !== 1) return result(id === 5 ? msg.light : msg.too)
   result()
 }

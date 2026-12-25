@@ -116,7 +116,7 @@
                       "steps": [
                         {
                           "id": "bloco-0",
-                          "label": "Incluir vizinhos inéditos"
+                          "label": "Pôr na fila os vizinhos ainda não visitados"
                         },
                         {
                           "id": "bloco-1",
@@ -916,9 +916,9 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A última vaga Dois pedidos chegam quase juntos. Monte uma operação indivisível para reservar a vaga sem vender duas vezes.",
+                    "prompt": "A última vaga Dois pedidos chegam quase juntos. Monte a reserva de um jeito que ninguém entre no meio e a vaga não seja vendida duas vezes.",
                     "hints": [
-                      "Bloqueie o acesso, confira e atualize o saldo na mesma operação. Depois libere."
+                      "Se as duas bilheterias olharem a vaga ao mesmo tempo, o que cada uma vai ver?"
                     ],
                     "kind": "ordering",
                     "config": {
@@ -1215,7 +1215,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Conecte ao painel Um módulo simulado recebe a média e a cobertura. Escolha o pacote e a conclusão que os dados sustentam. Enviar ao painel / Alcance da média",
+                    "prompt": "Conecte ao painel O painel mostra a média e quantas leituras deram certo. O que ele deve mostrar? E a média vale para onde? Enviar ao painel / Alcance da média",
                     "hints": [
                       "Duas medições no pátio representam um lugar e um período limitados."
                     ],
@@ -1224,19 +1224,19 @@
                       "choices": [
                         {
                           "id": "plano-0-0",
-                          "label": "15 · 3 de 3 / Cidade inteira"
+                          "label": "Média 15, com 3 de 3 leituras / Cidade inteira"
                         },
                         {
                           "id": "plano-0-1",
-                          "label": "15 · 3 de 3 / Pátio · período lido"
+                          "label": "Média 15, com 3 de 3 leituras / Pátio · período lido"
                         },
                         {
                           "id": "plano-1-0",
-                          "label": "15 · 2 de 3 / Cidade inteira"
+                          "label": "Média 15, com 2 de 3 leituras / Cidade inteira"
                         },
                         {
                           "id": "plano-1-1",
-                          "label": "15 · 2 de 3 / Pátio · período lido"
+                          "label": "Média 15, com 2 de 3 leituras / Pátio · período lido"
                         }
                       ]
                     },
@@ -1774,7 +1774,9 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Refaça a publicação Configure um gráfico de barras para as famílias com escala proporcional e um título que os registros confirmam. Início do eixo / Título para publicação",
-                    "hints": ["Mostre as entradas de sexta e sábado e comece as barras no zero."],
+                    "hints": [
+                      "Compare a altura das barras com os números 100 e 110. O desenho exagera? E o que a portaria contou: fãs ou entradas?"
+                    ],
                     "kind": "choice",
                     "config": {
                       "choices": [
@@ -1807,11 +1809,11 @@
                     "solution": {
                       "answerId": "plano-0-1",
                       "feedbackByChoiceId": {
-                        "plano-0-0": "Mostre as entradas de sexta e sábado e comece as barras no zero.",
-                        "plano-1-0": "Mostre as entradas de sexta e sábado e comece as barras no zero.",
-                        "plano-1-1": "Mostre as entradas de sexta e sábado e comece as barras no zero.",
-                        "plano-2-0": "Mostre as entradas de sexta e sábado e comece as barras no zero.",
-                        "plano-2-1": "Mostre as entradas de sexta e sábado e comece as barras no zero."
+                        "plano-0-0": "Compare a altura das barras com os números 100 e 110. O desenho exagera? E o que a portaria contou: fãs ou entradas?",
+                        "plano-1-0": "Compare a altura das barras com os números 100 e 110. O desenho exagera? E o que a portaria contou: fãs ou entradas?",
+                        "plano-1-1": "Compare a altura das barras com os números 100 e 110. O desenho exagera? E o que a portaria contou: fãs ou entradas?",
+                        "plano-2-0": "Compare a altura das barras com os números 100 e 110. O desenho exagera? E o que a portaria contou: fãs ou entradas?",
+                        "plano-2-1": "Compare a altura das barras com os números 100 e 110. O desenho exagera? E o que a portaria contou: fãs ou entradas?"
                       },
                       "explanation": "A escala preserva a proporção e o título diz quem foi contado e quando."
                     }
@@ -2279,19 +2281,19 @@
                       "choices": [
                         {
                           "id": "plano-0-0",
-                          "label": "Exibir só a nota / Curadoria regional"
+                          "label": "Exibir só a nota / Oficinas escolhidas pela região"
                         },
                         {
                           "id": "plano-0-1",
-                          "label": "Exibir só a nota / Traduzir só os hits"
+                          "label": "Exibir só a nota / Só as mais famosas, traduzidas"
                         },
                         {
                           "id": "plano-1-0",
-                          "label": "Revisão humana / Curadoria regional"
+                          "label": "Revisão humana / Oficinas escolhidas pela região"
                         },
                         {
                           "id": "plano-1-1",
-                          "label": "Revisão humana / Traduzir só os hits"
+                          "label": "Revisão humana / Só as mais famosas, traduzidas"
                         }
                       ]
                     },
@@ -2484,9 +2486,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Antes da primeira tela Ordene as etapas que tornam possível o uso de um tablet na mostra.",
-                    "hints": [
-                      "Os materiais precisam existir antes da fabricação das peças. Só então o aparelho é montado e transportado."
-                    ],
+                    "hints": ["Escolha uma etapa e pergunte: o que precisa existir antes dela?"],
                     "kind": "ordering",
                     "config": {
                       "steps": [
@@ -2579,7 +2579,7 @@
                     "version": 1,
                     "prompt": "Depois da mostra Escolha o que fazer com os dois aparelhos. Preserve os dados pessoais e evite riscos durante o descarte. Tablet seguro e atualizado / Bateria estufada",
                     "hints": [
-                      "Reutilize o que está seguro. Uma bateria danificada requer assistência especializada, sem manuseio pela criança."
+                      "Reaproveite o que está seguro. Bateria estufada pode pegar fogo: não toque nela e peça ajuda."
                     ],
                     "kind": "choice",
                     "config": {
@@ -2605,9 +2605,9 @@
                     "solution": {
                       "answerId": "plano-0-1",
                       "feedbackByChoiceId": {
-                        "plano-0-0": "Reutilize o que está seguro. Uma bateria danificada requer assistência especializada, sem manuseio pela criança.",
-                        "plano-1-0": "Reutilize o que está seguro. Uma bateria danificada requer assistência especializada, sem manuseio pela criança.",
-                        "plano-1-1": "Reutilize o que está seguro. Uma bateria danificada requer assistência especializada, sem manuseio pela criança."
+                        "plano-0-0": "Reaproveite o que está seguro. Bateria estufada pode pegar fogo: não toque nela e peça ajuda.",
+                        "plano-1-0": "Reaproveite o que está seguro. Bateria estufada pode pegar fogo: não toque nela e peça ajuda.",
+                        "plano-1-1": "Reaproveite o que está seguro. Bateria estufada pode pegar fogo: não toque nela e peça ajuda."
                       },
                       "explanation": "O tablet seguro pode voltar ao uso após a limpeza de dados. Um adulto deve acionar assistência especializada para a bateria."
                     }

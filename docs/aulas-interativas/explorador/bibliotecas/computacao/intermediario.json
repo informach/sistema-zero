@@ -865,9 +865,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "O assobio da estação Ligue a entrada que capta o assobio e a saída que permite ouvi-lo.",
-                    "hints": [
-                      "O microfone capta sons. O alto-falante toca o que veio do computador."
-                    ],
+                    "hints": ["Qual peça ouve o assobio? E qual peça faz a gente ouvir de novo?"],
                     "kind": "choice",
                     "config": {
                       "choices": [
@@ -892,9 +890,9 @@
                     "solution": {
                       "answerId": "mic-out",
                       "feedbackByChoiceId": {
-                        "key-out": "O microfone capta sons. O alto-falante toca o que veio do computador.",
-                        "mic-off": "O microfone capta sons. O alto-falante toca o que veio do computador.",
-                        "key-off": "O microfone capta sons. O alto-falante toca o que veio do computador."
+                        "key-out": "Qual peça ouve o assobio? E qual peça faz a gente ouvir de novo?",
+                        "mic-off": "Qual peça ouve o assobio? E qual peça faz a gente ouvir de novo?",
+                        "key-off": "Qual peça ouve o assobio? E qual peça faz a gente ouvir de novo?"
                       },
                       "explanation": "O assobio entrou pelo microfone e saiu pelo alto-falante."
                     }
@@ -1066,7 +1064,9 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Qual carimbo anuncia a festa “Passeio de trem”?",
-                    "hints": ["O trem convida para o passeio. O robô convida para a dança."],
+                    "hints": [
+                      "Olhe os dois carimbos. Qual desenho conta a festa que você escolheu?"
+                    ],
                     "kind": "choice",
                     "config": {
                       "choices": [
@@ -1083,7 +1083,7 @@
                     "solution": {
                       "answerId": "ride",
                       "feedbackByChoiceId": {
-                        "dance": "O trem convida para o passeio. O robô convida para a dança."
+                        "dance": "Olhe os dois carimbos. Qual desenho conta a festa que você escolheu?"
                       },
                       "explanation": "O desenho já conta qual é a festa. Agora vamos colocar palavras."
                     }
@@ -1200,7 +1200,9 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Qual carimbo anuncia a festa “Dança do robô”?",
-                    "hints": ["O trem convida para o passeio. O robô convida para a dança."],
+                    "hints": [
+                      "Olhe os dois carimbos. Qual desenho conta a festa que você escolheu?"
+                    ],
                     "kind": "choice",
                     "config": {
                       "choices": [
@@ -1217,7 +1219,7 @@
                     "solution": {
                       "answerId": "dance",
                       "feedbackByChoiceId": {
-                        "ride": "O trem convida para o passeio. O robô convida para a dança."
+                        "ride": "Olhe os dois carimbos. Qual desenho conta a festa que você escolheu?"
                       },
                       "explanation": "O desenho já conta qual é a festa. Agora vamos colocar palavras."
                     }
@@ -1472,7 +1474,9 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Apareceu um aviso estranho Um prêmio surpresa pede um toque. Escolha uma ação segura.",
-                    "hints": ["Antes de responder a uma surpresa, procure um adulto de confiança."],
+                    "hints": [
+                      "Você conhece quem mandou o prêmio? O que dá para fazer antes de tocar?"
+                    ],
                     "kind": "choice",
                     "config": {
                       "choices": [
@@ -1489,7 +1493,7 @@
                     "solution": {
                       "answerId": "adult",
                       "feedbackByChoiceId": {
-                        "prize": "Antes de responder a uma surpresa, procure um adulto de confiança."
+                        "prize": "Você conhece quem mandou o prêmio? O que dá para fazer antes de tocar?"
                       },
                       "explanation": "Você parou e pediu ajuda sem abrir o prêmio."
                     }
@@ -1508,7 +1512,7 @@
                     "version": 1,
                     "prompt": "Um pedido estranho O jogo pediu o endereço da Bia. Proteja a Bia e deixe o tablet pronto para outra pessoa.",
                     "hints": [
-                      "Não informe onde a Bia mora. Chame um adulto de confiança e depois encerre a conta."
+                      "O endereço conta onde a Bia mora. Quem pode ajudar quando um jogo pede isso?"
                     ],
                     "kind": "ordering",
                     "config": {

@@ -873,17 +873,78 @@ function instruction() {
   if (t === 'voice' && !initial.narracao) return cues.silentVoice
   return row()[1]
 }
+/** As perguntas da rodada: a segunda aparece junto da primeira. */
+function ask() {
+  const t = kind(),
+    s = state,
+    q = t === 'voice' && !initial.narracao ? cues.silentVoice : row()[1]
+  const depois =
+    t === 'rain' && s.eq
+      ? cues.dry
+      : t === 'decode' && s.read
+        ? cues.read
+        : t === 'choose' && s.mode
+          ? cues.paint
+          : t === 'repair' && s.started
+            ? cues.walkAgain
+            : ''
+  return depois ? [fala.feita(q), depois] : [q]
+}
+/** A pergunta, as alternativas e o recado. */
 function narrate() {
-  if (state.correct) return speak(resultLine())
-  const options = [...root.querySelectorAll('.opt:enabled,.doit:enabled')].map((el) =>
+  if (state.correct) return speak(...fala.ler(ask(), say))
+  const nomes = [...root.querySelectorAll('.opt:enabled,.doit:enabled')].map((el) =>
     el.getAttribute('aria-label'),
   )
-  if (tone === 'tip' || tone === 'error') return speak(say)
-  if (kind() === 'voice' && state.card) return speak(cues[state.card], say, cues.send)
-  if (needsDemo()) return speak(say, kind() === 'gesture' ? cues.showGesture : cues.tapBoard)
-  if (['order', 'fix'].includes(kind()) && state.picks.length === 3) return speak(say, ...options)
-  speak(say, ...options)
+  speak(...fala.ler(ask(), kind() === 'voice' && cues[state.card], nomes, say))
 }
+// "Veja como joga" de cada parada.
+const pecaDaDemo = (k) =>
+  '<div class="pickable opt">' + tile(k) + '<span>' + label[k] + '</span></div>'
+const demos = [
+  {
+    pecas: ['sand'],
+    cenas: [
+      () => canvas(river({}, 'compare')),
+      () => canvas(river({ used: ['sand'], arrived: true }, 'compare')),
+    ],
+    passos: [[0, 'Toque em uma figura e veja aonde ela leva!', 1]],
+  },
+  {
+    pecas: ['flower'],
+    cenas: [
+      () => canvas(garden({}, 'gates')),
+      () => canvas(garden({ used: ['flower'], arrived: true }, 'gates')),
+    ],
+    passos: [[0, 'Toque em uma figura e veja o que acontece!', 1]],
+  },
+  {
+    pecas: ['enter'],
+    cenas: [
+      () => canvas(doorway({ phase: 0 })),
+      () => canvas(house(false, false) + sign(403, 212, 'bell', 0.79) + walker(240, 317)),
+    ],
+    passos: [[0, 'Toque em uma figura e veja se ela funciona!', 1]],
+  },
+  {
+    pecas: ['clap'],
+    cenas: [
+      () => canvas(signals({}, 'gesture')),
+      () => canvas(signals({ gesture: 'clap' }, 'gesture')),
+    ],
+    passos: [[0, 'Toque em um sinal. Ele aparece para a Bia!', 1]],
+  },
+  {
+    pecas: ['star'],
+    cenas: [() => canvas(tablet({}, 'stamp')), () => canvas(tablet({ card: 'star' }, 'stamp'))],
+    passos: [[0, 'Toque no desenho. Ele aparece na tela!', 1]],
+  },
+  {
+    pecas: ['star'],
+    cenas: [() => canvas(secret({}, 'lock')), () => canvas(secret({ used: ['star'] }, 'lock'))],
+    passos: [[0, 'Toque em uma figura. Ela vai para o cofre!', 1]],
+  },
+]
 function opt(k) {
   const done = state.used.includes(k)
   return btn(
@@ -1121,7 +1182,7 @@ function render() {
     save()
   }
   root.innerHTML = `${topBar(r + (right ? 1 : 0))}
- <div class="prompt">${btn('repeat', right ? 'Ouvir o resultado' : 'Ouvir a pergunta de novo', zappy(right ? 'celebrating' : tone === 'error' ? 'thinking' : 'speaking'), 'mascot')}<div class="bubble ${tone}" role="status" aria-live="polite" aria-atomic="true">${say}</div></div>
+ <div class="prompt">${btn('repeat', right ? 'Ouvir o resultado' : 'Ouvir a pergunta de novo', zappy(right ? 'celebrating' : tone === 'error' ? 'thinking' : 'speaking'), 'mascot')}${balao()}</div>
  <section aria-label="Rodada ${r + 1} de 3" class="panel playground ${tone === 'tip' ? 'hintA' : ''} ${right ? 'win' : ''}"><div class="inner" ${busy || right ? 'inert' : ''}>${stageContent()}</div>${right ? '<div class="earned">' + star(true) + '</div>' : ''}</section>
  <footer class="actions">${right ? btn('next', r === 2 ? 'Ver as estrelas' : 'Próxima rodada', (r === 2 ? 'Ver as estrelas' : 'Próxima rodada') + icon('arrow-right'), 'btn primary big') : btn('hint', 'Dica', icon('lightbulb') + '<span>Dica</span>', 'btn sunny') + btn('restart', 'Recomeçar', icon('rotate-ccw') + '<span>Recomeçar</span>', 'btn rose')}</footer>`
   if (saving || pending) {
@@ -1225,8 +1286,8 @@ function tip() {
   if (t === 'gesture' && s.gesture) return cues.gestureTip
   if ((t === 'draw' && s.drawing) || hasInk()) return cues.stampTip
   if (t === 'decode') return s.read ? cues.leg : cues.legHint
-  if (t === 'choose' && s.mode) return s.card ? cues.swapDraw : cues.paint
-  if (t === 'voice' && !initial.narracao) return cues.silentVoice
+  if (t === 'choose' && s.mode) return s.card ? cues.swapDraw : cues.paintTip
+  if (t === 'voice' && !initial.narracao) return cues.silentTip
   if (t === 'voice' && s.card) return cues.voiceTip
   if (t === 'stamp' && s.printed) return cues.swapDraw
   return row()[2]
@@ -1320,7 +1381,7 @@ function handle(action) {
       return
     }
     auto = true
-    if (view === 'intro') speak(game().t, say)
+    if (view === 'intro') demonstrar([game().t, say], 'Vamos!')
     else if (view === 'map') speak(say, ...games.map((g) => g.t))
     else if (view === 'game') narrate()
     else speak(say)
@@ -1329,12 +1390,7 @@ function handle(action) {
   if (cmd === 'repeat' && pending) return speak(say)
   if (cmd === 'repeat') {
     auto = true
-    if (state.correct) return speak(resultLine())
-    if (busy) return
-    say = instruction()
-    tone = ''
-    render()
-    narrate()
+    if (!busy) narrate()
     return
   }
   stopVoice()
@@ -1356,6 +1412,7 @@ function handle(action) {
     r = 0
     return start()
   }
+  if (cmd === 'demo' && view === 'intro') return demonstrar([], 'Vamos!')
   if (cmd === 'play' || cmd === 'restart') {
     if (cmd === 'restart') {
       data.drafts[id] = { r, helped: !!state.helped }

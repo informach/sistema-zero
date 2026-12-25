@@ -103,7 +103,7 @@
                     "version": 1,
                     "prompt": "Do campo ao código Associe cada campo a uma regra. O gerador deve aceitar o título Horta e rejeitar um título vazio e 2,5 vagas.",
                     "hints": [
-                      "Uma contagem aceita números inteiros. Um texto obrigatório precisa ter conteúdo."
+                      "Teste a palavra Horta em cada regra. Alguma delas recusaria esse título?"
                     ],
                     "kind": "choice",
                     "config": {
@@ -125,8 +125,8 @@
                     "solution": {
                       "answerId": "plano-1-0",
                       "feedbackByChoiceId": {
-                        "plano-0-1": "Uma contagem aceita números inteiros. Um texto obrigatório precisa ter conteúdo.",
-                        "plano-1-1": "Uma contagem aceita números inteiros. Um texto obrigatório precisa ter conteúdo."
+                        "plano-0-1": "Teste a palavra Horta em cada regra. Alguma delas recusaria esse título?",
+                        "plano-1-1": "Teste a palavra Horta em cada regra. Alguma delas recusaria esse título?"
                       },
                       "explanation": "Você programou um gerador. Cada descrição agora produz uma instrução de validação."
                     }
@@ -832,7 +832,7 @@
                     "version": 1,
                     "prompt": "Plano de investigação Ordene as tarefas da mostra. Cada entrega precisa ficar pronta antes da tarefa que a utiliza.",
                     "hints": [
-                      "O programa precisa da faixa de umidade. A comparação precisa de um programa funcionando."
+                      "Leia a coluna Precisa de. Qual tarefa não espera nenhuma outra desta lista?"
                     ],
                     "kind": "ordering",
                     "config": {
@@ -911,7 +911,7 @@
                     "version": 1,
                     "prompt": "Prazo revisto A sonda atrasou um dia. Restam três dias, sem tarefas paralelas. Ajuste o plano e responda à revisão simulada.",
                     "hints": [
-                      "O teste de segurança e a análise precisam continuar. Qual entrega é opcional?"
+                      "Leia o pedido de Lia. Ele tem duas partes. Qual tarefa não ajuda em nenhuma delas?"
                     ],
                     "kind": "choice",
                     "config": {
@@ -933,8 +933,8 @@
                     "solution": {
                       "answerId": "plano-2-1",
                       "feedbackByChoiceId": {
-                        "plano-2-0": "O teste de segurança e a análise precisam continuar. Qual entrega é opcional?",
-                        "plano-0-1": "O teste de segurança e a análise precisam continuar. Qual entrega é opcional?"
+                        "plano-2-0": "Leia o pedido de Lia. Ele tem duas partes. Qual tarefa não ajuda em nenhuma delas?",
+                        "plano-0-1": "Leia o pedido de Lia. Ele tem duas partes. Qual tarefa não ajuda em nenhuma delas?"
                       },
                       "explanation": "O plano cabe em três dias. O registro explica por que a animação foi adiada."
                     }
@@ -1640,9 +1640,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Publicar no aparelho Visite as duas telas da prévia. Confira a navegação e escolha um destino permitido para publicar a mostra neste aparelho.",
-                    "hints": [
-                      "A voz foi autorizada apenas para a sala local. Teste também o caminho de volta."
-                    ],
+                    "hints": ["Abra as duas telas e procure até onde a voz pode ser usada."],
                     "kind": "choice",
                     "config": {
                       "choices": [
@@ -1659,7 +1657,7 @@
                     "solution": {
                       "answerId": "plano-1",
                       "feedbackByChoiceId": {
-                        "plano-0": "A voz foi autorizada apenas para a sala local. Teste também o caminho de volta."
+                        "plano-0": "Abra as duas telas e procure até onde a voz pode ser usada."
                       },
                       "explanation": "A mostra está nesta sala local. Abra pelo mapa, confira as duas telas ou baixe um cartaz sem o áudio."
                     }

@@ -430,7 +430,7 @@ function restore(d) {
   } else if (!valid(d.list, 3, 2) || new Set(d.list).size !== d.list.length) return
   for (const key of ['rows', 'cols', 'page', 'focus', 'picks', 'seen', 'tests', 'bits', 'list'])
     v[key] = d[key]
-  for (const key of ['helped', 'net', 'current', 'sound']) v[key] = d[key] === true
+  for (const key of ['helped', 'net', 'current', 'sound', 'achou']) v[key] = d[key] === true
   if (id === 6 && r === 2) v.custom = safeTitle(d.custom)
   return v
 }
@@ -512,10 +512,16 @@ function listen() {
   if (modal.open) return speak(asks[id])
   if (id < 0)
     return speak(title, total() === 30 ? msg.end : total() ? msg.resume : msg.intro, ...groups)
-  if (s.won) return speak(say)
-  if (s.page >= 0 && sources[id]?.[r] && !tone)
-    return speak(...sources[id][r][s.page].slice(2), row()[1])
-  speak(...new Set([row()[0], row()[1], say]))
+  if (s.won) return speak(...fala.ler(ask(), say))
+  speak(
+    ...fala.ler(
+      row()[0],
+      ask(),
+      sources[id]?.[r]?.[s.page]?.slice(2),
+      fala.opcoes(root.querySelector('.arena')),
+      say,
+    ),
+  )
 }
 const listenBtn = () =>
   !initial.narracao ? '' : tool('listen', 'Ouvir', 'volume-2', 'sunny listen', busy)
@@ -646,7 +652,7 @@ function render() {
           'main',
           busy,
         )
-      : btn('check', actionText(), icon(actionIcon()) + actionText(), 'main', busy || !ready())
+      : btn('check', actionText(), icon(actionIcon()) + actionText(), 'main', busy)
   root.className = 'play adv' + id + ' round' + r + (done ? ' won' : '')
   root.innerHTML =
     '<header>' +
@@ -660,13 +666,8 @@ function render() {
     '</h1></div>' +
     counter(r + (done ? 1 : 0), !done) +
     '<div class="tools">' +
-    tool(
-      'hint',
-      say === row()[2] ? 'Tarefa' : 'Dica',
-      say === row()[2] ? 'clipboard-check' : 'lightbulb',
-      'hint',
-      busy || done || !!pending,
-    ) +
+    tool('hint', 'Dica', 'lightbulb', 'hint', busy || done || !!pending) +
+    tool('exemplo', 'Ver exemplo', 'play', 'hint', busy || done || !!pending) +
     listenBtn() +
     '</div></header><section class="stage"><h2 tabindex="-1">' +
     row()[0] +
@@ -674,10 +675,10 @@ function render() {
     challenge() +
     '</div></section><footer>' +
     zappy(done ? 'celebrating' : tone ? 'thinking' : 'speaking') +
-    '<p role="status" class="bubble ' +
+    '<p class="bubble ' +
     tone +
     '">' +
-    say +
+    fala.balao(ask(), say, tone) +
     '</p><div class="actions">' +
     (again ? tool('again', 'Rever', 'rotate-ccw', '', busy) : '') +
     (done && (id === 6 || id === 9) && r === 2 ? tool('file:' + id, 'Baixar', 'download') : '') +
@@ -685,7 +686,6 @@ function render() {
     '</div></footer>'
   if (done || busy || pending)
     for (const b of root.querySelectorAll('.stage button')) b.disabled = true
-  if (tone === 'oops') root.querySelector('.bubble').setAttribute('role', 'alert')
   if (error === 'sound') root.querySelector('.soundTest')?.classList.add('bad')
   if (!busy && keyboard && !prev && (done || tone === 'oops')) {
     const dest = done
@@ -708,11 +708,12 @@ function feedback(t, kind = 'tip', read = true) {
   say = t
   tone = kind
   render()
-  if (read && data.auto) speak(t)
+  if (read && data.auto) speak(...[].concat(t))
 }
+const exemplo = () => games[id].exemplos[r]
 function fail(t, e = -1) {
   error = e
-  feedback(t, 'oops')
+  feedback(fala.engano(id + '.' + r + '.' + s.achou, t, dica(), exemplo()), 'oops')
 }
 // Os títulos e as ilustrações são locais. A tentativa registra somente a decisão pedagógica.
 function answer(i, j, state) {
@@ -980,10 +981,17 @@ function act(cmd) {
     s.helped = true
     draft()
     error = -1
-    return tone === 'tip' && say === row()[2] ? feedback(row()[1], '') : feedback(row()[2])
+    return feedback(dica())
+  }
+  if (k === 'exemplo') {
+    s.helped = true
+    draft()
+    error = -1
+    return feedback(exemplo())
   }
   if (k === 'check') {
-    if (ready()) check()
+    if (!ready()) return feedback(falta(), 'info')
+    check()
     return
   }
   error = -1
@@ -994,7 +1002,7 @@ function act(cmd) {
   draft()
   render()
   if (speaking) voiceUI(true)
-  if (data.auto && tone) speak(say)
+  if (data.auto && tone) speak(...[].concat(say))
 }
 document.addEventListener('click', (e) => {
   const b = e.target.closest('button[data-go]')
@@ -1351,6 +1359,7 @@ const fresh = (round = r) => ({
   current: false,
   tests: [-1, -1],
   sound: false,
+  achou: false,
   custom: '',
 })
 const tileSet = [
@@ -1456,7 +1465,6 @@ function assign(values, fields, ics) {
           t + ', ' + (values[s.picks[i]] || 'sem resposta'),
           '<b>' + t + '</b><span>' + (values[s.picks[i]] || '＋') + '</span>',
           'target ' + (error === 'p' + i ? 'bad' : ''),
-          s.focus < 0,
         ),
       ),
     ),
@@ -1532,31 +1540,34 @@ function views() {
                 (s.focus === i ? ' · ' + (i % 2 ? 'B' : 'A') + (1 + Math.floor(i / 2)) : ''),
               s.focus === i,
               error === i ? 'bad' : '',
+              s.achou,
             ),
         ),
       ) +
       '</div>',
     'Rede de caminhos',
-    '<div class="graph"><b>Entrada</b>' +
-      icon('arrow-right') +
-      '<div class="branches">' +
-      ['Jardim', 'Livros']
-        .map(
-          (t, i) =>
-            '<span class="' +
-            (s.picks[0] === i ? 'chosenStop' : '') +
-            '"><b>' +
-            t +
-            '</b>' +
-            icon('arrow-right') +
-            '<b>' +
-            (i ? 'Saída' : 'Arte') +
-            '</b></span>',
-        )
-        .join('') +
-      '</div>' +
-      '</div>' +
-      pair(0, 'Parada entre Entrada e Arte', ['Jardim', 'Livros']),
+    !s.achou
+      ? note('Primeiro, ache Arte na grade.', 'layout-grid')
+      : '<div class="graph"><b>Entrada</b>' +
+          icon('arrow-right') +
+          '<div class="branches">' +
+          ['Jardim', 'Livros']
+            .map(
+              (t, i) =>
+                '<span class="' +
+                (s.picks[0] === i ? 'chosenStop' : '') +
+                '"><b>' +
+                t +
+                '</b>' +
+                icon('arrow-right') +
+                '<b>' +
+                (i ? 'Saída' : 'Arte') +
+                '</b></span>',
+            )
+            .join('') +
+          '</div>' +
+          '</div>' +
+          pair(0, 'Parada entre Entrada e Arte', ['Jardim', 'Livros']),
   )
 }
 const visitors = ['Léo', 'Bia', 'Dani']
@@ -1963,6 +1974,9 @@ function challenge() {
     audit,
   ][id]()
 }
+/** As perguntas da rodada. Achar Arte na grade abre a segunda, sobre o caminho. */
+const ask = () => (id === 1 && r === 2 && s.achou ? [fala.feita(row()[1]), msg.path] : [row()[1]])
+const dica = () => (id === 1 && r === 2 ? (s.achou ? msg.pathTip : msg.gridTip) : row()[2])
 const animated = () =>
   id === 0 || id === 2 || ((id === 1 || id === 4) && r === 1) || (id === 3 && r === 2)
 function actionText() {
@@ -1979,13 +1993,73 @@ function actionText() {
 function actionIcon() {
   return id === 4 && !r ? 'save' : id === 4 && r === 1 ? 'send' : animated() ? 'play' : 'check'
 }
+/** O que ainda falta fazer antes de conferir, com o nome da coisa. */
+function falta() {
+  const vazia = (...textos) => textos[s.picks.findIndex((v, i) => v < 0 && textos[i])]
+  switch (id) {
+    case 0:
+      return r === 1
+        ? 'Falta escolher o que o robô faz no fim da fileira.'
+        : 'Falta escolher até onde colocar as peças.'
+    case 1:
+      if (!r) return ['Falta preencher o campo:', vazia('Número', 'Nome', 'Aberta?')]
+      if (r === 1) return 'Falta colocar uma banca na lista.'
+      return !s.achou ? 'Falta tocar na casa de Arte na grade.' : 'Falta escolher a parada da rede.'
+    case 2:
+      if (!r) return 'Falta colocar um passo da recepção.'
+      return r === 1
+        ? vazia(
+            'Falta escolher quem a regra verifica.',
+            'Falta escolher para onde vai quem tem ingresso.',
+          )
+        : vazia('Falta escolher quem pode entrar.', 'Falta prever quem entra.')
+    case 3:
+      if (!r)
+        return ['Falta escolher a tarefa da equipe:', vazia('Montagem', 'Revisão', 'Comunicação')]
+      return r === 1
+        ? vazia('Falta escolher o que fazer antes de testar.', 'Falta escolher quando avisar.')
+        : 'Falta colocar um passo do plano.'
+    case 4:
+      return [
+        'Falta marcar o caminho azul.',
+        'Falta colocar uma seta.',
+        'Falta tocar na próxima casa do mapa.',
+      ][r]
+    case 5:
+      return r === 2
+        ? vazia('Falta escolher o dia.', 'Falta escolher o que sabemos dos brindes.')
+        : 'Falta escolher a fonte.'
+    case 6:
+      if (!r) return 'Falta escolher a primeira cena.'
+      return r === 1
+        ? vazia('Falta escolher um ganho.', 'Falta escolher um cuidado.')
+        : vazia('Falta escolher quem muda com a tecnologia.', 'Falta escolher ou criar um título.')
+    case 7:
+      return r === 2 ? 'Falta escolher por que usar a cópia.' : 'Falta escolher um dos mapas.'
+    case 8:
+      return r === 1
+        ? vazia('Falta escolher o horário.', 'Falta escolher a fonte.')
+        : vazia(
+            'Falta escolher a entrada.',
+            'Falta escolher o horário da oficina.',
+            'Falta escolher o visual do guia.',
+          )
+    case 9:
+      if (!r) return 'Falta escolher a obra.'
+      return vazia(
+        'Falta escolher a imagem.',
+        r === 1 ? 'Falta escolher o motivo da troca.' : 'Falta escolher o crédito.',
+        'Falta escolher o público.',
+      )
+  }
+}
 function ready() {
   const [a, b, c] = s.picks,
     one = a >= 0,
     two = one && b >= 0,
     three = two && c >= 0
   if (id === 0) return !r || one
-  if (id === 1) return [three, s.list.length === 3, one && s.focus >= 0][r]
+  if (id === 1) return [three, s.list.length === 3, s.achou ? one : s.focus >= 0][r]
   if (id === 2) return !r ? s.list.length === 3 : two
   if (id === 3) return [three, two, s.list.length === 3][r]
   if (id === 4) return !r ? s.bits !== '100000000' : s.list.length === 4
@@ -2023,6 +2097,8 @@ function move(k, a, b) {
       s.focus = a
       break
     case 'field':
+      if (s.focus < 0)
+        return tell(id === 1 ? 'Falta tocar em um dado.' : 'Falta tocar em uma tarefa.', 'info')
       s.picks = s.picks.map((n) => (n === s.focus ? -1 : n))
       s.picks[a] = s.focus
       s.focus = -1
@@ -2079,11 +2155,18 @@ function check() {
     const x = answers.findIndex((v, i) => v !== s.picks[i])
     return x < 0 ? win() : fail(Array.isArray(hints) ? hints[x] : hints, 'p' + x)
   }
-  if (sources[id]?.[r] && s.seen.length < 2) return fail(msg.read)
+  if (sources[id]?.[r] && s.seen.length < 2) return feedback(msg.read, 'info')
   switch (id) {
     case 1:
       if (!r) return expect([2, 1, 0], msg.record)
       if (s.focus !== 3) return fail(msg.matrix, s.focus)
+      if (!s.achou) {
+        s.achou = true
+        error = -1
+        feedback(msg.found, 'yes', false)
+        if (data.auto) speak(msg.found, msg.path)
+        return
+      }
       return expect([0], msg.graph)
     case 3:
       if (!r) return expect([1, 2, 0], msg.team)
@@ -2102,13 +2185,13 @@ function check() {
       if (r === 2) return win()
       return !r ? expect([0], msg.past) : expect([1, 0], msg.shift)
     case 7:
-      if (r && s.net) return fail(msg.net)
+      if (r && s.net) return feedback(msg.net, 'info')
       if (r === 2) {
         if (!s.current) return fail(msg.old)
-        if (s.tests[1] !== 2) return fail(msg.testSaved)
+        if (s.tests[1] !== 2) return feedback(msg.testSaved, 'info')
         return expect([0], msg.why)
       }
-      if (s.tests.includes(-1)) return fail(msg.testBoth)
+      if (s.tests.includes(-1)) return feedback(msg.testBoth, 'info')
       return expect([r], r ? msg.offline : msg.live)
     case 8:
       if (r !== 2) return r ? expect([0, 1], msg.time) : expect([1], msg.ramp)

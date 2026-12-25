@@ -626,19 +626,11 @@ function listen() {
   if (modal.open && modal.dataset.kind === 'won')
     return speak(missions[id][0], missions[id][1], ...(total() === 18 ? [done] : []))
   if (view === 'map') return speak(say, ...games.map((g) => g.title))
-  if (state.won) return speak(say, r === 2 ? words.end : words.next)
+  if (state.won) return speak(...fala.ler(ask(), say, r === 2 ? words.end : words.next))
   const opts = Array.from(
     root.querySelectorAll('.pickable:not(:disabled),.stampTap,.desk button,.model strong'),
   ).map((x) => x.dataset.voice || x.getAttribute('aria-label'))
-  speak(
-    ...new Set([
-      row()[0],
-      row()[1],
-      say,
-      ...opts.filter(Boolean),
-      ready() ? (id === 0 || id === 2 ? words.test : words.check) : '',
-    ]),
-  )
+  speak(...fala.ler(row()[0], ask(), say, opts, id === 0 || id === 2 ? words.test : words.check))
 }
 function map() {
   stop()
@@ -785,7 +777,50 @@ function prize() {
   return [mailbox, paperMap, printer(2), stampArt(data.stamp ?? 0), bird, temp][id]
 }
 // "Escreva na tela" pergunta uma coisa por vez: onde se escreve e, depois, onde aparece.
-const ask = () => (state.wrote ? msg.where : row()[1])
+const ask = () => (state.wrote ? [fala.feita(row()[1]), msg.where] : [row()[1]])
+const hint = () =>
+  id === 3 && r === 1 && state.arr[0] === 'app'
+    ? msg.stampHint
+    : state.selected >= 0 && (id === 0 || id === 2)
+      ? msg.same
+      : state.wrote
+        ? msg.whereHint
+        : row()[2]
+/** O que falta fazer antes de testar ou conferir. */
+function falta() {
+  const { arr, selected } = state
+  if (id === 0 || id === 2) {
+    if (selected >= 0) return msg.swap
+    if (arr.length < lengthOfPlan())
+      return id ? 'Falta colocar um comando no plano.' : 'Falta colocar uma seta no plano.'
+    return msg.target
+  }
+  if (id === 1)
+    return r < 2
+      ? 'Falta desligar um detalhe do mapa.'
+      : arr[0] == null
+        ? 'Falta tocar em uma casa do mapa um.'
+        : 'Falta tocar em uma casa do mapa dois.'
+  if (id === 3) {
+    if (r === 1)
+      return arr[0] === 'app' ? 'Falta escolher um carimbo.' : 'Falta escolher um programa.'
+    if (r === 2) return 'Falta escolher o que trocar.'
+    return state.wrote
+      ? 'Falta tocar na peça onde dá para ler Oi!'
+      : 'Falta tocar em uma das peças.'
+  }
+  if (id === 4)
+    return r < 2
+      ? 'Falta escolher uma ferramenta do tablet.'
+      : arr.length
+        ? msg.pairFirst
+        : 'Falta escolher os dois registros.'
+  return r < 2
+    ? 'Falta escolher a legenda do cartão.'
+    : arr[0]
+      ? 'Falta escolher a legenda do cartão da festa.'
+      : 'Falta escolher a legenda do cartão do termômetro.'
+}
 function draft() {
   if (!state.won && data.stars[id] < 3) {
     data.drafts[id] = {
@@ -847,15 +882,14 @@ function start(d) {
         ? state.stamp < 0
           ? msg.stamp
           : msg.stampOk
-        : ask()
+        : ''
   tone = ''
   render()
-  if (auto) speak(row()[0], say)
+  if (auto) speak(...fala.ler(row()[0], ask(), say))
   if (keyboard) root.querySelector('.stage h2')?.focus({ preventScroll: true })
 }
 function render() {
   const { won } = state,
-    ok = ready(),
     plan = id === 0 || id === 2
   root.className = 'play g' + id + ' r' + r
   const focus = document.activeElement?.dataset?.go
@@ -876,6 +910,13 @@ function render() {
       'btn hint',
       won || busy || pending ? 'disabled' : '',
     ) +
+    btn(
+      'exemplo',
+      'Ver exemplo',
+      icon('play') + '<span>Ver exemplo</span>',
+      'btn hint',
+      won || busy || pending ? 'disabled' : '',
+    ) +
     sound() +
     '</header><section class="stage"><h2 tabindex="-1">' +
     row()[0] +
@@ -885,14 +926,14 @@ function render() {
     tone +
     '">' +
     zappy(won ? 'celebrating' : tone ? 'thinking' : 'speaking') +
-    '<p role="status">' +
-    say +
+    '<p>' +
+    fala.balao(ask(), say, tone) +
     '</p><div class="space"></div>' +
     (pending
       ? cta('retry', saving ? 'Guardando…' : words.again, 'rotate-ccw', saving)
       : won
         ? cta('next', r === 2 ? words.end : words.next)
-        : cta('check', plan ? words.test : words.check, plan ? 'play' : 'check', busy || !ok)) +
+        : cta('check', plan ? words.test : words.check, plan ? 'play' : 'check', busy)) +
     '</footer>'
   if (busy && initial.narracao) root.querySelector('.listen').disabled = true
   if (saving) root.querySelector('.back').disabled = true
@@ -915,8 +956,9 @@ function feedback(t, kind = 'tip', speakIt = true) {
   say = t
   tone = kind
   render()
-  if (speakIt && auto) speak(t)
+  if (speakIt && auto) speak(...[].concat(t))
 }
+const exemplo = () => game().exemplos[r]
 // O núcleo valida a rota, a ordem ou a escolha concreta, inclusive nos planos alternativos.
 function answer(game, round, arr, stamp) {
   if (game === 0) return arr.map((dir) => ({ U: 'N', R: 'E', D: 'S', L: 'W' })[dir])
@@ -968,7 +1010,7 @@ port.onmessage = ({ data: reply }) => {
 function result(err = '') {
   busy = false
   if (err) {
-    feedback(err, 'oops')
+    feedback(fala.engano(id + '.' + r + '.' + !!state.wrote, err, hint(), exemplo()), 'oops')
     if (keyboard)
       (root.querySelector('.bad') || root.querySelector('.stage button:not(:disabled)'))?.focus({
         preventScroll: true,
@@ -1056,18 +1098,16 @@ function handle(command) {
   if (cmd === 'hint') {
     state.helped = true
     draft()
-    return feedback(
-      id === 3 && r === 1 && state.arr[0] === 'app'
-        ? msg.stampHint
-        : state.selected >= 0 && (id === 0 || id === 2)
-          ? msg.same
-          : state.wrote
-            ? msg.whereHint
-            : row()[2],
-    )
+    return feedback(hint())
+  }
+  if (cmd === 'exemplo') {
+    state.helped = true
+    draft()
+    return feedback(exemplo())
   }
   if (cmd === 'check') {
     if (ready()) check()
+    else feedback(falta(), '')
     return
   }
   if (cmd === 'reset') return startFresh()
@@ -1619,7 +1659,7 @@ function move(cmd, a, b) {
   }
   Object.assign(s, { step: -1, err: -1, trail: [], loc: null, distance: 0, sheet: 0 })
   draft()
-  say = t || ask()
+  say = t
   tone = ''
   render()
   if (id === 4 && cmd === 'pick' && a === 'mic' && A.includes('mic')) {

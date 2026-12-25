@@ -25,6 +25,11 @@
           "O sino ficou no mesmo lugar. O que precisa mudar nas setas?",
           "A pintura mudou. O sino ficou no lugar e o mesmo caminho funcionou!"
         ]
+      ],
+      "exemplos": [
+        "Exemplo: se o sino estivesse logo acima da carta, a seta certa seria Cima.",
+        "Exemplo: para subir duas casas e andar uma para a esquerda, o plano é Cima, Cima, Esquerda.",
+        "Exemplo: a escola pintou a porta de verde. A porta ficou no mesmo lugar. O caminho até ela também."
       ]
     },
     {
@@ -50,6 +55,11 @@
           "Procure o mesmo símbolo nos dois mapas, mesmo sem a cor.",
           "Nos dois mapas o sino mostra a mesma casa. A cor era uma pista extra."
         ]
+      ],
+      "exemplos": [
+        "Exemplo: no mapa da praça, as formigas não ajudam a achar o banco. Apague as formigas e deixe o banco.",
+        "Exemplo: quem procura a padaria pela placa só precisa da placa. A cor da parede pode sair do mapa.",
+        "Exemplo: num mapa colorido e num mapa sem cor, a árvore está no mesmo lugar. Procure a árvore nos dois."
       ]
     },
     {
@@ -75,6 +85,11 @@
           "Uma impressora não tem rodas. Qual comando põe a folha no lugar?",
           "Andar é do carrinho. Com o comando certo, a impressora funcionou!"
         ]
+      ],
+      "exemplos": [
+        "Exemplo: para servir suco, primeiro ponha o copo. Se servir antes, o suco cai na mesa.",
+        "Exemplo: se a bandeira estivesse a 1 espaço, o plano seria Andar e Frear.",
+        "Exemplo: um relógio não entende “Nadar”. Troque por um comando que ele entende, como “Tocar”."
       ]
     },
     {
@@ -100,6 +115,11 @@
           "O programa ainda funciona. As rachaduras estão em qual peça?",
           "Você trocou a tela. O programa e seu desenho continuam lá!"
         ]
+      ],
+      "exemplos": [
+        "Exemplo: numa ligação, uma peça recebe a voz e outra solta o som. Cada peça faz o seu trabalho.",
+        "Exemplo: para ouvir música, abra o programa que tem o desenho de uma nota. O desenho conta para que ele serve.",
+        "Exemplo: o controle quebrou, mas a televisão funciona. Troque só o controle."
       ]
     },
     {
@@ -125,6 +145,11 @@
           "Pense na foto das flores e no som da praça. De quais registros você precisa agora?",
           "A foto mostra as cores e a gravação traz o canto. Um tablet fez as duas coisas."
         ]
+      ],
+      "exemplos": [
+        "Exemplo: para guardar o nome de uma planta, eu anoto. Para cada coisa, existe uma ferramenta boa.",
+        "Exemplo: a cor do peixe a gente vê, então uma foto serve. E o canto, a gente percebe como?",
+        "Exemplo: para lembrar o nome e a cor de um peixe, escolha Anotar e Foto. É um registro para cada coisa."
       ]
     },
     {
@@ -150,6 +175,11 @@
           "Olhe a origem do número. Um veio da festa, o outro do termômetro.",
           "Doze anos e doze graus Celsius dizem coisas diferentes, mesmo com o mesmo número."
         ]
+      ],
+      "exemplos": [
+        "Exemplo: em “10 páginas”, a palavra páginas conta que o 10 veio de um livro.",
+        "Exemplo: na balança, o número 20 vem com quilos. Cada aparelho mede uma coisa. O que o termômetro mede?",
+        "Exemplo: “3 livros” e “3 quilos” têm o mesmo número e dizem coisas diferentes. Veja de onde cada número veio."
       ]
     }
   ],
@@ -227,31 +257,31 @@
     "mapOne": "Mapa um",
     "mapTwo": "Mapa dois",
     "correct": "Tudo pronto! Toque em Conferir.",
-    "edge": "Essa seta sairia da rua. Toque nela para trocar.",
-    "miss": "Veja onde a carta parou. Toque em uma seta do plano para trocar.",
+    "edge": "Essa seta levou a carta para fora da rua.",
+    "miss": "A carta não chegou ao sino. Veja onde ela parou.",
     "wrong": "Essa casa não tem sino. Procure o sino dourado na outra casa.",
     "path": "Toque em uma seta do plano para trocar ou use Desfazer.",
-    "nobell": "Sem o sino, como saber qual é a casa? Ligue a pista do sino.",
-    "extra": "Ainda sobrou um detalhe. Desligue o que não ajuda a achar a casa.",
-    "first": "O primeiro mapa ainda precisa das cores. Tire apenas as flores.",
+    "nobell": "Sem o sino, como saber qual é a casa?",
+    "extra": "Ainda sobrou um detalhe que não ajuda a achar a casa.",
+    "first": "As cores sumiram, mas este mapa ainda precisa delas.",
     "both": "Olhe os telhados. Marque onde está o sino em cada mapa.",
-    "truck": "Esse comando é do carrinho. Toque na peça marcada e troque a ordem.",
+    "truck": "Andar é um comando do carrinho. A impressora não sabe andar.",
     "printer": "Esse comando é da impressora. O carrinho só entende Andar e Frear.",
-    "empty": "Ainda não há papel. Coloque uma folha antes de imprimir.",
+    "empty": "A impressora tentou imprimir, mas não havia papel.",
     "full": "A folha já está na impressora. O que falta para sair a estrela?",
     "early": "Você freou antes da bandeira. Conte quantos espaços ainda faltam.",
     "late": "O carrinho passou da bandeira. Onde ele precisava frear?",
-    "type": "Essa peça mostra imagens. Para digitar, procure as teclas com letras.",
+    "type": "Essa peça mostra imagens. Ela não tem teclas para escrever.",
     "where": "A palavra apareceu! Agora toque na peça onde dá para ler Oi!",
     "whereHint": "Procure a palavra Oi! Ela está escrita em uma das duas peças.",
     "whereWrong": "Nessa peça você apertou as letras. Agora procure onde a palavra apareceu.",
-    "soft": "Esse programa escreve. Toque no pincel para desenhar.",
+    "soft": "Esse programa serve para escrever. Agora você quer desenhar.",
     "part": "O desenho ainda está salvo. Para vê-lo, troque a peça com rachaduras.",
-    "pic": "Esse registro não guarda as cores das flores. Tente fazer uma imagem.",
-    "song": "O canto é um som. Que ferramenta permite ouvir o passarinho depois?",
-    "pair": "Falta uma pista. Tire a anotação e escolha algo que guarde a cor ou o canto.",
-    "cake": "O número veio do bolo. Procure a legenda que conta aniversários.",
-    "temp": "O número veio do termômetro. Procure a unidade de temperatura.",
+    "pic": "Esse registro não guarda as cores das flores.",
+    "song": "O canto é um som. Esse registro não toca o som depois.",
+    "pair": "A anotação guarda palavras. Ainda falta um registro da cor ou do canto.",
+    "cake": "O número veio do bolo da festa. Essa legenda não conta a idade.",
+    "temp": "O número veio do termômetro. Essa legenda não mede calor nem frio.",
     "revise": "Confira as imagens. Toque no cartão que quer mudar e escolha outra legenda.",
     "target": "Escolha a casa com sino antes de testar o plano.",
     "slot": "Toque no comando que você quer trocar. Depois escolha outro.",

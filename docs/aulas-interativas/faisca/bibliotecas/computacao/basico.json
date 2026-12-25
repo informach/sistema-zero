@@ -1106,7 +1106,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Me manda uma foto? Você não conhece quem pediu a foto. E agora?",
-                    "hints": ["Você pode parar e chamar alguém de confiança."],
+                    "hints": ["Será que essa pessoa precisa mesmo da sua foto?"],
                     "kind": "choice",
                     "config": {
                       "choices": [
@@ -1424,7 +1424,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Só o desenho, por favor! Um adulto vai ajudar. O que a turma combinou mostrar?",
-                    "hints": ["A turma combinou mostrar apenas o desenho."],
+                    "hints": ["Toque em Ouvir. O que o recado da turma pede?"],
                     "kind": "choice",
                     "config": {
                       "choices": [

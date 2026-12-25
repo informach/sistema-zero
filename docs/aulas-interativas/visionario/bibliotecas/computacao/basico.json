@@ -148,7 +148,7 @@
                     "version": 1,
                     "prompt": "Chuva no festival Na chuva, chegaram duas pessoas a mais no terceiro turno. Altere essa entrada e preveja a fila ao fim do quarto turno.",
                     "hints": [
-                      "No terceiro turno, troque cinco chegadas por sete. A equipe continua atendendo até três por vez."
+                      "Mude só o turno em que choveu. Depois refaça a conta a partir dele."
                     ],
                     "kind": "choice",
                     "config": {
@@ -170,8 +170,8 @@
                     "solution": {
                       "answerId": "plano-7-4",
                       "feedbackByChoiceId": {
-                        "plano-5-2": "No terceiro turno, troque cinco chegadas por sete. A equipe continua atendendo até três por vez.",
-                        "plano-7-2": "No terceiro turno, troque cinco chegadas por sete. A equipe continua atendendo até três por vez."
+                        "plano-5-2": "Mude só o turno em que choveu. Depois refaça a conta a partir dele.",
+                        "plano-7-2": "Mude só o turno em que choveu. Depois refaça a conta a partir dele."
                       },
                       "explanation": "Com duas chegadas extras e o mesmo limite, a fila final passou de duas para quatro pessoas."
                     }
@@ -182,13 +182,13 @@
               },
               {
                 "key": "rodada-3",
-                "title": "A pausa que faltava",
+                "title": "A diferença apareceu",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A pausa que faltava Sem chuva, a portaria fez uma pausa de um turno. Compare os saldos com a simulação. Quando foi a pausa e qual hipótese falhou?",
+                    "prompt": "A diferença apareceu Sem chuva, a fila medida ficou diferente da prevista. Em que turno a diferença começou? E o que pode explicar?",
                     "hints": [
                       "Compare os saldos previstos com os observados. Onde aparece a primeira diferença?"
                     ],
@@ -197,15 +197,19 @@
                       "choices": [
                         {
                           "id": "plano-1-1",
-                          "label": "T2, atendimento interrompido"
+                          "label": "T2, ninguém foi atendido"
                         },
                         {
                           "id": "plano-0-1",
-                          "label": "T1, atendimento interrompido"
+                          "label": "T1, ninguém foi atendido"
                         },
                         {
                           "id": "plano-1-0",
-                          "label": "T2, mudança nas chegadas"
+                          "label": "T2, chegou mais gente do que o previsto"
+                        },
+                        {
+                          "id": "plano-1-2",
+                          "label": "T2, a equipe atendeu mais rápido"
                         }
                       ]
                     },
@@ -213,9 +217,10 @@
                       "answerId": "plano-1-1",
                       "feedbackByChoiceId": {
                         "plano-0-1": "Compare os saldos previstos com os observados. Onde aparece a primeira diferença?",
-                        "plano-1-0": "Compare os saldos previstos com os observados. Onde aparece a primeira diferença?"
+                        "plano-1-0": "Compare os saldos previstos com os observados. Onde aparece a primeira diferença?",
+                        "plano-1-2": "Compare os saldos previstos com os observados. Onde aparece a primeira diferença?"
                       },
-                      "explanation": "A pausa no segundo turno explica os cinco que ficaram. O teste mostra por que vale confrontar o modelo com observações."
+                      "explanation": "Em T2 havia três pessoas na fila e chegaram duas. A medida foi cinco, então ninguém foi atendido. A portaria parou nesse turno."
                     }
                   }
                 },
@@ -596,7 +601,7 @@
                     "version": 1,
                     "prompt": "Aproveite o contador O contador antigo soma os itens da lista. Monte um programa de dois blocos para contar entradas válidas, inclusive reentradas.",
                     "hints": [
-                      "Primeiro remova os cancelados. O contador continua sabendo contar a lista que recebeu."
+                      "Que leitura da lista não pode entrar na conta? Qual bloco tira só ela?"
                     ],
                     "kind": "choice",
                     "config": {
@@ -618,8 +623,8 @@
                     "solution": {
                       "answerId": "plano-1-0",
                       "feedbackByChoiceId": {
-                        "plano-2-0": "Primeiro remova os cancelados. O contador continua sabendo contar a lista que recebeu.",
-                        "plano-0-1": "Primeiro remova os cancelados. O contador continua sabendo contar a lista que recebeu."
+                        "plano-2-0": "Que leitura da lista não pode entrar na conta? Qual bloco tira só ela?",
+                        "plano-0-1": "Que leitura da lista não pode entrar na conta? Qual bloco tira só ela?"
                       },
                       "explanation": "O filtro adapta a entrada. O contador antigo ainda serve e as reentradas continuam na conta."
                     }
@@ -1166,9 +1171,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Quem decide? Distribua as quatro tarefas entre ferramentas digitais e responsáveis pelas decisões do evento.",
-                    "hints": [
-                      "Medir e calcular cabem aos instrumentos. Aprovar o som e responder pela segurança da rota cabem às pessoas."
-                    ],
+                    "hints": ["Se essa tarefa der errado, quem responde por ela?"],
                     "kind": "choice",
                     "config": {
                       "choices": [
@@ -1189,8 +1192,8 @@
                     "solution": {
                       "answerId": "plano-0-1-0-1",
                       "feedbackByChoiceId": {
-                        "plano-0-0-0-0": "Medir e calcular cabem aos instrumentos. Aprovar o som e responder pela segurança da rota cabem às pessoas.",
-                        "plano-1-0-1-0": "Medir e calcular cabem aos instrumentos. Aprovar o som e responder pela segurança da rota cabem às pessoas."
+                        "plano-0-0-0-0": "Se essa tarefa der errado, quem responde por ela?",
+                        "plano-1-0-1-0": "Se essa tarefa der errado, quem responde por ela?"
                       },
                       "explanation": "A tecnologia mede e sugere. A equipe considera o contexto e assume a decisão final."
                     }
@@ -1409,7 +1412,7 @@
                     "version": 1,
                     "prompt": "O que podemos afirmar? Compare os dois dias no mesmo horário de pico. Escolha uma manchete sustentada pelos registros e pelo tipo de estudo.",
                     "hints": [
-                      "Às dezoito horas, compare dez com nove minutos. O registro não isola o efeito do aplicativo."
+                      "Em que hora a entrada ficou mais cheia? E o que mais pode ter mudado de sexta para sábado?"
                     ],
                     "kind": "choice",
                     "config": {
@@ -1431,8 +1434,8 @@
                     "solution": {
                       "answerId": "plano-1-1",
                       "feedbackByChoiceId": {
-                        "plano-1-2": "Às dezoito horas, compare dez com nove minutos. O registro não isola o efeito do aplicativo.",
-                        "plano-0-0": "Às dezoito horas, compare dez com nove minutos. O registro não isola o efeito do aplicativo."
+                        "plano-1-2": "Em que hora a entrada ficou mais cheia? E o que mais pode ter mudado de sexta para sábado?",
+                        "plano-0-0": "Em que hora a entrada ficou mais cheia? E o que mais pode ter mudado de sexta para sábado?"
                       },
                       "explanation": "A espera média caiu um minuto no pico observado. O registro não demonstra qual foi a causa."
                     }
@@ -1570,7 +1573,7 @@
                     "version": 1,
                     "prompt": "Um mapa do processo Organize o infográfico para que um visitante entenda o que entra no modelo, o que a equipe faz e qual saldo sobra.",
                     "hints": [
-                      "Comece com a fila e as chegadas. Mostre o atendimento antes de exibir o saldo."
+                      "O que alguém que nunca viu a portaria precisa saber primeiro para entender o número final?"
                     ],
                     "kind": "ordering",
                     "config": {
@@ -1608,9 +1611,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Uma legenda útil Monte a legenda para o público identificar o que as barras medem e quanto tempo dura cada turno.",
-                    "hints": [
-                      "As barras representam pessoas que ainda esperam. Cada turno dura cinco minutos."
-                    ],
+                    "hints": ["As pessoas contadas na barra já entraram ou ainda esperam?"],
                     "kind": "choice",
                     "config": {
                       "choices": [
@@ -1631,8 +1632,8 @@
                     "solution": {
                       "answerId": "plano-1-0",
                       "feedbackByChoiceId": {
-                        "plano-0-0": "As barras representam pessoas que ainda esperam. Cada turno dura cinco minutos.",
-                        "plano-1-1": "As barras representam pessoas que ainda esperam. Cada turno dura cinco minutos."
+                        "plano-0-0": "As pessoas contadas na barra já entraram ou ainda esperam?",
+                        "plano-1-1": "As pessoas contadas na barra já entraram ou ainda esperam?"
                       },
                       "explanation": "A legenda informa quantidade, unidade e duração. O leitor pode conferir o movimento da fila."
                     }

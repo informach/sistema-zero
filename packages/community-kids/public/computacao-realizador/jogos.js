@@ -4,18 +4,18 @@ const stars = initial.stars.slice()
 const phases = ['Planejar', 'Simular', 'Decidir']
 const send = (data) => port.postMessage(data)
 const readings = {
-  saldo: (n) => 7 - n,
+  saldo: (n) => 7 - 2 * n,
   lista: (n) => 18 - n,
   campos: (n) => 8 - n,
-  errata: (n) => Math.max(0, 4 - n),
-  grafico: (n) => Math.max(0, 5 - n),
+  errata: (n) => Math.max(0, 4 - 2 * n),
+  grafico: (n) => Math.max(0, 10 - n),
   pausa: (n) => 10 - n,
   busca: (n) => 4 * n - 20,
   fila: (n) => Math.max(0, 23 - n * 3),
   media: (n) => (20 + n) / 3,
   turno: (n) => Math.max(0, 36 - n * 6),
   visita: (n) => 400 - n * 65,
-  direitos: (n) => Math.max(0, 5 - n),
+  direitos: (n) => Math.max(0, 3 - n),
   taxa: (n) => 200 - 2 * n,
   tempo: (n) => 6 + n * 3,
   robo: (n) => n - 3,
@@ -31,7 +31,9 @@ let game = -1,
   choice = -1,
   num = 0,
   helped = false,
-  misses = 0,
+  mexeu = false,
+  previu = false,
+  recado = [],
   done = false,
   voiceId = 0
 const logs = []
@@ -109,7 +111,8 @@ function begin(n, r) {
   num = games[n].min
   choice = -1
   helped = false
-  misses = 0
+  mexeu = previu = false
+  recado = []
   logs.length = 0
   render()
 }
@@ -136,19 +139,24 @@ function render() {
     stages +
     '</div><div class="prompt">' +
     prompt(g) +
-    '</div><div class="board"></div><div class="options">' +
-    (initial.narracao ? button('hear', 'Ouvir', 'sub') : '') +
-    button('hint', 'Pista', 'sub') +
+    '</div><div id="feedback" role="status" tabindex="-1"></div><div class="board"></div><div class="options">' +
+    ouvir() +
+    button('hint', 'Dica', 'sub') +
+    button('exemplo', 'Ver exemplo', 'sub') +
     button('reset', 'Recomeçar etapa', 'sub') +
-    '</div><div id="feedback" role="status" tabindex="-1"></div><div id="go"></div></section>'
+    '</div><div id="go"></div></section>'
   board()
   $('h1').focus()
 }
+const ouvir = () => (initial.narracao ? button('hear', 'Ouvir', 'sub') : '')
+const ORDENAR = 'Escolha os passos na ordem. Toque de novo para retirar.'
 function board() {
   const g = games[game]
   if (round === 0) {
     $('.board').innerHTML =
-      '<p>Escolha os passos na ordem. Toque de novo para retirar.</p>' +
+      '<p>' +
+      ORDENAR +
+      '</p>' +
       g.order
         .map((v, i) =>
           button(
@@ -194,12 +202,7 @@ function board() {
       )
       .join('')
   }
-  $('#go').innerHTML = button(
-    'check',
-    busy ? 'Salvando…' : 'Conferir',
-    'primary',
-    (round === 0 && seq.length !== 3) || (round === 2 && choice === -1) || busy ? 'disabled' : '',
-  )
+  $('#go').innerHTML = button('check', 'Conferir', 'primary')
 }
 // A oficina de lado: 40 unidades por metro, a parede em 440 e a frente do carrinho a y metros dela.
 // Se faltou freio (y negativo), o carrinho fica em cima da parede, com a marca da batida.
@@ -234,16 +237,18 @@ function trackText(y) {
   if (y < 2) return 'Parou a ' + y + ' m da parede. O combinado é deixar 2 m.'
   return 'Parou a ' + y + ' m da parede. Os 2 m livres ficaram guardados.'
 }
+// O mostrador só responde depois da previsão: antes dela, abrir a tela já daria o número.
 function simulate() {
   const g = games[game],
     f = readings[g.model],
     y = f(num)
   $('#n').value = num
   $('#val').textContent = num
-  $('output').textContent = fmt(y)
+  $('output').textContent = previu ? fmt(y) : '?'
   const max = Math.max(1, Math.abs(f(g.max)), Math.abs(f(g.min)))
-  $('.plot').innerHTML =
-    g.model === 'robo'
+  $('.plot').innerHTML = !previu
+    ? ''
+    : g.model === 'robo'
       ? track(y) + '<p>' + trackText(y) + '</p>'
       : '<div class="bar"><i style="width:' +
         (Math.abs(y) / max) * 100 +
@@ -252,28 +257,67 @@ function simulate() {
         '"></i></div>'
   $('#pin').textContent = logs.map(([x, v]) => x + ' → ' + fmt(v)).join('  ·  ')
 }
-function message(msg, ok = false) {
+/** O recado embaixo da pergunta. `lidos` é o que a voz fala, quando a tela mostra de outro jeito. */
+function message(texto, tipo = '', lidos = texto) {
   const feedback = $('#feedback')
-  feedback.className = ok ? 'yes' : 'info'
-  feedback.textContent = msg
+  recado = [].concat(lidos)
+  feedback.style.visibility = ''
+  feedback.className = tipo === 'certa' ? 'yes' : 'info'
+  if (tipo) feedback.setAttribute('data-resposta', tipo)
+  else feedback.removeAttribute('data-resposta')
+  feedback.textContent = fala.escrito(texto)
+  feedback.scrollIntoView?.({ block: 'nearest' })
 }
-// O recado fala da escolha conferida: mexeu nela, ele sai.
+// O recado fala da escolha conferida: mexeu nela, ele sai. O lugar dele fica, para o botão que
+// está sendo tocado não fugir do dedo.
 function clearMessage() {
-  const feedback = $('#feedback')
-  feedback.className = feedback.textContent = ''
+  recado = []
+  $('#feedback').style.visibility = 'hidden'
+  $('#feedback').removeAttribute('data-resposta')
+}
+/** O próximo passo, sem dar a resposta. */
+const tip = (g) => [g.hint, g.formula, g.clue][round]
+/** O que ainda falta antes de conferir. */
+function falta(g) {
+  if (round === 0 && seq.length < 3)
+    return ['Faltam três passos.', 'Faltam dois passos.', 'Falta um passo.'][seq.length]
+  if (round === 1 && !mexeu) return ['Falta ajustar:', g.param]
+  return round === 2 && choice < 0 ? 'Falta escolher uma resposta.' : ''
+}
+/** O engano, sem o caminho. O segundo erro igual traz a dica e o terceiro, o exemplo. */
+function engano(g) {
+  const i = seq.findIndex((v, n) => v !== g.sequence[n])
+  const texto = [
+    ['Este passo veio cedo demais:', g.order[seq[i]]],
+    num < g.target ? g.low : g.high,
+    g.replies[choice],
+  ][round]
+  return fala.engano(game + '.' + round, texto, tip(g), g.exemplos[round])
+}
+/** A pergunta, as alternativas e o recado. */
+function narration(g) {
+  const escolhas = done ? [] : [[ORDENAR, g.order], g.param, g.choices][round]
+  return fala.ler(prompt(g), escolhas, recado)
 }
 function advance() {
   const g = games[game]
   done = true
   busy = false
-  const evidence = [
-    g.sequence.map((i) => g.order[i]).join(' → '),
-    g.param + ' = ' + num + '. ' + g.out + ' = ' + fmt(readings[g.model](num)) + '. ' + g.formula,
-    g.why,
-  ][round]
-  message((round === 2 ? 'Atividade concluída. ' : 'Etapa concluída. ') + evidence, true)
+  const fim = round === 2 ? 'Atividade concluída.' : 'Etapa concluída.',
+    passos = g.sequence.map((i) => g.order[i])
+  fala.acertou()
+  message([fim, [passos.join(' → '), g.done, g.why][round]], 'certa', [
+    fim,
+    ...[passos, [g.done], [g.why]][round],
+  ])
+  if (round === 1) {
+    previu = true
+    simulate()
+  }
   $('.board').inert = true
-  $('.options').hidden = true
+  const ajudas = $('.board ~ .options')
+  ajudas.innerHTML = ouvir()
+  ajudas.hidden = !initial.narracao
   const next = stars.findIndex((v) => v < 3)
   $('#go').innerHTML =
     button(
@@ -285,6 +329,7 @@ function advance() {
 }
 function check() {
   const g = games[game]
+  if (falta(g)) return message(falta(g))
   const answer = [seq.map((i) => 's' + i), String(num), 'c' + choice][round]
   const pass = [
     seq.length === 3 && seq.every((v, i) => v === g.sequence[i]),
@@ -293,14 +338,11 @@ function check() {
   ][round]
   if (!pass) {
     helped = true
-    misses++
-    message(
-      [
-        g.hint + ' Reveja o primeiro passo fora de ordem.',
-        g.formula + ' Experimente um valor ' + (num > g.target ? 'menor.' : 'maior.'),
-        g.replies[choice] + (misses > 1 ? ' ' + g.clue : ''),
-      ][round],
-    )
+    if (round === 1) {
+      previu = true
+      simulate()
+    }
+    message(engano(g), 'quase')
     $('#feedback').focus()
     return
   }
@@ -315,6 +357,7 @@ function check() {
 main.oninput = (e) => {
   if (e.target.id === 'n' && !done && !busy) {
     num = Number(e.target.value)
+    mexeu = true
     clearMessage()
     simulate()
   }
@@ -371,18 +414,23 @@ main.onclick = (e) => {
       send({ type: 'stopNarration' })
       e.target.textContent = 'Ouvir'
     } else {
-      send({ type: 'narrate', texts: [prompt(g)], id: ++voiceId })
+      send({ type: 'narrate', texts: narration(g), id: ++voiceId })
       e.target.textContent = 'Parar'
     }
   } else if (a === 'hint') {
     helped = true
-    message([g.hint, g.formula, g.clue][round])
+    message(tip(g), 'dica')
+  } else if (a === 'exemplo') {
+    helped = true
+    message(g.exemplos[round], 'dica')
   } else if (a === 'check') check()
   else if (a === 'less' || a === 'more') {
     num = Math.min(g.max, Math.max(g.min, num + (a === 'less' ? -1 : 1)))
+    mexeu = true
     clearMessage()
     simulate()
   } else if (a === 'pin') {
+    if (!previu) return message('Primeiro faça a sua previsão e toque em Conferir.')
     logs.push([num, readings[g.model](num)])
     if (logs.length > 3) logs.shift()
     simulate()

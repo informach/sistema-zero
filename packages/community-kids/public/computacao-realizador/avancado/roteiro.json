@@ -22,7 +22,7 @@
       "target": 13,
       "model": "taxa",
       "out": "Preço em reais",
-      "formula": "Cada ponto percentual desconta dois reais. Gere uma nova função antes de aplicar o desconto.",
+      "formula": "Cada 1% de desconto tira 2 reais dos R$ 200. Quantos reais faltam tirar para chegar a R$ 174?",
       "transfer": "Qual saída distingue um gerador de programas de uma calculadora de preços?",
       "choices": [
         "A média dos preços do dia",
@@ -36,7 +36,15 @@
         "Esse total vale só para uma venda. Uma calculadora de preços também chega a ele.",
         ""
       ],
-      "clue": "O que você recebe no fim: um número pronto ou algo que ainda calcula outras vendas?"
+      "clue": "O que você recebe no fim: um número pronto ou algo que ainda calcula outras vendas?",
+      "low": "Com essa taxa, o preço ainda fica acima de R$ 174.",
+      "high": "Com essa taxa, o preço fica abaixo de R$ 174.",
+      "done": "200 − 174 = 26 reais de desconto. Com 2 reais por ponto, a taxa é 13%.",
+      "exemplos": [
+        "Exemplo: crie um modelo de convite com o nome em branco. Gere um convite para cada pessoa. Só então mostre um deles para testar.",
+        "Exemplo: em uma venda de R$ 300, cada 1% tira 3 reais. Para chegar a R$ 270, faltam 30 reais, então a taxa é 10%.",
+        "Exemplo: um molde de camiseta não é uma camiseta pronta. Com ele, você ainda faz muitas camisetas."
+      ]
     },
     {
       "slug": "limites",
@@ -57,7 +65,7 @@
       "target": 13,
       "model": "tempo",
       "out": "Tempo total em ms",
-      "formula": "Inclua a preparação. Aumentar o limite pode mudar o resultado de um caso.",
+      "formula": "Tire dos 46 ms os 6 da preparação. Depois veja quantos passos de 3 ms cabem no que sobrou.",
       "transfer": "A busca não terminou no limite. O que é possível concluir?",
       "choices": [
         "Nesta entrada ainda não houve resposta no prazo",
@@ -71,7 +79,15 @@
         "O teste acompanhou uma busca só. Ele não mostra o que acontece com todos os programas.",
         "A busca parou por causa do limite. O documento pode estar na parte que ela não olhou."
       ],
-      "clue": "Separe o que o teste viu do que ele não chegou a ver."
+      "clue": "Separe o que o teste viu do que ele não chegou a ver.",
+      "low": "Ainda cabe mais um passo nos 46 ms.",
+      "high": "Com esses passos, o teste passa dos 46 ms.",
+      "done": "6 + 13 × 3 = 45 ms. Com mais um passo, seriam 48 ms.",
+      "exemplos": [
+        "Exemplo: ao procurar uma chave, combine o tempo máximo. Procure até achar ou até o tempo acabar. O que não apareceu vai para outra pessoa procurar.",
+        "Exemplo: o limite é 30 ms, a preparação leva 5 e cada passo leva 4. Sobram 25 ms. Cabem 6 passos, e o total é 29 ms.",
+        "Exemplo: você olhou 10 gavetas e não achou a chave. Dá para dizer que ela não estava nessas 10. Das outras, você ainda não sabe."
+      ]
     },
     {
       "slug": "robo",
@@ -92,7 +108,7 @@
       "target": 5,
       "model": "robo",
       "out": "Distância final em m",
-      "formula": "Subtraia o percurso de frenagem da distância de acionamento. A carga pode mudar essa medida.",
+      "formula": "O carrinho ainda anda 3 m depois de frear. Junte a distância que precisa sobrar.",
       "transfer": "Com carga, a frenagem passa a 5 m. Como manter os mesmos 2 m livres?",
       "choices": [
         "Reduzir a distância de acionamento para 3 m",
@@ -106,7 +122,15 @@
         "",
         "A frenagem gasta os 5 m inteiros. Quanto sobra até a parede?"
       ],
-      "clue": "Junte a distância que o carrinho anda freando com a que precisa sobrar."
+      "clue": "Junte a distância que o carrinho anda freando com a que precisa sobrar.",
+      "low": "Freando aí, não sobram 2 m até a parede.",
+      "high": "É seguro, mas dá para acionar o freio mais perto da parede.",
+      "done": "3 + 2 = 5. Freando a 5 m, o carrinho para a 2 m da parede.",
+      "exemplos": [
+        "Exemplo: a porta automática percebe a pessoa, compara com a distância combinada e só então abre.",
+        "Exemplo: uma bicicleta anda 4 m depois de frear, e precisam sobrar 3 m. O freio é acionado a 7 m.",
+        "Exemplo: na chuva, a bicicleta anda 6 m depois de frear. Para sobrarem 3 m, o freio é acionado a 9 m. Depois vale testar na chuva."
+      ]
     },
     {
       "slug": "replica",
@@ -127,7 +151,7 @@
       "target": 5,
       "model": "copia",
       "out": "Registros em risco",
-      "formula": "Modele o pior instante imediatamente antes da próxima cópia, com taxa constante.",
+      "formula": "Cada minuto soma 4 registros. Multiplique até chegar perto de 22 sem passar.",
       "transfer": "Se a taxa dobrar, qual intervalo inteiro máximo mantém o limite de 22?",
       "choices": ["Três minutos", "Dois minutos", "Cinco minutos"],
       "correct": 1,
@@ -137,7 +161,15 @@
         "",
         "Cinco minutos serviam para 4 registros por minuto. Agora entra o dobro."
       ],
-      "clue": "Dobre os 4 registros por minuto. Depois veja quantos minutos inteiros cabem em 22 registros."
+      "clue": "Dobre os 4 registros por minuto. Depois veja quantos minutos inteiros cabem em 22 registros.",
+      "low": "É seguro, mas ainda cabe um intervalo maior.",
+      "high": "Nesse intervalo, a perda pode passar de 22 registros.",
+      "done": "4 × 5 = 20 registros em risco. Com 6 minutos seriam 24, acima de 22.",
+      "exemplos": [
+        "Exemplo: guarde uma cópia das fotos. Apague uma foto de teste. Depois recupere pela cópia e confira se a mais nova voltou.",
+        "Exemplo: chegam 6 mensagens por minuto e a perda pode ser de até 20. Em 3 minutos são 18, e cabe. Em 4 são 24, e passa. O maior intervalo é 3.",
+        "Exemplo: com 6 mensagens por minuto e limite de 20, o intervalo é de 3 minutos. Com 12 por minuto, só cabe 1 minuto."
+      ]
     },
     {
       "slug": "triagem",
@@ -158,7 +190,7 @@
       "target": 2,
       "model": "taxas",
       "out": "Taxa de B em %",
-      "formula": "Divida os erros de B por 20 e multiplique por 100. Compare com 6 em 60.",
+      "formula": "Ache a taxa de A: 6 erros em 60 casos. Depois procure a mesma taxa em 20 casos.",
       "transfer": "As taxas ficaram iguais em uma amostra pequena. O que ainda precisa ser investigado?",
       "choices": [
         "Apenas a cor do gráfico do grupo A",
@@ -172,7 +204,15 @@
         "O grupo B tem só 20 casos. Um erro a mais já levaria a taxa dele de 10% para 15%.",
         ""
       ],
-      "clue": "Duas taxas iguais podem esconder erros diferentes. O que você olharia nos casos de cada grupo?"
+      "clue": "Duas taxas iguais podem esconder erros diferentes. O que você olharia nos casos de cada grupo?",
+      "low": "A taxa de B ainda está menor que a de A.",
+      "high": "A taxa de B ficou maior que a de A.",
+      "done": "6 erros em 60 casos são 10%. Em 20 casos, 10% são 2 erros.",
+      "exemplos": [
+        "Exemplo: para comparar os erros de duas turmas, separe as provas por turma, divida os erros pelo total de cada uma e só então compare.",
+        "Exemplo: 8 erros em 40 casos são 1 em cada 5. Em 15 casos, a mesma taxa são 3 erros.",
+        "Exemplo: dois filtros de mensagem erram 5% cada. Um deixa passar propaganda e o outro apaga recado importante. A taxa é igual, o prejuízo não."
+      ]
     },
     {
       "slug": "projeto",
@@ -193,7 +233,7 @@
       "target": 6,
       "model": "projeto",
       "out": "Prazo total em dias",
-      "formula": "Some o roteiro, a maior duração entre as etapas paralelas e a revisão.",
+      "formula": "Tire dos 11 dias o roteiro e a revisão. O áudio corre nos dias que sobram, junto com a ilustração.",
       "transfer": "A equipe pede mais dois dias de áudio no plano de 11 dias. Qual proposta mantém a revisão?",
       "choices": [
         "Apresentar o cronograma de 13 dias e negociar a data",
@@ -207,7 +247,15 @@
         "O áudio e a ilustração acontecem ao mesmo tempo. Somar os dois aumenta o prazo sem motivo.",
         "Sem a revisão, erros de crédito e de legenda chegam ao público. E a equipe precisa saber da mudança."
       ],
-      "clue": "Qual parte demora mais depois do roteiro? Veja quanto o prazo total muda quando o áudio cresce dois dias."
+      "clue": "Qual parte demora mais depois do roteiro? Veja quanto o prazo total muda quando o áudio cresce dois dias.",
+      "low": "O áudio pode durar mais, e a entrega ainda sai em 11 dias.",
+      "high": "Com esse áudio, a entrega passa de 11 dias.",
+      "done": "3 + 6 + 2 = 11 dias. A ilustração, de 4 dias, fica pronta antes do áudio.",
+      "exemplos": [
+        "Exemplo: em uma receita, liste as partes, marque qual delas espera o forno e só no fim prove o prato pronto.",
+        "Exemplo: são 10 dias. Planejar leva 2 e testar leva 1. Sobram 7 para a pintura e a montagem, que correm juntas. Cada uma pode durar até 7.",
+        "Exemplo: a montagem era a etapa mais longa e cresceu 3 dias. O prazo também cresce 3. A proposta mostra a nova data e mantém o teste."
+      ]
     }
   ]
 }

@@ -55,7 +55,7 @@ function restore() {
   const limits = [
     [],
     [9, 12],
-    [3, 1],
+    [3, 2],
     [2, 2],
     [14],
     [1, 6],
@@ -226,7 +226,8 @@ function speak(...texts) {
   voiceUI(true)
   port.postMessage({ type: 'narrate', id: voice, texts })
 }
-function narration() {
+// Ao abrir a rodada, a fala é curta. O botão Ouvir lê também as alternativas.
+function narration(completa = true) {
   if (modal.open) return [games[id].ask]
   if (id < 0)
     return [
@@ -234,8 +235,14 @@ function narration() {
       total() === 24 ? msg.finish : msg.intro,
       games[pendingGame() < 0 ? 0 : pendingGame()].title,
     ]
-  if (tone || say !== row()[1]) return [say]
-  return [row()[0], say, more[mode()]]
+  if (s.won) return fala.ler(row()[1], say)
+  return fala.ler(
+    row()[0],
+    row()[1],
+    more[mode()],
+    completa && fala.opcoes(root.querySelector('.arena')),
+    say,
+  )
 }
 const listen = () =>
   !initial.narracao ? '' : tool('listen', 'Ouvir', 'volume-2', 'sun listen', busy)
@@ -379,7 +386,7 @@ function start(state, silent = false) {
       root.querySelector('.bad:enabled') || (h.offsetHeight ? h : root.querySelector('.back'))
     ).focus()
   }
-  if (!silent && data.auto) speak(...narration())
+  if (!silent && data.auto) speak(...narration(false))
 }
 function render() {
   const prev = document.activeElement?.dataset.go,
@@ -407,10 +414,10 @@ function render() {
     listen() +
     '</div></header><div class="say">' +
     zap(win ? 'celebrating' : tone ? 'thinking' : 'speaking') +
-    '<div role="status" class="bubble ' +
+    '<div class="bubble ' +
     tone +
     '">' +
-    say +
+    fala.balao(row()[1], say, tone) +
     '</div></div><section class="stage"><div class="stageTitle"><h2 tabindex="-1">' +
     row()[0] +
     '</h2>' +
@@ -429,13 +436,8 @@ function render() {
           ? m === 20
             ? tool('download', 'Infográfico', 'download')
             : tool('journal', 'Meu diário', 'notebook-pen')
-          : tool(
-              'hint',
-              tone === 'tip' ? (s.feedback ? 'Rever' : 'Tarefa') : 'Dica',
-              tone === 'tip' ? 'clipboard' : 'lightbulb',
-              'sun',
-              busy,
-            ) +
+          : tool('hint', 'Dica', 'lightbulb', 'sun', busy) +
+            tool('exemplo', 'Ver exemplo', 'play', 'recover', busy) +
             (resetUndo
               ? tool('recover', 'Desfazer', 'undo-2', 'recover')
               : btn(
@@ -453,7 +455,7 @@ function render() {
               busy ? 'Executando…' : clue() || (runMode() ? 'Executar' : 'Conferir'),
               busy ? 'clock' : clue() ? 'info' : runMode() ? 'play' : 'check',
               'main',
-              busy || !ready(),
+              busy,
             ))) +
     '</footer>'
   if (pending)
@@ -484,8 +486,10 @@ function tell(t, kind = 'tip', mark = '') {
   tone = kind
   bad = mark
   render()
-  if (data.auto && t !== msg.run) speak(t)
+  if (data.auto && t !== msg.run) speak(...[].concat(t))
 }
+const exemplo = () => games[id].exemplos[r]
+const engano = (t) => fala.engano(id + '.' + r, t, row()[2], exemplo())
 function log(ok, t) {
   data.log.push({ id, r, ok, t, move: describe() })
   data.log = data.log.slice(-80)
@@ -496,7 +500,7 @@ function fail() {
   persist()
   const info = feedback()
   log(false, info)
-  tell(info, 'oops')
+  tell(engano(info), 'oops')
 }
 // A ordem das marcações não importa. Ganho dentro da faixa e paleta são escolhas livres.
 function answer(i, j, state) {
@@ -660,21 +664,18 @@ function act(cmd) {
   if (k === 'hint') {
     s.helped = true
     persist()
-    if (tone === 'tip') {
-      s.step = s.savedStep || 0
-      restoreFeedback()
-      return tell(say, tone, bad)
-    }
-    s.savedStep = s.step
-    s.step = 0
-    return tell(row()[2])
+    return tell(row()[2], 'tip', bad)
+  }
+  if (k === 'exemplo') {
+    s.helped = true
+    persist()
+    return tell(exemplo(), 'tip', bad)
   }
   if (k === 'check') {
-    if (ready()) {
-      resetUndo = null
-      delete s.feedback
-      check()
-    }
+    if (!ready()) return tell(falta(), 'info')
+    resetUndo = null
+    delete s.feedback
+    check()
     return
   }
 
@@ -1226,6 +1227,28 @@ function describe() {
     return move + ' / ' + root.querySelector('.result').textContent
   return move
 }
+// O que falta para o botão principal agir, com o nome que está na tela.
+function falta() {
+  const m = mode(),
+    n = marks[m] ? marks[m].length - s.marked.length : 0
+  if (sequences[m] && s.list.length < answers[m].length) return fala.lugar(s.list.length)
+  if (m === 15) return 'Falta abrir as três fontes.'
+  if (n)
+    return {
+      4: [
+        'Falta marcar os registros do Norte. São três.',
+        'Você marcou registros demais. São três.',
+      ],
+      9: ['Falta marcar as permissões. São duas.', 'Você marcou permissões demais. São duas.'],
+      16: ['Falta marcar as medições. São duas.', 'Você marcou medições demais. São duas.'],
+      22: ['Falta marcar as pausas. São duas.', 'Você marcou pausas demais. São duas.'],
+    }[m][n > 0 ? 0 : 1]
+  if (m === 9) return 'Falta comparar as versões. Abra Antes e Depois.'
+  if (m === 5 && s.picks[1] >= 0) return 'Falta abrir a vista Barras.'
+  if (m === 11)
+    return s.picks[0] < 0 ? 'Falta denunciar a mensagem.' : 'Falta pedir ajuda pelo canal oficial.'
+  return fala.grupo(root.querySelector('.arena'), (n) => s.picks[n] >= 0)
+}
 function clue() {
   const m = mode()
   if (marks[m] && s.marked.length > marks[m].length)
@@ -1314,7 +1337,7 @@ function scene() {
           ' atendidos = ' +
           turn.recorded
         : r === 2
-          ? 'Observado = fila medida. Compare com a coluna Saldo.'
+          ? 'Chegam = pessoas contadas na entrada. Observado = fila medida. Saldo = fila prevista.'
           : 'O saldo é o total de pessoas que ainda esperam.'
     const control = !r
       ? order('Sequência do programa')
@@ -1326,11 +1349,15 @@ function scene() {
               ? 'Sua previsão · ' + b + '   /   Fila final · ' + turn.remaining
               : 'Sem chuva · 5 chegadas no T3 e saldo final de 2.',
           )
-        : option(0, 'Em que turno houve a pausa?', turns) +
+        : option(0, 'Em que turno a diferença começou?', turns) +
           option(
             1,
-            'Qual hipótese deixou de valer?',
-            ['Mesmo número de chegadas nos dois dias', 'Atendimento sem interrupções'],
+            'O que pode explicar a diferença?',
+            [
+              'Chegou mais gente do que o previsto',
+              'Ninguém foi atendido nesse turno',
+              'A equipe atendeu mais rápido',
+            ],
             'vertical',
           )
     return block(
@@ -1413,7 +1440,14 @@ function scene() {
                   pipeline(samples[n - 1], [1, 2, 0]).at(-1).out
               : '× indica cancelamento. Conte pessoas diferentes.',
           ),
-        rep(3, (i) => option(i, 'Lote ' + (i + 1) + ' · saída', [0, 1, 2, 3].map(String))),
+        rep(3, (i) =>
+          option(i, ['Lote 1 · saída', 'Lote 2 · saída', 'Lote 3 · saída'][i], [
+            '0',
+            '1',
+            '2',
+            '3',
+          ]),
+        ),
       )
     const counter = m === 6 && n === 2 && eq(s.list, [2, 0])
     const out = n ? pipeline(items, s.list)[n - 1]?.out : items
@@ -1713,7 +1747,7 @@ function later(m, a, b, c) {
           ['Pessoas atendidas', 'Pessoas na fila'][a] || 'Escolha o título',
           ['5 min', '15 min'][b] || '? min',
         ),
-        note('A fila restante foi de 3, 2, 4 e 2 pessoas. Cada turno durou 5 min.') +
+        note('A fila restante foi de 3, 2, 4 e 2 pessoas. T1 começou às 14h e T2, às 14h05.') +
           option(0, 'Título das barras', ['Pessoas atendidas', 'Pessoas na fila']) +
           option(1, 'Duração de um turno', ['5 min', '15 min']),
       )
@@ -1892,8 +1926,10 @@ function feedback() {
     case 0:
       k = s.list[0] === 1 ? 0 : 1
       break
-    case 1:
     case 2:
+      k = a === 0 ? 0 : a > 1 ? 1 : b ? 3 : 2
+      break
+    case 1:
     case 3:
     case 8:
     case 10:

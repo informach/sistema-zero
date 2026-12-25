@@ -374,11 +374,18 @@ function speak(...texts) {
   voiceUI(true)
   port.postMessage({ type: 'narrate', id: voice, texts })
 }
-function narration() {
+// Ao abrir a rodada, a fala é curta. O botão Ouvir lê também as alternativas.
+function narration(completa = true) {
   if (modal.open) return [games[id].ask]
   if (id < 0) return [title, total() === 18 ? msg.finish : msg.intro, ...games.map((g) => g.title)]
-  if (tone || say !== row()[1]) return [say]
-  return [row()[0], say, ...(voiceCase[id * 3 + r] || [])]
+  if (s.won) return fala.ler(row()[1], say)
+  return fala.ler(
+    row()[0],
+    row()[1],
+    voiceCase[id * 3 + r],
+    completa && fala.opcoes(root.querySelector('.arena')),
+    say,
+  )
 }
 const listen = () =>
   !initial.narracao ? '' : tool('listen', 'Ouvir', 'volume-2', 'sun listen', busy)
@@ -491,7 +498,7 @@ function start(state, silent = false) {
     const h = root.querySelector('h2')
     ;(h.offsetHeight ? h : root.querySelector('.back')).focus()
   }
-  if (!silent && data.auto) speak(...narration())
+  if (!silent && data.auto) speak(...narration(false))
 }
 function render() {
   const prev = document.activeElement?.dataset.go,
@@ -517,10 +524,10 @@ function render() {
     listen() +
     '</div></header><div class="say">' +
     zap(win ? 'celebrating' : tone ? 'thinking' : 'speaking') +
-    '<div role="status" class="bubble ' +
+    '<div class="bubble ' +
     tone +
     '">' +
-    say +
+    fala.balao(row()[1], say, tone) +
     '</div></div><section class="stage"><div class="stageTitle"><h2 tabindex="-1">' +
     row()[0] +
     '</h2>' +
@@ -542,13 +549,8 @@ function render() {
               : id === 5 && r === 2
                 ? tool('files', 'Baixar', 'download')
                 : ''
-          : tool(
-              'hint',
-              tone === 'tip' ? 'Tarefa' : 'Dica',
-              tone === 'tip' ? 'clipboard' : 'lightbulb',
-              'sun',
-              busy,
-            ) +
+          : tool('hint', 'Dica', 'lightbulb', 'sun', busy) +
+            tool('exemplo', 'Ver exemplo', 'play', 'recover', busy) +
             (resetUndo
               ? tool('recover', 'Desfazer', 'undo-2', 'recover')
               : btn(
@@ -564,7 +566,7 @@ function render() {
           instructions,
           win ? 'arrow-right' : actionIcon(),
           'main',
-          busy || (!win && !ready() && !missing()),
+          busy,
         )) +
     '</footer>'
   if (pending)
@@ -598,8 +600,10 @@ function tell(t, kind = 'tip', mark = '') {
   tone = kind
   bad = mark
   render()
-  if (data.auto && t !== msg.run) speak(t)
+  if (data.auto && t !== msg.run) speak(...[].concat(t))
 }
+const exemplo = () => games[id].exemplos[r]
+const engano = (t) => fala.engano(id + '.' + r, t, row()[2], exemplo())
 function log(ok, t) {
   data.log.push({ id, r, ok, t, move: describe() })
   data.log = data.log.slice(-90)
@@ -607,7 +611,7 @@ function log(ok, t) {
 }
 function fail(t, k = '') {
   log(false, t)
-  tell(t, 'oops', k)
+  tell(engano(t), 'oops', k)
 }
 // Somente identificadores de alternativas do manifesto passam à API.
 function answer(i, j, state) {
@@ -821,13 +825,17 @@ function act(cmd) {
   if (k === 'hint') {
     s.helped = true
     persist()
+    return tell(row()[2], 'tip', bad)
   }
-  if (k === 'hint') return tone === 'tip' ? tell(row()[1], '') : tell(row()[2])
+  if (k === 'exemplo') {
+    s.helped = true
+    persist()
+    return tell(exemplo(), 'tip', bad)
+  }
   if (k === 'check') {
-    if (ready()) {
-      resetUndo = null
-      check()
-    } else if (missing()) tell(missing(), 'info')
+    if (!ready()) return tell(falta(), 'info')
+    resetUndo = null
+    check()
     return
   }
   if (k === 'hear' || k === 'headline' || k === 'review') return move(k, +a, +b)
@@ -2244,8 +2252,34 @@ function ready() {
     [both && (c >= 0 || !!s.custom?.trim()), both, a >= 0 && s.tested],
   ][id][r]
 }
-// O que falta para o botão da ação: com esta frase ele fica ligado e responde ao toque.
-const missing = () => (id === 0 && r === 2 && !ready() ? msg.clearPick : '')
+// O que falta para o botão da ação, com o nome que está na tela.
+function falta() {
+  const [a, b] = s.picks,
+    vaga = s.list.indexOf(null)
+  if ((id < 4 && !r && id !== 1) || (id === 1 && r === 1))
+    return fala.lugar(vaga < 0 ? s.list.length : vaga)
+  if (!id) return msg.clearPick
+  if (id === 1 && !r)
+    return s.list.length
+      ? 'Falta escolher mais um campo.'
+      : 'Falta escolher os dois campos da ficha.'
+  if (id === 3 && r === 1 && s.seen.length < 2)
+    return s.seen.length
+      ? 'Falta simular a outra opção.'
+      : 'Falta simular as duas opções: reparo e troca.'
+  if (id === 4 && !r)
+    return [
+      'Falta escolher o destino do cabo bom.',
+      'Falta escolher o destino da pilha usada.',
+      'Falta escolher o destino do sensor quebrado.',
+    ][s.targets.findIndex((x) => x < 0)]
+  if (id === 4 && r === 1 && s.seen.length < 3)
+    return s.seen.length
+      ? 'Falta abrir as outras fichas do guia.'
+      : 'Falta abrir as três fichas do guia.'
+  if (id === 5 && r === 2 && !s.tested) return 'Falta revisar a página.'
+  return fala.grupo(root.querySelector('.arena'), (n) => s.picks[n] >= 0)
+}
 function move(k, a, b) {
   if (k === 'hear') {
     speak(articles[draft().topic])
@@ -2328,10 +2362,12 @@ function check() {
       12,
       () => {
         const n = s.intervals.map((v) => rainRun(v).at(-1).created)
-        if (r === 1)
-          return n[0] === 6 && n[1] === 3 ? win() : fail(n[0] > 6 || n[1] > 3 ? msg.more : msg.rain)
+        if (r === 1) {
+          if (n[0] !== 6) return fail(n[0] > 6 ? msg.moreA : msg.rainA)
+          return n[1] === 3 ? win() : fail(n[1] > 3 ? msg.moreB : msg.rainB)
+        }
         return n[2] !== 4
-          ? fail(n[2] > 4 ? msg.more : msg.rain)
+          ? fail(n[2] > 4 ? msg.moreC : msg.rainC)
           : a !== 1
             ? miss(0, msg.clear)
             : win()

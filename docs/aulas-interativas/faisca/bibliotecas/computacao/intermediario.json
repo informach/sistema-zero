@@ -379,7 +379,7 @@
                     "solution": {
                       "answerId": "shoe",
                       "feedbackByChoiceId": {
-                        "paw": "Duas patinhas juntas mudam a fila. Tente o outro desenho."
+                        "paw": "Duas patinhas juntas mudam a fila."
                       },
                       "explanation": "Patinha e sapato. A fila ficou completa!"
                     }
@@ -683,7 +683,7 @@
                     "solution": {
                       "answerId": "knock",
                       "feedbackByChoiceId": {
-                        "lamp": "A luz mudou. Para chamar a Bia, procure a mão."
+                        "lamp": "A luz mudou, mas ninguém abriu a porta."
                       },
                       "explanation": "Toc, toc! Um desenho diferente chamou a Bia."
                     }
@@ -1066,7 +1066,7 @@
                     "solution": {
                       "answerId": "step",
                       "feedbackByChoiceId": {
-                        "ball": "A bola rola. Procure uma base firme."
+                        "ball": "A bola rola. Os pés continuam sem apoio."
                       },
                       "explanation": "Agora os pés descansam no apoio!"
                     }
@@ -1084,7 +1084,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "A tela está baixa. Como deixar a Bia olhando para a frente?",
-                    "hints": ["Escolha a seta que aponta para cima."],
+                    "hints": ["Para onde a tela precisa ir para a Bia não abaixar a cabeça?"],
                     "kind": "choice",
                     "config": {
                       "choices": [
@@ -1101,7 +1101,7 @@
                     "solution": {
                       "answerId": "up",
                       "feedbackByChoiceId": {
-                        "down": "Assim a tela fica baixa. Tente a outra seta."
+                        "down": "Assim a tela fica mais baixa ainda."
                       },
                       "explanation": "A tela subiu! Bia pode olhar para a frente."
                     }
@@ -1136,7 +1136,7 @@
                     "solution": {
                       "answerId": "rest",
                       "feedbackByChoiceId": {
-                        "video": "Outro vídeo pode esperar. Que tal descansar?"
+                        "video": "Com outro vídeo, os olhos não descansam."
                       },
                       "explanation": "Pausa feita! Podemos voltar quando quisermos."
                     }

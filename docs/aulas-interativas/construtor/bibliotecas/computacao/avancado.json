@@ -427,9 +427,9 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Posição e caminho Ache Arte na grade e marque sua posição. Na rede, escolha a parada entre a entrada e Arte.",
+                    "prompt": "Posição e caminho Ache Arte na grade e toque na casa dela.",
                     "hints": [
-                      "Leia a coluna e a linha. Depois siga as ligações na rede, começando em Entrada."
+                      "Leia o nome em cada casa. A letra mostra a coluna e o número mostra a linha."
                     ],
                     "kind": "choice",
                     "config": {
@@ -451,8 +451,8 @@
                     "solution": {
                       "answerId": "route-3-0",
                       "feedbackByChoiceId": {
-                        "route-3-1": "Leia a coluna e a linha. Depois siga as ligações na rede, começando em Entrada.",
-                        "route-2-0": "Leia a coluna e a linha. Depois siga as ligações na rede, começando em Entrada."
+                        "route-3-1": "Leia o nome em cada casa. A letra mostra a coluna e o número mostra a linha.",
+                        "route-2-0": "Leia o nome em cada casa. A letra mostra a coluna e o número mostra a linha."
                       },
                       "explanation": "A matriz mostra a posição B2. O grafo mostra que o caminho passa pelo jardim."
                     }
@@ -547,7 +547,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Monte os passos para receber uma pessoa. Só indique o caminho depois de ler o ingresso e verificar a validade.",
+        "startingInstructions": "Chegou uma pessoa. Em que ordem a recepção trabalha para ninguém entrar com ingresso vencido?",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -588,10 +588,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Organize a recepção Monte os passos para receber uma pessoa. Só indique o caminho depois de ler o ingresso e verificar a validade.",
-                    "hints": [
-                      "Primeiro leia o ingresso. Depois confira a data e indique o caminho."
-                    ],
+                    "prompt": "Organize a recepção Chegou uma pessoa. Em que ordem a recepção trabalha para ninguém entrar com ingresso vencido?",
+                    "hints": ["Dá para verificar a data antes de ler o ingresso?"],
                     "kind": "ordering",
                     "config": {
                       "steps": [
@@ -870,7 +868,7 @@
                     "version": 1,
                     "prompt": "O aviso pode sair? O palco está pronto. Prepare o cabo, teste o som e decida quando avisar a turma.",
                     "hints": [
-                      "Verifique o cabo antes do teste. Um palco montado sozinho não garante o som."
+                      "O que falta para o som chegar às caixas? E quando a equipe tem certeza de que ele funciona?"
                     ],
                     "kind": "choice",
                     "config": {
@@ -892,8 +890,8 @@
                     "solution": {
                       "answerId": "tested-11",
                       "feedbackByChoiceId": {
-                        "waiting-11": "Verifique o cabo antes do teste. Um palco montado sozinho não garante o som.",
-                        "tested-10": "Verifique o cabo antes do teste. Um palco montado sozinho não garante o som."
+                        "waiting-11": "O que falta para o som chegar às caixas? E quando a equipe tem certeza de que ele funciona?",
+                        "tested-10": "O que falta para o som chegar às caixas? E quando a equipe tem certeza de que ele funciona?"
                       },
                       "explanation": "Agora há um resultado do teste. Com o som confirmado, a equipe pode enviar o aviso."
                     }
@@ -911,9 +909,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Mudança de palco O palco mudou de sala. Refaça o plano na ordem em que as equipes podem trabalhar.",
-                    "hints": [
-                      "A equipe monta o palco novo, a revisão testa o som ali e a comunicação avisa a turma."
-                    ],
+                    "hints": ["Dá para testar o som antes de o palco estar lá?"],
                     "kind": "ordering",
                     "config": {
                       "steps": [
@@ -1348,9 +1344,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Uma segunda fonte Abra os dois resultados. Qual deles conferiu o dia da feira por conta própria?",
-                    "hints": [
-                      "Uma cópia repete a postagem. Uma visita ao local pode trazer outra evidência."
-                    ],
+                    "hints": ["Leia como cada um ficou sabendo. Qual deles foi olhar de perto?"],
                     "kind": "choice",
                     "config": {
                       "choices": [
@@ -1371,8 +1365,8 @@
                     "solution": {
                       "answerId": "news-0",
                       "feedbackByChoiceId": {
-                        "news-1": "Uma cópia repete a postagem. Uma visita ao local pode trazer outra evidência.",
-                        "unread": "Uma cópia repete a postagem. Uma visita ao local pode trazer outra evidência."
+                        "news-1": "Leia como cada um ficou sabendo. Qual deles foi olhar de perto?",
+                        "unread": "Leia como cada um ficou sabendo. Qual deles foi olhar de perto?"
                       },
                       "explanation": "A rádio foi ao local e viu a programação. O blog apenas repetiu o boato."
                     }
@@ -1556,7 +1550,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Entreviste Joana Faça as duas perguntas à fotógrafa. Depois escolha a cena que mostra como era o trabalho antes.",
-                    "hints": ["Joana usava um rolo e esperava a revelação para ver a foto."],
+                    "hints": ["O que Joana precisava esperar antes? Em qual cena isso acontece?"],
                     "kind": "choice",
                     "config": {
                       "choices": [
@@ -1577,8 +1571,8 @@
                     "solution": {
                       "answerId": "photo-0",
                       "feedbackByChoiceId": {
-                        "photo-1": "Joana usava um rolo e esperava a revelação para ver a foto.",
-                        "unread": "Joana usava um rolo e esperava a revelação para ver a foto."
+                        "photo-1": "O que Joana precisava esperar antes? Em qual cena isso acontece?",
+                        "unread": "O que Joana precisava esperar antes? Em qual cena isso acontece?"
                       },
                       "explanation": "O filme precisava ser revelado. Isso mudava o tempo de espera das famílias."
                     }
@@ -1597,7 +1591,7 @@
                     "version": 1,
                     "prompt": "O que mudou? Ouça os dois lados da mudança. Escolha um ganho da câmera digital e um cuidado novo.",
                     "hints": [
-                      "A tela ajuda a conferir a foto. Um arquivo sem cópia pode se perder."
+                      "Releia as duas respostas de Joana. O que ficou mais rápido? O que ela já perdeu uma vez?"
                     ],
                     "kind": "choice",
                     "config": {
@@ -1623,9 +1617,9 @@
                     "solution": {
                       "answerId": "photo-10",
                       "feedbackByChoiceId": {
-                        "photo-00": "A tela ajuda a conferir a foto. Um arquivo sem cópia pode se perder.",
-                        "photo-11": "A tela ajuda a conferir a foto. Um arquivo sem cópia pode se perder.",
-                        "unread": "A tela ajuda a conferir a foto. Um arquivo sem cópia pode se perder."
+                        "photo-00": "Releia as duas respostas de Joana. O que ficou mais rápido? O que ela já perdeu uma vez?",
+                        "photo-11": "Releia as duas respostas de Joana. O que ficou mais rápido? O que ela já perdeu uma vez?",
+                        "unread": "Releia as duas respostas de Joana. O que ficou mais rápido? O que ela já perdeu uma vez?"
                       },
                       "explanation": "Joana vê a foto na hora, mas agora precisa proteger os arquivos."
                     }
@@ -1799,7 +1793,9 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Dois mapas na entrada Teste os dois mapas com rede. Qual deles mostra a mudança de portão no momento em que ela acontece?",
-                    "hints": ["A versão salva é de ontem. Compare as datas antes de escolher."],
+                    "hints": [
+                      "Veja a data de cada mapa. Qual deles pode saber de uma mudança que aconteceu agora?"
+                    ],
                     "kind": "choice",
                     "config": {
                       "choices": [
@@ -1816,7 +1812,7 @@
                     "solution": {
                       "answerId": "online-21-0",
                       "feedbackByChoiceId": {
-                        "online-21-1": "A versão salva é de ontem. Compare as datas antes de escolher."
+                        "online-21-1": "Veja a data de cada mapa. Qual deles pode saber de uma mudança que aconteceu agora?"
                       },
                       "explanation": "Com conexão, o mapa em rede trouxe o novo aviso do portão."
                     }
@@ -1834,7 +1830,9 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "A rede caiu Desligue a rede, teste os dois mapas e escolha o que ainda abre no pátio.",
-                    "hints": ["Teste os dois depois de desligar. O mapa salvo fica no aparelho."],
+                    "hints": [
+                      "Teste os dois depois de desligar. Onde está guardado o mapa que continua abrindo?"
+                    ],
                     "kind": "choice",
                     "config": {
                       "choices": [
@@ -1851,7 +1849,7 @@
                     "solution": {
                       "answerId": "offline-01-1",
                       "feedbackByChoiceId": {
-                        "offline-01-0": "Teste os dois depois de desligar. O mapa salvo fica no aparelho."
+                        "offline-01-0": "Teste os dois depois de desligar. Onde está guardado o mapa que continua abrindo?"
                       },
                       "explanation": "O mapa salvo abriu sem rede. Mas ainda mostrava o portão antigo."
                     }
@@ -1868,9 +1866,9 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Prepare a visita Atualize a cópia enquanto há rede. Depois desligue a rede e teste o mapa salvo. Explique a escolha.",
+                    "prompt": "Prepare a visita No pátio não há rede, e o portão mudou hoje. Prepare o mapa salvo para mostrar o portão certo e diga por que usar a cópia.",
                     "hints": [
-                      "Primeiro atualize. Desligue a rede, abra a cópia e escolha a vantagem que você testou."
+                      "Com a rede desligada, dá para buscar o mapa de hoje? O que precisa vir antes?"
                     ],
                     "kind": "choice",
                     "config": {
@@ -1892,8 +1890,8 @@
                     "solution": {
                       "answerId": "offline-updated-0",
                       "feedbackByChoiceId": {
-                        "offline-old-0": "Primeiro atualize. Desligue a rede, abra a cópia e escolha a vantagem que você testou.",
-                        "offline-updated-1": "Primeiro atualize. Desligue a rede, abra a cópia e escolha a vantagem que você testou."
+                        "offline-old-0": "Com a rede desligada, dá para buscar o mapa de hoje? O que precisa vir antes?",
+                        "offline-updated-1": "Com a rede desligada, dá para buscar o mapa de hoje? O que precisa vir antes?"
                       },
                       "explanation": "A cópia atualizada trouxe o portão B mesmo sem rede. Ela precisa ser atualizada de novo se algo mudar."
                     }
@@ -2031,7 +2029,7 @@
                     "version": 1,
                     "prompt": "Busque uma rota sem escadas Uma visitante usa cadeira de rodas. Pesquise um caminho sem escadas até Arte e escolha uma orientação.",
                     "hints": [
-                      "Procure a entrada com rampa no mapa de acesso. O programa de shows trata de outro assunto."
+                      "O que impede a cadeira de rodas de passar? Qual dos dois cartões fala das entradas?"
                     ],
                     "kind": "choice",
                     "config": {
@@ -2053,8 +2051,8 @@
                     "solution": {
                       "answerId": "visit-1",
                       "feedbackByChoiceId": {
-                        "visit-0": "Procure a entrada com rampa no mapa de acesso. O programa de shows trata de outro assunto.",
-                        "unread": "Procure a entrada com rampa no mapa de acesso. O programa de shows trata de outro assunto."
+                        "visit-0": "O que impede a cadeira de rodas de passar? Qual dos dois cartões fala das entradas?",
+                        "unread": "O que impede a cadeira de rodas de passar? Qual dos dois cartões fala das entradas?"
                       },
                       "explanation": "A rampa fica no portão B. Agora falta conferir o horário da oficina."
                     }
@@ -2327,7 +2325,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Uma foto da turma A foto tem autorização apenas para a turma. Ajuste a versão pública e escolha o motivo.",
-                    "hints": ["O público mudou. Use uma imagem que não identifique pessoas."],
+                    "hints": ["Quem pode ver a foto, segundo o aviso? E quem vai receber o guia?"],
                     "kind": "choice",
                     "config": {
                       "choices": [
@@ -2348,8 +2346,8 @@
                     "solution": {
                       "answerId": "rights-10",
                       "feedbackByChoiceId": {
-                        "rights-00": "O público mudou. Use uma imagem que não identifique pessoas.",
-                        "rights-11": "O público mudou. Use uma imagem que não identifique pessoas."
+                        "rights-00": "Quem pode ver a foto, segundo o aviso? E quem vai receber o guia?",
+                        "rights-11": "Quem pode ver a foto, segundo o aviso? E quem vai receber o guia?"
                       },
                       "explanation": "A versão pública usa uma ilustração. A autorização da foto não cobre a internet."
                     }

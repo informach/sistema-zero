@@ -325,7 +325,7 @@ function nextAction() {
     label + (progress ? ', ' + filled + ' de ' + count + ' escolhas feitas' : ''),
     icon(busy ? 'clock' : actionIcon()) + '<span>' + label + '</span>' + progress,
     'main' + (progress ? ' waiting' : ''),
-    busy || blocked,
+    busy,
   )
 }
 function restoreFeedback() {
@@ -363,7 +363,8 @@ function speak(...texts) {
   voiceUI(true)
   port.postMessage({ type: 'narrate', id: voice, texts })
 }
-function narration() {
+// Ao abrir a rodada, a fala é curta. O botão Ouvir lê também as alternativas.
+function narration(completa = true) {
   if (modal.open) return [games[id].ask]
   if (id < 0)
     return [
@@ -371,8 +372,14 @@ function narration() {
       total() === 30 ? msg.finish : msg.intro,
       games[pendingGame() < 0 ? 0 : pendingGame()].title,
     ]
-  if (tone || say !== row()[1]) return [say]
-  return [row()[0], say, ...(voiceCase[id * 3 + r] || [])]
+  if (s.won) return fala.ler(row()[1], say)
+  return fala.ler(
+    row()[0],
+    row()[1],
+    voiceCase[id * 3 + r],
+    completa && fala.opcoes(root.querySelector('.arena')),
+    say,
+  )
 }
 const listen = () =>
   !initial.narracao ? '' : tool('listen', 'Ouvir', 'volume-2', 'sun listen', busy)
@@ -505,7 +512,7 @@ function start(state, silent = false) {
       root.querySelector('.bad:enabled') || (h.offsetHeight ? h : root.querySelector('.back'))
     ).focus()
   }
-  if (!silent && data.auto) speak(...narration())
+  if (!silent && data.auto) speak(...narration(false))
 }
 function render() {
   const prev = document.activeElement?.dataset.go,
@@ -534,10 +541,10 @@ function render() {
     listen() +
     '</div></header><div class="say">' +
     zap(win ? 'celebrating' : tone ? 'thinking' : 'speaking') +
-    '<div role="status" class="bubble ' +
+    '<div class="bubble ' +
     tone +
     '">' +
-    say +
+    fala.balao(row()[1], say, tone) +
     '</div></div><section class="stage"><div class="stageTitle"><h2 tabindex="-1">' +
     row()[0] +
     '</h2>' +
@@ -553,13 +560,8 @@ function render() {
       ? tool('retry', saving ? 'Guardando…' : 'Tentar de novo', 'rotate-ccw', 'main', saving)
       : (win
           ? extraAction()
-          : tool(
-              'hint',
-              tone === 'tip' ? (s.feedback ? 'Rever' : 'Tarefa') : 'Dica',
-              tone === 'tip' ? 'clipboard' : 'lightbulb',
-              'sun',
-              busy,
-            ) +
+          : tool('hint', 'Dica', 'lightbulb', 'sun', busy) +
+            tool('exemplo', 'Ver exemplo', 'play', 'recover', busy) +
             (resetUndo
               ? tool('recover', 'Desfazer', 'undo-2', 'recover')
               : btn(
@@ -608,8 +610,10 @@ function tell(t, kind = 'tip', mark = '') {
   tone = kind
   bad = mark
   render()
-  if (data.auto && t !== msg.run) speak(t)
+  if (data.auto && t !== msg.run) speak(...[].concat(t))
 }
+const exemplo = () => games[id].exemplos[r]
+const engano = (t) => fala.engano(id + '.' + r, t, row()[2], exemplo())
 function log(ok, t) {
   const steps = frames().map((f) => f.caption)
   data.log.push({
@@ -624,9 +628,10 @@ function log(ok, t) {
 }
 function fail(t, k = '') {
   s.feedback = { text: t, mark: k }
+  s.errou = true
   persist()
   log(false, t)
-  tell(t, 'oops', k)
+  tell(engano(t), 'oops', k)
 }
 // Registra os blocos na ordem escolhida. Planos diferentes podem produzir o mesmo resultado.
 function answer(i, j, state) {
@@ -798,21 +803,18 @@ function act(cmd) {
   if (k === 'hint') {
     s.helped = true
     persist()
-    if (tone === 'tip') {
-      s.step = s.savedStep || 0
-      restoreFeedback()
-      return tell(say, tone, bad)
-    }
-    s.savedStep = s.step
-    s.step = 0
-    return tell(row()[2])
+    return tell(row()[2], 'tip', bad)
+  }
+  if (k === 'exemplo') {
+    s.helped = true
+    persist()
+    return tell(exemplo(), 'tip', bad)
   }
   if (k === 'check') {
-    if (ready()) {
-      resetUndo = null
-      delete s.feedback
-      check()
-    }
+    if (!ready()) return tell(falta(), 'info')
+    resetUndo = null
+    delete s.feedback
+    check()
     return
   }
 
@@ -1161,7 +1163,14 @@ function traceFrames() {
   return frames().map((f) => '<div class="stepView">' + f.html + note(f.caption) + '</div>')
 }
 
-const fresh = () => ({ picks: [-1, -1, -1], list: [], step: 0, tested: false, sel: 0 })
+const fresh = () => ({
+  picks: [-1, -1, -1],
+  list: [],
+  step: 0,
+  tested: false,
+  sel: 0,
+  errou: false,
+})
 const block = (a, b) => '<div class="board">' + a + '</div><div class="controls">' + b + '</div>'
 const note = (t, cls = '') => '<div class="note ' + cls + '">' + t + '</div>'
 const sub = (a, b) => '<div class="sub"><b>' + a + '</b><span>' + b + '</span></div>'
@@ -1867,7 +1876,7 @@ function panelFrames(m, a, b) {
     case 21:
       return [
         exam(ibge(), 'Capital · 16,60%   >   Estado · 14,77%'),
-        exam(ibge(), '16,60 − 14,77 = 1,83 ponto percentual'),
+        exam(ibge(), s.aberta ? '16,60 − 14,77 = 1,83 ponto percentual' : '16,60 − 14,77 = ?'),
       ]
     case 22:
       return [
@@ -1964,6 +1973,13 @@ const completion = () => [
 const ready = () => {
   const [a, b] = completion()
   return a === b
+}
+// O que falta para o botão principal agir, com o nome que está na tela.
+function falta() {
+  const t = task()
+  if (t.cards) return fala.lugar(s.list.length)
+  if (t.fields) return ['Falta definir:', t.fields[s.picks.findIndex((v) => v < 0)]]
+  return fala.grupo(root.querySelector('.controls'), (n) => s.picks[n] >= 0)
 }
 const testValue = (v, i) =>
   Array.isArray(task().goal[i]) ? task().goal[i].includes(v) : v === task().goal[i]
@@ -2179,6 +2195,8 @@ function check() {
   if (!n) return finish()
   s.step = 0
   s.tested = false
+  // A conta só mostra o resultado no acerto ou depois do primeiro erro.
+  s.aberta = i < 0 || s.errou
   animate(
     (j) => (s.step = j + 1),
     n,

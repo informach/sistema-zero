@@ -9,7 +9,7 @@
       "rounds": [
         [
           "Qual é a parada?",
-          "O robô anda para a direita, um passo de cada vez. Onde parar para tocar o sino?",
+          "O robô vai fazer dim-dom! Ele anda um passo de cada vez. Até onde ele vai?",
           "Procure o sino no caminho. O robô anda até encontrar a figura que você escolher.",
           "O robô andou até o sino e tocou uma vez!"
         ],
@@ -25,6 +25,11 @@
           "O robô precisa sair do lugar? Experimente olhar onde ele está antes de andar.",
           "Nenhum passo e um toque! Olhar primeiro fez toda a diferença."
         ]
+      ],
+      "exemplos": [
+        "Exemplo: a regra “até encontrar a árvore” faz o robô andar passo a passo e parar na árvore.",
+        "Exemplo: a árvore mudou de lugar. “3 passos” já não chega nela. “Até a árvore” chega.",
+        "Exemplo: antes de encher o copo, olhe se ele já está cheio. Quem não olha derrama a água."
       ]
     },
     {
@@ -34,22 +39,27 @@
       "rounds": [
         [
           "Duas partes, uma missão",
-          "O robô precisa chegar e tocar. Escolha as duas tarefas na ordem certa.",
+          "O sino está longe do robô. Em que ordem ele faz as duas tarefas?",
           "O que precisa acontecer antes de tocar o sino?",
           "Primeiro chegar, depois tocar. Você separou a missão em duas partes."
         ],
         [
           "Junte os dois planos",
-          "Escolha uma seta e teste o caminho. Depois, programe o toque.",
-          "Siga na direção do sino. Faça o som só na chegada.",
+          "Escolha uma seta e teste o caminho. Depois, faça o sino tocar uma vez só.",
+          "Para que lado fica o sino? E em que lugar o robô precisa estar para tocar nele?",
           "A seta levou o robô ao sino. O som veio só no final!"
         ],
         [
           "O sino mudou",
-          "O sino mudou de lado. Ajuste o caminho e programe um único toque na chegada.",
+          "O sino mudou de lado. Ajuste a seta. Ele deve tocar uma vez só.",
           "Olhe a direção da seta. Depois confira em que momento o toque acontece.",
           "Você ajustou as partes e o plano inteiro funcionou!"
         ]
+      ],
+      "exemplos": [
+        "Exemplo: para regar a planta, primeiro encha o regador, depois molhe a terra. Cada parte tem a sua vez.",
+        "Exemplo: para levar o carrinho até a garagem, escolha a seta que aponta para ela. Depois decida quando a buzina toca.",
+        "Exemplo: a garagem mudou de lado. A seta muda junto. A buzina continua tocando uma vez só."
       ]
     },
     {
@@ -71,10 +81,15 @@
         ],
         [
           "Abra sua história",
-          "Qual arquivo mostra a cor da fruta? Depois mude uma palavra da história.",
-          "Procure primeiro o desenho. Depois abra o arquivo com as letras.",
+          "Esqueci a cor da fruta! Qual arquivo mostra?",
+          "Abra um arquivo de cada vez. Em qual deles dá para ver a fruta?",
           "Você mudou o texto! A voz ainda diz “encontrou”."
         ]
+      ],
+      "exemplos": [
+        "Exemplo: para ver o rosto da vovó, guardo uma imagem. Para ler o nome dela, guardo um texto. E para ouvir?",
+        "Exemplo: a história do cachorro com o osso vira um latido gravado, um desenho e uma frase. São três arquivos.",
+        "Exemplo: para ver a cor do carro, abro o desenho. Para trocar “carro” por “ônibus”, abro o arquivo que tem letras."
       ]
     },
     {
@@ -84,8 +99,8 @@
       "rounds": [
         [
           "O que o tucano come?",
-          "Na busca do jogo, escolha tucano e comida. Abra o resultado e marque o alimento.",
-          "Escolha o tucano e o assunto comida. Toque em Buscar e abra a página.",
+          "Descubra o que o tucano come. Escolha duas palavras para a busca e marque a resposta.",
+          "Leia a pergunta de novo. Qual é o bicho? O que você quer saber dele?",
           "Você encontrou a informação na página do tucano!"
         ],
         [
@@ -100,6 +115,11 @@
           "O nome da ave e o que você quer saber são as duas pistas para buscar.",
           "Você localizou o ninho nas duas fontes e conferiu a informação."
         ]
+      ],
+      "exemplos": [
+        "Exemplo: para saber onde o pato dorme, as palavras da busca são “pato” e “dormir”.",
+        "Exemplo: para saber onde o pato nada, abra a ficha do pato e procure a parte que fala de água.",
+        "Exemplo: um livro diz que o pato nada, e outro diz a mesma coisa. Duas fontes iguais dão mais certeza."
       ]
     },
     {
@@ -109,8 +129,8 @@
       "rounds": [
         [
           "Quem vai ver a foto?",
-          "Mostre a foto só para a turma da Bia. Veja quem vai receber.",
-          "Só eu deixa a turma de fora. Todo mundo inclui pessoas que a Bia não conhece.",
+          "A Bia quer mostrar a foto para quem estuda com ela. Quem pode ver?",
+          "Veja quem aparece na lista de cada botão. Em qual delas só tem gente da sala da Bia?",
           "Só a turma entrou na lista. O público muda quem pode ver a foto."
         ],
         [
@@ -121,10 +141,15 @@
         ],
         [
           "E se alguém repassar?",
-          "Outra pessoa pode repassar a foto. Proteja o endereço e mostre só à família.",
-          "Olhe a placa na foto. Cubra o endereço e confira a lista de quem pode ver.",
+          "A foto é para a avó da Bia. O que você arruma antes? E quem pode ver?",
+          "Olhe a foto com calma. O que nela um desconhecido não pode ler?",
           "Mesmo se alguém repassar a foto, o endereço não aparece."
         ]
+      ],
+      "exemplos": [
+        "Exemplo: o convite do aniversário é só para a família. “Todo mundo” mostraria para gente que não foi convidada.",
+        "Exemplo: a Nina não quis sair no vídeo. Mesmo só para a turma, o vídeo precisa ficar sem ela.",
+        "Exemplo: na foto aparece o número do telefone. Antes de mandar, cubra o número. Assim ninguém consegue ler."
       ]
     },
     {
@@ -134,22 +159,27 @@
       "rounds": [
         [
           "Até a estrela",
-          "Escolha a cor do show e uma regra para o robô parar na estrela.",
+          "Escolha a cor do show. Até onde o robô anda para chegar ao palco?",
           "A bandeira aparece antes da estrela. Qual figura marca o fim do caminho?",
           "O robô encontrou a estrela e acendeu o palco com a sua cor."
         ],
         [
           "O caminho ficou maior",
-          "Monte as duas partes do show. Vá até a estrela e acenda as luzes só na chegada.",
+          "Quando o robô chegar à estrela, as luzes piscam uma vez. Monte o plano.",
           "Primeiro escolha onde parar. Depois escolha quando ligar as luzes.",
           "A estrela mudou de lugar e seu plano ainda funciona!"
         ],
         [
           "Grande final",
-          "Agora a estrela está do outro lado. Monte a regra e acenda o palco só no final.",
+          "Agora a estrela está do outro lado. As luzes piscam uma vez só. Monte o plano.",
           "Compare a posição do robô e da estrela. Escolha a direção, a parada e o momento de acender.",
           "Você combinou as três decisões. O show está pronto!"
         ]
+      ],
+      "exemplos": [
+        "Exemplo: um trem para na estação certa, e não na primeira que aparece. Qual figura marca o fim?",
+        "Exemplo: um trem vai até a estação e só então abre a porta. Primeiro a parada, depois a hora de abrir.",
+        "Exemplo: a estação mudou de lado. O trem muda a direção, para na estação e só então abre a porta."
       ]
     }
   ],
@@ -218,7 +248,9 @@
     "play": "Tocar o som",
     "saw": "Viu",
     "picked": "Pegou",
-    "original": "Ouvir original"
+    "original": "Ouvir original",
+    "road": "Fim do caminho",
+    "before": "Antes de sair"
   },
   "msg": {
     "forward": "E se alguém da família repassar a foto? O que uma pessoa de fora vai conseguir ver?",
@@ -241,21 +273,21 @@
     "nextMap": "Escolha outra missão ou siga a que está marcada.",
     "resume": "Vamos continuar sua missão?",
     "now": "Acompanhe cada passo do seu plano.",
-    "wrong": "O robô parou na bandeira. Qual é a figura que você quer alcançar?",
-    "short": "Depois de dois passos o robô ainda não chegou. Tente uma regra que use uma figura.",
-    "early": "O robô saiu da casa do sino. O que ele precisa conferir antes de andar?",
-    "order": "O som veio antes da chegada. Toque na tarefa que deve ficar por último.",
-    "other": "A trilha acabou desse lado. Troque a seta para andar pelo caminho.",
-    "too": "Ouviu os toques pelo caminho? O sino deve tocar só quando o robô chegar.",
+    "wrong": "O robô parou na bandeira. Era essa a figura que você queria?",
+    "short": "Depois de dois passos, o robô ainda não chegou.",
+    "early": "O robô já estava no sino e saiu de lá.",
+    "order": "O som veio antes da chegada.",
+    "other": "A trilha acabou desse lado, e o robô não chegou.",
+    "too": "O sino tocou a cada passo. Quantos toques a missão pede?",
     "second": "Agora escolha a outra parte da missão.",
     "turn": "Caminho certo! Quando o sino deve tocar?",
     "pair": "Teste o caminho. Quando o robô chegar, é a vez de escolher o som.",
-    "wrongFile": "Esse arquivo não guarda a voz do tucano. Experimente outro formato.",
+    "wrongFile": "Esse arquivo não guarda a voz do tucano.",
     "save": "Agora guarde os três formatos. Você pode abrir cada um para conferir.",
     "one": "Falta guardar uma versão da história.",
-    "color": "Qual arquivo mostra a fruta do jeito que ela é?",
-    "edit": "Abra o arquivo que deixa você trocar uma palavra.",
-    "needText": "Esse arquivo não permite mudar uma palavra da frase. Tente outro.",
+    "color": "Esse arquivo não mostra a cor da fruta.",
+    "edit": "Agora troque uma palavra da história. Qual arquivo deixa mudar as palavras?",
+    "needText": "Esse arquivo não deixa mudar uma palavra da frase.",
     "read": "Abra a página para descobrir a resposta.",
     "choose": "O que você descobriu? Marque a resposta da página.",
     "badSearch": "Confira a ave e o assunto. Toque em Outra busca para tentar de novo.",
@@ -263,11 +295,11 @@
     "againSearch": "Você achou uma pista! Procure o ninho da arara no guia.",
     "same": "O galho fica do lado de fora. Procure na segunda pista um lugar dentro da árvore.",
     "only": "Só a Bia consegue ver. Ela quer mostrar a foto para os colegas.",
-    "public": "Pessoas de fora também podem ver e repassar a foto. Reduza o público.",
+    "public": "Com esse botão, pessoas de fora também veem a foto.",
     "who": "Compare quem aparece na lista com quem deve ver a foto.",
     "leo": "O Leo ainda aparece. Ele não autorizou mostrar a foto.",
-    "address": "O endereço continua visível. Se alguém repassar a foto, outras pessoas podem descobrir onde a Bia mora.",
-    "light": "As luzes acenderam pelo caminho. O show deve começar só na estrela.",
+    "address": "O endereço da Bia ainda aparece na foto.",
+    "light": "As luzes acenderam antes de o robô chegar à estrela.",
     "palette": "Escolha agora onde o robô deve parar.",
     "until": "Até encontrar",
     "tool1": "Busca por palavras",
@@ -278,7 +310,11 @@
     "team": "Você controla o caminho e o toque.",
     "retry": "Não consegui guardar a estrela. Vamos tentar de novo?",
     "changedGame": "O jogo mudou. Vamos refazer esta rodada?",
-    "saving": "Guardando sua estrela…"
+    "saving": "Guardando sua estrela…",
+    "textHint": "Qual arquivo guarda letras? São elas que dá para trocar.",
+    "past": "O robô não parou na figura. Ele foi até o fim do caminho.",
+    "before": "As luzes piscaram antes de o robô sair.",
+    "beforeRing": "O sino tocou antes de o robô sair."
   },
   "stories": {
     "banana": "O tucano encontrou uma banana!",

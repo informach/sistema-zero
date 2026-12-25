@@ -70,9 +70,10 @@ const planos: Record<number, Record<string, string>> = {
     '7-2': '7 chegadas no T3 e 2 na fila final',
   },
   2: {
-    '1-1': 'T2, atendimento interrompido',
-    '0-1': 'T1, atendimento interrompido',
-    '1-0': 'T2, mudança nas chegadas',
+    '1-1': 'T2, ninguém foi atendido',
+    '0-1': 'T1, ninguém foi atendido',
+    '1-0': 'T2, chegou mais gente do que o previsto',
+    '1-2': 'T2, a equipe atendeu mais rápido',
   },
   3: {
     '1-2': 'Norte, mais de cinco minutos',

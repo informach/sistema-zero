@@ -461,11 +461,18 @@ function speak(...texts) {
   voiceUI(true)
   port.postMessage({ type: 'narrate', id: voice, texts })
 }
-function narration() {
+// Ao abrir a rodada, a fala é curta. O botão Ouvir lê também as alternativas.
+function narration(completa = true) {
   if (modal.open) return [games[id].ask]
   if (id < 0) return [title, total() === 18 ? msg.finish : msg.intro, ...games.map((g) => g.title)]
-  if (tone || say !== row()[1]) return [say]
-  return [row()[0], say, ...(voiceCase[id * 3 + r] || [])]
+  if (s.won) return fala.ler(row()[1], say)
+  return fala.ler(
+    row()[0],
+    row()[1],
+    voiceCase[id * 3 + r],
+    completa && fala.opcoes(root.querySelector('.arena')),
+    say,
+  )
 }
 const listen = () =>
   !initial.narracao ? '' : tool('listen', 'Ouvir', 'volume-2', 'sun listen', busy)
@@ -581,7 +588,7 @@ function start(state, silent = false) {
     const h = root.querySelector('h2')
     ;(h.offsetHeight ? h : root.querySelector('.back')).focus()
   }
-  if (!silent && data.auto) speak(...narration())
+  if (!silent && data.auto) speak(...narration(false))
 }
 function render() {
   const prev = document.activeElement?.dataset.go,
@@ -607,10 +614,10 @@ function render() {
     listen() +
     '</div></header><div class="say">' +
     zap(win ? 'celebrating' : tone ? 'thinking' : 'speaking') +
-    '<div role="status" class="bubble ' +
+    '<div class="bubble ' +
     tone +
     '">' +
-    say +
+    fala.balao(row()[1], say, tone) +
     '</div></div><section class="stage"><div class="stageTitle"><h2 tabindex="-1">' +
     row()[0] +
     '</h2>' +
@@ -626,13 +633,8 @@ function render() {
             : id === 3 && r === 2
               ? tool('files', 'Baixar', 'download')
               : ''
-          : tool(
-              'hint',
-              tone === 'tip' ? 'Tarefa' : 'Dica',
-              tone === 'tip' ? 'clipboard' : 'lightbulb',
-              'sun',
-              busy,
-            ) +
+          : tool('hint', 'Dica', 'lightbulb', 'sun', busy) +
+            tool('exemplo', 'Ver exemplo', 'play', 'recover', busy) +
             (resetUndo
               ? tool('recover', 'Desfazer', 'undo-2', 'recover')
               : btn(
@@ -648,7 +650,7 @@ function render() {
           instructions,
           win ? 'arrow-right' : actionIcon(),
           'main',
-          busy || (!win && !ready()),
+          busy,
         )) +
     '</footer>'
   if (pending)
@@ -682,8 +684,10 @@ function tell(t, kind = 'tip', mark = '') {
   tone = kind
   bad = mark
   render()
-  if (data.auto && t !== msg.run) speak(t)
+  if (data.auto && t !== msg.run) speak(...[].concat(t))
 }
+const exemplo = () => games[id].exemplos[r]
+const engano = (t) => fala.engano(id + '.' + r, t, row()[2], exemplo())
 function log(ok, t) {
   data.log.push({ id, r, ok, t, move: describe() })
   data.log = data.log.slice(-90)
@@ -691,7 +695,7 @@ function log(ok, t) {
 }
 function fail(t, k = '') {
   log(false, t)
-  tell(t, 'oops', k)
+  tell(engano(t), 'oops', k)
 }
 // Converte as ações em respostas do manifesto sem transmitir os textos do aluno.
 function answer(i, j, state) {
@@ -883,13 +887,17 @@ function act(cmd) {
   if (k === 'hint') {
     s.helped = true
     persist()
+    return tell(row()[2], 'tip', bad)
   }
-  if (k === 'hint') return tone === 'tip' ? tell(row()[1], '') : tell(row()[2])
+  if (k === 'exemplo') {
+    s.helped = true
+    persist()
+    return tell(exemplo(), 'tip', bad)
+  }
   if (k === 'check') {
-    if (ready()) {
-      resetUndo = null
-      check()
-    }
+    if (!ready()) return tell(falta(), 'info')
+    resetUndo = null
+    check()
     return
   }
   resetUndo = null
@@ -1903,7 +1911,6 @@ function directory() {
           'moveFile',
           s.list.includes(ix) ? 'Devolver ao aparelho' : 'Mover para a pasta',
           'arrow-right-left',
-          ix < 0,
         ) +
         note('Confira as duas datas antes de escolher.', 'minor'),
     )
@@ -2136,12 +2143,7 @@ function social() {
           ['Oferecer companhia para pedir ajuda', 'Cobrar que Lia tivesse saído antes'],
           'wide',
         ) +
-        pill(
-          'preview',
-          s.tested ? 'Simulação concluída' : 'Simular envio',
-          'send',
-          s.tested || a < 0 || b < 0,
-        ),
+        pill('preview', s.tested ? 'Simulação concluída' : 'Simular envio', 'send', s.tested),
     )
   return block(
     cap('users', 'Conversa mediada') +
@@ -2251,6 +2253,48 @@ function ready() {
     [s.list.length === 2, s.tested && both, both && c >= 0],
   ][id][r]
 }
+// O que falta para o botão da ação, com o nome que está na tela.
+function falta() {
+  const [a, b] = s.picks,
+    vaga = s.list.indexOf(null)
+  if (!id) {
+    if (!r && !s.tested) return 'Falta rodar o teste.'
+    if (!r && s.sel < 0) return 'Falta marcar a primeira diferença na tabela.'
+    if (r === 1 && a >= 0) return fala.lugar(vaga < 0 ? s.list.length : vaga)
+    if (r === 2 && !s.added) return 'Falta adicionar a moeda B.'
+  }
+  if (id === 1 && !r) return 'Falta escolher uma ficha do vetor.'
+  if (id === 1 && r === 1) return fala.lugar(vaga < 0 ? s.list.length : vaga)
+  if (id === 2) {
+    if (!r && s.sel >= 0) return 'Falta escolher a outra ponta da ligação.'
+    if (!r && s.edge.length < 2) return 'Falta criar a ligação. Toque nos dois nomes.'
+    if (r === 1)
+      return s.list.length
+        ? 'O caminho ainda não chegou a Eva.'
+        : 'Falta começar o caminho por Ana.'
+    if (r === 2 && s.sel < 0) return 'Falta escolher a ligação que vai sair.'
+  }
+  if (id === 3) {
+    if (!r) return 'Falta mover os arquivos para a pasta da missão.'
+    if (r === 1 && !s.packed) return 'Falta compactar a pasta.'
+    if (r === 2 && !s.tested) return 'Falta extrair o pacote missao.zip.'
+    if (r === 2 && !s.seen.includes(1)) return 'Falta abrir a rota para ver os detalhes.'
+  }
+  if (id === 4) {
+    if (!r && s.list.length < 2)
+      return s.list.length
+        ? 'Falta marcar mais um sinal de risco.'
+        : 'Falta marcar dois sinais de risco.'
+    if (r === 1) return 'Falta mudar os acessos da conta.'
+    if (r === 2 && !s.tested) return 'Falta simular a nova entrada.'
+  }
+  if (id === 5 && !r)
+    return s.list.length
+      ? 'Falta marcar mais um momento.'
+      : 'Falta marcar dois momentos do histórico.'
+  if (id === 5 && r === 1 && a >= 0 && b >= 0) return 'Falta simular o envio.'
+  return fala.grupo(root.querySelector('.arena'), (n) => s.picks[n] >= 0)
+}
 const action = () =>
   id < 2 && r
     ? 'Executar'
@@ -2352,6 +2396,15 @@ function move(k, a, b) {
   if (k === 'file') {
     s.sel = a
     if (!s.seen.includes(a)) s.seen.push(a)
+  }
+  // Os botões do quadro também dizem o que falta antes deles.
+  if (k === 'moveFile' && s.sel < 0) {
+    tell('Falta escolher um arquivo para mover.', 'info')
+    return true
+  }
+  if (k === 'preview' && s.picks.slice(0, 2).includes(-1)) {
+    tell(falta(), 'info')
+    return true
   }
   if (k === 'moveFile') toggle(s.list, s.sel)
   if (k === 'pack') {

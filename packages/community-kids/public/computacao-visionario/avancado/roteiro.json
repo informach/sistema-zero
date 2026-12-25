@@ -13,7 +13,7 @@
         [
           "Do campo ao código",
           "Associe cada campo a uma regra. O gerador deve aceitar o título Horta e rejeitar um título vazio e 2,5 vagas.",
-          "Uma contagem aceita números inteiros. Um texto obrigatório precisa ter conteúdo.",
+          "Teste a palavra Horta em cada regra. Alguma delas recusaria esse título?",
           "Você programou um gerador. Cada descrição agora produz uma instrução de validação.",
           "Teste o valor 2,5 para uma contagem e um título vazio. Que regra detecta cada erro?"
         ],
@@ -31,6 +31,11 @@
           "Só a entrada mudou. O mesmo programa conferiu as duas inscrições.",
           "Compare a regra atual com a original. A inscrição mudou a capacidade da oficina?"
         ]
+      ],
+      "exemplos": [
+        "Exemplo: Idade pede número inteiro: 14 passa e 14,5 não. Cidade pede um texto com conteúdo: um campo em branco não passa.",
+        "Exemplo: o limite é 5. Um grupo de 4 passa, um de 5 passa e um de 6 não. O limite fica na regra. O grupo é só o teste.",
+        "Exemplo: a regra aceita de 1 a 5. Alguém digitou 8 no lugar de 3. Corrija o 8 e deixe a regra como está."
       ]
     },
     {
@@ -62,6 +67,11 @@
           "Com o pedido em revisão, Beto corrigiu o horário. Uma pessoa poderá conferir a nova proposta antes de confirmá-la.",
           "Um dado ausente não prova que Beto não pode vir. Deixe a decisão em aberto."
         ]
+      ],
+      "exemplos": [
+        "Exemplo: há 9h e 10h. Rui aceita as duas e pega 9h. Léo só aceita 9h e fica sem. Siga a ordem da lista.",
+        "Exemplo: três pessoas foram atendidas, e uma delas esperou 6 horas. 6 ÷ 3 = 2 horas a mais por pessoa, em média.",
+        "Exemplo: a ficha veio sem o telefone. O certo é parar e pedir o número. Não dá para concluir que a pessoa não tem telefone."
       ]
     },
     {
@@ -93,6 +103,11 @@
           "O robô interrompeu a rega e esperou uma medição válida. A leitura de 60% manteve a bomba desligada.",
           "Um temporizador não confirma a volta da sonda. O que acontece se a falha continuar?"
         ]
+      ],
+      "exemplos": [
+        "Exemplo: num ventilador automático, o termômetro mede o calor e o motor gira as pás. Um mede e o outro age.",
+        "Exemplo: o ventilador liga acima de 28 graus e desliga em 24. Em 26, ele continua como estava.",
+        "Exemplo: o termômetro do forno parou de responder. Desligue o forno. Só volte ao automático quando ele mostrar números de novo."
       ]
     },
     {
@@ -106,7 +121,7 @@
         [
           "Plano de investigação",
           "Ordene as tarefas da mostra. Cada entrega precisa ficar pronta antes da tarefa que a utiliza.",
-          "O programa precisa da faixa de umidade. A comparação precisa de um programa funcionando.",
+          "Leia a coluna Precisa de. Qual tarefa não espera nenhuma outra desta lista?",
           "O plano liga Biologia, programação e análise de dados. Cada entrega tem um uso definido.",
           "Verifique as dependências. Como medir a economia sem antes testar o controle?"
         ],
@@ -120,10 +135,15 @@
         [
           "Prazo revisto",
           "A sonda atrasou um dia. Restam três dias, sem tarefas paralelas. Ajuste o plano e responda à revisão simulada.",
-          "O teste de segurança e a análise precisam continuar. Qual entrega é opcional?",
+          "Leia o pedido de Lia. Ele tem duas partes. Qual tarefa não ajuda em nenhuma delas?",
           "O plano cabe em três dias. O registro explica por que a animação foi adiada.",
           "Somar as durações não basta. A mostra precisa da validação da bomba e da análise."
         ]
+      ],
+      "exemplos": [
+        "Exemplo: para servir o bolo é preciso assar, e para assar é preciso ter a massa. A ordem é massa, forno e mesa.",
+        "Exemplo: a medida era 12 e a revisão diz 15. Guarde as duas, com o nome de quem mediu e de quem corrigiu.",
+        "Exemplo: faltam 2 dias. Escrever leva 1, revisar leva 1 e enfeitar leva 1. Não cabe tudo, e o enfeite é o que pode esperar."
       ]
     },
     {
@@ -155,6 +175,11 @@
           "Acordo registrado. Um canteiro com vistoria custa 160 reais. A ampliação depende dos resultados.",
           "Confira o orçamento e a condição do conselho. A ampliação pode ser decidida antes do novo teste?"
         ]
+      ],
+      "exemplos": [
+        "Exemplo: foram 75 L antes e 48 L depois. A economia foi 75 − 48 = 27 L, nesta casa e nesta semana.",
+        "Exemplo: perguntaram se o freio funciona. Mostrar que o carro gasta pouco não responde. O que responde é o teste do freio.",
+        "Exemplo: o orçamento é R$ 90. A peça custa 55 e a visita, 25. São 80, e sobram 10. A ampliação espera o que o grupo pediu."
       ]
     },
     {
@@ -186,6 +211,11 @@
           "A sala local atende às duas autorizações. O registro permite localizar e retirar a mídia se necessário.",
           "O desenho admite redistribuição, mas onde o áudio pode ser ouvido? Consulte os dois termos."
         ]
+      ],
+      "exemplos": [
+        "Exemplo: “Foto de Nina Reis, licença CC BY 4.0, recortada por mim.” Tem quem fez, qual é a licença e o que mudou.",
+        "Exemplo: a foto foi liberada só para o mural. No site, use um desenho. O e-mail da lista de presença também fica de fora.",
+        "Exemplo: a música pode ir para a internet, mas o vídeo só pode ficar na escola. Juntos, eles seguem o limite mais apertado."
       ]
     },
     {
@@ -213,10 +243,15 @@
         [
           "Publicar no aparelho",
           "Visite as duas telas da prévia. Confira a navegação e escolha um destino permitido para publicar a mostra neste aparelho.",
-          "A voz foi autorizada apenas para a sala local. Teste também o caminho de volta.",
+          "Abra as duas telas e procure até onde a voz pode ser usada.",
           "A mostra está nesta sala local. Abra pelo mapa, confira as duas telas ou baixe um cartaz sem o áudio.",
           "O áudio tem uso local. Volte à abertura depois de conferir os dados antes de publicar."
         ]
+      ],
+      "exemplos": [
+        "Exemplo: “Teste numa casa: 27 litros a menos em uma semana.” É o que foi medido. “Economia garantida para sempre” ninguém mediu.",
+        "Exemplo: “Antes, 75 litros. Depois, 48 litros.” Quem ouve entende. “A barra laranja é menor” depende de ver a cor.",
+        "Exemplo: a foto pode ir para o site, e o vídeo só pode ficar na escola. Leia até onde cada parte pode ir antes de publicar tudo junto."
       ]
     }
   ],

@@ -641,7 +641,7 @@ function listen() {
   if (state.won)
     return speak(
       ...(id === 4 && r === 2 ? [recados[data.event]] : []),
-      say,
+      ...fala.ler(ask(), say),
       r === 2 ? words.end : words.next,
     )
   const opts = Array.from(
@@ -656,20 +656,19 @@ function listen() {
           ? [invites[data.event]]
           : []
   speak(
-    ...new Set([
+    ...fala.ler(
       row()[0],
+      ask(),
       guide(),
       say,
-      ...extras,
-      ...opts.filter(Boolean),
+      extras,
+      opts,
       id === 2 && r === 2 && !state.inside
         ? words.put
-        : ready()
-          ? id < 2 || id === 3
-            ? words.test
-            : words.check
-          : '',
-    ]),
+        : id < 2 || id === 3
+          ? words.test
+          : words.check,
+    ),
   )
 }
 function map() {
@@ -848,6 +847,45 @@ function enter(i) {
   }
   start(restore(i, d))
 }
+/** As perguntas da rodada: a segunda aparece junto da primeira. */
+function ask() {
+  if (id === 2 && r === 2 && state.inside) return [fala.feita(row()[1]), msg.changed]
+  if (id === 5 && r === 2 && state.help) return [row()[1], msg.finish]
+  return [row()[1]]
+}
+function hint() {
+  if (id === 3 && state.phase === 1) return msg.soundRetry
+  if (id === 2 && r === 2 && state.inside) return msg.afterHint
+  if (id === 5 && r === 2 && state.help) return msg.safeHint
+  if (id === 1 && r === 2 && state.count > 3) return msg.turnDot
+  if (id === 0 && r === 1 && state.repeat) return msg.clock
+  return row()[2]
+}
+/** O que falta fazer antes de testar ou conferir. */
+function falta() {
+  const s = state
+  if (id < 2) {
+    if (s.selected >= 0) return msg.choose
+    if (s.pair.length) return id ? msg.step : msg.waiting
+    return id ? 'Falta escolher o primeiro movimento.' : 'Falta escolher a primeira figura.'
+  }
+  if (id === 2)
+    return r < 2
+      ? 'Falta marcar verdadeiro ou falso.'
+      : s.truth.some(Boolean)
+        ? msg.oneMore
+        : s.inside
+          ? 'Falta marcar as duas frases.'
+          : msg.incomplete
+  if (id === 3) return 'Falta escolher a peça por onde o som entra.'
+  if (id === 4) {
+    if (!r) return s.choice ? 'Falta escolher o carimbo.' : 'Falta escolher a festa.'
+    if (r === 1)
+      return s.choice ? 'Falta escolher o enfeite.' : 'Falta escolher a palavra do convite.'
+    return s.heard.length < 2 ? msg.listenBoth : 'Falta marcar um dos recados.'
+  }
+  return 'Falta escolher uma ação.'
+}
 function guide() {
   const s = state
   if (id === 2 && r === 2) {
@@ -871,12 +909,11 @@ function start(d) {
   say = guide()
   tone = ''
   render()
-  if (auto) speak(row()[0], say)
+  if (auto) speak(...fala.ler(row()[0], ask(), say))
   if (keyboard) root.querySelector('.stage h2')?.focus({ preventScroll: true })
 }
 function render() {
   const { won } = state,
-    ok = ready(),
     plan = id < 2 || id === 3
   root.className = 'play g' + id + ' r' + r
   const focus = document.activeElement?.dataset?.go
@@ -894,10 +931,10 @@ function render() {
   const action = pending
     ? cta('retry', saving ? 'Guardando…' : 'Tentar de novo', 'rotate-ccw', saving)
     : put
-      ? cta('pick:put', words.put, 'arrow-down', !state.truth.every(Boolean))
+      ? cta('pick:put', words.put, 'arrow-down', busy)
       : won
         ? cta('next', r === 2 ? words.end : words.next, 'arrow-right', busy)
-        : cta('check', plan ? words.test : words.check, plan ? 'play' : 'check', busy || !ok)
+        : cta('check', plan ? words.test : words.check, plan ? 'play' : 'check', busy)
   root.innerHTML =
     '<header>' +
     back() +
@@ -915,6 +952,13 @@ function render() {
       'btn hint',
       won || busy || pending ? 'disabled' : '',
     ) +
+    btn(
+      'exemplo',
+      'Ver exemplo',
+      icon('play') + '<span>Ver exemplo</span>',
+      'btn hint',
+      won || busy || pending ? 'disabled' : '',
+    ) +
     sound() +
     '</header><section class="stage"><h2 tabindex="-1">' +
     row()[0] +
@@ -924,8 +968,8 @@ function render() {
     tone +
     '">' +
     zappy(won ? 'celebrating' : tone ? 'thinking' : 'speaking') +
-    '<p role="status">' +
-    say +
+    '<p>' +
+    fala.balao(ask(), say, tone) +
     '</p><div class="space"></div>' +
     '<div class="actions">' +
     replay +
@@ -969,8 +1013,9 @@ function feedback(t, kind = 'tip', speakIt = true) {
   say = t
   tone = kind
   render()
-  if (speakIt && auto) speak(t)
+  if (speakIt && auto) speak(...[].concat(t))
 }
+const exemplo = () => game().exemplos[r]
 // As respostas seguem os passos do manifesto. Nas criações livres a ordem
 // registra as peças escolhidas antes do comando de aplicar ou repetir.
 function answer(game, round, s) {
@@ -1061,7 +1106,8 @@ port.onmessage = ({ data: reply }) => {
 function result(err = '') {
   busy = false
   if (err) {
-    feedback(err, 'oops')
+    const etapa = id + '.' + r + '.' + (state.inside || state.help)
+    feedback(fala.engano(etapa, err, hint(), exemplo()), 'oops')
     if (keyboard)
       (root.querySelector('.bad') || root.querySelector('.stage button:not(:disabled)'))?.focus({
         preventScroll: true,
@@ -1178,22 +1224,16 @@ function handle(command) {
   if (cmd === 'hint') {
     state.helped = true
     draft()
-    const t =
-      id === 3 && state.phase === 1
-        ? msg.soundRetry
-        : id === 2 && r === 2 && state.inside
-          ? msg.afterHint
-          : id === 5 && r === 2 && state.help
-            ? msg.safeHint
-            : id === 1 && r === 2 && state.count > 3
-              ? msg.tooMany
-              : id === 0 && r === 1 && state.repeat
-                ? msg.clock
-                : row()[2]
-    return feedback(t)
+    return feedback(hint())
+  }
+  if (cmd === 'exemplo') {
+    state.helped = true
+    draft()
+    return feedback(exemplo())
   }
   if (cmd === 'check') {
     if (ready()) check()
+    else feedback(falta(), '')
     return
   }
   if (cmd === 'reset') {
@@ -1744,7 +1784,8 @@ async function move(cmd, a, b) {
           : msg.oneMore
     }
     if (a === 'put') {
-      if (s.truth.join() !== 'yes,no') return feedback(msg.before)
+      if (!s.truth.every(Boolean)) return feedback(falta(), '')
+      if (s.truth.join() !== 'yes,no') return result(msg.before)
       s.inside = true
       s.truth = ['', '']
       sayNext = msg.changed

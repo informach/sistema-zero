@@ -50,7 +50,7 @@
           "Qual pegada vem depois da patinha?",
           "Veja o que veio depois da primeira patinha.",
           "Patinha e sapato. A fila ficou completa!",
-          "Duas patinhas juntas mudam a fila. Tente o outro desenho."
+          "Duas patinhas juntas mudam a fila."
         ],
         [
           "light",
@@ -98,7 +98,7 @@
           "O sino sumiu! Toque no desenho de quem bate à porta.",
           "Procure uma mão batendo na porta.",
           "Toc, toc! Um desenho diferente chamou a Bia.",
-          "A luz mudou. Para chamar a Bia, procure a mão."
+          "A luz mudou, mas ninguém abriu a porta."
         ]
       ]
     },
@@ -152,21 +152,21 @@
           "Os pés da Bia estão no ar. O que ajuda a apoiar?",
           "Escolha uma base firme que fique perto dos pés.",
           "Agora os pés descansam no apoio!",
-          "A bola rola. Procure uma base firme."
+          "A bola rola. Os pés continuam sem apoio."
         ],
         [
           "desk",
           "A tela está baixa. Como deixar a Bia olhando para a frente?",
-          "Escolha a seta que aponta para cima.",
+          "Para onde a tela precisa ir para a Bia não abaixar a cabeça?",
           "A tela subiu! Bia pode olhar para a frente.",
-          "Assim a tela fica baixa. Tente a outra seta."
+          "Assim a tela fica mais baixa ainda."
         ],
         [
           "rest",
           "Chegou a pausa combinada. O que fazemos agora?",
           "Vamos descansar um pouco longe da tela.",
           "Pausa feita! Podemos voltar quando quisermos.",
-          "Outro vídeo pode esperar. Que tal descansar?"
+          "Com outro vídeo, os olhos não descansam."
         ]
       ]
     },
@@ -226,7 +226,8 @@
     "tablet": "Tablet",
     "keys": "Computador",
     "palmas": "Duas palmas",
-    "sinos": "Dois sinos"
+    "sinos": "Dois sinos",
+    "kite": "Pipa"
   },
   "names": ["Ilha do ritmo", "Ilha dos sons", "Ilha do encontro"],
   "profile": "Computação · Faísca · Intermediário",
@@ -312,6 +313,7 @@
     "keep": "Guarde o convite na caixa.",
     "listenCard": "Toque no desenho para ouvir o combinado.",
     "reopen": "Abrir a caixa",
-    "backMap": "Voltar ao mapa"
+    "backMap": "Voltar ao mapa",
+    "pauseTip": "Toque no jeito de descansar que você prefere."
   }
 }

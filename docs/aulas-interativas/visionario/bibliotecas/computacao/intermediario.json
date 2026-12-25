@@ -594,7 +594,7 @@
                     "version": 1,
                     "prompt": "Conexão com o mapa O celular ainda está desconectado. Ordene o acesso ao mapa pelo nome, sem endereço salvo.",
                     "hints": [
-                      "Primeiro entre na rede. Depois descubra o endereço do serviço e peça o mapa por uma conexão protegida."
+                      "O celular ainda está fora da rede e só sabe o nome do serviço. Qual destes passos ele já consegue fazer agora?"
                     ],
                     "kind": "ordering",
                     "config": {

@@ -39,7 +39,7 @@ function interactions(g: (typeof basico.games)[number]) {
         value: g.target,
         tolerance: 0,
         misreads: [],
-        explanation: g.param + ' = ' + g.target + '. ' + g.formula,
+        explanation: g.param + ' = ' + g.target + '. ' + g.done,
       },
     },
     {

@@ -14,7 +14,7 @@
         [
           "Da nuvem ao chão",
           "Crie uma gota, faça a queda e retire só o que chegou ao chão. Monte o programa com três blocos.",
-          "Minha hipótese é que a gota vai se acumular se eu só criar e mover. Experimente cada bloco e confira o chão.",
+          "Rode só com criar e descer. O que acontece com as gotas no chão? Falta uma rotina para resolver isso.",
           "As três rotinas funcionam juntas. A gota apareceu, desceu e saiu ao chegar ao chão."
         ],
         [
@@ -29,6 +29,11 @@
           "Procure um intervalo que caiba quatro vezes em doze. Confira qual canteiro a limpeza vai atingir.",
           "C usou intervalo três. A continuou com as próprias gotas. O mesmo programa serviu para os três canteiros."
         ]
+      ],
+      "exemplos": [
+        "Exemplo: num jogo de bolhas, uma rotina cria, outra faz subir e a terceira apaga as que saíram da tela. Sem a terceira, as bolhas se amontoam.",
+        "Exemplo: em 20 pulsos, com intervalo 5, as gotas saem nos pulsos 5, 10, 15 e 20. São 4 gotas, porque 20 ÷ 5 = 4.",
+        "Exemplo: 10 gotas em 20 pulsos pedem intervalo 2, porque 20 ÷ 10 = 2. A limpeza só mexe no canteiro escolhido."
       ]
     },
     {
@@ -43,7 +48,7 @@
         [
           "Fichas do solo",
           "Monte uma ficha para cada canteiro. Escolha os dois campos que ligam o local à umidade.",
-          "Se eu guardar só a média, não sei onde regar. Preciso do nome do canteiro e de sua medida.",
+          "Pense em quem vai abrir a água. Que duas informações essa pessoa precisa ler na ficha?",
           "A lista de fichas mantém cada leitura ligada ao canteiro certo."
         ],
         [
@@ -58,6 +63,11 @@
           "Leia os dois dados de cada ficha. C está seco, mas já recebe chuva. B não está abaixo do limite.",
           "A recebeu água. B já estava no limite e C recebeu chuva. A regra nova evitou uma rega desnecessária."
         ]
+      ],
+      "exemplos": [
+        "Exemplo: numa ficha de remédio, o nome da pessoa e a dose dizem a quem dar e quanto. Só a dose não serve.",
+        "Exemplo: avise quem tem nota menor que 7. Olhe as fichas uma por uma: 5 recebe aviso, 8 não, e 7 também não, porque 7 não é menor que 7.",
+        "Exemplo: só entra quem tem menos de 12 anos E está com um adulto. 10 anos sem adulto não entra. 13 com adulto também não. 9 com adulto entra."
       ]
     },
     {
@@ -87,6 +97,11 @@
           "Compare o identificador com o registro. O receptor já executou H9, mas o transmissor ainda espera uma resposta.",
           "O receptor reconheceu H9, não repetiu a rega e confirmou o recebimento. O transmissor parou de enviar."
         ]
+      ],
+      "exemplos": [
+        "Exemplo: chegaram K2 1/2, M5 1/3 e K2 2/2. A mensagem K2 usa só os pacotes K2, do 1/2 para o 2/2. O M5 é de outro envio.",
+        "Exemplo: do envio M5, com 4 partes, chegaram 1/4, 2/4 e 4/4. Falta M5 3/4. O pedido leva o código do envio e a posição.",
+        "Exemplo: a encomenda 31 já foi entregue, mas o recibo sumiu e ela voltou. O registro mostra 31. Não entregue outra vez e mande um novo recibo."
       ]
     },
     {
@@ -116,6 +131,11 @@
           "Sem correções de segurança, não reconecte o sensor à rede. Existe uma função local segura neste modelo.",
           "O uso local aprovado prolongou a vida útil sem acesso à rede. O que não serve mais segue para coleta adequada."
         ]
+      ],
+      "exemplos": [
+        "Exemplo: a árvore vira madeira, a madeira vira lápis e o lápis vai para a escola. Cada etapa usa o que veio da anterior.",
+        "Exemplo: trocar a lanterna inteira joga fora 90 g. Trocar só a lâmpada joga fora 15 g. A diferença é 90 − 15 = 75 g.",
+        "Exemplo: um celular antigo, sem atualização, pode virar despertador sem internet. As peças que sobram vão para a coleta de eletrônicos."
       ]
     },
     {
@@ -145,6 +165,11 @@
           "Procure quem mantém a informação e como confirmar o ponto. Descarte incorreto pode liberar substâncias no solo e na água.",
           "A consulta deve ser confirmada com o ponto. A coleta adequada reduz riscos de contaminação e permite recuperar materiais."
         ]
+      ],
+      "exemplos": [
+        "Exemplo: a régua inteira volta para o estojo. A lâmpada queimada vai para o ponto que recebe lâmpadas.",
+        "Exemplo: quero entregar papel e vidro na sexta. O ponto 1 aceita os dois, mas fecha na sexta. O ponto 2 abre e aceita os dois. Escolho o 2.",
+        "Exemplo: um panfleto sem data fala de uma coleta. A página da prefeitura tem telefone e data. É nela que dá para confirmar."
       ]
     },
     {
@@ -174,6 +199,11 @@
           "Só a turma está autorizada. Confira a prévia antes de publicar. A publicação deste exercício fica neste aparelho.",
           "Edição salva no mural local. Você pode baixar a página para rever a imagem, a descrição e o texto."
         ]
+      ],
+      "exemplos": [
+        "Exemplo: a pauta é “A feira de livros”. A imagem de uma pilha de livros combina. A de uma piscina conta outra história.",
+        "Exemplo: “Três vasos em fila. O do meio é o mais alto.” Quem não vê a imagem entende. “O verde é maior” não ajuda.",
+        "Exemplo: o convite é só para o 6º ano. Confira o texto, escolha o 6º ano como público e só então publique."
       ]
     }
   ],
@@ -215,7 +245,9 @@
     "run": "Acompanhe o teste.",
     "restart": "Rodada reiniciada. Se foi por engano, toque em Desfazer.",
     "order": "Observe o primeiro bloco marcado. Qual ação precisa vir antes dele? Toque nele para retirar e experimente outra ordem.",
-    "rain": "Compare as gotas criadas com a meta. Para ter mais gotas, diminua o intervalo entre elas.",
+    "rainA": "A ficou abaixo da meta de 6 gotas.",
+    "rainB": "B ficou abaixo da meta de 3 gotas.",
+    "rainC": "C ficou abaixo da meta de 4 gotas.",
     "clearPick": "Falta escolher o que limpar no fim.",
     "clear": "Compare o total antes de limpar e o que sobrou em cada cena. A deve ficar como estava e C deve ficar vazio.",
     "field": "Falta relacionar uma medida com o lugar de onde ela veio. Troque um dos campos da ficha.",
@@ -246,7 +278,9 @@
     "closed": "Esse ponto aceita os dois materiais. Confira se abre no dia da viagem.",
     "damage": "A fonte está certa. Pense no que pode acontecer quando substâncias de uma pilha chegam à terra.",
     "creditAlt": "A fonte está certa. Compare o número de canteiros e o que aconteceu em cada um com a descrição escolhida.",
-    "more": "Uma das metas passou do ponto. Aumente o intervalo no canteiro que criou gotas demais.",
+    "moreA": "A passou da meta de 6 gotas.",
+    "moreB": "B passou da meta de 3 gotas.",
+    "moreC": "C passou da meta de 4 gotas.",
     "stopAll": "Apagar tudo também afetaria outras gotas. Procure um bloco que só retire a gota ao chegar ao chão.",
     "pair": "Teste cada parte e depois confira o resultado do programa inteiro."
   },

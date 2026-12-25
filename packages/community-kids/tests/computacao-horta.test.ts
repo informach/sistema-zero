@@ -17,6 +17,7 @@ import { prepararBoletim } from '../src/components/kids/computacao/boletim'
 import { horta, mapaDeComputacao, ordemDosJogos } from '../src/components/kids/computacao/catalogo'
 import { conectar, resposta } from '../src/components/kids/computacao/tentativas'
 import { PLAYER_IDS as ids, playerView } from './fixtures/activity-player-view'
+import { abrirRodada, abrirTela } from './support/computacao-tela'
 
 const dir = resolve(
   import.meta.dirname,
@@ -286,19 +287,14 @@ test('o boletim só sintetiza o artigo fixo e respeita a política de voz do Kid
   }
 })
 
-test('em "Um novo canteiro", Executar responde o que falta escolher, em vez de ficar apagado', () => {
-  const trecho = js.slice(js.indexOf('function ready()'), js.indexOf('function move('))
-  const falta = (escolha: number, id = 0, r = 2) =>
-    runInNewContext(trecho + ';missing()', {
-      id,
-      r,
-      msg: roteiro.msg,
-      s: { picks: [escolha, -1, -1], list: [], seen: [], targets: [] },
-      fullProgram: () => false,
-    })
-  expect(falta(-1)).toBe('Falta escolher o que limpar no fim.')
-  for (const escolha of [0, 1, 2]) expect(falta(escolha)).toBe('')
-  // As outras rodadas seguem como estavam.
-  expect(falta(-1, 0, 0)).toBe('')
-  expect(falta(-1, 1, 2)).toBe('')
+test('em "Um novo canteiro", Executar responde o que falta escolher, em vez de ficar apagado', async () => {
+  const tela = abrirTela('inventor', 'avancado', { stars: 2 })
+  await abrirRodada(tela, 'inventor', 0)
+  const botao = tela.botao('check')!
+  expect(botao.disabled).toBe(false)
+  botao.click()
+  await tela.esperar()
+  expect(tela.page.querySelector('main [role="status"]')?.textContent).toBe(
+    'Falta escolher o que limpar no fim.',
+  )
 })

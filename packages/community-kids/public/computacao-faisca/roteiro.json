@@ -163,7 +163,7 @@
         [
           "choice",
           "Você não conhece quem pediu a foto. E agora?",
-          "Você pode parar e chamar alguém de confiança.",
+          "Será que essa pessoa precisa mesmo da sua foto?",
           "Você parou e chamou um adulto. A foto ficou guardada.",
           ["send", "adult"],
           "adult",
@@ -224,7 +224,7 @@
         [
           "choice",
           "Um adulto vai ajudar. O que a turma combinou mostrar?",
-          "A turma combinou mostrar apenas o desenho.",
+          "Toque em Ouvir. O que o recado da turma pede?",
           "O desenho enfeitou a festa e a foto ficou guardada!",
           ["selfie", "draw"],
           "draw",
@@ -296,14 +296,20 @@
     "add": "Escolha uma peça para preencher o plano.",
     "read": "O livro abriu. Ele tem páginas, mas não tem botão de ligar.",
     "wrongSort": "Essa peça combina com a outra caixa. Vamos testar?",
-    "order": "Ops! Olhe a primeira figura sem marca e tente de novo.",
+    "order": "Ops! Essa peça não é a próxima do plano.",
     "diff": "Ainda falta um ajuste. Veja o sinal de cada aparelho.",
     "half": "A pilha entrou! Aperte o botão outra vez.",
     "hint": "Quer uma pista? Toque na lâmpada amarela.",
     "review": "Vamos rever o seu plano?",
     "show": "Olhe o que acontece quando o plano roda.",
     "done": "Três rodadas, três estrelas!",
-    "off": "A luz continua apagada. Qual peça está faltando?"
+    "off": "A luz continua apagada. Qual peça está faltando?",
+    "box": {
+      "round": "Nessa caixa ficam as peças sem cantos.",
+      "square": "Nessa caixa ficam as peças com cantos.",
+      "play": "Nessa caixa ficam as coisas de brincar.",
+      "table": "Nessa caixa ficam as coisas da mesa."
+    }
   },
   "cues": {
     "tap": "Toque no botão grande ao lado do farol.",
@@ -321,9 +327,9 @@
     "square": "Olhe os quatro cantos. Que caixa tem a mesma forma?",
     "play": "Esta peça é um brinquedo. Onde ficam os brinquedos?",
     "table": "Usamos essa peça na hora de comer. Onde ela fica?",
-    "light": "Observe a luz do abajur. O que precisa mudar?",
-    "tv": "Veja a tela da televisão. Ela precisa ficar apagada.",
-    "music": "Olhe o rádio. Quando ele toca, aparecem notas musicais.",
+    "light": "Veja o abajur. Ele está do jeito que o Zappy pediu?",
+    "tv": "Veja a televisão. Ela está do jeito que o Zappy pediu?",
+    "music": "Veja o rádio. Ele está do jeito que o Zappy pediu?",
     "swap": "Trocar a ordem",
     "help": "Mostre o que quer fazer. Um adulto pode tocar por você.",
     "welcome": "Vamos continuar?",
@@ -336,6 +342,9 @@
     "keep": "Você já colocou essa peça. Toque nela no plano para tirar.",
     "unlit": "A luz não acendeu. O que faltou antes de apertar o botão?",
     "half": "A peça entrou, mas faltou apertar o botão.",
-    "complete": "Você ganhou três estrelas!"
+    "complete": "Você ganhou três estrelas!",
+    "early": "O botão veio cedo demais! A luz não acendeu.",
+    "twice": "Essa pilha já está no farol. A luz não acendeu.",
+    "noPress": "Ninguém apertou o botão. A luz não acendeu."
   }
 }

@@ -29,6 +29,11 @@
           "As moedas têm a mesma aparência, mas códigos diferentes. Conte os códigos que ainda não pontuaram.",
           "A valeu um ponto, B valeu outro e a volta a A não mudou o total. O conserto passou nos dois percursos."
         ]
+      ],
+      "exemplos": [
+        "Exemplo: a tabela mostra P, P, P. O mesmo código três vezes é a mesma moeda contada três vezes. Três moedas teriam P, Q e R.",
+        "Exemplo: um contador de visitas soma 1 quando a porta abre e marca “já contei”. Com a porta ainda aberta, a conta não sobe de novo.",
+        "Exemplo: o carro passa por P, Q, R, Q e P. São 5 toques e 3 códigos diferentes. O total é 3."
       ]
     },
     {
@@ -58,6 +63,11 @@
           "Uma ficha diferente não encerra a busca. Ainda pode haver uma correspondência no fim do vetor.",
           "Z9 não existe, C3 existe com carga zero e B2 tem seis unidades. O programa distingue os três casos."
         ]
+      ],
+      "exemplos": [
+        "Exemplo: a ficha C5 tem carga 7 e ganhou 3. Procure o código C5 e escreva 7 + 3 = 10. A outra ficha com o mesmo nome fica como está.",
+        "Exemplo: para achar o livro L4 na estante, pegue um livro, compare a etiqueta com L4 e só mostre o título quando for igual.",
+        "Exemplo: “a gaveta 5 está vazia” e “não existe gaveta 5” são respostas diferentes. Uma achou a gaveta. A outra olhou até o fim e não achou."
       ]
     },
     {
@@ -87,6 +97,11 @@
           "Se houver outro caminho entre as pontas, a rede continuará unida. Procure a ligação que não tem desvio.",
           "A ligação entre Caio e Duda era a única passagem. Ao retirá-la, a rede ficou com dois componentes, cada um conectado por dentro."
         ]
+      ],
+      "exemplos": [
+        "Exemplo: Rui tem linhas com Ana, Léo, Bia e Téo. São 4 vizinhos diretos, então o grau de Rui é 4.",
+        "Exemplo: de Lia a Téo há dois caminhos. Lia, Rui, Téo usa 2 ligações. Lia, Ana, Rui, Téo usa 3. O menor é o primeiro.",
+        "Exemplo: três amigos formam um triângulo. Tirando uma linha, ainda há outro caminho. Se a linha é a única até um amigo, ele fica separado."
       ]
     },
     {
@@ -116,6 +131,11 @@
           "Extraia a cópia da nuvem. Abra rota.txt e compare o campo de autoria com o texto recuperado.",
           "A versão recuperada é de Iara e leva à cratera Azul. A cópia preservou o conteúdo e os metadados."
         ]
+      ],
+      "exemplos": [
+        "Exemplo: há dois arquivos chamados receita. Um é de 2 de março e o outro, de 9 de março. O mais recente é o do dia 9.",
+        "Exemplo: uma pasta de 40 KB virou um pacote de 25 KB. Quem guarda o pacote recupera tudo. Quem guarda só a lista de nomes, não.",
+        "Exemplo: extraia o pacote, abra receita.txt e procure a linha da autoria. O nome escrito ali é de quem fez."
       ]
     },
     {
@@ -145,6 +165,11 @@
           "Uma solicitação só deve ser aprovada quando você iniciou a entrada. Avise um adulto de confiança e use a ajuda oficial.",
           "A solicitação foi recusada e o incidente foi encaminhado à ajuda simulada. Na vida real, faça isso com um adulto de confiança."
         ]
+      ],
+      "exemplos": [
+        "Exemplo: “Seu prêmio acaba em 5 minutos, mande sua senha.” Há pressa e pedido de segredo. Para conferir, abra você mesmo o site oficial.",
+        "Exemplo: alguém ficou com a chave da sala. Pegue a chave de volta e troque a fechadura. Uma ação resolve agora e a outra protege depois.",
+        "Exemplo: o aplicativo pergunta “É você entrando?”, e você está almoçando. Não foi você. Pense no que acontece se alguém tocar em Sim."
       ]
     },
     {
@@ -174,6 +199,11 @@
           "Acolher Lia e pedir ajuda podem acontecer em qualquer ordem. Compartilhar a imagem com a turma aumenta a exposição.",
           "Você escolheu apoiar Lia em particular e pedir ajuda pelo canal oficial. Se a imagem continuar circulando, procure um adulto de confiança."
         ]
+      ],
+      "exemplos": [
+        "Exemplo: “A cor ficou escura” fala do desenho. “Você não sabe nada”, repetido depois de um pedido para parar, ataca a pessoa.",
+        "Exemplo: só para a pessoa: “Vi o que fizeram e não achei certo. Quer lanchar comigo?” Ninguém mais recebe a mensagem.",
+        "Exemplo: numa queda no pátio, dá para acolher primeiro ou chamar ajuda primeiro. As duas servem. Filmar e mandar para todos piora."
       ]
     }
   ],

@@ -7,7 +7,7 @@
       "atividade": "computacao-visionario-basico-fila",
       "titulo": "A previsão da fila",
       "bncc": ["EM13CO11", "EM13CO13"],
-      "rodadas": ["Um turno de cada vez", "Chuva no festival", "A pausa que faltava"],
+      "rodadas": ["Um turno de cada vez", "Chuva no festival", "A diferença apareceu"],
       "evidencias": [
         "Ordena as operações e acompanha os quatro saldos.",
         "Isola uma variável e compara a previsão com a execução.",

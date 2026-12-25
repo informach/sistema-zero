@@ -22,7 +22,7 @@
       "target": 6,
       "model": "busca",
       "out": "Operações economizadas",
-      "formula": "Economia = 6 × consultas − (20 + 2 × consultas). Empate ainda não é economia.",
+      "formula": "Some os 20 da montagem com os 2 de cada consulta. Compare com 6 por consulta. Empate ainda não é economia.",
       "transfer": "Se os dados mudarem a cada consulta e exigirem reconstruir o índice, qual custo unitário é menor?",
       "choices": ["Direta com 6 operações", "Índice com 20 operações", "Índice com 2 operações"],
       "correct": 0,
@@ -32,7 +32,15 @@
         "20 é só a montagem do índice. Depois dela ainda vem a busca.",
         "2 é só a busca. Aqui o índice precisa ser montado de novo a cada consulta."
       ],
-      "clue": "Some tudo o que o índice gasta em uma consulta: montar e buscar. Depois compare com a busca direta."
+      "clue": "Some tudo o que o índice gasta em uma consulta: montar e buscar. Depois compare com a busca direta.",
+      "low": "Nessa quantidade, o índice ainda não economiza.",
+      "high": "O índice já economiza antes dessa quantidade.",
+      "done": "Com 6 consultas, a busca direta custa 36 e o índice custa 20 + 12 = 32. Com 5, os dois custam 30.",
+      "exemplos": [
+        "Exemplo: para comparar dois caminhos até a escola, use o mesmo horário e a mesma saída. Depois meça os dois. Só então compare.",
+        "Exemplo: a passagem avulsa custa 5 reais. O cartão custa 12 e cada viagem sai por 3. Com 6 viagens, os dois custam 30. A economia começa na viagem 7.",
+        "Exemplo: se um cartão de 12 reais valesse uma viagem só, cada viagem custaria 12 + 3 = 15. A passagem avulsa, de 5, sairia mais barata."
+      ]
     },
     {
       "slug": "rede",
@@ -53,7 +61,7 @@
       "target": 8,
       "model": "fila",
       "out": "Pedidos pendentes",
-      "formula": "A etapa mais lenta limita o fluxo. Não há novas entradas.",
+      "formula": "Não chegam pedidos novos. A etapa mais lenta manda no ritmo: por minuto, só 3 pedidos são confirmados.",
       "transfer": "O servidor gravou o pedido, mas a confirmação se perdeu. Como tentar outra vez?",
       "choices": [
         "Apagar a fila antes de verificar o recibo",
@@ -67,7 +75,15 @@
         "Com outro número, o servidor acha que é outro pedido e grava os dois.",
         ""
       ],
-      "clue": "O pedido já está gravado. Como o servidor pode perceber que a nova tentativa é do mesmo pedido?"
+      "clue": "O pedido já está gravado. Como o servidor pode perceber que a nova tentativa é do mesmo pedido?",
+      "low": "Nesse minuto ainda há pedido na fila.",
+      "high": "A fila já estava vazia antes desse minuto.",
+      "done": "O servidor confirma 3 por minuto. Em 7 minutos saem 21 pedidos. No oitavo, a fila esvazia.",
+      "exemplos": [
+        "Exemplo: a encomenda ganha um código, sai para a entrega e só conta como entregue quando alguém assina.",
+        "Exemplo: uma pessoa lava 4 pratos por minuto e outra seca 2. Com 9 pratos, 8 ficam prontos em 4 minutos. O último fica pronto no minuto 5.",
+        "Exemplo: você fez a compra 57 e a tela travou. Ao repetir com o número 57, a loja vê que é a mesma compra e cobra uma vez só."
+      ]
     },
     {
       "slug": "previsao",
@@ -88,7 +104,7 @@
       "target": 17,
       "model": "media",
       "out": "Média prevista",
-      "formula": "Some os três valores antes de dividir por três. Uma semana especial altera toda a média.",
+      "formula": "Para a média passar de 12, a soma dos três valores precisa passar de 36.",
       "transfer": "A semana do feriado duplicou a procura. O sistema recomenda dobrar a equipe para sempre. O que fazer?",
       "choices": [
         "Comparar semanas equivalentes e revisar com a equipe",
@@ -102,7 +118,15 @@
         "Uma semana de feriado dobrou a procura. As próximas são iguais a ela?",
         "O feriado aconteceu. Sem esse registro, como a equipe se prepara para o próximo?"
       ],
-      "clue": "Quais semanas do registro são parecidas com as próximas? O feriado é uma delas?"
+      "clue": "Quais semanas do registro são parecidas com as próximas? O feriado é uma delas?",
+      "low": "Com esse valor, a média ainda não passa de 12.",
+      "high": "A média passa de 12, mas um valor menor também consegue.",
+      "done": "8 + 12 + 17 = 37, e 37 dividido por 3 passa de 12. Com 16, a média seria exatamente 12.",
+      "exemplos": [
+        "Exemplo: para prever a venda de sorvete em um dia de sol, separe os dias de sol, calcule a média deles e depois confira com o dia real.",
+        "Exemplo: os valores são 4, 6 e um terceiro. Para a média passar de 7, a soma precisa passar de 21. O terceiro precisa ser pelo menos 12.",
+        "Exemplo: em um dia de show, a padaria vendeu o dobro. Para planejar um dia comum, ela olha outros dias comuns e conversa com quem atende."
+      ]
     },
     {
       "slug": "automatizar",
@@ -123,7 +147,7 @@
       "target": 6,
       "model": "turno",
       "out": "Fichas por revisar",
-      "formula": "Some a capacidade dos dois revisores antes de multiplicar pelos turnos.",
+      "formula": "Some o que as duas pessoas revisam em um turno: 3 + 3. Depois veja quantos turnos cobrem as 36 fichas.",
       "transfer": "Duas pessoas editaram a mesma ficha. Como decidir qual dado manter?",
       "choices": [
         "Dar acesso público para escolher por votação",
@@ -137,7 +161,15 @@
         "",
         "Quem editou por último também pode ter errado. A hora da mudança não prova o dado."
       ],
-      "clue": "De onde veio o dado da ficha? Pense em como conferir cada versão."
+      "clue": "De onde veio o dado da ficha? Pense em como conferir cada versão.",
+      "low": "Nesse turno ainda há ficha sem revisão.",
+      "high": "As fichas acabaram antes desse turno.",
+      "done": "As duas pessoas revisam 6 fichas por turno. Em 6 turnos, 6 × 6 = 36.",
+      "exemplos": [
+        "Exemplo: em um trabalho em grupo, combine quem escreve cada parte, trabalhe em uma cópia e revise antes de entregar.",
+        "Exemplo: são 20 caixas, e duas pessoas levam 2 caixas cada por viagem. São 4 por viagem, então bastam 5 viagens.",
+        "Exemplo: duas listas mostram telefones diferentes da mesma pessoa. Procure a ficha que ela preencheu, corrija e anote o motivo."
+      ]
     },
     {
       "slug": "planejar",
@@ -158,7 +190,7 @@
       "target": 6,
       "model": "visita",
       "out": "Saldo em reais",
-      "formula": "Desconte a parte fixa uma vez. Um saldo negativo indica que a proposta ultrapassou o limite.",
+      "formula": "Tire os R$ 240 fixos dos R$ 640. Depois veja quantas visitas de R$ 65 cabem no que sobrou.",
       "transfer": "A equipe solicita sete visitas. Qual argumento é verificável?",
       "choices": [
         "Informar que sobram R$ 55 com sete visitas",
@@ -172,7 +204,15 @@
         "",
         "Os R$ 240 fixos são pagos em qualquer plano. Sem eles, a conta não mostra o gasto inteiro."
       ],
-      "clue": "Some o custo fixo e as sete visitas. Depois compare com o limite de R$ 640."
+      "clue": "Some o custo fixo e as sete visitas. Depois compare com o limite de R$ 640.",
+      "low": "Ainda cabe mais uma visita no orçamento.",
+      "high": "Esse plano passa do limite de R$ 640.",
+      "done": "640 − 240 = 400 reais para as visitas. Seis visitas custam 390 e sobram 10.",
+      "exemplos": [
+        "Exemplo: antes de marcar um passeio, pergunte do que cada pessoa precisa. Depois veja os preços. Só então combine o roteiro.",
+        "Exemplo: você tem R$ 100. A entrada custa R$ 30 e cada brinquedo, R$ 20. Sobram R$ 70, que pagam 3 brinquedos. Ficam R$ 10.",
+        "Exemplo: o limite é R$ 100 e o plano custa R$ 112. O argumento mostra a conta, diz que faltam R$ 12 e propõe um ajuste."
+      ]
     },
     {
       "slug": "publicar",
@@ -186,14 +226,14 @@
       ],
       "sequence": [1, 2, 0],
       "hint": "Dar crédito não substitui uma licença de uso.",
-      "prompt": "Dos 9 arquivos, 4 já estão liberados. Troque os demais por arquivos autorais, sem substituir material liberado.",
+      "prompt": "Dos 9 arquivos, 4 estão liberados e 2 receberam autorização hoje. Quantos precisam ser trocados?",
       "param": "Arquivos trocados",
       "min": 0,
       "max": 9,
-      "target": 5,
+      "target": 3,
       "model": "direitos",
       "out": "Arquivos sem autorização",
-      "formula": "Cada troca resolve uma pendência diferente até acabar o material sem autorização.",
+      "formula": "Some os 4 liberados com os 2 autorizados hoje. Quantos dos 9 ficam de fora?",
       "transfer": "A licença da trilha proíbe adaptação e a montagem exige remix. Que caminho permite publicar?",
       "choices": [
         "Usar só dez segundos sem verificar a licença",
@@ -207,7 +247,15 @@
         "Mudar a velocidade é adaptar, e a licença proíbe isso. Tirar o nome ainda apaga o crédito.",
         ""
       ],
-      "clue": "A montagem precisa mudar a música. Qual caminho tem permissão para isso?"
+      "clue": "A montagem precisa mudar a música. Qual caminho tem permissão para isso?",
+      "low": "Ainda fica arquivo sem autorização.",
+      "high": "Você trocou um arquivo que já podia ser usado.",
+      "done": "4 + 2 = 6 arquivos podem ser usados. Dos 9, restam 3 para trocar.",
+      "exemplos": [
+        "Exemplo: para usar um desenho em um cartaz, veja se a licença permite. Depois monte o cartaz com o crédito. Por fim, revise e publique.",
+        "Exemplo: de 12 fotos, 7 estão liberadas e 1 foi autorizada hoje. 7 + 1 = 8, então 4 precisam ser trocadas.",
+        "Exemplo: uma foto não pode ser recortada, e o cartaz precisa de recorte. Procure outra que permita recortar e diga quem fotografou."
+      ]
     }
   ]
 }

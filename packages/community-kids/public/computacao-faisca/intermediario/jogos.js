@@ -606,7 +606,7 @@ function start(resume = false) {
   say = instruction()
   render()
   window.scrollTo(0, 0)
-  if (auto) narrate()
+  if (auto) narrate(false)
 }
 const invite = () => (data.invite === 'cake' ? 'cake' : 'ball')
 const party = () => invite() === 'cake'
@@ -638,17 +638,121 @@ function instruction() {
   if (s.picks.some(Boolean)) return t === 'lights' ? cues.nextSun : cues.nextFoot
   return row()[1]
 }
-function narrate() {
-  if (state.correct || tone) return speak(say)
-  const t = kind()
-  if (t === 'send' && !state.picks.some(Boolean)) return speak(say, cues.listenCard)
-  if (t === 'save' && !state.card) return speak(say, label.cake, label.ball)
-  if (t === 'swap' && !state.change) return speak(say, label.bell, label.drum)
-  if (t === 'rest' && !state.rest) return speak(say, label.video, label.rest)
-  if (t === 'rest' && !state.pause) return speak(say, cues.far, cues.stretch)
-  if (t === 'feet') return speak(say, label.ball, label.step)
-  speak(say)
+/** As perguntas da rodada: a segunda aparece junto da primeira. */
+function ask() {
+  const t = kind(),
+    s = state,
+    q = row()[1]
+  if (t === 'send') return [party() ? cues.sendCake : cues.sendBall]
+  const depois =
+    t === 'save' && s.card
+      ? s.card === 'ball'
+        ? cues.saveBall
+        : cues.saveCake
+      : t === 'swap' && s.change
+        ? s.change === 'drum'
+          ? cues.drumPredict
+          : cues.predict
+        : t === 'rest' && s.rest
+          ? cues.breakAsk
+          : t === 'read' && s.opened
+            ? cues.read
+            : ''
+  return depois ? [fala.feita(q), depois] : [q]
 }
+/** A pergunta, as alternativas e o recado. Ao abrir, só os jogos de decidir leem as alternativas. */
+function narrate(tudo = true) {
+  if (state.correct) return speak(...fala.ler(ask(), say))
+  const t = kind(),
+    ler =
+      tudo ||
+      (t === 'save' && !state.card) ||
+      (t === 'swap' && !state.change) ||
+      (t === 'rest' && !state.pause) ||
+      t === 'feet'
+  speak(...fala.ler(ask(), t === 'send' && cues.listenCard, ler && alternativas(), say))
+}
+/** O que falta antes de conferir ou enviar. */
+function falta() {
+  const t = kind(),
+    n = state.picks.filter(Boolean).length
+  if (t === 'swap') {
+    if (!state.change) return 'Falta escolher o sino ou o tambor.'
+    return state.marked.length ? 'Falta marcar mais um lugar.' : 'Falta marcar dois lugares.'
+  }
+  if (t === 'pair') return 'Falta escolher um par.'
+  if (t === 'lights') return n ? 'Falta uma luz.' : 'Faltam duas luzes.'
+  return n ? 'Falta um som.' : 'Faltam dois sons.'
+}
+// "Veja como joga" de cada parada.
+const pecaDaDemo = (k) => '<div class="pickable">' + tile(k) + '<span>' + label[k] + '</span></div>'
+const fila = (fundo, ...ks) =>
+  canvas(
+    fundo +
+      ks
+        .map((k, j) =>
+          g(
+            79 + 114 * j,
+            145,
+            1,
+            rect(0, 3, 99, 104, 18, '#c7bdfa') +
+              rect(0, 0, 99, 98, 18, white) +
+              (k ? symbol(k) : ''),
+          ),
+        )
+        .join(''),
+  )
+const demos = [
+  {
+    pecas: ['bell', 'drum'],
+    cenas: [
+      () => fila(stageBg(), '', ''),
+      () => fila(stageBg(), 'drum', ''),
+      () => fila(stageBg(), 'drum', 'bell'),
+    ],
+    passos: [
+      [1, 'Toque em um som. Ele entra na batida!', 1],
+      [0, 'Depois, toque no próximo.', 2],
+    ],
+  },
+  {
+    pecas: ['ball', 'cake'],
+    cenas: [
+      () => fila(lightsArt(true, -1), 'ball', 'cake', 'ball', ''),
+      () => fila(lightsArt(true, -1), 'ball', 'cake', 'ball', 'cake'),
+    ],
+    passos: [[1, 'Olhe a fila e toque no que vem depois!', 1]],
+  },
+  {
+    pecas: ['lamp'],
+    cenas: [() => canvas(house(false, false)), () => canvas(house(false, true))],
+    passos: [[0, 'Toque na figura e veja o que ela faz!', 1]],
+  },
+  {
+    pecas: ['bell'],
+    cenas: [
+      () => canvas(stageBg() + g(220, 105, 1.65, symbol('bell'))),
+      () =>
+        canvas(
+          stageBg() +
+            g(220, 105, 1.65, symbol('bell')) +
+            musicNote(167, 230, 1.4, yellow) +
+            musicNote(420, 208, 1.15, '#80faca'),
+        ),
+    ],
+    passos: [[0, 'Toque na figura. O aparelho faz o som!', 1]],
+  },
+  {
+    pecas: ['down'],
+    cenas: [() => canvas(room(true, 66, false)), () => canvas(room(true, 109, false))],
+    passos: [[0, 'Toque na figura e veja o que muda!', 1]],
+  },
+  {
+    pecas: ['kite'],
+    cenas: [() => canvas(picnic(true, null, false)), () => canvas(picnic(true, 'kite', false))],
+    passos: [[0, 'Toque no desenho. Ele vai para a caixa!', 1]],
+  },
+]
 function canRun() {
   return kind() === 'swap'
     ? !!state.change && state.marked.length === 2
@@ -980,9 +1084,9 @@ function render() {
     button = isPlan() || sending
   const right = state.correct
   root.innerHTML = `${topBar(r + (right ? 1 : 0))}
- <div class="prompt">${btn('repeat', right ? 'Ouvir o resultado' : 'Ouvir a pergunta de novo', zappy(right ? 'celebrating' : tone === 'error' ? 'thinking' : 'speaking'), 'mascot')}<div class="bubble ${tone}" role="status" aria-live="polite">${say}</div></div>
+ <div class="prompt">${btn('repeat', right ? 'Ouvir o resultado' : 'Ouvir a pergunta de novo', zappy(right ? 'celebrating' : tone === 'error' ? 'thinking' : 'speaking'), 'mascot')}${balao()}</div>
  <section aria-label="Rodada ${r + 1} de 3" class="panel playground ${right ? 'win' : ''}"><div class="inner" ${busy || right ? 'inert' : ''}>${stageContent()}</div>${right ? '<div class="earned">' + star(true) + '</div>' : ''}</section>
- <footer class="actions">${right ? btn('next', r === 2 ? 'Ver as estrelas' : 'Próxima rodada', (r === 2 ? 'Ver as estrelas' : 'Próxima rodada') + icon('arrow-right'), 'btn primary big') : btn('hint', 'Dica', icon('lightbulb') + '<span>Dica</span>', 'btn sunny') + btn('restart', 'Recomeçar', icon('rotate-ccw') + '<span>Recomeçar</span>', 'btn rose') + (button ? btn('check', sending ? cues.send : 'Conferir', sending ? icon('send') + cues.send : icon('check') + 'Conferir', 'btn primary big', !canRun() ? 'disabled' : '') : '')}</footer>`
+ <footer class="actions">${right ? btn('next', r === 2 ? 'Ver as estrelas' : 'Próxima rodada', (r === 2 ? 'Ver as estrelas' : 'Próxima rodada') + icon('arrow-right'), 'btn primary big') : btn('hint', 'Dica', icon('lightbulb') + '<span>Dica</span>', 'btn sunny') + btn('restart', 'Recomeçar', icon('rotate-ccw') + '<span>Recomeçar</span>', 'btn rose') + (button ? btn('check', sending ? cues.send : 'Conferir', sending ? icon('send') + cues.send : icon('check') + 'Conferir', 'btn primary big') : '')}</footer>`
   if (tone === 'tip' || tone === 'error') {
     const target =
       kind === 'send'
@@ -1136,7 +1240,7 @@ function tip() {
   const s = state,
     t = kind()
   if (t === 'swap' && s.change) return cues.predictTip
-  if (t === 'rest' && s.rest) return s.pause ? instruction() : cues.breakAsk
+  if (t === 'rest' && s.rest) return s.pause ? instruction() : cues.pauseTip
   if (t === 'read' && s.opened) return party() ? cues.hintCake : cues.hintBall
   if (t === 'save' && s.card) return cues.keep
   if (t === 'send') return party() ? cues.forCake : cues.forBall
@@ -1260,7 +1364,7 @@ function handle(action) {
       return
     }
     auto = true
-    if (view === 'intro') speak(game().t, say)
+    if (view === 'intro') demonstrar([game().t, say], 'Vamos!')
     else if (view === 'map') speak(say, ...games.map((g) => g.t))
     else if (view === 'game') narrate()
     else speak(say)
@@ -1269,12 +1373,7 @@ function handle(action) {
   if (cmd === 'repeat' && pending) return speak(say)
   if (cmd === 'repeat') {
     auto = true
-    if (state.correct) return speak(resultLine())
-    if (busy) return
-    say = instruction()
-    tone = ''
-    render()
-    narrate()
+    if (!busy) narrate()
     return
   }
   stopVoice()
@@ -1298,6 +1397,7 @@ function handle(action) {
     r = 0
     return start()
   }
+  if (cmd === 'demo' && view === 'intro') return demonstrar([], 'Vamos!')
   if (cmd === 'play' || cmd === 'restart') {
     return start(cmd === 'play')
   }
@@ -1321,7 +1421,10 @@ function handle(action) {
   if (cmd === 'model') return playLoop(true)
   if (cmd === 'sample') return signalNotes(k)
   if (cmd === 'monitor') return tell(cues.screen, 'tip')
-  if (cmd === 'check' && canRun()) return t === 'send' ? signalNotes() : playLoop()
+  if (cmd === 'check') {
+    if (!canRun()) return tell(falta())
+    return t === 'send' ? signalNotes() : playLoop()
+  }
   if (cmd === 'returned' && s.pause) return success()
   if (cmd === 'pause') {
     s.pause = k

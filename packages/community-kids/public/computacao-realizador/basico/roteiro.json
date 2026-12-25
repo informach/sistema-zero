@@ -15,14 +15,14 @@
       ],
       "sequence": [1, 2, 0],
       "hint": "O que deve ser calculado antes de anunciar vagas?",
-      "prompt": "Há 12 lugares e 5 inscrições válidas. Encontre o maior lote extra que cabe.",
+      "prompt": "Há 12 lugares e 5 inscritos. Cada novo pedido é de um casal, que ocupa 2 lugares. Quantos pedidos ainda cabem?",
       "param": "Novos pedidos",
       "min": 0,
-      "max": 12,
-      "target": 7,
+      "max": 6,
+      "target": 3,
       "model": "saldo",
       "out": "Vagas livres",
-      "formula": "12 − 5 − pedidos. Um saldo negativo indica excesso.",
+      "formula": "Primeiro ache as vagas: 12 − 5. Depois conte quantas vezes cabem 2 lugares nelas.",
       "transfer": "Outra sala tem 18 lugares e 14 inscrições. O que muda no programa?",
       "choices": [
         "Copiar as sete vagas da sala anterior",
@@ -36,7 +36,15 @@
         "14 menos 18 dá um número negativo. Vaga livre é o que sobra dos lugares.",
         ""
       ],
-      "clue": "O que muda de uma sala para a outra: os números ou o jeito de calcular?"
+      "clue": "O que muda de uma sala para a outra: os números ou o jeito de calcular?",
+      "low": "Ainda cabe mais um casal na sala.",
+      "high": "Com esse tanto de pedidos, a sala passa dos 12 lugares.",
+      "done": "12 − 5 = 7 vagas. Três casais ocupam 6 lugares e sobra 1.",
+      "exemplos": [
+        "Exemplo: para saber o troco, você lê o preço e o dinheiro que tem. Depois subtrai. Só então decide se dá para comprar outra coisa.",
+        "Exemplo: uma van tem 15 lugares e 4 já estão ocupados. Sobram 11. Uma família ocupa 3 lugares, então cabem 3 famílias e sobram 2 lugares.",
+        "Exemplo: o troco é sempre o dinheiro menos o preço. Se a compra muda, você troca os dois valores e mantém a conta."
+      ]
     },
     {
       "slug": "cadastro",
@@ -50,14 +58,14 @@
       ],
       "sequence": [2, 0, 1],
       "hint": "A chave identifica uma pessoa. Uma linha identifica uma passagem.",
-      "prompt": "Em 18 leituras, 4 são repetições além da primeira. Remova só as repetições.",
-      "param": "Leituras descartadas",
+      "prompt": "Em 18 leituras aparecem 14 cartões diferentes. Quantas leituras são repetidas?",
+      "param": "Leituras repetidas",
       "min": 0,
       "max": 8,
       "target": 4,
       "model": "lista",
-      "out": "Pessoas contabilizadas",
-      "formula": "Cada leitura extra descartada reduz o total em um.",
+      "out": "Cartões diferentes",
+      "formula": "Cada cartão conta uma vez só. Tire os 14 cartões das 18 leituras.",
       "transfer": "Os códigos são A, B, A, C e B. Que resumo publicar?",
       "choices": [
         "Três cartões distintos e cinco leituras",
@@ -71,7 +79,15 @@
         "A e B se repetem, mas o cartão C também passou. Ele ficou fora da sua conta.",
         "Cinco é o número de leituras. Os cartões A e B foram lidos duas vezes cada um."
       ],
-      "clue": "Faça a lista dos cartões sem repetir nenhum código. Depois conte as leituras."
+      "clue": "Faça a lista dos cartões sem repetir nenhum código. Depois conte as leituras.",
+      "low": "Com tão poucas repetidas, sobrariam mais de 14 cartões.",
+      "high": "Com tantas repetidas, sobrariam menos de 14 cartões.",
+      "done": "18 − 14 = 4 leituras repetidas. O total do turno é 14 pessoas, não 18.",
+      "exemplos": [
+        "Exemplo: para contar os títulos de uma estante, você pega todos os livros, junta os iguais e só então conta os montes.",
+        "Exemplo: em 9 leituras aparecem 7 cartões diferentes. 9 − 7 = 2, então 2 leituras são repetidas.",
+        "Exemplo: nas leituras D, E e D passaram dois cartões, D e E. As leituras foram três."
+      ]
     },
     {
       "slug": "contato",
@@ -92,7 +108,7 @@
       "target": 6,
       "model": "campos",
       "out": "Campos mantidos",
-      "formula": "Mais campos ampliam a exposição. Remover campos essenciais impede a chamada.",
+      "formula": "Dos 8 campos, só 2 ficam. Conte os outros.",
       "transfer": "Um contato pede o código de acesso em nome da coordenação. Como proceder?",
       "choices": [
         "Divulgar a mensagem com os dados da turma",
@@ -106,7 +122,15 @@
         "Metade do código já é uma parte do segredo. Você ainda não sabe quem está do outro lado.",
         ""
       ],
-      "clue": "Quem pediu é mesmo da coordenação? Pense em como descobrir isso sem responder ao contato que chegou."
+      "clue": "Quem pediu é mesmo da coordenação? Pense em como descobrir isso sem responder ao contato que chegou.",
+      "low": "Ainda ficou na lista um campo que ela não usa.",
+      "high": "Saiu um campo necessário. A lista ficou sem o código ou sem o turno.",
+      "done": "8 − 6 = 2. Ficaram só o código e o turno.",
+      "exemplos": [
+        "Exemplo: em uma entrega, decida primeiro para que serve o cadastro. Depois guarde só nome e endereço. Por fim, mostre os dados apenas a quem entrega.",
+        "Exemplo: um formulário tem 9 campos e a entrega usa 4. 9 − 4 = 5 campos podem sair.",
+        "Exemplo: alguém escreve em nome do banco e pede a sua senha. Você não responde e liga para o número que já conhece."
+      ]
     },
     {
       "slug": "comunicado",
@@ -120,14 +144,14 @@
       ],
       "sequence": [1, 0, 2],
       "hint": "Um compartilhamento recente pode citar um aviso antigo.",
-      "prompt": "A primeira versão chegou a 6 grupos. Dois já receberam a errata. Complete a cobertura sem repetir grupos.",
-      "param": "Novos grupos avisados",
+      "prompt": "O aviso errado foi para 6 grupos e 2 já receberam a correção. Cada envio alcança 2 grupos. Quantos envios faltam?",
+      "param": "Envios",
       "min": 0,
       "max": 6,
-      "target": 4,
+      "target": 2,
       "model": "errata",
       "out": "Grupos ainda sem correção",
-      "formula": "Conte destinatários distintos. Ir além dos seis repete grupos.",
+      "formula": "Primeiro ache quantos grupos faltam: 6 − 2. Depois junte esses grupos de 2 em 2.",
       "transfer": "Qual é a melhor atualização no mural simulado?",
       "choices": [
         "Publicar horário correto, data, fonte e versão substituída",
@@ -141,7 +165,15 @@
         "Os grupos que receberam o aviso antigo continuam com o horário errado.",
         "Ser muito compartilhada não deixa a captura certa. Ela mostra o horário antigo."
       ],
-      "clue": "Pense em quem recebeu o aviso antigo. O que essa pessoa precisa ler para confiar no horário novo?"
+      "clue": "Pense em quem recebeu o aviso antigo. O que essa pessoa precisa ler para confiar no horário novo?",
+      "low": "Ainda fica grupo sem a correção.",
+      "high": "Há envio sobrando. Algum grupo receberia a correção de novo.",
+      "done": "6 − 2 = 4 grupos sem a correção. Com 2 grupos por envio, faltam 2 envios.",
+      "exemplos": [
+        "Exemplo: uma receita circula com a medida errada. Procure a receita original, confira a medida e só então avise quem recebeu.",
+        "Exemplo: 10 pessoas receberam um convite errado e 1 já foi avisada. Faltam 9. Com 3 pessoas por envio, são 3 envios.",
+        "Exemplo: o ônibus das 8h passou para as 9h. Um bom aviso diz o horário novo, desde quando vale, quem informou e que o das 8h não vale mais."
+      ]
     },
     {
       "slug": "acesso",
@@ -155,14 +187,14 @@
       ],
       "sequence": [0, 2, 1],
       "hint": "Primeiro descubra qual informação se perde.",
-      "prompt": "Há 7 barras. Só 2 já têm rótulo. Complete as demais sem duplicar textos.",
-      "param": "Novos rótulos",
+      "prompt": "Das 7 barras, 2 já têm rótulo. Cada uma das outras precisa de um nome e de um valor. Quantos textos faltam?",
+      "param": "Textos novos",
       "min": 0,
-      "max": 7,
-      "target": 5,
+      "max": 14,
+      "target": 10,
       "model": "grafico",
-      "out": "Barras sem rótulo",
-      "formula": "Compare as sete categorias com as que já têm alternativa em texto.",
+      "out": "Textos que ainda faltam",
+      "formula": "Primeiro ache as barras sem rótulo: 7 − 2. Cada uma pede dois textos.",
       "transfer": "A barra de terça registra 12 e a de quarta 8 atendimentos. Qual descrição ajuda?",
       "choices": [
         "A terça é sempre o dia de maior procura",
@@ -176,7 +208,15 @@
         "",
         "Quem não vê as cores não sabe qual dia é o verde e qual é o azul. Os números também ficaram de fora."
       ],
-      "clue": "Leia a descrição sem olhar para o gráfico. Dá para saber os dias e os números?"
+      "clue": "Leia a descrição sem olhar para o gráfico. Dá para saber os dias e os números?",
+      "low": "Ainda fica barra sem nome ou sem valor.",
+      "high": "Há texto sobrando. Duas das 7 barras já têm rótulo.",
+      "done": "7 − 2 = 5 barras sem rótulo. Com 2 textos em cada uma, são 10.",
+      "exemplos": [
+        "Exemplo: em um mapa, veja primeiro o que cada cor mostra. Depois escreva o nome ao lado dela. Por fim, confira se dá para entender em preto e branco.",
+        "Exemplo: de 9 fotos, 5 já têm legenda. As outras 4 pedem título e data. 4 × 2 = 8 textos.",
+        "Exemplo: em vez de dizer que a linha vermelha caiu, diga que choveu 30 mm em maio e 10 mm em junho."
+      ]
     },
     {
       "slug": "pausa",
@@ -197,7 +237,7 @@
       "target": 8,
       "model": "pausa",
       "out": "Interrupções à noite",
-      "formula": "Os dois alertas essenciais precisam continuar chegando à pessoa de plantão.",
+      "formula": "Separe os 2 avisos do plantão. Os outros podem esperar a manhã.",
       "transfer": "Uma colega é ridicularizada por não responder à noite. Qual intervenção protege a pessoa?",
       "choices": [
         "Repostar o ataque para discutir com todos",
@@ -211,7 +251,15 @@
         "",
         "Isso muda a regra do grupo, mas a ofensa continua lá."
       ],
-      "clue": "Pense primeiro na pessoa e depois em quem pode agir sobre a mensagem."
+      "clue": "Pense primeiro na pessoa e depois em quem pode agir sobre a mensagem.",
+      "low": "Ainda toca à noite um aviso que não é do plantão.",
+      "high": "Assim o plantão deixa de receber um aviso dele.",
+      "done": "10 − 2 = 8 avisos esperam a manhã. Os 2 do plantão continuam chegando.",
+      "exemplos": [
+        "Exemplo: antes de mudar o horário do treino, ouça quem joga. Depois combine a regra. Por fim, teste por uma semana e ajuste.",
+        "Exemplo: de 7 mensagens, 3 são urgentes. 7 − 3 = 4 podem esperar.",
+        "Exemplo: zombaram da foto de alguém no grupo. Você fala com a pessoa em particular, guarda a mensagem e avisa quem cuida do grupo."
+      ]
     }
   ]
 }

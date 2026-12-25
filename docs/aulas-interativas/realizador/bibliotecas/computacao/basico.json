@@ -36,7 +36,7 @@
           },
           {
             "key": "rodada-2",
-            "statement": "Há 12 lugares e 5 inscrições válidas. Encontre o maior lote extra que cabe.",
+            "statement": "Há 12 lugares e 5 inscritos. Cada novo pedido é de um casal, que ocupa 2 lugares. Quantos pedidos ainda cabem?",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -144,18 +144,20 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Há 12 lugares e 5 inscrições válidas. Encontre o maior lote extra que cabe.",
-                    "hints": ["12 − 5 − pedidos. Um saldo negativo indica excesso."],
+                    "prompt": "Há 12 lugares e 5 inscritos. Cada novo pedido é de um casal, que ocupa 2 lugares. Quantos pedidos ainda cabem?",
+                    "hints": [
+                      "Primeiro ache as vagas: 12 − 5. Depois conte quantas vezes cabem 2 lugares nelas."
+                    ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Novos pedidos",
                       "acceptedForms": ["integer"]
                     },
                     "solution": {
-                      "value": 7,
+                      "value": 3,
                       "tolerance": 0,
                       "misreads": [],
-                      "explanation": "Novos pedidos = 7. 12 − 5 − pedidos. Um saldo negativo indica excesso."
+                      "explanation": "Novos pedidos = 3. 12 − 5 = 7 vagas. Três casais ocupam 6 lugares e sobra 1."
                     }
                   }
                 },
@@ -263,7 +265,7 @@
           },
           {
             "key": "rodada-2",
-            "statement": "Em 18 leituras, 4 são repetições além da primeira. Remova só as repetições.",
+            "statement": "Em 18 leituras aparecem 14 cartões diferentes. Quantas leituras são repetidas?",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -371,18 +373,18 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Em 18 leituras, 4 são repetições além da primeira. Remova só as repetições.",
-                    "hints": ["Cada leitura extra descartada reduz o total em um."],
+                    "prompt": "Em 18 leituras aparecem 14 cartões diferentes. Quantas leituras são repetidas?",
+                    "hints": ["Cada cartão conta uma vez só. Tire os 14 cartões das 18 leituras."],
                     "kind": "numeric",
                     "config": {
-                      "answerLabel": "Leituras descartadas",
+                      "answerLabel": "Leituras repetidas",
                       "acceptedForms": ["integer"]
                     },
                     "solution": {
                       "value": 4,
                       "tolerance": 0,
                       "misreads": [],
-                      "explanation": "Leituras descartadas = 4. Cada leitura extra descartada reduz o total em um."
+                      "explanation": "Leituras repetidas = 4. 18 − 14 = 4 leituras repetidas. O total do turno é 14 pessoas, não 18."
                     }
                   }
                 },
@@ -601,9 +603,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "De 8 campos, só código e turno são necessários. Mantenha apenas esses dois.",
-                    "hints": [
-                      "Mais campos ampliam a exposição. Remover campos essenciais impede a chamada."
-                    ],
+                    "hints": ["Dos 8 campos, só 2 ficam. Conte os outros."],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Campos removidos",
@@ -613,7 +613,7 @@
                       "value": 6,
                       "tolerance": 0,
                       "misreads": [],
-                      "explanation": "Campos removidos = 6. Mais campos ampliam a exposição. Remover campos essenciais impede a chamada."
+                      "explanation": "Campos removidos = 6. 8 − 6 = 2. Ficaram só o código e o turno."
                     }
                   }
                 },
@@ -721,7 +721,7 @@
           },
           {
             "key": "rodada-2",
-            "statement": "A primeira versão chegou a 6 grupos. Dois já receberam a errata. Complete a cobertura sem repetir grupos.",
+            "statement": "O aviso errado foi para 6 grupos e 2 já receberam a correção. Cada envio alcança 2 grupos. Quantos envios faltam?",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -829,18 +829,20 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A primeira versão chegou a 6 grupos. Dois já receberam a errata. Complete a cobertura sem repetir grupos.",
-                    "hints": ["Conte destinatários distintos. Ir além dos seis repete grupos."],
+                    "prompt": "O aviso errado foi para 6 grupos e 2 já receberam a correção. Cada envio alcança 2 grupos. Quantos envios faltam?",
+                    "hints": [
+                      "Primeiro ache quantos grupos faltam: 6 − 2. Depois junte esses grupos de 2 em 2."
+                    ],
                     "kind": "numeric",
                     "config": {
-                      "answerLabel": "Novos grupos avisados",
+                      "answerLabel": "Envios",
                       "acceptedForms": ["integer"]
                     },
                     "solution": {
-                      "value": 4,
+                      "value": 2,
                       "tolerance": 0,
                       "misreads": [],
-                      "explanation": "Novos grupos avisados = 4. Conte destinatários distintos. Ir além dos seis repete grupos."
+                      "explanation": "Envios = 2. 6 − 2 = 4 grupos sem a correção. Com 2 grupos por envio, faltam 2 envios."
                     }
                   }
                 },
@@ -948,7 +950,7 @@
           },
           {
             "key": "rodada-2",
-            "statement": "Há 7 barras. Só 2 já têm rótulo. Complete as demais sem duplicar textos.",
+            "statement": "Das 7 barras, 2 já têm rótulo. Cada uma das outras precisa de um nome e de um valor. Quantos textos faltam?",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -1056,18 +1058,20 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Há 7 barras. Só 2 já têm rótulo. Complete as demais sem duplicar textos.",
-                    "hints": ["Compare as sete categorias com as que já têm alternativa em texto."],
+                    "prompt": "Das 7 barras, 2 já têm rótulo. Cada uma das outras precisa de um nome e de um valor. Quantos textos faltam?",
+                    "hints": [
+                      "Primeiro ache as barras sem rótulo: 7 − 2. Cada uma pede dois textos."
+                    ],
                     "kind": "numeric",
                     "config": {
-                      "answerLabel": "Novos rótulos",
+                      "answerLabel": "Textos novos",
                       "acceptedForms": ["integer"]
                     },
                     "solution": {
-                      "value": 5,
+                      "value": 10,
                       "tolerance": 0,
                       "misreads": [],
-                      "explanation": "Novos rótulos = 5. Compare as sete categorias com as que já têm alternativa em texto."
+                      "explanation": "Textos novos = 10. 7 − 2 = 5 barras sem rótulo. Com 2 textos em cada uma, são 10."
                     }
                   }
                 },
@@ -1290,9 +1294,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "De 10 avisos noturnos, 2 são do plantão. Programe só os demais para a manhã.",
-                    "hints": [
-                      "Os dois alertas essenciais precisam continuar chegando à pessoa de plantão."
-                    ],
+                    "hints": ["Separe os 2 avisos do plantão. Os outros podem esperar a manhã."],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Avisos adiados",
@@ -1302,7 +1304,7 @@
                       "value": 8,
                       "tolerance": 0,
                       "misreads": [],
-                      "explanation": "Avisos adiados = 8. Os dois alertas essenciais precisam continuar chegando à pessoa de plantão."
+                      "explanation": "Avisos adiados = 8. 10 − 2 = 8 avisos esperam a manhã. Os 2 do plantão continuam chegando."
                     }
                   }
                 },

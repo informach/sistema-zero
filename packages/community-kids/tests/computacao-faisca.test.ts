@@ -390,7 +390,7 @@ test('recupera o convite do servidor sem depender da ordem das variantes ou dos 
 // O mesmo documento isolado da biblioteca, sem solicitar mídia nem acessar a conta.
 function scriptsDasIlhas(nivel: 'basico' | 'intermediario' | 'avancado') {
   const jogo = nivel === 'basico' ? 'jogos.js' : nivel + '/jogos.js'
-  return ['ilhas.js', jogo]
+  return ['../computacao-comum/fala.js', 'ilhas.js', jogo]
     .map((file) =>
       readFileSync(resolve(import.meta.dirname, '../public/computacao-faisca', file), 'utf8'),
     )
@@ -406,6 +406,8 @@ test('as dezoito paradas abrem e voltam ao mapa com o código comum e a voz desa
     const play = runInNewContext(`${scriptsDasIlhas(nivel)}\nhandle`, {
       document: page,
       window: { scrollTo() {} },
+      // A demonstração da abertura espera o relógio: aqui ele não anda.
+      setTimeout: () => 0,
       roteiro: guide,
       icons: {},
       images: {},
@@ -438,6 +440,8 @@ test('a retomada da pausa preserva a escolha e não decide por quem ainda não e
     runInNewContext(`${js}\nhandle('open:4'); handle('play')`, {
       document: page,
       window: { scrollTo() {} },
+      // A demonstração da abertura espera o relógio: aqui ele não anda.
+      setTimeout: () => 0,
       roteiro: ritmo,
       icons: {},
       images: {},
@@ -453,12 +457,12 @@ test('a retomada da pausa preserva a escolha e não decide por quem ainda não e
     const escolhida = pause === 'far' || pause === 'stretch'
     expect(page.querySelectorAll('[data-go^="pause:"]').length).toBe(escolhida ? 0 : 2)
     expect(!!page.querySelector('[data-go="returned"]')).toBe(escolhida)
+    // As duas perguntas ficam no balão; o próximo passo vem embaixo delas.
+    const recado =
+      pause === 'far' ? ritmo.cues.restFar : pause === 'stretch' ? ritmo.cues.restMove : ''
+    expect(page.querySelector('.bubble [role="status"]')?.textContent).toBe(recado)
     expect(page.querySelector('.bubble')?.textContent).toBe(
-      pause === 'far'
-        ? ritmo.cues.restFar
-        : pause === 'stretch'
-          ? ritmo.cues.restMove
-          : ritmo.cues.breakAsk,
+      '✓ ' + ritmo.games[4]!.rounds[2]![1] + ritmo.cues.breakAsk + recado,
     )
   }
 })

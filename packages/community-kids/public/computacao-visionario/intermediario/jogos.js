@@ -262,7 +262,8 @@ function speak(...texts) {
   voiceUI(true)
   port.postMessage({ type: 'narrate', id: voice, texts })
 }
-function narration() {
+// Ao abrir a rodada, a fala é curta. O botão Ouvir lê também as alternativas.
+function narration(completa = true) {
   if (modal.open) return [games[id].ask]
   if (id < 0)
     return [
@@ -270,8 +271,14 @@ function narration() {
       total() === 30 ? msg.finish : msg.intro,
       games[pendingGame() < 0 ? 0 : pendingGame()].title,
     ]
-  if (tone || say !== row()[1]) return [say]
-  return [row()[0], say, more[mode()]]
+  if (s.won) return fala.ler(row()[1], say)
+  return fala.ler(
+    row()[0],
+    row()[1],
+    more[mode()],
+    completa && fala.opcoes(root.querySelector('.arena')),
+    say,
+  )
 }
 const listen = () =>
   !initial.narracao ? '' : tool('listen', 'Ouvir', 'volume-2', 'sun listen', busy)
@@ -415,7 +422,7 @@ function start(state, silent = false) {
       root.querySelector('.bad:enabled') || (h.offsetHeight ? h : root.querySelector('.back'))
     ).focus()
   }
-  if (!silent && data.auto) speak(...narration())
+  if (!silent && data.auto) speak(...narration(false))
 }
 function render() {
   const prev = document.activeElement?.dataset.go,
@@ -443,10 +450,10 @@ function render() {
     listen() +
     '</div></header><div class="say">' +
     zap(win ? 'celebrating' : tone ? 'thinking' : 'speaking') +
-    '<div role="status" class="bubble ' +
+    '<div class="bubble ' +
     tone +
     '">' +
-    say +
+    fala.balao(row()[1], say, tone) +
     '</div></div><section class="stage"><div class="stageTitle"><h2 tabindex="-1">' +
     row()[0] +
     '</h2>' +
@@ -465,13 +472,8 @@ function render() {
           ? m === 14
             ? tool('download', 'Gráfico', 'download')
             : tool('journal', 'Meu diário', 'notebook-pen')
-          : tool(
-              'hint',
-              tone === 'tip' ? (s.feedback ? 'Rever' : 'Tarefa') : 'Dica',
-              tone === 'tip' ? 'clipboard' : 'lightbulb',
-              'sun',
-              busy,
-            ) +
+          : tool('hint', 'Dica', 'lightbulb', 'sun', busy) +
+            tool('exemplo', 'Ver exemplo', 'play', 'recover', busy) +
             (resetUndo
               ? tool('recover', 'Desfazer', 'undo-2', 'recover')
               : btn(
@@ -512,7 +514,7 @@ function render() {
                         ? 'play'
                         : 'check',
               'main',
-              busy || !ready(),
+              busy,
             ))) +
     '</footer>'
   if (pending)
@@ -548,8 +550,10 @@ function tell(t, kind = 'tip', mark = '') {
   tone = kind
   bad = mark
   render()
-  if (data.auto && t !== msg.run) speak(t)
+  if (data.auto && t !== msg.run) speak(...[].concat(t))
 }
+const exemplo = () => games[id].exemplos[r]
+const engano = (t) => fala.engano(id + '.' + r, t, row()[2], exemplo())
 function log(ok, t) {
   data.log.push({ id, r, ok, t, move: describe() })
   data.log = data.log.slice(-80)
@@ -560,7 +564,7 @@ function fail() {
   persist()
   const info = feedback()
   log(false, info)
-  tell(info, 'oops')
+  tell(engano(info), 'oops')
 }
 // As duas cópias da leitura das 17 h são idênticas. Remover qualquer uma
 // delas produz a mesma série. Títulos, anotações e previsões ficam locais.
@@ -723,21 +727,18 @@ function act(cmd) {
   if (k === 'hint') {
     s.helped = true
     persist()
-    if (tone === 'tip') {
-      s.step = s.savedStep || 0
-      restoreFeedback()
-      return tell(say, tone, bad)
-    }
-    s.savedStep = s.step
-    s.step = 0
-    return tell(row()[2])
+    return tell(row()[2], 'tip', bad)
+  }
+  if (k === 'exemplo') {
+    s.helped = true
+    persist()
+    return tell(exemplo(), 'tip', bad)
   }
   if (k === 'check') {
-    if (ready()) {
-      resetUndo = null
-      delete s.feedback
-      check()
-    }
+    if (!ready()) return tell(falta(), 'info')
+    resetUndo = null
+    delete s.feedback
+    check()
     return
   }
 
@@ -1235,6 +1236,47 @@ const mode = () => id * 3 + r
 
 const bases = { 5: 1, 10: 0 }
 const runMode = () => [1, 2, 3, 4, 5, 6, 7, 8, 10, 13, 25].includes(mode())
+// O que falta para o botão principal agir, com o nome que está na tela.
+function falta() {
+  const m = mode(),
+    n = marks[m] ? marks[m].length - s.marked.length : 0
+  if (sequences[m]) return fala.lugar(s.list.length)
+  if (n)
+    return {
+      0: ['Falta marcar os dados. São dois.', 'Você marcou dados demais. São dois.'],
+      9: ['Falta marcar os exemplos de terra. São três.', 'Você marcou exemplos demais. São três.'],
+      13: ['Falta marcar a linha que deve sair.', 'Você marcou linhas demais. Só uma deve sair.'],
+      24: [
+        'Falta marcar publicações de quem mais escreveu.',
+        'Você marcou publicações demais. Todas são da mesma pessoa?',
+      ],
+    }[m][n > 0 ? 0 : 1]
+  if (m === 14 && s.picks[0] < 0) return 'Falta tocar na barra de maior fluxo.'
+  if (m === 2 && s.seen !== 3)
+    return 'Falta comparar as duas versões. Abra a que você ainda não viu.'
+  if (m === 21 && s.seen !== 3) return 'Falta ler as duas fontes. Abra a que você ainda não leu.'
+  if (m === 25 && s.seen !== 3)
+    return 'Falta comparar as duas regras. Abra a que você ainda não viu.'
+  if (m === 3 && s.walk[0] < 6) return 'Falta avançar a busca direta até achar o 34.'
+  if (m === 3 && s.walk[1] < 2) return 'Falta avançar a busca por metades até achar o 34.'
+  if (m === 11 && !s.view) return 'Falta abrir a vistoria de hoje.'
+  if (m === 12 && !s.tried)
+    return s.picks[0] < 0
+      ? 'Falta escolher a fonte para importar.'
+      : s.picks[0]
+        ? 'A enquete não mede passagens por hora. Falta trocar a fonte.'
+        : 'Falta importar o recorte.'
+  if (m === 15 && !s.cycled) return 'Falta avançar o foco até voltar a Ajuda.'
+  if (m === 15 && s.tried !== 3) return 'Falta tocar em Ativar uma vez.'
+  if (m === 17 && s.picks[0] !== 1) return 'Falta incluir Reservar na ordem de foco.'
+  if (m === 17 && s.tried !== 3)
+    return s.tried & 1
+      ? 'Falta fazer uma reserva pelo botão da prévia.'
+      : 'Falta fazer uma reserva com o teclado simulado.'
+  if (m === 19 && !s.view) return 'Falta ler a revisão de Lua.'
+  if (m === 28 && !s.view) return 'Falta abrir as opções da mensagem.'
+  return fala.grupo(root.querySelector('.arena'), (n) => s.picks[n] >= 0)
+}
 function clue() {
   const m = mode()
   if (marks[m] && s.marked.length > marks[m].length)
@@ -1300,6 +1342,11 @@ function move(k, a, b) {
     ;[s.list[j], s.list[a]] = [s.list[a], s.list[j]]
   }
   if (k === 'walk') s.walk[a]++
+  // Os botões do quadro também dizem o que falta antes deles.
+  if ((k === 'import' && s.picks[0] !== 0) || (k === 'tap' && s.picks[0] !== 1)) {
+    tell(falta(), 'info')
+    return true
+  }
   if (k === 'import') s.tried = 1
   if (k === 'nextFocus') {
     s.view = (s.view + 1) % (m === 17 && s.picks[0] === 1 ? 3 : 2)
@@ -1672,7 +1719,7 @@ function scene() {
             s.tried ? 'Tabela importada' : 'Importar recorte',
             'arrow-down-to-line',
             'wide',
-            a !== 0 || s.tried > 0,
+            s.tried > 0,
           ) +
           o(1, 'Coluna do gráfico', ['Norte', 'Sul', 'Total']),
       )
@@ -1988,7 +2035,7 @@ function social(m, a, b, v) {
           ['Ajuda', 'Ver rota', first ? 'Enviar' : 'Reservar']
             .map((l, i) =>
               i === 2 && !first
-                ? btn('tap', 'Reservar por toque', l, v === 2 ? 'lit' : '', !active)
+                ? btn('tap', 'Reservar por toque', l, v === 2 ? 'lit' : '')
                 : '<span class="' + (v === i ? 'lit' : '') + '">' + l + '</span>',
             )
             .join('') +

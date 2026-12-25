@@ -348,9 +348,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Do ingresso à decisão A recepção só pode registrar uma decisão depois de conferir o prazo. Monte o programa para o ingresso 17.",
-                    "hints": [
-                      "O teste depende da leitura. O registro precisa do resultado do teste."
-                    ],
+                    "hints": ["Qual bloco funciona mesmo sem nenhum outro antes dele?"],
                     "kind": "ordering",
                     "config": {
                       "steps": [
@@ -428,7 +426,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Exceção no contrato Defina o contrato e programe o teste correspondente. Um passe válido que já foi usado não pode entrar de novo.",
+                    "prompt": "Exceção no contrato Complete a regra de entrada e programe o teste. Um passe válido que já foi usado não pode entrar de novo.",
                     "hints": [
                       "São duas exigências ao mesmo tempo. Teste também um passe vencido que nunca foi usado."
                     ],
@@ -842,7 +840,7 @@
                     "version": 1,
                     "prompt": "Caminho do ingresso O tablet da escola pede um ingresso ao servidor do estúdio. Monte o caminho a partir do tablet.",
                     "hints": [
-                      "O roteador liga a rede local ao provedor. Depois vem a rede de destino."
+                      "Quem dessa lista fica dentro da escola? O tablet só fala direto com ele."
                     ],
                     "kind": "ordering",
                     "config": {
@@ -1121,7 +1119,7 @@
                     "version": 1,
                     "prompt": "Um pedaço ficou pelo caminho Chegaram os pacotes 3 e 1. Escolha qual reenviar e uma rota que evite o equipamento parado.",
                     "hints": [
-                      "Os números indicam a posição. Só o roteador B pode encaminhar o trecho que falta."
+                      "O cartaz tem três posições. Quais já chegaram? E qual roteador está ligado?"
                     ],
                     "kind": "choice",
                     "config": {
@@ -1143,8 +1141,8 @@
                     "solution": {
                       "answerId": "reenviar",
                       "feedbackByChoiceId": {
-                        "repetir": "Os números indicam a posição. Só o roteador B pode encaminhar o trecho que falta.",
-                        "falha": "Os números indicam a posição. Só o roteador B pode encaminhar o trecho que falta."
+                        "repetir": "O cartaz tem três posições. Quais já chegaram? E qual roteador está ligado?",
+                        "falha": "O cartaz tem três posições. Quais já chegaram? E qual roteador está ligado?"
                       },
                       "explanation": "O segundo pacote passou pelo roteador B e chegou ao destino."
                     }
@@ -1891,7 +1889,7 @@
                     "version": 1,
                     "prompt": "Uma objeção legítima A revisão precisa deixar comentários antes da estreia. Responda à objeção e ajuste a regra sem abrir os arquivos brutos.",
                     "hints": [
-                      "Um link de revisão pode limitar o público e permitir comentários sem permitir edição."
+                      "O que a revisão precisa fazer: ver, comentar ou mudar? Procure o acesso que vai só até aí."
                     ],
                     "kind": "choice",
                     "config": {
@@ -1913,8 +1911,8 @@
                     "solution": {
                       "answerId": "convite",
                       "feedbackByChoiceId": {
-                        "recusar": "Um link de revisão pode limitar o público e permitir comentários sem permitir edição.",
-                        "outra": "Um link de revisão pode limitar o público e permitir comentários sem permitir edição."
+                        "recusar": "O que a revisão precisa fazer: ver, comentar ou mudar? Procure o acesso que vai só até aí.",
+                        "outra": "O que a revisão precisa fazer: ver, comentar ou mudar? Procure o acesso que vai só até aí."
                       },
                       "explanation": "O convite restrito permite comentar a prévia. Os arquivos brutos permanecem com a edição."
                     }

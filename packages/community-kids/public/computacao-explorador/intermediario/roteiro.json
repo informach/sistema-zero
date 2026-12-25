@@ -25,6 +25,11 @@
           "Olhe o último vagão. Quantas voltas vão preencher todos?",
           "Você mudou de três para quatro. O par continuou igual!"
         ]
+      ],
+      "exemplos": [
+        "Exemplo: outro par seria primeiro a lua, depois a estrela. No vagão ficaria lua, estrela.",
+        "Exemplo: para 2 vagões, use Repetir com 2 voltas. Cada volta enche um vagão.",
+        "Exemplo: com 5 vagões, o par é o mesmo e as voltas são 5."
       ]
     },
     {
@@ -50,6 +55,11 @@
           "Escolha dois movimentos e conte as bolinhas. Cada uma vale uma volta.",
           "Sua dança tem dois movimentos e três voltas. Você criou o plano do robô!"
         ]
+      ],
+      "exemplos": [
+        "Exemplo: em outra dança, o robô acena e depois bate palmas. Ele segue a ordem que você montar.",
+        "Exemplo: o modelo é aceno e pulo, mas o plano começa pelo pulo. Toque em Inverter. O aceno passa para a frente.",
+        "Exemplo: aceno e palma, com 2 voltas, faz aceno, palma, aceno, palma."
       ]
     },
     {
@@ -75,6 +85,11 @@
           "Uma frase diz o contrário da outra. Verifique qual combina com a caixa agora.",
           "A bola entrou. A frase que era verdadeira ficou falsa, e a outra ficou verdadeira."
         ]
+      ],
+      "exemplos": [
+        "Exemplo: “O copo está cheio.” Olhe o copo. Se não tem nada nele, a frase é falsa.",
+        "Exemplo: “A porta está aberta.” Com o NÃO, fica “A porta não está aberta.” Agora quer dizer fechada.",
+        "Exemplo: a luz está acesa. “A luz está acesa” é verdadeira. Se alguém apagar, a mesma frase fica falsa."
       ]
     },
     {
@@ -91,7 +106,7 @@
         [
           "O assobio da estação",
           "Ligue a entrada que capta o assobio e a saída que permite ouvi-lo.",
-          "O microfone capta sons. O alto-falante toca o que veio do computador.",
+          "Qual peça ouve o assobio? E qual peça faz a gente ouvir de novo?",
           "O assobio entrou pelo microfone e saiu pelo alto-falante."
         ],
         [
@@ -100,6 +115,11 @@
           "A luz do computador acende quando a tecla funciona. Ligue a peça por onde o som sai.",
           "Você manteve a entrada e religou a saída. A nota voltou!"
         ]
+      ],
+      "exemplos": [
+        "Exemplo: numa ligação, a voz entra por uma peça e sai por outra. A nota também entra por uma e sai por outra.",
+        "Exemplo: quem fala numa ligação usa uma peça que ouve. Quem escuta usa uma peça que toca. Ligue as duas.",
+        "Exemplo: a lanterna tem pilha, mas o botão está desligado. A pilha funciona. Falta ligar o botão."
       ]
     },
     {
@@ -110,7 +130,7 @@
         [
           "Escolha a festa",
           "Escolha a festa e um carimbo para o seu convite.",
-          "O trem convida para o passeio. O robô convida para a dança.",
+          "Olhe os dois carimbos. Qual desenho conta a festa que você escolheu?",
           "O desenho já conta qual é a festa. Agora vamos colocar palavras."
         ],
         [
@@ -125,6 +145,11 @@
           "Use o alto-falante para ouvir ou o livro para ler. Escolha o recado que fala da sua festa.",
           "Seu convite tem desenho, texto e voz. Todos contam a mesma ideia."
         ]
+      ],
+      "exemplos": [
+        "Exemplo: para uma festa na piscina, a boia combina e o cachecol não. A figura conta qual é a festa.",
+        "Exemplo: o desenho mostra uma bola, e a frase diz “Venha para o jogo!”. Os dois falam da mesma coisa.",
+        "Exemplo: o convite é para um jogo. A voz que diz “Traga sua bola” combina com ele."
       ]
     },
     {
@@ -141,15 +166,20 @@
         [
           "Apareceu um aviso estranho",
           "Um prêmio surpresa pede um toque. Escolha uma ação segura.",
-          "Antes de responder a uma surpresa, procure um adulto de confiança.",
+          "Você conhece quem mandou o prêmio? O que dá para fazer antes de tocar?",
           "Você parou e pediu ajuda sem abrir o prêmio."
         ],
         [
           "Um pedido estranho",
           "O jogo pediu o endereço da Bia. Proteja a Bia e deixe o tablet pronto para outra pessoa.",
-          "Não informe onde a Bia mora. Chame um adulto de confiança e depois encerre a conta.",
+          "O endereço conta onde a Bia mora. Quem pode ajudar quando um jogo pede isso?",
           "Você pediu ajuda e saiu da conta. Agora outra pessoa pode começar."
         ]
+      ],
+      "exemplos": [
+        "Exemplo: quem sai de casa não só encosta a porta. Também tranca. Como trancar a conta?",
+        "Exemplo: um desconhecido oferece um doce na rua. Você não pega e chama quem cuida de você. No tablet é igual.",
+        "Exemplo: um jogo pediu o nome da escola do Léo. Ele não respondeu e mostrou a tela para a avó. Depois cuidou da conta."
       ]
     }
   ],
@@ -214,8 +244,8 @@
     "ask": "Onde a Bia mora? Envie o endereço para jogar.",
     "alertText": "Você ganhou! Abra seu prêmio.",
     "again": "Vamos ver o seu plano outra vez.",
-    "tooMany": "O robô dançou mais de três vezes. Diminua as voltas.",
-    "second": "A estrela está certa. Toque na segunda peça do plano e escolha outra figura.",
+    "tooMany": "O robô dançou mais de três vezes.",
+    "second": "A estrela está certa. Mas a segunda figura também ficou estrela.",
     "flip": "O começo do par mudou. Toque na primeira peça para trocá-la.",
     "clock": "Cada bolinha vale uma volta. Mude o número de voltas e teste.",
     "full": "Seu par está pronto. Teste ou toque em uma peça para trocá-la.",
@@ -233,48 +263,48 @@
     "theme": "Que tal escolher um enfeite para o seu convite?",
     "text": "Agora escolha a palavra que completa o seu convite.",
     "finished": "Você já viu a estação inteira. Quer brincar de novo?",
-    "protect": "O endereço é pessoal. Peça ajuda sem enviar nada.",
+    "protect": "O endereço conta onde a Bia mora. Ele não pode ir para o jogo.",
     "safeNow": "A conta está fechada. Confira sua escolha.",
     "three": "Escolha a resposta da outra frase.",
     "incomplete": "Antes de guardar a bola, marque as duas frases.",
-    "warning": "O aviso ainda está na tela. Mostre o pedido a um adulto de confiança.",
+    "warning": "O pedido de endereço ainda está na tela. Quem pode ajudar com ele?",
     "soundConnected": "O alto-falante está conectado.",
     "soundOff": "O alto-falante está desligado.",
     "wrongInput": "O sinal não chegou ao computador.",
     "resume": "Vamos continuar sua missão?",
     "waiting": "Escolha a outra figura para completar o par.",
     "step": "Escolha mais um movimento para completar o par.",
-    "pair": "Toque no primeiro espaço do plano e troque o carimbo. A estrela vem antes da lua.",
-    "need": "Só o primeiro vagão ganhou carimbos. Toque em Repetir para usar o mesmo par de novo.",
-    "few": "Sobrou vagão vazio. Aumente as voltas e teste de novo.",
-    "many": "Você planejou mais voltas do que vagões. Diminua as voltas.",
-    "invert": "O robô começou pelo movimento errado. Toque em Inverter.",
-    "dance": "Compare os movimentos com o modelo e monte o par de novo.",
-    "same": "O robô fez o mesmo movimento duas vezes. Escolha dois diferentes.",
-    "turns": "O robô ainda não completou as três voltas. Aumente a quantidade.",
+    "pair": "O seu par começou pela lua. O pedido era a estrela primeiro.",
+    "need": "Só o primeiro vagão ganhou carimbos. Os outros ficaram vazios.",
+    "few": "Sobrou vagão vazio. Quantas voltas enchem todos?",
+    "many": "Você planejou mais voltas do que vagões.",
+    "invert": "O robô começou pelo movimento errado. Qual vem primeiro no modelo?",
+    "dance": "O robô não fez a dança pedida. Compare os seus passos com o modelo.",
+    "same": "O robô fez o mesmo movimento duas vezes. O pedido era de dois diferentes.",
+    "turns": "O robô ainda não completou as três voltas.",
     "now": "Acompanhe o plano. Cada passo vai se acender.",
     "ready": "Plano pronto. Vamos testar?",
-    "opposite": "Sem o NÃO, a frase continua igual. Toque na peça para mudar o sentido.",
+    "opposite": "Sem o NÃO, a frase continua igual.",
     "true": "Olhe a caixa. Ela está sem nenhum brinquedo.",
     "negative": "Com a bola dentro, a caixa não está vazia. A frase combina com a cena?",
-    "before": "Reveja as duas frases antes de guardar a bola. Só uma delas combina com a caixa vazia.",
+    "before": "Só uma das frases combina com a caixa vazia. Leia as duas de novo.",
     "after": "A bola entrou. Qual frase combina com a caixa agora?",
     "put": "Você marcou uma frase verdadeira e uma falsa. Toque em Guardar a bola.",
     "changed": "A bola entrou. O que mudou? Marque as duas frases de novo.",
     "source": "O microfone capta sons. Ele não tem teclas para apertar.",
     "mic": "Uma tecla não capta o assobio. Qual entrada recebe um som?",
-    "out": "O som chegou ao computador. Falta uma saída para ouvir.",
-    "power": "O sinal entrou, mas o alto-falante está desligado. Ligue o som.",
+    "out": "O som chegou ao computador, mas ninguém ouviu. Por onde ele sai?",
+    "power": "O sinal entrou e parou. O alto-falante está desligado.",
     "key": "Toque no teclado musical para conectar a tecla.",
     "hear": "Sinal recebido!",
     "listen": "Som na saída!",
     "pick": "Agora escolha o carimbo que mostra a sua festa.",
-    "draw": "Esse desenho anuncia a outra festa. Troque o carimbo ou a festa.",
-    "event": "A palavra e o desenho falam de festas diferentes. Escolha outra palavra.",
-    "audio": "Essa voz convida para a outra festa. Ouça de novo ou leia a mensagem.",
-    "alert": "O aviso é desconhecido. Deixe o prêmio fechado e chame um adulto.",
+    "draw": "O desenho anuncia uma festa e a palavra anuncia outra.",
+    "event": "A palavra e o desenho falam de festas diferentes.",
+    "audio": "Essa voz convida para a outra festa.",
+    "alert": "Esse aviso veio de alguém que você não conhece. O prêmio pode ser um truque.",
     "hidden": "A janela fechou, mas a conta da Bia continua aberta.",
-    "safe": "A conta ainda está aberta. Saia antes de passar o tablet.",
+    "safe": "A conta ainda está aberta. Quem pegar o tablet vai ver as coisas da Bia.",
     "first": "Não responda ao pedido de endereço. Mostre o aviso a um adulto de confiança.",
     "finish": "Um adulto cuidou do aviso. Como deixar a conta da Bia protegida agora?",
     "wrong": "Veja se o desenho e as palavras combinam.",

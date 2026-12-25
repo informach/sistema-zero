@@ -269,7 +269,8 @@ function speak(...texts) {
   voiceUI(true)
   port.postMessage({ type: 'narrate', id: voice, texts })
 }
-function narration() {
+// Ao abrir a rodada, a fala é curta. O botão Ouvir lê também as alternativas.
+function narration(completa = true) {
   if (modal.open) return [games[id].ask]
   if (id < 0)
     return [
@@ -277,8 +278,14 @@ function narration() {
       total() === 21 ? msg.finish : msg.intro,
       games[pendingGame() < 0 ? 0 : pendingGame()].title,
     ]
-  if (tone || say !== row()[1]) return [say]
-  return [row()[0], say, more[mode()]]
+  if (s.won) return fala.ler(row()[1], say)
+  return fala.ler(
+    row()[0],
+    row()[1],
+    more[mode()],
+    completa && fala.opcoes(root.querySelector('.arena')),
+    say,
+  )
 }
 const listen = () =>
   !initial.narracao ? '' : tool('listen', 'Ouvir', 'volume-2', 'sun listen', busy)
@@ -425,7 +432,7 @@ function start(state, silent = false) {
       root.querySelector('.bad:enabled') || (h.offsetHeight ? h : root.querySelector('.back'))
     ).focus()
   }
-  if (!silent && data.auto) speak(...narration())
+  if (!silent && data.auto) speak(...narration(false))
 }
 function render() {
   const prev = document.activeElement?.dataset.go,
@@ -453,10 +460,10 @@ function render() {
     listen() +
     '</div></header><div class="say">' +
     zap(win ? 'celebrating' : tone ? 'thinking' : 'speaking') +
-    '<div role="status" class="bubble ' +
+    '<div class="bubble ' +
     tone +
     '">' +
-    say +
+    fala.balao(row()[1], say, tone) +
     '</div></div><section class="stage"><div class="stageTitle"><h2 tabindex="-1">' +
     row()[0] +
     '</h2>' +
@@ -475,13 +482,8 @@ function render() {
           ? m === 20
             ? tool('gallery', 'Ver mostra', 'panels-top-left')
             : tool('journal', 'Meu diário', 'notebook-pen')
-          : tool(
-              'hint',
-              tone === 'tip' ? (s.feedback ? 'Rever' : 'Tarefa') : 'Dica',
-              tone === 'tip' ? 'clipboard' : 'lightbulb',
-              'sun',
-              busy,
-            ) +
+          : tool('hint', 'Dica', 'lightbulb', 'sun', busy) +
+            tool('exemplo', 'Ver exemplo', 'play', 'recover', busy) +
             (resetUndo
               ? tool('recover', 'Desfazer', 'undo-2', 'recover')
               : btn(
@@ -516,7 +518,7 @@ function render() {
                       ? 'play'
                       : 'check',
               'main',
-              busy || !ready(),
+              busy,
             ))) +
     '</footer>'
   if (pending)
@@ -552,8 +554,10 @@ function tell(t, kind = 'tip', mark = '') {
   tone = kind
   bad = mark
   render()
-  if (data.auto && t !== msg.run) speak(t)
+  if (data.auto && t !== msg.run) speak(...[].concat(t))
 }
+const exemplo = () => games[id].exemplos[r]
+const engano = (t) => fala.engano(id + '.' + r, t, row()[2], exemplo())
 function log(ok, t) {
   data.log.push({ id, r, ok, t, move: describe() })
   data.log = data.log.slice(-80)
@@ -564,7 +568,7 @@ function fail() {
   persist()
   const info = feedback()
   log(false, info)
-  tell(info, 'oops')
+  tell(engano(info), 'oops')
 }
 // Os campos numéricos podem manter o valor inicial. O serviço recebe a
 // configuração efetivamente testada, sem notas, título ou relatos pessoais.
@@ -743,18 +747,18 @@ function act(cmd) {
   if (k === 'hint') {
     s.helped = true
     persist()
-    if (tone === 'tip') {
-      restoreFeedback()
-      return tell(say, tone, bad)
-    }
-    return tell(row()[2])
+    return tell(row()[2], 'tip', bad)
+  }
+  if (k === 'exemplo') {
+    s.helped = true
+    persist()
+    return tell(exemplo(), 'tip', bad)
   }
   if (k === 'check') {
-    if (ready()) {
-      resetUndo = null
-      delete s.feedback
-      check()
-    }
+    if (!ready()) return tell(falta(), 'info')
+    resetUndo = null
+    delete s.feedback
+    check()
     return
   }
 
@@ -1144,6 +1148,26 @@ const numDefaults = { 1: [6], 2: [5, 9], 4: [-1, 0], 7: [25, 45], 12: [0], 14: [
 const runMode = () => [0, 1, 2, 4, 7, 8, 9, 11, 12, 14].includes(mode())
 const val = (n = 0) => (s.picks[n] < 0 ? (numDefaults[mode()]?.[n] ?? -1) : s.picks[n])
 const adjust = (n, q, l, h, u = '', step = 1) => steps('adjust' + n, q, val(n), l, h, u, step)
+// O que falta para o botão principal agir, com o nome que está na tela.
+function falta() {
+  const m = mode(),
+    aberta = (n) => val(n) >= 0
+  if (m === 9) return fala.lugar(s.list.length)
+  if (m === 3 && s.step < 3) return 'Falta atender os três pedidos da fila.'
+  if (m === 4 && s.seen !== 3)
+    return 'Falta comparar as duas regras. Abra a que você ainda não viu.'
+  if (m === 17 && s.seen !== 3)
+    return 'Falta ler as duas permissões. Abra a que você ainda não leu.'
+  if (m === 5 && !s.view) return 'Falta apagar o horário de Beto.'
+  if (m === 5 && !s.appealed && aberta(0) && aberta(1)) return 'Falta testar a correção.'
+  if (m === 14 && !s.proposed && aberta(1)) return 'Falta apresentar a proposta ao conselho.'
+  if (m === 10 && !s.view) return 'Falta abrir a revisão de Lia.'
+  if (m === 13 && !s.view) return 'Falta testar a falha do sensor.'
+  if (m === 19 && !s.view) return 'Falta conhecer o relato. Ouça ou leia.'
+  if (m === 20 && s.seen !== 3) return 'Falta visitar a tela Dados.'
+  if (m === 20 && s.view) return 'Falta voltar à capa.'
+  return fala.grupo(root.querySelector('.arena'), aberta)
+}
 function clue() {
   const m = mode()
   if (m === 3 && s.step < 3) return 'Percorra a fila'
@@ -1173,6 +1197,14 @@ function correct() {
 }
 function move(k, a, b) {
   if (k === 'pick') s.picks[a] = b
+  // Os botões do quadro também dizem o que falta antes deles.
+  if (
+    (k === 'appeal' && (!s.view || val(0) < 0 || val(1) < 0)) ||
+    (k === 'propose' && val(1) < 0)
+  ) {
+    tell(falta(), 'info')
+    return true
+  }
   if (k === 'appeal') s.appealed = true
   if (k === 'propose') s.proposed = true
   if (k === 'pick' && mode() === 5) s.appealed = false
@@ -1434,7 +1466,7 @@ function challenge(a, b) {
         s.appealed ? 'Correção testada' : 'Testar correção',
         'refresh-cw',
         'wide',
-        !s.view || a < 0 || b < 0 || !!s.appealed,
+        !!s.appealed,
       ),
   )
 }
@@ -1520,7 +1552,7 @@ function budget(a, b) {
             s.proposed ? 'Revise os valores' : 'Apresentar proposta',
             'send',
             'wide',
-            b < 0 || !!s.proposed,
+            !!s.proposed,
           )),
   )
 }
@@ -1753,7 +1785,7 @@ function project(m, a, b, v) {
           boardDays(a) +
           info(
             'Lia · revisão simulada',
-            'O teste e a análise são essenciais. O que fica para depois?',
+            'Preciso mostrar que o robô é seguro e quanto ele economizou. Cabe tudo em três dias?',
           ) +
           (a >= 0 && b >= 0
             ? note(

@@ -115,7 +115,7 @@
                     "version": 1,
                     "prompt": "Da nuvem ao chão Crie uma gota, faça a queda e retire só o que chegou ao chão. Monte o programa com três blocos.",
                     "hints": [
-                      "Minha hipótese é que a gota vai se acumular se eu só criar e mover. Experimente cada bloco e confira o chão."
+                      "Rode só com criar e descer. O que acontece com as gotas no chão? Falta uma rotina para resolver isso."
                     ],
                     "kind": "choice",
                     "config": {
@@ -133,7 +133,7 @@
                     "solution": {
                       "answerId": "cycle",
                       "feedbackByChoiceId": {
-                        "other": "Minha hipótese é que a gota vai se acumular se eu só criar e mover. Experimente cada bloco e confira o chão."
+                        "other": "Rode só com criar e descer. O que acontece com as gotas no chão? Falta uma rotina para resolver isso."
                       },
                       "explanation": "As três rotinas funcionam juntas. A gota apareceu, desceu e saiu ao chegar ao chão."
                     }
@@ -350,7 +350,7 @@
                     "version": 1,
                     "prompt": "Fichas do solo Monte uma ficha para cada canteiro. Escolha os dois campos que ligam o local à umidade.",
                     "hints": [
-                      "Se eu guardar só a média, não sei onde regar. Preciso do nome do canteiro e de sua medida."
+                      "Pense em quem vai abrir a água. Que duas informações essa pessoa precisa ler na ficha?"
                     ],
                     "kind": "choice",
                     "config": {
@@ -368,7 +368,7 @@
                     "solution": {
                       "answerId": "record",
                       "feedbackByChoiceId": {
-                        "other": "Se eu guardar só a média, não sei onde regar. Preciso do nome do canteiro e de sua medida."
+                        "other": "Pense em quem vai abrir a água. Que duas informações essa pessoa precisa ler na ficha?"
                       },
                       "explanation": "A lista de fichas mantém cada leitura ligada ao canteiro certo."
                     }

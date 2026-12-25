@@ -146,7 +146,7 @@
                     "version": 1,
                     "prompt": "A busca direta custa 6 operações por consulta. Com índice, são 20 iniciais e 2 por consulta. Ache a primeira quantidade em que o índice economiza.",
                     "hints": [
-                      "Economia = 6 × consultas − (20 + 2 × consultas). Empate ainda não é economia."
+                      "Some os 20 da montagem com os 2 de cada consulta. Compare com 6 por consulta. Empate ainda não é economia."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -157,7 +157,7 @@
                       "value": 6,
                       "tolerance": 0,
                       "misreads": [],
-                      "explanation": "Consultas = 6. Economia = 6 × consultas − (20 + 2 × consultas). Empate ainda não é economia."
+                      "explanation": "Consultas = 6. Com 6 consultas, a busca direta custa 36 e o índice custa 20 + 12 = 32. Com 5, os dois custam 30."
                     }
                   }
                 },
@@ -368,7 +368,9 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Há 23 pedidos na fila. O roteador envia até 5 por minuto e o servidor confirma até 3. Descubra o primeiro minuto com a fila vazia.",
-                    "hints": ["A etapa mais lenta limita o fluxo. Não há novas entradas."],
+                    "hints": [
+                      "Não chegam pedidos novos. A etapa mais lenta manda no ritmo: por minuto, só 3 pedidos são confirmados."
+                    ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Minutos",
@@ -378,7 +380,7 @@
                       "value": 8,
                       "tolerance": 0,
                       "misreads": [],
-                      "explanation": "Minutos = 8. A etapa mais lenta limita o fluxo. Não há novas entradas."
+                      "explanation": "Minutos = 8. O servidor confirma 3 por minuto. Em 7 minutos saem 21 pedidos. No oitavo, a fila esvazia."
                     }
                   }
                 },
@@ -598,7 +600,7 @@
                     "version": 1,
                     "prompt": "Os três valores são 8, 12 e uma semana variável. Qual é o menor valor inteiro da terceira semana que faz a média superar 12?",
                     "hints": [
-                      "Some os três valores antes de dividir por três. Uma semana especial altera toda a média."
+                      "Para a média passar de 12, a soma dos três valores precisa passar de 36."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -609,7 +611,7 @@
                       "value": 17,
                       "tolerance": 0,
                       "misreads": [],
-                      "explanation": "Procura na terceira semana = 17. Some os três valores antes de dividir por três. Uma semana especial altera toda a média."
+                      "explanation": "Procura na terceira semana = 17. 8 + 12 + 17 = 37, e 37 dividido por 3 passa de 12. Com 16, a média seria exatamente 12."
                     }
                   }
                 },
@@ -827,7 +829,7 @@
                     "version": 1,
                     "prompt": "São 36 fichas e duas pessoas revisam 3 fichas cada por turno. Ache o primeiro turno em que todas foram revisadas.",
                     "hints": [
-                      "Some a capacidade dos dois revisores antes de multiplicar pelos turnos."
+                      "Some o que as duas pessoas revisam em um turno: 3 + 3. Depois veja quantos turnos cobrem as 36 fichas."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -838,7 +840,7 @@
                       "value": 6,
                       "tolerance": 0,
                       "misreads": [],
-                      "explanation": "Turnos = 6. Some a capacidade dos dois revisores antes de multiplicar pelos turnos."
+                      "explanation": "Turnos = 6. As duas pessoas revisam 6 fichas por turno. Em 6 turnos, 6 × 6 = 36."
                     }
                   }
                 },
@@ -1056,7 +1058,7 @@
                     "version": 1,
                     "prompt": "O limite é R$ 640. Há R$ 240 de custo fixo e R$ 65 por visita. Encontre o maior número de visitas possível.",
                     "hints": [
-                      "Desconte a parte fixa uma vez. Um saldo negativo indica que a proposta ultrapassou o limite."
+                      "Tire os R$ 240 fixos dos R$ 640. Depois veja quantas visitas de R$ 65 cabem no que sobrou."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1067,7 +1069,7 @@
                       "value": 6,
                       "tolerance": 0,
                       "misreads": [],
-                      "explanation": "Visitas = 6. Desconte a parte fixa uma vez. Um saldo negativo indica que a proposta ultrapassou o limite."
+                      "explanation": "Visitas = 6. 640 − 240 = 400 reais para as visitas. Seis visitas custam 390 e sobram 10."
                     }
                   }
                 },
@@ -1175,7 +1177,7 @@
           },
           {
             "key": "rodada-2",
-            "statement": "Dos 9 arquivos, 4 já estão liberados. Troque os demais por arquivos autorais, sem substituir material liberado.",
+            "statement": "Dos 9 arquivos, 4 estão liberados e 2 receberam autorização hoje. Quantos precisam ser trocados?",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -1283,9 +1285,9 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dos 9 arquivos, 4 já estão liberados. Troque os demais por arquivos autorais, sem substituir material liberado.",
+                    "prompt": "Dos 9 arquivos, 4 estão liberados e 2 receberam autorização hoje. Quantos precisam ser trocados?",
                     "hints": [
-                      "Cada troca resolve uma pendência diferente até acabar o material sem autorização."
+                      "Some os 4 liberados com os 2 autorizados hoje. Quantos dos 9 ficam de fora?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1293,10 +1295,10 @@
                       "acceptedForms": ["integer"]
                     },
                     "solution": {
-                      "value": 5,
+                      "value": 3,
                       "tolerance": 0,
                       "misreads": [],
-                      "explanation": "Arquivos trocados = 5. Cada troca resolve uma pendência diferente até acabar o material sem autorização."
+                      "explanation": "Arquivos trocados = 3. 4 + 2 = 6 arquivos podem ser usados. Dos 9, restam 3 para trocar."
                     }
                   }
                 },

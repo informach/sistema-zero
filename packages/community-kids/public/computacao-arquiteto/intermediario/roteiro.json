@@ -32,6 +32,11 @@
           "Repetir o cartão mantém a liberação. Empurrar a porta trancada não muda o estado.",
           "Confira a segunda leitura do cartão e o último empurrão. Nenhum deles deve mudar o estado."
         ]
+      ],
+      "exemplos": [
+        "Exemplo: uma catraca está travada. Com a moeda, ela destrava. Alguém empurra, passa e ela trava. Se empurrarem de novo, não há seta: ela continua travada.",
+        "Exemplo: uma lâmpada apagada acende com o botão. Acesa, ela apaga com o botão. A última seta volta ao começo.",
+        "Exemplo: numa catraca já destravada, outra moeda não muda nada. Ela continua destravada até alguém passar."
       ]
     },
     {
@@ -46,7 +51,7 @@
         [
           "Do ingresso à decisão",
           "A recepção só pode registrar uma decisão depois de conferir o prazo. Monte o programa para o ingresso 17.",
-          "O teste depende da leitura. O registro precisa do resultado do teste.",
+          "Qual bloco funciona mesmo sem nenhum outro antes dele?",
           "O ingresso foi lido e o prazo foi conferido antes do registro.",
           "Um bloco usou uma informação que ainda não estava disponível."
         ],
@@ -59,11 +64,16 @@
         ],
         [
           "Exceção no contrato",
-          "Defina o contrato e programe o teste correspondente. Um passe válido que já foi usado não pode entrar de novo.",
+          "Complete a regra de entrada e programe o teste. Um passe válido que já foi usado não pode entrar de novo.",
           "São duas exigências ao mesmo tempo. Teste também um passe vencido que nunca foi usado.",
           "Descrição e programa coincidiram nos três testes. Qual caso mais exigiu atenção?",
           "Compare o contrato e o programa nos casos em que só uma condição é verdadeira."
         ]
+      ],
+      "exemplos": [
+        "Exemplo: para saber se dá para comprar, primeiro leia o preço, depois compare com o dinheiro e só então responda.",
+        "Exemplo: enquanto houver louça, lave a primeira e guarde. A pilha diminui 1 a cada volta. Com a pilha vazia, nada acontece.",
+        "Exemplo: para dirigir é preciso ter carteira E ela estar em dia. Teste também quem tem só uma das duas coisas."
       ]
     },
     {
@@ -96,6 +106,11 @@
           "A fila ficou em ordem crescente. A busca terminou sem encontrar o 99 e preservou os cartões.",
           "Veja qual trecho já estava em ordem. Procure o 99 sem inventar uma posição."
         ]
+      ],
+      "exemplos": [
+        "Exemplo: para buscar o 8 em 5, 12, 8, 3, compare com 5, com 12 e com 8. São 3 comparações, e o último 3 nem é olhado.",
+        "Exemplo: para encaixar o 15 em 10, 20, 30, o 30 e o 20 andam uma casa para a direita. O 15 fica entre 10 e 20.",
+        "Exemplo: em 4, 9, 6, o 6 é menor que 9 e maior que 4. O 9 anda e fica 4, 6, 9. Buscar o 50 responde “não encontrado”."
       ]
     },
     {
@@ -110,7 +125,7 @@
         [
           "Caminho do ingresso",
           "O tablet da escola pede um ingresso ao servidor do estúdio. Monte o caminho a partir do tablet.",
-          "O roteador liga a rede local ao provedor. Depois vem a rede de destino.",
+          "Quem dessa lista fica dentro da escola? O tablet só fala direto com ele.",
           "O pedido atravessou a rede da escola, o provedor e a rede do estúdio.",
           "Confira cada ligação entre vizinhos. O tablet não está na rede do servidor."
         ],
@@ -128,6 +143,11 @@
           "A impressora e o arquivo local continuam disponíveis. Gerar um novo ingresso remoto depende da internet.",
           "Compare o destino de cada pedido com o ponto em que a conexão caiu."
         ]
+      ],
+      "exemplos": [
+        "Exemplo: uma carta sai da sua casa, vai ao correio do bairro, depois ao da outra cidade e só então chega ao destino.",
+        "Exemplo: a rua A está fechada, então vá pela rua B. Na volta, use também uma rua aberta. A garagem não leva a lugar nenhum.",
+        "Exemplo: a rua de saída do prédio fechou. Dá para visitar o vizinho do andar. Não dá para ir ao mercado."
       ]
     },
     {
@@ -149,7 +169,7 @@
         [
           "Um pedaço ficou pelo caminho",
           "Chegaram os pacotes 3 e 1. Escolha qual reenviar e uma rota que evite o equipamento parado.",
-          "Os números indicam a posição. Só o roteador B pode encaminhar o trecho que falta.",
+          "O cartaz tem três posições. Quais já chegaram? E qual roteador está ligado?",
           "O segundo pacote passou pelo roteador B e chegou ao destino.",
           "Compare os números recebidos e verifique o equipamento marcado."
         ],
@@ -160,6 +180,11 @@
           "A imagem foi reconstruída pelas posições originais, apesar dos caminhos diferentes.",
           "A imagem ficou cortada. Veja a numeração das faixas e troque as posições."
         ]
+      ],
+      "exemplos": [
+        "Exemplo: 20 blocos em pacotes de até 5 pedem 20 ÷ 5 = 4 pacotes. Cada um leva a sua posição: 1, 2, 3, 4.",
+        "Exemplo: de 4 pacotes chegaram 1, 2 e 4. Falta o 3. Ele deve ir por um roteador que esteja ligado.",
+        "Exemplo: chegaram os pedaços 4, 2, 1, 3. A montagem fica 1, 2, 3, 4, da esquerda para a direita."
       ]
     },
     {
@@ -192,6 +217,11 @@
           "O conteúdo recuperado confere com o original e mantém a identificação da equipe Luz.",
           "Confira a versão e a operação. Trocar a extensão não recupera o conteúdo."
         ]
+      ],
+      "exemplos": [
+        "Exemplo: “trabalho_v3” diz qual é a versão. “trabalho_final_mesmo” não diz. E quem escreveu continua sendo o autor.",
+        "Exemplo: uma foto de 8 MB precisa passar por um limite de 5 MB. Um pacote compactado leva a foto inteira. Cortar a foto deixaria um pedaço de fora.",
+        "Exemplo: há a v1, a v3 aprovada e a v4 em rascunho. Pediram a aprovada, então abra a v3 e confira quem assina."
       ]
     },
     {
@@ -224,6 +254,11 @@
           "Disco e conexão protegidos, acesso limitado à edição. Cada medida cobre um risco distinto.",
           "Revise as três decisões. Um arquivo protegido ainda pode ser aberto por pessoas autorizadas."
         ]
+      ],
+      "exemplos": [
+        "Exemplo: um diário com cadeado fica protegido na gaveta. O cadeado não protege quando alguém lê o diário em voz alta pela rua.",
+        "Exemplo: um envelope lacrado protege a carta no caminho. Depois de aberta em cima da mesa, ela precisa de outro cuidado.",
+        "Exemplo: um cofre guarda, um envelope lacrado protege no caminho e uma lista diz quem pode abrir. São três proteções diferentes."
       ]
     },
     {
@@ -252,10 +287,15 @@
         [
           "Uma objeção legítima",
           "A revisão precisa deixar comentários antes da estreia. Responda à objeção e ajuste a regra sem abrir os arquivos brutos.",
-          "Um link de revisão pode limitar o público e permitir comentários sem permitir edição.",
+          "O que a revisão precisa fazer: ver, comentar ou mudar? Procure o acesso que vai só até aí.",
           "O convite restrito permite comentar a prévia. Os arquivos brutos permanecem com a edição.",
           "Confira se a revisão consegue comentar e se a mudança preserva o limite de acesso."
         ]
+      ],
+      "exemplos": [
+        "Exemplo: “Citamos seu nome” não impede que a foto vá para um anúncio. “Uso só no mural da escola” diz onde ela pode aparecer.",
+        "Exemplo: quem corrige a prova precisa escrever nela. Quem recebe a nota só precisa ver. Cada um com o acesso que usa.",
+        "Exemplo: num texto impresso, a professora escreve bilhetes ao lado sem mexer nas frases. Comentar é diferente de editar."
       ]
     },
     {
@@ -288,6 +328,11 @@
           "A lista de entrada sustenta um aumento de seis pessoas. O público não dobrou.",
           "A peça de divulgação não mede presença. Confira a diferença entre os dois registros de entrada."
         ]
+      ],
+      "exemplos": [
+        "Exemplo: um cartaz diz “Leve água! Grêmio do 8º ano”. Quem fala é o grêmio. O que ele quer é que você leve água.",
+        "Exemplo: 40 curtidas viraram 80, e 25 pessoas foram ao jogo nos dois dias. As curtidas dobraram. O público, não.",
+        "Exemplo: para saber quantos lancharam, conte os pratos servidos. A lista de convidados diz quem podia ir, e não quem foi."
       ]
     },
     {
@@ -320,6 +365,11 @@
           "Cartaz no mural simulado da turma. Uma publicação real exige autorização e orientação do educador.",
           "Confira a agenda e o público. Um repasse sem fonte não substitui a confirmação da escola."
         ]
+      ],
+      "exemplos": [
+        "Exemplo: uma foto diz “não publicar” e um desenho diz “livre para a escola”. No jornal da escola entra o desenho.",
+        "Exemplo: “Arte: Equipe Sol. Uso: só no 9º ano.” O crédito repete o nome da ficha, e o uso não passa do que ela permite.",
+        "Exemplo: a secretaria confirma a prova às 8h, e um repasse sem nome diz 9h. Vale a secretaria, que é quem marca a prova."
       ]
     }
   ],

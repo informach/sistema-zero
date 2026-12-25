@@ -125,7 +125,7 @@
                     "solution": {
                       "answerId": "wait-cross",
                       "feedbackByChoiceId": {
-                        "cross": "Ainda tem um vão. Vamos esperar?"
+                        "cross": "Ainda tem um vão no meio da ponte."
                       },
                       "explanation": "Você esperou a ponte baixar e atravessou!"
                     }
@@ -375,7 +375,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Chove e há uma poça no portão do sol. Como chegar sem se molhar?",
-                    "hints": ["Procure o guarda-chuva."],
+                    "hints": ["Qual deles cobre a cabeça e os ombros?"],
                     "kind": "choice",
                     "config": {
                       "choices": [
@@ -1263,7 +1263,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Qual figura pode ir no mural sem mostrar seu nome?",
-                    "hints": ["A pipa não mostra o nome nem a casa."],
+                    "hints": ["Qual das figuras não conta nada sobre você?"],
                     "kind": "choice",
                     "config": {
                       "choices": [
@@ -1280,7 +1280,7 @@
                     "solution": {
                       "answerId": "picture",
                       "feedbackByChoiceId": {
-                        "name": "Seu nome fica com você. Escolha o desenho."
+                        "name": "Esse cartão mostra o seu nome."
                       },
                       "explanation": "Só o desenho foi para o mural!"
                     }
@@ -1298,7 +1298,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Guarde o nome e o endereço no cofre.",
-                    "hints": ["Toque no crachá e na casa."],
+                    "hints": ["Quais figuras contam quem você é e onde mora?"],
                     "kind": "ordering",
                     "config": {
                       "steps": [
@@ -1352,7 +1352,7 @@
                     "solution": {
                       "answerId": "adult",
                       "feedbackByChoiceId": {
-                        "send": "Não envie seu endereço. Peça ajuda."
+                        "send": "Com o endereço, a pessoa descobre onde você mora."
                       },
                       "explanation": "Você pediu ajuda sem enviar seus dados!"
                     }

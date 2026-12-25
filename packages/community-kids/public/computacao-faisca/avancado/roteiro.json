@@ -16,7 +16,7 @@
           "A ponte está no alto. O que fazer?",
           "Espere até as duas pontas se juntarem.",
           "Você esperou a ponte baixar e atravessou!",
-          "Ainda tem um vão. Vamos esperar?"
+          "Ainda tem um vão no meio da ponte."
         ],
         [
           "compare",
@@ -55,7 +55,7 @@
         [
           "rain",
           "Começou a chover! O que abre sobre a cabeça?",
-          "Procure o guarda-chuva.",
+          "Qual deles cobre a cabeça e os ombros?",
           "Você se protegeu e passou longe da poça!",
           "O boné deixa os ombros na chuva."
         ],
@@ -84,7 +84,7 @@
           "A porta está fechada. Chame a Bia.",
           "Toque o sino. Depois, espere a Bia abrir.",
           "Você esperou a Bia abrir e entrou!",
-          "A porta está fechada. Chame a Bia primeiro."
+          "A porta está fechada. Ninguém sabe que você chegou."
         ],
         [
           "order",
@@ -184,23 +184,23 @@
         [
           "safe",
           "Qual figura pode ir no mural sem mostrar seu nome?",
-          "A pipa não mostra o nome nem a casa.",
+          "Qual das figuras não conta nada sobre você?",
           "Só o desenho foi para o mural!",
-          "Seu nome fica com você. Escolha o desenho."
+          "Esse cartão mostra o seu nome."
         ],
         [
           "lock",
           "Guarde o nome e o endereço no cofre.",
-          "Toque no crachá e na casa.",
+          "Quais figuras contam quem você é e onde mora?",
           "Seu nome e seu endereço ficaram no cofre!",
-          "Isso é um desenho. Guarde os dados pessoais."
+          "Isso é um desenho. Ele pode ficar à vista."
         ],
         [
           "ask",
           "Um desconhecido pediu seu endereço. O que fazer?",
           "Pare e chame um adulto de confiança.",
           "Você pediu ajuda sem enviar seus dados!",
-          "Não envie seu endereço. Peça ajuda."
+          "Com o endereço, a pessoa descobre onde você mora."
         ]
       ]
     }
@@ -278,11 +278,11 @@
     "wait": "A ponte desceu. Agora termine de atravessar.",
     "walkAgain": "A ponte subiu! Como trocar o passo do meio?",
     "leg": "O gesto e o desenho combinados querem dizer sair.",
-    "fixDoor": "Você já chamou a Bia. Falta esperar. Toque na figura marcada.",
+    "fixDoor": "A porta ainda está fechada. Troque a figura marcada.",
     "tooSoon": "Você tentou entrar antes de chamar a Bia. Troque a figura marcada.",
     "noRing": "A Bia ainda não ouviu o sino. Troque a figura marcada.",
-    "doubleBell": "A Bia já ouviu o sino. Troque o segundo toque pela espera.",
-    "goInside": "A porta já está aberta. Troque a última figura para entrar.",
+    "doubleBell": "A Bia já ouviu o sino. Troque a figura marcada.",
+    "goInside": "A porta já está aberta. Troque a figura marcada.",
     "readySign": "Mostre o gesto para a Bia.",
     "readyDraw": "Toque na placa para carimbar a sua figura.",
     "stampHere": "Toque na tela para fazer o desenho.",
@@ -306,6 +306,8 @@
     "playPlan": "Toque em Testar e acompanhe cada figura.",
     "openFirst": "Primeiro, teste o plano para ver onde ele para.",
     "silentVoice": "É dia de bola. Escolha a figura do convite.",
-    "silentWin": "O convite para jogar bola chegou à turma!"
+    "silentWin": "O convite para jogar bola chegou à turma!",
+    "paintTip": "Qual desenho tem uma cauda comprida?",
+    "silentTip": "O convite é para jogar. Qual figura mostra isso?"
   }
 }

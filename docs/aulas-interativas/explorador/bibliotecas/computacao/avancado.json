@@ -66,7 +66,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "O robô anda para a direita, um passo de cada vez. Onde parar para tocar o sino?",
+        "startingInstructions": "O robô vai fazer dim-dom! Ele anda um passo de cada vez. Até onde ele vai?",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -107,7 +107,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é a parada? O robô anda para a direita, um passo de cada vez. Onde parar para tocar o sino?",
+                    "prompt": "Qual é a parada? O robô vai fazer dim-dom! Ele anda um passo de cada vez. Até onde ele vai?",
                     "hints": [
                       "Procure o sino no caminho. O robô anda até encontrar a figura que você escolher."
                     ],
@@ -300,7 +300,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "O robô precisa chegar e tocar. Escolha as duas tarefas na ordem certa.",
+        "startingInstructions": "O sino está longe do robô. Em que ordem ele faz as duas tarefas?",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -341,7 +341,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Duas partes, uma missão O robô precisa chegar e tocar. Escolha as duas tarefas na ordem certa.",
+                    "prompt": "Duas partes, uma missão O sino está longe do robô. Em que ordem ele faz as duas tarefas?",
                     "hints": ["O que precisa acontecer antes de tocar o sino?"],
                     "kind": "ordering",
                     "config": {
@@ -375,7 +375,9 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "O sino está à direita. Como chegar e tocar só uma vez?",
-                    "hints": ["Siga na direção do sino. Faça o som só na chegada."],
+                    "hints": [
+                      "Para que lado fica o sino? E em que lugar o robô precisa estar para tocar nele?"
+                    ],
                     "kind": "choice",
                     "config": {
                       "choices": [
@@ -400,9 +402,9 @@
                     "solution": {
                       "answerId": "right-last",
                       "feedbackByChoiceId": {
-                        "left-each": "Siga na direção do sino. Faça o som só na chegada.",
-                        "right-each": "Siga na direção do sino. Faça o som só na chegada.",
-                        "left-last": "Siga na direção do sino. Faça o som só na chegada."
+                        "left-each": "Para que lado fica o sino? E em que lugar o robô precisa estar para tocar nele?",
+                        "right-each": "Para que lado fica o sino? E em que lugar o robô precisa estar para tocar nele?",
+                        "left-last": "Para que lado fica o sino? E em que lugar o robô precisa estar para tocar nele?"
                       },
                       "explanation": "A seta levou o robô ao sino. O som veio só no final!"
                     }
@@ -687,7 +689,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Abra a imagem e depois o texto. Coloque primeiro a palavra escolhida para substituir “encontrou” e por último a outra palavra.",
-                    "hints": ["Procure primeiro o desenho. Depois abra o arquivo com as letras."],
+                    "hints": ["Abra um arquivo de cada vez. Em qual deles dá para ver a fruta?"],
                     "kind": "ordering",
                     "config": {
                       "steps": [
@@ -803,7 +805,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Na busca do jogo, escolha tucano e comida. Abra o resultado e marque o alimento.",
+        "startingInstructions": "Descubra o que o tucano come. Escolha duas palavras para a busca e marque a resposta.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -844,9 +846,9 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O que o tucano come? Na busca do jogo, escolha tucano e comida. Abra o resultado e marque o alimento.",
+                    "prompt": "O que o tucano come? Descubra o que o tucano come. Escolha duas palavras para a busca e marque a resposta.",
                     "hints": [
-                      "Escolha o tucano e o assunto comida. Toque em Buscar e abra a página."
+                      "Leia a pergunta de novo. Qual é o bicho? O que você quer saber dele?"
                     ],
                     "kind": "choice",
                     "config": {
@@ -868,8 +870,8 @@
                     "solution": {
                       "answerId": "toucan-food-fruit",
                       "feedbackByChoiceId": {
-                        "toucan-food-fish": "Escolha o tucano e o assunto comida. Toque em Buscar e abra a página.",
-                        "macaw-food-fruit": "Escolha o tucano e o assunto comida. Toque em Buscar e abra a página."
+                        "toucan-food-fish": "Leia a pergunta de novo. Qual é o bicho? O que você quer saber dele?",
+                        "macaw-food-fruit": "Leia a pergunta de novo. Qual é o bicho? O que você quer saber dele?"
                       },
                       "explanation": "Você encontrou a informação na página do tucano!"
                     }
@@ -1046,7 +1048,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Mostre a foto só para a turma da Bia. Veja quem vai receber.",
+        "startingInstructions": "A Bia quer mostrar a foto para quem estuda com ela. Quem pode ver?",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -1087,9 +1089,9 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Quem vai ver a foto? Mostre a foto só para a turma da Bia. Veja quem vai receber.",
+                    "prompt": "Quem vai ver a foto? A Bia quer mostrar a foto para quem estuda com ela. Quem pode ver?",
                     "hints": [
-                      "Só eu deixa a turma de fora. Todo mundo inclui pessoas que a Bia não conhece."
+                      "Veja quem aparece na lista de cada botão. Em qual delas só tem gente da sala da Bia?"
                     ],
                     "kind": "choice",
                     "config": {
@@ -1111,8 +1113,8 @@
                     "solution": {
                       "answerId": "classroom",
                       "feedbackByChoiceId": {
-                        "me": "Só eu deixa a turma de fora. Todo mundo inclui pessoas que a Bia não conhece.",
-                        "all": "Só eu deixa a turma de fora. Todo mundo inclui pessoas que a Bia não conhece."
+                        "me": "Veja quem aparece na lista de cada botão. Em qual delas só tem gente da sala da Bia?",
+                        "all": "Veja quem aparece na lista de cada botão. Em qual delas só tem gente da sala da Bia?"
                       },
                       "explanation": "Só a turma entrou na lista. O público muda quem pode ver a foto."
                     }
@@ -1171,10 +1173,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "E se alguém repassar? Outra pessoa pode repassar a foto. Proteja o endereço e mostre só à família.",
-                    "hints": [
-                      "Olhe a placa na foto. Cubra o endereço e confira a lista de quem pode ver."
-                    ],
+                    "prompt": "E se alguém repassar? A foto é para a avó da Bia. O que você arruma antes? E quem pode ver?",
+                    "hints": ["Olhe a foto com calma. O que nela um desconhecido não pode ler?"],
                     "kind": "choice",
                     "config": {
                       "choices": [
@@ -1195,8 +1195,8 @@
                     "solution": {
                       "answerId": "cover-family-drawing",
                       "feedbackByChoiceId": {
-                        "cover-family-address": "Olhe a placa na foto. Cubra o endereço e confira a lista de quem pode ver.",
-                        "uncover-all-address": "Olhe a placa na foto. Cubra o endereço e confira a lista de quem pode ver."
+                        "cover-family-address": "Olhe a foto com calma. O que nela um desconhecido não pode ler?",
+                        "uncover-all-address": "Olhe a foto com calma. O que nela um desconhecido não pode ler?"
                       },
                       "explanation": "Mesmo se alguém repassar a foto, o endereço não aparece."
                     }
@@ -1295,7 +1295,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Escolha a cor do show e uma regra para o robô parar na estrela.",
+        "startingInstructions": "Escolha a cor do show. Até onde o robô anda para chegar ao palco?",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -1383,7 +1383,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O caminho ficou maior Monte as duas partes do show. Vá até a estrela e acenda as luzes só na chegada.",
+                    "prompt": "O caminho ficou maior Quando o robô chegar à estrela, as luzes piscam uma vez. Monte o plano.",
                     "hints": ["Primeiro escolha onde parar. Depois escolha quando ligar as luzes."],
                     "kind": "choice",
                     "config": {
@@ -1423,7 +1423,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Grande final Agora a estrela está do outro lado. Monte a regra e acenda o palco só no final.",
+                    "prompt": "Grande final Agora a estrela está do outro lado. As luzes piscam uma vez só. Monte o plano.",
                     "hints": [
                       "Compare a posição do robô e da estrela. Escolha a direção, a parada e o momento de acender."
                     ],
