@@ -2939,37 +2939,6 @@
   gap: 14px;
   padding: 0 14px 18px;
 }
-.pz-tabbar {
-  position: sticky;
-  bottom: 0;
-  z-index: 10;
-  display: flex;
-  padding: 6px 8px 10px;
-  border-top: 1px solid var(--pz-quiet);
-  background: var(--pz-surface);
-}
-.pz-tabbar__tab {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 2px;
-  min-height: 52px;
-  padding: 6px 0;
-  border: 0;
-  border-radius: 14px;
-  background: transparent;
-  color: var(--pz-muted);
-  font: inherit;
-  font-size: 12px;
-  font-weight: 800;
-  cursor: pointer;
-}
-.pz-tabbar__tab[aria-selected="true"] {
-  background: var(--pz-yellow-tint);
-  color: var(--pz-ink);
-}
 
 /* O celular (o planner estreito): sem colunas, cartões compactos, botão principal no pé. */
 @container (max-width: 900px) {

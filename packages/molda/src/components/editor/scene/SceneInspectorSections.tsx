@@ -1,12 +1,9 @@
 import { creatorBandLayout } from '@sistemazero/core/creator-tools'
 import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
+import { AbasDaTela } from '@sistemazero/ui/kids'
+import { Clapperboard, Layers, Paintbrush, SlidersHorizontal } from 'lucide-react'
 import { type ReactNode, useEffect, useId, useState } from 'react'
-import { Layers, SlidersHorizontal } from '../../ui/icons'
 import { useMediaQuery } from '../../ui/useMediaQuery'
-
-/** As abas do painel compacto: o mesmo segmentado em pílula das abas Modelar/Pintar/Animar. */
-const INSPECTOR_TAB =
-  'min-h-10 flex-1 rounded-full px-2 text-[0.8125rem] font-extrabold text-mld-muted transition hover:text-mld-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mld-accent aria-selected:bg-mld-surface aria-selected:text-mld-accent aria-selected:shadow-sm'
 
 /** The hierarchy stays first in every mode; compact screens expose separate named tabs. */
 export function SceneInspectorSections({
@@ -97,71 +94,31 @@ export function SceneInspectorSections({
       data-activity={mode}
     >
       {compact && (
-        <div
-          className="mx-1.5 flex shrink-0 gap-1 rounded-full bg-mld-bg p-1"
-          role="tablist"
-          aria-label="Painel da criação"
-          onKeyDown={(event) => {
-            if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return
-            const tabs = Array.from(
-              event.currentTarget.querySelectorAll<HTMLButtonElement>('[role="tab"]'),
-            )
-            const index = tabs.indexOf(event.target as HTMLButtonElement)
-            if (index < 0) return
-            event.preventDefault()
-            const next =
-              event.key === 'Home'
-                ? 0
-                : event.key === 'End'
-                  ? tabs.length - 1
-                  : (index + (event.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length
-            tabs[next]?.click()
-            tabs[next]?.focus()
-          }}
-        >
-          <button
-            type="button"
-            role="tab"
-            id={`${id}-tab-pieces`}
-            aria-controls={`${id}-pieces`}
-            tabIndex={tab === 'pieces' ? 0 : -1}
-            aria-selected={tab === 'pieces'}
-            className={INSPECTOR_TAB}
-            onClick={() => setTab('pieces')}
-          >
-            {simple && <Layers aria-hidden="true" />}
-            Peças
-          </button>
-          {mode !== 'model' && (
-            <button
-              type="button"
-              role="tab"
-              id={`${id}-tab-overview`}
-              aria-controls={`${id}-overview`}
-              tabIndex={tab === 'overview' ? 0 : -1}
-              aria-selected={tab === 'overview'}
-              className={INSPECTOR_TAB}
-              onClick={() => setTab('overview')}
-            >
-              {mode === 'paint' ? 'Pintura' : 'Movimentos'}
-            </button>
-          )}
-          {mode !== 'paint' && (
-            <button
-              type="button"
-              role="tab"
-              id={`${id}-tab-details`}
-              aria-controls={`${id}-details`}
-              tabIndex={tab === 'details' ? 0 : -1}
-              aria-selected={tab === 'details'}
-              className={INSPECTOR_TAB}
-              onClick={() => setTab('details')}
-            >
-              {simple && <SlidersHorizontal aria-hidden="true" />}
-              {mode === 'animation' ? 'Pose' : 'Ajustar'}
-            </button>
-          )}
-        </div>
+        <AbasDaTela
+          rotulo="Painel da criação"
+          abas={[
+            { id: 'pieces' as const, nome: 'Peças', icone: Layers },
+            ...(mode === 'model'
+              ? []
+              : [
+                  mode === 'paint'
+                    ? { id: 'overview' as const, nome: 'Pintura', icone: Paintbrush }
+                    : { id: 'overview' as const, nome: 'Movimentos', icone: Clapperboard },
+                ]),
+            ...(mode === 'paint'
+              ? []
+              : [
+                  {
+                    id: 'details' as const,
+                    nome: mode === 'animation' ? 'Pose' : 'Ajustar',
+                    icone: SlidersHorizontal,
+                  },
+                ]),
+          ]}
+          aberta={tab}
+          onAbrir={setTab}
+          ids={(qual) => ({ aba: `${id}-tab-${qual}`, painel: `${id}-${qual}` })}
+        />
       )}
       <div className="contents">
         {piecesSection}
