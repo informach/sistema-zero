@@ -327,6 +327,36 @@ def rende(valor, por_cento, vezes):
     return valor
 
 
+def de_fora(a, b, c):
+    """Prolonga cada lado depois do canto, mede o ângulo até o lado seguinte e soma os três."""
+
+    def fora(antes, meio, depois):
+        adiante = (2 * meio[0] - antes[0], 2 * meio[1] - antes[1])
+        return abertura(meio, adiante, depois)
+
+    return round(fora(a, b, c) + fora(b, c, a) + fora(c, a, b), 3)
+
+
+def por_fora(*medidas):
+    """Conta as faces dos cubinhos que não encostam em outro cubinho."""
+    cubos = set(product(*(range(m) for m in medidas)))
+    vizinhos = [p for p in product((-1, 0, 1), repeat=3) if sum(map(abs, p)) == 1]
+    return sum(tuple(map(sum, zip(cubo, p))) not in cubos for cubo in cubos for p in vizinhos)
+
+
+def encontro(em_cima):
+    """Desenha o triângulo de dois lados iguais, procura onde as linhas do meio se cruzam e mede o ângulo de baixo."""
+    topo, esquerda, direita = (0, 0), na_roda(270 - em_cima / 2), na_roda(270 + em_cima / 2)
+    baixo, alto = esquerda[1], 0
+    for _ in range(60):
+        y = (baixo + alto) / 2
+        if abertura(esquerda, direita, (0, y)) < abertura(esquerda, (0, y), topo):
+            baixo = y
+        else:
+            alto = y
+    return round(abertura((0, y), esquerda, direita), 3)
+
+
 AREA = (
     'Dois triângulos são semelhantes: têm a mesma forma. Os lados do maior são o dobro dos lados do menor. '
     'O menor tem área {}. Qual é a área do maior?'
@@ -1032,5 +1062,107 @@ REFERENCIAS = {
     ),
     'Uma torneira pinga 5 mL a cada 10 segundos. Quantos litros ela gasta em 1 dia?': (
         lambda: Fraction(5 * len(range(0, 24 * 60 * 60, 10)), 1000)
+    ),
+    # Terceiro caso das rodadas curtas do Básico
+    '−1/2 + □ = 1/4. Que número vai no □?': (
+        lambda: next(Fraction(n, 4) for n in range(-40, 40) if Fraction(n - 2, 4) == Fraction(1, 4))
+    ),
+    '(x + 5) × (x − 5) = x² − □. Que número vai no □?': (
+        lambda: completa_letras(lambda x, n: (x + 5) * (x - 5) == x * x - n)
+    ),
+    'Um tanque mede 2 m × 1 m × 1 m por dentro. Uma torneira solta 25 litros por minuto. Em quantos minutos ela '
+    'enche o tanque?': lambda: grupos(cubinhos(20, 10, 10), 25)[0],
+    '50 é 125% de que número?': lambda: busca(lambda n: Fraction(n * 125, 100) == 50),
+    'Um carro anda 2 horas a 60 km/h e depois 1 hora a 90 km/h. Qual é a velocidade média da viagem toda, em '
+    'km/h?': lambda: mean([60] * 120 + [90] * 60),
+    'Uma copiadora reduz um desenho: os dois lados ficam com a metade do tamanho. A área fica com que fração da '
+    'área de antes?': lambda: amplia(16, Fraction(1, 2)) / 16,
+    'x é o triplo de y, e x − y = 12. Quanto vale x?': lambda: par(lambda x, y: x == y + y + y and x - y == 12)[0],
+    '(2³)² = 2 elevado a quanto?': lambda: next(n for n in count() if (8 * 8) >> n == 1),
+    'Em um campeonato, 4 times jogam todos contra todos, em ida e volta. Cada dupla joga duas vezes, uma na '
+    'quadra de cada time. Quantos jogos são?': lambda: sum(casa != fora for casa, fora in product(range(4), repeat=2)),
+    'Um saco tem 3 fichas azuis e 7 brancas. Quantas fichas azuis você precisa pôr para a chance de tirar azul '
+    'ser 1/2?': lambda: busca(lambda a: chance(range(10 + a), lambda f: f < 3 + a) == Fraction(1, 2), 0),
+    'Uma avenida corta duas ruas paralelas. Dois ângulos na mesma posição medem 3x e x + 80 graus. Quanto vale x?': (
+        lambda: busca(lambda x: x + x + x == x + 80)
+    ),
+    # Quatro casos por rodada no Avançado
+    'Um terreno quadrado ganhou 5 m em um lado e perdeu 2 m no outro. A área nova é de 60 m². Quanto media cada '
+    'lado do quadrado, em metros?': lambda: busca(lambda x: cubinhos(x + 5, x - 2, 1) == 60, 1),
+    'Na compra de dois livros de mesmo preço, o segundo sai pela metade. No total, de quantos por cento é o '
+    'desconto?': lambda: unico(Fraction(100 * (p + p - (p + Fraction(p, 2))), p + p) for p in range(10, 200, 7)),
+    'Um boleto de R$ 200 atrasou 3 meses. A multa é de 2%, cobrada uma vez só. Os juros são de 1% por mês, '
+    'sempre sobre os R$ 200. Quanto se paga, em reais?': (
+        lambda: 200 + sum(Fraction(200 * parte, 100) for parte in (2, 1, 1, 1))
+    ),
+    'Uma loja anuncia “até 70% de desconto”. São 50 produtos de mesmo preço: 2 têm 70% de desconto, e os outros '
+    'têm 10%. Qual é a média dos descontos, em porcentagem?': lambda: mean([Fraction(70)] * 2 + [Fraction(10)] * 48),
+    'Uma loja imprime cartões por R$ 2 cada. Acima de 50 cartões, todos saem por R$ 1,50. Júlio precisa de 48 '
+    'cartões. Qual é o menor preço que ele pode pagar, em reais?': (
+        lambda: min(n * (Fraction(3, 2) if n > 50 else 2) for n in range(48, 200))
+    ),
+    'Em cada canto de um triângulo, prolongue um lado e marque o ângulo de fora. Quanto somam os três ângulos de '
+    'fora, em graus?': lambda: unico(de_fora((0, 0), (x, 0), (2, y)) for x, y in ((5, 3), (9, 1), (4, 8))),
+    'Um triângulo tem dois lados iguais, com 80° entre eles. Uma linha corta ao meio cada ângulo da base. As '
+    'duas linhas se encontram dentro do triângulo. Ali, quanto mede o ângulo virado para a base?': (
+        lambda: encontro(80)
+    ),
+    # O na origem, A = (0, 6), B = (8, 6), D = (0, −9). C fica na reta de B até O, na altura de D.
+    'Os segmentos AD e BC se cruzam no ponto O. AB e CD são paralelos. AO mede 6, OD mede 9 e AB mede 8. Quanto '
+    'mede CD?': lambda: dist((busca(lambda x: 6 * x == -9 * 8), -9), (0, -9)),
+    'Um lado de um quadrado cresce 20%, e o outro diminui 20%. De quantos por cento a área diminui?': (
+        lambda: cubinhos(10, 10, 1) - cubinhos(12, 8, 1)
+    ),
+    'Um alvo tem três círculos com o mesmo centro, de raios 1, 2 e 3. A área da faixa de fora é quantas vezes a '
+    'do círculo pequeno?': lambda: Fraction(circulo(3) - circulo(2), circulo(1)),
+    'O limpador de um vidro gira 120°. A borracha começa a 10 cm do ponto de giro e termina a 40 cm dele. A área '
+    'limpa é quantas vezes π, em cm²?': lambda: sum(Fraction(2 * k + 1, 3) for k in range(10, 40)),
+    'Uma jarra é um cilindro com raio de 10 cm e altura de 20 cm por dentro. Cheia, ela enche quantos copos '
+    'inteiros de 200 mL? Use π = 3,14. Cada cm³ guarda 1 mL.': (
+        lambda: grupos(sum(Fraction(314, 100) * circulo(10) for _ in range(20)), 200)[0]
+    ),
+    'Uma piscina tem 10 m de comprimento e 5 m de largura. O fundo é inclinado: a água vai de 1 m até 2 m de '
+    'altura. Quantos litros cabem nela? 1 m³ guarda 1.000 litros.': (
+        lambda: 1000 * sum(area((0, 0), (10, 0), (10, 2), (0, 1)) for _ in range(5))
+    ),
+    'Um cilindro tem raio de 3 cm e altura de 8 cm. Um corte de pé passa pelo centro das duas bases e forma um '
+    'retângulo. Qual é a área do retângulo, em cm²?': (
+        lambda: 8 * round(max(dist(na_roda(0, 3), na_roda(g, 3)) for g in range(360)), 6)
+    ),
+    'Um cano é um cilindro com um furo de ponta a ponta. O raio de fora mede 3 cm, e o do furo, 2 cm. O cano tem '
+    '40 cm de comprimento. O volume do material é quantas vezes π, em cm³?': (
+        lambda: sum(circulo(3) - circulo(2) for _ in range(40))
+    ),
+    'Um cilindro de raio 5 cm tem água até 12 cm de altura. Toda a água passa para outro cilindro, de raio 10 '
+    'cm. Que altura ela alcança, em cm?': lambda: busca(lambda h: h * circulo(10) == 12 * circulo(5), 0),
+    'Uma taça tem a forma de um cone com a ponta para baixo. Cheia, ela guarda 270 mL. A água vai só até 1/3 da '
+    'altura. Quantos mL de água há nela?': (
+        lambda: round(270 * sum(k * k for k in range(20_000)) / sum(k * k for k in range(60_000)), 2)
+    ),
+    'Uma pirâmide de degraus tem 4 camadas, com 16, 9, 4 e 1 cubos. De frente, quantos quadrados aparecem?': (
+        lambda: len({(x, z) for z in range(4) for x, _ in product(range(z, 8 - z, 2), repeat=2)})
+    ),
+    'Uma construção tem 4 lugares, em 2 filas de 2. De frente, as alturas são 3 e 2. De lado, são 2 e 3. Um '
+    'lugar pode ficar vazio. Qual é o menor número de cubos?': (
+        lambda: min(
+            a + b + c + d
+            for a, b, c, d in product(range(4), repeat=4)
+            if (max(a, c), max(b, d), max(a, b), max(c, d)) == (3, 2, 2, 3)
+        )
+    ),
+    'Uma caixa mede 5 cm × 5 cm × 4 cm por dentro. Quantos cubos inteiros de 2 cm de lado cabem nela?': (
+        lambda: len(range(0, 4, 2)) ** 2 * len(range(0, 3, 2))
+    ),
+    'Dedé tem 12 cubinhos iguais. Ele monta um bloco retangular com todos. Qual é a menor área de fora que o '
+    'bloco pode ter, em quadradinhos?': (
+        lambda: min(por_fora(a, b, c) for a, b, c in product(range(1, 13), repeat=3) if a * b * c == 12)
+    ),
+    'Você põe 3 cubos em uma base de 3 × 3 lugares, um por lugar. De frente aparecem 3 cubos, e de lado também. '
+    'De quantos jeitos dá para fazer isso?': (
+        lambda: sum(len({k % 3 for k in g}) == 3 == len({k // 3 for k in g}) for g in combinations(range(9), 3))
+    ),
+    'Uma fita dá uma volta em um tubo e sobe da borda de baixo até a de cima. O contorno do tubo mede 15 cm, e a '
+    'altura, 8 cm. Qual é o menor comprimento da fita, em cm?': (
+        lambda: round(min(dist((0, 0), (7.5, h)) + dist((7.5, h), (15, 8)) for h in (k / 100 for k in range(801))), 6)
     ),
 }

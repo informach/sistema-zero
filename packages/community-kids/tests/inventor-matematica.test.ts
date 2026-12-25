@@ -153,10 +153,10 @@ for (const { level, name, slug, parts, cases, activities, stages, labs, pieces }
     level: 'arquiteto-basico',
     name: 'Básico',
     slug: 'basico',
-    parts: 6,
+    parts: 7,
     cases: architect,
-    activities: 179,
-    stages: 228,
+    activities: 196,
+    stages: 245,
     labs: 12,
     pieces: [
       [5, 6, 7, 8],
@@ -231,10 +231,10 @@ for (const { level, name, slug, parts, cases, activities, stages, labs, pieces }
     level: 'arquiteto-avancado',
     name: 'Avançado',
     slug: 'avancado',
-    parts: 4,
+    parts: 5,
     cases: architectAdvanced,
-    activities: 138,
-    stages: 275,
+    activities: 174,
+    stages: 311,
     labs: 31,
     pieces: [
       [6, 15],
@@ -260,7 +260,7 @@ for (const { level, name, slug, parts, cases, activities, stages, labs, pieces }
     expect(titles.size).toBe(activities)
     // As modalidades de restos e de triângulos compartilham títulos, mas têm IDs próprios.
     if (cases === architectIntermediate || cases === architectAdvanced) {
-      expect(new Set(titles.values()).size).toBe(cases === architectAdvanced ? 136 : 236)
+      expect(new Set(titles.values()).size).toBe(cases === architectAdvanced ? 172 : 236)
       const first = items.find((item) => item.title === 'Grupos e relógio de restos')!
       const duplicate = items.find(
         (item) => item.title === first.title && item.activityId !== first.activityId,
@@ -846,7 +846,7 @@ for (const [level, name, cases] of [
 
 for (const [level, name, total] of [
   ['inventor-intermediario', 'Inventor Intermediário', 436],
-  ['arquiteto-avancado', 'Arquiteto Avançado', 275],
+  ['arquiteto-avancado', 'Arquiteto Avançado', 311],
   ['visionario-avancado', 'Visionário Avançado', 318],
   ['visionario-intermediario', 'Visionário Intermediário', 626],
   ['visionario-basico', 'Visionário Básico', 292],

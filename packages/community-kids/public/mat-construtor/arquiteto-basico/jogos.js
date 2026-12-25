@@ -967,7 +967,7 @@ function addLiveTools() {
       )
     input.maxLength = 40
     input.placeholder =
-      D.t === 'probabilidade' ? 'Ex. 2/5' : D.lab ? 'Sua resposta' : 'Sua resposta'
+      D.t === 'probabilidade' && !D.keys ? 'Ex. 2/5' : D.lab ? 'Sua resposta' : 'Sua resposta'
   }
   if (D.kind === 'pieces' && win) {
     const board = get('board')

@@ -2711,12 +2711,33 @@ function bundles(i) {
   )
 }
 function alternateLogic() {
-  const a = S.incorrect || 0
+  const on = S.pa || [0, 4]
   return panel(
-    'Teste com quatro alunos',
-    flex(group(4, (k) => chip(k < a ? 'nenhum' : 'resolveu 1'))) +
-      readout('Todos resolveram pelo menos um?', a ? 'Não' : 'Sim'),
-    step('incorrect', 'Alunos com nenhum', a, 0, 4),
+    'Problemas 1, 2 e 3: toque no que cada aluno resolveu',
+    range(4)
+      .map((k) =>
+        flex(
+          '<b>Aluno ' +
+            (k + 1) +
+            '</b>' +
+            group(3, (t) => {
+              const h = k * 3 + t
+              return btn(
+                String(t + 1),
+                'edit({pa:' +
+                  JSON.stringify(on.includes(h) ? on.filter((x) => x !== h) : [...on, h]) +
+                  '})',
+                on.includes(h),
+                'aria-label="Aluno ' + (k + 1) + ', problema ' + (t + 1) + '"',
+              )
+            }),
+        ),
+      )
+      .join('') +
+      readout(
+        '“Existe um problema que ninguém resolveu”',
+        range(3).some((t) => !on.some((h) => h % 3 === t)) ? 'Verdadeira' : 'Falsa',
+      ),
   )
 }
 function pythagoreanSquares() {

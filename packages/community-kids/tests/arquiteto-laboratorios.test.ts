@@ -322,7 +322,7 @@ test('Avançado: pergunta aberta com conta só compara o texto depois do número
       solto?: boolean
     }[]
   >('data.flatMap(({ pede, solto }, id) => (pede ? [{ id, pede, solto }] : []))')
-  expect(casos).toHaveLength(68)
+  expect(casos).toHaveLength(72)
   const recado = (id: number, valores: string[]) =>
     tela.pedir<string>(`(sentar(${id}), S.asked = ${JSON.stringify(valores)}, askedMistake())`)
   for (const { id, pede, solto } of casos) {

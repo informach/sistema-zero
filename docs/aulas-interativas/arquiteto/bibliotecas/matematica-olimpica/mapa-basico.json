@@ -33,6 +33,12 @@
             "etapa": 1,
             "caso": 4,
             "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.decimal.basic.5",
+            "etapa": 1,
+            "caso": 228,
+            "transferencia": false
           }
         ],
         [
@@ -94,6 +100,12 @@
             "etapa": 1,
             "caso": 12,
             "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.igualdade.basic.5",
+            "etapa": 1,
+            "caso": 229,
+            "transferencia": false
           }
         ],
         [
@@ -154,6 +166,12 @@
             "chave": "mo.arquiteto.multiplicar-decompor.basic.1",
             "etapa": 1,
             "caso": 20,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.multiplicar-decompor.basic.5",
+            "etapa": 1,
+            "caso": 230,
             "transferencia": false
           }
         ],
@@ -256,7 +274,8 @@
             "caso": 39,
             "transferencia": false
           },
-          { "chave": "mo.arquiteto.mdc.basic.1", "etapa": 1, "caso": 40, "transferencia": false }
+          { "chave": "mo.arquiteto.mdc.basic.1", "etapa": 1, "caso": 40, "transferencia": false },
+          { "chave": "mo.arquiteto.mdc.basic.5", "etapa": 1, "caso": 231, "transferencia": false }
         ],
         [
           { "chave": "mo.arquiteto.mdc.basic.2", "etapa": 1, "caso": 41, "transferencia": false },
@@ -301,6 +320,12 @@
             "chave": "mo.arquiteto.medidas-unidades.basic.1",
             "etapa": 1,
             "caso": 48,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.medidas-unidades.basic.5",
+            "etapa": 1,
+            "caso": 232,
             "transferencia": false
           }
         ],
@@ -363,6 +388,12 @@
             "etapa": 1,
             "caso": 56,
             "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.porcentagem.basic.5",
+            "etapa": 1,
+            "caso": 233,
+            "transferencia": false
           }
         ],
         [
@@ -399,7 +430,13 @@
         ],
         [
           { "chave": "proporcao-2", "etapa": 4, "caso": 63, "transferencia": false },
-          { "chave": "proporcao-2", "etapa": 5, "caso": 64, "transferencia": false }
+          { "chave": "proporcao-2", "etapa": 5, "caso": 64, "transferencia": false },
+          {
+            "chave": "mo.arquiteto.proporcao.basic.5",
+            "etapa": 1,
+            "caso": 234,
+            "transferencia": false
+          }
         ],
         [
           { "chave": "proporcao-2", "etapa": 6, "caso": 65, "transferencia": false },
@@ -444,6 +481,12 @@
             "chave": "laboratorio.l03.grandezas-e-unidades",
             "etapa": 1,
             "caso": 72,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.proporcao.basic.6",
+            "etapa": 1,
+            "caso": 235,
             "transferencia": false
           }
         ],
@@ -501,7 +544,13 @@
             "caso": 79,
             "transferencia": false
           },
-          { "chave": "laboratorio.l06.escalas", "etapa": 1, "caso": 80, "transferencia": false }
+          { "chave": "laboratorio.l06.escalas", "etapa": 1, "caso": 80, "transferencia": false },
+          {
+            "chave": "mo.arquiteto.semelhanca.basic.5",
+            "etapa": 1,
+            "caso": 236,
+            "transferencia": false
+          }
         ],
         [
           { "chave": "laboratorio.l06.escalas", "etapa": 1, "caso": 81, "transferencia": true },
@@ -601,6 +650,12 @@
             "chave": "mo.arquiteto.sistemas.basic.1",
             "etapa": 1,
             "caso": 100,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.sistemas.basic.5",
+            "etapa": 1,
+            "caso": 237,
             "transferencia": false
           }
         ],
@@ -721,6 +776,12 @@
             "etapa": 1,
             "caso": 118,
             "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.funcao.basic.5",
+            "etapa": 1,
+            "caso": 238,
+            "transferencia": false
           }
         ],
         [
@@ -782,6 +843,12 @@
             "etapa": 1,
             "caso": 126,
             "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.potencias.basic.5",
+            "etapa": 1,
+            "caso": 239,
+            "transferencia": false
           }
         ],
         [
@@ -838,7 +905,13 @@
             "caso": 133,
             "transferencia": false
           },
-          { "chave": "laboratorio.l10.paridade", "etapa": 1, "caso": 134, "transferencia": false }
+          { "chave": "laboratorio.l10.paridade", "etapa": 1, "caso": 134, "transferencia": false },
+          {
+            "chave": "mo.arquiteto.paridade.basic.5",
+            "etapa": 1,
+            "caso": 240,
+            "transferencia": false
+          }
         ],
         [
           { "chave": "laboratorio.l10.paridade", "etapa": 1, "caso": 135, "transferencia": true },
@@ -873,6 +946,12 @@
             "chave": "mo.arquiteto.gavetas.basic.1",
             "etapa": 1,
             "caso": 142,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.gavetas.basic.5",
+            "etapa": 1,
+            "caso": 241,
             "transferencia": false
           }
         ],
@@ -992,6 +1071,12 @@
             "etapa": 1,
             "caso": 159,
             "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.combinatoria.basic.5",
+            "etapa": 1,
+            "caso": 242,
+            "transferencia": false
           }
         ],
         [
@@ -1047,6 +1132,12 @@
             "chave": "mo.arquiteto.probabilidade.basic.1",
             "etapa": 1,
             "caso": 167,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.probabilidade.basic.5",
+            "etapa": 1,
+            "caso": 243,
             "transferencia": false
           }
         ],
@@ -1222,6 +1313,12 @@
             "chave": "mo.arquiteto.poligonos.basic.1",
             "etapa": 1,
             "caso": 203,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.angulos.basic.5",
+            "etapa": 1,
+            "caso": 244,
             "transferencia": false
           }
         ],

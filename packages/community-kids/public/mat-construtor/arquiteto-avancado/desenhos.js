@@ -1155,6 +1155,87 @@ const scenes = {
       dial('v', l, v, min, max, d, leap),
     )
   },
+  // Colunas: põe em ordem, mede com uma linha e troca o começo do eixo.
+  chart({ names, vals, bases = [0], sort, mean, unit = '' }) {
+    const base = bases[S.base || 0],
+      order = range(vals.length)
+    if (S.sort) order.sort((a, b) => vals[a] - vals[b])
+    const top = Math.max(...vals),
+      Y = (t) => 160 - ((t - base) / (top - base)) * 122,
+      w = 340 / vals.length,
+      v = S.v ?? 0,
+      over = sum(vals.map((x) => Math.max(0, x - v))),
+      under = sum(vals.map((x) => Math.max(0, v - x)))
+    return panel(
+      bases.length > 1
+        ? 'Troque o começo do eixo'
+        : mean
+          ? 'Suba a linha até equilibrar'
+          : 'Olhe os valores',
+      svg(
+        line(40, 160, 386, 160, 'var(--edge)', 3) +
+          line(40, 24, 40, 160, 'var(--edge)', 3) +
+          txt(20, 165, long(base)) +
+          order
+            .map(
+              (k, j) =>
+                box(
+                  48 + j * w,
+                  Y(vals[k]),
+                  w - 12,
+                  Math.max(1, 160 - Y(vals[k])),
+                  j % 2 ? blue : teal,
+                ) +
+                txt(48 + j * w + (w - 12) / 2, Y(vals[k]) - 7, long(vals[k]) + unit) +
+                (names ? txt(48 + j * w + (w - 12) / 2, 182, names[k]) : ''),
+            )
+            .join('') +
+          (mean ? line(40, Y(v), 386, Y(v), pink, 4) : ''),
+      ) +
+        (mean
+          ? readout('Passa da linha', long(over)) + readout('Falta para a linha', long(under))
+          : ''),
+      (sort ? toggleRow('sort', ['Como veio', 'Em ordem'], S.sort || 0) : '') +
+        (bases.length > 1
+          ? toggleRow(
+              'base',
+              bases.map((b) => 'Eixo começa em ' + b),
+              S.base || 0,
+            )
+          : '') +
+        (mean ? dial('v', 'Linha', v, 0, top, mean) : ''),
+    )
+  },
+  // Anda um lado, gira sempre o mesmo tanto e repete.
+  turtle({ turn, max = 12, free }) {
+    const v = S.v ?? 1,
+      t = free ? (S.u ?? 30) : turn,
+      side = Math.min(70, 900 / (360 / t) / 1.6)
+    let x = 0,
+      y = 0
+    const pts = [[0, 0]]
+    for (const k of range(v)) {
+      x += side * Math.cos((k * t * Math.PI) / 180)
+      y -= side * Math.sin((k * t * Math.PI) / 180)
+      pts.push([x, y])
+    }
+    const total = range(Math.round(360 / t)).map((k) => side * Math.sin((k * t * Math.PI) / 180)),
+      high = Math.max(...total.map((_, k) => sum(total.slice(0, k + 1)))),
+      zoom = Math.min(1, 150 / high),
+      at = ([a, b]) =>
+        (200 - (side * zoom) / 2 + a * zoom).toFixed(1) + ' ' + (178 + b * zoom).toFixed(1),
+      closed = Math.hypot(x, y) < 1
+    return panel(
+      'Ande um lado e gire. Repita até fechar',
+      svg(
+        trace('M' + pts.map(at).join('L'), closed ? teal : pink, 5) +
+          point(...at(pts.at(-1)).split(' '), 7),
+      ) +
+        readout('Girou ao todo', long(v * t) + '°') +
+        readout('A figura', closed ? 'fechou' : 'ainda está aberta'),
+      (free ? dial('u', 'Giro em graus', t, 30, 120, 10) : '') + dial('v', 'Lados', v, 1, max),
+    )
+  },
   // A fila aparece um lugar de cada vez. A regra é que leva até os lugares de longe.
   seq({ vals, names, cap = 'Abra os lugares da fila e ache a regra', first = 1 }) {
     const v = S.v ?? 2
@@ -1331,6 +1412,45 @@ const scenes = {
       dial('v', 'Para o lado', x, 0, 8) + dial('u', 'Para cima', y, 0, 5),
     )
   },
+  // A base sobe: o volume é a área da base vezes a altura.
+  solid({ f, base, h, unit = 'cm', d = 1, labels = [], cap = 'Suba a base até encher' }) {
+    const v = S.v ?? 0,
+      H = 118,
+      up = (v / h) * H,
+      shape = (y, c, more) =>
+        f === 'cilindro'
+          ? '<ellipse cx="200" cy="' +
+            y +
+            '" rx="80" ry="20" fill="' +
+            c +
+            '" stroke="var(--berry)" stroke-width="3" ' +
+            more +
+            '/>'
+          : trace('M120 ' + (y + 14) + 'h130l30 -30z', 'var(--berry)', 3, c, more)
+    return panel(
+      cap,
+      svg(
+        (f === 'cilindro'
+          ? line(120, 160, 120, 160 - H) + line(280, 160, 280, 160 - H)
+          : line(120, 174, 120, 174 - H) +
+            line(250, 174, 250, 174 - H) +
+            line(280, 144, 280, 144 - H)) +
+          range(Math.max(1, Math.round(up / 6)))
+            .map((k) => shape(160 - k * 6, '#dceefa', 'stroke-opacity=".25"'))
+            .join('') +
+          shape(160 - up, '#7cc6d6', '') +
+          shape(160 - H, 'none', dashed) +
+          (labels[0] ? txt(58, 164, labels[0]) : '') +
+          (labels[1] ? txt(345, 100, labels[1]) : ''),
+      ) +
+        big(
+          base == null
+            ? 'Água até ' + long(v) + ' ' + unit
+            : 'Base de ' + long(base) + ' × altura ' + long(v),
+        ),
+      dial('v', 'Altura em ' + unit, v, 0, h, d),
+    )
+  },
   // Quatro lugares com pilhas: toque para mudar a altura e compare as duas vistas.
   views({ front, side, top = 2 }) {
     const h = S.h || [0, 0, 0, 0],
@@ -1418,6 +1538,813 @@ const scenes = {
         readout('Raio no cilindro', r) +
         readout('Raio no cone', long(r * k)),
       dial('v', 'Corte', v, 0, 3),
+    )
+  },
+  // Um lado é o muro. A cerca faz os outros três.
+  yard({ fence }) {
+    const v = S.v ?? 2,
+      w = fence - 2 * v,
+      s = 13,
+      x = 200 - (w * s) / 2,
+      h = v * s
+    return panel(
+      'Mude o lado que sai do muro',
+      svg(
+        trace('M' + x + ' 20v' + h + 'h' + w * s + 'v' + -h, teal, 5, '#dceefa') +
+          line(20, 18, 380, 18, 'var(--berry)', 8) +
+          txt(x - 16, 25 + h / 2, v) +
+          txt(200, 38 + h, w),
+      ) +
+        readout('Cerca', v + ' + ' + w + ' + ' + v + ' = ' + fence) +
+        readout('Área', long(v * w)),
+      dial('v', 'Lado', v, 1, fence / 2 - 1),
+    )
+  },
+  // Dois lados iguais. Uma linha corta ao meio cada ângulo da base.
+  bisect({ top }) {
+    const t = S.v ?? top,
+      base = (180 - t) / 2,
+      tan = (g) => Math.tan((g * Math.PI) / 180),
+      k = Math.min(150, 140 * tan(t / 2)),
+      h = k / tan(t / 2),
+      y = 165 - k * tan(base / 2)
+    return panel(
+      'Mude o ângulo de cima',
+      svg(
+        trace(
+          'M' + (200 - k) + ' 165H' + (200 + k) + 'L200 ' + (165 - h) + 'z',
+          'var(--berry)',
+          4,
+          '#dceefa',
+        ) +
+          line(200 - k, 165, 200, y, pink, 4) +
+          line(200 + k, 165, 200, y, pink, 4) +
+          point(200, y, 5) +
+          txt(200, 179 - h + 17 / tan(t / 2), t + '°') +
+          txt(200, Math.min(161, y + 24), win && t === top ? 180 - base + '°' : '?'),
+      ) +
+        readout('Cada ângulo da base', long(base) + '°') +
+        readout('A metade dele', long(base / 2) + '°'),
+      dial('v', 'Em cima', t, 40, 120, 10),
+    )
+  },
+  // O primeiro triângulo cresce até cobrir o segundo.
+  grow({ a, b, ang }) {
+    const v = S.v ?? 1,
+      s = 12,
+      rad = (ang * Math.PI) / 180,
+      tri = (x, [p, q], c, fill) =>
+        trace(
+          'M' +
+            (x + p * s * Math.cos(rad)) +
+            ' ' +
+            (140 - p * s * Math.sin(rad)) +
+            'L' +
+            x +
+            ' 140h' +
+            q * s +
+            'z',
+          c,
+          4,
+          fill,
+        ) +
+        txt(x + (p * s * Math.cos(rad)) / 2 - 14, 134 - (p * s * Math.sin(rad)) / 2, long(p)) +
+        txt(x + (q * s) / 2, 162, long(q)) +
+        txt(x + 30, 135, ang + '°')
+    return panel(
+      'Aumente o primeiro triângulo',
+      svg(tri(40, [a[0] * v, a[1] * v], teal, '#dceefa') + tri(240, b, pink, '#f7b8cf')) +
+        readout('No primeiro', long(a[0] * v) + ' e ' + long(a[1] * v)) +
+        readout('No segundo', b.join(' e ')),
+      dial('v', 'Vezes', v, 1, 2, 0.25),
+    )
+  },
+  // Dois lados iguais e um ângulo conhecido, que pode ficar em cima ou na base.
+  isos({ ang }) {
+    const low = S.view || 0,
+      t = low ? 180 - 2 * ang : ang,
+      tan = Math.tan((t * Math.PI) / 360),
+      k = Math.min(140, 130 * tan),
+      h = k / tan,
+      side = (180 - ang) / 2,
+      show = (n, given) => (given || win ? n + '°' : '?')
+    return panel(
+      'Troque o lugar do ângulo de ' + ang + '°',
+      svg(
+        trace(
+          'M' + (200 - k) + ' 160H' + (200 + k) + 'L200 ' + (160 - h) + 'z',
+          'var(--berry)',
+          4,
+          '#dceefa',
+        ) +
+          txt(200, 175 - h + 17 / tan, show(t, !low)) +
+          txt(200 - k + 26, 154, show(low ? ang : side, low)) +
+          txt(200 + k - 26, 154, show(low ? ang : side, low)),
+      ) + readout('Os três ângulos somam', '180°'),
+      toggleRow('view', [ang + '° em cima', ang + '° na base'], low),
+    )
+  },
+  // Dois segmentos se cruzam entre duas paralelas: um triângulo é a ampliação do outro.
+  bow({ a, d, b, max = 16 }) {
+    const v = S.v ?? 0,
+      k = d / a,
+      O = [200, 76],
+      A = [150, 24],
+      B = [250, 24],
+      far = ([x, y]) => [O[0] + (O[0] - x) * k, O[1] + (O[1] - y) * k],
+      D4 = far(A),
+      C = far(B),
+      L = (p, q, c) => line(p[0], p[1], q[0], q[1], c, 4)
+    return panel(
+      'AB e CD são paralelos',
+      svg(
+        L(A, D4, 'var(--berry)') +
+          L(B, C, 'var(--berry)') +
+          L(A, B, blue) +
+          L(C, D4, pink) +
+          point(...O, 5) +
+          txt(136, 26, 'A') +
+          txt(264, 26, 'B') +
+          txt(C[0] - 14, C[1] + 6, 'C') +
+          txt(D4[0] + 14, D4[1] + 6, 'D') +
+          txt(222, 81, 'O') +
+          txt(200, 18, b) +
+          txt(158, 60, a) +
+          txt(258, 118, d) +
+          txt(200, C[1] + 22, v || '?'),
+      ) +
+        readout('De AO para OD', '× ' + long(k)) +
+        readout('De AB para CD', v ? '× ' + long(Math.round((v / b) * 100) / 100) : '?'),
+      dial('v', 'CD', v, 0, max),
+    )
+  },
+  // A luz sai de um ponto e abre: a sombra cresce com a distância.
+  beam({ d, card, wall }) {
+    const v = S.v ?? d,
+      X = (t) => 24 + (t / wall) * 340,
+      half = (t) => (15 * t) / d
+    return panel(
+      'Afaste a sombra da lanterna',
+      svg(
+        trace(
+          'M' + X(0) + ' 95L' + X(v) + ' ' + (95 - half(v)) + 'V' + (95 + half(v)) + 'z',
+          '#ffcf5c',
+          2,
+          '#ffe69e',
+          'fill-opacity=".55"',
+        ) +
+          line(X(wall), 12, X(wall), 178, 'var(--edge)', 5) +
+          line(X(v), 95 - half(v), X(v), 95 + half(v), 'var(--berry)', 7) +
+          line(X(d), 95 - half(d), X(d), 95 + half(d), pink, 7) +
+          point(X(0), 95, 8, blue) +
+          txt(X(d), 142, card + ' cm') +
+          txt(X(wall) - 34, 184, 'parede'),
+      ) +
+        readout('Distância até a lanterna', v + ' cm') +
+        readout('Lado da sombra', long((card * v) / d) + ' cm'),
+      dial('v', 'Distância', v, d, wall - d, d),
+    )
+  },
+  // Uma fatia da pizza grande e a pizza pequena inteira.
+  pizzas({ R, r }) {
+    const v = S.v ?? 30,
+      s = 74,
+      at = (g) =>
+        (120 + s * Math.cos((g * Math.PI) / 180)).toFixed(1) +
+        ' ' +
+        (84 + s * Math.sin((g * Math.PI) / 180)).toFixed(1)
+    return panel(
+      'Mude o tamanho da fatia',
+      svg(
+        point(120, 84, s, '#ffe69e') +
+          trace(
+            'M120 84L' +
+              at(-90) +
+              'A' +
+              s +
+              ' ' +
+              s +
+              ' 0 ' +
+              (v > 180 ? 1 : 0) +
+              ' 1 ' +
+              at(v - 90) +
+              'z',
+            'var(--berry)',
+            3,
+            pink,
+            'fill-opacity=".6"',
+          ) +
+          point(300, 84, (s * r) / R, pink).replace('/>', ' opacity=".6"/>') +
+          txt(120, 180, 'raio ' + R) +
+          txt(300, 180, 'raio ' + r),
+      ) +
+        readout('A fatia', v + '° de 360°') +
+        readout('Pizza grande inteira', R + ' × ' + R + ' × π') +
+        readout('Pizza pequena', r + ' × ' + r + ' × π'),
+      dial('v', 'Fatia', v, 30, 330, 30),
+    )
+  },
+  // Círculos com o mesmo centro. Cada faixa é um círculo sem o de dentro.
+  target({ n }) {
+    const v = S.v ?? 1,
+      s = 86 / n
+    return panel(
+      'Mude o raio',
+      svg(
+        range(n)
+          .map((k) => {
+            const r = n - k
+            return (
+              '<circle cx="200" cy="95" r="' +
+              r * s +
+              '" fill="' +
+              (r <= v ? teal : 'white') +
+              '" fill-opacity="' +
+              (r <= v ? '.35' : '1') +
+              '" stroke="var(--berry)" stroke-width="3"/>'
+            )
+          })
+          .join('') +
+          line(200, 95, 200 + v * s, 95, pink, 4) +
+          txt(200 + (v * s) / 2, 88, v),
+      ) + readout('Círculo de raio ' + v, v + ' × ' + v + ' × π'),
+      dial('v', 'Raio', v, 1, n),
+    )
+  },
+  // Círculos iguais em fila, de borda a borda do círculo grande.
+  nest({ R, max }) {
+    const v = S.v ?? 1,
+      r = 86 / v
+    return panel(
+      'Mude quantos círculos cabem em fila',
+      svg(
+        '<circle cx="200" cy="95" r="88" fill="#dceefa" stroke="var(--berry)" stroke-width="4"/>' +
+          range(v)
+            .map((k) =>
+              point(114 + r + 2 * r * k, 95, r - 1, pink).replace('/>', ' opacity=".55"/>'),
+            )
+            .join(''),
+      ) +
+        readout('Raio de cada um', long(R / v)) +
+        readout('Área de cada um', long(R / v) + ' × ' + long(R / v) + ' × π') +
+        readout('Círculo grande', R + ' × ' + R + ' × π'),
+      dial('v', 'Círculos', v, 1, max),
+    )
+  },
+  // A borracha gira e limpa um pedaço de anel.
+  wiper({ r, R }) {
+    const v = S.v ?? 30,
+      s = 84,
+      q = (s * r) / R,
+      at = (g, d) =>
+        (200 + d * Math.cos((g * Math.PI) / 180)).toFixed(1) +
+        ' ' +
+        (95 + d * Math.sin((g * Math.PI) / 180)).toFixed(1),
+      big1 = v > 180 ? 1 : 0,
+      from = 180,
+      to = 180 + Math.min(v, 359.9)
+    return panel(
+      'Gire a borracha',
+      svg(
+        '<circle cx="200" cy="95" r="' +
+          s +
+          '" fill="none" stroke="var(--edge)" stroke-width="3"/>' +
+          trace(
+            'M' +
+              at(from, q) +
+              'L' +
+              at(from, s) +
+              'A' +
+              s +
+              ' ' +
+              s +
+              ' 0 ' +
+              big1 +
+              ' 1 ' +
+              at(to, s) +
+              'L' +
+              at(to, q) +
+              'A' +
+              q +
+              ' ' +
+              q +
+              ' 0 ' +
+              big1 +
+              ' 0 ' +
+              at(from, q) +
+              'z',
+            teal,
+            2,
+            teal,
+            'fill-opacity=".35"',
+          ) +
+          trace('M' + at(to, q) + 'L' + at(to, s), pink, 7) +
+          point(200, 95, 5),
+      ) +
+        readout('Girou', v + '° de 360°') +
+        readout('Da ponta de fora ao centro', R + ' cm') +
+        readout('Da ponta de dentro ao centro', r + ' cm'),
+      dial('v', 'Giro', v, 30, 360, 30),
+    )
+  },
+  // A piscina vista de lado. Com outra igual, virada, o fundo fica reto.
+  pool({ c, a, b }) {
+    const two = S.view || 0,
+      s = 42,
+      y = 26,
+      deep = two ? a + b : b
+    return panel(
+      two ? 'As duas juntas têm o fundo reto' : 'A piscina vista de lado',
+      svg(
+        trace(
+          'M60 ' + y + 'H340V' + (y + b * s) + 'L60 ' + (y + a * s) + 'z',
+          'var(--berry)',
+          4,
+          '#7cc6d6',
+        ) +
+          (two
+            ? trace(
+                'M60 ' + (y + a * s) + 'L340 ' + (y + b * s) + 'V' + (y + (a + b) * s) + 'H60z',
+                pink,
+                4,
+                '#f7b8cf',
+              )
+            : '') +
+          txt(200, 18, c + ' m') +
+          txt(34, y + (a * s) / 2 + 6, a + ' m') +
+          txt(366, y + (b * s) / 2 + 6, b + ' m') +
+          (two
+            ? txt(34, y + a * s + (b * s) / 2 + 6, b + ' m') +
+              txt(366, y + b * s + (a * s) / 2 + 6, a + ' m')
+            : ''),
+      ) + readout('Maior altura', deep + ' m'),
+      toggleRow('view', ['Uma piscina', 'Com outra virada'], two),
+    )
+  },
+  // Um corte de pé anda da beirada até o centro do cilindro.
+  upright({ r, h }) {
+    const v = S.v ?? r - 1,
+      k = v / r,
+      w = 92 * Math.sqrt(1 - k * k),
+      dy = 22 * k,
+      oval = (y, more = '') =>
+        '<ellipse cx="200" cy="' +
+        y +
+        '" rx="92" ry="22" fill="none" stroke="var(--berry)" stroke-width="3" ' +
+        more +
+        '/>',
+      wide = 2 * Math.sqrt(r * r - v * v)
+    return panel(
+      'Leve o corte até o centro',
+      svg(
+        oval(36) +
+          oval(154) +
+          line(108, 36, 108, 154) +
+          line(292, 36, 292, 154) +
+          trace(
+            'M' +
+              (200 - w) +
+              ' ' +
+              (36 + dy) +
+              'H' +
+              (200 + w) +
+              'V' +
+              (154 + dy) +
+              'H' +
+              (200 - w) +
+              'z',
+            pink,
+            4,
+            pink,
+            'fill-opacity=".35"',
+          ) +
+          point(200, 36, 4) +
+          txt(326, 100, h + ' cm'),
+      ) +
+        readout('Distância do centro', v + ' cm') +
+        readout(
+          'Largura do corte',
+          (v && v < r ? 'perto de ' : '') + long(Math.round(wide * 10) / 10) + ' cm',
+        ),
+      dial('v', 'Distância', v, 0, r),
+    )
+  },
+  // A mesma água em dois cilindros.
+  pour({ r, R, h }) {
+    const v = S.v ?? 0,
+      k = (r * r) / (R * R),
+      s = 10,
+      jar = (x, rx, level, name) => {
+        const y = 152 - level * s,
+          ry = rx / 5
+        return (
+          (level
+            ? trace(
+                'M' +
+                  (x - rx) +
+                  ' 152A' +
+                  rx +
+                  ' ' +
+                  ry +
+                  ' 0 0 0 ' +
+                  (x + rx) +
+                  ' 152V' +
+                  y +
+                  'A' +
+                  rx +
+                  ' ' +
+                  ry +
+                  ' 0 0 1 ' +
+                  (x - rx) +
+                  ' ' +
+                  y +
+                  'z',
+                blue,
+                1,
+                blue,
+                'fill-opacity=".45"',
+              )
+            : '') +
+          '<ellipse cx="' +
+          x +
+          '" cy="22" rx="' +
+          rx +
+          '" ry="' +
+          ry +
+          '" fill="none" stroke="var(--berry)" stroke-width="3"/>' +
+          trace(
+            'M' + (x - rx) + ' 22V152A' + rx + ' ' + ry + ' 0 0 0 ' + (x + rx) + ' 152V22',
+            'var(--berry)',
+            3,
+          ) +
+          txt(x, 185, name)
+        )
+      }
+    return panel(
+      'Passe a água para o cilindro largo',
+      svg(jar(90, 42, h - v, 'raio ' + r) + jar(280, 84, v * k, 'raio ' + R)) +
+        readout('Altura no fino', h - v + ' cm') +
+        readout('Altura no largo', v === h && !win ? '?' : long(v * k) + ' cm'),
+      dial('v', 'Passou', v, 0, h),
+    )
+  },
+  // A mesma folha, enrolada pelos dois lados.
+  roll({ a, b }) {
+    const wide = S.view || 0,
+      [turn, high] = wide ? [b, a] : [a, b],
+      rx = turn * 2.6,
+      ry = rx / 4,
+      H = high * 4.2,
+      y = 150
+    return panel(
+      'A folha é a mesma. Troque o lado que dá a volta',
+      svg(
+        trace(
+          'M' +
+            (200 - rx) +
+            ' ' +
+            (y - H) +
+            'V' +
+            y +
+            'A' +
+            rx +
+            ' ' +
+            ry +
+            ' 0 0 0 ' +
+            (200 + rx) +
+            ' ' +
+            y +
+            'V' +
+            (y - H),
+          'var(--berry)',
+          4,
+          '#dceefa',
+        ) +
+          '<ellipse cx="200" cy="' +
+          (y - H) +
+          '" rx="' +
+          rx +
+          '" ry="' +
+          ry +
+          '" fill="white" stroke="var(--berry)" stroke-width="4"/>',
+      ) +
+        readout('Volta', turn + ' cm') +
+        readout('Altura', high + ' cm'),
+      toggleRow('view', ['Fino e alto', 'Largo e baixo'], wide),
+    )
+  },
+  // Um cone com a ponta para baixo. A água também forma um cone.
+  cup({ n }) {
+    const v = S.v ?? n,
+      k = v / n,
+      y = 178 - 146 * k,
+      oval = (at, w, c, more) =>
+        '<ellipse cx="200" cy="' +
+        at +
+        '" rx="' +
+        w +
+        '" ry="' +
+        w / 5 +
+        '" fill="' +
+        c +
+        '" stroke="var(--berry)" stroke-width="3" ' +
+        more +
+        '/>'
+    return panel(
+      'Mude a altura da água',
+      svg(
+        trace(
+          'M' + (200 - 104 * k) + ' ' + y + 'L200 178L' + (200 + 104 * k) + ' ' + y + 'z',
+          blue,
+          1,
+          blue,
+          'fill-opacity=".45"',
+        ) +
+          oval(y, 104 * k, '#7cc6d6', '') +
+          trace('M96 32L200 178L304 32', 'var(--berry)', 4) +
+          oval(32, 104, 'none', ''),
+      ) +
+        readout('Altura da água', v + '/' + n + ' da taça') +
+        readout('Raio da água', v + '/' + n + ' do raio da taça'),
+      dial('v', 'Partes com água', v, 1, n),
+    )
+  },
+  // O mesmo sólido visto de três lugares.
+  seen({ looks }) {
+    const v = S.v ?? 0
+    return panel(
+      looks[v][0] + ', você vê isto',
+      svg(
+        looks[v][1] === 'o'
+          ? '<circle cx="200" cy="95" r="66" fill="#dceefa" stroke="var(--berry)" stroke-width="5"/>'
+          : looks[v][1] === 't'
+            ? trace('M126 166h148L200 22z', 'var(--berry)', 5, '#dceefa')
+            : trace('M130 25h140v140h-140z', 'var(--berry)', 5, '#dceefa') +
+              line(130, 25, 270, 165) +
+              line(130, 165, 270, 25),
+      ),
+      toggleRow(
+        'v',
+        looks.map((x) => x[0]),
+        v,
+      ),
+    )
+  },
+  // Degraus de cubos, vistos de frente e de cima.
+  steps({ n }) {
+    const above = S.view || 0,
+      s = 40,
+      cell = (x, y, w, c) =>
+        '<rect x="' +
+        x +
+        '" y="' +
+        y +
+        '" width="' +
+        w +
+        '" height="' +
+        w +
+        '" fill="' +
+        c +
+        '" stroke="var(--berry)" stroke-width="3"/>',
+      shades = ['#dceefa', '#ffe69e', '#f7b8cf', 'white']
+    return panel(
+      above ? 'De cima, cada cor é uma camada' : 'De frente, cada cor é uma camada',
+      svg(
+        range(n)
+          .map((k) =>
+            above
+              ? cell(200 - ((n - k) * s) / 2, 95 - ((n - k) * s) / 2, (n - k) * s, shades[k % 4])
+              : range(n - k)
+                  .map((j) => cell(200 - ((n - k) * s) / 2 + j * s, 135 - k * s, s, shades[k % 4]))
+                  .join(''),
+          )
+          .join(''),
+      ) + readout('Camadas', n),
+      toggleRow('view', ['De frente', 'De cima'], above),
+    )
+  },
+  // Cubos inteiros numa caixa: o que sobra é fino demais para mais um.
+  pack({ a, b, h, s }) {
+    const side = S.view || 0,
+      deep = side ? h : b,
+      most = Math.floor(a / s) * Math.floor(deep / s),
+      v = Math.min(most, S.v ?? 0),
+      z = Math.min(33, 160 / deep),
+      x = 200 - (a * z) / 2,
+      y = 95 - (deep * z) / 2,
+      row = Math.floor(a / s)
+    return panel(
+      'Cada quadradinho tem 1 cm. Ponha os cubos',
+      svg(
+        box(x, y, a * z, deep * z, 'white') +
+          range(v)
+            .map((k) =>
+              box(
+                x + (k % row) * s * z + 2,
+                y + (deep - s * (Math.floor(k / row) + 1)) * z + 2,
+                s * z - 4,
+                s * z - 4,
+                k % 2 ? blue : teal,
+              ),
+            )
+            .join('') +
+          range(a + 1)
+            .map((k) => line(x + k * z, y, x + k * z, y + deep * z, 'var(--edge)', 2))
+            .join('') +
+          range(deep + 1)
+            .map((k) => line(x, y + k * z, x + a * z, y + k * z, 'var(--edge)', 2))
+            .join(''),
+      ) + readout(side ? 'De lado' : 'De cima', a + ' cm × ' + deep + ' cm'),
+      toggleRow('view', ['De cima', 'De lado'], side) + dial('v', 'Cubos', v, 0, most),
+    )
+  },
+  // Um cubo de cubinhos em perspectiva, antes e depois de tirar alguns.
+  carve({ n, looks }) {
+    const v = S.v ?? 0,
+      what = looks[v][1],
+      mid = (n - 1) / 2,
+      gone = (x, y, z) =>
+        (what === 'face' && x === n - 1 && y === mid && z === mid) ||
+        (what >= 1 && x === mid && y === mid) ||
+        (what >= 2 && y === mid && z === mid) ||
+        (what >= 3 && x === mid && z === mid),
+      has = (x, y, z) => x < n && y < n && z < n && !gone(x, y, z),
+      w = 84 / n,
+      h = 93 / n,
+      P = (i, j, k) =>
+        (200 + (i - j) * w).toFixed(1) + ' ' + (99 + ((i + j) * w) / 2 - k * h).toFixed(1),
+      face = (c, ...p) => trace('M' + p.join('L') + 'z', 'var(--berry)', 2, c),
+      all = range(n ** 3)
+        .map((k) => [k % n, Math.floor(k / n) % n, Math.floor(k / (n * n))])
+        .filter((c) => !gone(...c))
+        .sort((p, q) => sum(p) - sum(q))
+    return panel(
+      'Compare o cubo antes e depois',
+      svg(
+        all
+          .map(
+            ([x, y, z]) =>
+              (has(x, y, z + 1)
+                ? ''
+                : face(
+                    '#ffe69e',
+                    P(x, y, z + 1),
+                    P(x + 1, y, z + 1),
+                    P(x + 1, y + 1, z + 1),
+                    P(x, y + 1, z + 1),
+                  )) +
+              (has(x + 1, y, z)
+                ? ''
+                : face(
+                    '#dceefa',
+                    P(x + 1, y, z),
+                    P(x + 1, y + 1, z),
+                    P(x + 1, y + 1, z + 1),
+                    P(x + 1, y, z + 1),
+                  )) +
+              (has(x, y + 1, z)
+                ? ''
+                : face(
+                    '#f7b8cf',
+                    P(x, y + 1, z),
+                    P(x + 1, y + 1, z),
+                    P(x + 1, y + 1, z + 1),
+                    P(x, y + 1, z + 1),
+                  )),
+          )
+          .join(''),
+      ),
+      toggleRow(
+        'v',
+        looks.map((x) => x[0]),
+        v,
+      ),
+    )
+  },
+  // A base vista de cima. Cada lugar tem um cubo ou fica vazio.
+  floor({ n }) {
+    const sel = S.pa || [],
+      count = (f) => new Set(sel.map(f)).size
+    return panel(
+      'A base vista de cima. Toque para pôr ou tirar um cubo',
+      grid(n, n, (k) =>
+        btn(
+          sel.includes(k) ? '■' : '',
+          "mark('pa'," + k + ')',
+          sel.includes(k),
+          'aria-label="Lugar ' + (k + 1) + (sel.includes(k) ? ', com cubo' : ', vazio') + '"',
+        ),
+      ) +
+        readout(
+          'De frente aparecem',
+          count((k) => k % n),
+        ) +
+        readout(
+          'De lado aparecem',
+          count((k) => Math.floor(k / n)),
+        ) +
+        readout('Cubos na base', sel.length),
+      flex(btn('Limpar', 'edit({pa:[]})')),
+    )
+  },
+  // O tubo aberto é um retângulo. A fita muda de inclinação no meio da volta.
+  ribbon({ a, b, h }) {
+    const v = S.v ?? 1,
+      s = 16,
+      x = 200 - ((a + b) * s) / 2,
+      y = 154,
+      way = Math.hypot(a, v) + Math.hypot(b, h - v)
+    return panel(
+      'O tubo aberto. Mude a altura da fita no meio da volta',
+      svg(
+        box(x, y - h * s, (a + b) * s, h * s, '#dceefa') +
+          trace(
+            'M' +
+              x +
+              ' ' +
+              y +
+              'L' +
+              (x + a * s) +
+              ' ' +
+              (y - v * s) +
+              'L' +
+              (x + (a + b) * s) +
+              ' ' +
+              (y - h * s),
+            pink,
+            6,
+          ) +
+          point(x, y, 6) +
+          point(x + a * s, y - v * s, 6, blue) +
+          point(x + (a + b) * s, y - h * s, 6) +
+          txt(200, 180, 'volta de ' + (a + b) + ' cm') +
+          txt(x - 30, y - (h * s) / 2 + 6, h + ' cm'),
+      ) + readout('Fita', long(Math.round(way * 10) / 10) + ' cm'),
+      dial('v', 'Altura no meio', v, 0, h),
+    )
+  },
+  // Um lado cresce e o outro diminui a mesma porcentagem.
+  squash({ side }) {
+    const v = S.v ?? 0,
+      a = side * (1 + v / 100),
+      b = side * (1 - v / 100),
+      s = 13,
+      x = 110,
+      y = 160
+    return panel(
+      'Aumente um lado e diminua o outro',
+      svg(
+        box(x, y - b * s, a * s, b * s, '#dceefa') +
+          trace(
+            'M' + x + ' ' + y + 'v' + -side * s + 'h' + side * s + 'v' + side * s + 'z',
+            pink,
+            3,
+          ) +
+          txt(x + (a * s) / 2, y + 22, long(a)) +
+          txt(x - 18, y - (b * s) / 2 + 6, long(b)),
+      ) +
+        readout('Antes', side + ' × ' + side) +
+        readout('Agora', long(a) + ' × ' + long(b)),
+      dial('v', 'Mudança em %', v, 0, 40, 10),
+    )
+  },
+  // Os blocos que dá para montar com os mesmos cubinhos.
+  boxes({ looks }) {
+    const v = S.v ?? 0,
+      [a, b, c] = looks[v],
+      w = Math.min(330 / (a + b), 160 / ((a + b) / 2 + 1.1 * c)),
+      left = 200 - ((a - b) * w) / 2,
+      top = 95 - ((a + b) * w) / 4 + (c * w * 1.1) / 2,
+      P = (i, j, k) =>
+        (left + (i - j) * w).toFixed(1) + ' ' + (top + ((i + j) * w) / 2 - k * w * 1.1).toFixed(1),
+      face = (n, m, color, at) =>
+        range(n * m)
+          .map((q) => {
+            const i = q % n,
+              j = Math.floor(q / n)
+            return trace(
+              'M' + [at(i, j), at(i + 1, j), at(i + 1, j + 1), at(i, j + 1)].join('L') + 'z',
+              'var(--berry)',
+              2,
+              color,
+            )
+          })
+          .join('')
+    return panel(
+      'Cada bloco usa os 12 cubinhos',
+      svg(
+        face(a, b, '#ffe69e', (i, j) => P(i, j, c)) +
+          face(a, c, '#f7b8cf', (i, k) => P(i, b, k)) +
+          face(b, c, '#dceefa', (j, k) => P(a, j, k)),
+      ) +
+        readout('De cima', a + ' × ' + b) +
+        readout('De frente', a + ' × ' + c) +
+        readout('De lado', b + ' × ' + c),
+      toggleRow(
+        'v',
+        looks.map((x) => [...x].reverse().join(' × ')),
+        v,
+      ),
     )
   },
 }

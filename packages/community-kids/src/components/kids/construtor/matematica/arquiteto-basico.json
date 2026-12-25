@@ -1594,5 +1594,124 @@
     "etapa": 2,
     "tipo": "justification",
     "transferencia": false
+  },
+  {
+    "id": "1464d686-91d1-5fa8-b556-71dff803530b",
+    "atividade": "Básico · Desafio 162",
+    "etapa": 0,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "4405b012-0052-593c-80f0-97ba357949ca",
+    "atividade": "Básico · Desafio 163",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "e67f5349-be9e-5287-b18d-363663070bc3",
+    "atividade": "Básico · Desafio 164",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "ac4669aa-622f-5187-b3b8-32f8c78a3e82",
+    "atividade": "Básico · Desafio 165",
+    "etapa": 0,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "cbcb23ee-fd15-5786-a1b5-d60f68bfd25a",
+    "atividade": "Básico · Desafio 166",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "dcab8e45-eab6-58b1-9cd8-8960007c0e0a",
+    "atividade": "Básico · Desafio 167",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "9de69395-0358-590e-af8f-adc051f74d2c",
+    "atividade": "Básico · Desafio 168",
+    "etapa": 0,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "d2543834-c693-5757-be31-625151e654c5",
+    "atividade": "Básico · Desafio 169",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "8d8d49ff-f9c2-53a3-b703-b755e5b1d154",
+    "atividade": "Básico · Desafio 170",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "baf4c8ac-c0b1-5801-9031-830882ea5d34",
+    "atividade": "Básico · Desafio 171",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "2e134f18-fdf2-522f-a9f4-07b16d666d87",
+    "atividade": "Básico · Desafio 172",
+    "etapa": 0,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "75ab274c-b75b-5e47-aedc-afdeec2ff605",
+    "atividade": "Básico · Desafio 173",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "89e576df-22ee-56a6-a9a8-2fb333ca9c13",
+    "atividade": "Básico · Desafio 174",
+    "etapa": 0,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "fa3788f2-be69-546a-a482-9c1782c7f518",
+    "atividade": "Básico · Desafio 175",
+    "etapa": 0,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "affe7026-e9e2-5cc7-b711-6f8185446feb",
+    "atividade": "Básico · Desafio 176",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "cb7075f3-e531-5559-899f-0534040a53ef",
+    "atividade": "Básico · Desafio 177",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "8ec11f9c-3e4f-5096-80a8-e6734a8ba9ba",
+    "atividade": "Básico · Desafio 178",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
   }
 ]

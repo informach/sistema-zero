@@ -1521,8 +1521,9 @@ const scenes = {
     )
   },
   // Duas ruas paralelas e uma avenida: girar a avenida muda os ângulos das duas ruas do mesmo jeito.
-  streets({ ang, ask }) {
-    const v = S.v ?? 50,
+  streets({ ang, ask, eq }) {
+    const v = eq ? ang : (S.v ?? 50),
+      x = S.v ?? 0,
       rad = (v * Math.PI) / 180,
       dx = Math.cos(rad) / Math.sin(rad),
       at = (y) => 200 + (95 - y) * dx,
@@ -1548,17 +1549,40 @@ const scenes = {
       spots = { same: [55, 0, v], next: [55, v, 180], inner: [135, 0, v] },
       [y, from, to] = spots[ask],
       first = ask === 'inner' ? [55, 180 + v, 360] : [135, 0, v],
-      known = ask === 'inner' ? 180 - v : v
+      known = ask === 'inner' ? 180 - v : v,
+      sides = (eq || []).map(([k, more]) => [
+        (k > 1 ? k : '') + 'x' + (more ? ' + ' + more : ''),
+        k * x + more,
+      ])
     return panel(
-      'Gire a avenida e compare as duas ruas',
+      eq
+        ? 'Os dois ângulos estão na mesma posição. Procure o x'
+        : 'Gire a avenida e compare as duas ruas',
       svg(
         line(20, 55, 380, 55, blue, 5) +
           line(20, 135, 380, 135, blue, 5) +
           line(at(5), 5, at(185), 185, 'var(--berry)', 5) +
-          arc(at(first[0]), first[0], first[1], first[2], teal, long(known) + '°') +
-          arc(at(y), y, from, to, pink, win && known === ang ? long(to - from) + '°' : '?'),
-      ) + readout('Ângulo marcado', long(known) + '°'),
-      dial('v', 'Giro', v, 30, 150, 5),
+          arc(
+            at(first[0]),
+            first[0],
+            first[1],
+            first[2],
+            teal,
+            eq ? sides[0][0] : long(known) + '°',
+          ) +
+          arc(
+            at(y),
+            y,
+            from,
+            to,
+            pink,
+            eq ? sides[1][0] : win && known === ang ? long(to - from) + '°' : '?',
+          ),
+      ) +
+        (eq
+          ? sides.map((side) => readout(side[0] + ' com x = ' + x, side[1] + '°')).join('')
+          : readout('Ângulo marcado', long(known) + '°')),
+      eq ? dial('v', 'x', x, 0, 60, 5) : dial('v', 'Giro', v, 30, 150, 5),
     )
   },
   // Anda um lado, gira sempre o mesmo tanto e repete.
@@ -1904,7 +1928,7 @@ const scenes = {
     )
   },
   // Todas as combinações, uma por casa. Marque as que servem.
-  cells({ rows, cols, cap, show }) {
+  cells({ rows, cols, cap, show, total = true }) {
     const sel = S.pa || [],
       plain = !cols.join('').trim()
     return panel(
@@ -1927,7 +1951,7 @@ const scenes = {
                   ? rows[r] + ' ' + cols[c]
                   : '',
             )
-          })) + readout('Marcadas', sel.length + ' de ' + rows.length * cols.length),
+          })) + readout('Marcadas', sel.length + (total ? ' de ' + rows.length * cols.length : '')),
       flex(btn('Limpar', 'edit({pa:[]})')),
     )
   },
@@ -2257,7 +2281,12 @@ const scenes = {
           shape(160 - H, 'none', dashed) +
           (labels[0] ? txt(58, 164, labels[0]) : '') +
           (labels[1] ? txt(345, 100, labels[1]) : ''),
-      ) + big('Base de ' + long(base) + ' × altura ' + long(v)),
+      ) +
+        big(
+          base == null
+            ? 'Água até ' + long(v) + ' ' + unit
+            : 'Base de ' + long(base) + ' × altura ' + long(v),
+        ),
       dial('v', 'Altura em ' + unit, v, 0, h, d),
     )
   },
@@ -2403,6 +2432,60 @@ const scenes = {
             range(n).map((k) => 'Lado ' + (k + 1)),
             v,
           ),
+    )
+  },
+  // Um saco com duas cores. Pôr mais fichas de uma cor muda as duas contas.
+  mix({ a, b, names, max = 10 }) {
+    const v = S.v ?? 0
+    return panel(
+      'Ponha mais fichas e olhe a chance',
+      flex(
+        range(a + v)
+          .map((k) => chip('●', k < a ? '#dceefa' : '#7cc6d6'))
+          .join('') +
+          range(b)
+            .map(() => chip('○'))
+            .join(''),
+      ) +
+        readout(names[0], a + v) +
+        readout(names[1], b) +
+        readout('Chance de ' + names[0].toLowerCase(), a + v + ' de ' + (a + b + v)),
+      dial('v', 'Pôr', v, 0, max),
+    )
+  },
+  // A cópia menor, repetida dentro do desenho de antes.
+  shrink() {
+    const v = S.v ?? 100,
+      n = Math.floor(100 / v),
+      s = (164 * v) / 100
+    return panel(
+      'Diminua os dois lados da cópia',
+      svg(
+        box(118, 13, 164, 164, '#dceefa') +
+          range(n * n)
+            .map((k) =>
+              trace(
+                'M' +
+                  (118 + (k % n) * s) +
+                  ' ' +
+                  (177 - (Math.floor(k / n) + 1) * s) +
+                  'h' +
+                  s +
+                  'v' +
+                  s +
+                  'h' +
+                  -s +
+                  'z',
+                'var(--berry)',
+                3,
+                k ? 'none' : '#f7b8cf',
+              ),
+            )
+            .join(''),
+      ) +
+        readout('Cada lado da cópia', v + '% do lado de antes') +
+        readout('Cópias inteiras que cabem', n * n),
+      dial('v', 'Lado', v, 20, 100, 10),
     )
   },
 }

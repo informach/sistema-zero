@@ -10880,5 +10880,994 @@
     "usage": "practice",
     "referenceLabel": "Avançado · Desafio 89",
     "value": 121.0
+  },
+  {
+    "topic": "decimal",
+    "prompt": "Qual destes números é o menor?",
+    "answer": "5 × 10⁻³",
+    "kind": "choice",
+    "solution": "3 × 10⁻² = 0,03, 2 × 10⁻¹ = 0,2 e 5 × 10⁻³ = 0,005. O menor é o que tem só milésimos: 5 × 10⁻³.",
+    "hints": [
+      "Escreva todos por inteiro. Em 10⁻², a vírgula anda 2 casas para a esquerda.",
+      "3 × 10⁻² = 0,03. Faça o mesmo com 5 × 10⁻³."
+    ],
+    "id": "mo.arquiteto.decimal.basic.5",
+    "band": "arquiteto",
+    "difficulty": "basic",
+    "variant": 5,
+    "usage": "practice",
+    "referenceLabel": "Básico · Desafio 162",
+    "choices": ["3 × 10⁻²", "5 × 10⁻³", "0,02", "2 × 10⁻¹"]
+  },
+  {
+    "topic": "igualdade",
+    "prompt": "−1/2 + □ = 1/4. Que número vai no □?",
+    "answer": "0.75",
+    "kind": "numeric",
+    "solution": "Do −1/2 ao 0 falta 1/2, que são 2/4. Do 0 ao 1/4 falta mais 1/4. Juntos, 2/4 + 1/4 = 3/4.",
+    "hints": ["Quanto falta de −1/2 até o 0?", "Falta 1/2 até o 0 e mais 1/4 depois dele."],
+    "id": "mo.arquiteto.igualdade.basic.5",
+    "band": "arquiteto",
+    "difficulty": "basic",
+    "variant": 5,
+    "usage": "practice",
+    "referenceLabel": "Básico · Desafio 163",
+    "value": 0.75
+  },
+  {
+    "topic": "multiplicar-decompor",
+    "prompt": "(x + 5) × (x − 5) = x² − □. Que número vai no □?",
+    "answer": "25",
+    "kind": "numeric",
+    "solution": "As partes são x², −5x, 5x e −25. As duas do meio se anulam: fica x² − 25.",
+    "hints": [
+      "Faça as quatro partes. O que acontece com 5x e −5x?",
+      "5x e −5x se anulam. Sobra a parte sem x."
+    ],
+    "id": "mo.arquiteto.multiplicar-decompor.basic.5",
+    "band": "arquiteto",
+    "difficulty": "basic",
+    "variant": 5,
+    "usage": "practice",
+    "referenceLabel": "Básico · Desafio 164",
+    "value": 25.0
+  },
+  {
+    "topic": "mdc",
+    "prompt": "O maior número que divide 20 e outro número sem sobra é o 5. Qual pode ser o outro número?",
+    "answer": "15",
+    "kind": "choice",
+    "solution": "O 5 divide 20 e 15. Os maiores que 5 que dividem 20 são 10 e 20, e nenhum deles divide 15. O MDC de 20 e 15 é 5.",
+    "hints": [
+      "O outro número precisa ser múltiplo de 5.",
+      "O 10 e o 20 também dividem 20. Eles não podem dividir o outro número."
+    ],
+    "id": "mo.arquiteto.mdc.basic.5",
+    "band": "arquiteto",
+    "difficulty": "basic",
+    "variant": 5,
+    "usage": "practice",
+    "referenceLabel": "Básico · Desafio 165",
+    "choices": ["30", "40", "15", "12"]
+  },
+  {
+    "topic": "medidas-unidades",
+    "prompt": "Um tanque mede 2 m × 1 m × 1 m por dentro. Uma torneira solta 25 litros por minuto. Em quantos minutos ela enche o tanque?",
+    "answer": "80",
+    "kind": "numeric",
+    "solution": "O tanque tem 2 × 1 × 1 = 2 m³, que são 2.000 litros. 2.000 ÷ 25 = 80 minutos.",
+    "hints": [
+      "Quantos metros cúbicos tem o tanque? Cada um guarda 1.000 litros.",
+      "São 2.000 litros. Quantas vezes 25 cabe em 2.000?"
+    ],
+    "id": "mo.arquiteto.medidas-unidades.basic.5",
+    "band": "arquiteto",
+    "difficulty": "basic",
+    "variant": 5,
+    "usage": "practice",
+    "referenceLabel": "Básico · Desafio 166",
+    "value": 80.0
+  },
+  {
+    "topic": "porcentagem",
+    "prompt": "50 é 125% de que número?",
+    "answer": "40",
+    "kind": "numeric",
+    "solution": "125% são 5 partes de 25%. Cada parte vale 50 ÷ 5 = 10. O 100% tem 4 partes: 4 × 10 = 40.",
+    "hints": [
+      "125% são 100% e mais 25%. Que fração é 25%?",
+      "125% são 5 partes de 25%. Quanto vale cada parte, se as 5 juntas dão 50?"
+    ],
+    "id": "mo.arquiteto.porcentagem.basic.5",
+    "band": "arquiteto",
+    "difficulty": "basic",
+    "variant": 5,
+    "usage": "practice",
+    "referenceLabel": "Básico · Desafio 167",
+    "value": 40.0
+  },
+  {
+    "topic": "proporcao",
+    "prompt": "O x vale 1, 2 e 4. No A, o y vale 4, 5 e 7. No B, vale 3, 6 e 12. No C, vale 12, 6 e 3. Em qual deles o y é diretamente proporcional ao x?",
+    "answer": "No B",
+    "kind": "choice",
+    "solution": "No B, o y dividido pelo x dá sempre 3: 3 ÷ 1, 6 ÷ 2 e 12 ÷ 4. O y é sempre 3 vezes o x.",
+    "hints": [
+      "De x = 1 para x = 2, o x dobra. Em qual deles o y também dobra?",
+      "Divida o y pelo x em cada linha. Em qual deles dá sempre o mesmo número?"
+    ],
+    "id": "mo.arquiteto.proporcao.basic.5",
+    "band": "arquiteto",
+    "difficulty": "basic",
+    "variant": 5,
+    "usage": "practice",
+    "referenceLabel": "Básico · Desafio 168",
+    "choices": ["No A", "No B", "No C"]
+  },
+  {
+    "topic": "proporcao",
+    "prompt": "Um carro anda 2 horas a 60 km/h e depois 1 hora a 90 km/h. Qual é a velocidade média da viagem toda, em km/h?",
+    "answer": "70",
+    "kind": "numeric",
+    "solution": "Ele andou 2 × 60 = 120 km e mais 90 km: são 210 km em 3 horas. 210 ÷ 3 = 70 km/h.",
+    "hints": [
+      "Quantos quilômetros ele andou em cada parte?",
+      "Foram 120 km e depois 90 km. Quantas horas durou a viagem?"
+    ],
+    "id": "mo.arquiteto.proporcao.basic.6",
+    "band": "arquiteto",
+    "difficulty": "basic",
+    "variant": 6,
+    "usage": "practice",
+    "referenceLabel": "Básico · Desafio 169",
+    "value": 70.0
+  },
+  {
+    "topic": "semelhanca",
+    "prompt": "Uma copiadora reduz um desenho: os dois lados ficam com a metade do tamanho. A área fica com que fração da área de antes?",
+    "answer": "0.25",
+    "kind": "numeric",
+    "solution": "Um desenho de 10 por 10 tem área 100. A cópia tem 5 × 5 = 25. E 25 é 1/4 de 100.",
+    "hints": [
+      "Pense em um desenho de 10 por 10. Quanto medem os lados da cópia?",
+      "A cópia tem 5 por 5. Compare as duas áreas."
+    ],
+    "id": "mo.arquiteto.semelhanca.basic.5",
+    "band": "arquiteto",
+    "difficulty": "basic",
+    "variant": 5,
+    "usage": "practice",
+    "referenceLabel": "Básico · Desafio 170",
+    "value": 0.25
+  },
+  {
+    "topic": "sistemas",
+    "prompt": "x é o triplo de y, e x − y = 12. Quanto vale x?",
+    "answer": "18",
+    "kind": "numeric",
+    "solution": "O x é 3y. Então x − y = 2y = 12, e y = 6. O x é 3 × 6 = 18. Confira: 18 − 6 = 12.",
+    "hints": [
+      "Se o x vale 3 partes e o y vale 1, quantas partes tem x − y?",
+      "x − y são 2 partes, que valem 12. Quanto vale cada parte?"
+    ],
+    "id": "mo.arquiteto.sistemas.basic.5",
+    "band": "arquiteto",
+    "difficulty": "basic",
+    "variant": 5,
+    "usage": "practice",
+    "referenceLabel": "Básico · Desafio 171",
+    "value": 18.0
+  },
+  {
+    "topic": "funcao",
+    "prompt": "f(x) = x². Quais entradas dão 25?",
+    "answer": "5 e −5",
+    "kind": "choice",
+    "solution": "5 × 5 = 25 e (−5) × (−5) = 25. As duas entradas dão a mesma saída.",
+    "hints": [
+      "A função multiplica o número por ele mesmo. Que número dá 25?",
+      "Teste também um número negativo no gráfico."
+    ],
+    "id": "mo.arquiteto.funcao.basic.5",
+    "band": "arquiteto",
+    "difficulty": "basic",
+    "variant": 5,
+    "usage": "practice",
+    "referenceLabel": "Básico · Desafio 172",
+    "choices": ["Só o 5", "5 e −5", "12,5 e −12,5", "625"]
+  },
+  {
+    "topic": "potencias",
+    "prompt": "(2³)² = 2 elevado a quanto?",
+    "answer": "6",
+    "kind": "numeric",
+    "solution": "(2³)² = 2³ × 2³. São 3 + 3 = 6 fatores iguais a 2: 2⁶.",
+    "hints": [
+      "(2³)² quer dizer 2³ × 2³. Quantos fatores 2 há em cada 2³?",
+      "São 2 grupos, com 3 fatores em cada um."
+    ],
+    "id": "mo.arquiteto.potencias.basic.5",
+    "band": "arquiteto",
+    "difficulty": "basic",
+    "variant": 5,
+    "usage": "practice",
+    "referenceLabel": "Básico · Desafio 173",
+    "value": 6.0
+  },
+  {
+    "topic": "paridade",
+    "prompt": "A soma de dois números inteiros é ímpar. O que dá para dizer da multiplicação dos dois?",
+    "answer": "É sempre par",
+    "kind": "choice",
+    "solution": "Para a soma dar ímpar, um número é par e o outro é ímpar. Com um número par, a multiplicação é sempre par.",
+    "hints": [
+      "Se os dois fossem pares, a soma daria ímpar? E se os dois fossem ímpares?",
+      "Um é par e o outro é ímpar. O que o par faz com a multiplicação?"
+    ],
+    "id": "mo.arquiteto.paridade.basic.5",
+    "band": "arquiteto",
+    "difficulty": "basic",
+    "variant": 5,
+    "usage": "practice",
+    "referenceLabel": "Básico · Desafio 174",
+    "choices": ["É sempre par", "É sempre ímpar", "Pode ser par ou ímpar"]
+  },
+  {
+    "topic": "gavetas",
+    "prompt": "São 30 bolinhas em 9 potes. Um pote pode ficar vazio. Dá para todos os potes terem quantidades diferentes?",
+    "answer": "Não: seriam precisas 36 bolinhas",
+    "kind": "choice",
+    "solution": "Com 9 potes, as menores quantidades diferentes vão de 0 até 8. Elas somam 36. Só há 30 bolinhas, então dois potes ficam com a mesma quantidade.",
+    "hints": [
+      "Use as menores quantidades: 0, 1, 2… Até que número você vai com 9 potes?",
+      "Vai de 0 até 8. Quanto dá 1 + 2 + 3 + 4 + 5 + 6 + 7 + 8?"
+    ],
+    "id": "mo.arquiteto.gavetas.basic.5",
+    "band": "arquiteto",
+    "difficulty": "basic",
+    "variant": 5,
+    "usage": "practice",
+    "referenceLabel": "Básico · Desafio 175",
+    "choices": [
+      "Sim: 30 é maior que 9",
+      "Sim: basta deixar um pote vazio",
+      "Não: seriam precisas 36 bolinhas",
+      "Não: 30 não se divide por 9"
+    ]
+  },
+  {
+    "topic": "combinatoria",
+    "prompt": "Em um campeonato, 4 times jogam todos contra todos, em ida e volta. Cada dupla joga duas vezes, uma na quadra de cada time. Quantos jogos são?",
+    "answer": "12",
+    "kind": "numeric",
+    "solution": "Cada time recebe os outros 3 na própria quadra: 4 × 3 = 12 jogos. Aqui a ordem importa: A contra B na quadra de A é um jogo, e na quadra de B é outro.",
+    "hints": [
+      "Quantos jogos cada time faz na própria quadra?",
+      "Cada time recebe os outros 3 na própria quadra. São 4 times."
+    ],
+    "id": "mo.arquiteto.combinatoria.basic.5",
+    "band": "arquiteto",
+    "difficulty": "basic",
+    "variant": 5,
+    "usage": "practice",
+    "referenceLabel": "Básico · Desafio 176",
+    "value": 12.0
+  },
+  {
+    "topic": "probabilidade",
+    "prompt": "Um saco tem 3 fichas azuis e 7 brancas. Quantas fichas azuis você precisa pôr para a chance de tirar azul ser 1/2?",
+    "answer": "4",
+    "kind": "numeric",
+    "solution": "Para a chance ser 1/2, as azuis e as brancas são a mesma quantidade. Faltam 7 − 3 = 4 azuis.",
+    "hints": [
+      "Com chance 1/2, metade das fichas é azul. E a outra metade?",
+      "As azuis precisam ser tantas quanto as 7 brancas."
+    ],
+    "id": "mo.arquiteto.probabilidade.basic.5",
+    "band": "arquiteto",
+    "difficulty": "basic",
+    "variant": 5,
+    "usage": "practice",
+    "referenceLabel": "Básico · Desafio 177",
+    "value": 4.0
+  },
+  {
+    "topic": "angulos",
+    "prompt": "Uma avenida corta duas ruas paralelas. Dois ângulos na mesma posição medem 3x e x + 80 graus. Quanto vale x?",
+    "answer": "40",
+    "kind": "numeric",
+    "solution": "Os ângulos na mesma posição são iguais: 3x = x + 80. Tirando x dos dois lados, 2x = 80 e x = 40. Confira: 3 × 40 = 120 e 40 + 80 = 120.",
+    "hints": [
+      "Em ruas paralelas, como são os ângulos na mesma posição?",
+      "Eles são iguais: 3x = x + 80. Tire x dos dois lados."
+    ],
+    "id": "mo.arquiteto.angulos.basic.5",
+    "band": "arquiteto",
+    "difficulty": "basic",
+    "variant": 5,
+    "usage": "practice",
+    "referenceLabel": "Básico · Desafio 178",
+    "value": 40.0
+  },
+  {
+    "topic": "polinomio",
+    "prompt": "Um terreno quadrado ganhou 5 m em um lado e perdeu 2 m no outro. A área nova é de 60 m². Quanto media cada lado do quadrado, em metros?",
+    "answer": "7",
+    "kind": "numeric",
+    "solution": "Com lado x, os lados novos são x + 5 e x − 2. Com x = 7: 12 × 5 = 60. O −10 também resolve a conta, mas nenhuma medida é negativa.",
+    "hints": [
+      "Chame o lado do quadrado de x. Como ficam os dois lados novos?",
+      "Os lados novos são x + 5 e x − 2. Procure dois números com diferença 7 que, multiplicados, dão 60."
+    ],
+    "id": "mo.arquiteto.polinomio.advanced.5",
+    "band": "arquiteto",
+    "difficulty": "advanced",
+    "variant": 5,
+    "usage": "practice",
+    "referenceLabel": "Avançado · Desafio 90",
+    "value": 7.0
+  },
+  {
+    "topic": "extremos",
+    "prompt": "Um canteiro retangular usa um muro como um dos lados. Os outros três lados gastam 24 m de cerca. Qual é a maior área possível? Por que não dá para passar dela?",
+    "answer": "Os lados da cerca medem x, x e 24 − 2x. A área é 24x − 2x² = 72 − 2 × (x − 6)². Um quadrado nunca é negativo, então a área nunca passa de 72 m². Ela chega lá com x = 6.",
+    "kind": "justification",
+    "solution": "Os lados da cerca medem x, x e 24 − 2x. A área é 24x − 2x² = 72 − 2 × (x − 6)². Um quadrado nunca é negativo, então a área nunca passa de 72 m². Ela chega lá com x = 6.",
+    "rubric": ["Escrevi a área usando só o x.", "Disse por que a área não passa desse valor."],
+    "hints": [
+      "Os dois lados que saem do muro têm a mesma medida, x. Quanta cerca sobra para o lado da frente?",
+      "O lado da frente mede 24 − 2x. Teste x perto de 6."
+    ],
+    "id": "mo.arquiteto.extremos.advanced.2",
+    "band": "arquiteto",
+    "difficulty": "advanced",
+    "variant": 2,
+    "usage": "practice",
+    "referenceLabel": "Avançado · Desafio 91"
+  },
+  {
+    "topic": "porcentagem",
+    "prompt": "Na compra de dois livros de mesmo preço, o segundo sai pela metade. No total, de quantos por cento é o desconto?",
+    "answer": "25",
+    "kind": "numeric",
+    "solution": "Com livros de R$ 100, os dois custam R$ 200 sem a oferta e 100 + 50 = R$ 150 com ela. A economia é de 50 em 200, que é 1/4, ou 25%.",
+    "hints": [
+      "Escolha um preço, como R$ 100 cada livro. Quanto custam os dois sem a oferta?",
+      "Sem a oferta são R$ 200. Com ela, R$ 150. A economia de R$ 50 é que parte dos R$ 200?"
+    ],
+    "id": "mo.arquiteto.porcentagem.advanced.2",
+    "band": "arquiteto",
+    "difficulty": "advanced",
+    "variant": 2,
+    "usage": "practice",
+    "referenceLabel": "Avançado · Desafio 92",
+    "value": 25.0
+  },
+  {
+    "topic": "porcentagem",
+    "prompt": "Cada camiseta custa R$ 50. A loja A dá 30% de desconto. Na loja B, você leva 4 e paga 3. Você quer 4 camisetas. Onde sai mais barato?",
+    "answer": "Na A, por R$ 140",
+    "kind": "choice",
+    "solution": "Na A, 30% de 200 são R$ 60, e você paga 200 − 60 = R$ 140. Na B, você paga 3 × 50 = R$ 150. A loja A sai R$ 10 mais barata.",
+    "hints": [
+      "Quanto custam as 4 camisetas sem desconto nenhum?",
+      "São R$ 200. Na A, tire 30%. Na B, pague só 3 camisetas."
+    ],
+    "id": "mo.arquiteto.porcentagem.advanced.3",
+    "band": "arquiteto",
+    "difficulty": "advanced",
+    "variant": 3,
+    "usage": "practice",
+    "referenceLabel": "Avançado · Desafio 93",
+    "choices": ["Na B, por R$ 150", "Na A, por R$ 140", "Dá o mesmo nas duas", "Na A, por R$ 170"]
+  },
+  {
+    "topic": "porcentagem",
+    "prompt": "Um boleto de R$ 200 atrasou 3 meses. A multa é de 2%, cobrada uma vez só. Os juros são de 1% por mês, sempre sobre os R$ 200. Quanto se paga, em reais?",
+    "answer": "210",
+    "kind": "numeric",
+    "solution": "1% de 200 são R$ 2. A multa é de R$ 4, e os juros são 3 × 2 = R$ 6. No total, 200 + 4 + 6 = R$ 210.",
+    "hints": ["Quanto é 1% de 200? E 2%?", "A multa entra uma vez. Os juros entram três vezes."],
+    "id": "mo.arquiteto.porcentagem.advanced.4",
+    "band": "arquiteto",
+    "difficulty": "advanced",
+    "variant": 4,
+    "usage": "practice",
+    "referenceLabel": "Avançado · Desafio 94",
+    "value": 210.0
+  },
+  {
+    "topic": "dados",
+    "prompt": "Uma loja anuncia “até 70% de desconto”. São 50 produtos de mesmo preço: 2 têm 70% de desconto, e os outros têm 10%. Qual é a média dos descontos, em porcentagem?",
+    "answer": "12.4",
+    "kind": "numeric",
+    "solution": "São 48 produtos com 10%. A soma dos descontos é 2 × 70 + 48 × 10 = 620. Dividindo pelos 50 produtos, 620 ÷ 50 = 12,4%.",
+    "hints": [
+      "Quantos produtos têm só 10%?",
+      "Some os 50 descontos: 2 vezes 70 e 48 vezes 10. O que falta fazer?"
+    ],
+    "id": "mo.arquiteto.dados.advanced.5",
+    "band": "arquiteto",
+    "difficulty": "advanced",
+    "variant": 5,
+    "usage": "practice",
+    "referenceLabel": "Avançado · Desafio 95",
+    "value": 12.4
+  },
+  {
+    "topic": "extremos",
+    "prompt": "Uma loja imprime cartões por R$ 2 cada. Acima de 50 cartões, todos saem por R$ 1,50. Júlio precisa de 48 cartões. Qual é o menor preço que ele pode pagar, em reais?",
+    "answer": "76.5",
+    "kind": "numeric",
+    "solution": "48 cartões custam 48 × 2 = R$ 96. Com 51 cartões, todos saem por R$ 1,50: 51 × 1,50 = R$ 76,50. Pedir 3 a mais custa menos.",
+    "hints": [
+      "Quanto custam 48 cartões a R$ 2?",
+      "E se ele pedir alguns cartões a mais? Quanto custam 51?"
+    ],
+    "id": "mo.arquiteto.extremos.advanced.3",
+    "band": "arquiteto",
+    "difficulty": "advanced",
+    "variant": 3,
+    "usage": "practice",
+    "referenceLabel": "Avançado · Desafio 96",
+    "value": 76.5
+  },
+  {
+    "topic": "angulos",
+    "prompt": "Em cada canto de um triângulo, prolongue um lado e marque o ângulo de fora. Quanto somam os três ângulos de fora, em graus?",
+    "answer": "360",
+    "kind": "numeric",
+    "solution": "Nos três cantos há 3 × 180 = 540°. Os ângulos de dentro somam 180°. Os de fora somam 540 − 180 = 360°, uma volta inteira.",
+    "hints": [
+      "No quadro, cada giro é um ângulo de fora. Com o de dentro, ele forma meia-volta. Quantos graus são nos três cantos?",
+      "São 3 × 180 = 540. Quanto disso fica dentro do triângulo?"
+    ],
+    "id": "mo.arquiteto.angulos.advanced.2",
+    "band": "arquiteto",
+    "difficulty": "advanced",
+    "variant": 2,
+    "usage": "practice",
+    "referenceLabel": "Avançado · Desafio 97",
+    "value": 360.0
+  },
+  {
+    "topic": "angulos",
+    "prompt": "Um triângulo tem dois lados iguais, com 80° entre eles. Uma linha corta ao meio cada ângulo da base. As duas linhas se encontram dentro do triângulo. Ali, quanto mede o ângulo virado para a base?",
+    "answer": "130",
+    "kind": "numeric",
+    "solution": "Os dois ângulos da base somam 180 − 80 = 100°: 50° cada. As metades medem 25°. No triângulo de baixo, 180 − 25 − 25 = 130°.",
+    "hints": [
+      "Os três ângulos somam 180°. Quanto mede cada ângulo da base?",
+      "Cada ângulo da base mede 50°, e a metade é 25°. Olhe o triângulo pequeno de baixo."
+    ],
+    "id": "mo.arquiteto.angulos.advanced.3",
+    "band": "arquiteto",
+    "difficulty": "advanced",
+    "variant": 3,
+    "usage": "practice",
+    "referenceLabel": "Avançado · Desafio 98",
+    "value": 130.0
+  },
+  {
+    "topic": "semelhanca",
+    "prompt": "Um triângulo tem lados de 4 cm e 6 cm, com 50° entre eles. Outro tem lados de 6 cm e 9 cm, também com 50° entre eles. Os dois têm a mesma forma?",
+    "answer": "Sim: os dois lados ficam 1,5 vez maiores",
+    "kind": "choice",
+    "solution": "De 4 para 6 e de 6 para 9, multiplica por 1,5. O ângulo entre os dois lados é o mesmo. Isso basta: a forma é a mesma.",
+    "hints": [
+      "De 4 para 6, por quanto multiplica? E de 6 para 9?",
+      "Os dois lados cresceram o mesmo tanto. O ângulo entre eles mudou?"
+    ],
+    "id": "mo.arquiteto.semelhanca.advanced.2",
+    "band": "arquiteto",
+    "difficulty": "advanced",
+    "variant": 2,
+    "usage": "practice",
+    "referenceLabel": "Avançado · Desafio 99",
+    "choices": [
+      "Não: as medidas são diferentes",
+      "Não: um cresce 2 cm e o outro, 3 cm",
+      "Sim: os dois lados ficam 1,5 vez maiores",
+      "Só dá para saber com os três ângulos"
+    ]
+  },
+  {
+    "topic": "semelhanca",
+    "prompt": "Dois triângulos têm, cada um, dois lados iguais e um ângulo de 50°. Eles têm sempre a mesma forma?",
+    "answer": "Nem sempre: depende de onde fica o 50°",
+    "kind": "choice",
+    "solution": "Com 50° em cima, os ângulos são 50°, 65° e 65°. Com 50° na base, são 50°, 50° e 80°. Os ângulos mudam, e a forma também.",
+    "hints": [
+      "O ângulo de 50° pode ficar em cima ou na base. Ache os outros dois em cada caso.",
+      "Com 50° em cima, sobram 130° para os dois da base. Com 50° na base, o outro da base também mede 50°."
+    ],
+    "id": "mo.arquiteto.semelhanca.advanced.3",
+    "band": "arquiteto",
+    "difficulty": "advanced",
+    "variant": 3,
+    "usage": "practice",
+    "referenceLabel": "Avançado · Desafio 100",
+    "choices": [
+      "Sim: os dois têm lados iguais",
+      "Nem sempre: depende de onde fica o 50°",
+      "Sim: um ângulo igual já basta",
+      "Nunca: os lados são diferentes"
+    ]
+  },
+  {
+    "topic": "semelhanca",
+    "prompt": "Os segmentos AD e BC se cruzam no ponto O. AB e CD são paralelos. AO mede 6, OD mede 9 e AB mede 8. Quanto mede CD?",
+    "answer": "12",
+    "kind": "numeric",
+    "solution": "Os dois triângulos têm a mesma forma. AO faz par com OD: 9 ÷ 6 = 1,5. Então CD = 8 × 1,5 = 12.",
+    "hints": [
+      "Os dois triângulos têm os mesmos ângulos. Que lado do maior faz par com AO?",
+      "De 6 para 9, multiplica por 1,5. Faça o mesmo com AB."
+    ],
+    "id": "mo.arquiteto.semelhanca.advanced.4",
+    "band": "arquiteto",
+    "difficulty": "advanced",
+    "variant": 4,
+    "usage": "practice",
+    "referenceLabel": "Avançado · Desafio 101",
+    "value": 12.0
+  },
+  {
+    "topic": "semelhanca",
+    "prompt": "Uma lanterna ilumina um cartão quadrado de 6 cm de lado. O cartão está a 20 cm da lanterna, e a parede, a 100 cm. Quanto mede o lado da sombra? A área dela é quantas vezes a do cartão? Por quê?",
+    "answer": "A parede está 5 vezes mais longe que o cartão: 100 ÷ 20 = 5. O lado da sombra mede 6 × 5 = 30 cm. A área usa o lado duas vezes, e fica 5 × 5 = 25 vezes maior.",
+    "kind": "justification",
+    "solution": "A parede está 5 vezes mais longe que o cartão: 100 ÷ 20 = 5. O lado da sombra mede 6 × 5 = 30 cm. A área usa o lado duas vezes, e fica 5 × 5 = 25 vezes maior.",
+    "rubric": [
+      "Comparei as duas distâncias até a lanterna.",
+      "Disse por que a área cresce mais que o lado."
+    ],
+    "hints": [
+      "A 40 cm da lanterna, a sombra teria o dobro da largura. E a 100 cm?",
+      "100 cm são 5 vezes 20 cm. O lado cresce 5 vezes. A área usa o lado duas vezes."
+    ],
+    "id": "mo.arquiteto.semelhanca.advanced.5",
+    "band": "arquiteto",
+    "difficulty": "advanced",
+    "variant": 5,
+    "usage": "practice",
+    "referenceLabel": "Avançado · Desafio 102"
+  },
+  {
+    "topic": "circulo",
+    "prompt": "Qual tem mais pizza: uma fatia de 90° de uma pizza de raio 20 cm ou uma pizza inteira de raio 10 cm?",
+    "answer": "As duas têm a mesma quantidade",
+    "kind": "choice",
+    "solution": "A pizza grande tem 400π cm², e 90° são 1/4 da volta: 100π. A pequena inteira tem 10 × 10 = 100 vezes π. É a mesma quantidade.",
+    "hints": [
+      "90° é que parte da volta inteira?",
+      "A pizza grande tem 20 × 20 = 400 vezes π. Quanto é um quarto disso?"
+    ],
+    "id": "mo.arquiteto.circulo.advanced.2",
+    "band": "arquiteto",
+    "difficulty": "advanced",
+    "variant": 2,
+    "usage": "practice",
+    "referenceLabel": "Avançado · Desafio 103",
+    "choices": [
+      "A fatia da pizza grande",
+      "A pizza pequena inteira",
+      "As duas têm a mesma quantidade",
+      "Só dá para saber com o valor de π"
+    ]
+  },
+  {
+    "topic": "area",
+    "prompt": "Um lado de um quadrado cresce 20%, e o outro diminui 20%. De quantos por cento a área diminui?",
+    "answer": "4",
+    "kind": "numeric",
+    "solution": "Com lado 10, a área é 100. Os lados novos são 12 e 8, e 12 × 8 = 96. A área diminuiu 4 em cada 100: 4%.",
+    "hints": [
+      "Escolha um quadrado de lado 10. Quanto medem os dois lados novos?",
+      "Os lados novos medem 12 e 8. Compare 12 × 8 com 10 × 10."
+    ],
+    "id": "mo.arquiteto.area.advanced.2",
+    "band": "arquiteto",
+    "difficulty": "advanced",
+    "variant": 2,
+    "usage": "practice",
+    "referenceLabel": "Avançado · Desafio 104",
+    "value": 4.0
+  },
+  {
+    "topic": "area",
+    "prompt": "Um alvo tem três círculos com o mesmo centro, de raios 1, 2 e 3. A área da faixa de fora é quantas vezes a do círculo pequeno?",
+    "answer": "5",
+    "kind": "numeric",
+    "solution": "O círculo de raio 3 tem 9π, e o de raio 2 tem 4π. A faixa de fora tem 9π − 4π = 5π. O círculo pequeno tem 1π: são 5 vezes.",
+    "hints": [
+      "A faixa de fora é o círculo de raio 3 sem o de raio 2. Qual é a área de cada um?",
+      "São 9π e 4π. Tire um do outro e compare com o pequeno, que tem π."
+    ],
+    "id": "mo.arquiteto.area.advanced.3",
+    "band": "arquiteto",
+    "difficulty": "advanced",
+    "variant": 3,
+    "usage": "practice",
+    "referenceLabel": "Avançado · Desafio 105",
+    "value": 5.0
+  },
+  {
+    "topic": "area",
+    "prompt": "Dedé quer um quadrado com o dobro da área de outro. Por quanto ele multiplica o lado?",
+    "answer": "Por √2, perto de 1,41",
+    "kind": "choice",
+    "solution": "O número precisa dar 2 quando é multiplicado por ele mesmo. Ele se chama raiz quadrada de 2, √2, e fica perto de 1,41.",
+    "hints": [
+      "Comece com lado 1 e área 1. Que lado dá área 2?",
+      "1,4 × 1,4 = 1,96 e 1,5 × 1,5 = 2,25. O número fica entre os dois."
+    ],
+    "id": "mo.arquiteto.area.advanced.4",
+    "band": "arquiteto",
+    "difficulty": "advanced",
+    "variant": 4,
+    "usage": "practice",
+    "referenceLabel": "Avançado · Desafio 106",
+    "choices": ["Por 2", "Por √2, perto de 1,41", "Por 1,5", "Por 4"]
+  },
+  {
+    "topic": "circulo",
+    "prompt": "Uma corda dá a volta justa em uma bola de 1 m de raio. Outra dá a volta na Terra. As duas vão ficar 1 m mais longe em toda a volta. Qual precisa de mais corda extra?",
+    "answer": "As duas: perto de 6,28 m cada",
+    "kind": "choice",
+    "solution": "O contorno é 2 × π × raio. Quando o raio ganha 1 m, entram mais 2 × π metros, perto de 6,28 m. Isso não depende do tamanho do círculo.",
+    "hints": [
+      "O contorno é 2 × π × raio. O que muda quando o raio ganha 1 m?",
+      "Com raio 1, a corda passa de 6,28 m para 12,56 m. Aumente o raio no quadro e compare de novo."
+    ],
+    "id": "mo.arquiteto.circulo.advanced.3",
+    "band": "arquiteto",
+    "difficulty": "advanced",
+    "variant": 3,
+    "usage": "practice",
+    "referenceLabel": "Avançado · Desafio 107",
+    "choices": [
+      "A da Terra: muitos quilômetros",
+      "A da bola: ela é pequena",
+      "As duas: perto de 6,28 m cada",
+      "A da Terra: perto de 1 km"
+    ]
+  },
+  {
+    "topic": "circulo",
+    "prompt": "Dentro de um círculo de raio 6 cabem dois círculos de raio 3, lado a lado. Que fração do círculo grande os dois ocupam? E três círculos de raio 2, em fila? Explique.",
+    "answer": "O grande tem 36π. Dois círculos de raio 3 têm 9π + 9π = 18π, a metade. Três de raio 2 têm 4π + 4π + 4π = 12π, um terço. Mais círculos menores ocupam menos espaço.",
+    "kind": "justification",
+    "solution": "O grande tem 36π. Dois círculos de raio 3 têm 9π + 9π = 18π, a metade. Três de raio 2 têm 4π + 4π + 4π = 12π, um terço. Mais círculos menores ocupam menos espaço.",
+    "rubric": [
+      "Calculei cada área com raio vezes raio.",
+      "Comparei a soma dos pequenos com o círculo grande."
+    ],
+    "hints": [
+      "A área do grande é 6 × 6 = 36 vezes π. E a de um círculo de raio 3?",
+      "Cada círculo de raio 3 tem 9π. Junte os dois e compare com 36π."
+    ],
+    "id": "mo.arquiteto.circulo.advanced.4",
+    "band": "arquiteto",
+    "difficulty": "advanced",
+    "variant": 4,
+    "usage": "practice",
+    "referenceLabel": "Avançado · Desafio 108"
+  },
+  {
+    "topic": "circulo",
+    "prompt": "O limpador de um vidro gira 120°. A borracha começa a 10 cm do ponto de giro e termina a 40 cm dele. A área limpa é quantas vezes π, em cm²?",
+    "answer": "500",
+    "kind": "numeric",
+    "solution": "O anel inteiro tem 40 × 40 − 10 × 10 = 1.500 vezes π. Um giro de 120° é 1/3 da volta. A área limpa é 1.500 ÷ 3 = 500 vezes π.",
+    "hints": [
+      "Se a borracha desse a volta inteira, ela limparia um anel. Qual seria a área dele?",
+      "O anel inteiro tem 1.600π − 100π. E 120° são que parte da volta?"
+    ],
+    "id": "mo.arquiteto.circulo.advanced.5",
+    "band": "arquiteto",
+    "difficulty": "advanced",
+    "variant": 5,
+    "usage": "practice",
+    "referenceLabel": "Avançado · Desafio 109",
+    "value": 500.0
+  },
+  {
+    "topic": "espacial",
+    "prompt": "Uma jarra é um cilindro com raio de 10 cm e altura de 20 cm por dentro. Cheia, ela enche quantos copos inteiros de 200 mL? Use π = 3,14. Cada cm³ guarda 1 mL.",
+    "answer": "31",
+    "kind": "numeric",
+    "solution": "O fundo tem 3,14 × 10 × 10 = 314 cm². A jarra guarda 314 × 20 = 6.280 mL, ou 6,28 litros. Como 6.280 ÷ 200 = 31,4, ela enche 31 copos inteiros.",
+    "hints": [
+      "Qual é a área do fundo? Faça raio vezes raio vezes 3,14.",
+      "O fundo tem 314 cm². Multiplique pela altura para achar os mL. Depois reparta em copos de 200."
+    ],
+    "id": "mo.arquiteto.espacial.advanced.2",
+    "band": "arquiteto",
+    "difficulty": "advanced",
+    "variant": 2,
+    "usage": "practice",
+    "referenceLabel": "Avançado · Desafio 110",
+    "value": 31.0
+  },
+  {
+    "topic": "espacial",
+    "prompt": "Uma piscina tem 10 m de comprimento e 5 m de largura. O fundo é inclinado: a água vai de 1 m até 2 m de altura. Quantos litros cabem nela? 1 m³ guarda 1.000 litros.",
+    "answer": "75000",
+    "kind": "numeric",
+    "solution": "A altura média da água é (1 + 2) ÷ 2 = 1,5 m. O volume é 10 × 5 × 1,5 = 75 m³. São 75 × 1.000 = 75.000 litros.",
+    "hints": [
+      "Olhe a piscina de lado: ela é um trapézio. Qual é a altura média da água?",
+      "Bem no meio, a água tem 1,5 m. Multiplique as três medidas. Depois passe para litros."
+    ],
+    "id": "mo.arquiteto.espacial.advanced.3",
+    "band": "arquiteto",
+    "difficulty": "advanced",
+    "variant": 3,
+    "usage": "practice",
+    "referenceLabel": "Avançado · Desafio 111",
+    "value": 75000.0
+  },
+  {
+    "topic": "espacial",
+    "prompt": "Um cilindro tem raio de 3 cm e altura de 8 cm. Um corte de pé passa pelo centro das duas bases e forma um retângulo. Qual é a área do retângulo, em cm²?",
+    "answer": "48",
+    "kind": "numeric",
+    "solution": "O corte atravessa a base pelo centro. Essa largura é o diâmetro, 6 cm. A altura é 8 cm. A área é 6 × 8 = 48 cm².",
+    "hints": [
+      "Um lado do retângulo é a altura. O outro atravessa a base, passando pelo centro. Quanto ele mede?",
+      "Atravessar a base pelo centro são dois raios: 3 + 3."
+    ],
+    "id": "mo.arquiteto.espacial.advanced.4",
+    "band": "arquiteto",
+    "difficulty": "advanced",
+    "variant": 4,
+    "usage": "practice",
+    "referenceLabel": "Avançado · Desafio 112",
+    "value": 48.0
+  },
+  {
+    "topic": "espacial",
+    "prompt": "Um cano é um cilindro com um furo de ponta a ponta. O raio de fora mede 3 cm, e o do furo, 2 cm. O cano tem 40 cm de comprimento. O volume do material é quantas vezes π, em cm³?",
+    "answer": "200",
+    "kind": "numeric",
+    "solution": "Cada corte é um anel: 3 × 3 − 2 × 2 = 5 vezes π. Com 40 cm de comprimento, são 5 × 40 = 200 vezes π.",
+    "hints": [
+      "Todo corte do cano, de uma ponta à outra, é o mesmo anel. Qual é a área dele?",
+      "O anel tem 9π − 4π. Multiplique pelo comprimento."
+    ],
+    "id": "mo.arquiteto.espacial.advanced.5",
+    "band": "arquiteto",
+    "difficulty": "advanced",
+    "variant": 5,
+    "usage": "practice",
+    "referenceLabel": "Avançado · Desafio 113",
+    "value": 200.0
+  },
+  {
+    "topic": "espacial",
+    "prompt": "Um cilindro de raio 5 cm tem água até 12 cm de altura. Toda a água passa para outro cilindro, de raio 10 cm. Que altura ela alcança, em cm?",
+    "answer": "3",
+    "kind": "numeric",
+    "solution": "O raio dobrou, e a base ficou 4 vezes maior. A mesma água fica 4 vezes mais baixa: 12 ÷ 4 = 3 cm.",
+    "hints": [
+      "A água é a mesma. Quantas vezes maior é a base do segundo cilindro?",
+      "O raio dobrou, então a base ficou 2 × 2 = 4 vezes maior."
+    ],
+    "id": "mo.arquiteto.espacial.advanced.6",
+    "band": "arquiteto",
+    "difficulty": "advanced",
+    "variant": 6,
+    "usage": "practice",
+    "referenceLabel": "Avançado · Desafio 114",
+    "value": 3.0
+  },
+  {
+    "topic": "espacial",
+    "prompt": "Uma folha de 20 cm por 30 cm vira um tubo. Com 20 cm de volta, ele fica fino e alto. Com 30 cm de volta, fica largo e baixo. Em qual cabe mais?",
+    "answer": "No largo e baixo",
+    "kind": "choice",
+    "solution": "O raio entra duas vezes no volume, e a altura, uma vez só. O raio cresce junto com a volta. Como 30 × 30 × 20 passa de 20 × 20 × 30, no largo cabe mais.",
+    "hints": [
+      "O volume é π × raio × raio × altura. Que medida entra duas vezes?",
+      "O raio cresce junto com a volta. Compare 20 × 20 × 30 com 30 × 30 × 20."
+    ],
+    "id": "mo.arquiteto.espacial.advanced.7",
+    "band": "arquiteto",
+    "difficulty": "advanced",
+    "variant": 7,
+    "usage": "practice",
+    "referenceLabel": "Avançado · Desafio 115",
+    "choices": [
+      "No fino e alto",
+      "No largo e baixo",
+      "Cabe o mesmo nos dois",
+      "Depende do valor de π"
+    ]
+  },
+  {
+    "topic": "espacial",
+    "prompt": "Uma taça tem a forma de um cone com a ponta para baixo. Cheia, ela guarda 270 mL. A água vai só até 1/3 da altura. Quantos mL de água há nela?",
+    "answer": "10",
+    "kind": "numeric",
+    "solution": "A água forma um cone com 1/3 do raio e 1/3 da altura da taça. O volume usa raio, raio e altura: 1/3 × 1/3 × 1/3 = 1/27. E 270 ÷ 27 = 10 mL.",
+    "hints": [
+      "A água também forma um cone. O raio dele é que parte do raio da taça?",
+      "O raio e a altura ficam com 1/3. O volume usa raio, raio e altura."
+    ],
+    "id": "mo.arquiteto.espacial.advanced.8",
+    "band": "arquiteto",
+    "difficulty": "advanced",
+    "variant": 8,
+    "usage": "practice",
+    "referenceLabel": "Avançado · Desafio 116",
+    "value": 10.0
+  },
+  {
+    "topic": "cubos",
+    "prompt": "Um sólido visto de cima é um quadrado. Visto de frente e de lado, é um triângulo. Que sólido é esse?",
+    "answer": "Pirâmide de base quadrada",
+    "kind": "choice",
+    "solution": "O quadrado mostra a base. Os triângulos mostram que ele termina em ponta. É uma pirâmide de base quadrada.",
+    "hints": [
+      "O quadrado de cima mostra a base. Que opções podem ter a base quadrada?",
+      "De frente e de lado, ele termina em ponta. Qual tem a base quadrada e a ponta em cima?"
+    ],
+    "id": "mo.arquiteto.cubos.advanced.2",
+    "band": "arquiteto",
+    "difficulty": "advanced",
+    "variant": 2,
+    "usage": "practice",
+    "referenceLabel": "Avançado · Desafio 117",
+    "choices": ["Cone", "Cubo", "Pirâmide de base quadrada", "Prisma de base triangular"]
+  },
+  {
+    "topic": "cubos",
+    "prompt": "Uma pirâmide de degraus tem 4 camadas, com 16, 9, 4 e 1 cubos. De frente, quantos quadrados aparecem?",
+    "answer": "10",
+    "kind": "numeric",
+    "solution": "De frente, cada camada mostra só uma fila: 4 + 3 + 2 + 1 = 10 quadrados.",
+    "hints": [
+      "A camada de 16 cubos é um quadrado de 4 por 4. De frente, quantos cubos ela mostra?",
+      "De frente, cada camada mostra uma fila só. A de baixo mostra 4. E a de cima dela?"
+    ],
+    "id": "mo.arquiteto.cubos.advanced.3",
+    "band": "arquiteto",
+    "difficulty": "advanced",
+    "variant": 3,
+    "usage": "practice",
+    "referenceLabel": "Avançado · Desafio 118",
+    "value": 10.0
+  },
+  {
+    "topic": "cubos",
+    "prompt": "Uma construção tem 4 lugares, em 2 filas de 2. De frente, as alturas são 3 e 2. De lado, são 2 e 3. Um lugar pode ficar vazio. Qual é o menor número de cubos?",
+    "answer": "5",
+    "kind": "numeric",
+    "solution": "Uma pilha de 3 serve para a frente e para o lado. Uma pilha de 2 também. Os outros lugares ficam vazios: 3 + 2 = 5 cubos.",
+    "hints": [
+      "Uma pilha só pode servir para as duas vistas ao mesmo tempo?",
+      "Ponha a pilha de 3 no lugar em que as duas vistas mostram 3. Faça o mesmo com a de 2."
+    ],
+    "id": "mo.arquiteto.cubos.advanced.4",
+    "band": "arquiteto",
+    "difficulty": "advanced",
+    "variant": 4,
+    "usage": "practice",
+    "referenceLabel": "Avançado · Desafio 119",
+    "value": 5.0
+  },
+  {
+    "topic": "cubos",
+    "prompt": "Uma caixa mede 5 cm × 5 cm × 4 cm por dentro. Quantos cubos inteiros de 2 cm de lado cabem nela?",
+    "answer": "8",
+    "kind": "numeric",
+    "solution": "Em 5 cm cabem 2 cubos, e sobra 1 cm. Em 4 cm cabem 2 camadas. São 2 × 2 × 2 = 8 cubos.",
+    "hints": [
+      "Em 5 cm, quantos cubos de 2 cm cabem lado a lado?",
+      "Cabem 2 em cada direção do fundo. Quantas camadas cabem em 4 cm?"
+    ],
+    "id": "mo.arquiteto.cubos.advanced.5",
+    "band": "arquiteto",
+    "difficulty": "advanced",
+    "variant": 5,
+    "usage": "practice",
+    "referenceLabel": "Avançado · Desafio 120",
+    "value": 8.0
+  },
+  {
+    "topic": "cubos",
+    "prompt": "Um cubo grande tem 3 × 3 × 3 cubinhos. Você tira o cubinho do meio de uma face. O que acontece com a área de fora?",
+    "answer": "Cresce 4 quadradinhos",
+    "kind": "choice",
+    "solution": "O cubinho do meio mostrava só 1 face. No buraco aparecem 5 faces novas: os quatro lados e o fundo. A área de fora cresce 5 − 1 = 4 quadradinhos.",
+    "hints": [
+      "Quantas faces do cubinho do meio ficavam do lado de fora?",
+      "Sai 1 face. Quantas faces novas aparecem no buraco? Conte os lados e o fundo."
+    ],
+    "id": "mo.arquiteto.cubos.advanced.6",
+    "band": "arquiteto",
+    "difficulty": "advanced",
+    "variant": 6,
+    "usage": "practice",
+    "referenceLabel": "Avançado · Desafio 121",
+    "choices": [
+      "Fica igual",
+      "Diminui 1 quadradinho",
+      "Cresce 4 quadradinhos",
+      "Cresce 5 quadradinhos"
+    ]
+  },
+  {
+    "topic": "cubos",
+    "prompt": "Dedé tem 12 cubinhos iguais. Ele monta um bloco retangular com todos. Qual é a menor área de fora que o bloco pode ter, em quadradinhos?",
+    "answer": "32",
+    "kind": "numeric",
+    "solution": "O bloco de 2 × 2 × 3 tem faces de 4, 6 e 6. Cada uma aparece duas vezes: 2 × 16 = 32. Os outros blocos são mais finos e mostram mais: 38, 40 e 50.",
+    "hints": [
+      "Que blocos dá para montar? Procure três números que, multiplicados, dão 12.",
+      "Compare 1 × 3 × 4 com 2 × 2 × 3. Some as três faces diferentes e dobre."
+    ],
+    "id": "mo.arquiteto.cubos.advanced.7",
+    "band": "arquiteto",
+    "difficulty": "advanced",
+    "variant": 7,
+    "usage": "practice",
+    "referenceLabel": "Avançado · Desafio 122",
+    "value": 32.0
+  },
+  {
+    "topic": "cubos",
+    "prompt": "Em uma base de 3 × 3 lugares, cada lugar tem um cubo ou fica vazio. De frente aparecem 3 cubos, e de lado também. Qual é o menor e qual é o maior número de cubos? Por que não dá para usar menos?",
+    "answer": "O maior é 9, com a base cheia. O menor é 3: são três colunas, e cada uma precisa de um cubo. Com os 3 cubos em filas diferentes, a vista de lado também fica completa.",
+    "kind": "justification",
+    "solution": "O maior é 9, com a base cheia. O menor é 3: são três colunas, e cada uma precisa de um cubo. Com os 3 cubos em filas diferentes, a vista de lado também fica completa.",
+    "rubric": ["Disse que cada coluna precisa de um cubo.", "Pus os cubos em filas diferentes."],
+    "hints": [
+      "De frente, cada coluna precisa de pelo menos um cubo. De lado, cada fila também.",
+      "O mesmo cubo enche uma coluna e uma fila. Tente usar cada cubo nas duas vistas."
+    ],
+    "id": "mo.arquiteto.cubos.advanced.8",
+    "band": "arquiteto",
+    "difficulty": "advanced",
+    "variant": 8,
+    "usage": "practice",
+    "referenceLabel": "Avançado · Desafio 123"
+  },
+  {
+    "topic": "cubos",
+    "prompt": "Você põe 3 cubos em uma base de 3 × 3 lugares, um por lugar. De frente aparecem 3 cubos, e de lado também. De quantos jeitos dá para fazer isso?",
+    "answer": "6",
+    "kind": "numeric",
+    "solution": "O cubo da primeira coluna tem 3 filas possíveis. O da segunda tem as 2 que sobram. O da terceira fica na última: 3 × 2 × 1 = 6.",
+    "hints": [
+      "Cada coluna tem um cubo só. Em quantas filas pode ficar o cubo da primeira coluna?",
+      "Na primeira coluna há 3 filas possíveis. Na segunda, a fila já usada não vale."
+    ],
+    "id": "mo.arquiteto.cubos.advanced.9",
+    "band": "arquiteto",
+    "difficulty": "advanced",
+    "variant": 9,
+    "usage": "practice",
+    "referenceLabel": "Avançado · Desafio 124",
+    "value": 6.0
+  },
+  {
+    "topic": "pitagoras",
+    "prompt": "Uma fita dá uma volta em um tubo e sobe da borda de baixo até a de cima. O contorno do tubo mede 15 cm, e a altura, 8 cm. Qual é o menor comprimento da fita, em cm?",
+    "answer": "17",
+    "kind": "numeric",
+    "solution": "Aberto, o tubo é um retângulo de 15 cm por 8 cm. A fita mais curta é a diagonal. 15 × 15 + 8 × 8 = 289, e 17 × 17 = 289. São 17 cm.",
+    "hints": [
+      "Imagine o tubo cortado de cima a baixo e aberto. Que figura aparece?",
+      "Aparece um retângulo de 15 por 8. A fita mais curta vai de um canto ao outro."
+    ],
+    "id": "mo.arquiteto.pitagoras.advanced.2",
+    "band": "arquiteto",
+    "difficulty": "advanced",
+    "variant": 2,
+    "usage": "practice",
+    "referenceLabel": "Avançado · Desafio 125",
+    "value": 17.0
   }
 ]

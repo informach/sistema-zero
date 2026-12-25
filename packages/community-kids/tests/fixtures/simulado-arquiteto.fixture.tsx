@@ -83,7 +83,7 @@ const certa = (i: number) => {
 }
 const errada = (i: number) => ['a', 'b', 'c', 'd', 'e'].find((id) => id !== certa(i)) as string
 
-// A biblioteca do Básico do Arquiteto que a criança alcança (as 179 atividades do mapa).
+// A biblioteca do Básico do Arquiteto que a criança alcança (as 196 atividades do mapa).
 const BASICO = '7d000000-0000-4000-8000-000000000009'
 const acervo = [...new Map(arquiteto.map((c) => [c.id, c.atividade])).entries()]
 const pagina = <T,>(items: T[]) => ({ items, nextCursor: null, hasMore: false })

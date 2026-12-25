@@ -1425,9 +1425,21 @@
             "transferencia": false
           },
           {
+            "chave": "mo.arquiteto.polinomio.advanced.5",
+            "etapa": 1,
+            "caso": 275,
+            "transferencia": false
+          },
+          {
             "chave": "mo.arquiteto.extremos.advanced.1",
             "etapa": 1,
             "caso": 203,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.extremos.advanced.2",
+            "etapa": 1,
+            "caso": 276,
             "transferencia": false
           }
         ]
@@ -1551,6 +1563,18 @@
             "transferencia": false
           },
           {
+            "chave": "mo.arquiteto.porcentagem.advanced.2",
+            "etapa": 1,
+            "caso": 277,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.porcentagem.advanced.3",
+            "etapa": 1,
+            "caso": 278,
+            "transferencia": false
+          },
+          {
             "chave": "investigacao.porcentagem-n2",
             "etapa": 2,
             "caso": 220,
@@ -1562,6 +1586,24 @@
             "chave": "investigacao.porcentagem-n2",
             "etapa": 3,
             "caso": 221,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.porcentagem.advanced.4",
+            "etapa": 1,
+            "caso": 279,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.dados.advanced.5",
+            "etapa": 1,
+            "caso": 280,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.extremos.advanced.3",
+            "etapa": 1,
+            "caso": 281,
             "transferencia": false
           }
         ]
@@ -1796,9 +1838,21 @@
             "transferencia": false
           },
           {
+            "chave": "mo.arquiteto.angulos.advanced.2",
+            "etapa": 1,
+            "caso": 282,
+            "transferencia": false
+          },
+          {
             "chave": "semelhanca-5",
             "etapa": 2,
             "caso": 254,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.angulos.advanced.3",
+            "etapa": 1,
+            "caso": 283,
             "transferencia": false
           }
         ]
@@ -1837,6 +1891,18 @@
             "transferencia": false
           },
           {
+            "chave": "mo.arquiteto.semelhanca.advanced.2",
+            "etapa": 1,
+            "caso": 284,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.semelhanca.advanced.3",
+            "etapa": 1,
+            "caso": 285,
+            "transferencia": false
+          },
+          {
             "chave": "semelhanca-5",
             "etapa": 8,
             "caso": 259,
@@ -1848,6 +1914,18 @@
             "chave": "semelhanca-5",
             "etapa": 9,
             "caso": 260,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.semelhanca.advanced.4",
+            "etapa": 1,
+            "caso": 286,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.semelhanca.advanced.5",
+            "etapa": 1,
+            "caso": 287,
             "transferencia": false
           },
           {
@@ -1876,6 +1954,18 @@
             "etapa": 1,
             "caso": 263,
             "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.circulo.advanced.2",
+            "etapa": 1,
+            "caso": 288,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.area.advanced.2",
+            "etapa": 1,
+            "caso": 289,
+            "transferencia": false
           }
         ],
         [
@@ -1883,6 +1973,18 @@
             "chave": "mo.arquiteto.semelhanca.advanced.1",
             "etapa": 1,
             "caso": 264,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.area.advanced.3",
+            "etapa": 1,
+            "caso": 290,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.area.advanced.4",
+            "etapa": 1,
+            "caso": 291,
             "transferencia": false
           },
           {
@@ -1898,6 +2000,24 @@
             "etapa": 1,
             "caso": 266,
             "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.circulo.advanced.3",
+            "etapa": 1,
+            "caso": 292,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.circulo.advanced.4",
+            "etapa": 1,
+            "caso": 293,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.circulo.advanced.5",
+            "etapa": 1,
+            "caso": 294,
+            "transferencia": false
           }
         ]
       ],
@@ -1912,6 +2032,18 @@
             "chave": "semelhanca-5",
             "etapa": 7,
             "caso": 267,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.espacial.advanced.2",
+            "etapa": 1,
+            "caso": 295,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.espacial.advanced.3",
+            "etapa": 1,
+            "caso": 296,
             "transferencia": false
           },
           {
@@ -1933,6 +2065,18 @@
             "etapa": 1,
             "caso": 270,
             "transferencia": true
+          },
+          {
+            "chave": "mo.arquiteto.espacial.advanced.4",
+            "etapa": 1,
+            "caso": 297,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.espacial.advanced.5",
+            "etapa": 1,
+            "caso": 298,
+            "transferencia": false
           }
         ],
         [
@@ -1940,6 +2084,24 @@
             "chave": "mo.arquiteto.cubos.advanced.1",
             "etapa": 1,
             "caso": 271,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.espacial.advanced.6",
+            "etapa": 1,
+            "caso": 299,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.espacial.advanced.7",
+            "etapa": 1,
+            "caso": 300,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.espacial.advanced.8",
+            "etapa": 1,
+            "caso": 301,
             "transferencia": false
           }
         ]
@@ -1952,17 +2114,53 @@
       "rodadas": [
         [
           {
+            "chave": "mo.arquiteto.cubos.advanced.2",
+            "etapa": 1,
+            "caso": 302,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.cubos.advanced.3",
+            "etapa": 1,
+            "caso": 303,
+            "transferencia": false
+          },
+          {
             "chave": "mo.arquiteto.oficina-pecas.advanced",
             "etapa": 1,
             "caso": 272,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.cubos.advanced.4",
+            "etapa": 1,
+            "caso": 304,
             "transferencia": false
           }
         ],
         [
           {
+            "chave": "mo.arquiteto.cubos.advanced.5",
+            "etapa": 1,
+            "caso": 305,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.cubos.advanced.6",
+            "etapa": 1,
+            "caso": 306,
+            "transferencia": false
+          },
+          {
             "chave": "mo.arquiteto.oficina-pecas.advanced",
             "etapa": 2,
             "caso": 273,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.cubos.advanced.7",
+            "etapa": 1,
+            "caso": 307,
             "transferencia": false
           }
         ],
@@ -1971,6 +2169,24 @@
             "chave": "mo.arquiteto.oficina-pecas.advanced",
             "etapa": 3,
             "caso": 274,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.cubos.advanced.8",
+            "etapa": 1,
+            "caso": 308,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.cubos.advanced.9",
+            "etapa": 1,
+            "caso": 309,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.pitagoras.advanced.2",
+            "etapa": 1,
+            "caso": 310,
             "transferencia": false
           }
         ]

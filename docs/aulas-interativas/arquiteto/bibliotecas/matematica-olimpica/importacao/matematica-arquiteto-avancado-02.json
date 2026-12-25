@@ -3424,16 +3424,16 @@
                         },
                         "activity": {
                           "title": "Negar dois quantificadores",
-                          "prompt": "A frase “Existe um aluno que resolveu todos os problemas” é falsa. O que aconteceu, com certeza?",
+                          "prompt": "A frase “Existe um problema que todos os alunos resolveram” é falsa. O que aconteceu, com certeza?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
                           "answerLabel": "Qual é a certa?",
                           "choices": [
                             "Nenhum aluno resolveu nenhum problema",
-                            "Todos resolveram pelo menos um problema",
+                            "Todos os alunos resolveram pelo menos um problema",
                             "Para cada aluno, existe um problema que ele não resolveu",
-                            "Existe um problema que ninguém resolveu"
+                            "Para cada problema, existe um aluno que não o resolveu"
                           ]
                         },
                         "initialState": {
@@ -3549,16 +3549,16 @@
                         },
                         "activity": {
                           "title": "Negar dois quantificadores",
-                          "prompt": "A frase “Existe um aluno que resolveu todos os problemas” é falsa. O que aconteceu, com certeza?",
+                          "prompt": "A frase “Existe um problema que todos os alunos resolveram” é falsa. O que aconteceu, com certeza?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
                           "answerLabel": "Qual é a certa?",
                           "choices": [
                             "Nenhum aluno resolveu nenhum problema",
-                            "Todos resolveram pelo menos um problema",
+                            "Todos os alunos resolveram pelo menos um problema",
                             "Para cada aluno, existe um problema que ele não resolveu",
-                            "Existe um problema que ninguém resolveu"
+                            "Para cada problema, existe um aluno que não o resolveu"
                           ]
                         },
                         "initialState": {

@@ -966,6 +966,10 @@ function summaryEvidence() {
           .map((t) => ['?', 'sim', 'não'][S['t' + (k * 3 + t)] || 0])
           .join(', '),
     )
+  if (D.i === 81 && D.transfer)
+    marked = (S.pa || [0, 4]).map(
+      (h) => 'Aluno ' + (Math.floor(h / 3) + 1) + ' no problema ' + ((h % 3) + 1),
+    )
   if (D.i === 15 && D.j < 2) extra.unshift((S.board || range(10).map((x) => x + 1)).join(' + '))
   if (D.i === 163) extra.unshift((S.arr || []).join(' '))
   if (D.i === 21 && D.j === 5) extra.unshift((S.v || 0) + ' voltas de 90°')
