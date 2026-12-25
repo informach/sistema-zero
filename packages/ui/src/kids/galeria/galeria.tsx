@@ -446,9 +446,9 @@ export function Galeria(props: PropsDaGaleria) {
             figura={<ZappyDaCasa jeito="happy" />}
             ouvir={<Dizer frases={[titulo, frase]} rotulo="Ouvir o recado" />}
             acoes={
-              abertura && !aoLado ? undefined : (
+              abertura ? undefined : (
                 <>
-                  {abertura ? null : comecar('seguir', true)}
+                  {comecar('seguir', true)}
                   {aoLado}
                 </>
               )
@@ -457,6 +457,7 @@ export function Galeria(props: PropsDaGaleria) {
             {frase}
           </Recado>
         )}
+        {abertura && aoLado ? <div className="kz-linha">{aoLado}</div> : null}
         {fim}
         {fecho}
       </>,

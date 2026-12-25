@@ -22,9 +22,7 @@ export interface ItemDaGaleria {
   grupo?: { id: string; nome: string; icone: Icone; cor: CorDeFuncao }
   /** O que a busca também acha, além do nome. */
   palavras?: string
-  /** A história em quadros no cartão, no lugar da foto (o Pensa). */
-  tira?: ReactNode
-  /** Embaixo do nome: "Falta desenhar o final" (o Pensa), "Feito a partir de Foguete" (o Estúdio). */
+  /** Embaixo do nome: quanto da história está pronto (o Pensa), "Feito a partir de Foguete" (o Estúdio). */
   passo?: ReactNode
   /** O tema das sugestões de nome e as que saem da própria criação. */
   tema: TemaDeNome

@@ -1,20 +1,22 @@
 import { type PensaOpenQuestion, PensaOpenQuestionSchema } from '@sistemazero/core/pensa'
-import { useEffect, useState } from 'react'
-import type { PensaTransport } from '../core/types'
+import { Botao, Ladrilho, Linha, Lista } from '@sistemazero/ui/kids'
+import { CircleHelp } from 'lucide-react'
+import { useEffect, useId, useState } from 'react'
+import type { PensaTransport } from '../../core/types'
 
 /**
- * "Dúvidas em aberto" na galeria do Pensa (proposta visual do Arquiteto, prancha G9): os registros
- * do tipo Dúvida ainda não resolvidos, de todos os quadros. Abrir leva ao quadro. Best-effort: sem
- * resposta, o cartão some.
+ * As dúvidas ainda não resolvidas de todos os quadros, só no Arquiteto. Sem resposta do servidor, a
+ * parte some.
  */
 export function DuvidasAbertas({
   transport,
-  onOpen,
+  aoAbrir,
 }: {
   transport: PensaTransport
-  onOpen: (boardId: string) => void
+  aoAbrir: (boardId: string) => void
 }) {
   const [itens, setItens] = useState<PensaOpenQuestion[]>([])
+  const tituloId = useId()
   useEffect(() => {
     let vivo = true
     transport
@@ -30,32 +32,31 @@ export function DuvidasAbertas({
   }, [transport])
   if (!itens.length) return null
   return (
-    <section
-      className="pz-card pz-stack"
-      aria-labelledby="pz-duvidas-abertas"
-      style={{ gridColumn: '1 / -1' }}
-    >
-      <h2 id="pz-duvidas-abertas" className="pz-title">
-        Dúvidas em aberto
-      </h2>
-      <ul className="pz-stack" style={{ listStyle: 'none', margin: 0, padding: 0 }}>
+    <section className="kz-carta kz-galeria__grupo" aria-labelledby={tituloId}>
+      <div className="kz-linha">
+        <Ladrilho icone={CircleHelp} cor="laranja" />
+        <h2 id={tituloId} className="kz-nome">
+          Dúvidas abertas
+        </h2>
+      </div>
+      <Lista juntas>
         {itens.map((item) => (
-          <li key={`${item.boardId}:${item.nodeId}`}>
-            <button
-              type="button"
-              className="pz-btn pz-btn--card"
-              style={{ width: '100%', justifyContent: 'flex-start', textAlign: 'left' }}
-              onClick={() => onOpen(item.boardId)}
-            >
-              <span>
-                <b>{item.text}</b>
-                <br />
-                <span className="pz-muted">{item.boardTitle} · dúvida</span>
-              </span>
-            </button>
-          </li>
+          <Linha
+            key={`${item.boardId}:${item.nodeId}`}
+            nome={item.text}
+            frase={item.boardTitle}
+            lado={
+              <Botao
+                papel="outro"
+                aria-label={`Abrir quadro: ${item.boardTitle}`}
+                onClick={() => aoAbrir(item.boardId)}
+              >
+                Abrir quadro
+              </Botao>
+            }
+          />
         ))}
-      </ul>
+      </Lista>
     </section>
   )
 }

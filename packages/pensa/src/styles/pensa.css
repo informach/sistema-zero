@@ -114,14 +114,152 @@
   border: 0;
 }
 
-/* Resets sem especificidade (`:where`): qualquer classe `pz-*` vence sem precisar de reforço. */
-:where(.pensa-planner) :where(p, h1, h2, h3, h4, dl, dd, blockquote, figure, fieldset) {
-  margin: 0;
+/* Resets na camada de baixo: as classes `pz-*` e as peças do design system vencem sem reforço. */
+@layer base {
+  :where(.pensa-planner) :where(p, h1, h2, h3, h4, dl, dd, blockquote, figure, fieldset) {
+    margin: 0;
+  }
+  :where(.pensa-planner) :where(ul, ol) {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
 }
-:where(.pensa-planner) :where(ul, ol) {
-  margin: 0;
-  padding: 0;
-  list-style: none;
+
+/*
+ * As figuras das ideias na galeria. Sem o `.pensa-planner` na frente, porque as janelas e a espera
+ * saem dele, e na camada das peças, que dizem o tamanho de cada lugar.
+ */
+@layer components {
+  .pz-cena,
+  .pz-miniatura,
+  .pz-tres {
+    display: grid;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    overflow: hidden;
+    background: #fff6e8;
+  }
+  .pz-cena,
+  .pz-miniatura {
+    position: relative;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+    place-items: center;
+  }
+  .pz-cena__lugar {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .pz-cena__frente {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 4%;
+    width: 100%;
+    height: 100%;
+    padding: 6%;
+  }
+  .pz-cena__frente > img {
+    min-width: 0;
+    max-width: 70%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .pz-cena[data-com-lugar] .pz-cena__frente > img {
+    height: 72%;
+  }
+  .pz-cena__frente > img:not(:only-child) {
+    max-width: 46%;
+  }
+  .pz-cena__texto {
+    display: -webkit-box;
+    overflow: hidden;
+    padding: 0 6%;
+    color: #7a3c00;
+    font-weight: 800;
+    font-size: 0.75rem;
+    line-height: 1.2;
+    text-align: center;
+    overflow-wrap: anywhere;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+  }
+  /* O quadro inteiro visto de longe aparece todo; a capa enche a foto. */
+  .pz-miniatura > img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .pz-miniatura > img[data-inteira] {
+    padding: 4%;
+    object-fit: contain;
+  }
+  .pz-miniatura > svg {
+    width: auto;
+    height: 72%;
+  }
+  .pz-tres {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-content: center;
+    gap: 5%;
+    padding: 5%;
+  }
+  .pz-tres__quadro {
+    --pz-do-quadro: var(--kz-azul);
+    position: relative;
+    display: grid;
+    gap: 6%;
+    padding: 6% 6% 0;
+    border-radius: 12% / 10%;
+    background:
+      linear-gradient(var(--pz-do-quadro) 0 0) 14% 86% / 56% 6% no-repeat,
+      #fff;
+    box-shadow: 0 0 0 max(2px, 0.14em) var(--pz-do-quadro);
+  }
+  .pz-tres__quadro::after {
+    content: "";
+    height: 0;
+    padding-top: 26%;
+  }
+  .pz-tres__quadro:nth-child(2) {
+    --pz-do-quadro: var(--kz-roxo);
+  }
+  .pz-tres__quadro:nth-child(3) {
+    --pz-do-quadro: var(--kz-verde);
+  }
+  .pz-tres__cena {
+    display: grid;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+    place-items: center;
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+    border-radius: 8% / 10%;
+    background: #eaf0fa;
+    color: #6b7a99;
+  }
+  .pz-tres__quadro[data-vazio] .pz-tres__cena {
+    border: 2px dashed #aebbd0;
+  }
+  .pz-tres__cena > svg {
+    width: 34%;
+    height: auto;
+    stroke-width: 3;
+  }
+  /* O fio que liga um quadro no outro. */
+  .pz-tres__quadro:not(:first-child)::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: 100%;
+    width: 17%;
+    height: 2px;
+    background: #17223f;
+  }
 }
 
 /* == títulos == */
@@ -3425,115 +3563,7 @@
 }
 
 /* Quadro livre: mesmos cartões, botões, tipografia e tintas do Pensa. */
-.pensa-planner .pz-board__gallery {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
-  gap: 24px;
-  margin-top: 24px;
-}
-.pensa-planner .pz-board__new,
-.pensa-planner .pz-board__cover {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 16px;
-  padding: 28px;
-  min-height: 240px;
-  color: var(--pz-ink);
-  font: inherit;
-  text-align: start;
-}
-.pensa-planner .pz-board__new {
-  border: 0;
-  cursor: pointer;
-  background: var(--pz-yellow-tint);
-}
-/* A tela inicial por faixa (11/12/2026): as peças `sz-tool-band-*`, `sz-tool-block` e
-   `sz-tool-table` vêm do `tool-chrome.css`; aqui só o encaixe no quadro livre. */
-.pensa-planner .pz-board__band-tools {
-  margin-top: 20px;
-  gap: 12px;
-}
-.pensa-planner .pz-board__gallery--blocks {
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
-}
-.pensa-planner .pz-board__thumb {
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  color: var(--pz-ink);
-}
-/* Marco C (C3b): a miniatura desenhada do quadro, inteira dentro da capa. */
-.pensa-planner .pz-board__thumb-img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-.pensa-planner .pz-board__thumb-linha {
-  width: 3rem;
-  height: 1.875rem;
-  border-radius: 0.375rem;
-  object-fit: cover;
-}
-.pensa-planner .sz-tool-table {
-  margin-top: 8px;
-}
-/* As 7 faixas (C3, 12/12/2026): a galeria do quadro na casca comum (`sz-tool-bands`) das outras
-   ferramentas, lendo os tokens da faixa do <html> (`--fx-toque`, `--fx-raio`, `--fx-relevo`,
-   `--fx-contorno`). Cartões com o contorno e o degrau da faixa; os botões no toque da faixa; do
-   Arquiteto em diante o "+ Nova ideia" é o único começo (a ação, com o degrau da ação). O
-   Visionário vê o portfólio (miniatura larga); o Realizador, a tabela. */
-[data-band] .pensa-planner .sz-tool-bands .pz-board__cover {
-  border-radius: var(--fx-raio, 0.625rem);
-  box-shadow:
-    0 0 0 var(--fx-contorno, 1px) var(--pz-line),
-    0 var(--fx-relevo, 0px) 0 var(--fx-contorno, 1px) var(--pz-card-step);
-}
-[data-band] .pensa-planner .sz-tool-bands .pz-btn {
-  height: var(--fx-toque, 2.5rem);
-  min-width: var(--fx-toque, 2.5rem);
-  font-size: var(--fx-letra, 15px);
-}
-[data-band] .pensa-planner .sz-tool-bands .pz-btn--card {
-  box-shadow:
-    inset 0 0 0 var(--fx-contorno, 1px) var(--pz-line),
-    0 var(--fx-relevo, 0px) 0 var(--pz-step);
-}
-.pensa-planner .pz-board__start {
-  margin: 0 0 4px;
-}
-[data-band] .pensa-planner .pz-board__start {
-  min-height: var(--fx-toque-g, 2.75rem);
-  font-size: var(--fx-letra, 15px);
-}
-.pensa-planner .pz-board__gallery.sz-tool-grid--portfolio {
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
-  gap: 20px;
-}
-.pensa-planner .sz-tool-grid--portfolio .pz-board__cover {
-  align-items: stretch;
-  padding: 16px;
-}
-.pensa-planner .sz-tool-grid--portfolio .pz-board__thumb {
-  display: grid;
-  place-items: center;
-  min-height: 11rem;
-  aspect-ratio: auto;
-}
-.pensa-planner .pz-board__band-tools + .sz-tool-empty,
-.pensa-planner .sz-tool-band-intro + .pz-board__band-tools + .sz-tool-empty {
-  margin-top: 20px;
-}
-/* O título da galeria no tamanho do das outras galerias ("Meus Jogos"). */
-[data-band] .pensa-planner .sz-tool-bands .pz-head h1 {
-  font-size: clamp(1.75rem, 1.25rem + 1.5vw, 2.5rem);
-}
-[data-band="visionario"] .pensa-planner .sz-tool-bands .pz-head h1 {
-  font-size: 2.125rem;
-}
-[data-band="realizador"] .pensa-planner .sz-tool-bands .pz-head h1 {
-  font-family: var(--pz-font-sans);
-  font-size: 1.875rem;
-}
+/* O nome do quadro aberto. */
 .pensa-planner .pz-board__title {
   display: block;
   max-width: 480px;
@@ -4253,94 +4283,7 @@
   font-weight: 700;
 }
 
-/* Minhas ideias (16/12/2026, canvas "Galeria do Pensa — proposta"): a casca em faixas do
-   "Meus Jogos" do Estúdio (`sz-tool-*` do tool-chrome.css: cabeçalho, linha do Zappy, grade,
-   cartão, capa, "Abrir" e fechamento). Aqui só o que é do Pensa: a tela sem a margem própria
-   (as faixas já dão os 64/32/16px), as etiquetas do cartão, o "⋯" redondo e a capa da ideia. */
-.pensa-planner.pz-board > .pz-screen.sz-tool-bands:has(> .pz-fx--gallery) {
-  padding: 0;
-}
-.pensa-planner .pz-fx--gallery {
-  flex: 1 0 auto;
-  gap: 0;
-  padding: 0;
-}
-.pensa-planner .pz-fx--gallery > .sz-tool-band:last-child {
-  flex: 1 0 auto;
-}
-/* O botão pode cair sozinho no início da segunda linha. Ancore o menu no cabeçalho. */
-.pensa-planner .pz-fx-gallery__head .sz-tool-header {
-  position: relative;
-}
-.pensa-planner .pz-fx-gallery__head .pz-fx-menu-wrap {
-  position: static;
-}
-.pensa-planner .pz-fx-gallery__head .pz-fx-menu {
-  max-width: 100%;
-}
-@media (min-width: 64rem) {
-  .pensa-planner .pz-fx-gallery__head {
-    padding-top: 3rem;
-    padding-bottom: 2.25rem;
-  }
-}
-/* O "Procurar" no fim da linha do Zappy: aberto, a busca desce embaixo do botão. */
-.pensa-planner .pz-fx-search > summary {
-  /* `flex` (não o `inline-flex` da pílula): só assim a margem automática a leva para a direita. */
-  display: flex;
-  width: fit-content;
-  margin-inline-start: auto;
-  list-style: none;
-  cursor: pointer;
-}
-.pensa-planner .pz-fx-search > summary::-webkit-details-marker {
-  display: none;
-}
-.pensa-planner .pz-fx-search__row {
-  display: flex;
-  justify-content: flex-end;
-  margin-top: 0.75rem;
-}
-.pensa-planner .pz-fx-nofind {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px 16px;
-  font-size: 20px;
-  font-weight: 700;
-  color: #46536e;
-}
-.pensa-planner .pz-fx-nofind > p {
-  margin: 0;
-}
-
-/* O cartão: o do Estúdio na Faísca (368px, nome e "⋯" em cima, etiquetas, capa e "Abrir"). */
-.pensa-planner .pz-fx-card {
-  position: relative;
-  height: 23rem;
-  box-sizing: border-box;
-  padding: 1rem;
-}
-.pensa-planner .pz-fx-card__name {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 56px;
-}
-.pensa-planner .pz-fx-card__title {
-  margin: 0;
-  flex: 1;
-  min-width: 0;
-  /* O nome do Estúdio: 20px, até duas linhas (cabem nos 56px do "⋯"). */
-  font-size: 1.25rem;
-  line-height: 1.2;
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  line-clamp: 2;
-  overflow: hidden;
-  overflow-wrap: anywhere;
-}
+/* O "⋯" redondo do quadro. */
 .pensa-planner .pz-fx-more {
   flex: none;
   width: 56px;
@@ -4361,132 +4304,6 @@
   width: 24px;
   height: 24px;
 }
-.pensa-planner .pz-fx-card .pz-fx-menu {
-  top: calc(100% + 6px);
-  width: 280px;
-}
-/* A linha de etiquetas: o lugar do "JavaScript / Com blocos" do Estúdio. */
-.pensa-planner .pz-fx-tags {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px;
-  min-height: 30px;
-  margin-top: 8px;
-}
-.pensa-planner .pz-fx-marks {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-}
-.pensa-planner .pz-fx-tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  height: 30px;
-  box-sizing: border-box;
-  padding: 0 12px 0 8px;
-  border-radius: 999px;
-  font-size: 14px;
-  font-weight: 800;
-  white-space: nowrap;
-}
-.pensa-planner .pz-fx-tag--ready {
-  background: #dcf0e4;
-  color: #0b6a49;
-}
-.pensa-planner .pz-fx-tag--studio {
-  background: #dbe7ff;
-  color: #1343b8;
-}
-/* A capa: o lugar ao fundo e quem brinca na frente; sem o lugar, o creme (com quem brinca no meio
-   ou a lâmpada tracejada). */
-.pensa-planner .pz-fx-cover {
-  position: relative;
-  flex: 1;
-  min-height: 0;
-  margin-top: 12px;
-  cursor: pointer;
-}
-.pensa-planner .pz-fx-cover.is-blank {
-  background: #fff7dc;
-}
-.pensa-planner .pz-fx-cover__place {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.pensa-planner .pz-fx-cover__who {
-  position: absolute;
-  left: 8%;
-  top: 8%;
-  width: 84%;
-  height: 84%;
-  object-fit: contain;
-}
-.pensa-planner .pz-fx-cover__who.is-front {
-  top: auto;
-  left: 6%;
-  bottom: 4%;
-  width: auto;
-  height: 80%;
-  aspect-ratio: 1;
-  filter: drop-shadow(0 6px 8px rgba(15, 26, 51, 0.25));
-}
-.pensa-planner .pz-fx-cover__empty {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #d9a93a;
-}
-.pensa-planner .pz-fx-card__foot {
-  padding-top: 12px;
-}
-.pensa-planner .pz-fx-open {
-  width: 100%;
-  justify-content: center;
-  gap: 10px;
-  font-family: var(--pz-font-display);
-  font-weight: 800;
-}
-/* Sem ideias: o cartão tracejado "Nova ideia" no lugar dos cartões. */
-.pensa-planner .pz-fx-empty {
-  height: 23rem;
-  border: 4px dashed #9fb3d6;
-  border-radius: 28px;
-  background: rgba(255, 255, 255, 0.6);
-  color: #0f1a33;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 16px;
-  font-family: var(--pz-font-display);
-  font-weight: 800;
-  font-size: 28px;
-}
-.pensa-planner .pz-fx-empty__plus {
-  width: 96px;
-  height: 96px;
-  border-radius: 50%;
-  background: #1b5cf3;
-  color: #fff;
-  box-shadow: 0 6px 0 #1343b8;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.pensa-planner .pz-fx-loading {
-  margin: 0;
-  font-size: 22px;
-  font-weight: 700;
-  color: #46536e;
-}
-
 /* O quadro: Quem e Onde em cima, os três passos embaixo. */
 .pensa-planner .pz-fx-board {
   container-type: inline-size;
@@ -7922,750 +7739,4 @@
 .pensa-planner.pz-ad.is-less-motion :where(*) {
   transition: none;
   animation: none;
-}
-
-/* ===== MINHAS IDEIAS DA FAÍSCA (19/12/2026): o arranjo das galerias da Faísca na cor do Pensa ===== */
-/* ============================================================
-   A GALERIA "MINHAS IDEIAS" DA FAÍSCA (19/12/2026, canvas "Galerias do Pensa e do Molda da Faísca").
-   Cópia do arranjo `.pin-fx-*` do Pinta, na cor do Pensa (#b55a00, degrau #7a3b00), sobre as peças
-   `fx-*` de `@sistemazero/ui/faixa-faisca.css`.
-   ============================================================ */
-.pensa-planner .pz-fxg-galeria,
-.pensa-planner .pz-fxg-janela {
-  --pz-fxg-cor: #b55a00;
-  --pz-fxg-degrau: #7a3b00;
-}
-.pensa-planner .pz-fxg-galeria {
-  display: flex;
-  flex-direction: column;
-  gap: 1.875rem;
-  min-height: 100%;
-  box-sizing: border-box;
-  padding: 2.75rem 3.5rem 5rem;
-  background: var(--sz-ground, #e9eef6);
-  color: var(--sz-ink, #0f1a33);
-  font-family: var(--font-nunito, sz-none), "Nunito", ui-sans-serif, system-ui, sans-serif;
-}
-@media (max-width: 760px) {
-  .pensa-planner .pz-fxg-galeria {
-    padding: 1.25rem 1rem 5rem;
-    gap: 1.5rem;
-  }
-}
-.pensa-planner .pz-fxg-display {
-  font-family: var(--font-baloo, sz-none), "Baloo 2", "Nunito", ui-rounded, sans-serif;
-  font-weight: 800;
-  letter-spacing: -0.01em;
-}
-.pensa-planner .pz-fxg-cabecalho {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 1rem;
-}
-.pensa-planner .pz-fxg-titulo {
-  margin: 0;
-  font-size: 3.75rem;
-  line-height: 1;
-}
-@media (max-width: 640px) {
-  .pensa-planner .pz-fxg-titulo {
-    font-size: 2.625rem;
-  }
-}
-.pensa-planner .pz-fxg-cabecalho__fim {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  margin-inline-start: auto;
-}
-.pensa-planner .pz-fxg-voltar {
-  display: grid;
-  place-items: center;
-  width: 3.5rem;
-  height: 3.5rem;
-  border-radius: 1.125rem;
-  background: #fff;
-  color: var(--sz-ink, #0f1a33);
-  box-shadow:
-    0 0 0 2px var(--sz-line, #d6deea),
-    0 4px 0 2px var(--sz-card-step, #b9c6d9);
-}
-.pensa-planner .pz-fxg-voltar:focus-visible,
-.pensa-planner .pz-fxg-modelo__escolher:focus-visible {
-  outline: 4px solid var(--sz-ink, #0f1a33);
-  outline-offset: 4px;
-}
-.pensa-planner .pz-fxg-ouvir {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.625rem;
-  min-height: 3.5rem;
-  padding: 0 1.5rem;
-  border-radius: 999px;
-  font-size: 1.25rem;
-  cursor: pointer;
-}
-.pensa-planner .pz-fxg-ouvir--compacto {
-  flex: none;
-  width: 3rem;
-  min-height: 3rem;
-  height: 3rem;
-  padding: 0;
-}
-.pensa-planner .pz-fxg-selo-guardar {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  min-height: 3rem;
-  padding: 0 1.125rem;
-  border-radius: 999px;
-  font-weight: 800;
-  font-size: 1.125rem;
-  background: #dff3ea;
-  color: #005639;
-}
-.pensa-planner .pz-fxg-selo-guardar[data-tom="warn"],
-.pensa-planner .pz-fxg-selo-guardar[data-tom="danger"] {
-  background: #fff4d6;
-  color: #7a3b00;
-}
-.pensa-planner .pz-fxg-selo-guardar[data-tom="muted"] {
-  background: #fff;
-  color: var(--sz-ink-muted, #46536e);
-  box-shadow: 0 0 0 2px var(--sz-line, #d6deea);
-}
-.pensa-planner .pz-fxg-zappy {
-  display: flex;
-  align-items: center;
-  gap: 0.625rem;
-  max-width: 54rem;
-}
-.pensa-planner .pz-fxg-zappy > img {
-  flex: none;
-  width: 7rem;
-  height: 7rem;
-}
-.pensa-planner .pz-fxg-zappy .fx-balao {
-  flex: 1;
-  min-width: 0;
-  margin-inline-start: 0.5rem;
-}
-.pensa-planner .pz-fxg-zappy .fx-balao > p {
-  flex: 1 1 14rem;
-  min-width: 0;
-  margin: 0;
-  font-weight: 800;
-  font-size: 1.5rem;
-  line-height: 1.35;
-}
-@media (max-width: 640px) {
-  .pensa-planner .pz-fxg-zappy > img {
-    width: 5rem;
-    height: 5rem;
-  }
-  .pensa-planner .pz-fxg-zappy .fx-balao > p {
-    font-size: 1.25rem;
-  }
-}
-.pensa-planner .pz-fxg-continuar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 1.5rem;
-  padding: 1.25rem;
-}
-.pensa-planner .pz-fxg-continuar__foto {
-  position: relative;
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 11rem;
-  height: 7rem;
-  overflow: hidden;
-  border-radius: 1.25rem;
-  background: var(--pz-fxg-cor);
-  box-shadow: 0 0 0 2px var(--sz-line, #d6deea);
-}
-.pensa-planner .pz-fxg-continuar__foto > img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.pensa-planner .pz-fxg-continuar__texto {
-  display: flex;
-  flex: 1 1 12rem;
-  min-width: 0;
-  flex-direction: column;
-  gap: 0.375rem;
-}
-.pensa-planner .pz-fxg-continuar__rotulo {
-  font-weight: 900;
-  font-size: 0.875rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--pz-fxg-cor);
-}
-.pensa-planner .pz-fxg-continuar__nome {
-  margin: 0;
-  font-size: 2rem;
-  line-height: 1.1;
-  overflow-wrap: anywhere;
-}
-.pensa-planner .pz-fxg-continuar .fx-botao {
-  border: 0;
-  cursor: pointer;
-}
-.pensa-planner .pz-fxg-comecos {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.75rem;
-}
-@media (max-width: 640px) {
-  .pensa-planner .pz-fxg-comecos {
-    gap: 1rem;
-  }
-}
-.pensa-planner .pz-fxg-comeco {
-  min-height: 15.5rem;
-  border: 0;
-  padding: 0;
-  text-align: start;
-  cursor: pointer;
-  font: inherit;
-  --fx-cor: var(--pz-fxg-cor);
-  --fx-degrau: var(--pz-fxg-degrau);
-}
-/* Duas classes: no Kids o `studio.css` vem antes das primitivas (`faixa-faisca.css`), e o
-   `.fx-bloco` sozinho venceria a cor do texto e o contorno. */
-.pensa-planner .fx-bloco.pz-fxg-comeco--branco {
-  --fx-cor: #fff;
-  --fx-degrau: var(--sz-card-step, #b9c6d9);
-  color: var(--sz-ink, #0f1a33);
-  box-shadow:
-    0 0 0 2px var(--sz-line, #d6deea),
-    0 8px 0 2px var(--sz-card-step, #b9c6d9);
-}
-.pensa-planner .fx-bloco.pz-fxg-comeco--branco:hover {
-  box-shadow:
-    0 0 0 2px var(--sz-line, #d6deea),
-    0 10px 0 2px var(--sz-card-step, #b9c6d9);
-}
-.pensa-planner .fx-bloco.pz-fxg-comeco--branco:active {
-  box-shadow:
-    0 0 0 2px var(--sz-line, #d6deea),
-    0 2px 0 2px var(--sz-card-step, #b9c6d9);
-}
-.pensa-planner .pz-fxg-comeco__arte {
-  display: grid;
-  flex: 1;
-  place-items: center;
-  padding: 1.5rem 1.25rem 0;
-}
-.pensa-planner .pz-fxg-comeco__texto {
-  display: block;
-  padding: 1.125rem 1.625rem 1.5rem;
-}
-.pensa-planner .pz-fxg-comeco__titulo {
-  display: block;
-  font-size: 2.125rem;
-  line-height: 1.05;
-}
-.pensa-planner .pz-fxg-comeco__frase {
-  display: block;
-  margin-top: 0.25rem;
-  font-weight: 800;
-  font-size: 1.1875rem;
-  opacity: 0.95;
-}
-.pensa-planner .pz-fxg-comeco--branco .pz-fxg-comeco__frase {
-  color: var(--sz-ink-muted, #46536e);
-  opacity: 1;
-}
-@media (max-width: 640px) {
-  .pensa-planner .pz-fxg-comeco {
-    min-height: 12rem;
-  }
-  .pensa-planner .pz-fxg-comeco__titulo {
-    font-size: 1.5rem;
-  }
-  .pensa-planner .pz-fxg-comeco__frase {
-    font-size: 1rem;
-  }
-  .pensa-planner .pz-fxg-comeco__arte {
-    zoom: 0.72;
-  }
-}
-.pensa-planner .pz-fxg-mais-um {
-  position: absolute;
-  right: -0.875rem;
-  bottom: -0.875rem;
-  display: grid;
-  place-items: center;
-  width: 3rem;
-  height: 3rem;
-  border-radius: 999px;
-  background: var(--sz-yellow, #ffc02e);
-  color: var(--sz-ink, #0f1a33);
-  box-shadow: 0 0 0 4px #fff;
-}
-.pensa-planner .pz-fxg-secao-titulo {
-  margin: 0.5rem 0 0;
-  font-size: 2.5rem;
-  line-height: 1;
-}
-.pensa-planner .pz-fxg-desenhos {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17.5rem), 1fr));
-  gap: 1.875rem 1.625rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.pensa-planner .pz-fxg-desenho__figura {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-}
-.pensa-planner .pz-fxg-desenho__figura > .fx-peca {
-  width: 6rem;
-  height: 6rem;
-  color: var(--pz-fxg-cor);
-}
-.pensa-planner .pz-fxg-selo[data-tipo="outro"] {
-  background: var(--sz-ink-muted, #46536e);
-}
-/* O Ouvir do nome do ladrilho: do tamanho do "⋯" ao lado, com o alto-falante das outras pílulas. */
-.pensa-planner .pz-fxg-ouvir-nome {
-  width: 3.5rem;
-  height: 3.5rem;
-  min-height: 3.5rem;
-}
-.pensa-planner .pz-fxg-ouvir-nome > svg {
-  width: 1.5rem;
-  height: 1.5rem;
-}
-.pensa-planner .pz-fxg-ver-mais {
-  align-self: center;
-  min-height: 4rem;
-  padding: 0 2.125rem;
-  border: 0;
-  border-radius: 1.375rem;
-  background: #fff;
-  color: var(--pz-fxg-cor);
-  font: inherit;
-  font-weight: 900;
-  font-size: 1.375rem;
-  cursor: pointer;
-  box-shadow:
-    0 0 0 2px var(--sz-line, #d6deea),
-    0 6px 0 2px var(--sz-card-step, #b9c6d9);
-}
-.pensa-planner .pz-fxg-aviso {
-  position: fixed;
-  bottom: 2rem;
-  left: 50%;
-  /* Abaixo da janela das histórias (z 50): o fundo dela cobre o aviso, que segue lá ao fechar. */
-  z-index: 40;
-  display: flex;
-  max-width: calc(100vw - 2rem);
-  align-items: center;
-  gap: 1.125rem;
-  padding: 0.875rem 0.875rem 0.875rem 1.625rem;
-  border-radius: 1.5rem;
-  background: var(--sz-ink, #0f1a33);
-  color: #fff;
-  font-weight: 800;
-  font-size: 1.3125rem;
-  translate: -50% 0;
-  box-shadow: 0 12px 30px rgb(15 26 51 / 0.3);
-}
-.pensa-planner .pz-fxg-aviso__desfazer {
-  min-height: 3.5rem;
-  padding: 0 1.625rem;
-  border: 0;
-  border-radius: 1.125rem;
-  background: var(--sz-yellow, #ffc02e);
-  color: var(--sz-ink, #0f1a33);
-  font: inherit;
-  font-weight: 900;
-  cursor: pointer;
-  box-shadow: 0 4px 0 #b98100;
-}
-.pensa-planner .pz-fxg-aviso__fechar {
-  display: grid;
-  place-items: center;
-  width: 3.5rem;
-  height: 3.5rem;
-  border: 0;
-  border-radius: 1.125rem;
-  background: #1b2540;
-  color: #fff;
-  cursor: pointer;
-}
-.pensa-planner .pz-fxg-nao-veio {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  max-width: 40rem;
-  padding: 1.5rem;
-}
-.pensa-planner .pz-fxg-nao-veio__frase {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  margin: 0;
-  font-weight: 800;
-  font-size: 1.25rem;
-  line-height: 1.35;
-}
-.pensa-planner .pz-fxg-nao-veio__frase > img {
-  flex: none;
-  width: 4.5rem;
-  height: 4.5rem;
-}
-.pensa-planner .pz-fxg-galeria .fx-botao {
-  border: 0;
-  cursor: pointer;
-  font-family: inherit;
-}
-.pensa-planner .pz-fxg-espera {
-  display: flex;
-  min-height: 60vh;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 1rem;
-  text-align: center;
-}
-.pensa-planner .pz-fxg-espera .fx-peca {
-  width: 8rem;
-  height: 8rem;
-  border-radius: 2rem;
-  box-shadow: 0 0 0 2px var(--sz-line, #d6deea);
-}
-.pensa-planner .pz-fxg-espera__titulo {
-  margin: 0;
-  font-size: 2rem;
-  line-height: 1.1;
-}
-
-/* A janela "Começar de um modelo" (quadro 4 do canvas). */
-.pensa-planner .pz-fxg-janela {
-  position: fixed;
-  inset: 0;
-  z-index: 50;
-  display: grid;
-  place-items: center;
-  overflow-y: auto;
-  padding: 1.5rem;
-  background: rgb(15 26 51 / 0.55);
-}
-.pensa-planner .pz-fxg-janela__caixa {
-  display: flex;
-  width: min(62rem, 100%);
-  box-sizing: border-box;
-  flex-direction: column;
-  gap: 1.375rem;
-  padding: 2.125rem 2.25rem 2.25rem;
-  border-radius: 2.25rem;
-  background: var(--sz-ground, #e9eef6);
-  color: var(--sz-ink, #0f1a33);
-  box-shadow: 0 24px 60px rgb(15 26 51 / 0.35);
-}
-@media (max-width: 640px) {
-  .pensa-planner .pz-fxg-janela {
-    padding: 0.75rem;
-  }
-  .pensa-planner .pz-fxg-janela__caixa {
-    padding: 1.25rem;
-    border-radius: 1.75rem;
-  }
-}
-.pensa-planner .pz-fxg-janela__titulo {
-  margin: 0;
-  font-size: 2.875rem;
-  line-height: 1;
-}
-@media (max-width: 640px) {
-  .pensa-planner .pz-fxg-janela__titulo {
-    font-size: 2rem;
-  }
-}
-.pensa-planner .pz-fxg-modelos {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
-  gap: 1.375rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.pensa-planner .pz-fxg-modelo {
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  border-radius: 1.75rem;
-  background: #fff;
-  box-shadow:
-    0 0 0 2px var(--sz-line, #d6deea),
-    0 6px 0 2px var(--sz-card-step, #b9c6d9);
-}
-.pensa-planner .pz-fxg-modelo[data-escolhido="true"] {
-  box-shadow:
-    0 0 0 5px var(--pz-fxg-cor),
-    0 6px 0 5px var(--pz-fxg-degrau);
-}
-.pensa-planner .pz-fxg-modelo__escolher {
-  display: flex;
-  flex-direction: column;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: inherit;
-  font: inherit;
-  text-align: start;
-  cursor: pointer;
-}
-.pensa-planner .pz-fxg-modelo__cena {
-  position: relative;
-  display: block;
-  width: 100%;
-  height: 11rem;
-  overflow: hidden;
-}
-.pensa-planner .pz-fxg-modelo__cena > img {
-  position: absolute;
-  display: block;
-}
-.pensa-planner .pz-fxg-modelo__linha {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  padding: 1rem 1.125rem 1.125rem;
-}
-.pensa-planner .pz-fxg-modelo__nome {
-  display: block;
-  font-size: 1.6875rem;
-  line-height: 1.1;
-}
-.pensa-planner .pz-fxg-modelo__frase {
-  display: block;
-  margin-top: 0.1875rem;
-  font-weight: 800;
-  font-size: 1.0625rem;
-  color: var(--sz-ink-muted, #46536e);
-}
-.pensa-planner .pz-fxg-recado {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.75rem;
-  padding: 1rem 1.25rem;
-  border-radius: 1.25rem;
-  background: #fff4d6;
-  color: #7a3b00;
-  font-weight: 800;
-  font-size: 1.125rem;
-}
-@media (prefers-reduced-motion: reduce) {
-  .pensa-planner .pz-fxg-comeco {
-    transition: none;
-  }
-}
-
-/* O papel do desenho no selo: personagem no roxo do Pinta, cenário no azul-petróleo, o resto
-   (pixel, mapa, peças) em cinza. */
-.pensa-planner .pz-fxg-selo[data-tipo="cenario"] {
-  background: #0e7c86;
-}
-.pensa-planner .pz-fxg-selo {
-  z-index: 1;
-}
-/* A miniatura do desenho (a `AssetThumb` da galeria de sempre) dentro do ladrilho 4:3: o desenho
-   sobre o branco, sem o quadrado da grade comum. */
-.pensa-planner .pz-fxg-miniatura {
-  position: absolute;
-  inset: 0.5rem;
-  overflow: hidden;
-  border-radius: 1.1rem;
-  background: #fff;
-}
-.pensa-planner .pz-fxg-miniatura > div {
-  width: 100%;
-  height: 100%;
-  aspect-ratio: auto;
-  background: transparent;
-}
-.pensa-planner .pz-fxg-continuar__foto .pz-fxg-miniatura {
-  inset: 0;
-  border-radius: inherit;
-}
-/* O Ouvir redondo do nome (a voz do APARELHO): do tamanho do "⋯" ao lado. */
-.pensa-planner .pz-fxg-ouvir-nome {
-  display: inline-grid;
-  flex: none;
-  place-items: center;
-  width: 3.5rem;
-  height: 3.5rem;
-  padding: 0;
-  border: 0;
-  border-radius: 999px;
-  background: #fff;
-  color: #b55a00;
-  cursor: pointer;
-  box-shadow:
-    0 0 0 2px var(--sz-line, #d6deea),
-    0 4px 0 2px var(--sz-card-step, #b9c6d9);
-}
-.pensa-planner .pz-fxg-ouvir-nome:focus-visible {
-  outline: 4px solid var(--sz-ink, #0f1a33);
-  outline-offset: 4px;
-}
-
-/* O que o Pinta e o Molda pegam do Tailwind (o Pensa não usa): as peças pequenas da galeria. */
-.pensa-planner.pz-board > .pz-screen.sz-tool-bands:has(> .pz-fxg-galeria) {
-  padding: 0;
-}
-.pensa-planner .pz-fxg-galeria button {
-  font-family: inherit;
-  cursor: pointer;
-}
-.pensa-planner .pz-fxg-arte {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 8rem;
-  height: 9rem;
-  border-radius: 1.9rem;
-}
-.pensa-planner .pz-fxg-arte--claro {
-  background: #fdebd7;
-}
-.pensa-planner .pz-fxg-arte--historias {
-  display: flex;
-  gap: 0.5rem;
-  width: auto;
-  padding: 0 0.75rem;
-}
-.pensa-planner .pz-fxg-botoes {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-}
-.pensa-planner .pz-fxg-secao {
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
-}
-.pensa-planner .pz-fxg-cresce {
-  flex: 1;
-  min-width: 0;
-}
-.pensa-planner .pz-fxg-fim {
-  display: flex;
-  justify-content: flex-end;
-}
-.pensa-planner .pz-fxg-modelo__ouvir {
-  display: flex;
-  justify-content: flex-end;
-  padding: 0 1.125rem 1.125rem;
-}
-/* A capa da ideia dentro do ladrilho e do Continuar: o Onde ao fundo, o Quem na frente. */
-.pensa-planner .pz-fxg-capa {
-  position: absolute;
-  inset: 0.5rem;
-  overflow: hidden;
-  border-radius: 1.1rem;
-  background: #fff;
-}
-.pensa-planner :is(.fx-projeto__foto, .pz-fxg-continuar__foto) .pz-fxg-capa {
-  inset: 0;
-  border-radius: inherit;
-}
-.pensa-planner .fx-projeto__foto .pz-fx-cover__who:not(.is-front) {
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.pensa-planner .pz-fxg-capa .pz-fx-cover__empty {
-  color: #d9a93a;
-}
-/* Os cinco pontinhos: quanto da história está pronto (verdes com os cinco). */
-.pensa-planner .pz-fxg-pontos {
-  position: absolute;
-  top: 10px;
-  left: 10px;
-  z-index: 1;
-  display: inline-flex;
-  gap: 4px;
-  padding: 6px 9px;
-  border-radius: 999px;
-  background: #fff;
-  box-shadow: 0 0 0 2px #e0c9a8;
-}
-.pensa-planner .pz-fxg-pontos--linha {
-  position: static;
-  box-shadow: none;
-  padding: 0;
-  background: none;
-}
-.pensa-planner .pz-fxg-ponto {
-  width: 12px;
-  height: 12px;
-  border-radius: 999px;
-  box-shadow: inset 0 0 0 2px #c9b8a6;
-}
-.pensa-planner .pz-fxg-ponto.is-cheio {
-  background: #b55a00;
-  box-shadow: none;
-}
-.pensa-planner .pz-fxg-pontos.is-pronta .pz-fxg-ponto.is-cheio {
-  background: #0b7a54;
-}
-.pensa-planner .pz-fxg-estudio {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  z-index: 1;
-  padding: 5px 12px;
-  border-radius: 999px;
-  background: #1b5cf3;
-  color: #fff;
-  font-weight: 800;
-  font-size: 0.9375rem;
-  box-shadow: 0 0 0 2px #fff;
-}
-/* Os passos da história pronta ("1 Pular"). */
-.pensa-planner .pz-fxg-passos {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 0.5rem;
-}
-.pensa-planner .pz-fxg-passo {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 10px;
-  border-radius: 999px;
-  background: #fdebd7;
-  color: #7a3b00;
-  font-weight: 800;
-  font-size: 0.9375rem;
-}
-.pensa-planner .pz-fxg-passo b {
-  display: grid;
-  place-items: center;
-  width: 22px;
-  height: 22px;
-  border-radius: 999px;
-  background: #b55a00;
-  color: #fff;
-  font-size: 0.8125rem;
-}
-.pensa-planner .pz-fxg-capa.is-blank {
-  background: #fff7dc;
 }

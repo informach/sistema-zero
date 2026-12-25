@@ -382,7 +382,7 @@ export function CriacoesEmCartoes(props: PropsDasCriacoes) {
           }
           foto={
             <>
-              {item.tira ?? <FotoDoItem item={item} />}
+              <FotoDoItem item={item} />
               {g.marcadas ? <Marca ligada={g.marcadas.has(item.id)} /> : null}
             </>
           }
@@ -427,7 +427,7 @@ export function CriacoesEmCartoes(props: PropsDasCriacoes) {
             ) : undefined
           }
         >
-          {item.passo ? <p className="kz-apoio">{item.passo}</p> : null}
+          {item.passo ? <div className="kz-apoio">{item.passo}</div> : null}
         </CartaoDeCriacao>
       </li>
     )
