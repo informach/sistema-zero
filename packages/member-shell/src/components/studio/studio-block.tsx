@@ -1534,10 +1534,9 @@ function LessonStudioBlockView({
     />
   )
   // Na barra do design system, o selo e os botões da aula moram nela: uma barra só na tela toda.
-  const comBarra = kids && cena.explorador
-  const naBarra = comBarra && expanded && ready
+  const naBarra = kids && expanded && ready
   const naoGuardou = draftState?.outdated || draftState?.status === 'error'
-  const doHost = comBarra
+  const doHost = kids
     ? {
         menu: null,
         back: null,
