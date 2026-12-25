@@ -4385,6 +4385,24 @@
       justify-content: flex-end;
     }
   }
+  /* Tela estreita: o nome é o último a encurtar. O guardado fica só com o desenho e a miniatura
+     sai, menos na Faísca, que acha o jogo por ela. */
+  @container kz-editor (width < 64rem) {
+    .kz-editor__guardado .kz-selo {
+      justify-content: center;
+      width: calc(var(--fx-ouvir) * 0.8);
+      padding: 0;
+      gap: 0;
+      font-size: 0;
+    }
+    .kz-editor__guardado .kz-selo > svg {
+      width: calc(var(--fx-apoio) * 1.4);
+      height: calc(var(--fx-apoio) * 1.4);
+    }
+    :where([data-band]:not([data-band="faisca"])) .kz-editor__miniatura {
+      display: none;
+    }
+  }
   /* Tablet em pé: a miniatura dá o lugar ao nome. */
   @container kz-editor (width < 56rem) {
     .kz-editor__miniatura {
