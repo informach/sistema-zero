@@ -2166,7 +2166,7 @@ function pathTest(a, b) {
         paths.includes(z) || n + m !== a + b ? 'disabled' : '',
       ) +
         (win ? paths.length : '?') +
-        ' percursos',
+        (win && paths.length === 1 ? ' percurso' : ' percursos'),
     ) + flex(paths.join(' · ')),
   )
 }

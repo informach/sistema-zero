@@ -15,6 +15,15 @@ export const levelNames = {
   'inventor-avancado': 'Avançado',
   avancado: 'Avançado',
 } as const
+/**
+ * Os níveis que já têm o seu `exemplos.js` (um exemplo por jogo, em três passos). Só neles aparece o
+ * botão "Ver exemplo": nível novo entra aqui junto com o arquivo.
+ */
+export const exampleLevels: readonly (keyof typeof levelNames)[] = [
+  'inventor',
+  'inventor-intermediario',
+  'inventor-avancado',
+]
 /** O maior mapa: as 48 missões de Educação financeira do Arquiteto em diante. */
 const MAIOR_MAPA = 48
 /**
@@ -66,21 +75,36 @@ export async function gameDocument(signal: AbortSignal, level: keyof typeof leve
   const common = drawingLevel === level ? prefix : drawingLevel + '/'
   // Os três mapas do Realizador compartilham a tela base. Cada oficina tem seu próprio desenho.
   const sharedStyle = band === 'Realizador' ? 'realizador-basico/' : common
-  const [html, css, inventorCss, sharedCss, panelsCss, extra, map, draw, play, comum, images] =
-    await Promise.all([
-      asset('tela.html'),
-      asset('tela.css'),
-      band !== 'Construtor' ? asset('inventor/tela.css') : '',
-      sharedStyle !== prefix ? asset(sharedStyle + 'tela.css') : '',
-      level === 'realizador-avancado' ? asset('realizador-intermediario/tela.css') : '',
-      prefix && level !== 'inventor' ? asset(prefix + 'tela.css') : '',
-      asset(prefix + 'mapa.js'),
-      asset(common + 'desenhos.js'),
-      asset(prefix + 'jogos.js'),
-      asset('comum.js'),
-      band === 'Realizador' ? [] : Promise.all(['thinking', 'speaking', 'celebrating'].map(mascot)),
-    ])
-  const code = [`const pics=${JSON.stringify(images)};`, map, draw, play, comum].join('\n;\n')
+  const [
+    html,
+    css,
+    inventorCss,
+    sharedCss,
+    panelsCss,
+    extra,
+    map,
+    draw,
+    play,
+    examples,
+    comum,
+    images,
+  ] = await Promise.all([
+    asset('tela.html'),
+    asset('tela.css'),
+    band !== 'Construtor' ? asset('inventor/tela.css') : '',
+    sharedStyle !== prefix ? asset(sharedStyle + 'tela.css') : '',
+    level === 'realizador-avancado' ? asset('realizador-intermediario/tela.css') : '',
+    prefix && level !== 'inventor' ? asset(prefix + 'tela.css') : '',
+    asset(prefix + 'mapa.js'),
+    asset(common + 'desenhos.js'),
+    asset(prefix + 'jogos.js'),
+    exampleLevels.includes(level) ? asset(prefix + 'exemplos.js') : '',
+    asset('comum.js'),
+    band === 'Realizador' ? [] : Promise.all(['thinking', 'speaking', 'celebrating'].map(mascot)),
+  ])
+  const code = [`const pics=${JSON.stringify(images)};`, map, draw, play, examples, comum].join(
+    '\n;\n',
+  )
   return html
     .replaceAll('Construtor', band)
     .replaceAll('Para o adulto', band === 'Visionário' ? 'Revisar o plano' : 'Para o adulto')

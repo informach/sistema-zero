@@ -1329,6 +1329,7 @@ article {
   font:
     800 clamp(17px, 1.45vw, 21px) / 1.3 Nunito,
     sans-serif;
+  text-wrap: pretty;
 }
 #answer {
   justify-content: center;
@@ -1408,6 +1409,25 @@ article {
   color: white;
   box-shadow: 0 5px #8e1650;
 }
+.bottom #exampleButton {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: auto;
+  padding: 0 18px;
+  background: white;
+  color: var(--dark);
+  box-shadow: 0 5px var(--edge);
+}
+@media (max-width: 740px) {
+  .bottom #exampleButton {
+    justify-content: center;
+    padding: 0 9px;
+  }
+  #exampleButton span {
+    display: none;
+  }
+}
 #check {
   display: flex;
   align-items: center;
@@ -1423,6 +1443,9 @@ article {
   color: white;
   font-size: 30px;
   width: auto;
+}
+#check.advancing:before {
+  content: none;
 }
 #check.passed {
   background: #0b7a54;

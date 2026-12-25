@@ -235,3 +235,90 @@ test('as bolinhas das urnas do Intermediário usam a cor do texto', () => {
     for (const [nome, cor] of Object.entries(cores))
       expect(html.includes(`background:${cor}`), `${q} · ${nome}`).toBe(q.includes(nome))
 })
+
+const niveis = ['inventor', 'inventor-intermediario', 'inventor-avancado'] as const
+
+test('“7 cm” vale mesmo quando a pergunta fala em área antes', () => {
+  for (const nivel of niveis) {
+    const lidas = naTela<(number | null)[]>(
+      nivel,
+      `const ler = (q, x) => { D = { q }; return number(x) }
+      const q = 'Um retângulo tem área 84 cm² e largura 7 cm. Qual é o comprimento, em centímetros?'
+      return [ler(q, '12 cm'), ler(q, '12 cm²'), ler('A base tem 7 cm. Qual é a área, em cm²?', '84 cm²')]`,
+    )
+    expect(lidas, nivel).toEqual([12, null, 84])
+  }
+})
+
+test('o mesmo erro não repete a frase: primeiro o engano, depois o passo', () => {
+  for (const nivel of niveis) {
+    const falas = naTela<string[]>(
+      nivel,
+      `save = () => {}
+      D = { q: 'Quanto é 6 × 7?', o: [], kind: 'numeric', hint: 'Comece por 5 × 7.', step: '5 × 7 = 35. Falta um 7.' }
+      options = []; ans = '13'; win = false; S = {}
+      return [mistake('13 é 6 + 7.'), mistake('13 é 6 + 7.'), mistake('13 é 6 + 7.')]`,
+    )
+    expect(falas[0], nivel).toBe('13 é 6 + 7.')
+    expect(falas[1], nivel).toContain('5 × 7 = 35. Falta um 7.')
+    expect(new Set(falas).size, nivel).toBe(3)
+  }
+})
+
+test('“não sei” e uma palavra solta não contam como explicação', () => {
+  for (const nivel of niveis) {
+    const falta = naTela<boolean[]>(
+      nivel,
+      `return ['', 'não sei', 'Nao consegui', 'porque', 'Não sobra nenhum par, então é par.', 'Expliquei em voz alta'].map((t) => !!unready(t))`,
+    )
+    expect(falta, nivel).toEqual([true, true, true, true, false, false])
+  }
+})
+
+test('toda pergunta aberta tem uma parte conferida, com recado para cada resposta errada', () => {
+  for (const nivel of niveis) {
+    const casos = naTela<
+      {
+        q: string
+        ask: { q: string; o: string[]; a: string; h: string; e: string; r: Record<string, string> }
+      }[]
+    >(
+      nivel,
+      `return data.filter((d) => d.kind === 'justification').map(({ q, ask }) => ({ q, ask }))`,
+    )
+    expect(casos.length, nivel).toBeGreaterThan(0)
+    for (const { q, ask } of casos) {
+      expect(ask.o, q).toContain(ask.a)
+      expect(new Set(ask.o).size, q).toBe(ask.o.length)
+      expect(Object.keys(ask.r).sort(), q).toEqual(ask.o.filter((x) => x !== ask.a).sort())
+      expect(ask.h && ask.e, q).toBeTruthy()
+    }
+  }
+})
+
+test('a ponte de cada jogo explica o erro e o acerto', () => {
+  for (const nivel of niveis) {
+    const pontes = naTela<string[][]>(nivel, 'return bridges')
+    expect(pontes, nivel).toHaveLength(25)
+    for (const [pergunta, certa, errada, acerto, erro] of pontes) {
+      expect(certa && errada && acerto && erro, `${nivel}: ${pergunta}`).toBeTruthy()
+      expect(certa, pergunta).not.toBe(errada)
+      expect(acerto, pergunta).not.toBe(erro)
+    }
+  }
+})
+
+test('todo caso tem duas ajudas diferentes, sem nome interno nem recado vazio', () => {
+  for (const nivel of niveis) {
+    const casos = naTela<{ q: string; kind: string; hint: string; step: string }[]>(
+      nivel,
+      'return data.map(({ q, kind, hint, step }) => ({ q, kind, hint, step }))',
+    )
+    for (const { q, kind, hint, step } of casos) {
+      if (kind === 'lab') continue
+      expect(hint && step, q).toBeTruthy()
+      expect(hint, q).not.toBe(step)
+      expect(`${q} ${hint} ${step}`, q).not.toMatch(/relação central|relação pedida|—|undefined/)
+    }
+  }
+})

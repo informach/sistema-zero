@@ -43,8 +43,7 @@ function perimeter(a, b) {
     big(
       s.length
         ? s.map((k) => m[k]).join(' + ') +
-            ' = ' +
-            (s.length === 4 && !win ? '?' : sum(s.map((k) => m[k]))) +
+            (s.length > 1 ? ' = ' + (s.length === 4 && !win ? '?' : sum(s.map((k) => m[k]))) : '') +
             ' cm'
         : 'Marque os lados',
     ),
