@@ -9,6 +9,39 @@
  */
 export const RAIZ = '/api/activity-library'
 
+/**
+ * Quantas chamadas por minuto o gateway aceita em cada rota (`activity-library-routes.ts`), com folga.
+ * Publicar é o mais lento: 20 por minuto. São umas 3 horas e meia para 4 mil atividades.
+ */
+export const POR_MINUTO = [
+  [/^POST .*\/manifests\/apply$/, 9],
+  [/^POST .*\/publish$/, 19],
+  [/^POST .*\/manifests\/preview$/, 28],
+  [/^POST .*\/reviews$/, 28],
+  [/^POST .*\/previews$/, 56],
+  [/^GET /, 110],
+]
+
+/** Segura cada chamada até a vez dela, para não bater no limite do gateway. */
+export function comRitmo(
+  chamar,
+  agora = Date.now,
+  esperar = (ms) => new Promise((ok) => setTimeout(ok, ms)),
+) {
+  const vez = new Map()
+  return async (caminho, metodo = 'GET', corpo) => {
+    const regra = POR_MINUTO.find(([rota]) => rota.test(`${metodo} ${caminho}`))
+    if (regra) {
+      // Cada leitura tem o seu limite: rascunho, revisões e prévia não dividem a mesma conta.
+      const conta = metodo === 'GET' ? caminho.replace(/[0-9a-f-]{36}/g, ':id') : String(regra[0])
+      const quando = Math.max(agora(), vez.get(conta) ?? 0)
+      vez.set(conta, quando + 60_000 / regra[1])
+      if (quando > agora()) await esperar(quando - agora())
+    }
+    return chamar(caminho, metodo, corpo)
+  }
+}
+
 export async function chamarAdmin(caminho, metodo = 'GET', corpo) {
   for (let tentativa = 1; ; tentativa++) {
     const r = await fetch(RAIZ + caminho, {
@@ -17,8 +50,8 @@ export async function chamarAdmin(caminho, metodo = 'GET', corpo) {
       body: corpo === undefined ? undefined : JSON.stringify(corpo),
     })
     // Muitas chamadas seguidas ou serviço reiniciando: espera e repete o MESMO pedido (o requestId protege).
-    if ([429, 502, 503, 504].includes(r.status) && tentativa < 6) {
-      await new Promise((ok) => setTimeout(ok, 1500 * tentativa))
+    if ([429, 502, 503, 504].includes(r.status) && tentativa < 9) {
+      await new Promise((ok) => setTimeout(ok, 2500 * tentativa))
       continue
     }
     const valor = await r.json().catch(() => null)
@@ -102,8 +135,8 @@ export async function publicarAtividade(item, resumo, chamar, novoId = () => cry
 export async function publicarTudo({
   manifestos,
   resumo,
-  chamar = chamarAdmin,
-  juntas = 3,
+  chamar = comRitmo(chamarAdmin),
+  juntas = 6,
   conta,
 }) {
   const estado = conta ?? {}

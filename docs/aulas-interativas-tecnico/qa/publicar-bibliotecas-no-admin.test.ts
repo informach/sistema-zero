@@ -1,5 +1,10 @@
 import { describe, expect, test } from 'bun:test'
-import { importar, publicarAtividade, publicarTudo } from './publicar-bibliotecas-no-admin.js'
+import {
+  comRitmo,
+  importar,
+  publicarAtividade,
+  publicarTudo,
+} from './publicar-bibliotecas-no-admin.js'
 
 const RESUMO = { geral: 'Revisão de teste', criterio: 'Conferido' }
 
@@ -125,4 +130,29 @@ describe('publicar bibliotecas pelo Admin', () => {
     expect(fim.publicada).toBe(1)
     expect(fim.falhas.map((f: any) => f.key)).toEqual(['pendente'])
   })
+})
+
+test('segura as publicações no ritmo do gateway, sem atrasar as leituras', async () => {
+  let relogio = 0
+  const feitas: [string, number][] = []
+  const chamar = comRitmo(
+    async (caminho: string) => {
+      feitas.push([caminho, relogio])
+    },
+    () => relogio,
+    async (ms: number) => {
+      relogio += ms
+    },
+  )
+  const id = '11111111-1111-4111-8111-111111111111'
+  for (let i = 0; i < 3; i++) await chamar(`/drafts/${id}/publish`, 'POST', {})
+  const intervalo = 60_000 / 19
+  expect(feitas.map(([, quando]) => Math.round(quando))).toEqual([
+    0,
+    Math.round(intervalo),
+    Math.round(intervalo * 2),
+  ])
+  const antes = relogio
+  await chamar(`/drafts/${id}`)
+  expect(relogio).toBe(antes)
 })

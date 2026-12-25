@@ -16,7 +16,12 @@ leva só as telas: **texto e questão novos aparecem depois de importar e public
 
 ## Como publicar muitas de uma vez
 
-São milhares de atividades. O roteiro `docs/aulas-interativas-tecnico/qa/publicar-bibliotecas-no-admin.js`
+São milhares de atividades, e o gateway aceita 20 publicações por minuto: conte umas 3 horas e meia para
+4 mil. O roteiro já segura o ritmo (`comRitmo`). Numa aba em segundo plano o Chrome atrasa os relógios:
+deixe a aba à vista ou, melhor, use `publicar-bibliotecas.mjs`, na mesma pasta: ele roda no Node, abre uma
+aba só dele no Chrome já logado (com porta de depuração) e pode parar e recomeçar.
+
+O roteiro `docs/aulas-interativas-tecnico/qa/publicar-bibliotecas-no-admin.js`
 roda dentro da página do Admin, com a sessão de quem está logado, e usa as mesmas rotas dos botões:
 
 1. importa todas as partes de todas as bibliotecas (a prévia vence quando a biblioteca muda);
@@ -25,11 +30,10 @@ roda dentro da página do Admin, com a sessão de quem está logado, e usa as me
 Passos do agente:
 
 1. Abrir `/admin/bibliotecas` da staging e criar na página um `<input type="file" multiple>`.
-2. Colocar nele os arquivos de `importacao/` de uma faixa por vez.
-   Só os que mudaram desde a última publicação (`git diff --name-only <sha publicado> -- '*importacao*'`).
-   Na Matemática da Faísca e do Explorador, as primeiras partes (`-01` a `-03`) são a versão 1, que já
-   saiu da biblioteca: ficam no repositório como histórico e **não** se importam de novo. Valem só as
-   partes dos jogos (Faísca `-02`; Explorador básico e intermediário `-04`, avançado `-03`).
+2. Colocar nele os arquivos que `python docs/aulas-interativas-tecnico/qa/arquivos-para-publicar.py
+   <sha já publicado>` listar, uma faixa por vez. **Não** pegar a pasta `importacao/` inteira: ela guarda
+   também as versões antigas (`-parte-01`, `canguru-b.json`, `.v2.json`…), e importar a antiga devolve o
+   texto velho. O script escolhe só a versão mais nova de cada atividade.
 3. Injetar o roteiro e chamar
    `publicarTudo({ manifestos, resumo: { geral, criterio }, conta: window.conta = {} })`.
 4. Acompanhar `window.conta`: `fase`, `partes`, `itens`, `publicada`, `igual` e `falhas`.
