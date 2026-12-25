@@ -14,8 +14,9 @@ export interface DropWatch {
 }
 
 /**
- * Na página de cima: guarda as últimas mensagens que chegam por `MessagePort` (os eventos da tela
- * Python, como `failed`, e os pacotes da ponte que não são estado), com o instante.
+ * Em cada quadro: guarda as mensagens por `MessagePort` que importam para a queda (os pacotes da
+ * ponte da sala, com o resumo de cada estado que muda; os comandos nativos do Python; os eventos da
+ * tela), com o instante.
  */
 function recordPorts() {
   const scope = globalThis as unknown as { __portas?: string[] }
@@ -23,19 +24,80 @@ function recordPorts() {
   const seen: string[] = []
   scope.__portas = seen
   const started = performance.now()
-  const note = (data: unknown) => {
-    if (!data || typeof data !== 'object') return
-    let text: string
-    try {
-      text = JSON.stringify(data, (_key, value) =>
-        value instanceof ArrayBuffer || ArrayBuffer.isView(value) ? '[bytes]' : value,
-      )
-    } catch {
-      return
+  const TYPES = ['input', 'action', 'leave', 'state', 'closed', 'ack', 'state-ack', 'release']
+  const lastState = new Map<string, string>()
+  const repeated = new Map<string, number>()
+  const decoder = new TextDecoder()
+  const push = (line: string) => {
+    seen.push(`${Math.round(performance.now() - started)}ms ${line}`)
+    if (seen.length > 160) seen.shift()
+  }
+  const describe = (data: unknown): string | null => {
+    const bytes =
+      data instanceof Uint8Array ? data : data instanceof ArrayBuffer ? new Uint8Array(data) : null
+    if (bytes) {
+      if (bytes.length < 30 || bytes[0] !== 0x53 || bytes[1] !== 0x5a || bytes[2] !== 0x4d)
+        return null
+      const type = TYPES[(bytes[5] ?? 0) - 1] ?? `tipo${bytes[5]}`
+      const nonce = [...bytes.subarray(6, 8)].map((b) => b.toString(16).padStart(2, '0')).join('')
+      let body: Record<string, unknown> = {}
+      try {
+        body = JSON.parse(decoder.decode(bytes.subarray(30))) as Record<string, unknown>
+      } catch {
+        return `szmp ${nonce} ${type} (corpo ilegível)`
+      }
+      if (type === 'state') {
+        const pub = (body.publicState ?? {}) as {
+          tick?: number
+          players?: number[]
+          entities?: { entityId: number; generation: number; ownerSlot: number | null }[]
+        }
+        const signature = `players=${JSON.stringify(pub.players)} ents=${(pub.entities ?? [])
+          .map((e) => `${e.entityId}/${e.generation}/${e.ownerSlot}`)
+          .join(',')} effects=${JSON.stringify(
+          ((body.effects ?? []) as { kind?: string }[]).map((e) => e.kind),
+        )}`
+        const key = nonce
+        if (lastState.get(key) === signature) {
+          repeated.set(key, (repeated.get(key) ?? 0) + 1)
+          return null
+        }
+        lastState.set(key, signature)
+        const skipped = repeated.get(key) ?? 0
+        repeated.set(key, 0)
+        return `szmp ${nonce} state tick=${pub.tick} (+${skipped} iguais) ${signature}`
+      }
+      if (type === 'input' || type === 'state-ack' || type === 'ack') return null
+      return `szmp ${nonce} ${type} ${JSON.stringify(body).slice(0, 200)}`
     }
-    if (!text || /"type":"(state|state-ack|resource|input|ack)"/.test(text)) return
-    seen.push(`${Math.round(performance.now() - started)}ms ${text.slice(0, 400)}`)
-    if (seen.length > 60) seen.shift()
+    if (typeof data === 'string') {
+      if (!data.includes('"command"') && !data.includes('"result"')) return null
+      if (data.includes('"op":"refresh"') || data.includes('"op":"prepare"')) return null
+      return `nativo ${data.replace(/"identity":\{[^}]*\},?/, '').slice(0, 220)}`
+    }
+    if (data && typeof data === 'object') {
+      let text: string
+      try {
+        text = JSON.stringify(data, (_key, value) =>
+          value instanceof ArrayBuffer || ArrayBuffer.isView(value) ? '[bytes]' : value,
+        )
+      } catch {
+        return null
+      }
+      if (!text || /"type":"(resource|graphics|graphics-reply|stdout|stderr)"/.test(text))
+        return null
+      return `objeto ${text.slice(0, 220)}`
+    }
+    return null
+  }
+  const note = (direction: string, data: unknown) => {
+    let line: string | null = null
+    try {
+      line = describe(data)
+    } catch {
+      line = null
+    }
+    if (line) push(`${direction} ${line}`)
   }
   const descriptor = Object.getOwnPropertyDescriptor(MessagePort.prototype, 'onmessage')
   if (descriptor?.set && descriptor.get) {
@@ -49,7 +111,7 @@ function recordPorts() {
           this,
           handler
             ? function (this: MessagePort, event: MessageEvent) {
-                note(event.data)
+                note('<-', event.data)
                 return handler.call(this, event)
               }
             : null,
@@ -65,9 +127,17 @@ function recordPorts() {
     options?: boolean | AddEventListenerOptions,
   ) {
     if (type === 'message' && listener)
-      add.call(this, 'message', (event) => note((event as MessageEvent).data), options)
+      add.call(this, 'message', (event) => note('<-', (event as MessageEvent).data), options)
     return add.call(this, type, listener, options)
   } as typeof MessagePort.prototype.addEventListener
+  const post = MessagePort.prototype.postMessage
+  MessagePort.prototype.postMessage = function (
+    this: MessagePort,
+    ...args: Parameters<MessagePort['postMessage']>
+  ) {
+    note('->', args[0])
+    return post.apply(this, args as never)
+  } as typeof MessagePort.prototype.postMessage
 }
 
 const encoder = new TextEncoder()
@@ -144,7 +214,11 @@ export function watchDrop(page: Page, person: string): DropWatch {
     }
   })
   page.on('pageerror', (error) => console.push(`${Date.now() - started}ms pageerror ${error}`))
-  const recording = page.evaluate(recordPorts).catch((error: unknown) => {
+  // A página já abriu: o registro entra nela agora e nos quadros que abrirem depois (a tela).
+  const recording = Promise.all([
+    page.evaluate(recordPorts),
+    page.context().addInitScript(recordPorts),
+  ]).catch((error: unknown) => {
     console.push(`sem o registro das portas: ${String(error)}`)
   })
   page.on('websocket', (socket) => {
@@ -197,10 +271,14 @@ export function watchDrop(page: Page, person: string): DropWatch {
       lines.push(`sockets: ${events.slice(-12).join(' | ')}`)
       lines.push(...console.slice(-20).map((line) => `console ${line}`))
       await recording
-      const ports = await page
-        .evaluate(() => (globalThis as unknown as { __portas?: string[] }).__portas ?? [])
-        .catch((error: unknown) => [`sem leitura: ${String(error)}`])
-      lines.push(...ports.slice(-40).map((line) => `porta ${line}`))
+      // As mensagens por porta de cada quadro (a página, a tela da sala e o quadro do Python).
+      for (const frame of page.frames()) {
+        const ports = await frame
+          .evaluate(() => (globalThis as unknown as { __portas?: string[] }).__portas ?? [])
+          .catch(() => [] as string[])
+        const name = frame.url().slice(0, 60)
+        lines.push(...ports.slice(-80).map((line) => `porta [${name}] ${line}`))
+      }
       // O que cada quadro da página desenha agora: as cores mais comuns de cada canvas.
       for (const frame of page.frames()) {
         const drawn = await frame
