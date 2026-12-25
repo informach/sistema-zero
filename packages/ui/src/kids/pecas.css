@@ -4827,8 +4827,10 @@
   @container kz-montar (width < 56rem) {
     .kz-montar .kz-editor__guardado > .kz-botao {
       max-width: 13.5rem;
+      padding-inline: 0.9em;
       font-size: var(--fx-apoio);
       line-height: 1.15;
+      text-wrap: balance;
       white-space: normal;
     }
     .kz-montar .kz-editor:has(.kz-editor__guardado > .kz-botao) .kz-editor__nome {
@@ -6230,6 +6232,17 @@
     .kz-menu--barra .kz-menu__item {
       padding-inline: 1px;
       font-size: 0.75rem;
+    }
+  }
+  /* A barra da chamada tem sete lugares: no celular o nome de duas palavras ocupa duas linhas. */
+  @media (width < 40rem) {
+    .kz-menu--barra > .kz-menu__item:is(:nth-child(n + 6), :has(~ :nth-child(6))) {
+      justify-content: flex-start;
+      min-width: min-content;
+      padding-inline: 1px;
+      font-size: 0.75rem;
+      line-height: 1.15;
+      white-space: normal;
     }
   }
   @media (width >= 40rem) {

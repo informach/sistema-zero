@@ -145,7 +145,8 @@
     font-weight: 900;
     font-size: 1rem;
   }
-  .kz-menu--barra {
+  /* Só a do menu mora no fundo da tela: a barra da chamada, na sala ao vivo, usa o mesmo desenho. */
+  .kids-menu.kz-menu--barra {
     position: fixed;
     inset: auto 0 0;
     z-index: 40;

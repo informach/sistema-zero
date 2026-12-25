@@ -1,3 +1,4 @@
+import assert from 'node:assert/strict'
 import { runKidsComponentBrowser } from './fixtures/kids-component-browser.mjs'
 import { depois, esperar, percorrerTelas, tocar } from './fixtures/percorrer-telas.mjs'
 
@@ -14,7 +15,24 @@ const FAIXAS = [
   'visionario',
   'realizador',
 ]
-const entrar = depois(tocar('Entrar na oficina'), esperar('Pedir ajuda'))
+/** A barra da chamada fica em cima do pé da aula, sem cobrir o "Próxima parte", e os nomes não se tocam. */
+async function barraNoLugar(page) {
+  await page.waitForTimeout(400)
+  const { sobra, juntos } = await page.evaluate(() => {
+    const caixa = (el) => el.getBoundingClientRect()
+    const barra = document.querySelector('[data-live-controls] nav')
+    const nomes = [...barra.querySelectorAll('.kz-menu__nome')]
+    return {
+      sobra: caixa(barra).bottom - caixa(document.querySelector('.sz-lesson-nav')).top,
+      juntos: nomes
+        .filter((nome, i) => i && caixa(nome).left < caixa(nomes[i - 1]).right)
+        .map((nome) => nome.textContent),
+    }
+  })
+  assert.ok(sobra <= 1, `a barra da chamada cobre ${Math.round(sobra)}px do pé da aula`)
+  assert.deepEqual(juntos, [], 'nomes encavalados na barra da chamada')
+}
+const entrar = depois(tocar('Entrar na oficina'), esperar('Pedir ajuda'), barraNoLugar)
 const ROTEIRO = [
   ['agenda', 'cheia', 'Oficinas', esperar('Vamos fazer um robô')],
   ['agenda', 'marcada', 'OficinasMarcada', esperar('O robô ganha uma missão')],

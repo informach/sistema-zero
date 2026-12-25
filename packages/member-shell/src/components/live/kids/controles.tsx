@@ -63,7 +63,7 @@ export function Controles({
       <Aviso room={room} media={media} onsite={onsite} />
       <nav
         aria-label="Controles da sala"
-        className="kz-menu kz-menu--barra flex justify-center gap-1 px-1 sm:gap-3"
+        className="kz-menu kz-menu--barra flex justify-center px-0.5 py-1 sm:gap-3 sm:px-1"
       >
         {onsite ? null : (
           <>
