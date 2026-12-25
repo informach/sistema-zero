@@ -38,8 +38,8 @@ describe('o caminho da parte', () => {
   test('a barra do vídeo enche com o que foi visto aqui, e cheia quer dizer que já dá para seguir', () => {
     const passos = [passo('VIDEO_GATE_NOT_WATCHED', false, 'v')]
     expect(caminho(passos)[0]).toMatchObject({ quanto: 0, done: false })
-    expect(caminho(passos, 0.45)[0]).toMatchObject({ quanto: 0.5, done: false })
-    expect(caminho(passos, 0.9)[0]).toMatchObject({ quanto: 1, done: true })
+    expect(caminho(passos, 0.475)[0]).toMatchObject({ quanto: 0.5, done: false })
+    expect(caminho(passos, 0.95)[0]).toMatchObject({ quanto: 1, done: true })
   })
 
   test('três atividades iguais viram um passo, que enche a cada uma feita', () => {

@@ -1862,8 +1862,6 @@ export interface LessonDetailView {
   positionSeconds: number | null
   /** Orientação do player. A prévia editorial recebe a opção desligada. */
   videoBeforeActivity?: boolean
-  /** Nos cursos do Faísca, a mesma espera de 90% se aplica aos editores da parte. */
-  videoBeforeEditors?: boolean
   /**
    * Revisão do C2 (Sistema Zero Escola): só na leitura da aula pela sessão do crachá. Se a aula
    * conclui no tablet, pela régua `schoolTabletCompletion` sobre a estrutura GUARDADA (a mesma do

@@ -5153,7 +5153,7 @@ O `next-themes` saiu dos dois apps de aluno. A preferência de cor é do PERFIL 
    existem mais desde que a aula virou seções; o `VimeoPlayer` ainda tem as props `onEnded` e
    `onReachedThreshold`, mas ninguém da aula as liga). O que o contexto tem hoje:
    `onVideoProgress`/`onVideoFlush` (posição), `onVideoCoverage` (trechos assistidos, que o
-   `BlockScope` grava e que decidem os 90%), e os dois do vídeo flutuante,
+   `BlockScope` grava e que decidem os 95%), e os dois do vídeo flutuante,
    `onVideoPlayingChange` + `registerVideoControls`. Os três players (`vimeo-player`,
    `lesson-native-video`, `lesson-youtube-video`) os chamam; quem os amarra ao id do bloco é o
    `BlockScope`.
@@ -5283,19 +5283,16 @@ fazer junto já na primeira vez; o vídeo mandou "ampliar a tela", a tela amplia
 ela ficou sem saber o que fazer.
 
 **1. A tranca (opção do curso, `LessonDetailView.videoBeforeActivity`).** A prévia editorial fica livre.
-- Em estudo, o servidor inclui `videoBeforeEditors` quando a opção está ligada em curso Kids
-  marcado como Faísca. Vale a faixa do curso, independentemente do perfil da criança.
-- A função `videoGateFor` exige opção ligada, player e uma atividade na direita
-  (cena ou jogo pronto). Com `includeEditors`, também aceita Estúdio, Pinta, Molda e Pensa
-  via `ehEditorDeSecao`. Leitura e galeria ficam livres. Vale o PRIMEIRO vídeo da seção COM
+- Em todas as faixas, a função `videoGateFor` exige opção ligada, player e uma atividade ou
+  editor na direita (cena, jogo pronto, Estúdio, Pinta, Molda ou Pensa). Leitura e galeria ficam livres. Vale o PRIMEIRO vídeo da seção COM
   player (`isPlayableVideo`, o mesmo critério do `LessonVideo`: sem link, ou com link do
   YouTube/Vimeo ilegível, o bloco vira "Vídeo indisponível" e trancaria para sempre), pela mesma
   conta do `BlockScope`: progresso do bloco com a MESMA revisão e
-  `videoWatchedFraction >= VIDEO_WATCH_THRESHOLD` (90%). Seção (ou aula) já concluída não tranca:
+  `videoWatchedFraction >= VIDEO_WATCH_THRESHOLD` (95%). Seção (ou aula) já concluída não tranca:
   quem terminou antes de a opção existir não volta a encontrar a atividade fechada. ⚠️ A autora
   editar o vídeo muda a revisão e a tranca VOLTA, como o próprio progresso.
 - **Abre ao vivo, e sem depender da rede:** o `BlockScope` passa ao `LessonSectionsContent` o
-  quanto o player mediu (`setWatched`, que só re-renderiza a cada 5 pontos ou ao cruzar os 90%),
+  quanto o player mediu (`setWatched`, que só re-renderiza a cada 5 pontos ou ao cruzar os 95%),
   e a régua usa o MAIOR entre isso e o progresso guardado (`localWatched`). Antes, a tranca só
   abria quando a gravação voltava do servidor: com a rede falhando, quem viu o vídeo inteiro
   ficava trancada (full review). É também o que faz a pílula "Você já viu N%" andar com o vídeo.
@@ -5476,7 +5473,7 @@ APAGADO (o fork do kids junto).
   desabilitada.
 - **É opcional por padrão.** O bloco não entra em `isCompletionGatingBlock` por si. A autora pode
   marcar itens `file` específicos em `SectionCompletion.materialItems`; nesse caso, cada arquivo
-  selecionado e os demais critérios (inclusive 90% de vídeo) precisam ser cumpridos. O botão envia
+  selecionado e os demais critérios (inclusive 95% de vídeo) precisam ser cumpridos. O botão envia
   bloco, item e perfil na URL autenticada. Após preparar a entrega e a marca d'água, o BFF registra
   a evidência via HMAC no members; falha no registro impede a entrega requerida. O player atualiza
   a seção ao confirmar e mostra `-required` apenas para os arquivos marcados.
