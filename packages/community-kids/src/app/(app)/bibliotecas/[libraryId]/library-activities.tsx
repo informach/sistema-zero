@@ -7,7 +7,7 @@ import {
 } from '@sistemazero/core/activity-attempts'
 import { activityLearnerTitle } from '@sistemazero/core/activity-library/activity-title'
 import {
-  cataloguePageQuery,
+  libraryItemsPageQuery,
   useCataloguePage,
 } from '@sistemazero/member-shell/components/activity-library/catalogue-page'
 import { EsperaDaFaixa } from '@sistemazero/member-shell/components/estados/estados-da-faixa'
@@ -73,7 +73,7 @@ export function LibraryActivities({
   const load = useCallback(
     async (cursor: ActivityCatalogueCursor | null, signal: AbortSignal) => {
       const response = await fetch(
-        `/api/bibliotecas/acervo/${libraryId}?${cataloguePageQuery(cursor)}`,
+        `/api/bibliotecas/acervo/${libraryId}?${libraryItemsPageQuery(cursor)}`,
         { cache: 'no-store', signal },
       )
       if (!response.ok) throw new Error('Não deu para abrir a biblioteca agora.')

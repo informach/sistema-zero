@@ -1,8 +1,17 @@
-import { ActivityCatalogueQuerySchema } from '@sistemazero/core/activity-attempts'
+import {
+  ActivityCatalogueQuerySchema,
+  ActivityLibraryItemsQuerySchema,
+} from '@sistemazero/core/activity-attempts'
 import { ValidationError } from '@sistemazero/core/errors'
 
 export function activityCatalogueQuery(input: unknown) {
   const parsed = ActivityCatalogueQuerySchema.safeParse(input)
+  if (!parsed.success) throw new ValidationError('Página inválida. Abra a lista novamente.')
+  return parsed.data
+}
+/** As atividades de uma biblioteca: o mapa precisa do acervo inteiro, então a página é maior. */
+export function activityLibraryItemsQuery(input: unknown) {
+  const parsed = ActivityLibraryItemsQuerySchema.safeParse(input)
   if (!parsed.success) throw new ValidationError('Página inválida. Abra a lista novamente.')
   return parsed.data
 }

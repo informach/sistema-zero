@@ -12,7 +12,7 @@ import {
   type ActivityPlayerApi,
   createActivityPlayerApi,
 } from '@sistemazero/member-shell/components/activity-library/activity-player-api'
-import { cataloguePageQuery } from '@sistemazero/member-shell/components/activity-library/catalogue-page'
+import { libraryItemsPageQuery } from '@sistemazero/member-shell/components/activity-library/catalogue-page'
 import {
   type FinancePlay,
   type FinanceProgress,
@@ -224,7 +224,7 @@ async function nextMission(library: string, game: number, sourceTitle: string, o
   let cursor: ActivityCatalogueCursor | null = null
   do {
     const response = await fetch(
-      `/api/bibliotecas/acervo/${library}?${cataloguePageQuery(cursor)}`,
+      `/api/bibliotecas/acervo/${library}?${libraryItemsPageQuery(cursor)}`,
       { cache: 'no-store' },
     )
     if (!response.ok) throw Error('Não deu para abrir a próxima missão. Tente de novo.')

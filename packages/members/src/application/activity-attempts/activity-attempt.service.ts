@@ -96,7 +96,11 @@ import type {
 import type { WorkContinuityService } from '../access-rights/work-continuity.service'
 import type { LearnerGateSubject } from '../learning/lesson-section-gate'
 import { resolveRecordedLearningOrigin } from '../learning/recorded-learning-origin'
-import { activityCatalogueQuery, qualifyCataloguePage } from './catalogue-page'
+import {
+  activityCatalogueQuery,
+  activityLibraryItemsQuery,
+  qualifyCataloguePage,
+} from './catalogue-page'
 
 type AccessReader = { decide(input: LearnerAccessDecisionRequest): Promise<AccessDecision> }
 type Library = Pick<DrizzleActivityLibraryRepository, 'pinnedRevision'>
@@ -491,7 +495,7 @@ export class ActivityAttemptService {
     const page = await this.deps.catalogue.activities(
       learner,
       libraryId,
-      activityCatalogueQuery(rawQuery),
+      activityLibraryItemsQuery(rawQuery),
     )
     learner.assertCurrent()
     return page
