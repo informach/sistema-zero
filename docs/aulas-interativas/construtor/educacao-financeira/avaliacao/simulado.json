@@ -8,17 +8,25 @@
   "durationMinutes": 90,
   "questions": [
     {
-      "prompt": "Duas compras juntas ultrapassam o dinheiro disponível. Qual plano respeita o limite?",
+      "prompt": "Debinha tem R$ 40. O material da escola custa R$ 28 e a capinha custa R$ 19. Qual plano cabe no dinheiro e garante o material?",
       "options": [
-        "Contar o mesmo dinheiro em duas carteiras.",
-        "Tirar as etiquetas para resolver a falta.",
-        "Pagar a compra necessária e adiar a outra.",
-        "Pagar a compra menos importante e esquecer a necessária.",
-        "Somar ao dinheiro um crédito que ninguém combinou."
+        "Comprar os dois, pois cada um custa menos de R$ 40.",
+        "Comprar o material e guardar R$ 9.",
+        "Comprar o material e guardar R$ 12 para a capinha.",
+        "Comprar a capinha e guardar R$ 21.",
+        "Comprar os dois e ficar com R$ 7."
       ],
-      "correctAnswer": "Pagar a compra necessária e adiar a outra.",
-      "explanation": "Usar o mesmo saldo duas vezes cria uma despesa sem dinheiro para pagá-la.",
+      "correctAnswer": "Comprar o material e guardar R$ 12 para a capinha.",
+      "explanation": "Os dois juntos custam 28 + 19 = R$ 47 e não cabem em R$ 40. Comprando o material, sobram 40 − 28 = R$ 12 para a capinha.",
       "responseType": "choice",
+      "tema": "Escolher o que cabe no dinheiro",
+      "missao": 3,
+      "feedbackByChoice": {
+        "Comprar os dois, pois cada um custa menos de R$ 40.": "Separados, os dois cabem. Juntos, custam R$ 47 e passam dos R$ 40.",
+        "Comprar a capinha e guardar R$ 21.": "Com R$ 21 não dá para comprar o material, que custa R$ 28.",
+        "Comprar os dois e ficar com R$ 7.": "R$ 7 é o que falta para comprar os dois: 47 − 40. Não é o que sobra.",
+        "Comprar o material e guardar R$ 9.": "R$ 9 é a diferença entre os dois preços: 28 − 19. O que sobra é 40 − 28."
+      },
       "key": "olitef-construtor-simulado-autoral-v3-q01",
       "family": "avaliacao-reservada-construtor-v3-1",
       "reservedForAssessment": true,
@@ -27,17 +35,25 @@
       "points": 3
     },
     {
-      "prompt": "O comprador manda um comprovante de Pix e pede que você entregue o produto imediatamente. O que confirma que o dinheiro está disponível?",
+      "prompt": "Helena vende uma pulseira na feira. A pessoa mostra a foto de um comprovante de Pix e quer levar na hora. O que confirma que o dinheiro entrou?",
       "options": [
-        "O valor digitado pelo comprador no aplicativo dele.",
-        "A imagem do comprovante, mesmo sem entrada registrada.",
-        "A entrada registrada no extrato da sua conta.",
-        "O nome do banco escrito no comprovante.",
-        "O limite de crédito disponível para você."
+        "O valor digitado no celular da pessoa.",
+        "A foto do comprovante.",
+        "O Pix no extrato da conta de Helena.",
+        "O limite do cartão de crédito de Helena.",
+        "O nome do banco escrito no comprovante."
       ],
-      "correctAnswer": "A entrada registrada no extrato da sua conta.",
-      "explanation": "Confira o crédito no seu próprio banco. Uma imagem pode representar um agendamento, outro pagamento ou um comprovante inválido.",
+      "correctAnswer": "O Pix no extrato da conta de Helena.",
+      "explanation": "O extrato mostra tudo o que entrou e saiu da conta. Se o Pix não está lá, o dinheiro não chegou.",
       "responseType": "choice",
+      "tema": "Conferir se o Pix entrou",
+      "missao": 2,
+      "feedbackByChoice": {
+        "A foto do comprovante.": "Uma foto pode ser falsa. Também pode ser de um Pix marcado para outro dia.",
+        "O valor digitado no celular da pessoa.": "Digitar o valor não envia o Pix. O dinheiro ainda pode não ter saído.",
+        "O nome do banco escrito no comprovante.": "O nome do banco só diz de onde o dinheiro viria. Não mostra que ele chegou.",
+        "O limite do cartão de crédito de Helena.": "O limite é quanto Helena pode gastar no crédito. Um Pix recebido não aparece ali."
+      },
       "key": "olitef-construtor-simulado-autoral-v3-q02",
       "family": "avaliacao-reservada-construtor-v3-2",
       "reservedForAssessment": true,
@@ -46,11 +62,19 @@
       "points": 3
     },
     {
-      "prompt": "O caixa da turma começou com 56 reais. Entraram mais 13 e saíram 18. Qual é o novo saldo?",
-      "options": ["R$ 38,00", "R$ 51,00", "R$ 31,00", "R$ 25,00", "R$ 69,00"],
-      "correctAnswer": "R$ 51,00",
-      "explanation": "Some a entrada ao saldo inicial e tire o gasto. De 69 reais, restam 51.",
+      "prompt": "Quatro cadernos avulsos custam R$ 9 cada. O kit com quatro custa R$ 30, mais R$ 2 de entrega. Quanto se economiza com o kit?",
+      "options": ["R$ 9", "R$ 4", "R$ 6", "R$ 2", "R$ 32"],
+      "correctAnswer": "R$ 4",
+      "explanation": "Os avulsos custam 4 × 9 = R$ 36. O kit com a entrega custa 30 + 2 = R$ 32. A diferença é 36 − 32 = R$ 4.",
       "responseType": "choice",
+      "tema": "Comparar avulsos e kit com entrega",
+      "missao": 43,
+      "feedbackByChoice": {
+        "R$ 2": "R$ 2 é só o preço da entrega.",
+        "R$ 6": "Você comparou R$ 36 com R$ 30. Faltou somar a entrega ao kit.",
+        "R$ 9": "R$ 9 é o preço de um caderno avulso.",
+        "R$ 32": "Esse é o preço do kit com a entrega. Falta comparar com os avulsos."
+      },
       "key": "olitef-construtor-simulado-autoral-v3-q03",
       "family": "avaliacao-reservada-construtor-v3-3",
       "reservedForAssessment": true,
@@ -59,11 +83,25 @@
       "points": 3
     },
     {
-      "prompt": "Quatro cadernos avulsos custam 9 reais cada. O kit com quatro custa 30 reais mais 2 de entrega. Quanto se economiza com o kit?",
-      "options": ["R$ 9,00", "R$ 32,00", "R$ 6,00", "R$ 4,00", "R$ 2,00"],
-      "correctAnswer": "R$ 4,00",
-      "explanation": "Os avulsos custam 36 reais. Com a entrega, o kit custa 32 reais. A diferença é de 4 reais.",
+      "prompt": "No ano passado, R$ 60 compravam 12 cadernos. Hoje, cada caderno custa R$ 6. O que mudou para quem tem os mesmos R$ 60?",
+      "options": [
+        "Compra 6 cadernos a menos.",
+        "Compra 10 cadernos a menos.",
+        "Compra a mesma quantidade.",
+        "Compra 2 cadernos a menos.",
+        "Compra 2 cadernos a mais."
+      ],
+      "correctAnswer": "Compra 2 cadernos a menos.",
+      "explanation": "Hoje, 60 ÷ 6 = 10 cadernos. Antes eram 12. Quando os preços sobem, o mesmo dinheiro compra menos coisas.",
       "responseType": "choice",
+      "tema": "Quanto o dinheiro ainda compra",
+      "missao": 41,
+      "feedbackByChoice": {
+        "Compra 2 cadernos a mais.": "A diferença é mesmo de 2 cadernos. Mas o preço subiu, e o mesmo dinheiro compra menos.",
+        "Compra a mesma quantidade.": "O dinheiro é o mesmo, mas cada caderno custava R$ 5 e agora custa R$ 6.",
+        "Compra 6 cadernos a menos.": "Seis é o preço de hoje, em reais. Não é a quantidade que faltou.",
+        "Compra 10 cadernos a menos.": "Dez é quanto se compra hoje. Antes eram 12."
+      },
       "key": "olitef-construtor-simulado-autoral-v3-q04",
       "family": "avaliacao-reservada-construtor-v3-4",
       "reservedForAssessment": true,
@@ -72,11 +110,19 @@
       "points": 3
     },
     {
-      "prompt": "Um jogo de 36 reais teve desconto de 7 reais. Debinha pagou com uma nota de 50. Qual foi o troco?",
-      "options": ["R$ 14,00", "R$ 21,00", "R$ 29,00", "R$ 43,00", "R$ 7,00"],
-      "correctAnswer": "R$ 21,00",
-      "explanation": "O preço baixou para 29 reais. Tirando 29 de 50, o troco é de 21 reais.",
+      "prompt": "Um jogo de R$ 36 teve desconto de R$ 7. Debinha pagou com uma nota de R$ 50. Qual foi o troco?",
+      "options": ["R$ 29", "R$ 21", "R$ 43", "R$ 7", "R$ 14"],
+      "correctAnswer": "R$ 21",
+      "explanation": "Com o desconto, o jogo custa 36 − 7 = R$ 29. O troco é 50 − 29 = R$ 21.",
       "responseType": "choice",
+      "tema": "Desconto e troco",
+      "missao": 1,
+      "feedbackByChoice": {
+        "R$ 14": "Você tirou 36 de 50. Faltou o desconto de R$ 7.",
+        "R$ 29": "Esse é o preço com o desconto. Falta tirar de R$ 50.",
+        "R$ 43": "Você tirou 7 de 50. O 7 é o desconto, não o preço.",
+        "R$ 7": "R$ 7 é só o desconto."
+      },
       "key": "olitef-construtor-simulado-autoral-v3-q05",
       "family": "avaliacao-reservada-construtor-v3-5",
       "reservedForAssessment": true,
@@ -85,17 +131,19 @@
       "points": 4
     },
     {
-      "prompt": "Um colega oferece ajuda para pagar um jogo e pede sua senha. Como pedir ajuda sem entregar o controle da conta?",
-      "options": [
-        "Dizer a senha e pedir que ele esqueça.",
-        "Mostrar uma foto do cartão e da senha.",
-        "Escrever a senha no chat da turma.",
-        "Deixar a conta aberta para ele usar depois.",
-        "Chamar um adulto de confiança e manter a senha em segredo."
-      ],
-      "correctAnswer": "Chamar um adulto de confiança e manter a senha em segredo.",
-      "explanation": "Quem conhece a senha pode agir em seu nome. Um adulto pode orientar sem precisar que você conte a senha ao colega.",
+      "prompt": "Uma bola custa R$ 90 à vista. A prazo, são R$ 15 de entrada e mais 4 parcelas de R$ 20. Quanto se paga a mais a prazo?",
+      "options": ["R$ 15", "R$ 20", "R$ 10", "R$ 95", "R$ 5"],
+      "correctAnswer": "R$ 5",
+      "explanation": "As parcelas somam 4 × 20 = R$ 80. Com a entrada, são 80 + 15 = R$ 95. A diferença é 95 − 90 = R$ 5.",
       "responseType": "choice",
+      "tema": "À vista ou em parcelas",
+      "missao": 11,
+      "feedbackByChoice": {
+        "R$ 10": "Você comparou R$ 90 com as parcelas, que somam R$ 80. Faltou a entrada de R$ 15.",
+        "R$ 15": "R$ 15 é só a entrada.",
+        "R$ 20": "R$ 20 é só uma das parcelas.",
+        "R$ 95": "Esse é o total a prazo. Falta comparar com os R$ 90 à vista."
+      },
       "key": "olitef-construtor-simulado-autoral-v3-q06",
       "family": "avaliacao-reservada-construtor-v3-6",
       "reservedForAssessment": true,
@@ -104,11 +152,19 @@
       "points": 4
     },
     {
-      "prompt": "A turma quer juntar 63 reais. Já tem 27 e guarda 9 no fim de cada semana, exceto na segunda semana, quando não guarda nada. Em quantas semanas alcança a meta?",
-      "options": ["5 semanas", "2 semanas", "4 semanas", "3 semanas", "7 semanas"],
-      "correctAnswer": "5 semanas",
-      "explanation": "Faltam 36 reais. Os quatro depósitos de 9 acontecem nas semanas 1, 3, 4 e 5.",
+      "prompt": "A turma tem R$ 56 no caixa e separou R$ 18 para a tinta. Também vai comprar madeira por R$ 31, mais a entrega. Quanto a entrega pode custar, no máximo, sem mexer no dinheiro da tinta?",
+      "options": ["R$ 7", "R$ 18", "R$ 31", "R$ 25", "R$ 38"],
+      "correctAnswer": "R$ 7",
+      "explanation": "Sem o dinheiro da tinta, restam 56 − 18 = R$ 38. Depois da madeira, 38 − 31 = R$ 7.",
       "responseType": "choice",
+      "tema": "Quanto sobra depois da reserva",
+      "missao": 15,
+      "feedbackByChoice": {
+        "R$ 18": "R$ 18 é o dinheiro separado para a tinta.",
+        "R$ 25": "Você tirou só a madeira. Os R$ 18 da tinta também não podem ser usados.",
+        "R$ 31": "R$ 31 é o preço da madeira.",
+        "R$ 38": "R$ 38 é o que resta depois da tinta. Falta pagar a madeira."
+      },
       "key": "olitef-construtor-simulado-autoral-v3-q07",
       "family": "avaliacao-reservada-construtor-v3-7",
       "reservedForAssessment": true,
@@ -117,11 +173,19 @@
       "points": 5
     },
     {
-      "prompt": "Dos 56 reais do caixa, 18 estão reservados para tinta. A madeira custa 31 reais. Quanto pode custar a entrega, no máximo, para a turma manter a reserva e comprar a madeira?",
-      "options": ["R$ 7,00", "R$ 18,00", "R$ 25,00", "R$ 38,00", "R$ 31,00"],
-      "correctAnswer": "R$ 7,00",
-      "explanation": "Restam 38 reais para a madeira e a entrega. Depois dos 31 da madeira, sobram 7 reais.",
+      "prompt": "Júlio emprestou R$ 200. Todo mês, ele recebe 5% de juros simples sobre esse valor. Quanto recebe só de juros em 3 meses?",
+      "options": ["R$ 30", "R$ 10", "R$ 15", "R$ 230", "R$ 210"],
+      "correctAnswer": "R$ 30",
+      "explanation": "10% de R$ 200 são R$ 20. Então 5%, que é a metade, são R$ 10. Nos juros simples, o valor é igual todo mês: 3 × 10 = R$ 30.",
       "responseType": "choice",
+      "tema": "Juros simples",
+      "missao": 9,
+      "feedbackByChoice": {
+        "R$ 10": "R$ 10 são os juros de um mês. São 3 meses.",
+        "R$ 15": "Você fez 3 × 5. Mas 5% de R$ 200 são R$ 10, não R$ 5.",
+        "R$ 210": "Aqui estão os R$ 200 e os juros de um mês. A pergunta pede só os juros, de 3 meses.",
+        "R$ 230": "Aqui entraram os R$ 200 emprestados. A pergunta pede só os juros."
+      },
       "key": "olitef-construtor-simulado-autoral-v3-q08",
       "family": "avaliacao-reservada-construtor-v3-8",
       "reservedForAssessment": true,
@@ -130,17 +194,25 @@
       "points": 5
     },
     {
-      "prompt": "A turma compara dois papéis. Um é um título público federal e o outro é um CDB de um banco. Em qual deles a pessoa empresta ao governo federal?",
+      "prompt": "Júlio tem um título do Tesouro e um CDB de um banco. Em qual deles o dinheiro emprestado vai para o governo?",
       "options": [
         "Nos dois, porque valem em reais.",
-        "No título público federal.",
-        "Só no papel com o prazo mais longo.",
-        "Em nenhum, porque os dois podem aparecer no banco.",
+        "No título do Tesouro.",
+        "Em nenhum dos dois.",
+        "No que tiver o prazo mais longo.",
         "No CDB."
       ],
-      "correctAnswer": "No título público federal.",
-      "explanation": "O governo federal emite o título público federal. O banco emite o CDB.",
+      "correctAnswer": "No título do Tesouro.",
+      "explanation": "Quem compra um título do Tesouro empresta ao governo federal. Quem compra um CDB empresta ao banco.",
       "responseType": "choice",
+      "tema": "Título público e CDB",
+      "missao": 20,
+      "feedbackByChoice": {
+        "No CDB.": "Quem compra um CDB empresta ao banco, não ao governo.",
+        "Nos dois, porque valem em reais.": "Os dois valem em reais, mas cada um empresta para alguém diferente.",
+        "No que tiver o prazo mais longo.": "O prazo diz quando o dinheiro volta. Não diz quem ficou com ele.",
+        "Em nenhum dos dois.": "Um deles é um empréstimo ao governo federal: o que é do Tesouro."
+      },
       "key": "olitef-construtor-simulado-autoral-v3-q09",
       "family": "avaliacao-reservada-construtor-v3-9",
       "reservedForAssessment": true,
@@ -149,17 +221,25 @@
       "points": 3
     },
     {
-      "prompt": "Uma ficha do banco diz que o dinheiro só pode ser retirado na sexta. A turma precisa dele na quinta. O que acontece?",
+      "prompt": "Um anúncio promete dobrar o dinheiro até amanhã e pede segredo. O que fazer?",
       "options": [
-        "Basta pedir na quinta para receber antes.",
-        "O valor dobra para cobrir a espera.",
-        "O prazo começa a valer só depois de quinta.",
-        "Esse dinheiro fica disponível tarde demais.",
-        "O dinheiro fica disponível assim que a turma faz planos."
+        "Pagar pouco, só para testar.",
+        "Pagar logo, antes que a oferta acabe.",
+        "Ver se o anúncio tem muitas curtidas.",
+        "Não pagar nada e contar para a família.",
+        "Aceitar, se aparecer o nome de um banco."
       ],
-      "correctAnswer": "Esse dinheiro fica disponível tarde demais.",
-      "explanation": "A turma precisa pagar antes do dia permitido para a retirada.",
+      "correctAnswer": "Não pagar nada e contar para a família.",
+      "explanation": "Ganho alto demais, pressa e segredo são sinais de golpe. Investimento de verdade não promete dobrar o dinheiro em um dia.",
       "responseType": "choice",
+      "tema": "Sinais de golpe",
+      "missao": 25,
+      "feedbackByChoice": {
+        "Pagar pouco, só para testar.": "Quem paga pouco também perde. E o golpista costuma pedir mais depois.",
+        "Pagar logo, antes que a oferta acabe.": "A pressa faz parte do golpe: ela não deixa você pensar.",
+        "Ver se o anúncio tem muitas curtidas.": "Curtidas podem ser compradas. Elas não provam que a oferta é verdadeira.",
+        "Aceitar, se aparecer o nome de um banco.": "Qualquer pessoa pode copiar o nome e a marca de um banco."
+      },
       "key": "olitef-construtor-simulado-autoral-v3-q10",
       "family": "avaliacao-reservada-construtor-v3-10",
       "reservedForAssessment": true,
@@ -168,17 +248,25 @@
       "points": 3
     },
     {
-      "prompt": "Uma ficha promete pagar dez moedas no fim do jogo. Outra paga duas por rodada durante quatro rodadas. Qual entrega mais até o final, se as regras forem cumpridas?",
+      "prompt": "Helena depositou R$ 100 na poupança no dia 5. No dia 2 do mês seguinte, tirou tudo. O que aconteceu com o rendimento desse mês?",
       "options": [
-        "A primeira, com duas moedas a mais.",
-        "A segunda, com duas moedas a mais.",
-        "A primeira, com oito a mais.",
-        "A segunda, com quatro a mais.",
-        "As duas entregam dez."
+        "Não recebeu, pois faltou chegar ao dia 5.",
+        "Recebeu o rendimento inteiro.",
+        "Recebeu no dia em que tirou o dinheiro.",
+        "Vai receber no dia 5, mesmo sem saldo.",
+        "Recebeu metade do rendimento."
       ],
-      "correctAnswer": "A primeira, com duas moedas a mais.",
-      "explanation": "Duas moedas em quatro rodadas dão oito. A primeira entrega dez, duas a mais.",
+      "correctAnswer": "Não recebeu, pois faltou chegar ao dia 5.",
+      "explanation": "O rendimento da poupança entra no dia do aniversário do depósito. Aqui, é o dia 5. Helena tirou o dinheiro três dias antes.",
       "responseType": "choice",
+      "tema": "Dia do rendimento da poupança",
+      "missao": 29,
+      "feedbackByChoice": {
+        "Recebeu o rendimento inteiro.": "O rendimento só entra quando o depósito completa um mês, no dia 5.",
+        "Recebeu metade do rendimento.": "A poupança não paga uma parte do mês. Antes do dia 5, não entra nada.",
+        "Recebeu no dia em que tirou o dinheiro.": "Tirar o dinheiro não faz o rendimento entrar. O que conta é chegar ao dia 5.",
+        "Vai receber no dia 5, mesmo sem saldo.": "No dia 5, a conta já está vazia. Sem dinheiro na conta, não há rendimento."
+      },
       "key": "olitef-construtor-simulado-autoral-v3-q11",
       "family": "avaliacao-reservada-construtor-v3-11",
       "reservedForAssessment": true,
@@ -187,17 +275,19 @@
       "points": 3
     },
     {
-      "prompt": "Um anúncio diz que o dinheiro vai dobrar amanhã e pede segredo. Como investigar com segurança?",
-      "options": [
-        "Decidir pelo número de curtidas.",
-        "Mandar o anúncio a todos os colegas.",
-        "Aceitar se o nome parecer conhecido.",
-        "Pagar pouco para testar a promessa.",
-        "Mostrar o anúncio a um adulto de confiança antes de fazer qualquer pagamento."
-      ],
-      "correctAnswer": "Mostrar o anúncio a um adulto de confiança antes de fazer qualquer pagamento.",
-      "explanation": "Pressa, segredo e promessa de ganho fácil são sinais de alerta.",
+      "prompt": "O investimento A rende 8% ao ano. O B rende 100% do CDI. O C rende o IPCA mais 3% ao ano. Em qual deles já se conhece a taxa inteira no dia da aplicação?",
+      "options": ["Só no C.", "No A e no C.", "Nos três.", "Só no B.", "Só no A."],
+      "correctAnswer": "Só no A.",
+      "explanation": "No A, os 8% já estão combinados: ele é prefixado. O B depende do CDI, e o C depende do IPCA. Os dois mudam com o tempo.",
       "responseType": "choice",
+      "tema": "Taxa que já se conhece",
+      "missao": 17,
+      "feedbackByChoice": {
+        "Só no B.": "O CDI muda com o tempo. Hoje ninguém sabe quanto ele vai ser.",
+        "Só no C.": "Os 3% já são conhecidos. Mas o IPCA, que mede os preços, ainda vai mudar.",
+        "No A e no C.": "No C, só uma parte é conhecida: os 3%. O IPCA ainda vai mudar.",
+        "Nos três.": "O CDI e o IPCA mudam com o tempo. Só uma das três taxas já está pronta."
+      },
       "key": "olitef-construtor-simulado-autoral-v3-q12",
       "family": "avaliacao-reservada-construtor-v3-12",
       "reservedForAssessment": true,
@@ -206,11 +296,19 @@
       "points": 4
     },
     {
-      "prompt": "Uma placa diz que a proteção do jogo cobre fichas perdidas até cinco moedas. Perderam-se oito. Quantas ficam fora da proteção?",
-      "options": ["Oito moedas.", "Nenhuma moeda.", "Cinco moedas.", "Três moedas.", "Uma moeda."],
-      "correctAnswer": "Três moedas.",
-      "explanation": "A proteção cobre cinco das oito moedas. Ainda faltam três.",
+      "prompt": "Júlio tem R$ 200 mil em um CDB do Banco Sol e R$ 100 mil em outro CDB do mesmo banco. O FGC protege até R$ 250 mil de cada pessoa em cada grupo de bancos. Sem contar os juros, quanto fica de fora?",
+      "options": ["R$ 100 mil", "R$ 300 mil", "R$ 0", "R$ 50 mil", "R$ 250 mil"],
+      "correctAnswer": "R$ 50 mil",
+      "explanation": "Os dois CDBs são do mesmo banco e se somam: 200 + 100 = R$ 300 mil. O FGC protege R$ 250 mil. Ficam de fora 300 − 250 = R$ 50 mil.",
       "responseType": "choice",
+      "tema": "Limite da proteção",
+      "missao": 22,
+      "feedbackByChoice": {
+        "R$ 0": "Cada CDB cabe no limite. Mas os dois são do mesmo banco, e o limite vale para a soma.",
+        "R$ 100 mil": "O segundo CDB não fica todo de fora. R$ 50 mil dele ainda cabem no limite.",
+        "R$ 250 mil": "Essa é a parte protegida. A pergunta pede o que fica de fora.",
+        "R$ 300 mil": "Esse é o total dos dois CDBs. A maior parte está protegida."
+      },
       "key": "olitef-construtor-simulado-autoral-v3-q13",
       "family": "avaliacao-reservada-construtor-v3-13",
       "reservedForAssessment": true,
@@ -219,17 +317,25 @@
       "points": 5
     },
     {
-      "prompt": "Na simulação da turma, quem compra uma ação vira dono de uma pequena parte da loja. Se a loja perde clientes, o que pode acontecer com o valor da ação?",
+      "prompt": "Júlio comprou ações de uma loja. Agora a loja está perdendo muitos clientes. O que pode acontecer com o preço dessas ações?",
       "options": [
+        "Não muda, pois a ação já foi comprada.",
         "Fica igual ao preço de um produto da loja.",
-        "Passa a valer sempre o dobro.",
-        "Aumenta toda vez que se perde um cliente.",
-        "A loja tem de devolver o preço inicial.",
-        "Pode cair se as pessoas esperarem vendas menores."
+        "Sobe, pois sobram mais produtos na loja.",
+        "Volta ao preço da compra, pois a loja garante.",
+        "Pode cair, pois a loja deve vender menos."
       ],
-      "correctAnswer": "Pode cair se as pessoas esperarem vendas menores.",
-      "explanation": "Uma ação representa uma parte da empresa e seu preço pode subir ou cair.",
+      "correctAnswer": "Pode cair, pois a loja deve vender menos.",
+      "explanation": "Quem compra ação vira sócio, dono de uma pequena parte. Se a loja vai mal, menos gente quer a ação, e o preço pode cair.",
       "responseType": "choice",
+      "tema": "O preço da ação pode cair",
+      "missao": 23,
+      "feedbackByChoice": {
+        "Não muda, pois a ação já foi comprada.": "Comprar não prende o preço. Ele muda conforme as pessoas compram e vendem a ação.",
+        "Sobe, pois sobram mais produtos na loja.": "Produto parado não ajuda a loja. Vendendo menos, ela costuma ganhar menos.",
+        "Fica igual ao preço de um produto da loja.": "O preço da ação não é o preço do que a loja vende. São coisas diferentes.",
+        "Volta ao preço da compra, pois a loja garante.": "A loja não garante o preço. Quem compra ação pode perder dinheiro."
+      },
       "key": "olitef-construtor-simulado-autoral-v3-q14",
       "family": "avaliacao-reservada-construtor-v3-14",
       "reservedForAssessment": true,
@@ -238,17 +344,25 @@
       "points": 3
     },
     {
-      "prompt": "O índice acompanha uma cesta de ações. Hoje ele subiu, mas uma das ações caiu. Como isso é possível?",
+      "prompt": "O Ibovespa mostra como anda um grupo de ações da bolsa. Hoje ele subiu, mas uma ação do grupo caiu. Como isso é possível?",
       "options": [
-        "Uma ação que cai sai da cesta na hora.",
-        "O índice mostra quanto cada loja vendeu.",
-        "Outras ações da cesta podem ter subido o bastante.",
-        "O índice mede só a ação que caiu.",
-        "Todas as ações precisam mudar do mesmo jeito."
+        "O Ibovespa mede só a ação que mais subiu.",
+        "É um engano, pois todas mudam juntas.",
+        "Outras ações do grupo subiram o bastante.",
+        "A ação que caiu saiu do grupo na hora.",
+        "O Ibovespa mede quanto cada loja vendeu."
       ],
-      "correctAnswer": "Outras ações da cesta podem ter subido o bastante.",
-      "explanation": "O índice reúne os resultados de várias ações. Uma delas pode ir na direção oposta ao conjunto.",
+      "correctAnswer": "Outras ações do grupo subiram o bastante.",
+      "explanation": "O Ibovespa junta o resultado de muitas ações. Se as que subiram pesam mais que a que caiu, ele sobe.",
       "responseType": "choice",
+      "tema": "O índice é uma cesta de ações",
+      "missao": 24,
+      "feedbackByChoice": {
+        "A ação que caiu saiu do grupo na hora.": "O grupo só é revisto de tempos em tempos. Cair um dia não tira a ação dele.",
+        "O Ibovespa mede quanto cada loja vendeu.": "Ele olha o preço das ações. Não olha as vendas das lojas.",
+        "O Ibovespa mede só a ação que mais subiu.": "Ele junta muitas ações. Cada uma conta uma parte no resultado.",
+        "É um engano, pois todas mudam juntas.": "Cada ação tem o seu preço. No mesmo dia, umas sobem e outras caem."
+      },
       "key": "olitef-construtor-simulado-autoral-v3-q15",
       "family": "avaliacao-reservada-construtor-v3-15",
       "reservedForAssessment": true,

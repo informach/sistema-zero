@@ -86,7 +86,7 @@ export function advancedChart(
   a,
   b,
   bars,
-  { btn, title, pr, ico, pic, range, strip, exchange = null },
+  { btn, title, pr, ico, pic, range, strip, exchange = null, carteira = false },
 ) {
   function proportion(left, right, captionA, captionB, goal, fmt = M) {
     const top = Math.max(1, left, right, goal)
@@ -211,7 +211,7 @@ export function advancedChart(
         '</span><span>Antes da TR</span></div></section>'
       )
     }
-    if (n === 22 || n === 37) {
+    if (n === 22 || (n === 37 && !carteira)) {
       const split = n === 37 && r,
         limit = 250
       const bar = (k, v) =>
@@ -293,13 +293,17 @@ export function advancedChart(
       '</small></div></div>'
     )
   }
-  if (n === 8 || n === 48)
+  if (n === 8 || n === 48) {
+    // Na 2ª rodada do jogo 48, a queda vem antes da alta.
+    const antes = n === 48 && r
     return (
       '<div class="prices">' +
       [
         ['Início', a[2]],
-        ['Após a alta', b[2]],
-        ['Após a queda', M(b[1] * (1 - y / 100))],
+        [antes ? 'Após a queda' : 'Após a alta', b[2]],
+        antes
+          ? ['Após a alta', M(b[1] * (1 + y / 100))]
+          : ['Após a queda', M(b[1] * (1 - y / 100))],
       ]
         .map(
           ([k, v], i) =>
@@ -308,6 +312,7 @@ export function advancedChart(
         .join('') +
       '</div>'
     )
+  }
   if (n === 46)
     return (
       '<div class="deadlines"><div>' +

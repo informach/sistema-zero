@@ -7,7 +7,7 @@ Escolher o que vai ser criado, em poucos passos, e abrir a ferramenta.
 1. A pergunta, no alto da janela
 2. Em que passo a pessoa está
 3. As escolhas em cartões, com a primeira já marcada
-4. Voltar e o botão amarelo
+4. O botão amarelo e, depois, Voltar
 
 ## O que muda por faixa
 

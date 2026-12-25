@@ -7,33 +7,9 @@ import { useRouter } from 'next/navigation'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { KidsAccessUnavailable } from '@/components/kids/kids-access-unavailable'
 import { faixaDeComputacao, type Item, mapaDeComputacao, type Nivel } from './catalogo'
-import { carregarTela } from './tela'
+import { carregarTela, nomeDaBiblioteca } from './tela'
 import { conectar } from './tentativas'
 
-const nomes: Record<Nivel, string> = {
-  'realizador-basico': 'Realizador · Básico',
-  'realizador-intermediario': 'Realizador · Intermediário',
-  'realizador-avancado': 'Realizador · Avançado',
-
-  'visionario-avancado': 'Visionário · Avançado',
-  'visionario-intermediario': 'Visionário · Intermediário',
-  'visionario-basico': 'Visionário · Básico',
-  'arquiteto-avancado': 'Arquiteto · Avançado',
-  'arquiteto-intermediario': 'Arquiteto · Intermediário',
-  'arquiteto-basico': 'Arquiteto · Básico',
-  'inventor-intermediario': 'Inventor · Intermediário',
-  'inventor-avancado': 'Inventor · Avançado',
-  'inventor-basico': 'Inventor · Básico',
-  basico: 'Faísca · Básico',
-  intermediario: 'Faísca · Intermediário',
-  avancado: 'Faísca · Avançado',
-  'explorador-basico': 'Explorador · Básico',
-  'explorador-intermediario': 'Explorador · Intermediário',
-  'explorador-avancado': 'Explorador · Avançado',
-  'construtor-basico': 'Construtor · Básico',
-  'construtor-avancado': 'Construtor · Avançado',
-  'construtor-intermediario': 'Construtor · Intermediário',
-}
 const arquivos: Partial<Record<Nivel, string>> = {
   'realizador-basico': 'Realizador-basico',
   'realizador-intermediario': 'Realizador-intermediario',
@@ -54,18 +30,21 @@ export function MapaComputacao({
   items,
   library,
   subject,
+  jogo = null,
   voltar,
 }: {
   items: Item[]
   library: string
   subject: string
+  /** O mapa abre direto neste jogo (1, 2, 3…): o "Treinar" do simulado. */
+  jogo?: number | null
   voltar: string
 }) {
   const nivel = mapaDeComputacao(items)
-  const active = useRef<{ id: number; port: MessagePort } | null>(null)
+  const active = useRef<{ id: number; port: MessagePort; partes: number[] } | null>(null)
   const onPart = useCallback((index: number) => {
     const request = active.current
-    request?.port.postMessage({ type: 'voice', id: request.id, index })
+    request?.port.postMessage({ type: 'voice', id: request.id, index: request.partes[index] })
   }, [])
   const voice = useNarracaoZappy(false, onPart)
   const narracao = voice.hospedada && voice.temVoz
@@ -152,20 +131,18 @@ export function MapaComputacao({
         }
         if (data.type === 'narrate') {
           const { texts, id } = data
-          if (
-            !narracao ||
-            !Number.isSafeInteger(id) ||
-            !Array.isArray(texts) ||
-            !texts.length ||
-            texts.length > 8 ||
-            !texts.every((t) => falas.has(t))
-          ) {
+          const textos: unknown[] = Array.isArray(texts) && texts.length <= 40 ? texts : []
+          // O que não é texto do jogo fica de fora, e o resto da fala continua.
+          const partes = textos.flatMap((t, i) =>
+            typeof t === 'string' && falas.has(t) ? [i] : [],
+          )
+          if (!narracao || !Number.isSafeInteger(id) || !partes.length) {
             channel.port1.postMessage({ type: 'voice', id, done: true })
             return
           }
-          active.current = { id, port: channel.port1 }
+          active.current = { id, port: channel.port1, partes }
           setRequest(id)
-          latest.current.falar(texts)
+          latest.current.falar(partes.map((i) => String(textos[i])))
           return
         }
         const mostra = nivel === 'arquiteto-avancado'
@@ -280,7 +257,7 @@ export function MapaComputacao({
                     ? data.game === 0
                       ? 'Meu-piso.png'
                       : data.game === 6
-                        ? 'Tirinha-de-Joana.png'
+                        ? 'Tirinha-da-Helena.png'
                         : 'Guia-do-visitante.png'
                     : nivel === 'construtor-intermediario'
                       ? 'Creditos-do-mural.png'
@@ -391,6 +368,7 @@ export function MapaComputacao({
             drafts,
             storage,
             narracao,
+            jogo: jogo && items[jogo - 1] ? jogo - 1 : null,
           },
           '*',
           [channel.port2],
@@ -411,7 +389,7 @@ export function MapaComputacao({
       channel.port1.close()
       channel.port2.close()
     }
-  }, [items, library, subject, failure, router, voltar, narracao, fallback, nivel])
+  }, [items, library, subject, failure, router, voltar, narracao, fallback, nivel, jogo])
   if (failure)
     return (
       <KidsAccessUnavailable
@@ -459,7 +437,7 @@ export function MapaComputacao({
       <iframe
         ref={frame}
         sandbox="allow-scripts"
-        title={nivel ? 'Computação · ' + nomes[nivel] : 'Computação'}
+        title={nivel ? nomeDaBiblioteca(nivel).title : 'Computação'}
         className={`w-full border-0 ${pronto ? 'block' : 'invisible absolute inset-0'} ${telaCheia ? 'h-dvh' : 'h-[calc(100dvh-9.5rem)] md:h-dvh'} ${nivel?.startsWith('realizador-') || nivel?.startsWith('visionario-') || nivel?.startsWith('arquiteto-') || nivel?.startsWith('inventor-') || nivel?.startsWith('construtor-') || nivel === 'explorador-avancado' ? 'portrait:min-h-[568px] landscape:min-h-[320px]' : ''}`}
       />
     </div>

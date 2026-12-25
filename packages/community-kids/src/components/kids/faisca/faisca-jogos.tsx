@@ -82,6 +82,7 @@ import {
   ListOrdered,
   type LucideIcon,
   Map as MapIcon,
+  MessageCircleQuestion,
   Moon,
   Network,
   Package,
@@ -222,6 +223,7 @@ export const MECANICA_ICONE: Readonly<Record<FaiscaGameMechanic, LucideIcon>> = 
   aula_financas: Coins,
   aula_exp_financas: Coins,
   aula_exp_ano: Shapes,
+  pergunta: MessageCircleQuestion,
   aula_ct_financas: Coins,
   fin_realizador: Coins,
   fin_visionario: Coins,
@@ -375,7 +377,7 @@ export function faiscaGameMechanic(content: LearnerActivityContent): FaiscaGameM
   return mechanic
 }
 
-/** A rodada que é um cartão de desafio (a figura parada e as alternativas A–E). */
+/** A rodada que é um cartão de desafio (a figura parada e as alternativas com letra). */
 function rodadaCartao(step: LearnerActivityContent['steps'][number]): boolean {
   return (
     step.workspace.kind === 'interactive' &&
@@ -522,9 +524,9 @@ export function FaiscaAdultoConteudo({
         </ul>
         {cartoes ? (
           <p>
-            A última rodada é um cartão de desafio, como nas provas: uma figura e cinco alternativas
-            (A a E). Tocar numa alternativa já responde. O Testar no brinquedo abre a mesma
-            brincadeira para experimentar antes; conta como uma ajuda.
+            A última rodada é um cartão de desafio, como nas provas: uma figura e as alternativas
+            com letra. Tocar numa alternativa já responde. O botão Testar abre a mesma brincadeira
+            para experimentar antes; conta como uma ajuda.
           </p>
         ) : null}
       </section>
@@ -753,7 +755,8 @@ export function FaiscaJogoAbertura({
               className="m-0 flex list-none items-center gap-1.5 p-0"
             >
               {content.steps.map((step, index) => {
-                const rotulo = pagina?.rodadas[index] ?? (rodadaCartao(step) ? 'Cartão A–E' : null)
+                const rotulo =
+                  pagina?.rodadas[index] ?? (rodadaCartao(step) ? 'Cartão de desafio' : null)
                 return (
                   <li
                     key={step.id}

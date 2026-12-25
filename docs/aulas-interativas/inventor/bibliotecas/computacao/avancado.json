@@ -8,7 +8,12 @@
     "slug": "computacao-inventor-avancado",
     "title": "Computação • Inventor • Avançado",
     "description": "Horta em Rede para 11 e 12 anos. Programe a chuva e a rega, transmita mensagens, investigue o destino dos sensores e produza um boletim acessível.",
-    "curriculumFramework": "BNCC"
+    "curriculumFramework": "BNCC",
+    "learner": {
+      "title": "Horta em Rede",
+      "invitation": "Programe a chuva, leia o sensor e publique o boletim da horta.",
+      "label": "Computação · 3 de 3"
+    }
   },
   "activities": [
     {
@@ -115,7 +120,7 @@
                     "version": 1,
                     "prompt": "Da nuvem ao chão Crie uma gota, faça a queda e retire só o que chegou ao chão. Monte o programa com três blocos.",
                     "hints": [
-                      "Minha hipótese é que a gota vai se acumular se eu só criar e mover. Experimente cada bloco e confira o chão."
+                      "Rode só com criar e descer. O que acontece com as gotas no chão? Falta uma rotina para resolver isso."
                     ],
                     "kind": "choice",
                     "config": {
@@ -133,7 +138,7 @@
                     "solution": {
                       "answerId": "cycle",
                       "feedbackByChoiceId": {
-                        "other": "Minha hipótese é que a gota vai se acumular se eu só criar e mover. Experimente cada bloco e confira o chão."
+                        "other": "Rode só com criar e descer. O que acontece com as gotas no chão? Falta uma rotina para resolver isso."
                       },
                       "explanation": "As três rotinas funcionam juntas. A gota apareceu, desceu e saiu ao chegar ao chão."
                     }
@@ -312,12 +317,12 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Os dados são simulados. O limite de 40% pertence a este experimento. O estudante integra a regra de chuva à de umidade e compara as previsões. Em uma extensão opcional, observe como incorpora uma sugestão real e explica o efeito.",
+          "Os dados são simulados. O limite de 40% pertence a este experimento. O estudante testa a sugestão de um ajudante de IA, corrige a regra e compara as previsões.",
           "Por que guardar os dados de cada canteiro? Qual teste mostra o efeito de incluir a previsão de chuva?"
         ],
         "professionalGuidance": [
           "Representar os canteiros por fichas, programar a rega e testar o efeito de combinar a umidade com a chuva.",
-          "Os dados são simulados. O limite de 40% pertence a este experimento. O estudante integra a regra de chuva à de umidade e compara as previsões. Em uma extensão opcional, observe como incorpora uma sugestão real e explica o efeito.",
+          "Os dados são simulados. O limite de 40% pertence a este experimento. O estudante testa a sugestão de um ajudante de IA, corrige a regra e compara as previsões.",
           "Por que guardar os dados de cada canteiro? Qual teste mostra o efeito de incluir a previsão de chuva?"
         ],
         "variants": [
@@ -350,7 +355,7 @@
                     "version": 1,
                     "prompt": "Fichas do solo Monte uma ficha para cada canteiro. Escolha os dois campos que ligam o local à umidade.",
                     "hints": [
-                      "Se eu guardar só a média, não sei onde regar. Preciso do nome do canteiro e de sua medida."
+                      "Pense em quem vai abrir a água. Que duas informações essa pessoa precisa ler na ficha?"
                     ],
                     "kind": "choice",
                     "config": {
@@ -368,7 +373,7 @@
                     "solution": {
                       "answerId": "record",
                       "feedbackByChoiceId": {
-                        "other": "Se eu guardar só a média, não sei onde regar. Preciso do nome do canteiro e de sua medida."
+                        "other": "Pense em quem vai abrir a água. Que duas informações essa pessoa precisa ler na ficha?"
                       },
                       "explanation": "A lista de fichas mantém cada leitura ligada ao canteiro certo."
                     }
@@ -421,15 +426,15 @@
               },
               {
                 "key": "rodada-3",
-                "title": "Rega sem desperdício",
+                "title": "Teste a sugestão",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Rega sem desperdício Regue só abaixo de 40% e pule os canteiros com chuva. Escolha uma regra e preveja onde a válvula vai abrir.",
+                    "prompt": "Teste a sugestão Um ajudante de IA sugeriu: “abra se estiver abaixo de 40% OU sem chuva”. Vamos regar só terra seca e sem chuva. Escolha a regra e preveja onde a válvula abre.",
                     "hints": [
-                      "Leia os dois dados de cada ficha. C está seco, mas já recebe chuva. B não está abaixo do limite."
+                      "Aplique a regra em cada ficha. Quem passa com OU? E quem passa com E?"
                     ],
                     "kind": "choice",
                     "config": {
@@ -451,10 +456,10 @@
                     "solution": {
                       "answerId": "only-a",
                       "feedbackByChoiceId": {
-                        "or": "Leia os dois dados de cada ficha. C está seco, mas já recebe chuva. B não está abaixo do limite.",
-                        "other": "Leia os dois dados de cada ficha. C está seco, mas já recebe chuva. B não está abaixo do limite."
+                        "or": "Aplique a regra em cada ficha. Quem passa com OU? E quem passa com E?",
+                        "other": "Aplique a regra em cada ficha. Quem passa com OU? E quem passa com E?"
                       },
-                      "explanation": "A recebeu água. B já estava no limite e C recebeu chuva. A regra nova evitou uma rega desnecessária."
+                      "explanation": "A recebeu água. B já estava no limite e C recebeu chuva. A sugestão da IA parecia boa, e o teste mostrou a falha."
                     }
                   }
                 },
@@ -485,7 +490,7 @@
                 "to": "advanced"
               },
               "status": "reviewed",
-              "rationale": "Os dados são simulados. O limite de 40% pertence a este experimento. O estudante integra a regra de chuva à de umidade e compara as previsões. Em uma extensão opcional, observe como incorpora uma sugestão real e explica o efeito.",
+              "rationale": "Os dados são simulados. O limite de 40% pertence a este experimento. O estudante testa a sugestão de um ajudante de IA, corrige a regra e compara as previsões.",
               "objective": "Representar os canteiros por fichas, programar a rega e testar o efeito de combinar a umidade com a chuva.",
               "prerequisites": [
                 "Ler instruções curtas, comparar informações e somar números naturais pequenos."
@@ -552,12 +557,12 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "O estudante pode simular a transmissão com cartões. Basta numerar as partes, conferir o identificador e testar a perda da última confirmação.",
+          "O estudante lê o código do envio e a posição de cada parte, pede só o que falta e testa a perda da última confirmação.",
           "Como saber se faltou uma parte ou se a mensagem chegou e só a confirmação se perdeu?"
         ],
         "professionalGuidance": [
           "Aplicar regras de identificação, ordem, reenvio e confirmação para que uma mensagem produza apenas uma rega.",
-          "O estudante pode simular a transmissão com cartões. Basta numerar as partes, conferir o identificador e testar a perda da última confirmação.",
+          "O estudante lê o código do envio e a posição de cada parte, pede só o que falta e testa a perda da última confirmação.",
           "Como saber se faltou uma parte ou se a mensagem chegou e só a confirmação se perdeu?"
         ],
         "variants": [
@@ -625,34 +630,37 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma parte sumiu Chegaram dois pacotes H8. Selecione o que falta e faça um pedido de reenvio ao transmissor.",
-                    "hints": [
-                      "O receptor já tem o primeiro e o terceiro pacotes. Peça a parte ausente do mesmo envio."
-                    ],
+                    "prompt": "Uma parte sumiu O envio H8 tem cinco partes, e cinco pacotes chegaram fora de ordem. Mesmo assim, a mensagem não abre. O que pedir de volta?",
+                    "hints": ["Leia o código antes da posição. Todos os pacotes são do envio H8?"],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "other",
-                          "label": "Pedir H7"
+                          "label": "Pedir H7, parte 3"
                         },
                         {
                           "id": "duplicate",
-                          "label": "Pedir H8, parte 3"
+                          "label": "Pedir H8, parte 5"
                         },
                         {
                           "id": "missing",
-                          "label": "Pedir H8, parte 2"
+                          "label": "Pedir H8, parte 3"
+                        },
+                        {
+                          "id": "none",
+                          "label": "Não pedir nada, porque chegaram cinco pacotes"
                         }
                       ]
                     },
                     "solution": {
                       "answerId": "missing",
                       "feedbackByChoiceId": {
-                        "other": "O receptor já tem o primeiro e o terceiro pacotes. Peça a parte ausente do mesmo envio.",
-                        "duplicate": "O receptor já tem o primeiro e o terceiro pacotes. Peça a parte ausente do mesmo envio."
+                        "other": "Leia o código antes da posição. Todos os pacotes são do envio H8?",
+                        "duplicate": "Leia o código antes da posição. Todos os pacotes são do envio H8?",
+                        "none": "Leia o código antes da posição. Todos os pacotes são do envio H8?"
                       },
-                      "explanation": "O transmissor reenviou só H8, parte dois. O receptor completou a mensagem e pode confirmar."
+                      "explanation": "Um dos cinco era do envio H7. O transmissor reenviou H8, parte três, e a mensagem ficou completa."
                     }
                   }
                 },
@@ -725,7 +733,7 @@
                 "to": "advanced"
               },
               "status": "reviewed",
-              "rationale": "O estudante pode simular a transmissão com cartões. Basta numerar as partes, conferir o identificador e testar a perda da última confirmação.",
+              "rationale": "O estudante lê o código do envio e a posição de cada parte, pede só o que falta e testa a perda da última confirmação.",
               "objective": "Aplicar regras de identificação, ordem, reenvio e confirmação para que uma mensagem produza apenas uma rega.",
               "prerequisites": [
                 "Ler instruções curtas, comparar informações e somar números naturais pequenos."
@@ -1032,13 +1040,13 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Os pontos do exercício são fictícios. Como extensão opcional com um adulto, consultem um localizador de verdade, confirmem o material aceito e anotem o ponto público, a fonte e a data. Não informem o endereço da criança nem manuseiem pilhas danificadas.",
-          "Qual ponto da simulação aceita o material? Como conferir essa informação em uma fonte oficial com um adulto?"
+          "Os pontos do exercício são fictícios. A criança compara quem publicou, quando publicou e que materiais cada ponto aceita. A pesquisa extra é opcional.",
+          "Qual ponto da simulação aceita o material? Como conferir essa informação em uma fonte oficial?"
         ],
         "professionalGuidance": [
           "Distinguir reúso e coleta, comparar pontos simulados e avaliar as fontes e os riscos ambientais.",
-          "Os pontos do exercício são fictícios. Como extensão opcional com um adulto, consultem um localizador de verdade, confirmem o material aceito e anotem o ponto público, a fonte e a data. Não informem o endereço da criança nem manuseiem pilhas danificadas.",
-          "Qual ponto da simulação aceita o material? Como conferir essa informação em uma fonte oficial com um adulto?"
+          "Os pontos do exercício são fictícios. A criança compara quem publicou, quando publicou e que materiais cada ponto aceita. A pesquisa extra é opcional.",
+          "Qual ponto da simulação aceita o material? Como conferir essa informação em uma fonte oficial?"
         ],
         "variants": [
           {
@@ -1151,7 +1159,7 @@
                       "choices": [
                         {
                           "id": "rumor",
-                          "label": "Usar uma mensagem sem autoria"
+                          "label": "Usar uma página antiga de uma loja"
                         },
                         {
                           "id": "verify",
@@ -1159,7 +1167,7 @@
                         },
                         {
                           "id": "failure",
-                          "label": "Associar o descarte a uma falha na internet"
+                          "label": "Achar que o risco é o ponto de coleta ficar cheio"
                         }
                       ]
                     },
@@ -1200,7 +1208,7 @@
                 "to": "advanced"
               },
               "status": "reviewed",
-              "rationale": "Os pontos do exercício são fictícios. Como extensão opcional com um adulto, consultem um localizador de verdade, confirmem o material aceito e anotem o ponto público, a fonte e a data. Não informem o endereço da criança nem manuseiem pilhas danificadas.",
+              "rationale": "Os pontos do exercício são fictícios. A criança compara quem publicou, quando publicou e que materiais cada ponto aceita. A pesquisa extra é opcional.",
               "objective": "Distinguir reúso e coleta, comparar pontos simulados e avaliar as fontes e os riscos ambientais.",
               "prerequisites": [
                 "Ler instruções curtas, comparar informações e somar números naturais pequenos."
@@ -1442,6 +1450,712 @@
               "status": "reviewed",
               "rationale": "O mural fica neste navegador. O aluno pode baixar uma página com imagem, texto e áudio. Se optar por circulação real, revise a página, compartilhe apenas em canal fechado autorizado e registre uma devolutiva sem dados pessoais.",
               "objective": "Criar e documentar um boletim multimídia com fonte e descrição, publicar no mural local e preparar a circulação autorizada.",
+              "prerequisites": [
+                "Ler instruções curtas, comparar informações e somar números naturais pequenos."
+              ],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-inventor-avancado-rotina",
+      "contentVersion": 1,
+      "content": {
+        "title": "Peças que se repetem",
+        "description": "Criar uma rotina, usar a mesma rotina em várias casas e mudar todas as janelas num lugar só, com o tamanho como valor recebido.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Criar uma rotina, usar a mesma rotina em várias casas e mudar todas as janelas num lugar só, com o tamanho como valor recebido.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Monta a rotina “janela” com três passos na ordem e deixa de fora o passo que não é da janela.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Conta que a rotina é escrita 1 vez e usada 6 vezes na rua.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Muda a rotina num lugar só e informa o tamanho para ela servir a janelas diferentes.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF06CO04",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF06CO06",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF07CO05",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Monte a rotina que desenha uma janela de quatro vidros coloridos. Um dos passos não faz parte dela.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "O estudante cria a rotina “janela”, usa a mesma rotina nas três casas e muda todas as janelas mexendo num lugar só. No fim, decide que valor a rotina precisa receber para servir também à janela grande.",
+          "Que parte de um jogo que você conhece poderia ser uma rotina usada várias vezes?"
+        ],
+        "professionalGuidance": [
+          "Criar uma rotina, usar a mesma rotina em várias casas e mudar todas as janelas num lugar só, com o tamanho como valor recebido.",
+          "O estudante cria a rotina “janela”, usa a mesma rotina nas três casas e muda todas as janelas mexendo num lugar só. No fim, decide que valor a rotina precisa receber para servir também à janela grande.",
+          "Que parte de um jogo que você conhece poderia ser uma rotina usada várias vezes?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar a Horta em Rede",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Apontar e pedir que um adulto toque."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "A rotina janela",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A rotina janela Monte a rotina que desenha uma janela de quatro vidros coloridos. Um dos passos não faz parte dela.",
+                    "hints": [
+                      "Pinte só depois que os quatro vidros existirem. E procure o passo que desenha outra parte da casa."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "outra",
+                          "label": "Deixar um passo fora do lugar"
+                        },
+                        {
+                          "id": "certa",
+                          "label": "Pôr os passos na ordem que funciona no teste"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "certa",
+                      "feedbackByChoiceId": {
+                        "outra": "Pinte só depois que os quatro vidros existirem. E procure o passo que desenha outra parte da casa."
+                      },
+                      "explanation": "A rotina “janela” ficou pronta: desenha o quadrado, divide e pinta. Agora ela pode ser chamada pelo nome."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Três casas na rua",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Três casas na rua As casas têm 2, 3 e 1 janelas. O programa chama a rotina “janela” para cada uma. Quantas vezes ela é escrita, e quantas vezes é usada?",
+                    "hints": [
+                      "Escrever a rotina é ensinar o desenho. Usar é chamar pelo nome, uma vez para cada janela."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "outra",
+                          "label": "Outra combinação de respostas"
+                        },
+                        {
+                          "id": "certa",
+                          "label": "1 vez · 6 vezes"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "certa",
+                      "feedbackByChoiceId": {
+                        "outra": "Escrever a rotina é ensinar o desenho. Usar é chamar pelo nome, uma vez para cada janela."
+                      },
+                      "explanation": "A rotina foi escrita 1 vez e usada 6 vezes: 2 mais 3 mais 1. Sem ela, seriam 6 cópias dos mesmos passos."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Mude todas de uma vez",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Mude todas de uma vez A rua inteira vai ter janelas redondas, e a da casa 3 vai ser maior. Onde mexer, e o que a rotina precisa receber?",
+                    "hints": [
+                      "Procure o lugar que vale para as 6 janelas. Depois pense no que muda de uma janela para outra."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "outra",
+                          "label": "Outra combinação de respostas"
+                        },
+                        {
+                          "id": "certa",
+                          "label": "Dentro da rotina “janela” · O tamanho da janela"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "certa",
+                      "feedbackByChoiceId": {
+                        "outra": "Procure o lugar que vale para as 6 janelas. Depois pense no que muda de uma janela para outra."
+                      },
+                      "explanation": "Uma mudança na rotina valeu para as 6 janelas. Recebendo o tamanho, a mesma rotina faz a pequena e a grande."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 6,
+            "to": 7
+          },
+          "suggestedAges": {
+            "from": 11,
+            "to": 12
+          },
+          "primaryArea": "pc-decomposicao-reuso",
+          "secondaryAreas": [],
+          "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "O estudante cria a rotina “janela”, usa a mesma rotina nas três casas e muda todas as janelas mexendo num lugar só. No fim, decide que valor a rotina precisa receber para servir também à janela grande.",
+              "objective": "Criar uma rotina, usar a mesma rotina em várias casas e mudar todas as janelas num lugar só, com o tamanho como valor recebido.",
+              "prerequisites": [
+                "Ler instruções curtas, comparar informações e somar números naturais pequenos."
+              ],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-inventor-avancado-termometro",
+      "contentVersion": 1,
+      "content": {
+        "title": "Termômetro da cidade",
+        "description": "Guardar as temperaturas da semana numa lista, programar a média e escolher a regra que liga o aviso de calor.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Guardar as temperaturas da semana numa lista, programar a média e escolher a regra que liga o aviso de calor.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Guarda as cinco temperaturas numa lista, na ordem dos dias, e lê a posição 3.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Monta o programa que soma as cinco medidas e divide por 5: média de 31 graus.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Escolhe a regra “maior que 30” e prevê que a média 30 não liga o aviso.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF07CO03",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF07CO01",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "O termômetro da praça mediu 28, 31, 33, 29 e 34 graus, de segunda a sexta. Como guardar para calcular a média depois? E o que fica na posição 3?",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Um problema de Geografia e Ciências: guardar as temperaturas da semana numa lista, calcular a média e avisar quando ela passar de 30 graus. Os dados são inventados. A média usa soma e divisão, que o jogo mostra na tela.",
+          "Que outra medida da sua cidade caberia numa lista? O que o programa calcularia com ela?"
+        ],
+        "professionalGuidance": [
+          "Guardar as temperaturas da semana numa lista, programar a média e escolher a regra que liga o aviso de calor.",
+          "Um problema de Geografia e Ciências: guardar as temperaturas da semana numa lista, calcular a média e avisar quando ela passar de 30 graus. Os dados são inventados. A média usa soma e divisão, que o jogo mostra na tela.",
+          "Que outra medida da sua cidade caberia numa lista? O que o programa calcularia com ela?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar a Horta em Rede",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Apontar e pedir que um adulto toque."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Cinco dias, uma lista",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Cinco dias, uma lista O termômetro da praça mediu 28, 31, 33, 29 e 34 graus, de segunda a sexta. Como guardar para calcular a média depois? E o que fica na posição 3?",
+                    "hints": [
+                      "Para calcular a média, o programa precisa das cinco medidas. A posição 1 é a de segunda."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "outra",
+                          "label": "Outra combinação de respostas"
+                        },
+                        {
+                          "id": "certa",
+                          "label": "Uma lista com as cinco medidas · 33"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "certa",
+                      "feedbackByChoiceId": {
+                        "outra": "Para calcular a média, o programa precisa das cinco medidas. A posição 1 é a de segunda."
+                      },
+                      "explanation": "A lista guarda as cinco medidas na ordem dos dias. A posição 3 é quarta, com 33 graus."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "A média da semana",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A média da semana Monte o programa que calcula a média das cinco temperaturas. Um dos passos não serve.",
+                    "hints": [
+                      "A média é a soma de todas as medidas dividida por quantas elas são."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "outra",
+                          "label": "Deixar um passo fora do lugar"
+                        },
+                        {
+                          "id": "certa",
+                          "label": "Pôr os passos na ordem que funciona no teste"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "certa",
+                      "feedbackByChoiceId": {
+                        "outra": "A média é a soma de todas as medidas dividida por quantas elas são."
+                      },
+                      "explanation": "A soma deu 155. Dividida por 5 medidas, a média da semana é 31 graus."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "O aviso de calor",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O aviso de calor O aviso liga quando a média passa de 30 graus. Escolha a regra. Depois, preveja: noutra semana a média foi de 30 graus. O aviso liga?",
+                    "hints": ["Passar de 30 é ser mais do que 30. Teste a regra com 31 e com 30."],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "outra",
+                          "label": "Outra combinação de respostas"
+                        },
+                        {
+                          "id": "certa",
+                          "label": "A média for maior que 30 · Fica desligado"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "certa",
+                      "feedbackByChoiceId": {
+                        "outra": "Passar de 30 é ser mais do que 30. Teste a regra com 31 e com 30."
+                      },
+                      "explanation": "Com média 31 o aviso ligou. Com média 30 ele ficou desligado, porque 30 não passa de 30."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 6,
+            "to": 7
+          },
+          "suggestedAges": {
+            "from": 11,
+            "to": 12
+          },
+          "primaryArea": "pc-dados-organizados",
+          "secondaryAreas": [],
+          "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Um problema de Geografia e Ciências: guardar as temperaturas da semana numa lista, calcular a média e avisar quando ela passar de 30 graus. Os dados são inventados. A média usa soma e divisão, que o jogo mostra na tela.",
+              "objective": "Guardar as temperaturas da semana numa lista, programar a média e escolher a regra que liga o aviso de calor.",
+              "prerequisites": [
+                "Ler instruções curtas, comparar informações e somar números naturais pequenos."
+              ],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-inventor-avancado-senha",
+      "contentVersion": 1,
+      "content": {
+        "title": "Senha forte, programa suspeito",
+        "description": "Reconhecer senhas fáceis de adivinhar, trocar as senhas iguais depois de um vazamento e verificar um programa recebido antes de abrir.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Reconhecer senhas fáceis de adivinhar, trocar as senhas iguais depois de um vazamento e verificar um programa recebido antes de abrir.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Usa a ficha pública para separar três senhas fáceis de adivinhar de uma difícil.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Troca as três senhas iguais depois de um vazamento e cria uma diferente para cada conta.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Antes de abrir um programa recebido, confirma por outro caminho com quem parece ter enviado.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF07CO07",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Esta é a ficha pública do Dedé no jogo. Separe as quatro senhas inventadas: quais dá para adivinhar e qual é difícil?",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Três cuidados que o estudante já pode ter sozinho: senha que não sai do perfil público, uma senha para cada conta e verificação antes de abrir um programa recebido. As senhas e a conversa são inventadas. O jogo nunca pede uma senha de verdade.",
+          "Por que uma senha com palavras sem ligação entre si é mais difícil de adivinhar do que o nome do cachorro?"
+        ],
+        "professionalGuidance": [
+          "Reconhecer senhas fáceis de adivinhar, trocar as senhas iguais depois de um vazamento e verificar um programa recebido antes de abrir.",
+          "Três cuidados que o estudante já pode ter sozinho: senha que não sai do perfil público, uma senha para cada conta e verificação antes de abrir um programa recebido. As senhas e a conversa são inventadas. O jogo nunca pede uma senha de verdade.",
+          "Por que uma senha com palavras sem ligação entre si é mais difícil de adivinhar do que o nome do cachorro?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar a Horta em Rede",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Apontar e pedir que um adulto toque."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Dá para adivinhar?",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Dá para adivinhar? Esta é a ficha pública do Dedé no jogo. Separe as quatro senhas inventadas: quais dá para adivinhar e qual é difícil?",
+                    "hints": [
+                      "Procure cada pedaço da senha na ficha. Pense também nas senhas que muita gente usa."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "outra",
+                          "label": "Trocar o lugar de uma ficha"
+                        },
+                        {
+                          "id": "certa",
+                          "label": "pipoca2014: Fácil de adivinhar. falcoes123: Fácil de adivinhar. ponte-limao-vento-73: Difícil de adivinhar. 123456: Fácil de adivinhar"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "certa",
+                      "feedbackByChoiceId": {
+                        "outra": "Procure cada pedaço da senha na ficha. Pense também nas senhas que muita gente usa."
+                      },
+                      "explanation": "Nome do cachorro, ano e time estão na ficha, e 123456 é das primeiras que se tenta. Palavras sem ligação entre si formam uma senha difícil. Invente a sua e não conte a ninguém."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Uma senha, três contas",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma senha, três contas Dedé usa a mesma senha no jogo, no e-mail e na escola. A lista de senhas do jogo vazou. Quais ele troca, e como escolhe as novas?",
+                    "hints": [
+                      "Quem tem a senha do jogo pode testar a mesma senha em outros lugares. Onde ela abriria?"
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "outra",
+                          "label": "Outra combinação de respostas"
+                        },
+                        {
+                          "id": "certa",
+                          "label": "As três · Uma diferente para cada conta"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "certa",
+                      "feedbackByChoiceId": {
+                        "outra": "Quem tem a senha do jogo pode testar a mesma senha em outros lugares. Onde ela abriria?"
+                      },
+                      "explanation": "Cada conta ganhou a sua senha. Se uma vazar, as outras continuam protegidas."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Um jogo grátis na conversa",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um jogo grátis na conversa Da conta da Debinha chegou para o Dedé: “Kkk abre logo, é só hoje!”, com o arquivo jogo_gratis.exe. O que fazer antes de abrir, e por que esse arquivo pede mais cuidado?",
+                    "hints": [
+                      "A mensagem veio da conta da Debinha. Isso prova que foi ela quem escreveu?"
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "outra",
+                          "label": "Outra combinação de respostas"
+                        },
+                        {
+                          "id": "certa",
+                          "label": "Falar com a Debinha por outro caminho · É um programa e pode mexer no computador"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "certa",
+                      "feedbackByChoiceId": {
+                        "outra": "A mensagem veio da conta da Debinha. Isso prova que foi ela quem escreveu?"
+                      },
+                      "explanation": "Debinha contou que não mandou nada: entraram na conta dela. O arquivo não foi aberto. Agora é apagar a mensagem e avisar que a conta dela precisa de uma senha nova."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 6,
+            "to": 7
+          },
+          "suggestedAges": {
+            "from": 11,
+            "to": 12
+          },
+          "primaryArea": "pc-logica-decisoes",
+          "secondaryAreas": [],
+          "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Três cuidados que o estudante já pode ter sozinho: senha que não sai do perfil público, uma senha para cada conta e verificação antes de abrir um programa recebido. As senhas e a conversa são inventadas. O jogo nunca pede uma senha de verdade.",
+              "objective": "Reconhecer senhas fáceis de adivinhar, trocar as senhas iguais depois de um vazamento e verificar um programa recebido antes de abrir.",
               "prerequisites": [
                 "Ler instruções curtas, comparar informações e somar números naturais pequenos."
               ],

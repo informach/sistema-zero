@@ -4,200 +4,200 @@ Você pode deixar uma questão em branco e voltar a ela antes de entregar. Consu
 
 ## Questão 1
 
-Uma compra no crédito aparece para pagar na próxima fatura. Como registrá-la no orçamento?
+Na feira da escola, um kit custa R$ 60 e a entrega custa R$ 6. A equipe tem R$ 76. Quanto sobra depois da compra?
 
-- A. Como se fosse renda nova.
-- B. Só quando o limite do cartão acabar.
-- C. Como compromisso com a data e o valor da fatura.
-- D. Só depois de pagar juros.
-- E. No orçamento da loja, sem registrar o do comprador.
+- A. R$ 6
+- B. R$ 22
+- C. R$ 10
+- D. R$ 16
+- E. R$ 66
 
 ## Questão 2
 
-Uma pessoa compara seu rendimento com a inflação. Qual comparação faz sentido?
+Uma conta de R$ 250 tem 10% de desconto para quem paga hoje. Quanto se paga hoje?
 
-- A. Comparar somente os nomes dos produtos.
-- B. Usar apenas o rendimento anunciado antes dos custos.
-- C. Usar o rendimento líquido e a inflação do mesmo período.
-- D. Comparar qualquer taxa anual com a inflação de um dia.
-- E. Somar a inflação ao saldo final como se fosse depósito.
+- A. R$ 275
+- B. R$ 240
+- C. R$ 225
+- D. R$ 25
+- E. R$ 200
 
 ## Questão 3
 
-Na feira da escola. A equipe recebeu 250 reais. Dos 90 reais previstos para materiais, metade foi paga agora. Quanto ainda está em caixa antes dos próximos pagamentos?
+Na feira da escola, a equipe recebeu R$ 250. Os materiais custam R$ 90, e metade já foi paga. Quanto há no caixa agora?
 
-- A. R$ 205,00
-- B. R$ 250,00
-- C. R$ 295,00
-- D. R$ 45,00
-- E. R$ 160,00
+- A. R$ 205
+- B. R$ 250
+- C. R$ 295
+- D. R$ 160
+- E. R$ 45
 
 ## Questão 4
 
-Na feira da escola. Um fornecedor pede 60 reais à vista. Outro cobra 3 parcelas de 22 reais, sem taxa além das parcelas. Quanto custa a oferta parcelada no total?
+Uma cesta de frutas custava R$ 60 e passou a custar R$ 66. De quanto por cento foi o aumento?
 
-- A. R$ 60,00
-- B. R$ 66,00
-- C. R$ 62,00
-- D. R$ 22,00
-- E. R$ 63,00
+- A. 5%
+- B. 10%
+- C. 9%
+- D. 6%
+- E. 110%
 
 ## Questão 5
 
-Na feira da escola. Uma cesta que custava 60 reais passou a custar 66 reais. Qual foi o aumento percentual dessa cesta?
+Em março, Júlio comprou um tênis no cartão de crédito. A fatura vence em abril. Quando essa compra entra no orçamento dele?
 
-- A. 15%
-- B. 9%
-- C. 5%
-- D. 20%
-- E. 10%
+- A. Nunca, porque quem paga é o banco.
+- B. Só quando o limite do cartão acabar.
+- C. Só no mês em que a fatura for paga.
+- D. Só se ele pagar a fatura com atraso.
+- E. Já em março, com o valor e a data da fatura.
 
 ## Questão 6
 
-Na feira da escola. Uma simulação aplica juros simples de 10% por período a 250 reais durante 3 períodos. Qual é só o total de juros?
+Helena aplicou R$ 250 a juros simples de 10% ao ano. Quanto ela ganha só de juros em 3 anos?
 
-- A. R$ 0,00
-- B. R$ 25,00
-- C. R$ 50,00
-- D. R$ 325,00
-- E. R$ 75,00
+- A. R$ 30
+- B. R$ 25
+- C. R$ 325
+- D. R$ 82,75
+- E. R$ 75
 
 ## Questão 7
 
-Na feira da escola. Num modelo sem taxas ou aportes, 250 reais rendem 10% de juros compostos por rodada. Qual é o saldo após duas rodadas?
+A equipe quer juntar R$ 250 para a feira. Já tem R$ 90 e vai guardar R$ 60 por mês, durante 3 meses. No fim, quanto vai passar da meta?
 
-- A. R$ 327,50
-- B. R$ 250,00
-- C. R$ 302,50
-- D. R$ 300,00
-- E. R$ 275,00
+- A. R$ 270
+- B. R$ 180
+- C. R$ 20
+- D. R$ 90
+- E. R$ 160
 
 ## Questão 8
 
-Na feira da escola. O kit custa 60 reais e a entrega custa mais 6. O orçamento é de 76 reais. Quanto sobra?
+Em um ano, o dinheiro de Helena rendeu 6%, já sem o imposto. No mesmo ano, os preços subiram 8%. O que mudou para ela?
 
-- A. R$ 6,00
-- B. R$ 66,00
-- C. R$ 16,00
-- D. R$ 10,00
-- E. R$ 60,00
+- A. Tem mais reais e compra mais.
+- B. Tem os mesmos reais e compra menos.
+- C. Tem menos reais e compra menos.
+- D. Tem mais reais, mas compra menos.
+- E. Tem menos reais, mas compra mais.
 
 ## Questão 9
 
-Na feira da escola. A equipe já separou 90 reais para uma meta de 250 reais. Vai guardar mais 60 reais por mês durante 3 meses. Qual será a diferença entre o total guardado e a meta? Responda com o valor positivo.
+Júlio aplicou R$ 250 a juros compostos de 10% ao ano. Qual é o saldo depois de 2 anos?
 
-- A. R$ 250,00
-- B. R$ 60,00
-- C. R$ 0,00
-- D. R$ 20,00
-- E. R$ 90,00
+- A. R$ 300
+- B. R$ 270
+- C. R$ 52,50
+- D. R$ 302,50
+- E. R$ 275
 
 ## Questão 10
 
-Na feira da escola. Um pagamento de 250 reais pode ser feito hoje com redução de 10%. Qual é o valor a pagar?
+À vista, um jogo custa R$ 200. A prazo, são R$ 50 de entrada e 3 parcelas de R$ 60. Quanto por cento a mais custa a prazo?
 
-- A. R$ 225,00
-- B. R$ 250,00
-- C. R$ 25,00
-- D. R$ 275,00
-- E. R$ 200,00
+- A. 15%
+- B. 13%
+- C. 25%
+- D. 30%
+- E. 115%
 
 ## Questão 11
 
-Uma aplicação promete pagar 90% de uma taxa que mudará no futuro. O que o contrato já permite saber?
+O aplicativo do Banco Sol vende um CDB feito pelo Banco Lua. Quem tem de devolver o dinheiro a quem comprou?
 
-- A. Que a taxa nunca cairá.
-- B. Que o rendimento será de 90% do dinheiro aplicado.
-- C. Que não existe risco de crédito.
-- D. O valor final exato em reais.
-- E. A regra de cálculo, que será aplicada à taxa do período.
+- A. O governo federal.
+- B. Os dois bancos, metade cada um.
+- C. A bolsa de valores.
+- D. O Banco Sol.
+- E. O Banco Lua.
 
 ## Questão 12
 
-O pagamento vence em uma semana. Um título só pode ser vendido depois de um mês. Qual condição deve entrar na decisão?
+Júlio quer um título público que acompanhe a alta dos preços e ainda pague uma taxa combinada. Qual combina com ele?
 
-- A. O vencimento da despesa muda quando se compra o título.
-- B. O nome do emissor substitui a data de acesso.
-- C. A existência de inflação elimina a diferença de prazo.
-- D. A taxa mais alta antecipa a data de venda.
-- E. O dinheiro precisa estar disponível até a data de pagar a despesa.
+- A. Tesouro Prefixado
+- B. Uma LCI
+- C. Um CDB
+- D. Tesouro Selic
+- E. Tesouro IPCA+
 
 ## Questão 13
 
-O aplicativo do Banco Sol oferece um CDB emitido pelo Banco Lua. Quem assume a dívida com quem investiu?
+Um investimento tem carência de 90 dias e vence em um ano. Depois da carência, dá para resgatar em qualquer dia. Quando é possível fazer o primeiro resgate?
 
-- A. O Banco Lua.
-- B. O governo federal.
-- C. Os dois em partes iguais.
-- D. A bolsa de valores.
-- E. O Banco Sol.
+- A. Depois de completar 90 dias.
+- B. Depois de um ano e 90 dias.
+- C. Depois de 30 dias.
+- D. Só depois de um ano.
+- E. No dia da aplicação.
 
 ## Questão 14
 
-Uma corretora oferece uma debênture de uma empresa. Quem é o devedor?
+Uma empresa pegou dinheiro emprestado com Helena. No dia combinado, a empresa ficou sem dinheiro para pagar. Que risco apareceu?
 
-- A. O administrador do índice de ações.
-- B. A empresa emissora da debênture.
-- C. A corretora em qualquer situação.
-- D. Quem comprou o papel.
-- E. O Banco Central.
+- A. O risco de câmbio.
+- B. O risco de crédito.
+- C. O risco de liquidez.
+- D. O risco de mercado.
+- E. O risco de inflação.
 
 ## Questão 15
 
-Uma debênture é oferecida no aplicativo de um banco. Que conclusão sobre o FGC é correta?
+Um CDB paga 90% do CDI, uma taxa que muda com o tempo. O que já se sabe no dia da aplicação?
 
-- A. A maior taxa garante cobertura maior.
-- B. A venda pelo banco não torna a debênture elegível à garantia ordinária.
-- C. A garantia cobre qualquer perda na revenda.
-- D. Toda dívida de empresa é um depósito bancário.
-- E. Tudo que aparece no aplicativo recebe cobertura.
+- A. Que o dinheiro vai crescer 90%.
+- B. A regra da conta, que é 90% do CDI.
+- C. Que ele vai render mais que a inflação.
+- D. Que o CDI não vai cair.
+- E. O valor em reais no fim do prazo.
 
 ## Questão 16
 
-Houve retirada da poupança antes do aniversário do depósito. Que informação ajuda a entender o próximo crédito de rendimento?
+O aplicativo de um banco vende uma debênture de uma fábrica. Quem deve o dinheiro? O FGC protege?
 
-- A. A regra de aniversário e o menor saldo do período.
-- B. A marca do cartão da conta.
-- C. A data da próxima fatura do cartão.
-- D. O rendimento passado do Ibovespa.
-- E. O preço atual de uma ação.
+- A. A fábrica deve, e o FGC não protege.
+- B. A fábrica deve, e o FGC protege.
+- C. Ninguém deve, pois quem compra vira sócio.
+- D. O banco deve, e o FGC protege.
+- E. O banco deve, e o FGC não protege.
 
 ## Questão 17
 
-Uma empresa emitiu um título de dívida e ficou sem caixa para pagar na data combinada. Qual risco apareceu?
+Helena depositou R$ 1.000 na poupança no dia 10. No dia 4 do mês seguinte, tirou R$ 400. No dia 10, o rendimento entra sobre qual valor?
 
-- A. O de receber tudo antes do prazo.
-- B. O de o índice de preços deixar de existir.
-- C. O de crédito, ligado à capacidade de pagar.
-- D. O de perder a senha do aplicativo.
-- E. O de o dinheiro mudar de moeda.
+- A. R$ 400, o valor que saiu.
+- B. R$ 0, pois houve um saque.
+- C. R$ 600, o menor saldo do mês.
+- D. R$ 1.000, o maior saldo do mês.
+- E. R$ 800, a média dos dois saldos.
 
 ## Questão 18
 
-Um depósito tem carência de 90 dias e vencimento em um ano. O contrato permite resgate diário depois da carência. Quando é possível pedir o primeiro resgate?
+O Copom baixou a meta da Selic. Júlio tem um empréstimo com parcela fixa de R$ 120. Quanto ele paga no mês seguinte?
 
-- A. Somente após um ano.
-- B. A partir do segundo dia.
-- C. No dia do depósito.
-- D. Depois de completar os 90 dias.
-- E. Apenas depois de receber juros duas vezes.
+- A. Nada, até a próxima reunião do Copom.
+- B. Mais de R$ 120, para o banco não perder.
+- C. Menos de R$ 120, pois a Selic caiu.
+- D. R$ 120, como está no contrato.
+- E. O valor que o Copom decidir.
 
 ## Questão 19
 
-Um ETF tem como objetivo acompanhar um índice de ações. O que esse objetivo significa?
+Júlio comprou uma ação por R$ 40, recebeu R$ 3 de dividendo e vendeu a ação por R$ 38. Sem custos, qual foi o resultado?
 
-- A. O fundo garante que sempre haverá ganho.
-- B. O fundo procura reproduzir o desempenho de uma referência segundo sua estratégia.
-- C. O índice se torna devedor de quem investe.
-- D. Todos os ETFs contêm uma única ação.
-- E. A compra vira um depósito bancário com a mesma proteção.
+- A. Ganhou R$ 3.
+- B. Ganhou R$ 1.
+- C. Ganhou R$ 41.
+- D. Perdeu R$ 5.
+- E. Perdeu R$ 2.
 
 ## Questão 20
 
-Uma pessoa diz que comprar uma cota de FII equivale a receber um aluguel fixo garantido. O que precisa corrigir?
+Helena comprou uma cota de um FII, um fundo que investe em imóveis. Dedé pensa que ela vai receber um aluguel fixo e garantido. O que está errado nessa ideia?
 
-- A. Todo fundo é obrigado a distribuir exatamente o mesmo valor a cada mês.
-- B. A cota dá direito a morar em qualquer imóvel do fundo.
-- C. Todo FII garante o capital pelo FGC.
-- D. Os resultados e o preço da cota podem variar, conforme o fundo e seus ativos.
-- E. O preço da cota só muda quando um prédio é vendido.
+- A. O preço da cota só muda se um prédio for vendido.
+- B. Quem garante o dinheiro da cota é o FGC.
+- C. O pagamento só muda uma vez por ano.
+- D. O pagamento e o preço da cota podem mudar.
+- E. Nada, pois todo FII paga sempre o mesmo valor.

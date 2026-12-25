@@ -1,4 +1,5 @@
 import type { ActivityAttemptCard } from '@sistemazero/core/activity-attempts'
+import { activityLearnerTitle } from '@sistemazero/core/activity-library/activity-title'
 import {
   type ParaFazerHighlight,
   type ParaFazerState,
@@ -106,7 +107,7 @@ export function pedidoDe(
     const { item } = highlight
     return {
       chave: `familia:${item.suggestion.suggestionId}`,
-      titulo: item.suggestion.activityTitle,
+      titulo: activityLearnerTitle(item.suggestion.activityTitle),
       de: 'Da sua família',
       quando: 'quando você quiser',
       parte: 'rosa',
@@ -120,7 +121,7 @@ export function pedidoDe(
   const { item } = highlight
   return {
     chave: `continuar:${item.attempt.attemptId}`,
-    titulo: item.attempt.activityTitle,
+    titulo: activityLearnerTitle(item.attempt.activityTitle),
     de: 'Você começou',
     quando: null,
     parte: 'aprender',
@@ -135,7 +136,7 @@ export function pedidoDe(
 function pedidoFeito(attempt: ActivityAttemptCard): Pedido {
   return {
     chave: `feito:${attempt.attemptId}`,
-    titulo: attempt.activityTitle,
+    titulo: activityLearnerTitle(attempt.activityTitle),
     de: 'Você terminou',
     quando: null,
     parte: 'aprender',

@@ -7,70 +7,559 @@
   "notFormalExam": true,
   "questions": [
     {
-      "responseType": "choice",
-      "prompt": "Dedé tem 7 fichas. Ele coloca 2 na caixa da feira. Quantas ficam na mesa?",
-      "options": ["7 fichas.", "5 fichas.", "2 fichas."],
-      "correctAnswer": "5 fichas.",
-      "explanation": "Separe as 2 que foram para a caixa. Conte as que ficaram na mesa.",
-      "family": "encerramento-faisca-orcamento",
       "key": "faisca-desafio-v2-q1",
-      "visualCards": [["Na mesa no começo", "7 fichas"], ["Foram para a caixa", "2 fichas"]],
-      "access": "Um adulto pode ler e mover fichas conforme a escolha da criança, sem nota ou limite de tempo."
+      "family": "encerramento-faisca-orcamento",
+      "prompt": "O Dedé tem seis moedinhas. Ele compra um suco e um pão. Quantas sobram?",
+      "responseType": "choice",
+      "options": ["Quatro", "Três", "Duas"],
+      "correctAnswer": "Duas",
+      "explanation": "Isso! O suco leva três e o pão leva uma. De seis, sobram duas.",
+      "visualCards": [["Dica", "Pague o suco primeiro. Depois pague o pão. Conte o que ficou."]],
+      "access": "A criança faz sozinha: o Zappy lê a pergunta e cada carta. Sem nota e sem limite de tempo.",
+      "jogo": {
+        "hints": ["Pague o suco primeiro. Depois pague o pão. Conte o que ficou."],
+        "config": {
+          "mechanic": "planejamento",
+          "steps": [
+            {
+              "mode": "escolha",
+              "ask": "O Dedé tem seis moedinhas. Ele compra um suco e um pão. Quantas sobram?",
+              "scene": [
+                {
+                  "icon": "leo"
+                },
+                {
+                  "icon": "carteira",
+                  "value": 6
+                },
+                {
+                  "icon": "suco",
+                  "value": 3
+                },
+                {
+                  "icon": "pao",
+                  "value": 1
+                }
+              ],
+              "options": [
+                {
+                  "pieces": [
+                    {
+                      "icon": "moeda",
+                      "value": 4
+                    }
+                  ],
+                  "label": "Quatro",
+                  "effect": "Quatro",
+                  "speech": "Quatro."
+                },
+                {
+                  "pieces": [
+                    {
+                      "icon": "moeda",
+                      "value": 3
+                    }
+                  ],
+                  "label": "Três",
+                  "effect": "Três",
+                  "speech": "Três."
+                },
+                {
+                  "pieces": [
+                    {
+                      "icon": "moeda",
+                      "value": 2
+                    }
+                  ],
+                  "label": "Duas",
+                  "effect": "Duas",
+                  "speech": "Duas."
+                }
+              ]
+            }
+          ]
+        },
+        "solution": {
+          "mechanic": "planejamento",
+          "explanation": "Isso! O suco leva três e o pão leva uma. De seis, sobram duas.",
+          "rules": [
+            {
+              "accepted": [[2]],
+              "hint": "Pague o suco primeiro. Depois pague o pão. Conte o que ficou.",
+              "enganos": [
+                "Quatro é o que ele gastou. A pergunta é quanto sobra.",
+                "Três sobram depois do suco. Falta pagar o pão.",
+                "Isso! O suco leva três e o pão leva uma. De seis, sobram duas."
+              ]
+            }
+          ]
+        }
+      }
     },
     {
-      "responseType": "choice",
-      "prompt": "A mesma borracha custa 4 fichas na banca azul e 6 na verde. Qual banca pede menos fichas?",
-      "options": ["As duas pedem igual.", "Azul.", "Verde."],
-      "correctAnswer": "Azul.",
-      "explanation": "Compare 4 fichas com 6. A banca azul pede menos.",
-      "family": "encerramento-faisca-precos",
       "key": "faisca-desafio-v2-q2",
-      "visualCards": [["Banca azul", "4 fichas"], ["Banca verde", "6 fichas"]],
-      "access": "Um adulto pode ler e mover fichas conforme a escolha da criança, sem nota ou limite de tempo."
+      "family": "encerramento-faisca-precos",
+      "prompt": "O Dedé quer um suco. Qual compra gasta menos moedinhas?",
+      "responseType": "choice",
+      "options": [
+        "Suco de duas e entrega de três",
+        "Suco de quatro, sem entrega",
+        "Suco de três e entrega de três"
+      ],
+      "correctAnswer": "Suco de quatro, sem entrega",
+      "explanation": "Isso! Quatro é menos que cinco e menos que seis.",
+      "visualCards": [["Dica", "A entrega também custa. Junte o suco com a entrega."]],
+      "access": "A criança faz sozinha: o Zappy lê a pergunta e cada carta. Sem nota e sem limite de tempo.",
+      "jogo": {
+        "hints": ["A entrega também custa. Junte o suco com a entrega."],
+        "config": {
+          "mechanic": "planejamento",
+          "steps": [
+            {
+              "mode": "escolha",
+              "ask": "O Dedé quer um suco. Qual compra gasta menos moedinhas?",
+              "scene": [
+                {
+                  "icon": "leo"
+                },
+                {
+                  "icon": "suco"
+                }
+              ],
+              "options": [
+                {
+                  "pieces": [
+                    {
+                      "icon": "suco",
+                      "value": 2
+                    },
+                    {
+                      "icon": "moto",
+                      "value": 3
+                    }
+                  ],
+                  "label": "Suco de duas e entrega de três",
+                  "effect": "Suco de duas e entrega de três",
+                  "speech": "Suco de duas e entrega de três."
+                },
+                {
+                  "pieces": [
+                    {
+                      "icon": "suco",
+                      "value": 4
+                    }
+                  ],
+                  "label": "Suco de quatro, sem entrega",
+                  "effect": "Suco de quatro, sem entrega",
+                  "speech": "Suco de quatro, sem entrega."
+                },
+                {
+                  "pieces": [
+                    {
+                      "icon": "suco",
+                      "value": 3
+                    },
+                    {
+                      "icon": "moto",
+                      "value": 3
+                    }
+                  ],
+                  "label": "Suco de três e entrega de três",
+                  "effect": "Suco de três e entrega de três",
+                  "speech": "Suco de três e entrega de três."
+                }
+              ]
+            }
+          ]
+        },
+        "solution": {
+          "mechanic": "planejamento",
+          "explanation": "Isso! Quatro é menos que cinco e menos que seis.",
+          "rules": [
+            {
+              "accepted": [[1]],
+              "hint": "A entrega também custa. Junte o suco com a entrega.",
+              "enganos": [
+                "Duas do suco e três da entrega: são cinco. Tem outra que gasta menos.",
+                "Isso! Quatro é menos que cinco e menos que seis.",
+                "Três do suco e três da entrega: são seis. É a que gasta mais."
+              ]
+            }
+          ]
+        }
+      }
     },
     {
-      "responseType": "choice",
-      "prompt": "Debinha quer encher um cartão com 5 adesivos. Já colou 2. Quantos ainda faltam?",
-      "options": ["5 adesivos.", "3 adesivos.", "2 adesivos."],
-      "correctAnswer": "3 adesivos.",
-      "explanation": "Mostre 5 espaços no papel e cubra 2. Conte os espaços livres.",
-      "family": "encerramento-faisca-metas",
       "key": "faisca-desafio-v2-q3",
-      "visualCards": [["Espaços no cartão", "5"], ["Adesivos já colados", "2"]],
-      "access": "Um adulto pode ler e mover fichas conforme a escolha da criança, sem nota ou limite de tempo."
+      "family": "encerramento-faisca-metas",
+      "prompt": "A bola custa seis moedinhas. O cofrinho já tem duas. Quantas faltam?",
+      "responseType": "choice",
+      "options": ["Quatro", "Duas", "Seis"],
+      "correctAnswer": "Quatro",
+      "explanation": "Isso! Duas e mais quatro são seis.",
+      "visualCards": [
+        ["Dica", "Comece no dois e conte até o seis. Quantas moedinhas você contou?"]
+      ],
+      "access": "A criança faz sozinha: o Zappy lê a pergunta e cada carta. Sem nota e sem limite de tempo.",
+      "jogo": {
+        "hints": ["Comece no dois e conte até o seis. Quantas moedinhas você contou?"],
+        "config": {
+          "mechanic": "planejamento",
+          "steps": [
+            {
+              "mode": "escolha",
+              "ask": "A bola custa seis moedinhas. O cofrinho já tem duas. Quantas faltam?",
+              "scene": [
+                {
+                  "icon": "bola",
+                  "value": 6
+                },
+                {
+                  "icon": "cofrinho",
+                  "value": 2
+                }
+              ],
+              "options": [
+                {
+                  "pieces": [
+                    {
+                      "icon": "moeda",
+                      "value": 4
+                    }
+                  ],
+                  "label": "Quatro",
+                  "effect": "Quatro",
+                  "speech": "Quatro."
+                },
+                {
+                  "pieces": [
+                    {
+                      "icon": "moeda",
+                      "value": 2
+                    }
+                  ],
+                  "label": "Duas",
+                  "effect": "Duas",
+                  "speech": "Duas."
+                },
+                {
+                  "pieces": [
+                    {
+                      "icon": "moeda",
+                      "value": 6
+                    }
+                  ],
+                  "label": "Seis",
+                  "effect": "Seis",
+                  "speech": "Seis."
+                }
+              ]
+            }
+          ]
+        },
+        "solution": {
+          "mechanic": "planejamento",
+          "explanation": "Isso! Duas e mais quatro são seis.",
+          "rules": [
+            {
+              "accepted": [[0]],
+              "hint": "Comece no dois e conte até o seis. Quantas moedinhas você contou?",
+              "enganos": [
+                "Isso! Duas e mais quatro são seis.",
+                "Duas já estão no cofrinho. Conte só as que faltam.",
+                "Seis é o preço da bola. O cofrinho já tem duas."
+              ]
+            }
+          ]
+        }
+      }
     },
     {
-      "responseType": "choice",
-      "prompt": "Precisamos da ficha hoje. Uma caixa abre hoje. A outra só abre amanhã. Qual caixa ajuda agora?",
-      "options": ["A que abre hoje.", "As duas abrem agora.", "A que abre amanhã."],
-      "correctAnswer": "A que abre hoje.",
-      "explanation": "Escolha a caixa pelo momento em que a ficha é necessária.",
-      "family": "encerramento-faisca-risco",
       "key": "faisca-desafio-v2-q4",
-      "visualCards": [["Caixa A", "Abre hoje"], ["Caixa B", "Abre amanhã"]],
-      "access": "Um adulto pode ler e mover fichas conforme a escolha da criança, sem nota ou limite de tempo."
-    },
-    {
-      "responseType": "choice",
-      "prompt": "O lanche acabou e a turma está com fome. A turma só pode pegar uma coisa. O que ajuda a resolver isso agora?",
-      "options": ["Um brinquedo.", "Um lanche.", "Uma fita para enfeitar."],
-      "correctAnswer": "Um lanche.",
-      "explanation": "Pense no que resolve a fome agora.",
-      "family": "encerramento-faisca-necessidades",
-      "key": "faisca-desafio-v2-q5",
-      "visualCards": [["O que aconteceu", "A turma está com fome"], ["A escolha", "Uma coisa"]],
-      "access": "Um adulto pode ler e mover fichas conforme a escolha da criança, sem nota ou limite de tempo."
-    },
-    {
-      "responseType": "choice",
-      "prompt": "Na brincadeira de loja, uma pessoa recebe as fichas do pagamento. Quem fica com menos fichas depois da compra?",
-      "options": ["Quem recebeu.", "Quem pagou.", "Ninguém mudou."],
-      "correctAnswer": "Quem pagou.",
-      "explanation": "Passe uma ficha da mão de quem pagou para a mão de quem recebeu.",
       "family": "encerramento-faisca-pagamentos",
+      "prompt": "O suco custa duas moedinhas. A conta do cartão está vazia. O que a Debinha faz para pagar?",
+      "responseType": "choice",
+      "options": [
+        "Passa o cartão assim mesmo",
+        "Põe duas moedinhas na conta",
+        "Põe uma moedinha na conta"
+      ],
+      "correctAnswer": "Põe duas moedinhas na conta",
+      "explanation": "Isso! Com duas moedinhas na conta, o cartão paga o suco.",
+      "visualCards": [["Dica", "O cartão só paga com o dinheiro que está na conta."]],
+      "access": "A criança faz sozinha: o Zappy lê a pergunta e cada carta. Sem nota e sem limite de tempo.",
+      "jogo": {
+        "hints": ["O cartão só paga com o dinheiro que está na conta."],
+        "config": {
+          "mechanic": "planejamento",
+          "steps": [
+            {
+              "mode": "escolha",
+              "ask": "O suco custa duas moedinhas. A conta do cartão está vazia. O que a Debinha faz para pagar?",
+              "scene": [
+                {
+                  "icon": "lia"
+                },
+                {
+                  "icon": "suco",
+                  "value": 2
+                },
+                {
+                  "icon": "cartao"
+                },
+                {
+                  "icon": "conta",
+                  "value": 0
+                }
+              ],
+              "options": [
+                {
+                  "pieces": [
+                    {
+                      "icon": "cartao"
+                    }
+                  ],
+                  "label": "Passa o cartão assim mesmo",
+                  "effect": "Passa o cartão assim mesmo",
+                  "speech": "Passa o cartão assim mesmo."
+                },
+                {
+                  "pieces": [
+                    {
+                      "icon": "moeda",
+                      "value": 2
+                    },
+                    {
+                      "icon": "conta"
+                    }
+                  ],
+                  "label": "Põe duas moedinhas na conta",
+                  "effect": "Põe duas moedinhas na conta",
+                  "speech": "Põe duas moedinhas na conta."
+                },
+                {
+                  "pieces": [
+                    {
+                      "icon": "moeda",
+                      "value": 1
+                    },
+                    {
+                      "icon": "conta"
+                    }
+                  ],
+                  "label": "Põe uma moedinha na conta",
+                  "effect": "Põe uma moedinha na conta",
+                  "speech": "Põe uma moedinha na conta."
+                }
+              ]
+            }
+          ]
+        },
+        "solution": {
+          "mechanic": "planejamento",
+          "explanation": "Isso! Com duas moedinhas na conta, o cartão paga o suco.",
+          "rules": [
+            {
+              "accepted": [[1]],
+              "hint": "O cartão só paga com o dinheiro que está na conta.",
+              "enganos": [
+                "O cartão usa o dinheiro da conta. Ela está vazia.",
+                "Isso! Com duas moedinhas na conta, o cartão paga o suco.",
+                "O suco custa duas. Com uma só, ainda falta."
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "faisca-desafio-v2-q5",
+      "family": "encerramento-faisca-titulos-publicos",
+      "prompt": "A Debinha comprou um título público. Ela emprestou uma moedinha ao governo. Quem combinou devolver?",
+      "responseType": "choice",
+      "options": ["O governo", "A Debinha", "A loja"],
+      "correctAnswer": "O governo",
+      "explanation": "Isso! O governo pegou a moedinha emprestada. Ele combinou devolver.",
+      "visualCards": [["Dica", "Quem pega emprestado é quem devolve."]],
+      "access": "A criança faz sozinha: o Zappy lê a pergunta e cada carta. Sem nota e sem limite de tempo.",
+      "jogo": {
+        "hints": ["Quem pega emprestado é quem devolve."],
+        "config": {
+          "mechanic": "planejamento",
+          "steps": [
+            {
+              "mode": "escolha",
+              "ask": "A Debinha comprou um título público. Ela emprestou uma moedinha ao governo. Quem combinou devolver?",
+              "scene": [
+                {
+                  "icon": "lia"
+                },
+                {
+                  "icon": "moeda"
+                },
+                {
+                  "icon": "governo"
+                }
+              ],
+              "options": [
+                {
+                  "pieces": [
+                    {
+                      "icon": "governo"
+                    }
+                  ],
+                  "label": "O governo",
+                  "effect": "O governo",
+                  "speech": "O governo."
+                },
+                {
+                  "pieces": [
+                    {
+                      "icon": "lia"
+                    }
+                  ],
+                  "label": "A Debinha",
+                  "effect": "A Debinha",
+                  "speech": "A Debinha."
+                },
+                {
+                  "pieces": [
+                    {
+                      "icon": "loja"
+                    }
+                  ],
+                  "label": "A loja",
+                  "effect": "A loja",
+                  "speech": "A loja."
+                }
+              ]
+            }
+          ]
+        },
+        "solution": {
+          "mechanic": "planejamento",
+          "explanation": "Isso! O governo pegou a moedinha emprestada. Ele combinou devolver.",
+          "rules": [
+            {
+              "accepted": [[0]],
+              "hint": "Quem pega emprestado é quem devolve.",
+              "enganos": [
+                "Isso! O governo pegou a moedinha emprestada. Ele combinou devolver.",
+                "A Debinha emprestou. Ela vai receber de volta.",
+                "A loja não entrou neste empréstimo."
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
       "key": "faisca-desafio-v2-q6",
-      "visualCards": [["Cliente", "Entrega fichas"], ["Loja", "Recebe fichas"]],
-      "access": "Um adulto pode ler e mover fichas conforme a escolha da criança, sem nota ou limite de tempo."
+      "family": "encerramento-faisca-acoes",
+      "prompt": "Um pedacinho da padaria se chama ação. O que o preço da ação pode fazer?",
+      "responseType": "choice",
+      "options": ["Só subir", "Ficar sempre igual", "Subir e descer"],
+      "correctAnswer": "Subir e descer",
+      "explanation": "Isso! O preço da ação pode subir e pode descer.",
+      "visualCards": [
+        ["Dica", "Pense na padaria. Num dia ela vende muito. No outro, vende pouco."]
+      ],
+      "access": "A criança faz sozinha: o Zappy lê a pergunta e cada carta. Sem nota e sem limite de tempo.",
+      "jogo": {
+        "hints": ["Pense na padaria. Num dia ela vende muito. No outro, vende pouco."],
+        "config": {
+          "mechanic": "planejamento",
+          "steps": [
+            {
+              "mode": "escolha",
+              "ask": "Um pedacinho da padaria se chama ação. O que o preço da ação pode fazer?",
+              "scene": [
+                {
+                  "icon": "loja"
+                },
+                {
+                  "icon": "acao",
+                  "value": 2
+                }
+              ],
+              "options": [
+                {
+                  "pieces": [
+                    {
+                      "icon": "acao",
+                      "value": 2
+                    },
+                    {
+                      "icon": "acao",
+                      "value": 3
+                    },
+                    {
+                      "icon": "acao",
+                      "value": 4
+                    }
+                  ],
+                  "label": "Só subir",
+                  "effect": "Só subir",
+                  "speech": "Só subir."
+                },
+                {
+                  "pieces": [
+                    {
+                      "icon": "acao",
+                      "value": 2
+                    },
+                    {
+                      "icon": "acao",
+                      "value": 2
+                    },
+                    {
+                      "icon": "acao",
+                      "value": 2
+                    }
+                  ],
+                  "label": "Ficar sempre igual",
+                  "effect": "Ficar sempre igual",
+                  "speech": "Ficar sempre igual."
+                },
+                {
+                  "pieces": [
+                    {
+                      "icon": "acao",
+                      "value": 2
+                    },
+                    {
+                      "icon": "acao",
+                      "value": 4
+                    },
+                    {
+                      "icon": "acao",
+                      "value": 1
+                    }
+                  ],
+                  "label": "Subir e descer",
+                  "effect": "Subir e descer",
+                  "speech": "Subir e descer."
+                }
+              ]
+            }
+          ]
+        },
+        "solution": {
+          "mechanic": "planejamento",
+          "explanation": "Isso! O preço da ação pode subir e pode descer.",
+          "rules": [
+            {
+              "accepted": [[2]],
+              "hint": "Pense na padaria. Num dia ela vende muito. No outro, vende pouco.",
+              "enganos": [
+                "Se a padaria vender pouco, o preço pode descer.",
+                "O preço muda. Ele não fica parado.",
+                "Isso! O preço da ação pode subir e pode descer."
+              ]
+            }
+          ]
+        }
+      }
     }
   ]
 }

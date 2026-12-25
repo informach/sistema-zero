@@ -50,6 +50,20 @@ const S_PIECE = [
   [1, 1],
   [1, 2],
 ] as const
+/** As duas partes do quadrado 3 × 3: seis casas em volta e o cantinho de três que falta. */
+const MOLDURA_PIECE = [
+  [0, 0],
+  [1, 0],
+  [2, 0],
+  [0, 1],
+  [2, 1],
+  [0, 2],
+] as const
+const CANTINHO_PIECE = [
+  [0, 0],
+  [0, 1],
+  [1, 1],
+] as const
 const shifted = (cells: readonly (readonly [number, number])[], dx: number, dy: number) =>
   cells.map(([x, y]) => [x + dx, y + dy] as const)
 
@@ -164,7 +178,7 @@ export const FAISCA_BASICO_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
         { mechanic: 'balanca', explanation: 'Balança reta! Quatro de cada lado.' },
       ),
       round(
-        'Passe maçãs de um prato para o outro até a balança ficar reta.',
+        'Agora tem mais maçãs! Deixe a balança reta de novo.',
         'Passe uma de cada vez e olhe a balança.',
         { mechanic: 'balanca', left: 6, right: 2 },
         { mechanic: 'balanca', explanation: 'Balança reta! Quatro de cada lado.' },
@@ -187,7 +201,7 @@ export const FAISCA_BASICO_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
     rounds: [
       round(
         'Que conta vem agora? Toque nas contas de baixo.',
-        'Diga em voz alta: amarela, azul, amarela, azul… E agora?',
+        'Diga em voz alta: sol, lua, sol, lua… E agora?',
         {
           mechanic: 'colar',
           colors: ['amarelo', 'azul'],
@@ -197,12 +211,12 @@ export const FAISCA_BASICO_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
         {
           mechanic: 'colar',
           block: ['amarelo', 'azul'],
-          explanation: 'Isso! Amarela, azul, amarela, azul…',
+          explanation: 'Isso! Sol, lua, sol, lua…',
         },
       ),
       round(
         'Complete o colar. Depois corte onde o pedaço que se repete termina.',
-        'Repita junto: amarela, azul, azul. Amarela, azul, azul…',
+        'Repita junto: sol, lua, lua. Sol, lua, lua…',
         {
           mechanic: 'colar',
           colors: ['amarelo', 'azul', 'rosa'],
@@ -213,7 +227,7 @@ export const FAISCA_BASICO_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
           mechanic: 'colar',
           block: ['amarelo', 'azul', 'azul'],
           cutAfter: 3,
-          explanation: 'Isso! O pedaço tem três contas: amarela, azul, azul.',
+          explanation: 'Isso! O pedaço tem três contas: sol, lua, lua.',
         },
       ),
       round(
@@ -229,7 +243,7 @@ export const FAISCA_BASICO_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
         {
           mechanic: 'colar',
           block: ['amarelo', 'azul', 'rosa'],
-          explanation: 'Isso! Embaixo da folha estavam a azul e a rosa.',
+          explanation: 'Isso! Embaixo da folha estavam a lua e a estrela.',
         },
       ),
     ],
@@ -258,8 +272,8 @@ export const FAISCA_BASICO_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
         },
       ),
       round(
-        'Outra peça! Quantas vezes precisa girar?',
-        'Gire duas vezes e compare com o buraco.',
+        'Gire a peça até ela caber no buraco. Conte os giros com o Zappy!',
+        'Gire uma vez e olhe. Ainda não? Gire de novo.',
         {
           mechanic: 'encaixe',
           piece: T_PIECE,
@@ -269,7 +283,7 @@ export const FAISCA_BASICO_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
         {
           mechanic: 'encaixe',
           hole: 'buraco',
-          explanation: 'Encaixou! Duas voltas e a peça ficou de cabeça para baixo.',
+          explanation: 'Isso! Foram dois giros. A peça ficou de cabeça para baixo.',
         },
       ),
       round(
@@ -436,39 +450,23 @@ export const FAISCA_BASICO_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
         },
       ),
       round(
-        'Três peças! Uma precisa girar. Toque nela.',
-        'A peça roxa fica em pé. Toque nela para girar.',
+        'Agora o quadrado é grande. Cubra com as duas peças. Se precisar, gire uma delas.',
+        'Ponha a peça verde primeiro. Olhe o buraco que sobra. Gire a roxa até ficar igual a ele.',
         {
           mechanic: 'montagem',
-          target: [
-            [0, 0],
-            [1, 0],
-            [2, 0],
-            [0, 1],
-            [1, 1],
-            [2, 1],
-          ],
+          target: Array.from({ length: 9 }, (_, i) => [i % 3, Math.floor(i / 3)] as const),
           pieces: [
-            { id: 'verde', cells: L_PIECE, color: 'verde' },
-            {
-              id: 'roxa',
-              cells: [
-                [0, 0],
-                [1, 0],
-              ],
-              color: 'roxo',
-            },
-            { id: 'amarela', cells: [[0, 0]], color: 'amarelo' },
+            { id: 'verde', cells: MOLDURA_PIECE, color: 'verde' },
+            { id: 'roxa', cells: faiscaRotateCells(CANTINHO_PIECE, 3), color: 'roxo' },
           ],
         },
         {
           mechanic: 'montagem',
           reference: [
             { id: 'verde', x: 0, y: 0, turns: 0 },
-            { id: 'roxa', x: 2, y: 0, turns: 1 },
-            { id: 'amarela', x: 1, y: 1, turns: 0 },
+            { id: 'roxa', x: 1, y: 1, turns: 1 },
           ],
-          explanation: 'Isso! A peça roxa girou e ficou em pé.',
+          explanation: 'Isso! Duas peças formaram um quadrado grande.',
         },
       ),
     ],
@@ -483,7 +481,7 @@ export const FAISCA_BASICO_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
     rounds: [
       round(
         'Encoste as duas cobrinhas na parede. Qual é a maior?',
-        'Arraste as cobrinhas até encostar na parede.',
+        'Leve as duas cobrinhas até a parede. Toque nas setas.',
         {
           mechanic: 'medir',
           snakes: [
@@ -500,23 +498,34 @@ export const FAISCA_BASICO_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
         },
       ),
       round(
-        'Encoste as duas na parede. Quantos blocos a laranja tem a mais?',
-        'Conte os blocos que sobram na laranja.',
+        'A jarra cheia enche quatro copos. O balde cheio enche seis copos. Onde cabe mais água?',
+        'Conte os copos da jarra. Depois conte os copos do balde.',
         {
-          mechanic: 'medir',
-          snakes: [
-            { id: 'verde', color: 'verde', length: 4, offset: 1 },
-            { id: 'laranja', color: 'laranja', length: 6, offset: 2 },
+          mechanic: 'pergunta',
+          cena: {
+            quadros: [
+              { tipo: 'medida', vasilha: 'jarra', copos: 4 },
+              { tipo: 'medida', vasilha: 'balde', copos: 6 },
+            ],
+          },
+          cartas: [
+            { fala: 'Na jarra.', desenho: { tipo: 'figuras', itens: [{ figura: 'jarra' }] } },
+            { fala: 'No balde.', desenho: { tipo: 'figuras', itens: [{ figura: 'balde' }] } },
+            {
+              fala: 'Nos dois cabe igual.',
+              desenho: { tipo: 'figuras', itens: [{ figura: 'jarra' }, { figura: 'balde' }] },
+            },
           ],
-          asks: ['diferenca'],
-          askBeforeAligning: false,
-          options: [1, 2, 3],
         },
         {
-          mechanic: 'medir',
-          bigger: 'laranja',
-          difference: 2,
-          explanation: 'Isso! Sobram dois blocos na laranja.',
+          mechanic: 'pergunta',
+          certa: 1,
+          porques: [
+            'A jarra é alta, mas enche só quatro copos.',
+            '',
+            'Um enche quatro copos e o outro enche seis. Não é igual.',
+          ],
+          explanation: 'Isso! O balde enche seis copos, a jarra enche quatro. No balde cabe mais.',
         },
       ),
       round(
@@ -551,27 +560,8 @@ export const FAISCA_BASICO_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
     home: 'Ordenar acontecimentos é contar uma história com começo, meio e fim. Peça para a criança contar a história com as figuras.',
     rounds: [
       round(
-        'Conte a história da plantinha. O que acontece primeiro?',
-        'O que vem primeiro: a sementinha ou a flor?',
-        {
-          mechanic: 'sequencia',
-          cards: [
-            { id: 'flor', picture: 'flor' },
-            { id: 'semente', picture: 'semente' },
-            { id: 'planta', picture: 'planta' },
-            { id: 'broto', picture: 'broto' },
-          ],
-          slots: 4,
-        },
-        {
-          mechanic: 'sequencia',
-          order: ['semente', 'broto', 'planta', 'flor'],
-          explanation: 'Isso! Semente, broto, planta e flor.',
-        },
-      ),
-      round(
-        'Arrume o dia do Zappy: do amanhecer até a noite.',
-        'Quando o sol aparece? E quando chega a lua?',
+        'Arrume o dia do Zappy, do amanhecer até a noite. Toque na figura que vem primeiro. Depois toque na casinha 1.',
+        'O dia começa quando o sol nasce. O Zappy está tomando café. Ache essa figura.',
         {
           mechanic: 'sequencia',
           cards: [
@@ -589,15 +579,15 @@ export const FAISCA_BASICO_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
         },
       ),
       round(
-        'Conte a história da borboleta. Cuidado: uma figura não é dessa história!',
-        'A borboleta nasce de um ovinho na folha. E o pintinho?',
+        'Conte a história da borboleta. Ela começa num ovinho bem pequeno, na folha. Uma figura não é dessa história!',
+        'Do ovinho na folha sai uma lagarta. Que figura vem depois dela?',
         {
           mechanic: 'sequencia',
           cards: [
             { id: 'casulo', picture: 'casulo' },
             { id: 'pintinho', picture: 'pintinho' },
             { id: 'borboleta', picture: 'borboleta' },
-            { id: 'ovos', picture: 'ovos' },
+            { id: 'ovos', picture: 'ovinhos' },
             { id: 'lagarta', picture: 'lagarta' },
           ],
           slots: 4,
@@ -607,6 +597,38 @@ export const FAISCA_BASICO_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
           order: ['ovos', 'lagarta', 'casulo', 'borboleta'],
           explanation:
             'Isso! Ovinhos, lagarta, casulo e borboleta. O pintinho é de outra história.',
+        },
+      ),
+      round(
+        'São três horas: hora do lanche. O ponteiro pequeno mostra a hora. Qual relógio mostra três horas?',
+        'Ache o número três no relógio. O ponteiro pequeno e rosa aponta para ele.',
+        {
+          mechanic: 'pergunta',
+          cena: { quadros: [{ tipo: 'numero', valor: 3 }] },
+          cartas: [
+            {
+              fala: 'O ponteiro pequeno está no doze.',
+              desenho: { tipo: 'relogio', hora: 12, minuto: 15 },
+            },
+            {
+              fala: 'O ponteiro pequeno está no nove.',
+              desenho: { tipo: 'relogio', hora: 9, minuto: 0 },
+            },
+            {
+              fala: 'O ponteiro pequeno está no três.',
+              desenho: { tipo: 'relogio', hora: 3, minuto: 0 },
+            },
+          ],
+        },
+        {
+          mechanic: 'pergunta',
+          certa: 2,
+          porques: [
+            'Nesse, quem está no três é o ponteiro grande. Olhe o pequeno.',
+            'Nesse, o ponteiro pequeno está no nove: são nove horas.',
+            '',
+          ],
+          explanation: 'Isso! O ponteiro pequeno está no três e o grande no doze: três horas.',
         },
       ),
     ],
@@ -715,7 +737,7 @@ export const FAISCA_BASICO_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
         },
       ),
       round(
-        'Arrume o saquinho para ter certeza de que vai sair estrela. Toque para tirar ou pôr de volta.',
+        'Deixe o saquinho de um jeito que só saia estrela.',
         'Toque nas luas para tirar do saquinho.',
         {
           mechanic: 'sorteio',
@@ -741,8 +763,8 @@ export const FAISCA_BASICO_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
     home: 'Desenhar é um jeito de explicar o que pensou, sem precisar escrever. Peça para a criança contar o que desenhou.',
     rounds: [
       round(
-        'Faça rodinhas em volta das maçãs: cada rodinha com 2 maçãs.',
-        'Faça uma roda em volta de 2 maçãs. Depois mais 2...',
+        'Toque em duas maçãs para fazer uma rodinha. Se quiser, desenhe com o dedo.',
+        'Escolha duas maçãs. Depois mais duas, até acabar.',
         {
           mechanic: 'desenho',
           items: items('maca', [
@@ -758,30 +780,42 @@ export const FAISCA_BASICO_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
         { mechanic: 'desenho', explanation: 'Isso! Três rodinhas de duas maçãs.' },
       ),
       round(
-        'Agora faça rodinhas de 3 estrelas. Quantas vão sobrar?',
-        'Faça rodas em volta de 3 estrelas.',
+        'Os amigos votaram no bicho preferido. Cada carinha é um voto. Qual bicho teve mais votos?',
+        'Olhe a coluna mais alta. Se quiser, conte as carinhas de cada bicho.',
         {
-          mechanic: 'desenho',
-          items: items('estrela', [
-            [120, 170],
-            [250, 220],
-            [140, 360],
-            [470, 160],
-            [640, 210],
-            [520, 340],
-            [840, 260],
-          ]),
-          rule: { kind: 'grupos', size: 3, askRemainder: true, options: [0, 1, 2] },
+          mechanic: 'pergunta',
+          cena: {
+            quadros: [
+              {
+                tipo: 'grafico',
+                colunas: [
+                  { figura: 'gato', quantas: 4 },
+                  { figura: 'cachorro', quantas: 3 },
+                  { figura: 'coelho', quantas: 5 },
+                ],
+              },
+            ],
+          },
+          cartas: [
+            { fala: 'O gato.', desenho: { tipo: 'figuras', itens: [{ figura: 'gato' }] } },
+            { fala: 'O cachorro.', desenho: { tipo: 'figuras', itens: [{ figura: 'cachorro' }] } },
+            { fala: 'O coelho.', desenho: { tipo: 'figuras', itens: [{ figura: 'coelho' }] } },
+          ],
         },
         {
-          mechanic: 'desenho',
-          remainder: 1,
-          explanation: 'Isso! Duas rodinhas de três, e sobrou uma estrela.',
+          mechanic: 'pergunta',
+          certa: 2,
+          porques: [
+            'O gato teve quatro votos. Tem uma coluna mais alta.',
+            'O cachorro teve três votos. É a coluna mais baixa.',
+            '',
+          ],
+          explanation: 'Isso! O coelho teve cinco votos. A coluna dele é a mais alta.',
         },
       ),
       round(
-        'Tem mais gatinhos ou mais peixinhos? Ligue cada gatinho a um peixinho com uma linha.',
-        'Risque uma linha de um gatinho até um peixinho.',
+        'Tem mais gatinhos ou mais peixinhos? Ligue cada gatinho a um peixinho.',
+        'Toque em um gatinho e depois em um peixinho.',
         {
           mechanic: 'desenho',
           items: [
@@ -838,24 +872,26 @@ export const FAISCA_BASICO_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
         },
       ),
       round(
-        'Uma escada! Quantos cubinhos foram usados?',
-        'Tem cubinhos embaixo dos degraus! Gire ou separe.',
+        'Uma barra tem dez cubinhos. Quantos cubinhos tem aqui ao todo?',
+        'A barra já tem dez. Conte os soltos a partir dela: onze, doze…',
         {
-          mechanic: 'cubos3d',
-          cubes: [
-            [0, 0, 0],
-            [1, 0, 0],
-            [2, 0, 0],
-            [1, 1, 0],
-            [2, 1, 0],
-            [2, 2, 0],
+          mechanic: 'pergunta',
+          cena: { quadros: [{ tipo: 'dezena', barras: 1, soltos: 3 }] },
+          cartas: [
+            { fala: 'Quatro.', desenho: { tipo: 'numero', valor: 4, so: true } },
+            { fala: 'Treze.', desenho: { tipo: 'numero', valor: 13, so: true } },
+            { fala: 'Trinta e um.', desenho: { tipo: 'numero', valor: 31, so: true } },
           ],
-          options: [3, 5, 6],
         },
         {
-          mechanic: 'cubos3d',
-          answer: 6,
-          explanation: 'Isso! Três, mais dois, mais um: seis cubinhos.',
+          mechanic: 'pergunta',
+          certa: 1,
+          porques: [
+            'Você contou a barra como um. Ela tem dez cubinhos!',
+            '',
+            'Trinta e um tem três barras de dez. Aqui só tem uma.',
+          ],
+          explanation: 'Isso! Dez da barra e mais três soltos: treze cubinhos.',
         },
       ),
       round(

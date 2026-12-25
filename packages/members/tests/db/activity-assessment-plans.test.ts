@@ -42,11 +42,15 @@ describe.skipIf(!accessRightsDatabaseUrl)('o plano da prova do Arquiteto', () =>
     await h?.close()
   }, 30_000)
 
-  type Faixa = 'arquiteto' | 'visionario' | 'realizador'
+  type Faixa = 'arquiteto' | 'visionario' | 'realizador' | 'financas'
   const FAIXA = {
     arquiteto: { skill: 'arquiteto-aula-11', family: 'simulado-arquiteto:obmep-2-fase-1' },
     visionario: { skill: 'visionario-aula-36', family: 'simulado-visionario:obmep-3-fase-1' },
     realizador: { skill: 'realizador-aula-49', family: 'simulado-realizador:base' },
+    financas: {
+      skill: 'visionario-aula-36',
+      family: 'simulado-visionario:educacao-financeira:orcamento:peso-3',
+    },
   } as const
   function publication(faixa: Faixa = 'arquiteto') {
     const base = interactiveFixture()
@@ -281,6 +285,18 @@ describe.skipIf(!accessRightsDatabaseUrl)('o plano da prova do Arquiteto', () =>
       .from(activityAssessmentPlans)
       .where(eq(activityAssessmentPlans.attemptId, view.attempt.id))
     expect(row).toMatchObject({ shareLevel: 'done', shareProcess: false, todaySections: 2 })
+  })
+
+  test('Educação financeira: 25 minutos por trecho de quem não escolheu, e 20 é aceito', async () => {
+    const { kid, view } = await start(h.child(), 'financas')
+    const semMeta = await plan(kid, view, { strategy: 'order' })
+    expect(ActivityAssessmentPlanSchema.parse(semMeta.body).goalMinutes).toBe(25)
+    const vinte = await plan(kid, view, { goalMinutes: 20 })
+    expect(ActivityAssessmentPlanSchema.parse(vinte.body).goalMinutes).toBe(20)
+    // Quem não escolheu no Realizador segue sem meta.
+    const adulto = await start(h.child(), 'realizador')
+    const naOrdem = await plan(adulto.kid, adulto.view, { strategy: 'order' })
+    expect(ActivityAssessmentPlanSchema.parse(naOrdem.body).goalMinutes).toBe(0)
   })
 
   test('Realizador: sem meta, o resumo só da pessoa, o link e a sondagem', async () => {

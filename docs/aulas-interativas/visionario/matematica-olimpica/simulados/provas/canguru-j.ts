@@ -18,6 +18,7 @@ export const CANGURU_J: ProvaDoVisionario = {
     {
       tema: 'Unidades e velocidade',
       aula: 36,
+      treino: { nivel: 'basico', jogo: 5, caso: 'mo.visionario.medidas-unidades.basic.2' },
       pontos: 3,
       enunciado:
         'Uma ciclista pedala a 18 km/h, sempre na mesma velocidade. Quantos metros ela percorre em 1 minuto?',
@@ -28,17 +29,17 @@ export const CANGURU_J: ProvaDoVisionario = {
           'Uma ciclista com o velocímetro marcando 18 km/h e um relógio marcando 1 minuto. A distância em metros está com um ponto de interrogação.',
         valores: { velocidade: '18 km/h', tempo: '1 min', pergunta: 'em 1 min: ? m' },
       },
-      alternativas: ['5 m', '1 080 m', '300 m', '0,3 m', '18 000 m'],
+      alternativas: ['5 m', '1.080 m', '300 m', '0,3 m', '18.000 m'],
       certa: 2,
       porques: {
         0: '5 m é o que ela anda em 1 segundo, não em 1 minuto.',
-        1: 'Multiplicou 18 000 m por 60. Em 1 minuto ela anda 1/60 do que anda em 1 hora.',
+        1: 'Multiplicou 18.000 m por 60. Em 1 minuto ela anda 1/60 do que anda em 1 hora.',
         3: 'Achou 0,3 e esqueceu que estava em km: 0,3 km são 300 m.',
-        4: '18 000 m é o que ela anda em 1 hora.',
+        4: '18.000 m é o que ela anda em 1 hora.',
       },
       tipos: { 0: 'pergunta', 1: 'relacao', 3: 'testar', 4: 'pergunta' },
       comoPensar:
-        'Em 1 hora ela anda 18 km = 18 000 m. 1 hora tem 60 minutos: 18 000 ÷ 60 = 300 m por minuto. Confira a ordem de grandeza: a pé se andam uns 80 m por minuto; de bicicleta, algumas centenas.',
+        'Em 1 hora ela anda 18 km = 18.000 m. 1 hora tem 60 minutos: 18.000 ÷ 60 = 300 m por minuto. Confira a ordem de grandeza: a pé se andam uns 80 m por minuto; de bicicleta, algumas centenas.',
       outroCaminho: {
         rotulo: 'por segundo',
         texto: '18 km/h ÷ 3,6 = 5 m/s. Em 60 segundos: 5 × 60 = 300 m.',
@@ -47,11 +48,12 @@ export const CANGURU_J: ProvaDoVisionario = {
         pergunta: 'E se ela pedalasse a 36 km/h?',
         resposta: '600 m: o dobro da velocidade dá o dobro da distância no mesmo minuto.',
       },
-      estimativa: { faixas: ['menos de 50 m', 'de 50 a 1 000 m', 'mais de 1 000 m'], certa: 1 },
+      estimativa: { faixas: ['menos de 50 m', 'de 50 a 1.000 m', 'mais de 1.000 m'], certa: 1 },
     },
     {
       tema: 'Substituir numa expressão',
       aula: 8,
+      treino: { nivel: 'basico', jogo: 14, caso: 'mo.visionario.polinomio.basic.2' },
       pontos: 3,
       enunciado:
         'Numa planilha, a coluna B calcula P(x) = x² + 4x − 1, com x na coluna A. Que valor aparece em B quando A tem −3?',
@@ -86,6 +88,7 @@ export const CANGURU_J: ProvaDoVisionario = {
     {
       tema: 'Porcentagem e pontos percentuais',
       aula: 4,
+      treino: { nivel: 'basico', jogo: 2, caso: 'mo.visionario.trocas-posicionais.basic.4' },
       pontos: 3,
       enunciado:
         'A taxa de aprovação de uma escola passou de 40% para 50%. Em quantos por cento a taxa aumentou?',
@@ -117,6 +120,7 @@ export const CANGURU_J: ProvaDoVisionario = {
     {
       tema: 'Função afim',
       aula: 7,
+      treino: { nivel: 'avancado', jogo: 10, caso: 'funcoes-5#3' },
       pontos: 3,
       enunciado:
         'Um patinete de aluguel cobra R$ 4 para desbloquear e R$ 0,50 por minuto. Com R$ 19, quantos minutos, no máximo, dá para andar?',
@@ -155,45 +159,47 @@ export const CANGURU_J: ProvaDoVisionario = {
     {
       tema: 'Equação do 1º grau',
       aula: 6,
+      treino: { nivel: 'intermediario', jogo: 8, caso: 'equacoes-em-2#5' },
       pontos: 3,
       enunciado:
-        'Um prêmio de R$ 9 000 é dividido entre três jogadores. Ana recebe o dobro de Bia, e Caio recebe R$ 600 a mais que Bia. Quanto recebe Bia?',
+        'Um prêmio de R$ 9.000 é dividido entre três jogadores. Debinha recebe o dobro de Dedé, e Helena recebe R$ 600 a mais que Dedé. Quanto recebe Dedé?',
       figura: {
         desenho: 'vcj-premio',
         titulo: 'O prêmio em barras',
         descricao:
-          'Três barras: Bia com uma parte, Ana com duas partes iguais à de Bia e Caio com uma parte e mais R$ 600. As três juntas dão R$ 9 000.',
-        valores: { total: 'R$ 9 000', nomes: ['Bia', 'Ana', 'Caio'], extra: '+ R$ 600' },
+          'Três barras: Dedé com uma parte, Debinha com duas partes iguais à de Dedé e Helena com uma parte e mais R$ 600. As três juntas dão R$ 9.000.',
+        valores: { total: 'R$ 9.000', nomes: ['Dedé', 'Debinha', 'Helena'], extra: '+ R$ 600' },
       },
-      alternativas: ['R$ 2 250', 'R$ 3 000', 'R$ 2 400', 'R$ 4 200', 'R$ 2 100'],
+      alternativas: ['R$ 2.250', 'R$ 3.000', 'R$ 2.400', 'R$ 4.200', 'R$ 2.100'],
       certa: 4,
       porques: {
-        0: 'Dividiu 9 000 por 4 sem tirar antes os R$ 600 de Caio.',
+        0: 'Dividiu 9.000 por 4 sem tirar antes os R$ 600 de Helena.',
         1: 'Dividiu igualmente entre os três. As partes são diferentes.',
-        2: 'Somou os R$ 600 em vez de tirar: 9 600 ÷ 4.',
-        3: 'R$ 4 200 é a parte de Ana, o dobro da de Bia.',
+        2: 'Somou os R$ 600 em vez de tirar: 9.600 ÷ 4.',
+        3: 'R$ 4.200 é a parte de Debinha, o dobro da de Dedé.',
       },
       tipos: { 0: 'relacao', 1: 'relacao', 2: 'relacao', 3: 'pergunta' },
       comoPensar:
-        'Desenhe barras: Bia é uma barra, Ana são duas, Caio é uma barra e mais 600. São 4 barras e 600: 4 barras = 8 400, e cada barra vale 2 100. Confira: 2 100 + 4 200 + 2 700 = 9 000.',
+        'Desenhe barras: Dedé é uma barra, Debinha são duas, Helena é uma barra e mais 600. São 4 barras e 600: 4 barras = 8.400, e cada barra vale 2.100. Confira: 2.100 + 4.200 + 2.700 = 9.000.',
       outroCaminho: {
         rotulo: 'em símbolos',
-        texto: 'b + 2b + (b + 600) = 9 000 → 4b = 8 400 → b = 2 100.',
+        texto: 'd + 2d + (d + 600) = 9.000 → 4d = 8.400 → d = 2.100.',
       },
       eSe: {
-        pergunta: 'E se o prêmio fosse de R$ 12 000?',
-        resposta: 'R$ 2 850: 4b = 12 000 − 600 = 11 400.',
+        pergunta: 'E se o prêmio fosse de R$ 12.000?',
+        resposta: 'R$ 2.850: 4d = 12.000 − 600 = 11.400.',
       },
     },
     {
       tema: 'Média',
       aula: 28,
+      treino: { nivel: 'avancado', jogo: 10, caso: 'mo.visionario.dados.advanced.2' },
       pontos: 3,
       enunciado:
-        'A média de Lia em 4 provas é 7. Que nota ela precisa tirar na 5ª prova para a média das cinco ficar 7,4?',
+        'A média de Debinha em 4 provas é 7. Que nota ela precisa tirar na 5ª prova para a média das cinco ficar 7,4?',
       figura: {
         desenho: 'vcj-provas',
-        titulo: 'As notas de Lia',
+        titulo: 'As notas de Debinha',
         descricao:
           'Quatro provas com a média 7 marcada embaixo e uma quinta prova com um ponto de interrogação. Embaixo, a média que se quer: 7,4.',
         valores: { media: '7', meta: '7,4', provas: 4 },
@@ -223,6 +229,7 @@ export const CANGURU_J: ProvaDoVisionario = {
     {
       tema: 'Progressão aritmética',
       aula: 3,
+      treino: { nivel: 'basico', jogo: 17, caso: 'recorrencias-1#7' },
       pontos: 3,
       enunciado:
         'Numa progressão aritmética, o 3º termo é 17 e o 8º termo é 42. Qual é o 20º termo?',
@@ -253,6 +260,7 @@ export const CANGURU_J: ProvaDoVisionario = {
     {
       tema: 'Probabilidade simples',
       aula: 20,
+      treino: { nivel: 'intermediario', jogo: 22, caso: 'probabilidade-em-1#4' },
       pontos: 3,
       enunciado:
         'Sorteia-se um número inteiro de 1 a 50. Qual é a chance de ele ser múltiplo de 3 ou de 5?',
@@ -288,39 +296,45 @@ export const CANGURU_J: ProvaDoVisionario = {
     {
       tema: 'Ângulos de um polígono regular',
       aula: 14,
+      treino: { nivel: 'basico', jogo: 20, caso: 'geometria-plana-1#5' },
       pontos: 3,
       enunciado:
-        'Cada ângulo interno de um polígono regular mede 150°. Quantos lados tem esse polígono?',
+        'Cada ângulo interno de um polígono regular mede 160°. Quantos lados tem esse polígono?',
       figura: {
         desenho: 'vcj-poligono',
         titulo: 'Um pedaço do polígono',
         descricao:
-          'Três lados seguidos de um polígono regular, com o ângulo interno de 150° marcado entre dois deles. O resto do polígono está tracejado e apagado.',
-        valores: { angulo: 150 },
+          'Três lados seguidos de um polígono regular, com o ângulo interno de 160° marcado entre dois deles. O resto do polígono está tracejado e apagado.',
+        valores: { angulo: 160 },
       },
-      alternativas: ['6', '30', '5', '2,4', '12'],
+      alternativas: ['9', '20', '8', '2,25', '18'],
       certa: 4,
       porques: {
         0: 'Usou 180° no lugar de 360°: os ângulos externos somam uma volta inteira.',
-        1: '30° é cada ângulo externo, não o número de lados.',
-        2: 'Dividiu 150 por 30. Os lados são quantas vezes o externo cabe em 360°.',
-        3: 'Dividiu 360 pelo ângulo interno. Um polígono não tem 2,4 lados.',
+        1: '20° é cada ângulo externo, não o número de lados.',
+        2: 'Dividiu 160 por 20. Os lados são quantas vezes o externo cabe em 360°.',
+        3: 'Dividiu 360 pelo ângulo interno. Um polígono não tem 2,25 lados.',
       },
       tipos: { 0: 'relacao', 1: 'pergunta', 2: 'relacao', 3: 'testar' },
       comoPensar:
-        'Ande em volta do polígono: em cada vértice, você vira o ângulo externo, 180° − 150° = 30°. Uma volta inteira é 360°: 360 ÷ 30 = 12 viradas, 12 lados.',
+        'Ande em volta do polígono: em cada vértice, você vira o ângulo externo, 180° − 160° = 20°. Uma volta inteira é 360°: 360 ÷ 20 = 18 viradas, 18 lados.',
       outroCaminho: {
         rotulo: 'pela soma dos ângulos',
-        texto: 'A soma dos internos é 180(n − 2). 150n = 180n − 360 → 30n = 360 → n = 12.',
+        texto: 'A soma dos internos é 180(n − 2). 160n = 180n − 360 → 20n = 360 → n = 18.',
       },
       eSe: {
-        pergunta: 'E se cada ângulo interno medisse 160°?',
-        resposta: '18 lados: o externo é 20°, e 360 ÷ 20 = 18.',
+        pergunta: 'E se cada ângulo interno medisse 150°?',
+        resposta: '12 lados: o externo é 30°, e 360 ÷ 30 = 12.',
       },
     },
     {
       tema: 'Potências e notação científica',
       aula: 34,
+      treino: {
+        nivel: 'intermediario',
+        jogo: 1,
+        caso: 'mo.visionario.trocas-posicionais.intermediate.2',
+      },
       pontos: 3,
       enunciado:
         'A luz percorre 3 × 10⁸ m por segundo. O Sol está a 1,5 × 10¹¹ m da Terra. Quanto tempo a luz do Sol leva para chegar aqui?',
@@ -335,7 +349,7 @@ export const CANGURU_J: ProvaDoVisionario = {
           pergunta: 'tempo: ?',
         },
       },
-      alternativas: ['8,3 s', '5 000 s', '500 s', '2 × 10⁻³ s', '4,5 × 10¹⁹ s'],
+      alternativas: ['8,3 s', '5.000 s', '500 s', '2 × 10⁻³ s', '4,5 × 10¹⁹ s'],
       certa: 2,
       porques: {
         0: 'Achou 500 s, dividiu por 60 e esqueceu que 8,3 são minutos.',
@@ -364,6 +378,7 @@ export const CANGURU_J: ProvaDoVisionario = {
     {
       tema: 'Semelhança e área',
       aula: 15,
+      treino: { nivel: 'basico', jogo: 15, caso: 'mo.visionario.semelhanca.basic.2' },
       pontos: 4,
       enunciado:
         'Uma foto de 10 cm por 15 cm é ampliada sem deformar: o lado de 10 cm passa a medir 25 cm. Por quanto foi multiplicada a área da foto?',
@@ -401,6 +416,7 @@ export const CANGURU_J: ProvaDoVisionario = {
     {
       tema: 'Seno no triângulo retângulo',
       aula: 19,
+      treino: { nivel: 'intermediario', jogo: 29, caso: 'trigonometria-recuperacao-2#2' },
       pontos: 4,
       enunciado:
         'Uma rampa reta vence 1,5 m de altura e faz 30° com o chão. Qual é o comprimento da rampa? Use sen 30° = 0,5 e cos 30° ≈ 0,87.',
@@ -436,6 +452,7 @@ export const CANGURU_J: ProvaDoVisionario = {
     {
       tema: 'Progressão geométrica',
       aula: 3,
+      treino: { nivel: 'intermediario', jogo: 5, caso: 'recorrencias-3#5' },
       pontos: 4,
       enunciado:
         'Uma bola cai de 256 cm de altura. Em cada quique, ela sobe 3/4 da altura anterior. Que altura ela atinge no 4º quique?',
@@ -474,6 +491,7 @@ export const CANGURU_J: ProvaDoVisionario = {
     {
       tema: 'Área do círculo',
       aula: 14,
+      treino: { nivel: 'basico', jogo: 21, caso: 'mo.visionario.circulo.basic.3' },
       pontos: 4,
       enunciado:
         'Uma pizza de 30 cm de diâmetro custa o mesmo que duas de 20 cm. Quanto de pizza a grande tem a mais que as duas pequenas juntas?',
@@ -512,6 +530,7 @@ export const CANGURU_J: ProvaDoVisionario = {
     {
       tema: 'Sistema de equações e retas',
       aula: 31,
+      treino: { nivel: 'intermediario', jogo: 14, caso: 'coordenadas-em-3#1' },
       pontos: 4,
       enunciado:
         'As retas y = 2x + 1 e y = −x + 10 se cruzam num ponto. Quais são as coordenadas desse ponto?',
@@ -545,37 +564,38 @@ export const CANGURU_J: ProvaDoVisionario = {
     {
       tema: 'Juros simples e compostos',
       aula: 7,
+      treino: { nivel: 'intermediario', jogo: 5, caso: 'recorrencias-3#6' },
       pontos: 4,
       enunciado:
-        'No banco de um jogo, 2 000 moedas rendem 10% ao mês. Em 3 meses, quanto os juros compostos rendem a mais que os juros simples?',
+        'No banco de um jogo, 2.000 moedas rendem 10% ao mês. Em 3 meses, quanto os juros compostos rendem a mais que os juros simples?',
       figura: {
         desenho: 'vcj-banco',
         titulo: 'O banco do jogo',
         descricao:
-          'Um cofre do jogo com 2 000 moedas e a taxa de 10% ao mês. Duas colunas, juros simples e juros compostos, ao longo de 3 meses; a diferença está com um ponto de interrogação.',
-        valores: { inicio: '2 000 moedas', taxa: '10% ao mês', meses: 3 },
+          'Um cofre do jogo com 2.000 moedas e a taxa de 10% ao mês. Duas colunas, juros simples e juros compostos, ao longo de 3 meses; a diferença está com um ponto de interrogação.',
+        valores: { inicio: '2.000 moedas', taxa: '10% ao mês', meses: 3 },
       },
-      alternativas: ['20 moedas', 'nada: rendem igual', '662 moedas', '2 662 moedas', '62 moedas'],
+      alternativas: ['20 moedas', 'nada: rendem igual', '662 moedas', '2.662 moedas', '62 moedas'],
       certa: 4,
       porques: {
-        0: 'Parou no 2º mês: 2 420 contra 2 400.',
-        1: 'Nos compostos, os 10% valem sobre o total, que cresce; nos simples, sempre sobre 2 000.',
+        0: 'Parou no 2º mês: 2.420 contra 2.400.',
+        1: 'Nos compostos, os 10% valem sobre o total, que cresce; nos simples, sempre sobre 2.000.',
         2: '662 moedas é quanto os compostos rendem, não a diferença.',
-        3: '2 662 é o total depois de 3 meses nos compostos.',
+        3: '2.662 é o total depois de 3 meses nos compostos.',
       },
       tipos: { 0: 'casos', 1: 'relacao', 2: 'pergunta', 3: 'pergunta' },
       comoPensar:
-        'Mês a mês, nos compostos: 2 000 → 2 200 → 2 420 → 2 662. Nos simples, são 200 por mês: 2 600. A diferença é 2 662 − 2 600 = 62 moedas, os juros dos juros.',
+        'Mês a mês, nos compostos: 2.000 → 2.200 → 2.420 → 2.662. Nos simples, são 200 por mês: 2.600. A diferença é 2.662 − 2.600 = 62 moedas, os juros dos juros.',
       outroCaminho: {
         rotulo: 'em símbolos',
-        texto: '2 000 · 1,1³ − 2 000 · (1 + 3 · 0,1) = 2 662 − 2 600 = 62.',
+        texto: '2.000 · 1,1³ − 2.000 · (1 + 3 · 0,1) = 2.662 − 2.600 = 62.',
       },
       eSe: {
         pergunta: 'E em 4 meses?',
-        resposta: 'Cerca de 128 moedas: 2 928,20 contra 2 800.',
+        resposta: 'Cerca de 128 moedas: 2.928,20 contra 2.800.',
       },
       estimativa: {
-        faixas: ['menos de 100 moedas', 'de 100 a 1 000 moedas', 'mais de 1 000 moedas'],
+        faixas: ['menos de 100 moedas', 'de 100 a 1.000 moedas', 'mais de 1.000 moedas'],
         certa: 0,
       },
       investigue: {
@@ -590,6 +610,7 @@ export const CANGURU_J: ProvaDoVisionario = {
     {
       tema: 'Probabilidade em duas etapas',
       aula: 20,
+      treino: { nivel: 'intermediario', jogo: 23, caso: 'laboratorio.l13.espaco-amostral#1' },
       pontos: 4,
       enunciado:
         'Uma caixa tem 3 bolas azuis e 2 vermelhas. Tira-se uma, ela volta para a caixa, e tira-se outra. Qual é a chance de saírem cores diferentes?',
@@ -625,65 +646,67 @@ export const CANGURU_J: ProvaDoVisionario = {
     {
       tema: 'Função quadrática',
       aula: 8,
+      treino: { nivel: 'avancado', jogo: 9, caso: 'funcoes-5#6' },
       pontos: 4,
       enunciado:
-        'Uma bola é chutada para cima. Sua altura, em metros, é h(t) = 20t − 5t², com t em segundos. Quanto tempo ela fica no ar?',
+        'Uma bola é chutada para cima. Sua altura, em metros, é h(t) = 30t − 5t², com t em segundos. Quanto tempo ela fica no ar?',
       figura: {
         desenho: 'vcj-trajetoria',
         titulo: 'A bola no ar',
         descricao:
-          'A trajetória da bola, que sobe e desce até o chão, sem escala e sem o ponto mais alto marcado. Ao lado, h(t) = 20t − 5t², com t em segundos e h em metros.',
-        valores: { formula: 'h(t) = 20t − 5t²', unidades: 't em segundos, h em metros' },
+          'A trajetória da bola, que sobe e desce até o chão, sem escala e sem o ponto mais alto marcado. Ao lado, h(t) = 30t − 5t², com t em segundos e h em metros.',
+        valores: { formula: 'h(t) = 30t − 5t²', unidades: 't em segundos, h em metros' },
       },
-      alternativas: ['4 s', '2 s', '20 s', '0,25 s', '15 s'],
+      alternativas: ['6 s', '3 s', '45 s', 'cerca de 0,17 s', '25 s'],
       certa: 0,
       porques: {
-        1: 'Em 2 s ela está no ponto mais alto: ainda falta descer.',
-        2: 'Usou a altura máxima, h(2) = 20 m, como tempo.',
-        3: 'Resolveu 20 = 5t ao contrário: t = 5 ÷ 20.',
-        4: 'Juntou 20t − 5t² como se fosse 15t.',
+        1: 'Em 3 s ela está no ponto mais alto: ainda falta descer.',
+        2: 'Usou a altura máxima, h(3) = 45 m, como tempo.',
+        3: 'Resolveu 30 = 5t ao contrário: t = 5 ÷ 30.',
+        4: 'Juntou 30t − 5t² como se fosse 25t.',
       },
       tipos: { 1: 'pergunta', 2: 'pergunta', 3: 'relacao', 4: 'relacao' },
       comoPensar:
-        'Faça a tabela: h(0) = 0, h(1) = 15, h(2) = 20, h(3) = 15, h(4) = 0. A bola sai do chão em t = 0 e volta em t = 4: fica 4 s no ar.',
-      outroCaminho: { rotulo: 'pelos zeros', texto: 'h(t) = 5t(4 − t): zera em t = 0 e em t = 4.' },
+        'Faça a tabela: h(0) = 0, h(1) = 25, h(2) = 40, h(3) = 45, h(4) = 40, h(5) = 25, h(6) = 0. A bola sai do chão em t = 0 e volta em t = 6: fica 6 s no ar.',
+      outroCaminho: { rotulo: 'pelos zeros', texto: 'h(t) = 5t(6 − t): zera em t = 0 e em t = 6.' },
       eSe: {
-        pergunta: 'E com h(t) = 30t − 5t²?',
-        resposta: '6 s: 5t(6 − t) zera em t = 6.',
+        pergunta: 'E com h(t) = 20t − 5t²?',
+        resposta: '4 s: 5t(4 − t) zera em t = 4.',
       },
     },
     {
       tema: 'Logaritmo como expoente',
       aula: 34,
+      treino: { nivel: 'intermediario', jogo: 7, caso: 'equacoes-em-4#5' },
       pontos: 4,
       enunciado:
-        'Uma colônia tem 1 000 bactérias e dobra a cada 20 minutos. Em quanto tempo ela chega a 64 000 bactérias?',
+        'Uma colônia tem 1.000 bactérias e dobra a cada 20 minutos. Em quanto tempo ela chega a 64.000 bactérias?',
       figura: {
         desenho: 'vcj-colonia',
         titulo: 'A colônia que dobra',
         descricao:
-          'Uma placa com a colônia: começa com 1 000 bactérias, dobra a cada 20 minutos e deve chegar a 64 000. O tempo está com um ponto de interrogação.',
-        valores: { inicio: '1 000', fim: '64 000', regra: 'dobra a cada 20 min' },
+          'Uma placa com a colônia: começa com 1.000 bactérias, dobra a cada 20 minutos e deve chegar a 64.000. O tempo está com um ponto de interrogação.',
+        valores: { inicio: '1.000', fim: '64.000', regra: 'dobra a cada 20 min' },
       },
       alternativas: ['6 min', '1 h 40 min', '21 h', '2 h', '36 min'],
       certa: 3,
       porques: {
         0: '6 é o número de dobras, não de minutos.',
-        1: 'Contou 5 dobras: 2⁵ = 32, e 32 000 ainda não é 64 000.',
-        2: 'Somou 1 000 a cada 20 minutos: isso é crescer por acréscimo, não por fator.',
+        1: 'Contou 5 dobras: 2⁵ = 32, e 32.000 ainda não é 64.000.',
+        2: 'Somou 1.000 a cada 20 minutos: isso é crescer por acréscimo, não por fator.',
         4: 'Usou o logaritmo de base 10: log 64 ≈ 1,8. As dobras contam o expoente de 2.',
       },
       tipos: { 0: 'pergunta', 1: 'casos', 2: 'relacao', 4: 'relacao' },
       comoPensar:
-        'Dobre e conte: 1 000, 2 000, 4 000, 8 000, 16 000, 32 000, 64 000. São 6 dobras de 20 minutos: 120 minutos, 2 horas.',
+        'Dobre e conte: 1.000, 2.000, 4.000, 8.000, 16.000, 32.000, 64.000. São 6 dobras de 20 minutos: 120 minutos, 2 horas.',
       outroCaminho: {
         rotulo: 'pelo logaritmo',
         texto:
-          '64 000 ÷ 1 000 = 64 = 2⁶, então o número de dobras é log₂ 64 = 6. 6 × 20 = 120 min.',
+          '64.000 ÷ 1.000 = 64 = 2⁶, então o número de dobras é log₂ 64 = 6. 6 × 20 = 120 min.',
       },
       eSe: {
-        pergunta: 'E para chegar a 1 024 000 bactérias?',
-        resposta: '3 h 20 min: 1 024 = 2¹⁰, 10 dobras de 20 minutos.',
+        pergunta: 'E para chegar a 1.024.000 bactérias?',
+        resposta: '3 h 20 min: 1.024 = 2¹⁰, 10 dobras de 20 minutos.',
       },
       estimativa: {
         faixas: ['menos de 1 hora', 'de 1 a 5 horas', 'mais de 5 horas'],
@@ -693,34 +716,35 @@ export const CANGURU_J: ProvaDoVisionario = {
     {
       tema: 'Combinações com uma condição',
       aula: 11,
+      treino: { nivel: 'avancado', jogo: 17, caso: 'mo.visionario.combinatoria.advanced.1' },
       pontos: 4,
       enunciado:
-        'Num grupo de 8 pessoas, forma-se uma comissão de 3. Ana e Beto não podem ficar juntos na comissão. Quantas comissões são possíveis?',
+        'Num grupo de 8 pessoas, forma-se uma comissão de 3. Dedé e Júlio não podem ficar juntos na comissão. Quantas comissões são possíveis?',
       figura: {
         desenho: 'vcj-comissao',
         titulo: 'O grupo e a comissão',
         descricao:
-          'Oito pessoas em roda, com os nomes. Ana e Beto estão ligados por um traço vermelho cortado: não podem ficar juntos. Embaixo, a comissão de 3.',
+          'Oito pessoas em roda: Dedé, Júlio e mais seis, com os números de 3 a 8. Dedé e Júlio estão ligados por um traço vermelho cortado: não podem ficar juntos. Embaixo, a comissão de 3.',
         valores: {
-          nomes: ['Ana', 'Beto', 'Caio', 'Duda', 'Enzo', 'Fábio', 'Gil', 'Hana'],
+          nomes: ['Dedé', 'Júlio', '3', '4', '5', '6', '7', '8'],
           tamanho: 3,
         },
       },
       alternativas: ['56', '50', '55', '20', '300'],
       certa: 1,
       porques: {
-        0: 'Contou todas: não tirou as que têm Ana e Beto juntos.',
-        2: 'Tirou uma comissão só. Com Ana e Beto, a terceira pessoa pode ser qualquer uma das outras 6.',
-        3: 'Tirou Ana e Beto de todas. Cada um pode entrar; só não os dois juntos.',
+        0: 'Contou todas: não tirou as que têm Dedé e Júlio juntos.',
+        2: 'Tirou uma comissão só. Com Dedé e Júlio, a terceira pessoa pode ser qualquer uma das outras 6.',
+        3: 'Tirou Dedé e Júlio de todas. Cada um pode entrar; só não os dois juntos.',
         4: 'Contou a ordem: 8 × 7 × 6 − 36. Numa comissão, a ordem não importa.',
       },
       tipos: { 0: 'pergunta', 2: 'casos', 3: 'casos', 4: 'relacao' },
       comoPensar:
-        'Conte as proibidas: Ana, Beto e mais um dos outros 6, são 6 comissões. Todas as comissões de 3 são 8 × 7 × 6 ÷ 6 = 56. Permitidas: 56 − 6 = 50.',
+        'Conte as proibidas: Dedé, Júlio e mais um dos outros 6, são 6 comissões. Todas as comissões de 3 são 8 × 7 × 6 ÷ 6 = 56. Permitidas: 56 − 6 = 50.',
       outroCaminho: {
         rotulo: 'por casos',
         texto:
-          'Sem Ana e sem Beto: C(6, 3) = 20. Com Ana e sem Beto: C(6, 2) = 15. Com Beto e sem Ana: 15. Total: 20 + 15 + 15 = 50.',
+          'Sem Dedé e sem Júlio: C(6, 3) = 20. Com Dedé e sem Júlio: C(6, 2) = 15. Com Júlio e sem Dedé: 15. Total: 20 + 15 + 15 = 50.',
       },
       eSe: {
         pergunta: 'E se a comissão fosse de 4?',
@@ -731,6 +755,7 @@ export const CANGURU_J: ProvaDoVisionario = {
     {
       tema: 'Garantir pelo pior caso',
       aula: 13,
+      treino: { nivel: 'avancado', jogo: 18, caso: 'mo.visionario.gavetas.advanced.1' },
       pontos: 5,
       enunciado:
         'Um baralho tem 52 cartas, 13 de cada naipe. Sem olhar, quantas cartas é preciso tirar para garantir 4 cartas do mesmo naipe?',
@@ -761,16 +786,17 @@ export const CANGURU_J: ProvaDoVisionario = {
     {
       tema: 'Contraexemplo',
       aula: 23,
+      treino: { nivel: 'intermediario', jogo: 16, caso: 'argumentacao-em-1#8' },
       pontos: 5,
       enunciado:
-        'Lia diz: “se a e b são irracionais, então a + b é irracional”. Qual par mostra que ela está errada?',
+        'Debinha diz: “se a e b são irracionais, então a + b é irracional”. Qual par mostra que ela está errada?',
       figura: {
         desenho: 'vcj-frase',
-        titulo: 'A frase de Lia',
+        titulo: 'A frase de Debinha',
         descricao:
-          'Lia e um balão com a frase: se a e b são irracionais, então a + b é irracional. Embaixo, a pergunta: qual par derruba a frase?',
+          'Um balão com a frase de Debinha: se a e b são irracionais, então a + b é irracional. Embaixo, a pergunta: qual par derruba a frase?',
         valores: {
-          nome: 'Lia',
+          nome: 'Debinha',
           linhas: ['Se a e b são irracionais,', 'então a + b é irracional.'],
           pergunta: 'qual par derruba a frase?',
         },
@@ -799,40 +825,48 @@ export const CANGURU_J: ProvaDoVisionario = {
     {
       tema: 'Gráfico enganoso',
       aula: 28,
+      treino: { nivel: 'intermediario', jogo: 25, caso: 'mo.visionario.semelhanca.intermediate.2' },
       pontos: 5,
       enunciado:
-        'As vendas subiram de 100 mil para 150 mil. No infográfico, o lado do quadrado que representa as vendas também cresceu 50%. Quanto cresceu a área do quadrado?',
+        'As vendas subiram 50%. O infográfico aumentou o lado do quadrado em 50%, e a área exagerou. Por quanto multiplicar o lado para a área também subir 50%?',
       figura: {
         desenho: 'vcj-infografico',
         titulo: 'O infográfico das vendas',
         descricao:
-          'Dois quadrados: o de 100 mil e o de 150 mil, com o lado 50% maior. O crescimento da área está com um ponto de interrogação.',
-        valores: { antes: '100 mil', depois: '150 mil', lados: [2, 3] },
+          'Dois quadrados: o de 100 mil e o de 150 mil, com o lado 50% maior. A pergunta é por quanto multiplicar o lado para a área não exagerar.',
+        valores: {
+          antes: '100 mil',
+          depois: '150 mil',
+          lados: [2, 3],
+          pergunta: 'lado certo: × ?',
+        },
       },
-      alternativas: ['50%', '225%', '25%', '237,5%', '125%'],
+      alternativas: ['1,5', '1,25', '2,25', '0,75', 'cerca de 1,22'],
       certa: 4,
       porques: {
-        0: 'Supôs que a área cresce como o lado. Ela cresce nas duas direções.',
-        1: 'A área nova é 2,25 vezes a antiga, o que é um aumento de 125%.',
-        2: 'Elevou 0,5 ao quadrado. Quem se eleva é o fator 1,5.',
-        3: 'Elevou 1,5 ao cubo, como num volume.',
+        0: 'É o que o infográfico fez: com 1,5, a área fica 1,5 × 1,5 = 2,25 vezes a antiga.',
+        1: 'Repartiu os 50% em duas metades. Com 1,25, a área fica 1,25 × 1,25 ≈ 1,56 vez a antiga.',
+        2: '2,25 é quantas vezes a área cresceu no infográfico, não o número do lado.',
+        3: 'Dividiu 1,5 por 2. Com 0,75, o quadrado encolhe.',
       },
-      tipos: { 0: 'relacao', 1: 'pergunta', 2: 'relacao', 3: 'relacao' },
+      tipos: { 0: 'relacao', 1: 'relacao', 2: 'pergunta', 3: 'testar' },
       comoPensar:
-        'Teste com números: lado 10, área 100; lado 15, área 225. A área foi de 100 para 225: cresceu 125%, enquanto as vendas cresceram 50%. O desenho exagera.',
+        'Teste com lado 10 e área 100. A área justa é 150. Que lado dá 150? 12 × 12 = 144 é pouco, e 12,5 × 12,5 = 156,25 é muito. Fica perto de 12,2: o lado cresce só uns 22%.',
       outroCaminho: {
         rotulo: 'em símbolos',
-        texto: '1,5² = 2,25 → o aumento é 2,25 − 1 = 1,25 = 125%.',
+        texto:
+          'Se o lado é multiplicado por k, a área é multiplicada por k². k² = 1,5 → k = √1,5 ≈ 1,22.',
       },
       eSe: {
-        pergunta: 'E se o infográfico fizesse a área crescer 50%, como as vendas?',
-        resposta: 'Seria fiel: o lado cresceria √1,5 ≈ 1,22 vez, cerca de 22%.',
+        pergunta: 'E se as vendas dobrassem?',
+        resposta: 'O lado seria multiplicado por √2, cerca de 1,41, e não por 2.',
       },
-      estimativa: { faixas: ['menos de 75%', 'de 75% a 200%', 'mais de 200%'], certa: 1 },
+      estimativa: { faixas: ['menos de 1,1', 'de 1,1 a 1,4', 'mais de 1,4'], certa: 1 },
     },
     {
-      tema: 'Contagem com simetria: o cubo pintado',
+      tema: 'O cubo pintado',
       aula: 18,
+      treino: { nivel: 'basico', jogo: 24, caso: 'mo.visionario.cubos.basic.3' },
       pontos: 5,
       enunciado:
         'Um cubo 5 × 5 × 5, montado com cubinhos, tem as faces de fora pintadas e depois é desmontado. Quantos cubinhos têm exatamente duas faces pintadas?',
@@ -867,6 +901,7 @@ export const CANGURU_J: ProvaDoVisionario = {
     {
       tema: 'Volumes do cilindro e do cone',
       aula: 26,
+      treino: { nivel: 'intermediario', jogo: 33, caso: 'espaco-3#2' },
       pontos: 5,
       enunciado:
         'Uma vela em cilindro, de raio 3 cm e altura 12 cm, é derretida para fazer cones de raio 3 cm e altura 4 cm. Quantos cones saem, sem sobra?',
@@ -899,46 +934,49 @@ export const CANGURU_J: ProvaDoVisionario = {
       estimativa: { faixas: ['menos de 5', 'de 5 a 15', 'mais de 15'], certa: 1 },
     },
     {
-      tema: 'Lógica: quem diz a verdade',
+      tema: 'Quem diz a verdade',
       aula: 21,
+      treino: { nivel: 'avancado', jogo: 22, caso: 'laboratorio.l15.verdade-mentira#1' },
       pontos: 5,
       enunciado:
-        'Um vaso quebrou, e foi um só destes três. Ana: “Foi o Caio.” Bia: “Não fui eu.” Caio: “A Ana mente.” Só um diz a verdade. Quem quebrou?',
+        'Cada um ou sempre diz a verdade ou sempre mente. Debinha: “Dedé mente.” Dedé: “Helena mente.” Helena: “Os dois mentem.” Quem diz a verdade?',
       figura: {
         desenho: 'vcj-falas',
         titulo: 'As três falas',
         descricao:
-          'Ana, Bia e Caio, cada um com um balão: Ana diz “Foi o Caio.”, Bia diz “Não fui eu.” e Caio diz “A Ana mente.”. Embaixo: só um diz a verdade.',
+          'Três balões, cada um com o nome de quem fala: Debinha diz “Dedé mente.”, Dedé diz “Helena mente.” e Helena diz “Os dois mentem.”. Embaixo, a pergunta: quem diz a verdade?',
         valores: {
-          nomes: ['Ana', 'Bia', 'Caio'],
-          falas: ['Foi o Caio.', 'Não fui eu.', 'A Ana mente.'],
-          regra: 'só um diz a verdade',
+          nomes: ['Debinha', 'Dedé', 'Helena'],
+          falas: ['Dedé mente.', 'Helena mente.', 'Os dois mentem.'],
+          regra: 'quem diz a verdade?',
         },
       },
-      alternativas: ['Caio', 'Ana', 'não dá para saber', 'Ana ou Caio', 'Bia'],
+      alternativas: ['só Helena', 'só Debinha', 'não dá para saber', 'Debinha e Helena', 'só Dedé'],
       certa: 4,
       porques: {
-        0: 'Com Caio culpado, Ana e Bia dizem a verdade: seriam duas verdades.',
-        1: 'Com Ana culpada, Bia e Caio dizem a verdade: seriam duas verdades.',
-        2: 'Testando os três culpados possíveis, só um deixa uma verdade só: dá para saber.',
-        3: 'Ana e Caio falam um do outro, mas isso não põe a culpa num deles. Teste cada caso.',
+        0: 'Se Dedé mente, Debinha diz a verdade. Aí Helena, que disse “os dois mentem”, mentiu.',
+        1: 'Se Dedé mente, a fala dele é falsa, e Helena também diz a verdade. Não seria só Debinha.',
+        2: 'Suponha que Helena diz a verdade e siga: não fecha. Suponha que ela mente: fecha de um jeito só.',
+        3: 'Se Helena diz a verdade, Debinha mente. As duas não podem dizer a verdade juntas.',
       },
       tipos: { 0: 'testar', 1: 'testar', 2: 'testar', 3: 'relacao' },
       comoPensar:
-        'Teste cada culpado e conte as verdades. Ana: Bia e Caio dizem a verdade, duas. Bia: só Caio diz a verdade, uma. Caio: Ana e Bia dizem a verdade, duas. Só com Bia há uma verdade.',
+        'Suponha que Helena diz a verdade: Debinha e Dedé mentem. Mas, se Dedé mente, Debinha diz a verdade. Não fecha. Então Helena mente, Dedé diz a verdade e Debinha mente. Confira as três falas: agora fecha.',
       outroCaminho: {
-        rotulo: 'pelo par que se contradiz',
+        rotulo: 'começando por Dedé',
         texto:
-          'Caio diz que Ana mente: exatamente um dos dois diz a verdade. Como só há uma verdade, Bia mente, e foi ela.',
+          'Se Dedé mente, Helena diz a verdade, e Debinha também. Mas Helena disse que Debinha mente: não fecha. Então Dedé diz a verdade, e as outras duas mentem.',
       },
       eSe: {
-        pergunta: 'E se fossem dois dizendo a verdade?',
-        resposta: 'Não daria para saber: com Ana ou com Caio culpado, há duas verdades.',
+        pergunta: 'E se Helena dissesse “Debinha diz a verdade”?',
+        resposta:
+          'Não daria para saber: fecha com só Dedé dizendo a verdade e fecha com Debinha e Helena.',
       },
     },
     {
       tema: 'Área no plano cartesiano',
       aula: 17,
+      treino: { nivel: 'intermediario', jogo: 26, caso: 'geometria-plana-3#1' },
       pontos: 5,
       enunciado:
         'No plano cartesiano, os pontos A(0, 0), B(6, 2) e C(2, 6) são os vértices de um triângulo. Qual é a área desse triângulo?',
@@ -976,6 +1014,7 @@ export const CANGURU_J: ProvaDoVisionario = {
     {
       tema: 'O que não muda',
       aula: 22,
+      treino: { nivel: 'avancado', jogo: 3, caso: 'argumentacao-em-3#5' },
       pontos: 5,
       enunciado:
         'No quadro estão os números de 1 a 10. A cada passo, apagam-se dois deles, a e b, e escreve-se a + b − 1. Que número sobra no fim?',
@@ -1010,9 +1049,10 @@ export const CANGURU_J: ProvaDoVisionario = {
     {
       tema: 'Máximo de uma receita',
       aula: 38,
+      treino: { nivel: 'avancado', jogo: 9, caso: 'funcoes-5#1' },
       pontos: 5,
       enunciado:
-        'Um cinema cobra R$ 20 e vende 300 ingressos. Cada R$ 1 a mais no preço faz vender 10 ingressos a menos. Que preço dá a maior receita?',
+        'Um cinema cobra R$ 20 e vende 300 ingressos. Cada R$ 1 a mais tira 10 ingressos. Cada pessoa gasta R$ 5 em pipoca. Que preço dá a maior receita?',
       figura: {
         desenho: 'vcj-cinema',
         titulo: 'O preço do ingresso',
@@ -1024,31 +1064,31 @@ export const CANGURU_J: ProvaDoVisionario = {
           regra: '+ R$ 1 → − 10 ingressos',
         },
       },
-      alternativas: ['R$ 20', 'R$ 25', 'R$ 30', 'R$ 50', 'R$ 6 250'],
+      alternativas: ['R$ 20', 'R$ 22,50', 'R$ 25', 'R$ 27,50', 'R$ 7.562,50'],
       certa: 1,
       porques: {
-        0: 'Não testou: com R$ 21, a receita já sobe de R$ 6 000 para R$ 6 090.',
-        2: 'Com R$ 30, a receita volta a R$ 6 000. O máximo fica no meio de 20 e 30.',
-        3: 'Com R$ 50 ninguém compra: a receita é zero.',
-        4: 'R$ 6 250 é a maior receita, não o preço.',
+        0: 'Não testou: com R$ 21, a receita já sobe de R$ 7.500 para 290 × 26 = R$ 7.540.',
+        2: 'R$ 25 seria o melhor preço sem a pipoca. Com ela, perder uma pessoa custa mais.',
+        3: 'R$ 27,50 é o que cada pessoa gasta ao todo, com a pipoca. A pergunta é o preço do ingresso.',
+        4: 'R$ 7.562,50 é a maior receita, não o preço.',
       },
-      tipos: { 0: 'testar', 2: 'testar', 3: 'relacao', 4: 'pergunta' },
+      tipos: { 0: 'testar', 2: 'relacao', 3: 'pergunta', 4: 'pergunta' },
       comoPensar:
-        'Faça a tabela: R$ 20 → 300 × 20 = 6 000; R$ 25 → 250 × 25 = 6 250; R$ 30 → 200 × 30 = 6 000. R$ 20 e R$ 30 empatam, e a receita é simétrica: o máximo fica no meio, R$ 25.',
+        'Cada pessoa deixa o preço do ingresso e mais R$ 5. R$ 20 → 300 × 25 = 7.500; R$ 25 → 250 × 30 = 7.500. Os dois empatam, e a receita é simétrica: o máximo fica no meio, R$ 22,50.',
       outroCaminho: {
         rotulo: 'em símbolos',
         texto:
-          'Com x reais a mais: R = (20 + x)(300 − 10x) = 10(20 + x)(30 − x). Os zeros são −20 e 30; o vértice fica no meio, x = 5: R$ 25.',
+          'Com x reais a mais: R = (25 + x)(300 − 10x) = 10(25 + x)(30 − x). Os zeros são −25 e 30; o vértice fica no meio, x = 2,5: R$ 22,50.',
       },
       eSe: {
-        pergunta: 'E se cada R$ 1 a mais fizesse vender 20 ingressos a menos?',
-        resposta:
-          'Valeria baixar o preço para R$ 17,50: (20 + x)(300 − 20x) zera em −20 e 15, e o meio é x = −2,5. A receita vai a R$ 6 125.',
+        pergunta: 'E se ninguém comprasse pipoca?',
+        resposta: 'R$ 25: (20 + x)(300 − 10x) zera em −20 e 30, e o meio é x = 5.',
       },
     },
     {
       tema: 'Recorrência',
       aula: 9,
+      treino: { nivel: 'intermediario', jogo: 6, caso: 'mo.visionario.recorrencia.intermediate.4' },
       pontos: 5,
       enunciado:
         'Uma escada tem 8 degraus. A cada passo, sobe-se 1 ou 2 degraus. De quantos jeitos diferentes dá para subir a escada toda?',

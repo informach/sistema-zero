@@ -7,7 +7,12 @@ import {
 import type { FaiscaCatalogRound } from '@sistemazero/core/activity-games/catalog'
 import { EXPLORADOR_V3_ACTIVITIES } from '@sistemazero/core/activity-games/catalog-explorador-v3'
 import { evaluateFaiscaGame } from '@sistemazero/core/activity-games/evaluate'
+import { rodadaAntiga } from '../../../core/tests/fixtures/explorador-rodadas-antigas'
 import { exploradorCardFigure } from '../../src/components/activity-library/games/explorador'
+import {
+  PedidoDaVez,
+  type PedidosDoJogo,
+} from '../../src/components/activity-library/games/explorador/pedido-da-vez'
 import { FaiscaGameFields } from '../../src/components/activity-library/games/faisca-game-fields'
 import type { FaiscaGameMode } from '../../src/components/activity-library/games/faisca-game-kit'
 
@@ -33,22 +38,29 @@ async function mount(item: FaiscaCatalogRound, mode: FaiscaGameMode = 'play') {
   const container = document.createElement('div')
   document.body.append(container)
   const root = createRoot(container)
+  // A pergunta da vez vai para o balão do Zappy; aqui ela fica guardada para conferir.
+  const pedidos: Record<keyof PedidosDoJogo, string | null> = { parte: null, porque: null }
+  const dizer = (qual: keyof PedidosDoJogo, pergunta: string | null) => {
+    pedidos[qual] = pergunta
+  }
   const render = () =>
     root.render(
-      <FaiscaGameFields
-        id="jogo"
-        config={item.config}
-        state={state}
-        disabled={false}
-        marks={marks}
-        mode={mode}
-        onChange={(next) => {
-          state = next
-          marks = new Set()
-          render()
-        }}
-        onSay={(text) => said.push(text)}
-      />,
+      <PedidoDaVez.Provider value={dizer}>
+        <FaiscaGameFields
+          id="jogo"
+          config={item.config}
+          state={state}
+          disabled={false}
+          marks={marks}
+          mode={mode}
+          onChange={(next) => {
+            state = next
+            marks = new Set()
+            render()
+          }}
+          onSay={(text) => said.push(text)}
+        />
+      </PedidoDaVez.Provider>,
     )
   await act(async () => render())
   const buttons = () => [...container.querySelectorAll<HTMLButtonElement>('button')]
@@ -92,6 +104,7 @@ async function mount(item: FaiscaCatalogRound, mode: FaiscaGameMode = 'play') {
   const noDots = () =>
     expect(container.querySelectorAll('.rounded-full.bg-current')).toHaveLength(0)
   return {
+    pedido: () => pedidos.porque ?? pedidos.parte,
     container,
     buttons,
     tap,
@@ -199,7 +212,8 @@ test('V09 R2: passa uma barra; a Debinha (6) e o Dedé (18)', async () => {
   })
   expect(game.container.querySelectorAll('.fg-m3-pisca').length).toBe(2)
   await game.tap('6')
-  expect(game.said.at(-1)).toBe('A barra vale 6! E o Dedé, quantas tinha?')
+  expect(game.said.at(-1)).toBe('A barra vale 6!')
+  expect(game.pedido()).toBe('E o Dedé, quantas tinha?')
   await game.tap('9')
   expect(game.evaluate()).toMatchObject({ feedback: 'O Dedé tem 3 barras de 6.' })
   await game.tap('18')
@@ -294,8 +308,9 @@ test('V10 R2: soma pelas esquinas até o 15 e escolhe os que evitam (7)', async 
     await game.tapSel(`[data-esquina="${esquina}"]`)
   expect(game.said.at(-1)).toBe('6 mais 4: 10.')
   await game.tapSel('[data-esquina="4,2"]')
-  expect(game.said.at(-1)).toBe(
-    'Na escola, 15! Até a praça chegam 4; da praça à escola, 2. Quantos evitam a praça?',
+  expect(game.said.at(-1)).toBe('Na escola chegam 15 caminhos ao todo.')
+  expect(game.pedido()).toBe(
+    'Até a praça chegam 4. Da praça até a escola há 2 jeitos. Quantos caminhos evitam a praça?',
   )
   await game.tap('15')
   expect(await game.confere()).toMatchObject({
@@ -334,7 +349,8 @@ test('V11 R1: conta, corta na diagonal, vira, escolhe 6 e o porquê', async () =
     'Dois triângulos! Ponha o de cima sobre o outro: arraste ou toque em Virar.',
   )
   await game.tap('Triângulo de cima: arraste ou toque para virar sobre o outro')
-  expect(game.said.at(-1)).toBe('Encaixou certinho! Quantos quadradinhos de área tem um triângulo?')
+  expect(game.said.at(-1)).toBe('Encaixou certinho!')
+  expect(game.pedido()).toBe('Quantos quadradinhos de área tem um triângulo?')
   expect(game.state().play).toMatchObject({ cortou: true, virou: [true, false] })
   await game.tap('7')
   expect(await game.confere()).toMatchObject({
@@ -358,13 +374,13 @@ test('V11 R1: conta, corta na diagonal, vira, escolhe 6 e o porquê', async () =
   await game.close()
 })
 
-test('V11 R2: “Não vale”, corta na linha da ponta, vira os dois e escolhe 6', async () => {
-  const item = round(11, 1)
+test('V11 R2 (de antes): “Não vale”, corta na linha da ponta, vira os dois e escolhe 6', async () => {
+  const item = rodadaAntiga('a11.2')
   const game = await mount(item)
   game.noDots()
   await game.tap('Retângulo com o triângulo torto')
-  expect(game.said.at(-1)).toBe('Primeiro diga: vale sempre ou não vale?')
-  await game.tap('Não vale')
+  expect(game.said.at(-1)).toBe('Primeiro diga: está certo ou não está?')
+  await game.tap('Não está')
   expect(game.said.at(-1)).toBe('Então prove: corte o retângulo na linha da ponta.')
   await game.tap('Cortar na linha da ponta')
   await game.tap('Retângulo da esquerda: virar o pedaço de fora')
@@ -372,7 +388,8 @@ test('V11 R2: “Não vale”, corta na linha da ponta, vira os dois e escolhe 6
   await game.tap('Retângulo da esquerda: virar o pedaço de fora')
   expect(game.said.at(-1)).toBe('Esse pedaço já virou.')
   await game.tap('Retângulo da direita: virar o pedaço de fora')
-  expect(game.said.at(-1)).toBe('Os dois encaixaram! Qual é a área do triângulo torto?')
+  expect(game.said.at(-1)).toBe('Os dois encaixaram!')
+  expect(game.pedido()).toBe('Qual é a área do triângulo torto?')
   await game.tap('9')
   expect(await game.confere()).toMatchObject({ feedback: '9 é só o retângulo da direita.' })
   expect(game.container.querySelectorAll('.fg-m3-pisca').length).toBe(2)
@@ -381,13 +398,13 @@ test('V11 R2: “Não vale”, corta na linha da ponta, vira os dois e escolhe 6
   await game.close()
 })
 
-test('V11 R2: “Vale sempre” devolve o engano do Dedé', async () => {
-  const item = round(11, 1)
+test('V11 R2 (de antes): “Vale sempre” devolve o engano do Dedé', async () => {
+  const item = rodadaAntiga('a11.2')
   const game = await mount(item)
-  await game.tap('Vale sempre')
+  await game.tap('Está certo')
   expect(game.evaluate()).toMatchObject({
     result: 'not_yet',
-    feedback: 'Será? Corte o retângulo na linha da ponta.',
+    feedback: 'Isso! Agora mostre: corte o retângulo na linha da ponta.',
   })
   expect(
     game.buttons().some((b) => b.getAttribute('aria-label') === 'Cortar na linha da ponta'),
@@ -395,8 +412,8 @@ test('V11 R2: “Vale sempre” devolve o engano do Dedé', async () => {
   await game.close()
 })
 
-test('V11 R3: o cartão (10) e o brinquedo do 5 × 4', async () => {
-  const item = round(11, 2)
+test('V11 R3 (de antes): o cartão (10) e o brinquedo do 5 × 4', async () => {
+  const item = rodadaAntiga('a11.3')
   expectCard(item, 2, 0, 'Esse é o retângulo inteiro.')
   await expectStill(item)
   const toy = await mount(item, 'toy')
@@ -416,9 +433,9 @@ test('V12 R1: “Vale sempre”, 7 toques, a carta 18 e o porquê', async () => 
   game.noDots()
   const sino = 'Sino: toque para o sinal tocar'
   await game.tap(sino)
-  expect(game.said.at(-1)).toBe('Primeiro diga: vale sempre ou não vale?')
+  expect(game.said.at(-1)).toBe('Primeiro diga: está certo ou não está?')
   expect(game.state().play).toMatchObject({ n: 0 })
-  await game.tap('Vale sempre')
+  await game.tap('Está certo')
   expect(game.evaluate()).toMatchObject({
     result: 'not_yet',
     feedback: 'Será? Toque o sino 7 vezes.',
@@ -428,7 +445,8 @@ test('V12 R1: “Vale sempre”, 7 toques, a carta 18 e o porquê', async () => 
   await game.tap(sino)
   expect(game.said.at(-1)).toBe('2 toques, 1 intervalo.')
   await game.tap(sino, 5)
-  expect(game.said.at(-1)).toBe('7 toques! Quanto tempo do primeiro ao último toque?')
+  expect(game.said.at(-1)).toBe('7 toques!')
+  expect(game.pedido()).toBe('Quanto tempo passa do primeiro ao último toque?')
   expect(game.container.querySelectorAll('[aria-label="Intervalo de 3 segundos"]')).toHaveLength(6)
   await game.tap(sino)
   expect(game.said.at(-1)).toBe('O sinal toca só 7 vezes.')
@@ -446,7 +464,7 @@ test('V12 R1: “Vale sempre”, 7 toques, a carta 18 e o porquê', async () => 
   await game.tap('3Porque 3 segundos é pouco')
   expect(await game.confere()).toMatchObject({
     result: 'not_yet',
-    feedback: 'Com 10 segundos também seria 6 intervalos.',
+    feedback: 'Com 10 segundos também seriam 6 intervalos.',
   })
   await game.tap('1Entre 7 toques há 6 intervalos')
   expect(game.evaluate()).toMatchObject({
@@ -466,7 +484,8 @@ test('V12 R2: a tabela, os 100 toques e 8 toques de 4 em 4 segundos', async () =
   await game.tap('4 toques')
   expect(game.container.querySelectorAll('[aria-label="Intervalo"]')).toHaveLength(3)
   await game.tap('5 toques')
-  expect(game.said.at(-1)).toBe('5 toques, 4 intervalos. E com 100 toques, quantos intervalos?')
+  expect(game.said.at(-1)).toBe('5 toques, 4 intervalos.')
+  expect(game.pedido()).toBe('E com 100 toques, quantos intervalos?')
   await game.tap('100')
   expect(await game.confere()).toMatchObject({
     result: 'not_yet',
@@ -474,8 +493,9 @@ test('V12 R2: a tabela, os 100 toques e 8 toques de 4 em 4 segundos', async () =
   })
   expect(game.container.querySelectorAll('.fg-m3-pisca')).toHaveLength(4)
   await game.tap('99')
-  expect(game.said.at(-1)).toBe(
-    'Sempre um a menos: 99! Um sinal toca 8 vezes, de 4 em 4 segundos. Quanto tempo?',
+  expect(game.said.at(-1)).toBe('Sempre um a menos: 99!')
+  expect(game.pedido()).toBe(
+    'Um sinal toca 8 vezes, de 4 em 4 segundos. Quanto tempo passa do primeiro ao último toque?',
   )
   await game.tap('32')
   expect(game.evaluate()).toMatchObject({ feedback: '8 × 4 conta um intervalo a mais.' })

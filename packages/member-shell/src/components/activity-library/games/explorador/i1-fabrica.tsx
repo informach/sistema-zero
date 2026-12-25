@@ -6,6 +6,7 @@ import { cn } from '../../../../lib/cn'
 import { useFaiscaDrag } from '../faisca-game-kit'
 import { AcaoI, CartasI, QuadroI, RotuloI } from './i1-pecas'
 import { ANEL_ACESO, BALOO, COR, em, extenso, maiuscula, NUNITO, useRetrato } from './m1-pecas'
+import { usePedidoDaVez } from './pedido-da-vez'
 import { PlacaConferir } from './placa-conferir'
 import type { ExploradorGameProps } from './tipos'
 
@@ -128,7 +129,6 @@ const FABRICA = {
     gCaixas: { cols: 2, w: 66, h: 62, gx: 80, gy: 70, ox: 20, oy: 16 },
     gEnvs: { cols: 5, w: 60, h: 40, gx: 70, gy: 48, ox: 14, oy: 12 },
     gSoltas: { cols: 8, w: 42, h: 52, gx: 70, gy: 74, ox: 24, oy: 18 },
-    q: { x: 650, y: 250, fs: 22 },
     cartas: { x: 648, y: 288, w: 104, h: 96, fs: 44, gap: 14, cols: 4 },
     rot: 17,
   },
@@ -144,7 +144,6 @@ const FABRICA = {
     gCaixas: { cols: 2, w: 40, h: 38, gx: 46, gy: 42, ox: 10, oy: 10 },
     gEnvs: { cols: 6, w: 34, h: 23, gx: 37, gy: 28, ox: 6, oy: 8 },
     gSoltas: { cols: 12, w: 22, h: 28, gx: 27, gy: 32, ox: 8, oy: 6 },
-    q: { x: 10, y: 402, fs: 18 },
     cartas: { x: 8, y: 404, w: 80, h: 76, fs: 36, gap: 10, cols: 4 },
     rot: 14,
   },
@@ -384,11 +383,6 @@ function Fabrica({
           devolverCaixa,
           <Envelope w={L.slot.w - 6} h={L.slot.h - 16} />,
         )}
-        {retrato ? null : (
-          <RotuloI tamanho={L.q.fs} style={em(L.q.x, L.q.y)}>
-            Quantas figurinhas?
-          </RotuloI>
-        )}
         <CartasI
           options={config.options ?? []}
           value={play.answer ?? null}
@@ -454,6 +448,13 @@ function QuadroCDU({
   const add = config.add ?? 0
   const placa = config.placa ?? { quem: 'dede' as const, texto: '' }
   const chegou = play.veredito != null
+  usePedidoDaVez(
+    chegou
+      ? play.trocou
+        ? 'Quantas figurinhas há agora?'
+        : 'Olhe as unidades: troque dez pontos por uma barra.'
+      : null,
+  )
   const trocou = Boolean(play.trocou)
   const c0 = Math.floor(have / 100)
   const d0 = Math.floor(have / 10) % 10
@@ -474,7 +475,7 @@ function QuadroCDU({
   function trocar() {
     if (disabled || !sobra) return
     onPlay({ ...play, trocou: true })
-    onSay('Dez pontos viraram uma barra. Quantas figurinhas há agora?')
+    onSay('Dez pontos viraram uma barra.')
   }
   const drag = useFaiscaDrag((item, target) => {
     if (item === 'pontos' && target === 'dezenas') trocar()
@@ -613,7 +614,7 @@ function QuadroCDU({
               disabled={disabled}
               onResponder={responder}
               className={cn(
-                '[&_button]:whitespace-nowrap [&_button]:!min-h-[68px]',
+                '[&_button]:whitespace-nowrap',
                 !retrato && '[&>div:last-child]:!w-full',
               )}
             />
@@ -885,14 +886,8 @@ export function FabricaCartao({ digits }: Readonly<{ digits: readonly number[] }
   if (retrato)
     return (
       <div ref={medida}>
-        <svg role="img" aria-label={aria} viewBox="0 0 342 236" className="h-auto w-full">
-          <rect width="342" height="236" rx="18" fill={COR.fundo} />
-          <text x="171" y="30" textAnchor="middle" {...texto} fontSize="18" fill={COR.tinta}>
-            {`Com as cartas ${digits.join(', ').replace(/, (\d)$/, ' e $1')}, qual é o maior`}
-          </text>
-          <text x="171" y="54" textAnchor="middle" {...texto} fontSize="18" fill={COR.tinta}>
-            número de três algarismos?
-          </text>
+        <svg role="img" aria-label={aria} viewBox="0 55 342 181" className="h-auto w-full">
+          <rect y="55" width="342" height="181" rx="18" fill={COR.fundo} />
           {digits.map((d, i) => (
             // biome-ignore lint/suspicious/noArrayIndexKey: as três cartas fixas
             <g key={i} transform={`translate(${30 + i * 100} 74)`}>
@@ -931,11 +926,8 @@ export function FabricaCartao({ digits }: Readonly<{ digits: readonly number[] }
     )
   return (
     <div ref={medida}>
-      <svg role="img" aria-label={aria} viewBox="0 0 1104 262" className="h-auto w-full">
-        <rect width="1104" height="262" rx="22" fill={COR.fundo} />
-        <text x="552" y="44" textAnchor="middle" {...texto} fontSize="28" fill={COR.tinta}>
-          {q}
-        </text>
+      <svg role="img" aria-label={aria} viewBox="0 53 1104 209" className="h-auto w-full">
+        <rect y="53" width="1104" height="209" rx="22" fill={COR.fundo} />
         {digits.map((d, i) => (
           // biome-ignore lint/suspicious/noArrayIndexKey: as três cartas fixas
           <g key={i} transform={`translate(${120 + i * 140} 78)`}>
@@ -973,7 +965,7 @@ export function FabricaCartao({ digits }: Readonly<{ digits: readonly number[] }
               strokeWidth="3"
               strokeDasharray="10 8"
             />
-            <text x="60" y="160" textAnchor="middle" {...texto} fontSize="22" fill={COR.noite}>
+            <text x="60" y="160" textAnchor="middle" {...texto} fontSize="24" fill={COR.noite}>
               {n}
             </text>
           </g>

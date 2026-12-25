@@ -82,7 +82,7 @@
       "R$"
     ],
     [
-      "Um saldo de R$ 500 cresce 10% por mês, com juros compostos. Quanto rende apenas no segundo mês?",
+      "Um saldo de R$ 500 cresce 10% por mês, com juros compostos. Taxa inventada para facilitar a conta. Quanto rende apenas no segundo mês?",
       55,
       null,
       null,
@@ -190,11 +190,11 @@
       ""
     ],
     [
-      "No mesmo conglomerado, uma pessoa tem dois créditos elegíveis de R$ 155 mil e R$ 120 mil, já com juros. Com limite de R$ 250 mil e margem global suficiente, quanto fica fora da cobertura?",
+      "No mesmo grupo de bancos, uma pessoa tem dois créditos elegíveis de R$ 155 mil e R$ 120 mil, já com juros. O limite é de R$ 250 mil por grupo, e o de R$ 1 milhão ainda está livre. Quanto fica fora da cobertura?",
       25000,
       null,
       null,
-      "São R$ 275 mil somados. R$ 25 mil ultrapassam o teto desse conglomerado.",
+      "São R$ 275 mil somados. R$ 25 mil ultrapassam o teto desse grupo de bancos.",
       "Some os saldos antes de aplicar o teto. Responda em reais.",
       "R$"
     ],
@@ -244,12 +244,12 @@
       ""
     ],
     [
-      "Um relatório afirma que o preço caiu 10% porque passou de R$ 90 a R$ 80. Como verificar?",
-      "Dividir R$ 10 pelo preço inicial de R$ 90.",
-      "Dividir R$ 10 pelo preço final de R$ 80.",
-      "Usar a diferença de R$ 10 como se fosse 10%.",
-      "A redução foi de cerca de 11,11%. O valor em reais e o percentual medem coisas diferentes.",
-      "Qual era a base antes da queda?",
+      "Um aplicativo promete R$ 50 por dia para quem curtir vídeos. Para sacar, é preciso depositar R$ 100 antes. O que esse pedido mostra?",
+      "Sinal de golpe: quem paga não cobra antes.",
+      "Garantia de que o saque será liberado.",
+      "Taxa normal de um trabalho pela internet.",
+      "Quem vai pagar por um trabalho não pede depósito antes. O dinheiro costuma sumir junto com o aplicativo.",
+      "Quem está pagando a quem, antes de qualquer trabalho?",
       ""
     ],
     [
@@ -262,13 +262,13 @@
       ""
     ],
     [
-      "Uma aplicação acompanha 90% de uma referência. A referência foi de 10% no período. Na aproximação linear, qual taxa bruta resulta?",
-      9,
+      "Júlio tem R$ 500 para pagar uma de duas dívidas. Uma cobra 9% ao mês, e a outra cobra 2% ao mês. Pagando a de maior taxa, quanto de juros a mais ele evita por mês?",
+      35,
       null,
       null,
-      "Noventa por cento de 10% correspondem a 9%, antes de custos e impostos.",
-      "O percentual do contrato vale sobre a referência, não sobre o capital.",
-      "%"
+      "9% de R$ 500 são R$ 45, e 2% de R$ 500 são R$ 10. A diferença é de R$ 35.",
+      "Calcule os juros que os R$ 500 evitam em cada dívida.",
+      "R$"
     ],
     [
       "Uma conta começou com R$ 700. Entraram R$ 200 em depósitos e saíram R$ 50 em retiradas. O saldo final foi de R$ 880. Quanto veio de rendimento líquido?",
@@ -307,11 +307,11 @@
       ""
     ],
     [
-      "Uma LCI libera o dinheiro em 150 dias e uma LCA, em 210 dias. O compromisso vence em 180 dias. Considerando apenas esses prazos, qual atende?",
+      "Uma LCI libera o dinheiro em 190 dias e uma LCA, em 270 dias. O compromisso vence em 220 dias. Considerando apenas esses prazos, qual atende?",
       "A LCI.",
       "A LCA.",
       "As duas.",
-      "A LCI libera 30 dias antes. A LCA só libera 30 dias depois.",
+      "A LCI libera 30 dias antes. A LCA só libera 50 dias depois.",
       "Compare cada prazo de liberação com a data da obrigação.",
       ""
     ],
@@ -325,12 +325,12 @@
       ""
     ],
     [
-      "Você tem R$ 160 mil em cada um de dois bancos que agora pertencem ao mesmo conglomerado. Na simulação, a regra de agrupamento já vale, sem transição. Com teto de R$ 250 mil, quanto excede o limite?",
-      70000,
+      "Uma reserva de R$ 500.000 rende 0,4% ao mês acima da inflação. Quanto dá para tirar por mês sem diminuir a reserva?",
+      2000,
       null,
       null,
-      "R$ 320 mil menos R$ 250 mil deixam R$ 70 mil além do limite.",
-      "Some os dois créditos e desconte um único teto.",
+      "0,4% de R$ 500.000 são R$ 2.000. Tirando só isso, a reserva continua inteira.",
+      "Ache o rendimento de um mês.",
       "R$"
     ],
     [
@@ -370,12 +370,12 @@
       "%"
     ],
     [
-      "Uma pessoa recebeu R$ 880 mil em pagamentos computáveis do FGC na mesma janela de quatro anos. Novo crédito elegível de R$ 200 mil em outro grupo. Com teto global de R$ 1 milhão, quanto ainda pode receber agora?",
-      120000,
+      "Júlio abre um MEI em 1º de setembro. Com limite de R$ 6.750 por mês de atividade, quanto ele pode faturar até dezembro?",
+      27000,
       null,
       null,
-      "Restam R$ 120 mil de margem. Esse valor limita o pagamento mesmo com o crédito abaixo de R$ 250 mil.",
-      "Compare o crédito com a margem que resta na janela global.",
+      "De setembro a dezembro são 4 meses. 4 vezes R$ 6.750 dá R$ 27.000.",
+      "Conte os meses até dezembro, com setembro na conta.",
       "R$"
     ],
     [
@@ -388,12 +388,12 @@
       "R$"
     ],
     [
-      "R$ 3.000 rendem 10% ao mês durante dois meses. Qual a diferença em reais entre os montantes com juros compostos e simples?",
-      30,
+      "Um VGBL recebeu R$ 20.000 e chegou a R$ 50.000. Com imposto de 10% no resgate, quanto a pessoa paga?",
+      3000,
       null,
       null,
-      "O regime composto resulta em R$ 3.630. O simples, em R$ 3.600. A diferença é R$ 30.",
-      "Calcule os dois montantes mês a mês e compare.",
+      "O ganho foi de R$ 30.000. 10% de R$ 30.000 são R$ 3.000.",
+      "No VGBL, só o ganho paga imposto.",
       "R$"
     ],
     [
@@ -406,31 +406,31 @@
       "%"
     ],
     [
-      "O resgate solicitado na sexta é creditado apenas na segunda. Uma despesa vence no sábado. Qual é o problema?",
-      "Falta dinheiro disponível na data do pagamento.",
-      "A taxa do produto necessariamente ficou negativa.",
-      "O crédito na segunda elimina qualquer atraso.",
-      "O saldo futuro pode bastar, mas no sábado o recurso ainda não chegou.",
-      "Compare as datas de crédito e vencimento.",
-      ""
-    ],
-    [
-      "Você precisa de 1.800 g úteis. Cada pacote de 500 g perde 10% e custa R$ 9. O frete é de R$ 7 pelo pedido. Qual o custo total mínimo?",
-      43,
+      "Uma mulher pagou o INSS por 20 anos, e a média dela é de R$ 3.500. A conta começa em 60% com 15 anos e soma 2% por ano a mais. Quanto ela recebe por mês?",
+      2450,
       null,
       null,
-      "Cada pacote rende 450 g úteis. Quatro pacotes custam R$ 36. Com o frete, são R$ 43.",
-      "Calcule o peso útil por pacote e cobre o frete só uma vez.",
+      "São 5 anos a mais, ou 10%. 70% de R$ 3.500 são R$ 2.450.",
+      "Some 2% para cada ano depois dos 15.",
       "R$"
     ],
     [
-      "Uma carteira cai 20%. Qual alta percentual sobre o novo saldo é necessária para retornar ao valor anterior?",
-      25,
+      "Faltam 15 parcelas de R$ 200 numa dívida. O contrato novo tem 30 parcelas de R$ 200 e dá R$ 2.000 de troco. Quanto a pessoa paga além do troco?",
+      1000,
       null,
       null,
-      "Recuperar R$ 20 sobre R$ 80 exige alta de 25%.",
-      "A alta de volta parte do saldo depois da queda, que é menor que o de antes.",
-      "%"
+      "São 15 parcelas a mais, ou R$ 3.000. R$ 3.000 menos R$ 2.000 dá R$ 1.000.",
+      "Ache o que ela paga a mais em parcelas e tire o troco.",
+      "R$"
+    ],
+    [
+      "Qual serviço gratuito do Banco Central mostra os empréstimos ligados ao seu CPF?",
+      "O Registrato.",
+      "O Meu INSS.",
+      "O aplicativo de qualquer banco.",
+      "O Registrato junta as contas e os empréstimos de todos os bancos num relatório.",
+      "Só um deles reúne as informações de todos os bancos.",
+      ""
     ]
   ],
   "nativeRI": [
@@ -950,11 +950,11 @@
     ],
     [
       {
-        "q": "Dois produtos cobertos do mesmo conglomerado somam 300 mil reais. O limite ordinário de 250 mil se aplica a cada um separadamente?",
+        "q": "Dois produtos cobertos do mesmo grupo de bancos somam 300 mil reais. O limite ordinário de 250 mil se aplica a cada um separadamente?",
         "a": 1,
         "opts": [
           "Sim; trocar o nome do produto elimina o teto.",
-          "Não; os créditos cobertos são somados nesse conglomerado.",
+          "Não; os créditos cobertos são somados nesse grupo de bancos.",
           "Sim; cada produto cria um limite novo."
         ],
         "why": "É necessário considerar o conjunto e também as demais regras de cobertura.",
@@ -962,8 +962,8 @@
         "rubric": []
       },
       {
-        "q": "Dois produtos cobertos do mesmo conglomerado somam 300 mil reais. O limite ordinário de 250 mil se aplica a cada um separadamente? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
-        "a": "Não; os créditos cobertos são somados nesse conglomerado.",
+        "q": "Dois produtos cobertos do mesmo grupo de bancos somam 300 mil reais. O limite ordinário de 250 mil se aplica a cada um separadamente? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
+        "a": "Não; os créditos cobertos são somados nesse grupo de bancos.",
         "opts": [],
         "why": "É necessário considerar o conjunto e também as demais regras de cobertura.",
         "unit": "",
@@ -1094,27 +1094,27 @@
     ],
     [
       {
-        "q": "Depois de acertar um exemplo conhecido, como conferir compreensão?",
+        "q": "Uma casa de apostas do exemplo devolve, em média, R$ 95 de cada R$ 100 apostados. O que acontece com quem aposta por muito tempo?",
         "a": 1,
         "opts": [
-          "Repetir a letra da mesma questão.",
-          "Resolver uma situação nova e explicar o critério usado.",
-          "Medir apenas a velocidade do clique."
+          "Recupera tudo, porque a sorte se equilibra.",
+          "Perde, em média, 5% de tudo o que apostou.",
+          "Ganha, em média, 5% de tudo o que apostou."
         ],
-        "why": "Aplicar em outra situação ajuda a distinguir compreensão e memorização.",
+        "why": "De cada R$ 100, R$ 5 ficam com a casa. Apostar mais vezes não muda essa conta.",
         "unit": "",
         "rubric": []
       },
       {
-        "q": "Depois de acertar um exemplo conhecido, como conferir compreensão? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
-        "a": "Resolver uma situação nova e explicar o critério usado.",
+        "q": "Um conhecido chama você para um grupo que paga 10% ao mês e pede que traga duas pessoas. Explique por que o pagamento para em algum momento e diga que informação faria você rever essa conclusão.",
+        "a": "O pagamento sai do dinheiro de quem entra. Quando faltam pessoas novas, não há de onde tirar.",
         "opts": [],
-        "why": "Aplicar em outra situação ajuda a distinguir compreensão e memorização.",
+        "why": "Um investimento de verdade ganha dinheiro com uma atividade, como emprestar ou vender. A pirâmide só passa o dinheiro de um para outro.",
         "unit": "",
         "rubric": [
-          "Relacionar a resposta aos dados ou às funções explicadas.",
-          "Apontar uma condição pertinente que alteraria a análise; não basta trocar nomes.",
-          "Distinguir o que a situação informa daquilo que não permite concluir."
+          "Dizer de onde sai o dinheiro que paga cada pessoa.",
+          "Explicar por que o grupo não consegue crescer para sempre.",
+          "Citar uma informação que mudaria a conclusão, como a atividade que gera o ganho e o registro da empresa."
         ]
       }
     ],
@@ -1146,27 +1146,22 @@
     ],
     [
       {
-        "q": "Um anúncio informa 110% do CDI, sem dizer o CDI futuro. Podemos afirmar que o capital ganhará 110%?",
-        "a": 0,
-        "opts": [
-          "Não. O percentual se aplica à referência, e não diretamente como esse ganho sobre o capital.",
-          "TR é o nome de uma empresa de energia.",
-          "Todo percentual mede inflação."
-        ],
-        "why": "TR significa Taxa Referencial; CDI e IPCA têm outras funções.",
+        "q": "Uma pessoa tem três dívidas e um dinheiro extra. Ela quer gastar o mínimo com juros. Qual dívida recebe esse dinheiro primeiro?",
+        "a": 2,
+        "opts": ["A menor de todas.", "A mais antiga.", "A de maior taxa."],
+        "why": "O mesmo dinheiro evita mais juros onde a taxa é maior.",
         "unit": "",
         "rubric": []
       },
       {
-        "q": "Um anúncio informa 110% do CDI, sem dizer o CDI futuro. Podemos afirmar que o capital ganhará 110%?\n\nMude uma condição pertinente da situação e explique o que continuaria válido e o que precisaria ser analisado de novo.",
-        "a": "TR significa Taxa Referencial; CDI e IPCA têm outras funções.",
+        "q": "Uma pessoa tem três dívidas e um dinheiro extra. Ela quer gastar o mínimo com juros. Qual dívida recebe esse dinheiro primeiro?\n\nExplique quando valeria a pena começar pela menor dívida.",
+        "a": "Vale quando acabar logo com uma cobrança ajuda a pessoa a seguir o plano, mesmo pagando um pouco mais de juros.",
         "opts": [],
-        "why": "Um anúncio informa 110% do CDI, sem dizer o CDI futuro. Podemos afirmar que o capital ganhará 110%? Não. O percentual se aplica à referência, e não diretamente como esse ganho sobre o capital.",
+        "why": "O mesmo dinheiro evita mais juros onde a taxa é maior.",
         "unit": "",
         "rubric": [
-          "Conservar a diferença de função ou condição ensinada.",
-          "Usar os dados do caso, com quadro disponível no estudo.",
-          "Aceitar demonstração ou fala sem exigir memorização de siglas."
+          "Comparar as taxas das dívidas.",
+          "Dizer uma vantagem de começar pela menor dívida."
         ]
       }
     ],
@@ -1175,17 +1170,17 @@
         "q": "Um saldo aumentou depois de um depósito. Só isso demonstra que o produto rendeu essa diferença?",
         "a": 1,
         "opts": [
-          "Liquidez garante todo rendimento de um ciclo incompleto.",
+          "Sim, se ninguém sacou.",
           "Não. É preciso separar aporte novo e rendimento.",
-          "O hábito de poupar obriga usar uma caderneta."
+          "Sim. Todo aumento de saldo é rendimento."
         ],
-        "why": "Poder retirar não significa receber integralmente um ciclo ainda não encerrado.",
+        "why": "Tire o depósito da diferença. Só o que restar é rendimento.",
         "unit": "",
         "rubric": []
       },
       {
         "q": "Um saldo aumentou depois de um depósito. Só isso demonstra que o produto rendeu essa diferença?\n\nMude uma condição pertinente da situação e explique o que continuaria válido e o que precisaria ser analisado de novo.",
-        "a": "Poder retirar não significa receber integralmente um ciclo ainda não encerrado.",
+        "a": "Tire o depósito da diferença. Só o que restar é rendimento.",
         "opts": [],
         "why": "Um saldo aumentou depois de um depósito. Só isso demonstra que o produto rendeu essa diferença? Não. É preciso separar aporte novo e rendimento.",
         "unit": "",
@@ -1250,22 +1245,22 @@
     ],
     [
       {
-        "q": "Uma oferta cita cem por cento da Selic e acesso amplo. Essas duas informações bastam para concluir que não há condição alguma a ler?",
+        "q": "Uma oferta cita 100% da Selic e resgate todos os dias. Essas duas informações bastam para concluir que não há condição alguma a ler?",
         "a": 1,
         "opts": [
-          "Produtos com nomes parecidos têm todas as regras idênticas.",
+          "Sim. Produtos com nomes parecidos têm todas as regras idênticas.",
           "Não. Ainda é preciso conferir regras, disponibilidade e demais condições.",
-          "Reserva é um índice da bolsa."
+          "Sim. Render 100% da Selic libera o dinheiro a qualquer hora."
         ],
         "why": "Tesouro Reserva e Tesouro Selic não devem receber automaticamente as mesmas condições de acesso.",
         "unit": "",
         "rubric": []
       },
       {
-        "q": "Uma oferta cita cem por cento da Selic e acesso amplo. Essas duas informações bastam para concluir que não há condição alguma a ler?\n\nMude uma condição pertinente da situação e explique o que continuaria válido e o que precisaria ser analisado de novo.",
+        "q": "Uma oferta cita 100% da Selic e resgate todos os dias. Essas duas informações bastam para concluir que não há condição alguma a ler?\n\nMude uma condição pertinente da situação e explique o que continuaria válido e o que precisaria ser analisado de novo.",
         "a": "Tesouro Reserva e Tesouro Selic não devem receber automaticamente as mesmas condições de acesso.",
         "opts": [],
-        "why": "Uma oferta cita cem por cento da Selic e acesso amplo. Essas duas informações bastam para concluir que não há condição alguma a ler? Não. Ainda é preciso conferir regras, disponibilidade e demais condições.",
+        "why": "Uma oferta cita 100% da Selic e resgate todos os dias. Essas duas informações bastam para concluir que não há condição alguma a ler? Não. Ainda é preciso conferir regras, disponibilidade e demais condições.",
         "unit": "",
         "rubric": [
           "Conservar a diferença de função ou condição ensinada.",
@@ -1328,27 +1323,26 @@
     ],
     [
       {
-        "q": "Dois produtos cobertos pertencem ao mesmo conglomerado. Podemos tratar cada nome como se criasse automaticamente um limite separado?",
-        "a": 1,
+        "q": "Uma reserva rende R$ 1.000 por mês, e a pessoa tira R$ 1.300 por mês. O que acontece com a reserva?",
+        "a": 0,
         "opts": [
-          "Tudo que aparece no aplicativo de banco tem FGC.",
-          "Não. A cobertura ordinária soma créditos elegíveis por instituição ou conglomerado, observadas as demais regras.",
-          "Um logotipo elimina qualquer limite de cobertura."
+          "Diminui um pouco mais a cada mês.",
+          "Fica igual, porque continua rendendo.",
+          "Cresce R$ 300 por mês."
         ],
-        "why": "O canal de venda não transforma toda aplicação em produto coberto pelo FGC.",
+        "why": "Saem R$ 300 a mais do que entra. Com a reserva menor, o rendimento também diminui.",
         "unit": "",
         "rubric": []
       },
       {
-        "q": "Dois produtos cobertos pertencem ao mesmo conglomerado. Podemos tratar cada nome como se criasse automaticamente um limite separado?\n\nMude uma condição pertinente da situação e explique o que continuaria válido e o que precisaria ser analisado de novo.",
-        "a": "O canal de venda não transforma toda aplicação em produto coberto pelo FGC.",
+        "q": "Uma reserva rende R$ 1.000 por mês, e a pessoa tira R$ 1.300 por mês. O que acontece com a reserva?\n\nMude um número do caso para a reserva parar de diminuir e explique.",
+        "a": "A retirada precisa ser de R$ 1.000 ou menos, ou a reserva precisa render R$ 1.300 por mês ou mais.",
         "opts": [],
-        "why": "Dois produtos cobertos pertencem ao mesmo conglomerado. Podemos tratar cada nome como se criasse automaticamente um limite separado? Não. A cobertura ordinária soma créditos elegíveis por instituição ou conglomerado, observadas as demais regras.",
+        "why": "Saem R$ 300 a mais do que entra. Com a reserva menor, o rendimento também diminui.",
         "unit": "",
         "rubric": [
-          "Conservar a diferença de função ou condição ensinada.",
-          "Usar os dados do caso, com quadro disponível no estudo.",
-          "Aceitar demonstração ou fala sem exigir memorização de siglas."
+          "Comparar a retirada com o rendimento do mês.",
+          "Dizer um número novo que mantém a reserva."
         ]
       }
     ],
@@ -1432,7 +1426,7 @@
     ],
     [
       {
-        "q": "Uma proposta destaca 0,5% ao mês; outra destaca 5,6% ao ano antes da mensalização e da TR. Alguém escolhe a segunda porque 5,6 é maior que 0,5. Qual revisão é necessária?",
+        "q": "Uma proposta destaca 0,5% ao mês; outra destaca 5,6% ao ano antes de passar para o mês e de somar a TR. Alguém escolhe a segunda porque 5,6 é maior que 0,5. Qual revisão é necessária?",
         "a": 2,
         "opts": [
           "Somar as duas taxas e atribuir o resultado a qualquer poupança.",
@@ -1444,7 +1438,7 @@
         "rubric": []
       },
       {
-        "q": "Uma proposta destaca 0,5% ao mês; outra destaca 5,6% ao ano antes da mensalização e da TR. Alguém escolhe a segunda porque 5,6 é maior que 0,5. Qual revisão é necessária?\n\nExplique qual regra e qual período ou agrupamento sustentam sua resposta. Diga uma condição que precisaria ser conferida em outro caso.",
+        "q": "Uma proposta destaca 0,5% ao mês; outra destaca 5,6% ao ano antes de passar para o mês e de somar a TR. Alguém escolhe a segunda porque 5,6 é maior que 0,5. Qual revisão é necessária?\n\nExplique qual regra e qual período ou agrupamento sustentam sua resposta. Diga uma condição que precisaria ser conferida em outro caso.",
         "a": "Os períodos diferem. O número 5,6 ao ano não é comparável diretamente a 0,5 ao mês. A regra de cada cenário e a TR também precisam ser consideradas.",
         "opts": [],
         "why": "Os períodos diferem. O número 5,6 ao ano não é comparável diretamente a 0,5 ao mês. A regra de cada cenário e a TR também precisam ser consideradas.",
@@ -1457,26 +1451,26 @@
     ],
     [
       {
-        "q": "Num exercício sobre a mesma janela de quatro anos ainda em curso, uma pessoa já recebeu R$ 900.000 de indenizações computáveis no teto global de R$ 1.000.000. Um novo crédito elegível seria limitado a R$ 250.000 pela regra ordinária. As demais condições estão atendidas. Qual teto ainda mais restrito precisa ser considerado?",
-        "a": 0,
+        "q": "Um MEI que funcionou o ano inteiro de 2025 faturou R$ 95 mil. O limite era de R$ 81 mil, e a faixa de 20% ia até R$ 97,2 mil. O que aconteceu?",
+        "a": 1,
         "opts": [
-          "Restam R$ 100.000 na janela global informada; o teto ordinário não cria uma janela nova.",
-          "Cada novo produto reinicia automaticamente os quatro anos e o milhão.",
-          "Os R$ 250.000 sempre são somados sem considerar indenizações anteriores."
+          "Perdeu o MEI desde o começo de 2025.",
+          "Deixou o MEI em janeiro de 2026.",
+          "Continuou no MEI sem mudar nada."
         ],
-        "why": "R$ 1.000.000 − R$ 900.000 = R$ 100.000. No modelo, esse saldo da janela é menor que o teto ordinário. Não transfira o resultado para uma situação real sem conferir todos os requisitos.",
+        "why": "R$ 95 mil passam do limite, mas ficam dentro da faixa de 20%.",
         "unit": "",
         "rubric": []
       },
       {
-        "q": "Num exercício sobre a mesma janela de quatro anos ainda em curso, uma pessoa já recebeu R$ 900.000 de indenizações computáveis no teto global de R$ 1.000.000. Um novo crédito elegível seria limitado a R$ 250.000 pela regra ordinária. As demais condições estão atendidas. Qual teto ainda mais restrito precisa ser considerado?\n\nExplique qual regra e qual período ou agrupamento sustentam sua resposta. Diga uma condição que precisaria ser conferida em outro caso.",
-        "a": "R$ 1.000.000 − R$ 900.000 = R$ 100.000. No modelo, esse saldo da janela é menor que o teto ordinário. Não transfira o resultado para uma situação real sem conferir todos os requisitos.",
+        "q": "Um MEI que funcionou o ano inteiro de 2025 faturou R$ 95 mil. O limite era de R$ 81 mil, e a faixa de 20% ia até R$ 97,2 mil. O que aconteceu?\n\nMude o faturamento e explique o que mudaria.",
+        "a": "Com R$ 100 mil, passaria da faixa de 20%, e a mudança valeria desde o começo de 2025. Com R$ 80 mil, nada mudaria.",
         "opts": [],
-        "why": "R$ 1.000.000 − R$ 900.000 = R$ 100.000. No modelo, esse saldo da janela é menor que o teto ordinário. Não transfira o resultado para uma situação real sem conferir todos os requisitos.",
+        "why": "R$ 95 mil passam do limite, mas ficam dentro da faixa de 20%.",
         "unit": "",
         "rubric": [
-          "Usar a regra e os dados do caso.",
-          "Distinguir referência, período ou agrupamento; não repetir só o número."
+          "Comparar o faturamento com o limite e com a faixa de 20%.",
+          "Dizer o que muda no novo caso."
         ]
       }
     ],
@@ -1497,25 +1491,25 @@
       "wallet",
       "Garantir dinheiro na data certa",
       "Separe o que já tem destino. Teste uma falta de caixa, ajuste os aportes e confira quando o recurso fica disponível.",
-      [4, 11, 43, 46]
+      [4, 11, 43, 15]
     ],
     [
       "basket",
       "Negociar uma compra",
-      "Compare o que tem uso, a base do desconto, o valor do dinheiro no tempo e o custo com frete.",
-      [3, 8, 26, 47]
+      "Compare o que tem uso, a base do desconto, o valor do dinheiro no tempo e a promoção por quantidade.",
+      [3, 8, 26, 5]
     ],
     [
       "bank",
       "Verificar uma oferta financeira",
-      "Confira quem define a taxa, a origem da proposta, o que está coberto e o limite que ainda resta.",
-      [2, 27, 37, 42]
+      "Confira quem define a taxa, a origem da proposta, o que está coberto e as dívidas no seu nome.",
+      [2, 27, 22, 48]
     ],
     [
       "graph",
       "Avaliar o retorno real",
-      "Separe os juros do dinheiro novo. Meça o efeito de preços, custos e perdas sucessivas.",
-      [31, 44, 45, 48]
+      "Separe os juros do dinheiro novo. Meça o efeito dos preços e dos custos.",
+      [31, 12, 25, 45]
     ]
   ]
 }

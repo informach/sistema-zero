@@ -1,0 +1,1 @@
+[engaging, conversational voice] Com 0, 6 e 7, forme números pares de três algarismos. Os algarismos podem repetir. Quantos existem?

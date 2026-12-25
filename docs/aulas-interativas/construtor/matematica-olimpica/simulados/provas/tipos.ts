@@ -7,6 +7,8 @@
  *   (a criança escreve no teclado da tela; até 3 erros típicos, cada um com o porquê);
  * - o "como pensar" da correção, sem álgebra (desenho, tabela, conta conferida).
  */
+import type { TreinoDaQuestao } from '../../../../../../packages/core/src/activity-games/jogos-de-matematica'
+
 export type ValorDoDesenho =
   | number
   | string
@@ -17,8 +19,10 @@ export type ValorDoDesenho =
 type Base = Readonly<{
   /** O tema, em palavras do adulto (aparece no relatório). */
   tema: string
-  /** A aula do curso do Construtor (1–25) = o jogo do Básico que a correção abre. */
+  /** A aula do curso do Construtor (1–25) que ensina o tema. */
   aula: number
+  /** O jogo que treina o mesmo assunto, em qualquer nível; sem ele, vale o jogo do Básico da aula. */
+  treino?: TreinoDaQuestao
   enunciado: string
   figura: Readonly<{
     desenho: string

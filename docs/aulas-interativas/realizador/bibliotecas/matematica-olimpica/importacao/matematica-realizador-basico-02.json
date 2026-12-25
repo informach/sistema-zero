@@ -8,7 +8,12 @@
     "slug": "matematica-realizador-basico",
     "title": "Matemática · Realizador · Básico",
     "description": "25 jogos em cinco áreas. Resolva situações práticas em três rodadas por jogo, consulte exemplos e registre suas estratégias antes do desafio final.",
-    "curriculumFramework": null
+    "curriculumFramework": null,
+    "learner": {
+      "title": "De Volta aos Números",
+      "invitation": "Troco, desconto, medida e horário: a matemática que você já usa, agora com segurança.",
+      "label": "Matemática · 1 de 3"
+    }
   },
   "activities": [
     {
@@ -16,8 +21,8 @@
       "key": "mo.realizador.cubos.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 36",
-        "description": "Resolver, conferir e explicar uma relação de cubos.",
+        "title": "Cubinhos que a tinta não alcança",
+        "description": "Cubos, blocos e vistas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -85,10 +90,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um bloco tem 3 cubinhos de comprimento, 2 de largura e 2 de altura, sem vazios. Quantos cubinhos há?",
+                    "prompt": "Um cubo feito de 3 × 3 × 3 cubinhos é pintado por fora. Quantos cubinhos ficam sem tinta nenhuma?",
                     "hints": [
-                      "Diferencie cubos, faces e vistas; confira o que pode ficar escondido.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Todo cubinho de fora recebe tinta. Tire a camada de fora.",
+                      "De 3 por lado, saem 2: um de cada ponta. Quantos sobram por lado?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -96,60 +101,33 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 12.0,
+                      "value": 1.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "São duas camadas com 6 cubos: 12."
-                    },
-                    "representationTools": "math-board",
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "Observe e mostre sua ideia",
-                      "description": "Um bloco tem 3 cubinhos de comprimento, 2 de largura e 2 de altura, sem vazios. Quantos cubinhos há?",
-                      "width": 800,
-                      "height": 440,
-                      "elements": [
+                      "misreads": [
                         {
-                          "shape": "polygon",
-                          "points": [[180, 150], [460, 150], [560, 80], [280, 80]],
-                          "color": "blue",
-                          "outline": true
+                          "value": 0,
+                          "feedback": "Há um cubinho escondido no centro."
                         },
                         {
-                          "shape": "polygon",
-                          "points": [[180, 150], [460, 150], [460, 330], [180, 330]],
-                          "color": "teal",
-                          "outline": true
+                          "value": 3,
+                          "feedback": "Pense só nos que não encostam em nenhuma face."
                         },
                         {
-                          "shape": "polygon",
-                          "points": [[460, 150], [560, 80], [560, 260], [460, 330]],
-                          "color": "violet",
-                          "outline": true
+                          "value": 6,
+                          "feedback": "Os do meio de cada face têm um lado pintado."
                         },
                         {
-                          "shape": "text",
-                          "origin": [285, 390],
-                          "text": "3",
-                          "size": 31,
-                          "color": "ink"
+                          "value": 9,
+                          "feedback": "Esse é o número de cubinhos de uma face."
                         },
                         {
-                          "shape": "text",
-                          "origin": [575, 190],
-                          "text": "2",
-                          "size": 31,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [100, 250],
-                          "text": "2",
-                          "size": 31,
-                          "color": "ink"
+                          "value": 27,
+                          "feedback": "Esses são todos os cubinhos."
                         }
-                      ]
-                    }
+                      ],
+                      "explanation": "Só o cubinho do centro não encosta em nenhuma face: 1."
+                    },
+                    "representationTools": "math-board"
                   }
                 },
                 "learning": {
@@ -178,7 +156,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Cubos",
+              "topic": "Cubos, blocos e vistas",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -214,8 +192,8 @@
       "key": "mo.realizador.logica.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 37",
-        "description": "Resolver, conferir e explicar uma relação de logica.",
+        "title": "Cartão triangular na mão",
+        "description": "Lógica: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -285,8 +263,8 @@
                     "version": 1,
                     "prompt": "Todos os cartões triangulares são listrados. Um cartão é triangular. O que se pode concluir?",
                     "hints": [
-                      "Confira cada pista sem trocar possível por necessário.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Procure na regra o que ela diz dos cartões triangulares.",
+                      "A regra vale para todos os triangulares. Este cartão é um deles."
                     ],
                     "kind": "justification",
                     "config": {
@@ -327,7 +305,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Logica",
+              "topic": "Lógica",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -363,8 +341,8 @@
       "key": "mo.realizador.dados.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 38",
-        "description": "Resolver, conferir e explicar uma relação de dados.",
+        "title": "Votos em A, B e C",
+        "description": "Tabelas e gráficos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -432,10 +410,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma tabela tem frequências 5, 6 e 3 em categorias exclusivas. Qual é o total?",
+                    "prompt": "Uma pesquisa teve 5 votos para A, 6 para B e 3 para C. Quantos votos ao todo?",
                     "hints": [
-                      "Leia categorias, unidade e escala antes de comparar números.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Cada voto aparece em uma opção só. Junte os votos das três.",
+                      "Comece por 5 + 6. Depois some os 3 de C."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -445,8 +423,21 @@
                     "solution": {
                       "value": 14.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Somando as três frequências: 14."
+                      "misreads": [
+                        {
+                          "value": 11,
+                          "feedback": "Você somou só A e B. Faltam os 3 votos de C."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 são os votos da opção mais votada. A pergunta é o total."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "Você somou só B e C. Faltam os 5 votos de A."
+                        }
+                      ],
+                      "explanation": "5 + 6 + 3 = 14 votos."
                     },
                     "representationTools": "math-board"
                   }
@@ -477,7 +468,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Dados",
+              "topic": "Tabelas e gráficos",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -513,8 +504,8 @@
       "key": "mo.realizador.dados.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 39",
-        "description": "Resolver, conferir e explicar uma relação de dados.",
+        "title": "Três contas de luz",
+        "description": "Tabelas e gráficos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -582,21 +573,37 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma tabela tem frequências 6, 3 e 3 em categorias exclusivas. Qual é o total?",
+                    "prompt": "Em três meses, a conta de luz foi R$ 80, R$ 90 e R$ 130. Quantos reais dá a média por mês?",
                     "hints": [
-                      "Leia categorias, unidade e escala antes de comparar números.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Some os três valores: 80 + 90 + 130.",
+                      "A soma é 300. Divida em 3 partes iguais."
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "acceptedForms": ["integer", "decimal", "fraction"],
+                      "unit": {
+                        "symbol": "reais"
+                      }
                     },
                     "solution": {
-                      "value": 12.0,
+                      "value": 100.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Somando as três frequências: 12."
+                      "misreads": [
+                        {
+                          "value": 90,
+                          "feedback": "Esse é o valor do meio. A média junta tudo e divide em partes iguais."
+                        },
+                        {
+                          "value": 105,
+                          "feedback": "Você usou só o menor e o maior valor."
+                        },
+                        {
+                          "value": 300,
+                          "feedback": "Essa é a soma. Falta dividir pelos 3 meses."
+                        }
+                      ],
+                      "explanation": "80 + 90 + 130 = 300. 300 ÷ 3 = R$ 100 por mês."
                     },
                     "representationTools": "math-board"
                   }
@@ -627,7 +634,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Dados",
+              "topic": "Tabelas e gráficos",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -663,8 +670,8 @@
       "key": "mo.realizador.dados.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 40",
-        "description": "Resolver, conferir e explicar uma relação de dados.",
+        "title": "A barra de maio",
+        "description": "Tabelas e gráficos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -732,10 +739,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma tabela tem frequências 2, 4 e 3 em categorias exclusivas. Qual é o total?",
+                    "prompt": "Num gráfico, cada linha vale 50 vendas a mais. A barra de maio chega à quinta linha acima do zero. Quantas vendas houve em maio?",
                     "hints": [
-                      "Leia categorias, unidade e escala antes de comparar números.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "A primeira linha vale 50 e a segunda vale 100. Continue.",
+                      "Conte de 50 em 50 até a quinta linha."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -743,10 +750,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 9.0,
+                      "value": 250.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Somando as três frequências: 9."
+                      "misreads": [
+                        {
+                          "value": 5,
+                          "feedback": "Esse é o número da linha. Cada linha vale 50 vendas."
+                        },
+                        {
+                          "value": 50,
+                          "feedback": "Esse é o valor de uma linha só."
+                        },
+                        {
+                          "value": 55,
+                          "feedback": "Você somou 50 + 5. São 5 linhas de 50."
+                        },
+                        {
+                          "value": 200,
+                          "feedback": "Você parou na quarta linha."
+                        }
+                      ],
+                      "explanation": "5 linhas de 50: 5 × 50 = 250 vendas."
                     },
                     "representationTools": "math-board"
                   }
@@ -777,7 +801,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Dados",
+              "topic": "Tabelas e gráficos",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -813,8 +837,8 @@
       "key": "mo.realizador.dados.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 41",
-        "description": "Resolver, conferir e explicar uma relação de dados.",
+        "title": "Do dia frio ao quente",
+        "description": "Tabelas e gráficos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -882,21 +906,41 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma tabela tem frequências 3, 5 e 3 em categorias exclusivas. Qual é o total?",
+                    "prompt": "As temperaturas da semana foram 18, 24, 21, 27 e 20 graus. A amplitude é a maior menos a menor. Quantos graus ela mede?",
                     "hints": [
-                      "Leia categorias, unidade e escala antes de comparar números.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Procure a maior e a menor temperatura da lista.",
+                      "A maior é 27 e a menor é 18. Faça a diferença."
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "acceptedForms": ["integer", "decimal", "fraction"],
+                      "unit": {
+                        "symbol": "graus"
+                      }
                     },
                     "solution": {
-                      "value": 11.0,
+                      "value": 9.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Somando as três frequências: 11."
+                      "misreads": [
+                        {
+                          "value": 2,
+                          "feedback": "Você usou o primeiro e o último valor da lista."
+                        },
+                        {
+                          "value": 22,
+                          "feedback": "Essa é a média das temperaturas."
+                        },
+                        {
+                          "value": 27,
+                          "feedback": "Essa é a maior temperatura."
+                        },
+                        {
+                          "value": 45,
+                          "feedback": "Você somou. A amplitude é uma diferença."
+                        }
+                      ],
+                      "explanation": "27 − 18 = 9 graus."
                     },
                     "representationTools": "math-board"
                   }
@@ -927,7 +971,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Dados",
+              "topic": "Tabelas e gráficos",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -963,8 +1007,8 @@
       "key": "mo.realizador.operacoes.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 42",
-        "description": "Resolver, conferir e explicar uma relação de operacoes.",
+        "title": "Cinco caixas de seis peças",
+        "description": "Operações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1034,8 +1078,8 @@
                     "version": 1,
                     "prompt": "Há 5 caixas com 6 peças em cada. Quantas peças há ao todo?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Cada caixa tem 6 peças, e são 5 caixas iguais. Que conta junta grupos iguais?",
+                      "Some 6 uma vez por caixa: 6 + 6 + 6 + 6 + 6."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1045,7 +1089,20 @@
                     "solution": {
                       "value": 30.0,
                       "tolerance": 0,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 11,
+                          "feedback": "Você somou 5 e 6. São 5 caixas, e cada uma tem 6 peças."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 peças é o que tem em uma caixa só. São 5 caixas."
+                        },
+                        {
+                          "value": 24,
+                          "feedback": "Faltou uma caixa. São 5 caixas de 6 peças."
+                        }
+                      ],
                       "explanation": "5 grupos de 6: 5×6=30."
                     },
                     "representationTools": "math-board"
@@ -1077,7 +1134,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Operacoes",
+              "topic": "Operações",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1113,8 +1170,8 @@
       "key": "mo.realizador.operacoes.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 43",
-        "description": "Resolver, conferir e explicar uma relação de operacoes.",
+        "title": "Doze caixas e cinco soltas",
+        "description": "Operações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1182,10 +1239,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Há 6 caixas com 3 peças em cada. Quantas peças há ao todo?",
+                    "prompt": "Um pedido tem 12 caixas com 8 peças em cada e mais 5 peças soltas. Quantas peças são?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Conte primeiro as peças das caixas: 12 × 8. Pode fazer 10 × 8 e 2 × 8.",
+                      "Nas caixas há 96 peças. Junte as soltas."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1193,10 +1250,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 18.0,
+                      "value": 101.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "6 grupos de 3: 6×3=18."
+                      "misreads": [
+                        {
+                          "value": 25,
+                          "feedback": "Você somou 12 + 8 + 5. São 12 caixas de 8."
+                        },
+                        {
+                          "value": 96,
+                          "feedback": "Faltou contar as 5 peças soltas."
+                        },
+                        {
+                          "value": 156,
+                          "feedback": "As 5 soltas não se repetem em cada caixa."
+                        }
+                      ],
+                      "explanation": "12 × 8 = 96 peças nas caixas. Com as 5 soltas, 101."
                     },
                     "representationTools": "math-board"
                   }
@@ -1227,7 +1297,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Operacoes",
+              "topic": "Operações",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1263,8 +1333,8 @@
       "key": "mo.realizador.operacoes.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 44",
-        "description": "Resolver, conferir e explicar uma relação de operacoes.",
+        "title": "Oito peças por caixa",
+        "description": "Operações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1332,10 +1402,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Há 2 caixas com 4 peças em cada. Quantas peças há ao todo?",
+                    "prompt": "São 96 peças para guardar. Cada caixa leva 8. Quantas caixas são?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Com 10 caixas você guarda 80 peças. Quantas faltam?",
+                      "Faltam 16 peças. Quantas caixas de 8 elas enchem?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1343,10 +1413,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 8.0,
+                      "value": 12.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "2 grupos de 4: 2×4=8."
+                      "misreads": [
+                        {
+                          "value": 11,
+                          "feedback": "Com 11 caixas ainda ficam 8 peças de fora."
+                        },
+                        {
+                          "value": 88,
+                          "feedback": "Você tirou 8 uma vez só. Quantas vezes o 8 cabe em 96?"
+                        },
+                        {
+                          "value": 768,
+                          "feedback": "Você multiplicou. As 96 peças já são o total."
+                        }
+                      ],
+                      "explanation": "96 ÷ 8 = 12, porque 12 × 8 = 96."
                     },
                     "representationTools": "math-board"
                   }
@@ -1377,7 +1460,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Operacoes",
+              "topic": "Operações",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1413,8 +1496,8 @@
       "key": "mo.realizador.operacoes.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 45",
-        "description": "Resolver, conferir e explicar uma relação de operacoes.",
+        "title": "Três fotos faltando na tela",
+        "description": "Operações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1482,10 +1565,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Há 3 caixas com 5 peças em cada. Quantas peças há ao todo?",
+                    "prompt": "Uma tela mostra 6 fileiras com 4 fotos em cada. Três lugares estão vazios. Quantas fotos aparecem?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Conte todos os lugares da tela: 6 × 4.",
+                      "São 24 lugares. Tire os 3 vazios."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1493,10 +1576,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 15.0,
+                      "value": 21.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "3 grupos de 5: 3×5=15."
+                      "misreads": [
+                        {
+                          "value": 7,
+                          "feedback": "Você somou 6 + 4 e tirou 3. São 6 fileiras de 4."
+                        },
+                        {
+                          "value": 24,
+                          "feedback": "Esses são todos os lugares. Três estão vazios."
+                        },
+                        {
+                          "value": 27,
+                          "feedback": "Você somou os vazios. Neles não há foto."
+                        }
+                      ],
+                      "explanation": "6 × 4 = 24 lugares. 24 − 3 = 21 fotos."
                     },
                     "representationTools": "math-board"
                   }
@@ -1527,7 +1623,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Operacoes",
+              "topic": "Operações",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1563,8 +1659,8 @@
       "key": "mo.realizador.medidas-unidades.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 46",
-        "description": "Resolver, conferir e explicar uma relação de medidas unidades.",
+        "title": "De metro para centímetro",
+        "description": "Medidas e unidades: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1633,10 +1729,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "5 metros correspondem a quantos centímetros?",
-                    "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
-                    ],
+                    "hints": ["Um metro tem 100 centímetros. Aqui são 5 metros.", "Faça 5 × 100."],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
@@ -1648,7 +1741,20 @@
                     "solution": {
                       "value": 500.0,
                       "tolerance": 0,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 50,
+                          "feedback": "Você multiplicou por 10. Um metro tem 100 centímetros."
+                        },
+                        {
+                          "value": 5000,
+                          "feedback": "Você multiplicou por 1000. Um metro tem 100 centímetros."
+                        },
+                        {
+                          "value": 0.05,
+                          "feedback": "Você dividiu. O centímetro é menor que o metro, então cabem mais centímetros."
+                        }
+                      ],
                       "explanation": "Cada metro tem 100 cm: 5×100=500."
                     },
                     "representationTools": "math-board"
@@ -1680,7 +1786,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Medidas unidades",
+              "topic": "Medidas e unidades",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1716,8 +1822,8 @@
       "key": "mo.realizador.medidas-unidades.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 47",
-        "description": "Resolver, conferir e explicar uma relação de medidas unidades.",
+        "title": "Uma jarra, quantos copos?",
+        "description": "Medidas e unidades: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1785,24 +1891,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "6 metros correspondem a quantos centímetros?",
+                    "prompt": "Uma jarra tem 1,6 litro de suco. Cada copo leva 200 mililitros. Quantos copos ela enche?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "1 litro tem 1.000 mililitros. Quantos mililitros têm 1,6 litro?",
+                      "São 1.600 mL. Quantas vezes 200 cabe em 1.600?"
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"],
-                      "unit": {
-                        "symbol": "cm"
-                      }
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 600.0,
+                      "value": 8.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Cada metro tem 100 cm: 6×100=600."
+                      "misreads": [
+                        {
+                          "value": 5,
+                          "feedback": "Com 5 copos você serve 1 litro. Ainda sobra suco."
+                        },
+                        {
+                          "value": 80,
+                          "feedback": "Confira os zeros: 80 copos de 200 mL são 16 litros."
+                        },
+                        {
+                          "value": 1400,
+                          "feedback": "Você tirou um copo só. Quantos copos cabem na jarra?"
+                        },
+                        {
+                          "value": 0.8,
+                          "feedback": "1,6 litro são 1.600 mililitros. Confira os zeros."
+                        }
+                      ],
+                      "explanation": "1,6 litro são 1.600 mL. 1.600 ÷ 200 = 8 copos."
                     },
                     "representationTools": "math-board"
                   }
@@ -1833,7 +1953,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Medidas unidades",
+              "topic": "Medidas e unidades",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1869,8 +1989,8 @@
       "key": "mo.realizador.medidas-unidades.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 48",
-        "description": "Resolver, conferir e explicar uma relação de medidas unidades.",
+        "title": "Prateleira quase no limite",
+        "description": "Medidas e unidades: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1938,24 +2058,41 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "2 metros correspondem a quantos centímetros?",
+                    "prompt": "Uma prateleira suporta 4 kg e já tem 2.950 g. Quantos gramas ainda cabem?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "4 kg são quantos gramas? Cada quilo tem 1.000 g.",
+                      "São 4.000 g. Suba de 2.950 até 3.000 e depois até 4.000."
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"],
                       "unit": {
-                        "symbol": "cm"
+                        "symbol": "g"
                       }
                     },
                     "solution": {
-                      "value": 200.0,
+                      "value": 1050.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Cada metro tem 100 cm: 2×100=200."
+                      "misreads": [
+                        {
+                          "value": 1150,
+                          "feedback": "Confira: 2.950 + 1.150 passa de 4.000."
+                        },
+                        {
+                          "value": 2050,
+                          "feedback": "Confira os milhares: 2.950 + 2.050 dá 5.000."
+                        },
+                        {
+                          "value": 2946,
+                          "feedback": "Você tirou 4 de 2.950. Os 4 estão em quilos."
+                        },
+                        {
+                          "value": 6950,
+                          "feedback": "Você somou. A pergunta é quanto ainda cabe."
+                        }
+                      ],
+                      "explanation": "4 kg são 4.000 g. 4.000 − 2.950 = 1.050 g."
                     },
                     "representationTools": "math-board"
                   }
@@ -1986,7 +2123,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Medidas unidades",
+              "topic": "Medidas e unidades",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2022,8 +2159,8 @@
       "key": "mo.realizador.medidas-unidades.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 49",
-        "description": "Resolver, conferir e explicar uma relação de medidas unidades.",
+        "title": "Baixando 600 megabytes",
+        "description": "Medidas e unidades: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2091,24 +2228,37 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "3 metros correspondem a quantos centímetros?",
+                    "prompt": "Um vídeo tem 600 megabytes. A internet baixa 20 megabytes por segundo. Quantos segundos leva para baixar?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Em 1 segundo chegam 20 megabytes. Quantos chegam em 10 segundos?",
+                      "Em 10 segundos chegam 200. Quantas vezes 200 cabe em 600?"
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"],
                       "unit": {
-                        "symbol": "cm"
+                        "symbol": "s"
                       }
                     },
                     "solution": {
-                      "value": 300.0,
+                      "value": 30.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Cada metro tem 100 cm: 3×100=300."
+                      "misreads": [
+                        {
+                          "value": 3,
+                          "feedback": "Confira os zeros: em 3 segundos chegam 60 megabytes."
+                        },
+                        {
+                          "value": 580,
+                          "feedback": "Você tirou 20 uma vez só. Isso acontece a cada segundo."
+                        },
+                        {
+                          "value": 12000,
+                          "feedback": "Você multiplicou. A cada segundo chegam 20 dos 600."
+                        }
+                      ],
+                      "explanation": "600 ÷ 20 = 30 segundos."
                     },
                     "representationTools": "math-board"
                   }
@@ -2139,7 +2289,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Medidas unidades",
+              "topic": "Medidas e unidades",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2175,8 +2325,8 @@
       "key": "mo.realizador.calendario.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 50",
-        "description": "Resolver, conferir e explicar uma relação de calendario.",
+        "title": "Vence daqui a 37 dias",
+        "description": "Calendário: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2244,21 +2394,45 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Hoje é segunda-feira. Daqui a 35 dias, quantos dias terão passado depois da última segunda-feira?",
+                    "prompt": "Hoje é segunda-feira. Uma conta vence daqui a 37 dias. Em que dia da semana ela vence?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "A cada 7 dias volta a ser segunda-feira. Quantas semanas inteiras cabem em 37 dias?",
+                      "Conte só os dias que sobram depois das semanas inteiras. Hoje é segunda: daqui a 1 dia já é terça."
                     ],
-                    "kind": "numeric",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "choices": [
+                        {
+                          "id": "o1",
+                          "label": "segunda-feira"
+                        },
+                        {
+                          "id": "o2",
+                          "label": "terça-feira"
+                        },
+                        {
+                          "id": "o3",
+                          "label": "quarta-feira"
+                        },
+                        {
+                          "id": "o4",
+                          "label": "quinta-feira"
+                        },
+                        {
+                          "id": "o5",
+                          "label": "sábado"
+                        }
+                      ]
                     },
                     "solution": {
-                      "value": 0.0,
-                      "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "35 dias são 5 semanas completas. O dia da semana é novamente segunda-feira."
+                      "answerId": "o3",
+                      "explanation": "37 = 5 semanas e 2 dias. Cinco semanas voltam para segunda; mais 2 dias, quarta-feira.",
+                      "feedbackByChoiceId": {
+                        "o1": "Você contou só as 5 semanas inteiras, que são 35 dias. Faltam os dias de 35 até 37.",
+                        "o2": "Parou um dia antes. Daqui a 1 dia já é terça. Conte de novo os 2 dias que sobram.",
+                        "o4": "Passou um dia. Daqui a 1 dia é terça. Conte de novo os 2 dias que sobram.",
+                        "o5": "5 é o número de semanas inteiras. Para achar o dia, conte os dias que sobram."
+                      }
                     },
                     "representationTools": "math-board"
                   }
@@ -2289,7 +2463,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Calendario",
+              "topic": "Calendário",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2325,8 +2499,8 @@
       "key": "mo.realizador.calendario.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 51",
-        "description": "Resolver, conferir e explicar uma relação de calendario.",
+        "title": "Hoje é quinta, vence quando?",
+        "description": "Calendário: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2394,21 +2568,45 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Hoje é segunda-feira. Daqui a 42 dias, quantos dias terão passado depois da última segunda-feira?",
+                    "prompt": "Hoje é quinta-feira. Uma conta vence daqui a 45 dias. Em que dia da semana ela vence?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "A cada 7 dias volta a ser quinta-feira. Quantas semanas inteiras cabem em 45 dias?",
+                      "Cabem 6 semanas, que são 42 dias. Conte os dias que faltam a partir de quinta."
                     ],
-                    "kind": "numeric",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "choices": [
+                        {
+                          "id": "o1",
+                          "label": "quinta-feira"
+                        },
+                        {
+                          "id": "o2",
+                          "label": "sábado"
+                        },
+                        {
+                          "id": "o3",
+                          "label": "domingo"
+                        },
+                        {
+                          "id": "o4",
+                          "label": "segunda-feira"
+                        },
+                        {
+                          "id": "o5",
+                          "label": "quarta-feira"
+                        }
+                      ]
                     },
                     "solution": {
-                      "value": 0.0,
-                      "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "42 dias são 6 semanas completas. O dia da semana é novamente segunda-feira."
+                      "answerId": "o3",
+                      "explanation": "45 = 6 semanas e 3 dias. Seis semanas voltam para quinta; mais 3 dias, domingo.",
+                      "feedbackByChoiceId": {
+                        "o1": "Você contou só as 6 semanas inteiras, que são 42 dias. Faltam os dias de 42 até 45.",
+                        "o2": "Parou um dia antes. Daqui a 1 dia já é sexta. Conte de novo os 3 dias que sobram.",
+                        "o4": "Passou um dia. Daqui a 1 dia é sexta. Conte de novo os 3 dias que sobram.",
+                        "o5": "6 é o número de semanas inteiras. Para achar o dia, conte os dias que sobram."
+                      }
                     },
                     "representationTools": "math-board"
                   }
@@ -2439,7 +2637,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Calendario",
+              "topic": "Calendário",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2475,8 +2673,8 @@
       "key": "mo.realizador.calendario.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 52",
-        "description": "Resolver, conferir e explicar uma relação de calendario.",
+        "title": "Vencimento só em julho",
+        "description": "Calendário: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2544,21 +2742,45 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Hoje é segunda-feira. Daqui a 14 dias, quantos dias terão passado depois da última segunda-feira?",
+                    "prompt": "Hoje é dia 18 de junho. Uma conta vence daqui a 20 dias. Junho tem 30 dias. Em que dia de julho ela vence?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quantos dias vão do dia 18 até o dia 30 de junho?",
+                      "São 12 dias em junho. Quantos dos 20 sobram para julho?"
                     ],
-                    "kind": "numeric",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "choices": [
+                        {
+                          "id": "o1",
+                          "label": "dia 7"
+                        },
+                        {
+                          "id": "o2",
+                          "label": "dia 8"
+                        },
+                        {
+                          "id": "o3",
+                          "label": "dia 12"
+                        },
+                        {
+                          "id": "o4",
+                          "label": "dia 20"
+                        },
+                        {
+                          "id": "o5",
+                          "label": "dia 38"
+                        }
+                      ]
                     },
                     "solution": {
-                      "value": 0.0,
-                      "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "14 dias são 2 semanas completas. O dia da semana é novamente segunda-feira."
+                      "answerId": "o2",
+                      "explanation": "Do dia 18 ao dia 30 vão 12 dias. Sobram 20 − 12 = 8: a conta vence no dia 8 de julho.",
+                      "feedbackByChoiceId": {
+                        "o1": "Parou um dia antes. Até o dia 30 são 12 dias.",
+                        "o3": "Esses são os dias que faltam até o fim de junho.",
+                        "o4": "20 é o número de dias de espera. Parte deles cai em junho.",
+                        "o5": "Nenhum mês tem 38 dias. Tire os 30 dias de junho."
+                      }
                     },
                     "representationTools": "math-board"
                   }
@@ -2589,7 +2811,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Calendario",
+              "topic": "Calendário",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2625,8 +2847,8 @@
       "key": "mo.realizador.calendario.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 53",
-        "description": "Resolver, conferir e explicar uma relação de calendario.",
+        "title": "De maio até o vencimento",
+        "description": "Calendário: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2694,21 +2916,45 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Hoje é segunda-feira. Daqui a 21 dias, quantos dias terão passado depois da última segunda-feira?",
+                    "prompt": "Hoje é dia 22 de maio. Uma conta vence em 10 de junho. Maio tem 31 dias. Quantos dias faltam?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quantos dias vão do dia 22 até o dia 31 de maio?",
+                      "São 9 dias em maio. Junte os 10 dias de junho."
                     ],
-                    "kind": "numeric",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "choices": [
+                        {
+                          "id": "o1",
+                          "label": "12 dias"
+                        },
+                        {
+                          "id": "o2",
+                          "label": "18 dias"
+                        },
+                        {
+                          "id": "o3",
+                          "label": "19 dias"
+                        },
+                        {
+                          "id": "o4",
+                          "label": "20 dias"
+                        },
+                        {
+                          "id": "o5",
+                          "label": "32 dias"
+                        }
+                      ]
                     },
                     "solution": {
-                      "value": 0.0,
-                      "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "21 dias são 3 semanas completas. O dia da semana é novamente segunda-feira."
+                      "answerId": "o3",
+                      "explanation": "De 22 a 31 de maio são 9 dias. Mais 10 de junho: 19 dias.",
+                      "feedbackByChoiceId": {
+                        "o1": "Você fez 22 − 10. As datas estão em meses diferentes.",
+                        "o2": "Maio tem 31 dias, não 30. Confira até o fim do mês.",
+                        "o4": "O dia de hoje não conta. O primeiro dia de espera é o 23.",
+                        "o5": "Você somou 22 + 10. Os 22 dias já passaram."
+                      }
                     },
                     "representationTools": "math-board"
                   }
@@ -2739,7 +2985,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Calendario",
+              "topic": "Calendário",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2775,8 +3021,8 @@
       "key": "mo.realizador.extremos.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 54",
-        "description": "Resolver, conferir e explicar uma relação de extremos.",
+        "title": "Onde entra o zero?",
+        "description": "Maior e menor possível: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2844,10 +3090,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é o maior número de três algarismos formado usando 0, 5 e 6 uma única vez?",
+                    "prompt": "Qual é o maior número de três algarismos que se forma com 0, 5 e 6, sem repetir?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "A centena é a posição que mais vale. Qual dos três algarismos é o maior?",
+                      "Ponha 6 na centena. Qual deve ficar na dezena: 0 ou 5?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2857,8 +3103,21 @@
                     "solution": {
                       "value": 650.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "A centena recebe 6, a dezena 5 e a unidade zero."
+                      "misreads": [
+                        {
+                          "value": 605,
+                          "feedback": "A centena está certa. Na dezena, 5 vale mais que 0."
+                        },
+                        {
+                          "value": 560,
+                          "feedback": "Você começou com 5. Existe um algarismo maior para a centena."
+                        },
+                        {
+                          "value": 65,
+                          "feedback": "Faltou usar o 0. O número precisa ter três algarismos."
+                        }
+                      ],
+                      "explanation": "O 6 vai na centena, o 5 na dezena e o 0 na unidade: 650."
                     },
                     "representationTools": "math-board"
                   }
@@ -2889,7 +3148,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Extremos",
+              "topic": "Maior e menor possível",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2925,8 +3184,8 @@
       "key": "mo.realizador.extremos.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 55",
-        "description": "Resolver, conferir e explicar uma relação de extremos.",
+        "title": "Zero não abre o número",
+        "description": "Maior e menor possível: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2994,10 +3253,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é o maior número de três algarismos formado usando 0, 6 e 7 uma única vez?",
+                    "prompt": "Qual é o menor número de três algarismos que se forma com 0, 6 e 7, sem repetir? O zero não pode vir na frente.",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "O zero não pode abrir o número. Entre 6 e 7, qual é o menor para a centena?",
+                      "Ponha 6 na centena. Agora escolha o menor para a dezena: 0 ou 7?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3005,10 +3264,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 760.0,
+                      "value": 607.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "A centena recebe 7, a dezena 6 e a unidade zero."
+                      "misreads": [
+                        {
+                          "value": 67,
+                          "feedback": "Com o zero na frente, o número fica com dois algarismos."
+                        },
+                        {
+                          "value": 670,
+                          "feedback": "Dá para baixar mais: que algarismo deve ficar na dezena?"
+                        },
+                        {
+                          "value": 706,
+                          "feedback": "A centena manda mais. Há um algarismo menor que 7 para ela."
+                        },
+                        {
+                          "value": 760,
+                          "feedback": "Esse é o maior. A pergunta pede o menor."
+                        }
+                      ],
+                      "explanation": "O 6 vai na centena, porque o zero não pode abrir o número. O zero vai na dezena: 607."
                     },
                     "representationTools": "math-board"
                   }
@@ -3039,7 +3315,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Extremos",
+              "topic": "Maior e menor possível",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -3075,8 +3351,8 @@
       "key": "mo.realizador.extremos.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 56",
-        "description": "Resolver, conferir e explicar uma relação de extremos.",
+        "title": "Grande, mas tem que ser par",
+        "description": "Maior e menor possível: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3144,10 +3420,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é o maior número de três algarismos formado usando 0, 2 e 3 uma única vez?",
+                    "prompt": "Com 2, 3 e 5, sem repetir, qual é o maior número par de três algarismos?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Um número par termina em algarismo par. Qual dos três pode ficar nas unidades?",
+                      "O 2 fica nas unidades. Ponha o maior dos outros na centena."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3155,10 +3431,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 320.0,
+                      "value": 532.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "A centena recebe 3, a dezena 2 e a unidade zero."
+                      "misreads": [
+                        {
+                          "value": 235,
+                          "feedback": "Esse é o menor de todos, e termina em 5."
+                        },
+                        {
+                          "value": 352,
+                          "feedback": "É par, mas dá para pôr um algarismo maior na centena."
+                        },
+                        {
+                          "value": 523,
+                          "feedback": "Esse termina em 3. Um número par termina em algarismo par."
+                        }
+                      ],
+                      "explanation": "Só o 2 é par, então ele fica no fim. Com 5 na centena e 3 na dezena, dá 532."
                     },
                     "representationTools": "math-board"
                   }
@@ -3189,7 +3478,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Extremos",
+              "topic": "Maior e menor possível",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -3225,8 +3514,8 @@
       "key": "mo.realizador.extremos.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 57",
-        "description": "Resolver, conferir e explicar uma relação de extremos.",
+        "title": "Moradores contados em milhares",
+        "description": "Maior e menor possível: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3294,10 +3583,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é o maior número de três algarismos formado usando 0, 3 e 4 uma única vez?",
+                    "prompt": "Uma cidade tem 2,3 milhões de moradores. Quantos milhares de moradores são?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "1 milhão tem 1.000 milhares. Quantos milhares têm 2 milhões?",
+                      "2 milhões têm 2.000 milhares. Junte os milhares de 0,3 milhão."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3305,10 +3594,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 430.0,
+                      "value": 2300.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "A centena recebe 4, a dezena 3 e a unidade zero."
+                      "misreads": [
+                        {
+                          "value": 23,
+                          "feedback": "Cada milhão tem 1.000 milhares. 23 fica muito abaixo de 2 milhões."
+                        },
+                        {
+                          "value": 230,
+                          "feedback": "Falta um zero: 1 milhão já tem 1.000 milhares."
+                        },
+                        {
+                          "value": 2300000,
+                          "feedback": "Esse é o número de moradores. A pergunta pede quantos milhares são."
+                        },
+                        {
+                          "value": 2.3,
+                          "feedback": "Esse é o número de milhões. A pergunta pede milhares."
+                        }
+                      ],
+                      "explanation": "2,3 × 1.000 = 2.300 milhares, ou 2.300.000 moradores."
                     },
                     "representationTools": "math-board"
                   }
@@ -3339,7 +3645,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Extremos",
+              "topic": "Maior e menor possível",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -3375,8 +3681,8 @@
       "key": "mo.realizador.area.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 58",
-        "description": "Resolver, conferir e explicar uma relação de area.",
+        "title": "Placas de meio metro no piso",
+        "description": "Área: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3444,10 +3750,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um retângulo tem 5 linhas e 6 colunas de quadradinhos unitários. Qual é a área?",
+                    "prompt": "Um piso de 4 m por 3 m recebe placas quadradas de 50 cm de lado. Quantas placas são necessárias?",
                     "hints": [
-                      "Marque a superfície contada e explique a unidade quadrada.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Em cada metro cabem 2 placas de 50 cm. Quantas cabem no lado de 4 m?",
+                      "São 8 placas num lado. No lado de 3 m cabem 6. Quantas ao todo?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3455,261 +3761,29 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 30.0,
+                      "value": 48.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "5×6=30 unidades quadradas."
-                    },
-                    "representationTools": "math-board",
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "Observe e mostre sua ideia",
-                      "description": "Um retângulo tem 5 linhas e 6 colunas de quadradinhos unitários. Qual é a área?",
-                      "width": 800,
-                      "height": 440,
-                      "elements": [
+                      "misreads": [
                         {
-                          "shape": "rect",
-                          "origin": [100.0, 70.0],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
+                          "value": 12,
+                          "feedback": "Esse é o número de metros quadrados. Em cada um cabem várias placas."
                         },
                         {
-                          "shape": "rect",
-                          "origin": [148.33333333333334, 70.0],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
+                          "value": 14,
+                          "feedback": "Esse é o contorno do piso."
                         },
                         {
-                          "shape": "rect",
-                          "origin": [196.66666666666669, 70.0],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
+                          "value": 24,
+                          "feedback": "Cada metro quadrado leva 2 placas de um lado e 2 do outro."
                         },
                         {
-                          "shape": "rect",
-                          "origin": [245.0, 70.0],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [293.33333333333337, 70.0],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [341.6666666666667, 70.0],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [100.0, 118.33333333333334],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [148.33333333333334, 118.33333333333334],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [196.66666666666669, 118.33333333333334],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [245.0, 118.33333333333334],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [293.33333333333337, 118.33333333333334],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [341.6666666666667, 118.33333333333334],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [100.0, 166.66666666666669],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [148.33333333333334, 166.66666666666669],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [196.66666666666669, 166.66666666666669],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [245.0, 166.66666666666669],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [293.33333333333337, 166.66666666666669],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [341.6666666666667, 166.66666666666669],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [100.0, 215.0],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [148.33333333333334, 215.0],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [196.66666666666669, 215.0],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [245.0, 215.0],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [293.33333333333337, 215.0],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [341.6666666666667, 215.0],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [100.0, 263.33333333333337],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [148.33333333333334, 263.33333333333337],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [196.66666666666669, 263.33333333333337],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [245.0, 263.33333333333337],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [293.33333333333337, 263.33333333333337],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [341.6666666666667, 263.33333333333337],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
+                          "value": 600,
+                          "feedback": "Você fez 12 × 50. Conte quantas placas cabem em cada lado."
                         }
-                      ]
-                    }
+                      ],
+                      "explanation": "Cabem 8 placas no lado de 4 m e 6 no lado de 3 m: 8 × 6 = 48."
+                    },
+                    "representationTools": "math-board"
                   }
                 },
                 "learning": {
@@ -3738,7 +3812,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Area",
+              "topic": "Área",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -3774,8 +3848,8 @@
       "key": "mo.realizador.area.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 59",
-        "description": "Resolver, conferir e explicar uma relação de area.",
+        "title": "Canteiro com um canto faltando",
+        "description": "Área: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3843,176 +3917,43 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um retângulo tem 6 linhas e 3 colunas de quadradinhos unitários. Qual é a área?",
+                    "prompt": "Um canteiro em forma de L cabe num retângulo de 6 m por 4 m. Falta um canto de 3 m por 2 m. Quantos metros quadrados tem o canteiro?",
                     "hints": [
-                      "Marque a superfície contada e explique a unidade quadrada.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Ache a área do retângulo inteiro: 6 × 4.",
+                      "São 24 m². O canto que falta tem 3 × 2. Tire essa parte."
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "acceptedForms": ["integer", "decimal", "fraction"],
+                      "unit": {
+                        "symbol": "m²"
+                      }
                     },
                     "solution": {
                       "value": 18.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "6×3=18 unidades quadradas."
-                    },
-                    "representationTools": "math-board",
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "Observe e mostre sua ideia",
-                      "description": "Um retângulo tem 6 linhas e 3 colunas de quadradinhos unitários. Qual é a área?",
-                      "width": 800,
-                      "height": 440,
-                      "elements": [
+                      "misreads": [
                         {
-                          "shape": "rect",
-                          "origin": [100.0, 70.0],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
+                          "value": 6,
+                          "feedback": "Essa é a área do canto que falta."
                         },
                         {
-                          "shape": "rect",
-                          "origin": [148.33333333333334, 70.0],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
+                          "value": 20,
+                          "feedback": "Esse é o contorno. A pergunta pede a área."
                         },
                         {
-                          "shape": "rect",
-                          "origin": [196.66666666666669, 70.0],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
+                          "value": 24,
+                          "feedback": "Essa é a área do retângulo inteiro. Falta tirar o canto."
                         },
                         {
-                          "shape": "rect",
-                          "origin": [100.0, 118.33333333333334],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [148.33333333333334, 118.33333333333334],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [196.66666666666669, 118.33333333333334],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [100.0, 166.66666666666669],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [148.33333333333334, 166.66666666666669],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [196.66666666666669, 166.66666666666669],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [100.0, 215.0],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [148.33333333333334, 215.0],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [196.66666666666669, 215.0],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [100.0, 263.33333333333337],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [148.33333333333334, 263.33333333333337],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [196.66666666666669, 263.33333333333337],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [100.0, 311.6666666666667],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [148.33333333333334, 311.6666666666667],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [196.66666666666669, 311.6666666666667],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
+                          "value": 30,
+                          "feedback": "Você somou o canto. Ele não faz parte do canteiro."
                         }
-                      ]
-                    }
+                      ],
+                      "explanation": "6 × 4 = 24 m². O canto tem 3 × 2 = 6 m². Ficam 18 m²."
+                    },
+                    "representationTools": "math-board"
                   }
                 },
                 "learning": {
@@ -4041,7 +3982,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Area",
+              "topic": "Área",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -4077,8 +4018,8 @@
       "key": "mo.realizador.area.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 60",
-        "description": "Resolver, conferir e explicar uma relação de area.",
+        "title": "Quantas latas para a parede?",
+        "description": "Área: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4146,10 +4087,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um retângulo tem 2 linhas e 4 colunas de quadradinhos unitários. Qual é a área?",
+                    "prompt": "Uma parede tem 9 m por 3 m. Uma lata de tinta cobre 12 m². Quantas latas você precisa comprar?",
                     "hints": [
-                      "Marque a superfície contada e explique a unidade quadrada.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Ache a área da parede: 9 × 3.",
+                      "São 27 m². Duas latas cobrem 24. Quanto falta?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4157,85 +4098,29 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 8.0,
+                      "value": 3.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "2×4=8 unidades quadradas."
-                    },
-                    "representationTools": "math-board",
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "Observe e mostre sua ideia",
-                      "description": "Um retângulo tem 2 linhas e 4 colunas de quadradinhos unitários. Qual é a área?",
-                      "width": 800,
-                      "height": 440,
-                      "elements": [
+                      "misreads": [
                         {
-                          "shape": "rect",
-                          "origin": [100, 70],
-                          "width": 65,
-                          "height": 65,
-                          "color": "teal",
-                          "outline": true
+                          "value": 1,
+                          "feedback": "Você usou o contorno ou a soma dos lados. Ache a área."
                         },
                         {
-                          "shape": "rect",
-                          "origin": [165, 70],
-                          "width": 65,
-                          "height": 65,
-                          "color": "teal",
-                          "outline": true
+                          "value": 2,
+                          "feedback": "Duas latas cobrem 24 m². Ainda falta parede."
                         },
                         {
-                          "shape": "rect",
-                          "origin": [230, 70],
-                          "width": 65,
-                          "height": 65,
-                          "color": "teal",
-                          "outline": true
+                          "value": 27,
+                          "feedback": "Essa é a área da parede."
                         },
                         {
-                          "shape": "rect",
-                          "origin": [295, 70],
-                          "width": 65,
-                          "height": 65,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [100, 135],
-                          "width": 65,
-                          "height": 65,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [165, 135],
-                          "width": 65,
-                          "height": 65,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [230, 135],
-                          "width": 65,
-                          "height": 65,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [295, 135],
-                          "width": 65,
-                          "height": 65,
-                          "color": "teal",
-                          "outline": true
+                          "value": 2.25,
+                          "feedback": "Não se compra um pedaço de lata."
                         }
-                      ]
-                    }
+                      ],
+                      "explanation": "9 × 3 = 27 m². Duas latas cobrem 24 m². Faltam 3 m², então são 3 latas."
+                    },
+                    "representationTools": "math-board"
                   }
                 },
                 "learning": {
@@ -4264,7 +4149,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Area",
+              "topic": "Área",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -4300,8 +4185,8 @@
       "key": "mo.realizador.area.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 61",
-        "description": "Resolver, conferir e explicar uma relação de area.",
+        "title": "E se o lado dobrar?",
+        "description": "Área: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4369,10 +4254,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um retângulo tem 3 linhas e 5 colunas de quadradinhos unitários. Qual é a área?",
+                    "prompt": "O lado de um quadrado dobra. A área dele fica quantas vezes maior?",
                     "hints": [
-                      "Marque a superfície contada e explique a unidade quadrada.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Pense num quadrado de lado 3. A área é 9. Qual é a área com lado 6?",
+                      "A área foi de 9 para 36. Quantas vezes 9 cabe em 36?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4380,141 +4265,21 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 15.0,
+                      "value": 4.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "3×5=15 unidades quadradas."
-                    },
-                    "representationTools": "math-board",
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "Observe e mostre sua ideia",
-                      "description": "Um retângulo tem 3 linhas e 5 colunas de quadradinhos unitários. Qual é a área?",
-                      "width": 800,
-                      "height": 440,
-                      "elements": [
+                      "misreads": [
                         {
-                          "shape": "rect",
-                          "origin": [100.0, 70.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
+                          "value": 2,
+                          "feedback": "O contorno dobra. A área cresce nos dois sentidos."
                         },
                         {
-                          "shape": "rect",
-                          "origin": [158.0, 70.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [216.0, 70.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [274.0, 70.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [332.0, 70.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [100.0, 128.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [158.0, 128.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [216.0, 128.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [274.0, 128.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [332.0, 128.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [100.0, 186.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [158.0, 186.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [216.0, 186.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [274.0, 186.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [332.0, 186.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
+                          "value": 8,
+                          "feedback": "Isso acontece com o volume de um cubo."
                         }
-                      ]
-                    }
+                      ],
+                      "explanation": "Cabem 2 quadrados antigos em cada lado: 2 × 2 = 4."
+                    },
+                    "representationTools": "math-board"
                   }
                 },
                 "learning": {
@@ -4543,7 +4308,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Area",
+              "topic": "Área",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -4579,8 +4344,8 @@
       "key": "mo.realizador.gavetas.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 62",
-        "description": "Resolver, conferir e explicar uma relação de gavetas.",
+        "title": "Mais peças do que caixas",
+        "description": "Garantir no pior caso: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4648,10 +4413,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Você distribui 6 peças em 5 caixas. Qual é a menor quantidade que alguma caixa certamente terá, ou mais?",
+                    "prompt": "Você guarda 6 peças em 5 caixas. Em pelo menos uma caixa ficam quantas peças, no mínimo?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Ponha 1 peça em cada uma das 5 caixas. Quantas peças sobram?",
+                      "Sobra 1 peça, e toda caixa já tem uma. Com quantas fica a caixa que receber essa peça?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4661,8 +4426,21 @@
                     "solution": {
                       "value": 2.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Se cada caixa tivesse no máximo uma, só caberiam 5 peças."
+                      "misreads": [
+                        {
+                          "value": 1,
+                          "feedback": "Com 1 peça em cada caixa você guarda 5. São 6 peças."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "Pôr tudo em uma caixa é possível, mas não é obrigatório. Espalhe as peças."
+                        },
+                        {
+                          "value": 1.2,
+                          "feedback": "A peça que sobra da divisão também vai para uma caixa, inteira."
+                        }
+                      ],
+                      "explanation": "Com 1 peça em cada caixa, só cabem 5. A outra peça faz alguma caixa ficar com 2."
                     },
                     "representationTools": "math-board"
                   }
@@ -4693,7 +4471,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Gavetas",
+              "topic": "Garantir no pior caso",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -4729,8 +4507,8 @@
       "key": "mo.realizador.gavetas.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 63",
-        "description": "Resolver, conferir e explicar uma relação de gavetas.",
+        "title": "Dezessete peças bem espalhadas",
+        "description": "Garantir no pior caso: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4798,10 +4576,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Você distribui 7 peças em 6 caixas. Qual é a menor quantidade que alguma caixa certamente terá, ou mais?",
+                    "prompt": "Você guarda 17 peças em 5 caixas. Em pelo menos uma caixa ficam quantas peças, no mínimo?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Espalhe por igual: 3 peças em cada caixa. Quantas você guardou?",
+                      "Foram 15. As 2 que sobraram entram em caixas que já têm 3."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4809,10 +4587,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 2.0,
+                      "value": 4.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Se cada caixa tivesse no máximo uma, só caberiam 6 peças."
+                      "misreads": [
+                        {
+                          "value": 3,
+                          "feedback": "Com 3 em cada caixa você guarda só 15. Faltam 2 peças."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "Esse é o número de caixas."
+                        },
+                        {
+                          "value": 13,
+                          "feedback": "Você deixou uma peça em cada caixa e juntou o resto. Dá para espalhar melhor."
+                        },
+                        {
+                          "value": 3.4,
+                          "feedback": "As peças não se partem. Alguma caixa recebe uma peça inteira a mais."
+                        }
+                      ],
+                      "explanation": "17 = 5 × 3 + 2. Mesmo espalhando bem, alguma caixa fica com 4."
                     },
                     "representationTools": "math-board"
                   }
@@ -4843,7 +4638,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Gavetas",
+              "topic": "Garantir no pior caso",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -4879,8 +4674,8 @@
       "key": "mo.realizador.gavetas.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 64",
-        "description": "Resolver, conferir e explicar uma relação de gavetas.",
+        "title": "Meias na gaveta, sem olhar",
+        "description": "Garantir no pior caso: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4948,10 +4743,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Você distribui 3 peças em 2 caixas. Qual é a menor quantidade que alguma caixa certamente terá, ou mais?",
+                    "prompt": "Uma gaveta tem meias pretas, azuis e cinza, misturadas. Sem olhar, quantas meias você tira para ter certeza de um par da mesma cor?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Pense no pior caso: as primeiras meias saem todas de cores diferentes.",
+                      "Com 3 meias você pode ter uma de cada cor. E a próxima?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4959,10 +4754,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 2.0,
+                      "value": 4.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Se cada caixa tivesse no máximo uma, só caberiam 2 peças."
+                      "misreads": [
+                        {
+                          "value": 2,
+                          "feedback": "As duas podem ter cores diferentes."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "Podem sair três cores diferentes."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "Seis servem, mas a certeza vem antes."
+                        }
+                      ],
+                      "explanation": "No pior caso saem 3 cores diferentes. A quarta meia repete uma delas."
                     },
                     "representationTools": "math-board"
                   }
@@ -4993,7 +4801,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Gavetas",
+              "topic": "Garantir no pior caso",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -5029,8 +4837,8 @@
       "key": "mo.realizador.gavetas.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 65",
-        "description": "Resolver, conferir e explicar uma relação de gavetas.",
+        "title": "Aniversário no mesmo mês",
+        "description": "Garantir no pior caso: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5098,10 +4906,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Você distribui 4 peças em 3 caixas. Qual é a menor quantidade que alguma caixa certamente terá, ou mais?",
+                    "prompt": "Um grupo tem 30 pessoas. Com certeza, pelo menos quantas delas fazem aniversário no mesmo mês?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "São 12 meses. Ponha 2 pessoas em cada um. Quantas são?",
+                      "São 24. As outras 6 caem em meses que já têm 2."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5109,10 +4917,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 2.0,
+                      "value": 3.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Se cada caixa tivesse no máximo uma, só caberiam 3 peças."
+                      "misreads": [
+                        {
+                          "value": 2,
+                          "feedback": "Com 2 em cada mês cabem só 24 pessoas."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "Esse é o número de meses."
+                        },
+                        {
+                          "value": 30,
+                          "feedback": "Isso pode acontecer, mas não é certo."
+                        },
+                        {
+                          "value": 2.5,
+                          "feedback": "Pessoas não se partem. Algum mês recebe mais uma."
+                        }
+                      ],
+                      "explanation": "12 meses × 2 pessoas = 24. Como são 30, algum mês tem pelo menos 3."
                     },
                     "representationTools": "math-board"
                   }
@@ -5143,7 +4968,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Gavetas",
+              "topic": "Garantir no pior caso",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -5179,8 +5004,8 @@
       "key": "mo.realizador.fracoes.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 66",
-        "description": "Resolver, conferir e explicar uma relação de fracoes.",
+        "title": "Uma conta para seis",
+        "description": "Frações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5248,24 +5073,34 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma fita de 30 cm é repartida em seis partes iguais. Quanto mede cada parte?",
-                    "hints": [
-                      "Marque qual é o todo antes e depois de cada ação.",
-                      "Procure a relação que permanece ou organize os casos."
-                    ],
+                    "prompt": "Uma conta de R$ 30 foi dividida igualmente entre seis pessoas. Quantos reais cada uma paga?",
+                    "hints": ["Que número, multiplicado por 6, dá 30?", "Faça 30 ÷ 6."],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"],
                       "unit": {
-                        "symbol": "cm"
+                        "symbol": "reais"
                       }
                     },
                     "solution": {
                       "value": 5.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "30÷6=5 cm."
+                      "misreads": [
+                        {
+                          "value": 24,
+                          "feedback": "Você subtraiu. Repartir em 6 partes iguais pede divisão."
+                        },
+                        {
+                          "value": 180,
+                          "feedback": "Você multiplicou. Cada pessoa paga menos que a conta inteira."
+                        },
+                        {
+                          "value": 15,
+                          "feedback": "Você dividiu por 2. São seis pessoas."
+                        }
+                      ],
+                      "explanation": "30 ÷ 6 = 5. Cada pessoa paga R$ 5."
                     },
                     "representationTools": "math-board"
                   }
@@ -5296,7 +5131,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Fracoes",
+              "topic": "Frações",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -5332,8 +5167,8 @@
       "key": "mo.realizador.fracoes.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 67",
-        "description": "Resolver, conferir e explicar uma relação de fracoes.",
+        "title": "Dois terços da conta",
+        "description": "Frações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5401,24 +5236,37 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma fita de 36 cm é repartida em seis partes iguais. Quanto mede cada parte?",
+                    "prompt": "Uma conta deu R$ 36. Você paga dois terços dela. Quantos reais você paga?",
                     "hints": [
-                      "Marque qual é o todo antes e depois de cada ação.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Divida a conta em 3 partes iguais: 36 ÷ 3.",
+                      "Cada terço vale 12. Você paga dois deles."
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"],
                       "unit": {
-                        "symbol": "cm"
+                        "symbol": "reais"
                       }
                     },
                     "solution": {
-                      "value": 6.0,
+                      "value": 24.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "36÷6=6 cm."
+                      "misreads": [
+                        {
+                          "value": 12,
+                          "feedback": "Esse é um terço. Você paga dois."
+                        },
+                        {
+                          "value": 18,
+                          "feedback": "Essa é a metade da conta."
+                        },
+                        {
+                          "value": 54,
+                          "feedback": "Você pagaria mais que a conta inteira."
+                        }
+                      ],
+                      "explanation": "36 ÷ 3 = 12. Dois terços são 2 × 12 = R$ 24."
                     },
                     "representationTools": "math-board"
                   }
@@ -5449,7 +5297,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Fracoes",
+              "topic": "Frações",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -5485,8 +5333,8 @@
       "key": "mo.realizador.fracoes.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 68",
-        "description": "Resolver, conferir e explicar uma relação de fracoes.",
+        "title": "Meio litro mais um quarto",
+        "description": "Frações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5554,24 +5402,34 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma fita de 12 cm é repartida em seis partes iguais. Quanto mede cada parte?",
+                    "prompt": "Meio litro de leite mais um quarto de litro dão que fração do litro?",
                     "hints": [
-                      "Marque qual é o todo antes e depois de cada ação.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Corte o litro em 4 partes iguais. Meio litro ocupa quantas delas?",
+                      "Meio litro são 2 quartos. Junte mais 1 quarto."
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"],
-                      "unit": {
-                        "symbol": "cm"
-                      }
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 2.0,
+                      "value": 0.75,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "12÷6=2 cm."
+                      "misreads": [
+                        {
+                          "value": 0.3333333333333333,
+                          "feedback": "Você somou os números de cima e os de baixo. As partes têm tamanhos diferentes."
+                        },
+                        {
+                          "value": 0.125,
+                          "feedback": "Você multiplicou. As partes se juntam."
+                        },
+                        {
+                          "value": 0.5,
+                          "feedback": "Falta juntar o quarto de litro."
+                        }
+                      ],
+                      "explanation": "1/2 = 2/4. Então 2/4 + 1/4 = 3/4 do litro."
                     },
                     "representationTools": "math-board"
                   }
@@ -5602,7 +5460,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Fracoes",
+              "topic": "Frações",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -5638,8 +5496,8 @@
       "key": "mo.realizador.fracoes.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 69",
-        "description": "Resolver, conferir e explicar uma relação de fracoes.",
+        "title": "Quanto do trabalho ainda falta?",
+        "description": "Frações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5707,24 +5565,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma fita de 18 cm é repartida em seis partes iguais. Quanto mede cada parte?",
+                    "prompt": "Você já fez três quintos de um trabalho. Que porcentagem ainda falta?",
                     "hints": [
-                      "Marque qual é o todo antes e depois de cada ação.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "O trabalho inteiro são 5 partes, ou 100%. Quanto vale cada parte?",
+                      "Cada parte vale 20%. Quantas partes ainda faltam?"
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"],
-                      "unit": {
-                        "symbol": "cm"
-                      }
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 3.0,
+                      "value": 40.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "18÷6=3 cm."
+                      "misreads": [
+                        {
+                          "value": 2,
+                          "feedback": "Faltam 2 partes de 5. Transforme em porcentagem."
+                        },
+                        {
+                          "value": 20,
+                          "feedback": "Essa é uma parte. Faltam duas."
+                        },
+                        {
+                          "value": 35,
+                          "feedback": "3/5 não é 35%."
+                        },
+                        {
+                          "value": 60,
+                          "feedback": "Essa é a parte que já foi feita."
+                        }
+                      ],
+                      "explanation": "Faltam 2 de 5 partes. Cada parte vale 20%, então faltam 40%."
                     },
                     "representationTools": "math-board"
                   }
@@ -5755,7 +5627,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Fracoes",
+              "topic": "Frações",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -5791,8 +5663,8 @@
       "key": "mo.realizador.porcentagem.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 70",
-        "description": "Resolver, conferir e explicar uma relação de porcentagem.",
+        "title": "Quinze por cento de desconto",
+        "description": "Porcentagem: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5860,21 +5732,41 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Quanto é 25% de 100?",
+                    "prompt": "Uma compra de R$ 60 tem 15% de desconto. De quantos reais é o desconto?",
                     "hints": [
-                      "Diga a qual quantidade a porcentagem se refere em cada etapa.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Ache 10% de 60 dividindo por 10.",
+                      "10% são R$ 6. Ache 5%, que é a metade disso, e junte."
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "acceptedForms": ["integer", "decimal", "fraction"],
+                      "unit": {
+                        "symbol": "reais"
+                      }
                     },
                     "solution": {
-                      "value": 25.0,
+                      "value": 9.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "25% é um quarto: 100÷4=25."
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "Esses são 10%. Faltam 5%."
+                        },
+                        {
+                          "value": 15,
+                          "feedback": "15% não são R$ 15. São 15 de cada 100."
+                        },
+                        {
+                          "value": 45,
+                          "feedback": "Você tirou 15 de 60. A pergunta pede 15% de 60."
+                        },
+                        {
+                          "value": 51,
+                          "feedback": "Esse é o preço depois do desconto."
+                        }
+                      ],
+                      "explanation": "10% de 60 são 6 e 5% são 3. O desconto é de R$ 9."
                     },
                     "representationTools": "math-board"
                   }

@@ -1,4 +1,5 @@
 import { expect, test } from 'bun:test'
+import { createHash } from 'node:crypto'
 import { readFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { runInNewContext } from 'node:vm'
@@ -23,6 +24,7 @@ import {
   levelNames,
   mathBand,
   mathDrawingLevel,
+  mathLibraryName,
 } from '../src/components/kids/construtor/matematica/tela'
 import {
   answerState,
@@ -39,6 +41,35 @@ import { PLAYER_IDS, playerView } from './fixtures/activity-player-view'
 const docs = resolve(import.meta.dirname, '../../../docs/aulas-interativas')
 const read = (band: string, path: string) =>
   readFile(resolve(docs, band.toLowerCase(), 'bibliotecas/matematica-olimpica', path), 'utf8')
+
+const NAMESPACE = 'sistemazero.matematica.olimpica'
+/** O id que a importação dá a cada atividade (`stableUuid` do members), igual em todo ambiente. */
+function importId(library: string, key: string) {
+  const stable = (value: string) => {
+    const hash = createHash('sha256').update(`activity-manifest-v1:${value}`).digest('hex')
+    const variant = ((Number.parseInt(hash[16]!, 16) & 3) | 8).toString(16)
+    return `${hash.slice(0, 8)}-${hash.slice(8, 12)}-5${hash.slice(13, 16)}-${variant}${hash.slice(17, 20)}-${hash.slice(20, 32)}`
+  }
+  return stable(`activity:${stable(`library:${NAMESPACE}:${library}`)}:${NAMESPACE}:${key}`)
+}
+
+type Registered = { key: string; activityId: string }
+/** O recibo do staging e, com o id da importação, as atividades que ele ainda não tem. */
+async function catalogItems(folder: string, slug: string, parts: number): Promise<Registered[]> {
+  const library = `matematica-${folder}-${slug}`
+  const items: Registered[] = JSON.parse(
+    await read(folder, 'cadastro-staging.json'),
+  ).libraries.find((l: { slug: string }) => l.slug === library).items
+  for (const { key, activityId } of items)
+    if (key.startsWith(`mo.${folder}.`)) expect(importId(library, key)).toBe(activityId)
+  const known = new Set(items.map(({ key }) => key))
+  const added: Registered[] = []
+  for (let part = 1; part <= parts; part++)
+    for (const { key } of JSON.parse(await read(folder, `importacao/${library}-0${part}.json`))
+      .activities)
+      if (!known.has(key)) added.push({ key, activityId: importId(library, key) })
+  return [...items, ...added]
+}
 
 function expectedBand(folder: string) {
   if (folder === 'realizador') return 'Realizador'
@@ -123,10 +154,10 @@ for (const { level, name, slug, parts, cases, activities, stages, labs, pieces }
     level: 'arquiteto-basico',
     name: 'Básico',
     slug: 'basico',
-    parts: 6,
+    parts: 7,
     cases: architect,
-    activities: 179,
-    stages: 228,
+    activities: 196,
+    stages: 245,
     labs: 12,
     pieces: [
       [5, 6, 7, 8],
@@ -152,8 +183,8 @@ for (const { level, name, slug, parts, cases, activities, stages, labs, pieces }
     slug: 'avancado',
     parts: 5,
     cases: visionaryAdvanced,
-    activities: 150,
-    stages: 307,
+    activities: 161,
+    stages: 318,
     labs: 37,
     pieces: [
       [0, 1, 3, 4, 6, 7, 9, 12, 15, 16, 17],
@@ -170,8 +201,8 @@ for (const { level, name, slug, parts, cases, activities, stages, labs, pieces }
     slug: 'intermediario',
     parts: 8,
     cases: visionaryIntermediate,
-    activities: 270,
-    stages: 609,
+    activities: 287,
+    stages: 626,
     labs: 54,
     pieces: [
       [5, 6, 7, 8, 15, 16, 17],
@@ -185,10 +216,10 @@ for (const { level, name, slug, parts, cases, activities, stages, labs, pieces }
     level: 'visionario-basico',
     name: 'Básico',
     slug: 'basico',
-    parts: 6,
+    parts: 7,
     cases: visionary,
-    activities: 194,
-    stages: 244,
+    activities: 242,
+    stages: 292,
     labs: 9,
     pieces: [
       [2, 5, 11, 20, 23, 26],
@@ -201,10 +232,10 @@ for (const { level, name, slug, parts, cases, activities, stages, labs, pieces }
     level: 'arquiteto-avancado',
     name: 'Avançado',
     slug: 'avancado',
-    parts: 4,
+    parts: 5,
     cases: architectAdvanced,
-    activities: 138,
-    stages: 275,
+    activities: 174,
+    stages: 311,
     labs: 31,
     pieces: [
       [6, 15],
@@ -220,11 +251,9 @@ for (const { level, name, slug, parts, cases, activities, stages, labs, pieces }
   const band = expectedBand(folder)
   const readMap = (file: string) => read(folder, file)
   test(`as ${activities} atividades do ${band} ${name} abrem o mapa somente com o catálogo completo`, async () => {
-    const receipt = JSON.parse(await readMap('cadastro-staging.json')).libraries.find(
-      (l: { slug: string }) => l.slug === 'matematica-' + folder + '-' + slug,
-    )
+    const registered = await catalogItems(folder, slug, parts)
     const titles = new Map(cases.map((c) => [c.id, c.atividade]))
-    const items = receipt.items.map(({ activityId }: { activityId: string }) => ({
+    const items = registered.map(({ activityId }) => ({
       activityId,
       title: titles.get(activityId),
     })) as ActivityCataloguePage['items']
@@ -232,7 +261,7 @@ for (const { level, name, slug, parts, cases, activities, stages, labs, pieces }
     expect(titles.size).toBe(activities)
     // As modalidades de restos e de triângulos compartilham títulos, mas têm IDs próprios.
     if (cases === architectIntermediate || cases === architectAdvanced) {
-      expect(new Set(titles.values()).size).toBe(cases === architectAdvanced ? 136 : 236)
+      expect(new Set(titles.values()).size).toBe(cases === architectAdvanced ? 172 : 236)
       const first = items.find((item) => item.title === 'Grupos e relógio de restos')!
       const duplicate = items.find(
         (item) => item.title === first.title && item.activityId !== first.activityId,
@@ -242,7 +271,7 @@ for (const { level, name, slug, parts, cases, activities, stages, labs, pieces }
       )
     } else
       expect(new Set(titles.values()).size).toBe(
-        cases === visionaryIntermediate ? 255 : cases === visionaryAdvanced ? 149 : activities,
+        cases === visionaryIntermediate ? 272 : cases === visionaryAdvanced ? 160 : activities,
       )
     expect(possibleConstructorLibrary(items.slice(0, 20))).toBe(true)
     expect(isConstructorLibrary(items.slice(0, 20))).toBe(false)
@@ -252,11 +281,9 @@ for (const { level, name, slug, parts, cases, activities, stages, labs, pieces }
   const gameCount = cases === visionaryIntermediate ? 35 : 25
   test(`${gameCount} jogos do ${band} ${name} cobrem as ${stages} etapas publicadas e preservam o contrato nativo`, async () => {
     const map = JSON.parse(await readMap('mapa-' + slug + '.json'))
-    const receipt = JSON.parse(await readMap('cadastro-staging.json')).libraries.find(
-      (l: { slug: string }) => l.slug === map.biblioteca,
-    )
-    const ids = new Map<string, string>(
-      receipt.items.map((x: { key: string; activityId: string }) => [x.key, x.activityId]),
+    expect(map.biblioteca).toBe('matematica-' + folder + '-' + slug)
+    const ids = new Map(
+      (await catalogItems(folder, slug, parts)).map((x) => [x.key, x.activityId] as const),
     )
     const links = new Map<number, { chave: string; etapa: number; transferencia: boolean }>()
     expect(map.jogos.length).toBe(gameCount)
@@ -299,7 +326,7 @@ for (const { level, name, slug, parts, cases, activities, stages, labs, pieces }
               transferencia: link.transferencia,
             })
             const view = {
-              activityTitle: item.content.title,
+              attempt: { activityId: ids.get(item.key) },
               content: { steps: variant.steps.map((s) => ({ ...s, id: s.key })) },
             } as unknown as ActivityPlayerView
             if (interaction.kind === 'pieces') {
@@ -439,7 +466,9 @@ async function withLab(
     levels: null,
     publishedAt: new Date().toISOString(),
   }))
-  const view = playerView({ content: home, activityTitle: home.title })
+  const { activityId } = (await catalogItems(band, slug, Number(part))).find((x) => x.key === key)!
+  const base = playerView({ content: home, activityTitle: home.title })
+  const view = { ...base, attempt: { ...base.attempt, activityId } }
   const before = globalThis.fetch
   const saved: unknown[] = []
   const calls = async (url: RequestInfo | URL, init?: RequestInit) => {
@@ -710,7 +739,7 @@ test('Visionário Avançado distingue a tabela-verdade de uma prova autoavaliada
         answer: 'Verdadeiro',
         pieces: [],
         helped: false,
-        labState: { p: false, q: true, r: false },
+        labState: { p: true, q: true, r: false },
       }
       expect((await session.submit(attempt)).passed).toBe(false)
       expect(saved).toHaveLength(0)
@@ -765,7 +794,10 @@ for (const [level, name, cases] of [
     expect(levelNames[level]).toBe(name)
     const path = resolve(import.meta.dirname, '../public/mat-construtor', level)
     const source = await readFile(resolve(path, 'mapa.js'), 'utf8')
-    expect(source).toContain('Matemática · ' + band + ' · ' + name)
+    // O alto do mapa mostra o nome que a criança lê, que a página envia.
+    const title = folder === 'realizador' ? 'jogos.js' : 'mapa.js'
+    expect(await readFile(resolve(path, title), 'utf8')).toContain('<h1>${biblioteca.title}</h1>')
+    expect(mathLibraryName(level).label).toMatch(/^Matemática · [123] de 3$/)
     expect(source).not.toContain('localStorage')
     const map = JSON.parse(await read(folder!, `mapa-${slug}.json`))
     const snapshot = runInNewContext(
@@ -802,7 +834,8 @@ for (const [level, name, cases] of [
     }
     // Normalizar o sinal de menos em um rótulo impediria a identificação da alternativa.
     const labels = data.filter((task) => task.kind === 'choice').flatMap((task) => task.o)
-    if (band === 'Realizador') expect(labels).toHaveLength(0)
+    // No Realizador, só o básico tem escolhas: os quatro casos do dia do vencimento.
+    if (band === 'Realizador') expect(labels).toHaveLength(slug === 'basico' ? 20 : 0)
     else expect(labels.some((text) => text.includes('−'))).toBe(true)
     expect(sent).toEqual(labels)
     for (const [i, game] of games.entries()) {
@@ -819,10 +852,10 @@ for (const [level, name, cases] of [
 
 for (const [level, name, total] of [
   ['inventor-intermediario', 'Inventor Intermediário', 436],
-  ['arquiteto-avancado', 'Arquiteto Avançado', 275],
-  ['visionario-avancado', 'Visionário Avançado', 307],
-  ['visionario-intermediario', 'Visionário Intermediário', 609],
-  ['visionario-basico', 'Visionário Básico', 244],
+  ['arquiteto-avancado', 'Arquiteto Avançado', 311],
+  ['visionario-avancado', 'Visionário Avançado', 318],
+  ['visionario-intermediario', 'Visionário Intermediário', 626],
+  ['visionario-basico', 'Visionário Básico', 292],
   ['realizador-basico', 'Realizador Básico', 200],
   ['realizador-intermediario', 'Realizador Intermediário', 194],
   ['realizador-avancado', 'Realizador Avançado', 110],
@@ -1012,13 +1045,18 @@ test('Realizador Avançado verifica o painel da explicação e os encaixes da of
     `${scripts.join('\n;\n')}
     const layout = [6,4,2,6,1,3,6,5,3,1,1,2,1,1,1,5,5,5]
     const blocked = [1,1,1,1,1,1,...Array(12).fill(0)]
-    const observations = data.filter(item=>item.kind==='justification').map(item=>{
+    // O caso com quadro próprio ('n') diz o que falta em cada item, sem a observação do quadro antigo.
+    const abertas = data.filter(item=>item.kind==='justification')
+    const proprias = abertas.filter(item=>item.n)
+    const observations = abertas.filter(item=>!item.n).map(item=>{
       D=item
       S={touched:true}
       return feedbackA()
     })
     JSON.stringify({
       observations,
+      abertas:abertas.length,
+      itensProprios:proprias.map(item=>item.n.itens.length),
       messages:finalFeedback,
       fits:[
         canFinish(layout),
@@ -1035,17 +1073,173 @@ test('Realizador Avançado verifica o painel da explicação e os encaixes da of
       window: { addEventListener() {} },
     },
   )
-  const { observations, messages, fits } = JSON.parse(snapshot) as {
+  const { observations, abertas, itensProprios, messages, fits } = JSON.parse(snapshot) as {
     observations: string[]
+    abertas: number
+    itensProprios: number[]
     messages: string[][]
     fits: boolean[]
   }
   expect(fits).toEqual([true, true, false, true])
   expect(messages).toHaveLength(25)
   for (const pair of messages) expect(new Set(pair).size).toBe(2)
-  expect(observations).toHaveLength(108)
+  expect(abertas).toBe(108)
+  expect(itensProprios).toHaveLength(67)
+  for (const itens of itensProprios) expect(itens).toBeGreaterThanOrEqual(2)
+  expect(observations).toHaveLength(108 - 67)
   for (const message of observations) {
     expect(message).toBeTruthy()
     expect(message).not.toMatch(/NaN|undefined|Infinity/)
+  }
+})
+
+for (const [slug, label, opened, total] of [
+  ['basico', 'Básico', 3, 5],
+  ['intermediario', 'Intermediário', 9, 14],
+  ['avancado', 'Avançado', 108, 290],
+] as const) {
+  test(`Realizador ${label} confere as respostas curtas das ${opened} perguntas abertas antes da explicação`, async () => {
+    const path = resolve(import.meta.dirname, `../public/mat-construtor/realizador-${slug}`)
+    const scripts = await Promise.all(
+      ['mapa.js', 'desenhos.js', 'jogos.js'].map((name) => readFile(resolve(path, name), 'utf8')),
+    )
+    type Item = {
+      p: string
+      r: string | number
+      o?: string[]
+      v?: Record<string, string>
+      g?: string
+      n: string
+      c: string
+      hints: [string, string]
+      read: number[]
+    }
+    const tasks: { q: string; items: Item[]; hints: [string, string] }[] = JSON.parse(
+      runInNewContext(
+        `${scripts.join('\n;\n')}
+      const tasks = []
+      for (game = 0; game < games.length; game++) {
+        for (id of games[game].slice(1, 4).flat()) {
+          D = data[id]
+          if (!openQ()) continue
+          S = {}
+          const list = itens()
+          const items = list.map((item, k) => {
+            S = { feitas: k, valores: list.slice(0, k).map((x) => String(x.r)) }
+            const forms = [String(item.r), String(item.r).replace('.', ','), ' ' + String(item.r).replace('-', '− ') + ' ']
+            return { ...item, hints: guidance(), read: item.o ? [] : forms.map(lerItem) }
+          })
+          S = { feitas: list.length, valores: list.map((x) => String(x.r)) }
+          tasks.push({ q: D.q, items, hints: guidance() })
+        }
+      }
+      JSON.stringify(tasks)`,
+        {
+          innerWidth: 1366,
+          structuredClone,
+          document: {
+            getElementById: () => ({ insertAdjacentHTML() {} }),
+            querySelector: () => ({ addEventListener() {} }),
+          },
+          window: { addEventListener() {} },
+        },
+      ),
+    )
+    expect(tasks).toHaveLength(opened)
+    expect(tasks.flatMap((task) => task.items)).toHaveLength(total)
+    for (const { q, items, hints } of tasks) {
+      expect(items.length).toBeGreaterThan(0)
+      expect(hints[0]).not.toBe(hints[1])
+      for (const item of items) {
+        expect(JSON.stringify(item)).not.toMatch(/NaN|undefined|null/)
+        expect(item.p).toContain('?')
+        // Os recados corrigem sem dizer que a pessoa errou e nunca ficam vazios.
+        const messages = [...Object.values(item.v ?? {}), item.n, ...(item.g ? [item.g] : [])]
+        for (const message of messages) expect(message.trim().length).toBeGreaterThan(8)
+        expect(Object.keys(item.v ?? {})).not.toContain(String(item.r))
+        expect(item.hints[0]).not.toBe(item.hints[1])
+        if (item.o) {
+          expect(item.o.map(String)).toContain(String(item.r))
+          expect(new Set(item.o).size).toBe(item.o.length)
+          // Cada alternativa que não serve tem o recado do seu engano.
+          for (const option of item.o)
+            if (option !== item.r)
+              expect(item.v?.[option] || item.g, `${q} · ${option}`).toBeTruthy()
+        } else {
+          expect(item.g).toBeTruthy()
+          for (const value of item.read) expect(value).toBeCloseTo(Number(item.r), 9)
+        }
+      }
+    }
+  })
+}
+
+test('Realizador Básico pergunta o dia do vencimento e corrige cada engano da contagem das semanas', async () => {
+  const days = [
+    'segunda-feira',
+    'terça-feira',
+    'quarta-feira',
+    'quinta-feira',
+    'sexta-feira',
+    'sábado',
+    'domingo',
+  ]
+  const manifest = parseActivityManifestJson(
+    await read('realizador', 'importacao/matematica-realizador-basico-02.json'),
+  )
+  if (manifest.kind !== 'library') throw Error('Manifesto incorreto')
+  const interactions = manifest.activities
+    .flatMap((activity) => activity.content.variants)
+    .flatMap((variant) => variant.steps)
+    .flatMap((step) => (step.workspace.kind === 'interactive' ? [step.workspace.interaction] : []))
+    .flatMap((x) => (x.kind === 'choice' && x.prompt.includes('Uma conta vence') ? [x] : []))
+  // Dois casos de semanas e dois de datas, com meses de tamanhos diferentes.
+  const answers = ['quarta-feira', 'domingo', 'dia 8', '19 dias']
+  const after = (year: number, month: number, day: number, days: number) =>
+    new Date(Date.UTC(year, month - 1, day + days)).getUTCDate()
+  expect([days[37 % 7], days[(3 + 45) % 7], `dia ${after(2027, 6, 18, 20)}`]).toEqual(
+    answers.slice(0, 3),
+  )
+  expect(after(2027, 5, 22, 19)).toBe(10)
+  expect(interactions).toHaveLength(4)
+  for (const [k, interaction] of interactions.entries()) {
+    expect(interaction.config.choices).toHaveLength(5)
+    for (const choice of interaction.config.choices) {
+      const { result } = evaluateActivityInteraction(interaction, {
+        kind: 'choice',
+        choiceId: choice.id,
+      })
+      expect(result === 'passed').toBe(choice.label === answers[k])
+      if (result !== 'passed')
+        expect(interaction.solution.feedbackByChoiceId?.[choice.id]).toBeTruthy()
+    }
+  }
+
+  const path = resolve(import.meta.dirname, '../public/mat-construtor/realizador-basico')
+  const scripts = await Promise.all(
+    ['mapa.js', 'desenhos.js', 'jogos.js'].map((name) => readFile(resolve(path, name), 'utf8')),
+  )
+  const tasks: { q: string; o: string[] }[] = JSON.parse(
+    runInNewContext(
+      `${scripts.join('\n;\n')}
+      JSON.stringify(data.filter((x) => x.t === 'calendario').map((x) => ({ q: x.q, o: x.o })))`,
+      {
+        document: {
+          getElementById: () => ({ insertAdjacentHTML() {} }),
+          querySelector: () => ({ addEventListener() {} }),
+        },
+        window: { addEventListener() {} },
+      },
+    ),
+  )
+  expect(tasks).toHaveLength(4)
+  for (const { q, o } of tasks) {
+    expect(o).toHaveLength(5)
+    const week = /Hoje é (.+?)\. Uma conta vence daqui a (\d+) dias\. Em que dia da semana/.exec(q)
+    if (!week) continue
+    const [start, total] = [days.indexOf(week[1]!), Number(week[2])]
+    // A certa, quem contou só as semanas inteiras, um dia antes e um dia depois.
+    for (const shift of [0, -(total % 7), -1, 1])
+      expect(o).toContain(days[(start + total + shift) % 7]!)
   }
 })

@@ -42,7 +42,7 @@ export const PECAS = `*{box-sizing:border-box}body{margin:0}
 .fx .abas{display:inline-flex;gap:4px;padding:6px 6px calc(6px + var(--fx-relevo)*.6);border-radius:calc(var(--fx-raio) + 6px);background:var(--sz-surface);box-shadow:0 0 0 var(--fx-contorno) var(--sz-line),0 var(--fx-relevo) 0 var(--fx-contorno) var(--sz-card-step)}
 .fx .flutua{animation:flutua 4s ease-in-out infinite}
 @keyframes flutua{50%{transform:translateY(-6%)}}
-.fx .abas button{display:flex;align-items:center;gap:.4em;min-height:calc(var(--fx-ouvir) - 6px);padding:0 1em;border:0;border-radius:calc(var(--fx-raio) - 2px);background:transparent;color:var(--sz-ink);font-weight:900;font-size:calc(var(--fx-letra)*.92);white-space:nowrap}
+.fx .abas button{display:flex;align-items:center;gap:.4em;min-height:max(44px,calc(var(--fx-ouvir) - 4px));padding:0 1em;border:0;border-radius:calc(var(--fx-raio) - 2px);background:transparent;color:var(--sz-ink);font-weight:900;font-size:calc(var(--fx-letra)*.92);white-space:nowrap}
 .fx .abas button[aria-pressed=true]{background:var(--sz-action);color:#fff;box-shadow:0 calc(var(--fx-relevo)*.6) 0 var(--sz-action-step)}
 .fx .escolhido{background:var(--acao-suave)!important;box-shadow:0 0 0 calc(var(--fx-contorno) + 2px) var(--sz-action),0 var(--fx-relevo) 0 calc(var(--fx-contorno) + 2px) var(--sz-action-step)!important}
 .fx .cb{position:relative;display:inline-block;background:var(--sz-surface);color:var(--sz-action);font-weight:900;font-size:var(--fx-letra);line-height:1.1;padding:.5em .9em;border-radius:calc(var(--fx-raio)*.8);box-shadow:0 0 0 var(--fx-contorno) var(--sz-line),0 var(--fx-relevo) 0 var(--fx-contorno) var(--sz-card-step)}

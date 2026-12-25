@@ -8,7 +8,12 @@
     "slug": "educacao-financeira-visionario-intermediario",
     "title": "Educação financeira • Visionário • Intermediário",
     "description": "Autoria Sistema Zero. Preparação e retomadas com dificuldade relativa à faixa. Importação cria rascunhos; publicação é uma etapa distinta.",
-    "curriculumFramework": null
+    "curriculumFramework": null,
+    "learner": {
+      "title": "Primeiro Salário",
+      "invitation": "Contracheque, estágio, parcela e investimento: o que muda quando o dinheiro é seu.",
+      "label": "Educação financeira · 2 de 3"
+    }
   },
   "activities": [
     {

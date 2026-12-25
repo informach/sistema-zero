@@ -106,17 +106,19 @@ function exemplo(m: Rodada, jogo: number, intermediario: boolean) {
           init: [...CASO_DO_BILHETE.init],
           example: passos(CASO_DO_BILHETE.example),
         }
-      : { caso: 'Lia vai desenhar', init: [-1], example: passos(m.example ?? []) }
+      : { caso: 'Debinha vai desenhar', init: [-1], example: passos(m.example ?? []) }
   if (m.kind === 'growth')
     return { caso: 'base', init: [...CASO_DA_BASE.init], example: passos(CASO_DA_BASE.example) }
   if (m.kind === 'time') return own('prazo')
   if (m.kind === 'minimum') return own('menor saldo')
+  if (m.kind === 'fraction' && intermediario) return own('coleção')
   if (!intermediario) {
     if (m.kind === 'fraction')
       return { caso: 'partes', init: [...CASO_DAS_PARTES.init], example: passos(m.example ?? []) }
     if (m.kind === 'ledger')
       return { caso: 'recibos', init: [...CASO_DOS_RECIBOS.init], example: passos(m.example ?? []) }
-    if (m.kind === 'pay' || m.kind === 'audit') return own('próprio do básico')
+    if (m.kind === 'pay' || m.kind === 'audit' || m.kind === 'chart')
+      return own('próprio do básico')
     if (m.kind === 'pack' && jogo === 3)
       return {
         caso: '',

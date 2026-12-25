@@ -8,7 +8,12 @@
     "slug": "matematica-visionario-basico",
     "title": "Matemática · Visionário · Básico",
     "description": "25 jogos em cinco áreas. Explore três rodadas, registre seus testes no diário e resolva o desafio final de cada jogo.",
-    "curriculumFramework": null
+    "curriculumFramework": null,
+    "learner": {
+      "title": "Padrões Invisíveis",
+      "invitation": "Funções, progressões e chances escondem uma regra. Encontre antes de calcular.",
+      "label": "Matemática · 1 de 3"
+    }
   },
   "activities": [
     {
@@ -16,8 +21,8 @@
       "key": "mo.visionario.potencias.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 15",
-        "description": "Resolver, conferir e explicar uma relação de potencias.",
+        "title": "Metade do remédio vai embora",
+        "description": "Potências e raízes: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -85,10 +90,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Quanto vale 2 elevado a 5?",
+                    "prompt": "A cada 3 horas, metade de um remédio sai do corpo. De 800 mg, quantos mg restam depois de 12 horas?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quantas vezes cabem 3 horas em 12?",
+                      "São 4 metades: 800, 400, 200…"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -96,10 +101,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 32.0,
+                      "value": 50,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Multiplique 5 fatores iguais a dois: 32."
+                      "misreads": [
+                        {
+                          "value": 200,
+                          "feedback": "200 é o que resta depois de 6 horas."
+                        },
+                        {
+                          "value": 100,
+                          "feedback": "100 é o que resta depois de 9 horas."
+                        },
+                        {
+                          "value": 0,
+                          "feedback": "Metade de um número nunca chega a zero."
+                        },
+                        {
+                          "value": 400,
+                          "feedback": "400 é o que resta depois de 3 horas."
+                        }
+                      ],
+                      "explanation": "Em 12 horas há 4 metades: 800, 400, 200, 100, 50. Restam 50 mg."
                     },
                     "representationTools": "math-board"
                   }
@@ -133,7 +155,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Potencias",
+              "topic": "Potências e raízes",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -169,8 +191,8 @@
       "key": "mo.visionario.potencias.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 16",
-        "description": "Resolver, conferir e explicar uma relação de potencias.",
+        "title": "Quantos algarismos nesse gigante?",
+        "description": "Potências e raízes: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -238,10 +260,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Quanto vale 2 elevado a 6?",
+                    "prompt": "Quantos algarismos tem o número 2¹⁰ × 5¹⁰?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quanto é 2 × 5? Forme pares com um 2 e um 5.",
+                      "São dez pares, e cada um vale 10. Como se escreve 10¹⁰?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -249,10 +271,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 64.0,
+                      "value": 11,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Multiplique 6 fatores iguais a dois: 64."
+                      "misreads": [
+                        {
+                          "value": 10,
+                          "feedback": "10¹⁰ tem 10 zeros. Falta contar o 1."
+                        },
+                        {
+                          "value": 20,
+                          "feedback": "Os expoentes não se somam: as bases são diferentes."
+                        },
+                        {
+                          "value": 100,
+                          "feedback": "10 × 10 não é o caso: são 10 fatores iguais a 10."
+                        }
+                      ],
+                      "explanation": "2¹⁰ × 5¹⁰ = (2 × 5)¹⁰ = 10¹⁰: um 1 com 10 zeros. São 11 algarismos."
                     },
                     "representationTools": "math-board"
                   }
@@ -286,7 +321,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Potencias",
+              "topic": "Potências e raízes",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -322,8 +357,8 @@
       "key": "mo.visionario.angulos.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 17",
-        "description": "Resolver, conferir e explicar uma relação de angulos.",
+        "title": "33° e 57° pedem um terceiro",
+        "description": "Ângulos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -391,10 +426,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um triângulo tem ângulos de 33° e 57°. Quanto mede o terceiro?",
+                    "prompt": "Um triângulo tem ângulos de 33° e 57°. Quanto mede o terceiro, em graus?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Os três ângulos somam 180°. Quanto já dão 33° e 57°?",
+                      "33° + 57° = 90°. Quanto falta para 180°?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -407,8 +442,25 @@
                     "solution": {
                       "value": 90.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "A soma dos dois é 90°; 180°−90°=90°."
+                      "misreads": [
+                        {
+                          "value": 270,
+                          "feedback": "Você usou 360°. Os três ângulos de um triângulo somam 180°."
+                        },
+                        {
+                          "value": 147,
+                          "feedback": "Você tirou só o 33°. Falta tirar o 57°."
+                        },
+                        {
+                          "value": 123,
+                          "feedback": "Você tirou só o 57°. Falta tirar o 33°."
+                        },
+                        {
+                          "value": 1,
+                          "feedback": "Você usou 90°. Os três ângulos de um triângulo somam 180°."
+                        }
+                      ],
+                      "explanation": "33° + 57° = 90°, e 180° − 90° = 90°."
                     },
                     "representationTools": "math-board",
                     "figure": {
@@ -478,7 +530,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Angulos",
+              "topic": "Ângulos",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -514,8 +566,8 @@
       "key": "mo.visionario.angulos.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 18",
-        "description": "Resolver, conferir e explicar uma relação de angulos.",
+        "title": "Ângulos que crescem vinte graus",
+        "description": "Ângulos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -583,62 +635,33 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um triângulo tem ângulos de 34° e 56°. Quanto mede o terceiro?",
-                    "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
-                    ],
+                    "prompt": "Um triângulo tem ângulos de x, x + 20 e x + 40 graus. Quanto vale x?",
+                    "hints": ["Os três ângulos somam 180°.", "3x + 60 = 180. Quanto vale 3x?"],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"],
-                      "unit": {
-                        "symbol": "graus"
-                      }
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 90.0,
+                      "value": 40,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "A soma dos dois é 90°; 180°−90°=90°."
-                    },
-                    "representationTools": "math-board",
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "Observe e mostre sua ideia",
-                      "description": "Um triângulo tem ângulos de 34° e 56°. Quanto mede o terceiro?",
-                      "width": 800,
-                      "height": 440,
-                      "elements": [
+                      "misreads": [
                         {
-                          "shape": "polygon",
-                          "points": [[120, 335], [650, 335], [500, 70]],
-                          "color": "teal",
-                          "outline": true
+                          "value": 60,
+                          "feedback": "Falta tirar os 20 e os 40 antes de dividir."
                         },
                         {
-                          "shape": "text",
-                          "origin": [165, 310],
-                          "text": "34°",
-                          "size": 30,
-                          "color": "ink"
+                          "value": 80,
+                          "feedback": "80 é o maior ângulo."
                         },
                         {
-                          "shape": "text",
-                          "origin": [545, 310],
-                          "text": "56°",
-                          "size": 30,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [480, 125],
-                          "text": "?",
-                          "size": 35,
-                          "color": "ink"
+                          "value": 120,
+                          "feedback": "120 é o valor de 3x."
                         }
-                      ]
-                    }
+                      ],
+                      "explanation": "3x + 60 = 180, então 3x = 120 e x = 40."
+                    },
+                    "representationTools": "math-board"
                   }
                 },
                 "learning": {
@@ -670,7 +693,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Angulos",
+              "topic": "Ângulos",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -706,8 +729,8 @@
       "key": "mo.visionario.angulos.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 19",
-        "description": "Resolver, conferir e explicar uma relação de angulos.",
+        "title": "Um ângulo agudo, dobro do outro",
+        "description": "Ângulos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -775,62 +798,36 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um triângulo tem ângulos de 35° e 55°. Quanto mede o terceiro?",
+                    "prompt": "Num triângulo retângulo, um ângulo agudo é o dobro do outro. Quantos graus tem o menor?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "O ângulo reto usa 90°. Quanto sobra para os outros dois?",
+                      "Sobram 90° em 3 partes iguais."
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"],
-                      "unit": {
-                        "symbol": "graus"
-                      }
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 90.0,
+                      "value": 30,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "A soma dos dois é 90°; 180°−90°=90°."
-                    },
-                    "representationTools": "math-board",
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "Observe e mostre sua ideia",
-                      "description": "Um triângulo tem ângulos de 35° e 55°. Quanto mede o terceiro?",
-                      "width": 800,
-                      "height": 440,
-                      "elements": [
+                      "misreads": [
                         {
-                          "shape": "polygon",
-                          "points": [[120, 335], [650, 335], [500, 70]],
-                          "color": "teal",
-                          "outline": true
+                          "value": 60,
+                          "feedback": "60° é o maior dos dois agudos."
                         },
                         {
-                          "shape": "text",
-                          "origin": [165, 310],
-                          "text": "35°",
-                          "size": 30,
-                          "color": "ink"
+                          "value": 45,
+                          "feedback": "45° só se os dois fossem iguais."
                         },
                         {
-                          "shape": "text",
-                          "origin": [545, 310],
-                          "text": "55°",
-                          "size": 30,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [480, 125],
-                          "text": "?",
-                          "size": 35,
-                          "color": "ink"
+                          "value": 90,
+                          "feedback": "90° é o ângulo reto."
                         }
-                      ]
-                    }
+                      ],
+                      "explanation": "Sobram 90° para os dois agudos: 3 partes iguais de 30°."
+                    },
+                    "representationTools": "math-board"
                   }
                 },
                 "learning": {
@@ -862,7 +859,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Angulos",
+              "topic": "Ângulos",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -898,8 +895,8 @@
       "key": "mo.visionario.angulos.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 20",
-        "description": "Resolver, conferir e explicar uma relação de angulos.",
+        "title": "Quatro vezes maior, na mesma reta",
+        "description": "Ângulos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -967,62 +964,33 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um triângulo tem ângulos de 36° e 54°. Quanto mede o terceiro?",
-                    "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
-                    ],
+                    "prompt": "Dois ângulos lado a lado formam uma linha reta. Um é 4 vezes o outro. Quantos graus tem o menor?",
+                    "hints": ["Quanto somam os dois ângulos?", "São 180° em 5 partes iguais."],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"],
-                      "unit": {
-                        "symbol": "graus"
-                      }
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 90.0,
+                      "value": 36,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "A soma dos dois é 90°; 180°−90°=90°."
-                    },
-                    "representationTools": "math-board",
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "Observe e mostre sua ideia",
-                      "description": "Um triângulo tem ângulos de 36° e 54°. Quanto mede o terceiro?",
-                      "width": 800,
-                      "height": 440,
-                      "elements": [
+                      "misreads": [
                         {
-                          "shape": "polygon",
-                          "points": [[120, 335], [650, 335], [500, 70]],
-                          "color": "teal",
-                          "outline": true
+                          "value": 45,
+                          "feedback": "Você dividiu por 4. São 1 + 4 = 5 partes."
                         },
                         {
-                          "shape": "text",
-                          "origin": [165, 310],
-                          "text": "36°",
-                          "size": 30,
-                          "color": "ink"
+                          "value": 144,
+                          "feedback": "144° é o maior."
                         },
                         {
-                          "shape": "text",
-                          "origin": [545, 310],
-                          "text": "54°",
-                          "size": 30,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [480, 125],
-                          "text": "?",
-                          "size": 35,
-                          "color": "ink"
+                          "value": 18,
+                          "feedback": "Uma linha reta tem 180°, e não 90°."
                         }
-                      ]
-                    }
+                      ],
+                      "explanation": "1 + 4 = 5 partes iguais somam 180°. Cada uma tem 36°."
+                    },
+                    "representationTools": "math-board"
                   }
                 },
                 "learning": {
@@ -1054,7 +1022,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Angulos",
+              "topic": "Ângulos",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1090,8 +1058,8 @@
       "key": "mo.visionario.pitagoras.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 21",
-        "description": "Resolver, conferir e explicar uma relação de pitagoras.",
+        "title": "9 e 12 em ângulo reto",
+        "description": "Teorema de Pitágoras: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1159,10 +1127,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um triângulo retângulo tem catetos 9 e 12 cm. Qual é a hipotenusa?",
+                    "prompt": "Um triângulo retângulo tem catetos de 9 cm e 12 cm. Quanto mede a hipotenusa, em cm?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Em todo triângulo retângulo, hipotenusa² = cateto² + cateto². Quanto dá 9² + 12²?",
+                      "9² + 12² = 81 + 144 = 225. Que número, vezes ele mesmo, dá 225?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1175,8 +1143,29 @@
                     "solution": {
                       "value": 15.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "(9)²+(12)²=225; raiz=15."
+                      "misreads": [
+                        {
+                          "value": 225,
+                          "feedback": "225 é o quadrado da hipotenusa. Falta tirar a raiz."
+                        },
+                        {
+                          "value": 21,
+                          "feedback": "Você somou 9 e 12. A hipotenusa é mais curta que os dois catetos juntos."
+                        },
+                        {
+                          "value": 112.5,
+                          "feedback": "Você dividiu por 2. Para desfazer um quadrado, tire a raiz."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "Você subtraiu os catetos. A hipotenusa é o maior lado."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "12 é um cateto. A hipotenusa é maior que os dois."
+                        }
+                      ],
+                      "explanation": "9² + 12² = 225, e a raiz de 225 é 15."
                     },
                     "representationTools": "math-board"
                   }
@@ -1210,7 +1199,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Pitagoras",
+              "topic": "Teorema de Pitágoras",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1246,8 +1235,8 @@
       "key": "mo.visionario.pitagoras.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 22",
-        "description": "Resolver, conferir e explicar uma relação de pitagoras.",
+        "title": "O cateto que falta",
+        "description": "Teorema de Pitágoras: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1315,24 +1304,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um triângulo retângulo tem catetos 12 e 16 cm. Qual é a hipotenusa?",
+                    "prompt": "Num triângulo retângulo, a hipotenusa mede 13 cm, e um cateto, 5 cm. Quanto mede o outro cateto, em cm?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "A hipotenusa é o lado maior. O quadrado dela é a soma dos outros dois.",
+                      "13² − 5² = 169 − 25."
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"],
-                      "unit": {
-                        "symbol": "cm"
-                      }
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 20.0,
+                      "value": 12,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "(12)²+(16)²=400; raiz=20."
+                      "misreads": [
+                        {
+                          "value": 8,
+                          "feedback": "Você fez 13 − 5. A conta é com os quadrados."
+                        },
+                        {
+                          "value": 144,
+                          "feedback": "144 é o quadrado do cateto. Falta a raiz."
+                        },
+                        {
+                          "value": 13.93,
+                          "feedback": "Você somou os quadrados. O 13 já é o lado maior."
+                        },
+                        {
+                          "value": 14,
+                          "feedback": "O cateto é menor que a hipotenusa."
+                        }
+                      ],
+                      "explanation": "13² − 5² = 169 − 25 = 144, e a raiz de 144 é 12."
                     },
                     "representationTools": "math-board"
                   }
@@ -1366,7 +1369,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Pitagoras",
+              "topic": "Teorema de Pitágoras",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1402,8 +1405,8 @@
       "key": "mo.visionario.pitagoras.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 23",
-        "description": "Resolver, conferir e explicar uma relação de pitagoras.",
+        "title": "Escada quase em pé no muro",
+        "description": "Teorema de Pitágoras: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1471,24 +1474,34 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um triângulo retângulo tem catetos 15 e 20 cm. Qual é a hipotenusa?",
+                    "prompt": "Uma escada de 2,5 m alcança 2,4 m de altura num muro. A quantos metros do muro está o pé dela?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "A escada é o lado maior do triângulo.",
+                      "2,5² − 2,4² = 6,25 − 5,76."
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"],
-                      "unit": {
-                        "symbol": "cm"
-                      }
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 25.0,
+                      "value": 0.7,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "(15)²+(20)²=625; raiz=25."
+                      "misreads": [
+                        {
+                          "value": 0.1,
+                          "feedback": "Você fez 2,5 − 2,4. A conta é com os quadrados."
+                        },
+                        {
+                          "value": 0.49,
+                          "feedback": "0,49 é o quadrado da distância. Falta a raiz."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "Confira a vírgula: 0,7 × 0,7 = 0,49."
+                        }
+                      ],
+                      "explanation": "6,25 − 5,76 = 0,49, e a raiz de 0,49 é 0,7."
                     },
                     "representationTools": "math-board"
                   }
@@ -1522,7 +1535,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Pitagoras",
+              "topic": "Teorema de Pitágoras",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1558,8 +1571,8 @@
       "key": "mo.visionario.pitagoras.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 24",
-        "description": "Resolver, conferir e explicar uma relação de pitagoras.",
+        "title": "A diagonal da tela",
+        "description": "Teorema de Pitágoras: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1627,24 +1640,34 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um triângulo retângulo tem catetos 18 e 24 cm. Qual é a hipotenusa?",
+                    "prompt": "Uma tela mede 8 cm por 15 cm. Quantos centímetros tem a diagonal dela?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "A diagonal corta a tela em dois triângulos retângulos.",
+                      "8² + 15² = 64 + 225."
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"],
-                      "unit": {
-                        "symbol": "cm"
-                      }
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 30.0,
+                      "value": 17,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "(18)²+(24)²=900; raiz=30."
+                      "misreads": [
+                        {
+                          "value": 23,
+                          "feedback": "Você somou os lados. A diagonal é mais curta."
+                        },
+                        {
+                          "value": 289,
+                          "feedback": "289 é o quadrado da diagonal. Falta a raiz."
+                        },
+                        {
+                          "value": 12.69,
+                          "feedback": "Você tirou os quadrados. A diagonal é o lado maior: some."
+                        }
+                      ],
+                      "explanation": "64 + 225 = 289, e a raiz de 289 é 17."
                     },
                     "representationTools": "math-board"
                   }
@@ -1678,7 +1701,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Pitagoras",
+              "topic": "Teorema de Pitágoras",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1714,8 +1737,8 @@
       "key": "mo.visionario.circulo.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 25",
-        "description": "Resolver, conferir e explicar uma relação de circulo.",
+        "title": "Um círculo medido em π",
+        "description": "Círculo e circunferência: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1783,10 +1806,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é a área dividida por π de um círculo de raio 3?",
+                    "prompt": "A área de um círculo de raio 3 é k × π. Quanto vale k?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "A área do círculo é π vezes o raio ao quadrado. Qual parte dessa conta é o k?",
+                      "k é o raio vezes ele mesmo: 3 × 3."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1796,8 +1819,33 @@
                     "solution": {
                       "value": 9.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "A=πr²=9π."
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "6π é o comprimento da volta. A área usa o raio vezes o raio."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "3 é o raio. A área usa o raio vezes o raio."
+                        },
+                        {
+                          "value": 36,
+                          "feedback": "Você usou o diâmetro, 6. A área usa o raio, 3."
+                        },
+                        {
+                          "value": 28.27,
+                          "feedback": "Você calculou a área inteira. A pergunta é só o número que multiplica o π."
+                        },
+                        {
+                          "value": 28.3,
+                          "feedback": "Você calculou a área inteira. A pergunta é só o número que multiplica o π."
+                        },
+                        {
+                          "value": 28.26,
+                          "feedback": "Você calculou a área inteira. A pergunta é só o número que multiplica o π."
+                        }
+                      ],
+                      "explanation": "A área é π × 3² = 9π, então k = 9."
                     },
                     "representationTools": "math-board",
                     "figure": {
@@ -1860,7 +1908,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Circulo",
+              "topic": "Círculo e circunferência",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1896,8 +1944,8 @@
       "key": "mo.visionario.circulo.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 26",
-        "description": "Resolver, conferir e explicar uma relação de circulo.",
+        "title": "O contorno da roda",
+        "description": "Círculo e circunferência: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1965,10 +2013,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é a área dividida por π de um círculo de raio 4?",
+                    "prompt": "Uma roda tem raio de 7 cm. O contorno dela mede k × π cm. Quanto vale k?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quanto mede o diâmetro da roda?",
+                      "O contorno é π vezes o diâmetro."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1976,41 +2024,25 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 16.0,
+                      "value": 14,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "A=πr²=16π."
-                    },
-                    "representationTools": "math-board",
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "Observe e mostre sua ideia",
-                      "description": "Qual é a área dividida por π de um círculo de raio 4?",
-                      "width": 800,
-                      "height": 440,
-                      "elements": [
+                      "misreads": [
                         {
-                          "shape": "circle",
-                          "center": [370, 220],
-                          "radius": 160,
-                          "color": "teal",
-                          "outline": true
+                          "value": 7,
+                          "feedback": "7 cm é o raio. O contorno usa o diâmetro."
                         },
                         {
-                          "shape": "line",
-                          "points": [[370, 220], [530, 220]],
-                          "color": "blue",
-                          "dashed": false
+                          "value": 49,
+                          "feedback": "49π é a área do círculo."
                         },
                         {
-                          "shape": "text",
-                          "origin": [410, 205],
-                          "text": "r = 4",
-                          "size": 29,
-                          "color": "ink"
+                          "value": 43.96,
+                          "feedback": "43,96 já tem o π na conta. A pergunta é só o número que o multiplica."
                         }
-                      ]
-                    }
+                      ],
+                      "explanation": "O diâmetro tem 14 cm, e o contorno mede 14π cm."
+                    },
+                    "representationTools": "math-board"
                   }
                 },
                 "learning": {
@@ -2042,7 +2074,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Circulo",
+              "topic": "Círculo e circunferência",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2078,8 +2110,8 @@
       "key": "mo.visionario.circulo.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 27",
-        "description": "Resolver, conferir e explicar uma relação de circulo.",
+        "title": "Quantas pequenas valem a grande?",
+        "description": "Círculo e circunferência: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2147,10 +2179,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é a área dividida por π de um círculo de raio 5?",
+                    "prompt": "Uma pizza tem 40 cm de diâmetro, e outra tem 20 cm. A área da maior é quantas vezes a da menor?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quais são os raios? Eleve cada um ao quadrado.",
+                      "As áreas são 400π e 100π."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2158,41 +2190,25 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 25.0,
+                      "value": 4,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "A=πr²=25π."
-                    },
-                    "representationTools": "math-board",
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "Observe e mostre sua ideia",
-                      "description": "Qual é a área dividida por π de um círculo de raio 5?",
-                      "width": 800,
-                      "height": 440,
-                      "elements": [
+                      "misreads": [
                         {
-                          "shape": "circle",
-                          "center": [370, 220],
-                          "radius": 160,
-                          "color": "teal",
-                          "outline": true
+                          "value": 2,
+                          "feedback": "O diâmetro é 2 vezes maior. A área cresce nas duas direções."
                         },
                         {
-                          "shape": "line",
-                          "points": [[370, 220], [530, 220]],
-                          "color": "blue",
-                          "dashed": false
+                          "value": 20,
+                          "feedback": "20 é a diferença dos diâmetros."
                         },
                         {
-                          "shape": "text",
-                          "origin": [410, 205],
-                          "text": "r = 5",
-                          "size": 29,
-                          "color": "ink"
+                          "value": 8,
+                          "feedback": "8 vezes é quanto cresceria um volume."
                         }
-                      ]
-                    }
+                      ],
+                      "explanation": "Os raios são 20 e 10. As áreas são 400π e 100π: a maior tem 4 vezes a menor."
+                    },
+                    "representationTools": "math-board"
                   }
                 },
                 "learning": {
@@ -2224,7 +2240,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Circulo",
+              "topic": "Círculo e circunferência",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2260,8 +2276,8 @@
       "key": "mo.visionario.circulo.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 28",
-        "description": "Resolver, conferir e explicar uma relação de circulo.",
+        "title": "Da área para o contorno",
+        "description": "Círculo e circunferência: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2329,10 +2345,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é a área dividida por π de um círculo de raio 6?",
+                    "prompt": "A área de um círculo é 64π cm². O contorno dele mede k × π cm. Quanto vale k?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Que raio, multiplicado por ele mesmo, dá 64?",
+                      "O raio é 8. O contorno é π vezes o diâmetro."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2340,41 +2356,25 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 36.0,
+                      "value": 16,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "A=πr²=36π."
-                    },
-                    "representationTools": "math-board",
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "Observe e mostre sua ideia",
-                      "description": "Qual é a área dividida por π de um círculo de raio 6?",
-                      "width": 800,
-                      "height": 440,
-                      "elements": [
+                      "misreads": [
                         {
-                          "shape": "circle",
-                          "center": [370, 220],
-                          "radius": 160,
-                          "color": "teal",
-                          "outline": true
+                          "value": 8,
+                          "feedback": "8 é o raio. O contorno usa o diâmetro."
                         },
                         {
-                          "shape": "line",
-                          "points": [[370, 220], [530, 220]],
-                          "color": "blue",
-                          "dashed": false
+                          "value": 32,
+                          "feedback": "Você dividiu 64 por 2. O raio é a raiz de 64."
                         },
                         {
-                          "shape": "text",
-                          "origin": [410, 205],
-                          "text": "r = 6",
-                          "size": 29,
-                          "color": "ink"
+                          "value": 64,
+                          "feedback": "64π é a área."
                         }
-                      ]
-                    }
+                      ],
+                      "explanation": "O raio é 8, porque 8 × 8 = 64. O contorno mede 2 × 8 × π = 16π."
+                    },
+                    "representationTools": "math-board"
                   }
                 },
                 "learning": {
@@ -2406,7 +2406,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Circulo",
+              "topic": "Círculo e circunferência",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2442,8 +2442,8 @@
       "key": "mo.visionario.semelhanca.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 29",
-        "description": "Resolver, conferir e explicar uma relação de semelhanca.",
+        "title": "Um lado ampliado três vezes",
+        "description": "Semelhança: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2511,10 +2511,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma figura tem um lado de 3 cm e é ampliada por fator 3. Quanto mede o lado correspondente?",
+                    "prompt": "Uma figura tem um lado de 3 cm e foi ampliada 3 vezes. Quanto mede esse lado agora, em cm?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Ampliar 3 vezes é multiplicar cada comprimento por 3.",
+                      "O lado media 3 cm. Quanto dá 3 vezes 3?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2527,8 +2527,25 @@
                     "solution": {
                       "value": 9.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Medidas correspondentes são multiplicadas pelo fator três."
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "Você somou 3. Ampliar 3 vezes é multiplicar por 3."
+                        },
+                        {
+                          "value": 27,
+                          "feedback": "Você multiplicou por 3 duas vezes. Isso vale para a área, e não para o lado."
+                        },
+                        {
+                          "value": 1,
+                          "feedback": "Você dividiu por 3. A figura ficou maior."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "3 cm é a medida antes de ampliar."
+                        }
+                      ],
+                      "explanation": "3 × 3 = 9 cm."
                     },
                     "representationTools": "math-board"
                   }
@@ -2562,7 +2579,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Semelhanca",
+              "topic": "Semelhança",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2598,8 +2615,8 @@
       "key": "mo.visionario.semelhanca.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 30",
-        "description": "Resolver, conferir e explicar uma relação de semelhanca.",
+        "title": "Triplicou por fora, e por dentro?",
+        "description": "Semelhança: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2667,24 +2684,34 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma figura tem um lado de 4 cm e é ampliada por fator 3. Quanto mede o lado correspondente?",
+                    "prompt": "Uma figura foi ampliada: cada lado ficou 3 vezes maior. A área ficou quantas vezes maior?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Desenhe um quadrado de lado 1 e outro de lado 3.",
+                      "Quantos quadrados pequenos cabem no grande?"
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"],
-                      "unit": {
-                        "symbol": "cm"
-                      }
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 12.0,
+                      "value": 9,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Medidas correspondentes são multiplicadas pelo fator três."
+                      "misreads": [
+                        {
+                          "value": 3,
+                          "feedback": "3 vezes é o lado. A área cresce nas duas direções."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "As duas direções se multiplicam, e não se somam."
+                        },
+                        {
+                          "value": 27,
+                          "feedback": "27 é quanto cresce o volume."
+                        }
+                      ],
+                      "explanation": "O comprimento e a largura crescem 3 vezes: 3 × 3 = 9."
                     },
                     "representationTools": "math-board"
                   }
@@ -2718,7 +2745,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Semelhanca",
+              "topic": "Semelhança",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2754,8 +2781,8 @@
       "key": "mo.visionario.semelhanca.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 31",
-        "description": "Resolver, conferir e explicar uma relação de semelhanca.",
+        "title": "Da maquete à parede real",
+        "description": "Semelhança: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2823,24 +2850,34 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma figura tem um lado de 5 cm e é ampliada por fator 3. Quanto mede o lado correspondente?",
+                    "prompt": "Uma maquete usa a escala 1 : 50. Uma parede tem 40 cm na maquete. Quantos metros ela tem de verdade?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Cada cm da maquete vale 50 cm. Quantos cm são 40 × 50?",
+                      "São 2.000 cm. Passe para metros."
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"],
-                      "unit": {
-                        "symbol": "cm"
-                      }
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 15.0,
+                      "value": 20,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Medidas correspondentes são multiplicadas pelo fator três."
+                      "misreads": [
+                        {
+                          "value": 2000,
+                          "feedback": "2.000 está em centímetros."
+                        },
+                        {
+                          "value": 0.8,
+                          "feedback": "Você dividiu por 50. A parede de verdade é maior."
+                        },
+                        {
+                          "value": 200,
+                          "feedback": "1 metro tem 100 cm, e não 10."
+                        }
+                      ],
+                      "explanation": "40 × 50 = 2.000 cm, que são 20 metros."
                     },
                     "representationTools": "math-board"
                   }
@@ -2874,7 +2911,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Semelhanca",
+              "topic": "Semelhança",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2910,8 +2947,8 @@
       "key": "mo.visionario.semelhanca.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 32",
-        "description": "Resolver, conferir e explicar uma relação de semelhanca.",
+        "title": "Caixinha de 2 cm³ na maquete",
+        "description": "Semelhança: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2979,24 +3016,34 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma figura tem um lado de 6 cm e é ampliada por fator 3. Quanto mede o lado correspondente?",
+                    "prompt": "Uma maquete usa a escala 1 : 10. Uma caixa ocupa 2 cm³ na maquete. Quantos cm³ ela ocupa de verdade?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "O volume tem três medidas. Quantas vezes cresce cada uma?",
+                      "Cresce 10 × 10 × 10 vezes."
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"],
-                      "unit": {
-                        "symbol": "cm"
-                      }
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 18.0,
+                      "value": 2000,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Medidas correspondentes são multiplicadas pelo fator três."
+                      "misreads": [
+                        {
+                          "value": 20,
+                          "feedback": "Só uma medida cresceu nessa conta. São três."
+                        },
+                        {
+                          "value": 200,
+                          "feedback": "Só duas medidas cresceram nessa conta. São três."
+                        },
+                        {
+                          "value": 1000,
+                          "feedback": "1.000 é quantas vezes cresce. A caixa tinha 2 cm³."
+                        }
+                      ],
+                      "explanation": "Cada medida cresce 10 vezes, e o volume, 10 × 10 × 10 = 1.000 vezes: 2.000 cm³."
                     },
                     "representationTools": "math-board"
                   }
@@ -3030,7 +3077,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Semelhanca",
+              "topic": "Semelhança",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -3066,8 +3113,8 @@
       "key": "mo.visionario.funcao.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 33",
-        "description": "Resolver, conferir e explicar uma relação de funcao.",
+        "title": "Primeiro g, depois f",
+        "description": "Funções: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3135,10 +3182,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Se f(x)=2x+3, quanto vale f(3)?",
+                    "prompt": "f(x) = 2x + 1 e g(x) = x². Quanto vale f(g(3))?",
                     "hints": [
-                      "Relacione entrada, saída e domínio antes de interpretar a expressão.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Comece pela de dentro: quanto vale g(3)?",
+                      "g(3) = 9. Agora ponha o 9 no lugar do x em f."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3146,10 +3193,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 9.0,
+                      "value": 19,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Substituindo x=3: 2×3+3=9."
+                      "misreads": [
+                        {
+                          "value": 49,
+                          "feedback": "49 é g(f(3)). A de dentro é a g: comece por ela."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "9 é g(3). Falta passar pela f."
+                        },
+                        {
+                          "value": 63,
+                          "feedback": "f(g(3)) não é f(3) vezes g(3). O resultado de g entra em f."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "7 é f(3). O número que entra em f é g(3)."
+                        }
+                      ],
+                      "explanation": "g(3) = 9, e f(9) = 2 × 9 + 1 = 19. Isso se chama função composta."
                     },
                     "representationTools": "math-board"
                   }
@@ -3183,7 +3247,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Funcao",
+              "topic": "Funções",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -3219,8 +3283,8 @@
       "key": "mo.visionario.funcao.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 34",
-        "description": "Resolver, conferir e explicar uma relação de funcao.",
+        "title": "Um x barrado na entrada",
+        "description": "Funções: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3288,10 +3352,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Se f(x)=2x+4, quanto vale f(4)?",
+                    "prompt": "Em g(x) = 5/(2x + 6), qual é o único valor de x que não pode entrar?",
                     "hints": [
-                      "Relacione entrada, saída e domínio antes de interpretar a expressão.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Que número não pode ficar embaixo numa divisão?",
+                      "A parte de baixo não pode ser zero. Quando 2x + 6 dá 0?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3299,10 +3363,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 12.0,
+                      "value": -3,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Substituindo x=4: 2×4+4=12."
+                      "misreads": [
+                        {
+                          "value": 3,
+                          "feedback": "Com x = 3, a parte de baixo vale 12."
+                        },
+                        {
+                          "value": 0,
+                          "feedback": "Com x = 0, a parte de baixo vale 6: pode."
+                        },
+                        {
+                          "value": -6,
+                          "feedback": "Com x = −6, a parte de baixo vale −6: pode."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "Com x = 6, a parte de baixo vale 18."
+                        }
+                      ],
+                      "explanation": "2x + 6 = 0 quando x = −3. Dividir por zero não existe, então −3 fica de fora."
                     },
                     "representationTools": "math-board"
                   }
@@ -3336,7 +3417,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Funcao",
+              "topic": "Funções",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -3372,8 +3453,8 @@
       "key": "mo.visionario.funcao.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 35",
-        "description": "Resolver, conferir e explicar uma relação de funcao.",
+        "title": "Nunca abaixo de quanto?",
+        "description": "Funções: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3441,10 +3522,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Se f(x)=2x+5, quanto vale f(5)?",
+                    "prompt": "Qual é o menor valor que f(x) = (x + 4)² + 6 pode ter?",
                     "hints": [
-                      "Relacione entrada, saída e domínio antes de interpretar a expressão.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Um quadrado pode ser negativo?",
+                      "O menor valor do quadrado é 0. Quanto sobra na conta?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3452,10 +3533,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 15.0,
+                      "value": 6,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Substituindo x=5: 2×5+5=15."
+                      "misreads": [
+                        {
+                          "value": -4,
+                          "feedback": "−4 é o x onde isso acontece. A pergunta é o valor de f(x)."
+                        },
+                        {
+                          "value": 22,
+                          "feedback": "22 é f(0). Existe x que dá menos."
+                        },
+                        {
+                          "value": 0,
+                          "feedback": "O quadrado pode valer 0, mas ainda há o 6."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "Você somou 4 e 6. Ache o x que zera o quadrado."
+                        }
+                      ],
+                      "explanation": "O quadrado vale no mínimo 0, quando x = −4. Aí f(x) = 0 + 6 = 6."
                     },
                     "representationTools": "math-board"
                   }
@@ -3489,7 +3587,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Funcao",
+              "topic": "Funções",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -3525,8 +3623,8 @@
       "key": "mo.visionario.funcao.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 36",
-        "description": "Resolver, conferir e explicar uma relação de funcao.",
+        "title": "Que x leva a 13?",
+        "description": "Funções: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3594,10 +3692,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Se f(x)=2x+6, quanto vale f(6)?",
+                    "prompt": "Se f(x) = 2x + 1, para qual x temos f(x) = 13?",
                     "hints": [
-                      "Relacione entrada, saída e domínio antes de interpretar a expressão.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Agora a saída é 13. Escreva 2x + 1 = 13.",
+                      "Tire 1 dos dois lados. 2x vale quanto?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3605,10 +3703,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 18.0,
+                      "value": 6,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Substituindo x=6: 2×6+6=18."
+                      "misreads": [
+                        {
+                          "value": 27,
+                          "feedback": "27 é f(13). O 13 é o resultado, e não o x."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "Você somou 1 em vez de tirar."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "12 é o valor de 2x."
+                        }
+                      ],
+                      "explanation": "2x + 1 = 13 dá 2x = 12, e x = 6."
                     },
                     "representationTools": "math-board"
                   }
@@ -3642,7 +3753,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Funcao",
+              "topic": "Funções",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -3678,8 +3789,8 @@
       "key": "mo.visionario.polinomio.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 37",
-        "description": "Resolver, conferir e explicar uma relação de polinomio.",
+        "title": "Ponha 1 no lugar do x",
+        "description": "Polinômios: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3747,10 +3858,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "P(x)=x²−3x+3. Calcule P(1).",
+                    "prompt": "P(x) = x² − 3x + 5. Quanto vale P(1)?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Troque todo x por 1. Quanto é 1²?",
+                      "1² = 1 e 3 × 1 = 3. Faça 1 − 3 + 5."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3758,10 +3869,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 1.0,
+                      "value": 3,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "P(1)=1−3+3=1."
+                      "misreads": [
+                        {
+                          "value": 4,
+                          "feedback": "1 ao quadrado é 1 × 1, e não 1 × 2."
+                        },
+                        {
+                          "value": -2,
+                          "feedback": "Falta somar o 5."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "O termo do meio é − 3x: tire 3 em vez de somar."
+                        }
+                      ],
+                      "explanation": "P(1) = 1² − 3 × 1 + 5 = 1 − 3 + 5 = 3."
                     },
                     "representationTools": "math-board"
                   }
@@ -3795,7 +3919,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Polinomio",
+              "topic": "Polinômios",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -3831,8 +3955,8 @@
       "key": "mo.visionario.polinomio.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 38",
-        "description": "Resolver, conferir e explicar uma relação de polinomio.",
+        "title": "Um −2 entra no polinômio",
+        "description": "Polinômios: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3900,10 +4024,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "P(x)=x²−4x+4. Calcule P(1).",
+                    "prompt": "P(x) = x² − 3x + 5. Quanto vale P(−2)?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Troque todo x por −2. Quanto é (−2)²?",
+                      "(−2)² = 4 e −3 × (−2) = 6. Faça 4 + 6 + 5."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3911,10 +4035,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 1.0,
+                      "value": 15,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "P(1)=1−4+4=1."
+                      "misreads": [
+                        {
+                          "value": 7,
+                          "feedback": "(−2) × (−2) dá 4 positivo. Você usou −4."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "−3 × (−2) dá + 6. Você tirou 6."
+                        },
+                        {
+                          "value": -5,
+                          "feedback": "(−2)² dá + 4, e −3 × (−2) dá + 6. Confira os dois sinais."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "Falta somar o 5."
+                        }
+                      ],
+                      "explanation": "P(−2) = (−2)² − 3 × (−2) + 5 = 4 + 6 + 5 = 15."
                     },
                     "representationTools": "math-board"
                   }
@@ -3948,7 +4089,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Polinomio",
+              "topic": "Polinômios",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -3984,8 +4125,8 @@
       "key": "mo.visionario.polinomio.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 39",
-        "description": "Resolver, conferir e explicar uma relação de polinomio.",
+        "title": "Troque x por quatro",
+        "description": "Polinômios: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4053,10 +4194,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "P(x)=x²−5x+5. Calcule P(1).",
+                    "prompt": "P(x) = x² − 5x + 2. Quanto vale P(4)?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Troque todo x por 4. Quanto é 4²?",
+                      "4² = 16 e 5 × 4 = 20. Faça 16 − 20 + 2."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4064,10 +4205,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 1.0,
+                      "value": -2,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "P(1)=1−5+5=1."
+                      "misreads": [
+                        {
+                          "value": -10,
+                          "feedback": "4 ao quadrado é 4 × 4, e não 4 × 2."
+                        },
+                        {
+                          "value": 38,
+                          "feedback": "O termo do meio é − 5x: tire 20 em vez de somar."
+                        },
+                        {
+                          "value": -4,
+                          "feedback": "Falta somar o 2."
+                        },
+                        {
+                          "value": 2,
+                          "feedback": "O tamanho está certo. 16 − 20 dá um número negativo."
+                        }
+                      ],
+                      "explanation": "P(4) = 4² − 5 × 4 + 2 = 16 − 20 + 2 = −2."
                     },
                     "representationTools": "math-board"
                   }
@@ -4101,7 +4259,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Polinomio",
+              "topic": "Polinômios",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -4137,8 +4295,8 @@
       "key": "mo.visionario.polinomio.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 40",
-        "description": "Resolver, conferir e explicar uma relação de polinomio.",
+        "title": "O k que zera P(2)",
+        "description": "Polinômios: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4206,21 +4364,31 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "P(x)=x²−6x+6. Calcule P(1).",
-                    "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
-                    ],
+                    "prompt": "P(x) = x² − 6x + k, e P(2) = 0. Quanto vale k?",
+                    "hints": ["Troque o x por 2: 4 − 12 + k.", "A conta fica −8 + k = 0."],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 1.0,
+                      "value": 8,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "P(1)=1−6+6=1."
+                      "misreads": [
+                        {
+                          "value": -8,
+                          "feedback": "−8 é a parte sem o k. O k precisa cancelar."
+                        },
+                        {
+                          "value": 16,
+                          "feedback": "O −6 × 2 é negativo."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "12 é 6 × 2. Falta o 2²."
+                        }
+                      ],
+                      "explanation": "P(2) = 4 − 12 + k = k − 8. Para dar 0, k = 8."
                     },
                     "representationTools": "math-board"
                   }
@@ -4254,7 +4422,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Polinomio",
+              "topic": "Polinômios",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -4290,8 +4458,8 @@
       "key": "mo.visionario.recorrencia.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 41",
-        "description": "Resolver, conferir e explicar uma relação de recorrencia.",
+        "title": "Saltos de três até o décimo",
+        "description": "Recorrências: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4361,8 +4529,8 @@
                     "version": 1,
                     "prompt": "Uma PA começa em 3 e tem razão 3. Qual é o décimo termo?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "PA é a progressão aritmética: a cada termo, soma-se sempre o mesmo número, a razão. Do 1º ao 10º termo, quantos saltos há?",
+                      "São 9 saltos de 3, a partir de 3. Quanto é 9 × 3?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4372,8 +4540,17 @@
                     "solution": {
                       "value": 30.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "a10=3+9×3=30."
+                      "misreads": [
+                        {
+                          "value": 33,
+                          "feedback": "Você somou o 3 dez vezes. Do 1º ao 10º termo são 9 saltos."
+                        },
+                        {
+                          "value": 27,
+                          "feedback": "27 é quanto a PA aumentou. Falta somar o primeiro termo, 3."
+                        }
+                      ],
+                      "explanation": "São 9 saltos de 3: 3 + 9 × 3 = 30."
                     },
                     "representationTools": "math-board"
                   }
@@ -4407,7 +4584,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Recorrencia",
+              "topic": "Recorrências",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -4443,8 +4620,8 @@
       "key": "mo.visionario.recorrencia.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 42",
-        "description": "Resolver, conferir e explicar uma relação de recorrencia.",
+        "title": "Vinte, dezessete, catorze e daí?",
+        "description": "Recorrências: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4512,10 +4689,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma PA começa em 4 e tem razão 3. Qual é o décimo termo?",
+                    "prompt": "Uma PA começa em 20 e tem razão −3. Qual é o décimo termo?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Do 1º ao 10º termo são quantos passos?",
+                      "São 9 passos de −3, a partir do 20."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4523,10 +4700,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 31.0,
+                      "value": -7,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "a10=4+9×3=31."
+                      "misreads": [
+                        {
+                          "value": -10,
+                          "feedback": "Do 1º ao 10º são 9 passos, e não 10."
+                        },
+                        {
+                          "value": 47,
+                          "feedback": "A razão é negativa: a sequência desce."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "Descer 27 a partir de 20 passa do zero."
+                        }
+                      ],
+                      "explanation": "São 9 passos de −3: 20 − 27 = −7."
                     },
                     "representationTools": "math-board"
                   }
@@ -4560,7 +4750,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Recorrencia",
+              "topic": "Recorrências",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -4596,8 +4786,8 @@
       "key": "mo.visionario.recorrencia.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 43",
-        "description": "Resolver, conferir e explicar uma relação de recorrencia.",
+        "title": "Quinto e nono revelam o primeiro",
+        "description": "Recorrências: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4665,10 +4855,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma PA começa em 5 e tem razão 3. Qual é o décimo termo?",
+                    "prompt": "Numa PA, o 5º termo é 17 e o 9º é 33. Qual é o 1º?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Do 5º ao 9º termo são 4 passos. Quanto subiu?",
+                      "Subiu 16 em 4 passos: a razão é 4. Volte 4 passos do 17."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4676,10 +4866,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 32.0,
+                      "value": 1,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "a10=5+9×3=32."
+                      "misreads": [
+                        {
+                          "value": 4,
+                          "feedback": "4 é a razão."
+                        },
+                        {
+                          "value": -3,
+                          "feedback": "Do 1º ao 5º são 4 passos, e não 5."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "5 é o segundo termo."
+                        }
+                      ],
+                      "explanation": "A razão é (33 − 17) ÷ 4 = 4. Voltando 4 passos: 17 − 16 = 1."
                     },
                     "representationTools": "math-board"
                   }
@@ -4713,7 +4916,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Recorrencia",
+              "topic": "Recorrências",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -4749,8 +4952,8 @@
       "key": "mo.visionario.recorrencia.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 44",
-        "description": "Resolver, conferir e explicar uma relação de recorrencia.",
+        "title": "Somar dez termos de uma vez",
+        "description": "Recorrências: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4818,10 +5021,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma PA começa em 6 e tem razão 3. Qual é o décimo termo?",
+                    "prompt": "Uma PA começa com 3, 6, 9… Quanto dá a soma dos 10 primeiros termos?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Qual é o décimo termo?",
+                      "Some o primeiro com o último, o segundo com o penúltimo… Quantos pares há?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4829,10 +5032,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 33.0,
+                      "value": 165,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "a10=6+9×3=33."
+                      "misreads": [
+                        {
+                          "value": 30,
+                          "feedback": "30 é o décimo termo. A pergunta pede a soma."
+                        },
+                        {
+                          "value": 330,
+                          "feedback": "São 5 pares, e não 10."
+                        },
+                        {
+                          "value": 135,
+                          "feedback": "135 é a soma dos 9 primeiros."
+                        }
+                      ],
+                      "explanation": "O décimo termo é 30. São 5 pares de 33: 5 × 33 = 165."
                     },
                     "representationTools": "math-board"
                   }
@@ -4866,7 +5082,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Recorrencia",
+              "topic": "Recorrências",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -4902,8 +5118,8 @@
       "key": "mo.visionario.inducao.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 45",
-        "description": "Resolver, conferir e explicar uma relação de inducao.",
+        "title": "Ímpares que montam quadrados",
+        "description": "Indução: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4971,10 +5187,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Calcule a soma dos primeiros 5 números ímpares, sabendo que ela é n².",
+                    "prompt": "Somando os primeiros números ímpares, forma-se um quadrado: 1 + 3 = 2² e 1 + 3 + 5 = 3². Quanto dá a soma dos 5 primeiros?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "No quadro, cada número ímpar entra como uma borda em L. Quantas casas tem o quadrado com 3 bordas?",
+                      "Com 5 números ímpares, o quadrado tem lado 5. Quantas casas ele tem?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4984,8 +5200,33 @@
                     "solution": {
                       "value": 25.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "5²=25. Este cálculo aplica a fórmula; não é uma prova por indução."
+                      "misreads": [
+                        {
+                          "value": 10,
+                          "feedback": "n² é n vezes n. Você fez 2 × 5."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "9 é o 5º número ímpar. A pergunta é a soma dos 5 primeiros."
+                        },
+                        {
+                          "value": 16,
+                          "feedback": "Faltou um número ímpar na soma."
+                        },
+                        {
+                          "value": 36,
+                          "feedback": "Você somou um número ímpar a mais."
+                        },
+                        {
+                          "value": 15,
+                          "feedback": "Essa é a soma de 1 até 5. Aqui entram só os ímpares."
+                        },
+                        {
+                          "value": 30,
+                          "feedback": "Essa é a soma dos 5 primeiros números pares."
+                        }
+                      ],
+                      "explanation": "5 números ímpares formam um quadrado de lado 5: 5 × 5 = 25. Usar a regra não é o mesmo que provar que ela sempre vale."
                     },
                     "representationTools": "math-board"
                   }
@@ -5019,7 +5260,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Inducao",
+              "topic": "Indução",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -5055,8 +5296,8 @@
       "key": "mo.visionario.inducao.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 46",
-        "description": "Resolver, conferir e explicar uma relação de inducao.",
+        "title": "Só ímpares, até o dezenove",
+        "description": "Indução: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5124,10 +5365,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Calcule a soma dos primeiros 6 números ímpares, sabendo que ela é n².",
+                    "prompt": "Quanto dá 1 + 3 + 5 + … + 19?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quantos ímpares há de 1 a 19?",
+                      "São 10 ímpares. Eles cobrem um quadrado de lado 10."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5135,10 +5376,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 36.0,
+                      "value": 100,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "6²=36. Este cálculo aplica a fórmula; não é uma prova por indução."
+                      "misreads": [
+                        {
+                          "value": 361,
+                          "feedback": "19 é o último ímpar, e não a quantidade deles."
+                        },
+                        {
+                          "value": 81,
+                          "feedback": "81 é a soma até 17."
+                        },
+                        {
+                          "value": 90,
+                          "feedback": "Conte de novo os ímpares de 1 a 19: são 10."
+                        }
+                      ],
+                      "explanation": "São 10 ímpares, e a soma deles é 10 × 10 = 100."
                     },
                     "representationTools": "math-board"
                   }
@@ -5172,7 +5426,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Inducao",
+              "topic": "Indução",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -5208,8 +5462,8 @@
       "key": "mo.visionario.inducao.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 47",
-        "description": "Resolver, conferir e explicar uma relação de inducao.",
+        "title": "Só pares, até o dezesseis",
+        "description": "Indução: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5277,10 +5531,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Calcule a soma dos primeiros 7 números ímpares, sabendo que ela é n².",
+                    "prompt": "Quanto dá 2 + 4 + 6 + … + 16?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quantos pares há de 2 a 16?",
+                      "São 8 pares. Eles cobrem um retângulo de 8 por 9."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5288,10 +5542,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 49.0,
+                      "value": 72,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "7²=49. Este cálculo aplica a fórmula; não é uma prova por indução."
+                      "misreads": [
+                        {
+                          "value": 64,
+                          "feedback": "64 é a soma dos 8 primeiros ímpares. Cada par tem 1 a mais."
+                        },
+                        {
+                          "value": 136,
+                          "feedback": "136 soma todos os números de 1 a 16."
+                        },
+                        {
+                          "value": 36,
+                          "feedback": "36 é a soma de 1 a 8. Cada par vale o dobro."
+                        }
+                      ],
+                      "explanation": "São 8 pares, e eles cobrem um retângulo de 8 por 9: 72."
                     },
                     "representationTools": "math-board"
                   }
@@ -5325,7 +5592,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Inducao",
+              "topic": "Indução",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -5361,8 +5628,8 @@
       "key": "mo.visionario.inducao.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 48",
-        "description": "Resolver, conferir e explicar uma relação de inducao.",
+        "title": "Ímpares que já começam grandes",
+        "description": "Indução: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5430,10 +5697,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Calcule a soma dos primeiros 8 números ímpares, sabendo que ela é n².",
+                    "prompt": "Quanto dá 21 + 23 + 25 + … + 39?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quanto dá a soma dos ímpares de 1 a 39?",
+                      "São 20 ímpares de 1 a 39. Tire os 10 primeiros, que vão até 19."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5441,10 +5708,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 64.0,
+                      "value": 300,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "8²=64. Este cálculo aplica a fórmula; não é uma prova por indução."
+                      "misreads": [
+                        {
+                          "value": 400,
+                          "feedback": "400 é a soma de 1 a 39. Falta tirar os que vêm antes do 21."
+                        },
+                        {
+                          "value": 100,
+                          "feedback": "100 é a soma de 1 a 19, a parte que sai."
+                        },
+                        {
+                          "value": 600,
+                          "feedback": "São 10 números, e cada par deles soma 60: são 5 pares."
+                        }
+                      ],
+                      "explanation": "De 1 a 39 a soma é 20 × 20 = 400. De 1 a 19 é 10 × 10 = 100. 400 − 100 = 300."
                     },
                     "representationTools": "math-board"
                   }
@@ -5478,7 +5758,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Inducao",
+              "topic": "Indução",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -5514,8 +5794,8 @@
       "key": "mo.visionario.combinatoria.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 49",
-        "description": "Resolver, conferir e explicar uma relação de combinatoria.",
+        "title": "Duplas entre cinco pessoas",
+        "description": "Combinatória: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5583,10 +5863,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Entre 5 pessoas, quantos pares diferentes podem ser escolhidos, sem cargos?",
+                    "prompt": "De 5 pessoas, quantas duplas diferentes podem ser escolhidas? A ordem na dupla não importa.",
                     "hints": [
-                      "Confira ordem, repetição e restrições antes de escolher uma contagem.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "A primeira pessoa forma dupla com as outras 4. E a segunda, sem repetir a dupla que já existe?",
+                      "Cada pessoa tem 4 parceiros. Em 5 × 4, cada dupla aparece duas vezes."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5596,8 +5876,25 @@
                     "solution": {
                       "value": 10.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "C(5,2)=5×4/2=10."
+                      "misreads": [
+                        {
+                          "value": 20,
+                          "feedback": "Você contou cada dupla duas vezes. A dupla AB é a mesma que BA."
+                        },
+                        {
+                          "value": 25,
+                          "feedback": "Você juntou pessoas com elas mesmas e repetiu duplas."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "4 são as duplas de uma pessoa só. Faltam as duplas entre as outras."
+                        },
+                        {
+                          "value": 2,
+                          "feedback": "Essas são as duplas formadas ao mesmo tempo. A pergunta é de quantos jeitos dá para escolher uma dupla."
+                        }
+                      ],
+                      "explanation": "5 × 4 ÷ 2 = 10, porque AB e BA são a mesma dupla."
                     },
                     "representationTools": "math-board"
                   }
@@ -5631,7 +5928,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Combinatoria",
+              "topic": "Combinatória",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"

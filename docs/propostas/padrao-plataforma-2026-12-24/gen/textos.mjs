@@ -73,7 +73,7 @@ entre elas. O porquê de cada escolha está em "Do Guia de Perfis Pedagógicos a
 - Tudo tem Ouvir com a palavra, e cada tela pede uma coisa por vez.
 - Figuras fazem o papel das frases. Falar vem antes de escrever.
 - Menu com cinco itens: Início, Aprender, Criar, Mural e Meu espaço.
-- O Mural é para ver, jogar, tocar em "Gostei!" e mandar um recadinho escolhendo uma figura. Para mostrar um jogo, a criança chama um adulto.
+- O Mural é para ver, jogar, tocar em "Gostei!" e mandar um recadinho escolhendo uma figura, sem texto escrito. Para mostrar um jogo, a criança chama um adulto.
 - Zappy grande nos balões, nas esperas e nas festas de tela cheia.
 - Galeria sem busca e sem arquivos. Meu espaço com três portas grandes.
 
@@ -90,6 +90,7 @@ entre elas. O porquê de cada escolha está em "Do Guia de Perfis Pedagógicos a
 - O Ouvir fica só com o desenho. Embaixo do título entra uma frase curta.
 - O Mural passa a fazer parte da Comunidade, com Clube e Nossa turma. "Me ajuda" passa a se chamar "Como fazer".
 - "Chamar um adulto" aparece só quando algo está fechado.
+- O Zappy entra nas ferramentas para conversar e ajudar. O Pinta ganha as funções completas e o Molda, o nível intermediário.
 - A aula mostra "Parte 2 de 5", e a resposta vem com explicação.
 - Nas ferramentas entram Plano, Versões e Conferir; nas galerias, filtros e a vista em tabela.
 - Nas bibliotecas entra o caderno. A abertura do jogo aparece só na primeira vez.
@@ -97,15 +98,17 @@ entre elas. O porquê de cada escolha está em "Do Guia de Perfis Pedagógicos a
 ## Inventor, 11 e 12 anos
 
 - Entram Oficinas no menu e Meu diário no Meu espaço.
+- O Estúdio ganha a Ponte: os blocos com o código ao lado. Antes do Inventor ela não aparece.
 - Nas ferramentas entram Registro e arquivos.
 - A parada mostra as três rodadas, e a data mostra a hora.
 - Dedé e Debinha passam a ter 11 anos.
 
 ## Arquiteto, 13 e 14 anos
 
-- A tela fica mais densa e os números da semana ficam no pé do menu.
+- A tela fica mais densa e os números da semana (dias, XP e moedas) ficam no pé do menu.
 - O Ouvir sai da tela e volta para quem liga "Botão para ouvir" em Apoios. "Chamar um adulto" não aparece mais.
 - Esperas e festas passam da tela cheia para um cartão. As janelas ficam sem figura.
+- O Estúdio ganha o Pro, com código escrito, para quem já terminou um curso naquela linguagem. O Molda passa ao nível profissional.
 - Nas ferramentas entra Decisões. No mapa entra "Todas as paradas", com busca.
 - O certificado ganha "Copiar link".
 - Dedé e Debinha passam a ter 13 anos.
@@ -231,7 +234,7 @@ ${tabela(['Use sempre', 'No lugar de'], [
   ['Voltar para (nome do lugar)', 'Sair, Fechar, Voltar ao início'], ['Conferir', 'Verificar, Corrigir, Checar, Testar resposta'], ['Tentar de novo', 'Tentar novamente, Recarregar, Atualizar'],
   ['Testar de novo', 'Tentar de novo, quando é um projeto rodando'], ['Recomeçar', 'Reiniciar, Limpar tudo'], ['Dica', 'Pista, Ajuda do jogo'], ['Pronto!', 'Concluir, Finalizar, Terminar (nas ferramentas)'],
   ['Guardado e Guardando', 'Salvo, Salvando, Sincronizado'], ['Guardar', 'Salvar'], ['Agora não', 'Cancelar, Não, Depois'], ['Ver mais', 'Carregar mais, Mostrar mais'], ['Tirar daqui e Trazer de volta', 'Excluir, Deletar, Desfazer exclusão'],
-  ['Trazer um arquivo e Baixar', 'Importar, Exportar'], ['Pôr no Mural', 'Publicar, Compartilhar, Colocar no Mural'], ['Minhas criações', 'Meu acervo, Meus projetos'], ['Meu personagem', 'Meu avatar'], ['Meu quarto', 'Meu ambiente 3D'],
+  ['Trazer um arquivo e Baixar', 'Importar, Exportar'], ['Compartilhar (o botão do Estúdio) e Pôr no Mural (o passo seguinte)', 'Publicar, Colocar no Mural'], ['Minhas criações', 'Meu acervo, Meus projetos'], ['Meu personagem', 'Meu avatar'], ['Meu quarto', 'Meu ambiente 3D'],
   ['Meus certificados', 'Certificados'], ['Ranking e liga', 'Minha liga, Ranking dos Criadores'], ['Recados', 'Mensagens, Recados da equipe'], ['Área da família', 'Área dos pais'], ['Chamar um adulto', 'Chame seus pais, Peça ajuda'], ['Caminho e Lista', 'Trilha, Mapa, Visão em lista'],
   ['Parada, rodada', 'Atividade, fase, nível, etapa (nos mapas)'],
 ])}
@@ -254,7 +257,7 @@ Toda tela passa por esta lista antes de ser mostrada.
 5. A mesma voz do começo ao fim. Sem a voz do Zappy pronta, não há Ouvir.
 6. Um desenho para cada significado.
 7. Texto inteiro: sem corte, sem reticências no nome de parada, aula ou criação.
-8. Alvo de 44 ou mais.
+8. Alvo de 44 ou mais. A exceção é a peça pequena que vem em fileira, como a tinta da paleta e a parada do mapa no celular: 36 ou mais, com respiro em volta.
 9. Contraste de 4,5 para 1 no texto e de 3 para 1 em ícone, contorno e título grande.
 10. Nada escondido atrás de outra coisa: alça, opções e avisos não cobrem botão nem desenho.
 11. A tela é usada inteira. Uma criação aberta vai de borda a borda.

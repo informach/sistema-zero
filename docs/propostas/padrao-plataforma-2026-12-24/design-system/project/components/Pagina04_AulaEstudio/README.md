@@ -16,15 +16,16 @@ Montar o projeto da aula com o vídeo ao lado.
 | --- | --- |
 | Faísca | Poucos blocos com figura, um de cada vez. |
 | Explorador | Gavetas direto na coluna, palco e Rodar à vista. |
-| Construtor | O Estúdio com abas, e os objetivos viram testes que passam ou ainda não. |
-| Inventor | Entram as hipóteses no plano. |
-| Arquiteto | Os testes ganham casos. Sai o plano da coluna da esquerda. |
+| Construtor | O Estúdio com abas. Entram a previsão e, depois de verificar, a lista de conferência. |
+| Inventor | O plano vira investigação, e o teste vai para o diário. |
+| Arquiteto | O envio mostra os casos de teste. Sai o plano da coluna da esquerda. |
 | Visionário | O Estúdio desta faixa, com o mesmo desenho de aula. |
 | Realizador | O Estúdio original, sem personalização, na mesma moldura. |
 
 ## Regras
 
 - O Estúdio de dentro da aula é o mesmo de fora.
+- Verificar projeto e Enviar são azuis nas sete faixas, como nos vídeos gravados.
 - Depois de verificar, o que passou aparece antes do que falta, com uma pista.
 - O selo de guardado fica sempre à vista.
 - Expandir abre o Estúdio na tela toda sem sair da aula.

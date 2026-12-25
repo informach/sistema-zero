@@ -1,0 +1,1 @@
+[engaging, conversational voice] Um caminho vai de (1, 2) até (5, 5), só para a direita e para cima, um passo por vez. Quantos passos ele tem?

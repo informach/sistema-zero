@@ -8,7 +8,12 @@
     "slug": "educacao-financeira-faisca-avancado",
     "title": "Educação financeira • Faísca • Avançado",
     "description": "Autoria Sistema Zero. Preparação e retomadas com dificuldade relativa à faixa. Importação cria rascunhos; publicação é uma etapa distinta.",
-    "curriculumFramework": null
+    "curriculumFramework": null,
+    "learner": {
+      "title": "O Cofrinho dos Planos",
+      "invitation": "Compare, espere e combine: seu cofrinho tem um plano para cumprir.",
+      "label": "Educação financeira · 3 de 3"
+    }
   },
   "activities": [
     {

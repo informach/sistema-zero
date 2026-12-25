@@ -1,3 +1,5 @@
+import type { TreinoDaQuestao } from '../../../../../../packages/core/src/activity-games/jogos-de-matematica'
+
 /**
  * Uma questão das provas do Arquiteto (13 e 14 anos, 8º e 9º anos), no padrão do canvas do
  * simulado do Arquiteto (https://claude.ai/artifact/JckFr5pekm2XyWAZ4BsmCD):
@@ -46,15 +48,17 @@ type Base = Readonly<{
   /** O tema, em palavras do adulto (aparece no relatório). */
   tema: string
   /** A aula do curso do Arquiteto (1–38). O jogo do Básico que a correção abre sai da tabela
-   * `JOGO_DA_AULA_DO_ARQUITETO` (member-shell, `modelo-arquiteto.tsx`). */
+   * `JOGO_DA_AULA_DO_ARQUITETO` (member-shell, `modelo-arquiteto.tsx`), se a questão não tem `treino`. */
   aula: number
+  /** O jogo que o "Treinar" da correção abre: o nível, o jogo e o caso do mapa da mesma conta. */
+  treino?: TreinoDaQuestao
   enunciado: string
   figura: FiguraDaQuestao
   /** Um caminho: pelo caso. */
   comoPensar: string
   outroCaminho: OutroCaminho
   eSe: ESe
-  /** Só no Canguru: os pontos da questão (3, 4 ou 5), que só o adulto vê. */
+  /** Só no Canguru: os pontos da questão (3, 4 ou 5). */
   pontos?: 3 | 4 | 5
 }>
 
@@ -96,14 +100,14 @@ export type ItemDeNumero = Readonly<{
 
 /**
  * O item c da 2ª fase: um argumento em três partes (o que vou mostrar, por quê, como conferi),
- * escrito, desenhado ou falado; a pessoa revisa com os critérios e se dá uma nota; o responsável
- * dá a nota que vale.
+ * escrito, desenhado ou falado; a pessoa confere pela rubrica, com o modelo à vista, e se dá a nota.
+ * No relatório da Família, o responsável também pode dar a dele.
  */
 export type ItemExplicado = Readonly<{
   pergunta: string
   /** Um jeito de resolver, em três partes, mostrado depois de entregar (sem exigir letras). */
   respostaModelo: Readonly<{ afirmacao: string; porque: string; conferi: string }>
-  /** Os quatro níveis da nota, em palavras do adulto. */
+  /** Os quatro níveis da nota, em palavras que a pessoa entende sozinha. */
   rubrica: Readonly<{ dez: string; seis: string; dois: string; zero: string }>
   outroCaminho: OutroCaminho
   /** Duas respostas de exemplo para a pessoa comparar na correção: qual cumpre mais critérios. */
@@ -121,6 +125,8 @@ export type QuestaoEmItens = Readonly<{
   tipo: 'itens'
   tema: string
   aula: number
+  /** O destino do "Treinar", o mesmo nos três itens. */
+  treino?: TreinoDaQuestao
   /** O contexto comum aos três itens. */
   enunciado: string
   figura: FiguraDaQuestao

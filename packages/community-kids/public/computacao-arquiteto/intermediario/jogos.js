@@ -138,6 +138,30 @@ const arts = [
   g(19, 9, 1, talk('#ffc44d'), -5) + g(77, 32, 1, talk('#ff729e'), 5),
   g(22, 17, 1.04, camera, -4),
   g(22, 21, 1.07, rect(-5, -5, 130, 94, 8, dark) + mountains, -6) + spark(138, 75, 1.8, gold),
+  g(
+    52,
+    2,
+    1,
+    tile(0, 0, 78, 108, icy) +
+      rep(3, (i) => tile(9, 10 + i * 31, 60, 27, [gold, white, white][i])) +
+      rep(3, (i) => rect(18, 21 + i * 31, 40 - i * 11, 6, 3, dark)),
+  ),
+  g(22, 12, 0.98, lock, -7) +
+    g(
+      112,
+      14,
+      1,
+      tile(0, 0, 52, 88, '#8adeff') + tile(8, 24, 36, 24, white) + dot(26, 73, 6, dark),
+    ),
+  g(
+    34,
+    8,
+    1,
+    tile(0, 0, 116, 29, purple) +
+      tile(20, 33, 96, 29, teal) +
+      tile(20, 66, 96, 29, gold) +
+      rep(3, (i) => rect(i ? 34 : 14, 11 + i * 33, 46, 7, 3, white)),
+  ),
 ]
 const badge = (i) =>
   svg(
@@ -222,6 +246,11 @@ function restore() {
       (data.stars[i] < 3 && draft.r !== data.stars[i])
     )
       continue
+    if (novas.tem(i)) {
+      const guardado = novas.retomar(i, draft)
+      if (guardado) data.drafts[i] = guardado
+      continue
+    }
     const v = draft.s,
       j = draft.r,
       task = tasks[i * 3 + j]
@@ -289,6 +318,7 @@ let id = -1,
   keyboard = false,
   studio = null,
   voice = 0
+const teto = games.length * 3
 const total = () => data.stars.reduce((a, b) => a + b, 0),
   row = () => games[id].rounds[r]
 const after = (i) =>
@@ -365,7 +395,7 @@ function nextAction() {
     label + (progress ? ', ' + filled + ' de ' + count + ' escolhas feitas' : ''),
     icon(busy ? 'clock' : actionIcon()) + '<span>' + label + '</span>' + progress,
     'main' + (progress ? ' waiting' : ''),
-    busy || blocked,
+    busy,
   )
 }
 function restoreFeedback() {
@@ -403,16 +433,23 @@ function speak(...texts) {
   voiceUI(true)
   port.postMessage({ type: 'narrate', id: voice, texts })
 }
-function narration() {
+// Ao abrir a rodada, a fala é curta. O botão Ouvir lê também as alternativas.
+function narration(completa = true) {
   if (modal.open) return [games[id].ask]
   if (id < 0)
     return [
       title,
-      total() === 30 ? msg.finish : msg.intro,
+      total() === teto ? msg.finish : msg.intro,
       games[pendingGame() < 0 ? 0 : pendingGame()].title,
     ]
-  if (tone || say !== row()[1]) return [say]
-  return [row()[0], say, ...(voiceCase[id * 3 + r] || [])]
+  if (s.won) return fala.ler(row()[1], say)
+  return fala.ler(
+    row()[0],
+    row()[1],
+    voiceCase[id * 3 + r],
+    completa && fala.opcoes(root.querySelector('.arena')),
+    say,
+  )
 }
 const listen = () =>
   !initial.narracao ? '' : tool('listen', 'Ouvir', 'volume-2', 'sun listen', busy)
@@ -438,7 +475,9 @@ function map() {
     btn('exit', 'Voltar à trilha', icon('arrow-left'), 'back') +
     '<div class="title"><small>' +
     label +
-    '</small><h1>Mapa de atividades</h1></div></div>' +
+    '</small><h1>' +
+    title +
+    '</h1></div></div>' +
     btn(
       'open:' + a,
       v + ' ' + games[a].title + ', rodada ' + (nextRound + 1),
@@ -449,10 +488,10 @@ function map() {
         (data.drafts[a] || data.stars[a] % 3
           ? 'Rodada ' + (nextRound + 1) + ' de 3'
           : all
-            ? '30 de 30'
+            ? teto + ' de ' + teto
             : total()
               ? games[a].stops[0]
-              : 'Estúdio em Rede') +
+              : a + 1) +
         '</small><strong>' +
         games[a].title +
         '</strong></div>' +
@@ -463,9 +502,11 @@ function map() {
     '<div class="tools"><b class="total">' +
     star(true) +
     total() +
-    ' / 30</b>' +
+    ' / ' +
+    teto +
+    '</b>' +
     diaryBtn() +
-    tool('adult', 'Para o adulto', 'users', 'adult', busy) +
+    tool('adult', 'Sobre esta biblioteca', 'users', 'adult', busy) +
     listen() +
     '</div></header><section class="lanes">' +
     games
@@ -507,7 +548,7 @@ function map() {
             '</div>' +
             stars(n) +
             icon(done ? 'badge-check' : 'chevron-right', 'nextIcon'),
-          'lane lane' + i + (a === i && !all ? ' active' : ''),
+          'lane lane' + i + (i > 9 ? ' lane' + (i % 10) : '') + (a === i && !all ? ' active' : ''),
         )
       })
       .join('') +
@@ -535,7 +576,7 @@ function start(state, silent = false) {
   resetUndo = null
   bad = tone = ''
   say = row()[1]
-  s = { ...fresh(), ...state }
+  s = { ...(novas.tem(id) ? novas.estado() : fresh()), ...state }
   restoreFeedback()
   persist()
   render()
@@ -545,13 +586,13 @@ function start(state, silent = false) {
       root.querySelector('.bad:enabled') || (h.offsetHeight ? h : root.querySelector('.back'))
     ).focus()
   }
-  if (!silent && data.auto) speak(...narration())
+  if (!silent && data.auto) speak(...narration(false))
 }
 function render() {
   const prev = document.activeElement?.dataset.go,
     win = s.won,
     g = games[id]
-  const canInspect = !busy && !pending && s.tested && frames().length > 0
+  const canInspect = !novas.tem(id) && !busy && !pending && s.tested && frames().length > 0
 
   root.className = 'play mission h' + id + ' r' + r + (win ? ' won' : '')
   root.innerHTML =
@@ -570,14 +611,14 @@ function render() {
     ) +
     '<div class="tools">' +
     diaryBtn() +
-    tool('adult', 'Para o adulto', 'users', 'adult', busy) +
+    tool('adult', 'Sobre esta biblioteca', 'users', 'adult', busy) +
     listen() +
     '</div></header><div class="say">' +
     zap(win ? 'celebrating' : tone ? 'thinking' : 'speaking') +
-    '<div role="status" class="bubble ' +
+    '<div class="bubble ' +
     tone +
     '">' +
-    say +
+    fala.balao(row()[1], say, tone) +
     '</div></div><section class="stage"><div class="stageTitle"><h2 tabindex="-1">' +
     row()[0] +
     '</h2>' +
@@ -595,13 +636,8 @@ function render() {
       ? tool('retry', saving ? 'Guardando…' : 'Tentar de novo', 'rotate-ccw', 'main', saving)
       : (win
           ? extraAction()
-          : tool(
-              'hint',
-              tone === 'tip' ? (s.feedback ? 'Rever' : 'Tarefa') : 'Dica',
-              tone === 'tip' ? 'clipboard' : 'lightbulb',
-              'sun',
-              busy,
-            ) +
+          : tool('hint', 'Dica', 'lightbulb', 'sun', busy) +
+            tool('exemplo', 'Ver exemplo', 'play', 'recover', busy) +
             (resetUndo
               ? tool('recover', 'Desfazer', 'undo-2', 'recover')
               : btn(
@@ -648,8 +684,10 @@ function tell(t, kind = 'tip', mark = '') {
   tone = kind
   bad = mark
   render()
-  if (data.auto && t !== msg.run) speak(t)
+  if (data.auto && t !== msg.run) speak(...[].concat(t))
 }
+const exemplo = () => games[id].exemplos[r]
+const engano = (t) => fala.engano(id + '.' + r, t, row()[2], exemplo())
 function log(ok, t) {
   data.log.push({ id, r, ok, t, move: describe() })
   data.log = data.log.slice(-160)
@@ -659,10 +697,11 @@ function fail(t, k = '') {
   s.feedback = { text: t, mark: k }
   persist()
   log(false, t)
-  tell(t, 'oops', k)
+  tell(engano(t), 'oops', k)
 }
 // A API recebe a ordem dos blocos ou a alternativa correspondente à combinação montada.
 function answer(i, j, state, art = 1) {
+  if (novas.tem(i)) return novas.responder(i, j, state)
   const {
     list,
     picks: [a, b, c],
@@ -685,9 +724,9 @@ function answer(i, j, state, art = 1) {
     case 6:
       return a === 0 ? 'maior' : a === 1 && b === 1 ? 'igual' : 'outra'
     case 7:
-      return b === 0 ? 'apagar' : a === 1 ? 'inserir' : 'outra'
+      return a === 1 ? 'inverter' : b === 1 ? 'dois' : 'contagem'
     case 8:
-      return a === 1 ? 'inverter' : b === 1 ? 'preservar' : 'remover'
+      return a === 0 ? 'sequencial' : b === 0 ? 'lado' : c === 0 ? 'metades' : 'pior-caso'
     case 10:
       return a === 0 ? 'falha' : a === 1 && b === 0 ? 'rota' : 'outra'
     case 11:
@@ -703,13 +742,13 @@ function answer(i, j, state, art = 1) {
     case 17:
       return a !== 1 ? 'outra' : b === 0 ? 'extrair' : 'nome'
     case 18:
-      return a === 1 ? 'rede' : b === 1 ? 'disco' : 'trajeto'
+      return a === 2 && b === 1 ? 'vdod' : b === 2 ? 'para-tras' : 'outra'
     case 19:
-      return a === 0 ? 'nome' : b === 0 ? 'tls' : 'pasta'
+      return a !== 2 ? 'chave' : b === 1 ? 'todas' : 'quantas'
     case 20:
       return a === 0 && b === 2 && c === 1 ? 'camadas' : 'outra'
     case 21:
-      return a === 0 ? 'anuncio' : b === 0 ? 'turma' : 'outra'
+      return a !== 1 ? 'anuncio' : b === 0 ? 'turma' : 'outra'
     case 22:
       return a === 1 && b === 0 ? 'papeis' : 'outra'
     case 23:
@@ -736,7 +775,7 @@ function answer(i, j, state, art = 1) {
     case 28:
       return a !== (art === 1 ? 1 : 0) ? 'autor' : b === 0 ? 'credito' : 'canal'
     case 29:
-      return a === 0 ? 'repasse' : b === 0 ? 'agenda' : 'aberto'
+      return a === 0 ? 'repasse' : b === 1 ? 'agenda' : 'aberto'
     default:
       throw Error('Atividade desconhecida')
   }
@@ -805,8 +844,12 @@ function coverage() {
   modal.className = 'matrix'
   modal.setAttribute('aria-label', 'Conferência da BNCC')
   modal.innerHTML =
-    btn('adult', 'Voltar para o adulto', icon('arrow-left') + 'Para o adulto', 'backAdult') +
-    '<p>Abrindo a conferência…</p>'
+    btn(
+      'adult',
+      'Voltar para Sobre esta biblioteca',
+      icon('arrow-left') + 'Sobre esta biblioteca',
+      'backAdult',
+    ) + '<p>Abrindo a conferência…</p>'
   modal.scrollTop = 0
   port.postMessage({ type: 'bncc' })
 }
@@ -834,7 +877,7 @@ async function animate(fn, count, done, ms = 430) {
   busy = true
   bad = ''
   tone = ''
-  say = msg.run
+  say = msg.veja[mode()] ?? msg.run
   render()
   for (let i = 0; i < count; i++) {
     await new Promise((resolve) =>
@@ -902,18 +945,18 @@ function act(cmd) {
   if (k === 'hint') {
     s.helped = true
     persist()
-    if (tone === 'tip') {
-      restoreFeedback()
-      return tell(say, tone, bad)
-    }
-    return tell(row()[2])
+    return tell(row()[2], 'tip', bad)
+  }
+  if (k === 'exemplo') {
+    s.helped = true
+    persist()
+    return tell(exemplo(), 'tip', bad)
   }
   if (k === 'check') {
-    if (ready()) {
-      resetUndo = null
-      delete s.feedback
-      check()
-    }
+    if (!ready()) return tell(falta(), 'info')
+    resetUndo = null
+    delete s.feedback
+    check()
     return
   }
 
@@ -970,7 +1013,11 @@ function show(mode) {
       label +
       '</small><h2>' +
       title +
-      '</h2><p>13 e 14 anos · 10 atividades · 30 rodadas</p>' +
+      '</h2><p>13 e 14 anos · ' +
+      games.length +
+      ' atividades · ' +
+      teto +
+      ' rodadas</p>' +
       (initial.narracao
         ? '<label><input type="checkbox" ' +
           (data.auto ? 'checked' : '') +
@@ -1018,8 +1065,12 @@ function show(mode) {
     html = labBody(studio)
   }
   if (mode === 'prize') {
-    const n = review && total() < 30 ? pendingGame() : after(id)
-    name = review ? 'Sua conquista' : total() === 30 ? 'Estúdio concluído!' : 'Atividade concluída!'
+    const n = review && total() < teto ? pendingGame() : after(id)
+    name = review
+      ? 'Sua conquista'
+      : total() === teto
+        ? 'Estúdio concluído!'
+        : 'Atividade concluída!'
     html =
       zap('celebrating') +
       '<h2>' +
@@ -1030,7 +1081,9 @@ function show(mode) {
       games[id].title +
       ' · ' +
       total() +
-      ' de 30 estrelas</p><div class="ask"><b>Desafio para explicar</b><p>' +
+      ' de ' +
+      teto +
+      ' estrelas</p><div class="ask"><b>Desafio para explicar</b><p>' +
       games[id].ask +
       '</p>' +
       listen() +
@@ -1063,7 +1116,9 @@ function show(mode) {
       title +
       ' · ' +
       total() +
-      ' de 30 estrelas</small><h2>' +
+      ' de ' +
+      teto +
+      ' estrelas</small><h2>' +
       name +
       '</h2><p>Compare seus testes e anote o que mudou. Evite dados pessoais.</p><label>Atividade<select>' +
       games
@@ -1163,7 +1218,7 @@ function pageOf(i) {
   }
 }
 function saveJournal() {
-  const lines = [label, title, total() + ' de 30 estrelas']
+  const lines = [label, title, total() + ' de ' + teto + ' estrelas']
   games.forEach((v, i) => {
     lines.push('', v.title)
     if (data.notes[i]) lines.push('Anotações', data.notes[i])
@@ -1721,20 +1776,21 @@ const tasks = [
     ['Comparações até parar', ['1', '3', '4']],
   ),
   pairs(
-    [1, 1],
-    ['Posição do 23', ['1ª', '2ª', '3ª', '4ª']],
-    ['Tratamento dos maiores', ['Substituir', 'Mover à direita']],
+    [0, 1],
+    ['Para abrir espaço, mover os…', ['maiores', 'menores']],
+    ['Quando o 23 entra, andam…', ['1 cartão', '2 cartões', '3 cartões']],
   ),
   pairs(
-    [0, 1],
-    ['Deslocar à direita os…', ['maiores', 'menores']],
-    ['Se 99 não aparecer…', ['retirar o último', 'informar ausência']],
+    [1, 1, 0],
+    ['Abrir primeiro', ['O primeiro', 'O do meio']],
+    ['O do meio é 42. Seguir para…', ['os de antes', 'os de depois']],
+    ['No pior caso, abrir…', ['3 cartões', '4 cartões', '7 cartões']],
   ),
   sequence([2, 0, 1], 'Provedor', 'Servidor do estúdio', 'Roteador da escola'),
   pairs([1, 0], ['Pedido', ['Link A', 'Link B', 'Impressora']], ['Resposta', ['Link B', 'Link A']]),
   matrix(
     [0, 1, 0],
-    ['Imprimir na escola', 'Emitir ingresso remoto', 'Ler arquivo local'],
+    ['Imprimir na escola', 'Abrir festival.exemplo', 'Abrir agenda.exemplo'],
     ['Funciona', 'Sem acesso'],
   ),
   pairs(
@@ -1764,14 +1820,14 @@ const tasks = [
     ['Recuperar', ['Descompactar', 'Trocar extensão']],
   ),
   pairs(
-    [0, 1],
-    ['Onde ativar?', ['Disco', 'Conexão']],
-    ['O que fica protegido?', ['Só o trajeto', 'Conteúdo gravado']],
+    [2, 1],
+    ['A letra S vira…', ['P', 'T', 'V']],
+    ['A palavra SALA vira…', ['TBMB', 'VDOD', 'PXIX']],
   ),
   pairs(
-    [1, 0],
-    ['Durante o envio', ['Renomear', 'Conexão TLS']],
-    ['Trecho protegido', ['Aplicativo ↔ servidor', 'Só a pasta local']],
+    [2, 1],
+    ['Testar a chave', ['1', '2', '3']],
+    ['Chaves que mudam o texto', ['3', '25', '100']],
   ),
   matrix(
     [0, 2, 1],
@@ -1780,8 +1836,11 @@ const tasks = [
   ),
   pairs(
     [1, 0],
-    ['Termo escolhido', ['A', 'B']],
-    ['O que permite?', ['Só sessão da turma', 'Também anúncios']],
+    ['Pedem demais', ['1, 2 e 3', '2, 3 e 5', '3, 4 e 5']],
+    [
+      'Antes de aceitar',
+      ['Negar os três pedidos', 'Aceitar, todo app pede isso', 'Aceitar com outro e-mail'],
+    ],
   ),
   matrix(
     [1, 0],
@@ -1822,16 +1881,16 @@ const tasks = [
     ['Uso autorizado', ['Sala da turma', 'Qualquer canal']],
   ),
   pairs(
-    [1, 0],
+    [1, 1],
     ['Fonte do horário', ['Repasse', 'Agenda oficial']],
-    ['Mural simulado', ['Turma · 24', 'Aberto · 600+']],
+    ['Pessoas novas no 3º repasse', ['9', '27', '39']],
   ),
 ]
 function task() {
   const t = tasks[mode()]
   return mode() === 28 ? { ...t, goal: [artwork().art === 1 ? 1 : 0, 0] } : t
 }
-const fullProgram = () => s.list.length === 3
+const fullProgram = () => (novas.tem(id) ? novas.cheia() : s.list.length === 3)
 const slotField = (v, j) =>
   choice(
     'field:' + j,
@@ -1937,8 +1996,271 @@ const flow = (icons, labels, focus = -1) =>
   '</div>'
 const desk = (k, head, detail) =>
   '<div class="desk">' + icon(k) + '<div><b>' + head + '</b><span>' + detail + '</span></div></div>'
-const incoming = [31, 17, 23, 42]
+const incoming = [31, 17, 23, 42],
+  emOrdem = [17, 23, 31, 42, 57, 63, 78]
+// Os desenhos das rodadas descritas no roteiro (`telas`, em `computacao-comum/rodadas.js`).
+const listas = ['stack', 'library']
+const { meio, seta, cartao, simbolo } = traco
+const quadro = (alt, corpo, altura = 220) => traco.imagem(alt, corpo, altura, white, 'race')
+const lilas = '#f7f5ff',
+  verde = '#dcfbef',
+  laranja = '#ffe3d2'
+const folha = (x, y, w, h, c = lilas) => cartao(x, y, w, h, c, '#ad93ee')
+/** Um programa desenhado: cada linha é [texto, recuo, cor]. O recuo mostra o que fica dentro do quê. */
+const escrito = (linhas, alto, y = 4) =>
+  linhas
+    .map(([t, recuo, c = recuo ? white : '#ede5ff'], i) => {
+      const x = 6 + recuo * 32
+      return (
+        folha(x, y + i * alto, 468 - recuo * 32, alto - 4, c) +
+        text(x + 14, y + i * alto + alto / 2 + 4, t, 18, dark)
+      )
+    })
+    .join('')
+/** Quantos blocos do começo já estão no lugar certo, até onde o teste andou. */
+const certos = (s) => {
+  const { certa } = games[id].telas[r].ordem
+  const erro = certa.findIndex((v, i) => s.list[i] !== v)
+  return s.won ? certa.length : Math.min(s.step, erro < 0 ? certa.length : erro)
+}
+const posts = [
+  ['Aviso do ensaio', 0, 10, 2],
+  ['Boato da festa', 8, 20, 15],
+  ['Foto do palco', 2, 30, 1],
+]
+/** Os pontos de um post na conta do feed: curtida 1 e comentário 2, com ou sem o ajuste escolhido. */
+const pontosDo = ([, dias, curtidas, comentarios], ajuste = -1) =>
+  curtidas * (ajuste === 1 ? 2 : 1) +
+  comentarios * (ajuste === 0 ? 4 : 2) -
+  (ajuste === 2 ? 5 * dias : 0)
+const plural = (n, t) => n + ' ' + t + (n === 1 ? '' : 's')
+const mural = (pontos, lider = -1) =>
+  posts
+    .map((p, i) => {
+      const [nome, dias, curtidas, comentarios] = p,
+        y = 4 + i * 72
+      return (
+        folha(6, y, 468, 66, i === lider ? verde : lilas) +
+        text(22, y + 28, nome, 21, dark) +
+        text(
+          22,
+          y + 53,
+          (dias ? 'Há ' + plural(dias, 'dia') : 'Hoje') +
+            ' · ' +
+            plural(curtidas, 'curtida') +
+            ' · ' +
+            plural(comentarios, 'comentário'),
+          17,
+          '#4c3871',
+        ) +
+        text(362, y + 28, pontos[i] == null ? '? pontos' : pontos[i] + ' pontos', 20, '#5232a7')
+      )
+    })
+    .join('')
+const lidoNoMural = (pontos) =>
+  posts.map(([nome], i) => nome + ': ' + (pontos[i] ?? '?') + ' pontos').join('. ')
+const prazos = [
+  [17, true],
+  [42, false],
+  [57, true],
+]
+const filaDeCinco = [
+  [8, false],
+  [23, true],
+  [31, true],
+  [40, false],
+  [77, true],
+]
+const ficha = (x, y, w, [n, vale], c = lilas) =>
+  folha(x, y, w, 62, c) +
+  meio(x + w / 2, y + 28, n, 24, dark) +
+  meio(x + w / 2, y + 51, vale ? 'no prazo' : 'vencida', 16, vale ? '#005f46' : '#a03a2a')
+const blocosDaPortaria = [
+  ['ENTRARAM começa em 0', 0],
+  ['Repita para cada ficha:', 0],
+  ['Se está no prazo, some 1 em ENTRARAM', 1],
+  ['Senão, recuse a ficha', 1],
+  ['Mostre ENTRARAM', 0],
+]
+const rastros = [
+  ['E-mail aberto', 'send'],
+  ['Foto do documento', 'file-text'],
+  ['Senha salva', 'key-round'],
+  ['Papel de parede', 'image'],
+]
+const desenhos = {
+  feed(s) {
+    const vistos = s.won ? s.list : s.list.slice(0, s.step)
+    const pontos = posts.map((p, i) => (vistos.includes(i) ? pontosDo(p) : null))
+    return (
+      quadro(lidoNoMural(pontos), mural(pontos)) +
+      note('Pontos = curtidas + 2 vezes os comentários')
+    )
+  },
+  ajuste(s) {
+    const ajuste = s.won || s.step ? s.picks[0] : -1
+    const pontos = posts.map((p) => pontosDo(p, ajuste))
+    return (
+      quadro(lidoNoMural(pontos), mural(pontos, pontos.indexOf(Math.max(...pontos)))) +
+      note(
+        ajuste < 0
+          ? 'Hoje: curtida vale 1 e comentário vale 2'
+          : games[id].telas[r].grupos[0].opcoes[ajuste],
+      )
+    )
+  },
+  correcao(s) {
+    const chegou = !!s.won
+    return (
+      quadro(
+        'Três pessoas repassaram o boato. Cada uma mandou para 8 pessoas. ' +
+          (chegou ? 'Agora as 24 receberam a correção.' : 'Cinco delas seguem Dedé.'),
+        rep(
+          3,
+          (i) =>
+            dot(34, 34 + i * 62, 25, dark) +
+            dot(34, 34 + i * 62, 21, purple) +
+            simbolo(34, 34 + i * 62, 'users', white, 1.2) +
+            seta(74, 34 + i * 62, '#ad93ee') +
+            rep(8, (k) => {
+              const x = 132 + k * 45,
+                y = 34 + i * 62,
+                segue = [0, 5, 10, 12, 21].includes(i * 8 + k)
+              return (
+                dot(x, y, 18, segue ? '#5232a7' : '#ad93ee') +
+                dot(x, y, segue ? 13 : 15, chegou ? '#17b890' : '#ffb27a')
+              )
+            }),
+        ),
+        192,
+      ) +
+      note(
+        chegou
+          ? 'Verde: recebeu a correção'
+          : 'Laranja: recebeu o boato · Contorno roxo: segue Dedé',
+      )
+    )
+  },
+  cofre(s) {
+    const testou = s.won || s.step,
+      entregou = testou && s.picks[1] === 0
+    return quadro(
+      'Outro celular digitou a senha certa. Falta o código que chega no celular de Debinha. ' +
+        (s.won ? 'A conta continuou fechada.' : entregou ? 'Com o código, a conta abriu.' : ''),
+      folha(6, 50, 130, 118) +
+        simbolo(71, 94, 'smartphone', '#5232a7', 2.3) +
+        meio(71, 150, 'Outro celular', 17, dark) +
+        seta(144, 109, '#ad93ee') +
+        folha(180, 14, 176, 92, laranja) +
+        simbolo(210, 60, 'key-round', '#a03a2a', 1.6) +
+        text(238, 54, '1 · Senha', 20, dark) +
+        text(238, 80, 'descoberta', 17, '#a03a2a') +
+        folha(180, 114, 176, 92, s.won ? verde : lilas) +
+        simbolo(210, 160, 'smartphone', '#5232a7', 1.6) +
+        text(238, 154, '2 · Código', 20, dark) +
+        text(238, 180, entregou ? 'entregue' : 'não tem', 17, '#4c3871') +
+        seta(364, 109, '#ad93ee') +
+        folha(400, 62, 74, 94, s.won ? verde : entregou ? laranja : lilas) +
+        simbolo(437, 98, entregou ? 'lock-keyhole-open' : 'lock', '#5232a7', 1.7) +
+        meio(437, 145, 'Conta', 17, dark),
+    )
+  },
+  tentativas(s) {
+    const linhas = [
+      ['4 algarismos', '10.000 senhas', '10 segundos'],
+      ['5 algarismos', '100.000 senhas', '100 segundos'],
+      ['6 algarismos', '1.000.000 de senhas', '1.000 segundos'],
+    ]
+    const visto = (i) => s.won || s.seen.includes(i)
+    return (
+      quadro(
+        linhas.map((l, i) => l[0] + ': ' + (visto(i) ? l[1] + ', ' + l[2] : '?')).join('. '),
+        linhas
+          .map(
+            ([a, b, c], i) =>
+              folha(6, 4 + i * 58, 468, 52, visto(i) ? verde : lilas) +
+              text(20, 37 + i * 58, a, 18, dark) +
+              text(150, 37 + i * 58, visto(i) ? b : '?', 16, '#4c3871') +
+              text(330, 37 + i * 58, visto(i) ? c : '?', 17, '#5232a7'),
+          )
+          .join(''),
+        178,
+      ) + note('O programa testa 1.000 senhas por segundo')
+    )
+  },
+  rastros(s) {
+    const { destinos } = games[id].telas[r]
+    return quadro(
+      rastros.map(([t], i) => t + ': ' + (destinos[s.itens[i]] ?? '?')).join('. '),
+      rastros
+        .map(([t, k], i) => {
+          const x = 6 + (i % 2) * 238,
+            y = 6 + Math.floor(i / 2) * 106
+          return (
+            folha(x, y, 230, 98, s.won ? verde : i === s.sel ? '#ede5ff' : lilas) +
+            simbolo(x + 34, y + 49, k, '#5232a7', 1.8) +
+            text(x + 62, y + 43, t, 16, dark) +
+            text(x + 62, y + 71, destinos[s.itens[i]] ?? '…', 17, '#5232a7')
+          )
+        })
+        .join(''),
+      212,
+    )
+  },
+  portaria(s) {
+    const ok = certos(s)
+    const total = ok ? prazos.filter(([, vale], i) => vale && ok > i + 2).length : null
+    return quadro(
+      'Fichas 17, no prazo, 42, vencida, e 57, no prazo. ENTRARAM: ' + (total ?? 'sem número'),
+      prazos
+        .map((f, i) => ficha(6 + i * 158, 8, 152, f, ok > i + 2 ? (f[1] ? verde : laranja) : lilas))
+        .join('') +
+        folha(6, 88, 468, 60, '#ede5ff') +
+        text(24, 126, 'ENTRARAM', 22, dark) +
+        text(
+          300,
+          126,
+          total == null ? 'sem número' : ok > 4 ? 'mostrou ' + total : String(total),
+          22,
+          '#5232a7',
+        ),
+      156,
+    )
+  },
+  filas(s) {
+    return quadro(
+      'Programa: ' +
+        blocosDaPortaria.map(([t]) => t).join('. ') +
+        '. Fila de cinco fichas: 8 vencida, 23 no prazo, 31 no prazo, 40 vencida, 77 no prazo.',
+      escrito(blocosDaPortaria, 38) +
+        filaDeCinco
+          .map((f, i) => ficha(6 + i * 95, 200, 89, f, s.won ? (f[1] ? verde : laranja) : lilas))
+          .join(''),
+      268,
+    )
+  },
+  painel(s) {
+    const testou = s.step > 2 || s.tested,
+      [bloco, lugar] = s.picks
+    const saiu = s.won ? [2] : testou && bloco === 2 ? [[0], [1, 2], [2]][lugar] : [1, 1, 2]
+    const blocos = blocosDaPortaria.map((l, i) =>
+      i === 4 && !s.won ? [l[0], 1] : i === 4 ? [l[0], 0, verde] : l,
+    )
+    return quadro(
+      'Programa: ' +
+        blocos.map(([t, recuo]) => t + (recuo ? ', dentro da repetição' : '')).join('. ') +
+        '. O painel mostrou ' +
+        saiu.join(', '),
+      escrito(blocos, 38) +
+        folha(6, 200, 468, 60, dark) +
+        text(24, 238, 'Painel', 20, icy) +
+        saiu.map((n, i) => text(230 + i * 66, 241, n, 32, gold)).join(''),
+      268,
+    )
+  },
+}
 function scene() {
+  if (novas.tem(id)) return novas.cena()
   const tape = frames(),
     f = tape[s.step - 1]
   if (id === 8 && r === 1) s.seen |= 1
@@ -2020,16 +2342,10 @@ function frames() {
         if (stop) break
       }
     if (r === 1) {
-      const x = [17, 31, 42]
-      add(nums(x), 'Novo cartão · 23')
-      x.splice(a, b ? 0 : 1, 23)
-      add(nums(x, a), x.length + ' reservas no resultado')
-    }
-    if (r === 2) {
       const x = [42, 17, 31, 23]
       for (let j = 1; j < 4; j++) {
-        let n = j,
-          v = x[j]
+        let n = j
+        const v = x[j]
         while (n > 0 && (a === 0 ? x[n - 1] > v : x[n - 1] < v)) {
           x[n] = x[n - 1]
           n--
@@ -2037,13 +2353,41 @@ function frames() {
         x[n] = v
         add(
           nums(x, n, j + 1),
-          'Inserir ' + v + ' · ' + (j + 1) + ' em ordem ' + (a ? 'decrescente' : 'crescente'),
+          'Entrou o ' +
+            v +
+            ' · ' +
+            (j - n) +
+            (j - n === 1 ? ' cartão andou' : ' cartões andaram') +
+            (a ? ' · ordem decrescente' : ''),
         )
       }
-      add(
-        nums(b ? x : x.slice(0, -1)),
-        b ? '99 ausente · lista preservada' : '99 ausente · último removido',
-      )
+    }
+    if (r === 2) {
+      // Abrindo do começo, um cartão por vez. Abrindo no meio, metade da fila sai a cada vez.
+      let de = 0,
+        ate = emOrdem.length - 1,
+        aberturas = 0
+      while (de <= ate) {
+        const meio = a === 0 ? de : (de + ate) >> 1,
+          v = emOrdem[meio]
+        aberturas++
+        const sobra = emOrdem.slice(de, ate + 1)
+        if (v === 57) de = ate + 1
+        else if (a === 0 || (aberturas === 1 ? b === 1 : v < 57)) de = meio + 1
+        else ate = meio - 1
+        const restam = v === 57 ? 0 : ate - de + 1
+        add(
+          nums(sobra, sobra.indexOf(v)),
+          aberturas +
+            'ª abertura · ' +
+            v +
+            (v === 57
+              ? ' · achou!'
+              : restam
+                ? ' · restam ' + restam
+                : ' · o 57 não está desse lado'),
+        )
+      }
     }
   } else if (id === 3 && !r) {
     const seq = [0, ...s.list.map((x) => [2, 3, 1][x])]
@@ -2226,24 +2570,17 @@ function view() {
       return (
         sub('Buscar o 23', 'Início → fim') + nums(incoming) + note('Compare um código de cada vez.')
       )
-    case 7: {
-      const arr = [17, 31, 42]
-      if (a >= 0) arr.splice(a, b === 0 ? 1 : 0, 23)
-      return (
-        sub(a < 0 ? 'Parte ordenada' : 'Prévia', arr.length + ' reservas') +
-        nums(arr, a) +
-        desk(
-          'ticket',
-          'Nova reserva · 23',
-          arr.length === 3 && a >= 0 ? 'Uma reserva foi apagada.' : 'Encaixe sem apagar ninguém.',
-        )
-      )
-    }
-    case 8:
+    case 7:
       return (
         sub('Fila recebida', '4 reservas') +
         nums([42, 17, 31, 23], 1, 1) +
-        note('O primeiro cartão já está no lugar. Insira os demais em ordem crescente.')
+        note('O 42 já está no lugar. Entram, nesta ordem, 17, 31 e 23.')
+      )
+    case 8:
+      return (
+        sub('Fila em ordem', '7 reservas') +
+        nums(emOrdem) +
+        note('O programa abre um cartão de cada vez para comparar com o 57.')
       )
     case 9:
       return (
@@ -2271,9 +2608,15 @@ function view() {
       )
     case 11:
       return (
-        desk('wifi-off', 'Sem conexão externa', 'O roteador local está ligado.') +
-        flow(['tablet', 'printer', 'hard-drive'], ['Tablet', 'Impressora', 'Arquivo']) +
-        note('Fora da escola · servidor de ingressos')
+        sub('Endereços guardados', 'DNS sem resposta') +
+        table(
+          ['Nome', 'Endereço'],
+          [
+            ['festival.exemplo', 'falta perguntar'],
+            ['agenda.exemplo', '203.0.113.20'],
+          ],
+        ) +
+        flow(['tablet', 'router', 'printer'], ['Tablet', 'Roteador', 'Impressora'])
       )
     case 12:
       return (
@@ -2334,14 +2677,19 @@ function view() {
     case 18:
     case 19:
     case 20:
-      return protectBoard(a, b, c)
+      return r === 2 ? protectBoard() : cipherBoard(a, b)
     case 21:
       return (
-        desk('file-text', 'Termo A', 'A plataforma poderá usar a peça em anúncios, com crédito.') +
-        desk(
-          'file-text',
-          'Termo B',
-          'Exibição limitada à sessão da turma. Novos usos exigem autorização.',
+        sub('Termos do app', 'Só edita fotos') +
+        table(
+          ['', 'Cláusula'],
+          [
+            ['1', 'Guardamos seu e-mail para o login.'],
+            ['2', 'Lemos sua lista de contatos para sugerir amigos.'],
+            ['3', 'Suas fotos podem ser usadas em anúncios.'],
+            ['4', 'Você pode apagar a conta quando quiser.'],
+            ['5', 'A localização fica ligada com o app fechado.'],
+          ],
         )
       )
     case 22:
@@ -2413,8 +2761,8 @@ function view() {
                 : a
                   ? 'Coordenação · sessão às 15h'
                   : 'Anônimo · “mudou para 16h”') +
-                ' · ' +
-                (b < 0 ? 'Escolha o canal' : b ? 'Repasses sem limite' : '24 convidados'),
+                ' · boato: 1 → 3 → ? → ' +
+                (b < 0 ? '?' : ['9', '27', '39'][b]),
             ))
       )
   }
@@ -2454,64 +2802,62 @@ function sizeBoard(a, b) {
     )
   )
 }
-function protectBoard(a, b, c) {
+function protectBoard() {
   const keys = ['Disco', 'Conexão', 'Pasta'],
-    selected =
-      r === 2
-        ? s.picks
-        : [
-            r === 0 ? (a === 0 ? 0 : a === 1 ? 2 : -1) : -1,
-            r === 1 ? (a === 1 ? 2 : a === 0 ? 3 : -1) : -1,
-            -1,
-          ]
-  const names = ['Disco cifrado', 'Só edição', 'Conexão TLS', 'Renomear']
+    names = ['Disco cifrado', 'Só edição', 'Conexão TLS']
   const layers =
     '<div class="layers">' +
     keys
       .map(
         (lab, i) =>
           '<div class="' +
-          ((r === 2 ? s.sel : r) === i ? 'focus' : '') +
+          (s.sel === i ? 'focus' : '') +
           '">' +
           icon(['hard-drive', 'network', 'folder-lock'][i]) +
           '<b>' +
           lab +
           '</b><small>' +
-          (names[selected[i]] || '—') +
+          (names[s.picks[i]] || '—') +
           '</small></div>',
       )
       .join('') +
     '</div>'
-  const legend =
-    r === 0
-      ? [
-          'Computador desligado · arquivo salvo',
-          'Sem a chave, a cópia fica ilegível.',
-          'Proteger o caminho não altera a cópia.',
-        ]
-      : r === 1
-        ? [
-            'Aplicativo → rede → servidor',
-            'O nome mudou, mas os dados viajam iguais.',
-            'TLS protege os dados durante o envio.',
-          ]
-        : [
-            'Uma medida para cada situação.',
-            'O arquivo está salvo no dispositivo.',
-            'O arquivo circula entre sistemas.',
-            'A equipe de edição precisa ler a cópia.',
-          ]
+  const legend = [
+    'O arquivo está salvo no computador desligado.',
+    'TLS é o cadeado do navegador. Ele cifra os dados no caminho.',
+    'A equipe de edição precisa ler a cópia.',
+  ]
+  return sub('Projeto da edição', 'Três riscos') + layers + note(legend[s.sel])
+}
+// A cifra de deslocamento: cada letra anda o mesmo número de casas no alfabeto.
+const alfabeto = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ']
+const deslocar = (palavra, casas) =>
+  [...palavra].map((l) => alfabeto[(alfabeto.indexOf(l) + casas + 26) % 26])
+function cipherBoard(a, b) {
+  if (!r)
+    return (
+      sub('Alfabeto', '26 letras') +
+      nums(alfabeto.slice(0, 13)) +
+      nums(alfabeto.slice(13), 5) +
+      desk('lock', 'SALA → ' + (task().groups[1][1][b] || '?'), 'Chave · 3 casas para a frente')
+    )
   return (
-    sub('Projeto da edição', ['Em repouso', 'Em trânsito', 'Acesso'][r]) +
-    layers +
-    note(legend[r < 2 ? a + 1 : s.sel + 1])
+    sub('Recado interceptado', 'FDVD') +
+    nums(deslocar('FDVD', -(a + 1))) +
+    desk(
+      'search',
+      a < 0 ? 'Nenhuma chave testada' : 'Chave ' + (a + 1),
+      a < 0
+        ? 'Escolha uma chave para ver o recado.'
+        : 'Cada letra voltou ' + (a + 1) + (a ? ' casas.' : ' casa.'),
+    )
   )
 }
 
 const action = () =>
-  ({ 16: 'Transferir', 17: 'Restaurar', 13: 'Reenviar', 27: 'Criar', 29: 'Compartilhar' })[
-    mode()
-  ] || (id < 3 || mode() === 9 ? 'Executar' : 'Conferir')
+  (novas.tem(id) && novas.acao()) ||
+  { 16: 'Transferir', 17: 'Restaurar', 13: 'Reenviar', 27: 'Criar', 29: 'Compartilhar' }[mode()] ||
+  (id < 3 || mode() === 9 ? 'Executar' : 'Conferir')
 const actionIcon = () =>
   ({
     Transferir: 'send',
@@ -2523,6 +2869,7 @@ const actionIcon = () =>
     Conferir: 'check',
   })[action()]
 function completion() {
+  if (novas.tem(id)) return novas.contar()
   const t = task(),
     n = t.goal.length,
     x = t.cards ? s.list : s.picks.slice(0, n).filter((i) => i >= 0)
@@ -2533,12 +2880,22 @@ function completion() {
   ]
 }
 const ready = () => {
+  if (novas.tem(id)) return novas.pronta()
   const [a, b] = completion()
   return a === b
+}
+// O que falta para o botão principal agir, com o nome que está na tela.
+function falta() {
+  if (novas.tem(id)) return novas.falta()
+  const t = task()
+  if (t.cards) return fala.lugar(s.list.length)
+  if (t.fields) return ['Falta definir:', t.fields[s.picks.findIndex((v) => v < 0)]]
+  return fala.grupo(root.querySelector('.controls'), (n) => s.picks[n] >= 0)
 }
 const testValue = (v, i) =>
   Array.isArray(task().goal[i]) ? task().goal[i].includes(v) : v === task().goal[i]
 function move(k, a, b) {
+  if (novas.tem(id)) return novas.mover(k, a, b)
   if (k === 'play') {
     movieStart()
     return true
@@ -2589,6 +2946,7 @@ document.addEventListener(
   true,
 )
 function describe() {
+  if (novas.tem(id)) return novas.descrever()
   const t = task()
   if (mode() === 27)
     return (
@@ -2604,6 +2962,7 @@ function describe() {
     .join(' / ')
 }
 function check() {
+  if (novas.tem(id)) return novas.conferir()
   const t = task(),
     p = t.cards ? s.list : s.picks,
     i = t.goal.findIndex((_, j) => !testValue(p[j], j))

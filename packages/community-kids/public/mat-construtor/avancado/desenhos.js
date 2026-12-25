@@ -185,7 +185,7 @@ function beam(l, r, text, fill) {
 function route(x, y) {
   let [px, py] = [0, 0],
     trace = [[px, py]],
-    record = [11, 13].includes(game),
+    record = [11, 13].includes(game) && i !== 41,
     focus = game === 13 || i === 42
   let blocks = i === 76 ? ['1,0', '1,1'] : [],
     dirs = [
@@ -202,7 +202,7 @@ function route(x, y) {
   const unit = Math.min(78, 326 / x, 190 / y),
     X = (u) => 26 + u * unit,
     Y = (v) => 28 + (y - v) * unit
-  const point = i === 42 ? 1 + s.m : x - 1,
+  const point = i === 42 ? 1 : x - 1,
     through = (t) => t.slice(0, point + 1).split('1').length === 2
   let h =
     rep(x + 1, (k) => path('M' + X(k) + ' 28V' + Y(0))) +
@@ -217,9 +217,12 @@ function route(x, y) {
       ),
     ),
   )
-  h += pt(X(0), Y(0), 8, '#46cdad')
-  if (game !== 12 && i !== 58) h += tx(X(x), Y(y) - 7, '★', 24, '#bb7100')
-  if (i === 58 || game === 12) h += tx(25, 16, 'N ↑', 16)
+  // A bolinha verde aparece em volta do rosto enquanto ele ainda não saiu.
+  h += pt(X(0), Y(0), s.a.length ? 8 : 18, '#46cdad')
+  if (i !== 58) h += tx(X(x), Y(y) - 7, '★', 24, '#bb7100')
+  if (i === 58) h += tx(25, 16, 'N ↑', 16)
+  if (game === 11) h += tx(X(0) + 40, Y(0) + 21, 'Casa', 15) + tx(X(x) - 38, 17, 'Escola', 15)
+  if (i === 42) h += tx(X(1) + 30, Y(1) - 14, 'Praça', 15)
   h +=
     '<polyline points="' +
     trace.map(([u, v]) => X(u) + ',' + Y(v)).join(' ') +
@@ -232,7 +235,7 @@ function route(x, y) {
   let controls =
     dirs
       .map(([u, v], j) =>
-        record && j > 1
+        (record || i === 41) && j > 1
           ? ''
           : tap(
               '<span class=arrow>' + '→↑←↓'[j] + '</span>',
@@ -263,34 +266,22 @@ function route(x, y) {
       false,
       end && !seen ? '' : 'disabled',
     )
-    let pass = s.b.filter(through).length
-    if (!s.b.length) need = 'Chegue à estrela e guarde um caminho.'
-    if (game === 13 && (!pass || pass === s.b.length))
-      need = 'Guarde ao menos um caminho pelo ponto rosa e um por fora.'
-    let label = focus
-      ? 'Pelo ponto · ' + pass + '　Por fora · ' + (s.b.length - pass)
-      : 'Rotas guardadas · ' + s.b.length
     window.routesList = () => {
       library.className = 'adult explain'
       library.innerHTML =
-        '<div class=panelHead><h2>Rotas guardadas</h2>' +
+        '<div class=panelHead><h2>Caminhos guardados</h2>' +
         btn('×', 'library.close()', false, 'aria-label="Fechar"') +
-        '</div><section><p>' +
-        label +
-        '</p><div class=caseList>' +
+        '</div><section><div class=caseList>' +
         s.b
           .map((t, j) =>
             btn(
-              j +
-                1 +
-                ' · ' +
-                [...t].map((z) => 'DC'[z]).join(' ') +
-                (focus ? (through(t) ? ' · pelo ponto' : ' · por fora') : ''),
+              [...t].map((z) => 'DC'[z]).join(' ') +
+                (focus ? (through(t) ? ' · pelo ponto rosa' : ' · por fora') : ''),
               'library.close();s.a=[...s.b[' + j + ']].map(Number);change()',
             ),
           )
           .join('') +
-        '</div><p>D é direita e C é cima. Toque em uma rota para ver o traçado.</p></section>'
+        '</div><p>D é direita e C é cima. Toque em um caminho para ver o desenho dele.</p></section>'
       library.showModal()
       library.scrollTop = 0
     }
@@ -298,24 +289,23 @@ function route(x, y) {
       image +
       cards(controls) +
       cards(
-        (i === 42 ? tap('Mudar ponto', 's.m=1-s.m') : '') +
-          (s.b.length ? btn('Ver rotas (' + s.b.length + ')', 'routesList()') : '') +
-          (s.a.length ? tap('Início', 's.a=[]') : ''),
+        (s.b.length ? btn('Ver os guardados', 'routesList()') : '') +
+          (s.a.length ? tap('Voltar ao começo', 's.a=[]') : ''),
       ) +
-      note(label)
+      note(
+        s.b.length
+          ? 'Já guardou todos os caminhos? Conte em “Ver os guardados”.'
+          : 'Chegue à estrela e guarde o caminho.',
+      )
     )
   }
   return (
     image +
     cards(controls) +
     note(
-      'Passos · ' +
-        s.a.length +
-        '　' +
-        s.a
-          .slice(-12)
-          .map((j) => '→↑←↓'[j])
-          .join(''),
+      s.a.length
+        ? 'Seu caminho: ' + s.a.map((j) => (i === 41 ? 'DC' : '→↑←↓')[j]).join(i === 41 ? ' ' : '')
+        : 'Comece pela bolinha verde.',
     )
   )
 }
@@ -383,6 +373,230 @@ function cubes(heights) {
     200 + extra,
     '<g transform="translate(0 ' + extra + ')">' + out + '</g>',
   )
+}
+// Peça do desenho que a criança toca. Pelo teclado, o foco volta a ela depois do toque.
+const alvo = (id, nome, acao, dentro) =>
+  `<g id="${id}" role="button" tabindex="0" style="cursor:pointer" aria-label="${nome}" onclick="${acao}" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();${acao};get('${id}')?.focus()}">${dentro}</g>`
+const colunas = 'ABCDEF',
+  quadrado = ([c, l]) => colunas[c] + l,
+  // Quantas quadras vão de um quadrado ao outro, com a direção: "3 quadras ao norte e 2 a leste".
+  distancia = (de, para) => {
+    const c = para[0] - de[0],
+      l = para[1] - de[1],
+      partes = []
+    if (l) partes.push([Math.abs(l), l > 0 ? 'ao norte' : 'ao sul'])
+    if (c) partes.push([Math.abs(c), c > 0 ? 'a leste' : 'a oeste'])
+    return partes
+      .map(([n, t], j) => n + (j ? ' ' : n > 1 ? ' quadras ' : ' quadra ') + t)
+      .join(' e ')
+  }
+// O robô segue os cartões: um número são quadras para a frente; 'direita' e 'esquerda' viram.
+function andar(cartoes, [c, l] = [2, 1], olha = 0) {
+  const trilha = [[c, l]]
+  for (const cartao of cartoes) {
+    if (cartao === 'direita') olha = (olha + 1) % 4
+    else if (cartao === 'esquerda') olha = (olha + 3) % 4
+    else
+      for (let k = 0; k < cartao; k++) {
+        c += [0, 1, 0, -1][olha]
+        l += [1, 0, -1, 0][olha]
+        if (c < 0 || c > 5 || l < 1 || l > 5) return { trilha, olha, fora: true }
+        trilha.push([c, l])
+      }
+  }
+  return { trilha, olha, fora: false }
+}
+const lugares = {
+  casa: () =>
+    rect(-11, -5, 22, 17, '#ffe2b0', 2) +
+    path('M-16 -4L0 -18L16 -4Z', red) +
+    rect(-4, 2, 8, 10, blue, 1),
+  escola: () =>
+    path('M0 -8V-21') +
+    path('M0 -21h11l-3 4l3 4h-11Z', red) +
+    rect(-17, -8, 34, 20, gold, 2) +
+    rect(-4, 1, 8, 11, blue, 1) +
+    rect(-13, -3, 6, 6, 'white', 1) +
+    rect(7, -3, 6, 6, 'white', 1),
+  padaria: () =>
+    path('M-15 11V-3C-24 -14 -9 -20 0 -18C9 -20 24 -14 15 -3V11Z', '#f0b565') +
+    path('M-7 -8l3 6M2 -8l3 6'),
+  praca: () =>
+    rect(-3, -1, 6, 13, '#b98552', 1) +
+    pt(-7, -6, 8, '#51b562') +
+    pt(7, -6, 8, '#51b562') +
+    pt(0, -12, 9, '#51b562'),
+}
+const desenhoDoLugar = (tipo) =>
+  `<svg viewBox="-24 -25 48 42" fill="none" stroke="#172541" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${lugares[tipo]()}</svg>`
+// Mapa da cidade visto de cima: colunas de A a F, linhas de 1 a 5, com a rosa dos ventos.
+// `marcas`: [desenho, nome, quadrado]. `robo`: [quadrado, para onde olha]; sem quadrado, ele espera fora.
+function mapaDaCidade({ marcas, trilha = [], robo, tocar }) {
+  const lado = 50,
+    X = (c) => 30 + lado * c + lado / 2,
+    Y = (l) => 6 + lado * (5 - l) + lado / 2
+  const casas = rep(30, (j) => {
+    const q = [j % 6, 5 - Math.floor(j / 6)],
+      aqui = marcas.find((m) => quadrado(m[2]) === quadrado(q)),
+      chao = rect(X(q[0]) - 25, Y(q[1]) - 25, lado, lado, aqui ? '#fff1c9' : '#f4f8ff', 0)
+    return tocar
+      ? alvo(
+          'casa' + quadrado(q),
+          quadrado(q) + (aqui ? ', ' + aqui[1] : ''),
+          `porNoMapa(${q})`,
+          chao,
+        )
+      : chao
+  })
+  const letras =
+    rep(6, (c) => tx(X(c), Y(1) + 45, colunas[c], 16)) +
+    rep(5, (j) => tx(15, Y(j + 1) + 6, j + 1, 16))
+  const pecas = marcas
+    .map(
+      ([tipo, nome, [c, l]]) =>
+        `<g pointer-events="none"><g transform="translate(${X(c)} ${Y(l) - 3}) scale(.88)">${lugares[tipo]()}</g>${tx(X(c), Y(l) + 21, nome, 14)}</g>`,
+    )
+    .join('')
+  const caminho =
+    trilha.length > 1
+      ? `<polyline pointer-events="none" points="${trilha.map(([c, l]) => X(c) + ',' + (Y(l) - 4)).join(' ')}" stroke="#1b63ee" stroke-width="6" opacity=".85"/>`
+      : ''
+  const [onde, olha] = robo || [],
+    boneco = robo
+      ? `<g pointer-events="none" transform="translate(${onde ? X(onde[0]) : 406} ${onde ? Y(onde[1]) - 4 : 216}) rotate(${olha * 90})">${path('M-8 -13L0 -24L8 -13Z', '#1b63ee')}${pt(0, 0, 14, gold)}${pt(-5, -3, 1.6, '#172541')}${pt(5, -3, 1.6, '#172541')}</g>${onde ? '' : tx(406, 250, 'Robô', 14)}`
+      : ''
+  const rosa =
+    pt(406, 80, 29, '#d5e5ff') +
+    path('M406 57L413 80H399Z', red) +
+    path('M406 103L413 80H399Z', 'white') +
+    tx(406, 44, 'Norte', 14) +
+    tx(406, 128, 'Sul', 14) +
+    tx(458, 85, 'Leste', 14) +
+    tx(354, 85, 'Oeste', 14)
+  return svg(482, 286, casas + letras + rosa + caminho + pecas + boneco)
+}
+// Gráfico de barras da semana, de quadradinho em quadradinho.
+// `valores`: altura de cada barra em quadradinhos. `tocar`: os dias que a criança monta.
+const semana = [
+  ['Seg', 'segunda'],
+  ['Ter', 'terça'],
+  ['Qua', 'quarta'],
+  ['Qui', 'quinta'],
+  ['Sex', 'sexta'],
+  ['Sáb', 'sábado'],
+  ['Dom', 'domingo'],
+]
+const tabelaDaSemana = (valores, nome) =>
+  grid(
+    8,
+    '<b></b>' +
+      semana.map(([t]) => '<b>' + t + '</b>').join('') +
+      '<b>' +
+      nome +
+      '</b>' +
+      valores.map((t) => '<b>' + t + '</b>').join(''),
+    56,
+  )
+function graficoDaSemana({ valores, linhas, unidade, rotulos, tocar = [], marcados = [] }) {
+  const altura = 184 / linhas,
+    Y = (v) => 200 - v * altura,
+    X = (d) => 38 + d * 46
+  const fundo =
+    rep(linhas + 1, (j) => {
+      const mostra = linhas < 9 || j % 2 === 0
+      return `<path d="M34 ${Y(j)}H362" stroke="#c2cfe4" stroke-width="1.5"/>${mostra ? tx(18, Y(j) + 5, j * unidade, 14) : ''}`
+    }) + path('M34 14V200H362')
+  const barras = valores
+    .map((v, d) => {
+      const cor = marcados.includes(d) ? gold : mint,
+        inteiras = Math.floor(v),
+        cheias = rep(inteiras, (j) => rect(X(d), Y(j + 1), 40, altura, cor, 0)),
+        resto = v > inteiras ? rect(X(d), Y(v), 40, (v - inteiras) * altura, cor, 0) : ''
+      return (
+        cheias +
+        resto +
+        (rotulos[d] === '' ? '' : tx(X(d) + 20, Y(v) - 5, rotulos[d], 15)) +
+        tx(X(d) + 20, 220, semana[d][0], 15)
+      )
+    })
+    .join('')
+  const toques = tocar
+    .map((d) =>
+      rep(linhas, (j) =>
+        alvo(
+          'barra' + d + '-' + (j + 1),
+          semana[d][1] + ', ' + (j + 1),
+          `barra(${d},${j + 1})`,
+          `<rect x="${X(d) - 3}" y="${Y(j + 1)}" width="46" height="${altura}" fill="transparent" stroke="none"/>`,
+        ),
+      ),
+    )
+    .join('')
+  return svg(368, 228, fundo + barras + toques)
+}
+// As cinco peças de 4 quadradinhos, cada casa em [coluna, linha].
+const PECAS = [
+  [
+    'Fila',
+    [
+      [0, 0],
+      [1, 0],
+      [2, 0],
+      [3, 0],
+    ],
+  ],
+  [
+    'Quadrado',
+    [
+      [0, 0],
+      [1, 0],
+      [0, 1],
+      [1, 1],
+    ],
+  ],
+  [
+    'T',
+    [
+      [0, 0],
+      [1, 0],
+      [2, 0],
+      [1, 1],
+    ],
+  ],
+  [
+    'L',
+    [
+      [0, 0],
+      [0, 1],
+      [0, 2],
+      [1, 2],
+    ],
+  ],
+  [
+    'S',
+    [
+      [1, 0],
+      [2, 0],
+      [0, 1],
+      [1, 1],
+    ],
+  ],
+]
+function meiaVolta(casas, virou) {
+  const c = Math.max(...casas.map((t) => t[0])),
+    l = Math.max(...casas.map((t) => t[1]))
+  return virou ? casas.map(([u, t]) => [c - u, l - t]) : casas
+}
+// Uma peça pequena, com a sombra de onde ela estava quando for o caso.
+function pecaSolta(casas, sombra = []) {
+  const desenho = (lista, cor, extra = '') =>
+    lista
+      .map(
+        ([u, t]) =>
+          `<rect x="${3 + 14 * u}" y="${3 + 14 * t}" width="14" height="14" fill="${cor}" ${extra}/>`,
+      )
+      .join('')
+  return `<svg viewBox="0 0 62 48" stroke="#172541" stroke-width="1.6" aria-hidden="true">${desenho(sombra, '#dfe6f3', 'stroke-dasharray="3 3"')}${desenho(casas, gold, 'fill-opacity=".85"')}</svg>`
 }
 function chooseSteps(labels) {
   return (
@@ -458,24 +672,16 @@ function chooseCase() {
   library.showModal()
   library.scrollTop = 0
 }
-function rimCount(a, w) {
-  return (
-    4 * a.length -
-    2 *
-      a.reduce(
-        (sum, j) => sum + Number(j % w !== 0 && a.includes(j - 1)) + Number(a.includes(j - w)),
-        0,
-      )
-  )
-}
 function saveShape(size) {
   let a = s.a
-  if (a.length !== size) return msg('Escolha exatamente ' + size + ' casas.')
+  if (a.length !== size)
+    return msg('A peça precisa ter ' + size + ' casas. Você marcou ' + a.length + '.')
   let seen = new Set([a[0]])
   for (let j of seen)
     for (let v of a)
       if (Math.abs((v % 4) - (j % 4)) + Math.abs((v >> 2) - (j >> 2)) === 1) seen.add(v)
-  if (seen.size < size) return msg('As casas precisam se tocar por um lado.')
+  if (seen.size < size)
+    return msg('Tem casa solta. Todas precisam se encostar por um lado inteiro.')
   let ids = range(8)
     .map((r) => {
       let coords = a.map((j) => {
@@ -491,202 +697,9 @@ function saveShape(size) {
         .join(',')
     })
     .sort()[0]
-  if (s.b.includes(ids)) return msg('Você já guardou essa forma. Tente mudar o encaixe.')
+  if (s.b.includes(ids))
+    return msg('Essa forma já está guardada. Girada ou espelhada, ela conta como a mesma.')
   s.b.push(ids)
   s.a = []
   change()
 }
-function connected(a) {
-  let found = new Set([a[0]])
-  for (let j of found)
-    for (let v of a)
-      if (Math.abs((v % 4) - (j % 4)) + Math.abs((v >> 2) - (j >> 2)) === 1) found.add(v)
-  return found.size === a.length
-}
-function evidence() {
-  const { a, b, n, m, k } = s,
-    nums = (data[i][0].match(/\d+/g) || []).map(Number),
-    [x, y, z, w] = nums
-  if (game === 2)
-    return (
-      'Antes · ' +
-      3 * (n + 1) +
-      ' e ' +
-      (n + 1) +
-      ' peças. Depois · ' +
-      (3 * (n + 1) - m) +
-      ' e ' +
-      (n + 1 + m) +
-      '.'
-    )
-  if (game === 4)
-    return (
-      'Você distribuiu ' +
-      a.length +
-      ' peças. Por caixa · ' +
-      range(y)
-        .map((j) => a.filter((t) => t === j).length)
-        .join(' + ') +
-      '.'
-    )
-  if (i === 45) {
-    let d = s.pieces[2].filter((t) => t % 2 === 0).length
-    return 'Na peça T · ' + d + ' escuras e ' + (4 - d) + ' claras.'
-  }
-  if (i === 43 || i === 44)
-    return (
-      b.length +
-      ' formas guardadas.' +
-      (a.length ? ' Contorno da montagem · ' + rimCount(a, 4) + '.' : '')
-    )
-  if (i === 19) return 'Duas dobras e um furo. Ao abrir, você viu quatro marcas.'
-  if (i === 9) return 'Após as trocas, cada pacote tem ' + (6 - n) + ' balas.'
-  if (i === 101) return 'Você dobrou os lados de 2 para 4 unidades.'
-  if (i === 135)
-    return (
-      'Dois ângulos mudaram para ' +
-      (120 + 10 * n) +
-      '° e ' +
-      (120 - 10 * n) +
-      '°. A soma continua em 720°.'
-    )
-  if (i === 106) return 'Você juntou duas cópias do triângulo.'
-  if (i === 129) return 'Você trocou uma centena por dez dezenas.'
-  if (i === 130) return 'Você dividiu o retângulo em 26 × 10 e 26 × 4.'
-  if (i === 131) return n + ' veículos · ' + 7 * n + ' lugares para 1.234 passageiros.'
-  if (i >= 125 && i <= 128) return 'Você formou um grupo de ' + x + ' com a sobra.'
-  if (i === 29) return a.length + ' dominós cobriram ' + 2 * a.length + ' das 9 casas.'
-  if (i === 108)
-    return [b, a].map((seq) => seq.map((j) => (j ? 'Espelho' : 'Giro')).join(' → ')).join('　/　')
-  if (i === 107 || i === 142)
-    return (
-      'Cubos na primeira montagem · ' +
-      b.reduce((p, v) => p + v, 0) +
-      '. Na segunda · ' +
-      s.stack.slice(0, 4).reduce((p, v) => p + v, 0) +
-      '.'
-    )
-  if (i === 41 || i === 40) return b.length + ' de 10 caminhos guardados.'
-  if (game === 13 || i === 42) {
-    const point = i === 42 ? 1 + m : nums[2] - 1,
-      through = b.filter((t) => t.slice(0, point + 1).split('1').length === 2).length
-    return (
-      'Nas rotas que você guardou, ' +
-      through +
-      ' pelo ponto e ' +
-      (b.length - through) +
-      ' por fora. Confira se sua lista está completa.'
-    )
-  }
-  if (game === 12) return a.map((j) => ['Leste', 'Norte', 'Oeste', 'Sul'][j]).join(' → ')
-  if (i >= 91 && i <= 94) return n + 1 + ' toques · ' + n + ' intervalos de ' + y + ' segundos.'
-  if (i === 133) return n + 1 + ' datas e ' + n + ' intervalos.'
-  if (i === 74) return 'Você avançou ' + n + ' vezes a partir de 5.'
-  if (i >= 86 && i <= 89)
-    return (
-      'Posições marcadas · ' +
-      a
-        .map((j) => j + x)
-        .sort((a, b) => a - b)
-        .join(' e ') +
-      '.'
-    )
-  if (i >= 49 && i <= 51)
-    return (
-      'Seu bloco · ' +
-      a.map((j) => '★●■▲'[j]).join(' ') +
-      '　Posição ' +
-      (n + 1) +
-      ' · ' +
-      '★●■▲'[a[n % a.length]]
-    )
-  if (game === 17) return 'Sua lista · ' + b.join(', ') + '.'
-  if (game === 18)
-    return (
-      'Pares que você marcou · ' +
-      (m ? b.length : a.length) +
-      ' com ordem e ' +
-      (m ? a.length : b.length) +
-      ' sem ordem.'
-    )
-  if (i >= 52 && i <= 54)
-    return (
-      'De segunda a domingo · ' +
-      range(7)
-        .map((j) => s.v[j] ?? 0)
-        .join(' · ')
-    )
-  if (i >= 121 && i <= 124) return 'Você incluiu ' + w + ' no grupo ' + [x, y, z].join(', ') + '.'
-  if (i === 90)
-    return 'Na sua fila, a estrela ocupa a 5ª posição de um lado e a ' + (n + 1) + 'ª do outro.'
-  if (game === 20)
-    return (
-      'Só A · ' +
-      (y - n) +
-      '　Nos dois · ' +
-      n +
-      '　Só B · ' +
-      (z - n) +
-      '　Fora · ' +
-      (x - y - z + n)
-    )
-  if (i === 95 || i === 132) return n + ' blocos pequenos e ' + m + ' grandes.'
-  if (game === 21) {
-    let total = i === 134 ? 12 : x
-    return b.map((t) => t + ' × ' + total / t + ' → ' + 2 * (t + total / t)).join('　')
-  }
-  if (i === 100) return 'Seu percurso · 100 → 120 → 96'
-  if (game === 23) return 'Restaram ' + x / 3 + ' com A e ' + x / 3 + ' com B.'
-  if (i === 120) return 3 - a.length + ' com listras e ' + a.length + ' sem listras.'
-  return board.innerText.replace(/\n+/g, ' · ').slice(0, 145)
-}
-function compareIdea() {
-  library.className = 'adult explain'
-  const close = btn('Voltar à montagem', 'library.close()')
-  let steps = ['Mostrei um exemplo', 'Expliquei a regra', 'Comparei duas ideias']
-  if (i >= 40 && i <= 54)
-    steps = ['Fiz a experiência', 'Revisei meu registro', 'Expliquei o resultado']
-  library.innerHTML =
-    '<div class=panelHead><h2>Como você pensou?</h2>' +
-    btn('×', 'library.close()', false, 'aria-label="Fechar"') +
-    '</div><section><p>' +
-    normal.innerText +
-    '</p><div class=proof>' +
-    evidence() +
-    '</div><p>Mostre ou conte como resolveu. Depois escolha o que fez.</p><div class=caseList>' +
-    steps.map((t, j) => btn(t, 'reviewIdea(' + j + ')')).join('') +
-    '</div></section><div class=panelFoot>' +
-    close +
-    '</div>'
-  library.showModal()
-  library.scrollTop = 0
-}
-function reviewIdea(j) {
-  s.strategy = j
-  library.innerHTML =
-    '<div class=panelHead><h2>Compare sua ideia</h2>' +
-    (narracao ? btn('Ouvir', 'readReview()') : '') +
-    '</div><section><h3>Sua experiência</h3><div class=proof>' +
-    evidence() +
-    '</div><h3>' +
-    (i >= 40 && i <= 54 ? 'Confira seu registro' : 'Uma resposta possível') +
-    '</h3><p>' +
-    why +
-    '</p><p>' +
-    [
-      'Seu exemplo mostra por que isso acontece?',
-      'Sua regra vale se os números mudarem?',
-      'O que as duas maneiras têm em comum?',
-    ][j] +
-    '</p></section><div class=panelFoot>' +
-    btn('Rever montagem', 'library.close()') +
-    btn('Revisei minha ideia', 'library.close();submitCase()') +
-    '</div>'
-  library.scrollTop = 0
-}
-function readReview() {
-  if (narracao) send({ type: 'narrate', text: (evidence() + '. ' + why).slice(0, 2000) })
-}
-library.addEventListener('close', () => {
-  if (narracao) send({ type: 'stopNarration' })
-})

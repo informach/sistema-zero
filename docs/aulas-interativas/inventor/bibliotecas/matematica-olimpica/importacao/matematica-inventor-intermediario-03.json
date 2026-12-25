@@ -8,7 +8,12 @@
     "slug": "matematica-inventor-intermediario",
     "title": "Matemática · Inventor · Intermediário",
     "description": "25 jogos em cinco áreas. Explore três rodadas, registre seus testes no diário e resolva o desafio final de cada jogo.",
-    "curriculumFramework": null
+    "curriculumFramework": null,
+    "learner": {
+      "title": "Código Quebrado",
+      "invitation": "Senhas, máquinas inversas e exceções. Refaça o caminho e ache o que não encaixa.",
+      "label": "Matemática · 2 de 3"
+    }
   },
   "activities": [
     {
@@ -17,7 +22,7 @@
       "contentVersion": 3,
       "content": {
         "title": "Adie a primeira repetição",
-        "description": "Casos, combinações e gavetas. Tente colocar uma ficha em cada caixa antes de repetir. Com quantas fichas a primeira repetição se torna inevitável?",
+        "description": "Casos, combinações e gavetas. Ponha uma ficha em cada caixa antes de repetir. Com quantas fichas alguma caixa fica, com certeza, com duas?",
         "objectives": [
           {
             "key": "investigar",
@@ -44,7 +49,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Tente colocar uma ficha em cada caixa antes de repetir. Com quantas fichas a primeira repetição se torna inevitável?\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
+        "startingInstructions": "Ponha uma ficha em cada caixa antes de repetir. Com quantas fichas alguma caixa fica, com certeza, com duas?\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -95,7 +100,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Tente colocar uma ficha em cada caixa antes de repetir. Com quantas fichas a primeira repetição se torna inevitável?",
+                    "prompt": "Ponha uma ficha em cada caixa antes de repetir. Com quantas fichas alguma caixa fica, com certeza, com duas?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -107,11 +112,11 @@
                       },
                       "activity": {
                         "title": "Adie a primeira repetição",
-                        "prompt": "Tente colocar uma ficha em cada caixa antes de repetir. Com quantas fichas a primeira repetição se torna inevitável?",
+                        "prompt": "Ponha uma ficha em cada caixa antes de repetir. Com quantas fichas alguma caixa fica, com certeza, com duas?",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Descreva como organizou a contagem e por que nenhum caso foi repetido ou esquecido.",
-                        "answerLabel": "Quantidade de casos ou fichas"
+                        "answerLabel": "Quantidade de fichas"
                       },
                       "initialState": {
                         "kind": "drawers",
@@ -127,11 +132,11 @@
                         },
                         "activity": {
                           "title": "Adie a primeira repetição",
-                          "prompt": "Tente colocar uma ficha em cada caixa antes de repetir. Com quantas fichas a primeira repetição se torna inevitável?",
+                          "prompt": "Agora há mais caixas. Com quantas fichas alguma caixa fica, com certeza, com duas?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Descreva como organizou a contagem e por que nenhum caso foi repetido ou esquecido.",
-                          "answerLabel": "Quantidade de casos ou fichas"
+                          "answerLabel": "Quantidade de fichas"
                         },
                         "initialState": {
                           "kind": "drawers",
@@ -210,7 +215,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Tente colocar uma ficha em cada caixa antes de repetir. Com quantas fichas a primeira repetição se torna inevitável?",
+                    "prompt": "Ponha uma ficha em cada caixa antes de repetir. Com quantas fichas alguma caixa fica, com certeza, com duas?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -222,11 +227,11 @@
                       },
                       "activity": {
                         "title": "Adie a primeira repetição",
-                        "prompt": "Tente colocar uma ficha em cada caixa antes de repetir. Com quantas fichas a primeira repetição se torna inevitável?",
+                        "prompt": "Ponha uma ficha em cada caixa antes de repetir. Com quantas fichas alguma caixa fica, com certeza, com duas?",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Descreva como organizou a contagem e por que nenhum caso foi repetido ou esquecido.",
-                        "answerLabel": "Quantidade de casos ou fichas"
+                        "answerLabel": "Quantidade de fichas"
                       },
                       "initialState": {
                         "kind": "drawers",
@@ -242,11 +247,11 @@
                         },
                         "activity": {
                           "title": "Adie a primeira repetição",
-                          "prompt": "Tente colocar uma ficha em cada caixa antes de repetir. Com quantas fichas a primeira repetição se torna inevitável?",
+                          "prompt": "Agora há mais caixas. Com quantas fichas alguma caixa fica, com certeza, com duas?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Descreva como organizou a contagem e por que nenhum caso foi repetido ou esquecido.",
-                          "answerLabel": "Quantidade de casos ou fichas"
+                          "answerLabel": "Quantidade de fichas"
                         },
                         "initialState": {
                           "kind": "drawers",
@@ -314,7 +319,7 @@
               },
               "status": "reviewed",
               "rationale": "Relaciona uma ficha por caixa ao limite de uma distribuição sem repetição e explica a primeira quebra desse limite.",
-              "objective": "Investigar a situação proposta: Tente colocar uma ficha em cada caixa antes de repetir. Com quantas fichas a primeira repetição se torna inevitável?",
+              "objective": "Investigar a situação proposta: Ponha uma ficha em cada caixa antes de repetir. Com quantas fichas alguma caixa fica, com certeza, com duas?",
               "prerequisites": [
                 "Distinguir um resultado da escolha de outro e registrar os casos já considerados."
               ],
@@ -349,7 +354,7 @@
       "contentVersion": 3,
       "content": {
         "title": "Uma árvore de três decisões",
-        "description": "Casos, combinações e gavetas. Um caminho escolhe uma ponte, uma trilha e uma saída. Quantos percursos completos existem? Uma escolha em cada etapa é obrigatória.",
+        "description": "Casos, combinações e gavetas. O caminho usa uma ponte, uma trilha e uma saída. Marque todos os caminhos. Quantos são?",
         "objectives": [
           {
             "key": "investigar",
@@ -376,7 +381,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Um caminho escolhe uma ponte, uma trilha e uma saída. Quantos percursos completos existem? Uma escolha em cada etapa é obrigatória.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
+        "startingInstructions": "O caminho usa uma ponte, uma trilha e uma saída. Marque todos os caminhos. Quantos são?\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -427,7 +432,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um caminho escolhe uma ponte, uma trilha e uma saída. Quantos percursos completos existem? Uma escolha em cada etapa é obrigatória.",
+                    "prompt": "O caminho usa uma ponte, uma trilha e uma saída. Marque todos os caminhos. Quantos são?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -439,11 +444,11 @@
                       },
                       "activity": {
                         "title": "Uma árvore de três decisões",
-                        "prompt": "Um caminho escolhe uma ponte, uma trilha e uma saída. Quantos percursos completos existem? Uma escolha em cada etapa é obrigatória.",
+                        "prompt": "O caminho usa uma ponte, uma trilha e uma saída. Marque todos os caminhos. Quantos são?",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                        "answerLabel": "Quantidade"
+                        "answerLabel": "Quantidade de caminhos"
                       },
                       "initialState": {
                         "kind": "triple",
@@ -460,11 +465,11 @@
                         },
                         "activity": {
                           "title": "Uma árvore de três decisões",
-                          "prompt": "Um caminho escolhe uma ponte, uma trilha e uma saída. Quantos percursos completos existem? Uma escolha em cada etapa é obrigatória.",
+                          "prompt": "Agora há mais opções em cada etapa. Marque todos os caminhos. Quantos são?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                          "answerLabel": "Quantidade"
+                          "answerLabel": "Quantidade de caminhos"
                         },
                         "initialState": {
                           "kind": "triple",
@@ -544,7 +549,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um caminho escolhe uma ponte, uma trilha e uma saída. Quantos percursos completos existem? Uma escolha em cada etapa é obrigatória.",
+                    "prompt": "O caminho usa uma ponte, uma trilha e uma saída. Marque todos os caminhos. Quantos são?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -556,11 +561,11 @@
                       },
                       "activity": {
                         "title": "Uma árvore de três decisões",
-                        "prompt": "Um caminho escolhe uma ponte, uma trilha e uma saída. Quantos percursos completos existem? Uma escolha em cada etapa é obrigatória.",
+                        "prompt": "O caminho usa uma ponte, uma trilha e uma saída. Marque todos os caminhos. Quantos são?",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                        "answerLabel": "Quantidade"
+                        "answerLabel": "Quantidade de caminhos"
                       },
                       "initialState": {
                         "kind": "triple",
@@ -577,11 +582,11 @@
                         },
                         "activity": {
                           "title": "Uma árvore de três decisões",
-                          "prompt": "Um caminho escolhe uma ponte, uma trilha e uma saída. Quantos percursos completos existem? Uma escolha em cada etapa é obrigatória.",
+                          "prompt": "Agora há mais opções em cada etapa. Marque todos os caminhos. Quantos são?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                          "answerLabel": "Quantidade"
+                          "answerLabel": "Quantidade de caminhos"
                         },
                         "initialState": {
                           "kind": "triple",
@@ -650,7 +655,7 @@
               },
               "status": "reviewed",
               "rationale": "Coordena três escolhas obrigatórias em sequência para obter todos os percursos completos.",
-              "objective": "Investigar a situação proposta: Um caminho escolhe uma ponte, uma trilha e uma saída. Quantos percursos completos existem? Uma escolha em cada etapa é obrigatória.",
+              "objective": "Investigar a situação proposta: O caminho usa uma ponte, uma trilha e uma saída. Marque todos os caminhos. Quantos são?",
               "prerequisites": [
                 "Distinguir um resultado da escolha de outro e registrar os casos já considerados."
               ],
@@ -685,7 +690,7 @@
       "contentVersion": 3,
       "content": {
         "title": "Todos os casos permitidos",
-        "description": "Casos, combinações e gavetas. Um par é permitido quando pelo menos um dos números é 1. Liste sem contar (1,1) duas vezes.",
+        "description": "Casos, combinações e gavetas. Marque os pares em que pelo menos um dos números é 1. Quantos são?",
         "objectives": [
           {
             "key": "investigar",
@@ -712,7 +717,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Um par é permitido quando pelo menos um dos números é 1. Liste sem contar (1,1) duas vezes.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
+        "startingInstructions": "Marque os pares em que pelo menos um dos números é 1. Quantos são?\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -763,7 +768,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um par é permitido quando pelo menos um dos números é 1. Liste sem contar (1,1) duas vezes.",
+                    "prompt": "Marque os pares em que pelo menos um dos números é 1. Quantos são?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -775,11 +780,11 @@
                       },
                       "activity": {
                         "title": "Todos os casos permitidos",
-                        "prompt": "Um par é permitido quando pelo menos um dos números é 1. Liste sem contar (1,1) duas vezes.",
+                        "prompt": "Marque os pares em que pelo menos um dos números é 1. Quantos são?",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Descreva como organizou a contagem e por que nenhum caso foi repetido ou esquecido.",
-                        "answerLabel": "Quantidade de casos ou fichas"
+                        "answerLabel": "Pares marcados"
                       },
                       "initialState": {
                         "kind": "tree",
@@ -796,11 +801,11 @@
                         },
                         "activity": {
                           "title": "Todos os casos permitidos",
-                          "prompt": "Um par é permitido quando pelo menos um dos números é 1. Liste sem contar (1,1) duas vezes.",
+                          "prompt": "As listas ficaram maiores. Marque os pares em que pelo menos um dos números é 1. Quantos são?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Descreva como organizou a contagem e por que nenhum caso foi repetido ou esquecido.",
-                          "answerLabel": "Quantidade de casos ou fichas"
+                          "answerLabel": "Pares marcados"
                         },
                         "initialState": {
                           "kind": "tree",
@@ -880,7 +885,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um par é permitido quando pelo menos um dos números é 1. Liste sem contar (1,1) duas vezes.",
+                    "prompt": "Marque os pares em que pelo menos um dos números é 1. Quantos são?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -892,11 +897,11 @@
                       },
                       "activity": {
                         "title": "Todos os casos permitidos",
-                        "prompt": "Um par é permitido quando pelo menos um dos números é 1. Liste sem contar (1,1) duas vezes.",
+                        "prompt": "Marque os pares em que pelo menos um dos números é 1. Quantos são?",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Descreva como organizou a contagem e por que nenhum caso foi repetido ou esquecido.",
-                        "answerLabel": "Quantidade de casos ou fichas"
+                        "answerLabel": "Pares marcados"
                       },
                       "initialState": {
                         "kind": "tree",
@@ -913,11 +918,11 @@
                         },
                         "activity": {
                           "title": "Todos os casos permitidos",
-                          "prompt": "Um par é permitido quando pelo menos um dos números é 1. Liste sem contar (1,1) duas vezes.",
+                          "prompt": "As listas ficaram maiores. Marque os pares em que pelo menos um dos números é 1. Quantos são?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Descreva como organizou a contagem e por que nenhum caso foi repetido ou esquecido.",
-                          "answerLabel": "Quantidade de casos ou fichas"
+                          "answerLabel": "Pares marcados"
                         },
                         "initialState": {
                           "kind": "tree",
@@ -986,7 +991,7 @@
               },
               "status": "reviewed",
               "rationale": "Organiza pares que satisfazem uma condição alternativa e corrige o caso contado nos dois grupos.",
-              "objective": "Investigar a situação proposta: Um par é permitido quando pelo menos um dos números é 1. Liste sem contar (1,1) duas vezes.",
+              "objective": "Investigar a situação proposta: Marque os pares em que pelo menos um dos números é 1. Quantos são?",
               "prerequisites": [
                 "Distinguir um resultado da escolha de outro e registrar os casos já considerados."
               ],
@@ -1021,7 +1026,7 @@
       "contentVersion": 3,
       "content": {
         "title": "Uma opção ou duas etapas?",
-        "description": "Casos, combinações e gavetas. Hoje você escolhe só uma fruta OU uma bebida. Quantas opções individuais existem? Compare com escolher uma de cada.",
+        "description": "Casos, combinações e gavetas. Hoje você escolhe só uma fruta ou só uma bebida. Marque todas as escolhas. Quantas são?",
         "objectives": [
           {
             "key": "investigar",
@@ -1048,7 +1053,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Hoje você escolhe só uma fruta OU uma bebida. Quantas opções individuais existem? Compare com escolher uma de cada.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
+        "startingInstructions": "Hoje você escolhe só uma fruta ou só uma bebida. Marque todas as escolhas. Quantas são?\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -1099,7 +1104,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Hoje você escolhe só uma fruta OU uma bebida. Quantas opções individuais existem? Compare com escolher uma de cada.",
+                    "prompt": "Hoje você escolhe só uma fruta ou só uma bebida. Marque todas as escolhas. Quantas são?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -1111,11 +1116,11 @@
                       },
                       "activity": {
                         "title": "Uma opção ou duas etapas?",
-                        "prompt": "Hoje você escolhe só uma fruta OU uma bebida. Quantas opções individuais existem? Compare com escolher uma de cada.",
+                        "prompt": "Hoje você escolhe só uma fruta ou só uma bebida. Marque todas as escolhas. Quantas são?",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Descreva como organizou a contagem e por que nenhum caso foi repetido ou esquecido.",
-                        "answerLabel": "Quantidade de casos ou fichas"
+                        "answerLabel": "Quantidade de escolhas"
                       },
                       "initialState": {
                         "kind": "tree",
@@ -1132,11 +1137,11 @@
                         },
                         "activity": {
                           "title": "Uma opção ou duas etapas?",
-                          "prompt": "Hoje você escolhe só uma fruta OU uma bebida. Quantas opções individuais existem? Compare com escolher uma de cada.",
+                          "prompt": "Agora há mais frutas e bebidas, e você continua escolhendo uma coisa só. Quantas escolhas são?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Descreva como organizou a contagem e por que nenhum caso foi repetido ou esquecido.",
-                          "answerLabel": "Quantidade de casos ou fichas"
+                          "answerLabel": "Quantidade de escolhas"
                         },
                         "initialState": {
                           "kind": "tree",
@@ -1216,7 +1221,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Hoje você escolhe só uma fruta OU uma bebida. Quantas opções individuais existem? Compare com escolher uma de cada.",
+                    "prompt": "Hoje você escolhe só uma fruta ou só uma bebida. Marque todas as escolhas. Quantas são?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -1228,11 +1233,11 @@
                       },
                       "activity": {
                         "title": "Uma opção ou duas etapas?",
-                        "prompt": "Hoje você escolhe só uma fruta OU uma bebida. Quantas opções individuais existem? Compare com escolher uma de cada.",
+                        "prompt": "Hoje você escolhe só uma fruta ou só uma bebida. Marque todas as escolhas. Quantas são?",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Descreva como organizou a contagem e por que nenhum caso foi repetido ou esquecido.",
-                        "answerLabel": "Quantidade de casos ou fichas"
+                        "answerLabel": "Quantidade de escolhas"
                       },
                       "initialState": {
                         "kind": "tree",
@@ -1249,11 +1254,11 @@
                         },
                         "activity": {
                           "title": "Uma opção ou duas etapas?",
-                          "prompt": "Hoje você escolhe só uma fruta OU uma bebida. Quantas opções individuais existem? Compare com escolher uma de cada.",
+                          "prompt": "Agora há mais frutas e bebidas, e você continua escolhendo uma coisa só. Quantas escolhas são?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Descreva como organizou a contagem e por que nenhum caso foi repetido ou esquecido.",
-                          "answerLabel": "Quantidade de casos ou fichas"
+                          "answerLabel": "Quantidade de escolhas"
                         },
                         "initialState": {
                           "kind": "tree",
@@ -1322,7 +1327,7 @@
               },
               "status": "reviewed",
               "rationale": "Distingue escolher uma opção de escolher uma opção em cada etapa, justificando operações de contagem diferentes.",
-              "objective": "Investigar a situação proposta: Hoje você escolhe só uma fruta OU uma bebida. Quantas opções individuais existem? Compare com escolher uma de cada.",
+              "objective": "Investigar a situação proposta: Hoje você escolhe só uma fruta ou só uma bebida. Marque todas as escolhas. Quantas são?",
               "prerequisites": [
                 "Distinguir um resultado da escolha de outro e registrar os casos já considerados."
               ],
@@ -1357,7 +1362,7 @@
       "contentVersion": 3,
       "content": {
         "title": "Incluir ou não cada elemento",
-        "description": "Casos, combinações e gavetas. Cada adesivo pode ser incluído ou deixado de fora, independentemente dos demais. Quantas seleções diferentes existem, incluindo a vazia? Marque todas as seleções para organizar a lista.",
+        "description": "Casos, combinações e gavetas. Cada adesivo pode ir ou ficar de fora. Marque todas as escolhas, contando a de não levar nenhum. Quantas são?",
         "objectives": [
           {
             "key": "investigar",
@@ -1384,7 +1389,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Cada adesivo pode ser incluído ou deixado de fora, independentemente dos demais. Quantas seleções diferentes existem, incluindo a vazia? Marque todas as seleções para organizar a lista.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
+        "startingInstructions": "Cada adesivo pode ir ou ficar de fora. Marque todas as escolhas, contando a de não levar nenhum. Quantas são?\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -1435,7 +1440,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Cada adesivo pode ser incluído ou deixado de fora, independentemente dos demais. Quantas seleções diferentes existem, incluindo a vazia? Marque todas as seleções para organizar a lista.",
+                    "prompt": "Cada adesivo pode ir ou ficar de fora. Marque todas as escolhas, contando a de não levar nenhum. Quantas são?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -1447,11 +1452,11 @@
                       },
                       "activity": {
                         "title": "Incluir ou não cada elemento",
-                        "prompt": "Cada adesivo pode ser incluído ou deixado de fora, independentemente dos demais. Quantas seleções diferentes existem, incluindo a vazia? Marque todas as seleções para organizar a lista.",
+                        "prompt": "Cada adesivo pode ir ou ficar de fora. Marque todas as escolhas, contando a de não levar nenhum. Quantas são?",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                        "answerLabel": "Quantidade"
+                        "answerLabel": "Quantidade de escolhas"
                       },
                       "initialState": {
                         "kind": "subsets",
@@ -1467,11 +1472,11 @@
                         },
                         "activity": {
                           "title": "Incluir ou não cada elemento",
-                          "prompt": "Cada adesivo pode ser incluído ou deixado de fora, independentemente dos demais. Quantas seleções diferentes existem, incluindo a vazia? Marque todas as seleções para organizar a lista.",
+                          "prompt": "Agora há mais um adesivo. Marque todas as escolhas, contando a de não levar nenhum. Quantas são?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                          "answerLabel": "Quantidade"
+                          "answerLabel": "Quantidade de escolhas"
                         },
                         "initialState": {
                           "kind": "subsets",
@@ -1550,7 +1555,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Cada adesivo pode ser incluído ou deixado de fora, independentemente dos demais. Quantas seleções diferentes existem, incluindo a vazia? Marque todas as seleções para organizar a lista.",
+                    "prompt": "Cada adesivo pode ir ou ficar de fora. Marque todas as escolhas, contando a de não levar nenhum. Quantas são?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -1562,11 +1567,11 @@
                       },
                       "activity": {
                         "title": "Incluir ou não cada elemento",
-                        "prompt": "Cada adesivo pode ser incluído ou deixado de fora, independentemente dos demais. Quantas seleções diferentes existem, incluindo a vazia? Marque todas as seleções para organizar a lista.",
+                        "prompt": "Cada adesivo pode ir ou ficar de fora. Marque todas as escolhas, contando a de não levar nenhum. Quantas são?",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                        "answerLabel": "Quantidade"
+                        "answerLabel": "Quantidade de escolhas"
                       },
                       "initialState": {
                         "kind": "subsets",
@@ -1582,11 +1587,11 @@
                         },
                         "activity": {
                           "title": "Incluir ou não cada elemento",
-                          "prompt": "Cada adesivo pode ser incluído ou deixado de fora, independentemente dos demais. Quantas seleções diferentes existem, incluindo a vazia? Marque todas as seleções para organizar a lista.",
+                          "prompt": "Agora há mais um adesivo. Marque todas as escolhas, contando a de não levar nenhum. Quantas são?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                          "answerLabel": "Quantidade"
+                          "answerLabel": "Quantidade de escolhas"
                         },
                         "initialState": {
                           "kind": "subsets",
@@ -1654,7 +1659,7 @@
               },
               "status": "reviewed",
               "rationale": "Coordena decisões independentes de incluir ou excluir e considera a seleção vazia como resultado válido.",
-              "objective": "Investigar a situação proposta: Cada adesivo pode ser incluído ou deixado de fora, independentemente dos demais. Quantas seleções diferentes existem, incluindo a vazia? Marque todas as seleções para organizar a lista.",
+              "objective": "Investigar a situação proposta: Cada adesivo pode ir ou ficar de fora. Marque todas as escolhas, contando a de não levar nenhum. Quantas são?",
               "prerequisites": [
                 "Distinguir um resultado da escolha de outro e registrar os casos já considerados."
               ],
@@ -1689,7 +1694,7 @@
       "contentVersion": 3,
       "content": {
         "title": "Mais fichas não é a mesma coisa que mais chance",
-        "description": "Probabilidade e simulação. Mude as quantidades das duas cores e compare a razão R/total. Qual é a chance de uma R na urna atual?",
+        "description": "Probabilidade e simulação. Mude as fichas da urna. Qual é a chance de tirar uma vermelha?",
         "objectives": [
           {
             "key": "investigar",
@@ -1716,7 +1721,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Mude as quantidades das duas cores e compare a razão R/total. Qual é a chance de uma R na urna atual?\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
+        "startingInstructions": "Mude as fichas da urna. Qual é a chance de tirar uma vermelha?\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -1767,7 +1772,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Mude as quantidades das duas cores e compare a razão R/total. Qual é a chance de uma R na urna atual?",
+                    "prompt": "Mude as fichas da urna. Qual é a chance de tirar uma vermelha?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -1779,11 +1784,11 @@
                       },
                       "activity": {
                         "title": "Mais fichas não é a mesma coisa que mais chance",
-                        "prompt": "Mude as quantidades das duas cores e compare a razão R/total. Qual é a chance de uma R na urna atual?",
+                        "prompt": "Mude as fichas da urna. Qual é a chance de tirar uma vermelha?",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                        "answerLabel": "Probabilidade (de 0 a 1)",
+                        "answerLabel": "Chance de vermelha",
                         "answerHint": "Use fração, decimal ou percentual: 1/2, 0,5 e 50% representam a mesma probabilidade.",
                         "inputSymbols": ["decimal", "fraction"]
                       },
@@ -1805,11 +1810,11 @@
                         },
                         "activity": {
                           "title": "Mais fichas não é a mesma coisa que mais chance",
-                          "prompt": "Mude as quantidades das duas cores e compare a razão R/total. Qual é a chance de uma R na urna atual?",
+                          "prompt": "Monte outra urna. Qual é a chance de tirar uma vermelha?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                          "answerLabel": "Probabilidade (de 0 a 1)",
+                          "answerLabel": "Chance de vermelha",
                           "answerHint": "Use fração, decimal ou percentual: 1/2, 0,5 e 50% representam a mesma probabilidade.",
                           "inputSymbols": ["decimal", "fraction"]
                         },
@@ -1894,7 +1899,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Mude as quantidades das duas cores e compare a razão R/total. Qual é a chance de uma R na urna atual?",
+                    "prompt": "Mude as fichas da urna. Qual é a chance de tirar uma vermelha?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -1906,11 +1911,11 @@
                       },
                       "activity": {
                         "title": "Mais fichas não é a mesma coisa que mais chance",
-                        "prompt": "Mude as quantidades das duas cores e compare a razão R/total. Qual é a chance de uma R na urna atual?",
+                        "prompt": "Mude as fichas da urna. Qual é a chance de tirar uma vermelha?",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                        "answerLabel": "Probabilidade (de 0 a 1)",
+                        "answerLabel": "Chance de vermelha",
                         "answerHint": "Use fração, decimal ou percentual: 1/2, 0,5 e 50% representam a mesma probabilidade.",
                         "inputSymbols": ["decimal", "fraction"]
                       },
@@ -1932,11 +1937,11 @@
                         },
                         "activity": {
                           "title": "Mais fichas não é a mesma coisa que mais chance",
-                          "prompt": "Mude as quantidades das duas cores e compare a razão R/total. Qual é a chance de uma R na urna atual?",
+                          "prompt": "Monte outra urna. Qual é a chance de tirar uma vermelha?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                          "answerLabel": "Probabilidade (de 0 a 1)",
+                          "answerLabel": "Chance de vermelha",
                           "answerHint": "Use fração, decimal ou percentual: 1/2, 0,5 e 50% representam a mesma probabilidade.",
                           "inputSymbols": ["decimal", "fraction"]
                         },
@@ -2010,7 +2015,7 @@
               },
               "status": "reviewed",
               "rationale": "Compara proporções em urnas com totais diferentes, distinguindo quantidade favorável de chance.",
-              "objective": "Investigar a situação proposta: Mude as quantidades das duas cores e compare a razão R/total. Qual é a chance de uma R na urna atual?",
+              "objective": "Investigar a situação proposta: Mude as fichas da urna. Qual é a chance de tirar uma vermelha?",
               "prerequisites": [
                 "Distinguir um resultado possível de um evento e interpretar razão entre quantidades."
               ],
@@ -2045,7 +2050,7 @@
       "contentVersion": 3,
       "content": {
         "title": "Contar o que não acontece",
-        "description": "Probabilidade e simulação. Qual é a probabilidade de NÃO obter a soma indicada em dois dados? Compare contar diretamente com subtrair a chance do evento de 1.",
+        "description": "Probabilidade e simulação. Você joga dois dados e soma. Marque no quadro as casas com a soma escolhida. Qual é a chance de a soma NÃO dar esse número?",
         "objectives": [
           {
             "key": "investigar",
@@ -2072,7 +2077,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Qual é a probabilidade de NÃO obter a soma indicada em dois dados? Compare contar diretamente com subtrair a chance do evento de 1.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
+        "startingInstructions": "Você joga dois dados e soma. Marque no quadro as casas com a soma escolhida. Qual é a chance de a soma NÃO dar esse número?\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -2123,7 +2128,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é a probabilidade de NÃO obter a soma indicada em dois dados? Compare contar diretamente com subtrair a chance do evento de 1.",
+                    "prompt": "Você joga dois dados e soma. Marque no quadro as casas com a soma escolhida. Qual é a chance de a soma NÃO dar esse número?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -2135,11 +2140,11 @@
                       },
                       "activity": {
                         "title": "Contar o que não acontece",
-                        "prompt": "Qual é a probabilidade de NÃO obter a soma indicada em dois dados? Compare contar diretamente com subtrair a chance do evento de 1.",
+                        "prompt": "Você joga dois dados e soma. Marque no quadro as casas com a soma escolhida. Qual é a chance de a soma NÃO dar esse número?",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                        "answerLabel": "Probabilidade (de 0 a 1)",
+                        "answerLabel": "Chance de não dar essa soma",
                         "answerHint": "Pode usar fração ou decimal com vírgula. Amostras diferentes podem produzir frequências diferentes.",
                         "inputSymbols": ["decimal", "fraction"]
                       },
@@ -2159,11 +2164,11 @@
                         },
                         "activity": {
                           "title": "Contar o que não acontece",
-                          "prompt": "Qual é a probabilidade de NÃO obter a soma indicada em dois dados? Compare contar diretamente com subtrair a chance do evento de 1.",
+                          "prompt": "Escolha outra soma e marque as casas dela. Qual é a chance de a soma NÃO dar esse número?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                          "answerLabel": "Probabilidade (de 0 a 1)",
+                          "answerLabel": "Chance de não dar essa soma",
                           "answerHint": "Pode usar fração ou decimal com vírgula. Amostras diferentes podem produzir frequências diferentes.",
                           "inputSymbols": ["decimal", "fraction"]
                         },
@@ -2246,7 +2251,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é a probabilidade de NÃO obter a soma indicada em dois dados? Compare contar diretamente com subtrair a chance do evento de 1.",
+                    "prompt": "Você joga dois dados e soma. Marque no quadro as casas com a soma escolhida. Qual é a chance de a soma NÃO dar esse número?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -2258,11 +2263,11 @@
                       },
                       "activity": {
                         "title": "Contar o que não acontece",
-                        "prompt": "Qual é a probabilidade de NÃO obter a soma indicada em dois dados? Compare contar diretamente com subtrair a chance do evento de 1.",
+                        "prompt": "Você joga dois dados e soma. Marque no quadro as casas com a soma escolhida. Qual é a chance de a soma NÃO dar esse número?",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                        "answerLabel": "Probabilidade (de 0 a 1)",
+                        "answerLabel": "Chance de não dar essa soma",
                         "answerHint": "Pode usar fração ou decimal com vírgula. Amostras diferentes podem produzir frequências diferentes.",
                         "inputSymbols": ["decimal", "fraction"]
                       },
@@ -2282,11 +2287,11 @@
                         },
                         "activity": {
                           "title": "Contar o que não acontece",
-                          "prompt": "Qual é a probabilidade de NÃO obter a soma indicada em dois dados? Compare contar diretamente com subtrair a chance do evento de 1.",
+                          "prompt": "Escolha outra soma e marque as casas dela. Qual é a chance de a soma NÃO dar esse número?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                          "answerLabel": "Probabilidade (de 0 a 1)",
+                          "answerLabel": "Chance de não dar essa soma",
                           "answerHint": "Pode usar fração ou decimal com vírgula. Amostras diferentes podem produzir frequências diferentes.",
                           "inputSymbols": ["decimal", "fraction"]
                         },
@@ -2358,7 +2363,7 @@
               },
               "status": "reviewed",
               "rationale": "Relaciona o evento e seu complementar e compara contagem direta com subtração de um.",
-              "objective": "Investigar a situação proposta: Qual é a probabilidade de NÃO obter a soma indicada em dois dados? Compare contar diretamente com subtrair a chance do evento de 1.",
+              "objective": "Investigar a situação proposta: Você joga dois dados e soma. Marque no quadro as casas com a soma escolhida. Qual é a chance de a soma NÃO dar esse número?",
               "prerequisites": [
                 "Distinguir um resultado possível de um evento e interpretar razão entre quantidades."
               ],
@@ -2393,7 +2398,7 @@
       "contentVersion": 3,
       "content": {
         "title": "Uma amostra não é uma promessa",
-        "description": "Probabilidade e simulação. Simule várias retiradas e compare a frequência observada com o modelo. Informe a probabilidade teórica de R; a amostra não precisa coincidir com ela.",
+        "description": "Probabilidade e simulação. Faça muitos sorteios e compare com a urna. Olhando só as fichas da urna, qual é a chance de sair vermelha?",
         "objectives": [
           {
             "key": "investigar",
@@ -2426,7 +2431,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Simule várias retiradas e compare a frequência observada com o modelo. Informe a probabilidade teórica de R; a amostra não precisa coincidir com ela.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
+        "startingInstructions": "Faça muitos sorteios e compare com a urna. Olhando só as fichas da urna, qual é a chance de sair vermelha?\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -2477,7 +2482,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Simule várias retiradas e compare a frequência observada com o modelo. Informe a probabilidade teórica de R; a amostra não precisa coincidir com ela.",
+                    "prompt": "Faça muitos sorteios e compare com a urna. Olhando só as fichas da urna, qual é a chance de sair vermelha?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -2489,11 +2494,11 @@
                       },
                       "activity": {
                         "title": "Uma amostra não é uma promessa",
-                        "prompt": "Simule várias retiradas e compare a frequência observada com o modelo. Informe a probabilidade teórica de R; a amostra não precisa coincidir com ela.",
+                        "prompt": "Faça muitos sorteios e compare com a urna. Olhando só as fichas da urna, qual é a chance de sair vermelha?",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                        "answerLabel": "Probabilidade (de 0 a 1)",
+                        "answerLabel": "Chance de vermelha",
                         "answerHint": "Use fração, decimal ou percentual: 1/2, 0,5 e 50% representam a mesma probabilidade.",
                         "inputSymbols": ["decimal", "fraction"]
                       },
@@ -2515,11 +2520,11 @@
                         },
                         "activity": {
                           "title": "Uma amostra não é uma promessa",
-                          "prompt": "Simule várias retiradas e compare a frequência observada com o modelo. Informe a probabilidade teórica de R; a amostra não precisa coincidir com ela.",
+                          "prompt": "Mude a urna e faça novos sorteios. Olhando só as fichas da urna, qual é a chance de sair vermelha?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                          "answerLabel": "Probabilidade (de 0 a 1)",
+                          "answerLabel": "Chance de vermelha",
                           "answerHint": "Use fração, decimal ou percentual: 1/2, 0,5 e 50% representam a mesma probabilidade.",
                           "inputSymbols": ["decimal", "fraction"]
                         },
@@ -2604,7 +2609,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Simule várias retiradas e compare a frequência observada com o modelo. Informe a probabilidade teórica de R; a amostra não precisa coincidir com ela.",
+                    "prompt": "Faça muitos sorteios e compare com a urna. Olhando só as fichas da urna, qual é a chance de sair vermelha?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -2616,11 +2621,11 @@
                       },
                       "activity": {
                         "title": "Uma amostra não é uma promessa",
-                        "prompt": "Simule várias retiradas e compare a frequência observada com o modelo. Informe a probabilidade teórica de R; a amostra não precisa coincidir com ela.",
+                        "prompt": "Faça muitos sorteios e compare com a urna. Olhando só as fichas da urna, qual é a chance de sair vermelha?",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                        "answerLabel": "Probabilidade (de 0 a 1)",
+                        "answerLabel": "Chance de vermelha",
                         "answerHint": "Use fração, decimal ou percentual: 1/2, 0,5 e 50% representam a mesma probabilidade.",
                         "inputSymbols": ["decimal", "fraction"]
                       },
@@ -2642,11 +2647,11 @@
                         },
                         "activity": {
                           "title": "Uma amostra não é uma promessa",
-                          "prompt": "Simule várias retiradas e compare a frequência observada com o modelo. Informe a probabilidade teórica de R; a amostra não precisa coincidir com ela.",
+                          "prompt": "Mude a urna e faça novos sorteios. Olhando só as fichas da urna, qual é a chance de sair vermelha?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                          "answerLabel": "Probabilidade (de 0 a 1)",
+                          "answerLabel": "Chance de vermelha",
                           "answerHint": "Use fração, decimal ou percentual: 1/2, 0,5 e 50% representam a mesma probabilidade.",
                           "inputSymbols": ["decimal", "fraction"]
                         },
@@ -2720,7 +2725,7 @@
               },
               "status": "reviewed",
               "rationale": "Compara um modelo teórico a resultados simulados sem confundir variação da amostra com mudança da chance.",
-              "objective": "Investigar a situação proposta: Simule várias retiradas e compare a frequência observada com o modelo. Informe a probabilidade teórica de R; a amostra não precisa coincidir com ela.",
+              "objective": "Investigar a situação proposta: Faça muitos sorteios e compare com a urna. Olhando só as fichas da urna, qual é a chance de sair vermelha?",
               "prerequisites": [
                 "Distinguir um resultado possível de um evento e interpretar razão entre quantidades."
               ],
@@ -2755,7 +2760,7 @@
       "contentVersion": 3,
       "content": {
         "title": "Quantidade esperada não é garantia",
-        "description": "Probabilidade e simulação. No número de rodadas indicado, quantas ocorrências da soma são esperadas em média pelo modelo? O valor esperado pode não ser inteiro e não precisa coincidir com a amostra.",
+        "description": "Probabilidade e simulação. Você joga dois dados várias rodadas. Marque as casas com a soma escolhida. Em quantas rodadas, em média, ela deve sair? A média pode ser uma fração.",
         "objectives": [
           {
             "key": "investigar",
@@ -2782,7 +2787,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "No número de rodadas indicado, quantas ocorrências da soma são esperadas em média pelo modelo? O valor esperado pode não ser inteiro e não precisa coincidir com a amostra.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
+        "startingInstructions": "Você joga dois dados várias rodadas. Marque as casas com a soma escolhida. Em quantas rodadas, em média, ela deve sair? A média pode ser uma fração.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -2833,7 +2838,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "No número de rodadas indicado, quantas ocorrências da soma são esperadas em média pelo modelo? O valor esperado pode não ser inteiro e não precisa coincidir com a amostra.",
+                    "prompt": "Você joga dois dados várias rodadas. Marque as casas com a soma escolhida. Em quantas rodadas, em média, ela deve sair? A média pode ser uma fração.",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -2845,11 +2850,11 @@
                       },
                       "activity": {
                         "title": "Quantidade esperada não é garantia",
-                        "prompt": "No número de rodadas indicado, quantas ocorrências da soma são esperadas em média pelo modelo? O valor esperado pode não ser inteiro e não precisa coincidir com a amostra.",
+                        "prompt": "Você joga dois dados várias rodadas. Marque as casas com a soma escolhida. Em quantas rodadas, em média, ela deve sair? A média pode ser uma fração.",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                        "answerLabel": "Quantidade esperada de ocorrências",
+                        "answerLabel": "Rodadas com essa soma, em média",
                         "answerHint": "Pode usar fração ou decimal com vírgula. Amostras diferentes podem produzir frequências diferentes.",
                         "inputSymbols": ["decimal", "fraction"]
                       },
@@ -2869,11 +2874,11 @@
                         },
                         "activity": {
                           "title": "Quantidade esperada não é garantia",
-                          "prompt": "No número de rodadas indicado, quantas ocorrências da soma são esperadas em média pelo modelo? O valor esperado pode não ser inteiro e não precisa coincidir com a amostra.",
+                          "prompt": "Escolha outra soma e outra quantidade de rodadas. Em quantas rodadas, em média, ela deve sair?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                          "answerLabel": "Quantidade esperada de ocorrências",
+                          "answerLabel": "Rodadas com essa soma, em média",
                           "answerHint": "Pode usar fração ou decimal com vírgula. Amostras diferentes podem produzir frequências diferentes.",
                           "inputSymbols": ["decimal", "fraction"]
                         },
@@ -2956,7 +2961,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "No número de rodadas indicado, quantas ocorrências da soma são esperadas em média pelo modelo? O valor esperado pode não ser inteiro e não precisa coincidir com a amostra.",
+                    "prompt": "Você joga dois dados várias rodadas. Marque as casas com a soma escolhida. Em quantas rodadas, em média, ela deve sair? A média pode ser uma fração.",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -2968,11 +2973,11 @@
                       },
                       "activity": {
                         "title": "Quantidade esperada não é garantia",
-                        "prompt": "No número de rodadas indicado, quantas ocorrências da soma são esperadas em média pelo modelo? O valor esperado pode não ser inteiro e não precisa coincidir com a amostra.",
+                        "prompt": "Você joga dois dados várias rodadas. Marque as casas com a soma escolhida. Em quantas rodadas, em média, ela deve sair? A média pode ser uma fração.",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                        "answerLabel": "Quantidade esperada de ocorrências",
+                        "answerLabel": "Rodadas com essa soma, em média",
                         "answerHint": "Pode usar fração ou decimal com vírgula. Amostras diferentes podem produzir frequências diferentes.",
                         "inputSymbols": ["decimal", "fraction"]
                       },
@@ -2992,11 +2997,11 @@
                         },
                         "activity": {
                           "title": "Quantidade esperada não é garantia",
-                          "prompt": "No número de rodadas indicado, quantas ocorrências da soma são esperadas em média pelo modelo? O valor esperado pode não ser inteiro e não precisa coincidir com a amostra.",
+                          "prompt": "Escolha outra soma e outra quantidade de rodadas. Em quantas rodadas, em média, ela deve sair?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                          "answerLabel": "Quantidade esperada de ocorrências",
+                          "answerLabel": "Rodadas com essa soma, em média",
                           "answerHint": "Pode usar fração ou decimal com vírgula. Amostras diferentes podem produzir frequências diferentes.",
                           "inputSymbols": ["decimal", "fraction"]
                         },
@@ -3068,7 +3073,7 @@
               },
               "status": "reviewed",
               "rationale": "Relaciona número de ensaios e probabilidade teórica e distingue expectativa média de resultado garantido.",
-              "objective": "Investigar a situação proposta: No número de rodadas indicado, quantas ocorrências da soma são esperadas em média pelo modelo? O valor esperado pode não ser inteiro e não precisa coincidir com a amostra.",
+              "objective": "Investigar a situação proposta: Você joga dois dados várias rodadas. Marque as casas com a soma escolhida. Em quantas rodadas, em média, ela deve sair? A média pode ser uma fração.",
               "prerequisites": [
                 "Distinguir um resultado possível de um evento e interpretar razão entre quantidades."
               ],
@@ -3103,7 +3108,7 @@
       "contentVersion": 3,
       "content": {
         "title": "A segunda retirada depende da primeira?",
-        "description": "Probabilidade e simulação. Qual é a probabilidade de duas R seguidas? Compare retirar com reposição e sem reposição. As fichas são distinguidas por número.",
+        "description": "Probabilidade e simulação. Você tira duas fichas, uma depois da outra. Escolha se a primeira volta para a urna. Qual é a chance de as duas serem vermelhas?",
         "objectives": [
           {
             "key": "investigar",
@@ -3130,7 +3135,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Qual é a probabilidade de duas R seguidas? Compare retirar com reposição e sem reposição. As fichas são distinguidas por número.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
+        "startingInstructions": "Você tira duas fichas, uma depois da outra. Escolha se a primeira volta para a urna. Qual é a chance de as duas serem vermelhas?\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -3181,7 +3186,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é a probabilidade de duas R seguidas? Compare retirar com reposição e sem reposição. As fichas são distinguidas por número.",
+                    "prompt": "Você tira duas fichas, uma depois da outra. Escolha se a primeira volta para a urna. Qual é a chance de as duas serem vermelhas?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -3193,11 +3198,11 @@
                       },
                       "activity": {
                         "title": "A segunda retirada depende da primeira?",
-                        "prompt": "Qual é a probabilidade de duas R seguidas? Compare retirar com reposição e sem reposição. As fichas são distinguidas por número.",
+                        "prompt": "Você tira duas fichas, uma depois da outra. Escolha se a primeira volta para a urna. Qual é a chance de as duas serem vermelhas?",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                        "answerLabel": "Probabilidade (de 0 a 1)",
+                        "answerLabel": "Chance de duas vermelhas",
                         "answerHint": "Use fração, decimal ou percentual: 1/2, 0,5 e 50% representam a mesma probabilidade.",
                         "inputSymbols": ["decimal", "fraction"]
                       },
@@ -3219,11 +3224,11 @@
                         },
                         "activity": {
                           "title": "A segunda retirada depende da primeira?",
-                          "prompt": "Qual é a probabilidade de duas R seguidas? Compare retirar com reposição e sem reposição. As fichas são distinguidas por número.",
+                          "prompt": "Mude a urna, ou se a ficha volta. Qual é a chance de as duas serem vermelhas?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                          "answerLabel": "Probabilidade (de 0 a 1)",
+                          "answerLabel": "Chance de duas vermelhas",
                           "answerHint": "Use fração, decimal ou percentual: 1/2, 0,5 e 50% representam a mesma probabilidade.",
                           "inputSymbols": ["decimal", "fraction"]
                         },
@@ -3308,7 +3313,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é a probabilidade de duas R seguidas? Compare retirar com reposição e sem reposição. As fichas são distinguidas por número.",
+                    "prompt": "Você tira duas fichas, uma depois da outra. Escolha se a primeira volta para a urna. Qual é a chance de as duas serem vermelhas?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -3320,11 +3325,11 @@
                       },
                       "activity": {
                         "title": "A segunda retirada depende da primeira?",
-                        "prompt": "Qual é a probabilidade de duas R seguidas? Compare retirar com reposição e sem reposição. As fichas são distinguidas por número.",
+                        "prompt": "Você tira duas fichas, uma depois da outra. Escolha se a primeira volta para a urna. Qual é a chance de as duas serem vermelhas?",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                        "answerLabel": "Probabilidade (de 0 a 1)",
+                        "answerLabel": "Chance de duas vermelhas",
                         "answerHint": "Use fração, decimal ou percentual: 1/2, 0,5 e 50% representam a mesma probabilidade.",
                         "inputSymbols": ["decimal", "fraction"]
                       },
@@ -3346,11 +3351,11 @@
                         },
                         "activity": {
                           "title": "A segunda retirada depende da primeira?",
-                          "prompt": "Qual é a probabilidade de duas R seguidas? Compare retirar com reposição e sem reposição. As fichas são distinguidas por número.",
+                          "prompt": "Mude a urna, ou se a ficha volta. Qual é a chance de as duas serem vermelhas?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                          "answerLabel": "Probabilidade (de 0 a 1)",
+                          "answerLabel": "Chance de duas vermelhas",
                           "answerHint": "Use fração, decimal ou percentual: 1/2, 0,5 e 50% representam a mesma probabilidade.",
                           "inputSymbols": ["decimal", "fraction"]
                         },
@@ -3424,7 +3429,7 @@
               },
               "status": "reviewed",
               "rationale": "Coordena a primeira e a segunda retirada e compara a mudança do denominador com ou sem reposição.",
-              "objective": "Investigar a situação proposta: Qual é a probabilidade de duas R seguidas? Compare retirar com reposição e sem reposição. As fichas são distinguidas por número.",
+              "objective": "Investigar a situação proposta: Você tira duas fichas, uma depois da outra. Escolha se a primeira volta para a urna. Qual é a chance de as duas serem vermelhas?",
               "prerequisites": [
                 "Distinguir um resultado possível de um evento e interpretar razão entre quantidades."
               ],
@@ -3459,7 +3464,7 @@
       "contentVersion": 3,
       "content": {
         "title": "Uma exceção entre primos e ímpares",
-        "description": "Lógica, argumentos e provas. Encontre um contraexemplo da afirmação indicada e informe n. Confira tanto a hipótese quanto a conclusão; um caso fora da hipótese não é contraexemplo. Afirmação: todo inteiro positivo ímpar é primo.",
+        "description": "Lógica, argumentos e provas. A frase diz: “Todo número ímpar é primo”. Ela é falsa. Ache um número que mostra isso: ele precisa ser ímpar e não ser primo.",
         "objectives": [
           {
             "key": "investigar",
@@ -3486,7 +3491,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Encontre um contraexemplo da afirmação indicada e informe n. Confira tanto a hipótese quanto a conclusão; um caso fora da hipótese não é contraexemplo. Afirmação: todo inteiro positivo ímpar é primo.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
+        "startingInstructions": "A frase diz: “Todo número ímpar é primo”. Ela é falsa. Ache um número que mostra isso: ele precisa ser ímpar e não ser primo.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -3537,7 +3542,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Encontre um contraexemplo da afirmação indicada e informe n. Confira tanto a hipótese quanto a conclusão; um caso fora da hipótese não é contraexemplo. Afirmação: todo inteiro positivo ímpar é primo.",
+                    "prompt": "A frase diz: “Todo número ímpar é primo”. Ela é falsa. Ache um número que mostra isso: ele precisa ser ímpar e não ser primo.",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -3549,11 +3554,11 @@
                       },
                       "activity": {
                         "title": "Uma exceção entre primos e ímpares",
-                        "prompt": "Encontre um contraexemplo da afirmação indicada e informe n. Confira tanto a hipótese quanto a conclusão; um caso fora da hipótese não é contraexemplo. Afirmação: todo inteiro positivo ímpar é primo.",
+                        "prompt": "A frase diz: “Todo número ímpar é primo”. Ela é falsa. Ache um número que mostra isso: ele precisa ser ímpar e não ser primo.",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                        "answerLabel": "Valor de n"
+                        "answerLabel": "Número que mostra que a frase é falsa"
                       },
                       "initialState": {
                         "kind": "counterexample",
@@ -3568,11 +3573,11 @@
                         },
                         "activity": {
                           "title": "Uma exceção entre primos e ímpares",
-                          "prompt": "Encontre um contraexemplo da afirmação indicada e informe n. Confira tanto a hipótese quanto a conclusão; um caso fora da hipótese não é contraexemplo. Afirmação: todo número primo é ímpar.",
+                          "prompt": "A frase diz: “Todo número primo é ímpar”. Ela é falsa. Ache um número que mostra isso: ele precisa ser primo e não ser ímpar.",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                          "answerLabel": "Valor de n"
+                          "answerLabel": "Número que mostra que a frase é falsa"
                         },
                         "initialState": {
                           "kind": "counterexample",
@@ -3650,7 +3655,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Encontre um contraexemplo da afirmação indicada e informe n. Confira tanto a hipótese quanto a conclusão; um caso fora da hipótese não é contraexemplo. Afirmação: todo inteiro positivo ímpar é primo.",
+                    "prompt": "A frase diz: “Todo número ímpar é primo”. Ela é falsa. Ache um número que mostra isso: ele precisa ser ímpar e não ser primo.",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -3662,11 +3667,11 @@
                       },
                       "activity": {
                         "title": "Uma exceção entre primos e ímpares",
-                        "prompt": "Encontre um contraexemplo da afirmação indicada e informe n. Confira tanto a hipótese quanto a conclusão; um caso fora da hipótese não é contraexemplo. Afirmação: todo inteiro positivo ímpar é primo.",
+                        "prompt": "A frase diz: “Todo número ímpar é primo”. Ela é falsa. Ache um número que mostra isso: ele precisa ser ímpar e não ser primo.",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                        "answerLabel": "Valor de n"
+                        "answerLabel": "Número que mostra que a frase é falsa"
                       },
                       "initialState": {
                         "kind": "counterexample",
@@ -3681,11 +3686,11 @@
                         },
                         "activity": {
                           "title": "Uma exceção entre primos e ímpares",
-                          "prompt": "Encontre um contraexemplo da afirmação indicada e informe n. Confira tanto a hipótese quanto a conclusão; um caso fora da hipótese não é contraexemplo. Afirmação: todo número primo é ímpar.",
+                          "prompt": "A frase diz: “Todo número primo é ímpar”. Ela é falsa. Ache um número que mostra isso: ele precisa ser primo e não ser ímpar.",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                          "answerLabel": "Valor de n"
+                          "answerLabel": "Número que mostra que a frase é falsa"
                         },
                         "initialState": {
                           "kind": "counterexample",
@@ -3752,7 +3757,7 @@
               },
               "status": "reviewed",
               "rationale": "Coordena hipótese e conclusão para selecionar uma exceção válida, sem usar casos fora do domínio da afirmação.",
-              "objective": "Investigar a situação proposta: Encontre um contraexemplo da afirmação indicada e informe n. Confira tanto a hipótese quanto a conclusão; um caso fora da hipótese não é contraexemplo. Afirmação: todo inteiro positivo ímpar é primo.",
+              "objective": "Investigar a situação proposta: A frase diz: “Todo número ímpar é primo”. Ela é falsa. Ache um número que mostra isso: ele precisa ser ímpar e não ser primo.",
               "prerequisites": [
                 "Compreender as pistas ou hipóteses fornecidas e distinguir uma afirmação de sua negação."
               ],
@@ -3787,7 +3792,7 @@
       "contentVersion": 3,
       "content": {
         "title": "Quando uma implicação falha?",
-        "description": "Lógica, argumentos e provas. P significa “o número é múltiplo de 4” e Q “o número é par”. Na linha selecionada, a frase lógica P → Q é verdadeira ou falsa? A tabela estuda a forma da frase; algumas linhas não correspondem a um inteiro real com essas propriedades.",
+        "description": "Lógica, argumentos e provas. Regra do clube: quem tem crachá azul pode entrar na oficina. Toque em uma pessoa e leia o que aconteceu. A regra foi cumprida?",
         "objectives": [
           {
             "key": "investigar",
@@ -3814,7 +3819,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "P significa “o número é múltiplo de 4” e Q “o número é par”. Na linha selecionada, a frase lógica P → Q é verdadeira ou falsa? A tabela estuda a forma da frase; algumas linhas não correspondem a um inteiro real com essas propriedades.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
+        "startingInstructions": "Regra do clube: quem tem crachá azul pode entrar na oficina. Toque em uma pessoa e leia o que aconteceu. A regra foi cumprida?\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -3865,7 +3870,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "P significa “o número é múltiplo de 4” e Q “o número é par”. Na linha selecionada, a frase lógica P → Q é verdadeira ou falsa? A tabela estuda a forma da frase; algumas linhas não correspondem a um inteiro real com essas propriedades.",
+                    "prompt": "Regra do clube: quem tem crachá azul pode entrar na oficina. Toque em uma pessoa e leia o que aconteceu. A regra foi cumprida?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -3877,11 +3882,11 @@
                       },
                       "activity": {
                         "title": "Quando uma implicação falha?",
-                        "prompt": "P significa “o número é múltiplo de 4” e Q “o número é par”. Na linha selecionada, a frase lógica P → Q é verdadeira ou falsa? A tabela estuda a forma da frase; algumas linhas não correspondem a um inteiro real com essas propriedades.",
+                        "prompt": "Regra do clube: quem tem crachá azul pode entrar na oficina. Toque em uma pessoa e leia o que aconteceu. A regra foi cumprida?",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                        "answerLabel": "Sua conclusão",
+                        "answerLabel": "A regra foi",
                         "choices": ["Verdadeiro", "Falso"]
                       },
                       "initialState": {
@@ -3899,11 +3904,11 @@
                         },
                         "activity": {
                           "title": "Quando uma implicação falha?",
-                          "prompt": "P significa “o número é múltiplo de 4” e Q “o número é par”. Na linha selecionada, a frase lógica P → Q é verdadeira ou falsa? A tabela estuda a forma da frase; algumas linhas não correspondem a um inteiro real com essas propriedades.",
+                          "prompt": "Toque em outra pessoa do clube. A regra do crachá azul foi cumprida?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                          "answerLabel": "Sua conclusão",
+                          "answerLabel": "A regra foi",
                           "choices": ["Verdadeiro", "Falso"]
                         },
                         "initialState": {
@@ -3984,7 +3989,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "P significa “o número é múltiplo de 4” e Q “o número é par”. Na linha selecionada, a frase lógica P → Q é verdadeira ou falsa? A tabela estuda a forma da frase; algumas linhas não correspondem a um inteiro real com essas propriedades.",
+                    "prompt": "Regra do clube: quem tem crachá azul pode entrar na oficina. Toque em uma pessoa e leia o que aconteceu. A regra foi cumprida?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -3996,11 +4001,11 @@
                       },
                       "activity": {
                         "title": "Quando uma implicação falha?",
-                        "prompt": "P significa “o número é múltiplo de 4” e Q “o número é par”. Na linha selecionada, a frase lógica P → Q é verdadeira ou falsa? A tabela estuda a forma da frase; algumas linhas não correspondem a um inteiro real com essas propriedades.",
+                        "prompt": "Regra do clube: quem tem crachá azul pode entrar na oficina. Toque em uma pessoa e leia o que aconteceu. A regra foi cumprida?",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                        "answerLabel": "Sua conclusão",
+                        "answerLabel": "A regra foi",
                         "choices": ["Verdadeiro", "Falso"]
                       },
                       "initialState": {
@@ -4018,11 +4023,11 @@
                         },
                         "activity": {
                           "title": "Quando uma implicação falha?",
-                          "prompt": "P significa “o número é múltiplo de 4” e Q “o número é par”. Na linha selecionada, a frase lógica P → Q é verdadeira ou falsa? A tabela estuda a forma da frase; algumas linhas não correspondem a um inteiro real com essas propriedades.",
+                          "prompt": "Toque em outra pessoa do clube. A regra do crachá azul foi cumprida?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                          "answerLabel": "Sua conclusão",
+                          "answerLabel": "A regra foi",
                           "choices": ["Verdadeiro", "Falso"]
                         },
                         "initialState": {
@@ -4092,7 +4097,7 @@
               },
               "status": "reviewed",
               "rationale": "Distingue a forma lógica de uma afirmação das combinações que podem ocorrer no contexto numérico.",
-              "objective": "Investigar a situação proposta: P significa “o número é múltiplo de 4” e Q “o número é par”. Na linha selecionada, a frase lógica P → Q é verdadeira ou falsa? A tabela estuda a forma da frase; algumas linhas não correspondem a um inteiro real com essas propriedades.",
+              "objective": "Investigar a situação proposta: Regra do clube: quem tem crachá azul pode entrar na oficina. Toque em uma pessoa e leia o que aconteceu. A regra foi cumprida?",
               "prerequisites": [
                 "Compreender as pistas ou hipóteses fornecidas e distinguir uma afirmação de sua negação."
               ],
@@ -4127,7 +4132,7 @@
       "contentVersion": 3,
       "content": {
         "title": "Negar com uma testemunha",
-        "description": "Lógica, argumentos e provas. Afirmação: “Todo natural par é múltiplo de 4”. Encontre um par que não é múltiplo de 4 e informe esse número.",
+        "description": "Lógica, argumentos e provas. A frase diz: “Todo número par é múltiplo de 4”. Ela é falsa. Ache um número que mostra isso: ele precisa ser par e não ser múltiplo de 4.",
         "objectives": [
           {
             "key": "investigar",
@@ -4160,7 +4165,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Afirmação: “Todo natural par é múltiplo de 4”. Encontre um par que não é múltiplo de 4 e informe esse número.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
+        "startingInstructions": "A frase diz: “Todo número par é múltiplo de 4”. Ela é falsa. Ache um número que mostra isso: ele precisa ser par e não ser múltiplo de 4.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -4211,7 +4216,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Afirmação: “Todo natural par é múltiplo de 4”. Encontre um par que não é múltiplo de 4 e informe esse número.",
+                    "prompt": "A frase diz: “Todo número par é múltiplo de 4”. Ela é falsa. Ache um número que mostra isso: ele precisa ser par e não ser múltiplo de 4.",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -4223,11 +4228,11 @@
                       },
                       "activity": {
                         "title": "Negar com uma testemunha",
-                        "prompt": "Afirmação: “Todo natural par é múltiplo de 4”. Encontre um par que não é múltiplo de 4 e informe esse número.",
+                        "prompt": "A frase diz: “Todo número par é múltiplo de 4”. Ela é falsa. Ache um número que mostra isso: ele precisa ser par e não ser múltiplo de 4.",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                        "answerLabel": "Valor de n"
+                        "answerLabel": "Número que mostra que a frase é falsa"
                       },
                       "initialState": {
                         "kind": "counterexample",
@@ -4242,11 +4247,11 @@
                         },
                         "activity": {
                           "title": "Negar com uma testemunha",
-                          "prompt": "Afirmação: “Todo natural par é múltiplo de 4”. Encontre um par que não é múltiplo de 4 e informe esse número.",
+                          "prompt": "Ache outro número que mostra que a frase “todo número par é múltiplo de 4” é falsa.",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                          "answerLabel": "Valor de n"
+                          "answerLabel": "Número que mostra que a frase é falsa"
                         },
                         "initialState": {
                           "kind": "counterexample",
@@ -4324,7 +4329,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Afirmação: “Todo natural par é múltiplo de 4”. Encontre um par que não é múltiplo de 4 e informe esse número.",
+                    "prompt": "A frase diz: “Todo número par é múltiplo de 4”. Ela é falsa. Ache um número que mostra isso: ele precisa ser par e não ser múltiplo de 4.",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -4336,11 +4341,11 @@
                       },
                       "activity": {
                         "title": "Negar com uma testemunha",
-                        "prompt": "Afirmação: “Todo natural par é múltiplo de 4”. Encontre um par que não é múltiplo de 4 e informe esse número.",
+                        "prompt": "A frase diz: “Todo número par é múltiplo de 4”. Ela é falsa. Ache um número que mostra isso: ele precisa ser par e não ser múltiplo de 4.",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                        "answerLabel": "Valor de n"
+                        "answerLabel": "Número que mostra que a frase é falsa"
                       },
                       "initialState": {
                         "kind": "counterexample",
@@ -4355,11 +4360,11 @@
                         },
                         "activity": {
                           "title": "Negar com uma testemunha",
-                          "prompt": "Afirmação: “Todo natural par é múltiplo de 4”. Encontre um par que não é múltiplo de 4 e informe esse número.",
+                          "prompt": "Ache outro número que mostra que a frase “todo número par é múltiplo de 4” é falsa.",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                          "answerLabel": "Valor de n"
+                          "answerLabel": "Número que mostra que a frase é falsa"
                         },
                         "initialState": {
                           "kind": "counterexample",
@@ -4426,7 +4431,7 @@
               },
               "status": "reviewed",
               "rationale": "Produz uma testemunha que satisfaz a hipótese e viola a conclusão, coordenando duas condições numéricas.",
-              "objective": "Investigar a situação proposta: Afirmação: “Todo natural par é múltiplo de 4”. Encontre um par que não é múltiplo de 4 e informe esse número.",
+              "objective": "Investigar a situação proposta: A frase diz: “Todo número par é múltiplo de 4”. Ela é falsa. Ache um número que mostra isso: ele precisa ser par e não ser múltiplo de 4.",
               "prerequisites": [
                 "Compreender as pistas ou hipóteses fornecidas e distinguir uma afirmação de sua negação."
               ],
@@ -4461,7 +4466,7 @@
       "contentVersion": 3,
       "content": {
         "title": "Quem vem antes?",
-        "description": "Lógica, argumentos e provas. Troque os bichos de lugar até a fila respeitar todas as pistas. Quem fica no meio?",
+        "description": "Lógica, argumentos e provas. Cinco amigos correram. Troque os lugares até a chegada seguir as 4 pistas. Quem chegou em 3º lugar?",
         "objectives": [
           {
             "key": "investigar",
@@ -4494,7 +4499,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Troque os bichos de lugar até a fila respeitar todas as pistas. Quem fica no meio?\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
+        "startingInstructions": "Cinco amigos correram. Troque os lugares até a chegada seguir as 4 pistas. Quem chegou em 3º lugar?\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -4505,7 +4510,7 @@
           "Uma previsão diferente do resultado é parte da investigação. Pergunte o que mudou e dê tempo para testar outra ideia; o registro de apoio não reduz o valor da participação."
         ],
         "professionalGuidance": [
-          "Habilidade de referência: Lógica e argumentos. O ano inicial é o 6º ano, escolhido a partir dos vínculos curriculares reais da fonte. O editor permite adaptar o ano e as montagens.",
+          "Habilidade de referência: Lógica e argumentos. O ano inicial é o 6º ano, escolhido a partir dos vínculos curriculares reais da fonte. O editor permite adaptar o ano e as montagens. Esta versão usa o ano 8 do laboratório, que traz o caso próprio do Inventor, com mais condições.",
           "A conclusão registra a investigação. Explicações abertas não recebem nota automática nem comprovação de domínio; use as rubricas dos dois casos para conversar sobre o raciocínio.",
           "Na prática, o aluno pode observar medidas produzidas pela ferramenta. Em avaliação, resultados derivados ficam ocultos até o encerramento; os dados e os controles de construção continuam disponíveis.",
           "Faixa, área e mediação são propostas editoriais, separadas das permissões. Revise os textos, as rubricas e a adequação à turma antes de publicar; nenhuma referência BNCC foi inferida."
@@ -4545,50 +4550,48 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Troque os bichos de lugar até a fila respeitar todas as pistas. Quem fica no meio?",
+                    "prompt": "Cinco amigos correram. Troque os lugares até a chegada seguir as 4 pistas. Quem chegou em 3º lugar?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
                       "launch": {
                         "family": "L15",
                         "mode": "pistas-com-desenho",
-                        "grade": 6,
+                        "grade": 8,
                         "variant": 0
                       },
                       "activity": {
                         "title": "Quem vem antes?",
-                        "prompt": "Troque os bichos de lugar até a fila respeitar todas as pistas. Quem fica no meio?",
+                        "prompt": "Cinco amigos correram. Troque os lugares até a chegada seguir as 4 pistas. Quem chegou em 3º lugar?",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                        "answerLabel": "Sua conclusão",
-                        "choices": ["Gato", "Panda", "Raposa"]
+                        "answerLabel": "Quem chegou em 3º lugar",
+                        "choices": ["Debinha", "Dedé", "Helena", "Júlio", "Zappy"]
                       },
                       "initialState": {
                         "kind": "order",
-                        "order": ["Raposa", "Panda", "Gato"],
-                        "eliminated": []
+                        "order": ["Debinha", "Dedé", "Helena", "Júlio", "Zappy"]
                       },
                       "transfer": {
                         "launch": {
                           "family": "L15",
                           "mode": "pistas-com-desenho",
-                          "grade": 6,
+                          "grade": 8,
                           "variant": 1
                         },
                         "activity": {
                           "title": "Quem vem antes?",
-                          "prompt": "Troque os bichos de lugar até a fila respeitar todas as pistas. Quem fica no meio?",
+                          "prompt": "As pistas mudaram. Troque os lugares até a chegada seguir as 4 pistas. Quem chegou em 3º lugar?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                          "answerLabel": "Sua conclusão",
-                          "choices": ["Gato", "Panda", "Raposa"]
+                          "answerLabel": "Quem chegou em 3º lugar",
+                          "choices": ["Debinha", "Dedé", "Helena", "Júlio", "Zappy"]
                         },
                         "initialState": {
                           "kind": "order",
-                          "order": ["Panda", "Gato", "Raposa"],
-                          "eliminated": []
+                          "order": ["Helena", "Debinha", "Zappy", "Dedé", "Júlio"]
                         }
                       }
                     },
@@ -4596,14 +4599,14 @@
                       "engineVersion": "missao-saber-labs-e26917c-v1",
                       "explanation": "Sua investigação foi registrada. Compare a montagem e o novo caso com os pontos para reflexão.",
                       "rubric": [
-                        "Respeitar todas as pistas ou hipóteses",
-                        "Distinguir um caso de uma afirmação universal",
-                        "Justificar a conclusão"
+                        "Seguir as quatro pistas ao mesmo tempo",
+                        "Usar cada pista para tirar lugares",
+                        "Mostrar que só uma ordem serve"
                       ],
                       "transferRubric": [
-                        "Respeitar todas as pistas ou hipóteses",
-                        "Distinguir um caso de uma afirmação universal",
-                        "Justificar a conclusão"
+                        "Seguir as quatro pistas ao mesmo tempo",
+                        "Usar cada pista para tirar lugares",
+                        "Mostrar que só uma ordem serve"
                       ]
                     },
                     "provenance": {
@@ -4662,50 +4665,48 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Troque os bichos de lugar até a fila respeitar todas as pistas. Quem fica no meio?",
+                    "prompt": "Cinco amigos correram. Troque os lugares até a chegada seguir as 4 pistas. Quem chegou em 3º lugar?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
                       "launch": {
                         "family": "L15",
                         "mode": "pistas-com-desenho",
-                        "grade": 6,
+                        "grade": 8,
                         "variant": 0
                       },
                       "activity": {
                         "title": "Quem vem antes?",
-                        "prompt": "Troque os bichos de lugar até a fila respeitar todas as pistas. Quem fica no meio?",
+                        "prompt": "Cinco amigos correram. Troque os lugares até a chegada seguir as 4 pistas. Quem chegou em 3º lugar?",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                        "answerLabel": "Sua conclusão",
-                        "choices": ["Gato", "Panda", "Raposa"]
+                        "answerLabel": "Quem chegou em 3º lugar",
+                        "choices": ["Debinha", "Dedé", "Helena", "Júlio", "Zappy"]
                       },
                       "initialState": {
                         "kind": "order",
-                        "order": ["Raposa", "Panda", "Gato"],
-                        "eliminated": []
+                        "order": ["Debinha", "Dedé", "Helena", "Júlio", "Zappy"]
                       },
                       "transfer": {
                         "launch": {
                           "family": "L15",
                           "mode": "pistas-com-desenho",
-                          "grade": 6,
+                          "grade": 8,
                           "variant": 1
                         },
                         "activity": {
                           "title": "Quem vem antes?",
-                          "prompt": "Troque os bichos de lugar até a fila respeitar todas as pistas. Quem fica no meio?",
+                          "prompt": "As pistas mudaram. Troque os lugares até a chegada seguir as 4 pistas. Quem chegou em 3º lugar?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                          "answerLabel": "Sua conclusão",
-                          "choices": ["Gato", "Panda", "Raposa"]
+                          "answerLabel": "Quem chegou em 3º lugar",
+                          "choices": ["Debinha", "Dedé", "Helena", "Júlio", "Zappy"]
                         },
                         "initialState": {
                           "kind": "order",
-                          "order": ["Panda", "Gato", "Raposa"],
-                          "eliminated": []
+                          "order": ["Helena", "Debinha", "Zappy", "Dedé", "Júlio"]
                         }
                       }
                     },
@@ -4713,14 +4714,14 @@
                       "engineVersion": "missao-saber-labs-e26917c-v1",
                       "explanation": "Sua investigação foi registrada. Compare a montagem e o novo caso com os pontos para reflexão.",
                       "rubric": [
-                        "Respeitar todas as pistas ou hipóteses",
-                        "Distinguir um caso de uma afirmação universal",
-                        "Justificar a conclusão"
+                        "Seguir as quatro pistas ao mesmo tempo",
+                        "Usar cada pista para tirar lugares",
+                        "Mostrar que só uma ordem serve"
                       ],
                       "transferRubric": [
-                        "Respeitar todas as pistas ou hipóteses",
-                        "Distinguir um caso de uma afirmação universal",
-                        "Justificar a conclusão"
+                        "Seguir as quatro pistas ao mesmo tempo",
+                        "Usar cada pista para tirar lugares",
+                        "Mostrar que só uma ordem serve"
                       ]
                     },
                     "provenance": {
@@ -4768,7 +4769,7 @@
               },
               "status": "reviewed",
               "rationale": "Combina pistas de posição e ajusta uma fila para satisfazê-las simultaneamente.",
-              "objective": "Investigar a situação proposta: Troque os bichos de lugar até a fila respeitar todas as pistas. Quem fica no meio?",
+              "objective": "Investigar a situação proposta: Cinco amigos correram. Troque os lugares até a chegada seguir as 4 pistas. Quem chegou em 3º lugar?",
               "prerequisites": [
                 "Compreender as pistas ou hipóteses fornecidas e distinguir uma afirmação de sua negação."
               ],
@@ -4803,7 +4804,7 @@
       "contentVersion": 3,
       "content": {
         "title": "Eliminar com uma razão",
-        "description": "Lógica, argumentos e provas. Use as pistas para eliminar filas impossíveis. Monte uma fila que satisfaça todas elas e indique quem fica no meio.",
+        "description": "Lógica, argumentos e provas. Cinco amigos estão numa fila. Troque os lugares até a fila seguir as 4 pistas. Quem está no meio?",
         "objectives": [
           {
             "key": "investigar",
@@ -4830,7 +4831,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Use as pistas para eliminar filas impossíveis. Monte uma fila que satisfaça todas elas e indique quem fica no meio.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
+        "startingInstructions": "Cinco amigos estão numa fila. Troque os lugares até a fila seguir as 4 pistas. Quem está no meio?\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -4841,7 +4842,7 @@
           "Uma previsão diferente do resultado é parte da investigação. Pergunte o que mudou e dê tempo para testar outra ideia; o registro de apoio não reduz o valor da participação."
         ],
         "professionalGuidance": [
-          "Habilidade de referência: Lógica e argumentos. O ano inicial é o 7º ano, escolhido a partir dos vínculos curriculares reais da fonte. O editor permite adaptar o ano e as montagens.",
+          "Habilidade de referência: Lógica e argumentos. O ano inicial é o 7º ano, escolhido a partir dos vínculos curriculares reais da fonte. O editor permite adaptar o ano e as montagens. Esta versão usa o ano 8 do laboratório, que traz o caso próprio do Inventor, com mais condições.",
           "A conclusão registra a investigação. Explicações abertas não recebem nota automática nem comprovação de domínio; use as rubricas dos dois casos para conversar sobre o raciocínio.",
           "Na prática, o aluno pode observar medidas produzidas pela ferramenta. Em avaliação, resultados derivados ficam ocultos até o encerramento; os dados e os controles de construção continuam disponíveis.",
           "Faixa, área e mediação são propostas editoriais, separadas das permissões. Revise os textos, as rubricas e a adequação à turma antes de publicar; nenhuma referência BNCC foi inferida."
@@ -4881,50 +4882,48 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Use as pistas para eliminar filas impossíveis. Monte uma fila que satisfaça todas elas e indique quem fica no meio.",
+                    "prompt": "Cinco amigos estão numa fila. Troque os lugares até a fila seguir as 4 pistas. Quem está no meio?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
                       "launch": {
                         "family": "L15",
                         "mode": "pistas-e-eliminacao",
-                        "grade": 7,
+                        "grade": 8,
                         "variant": 0
                       },
                       "activity": {
                         "title": "Eliminar com uma razão",
-                        "prompt": "Use as pistas para eliminar filas impossíveis. Monte uma fila que satisfaça todas elas e indique quem fica no meio.",
+                        "prompt": "Cinco amigos estão numa fila. Troque os lugares até a fila seguir as 4 pistas. Quem está no meio?",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                        "answerLabel": "Sua conclusão",
-                        "choices": ["Gato", "Panda", "Raposa"]
+                        "answerLabel": "Quem está no meio",
+                        "choices": ["Debinha", "Dedé", "Helena", "Júlio", "Zappy"]
                       },
                       "initialState": {
                         "kind": "order",
-                        "order": ["Raposa", "Panda", "Gato"],
-                        "eliminated": []
+                        "order": ["Dedé", "Júlio", "Debinha", "Helena", "Zappy"]
                       },
                       "transfer": {
                         "launch": {
                           "family": "L15",
                           "mode": "pistas-e-eliminacao",
-                          "grade": 7,
+                          "grade": 8,
                           "variant": 1
                         },
                         "activity": {
                           "title": "Eliminar com uma razão",
-                          "prompt": "Use as pistas para eliminar filas impossíveis. Monte uma fila que satisfaça todas elas e indique quem fica no meio.",
+                          "prompt": "Agora as pistas são outras. Monte a fila de novo. Quem está no meio?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                          "answerLabel": "Sua conclusão",
-                          "choices": ["Gato", "Panda", "Raposa"]
+                          "answerLabel": "Quem está no meio",
+                          "choices": ["Debinha", "Dedé", "Helena", "Júlio", "Zappy"]
                         },
                         "initialState": {
                           "kind": "order",
-                          "order": ["Panda", "Gato", "Raposa"],
-                          "eliminated": []
+                          "order": ["Dedé", "Helena", "Zappy", "Debinha", "Júlio"]
                         }
                       }
                     },
@@ -4932,14 +4931,14 @@
                       "engineVersion": "missao-saber-labs-e26917c-v1",
                       "explanation": "Sua investigação foi registrada. Compare a montagem e o novo caso com os pontos para reflexão.",
                       "rubric": [
-                        "Respeitar todas as pistas ou hipóteses",
-                        "Distinguir um caso de uma afirmação universal",
-                        "Justificar a conclusão"
+                        "Seguir as quatro pistas ao mesmo tempo",
+                        "Usar cada pista para tirar lugares",
+                        "Mostrar que só uma ordem serve"
                       ],
                       "transferRubric": [
-                        "Respeitar todas as pistas ou hipóteses",
-                        "Distinguir um caso de uma afirmação universal",
-                        "Justificar a conclusão"
+                        "Seguir as quatro pistas ao mesmo tempo",
+                        "Usar cada pista para tirar lugares",
+                        "Mostrar que só uma ordem serve"
                       ]
                     },
                     "provenance": {
@@ -4998,50 +4997,48 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Use as pistas para eliminar filas impossíveis. Monte uma fila que satisfaça todas elas e indique quem fica no meio.",
+                    "prompt": "Cinco amigos estão numa fila. Troque os lugares até a fila seguir as 4 pistas. Quem está no meio?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
                       "launch": {
                         "family": "L15",
                         "mode": "pistas-e-eliminacao",
-                        "grade": 7,
+                        "grade": 8,
                         "variant": 0
                       },
                       "activity": {
                         "title": "Eliminar com uma razão",
-                        "prompt": "Use as pistas para eliminar filas impossíveis. Monte uma fila que satisfaça todas elas e indique quem fica no meio.",
+                        "prompt": "Cinco amigos estão numa fila. Troque os lugares até a fila seguir as 4 pistas. Quem está no meio?",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                        "answerLabel": "Sua conclusão",
-                        "choices": ["Gato", "Panda", "Raposa"]
+                        "answerLabel": "Quem está no meio",
+                        "choices": ["Debinha", "Dedé", "Helena", "Júlio", "Zappy"]
                       },
                       "initialState": {
                         "kind": "order",
-                        "order": ["Raposa", "Panda", "Gato"],
-                        "eliminated": []
+                        "order": ["Dedé", "Júlio", "Debinha", "Helena", "Zappy"]
                       },
                       "transfer": {
                         "launch": {
                           "family": "L15",
                           "mode": "pistas-e-eliminacao",
-                          "grade": 7,
+                          "grade": 8,
                           "variant": 1
                         },
                         "activity": {
                           "title": "Eliminar com uma razão",
-                          "prompt": "Use as pistas para eliminar filas impossíveis. Monte uma fila que satisfaça todas elas e indique quem fica no meio.",
+                          "prompt": "Agora as pistas são outras. Monte a fila de novo. Quem está no meio?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                          "answerLabel": "Sua conclusão",
-                          "choices": ["Gato", "Panda", "Raposa"]
+                          "answerLabel": "Quem está no meio",
+                          "choices": ["Debinha", "Dedé", "Helena", "Júlio", "Zappy"]
                         },
                         "initialState": {
                           "kind": "order",
-                          "order": ["Panda", "Gato", "Raposa"],
-                          "eliminated": []
+                          "order": ["Dedé", "Helena", "Zappy", "Debinha", "Júlio"]
                         }
                       }
                     },
@@ -5049,14 +5046,14 @@
                       "engineVersion": "missao-saber-labs-e26917c-v1",
                       "explanation": "Sua investigação foi registrada. Compare a montagem e o novo caso com os pontos para reflexão.",
                       "rubric": [
-                        "Respeitar todas as pistas ou hipóteses",
-                        "Distinguir um caso de uma afirmação universal",
-                        "Justificar a conclusão"
+                        "Seguir as quatro pistas ao mesmo tempo",
+                        "Usar cada pista para tirar lugares",
+                        "Mostrar que só uma ordem serve"
                       ],
                       "transferRubric": [
-                        "Respeitar todas as pistas ou hipóteses",
-                        "Distinguir um caso de uma afirmação universal",
-                        "Justificar a conclusão"
+                        "Seguir as quatro pistas ao mesmo tempo",
+                        "Usar cada pista para tirar lugares",
+                        "Mostrar que só uma ordem serve"
                       ]
                     },
                     "provenance": {
@@ -5104,7 +5101,7 @@
               },
               "status": "reviewed",
               "rationale": "Associa cada exclusão a uma pista e mantém a coerência do conjunto antes de concluir uma posição.",
-              "objective": "Investigar a situação proposta: Use as pistas para eliminar filas impossíveis. Monte uma fila que satisfaça todas elas e indique quem fica no meio.",
+              "objective": "Investigar a situação proposta: Cinco amigos estão numa fila. Troque os lugares até a fila seguir as 4 pistas. Quem está no meio?",
               "prerequisites": [
                 "Compreender as pistas ou hipóteses fornecidas e distinguir uma afirmação de sua negação."
               ],
@@ -5139,7 +5136,7 @@
       "contentVersion": 3,
       "content": {
         "title": "E, ou e negação",
-        "description": "Lógica, argumentos e provas. Na linha selecionada, qual é o valor de (P ou Q) e não (P e Q)? O “ou” simples é inclusivo; aqui a expressão exige exatamente uma verdadeira.",
+        "description": "Lógica, argumentos e provas. No lanche, cada um pega suco ou bolo, mas não os dois. Toque em uma pessoa. Ela seguiu a regra?",
         "objectives": [
           {
             "key": "investigar",
@@ -5166,7 +5163,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Na linha selecionada, qual é o valor de (P ou Q) e não (P e Q)? O “ou” simples é inclusivo; aqui a expressão exige exatamente uma verdadeira.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
+        "startingInstructions": "No lanche, cada um pega suco ou bolo, mas não os dois. Toque em uma pessoa. Ela seguiu a regra?\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -5217,7 +5214,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na linha selecionada, qual é o valor de (P ou Q) e não (P e Q)? O “ou” simples é inclusivo; aqui a expressão exige exatamente uma verdadeira.",
+                    "prompt": "No lanche, cada um pega suco ou bolo, mas não os dois. Toque em uma pessoa. Ela seguiu a regra?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -5229,11 +5226,11 @@
                       },
                       "activity": {
                         "title": "E, ou e negação",
-                        "prompt": "Na linha selecionada, qual é o valor de (P ou Q) e não (P e Q)? O “ou” simples é inclusivo; aqui a expressão exige exatamente uma verdadeira.",
+                        "prompt": "No lanche, cada um pega suco ou bolo, mas não os dois. Toque em uma pessoa. Ela seguiu a regra?",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                        "answerLabel": "Sua conclusão",
+                        "answerLabel": "Essa pessoa",
                         "choices": ["Verdadeiro", "Falso"]
                       },
                       "initialState": {
@@ -5251,11 +5248,11 @@
                         },
                         "activity": {
                           "title": "E, ou e negação",
-                          "prompt": "Na linha selecionada, qual é o valor de (P ou Q) e não (P e Q)? O “ou” simples é inclusivo; aqui a expressão exige exatamente uma verdadeira.",
+                          "prompt": "Toque em outra pessoa do lanche. Ela seguiu a regra do suco ou bolo?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                          "answerLabel": "Sua conclusão",
+                          "answerLabel": "Essa pessoa",
                           "choices": ["Verdadeiro", "Falso"]
                         },
                         "initialState": {
@@ -5336,7 +5333,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na linha selecionada, qual é o valor de (P ou Q) e não (P e Q)? O “ou” simples é inclusivo; aqui a expressão exige exatamente uma verdadeira.",
+                    "prompt": "No lanche, cada um pega suco ou bolo, mas não os dois. Toque em uma pessoa. Ela seguiu a regra?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -5348,11 +5345,11 @@
                       },
                       "activity": {
                         "title": "E, ou e negação",
-                        "prompt": "Na linha selecionada, qual é o valor de (P ou Q) e não (P e Q)? O “ou” simples é inclusivo; aqui a expressão exige exatamente uma verdadeira.",
+                        "prompt": "No lanche, cada um pega suco ou bolo, mas não os dois. Toque em uma pessoa. Ela seguiu a regra?",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                        "answerLabel": "Sua conclusão",
+                        "answerLabel": "Essa pessoa",
                         "choices": ["Verdadeiro", "Falso"]
                       },
                       "initialState": {
@@ -5370,11 +5367,11 @@
                         },
                         "activity": {
                           "title": "E, ou e negação",
-                          "prompt": "Na linha selecionada, qual é o valor de (P ou Q) e não (P e Q)? O “ou” simples é inclusivo; aqui a expressão exige exatamente uma verdadeira.",
+                          "prompt": "Toque em outra pessoa do lanche. Ela seguiu a regra do suco ou bolo?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                          "answerLabel": "Sua conclusão",
+                          "answerLabel": "Essa pessoa",
                           "choices": ["Verdadeiro", "Falso"]
                         },
                         "initialState": {
@@ -5444,7 +5441,7 @@
               },
               "status": "reviewed",
               "rationale": "Coordena disjunção inclusiva, conjunção e negação para distinguir exatamente uma proposição verdadeira.",
-              "objective": "Investigar a situação proposta: Na linha selecionada, qual é o valor de (P ou Q) e não (P e Q)? O “ou” simples é inclusivo; aqui a expressão exige exatamente uma verdadeira.",
+              "objective": "Investigar a situação proposta: No lanche, cada um pega suco ou bolo, mas não os dois. Toque em uma pessoa. Ela seguiu a regra?",
               "prerequisites": [
                 "Compreender as pistas ou hipóteses fornecidas e distinguir uma afirmação de sua negação."
               ],
@@ -5478,8 +5475,8 @@
       "key": "mo.inventor.fracoes.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 01",
-        "description": "Resolver, conferir e explicar uma relação de fracoes.",
+        "title": "Metade e depois um terço",
+        "description": "Frações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5549,8 +5546,8 @@
                     "version": 1,
                     "prompt": "Uma coleção tem 24 peças. Usa-se metade dela e depois um terço do que restou. Quantas peças sobram?",
                     "hints": [
-                      "Marque qual é o todo antes e depois de cada ação.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Tire a metade primeiro. O terço é do que restou, não das peças do começo.",
+                      "Metade de 24 são 12. Um terço de 12 são 4. Tire: 12 − 4 = ?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5558,10 +5555,19 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 8.0,
+                      "value": 8,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Após usar metade, restam 12. Um terço dessas é 4; sobram 8."
+                      "misreads": [
+                        {
+                          "value": 12,
+                          "feedback": "12 é o que ficou depois da metade. Ainda sai um terço disso."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "4 é o terço que saiu, e também é o que daria tirar um terço das 24. O terço é do que restou, e a pergunta quer o que sobrou."
+                        }
+                      ],
+                      "explanation": "Metade de 24 são 12. Um terço de 12 são 4. 12 − 4 = 8 peças."
                     },
                     "representationTools": "math-board"
                   }
@@ -5595,7 +5601,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Fracoes",
+              "topic": "Frações",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -5631,8 +5637,8 @@
       "key": "mo.inventor.fracoes.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 02",
-        "description": "Resolver, conferir e explicar uma relação de fracoes.",
+        "title": "Dez peças no fim",
+        "description": "Resolver, conferir e explicar: etapas de trás para a frente.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5700,10 +5706,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma coleção tem 30 peças. Usa-se metade dela e depois um terço do que restou. Quantas peças sobram?",
+                    "prompt": "Dedé usou metade de uma coleção e depois um terço do que sobrou. Ficaram 10 peças. Quantas peças havia no começo?",
                     "hints": [
-                      "Marque qual é o todo antes e depois de cada ação.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Volte pelo caminho. As 10 peças são que parte do que sobrou da metade?",
+                      "As 10 são dois terços da metade. Cada terço tem 5, então a metade tem 15."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5711,10 +5717,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 10.0,
+                      "value": 30,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Após usar metade, restam 15. Um terço dessas é 5; sobram 10."
+                      "misreads": [
+                        {
+                          "value": 60,
+                          "feedback": "60 dobrou demais. As 10 peças são 2 dos 3 terços da metade."
+                        },
+                        {
+                          "value": 15,
+                          "feedback": "15 é a metade da coleção. Falta a outra metade."
+                        },
+                        {
+                          "value": 20,
+                          "feedback": "20 é 10 × 2. Antes de dobrar, devolva o terço que ele usou."
+                        },
+                        {
+                          "value": 40,
+                          "feedback": "As 10 são 2 terços da metade. A metade tem 15."
+                        },
+                        {
+                          "value": 25,
+                          "feedback": "Depois de achar a metade, 15, some a outra metade."
+                        }
+                      ],
+                      "explanation": "Um terço da metade são 5. A metade tem 15, e a coleção tem 30 peças."
                     },
                     "representationTools": "math-board"
                   }
@@ -5748,7 +5775,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Fracoes",
+              "topic": "Frações",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -5784,8 +5811,8 @@
       "key": "mo.inventor.fracoes.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 03",
-        "description": "Resolver, conferir e explicar uma relação de fracoes.",
+        "title": "Que fração do bloco ficou?",
+        "description": "Resolver, conferir e explicar: fração que sobra do todo.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5853,10 +5880,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma coleção tem 36 peças. Usa-se metade dela e depois um terço do que restou. Quantas peças sobram?",
+                    "prompt": "Debinha usou metade das folhas de um bloco e depois um terço do que sobrou. Que fração do bloco ficou?",
                     "hints": [
-                      "Marque qual é o todo antes e depois de cada ação.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Não importa quantas folhas eram. Reparta o bloco em 6 partes iguais.",
+                      "Metade são 3 partes. Das 3 que sobram, um terço é 1 parte. Quantas ficam?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5864,10 +5891,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 12.0,
+                      "value": 0.3333333333333333,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Após usar metade, restam 18. Um terço dessas é 6; sobram 12."
+                      "misreads": [
+                        {
+                          "value": 0.16666666666666666,
+                          "feedback": "1/6 é o que ela usou na segunda vez."
+                        },
+                        {
+                          "value": 0.6666666666666666,
+                          "feedback": "2/3 é o que ela usou ao todo."
+                        },
+                        {
+                          "value": 0.5,
+                          "feedback": "1/2 é o que sobrou depois da primeira vez."
+                        },
+                        {
+                          "value": 0.4,
+                          "feedback": "O bloco foi repartido em 6 partes, e não em 5."
+                        },
+                        {
+                          "value": 2,
+                          "feedback": "São 2 partes de 6. Escreva como fração."
+                        }
+                      ],
+                      "explanation": "Em 6 partes, ela usa 3 e depois 1. Ficam 2 de 6, que é 1/3."
                     },
                     "representationTools": "math-board"
                   }
@@ -5901,7 +5949,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Fracoes",
+              "topic": "Frações",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -5937,8 +5985,8 @@
       "key": "mo.inventor.fracoes.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 04",
-        "description": "Resolver, conferir e explicar uma relação de fracoes.",
+        "title": "O dinheiro de Júlio",
+        "description": "Resolver, conferir e explicar: duas frações seguidas, de trás para a frente.",
         "objectives": [
           {
             "key": "objetivo",
@@ -6006,10 +6054,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma coleção tem 12 peças. Usa-se metade dela e depois um terço do que restou. Quantas peças sobram?",
+                    "prompt": "Júlio gastou 1/4 do dinheiro num livro. Depois, gastou 2/3 do que sobrou num jogo. Ficou com R$ 15. Quantos reais ele tinha?",
                     "hints": [
-                      "Marque qual é o todo antes e depois de cada ação.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Reparta o dinheiro em 4 partes. O livro levou uma. Quantas sobraram?",
+                      "Sobraram 3 partes, e o jogo levou 2 delas. Os R$ 15 são a última parte."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -6017,10 +6065,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 4.0,
+                      "value": 60,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Após usar metade, restam 6. Um terço dessas é 2; sobram 4."
+                      "misreads": [
+                        {
+                          "value": 45,
+                          "feedback": "45 é o que ele tinha depois do livro. Falta a parte do livro."
+                        },
+                        {
+                          "value": 15,
+                          "feedback": "15 é o que sobrou no fim."
+                        },
+                        {
+                          "value": 30,
+                          "feedback": "Os R$ 15 são 1 parte de 4, e não metade."
+                        },
+                        {
+                          "value": 20,
+                          "feedback": "Depois do jogo sobra 1 parte de 4. Ela vale R$ 15."
+                        },
+                        {
+                          "value": 180,
+                          "feedback": "180 dividiu demais. Os R$ 15 são 1 parte de 4."
+                        }
+                      ],
+                      "explanation": "O livro leva 1 parte de 4, e o jogo leva 2. Sobra 1 parte, que vale R$ 15: 4 × 15 = 60 reais."
                     },
                     "representationTools": "math-board"
                   }
@@ -6054,7 +6123,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Fracoes",
+              "topic": "Frações",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -6090,8 +6159,8 @@
       "key": "mo.inventor.porcentagem.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 05",
-        "description": "Resolver, conferir e explicar uma relação de porcentagem.",
+        "title": "Mais 20%, menos 25%",
+        "description": "Porcentagem: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -6161,8 +6230,8 @@
                     "version": 1,
                     "prompt": "Uma quantidade de 400 aumenta 20% e depois diminui 25% do novo valor. Qual é o resultado?",
                     "hints": [
-                      "Diga a qual quantidade a porcentagem se refere em cada etapa.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Aumente 400 primeiro. A redução é sobre o valor novo.",
+                      "400 + 20% = 480. Agora tire 25% de 480, que é um quarto."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -6170,10 +6239,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 360.0,
+                      "value": 360,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "400×1,2×0,75=360."
+                      "misreads": [
+                        {
+                          "value": 380,
+                          "feedback": "Você juntou +20% com −25% sobre 400. Os 25% são do valor novo."
+                        },
+                        {
+                          "value": 480,
+                          "feedback": "480 é o valor depois do aumento. Falta a redução."
+                        },
+                        {
+                          "value": 300,
+                          "feedback": "Você tirou 25% de 400. Falta o aumento de antes."
+                        },
+                        {
+                          "value": 120,
+                          "feedback": "120 é o tamanho da redução. Qual é o resultado?"
+                        },
+                        {
+                          "value": 455,
+                          "feedback": "Você tirou 25 unidades. A redução é de 25%."
+                        }
+                      ],
+                      "explanation": "400 + 20% = 480. 25% de 480 são 120: 480 − 120 = 360."
                     },
                     "representationTools": "math-board"
                   }
@@ -6243,8 +6333,8 @@
       "key": "mo.inventor.porcentagem.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 06",
-        "description": "Resolver, conferir e explicar uma relação de porcentagem.",
+        "title": "Quanto era antes das mudanças?",
+        "description": "Resolver, conferir e explicar: duas mudanças de trás para a frente.",
         "objectives": [
           {
             "key": "objetivo",
@@ -6312,10 +6402,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma quantidade de 500 aumenta 20% e depois diminui 25% do novo valor. Qual é o resultado?",
+                    "prompt": "Uma quantidade aumentou 20% e depois diminuiu 25% do novo valor. Terminou em 450. Quanto era no começo?",
                     "hints": [
-                      "Diga a qual quantidade a porcentagem se refere em cada etapa.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Volte pelo caminho. Os 450 são quantos por cento do valor antes da queda?",
+                      "Os 450 são 75%, então antes da queda eram 600. E 600 é 120% de quanto?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -6323,10 +6413,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 450.0,
+                      "value": 500,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "500×1,2×0,75=450."
+                      "misreads": [
+                        {
+                          "value": 600,
+                          "feedback": "600 é o valor depois do aumento. Falta voltar mais uma etapa."
+                        },
+                        {
+                          "value": 405,
+                          "feedback": "405 aplicou as mudanças de novo. Volte pelo caminho."
+                        },
+                        {
+                          "value": 473,
+                          "feedback": "As duas mudanças não se juntam em 5%. Desfaça uma de cada vez."
+                        },
+                        {
+                          "value": 480,
+                          "feedback": "Para desfazer o aumento de 20%, os 600 são 120%, e não 100%."
+                        },
+                        {
+                          "value": 472.5,
+                          "feedback": "As porcentagens são de valores diferentes. Desfaça uma de cada vez."
+                        }
+                      ],
+                      "explanation": "450 são 75% de 600, e 600 são 120% de 500. No começo eram 500."
                     },
                     "representationTools": "math-board"
                   }
@@ -6396,8 +6507,8 @@
       "key": "mo.inventor.porcentagem.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 07",
-        "description": "Resolver, conferir e explicar uma relação de porcentagem.",
+        "title": "O preço que não voltou igual",
+        "description": "Resolver, conferir e explicar: mudanças que parecem se cancelar.",
         "objectives": [
           {
             "key": "objetivo",
@@ -6465,10 +6576,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma quantidade de 600 aumenta 20% e depois diminui 25% do novo valor. Qual é o resultado?",
+                    "prompt": "Um preço de R$ 100 subiu 20% e depois caiu 20% do novo valor. Quantos por cento ele ficou menor que no começo?",
                     "hints": [
-                      "Diga a qual quantidade a porcentagem se refere em cada etapa.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Faça uma mudança de cada vez. Quanto fica depois do aumento?",
+                      "Depois do aumento são R$ 120. Agora ache 20% de 120."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -6476,10 +6587,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 540.0,
+                      "value": 4,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "600×1,2×0,75=540."
+                      "misreads": [
+                        {
+                          "value": 0,
+                          "feedback": "20% de 120 é mais que 20% de 100. As mudanças não se cancelam."
+                        },
+                        {
+                          "value": 24,
+                          "feedback": "24 reais é quanto caiu. Falta comparar com o preço do começo."
+                        },
+                        {
+                          "value": 96,
+                          "feedback": "96 é o preço no fim. Quanto falta para 100?"
+                        },
+                        {
+                          "value": 40,
+                          "feedback": "Uma mudança foi para cima e a outra para baixo. Não some."
+                        },
+                        {
+                          "value": 20,
+                          "feedback": "20% foi só a segunda mudança."
+                        }
+                      ],
+                      "explanation": "Sobe para 120. Cai 20% de 120, que são 24, e fica 96. São 4% a menos."
                     },
                     "representationTools": "math-board"
                   }
@@ -6549,8 +6681,8 @@
       "key": "mo.inventor.porcentagem.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 08",
-        "description": "Resolver, conferir e explicar uma relação de porcentagem.",
+        "title": "Dois descontos num só",
+        "description": "Resolver, conferir e explicar: dois descontos num só.",
         "objectives": [
           {
             "key": "objetivo",
@@ -6618,10 +6750,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma quantidade de 200 aumenta 20% e depois diminui 25% do novo valor. Qual é o resultado?",
+                    "prompt": "Uma loja dá 20% de desconto e depois mais 10% sobre o preço já reduzido. Um desconto só, igual aos dois juntos, seria de quantos por cento?",
                     "hints": [
-                      "Diga a qual quantidade a porcentagem se refere em cada etapa.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Use um preço fácil: R$ 100. Quanto fica depois do primeiro desconto?",
+                      "Fica R$ 80. O segundo desconto é 10% de 80, e não de 100."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -6629,10 +6761,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 180.0,
+                      "value": 28,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "200×1,2×0,75=180."
+                      "misreads": [
+                        {
+                          "value": 30,
+                          "feedback": "30 somou as duas taxas. A segunda é sobre um preço menor."
+                        },
+                        {
+                          "value": 72,
+                          "feedback": "72 é quanto ainda se paga. A pergunta é o desconto."
+                        },
+                        {
+                          "value": 18,
+                          "feedback": "Faça com R$ 100: tire 20 e depois 8."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "8 reais é só o segundo desconto. Junte o primeiro."
+                        },
+                        {
+                          "value": 2,
+                          "feedback": "Os descontos se juntam. Faça com R$ 100."
+                        }
+                      ],
+                      "explanation": "Com R$ 100: tira 20 e fica 80. Depois tira 8 e fica 72. O desconto foi de 28%."
                     },
                     "representationTools": "math-board"
                   }
@@ -6702,8 +6855,8 @@
       "key": "mo.inventor.proporcao.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 09",
-        "description": "Resolver, conferir e explicar uma relação de proporcao.",
+        "title": "Três centímetros de mapa",
+        "description": "Proporção: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -6773,22 +6926,36 @@
                     "version": 1,
                     "prompt": "Um mapa tem escala 1:4000. Um segmento de 3 cm representa quantos metros?",
                     "hints": [
-                      "Mantenha as grandezas e a unidade identificadas ao comparar a razão.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "1 cm no mapa vale 4000 cm de verdade. Quantos metros são?",
+                      "4000 cm são 40 metros. São 3 cm no mapa: 3 × 40 = ?"
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"],
-                      "unit": {
-                        "symbol": "m"
-                      }
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 120.0,
+                      "value": 120,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "3×4000 cm=12000 cm=120 m."
+                      "misreads": [
+                        {
+                          "value": 12000,
+                          "feedback": "Isso está em centímetros. Passe para metros: divida por 100."
+                        },
+                        {
+                          "value": 40,
+                          "feedback": "40 metros é 1 cm no mapa. São 3 cm."
+                        },
+                        {
+                          "value": 1200,
+                          "feedback": "Um metro tem 100 centímetros, não 10."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "Um metro tem 100 centímetros, não 1.000."
+                        }
+                      ],
+                      "explanation": "1 cm no mapa vale 4000 cm, ou 40 m. 3 × 40 = 120 metros."
                     },
                     "representationTools": "math-board"
                   }
@@ -6822,7 +6989,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Proporcao",
+              "topic": "Proporção",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -6858,8 +7025,8 @@
       "key": "mo.inventor.proporcao.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 10",
-        "description": "Resolver, conferir e explicar uma relação de proporcao.",
+        "title": "Duas casas no mapa",
+        "description": "Resolver, conferir e explicar: da distância real para o mapa.",
         "objectives": [
           {
             "key": "objetivo",
@@ -6927,24 +7094,42 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um mapa tem escala 1:5000. Um segmento de 3 cm representa quantos metros?",
+                    "prompt": "Num mapa de escala 1:5000, cada 1 cm vale 5000 cm de verdade. Duas casas ficam a 200 m uma da outra. Quantos centímetros são no mapa?",
                     "hints": [
-                      "Mantenha as grandezas e a unidade identificadas ao comparar a razão.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Passe os 200 m para centímetros.",
+                      "200 m são 20 000 cm. Quantas vezes 5000 cabe em 20 000?"
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"],
-                      "unit": {
-                        "symbol": "m"
-                      }
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 150.0,
+                      "value": 4,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "3×5000 cm=15000 cm=150 m."
+                      "misreads": [
+                        {
+                          "value": 0.04,
+                          "feedback": "Passe 200 m para centímetros: são 20 000 cm."
+                        },
+                        {
+                          "value": 40,
+                          "feedback": "40 cm valeriam 2 km. Confira os zeros."
+                        },
+                        {
+                          "value": 25,
+                          "feedback": "25 é 5000 ÷ 200. Os 200 são metros, e os 5000 são centímetros."
+                        },
+                        {
+                          "value": 1000000,
+                          "feedback": "No mapa a distância fica menor. Divida em vez de multiplicar."
+                        },
+                        {
+                          "value": 2,
+                          "feedback": "2 cm valem 10 000 cm, que são 100 m."
+                        }
+                      ],
+                      "explanation": "200 m são 20 000 cm. No mapa, 20 000 ÷ 5000 = 4 cm."
                     },
                     "representationTools": "math-board"
                   }
@@ -6978,7 +7163,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Proporcao",
+              "topic": "Proporção",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -7014,8 +7199,8 @@
       "key": "mo.inventor.proporcao.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 11",
-        "description": "Resolver, conferir e explicar uma relação de proporcao.",
+        "title": "Mais quatro cães para alimentar",
+        "description": "Resolver, conferir e explicar: proporção inversa.",
         "objectives": [
           {
             "key": "objetivo",
@@ -7083,24 +7268,42 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um mapa tem escala 1:6000. Um segmento de 3 cm representa quantos metros?",
+                    "prompt": "Um saco de ração dá para 6 cães por 10 dias. Chegaram mais 4 cães. Todos comem igual. Para quantos dias a ração dá agora?",
                     "hints": [
-                      "Mantenha as grandezas e a unidade identificadas ao comparar a razão.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Com mais cães, a ração dura mais ou menos? Conte as porções do saco.",
+                      "São 6 × 10 = 60 porções. Agora são 10 cães por dia."
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"],
-                      "unit": {
-                        "symbol": "m"
-                      }
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 180.0,
+                      "value": 6,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "3×6000 cm=18000 cm=180 m."
+                      "misreads": [
+                        {
+                          "value": 15,
+                          "feedback": "15 dias seria para 4 cães. Agora são 6 + 4 = 10."
+                        },
+                        {
+                          "value": 14,
+                          "feedback": "Com mais cães, a ração acaba antes."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "4 é quantos cães chegaram."
+                        },
+                        {
+                          "value": 16.666666666666668,
+                          "feedback": "Com mais cães, a ração dura menos de 10 dias."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "Conte as porções do saco: 60. Reparta entre 10 cães."
+                        }
+                      ],
+                      "explanation": "O saco tem 6 × 10 = 60 porções. Para 10 cães, dá 60 ÷ 10 = 6 dias."
                     },
                     "representationTools": "math-board"
                   }
@@ -7134,7 +7337,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Proporcao",
+              "topic": "Proporção",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -7170,8 +7373,8 @@
       "key": "mo.inventor.proporcao.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 12",
-        "description": "Resolver, conferir e explicar uma relação de proporcao.",
+        "title": "Vinte litros de tinta laranja",
+        "description": "Resolver, conferir e explicar: repartir em partes desiguais.",
         "objectives": [
           {
             "key": "objetivo",
@@ -7239,24 +7442,42 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um mapa tem escala 1:2000. Um segmento de 3 cm representa quantos metros?",
+                    "prompt": "Para fazer tinta laranja, Dedé mistura 3 partes de amarelo com 2 de vermelho. Ele quer 20 litros de tinta. Quantos litros de amarelo ele usa?",
                     "hints": [
-                      "Mantenha as grandezas e a unidade identificadas ao comparar a razão.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quantas partes a mistura tem ao todo?",
+                      "São 5 partes para 20 litros. Quanto vale cada parte?"
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"],
-                      "unit": {
-                        "symbol": "m"
-                      }
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 60.0,
+                      "value": 12,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "3×2000 cm=6000 cm=60 m."
+                      "misreads": [
+                        {
+                          "value": 8,
+                          "feedback": "8 litros são de vermelho."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "4 litros é uma parte só. O amarelo tem 3."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "O amarelo não é metade: são 3 partes contra 2."
+                        },
+                        {
+                          "value": 15,
+                          "feedback": "15 vem de 5 litros por parte. Mas 5 partes de 5 litros dão 25."
+                        },
+                        {
+                          "value": 60,
+                          "feedback": "60 passa dos 20 litros. Ache primeiro o valor de uma parte."
+                        }
+                      ],
+                      "explanation": "São 5 partes: 20 ÷ 5 = 4 litros cada. O amarelo usa 3 × 4 = 12 litros."
                     },
                     "representationTools": "math-board"
                   }
@@ -7290,7 +7511,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Proporcao",
+              "topic": "Proporção",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -7326,8 +7547,8 @@
       "key": "mo.inventor.perimetro.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 13",
-        "description": "Resolver, conferir e explicar uma relação de perimetro.",
+        "title": "Cerca para um terreno quadrado",
+        "description": "Resolver, conferir e explicar: da área para o lado, a raiz quadrada.",
         "objectives": [
           {
             "key": "objetivo",
@@ -7395,24 +7616,42 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dois quadrados de lado 4 cm são unidos por um lado inteiro. Qual é o perímetro externo?",
+                    "prompt": "Um terreno quadrado tem 144 m² de área. Quantos metros de cerca são necessários para dar a volta nele?",
                     "hints": [
-                      "Acompanhe somente o contorno externo; observe bordas compartilhadas.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Primeiro descubra o lado. Que número vezes ele mesmo dá 144?",
+                      "O lado mede 12 m, porque 12 × 12 = 144. E a volta toda?"
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"],
-                      "unit": {
-                        "symbol": "cm"
-                      }
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 24.0,
+                      "value": 48,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "A soma dos perímetros é 32; o lado compartilhado foi contado duas vezes: 32−8=24."
+                      "misreads": [
+                        {
+                          "value": 12,
+                          "feedback": "12 é o lado. A cerca passa pelos 4 lados."
+                        },
+                        {
+                          "value": 36,
+                          "feedback": "36 é 144 ÷ 4. A área não se divide pelos lados."
+                        },
+                        {
+                          "value": 576,
+                          "feedback": "576 é 144 × 4. A área não é a medida do lado."
+                        },
+                        {
+                          "value": 24,
+                          "feedback": "24 são só 2 lados."
+                        },
+                        {
+                          "value": 72,
+                          "feedback": "72 é metade de 144. Procure um número que vezes ele mesmo dá 144."
+                        }
+                      ],
+                      "explanation": "O lado mede 12 m, porque 12 × 12 = 144. A volta tem 4 × 12 = 48 m."
                     },
                     "representationTools": "math-board"
                   }
@@ -7446,7 +7685,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Perimetro",
+              "topic": "Perímetro",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -7482,8 +7721,8 @@
       "key": "mo.inventor.perimetro.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 14",
-        "description": "Resolver, conferir e explicar uma relação de perimetro.",
+        "title": "Retângulo vira quadrado",
+        "description": "Resolver, conferir e explicar: mesma área, outra forma.",
         "objectives": [
           {
             "key": "objetivo",
@@ -7551,24 +7790,42 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dois quadrados de lado 5 cm são unidos por um lado inteiro. Qual é o perímetro externo?",
+                    "prompt": "Um quadrado tem a mesma área de um retângulo de 9 cm por 4 cm. Quantos centímetros mede o lado do quadrado?",
                     "hints": [
-                      "Acompanhe somente o contorno externo; observe bordas compartilhadas.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Ache a área do retângulo primeiro.",
+                      "A área é 9 × 4 = 36 cm². Que número vezes ele mesmo dá 36?"
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"],
-                      "unit": {
-                        "symbol": "cm"
-                      }
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 30.0,
+                      "value": 6,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "A soma dos perímetros é 40; o lado compartilhado foi contado duas vezes: 40−10=30."
+                      "misreads": [
+                        {
+                          "value": 36,
+                          "feedback": "36 é a área. Procure o lado."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "9 × 9 = 81. Passou de 36."
+                        },
+                        {
+                          "value": 6.5,
+                          "feedback": "6,5 deixa o mesmo contorno. Aqui a área é que fica igual."
+                        },
+                        {
+                          "value": 18,
+                          "feedback": "18 é metade de 36. Procure um número que vezes ele mesmo dá 36."
+                        },
+                        {
+                          "value": 26,
+                          "feedback": "26 é o contorno do retângulo."
+                        }
+                      ],
+                      "explanation": "A área é 9 × 4 = 36 cm². Como 6 × 6 = 36, o lado mede 6 cm."
                     },
                     "representationTools": "math-board"
                   }
@@ -7602,7 +7859,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Perimetro",
+              "topic": "Perímetro",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -7638,8 +7895,8 @@
       "key": "mo.inventor.perimetro.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 15",
-        "description": "Resolver, conferir e explicar uma relação de perimetro.",
+        "title": "Dois quadrados colados",
+        "description": "Resolver, conferir e explicar: contorno de trás para a frente.",
         "objectives": [
           {
             "key": "objetivo",
@@ -7707,24 +7964,42 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dois quadrados de lado 6 cm são unidos por um lado inteiro. Qual é o perímetro externo?",
+                    "prompt": "Dois quadrados iguais foram unidos por um lado inteiro. A volta da figura mede 30 cm. Quantos centímetros mede o lado de cada quadrado?",
                     "hints": [
-                      "Acompanhe somente o contorno externo; observe bordas compartilhadas.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "O lado do meio não aparece na volta. Quantos lados aparecem?",
+                      "A volta tem 6 lados iguais. Reparta 30 entre eles."
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"],
-                      "unit": {
-                        "symbol": "cm"
-                      }
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 36.0,
+                      "value": 5,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "A soma dos perímetros é 48; o lado compartilhado foi contado duas vezes: 48−12=36."
+                      "misreads": [
+                        {
+                          "value": 3.75,
+                          "feedback": "30 ÷ 8 conta os lados do meio. Eles ficaram escondidos."
+                        },
+                        {
+                          "value": 4.285714285714286,
+                          "feedback": "A volta tem 6 lados: 2 em cima, 2 embaixo e 1 em cada ponta."
+                        },
+                        {
+                          "value": 7.5,
+                          "feedback": "30 ÷ 4 serve para um quadrado só."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 é a quantidade de lados da volta."
+                        },
+                        {
+                          "value": 15,
+                          "feedback": "15 dividiu entre os 2 quadrados. Conte os lados da volta."
+                        }
+                      ],
+                      "explanation": "A volta tem 6 lados iguais: 30 ÷ 6 = 5 cm."
                     },
                     "representationTools": "math-board"
                   }
@@ -7758,7 +8033,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Perimetro",
+              "topic": "Perímetro",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -7794,8 +8069,8 @@
       "key": "mo.inventor.perimetro.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 16",
-        "description": "Resolver, conferir e explicar uma relação de perimetro.",
+        "title": "Três metros mais comprido",
+        "description": "Resolver, conferir e explicar: do contorno para a área.",
         "objectives": [
           {
             "key": "objetivo",
@@ -7863,24 +8138,42 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dois quadrados de lado 2 cm são unidos por um lado inteiro. Qual é o perímetro externo?",
+                    "prompt": "A volta de um canteiro retangular mede 26 m. O comprimento tem 3 m a mais que a largura. Qual é a área dele, em metros quadrados?",
                     "hints": [
-                      "Acompanhe somente o contorno externo; observe bordas compartilhadas.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Largura e comprimento juntos são metade da volta. Quanto dá?",
+                      "Somam 13 m, e um tem 3 m a mais que o outro. Quais são os dois números?"
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"],
-                      "unit": {
-                        "symbol": "cm"
-                      }
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 12.0,
+                      "value": 40,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "A soma dos perímetros é 16; o lado compartilhado foi contado duas vezes: 16−4=12."
+                      "misreads": [
+                        {
+                          "value": 13,
+                          "feedback": "13 é largura mais comprimento. Falta achar cada um e multiplicar."
+                        },
+                        {
+                          "value": 30,
+                          "feedback": "10 e 3 somam 13, mas a diferença é 7."
+                        },
+                        {
+                          "value": 42,
+                          "feedback": "6 e 7 somam 13, mas a diferença é 1."
+                        },
+                        {
+                          "value": 36,
+                          "feedback": "9 e 4 somam 13, mas a diferença é 5."
+                        },
+                        {
+                          "value": 130,
+                          "feedback": "As medidas são 5 e 8."
+                        }
+                      ],
+                      "explanation": "Largura e comprimento somam 13 e diferem em 3: são 5 m e 8 m. A área é 5 × 8 = 40 m²."
                     },
                     "representationTools": "math-board"
                   }
@@ -7914,7 +8207,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Perimetro",
+              "topic": "Perímetro",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -7950,8 +8243,8 @@
       "key": "mo.inventor.area.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 17",
-        "description": "Resolver, conferir e explicar uma relação de area.",
+        "title": "Falta um pedaço da placa",
+        "description": "Área: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -8019,10 +8312,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "De um retângulo 7 por 7, retira-se um retângulo 3 por 2, sem sobreposição adicional. Qual área sobra?",
+                    "prompt": "De uma placa de 7 por 7 quadradinhos foi cortado um pedaço de 3 por 2. Quantos quadradinhos sobraram?",
                     "hints": [
-                      "Marque a superfície contada e explique a unidade quadrada.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Calcule a placa inteira e o pedaço cortado.",
+                      "7 × 7 = 49 e 3 × 2 = 6. Agora tire."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -8030,10 +8323,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 43.0,
+                      "value": 43,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Área total 49, menos 6: 43."
+                      "misreads": [
+                        {
+                          "value": 49,
+                          "feedback": "49 é a placa inteira. Falta tirar o pedaço cortado."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 é o pedaço cortado. A pergunta quer o que sobrou."
+                        },
+                        {
+                          "value": 55,
+                          "feedback": "Você somou o pedaço. Ele saiu da placa."
+                        },
+                        {
+                          "value": 44,
+                          "feedback": "Você tirou 3 + 2. O pedaço tem 3 × 2 quadradinhos."
+                        },
+                        {
+                          "value": 28,
+                          "feedback": "Essa é a volta da placa. A área é o que está dentro."
+                        }
+                      ],
+                      "explanation": "7 × 7 = 49 e 3 × 2 = 6. 49 − 6 = 43."
                     },
                     "representationTools": "math-board"
                   }
@@ -8067,7 +8381,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Area",
+              "topic": "Área",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -8103,8 +8417,8 @@
       "key": "mo.inventor.area.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 18",
-        "description": "Resolver, conferir e explicar uma relação de area.",
+        "title": "Um corte no lado de cima",
+        "description": "Resolver, conferir e explicar: contorno com corte no meio.",
         "objectives": [
           {
             "key": "objetivo",
@@ -8172,10 +8486,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "De um retângulo 8 por 8, retira-se um retângulo 3 por 2, sem sobreposição adicional. Qual área sobra?",
+                    "prompt": "De um retângulo de 8 cm por 6 cm foi cortado um pedaço de 3 cm por 2 cm, no meio do lado de cima. Quantos centímetros tem a volta da figura?",
                     "hints": [
-                      "Marque a superfície contada e explique a unidade quadrada.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "O corte tira 3 cm do lado de cima. O fundo do corte põe esses 3 cm de volta?",
+                      "A volta do retângulo era 28 cm. O corte põe duas paredes de 2 cm."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -8183,10 +8497,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 58.0,
+                      "value": 32,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Área total 64, menos 6: 58."
+                      "misreads": [
+                        {
+                          "value": 28,
+                          "feedback": "28 é a volta do retângulo inteiro. O corte tem duas paredes novas."
+                        },
+                        {
+                          "value": 30,
+                          "feedback": "30 contou uma parede só do corte."
+                        },
+                        {
+                          "value": 42,
+                          "feedback": "42 é a área que sobrou."
+                        },
+                        {
+                          "value": 26,
+                          "feedback": "O corte no meio do lado deixa a volta maior, e não menor."
+                        },
+                        {
+                          "value": 25,
+                          "feedback": "O fundo do corte também faz parte da volta."
+                        }
+                      ],
+                      "explanation": "A volta era 28 cm. O fundo do corte compensa o lado, e as duas paredes de 2 cm se somam: 28 + 4 = 32 cm."
                     },
                     "representationTools": "math-board"
                   }
@@ -8220,7 +8555,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Area",
+              "topic": "Área",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -8256,8 +8591,8 @@
       "key": "mo.inventor.area.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 19",
-        "description": "Resolver, conferir e explicar uma relação de area.",
+        "title": "A borda do quadro",
+        "description": "Resolver, conferir e explicar: área de uma borda.",
         "objectives": [
           {
             "key": "objetivo",
@@ -8325,10 +8660,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "De um retângulo 9 por 5, retira-se um retângulo 3 por 2, sem sobreposição adicional. Qual área sobra?",
+                    "prompt": "Um quadro de 9 por 7 quadradinhos tem uma borda de 1 quadradinho em volta, por dentro. Quantos quadradinhos tem a borda?",
                     "hints": [
-                      "Marque a superfície contada e explique a unidade quadrada.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Tire a borda e veja quanto mede o meio.",
+                      "A borda tira 1 de cada lado: o meio mede 7 por 5."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -8336,10 +8671,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 39.0,
+                      "value": 28,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Área total 45, menos 6: 39."
+                      "misreads": [
+                        {
+                          "value": 32,
+                          "feedback": "32 contou os quatro cantos duas vezes."
+                        },
+                        {
+                          "value": 35,
+                          "feedback": "35 é a área do meio."
+                        },
+                        {
+                          "value": 63,
+                          "feedback": "63 é o quadro inteiro."
+                        },
+                        {
+                          "value": 15,
+                          "feedback": "O meio perde 1 de cada lado. São 2 a menos no comprimento e 2 na altura."
+                        },
+                        {
+                          "value": 24,
+                          "feedback": "24 deixou os quatro cantos de fora."
+                        }
+                      ],
+                      "explanation": "O quadro tem 9 × 7 = 63, e o meio tem 7 × 5 = 35. A borda tem 63 − 35 = 28."
                     },
                     "representationTools": "math-board"
                   }
@@ -8373,7 +8729,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Area",
+              "topic": "Área",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"

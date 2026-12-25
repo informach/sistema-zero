@@ -10,7 +10,7 @@ import {
   faiscaPicturePlural,
   faiscaPointInStroke,
 } from '@sistemazero/core/activity-games'
-import { CircleDashed, Eraser, Eye, Undo2 } from 'lucide-react'
+import { Check, CircleDashed, Eraser, Undo2 } from 'lucide-react'
 import { type PointerEvent, useEffect, useRef, useState } from 'react'
 import { cn } from '../../../lib/cn'
 import {
@@ -56,6 +56,10 @@ export function loopAroundPoints(points: readonly Point[]): Point[] {
   return [...half(sorted), ...half([...sorted].reverse())]
 }
 
+/** Os botões da folha têm 56 px no dedo também quando o palco encolhe (`--fg-escala`). */
+const ALVO_56 =
+  'min-h-[max(56px,calc(56px/var(--fg-escala,1)))] min-w-[max(56px,calc(56px/var(--fg-escala,1)))]'
+
 /**
  * No celular em pé a folha fica de pé (600 × 1000): as figuras dobram de tamanho na tela e viram
  * alvos de toque grandes. Só a TELA troca x e y; o traço guardado segue na folha deitada.
@@ -97,7 +101,7 @@ export function DesenhoGame({
   const gesto = useRef<{ dedo: number; traco: Traco } | null>(null)
   const [drawing, setDrawing] = useState<Traco | null>(null)
   const [chosen, setChosen] = useState<string[]>([])
-  /** Depois do Mostrar, a pergunta de quantas sobraram fica na tela. */
+  /** Depois do Conferir, a pergunta de quantas sobraram fica na tela. */
   const [showed, setShowed] = useState(false)
   const groups = config.rule.kind === 'grupos'
   const rule = config.rule
@@ -135,6 +139,15 @@ export function DesenhoGame({
     }
     return { used, pairs }
   }
+  /** O que falta para a rodinha, com o nome da figura e o tamanho do grupo. */
+  const daRodinha = config.items[0]?.picture ?? 'estrela'
+  const quantasNaRodinha =
+    rule.kind === 'grupos' && rule.size === 2
+      ? faiscaPictureIsFeminine(daRodinha)
+        ? 'duas'
+        : 'dois'
+      : 'três'
+  const faltaRodinha = `Falta fazer uma rodinha. Toque em ${quantasNaRodinha} ${faiscaPicturePlural(daRodinha)}.`
   const countOf = (picture: string) =>
     config.items.filter((item) => item.picture === picture).length
   const fewer = rule.kind === 'pares' && countOf(rule.from) > countOf(rule.to) ? 'to' : 'from'
@@ -246,152 +259,164 @@ export function DesenhoGame({
 
   return (
     <div className="flex flex-col items-center gap-4">
-      <svg
-        ref={svg}
-        viewBox={`0 0 ${viewWidth} ${viewHeight}`}
-        className="w-full max-w-3xl touch-none rounded-3xl bg-white shadow-inner"
-        role="img"
-        aria-label={groups ? 'Folha para fazer rodinhas' : 'Folha para ligar os pares'}
-        onPointerDown={(event) => {
-          if (disabled || event.button !== 0) return
-          // Com uma linha na mão, a palma ou outro dedo que encosta não mexe nela.
-          if (gesto.current && !foiSoUmToque(gesto.current.traco)) return
-          event.currentTarget.setPointerCapture?.(event.pointerId)
-          const traco = [toView(event)]
-          gesto.current = { dedo: event.pointerId, traco }
-          setDrawing(traco)
-        }}
-        onPointerMove={(event) => {
-          const atual = gesto.current
-          if (!atual || atual.dedo !== event.pointerId) return
-          // O dedo rápido junta vários pontos num aviso só.
-          const juntos = event.nativeEvent.getCoalescedEvents?.() ?? []
-          for (const ponto of juntos.length ? juntos : [event])
-            atual.traco = crescerTraco(atual.traco, toView(ponto))
-          setDrawing(atual.traco)
-        }}
-        onPointerUp={(event) => soltar(event)}
-        onPointerCancel={(event) => soltar(event, true)}
-      >
-        {play.strokes.map((stroke, index) => {
-          const good = groups
-            ? rule.kind === 'grupos' && inside(stroke).length === rule.size
-            : pairEnds(stroke) !== null
-          const points = stroke.map((point) => shown(point).join(',')).join(' ')
-          return groups ? (
-            <polygon
-              // biome-ignore lint/suspicious/noArrayIndexKey: a ordem é a identidade do traço
-              key={index}
-              points={points}
-              fill={good ? 'rgb(34 197 94 / 0.12)' : 'rgb(244 63 94 / 0.12)'}
-              stroke={good ? '#16a34a' : '#e11d48'}
-              strokeWidth={8}
-              strokeLinejoin="round"
-            />
-          ) : (
+      <div className="flex w-full flex-col items-center justify-center gap-4 landscape:flex-row">
+        <svg
+          ref={svg}
+          viewBox={`0 0 ${viewWidth} ${viewHeight}`}
+          className={cn(
+            'touch-none rounded-3xl bg-white shadow-inner',
+            'w-full max-w-3xl landscape:w-auto landscape:min-w-0 landscape:flex-1',
+          )}
+          role="img"
+          aria-label={groups ? 'Folha para fazer rodinhas' : 'Folha para ligar os pares'}
+          onPointerDown={(event) => {
+            if (disabled || event.button !== 0) return
+            // Com uma linha na mão, a palma ou outro dedo que encosta não mexe nela.
+            if (gesto.current && !foiSoUmToque(gesto.current.traco)) return
+            event.currentTarget.setPointerCapture?.(event.pointerId)
+            const traco = [toView(event)]
+            gesto.current = { dedo: event.pointerId, traco }
+            setDrawing(traco)
+          }}
+          onPointerMove={(event) => {
+            const atual = gesto.current
+            if (!atual || atual.dedo !== event.pointerId) return
+            // O dedo rápido junta vários pontos num aviso só.
+            const juntos = event.nativeEvent.getCoalescedEvents?.() ?? []
+            for (const ponto of juntos.length ? juntos : [event])
+              atual.traco = crescerTraco(atual.traco, toView(ponto))
+            setDrawing(atual.traco)
+          }}
+          onPointerUp={(event) => soltar(event)}
+          onPointerCancel={(event) => soltar(event, true)}
+        >
+          {play.strokes.map((stroke, index) => {
+            const good = groups
+              ? rule.kind === 'grupos' && inside(stroke).length === rule.size
+              : pairEnds(stroke) !== null
+            const points = stroke.map((point) => shown(point).join(',')).join(' ')
+            return groups ? (
+              <polygon
+                // biome-ignore lint/suspicious/noArrayIndexKey: a ordem é a identidade do traço
+                key={index}
+                points={points}
+                fill={good ? 'rgb(34 197 94 / 0.12)' : 'rgb(244 63 94 / 0.12)'}
+                stroke={good ? '#16a34a' : '#e11d48'}
+                strokeWidth={8}
+                strokeLinejoin="round"
+              />
+            ) : (
+              <polyline
+                // biome-ignore lint/suspicious/noArrayIndexKey: a ordem é a identidade do traço
+                key={index}
+                points={points}
+                fill="none"
+                stroke={good ? '#2563eb' : '#e11d48'}
+                strokeWidth={8}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            )
+          })}
+          {drawing ? (
             <polyline
-              // biome-ignore lint/suspicious/noArrayIndexKey: a ordem é a identidade do traço
-              key={index}
-              points={points}
+              points={drawing.map((point) => shown(point).join(',')).join(' ')}
               fill="none"
-              stroke={good ? '#2563eb' : '#e11d48'}
+              stroke="#f59e0b"
               strokeWidth={8}
               strokeLinecap="round"
-              strokeLinejoin="round"
             />
-          )
-        })}
-        {drawing ? (
-          <polyline
-            points={drawing.map((point) => shown(point).join(',')).join(' ')}
-            fill="none"
-            stroke="#f59e0b"
-            strokeWidth={8}
-            strokeLinecap="round"
-          />
-        ) : null}
-        {config.items.map((item) => {
-          const [x, y] = shown([item.x, item.y])
-          return (
-            // 112 unidades: no celular (pista de ~300px) a figura ainda fica grande para tocar.
-            // As figuras do catálogo ficam a 120 unidades ou mais umas das outras.
-            <foreignObject
-              key={item.id}
-              x={x - 56}
-              y={y - 56}
-              width={112}
-              height={112}
-              className="overflow-visible"
-            >
-              <button
-                type="button"
-                disabled={disabled}
-                aria-label={`${PICTURE_NAMES[item.picture]}${chosen.includes(item.id) ? ', escolhido' : ''}`}
-                aria-pressed={chosen.includes(item.id)}
-                data-fg-alvo={acesos.has(item.id) || undefined}
-                // O dedo e o mouse já foram atendidos pela folha; aqui, o teclado e o leitor de tela.
-                onClick={(event) => {
-                  if (event.detail === 0) tapItem(item.id)
-                }}
-                className={cn(
-                  'flex size-[112px] select-none items-center justify-center rounded-full',
-                  (chosen.includes(item.id) || acesos.has(item.id)) && 'bg-amber-200',
-                  marks.has(item.id) && 'fg-wrong bg-rose-200',
-                )}
+          ) : null}
+          {config.items.map((item) => {
+            const [x, y] = shown([item.x, item.y])
+            return (
+              // 112 unidades: no celular (pista de ~300px) a figura ainda fica grande para tocar.
+              // As figuras do catálogo ficam a 120 unidades ou mais umas das outras.
+              <foreignObject
+                key={item.id}
+                x={x - 56}
+                y={y - 56}
+                width={112}
+                height={112}
+                className="overflow-visible"
               >
-                <FaiscaPictureIcon picture={item.picture} className="size-[84px]" />
-              </button>
-            </foreignObject>
-          )
-        })}
-      </svg>
-      <div className="flex flex-wrap justify-center gap-2">
-        {groups ? (
+                <button
+                  type="button"
+                  disabled={disabled}
+                  aria-label={`${PICTURE_NAMES[item.picture]}${chosen.includes(item.id) ? ', escolhido' : ''}`}
+                  aria-pressed={chosen.includes(item.id)}
+                  data-fg-alvo={acesos.has(item.id) || undefined}
+                  // O dedo e o mouse já foram atendidos pela folha; aqui, o teclado e o leitor de tela.
+                  onClick={(event) => {
+                    if (event.detail === 0) tapItem(item.id)
+                  }}
+                  className={cn(
+                    'flex size-[112px] select-none items-center justify-center rounded-full',
+                    (chosen.includes(item.id) || acesos.has(item.id)) && 'bg-amber-200',
+                    marks.has(item.id) && 'fg-wrong bg-rose-200',
+                  )}
+                >
+                  <FaiscaPictureIcon picture={item.picture} className="size-[84px]" />
+                </button>
+              </foreignObject>
+            )
+          })}
+        </svg>
+        {/* Com a tela deitada os botões ficam ao lado da folha: embaixo, eles tiravam altura da folha e tudo
+            encolhia no tablet. */}
+        <div className="flex shrink-0 flex-wrap justify-center gap-3 landscape:flex-col landscape:flex-nowrap">
+          {groups ? (
+            <GameButton
+              label="Fazer uma rodinha em volta das escolhidas"
+              tone="green"
+              className={ALVO_56}
+              disabled={disabled}
+              onClick={() => {
+                if (chosen.length === 0) return onSay(faltaRodinha)
+                const points = chosen
+                  .map((id) => config.items.find((item) => item.id === id))
+                  .flatMap((item) => (item ? [[item.x, item.y] as Point] : []))
+                addStroke(loopAroundPoints(points))
+                setChosen([])
+              }}
+            >
+              <CircleDashed className="size-7" aria-hidden="true" />
+            </GameButton>
+          ) : null}
           <GameButton
-            label="Fazer uma rodinha em volta das escolhidas"
-            tone="green"
-            disabled={disabled || chosen.length === 0}
-            onClick={() => {
-              const points = chosen
-                .map((id) => config.items.find((item) => item.id === id))
-                .flatMap((item) => (item ? [[item.x, item.y] as Point] : []))
-              addStroke(loopAroundPoints(points))
-              setChosen([])
-            }}
-          >
-            <CircleDashed className="size-7" aria-hidden="true" />
-          </GameButton>
-        ) : null}
-        <GameButton
-          label="Apagar o último traço"
-          tone="amber"
-          disabled={disabled || play.strokes.length === 0}
-          onClick={() => onPlay({ ...play, strokes: play.strokes.slice(0, -1) })}
-        >
-          <Undo2 className="size-7" aria-hidden="true" />
-        </GameButton>
-        <GameButton
-          label="Apagar tudo"
-          tone="rose"
-          disabled={disabled || play.strokes.length === 0}
-          onClick={() => onPlay({ ...play, strokes: [] })}
-        >
-          <Eraser className="size-7" aria-hidden="true" />
-        </GameButton>
-        {groups && mode === 'play' ? (
-          <GameButton
-            label="Mostrar"
-            tone="green"
+            label="Apagar o último traço"
+            tone="amber"
+            className={ALVO_56}
             disabled={disabled || play.strokes.length === 0}
-            onClick={() => {
-              setShowed(true)
-              ;(onDecide ?? onPlay)(play)
-            }}
-            className="px-6 text-xl"
+            onClick={() => onPlay({ ...play, strokes: play.strokes.slice(0, -1) })}
           >
-            <Eye className="size-7" aria-hidden="true" /> Mostrar
+            <Undo2 className="size-7" aria-hidden="true" />
           </GameButton>
-        ) : null}
+          <GameButton
+            label="Apagar tudo"
+            tone="rose"
+            className={ALVO_56}
+            disabled={disabled || play.strokes.length === 0}
+            onClick={() => onPlay({ ...play, strokes: [] })}
+          >
+            <Eraser className="size-7" aria-hidden="true" />
+          </GameButton>
+          {groups && mode === 'play' ? (
+            <GameButton
+              label="Conferir"
+              tone="green"
+              disabled={disabled}
+              onClick={() => {
+                if (play.strokes.length === 0) return onSay(faltaRodinha)
+                setShowed(true)
+                ;(onDecide ?? onPlay)(play)
+              }}
+              className={cn(ALVO_56, 'px-6 text-xl')}
+            >
+              <Check className="size-7" aria-hidden="true" /> Conferir
+            </GameButton>
+          ) : null}
+        </div>
       </div>
       {rule.kind === 'grupos' &&
       rule.askRemainder &&

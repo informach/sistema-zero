@@ -15,8 +15,8 @@ Guardar e achar o que foi feito em uma ferramenta. É a mesma página no Estúdi
 
 | Faixa | O que muda |
 | --- | --- |
-| Faísca | Continuar, dois começos e “Tudo o que eu fiz”. Ouvir em cada cartão. Sem busca e sem data. |
-| Explorador | Entram a data, a ordem e a caixa de 30 dias. A busca aparece com 13 criações ou mais. |
+| Faísca | O Zappy fala, vem o Continuar, dois começos e “Todos os meus desenhos”. Ouvir e o tipo em cada cartão. Sem busca e sem data. |
+| Explorador | Entram a data no Continuar, a ordem e a caixa de 30 dias. A busca aparece com 13 criações ou mais. |
 | Construtor | As criações vêm em tabela. Entram o nível da faixa, a busca sempre à vista, os filtros e baixar. |
 | Inventor | Entram trazer foto, arquivo e mapa no Pinta, e trazer arquivo no Molda. |
 | Arquiteto | As criações vêm em cartões. O começo vai para o alto, em amarelo. O Pensa mostra as dúvidas abertas. |

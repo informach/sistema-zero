@@ -1,9 +1,15 @@
-"""Livros visuais e documentos editáveis, com páginas compostas e conferência de limites."""
+"""Apostilas e provas: páginas compostas e conferência de limites.
+
+O Caderno de desafios e as Resoluções saem de `caderno-de-desafios/`; o do Faísca e do Explorador, de `caderno-da-familia/`.
+As apostilas do Explorador, da família e de quem ensina saem de `apostilas/`.
+"""
 from pathlib import Path
 import json
-from gerar_conteudo import ROOT,COMMON,BANDS,folder,bibliotecas,dump
+from gerar_conteudo import ROOT,COMMON,BANDS,folder,dump
 from ilustracoes import concept,question_figure,save_png
 from linguagem import short_caption
+
+APOSTILAS_NOVAS=('explorador','pais','professores')
 
 def para(text,**kw):return dict(type='text',text=text,**kw)
 def pic(path,height=270,alt=''):return dict(type='image',path=Path(path).relative_to(ROOT).as_posix(),height=height,alt=alt)
@@ -44,28 +50,6 @@ def course_pages(c):
             if not units:pages.append(dict(title='Uma relação para aplicar',kicker=f'Aula {a["numero"]} · Confira',blocks=[para(a['teoria'],size=11.5),para(a['verificacao']['prompt'],size=12),para(a['verificacao']['solution'],size=11),pic(image,190)]))
     return pages
 
-def practice_pages(b,solutions=False):
-    bank=json.loads((bibliotecas(b)/'banco-autoral.json').read_text(encoding='utf-8'));pages=[]
-    pages.append(dict(title='No computador, você investiga' if b=='faisca' else 'A prática principal é interativa',kicker='Apoio opcional · Consulte ou imprima',blocks=[pic(folder(b)/'materiais/ilustracoes'/('01-'+json.loads((folder(b)/'curso-editorial.json').read_text(encoding='utf8'))['aulas'][0]['id']+'.png'),260),para('Abra o desafio no computador. Use este caderno quando quiser relembrar ou praticar no papel.' if b=='faisca' else 'Abra a biblioteca da sua faixa no computador e escolha o desafio identificado neste caderno. As atividades digitais oferecem os recursos de exploração e resposta. Este PDF é um apoio opcional: você pode consultar ou imprimir para uma prática adicional.',size=17 if b=='faisca' else 13),para('Consulte as resoluções depois de tentar. A resposta comentada ajuda a rever o raciocínio; as justificativas abertas precisam de leitura da rubrica.',size=11)]))
-    for lv,label in [('basic','Básico'),('intermediate','Intermediário'),('advanced','Avançado')]:
-        qs=[q for q in bank if q['difficulty']==lv]
-        if b=='faisca':per=1
-        else:per=3 if not solutions else 2
-        for start in range(0,len(qs),per):
-            blocks=[]
-            for q in qs[start:start+per]:
-                blocks.append(para(q.get('referenceLabel','Desafio'),size=15 if b=='faisca' else 12,role='unit-start'))
-                if b=='faisca':
-                    fig=question_figure(q,solution=solutions);p=folder(b)/'materiais/ilustracoes/atividades'/(q['id']+('-resolucao' if solutions else '')+'.png');save_png(fig,p)
-                    blocks+=[pic(p,310),para(q['prompt'],size=16)]
-                else:blocks.append(para(q['prompt'],size=11.5))
-                if solutions:
-                    blocks.append(para('Referência: '+q['solution'],size=11))
-                    if q['kind']=='justification':blocks.append(para('Observe: '+'; '.join(q['rubric']),size=10))
-                elif b!='faisca':blocks.append(para('Sua representação e sua solução:\n\n_______________________________________________\n\n_______________________________________________',size=10))
-            pages.append(dict(title=label+' · '+('Resoluções' if solutions else 'Uma solução sua'),kicker=f'{BANDS[b]["nome"]} · Questões {start+1} a {min(start+per,len(qs))} · {lv}',blocks=blocks))
-    return pages
-
 def exam_pages(b,solutions=False):
     pages=[]
     for p in sorted((folder(b)/'simulados').glob('*.privado.json')):
@@ -91,10 +75,9 @@ def main():
     catalog=json.loads((COMMON/'catalogo-cursos.json').read_text(encoding='utf-8'));counts=[]
     for meta in catalog:
         out=ROOT/meta['pasta'];c=json.loads((out/'curso-editorial.json').read_text(encoding='utf-8'));b=c['band']
-        pages=course_pages(c);n=compose(out/'materiais','apostila',c['curso'],c['nome']+' · '+c['idade'],pages,b);counts.append(dict(course=b,book='apostila',pages=n));print(b,'apostila',n,flush=True)
+        if b not in APOSTILAS_NOVAS:
+            pages=course_pages(c);n=compose(out/'materiais','apostila',c['curso'],c['nome']+' · '+c['idade'],pages,b);counts.append(dict(course=b,book='apostila',pages=n));print(b,'apostila',n,flush=True)
         if b in BANDS:
-            for sol,stem,title in [(False,'atividades','Caderno de desafios'),(True,'resolucoes','Resoluções para quem acompanha')]:
-                n=compose(out/'materiais',stem,title,c['nome']+' · '+('Referência de correção' if sol else 'Básico · Intermediário · Avançado'),practice_pages(b,sol),'realizador' if sol else b,'Resoluções' if sol else 'Bibliotecas de matemática');counts.append(dict(course=b,book=stem,pages=n));print(b,stem,n,flush=True)
             if list((out/'simulados').glob('*.privado.json')):
                 for sol,stem in [(False,'cadernos-de-prova'),(True,'correcao-comentada')]:
                     n=compose(out/'simulados',stem,'Simulados de matemática' if not sol else 'Correção dos simulados',c['nome'],exam_pages(b,sol),'realizador' if sol else b,'Avaliação reservada');counts.append(dict(course=b,book=stem,pages=n));print(b,stem,n,flush=True)

@@ -292,7 +292,9 @@ test('sheet uses its point access and exact activity attempt lookup, never the f
   )
   fireEvent.click(await screen.findByRole('button', { name: /Começar/ }))
   await waitFor(() => expect(pushes).toEqual(['/bibliotecas/tentativa/started']))
-  expect(seen).toContain(`/api/bibliotecas/tentativas?activityId=${PLAYER_IDS.activity}`)
+  expect(seen).toContain(
+    `/api/bibliotecas/tentativas?activityId=${PLAYER_IDS.activity}&history=true`,
+  )
   expect(seen.some((url) => url === '/api/bibliotecas')).toBe(false)
 })
 

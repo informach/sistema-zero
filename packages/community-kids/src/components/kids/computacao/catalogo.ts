@@ -51,6 +51,7 @@ export const parque = [
   'Busca no acervo',
   'Antes de compartilhar',
   'O show das luzes',
+  'O ajudante sugeriu',
 ] as const
 export const feira = [
   'A planta da feira',
@@ -71,6 +72,7 @@ export const oficina = [
   'Duas cópias do cartaz',
   'A vez de imprimir',
   'Quem organiza a cabine?',
+  'Bordado do robô',
 ] as const
 export const cena = [
   'Um piso inteiro',
@@ -83,12 +85,17 @@ export const cena = [
   'Ferramenta certa',
   'Guia do visitante',
   'Revisão antes da mostra',
+  'Nossa apresentação',
+  'Confira a sugestão',
+  'Duas visitas, dois trabalhos',
 ] as const
 export const rali = [
   'Um placar confiável',
   'A foto em pacotes',
   'Revisão entre colegas',
   'Duas opiniões',
+  'Da entrada à saída',
+  'Conte a solução',
 ] as const
 export const orbita = [
   'Uma moeda só',
@@ -97,6 +104,8 @@ export const orbita = [
   'Pasta de produção',
   'Conta protegida',
   'A conversa saiu do rumo',
+  'Por dentro da internet',
+  'Duas tarefas ao mesmo tempo',
 ] as const
 export const horta = [
   'A chuva muda de fase',
@@ -105,6 +114,9 @@ export const horta = [
   'O caminho do aparelho',
   'Destino das peças',
   'Boletim da horta',
+  'Peças que se repetem',
+  'Termômetro da cidade',
+  'Senha forte, programa suspeito',
 ] as const
 export const festival = [
   'A fila do festival',
@@ -134,6 +146,8 @@ export const cidadeEmMovimento = [
   'O alcance da divulgação',
   'Quem participa da conversa?',
   'O debate precisa de ajuda',
+  'Dois apps, os mesmos critérios',
+  'Onde a IA falha',
 ] as const
 export const festivalEmDados = [
   'A previsão da fila',
@@ -156,6 +170,9 @@ export const mostraEmMovimento = [
   'O problema do bairro',
   'Tecnologia e trabalho',
   'Destino da estrutura',
+  'O caminho mais rápido',
+  'Conversa com o guarda',
+  'O programa das vagas',
 ] as const
 export const estudio = [
   'A porta do estúdio',
@@ -168,6 +185,9 @@ export const estudio = [
   'Uma sala mais segura',
   'Uma manchete em três meios',
   'A imagem da campanha',
+  'Como o post chega ao feed',
+  'Conta tomada',
+  'O programa da portaria',
 ] as const
 const niveis = {
   'realizador-basico': [
@@ -177,6 +197,12 @@ const niveis = {
     'O aviso corrigido',
     'Um painel para todos',
     'O grupo do turno',
+    'Onde está meu arquivo?',
+    'A rotina da portaria',
+    'O caixa do dia',
+    'Lista, ficha ou tabela?',
+    'O troco saiu errado',
+    'É golpe?',
   ],
   'realizador-intermediario': [
     'Tempo de busca',
@@ -185,6 +211,9 @@ const niveis = {
     'Trabalho em equipe',
     'Uma entrega possível',
     'Créditos em dia',
+    'Um dia de trabalho',
+    'Meu aviso no ar',
+    'Quatro semanas de celular',
   ],
   'realizador-avancado': [
     'Uma regra que cria regras',

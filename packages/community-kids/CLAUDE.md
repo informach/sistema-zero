@@ -238,11 +238,16 @@ o caso Faísca de `tests/focus-mode.test.tsx` e o de `bandTabletBar` em `tests/f
   `isConstructorBasicTitle`; "Construtor" no nome primeiro; o reconhecimento é importado sob
   demanda) e devolve `aula → /bibliotecas/<biblioteca>?jogo=NN`. Falha ou nada achado: o
   "Treinar" some.
-- **`?jogo=NN` no mapa do Básico do Construtor**: a página da biblioteca lê o parâmetro
-  (`jogoPedido`, de `construtor/matematica/tela.ts`: 1–25, o resto é nada) e passa por
-  `LibraryActivities` ao `ConstructorMap`, que manda `jogo` na mensagem inicial ao iframe só no
-  nível `basico`; `public/mat-construtor/jogos.js` (o da raiz, o do Básico) chama
-  `resumeGame(jogo - 1)` depois do `menu()`. Os outros níveis ignoram.
+- **`?jogo=NN` nos mapas de Matemática do Construtor em diante, em todos os níveis**: a página da
+  biblioteca lê o parâmetro (`jogoPedido`, de `construtor/matematica/tela.ts`: 1–48, o resto é nada)
+  e passa por `LibraryActivities` ao `ConstructorMap`, que manda `jogo` na mensagem inicial ao iframe.
+  Nos Básicos o `jogos.js` chama `resumeGame(jogo - 1)`; nos outros quem abre é o
+  `public/mat-construtor/comum.js`, que o `gameDocument` põe no fim dos 15 mapas. Número que o nível
+  não tem deixa a criança no mapa. Em Educação financeira (`FinanceMap` e `VilaMap`) o endereço troca
+  o mapa pela missão; `missoesDeFinancas` (`lib/simulado-treino.ts`) acha as do Básico da faixa.
+- **A pergunta não sai do balão**: em `tela.html` ela mora no `#normal`; a dica e o retorno moram no
+  `#reply` (`role="status"`), e o `comum.js` marca nele `data-resposta` = `dica`, `certa` ou `quase`
+  (nunca "errada"). O visual lê esse atributo; não crie outra marca por nível.
 - Prévia: `bun tests/visual/serve-activity-interactive-preview.ts` e `/?simulado=mirim-1-fase-1`
   (`&entregue=1`, `&tela=ficha`, `&pular=1`; aceita `mirim-1-fase-2` e `adaptado-canguru-p` quando o
   `.v2.json` existir). Construtor: `/?simulado=construtor/mirim-2-fase-1` (e
@@ -343,6 +348,14 @@ deles, com `faixa` obrigatória.
   uma só atividade, abre a atividade.
 - A origem `mapa-<trilha>` no `?de=` faz o jogo voltar ao mapa e o mapa à trilha. Nessas telas use
   `explorador/volta-ao-mapa.ts`, não `lib/activity-return`.
+- Do Construtor em diante vale o mesmo (24/12/2026): `temMapaDoConstrutorEmDiante`
+  (`construtor/mapa-da-etapa.ts`) reconhece no servidor os mapas de Matemática (pelos ids e títulos de
+  `matematica/niveis.ts`, sem importar o cliente das tentativas) e de Educação financeira. Se o acervo
+  mudar no meio do caminho, `semMapa` mostra a lista da etapa. Em Matemática o botão "Voltar à trilha"
+  fica acima do quadro e some durante o jogo (o iframe avisa `{ type: 'tela', jogo }`).
+- **Biblioteca atualizada com partida aberta**: a partida guarda a edição em que nasceu, e o servidor
+  recusa abrir outra enquanto ela existir. Matemática e Computação recomeçam na edição nova
+  (`api.restart`) na primeira jogada; sem isso a criança ficava presa num erro para sempre.
 - O simulado de Computação usa a tela do de Matemática (`explorador-simulado`, no member-shell). Sem
   `ageBand` no publicado, vale a BNCC dos critérios (EF02CO/EF03CO).
 - Prova: `node tests/explorador-bibliotecas-browser.mjs [--fotos]`.

@@ -117,6 +117,11 @@
             "chave": "contagem-inicial-5",
             "etapa": 4,
             "caso": 33
+          },
+          {
+            "chave": "contagem-inicial-5",
+            "etapa": 3,
+            "caso": 32
           }
         ],
         [
@@ -384,7 +389,7 @@
     },
     {
       "numero": 11,
-      "titulo": "As ruas de Iris",
+      "titulo": "As ruas de Debinha",
       "rodadas": [
         [
           {
@@ -549,6 +554,11 @@
             "chave": "mo.construtor.relogio.advanced.1",
             "etapa": 1,
             "caso": 91
+          },
+          {
+            "chave": "contagem-inicial-5",
+            "etapa": 7,
+            "caso": 36
           }
         ],
         [
@@ -571,6 +581,11 @@
             "chave": "contagem-inicial-5",
             "etapa": 6,
             "caso": 35
+          },
+          {
+            "chave": "mo.construtor.fila.advanced.1",
+            "etapa": 1,
+            "caso": 90
           }
         ],
         [
@@ -606,6 +621,11 @@
         [
           {
             "chave": "padroes-iniciais-4",
+            "etapa": 8,
+            "caso": 72
+          },
+          {
+            "chave": "padroes-iniciais-4",
             "etapa": 4,
             "caso": 68
           },
@@ -623,11 +643,6 @@
             "chave": "padroes-iniciais-4",
             "etapa": 7,
             "caso": 71
-          },
-          {
-            "chave": "padroes-iniciais-4",
-            "etapa": 8,
-            "caso": 72
           },
           {
             "chave": "padroes-iniciais-4",
@@ -829,43 +844,28 @@
         [
           {
             "chave": "contagem-inicial-5",
-            "etapa": 3,
-            "caso": 32
-          },
-          {
-            "chave": "contagem-inicial-5",
-            "etapa": 7,
-            "caso": 36
-          },
-          {
-            "chave": "contagem-inicial-5",
             "etapa": 9,
             "caso": 38
-          }
-        ],
-        [
-          {
-            "chave": "mo.construtor.fila.advanced.1",
-            "etapa": 1,
-            "caso": 90
           },
           {
             "chave": "mo.construtor.conjuntos.advanced.1",
             "etapa": 1,
             "caso": 109
-          },
-          {
-            "chave": "mo.construtor.conjuntos.advanced.2",
-            "etapa": 1,
-            "caso": 110
           }
         ],
         [
           {
+            "chave": "mo.construtor.conjuntos.advanced.2",
+            "etapa": 1,
+            "caso": 110
+          },
+          {
             "chave": "mo.construtor.conjuntos.advanced.3",
             "etapa": 1,
             "caso": 111
-          },
+          }
+        ],
+        [
           {
             "chave": "mo.construtor.conjuntos.advanced.4",
             "etapa": 1,
@@ -998,14 +998,14 @@
         ],
         [
           {
-            "chave": "mo.construtor.area.advanced.1",
-            "etapa": 1,
-            "caso": 106
-          },
-          {
             "chave": "mo.construtor.poligonos.advanced.1",
             "etapa": 1,
             "caso": 135
+          },
+          {
+            "chave": "mo.construtor.area.advanced.1",
+            "etapa": 1,
+            "caso": 106
           }
         ],
         [

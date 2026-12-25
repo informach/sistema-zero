@@ -10,6 +10,11 @@
       "numero": 1,
       "tema": "Centenas: dez dezenas viram uma centena",
       "aula": 1,
+      "treino": {
+        "nivel": "intermediario",
+        "jogo": 19,
+        "caso": "mo.explorador.jogo.intermediate.19#3"
+      },
       "prompt": "Um número tem 3 centenas, 12 dezenas e 5 unidades. Qual é esse número?",
       "correctChoice": "C",
       "answer": "425",
@@ -19,6 +24,11 @@
       "numero": 2,
       "tema": "Contar dentro de um padrão",
       "aula": 2,
+      "treino": {
+        "nivel": "intermediario",
+        "jogo": 2,
+        "caso": "mo.explorador.jogo.intermediate.02#1"
+      },
       "prompt": "Os enfeites se repetem: estrela, estrela, lua. Nos 15 primeiros enfeites, quantas estrelas há?",
       "correctChoice": "A",
       "answer": "10",
@@ -28,6 +38,11 @@
       "numero": 3,
       "tema": "Comparar medidas na régua",
       "aula": 5,
+      "treino": {
+        "nivel": "basico",
+        "jogo": 5,
+        "caso": "mo.explorador.jogo.basic.05#3"
+      },
       "prompt": "Na régua, a fita azul vai do 2 ao 9 e a amarela vai do 4 ao 13. Quantos centímetros a amarela tem a mais que a azul?",
       "correctChoice": "B",
       "answer": "2",
@@ -37,15 +52,25 @@
       "numero": 4,
       "tema": "Ler um gráfico de barras",
       "aula": 8,
-      "prompt": "O gráfico mostra quantos livros cada criança leu. Quem leu o dobro de livros da Debinha?",
+      "treino": {
+        "nivel": "basico",
+        "jogo": 8,
+        "caso": "mo.explorador.jogo.basic.08#3"
+      },
+      "prompt": "O gráfico mostra quantos livros cada um leu. Quem leu o dobro de livros de Debinha?",
       "correctChoice": "E",
-      "answer": "Ana",
+      "answer": "Júlio",
       "points": 3
     },
     {
       "numero": 5,
       "tema": "O que se vê de cima",
       "aula": 3,
+      "treino": {
+        "nivel": "intermediario",
+        "jogo": 3,
+        "caso": "mo.explorador.jogo.intermediate.03#3"
+      },
       "prompt": "Olhando esta construção bem de cima, quantos quadrados você vê?",
       "correctChoice": "D",
       "answer": "5",
@@ -55,6 +80,11 @@
       "numero": 6,
       "tema": "Virar à direita e à esquerda",
       "aula": 6,
+      "treino": {
+        "nivel": "basico",
+        "jogo": 6,
+        "caso": "mo.explorador.jogo.basic.06#2"
+      },
       "prompt": "O robô olha para a direita. Ele vira à esquerda, vira à esquerda de novo e depois vira à direita. Para onde ele olha agora?",
       "correctChoice": "A",
       "answer": "para cima",
@@ -64,6 +94,11 @@
       "numero": 7,
       "tema": "Números com cartas, sem repetir",
       "aula": 7,
+      "treino": {
+        "nivel": "intermediario",
+        "jogo": 7,
+        "caso": "mo.explorador.jogo.intermediate.07#1"
+      },
       "prompt": "Com as cartas 1, 3 e 5, a Debinha forma números de dois algarismos, sem repetir carta. Quantos números diferentes ela pode formar?",
       "correctChoice": "C",
       "answer": "6",
@@ -73,6 +108,11 @@
       "numero": 8,
       "tema": "A unidade de medida",
       "aula": 16,
+      "treino": {
+        "nivel": "basico",
+        "jogo": 16,
+        "caso": "mo.explorador.jogo.basic.16#3"
+      },
       "prompt": "A mesa mede 6 palmos do papai. Um palmo do papai é do tamanho de 2 palmos do Dedé. Quantos palmos do Dedé mede a mesa?",
       "correctChoice": "D",
       "answer": "12",
@@ -80,26 +120,41 @@
     },
     {
       "numero": 9,
-      "tema": "Caminhos que passam por um ponto",
-      "aula": 10,
-      "prompt": "Andando só para a direita ou para cima, quantos caminhos vão da casa até a escola passando pela padaria?",
-      "correctChoice": "B",
-      "answer": "6",
+      "tema": "Juntar tudo e repartir",
+      "aula": 23,
+      "treino": {
+        "nivel": "avancado",
+        "jogo": 23,
+        "caso": "mo.explorador.jogo.advanced.23#3"
+      },
+      "prompt": "Três amigos compraram 5 pacotes com 6 figurinhas cada. Eles vão repartir tudo igualmente. Quantas figurinhas cada um recebe?",
+      "correctChoice": "C",
+      "answer": "10",
       "points": 4
     },
     {
       "numero": 10,
-      "tema": "Quando as luzes piscam juntas",
-      "aula": 12,
-      "prompt": "A luz vermelha pisca a cada 4 segundos e a verde, a cada 6. Agora piscaram juntas. Daqui a quantos segundos vão piscar juntas de novo?",
+      "tema": "Voltar a hora no relógio",
+      "aula": 28,
+      "treino": {
+        "nivel": "avancado",
+        "jogo": 28,
+        "caso": "mo.explorador.jogo.advanced.28#1"
+      },
+      "prompt": "O relógio mostra a hora de agora. O filme acabou há meia hora. A que horas o filme acabou?",
       "correctChoice": "D",
-      "answer": "12",
+      "answer": "3:45",
       "points": 4
     },
     {
       "numero": 11,
       "tema": "Grupos iguais e o que sobra",
       "aula": 15,
+      "treino": {
+        "nivel": "basico",
+        "jogo": 15,
+        "caso": "mo.explorador.jogo.basic.15#3"
+      },
       "prompt": "Há 40 ovos para guardar em caixas de 6. Quantas caixas são necessárias para guardar todos os ovos?",
       "correctChoice": "A",
       "answer": "7",
@@ -107,17 +162,27 @@
     },
     {
       "numero": 12,
-      "tema": "Garantir no pior caso",
-      "aula": 13,
-      "prompt": "Numa caixa há 4 luvas da mão direita e 4 da esquerda. Sem olhar, quantas luvas é preciso tirar para ter certeza de formar um par?",
-      "correctChoice": "C",
-      "answer": "5",
+      "tema": "Linhas e colunas sem repetir",
+      "aula": 32,
+      "treino": {
+        "nivel": "avancado",
+        "jogo": 32,
+        "caso": "mo.explorador.jogo.advanced.32#2"
+      },
+      "prompt": "Cada linha e cada coluna tem um sol, uma lua e uma estrela. O que vai no lugar do ponto de interrogação?",
+      "correctChoice": "B",
+      "answer": "lua",
       "points": 4
     },
     {
       "numero": 13,
       "tema": "O que é certeza e o que só pode ser",
       "aula": 13,
+      "treino": {
+        "nivel": "intermediario",
+        "jogo": 14,
+        "caso": "mo.explorador.jogo.intermediate.14#2"
+      },
       "prompt": "Quatro torres têm alturas diferentes. Cada uma tem 3, 4, 5 ou 6 cubos. Qual frase é verdadeira com certeza?",
       "correctChoice": "E",
       "answer": "Uma das torres tem 5 cubos.",
@@ -127,6 +192,11 @@
       "numero": 14,
       "tema": "O dia da semana no mês",
       "aula": 17,
+      "treino": {
+        "nivel": "basico",
+        "jogo": 17,
+        "caso": "mo.explorador.jogo.basic.17#3"
+      },
       "prompt": "O mês começou numa quarta-feira. Em que dia da semana cai o dia 20 desse mês?",
       "correctChoice": "B",
       "answer": "segunda",
@@ -134,17 +204,27 @@
     },
     {
       "numero": 15,
-      "tema": "Tirar abrindo a centena e a dezena",
-      "aula": 21,
-      "prompt": "O álbum tem lugar para 203 figurinhas. Bia já colou 78. Quantas faltam?",
+      "tema": "O outro lado do espelho",
+      "aula": 27,
+      "treino": {
+        "nivel": "basico",
+        "jogo": 27,
+        "caso": "mo.explorador.jogo.basic.27#1"
+      },
+      "prompt": "A linha rosa é um espelho. Com o outro lado completo, quantos quadradinhos pintados encostam no espelho, contando os dois lados?",
       "correctChoice": "E",
-      "answer": "125",
+      "answer": "6",
       "points": 4
     },
     {
       "numero": 16,
       "tema": "Área com um canto recortado",
       "aula": 11,
+      "treino": {
+        "nivel": "basico",
+        "jogo": 11,
+        "caso": "mo.explorador.jogo.basic.11#3"
+      },
       "prompt": "Uma folha quadriculada tem 4 fileiras de 6 quadradinhos. Recortaram um canto de 2 fileiras de 2 quadradinhos. Quantos quadradinhos sobraram?",
       "correctChoice": "A",
       "answer": "20",
@@ -154,6 +234,11 @@
       "numero": 17,
       "tema": "Contar sem esquecer, com um par proibido",
       "aula": 7,
+      "treino": {
+        "nivel": "intermediario",
+        "jogo": 7,
+        "caso": "mo.explorador.jogo.intermediate.07#3"
+      },
       "prompt": "Cada cartão tem um símbolo numa moldura. Há 3 símbolos e 4 molduras. A lua não pode ir na moldura vermelha. Quantos cartões diferentes dá para fazer?",
       "correctChoice": "B",
       "answer": "11",
@@ -163,15 +248,25 @@
       "numero": 18,
       "tema": "Quem fala a verdade",
       "aula": 32,
-      "prompt": "Uma destas crianças comeu o bolo. Ana: \"Não fui eu.\" Beto: \"Foi Caio.\" Caio: \"Não fui eu.\" Só um dos três diz a verdade. Quem comeu?",
+      "treino": {
+        "nivel": "intermediario",
+        "jogo": 32,
+        "caso": "mo.explorador.jogo.intermediate.32#3"
+      },
+      "prompt": "Um dos cinco escondeu a bola. Debinha: \"Não fui eu.\" Dedé: \"Foi Debinha.\" Zappy: \"Foi Dedé.\" Dois dizem a verdade e um mente. Quem escondeu?",
       "correctChoice": "C",
-      "answer": "Ana",
+      "answer": "Dedé",
       "points": 5
     },
     {
       "numero": 19,
       "tema": "O triplo e a troca na balança",
       "aula": 9,
+      "treino": {
+        "nivel": "intermediario",
+        "jogo": 9,
+        "caso": "mo.explorador.jogo.intermediate.09#3"
+      },
       "prompt": "Um abacaxi pesa o mesmo que 3 maçãs. Uma melancia pesa o mesmo que 2 abacaxis e 1 maçã. Quantas maçãs pesam o mesmo que a melancia?",
       "correctChoice": "E",
       "answer": "7",
@@ -180,7 +275,12 @@
     {
       "numero": 20,
       "tema": "Toques e intervalos",
-      "aula": 17,
+      "aula": 12,
+      "treino": {
+        "nivel": "avancado",
+        "jogo": 12,
+        "caso": "mo.explorador.jogo.advanced.12#3"
+      },
       "prompt": "Da 1ª à 3ª badalada do sino passam 4 segundos, sempre com o mesmo intervalo. Quantos segundos passam da 1ª à 6ª badalada?",
       "correctChoice": "D",
       "answer": "10",
@@ -190,6 +290,11 @@
       "numero": 21,
       "tema": "O código das figuras",
       "aula": 14,
+      "treino": {
+        "nivel": "intermediario",
+        "jogo": 14,
+        "caso": "mo.explorador.jogo.intermediate.14#3"
+      },
       "prompt": "Figuras iguais valem números iguais. Três luas valem 12. Uma lua e dois sóis valem 10. Quanto vale um sol?",
       "correctChoice": "A",
       "answer": "3",
@@ -197,26 +302,41 @@
     },
     {
       "numero": 22,
-      "tema": "Linhas e colunas sem repetir",
-      "aula": 32,
-      "prompt": "Cada linha e cada coluna tem um sol, uma lua e uma estrela. O que vai no lugar do ponto de interrogação?",
-      "correctChoice": "B",
-      "answer": "lua",
+      "tema": "Garantir no pior caso",
+      "aula": 13,
+      "treino": {
+        "nivel": "basico",
+        "jogo": 13,
+        "caso": "mo.explorador.jogo.basic.13#3"
+      },
+      "prompt": "Numa caixa há 4 luvas da mão direita e 4 da esquerda. Sem olhar, quantas luvas é preciso tirar para ter certeza de formar um par?",
+      "correctChoice": "C",
+      "answer": "5",
       "points": 5
     },
     {
       "numero": 23,
-      "tema": "Juntar tudo e repartir",
-      "aula": 23,
-      "prompt": "Três amigos compraram 5 pacotes com 6 figurinhas cada. Eles vão repartir tudo igualmente. Quantas figurinhas cada um recebe?",
-      "correctChoice": "C",
-      "answer": "10",
+      "tema": "Caminhos que desviam de uma esquina",
+      "aula": 10,
+      "treino": {
+        "nivel": "avancado",
+        "jogo": 10,
+        "caso": "mo.explorador.jogo.advanced.10#2"
+      },
+      "prompt": "Há uma obra numa esquina, e ninguém passa por ela. Andando só para a direita ou para cima, quantos caminhos vão da casa até a escola?",
+      "correctChoice": "B",
+      "answer": "4",
       "points": 5
     },
     {
       "numero": 24,
       "tema": "Dois passos: tirar a diferença e repartir",
       "aula": 4,
+      "treino": {
+        "nivel": "basico",
+        "jogo": 4,
+        "caso": "mo.explorador.jogo.basic.04#2"
+      },
       "prompt": "O Dedé tem 6 figurinhas a mais que a Debinha. Juntos, eles têm 20. Quantas figurinhas tem o Dedé?",
       "correctChoice": "D",
       "answer": "13",

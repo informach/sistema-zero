@@ -18,6 +18,7 @@ A criança assiste a dois vídeos por aula e brinca na tela no **Faça você**. 
 
 - [Curso e roteiros](README.md).
 - [Composição das três bibliotecas interativas](../bibliotecas/matematica-olimpica/composicao.json).
+- [Caderno da família](materiais/caderno-da-familia.pdf): os 39 jogos da biblioteca, com as respostas e como ajudar. É material da área da família e não vai anexado nas aulas.
 - [Oficinas nativas de peças](experiencias/nativas/).
 - [Laboratório local com quatro experiências](experiencias/index.html).
 - [Percursos de avaliação](simulados/percursos.json).

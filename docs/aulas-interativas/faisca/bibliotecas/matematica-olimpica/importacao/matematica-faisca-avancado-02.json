@@ -8,7 +8,12 @@
     "slug": "matematica-faisca-avancado",
     "title": "Matemática · Faísca · Avançado",
     "description": "13 jogos para 5 e 6 anos que pedem inventar outro jeito, achar todos, achar o mínimo e mostrar quando o Zappy erra: carrinhos, elevador, balanças, figuras que crescem, quadrados escondidos, programas com defeito, dominós, régua quebrada, noites, pistas, meias no escuro, bandeiras e vistas de cima. A terceira rodada é um cartão de desafio com cinco alternativas, lidas pelo Zappy.",
-    "curriculumFramework": null
+    "curriculumFramework": null,
+    "learner": {
+      "title": "A Ilha dos Mistérios",
+      "invitation": "Uma pista sumiu e a régua quebrou. Descubra o que aconteceu!",
+      "label": "Matemática · 3 de 3"
+    }
   },
   "activities": [
     {
@@ -95,7 +100,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Sete crianças vão na montanha-russa. Cada carrinho leva duas. Sente todas usando o MENOR número de carrinhos.",
+                    "prompt": "Sente as sete crianças. Cabem duas em cada carrinho. Use o menor número de carrinhos.",
                     "hints": ["Encha cada carrinho antes de usar outro."],
                     "kind": "faisca_game",
                     "config": {
@@ -131,7 +136,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A fila de cima é mais comprida, então tem mais crianças. Acertei? Ligue os pares para conferir.",
+                    "prompt": "A fila de cima é mais comprida. Eu acho que ela tem mais crianças. Está certo?",
                     "hints": ["Toque numa criança de cima e numa de baixo para fazer um par."],
                     "kind": "faisca_game",
                     "config": {
@@ -139,7 +144,7 @@
                       "top": 5,
                       "bottom": 6,
                       "longer": "top",
-                      "claim": "A fila de cima é mais comprida, então tem mais crianças."
+                      "claim": "A fila de cima tem mais crianças."
                     },
                     "solution": {
                       "mechanic": "filas",
@@ -363,7 +368,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O elevador sai com 2 pessoas e para em 2 andares. Em cada andar, alguém entra ou sai. Faça ele chegar com 5. Depois, de OUTRO jeito.",
+                    "prompt": "O elevador saiu com duas pessoas. Faça ele chegar com cinco.",
                     "hints": ["Do 2 até o 5 faltam 3. Quantos entram em cada andar?"],
                     "kind": "faisca_game",
                     "config": {
@@ -661,7 +666,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A melancia pesa como dois abacaxis. O abacaxi pesa como duas maçãs. Ponha maçãs até a balança ficar reta.",
+                    "prompt": "Olhe as duas balanças pequenas. Ponha maçãs até a balança grande ficar reta.",
                     "hints": ["Melancia vale dois abacaxis. E cada abacaxi vale duas maçãs."],
                     "kind": "faisca_game",
                     "config": {
@@ -738,7 +743,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A caixa grande pesa como duas médias. A média pesa como três pequenas. A grande pesa como quantas pequenas?",
+                    "prompt": "Olhe as duas balanças com cadeado. Quantas caixas pequenas pesam como a caixa grande?",
                     "hints": ["A grande vale duas médias. Cada média vale três pequenas."],
                     "kind": "faisca_game",
                     "config": {
@@ -975,8 +980,11 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Invente um colar de 9 contas com um bloco de 3 que se repete, de duas cores. A 7ª conta tem que ser vermelha. Depois, invente OUTRO.",
-                    "hints": ["Conte 1, 2, 3, 1, 2, 3, 1. A 7ª é igual a qual conta do bloco?"],
+                    "prompt": "Pinte as três primeiras contas com duas cores. O colar repete sozinho.",
+                    "hints": [
+                      "Escolha uma cor e toque em uma conta. Troque a cor antes da última.",
+                      "Conte 1, 2, 3, 1, 2, 3, 1. A 7ª é igual a qual conta do bloco?"
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "colar",
@@ -1228,7 +1236,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Quantos quadrados tem esta figura? Ponha a moldura em cada quadrado e guarde. Quando achar todos, aperte Achei todos.",
+                    "prompt": "Ache todos os quadrados, pequenos e grandes. Encaixe a moldura em cada um.",
                     "hints": ["Ponha a moldura pequena em cada casa. E a grande?"],
                     "kind": "faisca_game",
                     "config": {
@@ -1490,7 +1498,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Meu programa leva para casa. Acertei? Aperte Voar e veja. Se não leva, troque SÓ UMA seta.",
+                    "prompt": "Olhe as setas que eu pus. Eu acho que elas me levam para casa. Está certo?",
                     "hints": ["Ande com o dedo seta por seta. Onde bate?"],
                     "kind": "faisca_game",
                     "config": {
@@ -1518,7 +1526,7 @@
                       "maxCommands": 5,
                       "given": ["right", "right", "up", "right", "up"],
                       "fix": true,
-                      "claim": "Meu programa leva para casa."
+                      "claim": "As setas levam o Zappy para casa."
                     },
                     "solution": {
                       "mechanic": "caminho",
@@ -1841,7 +1849,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dá para cobrir tudo com dominós. Acertei? Tente. Se não der, aperte Não dá!",
+                    "prompt": "A figura tem nove casas. Eu acho que não dá para cobrir tudo com dominós. Está certo?",
                     "hints": [
                       "Cada dominó cobre duas casas. Conte de dois em dois: 2, 4, 6, 8... e 9?"
                     ],
@@ -1859,11 +1867,11 @@
                         [1, 2],
                         [2, 2]
                       ],
-                      "claim": "Dá para cobrir tudo com dominós."
+                      "claim": "Não dá para cobrir tudo com dominós."
                     },
                     "solution": {
                       "mechanic": "dominos",
-                      "explanation": "Isso! Nove casas: dominó cobre de dois em dois. Sempre sobra uma."
+                      "explanation": "Isso! Eu acertei: o dominó cobre de dois em dois. Com nove casas, sempre sobra uma."
                     }
                   }
                 },
@@ -2132,7 +2140,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "As duas têm 4 quadradinhos, então a volta da formiga é igual. Acertei? Conte a volta e toque na figura de volta maior.",
+                    "prompt": "As duas figuras têm quatro quadradinhos. Eu acho que a volta das duas é igual. Está certo?",
                     "hints": ["Toque em cada lado da borda. A formiga conta a volta."],
                     "kind": "faisca_game",
                     "config": {
@@ -2149,7 +2157,7 @@
                           "cells": [[0, 0], [1, 0], [2, 0], [3, 0]]
                         }
                       ],
-                      "claim": "As duas têm 4 quadradinhos, então a volta da formiga é igual."
+                      "claim": "A volta das duas figuras é igual."
                     },
                     "solution": {
                       "mechanic": "contorno",
@@ -2339,9 +2347,9 @@
           "Lógica, raciocínio e resolver problemas: pergunte como ela pensou depois de cada rodada."
         ],
         "professionalGuidance": [
-          "Faixa de dias com luas entre eles (as noites). Rodadas: de quinta até segunda, quantas noites (4); marcar TODOS os dias seguidos ao sábado (sexta e domingo); cartão “ontem foi sexta: que dia é depois de amanhã?” (segunda).",
-          "Objetivo olímpico: contar intervalos e não pontos, e procurar todas as respostas possíveis, frequentes na OBMEP Mirim.",
-          "Observe se a criança conta as luas (noites) e não os dias, e se procura dos dois lados do sábado."
+          "Faixa de dias com luas entre eles (as noites). Rodadas: de quinta até segunda, quantas noites (4); dois meses depois de março (maio); cartão “ontem foi sexta: que dia é depois de amanhã?” (segunda).",
+          "Objetivo olímpico: contar intervalos e não pontos, em dias e em meses, frequente na OBMEP Mirim.",
+          "Observe se a criança conta as luas (noites) e não os dias, e se diz os meses em ordem."
         ],
         "variants": [
           {
@@ -2417,21 +2425,54 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O passeio é num dia seguido ao sábado. Marque TODOS os dias que podem ser.",
-                    "hints": [
-                      "Seguidos quer dizer um do lado do outro. Olhe os dois lados do sábado."
-                    ],
+                    "prompt": "Estamos em março. A festa é daqui a dois meses. Em que mês é a festa?",
+                    "hints": ["Depois de março vem abril. E depois?"],
                     "kind": "faisca_game",
                     "config": {
-                      "mechanic": "noites",
-                      "days": [1, 2, 3, 4, 5, 6, 0, 1],
-                      "ask": "vizinhos",
-                      "today": 5
+                      "mechanic": "pergunta",
+                      "cena": {
+                        "quadros": [
+                          {
+                            "tipo": "mes",
+                            "numero": 3
+                          }
+                        ],
+                        "setas": true,
+                        "falta": true
+                      },
+                      "cartas": [
+                        {
+                          "fala": "Abril.",
+                          "desenho": {
+                            "tipo": "mes",
+                            "numero": 4
+                          }
+                        },
+                        {
+                          "fala": "Maio.",
+                          "desenho": {
+                            "tipo": "mes",
+                            "numero": 5
+                          }
+                        },
+                        {
+                          "fala": "Janeiro.",
+                          "desenho": {
+                            "tipo": "mes",
+                            "numero": 1
+                          }
+                        }
+                      ]
                     },
                     "solution": {
-                      "mechanic": "noites",
-                      "answer": 0,
-                      "explanation": "Isso! Sexta ou domingo: os dois ficam do lado do sábado."
+                      "mechanic": "pergunta",
+                      "certa": 1,
+                      "porques": [
+                        "Abril é daqui a um mês. Ande mais um.",
+                        "",
+                        "Janeiro já passou. A festa ainda vai chegar: ande para a frente."
+                      ],
+                      "explanation": "Isso! Abril, maio: dois meses depois de março é maio."
                     }
                   }
                 },
@@ -2618,7 +2659,7 @@
           "Lógica, raciocínio e resolver problemas: pergunte como ela pensou depois de cada rodada."
         ],
         "professionalGuidance": [
-          "Perguntas aos monstrinhos e casas com pistas. Rodadas: achar o monstrinho do Zappy com no máximo 2 perguntas (uma delas não tira ninguém); o Zappy diz que uma pista basta e a criança mostra dois jeitos que cumprem a pista; cartão das cadeiras “Lia no meio, Téo longe da janela: quem fica perto da janela?” (Bia).",
+          "Perguntas aos monstrinhos e casas com pistas. Rodadas: achar o monstrinho do Zappy com no máximo 2 perguntas (uma delas não tira ninguém); o Zappy diz que uma pista basta e a criança mostra dois jeitos que cumprem a pista; cartão das cadeiras “Debinha no meio, Dedé longe da janela: quem fica perto da janela?” (Zappy).",
           "Objetivo olímpico: escolher boas perguntas, perceber quando falta informação e eliminar com negação, presentes no Canguru e na OBMEP Mirim.",
           "Observe se a criança escolhe perguntas que tiram vários de uma vez e se aceita que “dois jeitos” quer dizer que falta pista."
         ],
@@ -2727,7 +2768,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Com essa pista já dá para saber onde cada um mora. Acertei? Mostre dois jeitos que cumprem a pista.",
+                    "prompt": "Só tem uma pista. Eu acho que dá para arrumar os bichos de mais de um jeito. Está certo?",
                     "hints": ["Ponha o gato na casa amarela ou na verde. Guarde. Depois troque."],
                     "kind": "faisca_game",
                     "config": {
@@ -2743,12 +2784,12 @@
                       ],
                       "goal": "criar",
                       "ways": 2,
-                      "claim": "Com essa pista já dá para saber onde cada um mora."
+                      "claim": "Dá para arrumar os bichos de mais de um jeito."
                     },
                     "solution": {
                       "mechanic": "casas",
                       "slots": [1, 0, 2],
-                      "explanation": "Viu? Dois jeitos. Falta pista! Eu me enganei."
+                      "explanation": "Isso! Eu acertei: a pista serve para mais de um jeito. Falta outra pista."
                     }
                   }
                 },
@@ -2770,21 +2811,21 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Lia está no meio. Téo não está perto da janela. Quem está perto da janela?",
-                    "hints": ["Ponha a Lia no meio primeiro. Onde o Téo pode sentar?"],
+                    "prompt": "Debinha está no meio. Dedé não está perto da janela. Quem está perto da janela?",
+                    "hints": ["Ponha Debinha no meio primeiro. Onde Dedé pode sentar?"],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "casas",
                       "mode": "cadeiras",
-                      "items": ["teo", "lia", "bia"],
+                      "items": ["dede", "debinha", "zappy"],
                       "clues": [
                         {
-                          "item": "lia",
+                          "item": "debinha",
                           "rule": "em",
                           "slot": 1
                         },
                         {
-                          "item": "teo",
+                          "item": "dede",
                           "rule": "nao_em",
                           "slot": 0
                         }
@@ -2793,40 +2834,40 @@
                         "options": [
                           {
                             "kind": "pessoas",
-                            "ids": ["lia"]
+                            "ids": ["debinha"]
                           },
                           {
                             "kind": "pessoas",
-                            "ids": ["teo"]
+                            "ids": ["dede"]
                           },
                           {
                             "kind": "pessoas",
-                            "ids": ["bia"]
+                            "ids": ["zappy"]
                           },
                           {
                             "kind": "pessoas",
-                            "ids": ["teo", "bia"]
+                            "ids": ["dede", "zappy"]
                           },
                           {
                             "kind": "pessoas",
                             "ids": []
                           }
                         ],
-                        "toyPrompt": "Sente as três crianças seguindo as pistas."
+                        "toyPrompt": "Sente os três seguindo as pistas."
                       }
                     },
                     "solution": {
                       "mechanic": "casas",
                       "slots": [2, 1, 0],
-                      "explanation": "Isso! A Lia no meio, o Téo longe da janela. Sobra a Bia perto da janela.",
+                      "explanation": "Isso! Debinha no meio, Dedé longe da janela. Sobra Zappy perto da janela.",
                       "card": {
                         "answer": 2,
                         "reasons": [
-                          "A Lia está no meio.",
-                          "O Téo não está perto da janela.",
+                          "Debinha está no meio.",
+                          "Dedé não está perto da janela.",
                           "",
-                          "O Téo não pode: a pista diz que ele não está perto da janela.",
-                          "Dá sim: só sobra uma cadeira para a Bia."
+                          "Dedé não pode: a pista diz que ele não está perto da janela.",
+                          "Dá sim: só sobra uma cadeira para Zappy."
                         ]
                       }
                     }
@@ -2945,7 +2986,7 @@
           "Lógica, raciocínio e resolver problemas: pergunte como ela pensou depois de cada rodada."
         ],
         "professionalGuidance": [
-          "Caixa para montar e gaveta para tirar sem olhar, com o botão “E se der azar?”. Rodadas: montar duas caixas em que estrela PODE sair e lua é IMPOSSÍVEL; meias 3 azuis e 3 vermelhas, quantas para ter certeza de um par (3); cartão “2 vermelhas e 3 azuis: quantas para ter as duas cores?” (4).",
+          "Caixa para montar e gaveta para tirar sem olhar, com o botão “E se der azar?”. Rodadas: montar duas caixas diferentes em que a estrela talvez saia e a lua nunca sai; meias 3 azuis e 3 vermelhas, quantas para ter certeza de um par (3); cartão “2 vermelhas e 3 azuis: quantas para ter as duas cores?” (4).",
           "Objetivo olímpico: possível, certo e impossível e o pior caso (princípio da casa dos pombos), clássicos da OBMEP.",
           "Observe se a criança diferencia “pode” de “com certeza” e se pensa no maior azar antes de escolher a carta."
         ],
@@ -2977,8 +3018,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Monte uma caixa em que PODE sair estrela, mas é IMPOSSÍVEL sair lua. Depois, monte OUTRA caixa.",
-                    "hints": ["Estrela: ponha, mas ponha outra coisa junto. Lua: não ponha."],
+                    "prompt": "Monte uma caixa. A estrela TALVEZ saia. A lua NUNCA sai.",
+                    "hints": ["Ponha uma estrela e mais uma coisa que não seja lua."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "sorteio",
@@ -3017,7 +3058,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na gaveta há três meias azuis e três vermelhas. Sem olhar, quantas tirar para ter CERTEZA de um par da mesma cor?",
+                    "prompt": "Olhe a gaveta. Vou tirar sem olhar. Quantas meias tiro para sair com certeza um par da mesma cor?",
                     "hints": ["Toque em: E se der azar? Veja as duas primeiras."],
                     "kind": "faisca_game",
                     "config": {
@@ -3065,7 +3106,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na caixa há duas bolas vermelhas e três azuis. Sem olhar, quantas tirar para ter CERTEZA de pegar as duas cores?",
+                    "prompt": "Olhe a caixa. Vou tirar sem olhar. Quantas bolas tiro para sair com certeza uma de cada cor?",
                     "hints": ["E se saírem todas as azuis antes?"],
                     "kind": "faisca_game",
                     "config": {
@@ -3295,18 +3336,18 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Achei todas as fotos diferentes! Acertei? Tire as fotos que faltam no meu álbum.",
+                    "prompt": "Olhe o meu álbum. Eu acho que ainda falta foto diferente. Está certo?",
                     "hints": ["Olhe quem está na frente em cada foto."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fotos",
                       "animals": ["gato", "cachorro", "coelho"],
                       "album": [[1, 0, 2], [0, 1, 2], [2, 1, 0], [0, 2, 1]],
-                      "claim": "Achei todas as fotos diferentes!"
+                      "claim": "Ainda falta foto diferente no álbum."
                     },
                     "solution": {
                       "mechanic": "fotos",
-                      "explanation": "Isso! Faltavam duas fotos. Eu me enganei!"
+                      "explanation": "Isso! Eu acertei: faltavam duas fotos."
                     }
                   }
                 },

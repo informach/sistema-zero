@@ -272,7 +272,7 @@ export const refsV = {
   37: [
     'Existem outros créditos que compartilham o limite deste titular?',
     'Extrato consolidado',
-    'O titular já tem R$ 80 mil em depósitos elegíveis em outra instituição do mesmo conglomerado.',
+    'O titular já tem R$ 80 mil em depósitos elegíveis em outra instituição do mesmo grupo de bancos.',
     'Catálogo do aplicativo',
     'A tela inicial oferece CDB, fundo de ações e títulos públicos.',
     'A lista de ofertas não mostra o que o titular já possui no grupo.',
@@ -1367,7 +1367,6 @@ export function mountVisionario({
           `<small>Documentos fictícios para esta investigação</small><h3>${question}</h3><p>Qual documento ajuda a responder? Leia os dois e escolha.</p><div class="vGrid docsV">${order.map((id, i) => btn('sourceV:' + id, '<strong>' + 'AB'[i] + ' · ' + cards[id][0] + '</strong><span>' + cards[id][1] + '</span>', '', pr(false))).join('')}</div><div role="status" id="docsResult"></div>${end}`,
       )
       vd.dataset.note = ''
-      vd.querySelector('[data-do=keepV]').disabled = true
     }
     mirrorInquiry()
   }
@@ -1403,7 +1402,6 @@ export function mountVisionario({
           ? 'Essa fonte fala de outro aspecto. ' + h + ' Tente a outra ficha.'
           : 'Essa fonte sustenta a análise. ' + h,
       )
-      vd.querySelector('[data-do=keepV]').disabled = !!i
       vd.dataset.note = i ? '' : a + ' · ' + d
       return true
     }
@@ -1411,7 +1409,9 @@ export function mountVisionario({
       const list = savedInquiry()
       if (k === 'deleteV') list.pop()
       else if (!vd.dataset.note || list.at(-1) === vd.dataset.note) {
-        $('proofMessage').textContent = 'Esse resultado já está no caderno.'
+        $('proofMessage').textContent = vd.dataset.note
+          ? 'Esse resultado já está no caderno.'
+          : 'Falta escolher a fonte que responde à pergunta.'
         return true
       } else {
         list.push(vd.dataset.note)

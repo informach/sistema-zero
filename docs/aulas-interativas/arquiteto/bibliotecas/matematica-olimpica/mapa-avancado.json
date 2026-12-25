@@ -97,7 +97,7 @@
           }
         ]
       ],
-      "ponte": "Cinco pessoas sentam numa roda. Só girar a mesa não muda a ordem. Quantas ordens há?"
+      "ponte": "Cinco pessoas sentam em uma mesa redonda. Só girar a mesa não muda a ordem. Quantas ordens diferentes há?"
     },
     {
       "numero": 2,
@@ -194,7 +194,7 @@
           }
         ]
       ],
-      "ponte": "Com 0, 1 e 2, sem repetir, quantas senhas de dois dígitos começam com zero?"
+      "ponte": "Com 0, 1 e 2, sem repetir, quantas senhas de dois algarismos começam com 0?"
     },
     {
       "numero": 3,
@@ -267,7 +267,7 @@
           }
         ]
       ],
-      "ponte": "Com 5 pessoas, quantas duplas não incluem Ana?"
+      "ponte": "Debinha e mais 4 pessoas vão formar duplas. Quantas duplas não têm Debinha?"
     },
     {
       "numero": 4,
@@ -461,7 +461,7 @@
           }
         ]
       ],
-      "ponte": "Quatro caixas recebem 13 fichas. O que sempre acontece?"
+      "ponte": "Quatro caixas recebem 13 fichas. O que acontece sempre?"
     },
     {
       "numero": 6,
@@ -540,7 +540,7 @@
           }
         ]
       ],
-      "ponte": "Oito colegas se cumprimentam uma vez por dupla. Quantos cumprimentos há?"
+      "ponte": "Oito colegas se cumprimentam, uma vez cada dupla. Quantos cumprimentos há?"
     },
     {
       "numero": 7,
@@ -631,7 +631,7 @@
           }
         ]
       ],
-      "ponte": "Qual inteiro refuta a frase “n² é sempre maior que n” para n positivo?"
+      "ponte": "Dizem: “n² é sempre maior que n, a partir do 1.” Que número mostra que a frase é falsa?"
     },
     {
       "numero": 8,
@@ -740,7 +740,7 @@
           }
         ]
       ],
-      "ponte": "Como negar “Todos chegaram cedo”?"
+      "ponte": "Que frase diz o contrário de “Todos chegaram cedo”?"
     },
     {
       "numero": 9,
@@ -843,7 +843,7 @@
           }
         ]
       ],
-      "ponte": "É possível deixar cinco copos virados para cima todos para baixo, virando sempre dois?"
+      "ponte": "Cinco copos estão para cima. Em cada jogada, você vira dois. Dá para deixar todos para baixo?"
     },
     {
       "numero": 10,
@@ -928,7 +928,7 @@
           }
         ]
       ],
-      "ponte": "Trocando dois números pela diferença absoluta, uma soma inicial de 19 pode terminar em 4?"
+      "ponte": "Cada jogada troca dois números pela diferença deles. A soma do começo é 19. O último número pode ser 4?"
     },
     {
       "numero": 11,
@@ -1013,7 +1013,7 @@
           }
         ]
       ],
-      "ponte": "Começando em 8 e dando saltos de 5 para os dois lados, é possível chegar a 24?"
+      "ponte": "Você está no 8 e pula de 5 em 5, para os dois lados. Dá para chegar ao 24?"
     },
     {
       "numero": 12,
@@ -1104,7 +1104,7 @@
           }
         ]
       ],
-      "ponte": "Com tiras de 20 e 30 cm, qual o maior corte comum sem sobras?"
+      "ponte": "Você tem uma tira de 20 cm e outra de 30 cm. Qual é o maior pedaço que corta as duas sem sobra?"
     },
     {
       "numero": 13,
@@ -1189,7 +1189,7 @@
           }
         ]
       ],
-      "ponte": "Uma coleção perde metade e depois metade do que restou. Que fração sobra?"
+      "ponte": "Uma coleção perde a metade e, depois, a metade do que sobrou. Que parte sobra?"
     },
     {
       "numero": 14,
@@ -1298,7 +1298,7 @@
           }
         ]
       ],
-      "ponte": "Dois serviços custam 3x + 5 e 3x + 7. Quando empatam?"
+      "ponte": "Um aplicativo cobra R$ 5 fixos e R$ 3 por viagem. Outro cobra R$ 7 fixos e R$ 3 por viagem. Quando os dois custam o mesmo?"
     },
     {
       "numero": 15,
@@ -1365,7 +1365,7 @@
           }
         ]
       ],
-      "ponte": "Se a área de um quadrado é 49 cm², quantos valores de comprimento servem para o lado?"
+      "ponte": "A área de um quadrado é 49 cm². Quantos valores servem para o lado?"
     },
     {
       "numero": 16,
@@ -1425,14 +1425,26 @@
             "transferencia": false
           },
           {
+            "chave": "mo.arquiteto.polinomio.advanced.5",
+            "etapa": 1,
+            "caso": 275,
+            "transferencia": false
+          },
+          {
             "chave": "mo.arquiteto.extremos.advanced.1",
             "etapa": 1,
             "caso": 203,
             "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.extremos.advanced.2",
+            "etapa": 1,
+            "caso": 276,
+            "transferencia": false
           }
         ]
       ],
-      "ponte": "Qual o menor valor real de (x + 2)² + 7?"
+      "ponte": "Qual é o menor valor de (x + 2)² + 7?"
     },
     {
       "numero": 17,
@@ -1517,7 +1529,7 @@
           }
         ]
       ],
-      "ponte": "Se o dobro de máquinas iguais trabalha metade do tempo, a produção muda no mesmo ritmo por máquina?"
+      "ponte": "Você usa o dobro de máquinas iguais pela metade do tempo. O que acontece com a produção?"
     },
     {
       "numero": 18,
@@ -1551,6 +1563,18 @@
             "transferencia": false
           },
           {
+            "chave": "mo.arquiteto.porcentagem.advanced.2",
+            "etapa": 1,
+            "caso": 277,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.porcentagem.advanced.3",
+            "etapa": 1,
+            "caso": 278,
+            "transferencia": false
+          },
+          {
             "chave": "investigacao.porcentagem-n2",
             "etapa": 2,
             "caso": 220,
@@ -1563,10 +1587,28 @@
             "etapa": 3,
             "caso": 221,
             "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.porcentagem.advanced.4",
+            "etapa": 1,
+            "caso": 279,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.dados.advanced.5",
+            "etapa": 1,
+            "caso": 280,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.extremos.advanced.3",
+            "etapa": 1,
+            "caso": 281,
+            "transferencia": false
           }
         ]
       ],
-      "ponte": "Descontos sucessivos de 10% e 20% equivalem a quanto?"
+      "ponte": "Um preço tem 10% de desconto e, depois, mais 20%. De quanto é o desconto no total?"
     },
     {
       "numero": 19,
@@ -1663,7 +1705,7 @@
           }
         ]
       ],
-      "ponte": "Qual é o ponto médio de (−2, 1) e (6, 5)?"
+      "ponte": "Que ponto fica bem no meio de (−2, 1) e (6, 5)?"
     },
     {
       "numero": 20,
@@ -1742,7 +1784,7 @@
           }
         ]
       ],
-      "ponte": "Uma altura de 2 m projeta 3 m de sombra. No mesmo local e instante, outra sombra mede 9 m. Qual é a altura?"
+      "ponte": "Um poste de 2 m faz sombra de 3 m. No mesmo momento, outro faz sombra de 9 m. Qual é a altura do outro?"
     },
     {
       "numero": 21,
@@ -1796,14 +1838,26 @@
             "transferencia": false
           },
           {
+            "chave": "mo.arquiteto.angulos.advanced.2",
+            "etapa": 1,
+            "caso": 282,
+            "transferencia": false
+          },
+          {
             "chave": "semelhanca-5",
             "etapa": 2,
             "caso": 254,
             "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.angulos.advanced.3",
+            "etapa": 1,
+            "caso": 283,
+            "transferencia": false
           }
         ]
       ],
-      "ponte": "Uma paralela liga os pontos médios de dois lados. Se a base mede 18, quanto mede o segmento?"
+      "ponte": "Um segmento liga o meio de dois lados de um triângulo. O terceiro lado mede 18. Quanto mede o segmento?"
     },
     {
       "numero": 22,
@@ -1837,6 +1891,18 @@
             "transferencia": false
           },
           {
+            "chave": "mo.arquiteto.semelhanca.advanced.2",
+            "etapa": 1,
+            "caso": 284,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.semelhanca.advanced.3",
+            "etapa": 1,
+            "caso": 285,
+            "transferencia": false
+          },
+          {
             "chave": "semelhanca-5",
             "etapa": 8,
             "caso": 259,
@@ -1851,6 +1917,18 @@
             "transferencia": false
           },
           {
+            "chave": "mo.arquiteto.semelhanca.advanced.4",
+            "etapa": 1,
+            "caso": 286,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.semelhanca.advanced.5",
+            "etapa": 1,
+            "caso": 287,
+            "transferencia": false
+          },
+          {
             "chave": "mo.arquiteto.poligonos.advanced.1",
             "etapa": 1,
             "caso": 261,
@@ -1858,7 +1936,7 @@
           }
         ]
       ],
-      "ponte": "Ter os quatro ângulos retos garante semelhança entre dois retângulos?"
+      "ponte": "Dois retângulos têm os quatro ângulos retos. Isso basta para terem a mesma forma?"
     },
     {
       "numero": 23,
@@ -1876,6 +1954,18 @@
             "etapa": 1,
             "caso": 263,
             "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.circulo.advanced.2",
+            "etapa": 1,
+            "caso": 288,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.area.advanced.2",
+            "etapa": 1,
+            "caso": 289,
+            "transferencia": false
           }
         ],
         [
@@ -1883,6 +1973,18 @@
             "chave": "mo.arquiteto.semelhanca.advanced.1",
             "etapa": 1,
             "caso": 264,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.area.advanced.3",
+            "etapa": 1,
+            "caso": 290,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.area.advanced.4",
+            "etapa": 1,
+            "caso": 291,
             "transferencia": false
           },
           {
@@ -1898,10 +2000,28 @@
             "etapa": 1,
             "caso": 266,
             "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.circulo.advanced.3",
+            "etapa": 1,
+            "caso": 292,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.circulo.advanced.4",
+            "etapa": 1,
+            "caso": 293,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.circulo.advanced.5",
+            "etapa": 1,
+            "caso": 294,
+            "transferencia": false
           }
         ]
       ],
-      "ponte": "Se o lado de um quadrado triplica, sua área é multiplicada por quanto?"
+      "ponte": "O lado de um quadrado fica 3 vezes maior. A área fica quantas vezes maior?"
     },
     {
       "numero": 24,
@@ -1912,6 +2032,18 @@
             "chave": "semelhanca-5",
             "etapa": 7,
             "caso": 267,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.espacial.advanced.2",
+            "etapa": 1,
+            "caso": 295,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.espacial.advanced.3",
+            "etapa": 1,
+            "caso": 296,
             "transferencia": false
           },
           {
@@ -1933,6 +2065,18 @@
             "etapa": 1,
             "caso": 270,
             "transferencia": true
+          },
+          {
+            "chave": "mo.arquiteto.espacial.advanced.4",
+            "etapa": 1,
+            "caso": 297,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.espacial.advanced.5",
+            "etapa": 1,
+            "caso": 298,
+            "transferencia": false
           }
         ],
         [
@@ -1941,10 +2085,28 @@
             "etapa": 1,
             "caso": 271,
             "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.espacial.advanced.6",
+            "etapa": 1,
+            "caso": 299,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.espacial.advanced.7",
+            "etapa": 1,
+            "caso": 300,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.espacial.advanced.8",
+            "etapa": 1,
+            "caso": 301,
+            "transferencia": false
           }
         ]
       ],
-      "ponte": "Ao dobrar apenas o raio de um cilindro, o que acontece com o volume?"
+      "ponte": "Só o raio de um cilindro dobra. O que acontece com o volume?"
     },
     {
       "numero": 25,
@@ -1952,17 +2114,53 @@
       "rodadas": [
         [
           {
+            "chave": "mo.arquiteto.cubos.advanced.2",
+            "etapa": 1,
+            "caso": 302,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.cubos.advanced.3",
+            "etapa": 1,
+            "caso": 303,
+            "transferencia": false
+          },
+          {
             "chave": "mo.arquiteto.oficina-pecas.advanced",
             "etapa": 1,
             "caso": 272,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.cubos.advanced.4",
+            "etapa": 1,
+            "caso": 304,
             "transferencia": false
           }
         ],
         [
           {
+            "chave": "mo.arquiteto.cubos.advanced.5",
+            "etapa": 1,
+            "caso": 305,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.cubos.advanced.6",
+            "etapa": 1,
+            "caso": 306,
+            "transferencia": false
+          },
+          {
             "chave": "mo.arquiteto.oficina-pecas.advanced",
             "etapa": 2,
             "caso": 273,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.cubos.advanced.7",
+            "etapa": 1,
+            "caso": 307,
             "transferencia": false
           }
         ],
@@ -1972,10 +2170,28 @@
             "etapa": 3,
             "caso": 274,
             "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.cubos.advanced.8",
+            "etapa": 1,
+            "caso": 308,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.cubos.advanced.9",
+            "etapa": 1,
+            "caso": 309,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.arquiteto.pitagoras.advanced.2",
+            "etapa": 1,
+            "caso": 310,
+            "transferencia": false
           }
         ]
       ],
-      "ponte": "Um bloco cheio de 3 × 2 × 2 tem a mesma vista frontal de um bloco de 3 × 1 × 2. Quantos cubos a mais ele tem?"
+      "ponte": "Um bloco cheio de 3 × 2 × 2 e outro de 3 × 1 × 2 têm a mesma vista de frente. Quantos cubos o primeiro tem a mais?"
     }
   ]
 }

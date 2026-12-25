@@ -18,6 +18,7 @@ import { readFileSync } from 'node:fs'
 import { readFile, writeFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import { deriveCompletionPolicy } from '../../../../../packages/core/src/activity-attempts'
+import { trechoDoTreino } from '../../../../../packages/core/src/activity-games/jogos-de-matematica'
 import { ActivityInteractionFigureSchema } from '../../../../../packages/core/src/activity-interactions'
 import { ActivityPublicationContentSchema } from '../../../../../packages/core/src/activity-library/content'
 import {
@@ -253,7 +254,7 @@ function passos(prova: ProvaDoInventor): Passo[] {
   prova.questoes.forEach((q, i) => {
     const learning = (sufixo: string, item: string) => ({
       skillKey: `inventor-aula-${nn(q.aula)}`,
-      problemFamilyKey: `simulado-inventor:${prova.arquivo}${sufixo}`,
+      problemFamilyKey: `simulado-inventor:${prova.arquivo}${trechoDoTreino(q.treino)}${sufixo}`,
       purpose: 'assessment',
       domain: 'common',
       sourceItemId: `exam.mo.${prova.arquivo}.v2.${i + 1}${item}`,
@@ -391,6 +392,7 @@ function privado(prova: ProvaDoInventor) {
       tema: q.tema,
       aula: q.aula,
       jogo: JOGO_DA_AULA_DO_INVENTOR[q.aula],
+      ...(q.treino ? { treino: q.treino } : {}),
       prompt: q.enunciado,
       ...(ehItens(q)
         ? {

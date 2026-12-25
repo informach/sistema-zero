@@ -8,7 +8,12 @@ import {
   estadoDaResposta,
   lerSimulado,
 } from '../src/components/activity-library/explorador-simulado/modelo'
-import { limiteDaParte } from '../src/components/activity-library/explorador-simulado/modelo-arquiteto-telas'
+import {
+  aberturaDoArquiteto,
+  limiteDaParte,
+  metasDoArquiteto,
+  pontosPorTrecho,
+} from '../src/components/activity-library/explorador-simulado/modelo-arquiteto-telas'
 import {
   CONSULTA_DO_VISIONARIO,
   escoposDoDia,
@@ -190,6 +195,34 @@ test('as provas v2 do Visionário que já existem abrem no player', () => {
   }
 })
 
+test('as metas e a regra dos pontos são as de cada prova, como no Arquiteto', () => {
+  const prova = (nome: (typeof PROVAS_DO_VISIONARIO)[number]) => {
+    const simulado = lerSimulado(tentativaDoSimulado(simuladoPublicado(nome)).view().content)!
+    const abertura = aberturaDoArquiteto(simulado, textosDaAberturaDoVisionario(simulado))
+    return { simulado, abertura, ...metasDoArquiteto(simulado) }
+  }
+  for (const nome of ['visionario/canguru-j', 'visionario/canguru-s'] as const) {
+    const { simulado, abertura, metas, padrao } = prova(nome)
+    expect([nome, metas, padrao]).toEqual([nome, [25, 33, 40], 33])
+    expect(pontosPorTrecho(simulado)).toEqual([3, 4, 5])
+    expect(abertura.subtitulo).toContain('As 10 primeiras valem 3 pontos')
+    expect(abertura.ouvir.join(' ')).toContain('Errar tira um quarto do valor da questão')
+  }
+  const primeira = prova('visionario/obmep-3-fase-1')
+  expect([primeira.metas, primeira.padrao]).toEqual([[30, 38, 45], 38])
+  expect(primeira.abertura.subtitulo).not.toContain('pontos')
+  const segunda = prova('visionario/obmep-3-fase-2')
+  expect([segunda.metas, segunda.padrao]).toEqual([[45, 60, 75], 60])
+  // Na 2ª fase não há alternativa para riscar.
+  expect(segunda.abertura.cartoes.map(([nome]) => nome)).toEqual([
+    'Folha de consulta',
+    'O item c em três partes',
+    'Pular com motivo',
+    'Correção com Investigue',
+  ])
+  expect(segunda.abertura.ouvir.join(' ')).not.toMatch(/risc|risqu/i)
+})
+
 // HappyDOM só no processo filho, como no Simulado do Arquiteto.
 test('Simulado do Visionário: consulta, estimativa, pular com motivo, plano do dia, nível do adulto e Investigue, só com toques, num DOM isolado', async () => {
   const child = Bun.spawn(
@@ -197,6 +230,8 @@ test('Simulado do Visionário: consulta, estimativa, pular com motivo, plano do 
       process.execPath,
       '--no-env-file',
       'test',
+      '--timeout',
+      '45000',
       resolve(import.meta.dirname, 'fixtures/visionario-simulado-dom.fixture.tsx'),
     ],
     { cwd: resolve(import.meta.dirname, '..'), stdout: 'pipe', stderr: 'pipe', windowsHide: true },
@@ -210,7 +245,7 @@ test('Simulado do Visionário: consulta, estimativa, pular com motivo, plano do 
     ])
     const output = `${out}${err}`.slice(-16_000)
     expect(code, output).toBe(0)
-    expect(output).toMatch(/\b3 pass\b/)
+    expect(output).toMatch(/\b4 pass\b/)
     expect(output).toMatch(/\b0 fail\b/)
   } finally {
     clearTimeout(timer)

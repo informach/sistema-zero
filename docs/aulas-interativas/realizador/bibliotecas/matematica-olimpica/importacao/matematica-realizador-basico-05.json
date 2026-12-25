@@ -8,7 +8,12 @@
     "slug": "matematica-realizador-basico",
     "title": "Matemática · Realizador · Básico",
     "description": "25 jogos em cinco áreas. Resolva situações práticas em três rodadas por jogo, consulte exemplos e registre suas estratégias antes do desafio final.",
-    "curriculumFramework": null
+    "curriculumFramework": null,
+    "learner": {
+      "title": "De Volta aos Números",
+      "invitation": "Troco, desconto, medida e horário: a matemática que você já usa, agora com segurança.",
+      "label": "Matemática · 1 de 3"
+    }
   },
   "activities": [
     {
@@ -16,8 +21,8 @@
       "key": "mo.realizador.quadrados-magicos.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 141",
-        "description": "Resolver, conferir e explicar uma relação de quadrados magicos.",
+        "title": "Depósito numa conta no vermelho",
+        "description": "Quadrados mágicos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -85,21 +90,37 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um quadrado mágico tem soma 17. Uma linha contém 8 e 1. Qual é o terceiro número?",
+                    "prompt": "Seu saldo está em −25 reais. Você deposita R$ 60. Qual é o saldo agora, em reais?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Primeiro o depósito cobre a dívida de R$ 25. Quanto sobra dos R$ 60?",
+                      "Faça 60 − 25. O saldo fica acima de zero."
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "acceptedForms": ["integer", "decimal", "fraction"],
+                      "unit": {
+                        "symbol": "reais"
+                      }
                     },
                     "solution": {
-                      "value": 8.0,
+                      "value": 35.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "17−8−1=8."
+                      "misreads": [
+                        {
+                          "value": 60,
+                          "feedback": "Uma parte do depósito cobre a dívida."
+                        },
+                        {
+                          "value": 85,
+                          "feedback": "Você somou 25 + 60. Os 25 eram dívida."
+                        },
+                        {
+                          "value": -35,
+                          "feedback": "O depósito é maior que a dívida. O saldo passa do zero."
+                        }
+                      ],
+                      "explanation": "−25 + 60 = 35. O depósito cobre a dívida e sobram R$ 35."
                     },
                     "representationTools": "math-board"
                   }
@@ -130,7 +151,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Quadrados magicos",
+              "topic": "Quadrados mágicos",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -166,8 +187,8 @@
       "key": "mo.realizador.quadrados-magicos.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 142",
-        "description": "Resolver, conferir e explicar uma relação de quadrados magicos.",
+        "title": "Da noite gelada à tarde",
+        "description": "Quadrados mágicos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -235,21 +256,37 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um quadrado mágico tem soma 18. Uma linha contém 8 e 1. Qual é o terceiro número?",
+                    "prompt": "À noite fazia −3 graus. À tarde fazia 9 graus. Quantos graus a temperatura subiu?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quantos graus vão de −3 até zero?",
+                      "São 3 graus até zero. Some os graus de zero até 9."
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "acceptedForms": ["integer", "decimal", "fraction"],
+                      "unit": {
+                        "symbol": "graus"
+                      }
                     },
                     "solution": {
-                      "value": 9.0,
+                      "value": 12.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "18−8−1=9."
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "Você fez 9 − 3. Ela começou abaixo de zero."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "Falta a parte de −3 até zero."
+                        },
+                        {
+                          "value": -12,
+                          "feedback": "A temperatura subiu, então o aumento é positivo."
+                        }
+                      ],
+                      "explanation": "De −3 até 0 são 3 graus. De 0 até 9 são mais 9. Ao todo, 12 graus."
                     },
                     "representationTools": "math-board"
                   }
@@ -280,7 +317,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Quadrados magicos",
+              "topic": "Quadrados mágicos",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -316,8 +353,8 @@
       "key": "mo.realizador.algoritmos.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 143",
-        "description": "Resolver, conferir e explicar uma relação de algoritmos.",
+        "title": "Entra cinco, sai quanto?",
+        "description": "Passos e máquinas de calcular: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -385,11 +422,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma máquina dobra a entrada e soma 6. Qual saída produz a entrada 5?",
-                    "hints": [
-                      "Registre o estado a cada ação e respeite a ordem e a parada.",
-                      "Procure a relação que permanece ou organize os casos."
-                    ],
+                    "prompt": "Uma máquina dobra o número e depois soma 6. Entra o 5. Que número sai?",
+                    "hints": ["O primeiro passo é dobrar o 5.", "O dobro de 5 é 10. Agora some 6."],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
@@ -398,7 +432,20 @@
                     "solution": {
                       "value": 16.0,
                       "tolerance": 0,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 22,
+                          "feedback": "Você somou 6 antes de dobrar. Primeiro dobre o 5."
+                        },
+                        {
+                          "value": 11,
+                          "feedback": "Você só somou 6. Antes disso, a máquina dobra o 5."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "Você só dobrou. Falta somar 6."
+                        }
+                      ],
                       "explanation": "Primeiro 2×5, depois +6: 16."
                     },
                     "representationTools": "math-board"
@@ -430,7 +477,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Algoritmos",
+              "topic": "Passos e máquinas de calcular",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -466,8 +513,8 @@
       "key": "mo.realizador.algoritmos.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 144",
-        "description": "Resolver, conferir e explicar uma relação de algoritmos.",
+        "title": "O que entrou na máquina?",
+        "description": "Passos e máquinas de calcular: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -535,10 +582,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma máquina dobra a entrada e soma 3. Qual saída produz a entrada 6?",
+                    "prompt": "Uma máquina dobra o número e depois soma 4. Saiu 18. Que número entrou?",
                     "hints": [
-                      "Registre o estado a cada ação e respeite a ordem e a parada.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Volte de trás para a frente. A última coisa foi somar 4. Desfaça.",
+                      "Antes do 4 era 14. Esse é o dobro de quanto?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -546,10 +593,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 15.0,
+                      "value": 7.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Primeiro 2×6, depois +3: 15."
+                      "misreads": [
+                        {
+                          "value": 5,
+                          "feedback": "A ordem de voltar é a contrária: primeiro tire 4."
+                        },
+                        {
+                          "value": 11,
+                          "feedback": "Você somou 4 em vez de tirar."
+                        },
+                        {
+                          "value": 14,
+                          "feedback": "Falta desfazer o dobro."
+                        },
+                        {
+                          "value": 40,
+                          "feedback": "Você fez o caminho de ida com o 18. O 18 já é a saída."
+                        }
+                      ],
+                      "explanation": "18 − 4 = 14 e 14 ÷ 2 = 7. Confira: 2 × 7 + 4 = 18."
                     },
                     "representationTools": "math-board"
                   }
@@ -580,7 +644,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Algoritmos",
+              "topic": "Passos e máquinas de calcular",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -616,8 +680,8 @@
       "key": "mo.realizador.algoritmos.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 145",
-        "description": "Resolver, conferir e explicar uma relação de algoritmos.",
+        "title": "Dobrando até passar de cinquenta",
+        "description": "Passos e máquinas de calcular: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -685,10 +749,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma máquina dobra a entrada e soma 4. Qual saída produz a entrada 2?",
+                    "prompt": "Um programa começa com o número 1. Ele dobra o número até passar de 50. Em que número ele para?",
                     "hints": [
-                      "Registre o estado a cada ação e respeite a ordem e a parada.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Escreva os números: 1, 2, 4, 8…",
+                      "Depois de 32, a regra manda dobrar de novo?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -696,10 +760,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 8.0,
+                      "value": 64.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Primeiro 2×2, depois +4: 8."
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "Esse é o número de vezes que ele dobrou."
+                        },
+                        {
+                          "value": 32,
+                          "feedback": "32 ainda não passou de 50. Ele dobra mais uma vez."
+                        },
+                        {
+                          "value": 51,
+                          "feedback": "Ele não soma 1. Ele dobra."
+                        },
+                        {
+                          "value": 100,
+                          "feedback": "Você dobrou o 50. O programa dobra o número dele."
+                        }
+                      ],
+                      "explanation": "1, 2, 4, 8, 16, 32, 64. O 64 é o primeiro que passa de 50."
                     },
                     "representationTools": "math-board"
                   }
@@ -730,7 +811,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Algoritmos",
+              "topic": "Passos e máquinas de calcular",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -766,8 +847,8 @@
       "key": "mo.realizador.algoritmos.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 146",
-        "description": "Resolver, conferir e explicar uma relação de algoritmos.",
+        "title": "Entrada da família inteira",
+        "description": "Passos e máquinas de calcular: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -835,21 +916,41 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma máquina dobra a entrada e soma 5. Qual saída produz a entrada 3?",
+                    "prompt": "Um programa cobra a entrada pela idade. Menos de 12 anos: R$ 10. De 12 a 59 anos: R$ 20. A partir de 60 anos: R$ 10. Quantos reais paga uma família com 8, 35, 38 e 61 anos?",
                     "hints": [
-                      "Registre o estado a cada ação e respeite a ordem e a parada.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Veja em que faixa cai cada idade. A de 8 anos cai na primeira.",
+                      "As de 35 e 38 pagam R$ 20 cada. Veja a de 61 e some tudo."
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "acceptedForms": ["integer", "decimal", "fraction"],
+                      "unit": {
+                        "symbol": "reais"
+                      }
                     },
                     "solution": {
-                      "value": 11.0,
+                      "value": 60.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Primeiro 2×3, depois +5: 11."
+                      "misreads": [
+                        {
+                          "value": 30,
+                          "feedback": "Você somou cada preço uma vez. Faça a conta pessoa por pessoa."
+                        },
+                        {
+                          "value": 40,
+                          "feedback": "As de 35 e 38 anos pagam R$ 20 cada."
+                        },
+                        {
+                          "value": 70,
+                          "feedback": "Duas pessoas pagam R$ 10: a de 8 e a de 61 anos."
+                        },
+                        {
+                          "value": 80,
+                          "feedback": "Confira a regra para quem tem 8 e para quem tem 61 anos."
+                        }
+                      ],
+                      "explanation": "10 + 20 + 20 + 10 = R$ 60."
                     },
                     "representationTools": "math-board"
                   }
@@ -880,7 +981,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Algoritmos",
+              "topic": "Passos e máquinas de calcular",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -916,8 +1017,8 @@
       "key": "mo.realizador.espacial.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 147",
-        "description": "Resolver, conferir e explicar uma relação de espacial.",
+        "title": "Três medidas, um volume",
+        "description": "Figuras espaciais: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -987,8 +1088,8 @@
                     "version": 1,
                     "prompt": "Um bloco retangular tem dimensões 5, 6 e 2. Qual é seu volume?",
                     "hints": [
-                      "Identifique base, altura perpendicular e a grandeza pedida.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Comece pela base: 5 × 6.",
+                      "A base dá 30. Multiplique pela altura, 2."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -998,7 +1099,20 @@
                     "solution": {
                       "value": 60.0,
                       "tolerance": 0,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 30,
+                          "feedback": "Você achou a base. Falta multiplicar pela altura, que é 2."
+                        },
+                        {
+                          "value": 13,
+                          "feedback": "Você somou as três medidas. O volume é a multiplicação delas."
+                        },
+                        {
+                          "value": 104,
+                          "feedback": "Essa é a área de fora do bloco. O volume é o espaço de dentro."
+                        }
+                      ],
                       "explanation": "V=5×6×2=60."
                     },
                     "representationTools": "math-board"
@@ -1030,7 +1144,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Espacial",
+              "topic": "Figuras espaciais",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1066,8 +1180,8 @@
       "key": "mo.realizador.espacial.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 148",
-        "description": "Resolver, conferir e explicar uma relação de espacial.",
+        "title": "Litros que cabem na caixa",
+        "description": "Figuras espaciais: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1135,10 +1249,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um bloco retangular tem dimensões 6, 3 e 2. Qual é seu volume?",
+                    "prompt": "Uma caixa mede 5 dm por 2 dm por 2 dm. Cada dm³ vale 1 litro. Quantos litros cabem nela?",
                     "hints": [
-                      "Identifique base, altura perpendicular e a grandeza pedida.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Comece pelo fundo da caixa: 5 × 2.",
+                      "O fundo tem 10 dm². Multiplique pela altura."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1146,10 +1260,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 36.0,
+                      "value": 20.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "V=6×3×2=36."
+                      "misreads": [
+                        {
+                          "value": 9,
+                          "feedback": "Você somou as medidas. O volume multiplica."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "Faltou a terceira medida."
+                        },
+                        {
+                          "value": 20000,
+                          "feedback": "Cada dm³ já vale 1 litro."
+                        }
+                      ],
+                      "explanation": "5 × 2 × 2 = 20 dm³, que são 20 litros."
                     },
                     "representationTools": "math-board"
                   }
@@ -1180,7 +1307,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Espacial",
+              "topic": "Figuras espaciais",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1216,8 +1343,8 @@
       "key": "mo.realizador.espacial.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 149",
-        "description": "Resolver, conferir e explicar uma relação de espacial.",
+        "title": "Sessenta centímetros de água",
+        "description": "Figuras espaciais: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1285,10 +1412,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um bloco retangular tem dimensões 2, 4 e 2. Qual é seu volume?",
+                    "prompt": "Uma caixa-d’água tem fundo de 1 m por 1 m. A água está a 60 cm de altura. 1 m³ são 1.000 litros. Quantos litros há?",
                     "hints": [
-                      "Identifique base, altura perpendicular e a grandeza pedida.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Passe a altura para metros: 60 cm são 0,6 m.",
+                      "1 × 1 × 0,6 = 0,6 m³. Quantos litros são?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1296,10 +1423,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 16.0,
+                      "value": 600.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "V=2×4×2=16."
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "0,6 m³ são quantos litros? Multiplique por 1.000."
+                        },
+                        {
+                          "value": 60,
+                          "feedback": "Confira a altura: 60 cm são 0,6 m."
+                        },
+                        {
+                          "value": 1000,
+                          "feedback": "Isso é a caixa com 1 metro de água."
+                        },
+                        {
+                          "value": 60000,
+                          "feedback": "Ponha a altura em metros antes de multiplicar."
+                        }
+                      ],
+                      "explanation": "1 × 1 × 0,6 = 0,6 m³. 0,6 × 1.000 = 600 litros."
                     },
                     "representationTools": "math-board"
                   }
@@ -1330,7 +1474,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Espacial",
+              "topic": "Figuras espaciais",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1366,8 +1510,8 @@
       "key": "mo.realizador.espacial.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 150",
-        "description": "Resolver, conferir e explicar uma relação de espacial.",
+        "title": "Quanto cabe no copo reto?",
+        "description": "Figuras espaciais: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1435,10 +1579,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um bloco retangular tem dimensões 3, 5 e 2. Qual é seu volume?",
+                    "prompt": "Um copo reto tem fundo de 45 cm² e 12 cm de altura. O volume é a área do fundo vezes a altura. Quantos cm³ ele tem?",
                     "hints": [
-                      "Identifique base, altura perpendicular e a grandeza pedida.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Pense em camadas de 1 cm: cada uma tem 45 cm³.",
+                      "São 12 camadas de 45 cm³. Faça 10 × 45 e 2 × 45."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1446,10 +1590,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 30.0,
+                      "value": 540.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "V=3×5×2=30."
+                      "misreads": [
+                        {
+                          "value": 57,
+                          "feedback": "Você somou. O volume é a área do fundo vezes a altura."
+                        },
+                        {
+                          "value": 180,
+                          "feedback": "Você dividiu por 3. Isso vale para o cone, que termina em ponta."
+                        },
+                        {
+                          "value": 270,
+                          "feedback": "Você dividiu por 2."
+                        }
+                      ],
+                      "explanation": "45 × 12 = 540 cm³."
                     },
                     "representationTools": "math-board"
                   }
@@ -1480,7 +1637,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Espacial",
+              "topic": "Figuras espaciais",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1516,8 +1673,8 @@
       "key": "mo.realizador.pitagoras.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 151",
-        "description": "Resolver, conferir e explicar uma relação de pitagoras.",
+        "title": "Do alto do poste ao chão",
+        "description": "Teorema de Pitágoras: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1585,24 +1742,37 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um triângulo retângulo tem catetos 15 e 20 cm. Qual é a hipotenusa?",
+                    "prompt": "Um cabo vai do alto de um poste de 15 m até o chão, a 20 m do pé do poste. Quantos metros mede o cabo esticado?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "O poste, o chão e o cabo formam um triângulo com um ângulo reto. O cabo é o lado maior.",
+                      "Some 15 × 15 e 20 × 20. Depois tire a raiz quadrada."
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"],
                       "unit": {
-                        "symbol": "cm"
+                        "symbol": "m"
                       }
                     },
                     "solution": {
                       "value": 25.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "(15)²+(20)²=625; raiz=25."
+                      "misreads": [
+                        {
+                          "value": 35,
+                          "feedback": "Você somou as duas medidas. O cabo vai em linha reta e é mais curto."
+                        },
+                        {
+                          "value": 625,
+                          "feedback": "625 é o quadrado do comprimento. Falta tirar a raiz."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "Você subtraiu. O cabo é o lado maior do triângulo."
+                        }
+                      ],
+                      "explanation": "15² + 20² = 625. A raiz quadrada de 625 é 25. O cabo mede 25 m."
                     },
                     "representationTools": "math-board"
                   }
@@ -1633,7 +1803,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Pitagoras",
+              "topic": "Teorema de Pitágoras",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1669,8 +1839,8 @@
       "key": "mo.realizador.pitagoras.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 152",
-        "description": "Resolver, conferir e explicar uma relação de pitagoras.",
+        "title": "Escada encostada na parede",
+        "description": "Teorema de Pitágoras: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1738,24 +1908,41 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um triângulo retângulo tem catetos 18 e 24 cm. Qual é a hipotenusa?",
+                    "prompt": "Uma escada de 10 m está apoiada numa parede. O pé dela fica a 6 m da parede. A que altura ela chega, em metros?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "A escada é o lado maior: altura² + 6² = 10².",
+                      "100 − 36 = 64. Que número, vezes ele mesmo, dá 64?"
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"],
                       "unit": {
-                        "symbol": "cm"
+                        "symbol": "m"
                       }
                     },
                     "solution": {
-                      "value": 30.0,
+                      "value": 8.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "(18)²+(24)²=900; raiz=30."
+                      "misreads": [
+                        {
+                          "value": 4,
+                          "feedback": "Você fez 10 − 6. A conta usa os quadrados das medidas."
+                        },
+                        {
+                          "value": 16,
+                          "feedback": "Você somou 10 + 6."
+                        },
+                        {
+                          "value": 64,
+                          "feedback": "Esse é o quadrado da altura. Falta tirar a raiz."
+                        },
+                        {
+                          "value": 11.66,
+                          "feedback": "A escada é o lado maior. O quadrado dela é o total."
+                        }
+                      ],
+                      "explanation": "100 − 36 = 64 e 8 × 8 = 64. A escada chega a 8 m."
                     },
                     "representationTools": "math-board"
                   }
@@ -1786,7 +1973,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Pitagoras",
+              "topic": "Teorema de Pitágoras",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1822,8 +2009,8 @@
       "key": "mo.realizador.pitagoras.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 153",
-        "description": "Resolver, conferir e explicar uma relação de pitagoras.",
+        "title": "Diagonal de uma tela",
+        "description": "Teorema de Pitágoras: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1891,10 +2078,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um triângulo retângulo tem catetos 6 e 8 cm. Qual é a hipotenusa?",
+                    "prompt": "Uma tela tem 80 cm de largura e 60 cm de altura. Quantos centímetros mede a diagonal?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Diagonal² = 80² + 60². Quanto é 80 × 80?",
+                      "6.400 + 3.600 = 10.000. Tire a raiz quadrada."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1905,10 +2092,27 @@
                       }
                     },
                     "solution": {
-                      "value": 10.0,
+                      "value": 100.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "(6)²+(8)²=100; raiz=10."
+                      "misreads": [
+                        {
+                          "value": 20,
+                          "feedback": "Você tirou um do outro."
+                        },
+                        {
+                          "value": 70,
+                          "feedback": "A diagonal é maior que cada um dos lados."
+                        },
+                        {
+                          "value": 140,
+                          "feedback": "Você somou os lados. A diagonal é mais curta que os dois juntos."
+                        },
+                        {
+                          "value": 10000,
+                          "feedback": "Esse é o quadrado da diagonal. Falta a raiz."
+                        }
+                      ],
+                      "explanation": "6.400 + 3.600 = 10.000 e 100 × 100 = 10.000. A diagonal mede 100 cm."
                     },
                     "representationTools": "math-board"
                   }
@@ -1939,7 +2143,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Pitagoras",
+              "topic": "Teorema de Pitágoras",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1975,8 +2179,8 @@
       "key": "mo.realizador.pitagoras.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 154",
-        "description": "Resolver, conferir e explicar uma relação de pitagoras.",
+        "title": "Atravessando a praça na diagonal",
+        "description": "Teorema de Pitágoras: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2044,24 +2248,42 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um triângulo retângulo tem catetos 9 e 12 cm. Qual é a hipotenusa?",
+                    "prompt": "Uma praça quadrada tem 10 m de lado. A diagonal fica entre dois números inteiros de metros seguidos. Qual é o menor deles?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Diagonal² = 10² + 10². Quanto dá?",
+                      "Dá 200. Teste 13 × 13, 14 × 14 e 15 × 15."
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"],
-                      "unit": {
-                        "symbol": "cm"
-                      }
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 15.0,
+                      "value": 14.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "(9)²+(12)²=225; raiz=15."
+                      "misreads": [
+                        {
+                          "value": 10,
+                          "feedback": "A diagonal é maior que o lado."
+                        },
+                        {
+                          "value": 15,
+                          "feedback": "15 × 15 = 225 já passa de 200."
+                        },
+                        {
+                          "value": 20,
+                          "feedback": "Você somou dois lados. A diagonal corta caminho."
+                        },
+                        {
+                          "value": 100,
+                          "feedback": "A diagonal² é 100 + 100. Falta a raiz."
+                        },
+                        {
+                          "value": 200,
+                          "feedback": "Esse é o quadrado da diagonal."
+                        }
+                      ],
+                      "explanation": "14 × 14 = 196 e 15 × 15 = 225. A diagonal, √200, fica entre 14 e 15 m."
                     },
                     "representationTools": "math-board"
                   }
@@ -2092,7 +2314,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Pitagoras",
+              "topic": "Teorema de Pitágoras",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2128,8 +2350,8 @@
       "key": "mo.realizador.semelhanca.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 155",
-        "description": "Resolver, conferir e explicar uma relação de semelhanca.",
+        "title": "Sete centímetros no mapa",
+        "description": "Semelhança: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2197,24 +2419,34 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma figura tem um lado de 5 cm e é ampliada por fator 3. Quanto mede o lado correspondente?",
+                    "prompt": "Num mapa, 1 cm vale 5 km. Duas cidades estão a 7 cm uma da outra. Quantos quilômetros são?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Cada centímetro do mapa vale 5 km. Quanto valem 2 cm?",
+                      "2 cm valem 10 km. Continue até 7 cm."
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"],
-                      "unit": {
-                        "symbol": "cm"
-                      }
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 15.0,
+                      "value": 35.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Medidas correspondentes são multiplicadas pelo fator três."
+                      "misreads": [
+                        {
+                          "value": 7,
+                          "feedback": "Essa é a distância no mapa, em centímetros."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "Você somou 7 + 5. Cada centímetro vale 5 km."
+                        },
+                        {
+                          "value": 350,
+                          "feedback": "Confira: 7 vezes 5."
+                        }
+                      ],
+                      "explanation": "7 × 5 = 35 km."
                     },
                     "representationTools": "math-board"
                   }
@@ -2245,7 +2477,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Semelhanca",
+              "topic": "Semelhança",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2281,8 +2513,8 @@
       "key": "mo.realizador.semelhanca.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 156",
-        "description": "Resolver, conferir e explicar uma relação de semelhanca.",
+        "title": "Ampliar a foto sem deformar",
+        "description": "Semelhança: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2350,10 +2582,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma figura tem um lado de 6 cm e é ampliada por fator 3. Quanto mede o lado correspondente?",
+                    "prompt": "Uma foto de 10 cm por 15 cm é ampliada sem deformar. O lado menor passa a 24 cm. Quantos centímetros mede o maior?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Por quanto o 10 foi multiplicado para chegar a 24?",
+                      "O fator é 2,4. Multiplique o outro lado por ele."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2364,10 +2596,23 @@
                       }
                     },
                     "solution": {
-                      "value": 18.0,
+                      "value": 36.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Medidas correspondentes são multiplicadas pelo fator três."
+                      "misreads": [
+                        {
+                          "value": 29,
+                          "feedback": "Você somou 14 aos dois lados. Assim a foto fica deformada."
+                        },
+                        {
+                          "value": 30,
+                          "feedback": "O fator não é 2. Quantas vezes 10 cabe em 24?"
+                        },
+                        {
+                          "value": 2.4,
+                          "feedback": "Esse é o fator. Falta multiplicar o lado de 15 cm."
+                        }
+                      ],
+                      "explanation": "24 ÷ 10 = 2,4. O lado maior mede 15 × 2,4 = 36 cm."
                     },
                     "representationTools": "math-board"
                   }
@@ -2398,7 +2643,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Semelhanca",
+              "topic": "Semelhança",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2434,8 +2679,8 @@
       "key": "mo.realizador.semelhanca.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 157",
-        "description": "Resolver, conferir e explicar uma relação de semelhanca.",
+        "title": "Largura da porta no papel",
+        "description": "Semelhança: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2503,10 +2748,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma figura tem um lado de 2 cm e é ampliada por fator 3. Quanto mede o lado correspondente?",
+                    "prompt": "Uma planta usa a escala 1 para 50. Uma porta tem 80 cm de largura. Quantos centímetros ela mede na planta?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "1 cm na planta vale 50 cm de verdade. A porta tem mais ou menos que isso?",
+                      "Divida 80 por 50."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2517,10 +2762,27 @@
                       }
                     },
                     "solution": {
-                      "value": 6.0,
+                      "value": 1.6,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Medidas correspondentes são multiplicadas pelo fator três."
+                      "misreads": [
+                        {
+                          "value": 16,
+                          "feedback": "Confira a vírgula: 16 cm na planta seriam 8 metros."
+                        },
+                        {
+                          "value": 30,
+                          "feedback": "Você tirou 50. A escala divide."
+                        },
+                        {
+                          "value": 4000,
+                          "feedback": "Você multiplicou. A planta é menor que a porta."
+                        },
+                        {
+                          "value": 0.625,
+                          "feedback": "Você dividiu 50 por 80. É o contrário."
+                        }
+                      ],
+                      "explanation": "80 ÷ 50 = 1,6 cm na planta."
                     },
                     "representationTools": "math-board"
                   }
@@ -2551,7 +2813,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Semelhanca",
+              "topic": "Semelhança",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2587,8 +2849,8 @@
       "key": "mo.realizador.semelhanca.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 158",
-        "description": "Resolver, conferir e explicar uma relação de semelhanca.",
+        "title": "A sombra da árvore",
+        "description": "Semelhança: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2656,24 +2918,37 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma figura tem um lado de 3 cm e é ampliada por fator 3. Quanto mede o lado correspondente?",
+                    "prompt": "Uma árvore faz sombra de 6 m. Na mesma hora, uma placa de 2 m de altura faz sombra de 1,5 m. Quantos metros tem a árvore?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quantas vezes a sombra da árvore é maior que a da placa? Faça 6 ÷ 1,5.",
+                      "A sombra é 4 vezes maior. A altura também é."
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"],
                       "unit": {
-                        "symbol": "cm"
+                        "symbol": "m"
                       }
                     },
                     "solution": {
-                      "value": 9.0,
+                      "value": 8.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Medidas correspondentes são multiplicadas pelo fator três."
+                      "misreads": [
+                        {
+                          "value": 12,
+                          "feedback": "Você fez 6 × 2. A sombra da placa não é 1 m."
+                        },
+                        {
+                          "value": 4.5,
+                          "feedback": "Você dividiu 6 por 2 e usou 1,5. Compare sombra com sombra."
+                        },
+                        {
+                          "value": 6.5,
+                          "feedback": "Você somou meio metro. As sombras crescem multiplicando."
+                        }
+                      ],
+                      "explanation": "6 ÷ 1,5 = 4. A árvore tem 4 × 2 = 8 m."
                     },
                     "representationTools": "math-board"
                   }
@@ -2704,7 +2979,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Semelhanca",
+              "topic": "Semelhança",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2740,8 +3015,8 @@
       "key": "mo.realizador.funcao.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 159",
-        "description": "Resolver, conferir e explicar uma relação de funcao.",
+        "title": "Entrega de seis quilômetros",
+        "description": "Funções: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2809,11 +3084,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Se f(x)=2x+5, quanto vale f(6)?",
-                    "hints": [
-                      "Relacione entrada, saída e domínio antes de interpretar a expressão.",
-                      "Procure a relação que permanece ou organize os casos."
-                    ],
+                    "prompt": "Uma entrega de x quilômetros custa f(x)=2x+5 reais. Quanto custa a de 6 km, ou seja, quanto vale f(6)?",
+                    "hints": ["Ponha 6 no lugar do x: 2 × 6 + 5.", "2 × 6 dá 12. Agora some 5."],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
@@ -2822,8 +3094,21 @@
                     "solution": {
                       "value": 17.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Substituindo x=6: 2×6+5=17."
+                      "misreads": [
+                        {
+                          "value": 22,
+                          "feedback": "Você somou 5 antes de multiplicar. Primeiro faça 2 × 6."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "Você fez 2 × 6. Falta somar 5."
+                        },
+                        {
+                          "value": 13,
+                          "feedback": "Você somou tudo. 2x quer dizer 2 vezes x."
+                        }
+                      ],
+                      "explanation": "2 × 6 + 5 = 17. A entrega custa R$ 17."
                     },
                     "representationTools": "math-board"
                   }
@@ -2854,7 +3139,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Funcao",
+              "topic": "Funções",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2890,8 +3175,8 @@
       "key": "mo.realizador.funcao.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 160",
-        "description": "Resolver, conferir e explicar uma relação de funcao.",
+        "title": "Trinta reais de entrega",
+        "description": "Funções: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2959,10 +3244,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Se f(x)=2x+6, quanto vale f(3)?",
+                    "prompt": "Uma entrega de x quilômetros custa f(x) = 2x + 6 reais. Você pagou R$ 30. De quantos quilômetros foi a entrega?",
                     "hints": [
-                      "Relacione entrada, saída e domínio antes de interpretar a expressão.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Tire a taxa fixa: 30 − 6.",
+                      "Sobraram R$ 24 para os quilômetros. Cada um custa R$ 2."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2972,8 +3257,25 @@
                     "solution": {
                       "value": 12.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Substituindo x=3: 2×3+6=12."
+                      "misreads": [
+                        {
+                          "value": 15,
+                          "feedback": "Você dividiu 30 por 2. Antes, tire a taxa de R$ 6."
+                        },
+                        {
+                          "value": 18,
+                          "feedback": "Você somou a taxa de R$ 6. Ela já está nos R$ 30."
+                        },
+                        {
+                          "value": 24,
+                          "feedback": "Falta dividir pelos R$ 2 de cada quilômetro."
+                        },
+                        {
+                          "value": 66,
+                          "feedback": "Você pôs 30 no lugar do x. O 30 é o preço."
+                        }
+                      ],
+                      "explanation": "30 − 6 = 24 e 24 ÷ 2 = 12 km."
                     },
                     "representationTools": "math-board"
                   }
@@ -3004,7 +3306,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Funcao",
+              "topic": "Funções",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -3040,8 +3342,8 @@
       "key": "mo.realizador.funcao.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 161",
-        "description": "Resolver, conferir e explicar uma relação de funcao.",
+        "title": "Conta de água acima do limite",
+        "description": "Funções: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3109,21 +3411,41 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Se f(x)=2x+2, quanto vale f(4)?",
+                    "prompt": "A conta de água custa R$ 40 para quem gasta até 10 m³. Cada m³ acima disso custa R$ 6. Quantos reais paga quem gastou 14 m³?",
                     "hints": [
-                      "Relacione entrada, saída e domínio antes de interpretar a expressão.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quantos m³ passaram de 10?",
+                      "Passaram 4 m³, de R$ 6 cada. Junte com os R$ 40."
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "acceptedForms": ["integer", "decimal", "fraction"],
+                      "unit": {
+                        "symbol": "reais"
+                      }
                     },
                     "solution": {
-                      "value": 10.0,
+                      "value": 64.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Substituindo x=4: 2×4+2=10."
+                      "misreads": [
+                        {
+                          "value": 24,
+                          "feedback": "Faltou a parte fixa de R$ 40."
+                        },
+                        {
+                          "value": 40,
+                          "feedback": "Faltou cobrar os m³ acima de 10."
+                        },
+                        {
+                          "value": 46,
+                          "feedback": "São 4 m³ a mais, não 1."
+                        },
+                        {
+                          "value": 84,
+                          "feedback": "Só os m³ acima de 10 custam R$ 6."
+                        }
+                      ],
+                      "explanation": "14 − 10 = 4 m³ a mais. 40 + 4 × 6 = R$ 64."
                     },
                     "representationTools": "math-board"
                   }
@@ -3154,7 +3476,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Funcao",
+              "topic": "Funções",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -3190,8 +3512,8 @@
       "key": "mo.realizador.funcao.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 162",
-        "description": "Resolver, conferir e explicar uma relação de funcao.",
+        "title": "Tanque que esvazia aos poucos",
+        "description": "Funções: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3259,21 +3581,37 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Se f(x)=2x+3, quanto vale f(5)?",
+                    "prompt": "Um tanque tem 60 litros e perde 4 litros por minuto. Depois de quantos minutos ele fica vazio?",
                     "hints": [
-                      "Relacione entrada, saída e domínio antes de interpretar a expressão.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Em 10 minutos saem 40 litros. Quanto resta?",
+                      "Restam 20 litros. Quantos minutos eles duram?"
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "acceptedForms": ["integer", "decimal", "fraction"],
+                      "unit": {
+                        "symbol": "min"
+                      }
                     },
                     "solution": {
-                      "value": 13.0,
+                      "value": 15.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Substituindo x=5: 2×5+3=13."
+                      "misreads": [
+                        {
+                          "value": 14,
+                          "feedback": "Com 14 minutos ainda restam 4 litros."
+                        },
+                        {
+                          "value": 56,
+                          "feedback": "Isso é o que resta depois de 1 minuto."
+                        },
+                        {
+                          "value": 240,
+                          "feedback": "Você multiplicou. O tanque perde 4 a cada minuto."
+                        }
+                      ],
+                      "explanation": "60 ÷ 4 = 15 minutos."
                     },
                     "representationTools": "math-board"
                   }
@@ -3304,7 +3642,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Funcao",
+              "topic": "Funções",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -3340,8 +3678,8 @@
       "key": "mo.realizador.polinomio.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 163",
-        "description": "Resolver, conferir e explicar uma relação de polinomio.",
+        "title": "Trocando x por um",
+        "description": "Polinômios: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3409,10 +3747,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "P(x)=x²−5x+6. Calcule P(1).",
+                    "prompt": "P(x)=x²−5x+6. Quanto vale P(1), ou seja, a conta com x igual a 1?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Ponha 1 no lugar de cada x: 1² − 5 × 1 + 6.",
+                      "1² é 1 e 5 × 1 é 5. Faça 1 − 5 e depois some 6."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3422,7 +3760,20 @@
                     "solution": {
                       "value": 2.0,
                       "tolerance": 0,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 12,
+                          "feedback": "Você somou o 5x. O sinal antes dele é de menos."
+                        },
+                        {
+                          "value": 1,
+                          "feedback": "Faltou o x². Com x igual a 1, x² vale 1."
+                        },
+                        {
+                          "value": -10,
+                          "feedback": "Você também subtraiu o 6. Ele é somado."
+                        }
+                      ],
                       "explanation": "P(1)=1−5+6=2."
                     },
                     "representationTools": "math-board"
@@ -3454,7 +3805,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Polinomio",
+              "topic": "Polinômios",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -3490,8 +3841,8 @@
       "key": "mo.realizador.polinomio.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 164",
-        "description": "Resolver, conferir e explicar uma relação de polinomio.",
+        "title": "Quando x é negativo",
+        "description": "Polinômios: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3559,10 +3910,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "P(x)=x²−6x+3. Calcule P(1).",
+                    "prompt": "P(x) = x² − 6x + 3. Quanto vale P(−2), ou seja, a conta com x igual a −2?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Troque o x por −2 nos dois lugares: (−2)² − 6 × (−2) + 3.",
+                      "(−2)² = 4. E −6 × (−2) é positivo ou negativo?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3570,10 +3921,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": -2.0,
+                      "value": 19.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "P(1)=1−6+3=-2."
+                      "misreads": [
+                        {
+                          "value": 11,
+                          "feedback": "Confira (−2)²: menos vezes menos dá mais."
+                        },
+                        {
+                          "value": -5,
+                          "feedback": "Confira os sinais: −6 × (−2) dá +12."
+                        },
+                        {
+                          "value": -13,
+                          "feedback": "Os dois sinais trocaram. (−2)² é 4 e −6 × (−2) é 12."
+                        },
+                        {
+                          "value": -1,
+                          "feedback": "Faltou multiplicar o 6 pelo −2."
+                        }
+                      ],
+                      "explanation": "(−2)² = 4 e −6 × (−2) = 12. Então P(−2) = 4 + 12 + 3 = 19."
                     },
                     "representationTools": "math-board"
                   }
@@ -3604,7 +3972,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Polinomio",
+              "topic": "Polinômios",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -3640,8 +4008,8 @@
       "key": "mo.realizador.polinomio.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 165",
-        "description": "Resolver, conferir e explicar uma relação de polinomio.",
+        "title": "Qual x zera a conta?",
+        "description": "Polinômios: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3709,10 +4077,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "P(x)=x²−2x+4. Calcule P(1).",
+                    "prompt": "P(x) = x² − 2x − 8. Que número positivo, no lugar de x, faz P(x) dar zero?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Teste números no lugar do x. Com 3: 9 − 6 − 8 = −5.",
+                      "Com 3 dá −5 e com 5 dá 7. O zero está entre eles."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3720,10 +4088,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 3.0,
+                      "value": 4.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "P(1)=1−2+4=3."
+                      "misreads": [
+                        {
+                          "value": 2,
+                          "feedback": "P(2) = 4 − 4 − 8 = −8."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "P(8) = 64 − 16 − 8 = 40."
+                        },
+                        {
+                          "value": -2,
+                          "feedback": "Também dá zero, mas a pergunta pede o número positivo."
+                        },
+                        {
+                          "value": -8,
+                          "feedback": "Esse é o valor de P(0)."
+                        }
+                      ],
+                      "explanation": "P(4) = 16 − 8 − 8 = 0."
                     },
                     "representationTools": "math-board"
                   }
@@ -3754,7 +4139,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Polinomio",
+              "topic": "Polinômios",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -3790,8 +4175,8 @@
       "key": "mo.realizador.polinomio.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 166",
-        "description": "Resolver, conferir e explicar uma relação de polinomio.",
+        "title": "O melhor preço da banca",
+        "description": "Polinômios: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3859,21 +4244,45 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "P(x)=x²−3x+5. Calcule P(1).",
+                    "prompt": "O lucro de uma banca, em reais, é P(x) = −x² + 10x − 16, em que x é o preço cobrado. Que preço dá o maior lucro?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "O lucro é zero com x = 2 e com x = 8. O maior valor fica entre os dois.",
+                      "A curva sobe e desce igual dos dois lados. Que número está no meio de 2 e 8?"
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "acceptedForms": ["integer", "decimal", "fraction"],
+                      "unit": {
+                        "symbol": "reais"
+                      }
                     },
                     "solution": {
-                      "value": 3.0,
+                      "value": 5.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "P(1)=1−3+5=3."
+                      "misreads": [
+                        {
+                          "value": 2,
+                          "feedback": "Com x = 2, o lucro é zero."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "Com x = 8, o lucro é zero."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "Esse é o maior lucro. A pergunta pede o preço."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "Com x = 10, o lucro é −16."
+                        },
+                        {
+                          "value": 16,
+                          "feedback": "Esse número é uma parte da conta."
+                        }
+                      ],
+                      "explanation": "O lucro é zero em 2 e em 8. O maior fica no meio, em x = 5: −25 + 50 − 16 = 9 reais."
                     },
                     "representationTools": "math-board"
                   }
@@ -3904,7 +4313,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Polinomio",
+              "topic": "Polinômios",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -3940,8 +4349,8 @@
       "key": "mo.realizador.combinatoria.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 167",
-        "description": "Resolver, conferir e explicar uma relação de combinatoria.",
+        "title": "Duplas entre sete pessoas",
+        "description": "Combinatória: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4009,10 +4418,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Entre 7 pessoas, quantos pares diferentes podem ser escolhidos, sem cargos?",
+                    "prompt": "Quantas duplas diferentes dá para formar com 7 pessoas?",
                     "hints": [
-                      "Confira ordem, repetição e restrições antes de escolher uma contagem.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Uma pessoa pode formar dupla com as outras 6.",
+                      "Faça 7 × 6. Cada dupla apareceu duas vezes: divida por 2."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4022,8 +4431,25 @@
                     "solution": {
                       "value": 21.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "C(7,2)=7×6/2=21."
+                      "misreads": [
+                        {
+                          "value": 42,
+                          "feedback": "Você contou cada dupla duas vezes: Helena e Júlio, Júlio e Helena."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "Essas são as duplas de uma pessoa só. Faltam as outras."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "Você separou o grupo em duplas uma vez só. A pergunta é quantas duplas são possíveis."
+                        },
+                        {
+                          "value": 49,
+                          "feedback": "Você juntou uma pessoa com ela mesma e contou cada dupla duas vezes."
+                        }
+                      ],
+                      "explanation": "7 × 6 = 42 conta cada dupla duas vezes. 42 ÷ 2 = 21."
                     },
                     "representationTools": "math-board"
                   }
@@ -4054,7 +4480,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Combinatoria",
+              "topic": "Combinatória",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -4090,8 +4516,8 @@
       "key": "mo.realizador.combinatoria.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 168",
-        "description": "Resolver, conferir e explicar uma relação de combinatoria.",
+        "title": "Todos contra todos",
+        "description": "Combinatória: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4159,10 +4585,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Entre 8 pessoas, quantos pares diferentes podem ser escolhidos, sem cargos?",
+                    "prompt": "Num torneio de 6 times, cada um joga uma vez contra cada outro. Quantos jogos são?",
                     "hints": [
-                      "Confira ordem, repetição e restrições antes de escolher uma contagem.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "O primeiro time joga 5 vezes. O segundo faz mais 4 jogos novos.",
+                      "Continue: 5 + 4 + 3 + 2 + 1."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4170,10 +4596,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 28.0,
+                      "value": 15.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "C(8,2)=8×7/2=28."
+                      "misreads": [
+                        {
+                          "value": 5,
+                          "feedback": "Esses são os jogos de um time só."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "Cada time faz mais de um jogo."
+                        },
+                        {
+                          "value": 30,
+                          "feedback": "Cada jogo foi contado duas vezes: A contra B é o mesmo que B contra A."
+                        },
+                        {
+                          "value": 36,
+                          "feedback": "Um time não joga contra ele mesmo, e cada jogo conta uma vez."
+                        }
+                      ],
+                      "explanation": "5 + 4 + 3 + 2 + 1 = 15 jogos."
                     },
                     "representationTools": "math-board"
                   }
@@ -4204,7 +4647,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Combinatoria",
+              "topic": "Combinatória",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -4240,8 +4683,8 @@
       "key": "mo.realizador.combinatoria.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 169",
-        "description": "Resolver, conferir e explicar uma relação de combinatoria.",
+        "title": "Três sabores numa pizza só",
+        "description": "Combinatória: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4309,10 +4752,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Entre 4 pessoas, quantos pares diferentes podem ser escolhidos, sem cargos?",
+                    "prompt": "Uma pizzaria tem 5 sabores. De quantos jeitos você escolhe 3 sabores diferentes para uma pizza?",
                     "hints": [
-                      "Confira ordem, repetição e restrições antes de escolher uma contagem.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Escolher 3 sabores é o mesmo que deixar 2 de fora.",
+                      "Quantas duplas de sabores podem ficar de fora? O primeiro forma dupla com 4."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4320,10 +4763,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 6.0,
+                      "value": 10.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "C(4,2)=4×3/2=6."
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "Esse é o número de ordens de 3 sabores."
+                        },
+                        {
+                          "value": 15,
+                          "feedback": "Você multiplicou 5 por 3."
+                        },
+                        {
+                          "value": 60,
+                          "feedback": "A ordem dos sabores não muda a pizza."
+                        },
+                        {
+                          "value": 125,
+                          "feedback": "Os sabores são diferentes e a ordem não importa."
+                        }
+                      ],
+                      "explanation": "Escrevendo sem repetir: ABC, ABD, ABE, ACD, ACE, ADE, BCD, BCE, BDE e CDE. São 10."
                     },
                     "representationTools": "math-board"
                   }
@@ -4354,7 +4814,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Combinatoria",
+              "topic": "Combinatória",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -4390,8 +4850,8 @@
       "key": "mo.realizador.combinatoria.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 170",
-        "description": "Resolver, conferir e explicar uma relação de combinatoria.",
+        "title": "Primeiro e segundo lugar",
+        "description": "Combinatória: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4459,10 +4919,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Entre 5 pessoas, quantos pares diferentes podem ser escolhidos, sem cargos?",
+                    "prompt": "De 5 finalistas saem o primeiro e o segundo lugar. Quantos resultados são possíveis?",
                     "hints": [
-                      "Confira ordem, repetição e restrições antes de escolher uma contagem.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quantas pessoas podem ficar em primeiro?",
+                      "São 5 para o primeiro lugar. Depois sobram 4 para o segundo."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4470,10 +4930,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 10.0,
+                      "value": 20.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "C(5,2)=5×4/2=10."
+                      "misreads": [
+                        {
+                          "value": 9,
+                          "feedback": "Você somou 5 + 4."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "Aqui a ordem importa: A em primeiro e B em segundo é outro resultado."
+                        },
+                        {
+                          "value": 25,
+                          "feedback": "A mesma pessoa não fica nos dois lugares."
+                        }
+                      ],
+                      "explanation": "5 pessoas para o primeiro lugar e 4 para o segundo: 5 × 4 = 20."
                     },
                     "representationTools": "math-board"
                   }
@@ -4504,7 +4977,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Combinatoria",
+              "topic": "Combinatória",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -4540,8 +5013,8 @@
       "key": "mo.realizador.sistemas.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 171",
-        "description": "Resolver, conferir e explicar uma relação de sistemas.",
+        "title": "Soma dezesseis, diferença seis",
+        "description": "Sistemas de equações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4611,8 +5084,8 @@
                     "version": 1,
                     "prompt": "x+y=16 e x−y=6. Quanto vale x?",
                     "hints": [
-                      "Confira o mesmo par de valores nas duas condições.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Some as duas contas: o y desaparece e fica 2x.",
+                      "2x = 16 + 6. Depois divida por 2."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4622,7 +5095,24 @@
                     "solution": {
                       "value": 11.0,
                       "tolerance": 0,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 5,
+                          "feedback": "5 é o y. A pergunta pede o x, que é o maior."
+                        },
+                        {
+                          "value": 22,
+                          "feedback": "22 é o valor de 2x. Falta dividir por 2."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "Assim x e y seriam iguais. Aqui x é 6 a mais que y."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "10 é o valor de 2y. A pergunta pede o x."
+                        }
+                      ],
                       "explanation": "Somando, 2x=22, então x=11."
                     },
                     "representationTools": "math-board"
@@ -4654,7 +5144,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Sistemas",
+              "topic": "Sistemas de equações",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -4690,8 +5180,8 @@
       "key": "mo.realizador.sistemas.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 172",
-        "description": "Resolver, conferir e explicar uma relação de sistemas.",
+        "title": "Inteiras e meias na bilheteria",
+        "description": "Sistemas de equações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4759,10 +5249,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "x+y=15 e x−y=3. Quanto vale x?",
+                    "prompt": "Uma sessão vendeu 30 ingressos: inteiras a R$ 20 e meias a R$ 10. Entraram R$ 480. Quantas inteiras foram vendidas?",
                     "hints": [
-                      "Confira o mesmo par de valores nas duas condições.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Suponha que os 30 fossem meias. Quanto entraria?",
+                      "Entrariam R$ 300. Faltam R$ 180. Cada inteira acrescenta R$ 10."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4770,10 +5260,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 9.0,
+                      "value": 18.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Somando, 2x=18, então x=9."
+                      "misreads": [
+                        {
+                          "value": 12,
+                          "feedback": "Essas são as meias."
+                        },
+                        {
+                          "value": 15,
+                          "feedback": "Com 15 de cada, entram R$ 450."
+                        },
+                        {
+                          "value": 24,
+                          "feedback": "Você dividiu 480 por 20. Há meias no meio."
+                        }
+                      ],
+                      "explanation": "Só meias dariam 300. Faltam 180, e cada inteira acrescenta 10: são 18 inteiras."
                     },
                     "representationTools": "math-board"
                   }
@@ -4804,7 +5307,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Sistemas",
+              "topic": "Sistemas de equações",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -4840,8 +5343,8 @@
       "key": "mo.realizador.sistemas.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 173",
-        "description": "Resolver, conferir e explicar uma relação de sistemas.",
+        "title": "Dois cafés e um pão",
+        "description": "Sistemas de equações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4909,21 +5412,37 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "x+y=8 e x−y=4. Quanto vale x?",
+                    "prompt": "Dois cafés e um pão custam R$ 14. Um café e um pão custam R$ 9. Quantos reais custa o café?",
                     "hints": [
-                      "Confira o mesmo par de valores nas duas condições.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "O que um pedido tem a mais que o outro?",
+                      "A diferença é um café. Compare R$ 14 com R$ 9."
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "acceptedForms": ["integer", "decimal", "fraction"],
+                      "unit": {
+                        "symbol": "reais"
+                      }
                     },
                     "solution": {
-                      "value": 6.0,
+                      "value": 5.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Somando, 2x=12, então x=6."
+                      "misreads": [
+                        {
+                          "value": 4,
+                          "feedback": "Esse é o preço do pão."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "Você dividiu 14 por 2. O pão também está no total."
+                        },
+                        {
+                          "value": 23,
+                          "feedback": "Você somou os dois pedidos. Compare um com o outro."
+                        }
+                      ],
+                      "explanation": "Os pedidos diferem em um café: 14 − 9 = R$ 5."
                     },
                     "representationTools": "math-board"
                   }
@@ -4954,7 +5473,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Sistemas",
+              "topic": "Sistemas de equações",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -4990,8 +5509,8 @@
       "key": "mo.realizador.sistemas.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 174",
-        "description": "Resolver, conferir e explicar uma relação de sistemas.",
+        "title": "Diferença entre dois quadrados",
+        "description": "Sistemas de equações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5059,10 +5578,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "x+y=11 e x−y=5. Quanto vale x?",
+                    "prompt": "x + y = 10 e x² − y² = 40. Quanto vale x?",
                     "hints": [
-                      "Confira o mesmo par de valores nas duas condições.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "A diferença de quadrados se separa: x² − y² = (x + y) × (x − y).",
+                      "10 × (x − y) = 40, então x − y = 4. Junte com x + y = 10."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5070,10 +5589,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 8.0,
+                      "value": 7.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Somando, 2x=16, então x=8."
+                      "misreads": [
+                        {
+                          "value": 3,
+                          "feedback": "Esse é o valor de y."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "Esse é o valor de x − y."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "Com x e y iguais, a diferença dos quadrados seria zero."
+                        },
+                        {
+                          "value": 25,
+                          "feedback": "Você somou 10 + 40 e dividiu. O 40 é uma diferença de quadrados."
+                        }
+                      ],
+                      "explanation": "x − y = 40 ÷ 10 = 4. Com x + y = 10, x = 7 e y = 3. Confira: 49 − 9 = 40."
                     },
                     "representationTools": "math-board"
                   }
@@ -5104,7 +5640,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Sistemas",
+              "topic": "Sistemas de equações",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -5140,8 +5676,8 @@
       "key": "mo.realizador.recorrencia.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 175",
-        "description": "Resolver, conferir e explicar uma relação de recorrencia.",
+        "title": "Lugares na décima fila",
+        "description": "Recorrências: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5209,10 +5745,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma PA começa em 5 e tem razão 3. Qual é o décimo termo?",
+                    "prompt": "Um auditório tem 5 lugares na primeira fila. Cada fila tem 3 lugares a mais que a anterior. Quantos lugares tem a décima fila?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Da 1ª até a 10ª fila há 9 aumentos.",
+                      "Cada aumento é de 3 lugares. Junte os 9 aumentos aos 5 do começo."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5222,8 +5758,25 @@
                     "solution": {
                       "value": 32.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "a10=5+9×3=32."
+                      "misreads": [
+                        {
+                          "value": 27,
+                          "feedback": "Faltaram os 5 lugares da primeira fila."
+                        },
+                        {
+                          "value": 30,
+                          "feedback": "Faltaram os 5 lugares do começo e sobrou um aumento."
+                        },
+                        {
+                          "value": 35,
+                          "feedback": "Você somou 3 dez vezes. Da 1ª à 10ª fila são 9 aumentos."
+                        },
+                        {
+                          "value": 50,
+                          "feedback": "Você multiplicou 5 por 10. As filas crescem."
+                        }
+                      ],
+                      "explanation": "5 + 9 × 3 = 32 lugares."
                     },
                     "representationTools": "math-board"
                   }
@@ -5254,7 +5807,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Recorrencia",
+              "topic": "Recorrências",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"

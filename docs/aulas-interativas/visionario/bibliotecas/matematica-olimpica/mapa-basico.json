@@ -184,9 +184,21 @@
             "transferencia": false
           },
           {
+            "chave": "mo.visionario.operacoes.basic.5",
+            "etapa": 1,
+            "caso": 244,
+            "transferencia": false
+          },
+          {
             "chave": "mo.visionario.operacoes.basic.2",
             "etapa": 1,
             "caso": 25,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.planilha.basic.1",
+            "etapa": 1,
+            "caso": 245,
             "transferencia": false
           }
         ],
@@ -473,9 +485,27 @@
         ],
         [
           {
+            "chave": "mo.visionario.repeticao-combinatoria.basic.2",
+            "etapa": 1,
+            "caso": 246,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.repeticao-combinatoria.basic.3",
+            "etapa": 1,
+            "caso": 247,
+            "transferencia": false
+          },
+          {
             "chave": "mo.visionario.repeticao-combinatoria.basic.1",
             "etapa": 1,
             "caso": 66,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.repeticao-combinatoria.basic.4",
+            "etapa": 1,
+            "caso": 248,
             "transferencia": false
           }
         ]
@@ -534,6 +564,12 @@
         ],
         [
           {
+            "chave": "mo.visionario.coordenadas.basic.5",
+            "etapa": 1,
+            "caso": 249,
+            "transferencia": false
+          },
+          {
             "chave": "laboratorio.l07.distancia-ponto-medio",
             "etapa": 1,
             "caso": 74,
@@ -544,6 +580,12 @@
             "etapa": 1,
             "caso": 75,
             "transferencia": true
+          },
+          {
+            "chave": "mo.visionario.coordenadas.basic.6",
+            "etapa": 1,
+            "caso": 250,
+            "transferencia": false
           }
         ]
       ],
@@ -581,6 +623,12 @@
         ],
         [
           {
+            "chave": "mo.visionario.gavetas.basic.5",
+            "etapa": 1,
+            "caso": 251,
+            "transferencia": false
+          },
+          {
             "chave": "mo.visionario.gavetas.basic.1",
             "etapa": 1,
             "caso": 80,
@@ -591,9 +639,21 @@
             "etapa": 1,
             "caso": 81,
             "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.gavetas.basic.6",
+            "etapa": 1,
+            "caso": 252,
+            "transferencia": false
           }
         ],
         [
+          {
+            "chave": "mo.visionario.gavetas.basic.7",
+            "etapa": 1,
+            "caso": 253,
+            "transferencia": false
+          },
           {
             "chave": "mo.visionario.gavetas.basic.3",
             "etapa": 1,
@@ -604,6 +664,12 @@
             "chave": "mo.visionario.gavetas.basic.4",
             "etapa": 1,
             "caso": 83,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.gavetas.basic.8",
+            "etapa": 1,
+            "caso": 254,
             "transferencia": false
           }
         ]
@@ -668,9 +734,27 @@
         ],
         [
           {
+            "chave": "mo.visionario.condicional.basic.2",
+            "etapa": 1,
+            "caso": 255,
+            "transferencia": false
+          },
+          {
             "chave": "mo.visionario.condicional.basic.1",
             "etapa": 1,
             "caso": 92,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.condicional.basic.3",
+            "etapa": 1,
+            "caso": 256,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.condicional.basic.4",
+            "etapa": 1,
+            "caso": 257,
             "transferencia": false
           }
         ]
@@ -693,21 +777,69 @@
             "etapa": 1,
             "caso": 94,
             "transferencia": true
-          }
-        ],
-        [
+          },
           {
-            "chave": "mo.visionario.logica.basic.1",
+            "chave": "mo.visionario.programa.basic.1",
             "etapa": 1,
-            "caso": 95,
+            "caso": 258,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.programa.basic.2",
+            "etapa": 1,
+            "caso": 259,
             "transferencia": false
           }
         ],
         [
           {
+            "chave": "mo.visionario.fluxograma.basic.1",
+            "etapa": 1,
+            "caso": 260,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.logica.basic.1",
+            "etapa": 1,
+            "caso": 95,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.logica.basic.2",
+            "etapa": 1,
+            "caso": 261,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.logica.basic.3",
+            "etapa": 1,
+            "caso": 262,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.visionario.invariante.basic.2",
+            "etapa": 1,
+            "caso": 263,
+            "transferencia": false
+          },
+          {
             "chave": "mo.visionario.invariante.basic.1",
             "etapa": 1,
             "caso": 96,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.invariante.basic.3",
+            "etapa": 1,
+            "caso": 264,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.programa.basic.3",
+            "etapa": 1,
+            "caso": 265,
             "transferencia": false
           }
         ]
@@ -857,9 +989,21 @@
         ],
         [
           {
+            "chave": "mo.visionario.programa.basic.4",
+            "etapa": 1,
+            "caso": 266,
+            "transferencia": false
+          },
+          {
             "chave": "funcoes-recuperacao-2",
             "etapa": 3,
             "caso": 117,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.planilha.basic.2",
+            "etapa": 1,
+            "caso": 267,
             "transferencia": false
           },
           {
@@ -993,6 +1137,18 @@
             "etapa": 1,
             "caso": 135,
             "transferencia": true
+          },
+          {
+            "chave": "mo.visionario.polinomio.basic.5",
+            "etapa": 1,
+            "caso": 268,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.polinomio.basic.6",
+            "etapa": 1,
+            "caso": 269,
+            "transferencia": false
           }
         ],
         [
@@ -1267,6 +1423,12 @@
       "rodadas": [
         [
           {
+            "chave": "mo.visionario.inducao.basic.5",
+            "etapa": 1,
+            "caso": 270,
+            "transferencia": false
+          },
+          {
             "chave": "mo.visionario.inducao.basic.1",
             "etapa": 1,
             "caso": 173,
@@ -1276,6 +1438,12 @@
             "chave": "mo.visionario.inducao.basic.2",
             "etapa": 1,
             "caso": 174,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.programa.basic.5",
+            "etapa": 1,
+            "caso": 271,
             "transferencia": false
           }
         ],
@@ -1310,6 +1478,18 @@
             "chave": "inducao-recuperacao-1",
             "etapa": 3,
             "caso": 179,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.programa.basic.6",
+            "etapa": 1,
+            "caso": 272,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.inducao.basic.6",
+            "etapa": 1,
+            "caso": 273,
             "transferencia": false
           }
         ]
@@ -1498,9 +1678,21 @@
             "transferencia": false
           },
           {
+            "chave": "mo.visionario.circulo.basic.5",
+            "etapa": 1,
+            "caso": 274,
+            "transferencia": false
+          },
+          {
             "chave": "mo.visionario.circulo.basic.2",
             "etapa": 1,
             "caso": 205,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.circulo.basic.6",
+            "etapa": 1,
+            "caso": 275,
             "transferencia": false
           }
         ],
@@ -1526,9 +1718,27 @@
         ],
         [
           {
+            "chave": "mo.visionario.circulo.basic.7",
+            "etapa": 1,
+            "caso": 276,
+            "transferencia": false
+          },
+          {
             "chave": "geometria-plana-recuperacao-2",
             "etapa": 3,
             "caso": 209,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.circulo.basic.8",
+            "etapa": 1,
+            "caso": 277,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.circulo.basic.9",
+            "etapa": 1,
+            "caso": 278,
             "transferencia": false
           }
         ]
@@ -1632,9 +1842,21 @@
             "transferencia": false
           },
           {
+            "chave": "mo.visionario.trigonometria.basic.5",
+            "etapa": 1,
+            "caso": 279,
+            "transferencia": false
+          },
+          {
             "chave": "trigonometria-1",
             "etapa": 5,
             "caso": 223,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.trigonometria.basic.6",
+            "etapa": 1,
+            "caso": 280,
             "transferencia": false
           }
         ],
@@ -1669,6 +1891,18 @@
             "chave": "trigonometria-recuperacao-1",
             "etapa": 3,
             "caso": 228,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.trigonometria.basic.7",
+            "etapa": 1,
+            "caso": 281,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.trigonometria.basic.8",
+            "etapa": 1,
+            "caso": 282,
             "transferencia": false
           }
         ]
@@ -1766,17 +2000,53 @@
       "rodadas": [
         [
           {
+            "chave": "mo.visionario.cubos.basic.5",
+            "etapa": 1,
+            "caso": 283,
+            "transferencia": false
+          },
+          {
             "chave": "mo.visionario.oficina-pecas.basic",
             "etapa": 1,
             "caso": 241,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.cubos.basic.6",
+            "etapa": 1,
+            "caso": 284,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.cubos.basic.7",
+            "etapa": 1,
+            "caso": 285,
             "transferencia": false
           }
         ],
         [
           {
+            "chave": "mo.visionario.vistas.basic.1",
+            "etapa": 1,
+            "caso": 286,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.vistas.basic.2",
+            "etapa": 1,
+            "caso": 287,
+            "transferencia": false
+          },
+          {
             "chave": "mo.visionario.oficina-pecas.basic",
             "etapa": 2,
             "caso": 242,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.vistas.basic.3",
+            "etapa": 1,
+            "caso": 288,
             "transferencia": false
           }
         ],
@@ -1785,6 +2055,24 @@
             "chave": "mo.visionario.oficina-pecas.basic",
             "etapa": 3,
             "caso": 243,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.projecoes.basic.1",
+            "etapa": 1,
+            "caso": 289,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.projecoes.basic.2",
+            "etapa": 1,
+            "caso": 290,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.projecoes.basic.3",
+            "etapa": 1,
+            "caso": 291,
             "transferencia": false
           }
         ]

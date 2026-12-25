@@ -10,6 +10,7 @@ import {
   ActivityStudioPlayStage,
   ActivityStudioWorkspace,
 } from '@sistemazero/member-shell/components/activity-library/activity-studio-workspace'
+import { acharOutraProva } from '@sistemazero/member-shell/components/activity-library/outra-prova'
 import { EsperaDaFaixa } from '@sistemazero/member-shell/components/estados/estados-da-faixa'
 import { useRouter } from 'next/navigation'
 import { useCallback, useEffect, useMemo, useState } from 'react'
@@ -127,6 +128,9 @@ export function AttemptPlayer({
     ['created', 'in_progress', 'paused', 'ready_for_review', 'completed'].includes(
       view.attempt.state,
     )
+  // O segundo botão do resultado, em todas as faixas: a mesma prova de novo ou a outra forma dela.
+  const outraProva = () =>
+    acharOutraProva(api, view.attempt, (id) => router.push(enderecoDaTentativa(id, origin, 0)))
   if (simuladoAberto && ehSimuladoDoExplorador(view.content))
     return (
       <SimuladoNaTentativa
@@ -134,6 +138,7 @@ export function AttemptPlayer({
         api={api}
         back={voltaDaAtividade(view.attempt.libraryId, origin).href}
         pularAbertura={level !== undefined}
+        outraProva={outraProva}
       />
     )
   // O Simulado do Construtor: a casca do Construtor (plano da prova, bandeirinha, rabisco e a
@@ -145,6 +150,7 @@ export function AttemptPlayer({
         api={api}
         back={voltaDaAtividade(view.attempt.libraryId, origin).href}
         pularAbertura={level !== undefined}
+        outraProva={outraProva}
       />
     )
   // O Simulado do Inventor: a casca do Inventor ("Conferi" e "Vou verificar", o relógio escondido,
@@ -158,6 +164,7 @@ export function AttemptPlayer({
         pularAbertura={level !== undefined}
         viewerId={viewerId}
         gravarFala={gravarFala}
+        outraProva={outraProva}
       />
     )
   // O Simulado do Arquiteto: a casca do Arquiteto (o plano da prova, riscar, "Conferi por", duas
@@ -171,6 +178,7 @@ export function AttemptPlayer({
         pularAbertura={level !== undefined}
         viewerId={viewerId}
         gravarFala={gravarFala}
+        outraProva={outraProva}
       />
     )
   // O Simulado do Visionário: a casca do Arquiteto no modo Visionário (a folha de consulta, a
@@ -184,6 +192,7 @@ export function AttemptPlayer({
         pularAbertura={level !== undefined}
         viewerId={viewerId}
         gravarFala={gravarFala}
+        outraProva={outraProva}
       />
     )
   // O Simulado do Realizador: a casca do Visionário um degrau acima (a calculadora, "Ler em
@@ -198,6 +207,7 @@ export function AttemptPlayer({
         pularAbertura={level !== undefined}
         viewerId={viewerId}
         gravarFala={gravarFala}
+        outraProva={outraProva}
       />
     )
   // Os jogos da Faísca: a tela de jogo na cor da ilha, com a barra, a gaveta do adulto e o fim.

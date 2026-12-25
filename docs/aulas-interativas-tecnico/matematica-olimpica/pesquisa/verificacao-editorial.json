@@ -1,8 +1,9 @@
 {
-  "questoesDePratica": 2169,
-  "fechadas": 1618,
-  "abertas": 551,
-  "verificadasPorReferenciaIndependente": 1618,
+  "questoesDePratica": 2298,
+  "fechadas": 1847,
+  "deEscolha": 171,
+  "abertas": 280,
+  "verificadasPorReferenciaIndependente": 1847,
   "porFamilia": {
     "f-contar": 8,
     "f-operar": 8,
@@ -10,58 +11,64 @@
     "f-forma": 2,
     "f-caminho": 5,
     "f-medida": 5,
-    "decimal": 48,
-    "igualdade": 48,
-    "ciclo": 24,
-    "fila": 48,
-    "relogio": 24,
+    "decimal": 61,
+    "igualdade": 61,
+    "ciclo": 41,
+    "fila": 47,
+    "relogio": 23,
     "regua": 24,
-    "contagem": 48,
-    "caminhos": 36,
-    "transformacoes": 15,
-    "cubos": 48,
-    "dados": 48,
-    "operacoes": 48,
-    "medidas-unidades": 48,
-    "calendario": 48,
-    "extremos": 30,
-    "area": 48,
-    "gavetas": 48,
-    "fracoes": 40,
-    "porcentagem": 32,
-    "proporcao": 40,
-    "perimetro": 24,
-    "conjuntos": 40,
-    "trocas-posicionais": 40,
-    "multiplicar-decompor": 40,
-    "divisao-euclidiana": 40,
-    "poligonos": 32,
+    "contagem": 62,
+    "caminhos": 45,
+    "transformacoes": 10,
+    "cubos": 62,
+    "dados": 55,
+    "operacoes": 60,
+    "medidas-unidades": 53,
+    "calendario": 26,
+    "extremos": 32,
+    "area": 53,
+    "gavetas": 64,
+    "fracoes": 49,
+    "porcentagem": 36,
+    "proporcao": 41,
+    "perimetro": 30,
+    "conjuntos": 50,
+    "trocas-posicionais": 37,
+    "multiplicar-decompor": 43,
+    "divisao-euclidiana": 42,
+    "poligonos": 30,
     "divisibilidade": 20,
-    "mdc": 32,
-    "paridade": 12,
-    "equacao": 32,
-    "potencias": 32,
-    "angulos": 32,
-    "circulo": 32,
+    "mdc": 42,
+    "paridade": 7,
+    "equacao": 41,
+    "potencias": 40,
+    "angulos": 33,
+    "circulo": 38,
     "coordenadas": 32,
-    "probabilidade": 32,
-    "quadrados-magicos": 20,
-    "algoritmos": 32,
-    "espacial": 32,
-    "pitagoras": 24,
-    "semelhanca": 24,
-    "funcao": 24,
-    "polinomio": 24,
-    "combinatoria": 24,
-    "sistemas": 24,
+    "probabilidade": 38,
+    "quadrados-magicos": 18,
+    "algoritmos": 33,
+    "espacial": 40,
+    "pitagoras": 25,
+    "semelhanca": 26,
+    "funcao": 27,
+    "polinomio": 32,
+    "combinatoria": 31,
+    "sistemas": 23,
     "recorrencia": 16,
-    "inducao": 8,
-    "condicional": 4,
-    "trigonometria": 16,
-    "analitica3d": 10,
-    "funcional": 16,
-    "repeticao-combinatoria": 10,
-    "radicais": 16
+    "inducao": 10,
+    "condicional": 8,
+    "trigonometria": 21,
+    "analitica3d": 9,
+    "funcional": 17,
+    "repeticao-combinatoria": 12,
+    "radicais": 17,
+    "planilha": 5,
+    "fluxograma": 2,
+    "invariante": 2,
+    "programa": 7,
+    "vistas": 4,
+    "projecoes": 5
   },
   "fechadasSemRecalculoIndependente": {},
   "simulados": 16,
@@ -88,11 +95,11 @@
     },
     {
       "faixa": "arquiteto",
-      "questoesNovas": 399
+      "questoesNovas": 452
     },
     {
       "faixa": "visionario",
-      "questoesNovas": 432
+      "questoesNovas": 508
     },
     {
       "faixa": "realizador",
@@ -110,7 +117,7 @@
   "arquivosVerificados": [
     {
       "arquivo": "docs/aulas-interativas/arquiteto/bibliotecas/matematica-olimpica/banco-autoral.json",
-      "sha256": "22e9d323e54506b250ee151172337de491b38ef46a3a434a4e3d36bb9ccb3a71"
+      "sha256": "935dd572521de6184adfa2b3604eec4ae297ea8c51afc3bf6f6d6545e4400fff"
     },
     {
       "arquivo": "docs/aulas-interativas/arquiteto/matematica-olimpica/simulados/canguru-b.privado.json",
@@ -130,7 +137,7 @@
     },
     {
       "arquivo": "docs/aulas-interativas/construtor/bibliotecas/matematica-olimpica/banco-autoral.json",
-      "sha256": "431eacc73cfc40e4306e1baa911ee9e504621feca808f269f3b81e133f035257"
+      "sha256": "997153c017158dfa212e70a7e3136596f6a2ea545b01a251b74d795244de6e0d"
     },
     {
       "arquivo": "docs/aulas-interativas/construtor/matematica-olimpica/simulados/canguru-p.privado.json",
@@ -162,7 +169,7 @@
     },
     {
       "arquivo": "docs/aulas-interativas/inventor/bibliotecas/matematica-olimpica/banco-autoral.json",
-      "sha256": "8c2d0afcdbd8cd243eb1fd20bac77f07be078d0f685f0d0c3951cfdc17c05549"
+      "sha256": "8c9b40e110ecb078f6b2a2ca7bf6c45e3305f980ac6bba0bf8e009d83af0a6d9"
     },
     {
       "arquivo": "docs/aulas-interativas/inventor/matematica-olimpica/simulados/canguru-e.privado.json",
@@ -178,11 +185,11 @@
     },
     {
       "arquivo": "docs/aulas-interativas/realizador/bibliotecas/matematica-olimpica/banco-autoral.json",
-      "sha256": "7038ccf82a7b3e45706e445cc7f0b39ba79803f5cf9a1f248c172ba0864be8c6"
+      "sha256": "0fda8c641266a51e39047982d7444d20d867a41a3f37ce7d1ddb3f881b691f73"
     },
     {
       "arquivo": "docs/aulas-interativas/visionario/bibliotecas/matematica-olimpica/banco-autoral.json",
-      "sha256": "4c7ee73645722966ef2f67c43bfd4a70495584ad1a80894369f736d83b6e622b"
+      "sha256": "10b7db13f890303f12f3dbc343ab726288225f651eb5b5d1b6c57f2ba1654e97"
     },
     {
       "arquivo": "docs/aulas-interativas/visionario/matematica-olimpica/simulados/canguru-j.privado.json",
@@ -212,203 +219,203 @@
     "arquivos": [
       {
         "arquivo": "docs/aulas-interativas/arquiteto/matematica-olimpica/simulados/canguru-b.v2.privado.json",
-        "sha256": "2fa49615ddeae350a1b5f499838abba29111b7b73ac8873c2c9bcdaa69394cfa"
+        "sha256": "343f03786cc978e6fa1d0a85d917f5a5af4f884540c9fb4564763a4673a2d578"
       },
       {
         "arquivo": "docs/aulas-interativas/arquiteto/matematica-olimpica/simulados/canguru-c.v2.privado.json",
-        "sha256": "81220b619d0f90aea75c652d69d53b3710b9ae3c166cf3a87fcb4b09b53810ba"
+        "sha256": "f537720e251c22c3758daafe5bdceadc1c18d32df47f12ca74f2ad41feb0b4d5"
       },
       {
         "arquivo": "docs/aulas-interativas/arquiteto/matematica-olimpica/simulados/importacao/canguru-b.v2.json",
-        "sha256": "56305b9c1f482c1ec2f894f680e52250183b3c36d563777358eff0aba482d59c"
+        "sha256": "830ed8d6beaa5fd1add48541a0bd0bd215100e43754c6b8930204e8d304f6c83"
       },
       {
         "arquivo": "docs/aulas-interativas/arquiteto/matematica-olimpica/simulados/importacao/canguru-c.v2.json",
-        "sha256": "c229dbcc0bcc3cf435aa0b8eb26ebefcd4bd62fe29ba3684690d168b2bb8e7df"
+        "sha256": "850cd4bca5ab3fd433c40516faa2039dba499bfe4505e0a890ee7edb627ff036"
       },
       {
         "arquivo": "docs/aulas-interativas/arquiteto/matematica-olimpica/simulados/importacao/obmep-2-fase-1.v2.json",
-        "sha256": "54e704961eed7d2b7663623a84250a6773d69e103934f2ba3fe7a37779b800fc"
+        "sha256": "ca794f9ff5c6af469d0d2f742b3ace06fea2a0f18da629805f7ea880f3beaf35"
       },
       {
         "arquivo": "docs/aulas-interativas/arquiteto/matematica-olimpica/simulados/importacao/obmep-2-fase-2.v2.json",
-        "sha256": "70b06b7504c4a529152adfc15b4f98ee72bc3f62f38c45b2945fb03251227661"
+        "sha256": "a42ed4adeeef8bf019d7561f30d6529e03a53bedb85b57337e9d4ff5a07a776f"
       },
       {
         "arquivo": "docs/aulas-interativas/arquiteto/matematica-olimpica/simulados/obmep-2-fase-1.v2.privado.json",
-        "sha256": "c4f04b094825ca670ddbc5c6e9446434db14b429647ba708439109f6ccec8155"
+        "sha256": "3408b45e9d1fecd8236298de856e9b9642f4fc3be0deece7f9c2ffae768fb95e"
       },
       {
         "arquivo": "docs/aulas-interativas/arquiteto/matematica-olimpica/simulados/obmep-2-fase-2.v2.privado.json",
-        "sha256": "6063aaff46bc03491a5dd2c671af7df37773810313a0c68f5c31610f6bd09c0c"
+        "sha256": "b0316ee2f7457a5ec54bcad60a0ac433486cd6b3ca27aef9c16e667732ab0314"
       },
       {
         "arquivo": "docs/aulas-interativas/construtor/matematica-olimpica/simulados/adaptado-canguru-e.v2.privado.json",
-        "sha256": "98f9ce057b448e9fe06099dd91ea0d7902469ca48b9dc3721622f6a80ca6e5c9"
+        "sha256": "ae61811565021a839db4a2215216b4a0a075df80ce07671c4b5002bebc969698"
       },
       {
         "arquivo": "docs/aulas-interativas/construtor/matematica-olimpica/simulados/canguru-p.v2.privado.json",
-        "sha256": "2bb8212f5855eede42843bd24a2db079ad47a6d69c321f8b988ae4cc37bed94d"
+        "sha256": "040ea097b4aabaffd23902c4b60244c9b53494c0d50fb567ce2afb53fa2a8f43"
       },
       {
         "arquivo": "docs/aulas-interativas/construtor/matematica-olimpica/simulados/importacao/adaptado-canguru-e.v2.json",
-        "sha256": "414420d15e1727313049b404815e4eced095d0e7f5c1ea7b78ce6bc189b17a0b"
+        "sha256": "356dfbe607e8209b5f7ac3be12e6b629ba177de487cda15e1c7e1adc05ab50d2"
       },
       {
         "arquivo": "docs/aulas-interativas/construtor/matematica-olimpica/simulados/importacao/canguru-p.v2.json",
-        "sha256": "d0644979dafb10b897f9dbe8454daff686c8bbf08239201fdaf873b6c3fd8654"
+        "sha256": "2b4cd6ef239fc36ac46a567bde08388da5cf520c136a2abe616dbd83b08ea465"
       },
       {
         "arquivo": "docs/aulas-interativas/construtor/matematica-olimpica/simulados/importacao/mirim-2-fase-1.v2.json",
-        "sha256": "6a3e6da9aa3a3c2a0563ee4eb82f04547f9ee2d8059874f21d891c24f5520b19"
+        "sha256": "bcc24452398ca430862d2699c3180e3b859ea25b1c5ffcf69ec3d16fb37b30f7"
       },
       {
         "arquivo": "docs/aulas-interativas/construtor/matematica-olimpica/simulados/importacao/mirim-2-fase-2.v3.json",
-        "sha256": "a97db52e3c2effa617d245fead9702ace344afb3f49185c21b4e95478e7c0507"
+        "sha256": "a032580c65e292fa01552651ea4f2f614cf127af3e8c64a010d664e4062d6407"
       },
       {
         "arquivo": "docs/aulas-interativas/construtor/matematica-olimpica/simulados/mirim-2-fase-1.v2.privado.json",
-        "sha256": "947d14074b046b7e270296d3b98b12e2dc9c0a76b2bc4a7e812ee52a71b6475b"
+        "sha256": "2b7190f5c55f2a960094f486ecc77ef0a3114618c99768699c6fba0133a51017"
       },
       {
         "arquivo": "docs/aulas-interativas/construtor/matematica-olimpica/simulados/mirim-2-fase-2.v3.privado.json",
-        "sha256": "368b79ad36458ecb89eb2163d03b09f15f6b4364b37b7179c5a7482ffd007971"
+        "sha256": "e30aee9dc93e81582f795f76bf80d6bd5c3d2c34d41ece98e0445d7a571cea52"
       },
       {
         "arquivo": "docs/aulas-interativas/explorador/matematica-olimpica/simulados/adaptado-canguru-p.v2.privado.json",
-        "sha256": "bca8250c30f9fbab825ac071cf89b735c746d534e702f43c816903f603f1937c"
+        "sha256": "6bbc1996ce1e96ce77013f2bb9efd0672472ca6867b6e4c964a7b32f6c123610"
       },
       {
         "arquivo": "docs/aulas-interativas/explorador/matematica-olimpica/simulados/importacao/adaptado-canguru-p.v2.json",
-        "sha256": "4b3e95915f45a937094538c43cbcad8d5f9a4a72e007e299943522bba309b3a5"
+        "sha256": "2d18cdcb0a69040378b007f5a9a576a6ef92e524c6890784892d7ed117783997"
       },
       {
         "arquivo": "docs/aulas-interativas/explorador/matematica-olimpica/simulados/importacao/mirim-1-fase-1.v2.json",
-        "sha256": "d62555b0a9ad8824401c6881254bdec6b2a75a421a6cf11a092e5ccff9a6b5e4"
+        "sha256": "25d51c8c0fc3239d2ef443893516125d22ab2f222f6c06f6d28557fcbe7ec044"
       },
       {
         "arquivo": "docs/aulas-interativas/explorador/matematica-olimpica/simulados/importacao/mirim-1-fase-2.v2.json",
-        "sha256": "4fc7f8ed32b6469c06ad67c1e7b7b55d16951dda89e507da02b44db99b0e502e"
+        "sha256": "b8aa159c75e54f336829400ee9dec4e2423093f5be0f3148c0da3cf7fb1bdc96"
       },
       {
         "arquivo": "docs/aulas-interativas/explorador/matematica-olimpica/simulados/mirim-1-fase-1.v2.privado.json",
-        "sha256": "dacf17806ce472f514d79457d11d2da2bb1c12f071412404577edb5e1272eb8c"
+        "sha256": "444f3acd4e019895d2d96dc579bc103d8b588517446ac42d1ecaa2c7bea6451b"
       },
       {
         "arquivo": "docs/aulas-interativas/explorador/matematica-olimpica/simulados/mirim-1-fase-2.v2.privado.json",
-        "sha256": "c1f3c50a4004ab09ed61ca7a25c182667ab7dc1b9d9340d9e5b6766ee0080a7b"
+        "sha256": "575a765554c6c5d7fdf29bd79e70831afcbf8dd0aee9a760821548e1770345e9"
       },
       {
         "arquivo": "docs/aulas-interativas/inventor/matematica-olimpica/simulados/adaptado-canguru-b.v2.privado.json",
-        "sha256": "83293ab8c88ab347d877defd2f78ce1f5619babd63c259035b19a539c9f4cc35"
+        "sha256": "1d58e17b873473831017e367c421ce3ddfbe8f63c0ff31236ad862c9f9c9a20a"
       },
       {
         "arquivo": "docs/aulas-interativas/inventor/matematica-olimpica/simulados/canguru-e.v2.privado.json",
-        "sha256": "456697ded7cd8cd3603f0e220b0b56e080a6a0da8dbb9bde8aa3ab33fed1817e"
+        "sha256": "fbcb0e4a60be6416c08bf53478878492a14411dbf23a1d9bf092dc4bf02840a3"
       },
       {
         "arquivo": "docs/aulas-interativas/inventor/matematica-olimpica/simulados/importacao/adaptado-canguru-b.v2.json",
-        "sha256": "31dc5a5f2f38015f30d4ca86e47138545f0be044dec1bdcb8978182cbe57d351"
+        "sha256": "b940e48b02e629f954d5d5b33fef90a4cd1442c4cc8563b13b51fa9d6503bfb2"
       },
       {
         "arquivo": "docs/aulas-interativas/inventor/matematica-olimpica/simulados/importacao/canguru-e.v2.json",
-        "sha256": "94f1de920d1dc9b4f3f1daa8a0ba81adf2fc84e8db96430bf414c9669c6870ef"
+        "sha256": "b2fbb936a526602532af2748742d6dcc0e396ab10692f480bc7c04cfffdaf8b7"
       },
       {
         "arquivo": "docs/aulas-interativas/inventor/matematica-olimpica/simulados/importacao/obmep-1-fase-1.v2.json",
-        "sha256": "80d4659d885d6f1aeaf2bf1291e16e43044dfa776dacddadd1ccb75b7f0705fa"
+        "sha256": "cc3ddeb826268659d855897066183e701acc2d88c23fae80cff6187731f43ba8"
       },
       {
         "arquivo": "docs/aulas-interativas/inventor/matematica-olimpica/simulados/importacao/obmep-1-fase-2.v2.json",
-        "sha256": "5e2e74070108cdc7159ae928ee4bd5733503e21b26d3b4c53b45f7a7bdf4fce3"
+        "sha256": "62f083e9fe7b555e81f9b48565ee9dd846b019fd872329e23f6eedc67d55e823"
       },
       {
         "arquivo": "docs/aulas-interativas/inventor/matematica-olimpica/simulados/obmep-1-fase-1.v2.privado.json",
-        "sha256": "3f994aa55d3bf19b00b6da3f00a772d6ac377daf73347d961a7efd51e97a245b"
+        "sha256": "4e33361294120dc58ff10dfdd280d28416dc036b410370f633d847a1e4c6ce60"
       },
       {
         "arquivo": "docs/aulas-interativas/inventor/matematica-olimpica/simulados/obmep-1-fase-2.v2.privado.json",
-        "sha256": "344fb8c67c5b7490650694374e63bbb7de23196edb5838d36aa1f7dad30b44a1"
+        "sha256": "db2b02ac96d0680c95b8ee78e9ebb9ec6e8909bdbcf62eef853eb7914f331931"
       },
       {
         "arquivo": "docs/aulas-interativas/realizador/matematica-olimpica/simulados/aberta.privado.json",
-        "sha256": "73affb5d417ad8d08f40ec7d1af4df8c442f761aee77480411980ff4e25725ee"
+        "sha256": "9b306c64c1a77ae603e465ca4980184cb7e6c7955720806f144521b6311e5621"
       },
       {
         "arquivo": "docs/aulas-interativas/realizador/matematica-olimpica/simulados/base.privado.json",
-        "sha256": "3df14dc4e643a10f7551fb8d9e7e1b2e8a1c10054c5a517c8abc15c188d61e42"
+        "sha256": "71e4fd721885889a9ddada98daf7b98719d87616d491ca106e56245bd0f34509"
       },
       {
         "arquivo": "docs/aulas-interativas/realizador/matematica-olimpica/simulados/importacao/aberta.json",
-        "sha256": "8ff5f04fc6bc5603f00c8fab0ee6fd98b7c987fc5870f71a36d52945560ff08b"
+        "sha256": "1e615600269438da9a2c6eaafb07fccd2eb6907299d3c1afb41d7ba1dd4b64c3"
       },
       {
         "arquivo": "docs/aulas-interativas/realizador/matematica-olimpica/simulados/importacao/base.json",
-        "sha256": "41922be02552ed1ee2b8ec635a3dd1cbe0c47cec7c999da92ca9d7697e856a40"
+        "sha256": "10adacd77067678e1caa8dd5b92bb08ceec3a1d1b98a561606053728fb224c56"
       },
       {
         "arquivo": "docs/aulas-interativas/realizador/matematica-olimpica/simulados/importacao/intermediaria.json",
-        "sha256": "2db673a8b17b5232cfea79575cc5fd36b73174e7a8ade9cbec3f64dd64e01c72"
+        "sha256": "73065474148d500ed08c408e9adc0de18ac5d9f4971bb5b7685acaa07eddd0d8"
       },
       {
         "arquivo": "docs/aulas-interativas/realizador/matematica-olimpica/simulados/importacao/olimpica-canguru-s.json",
-        "sha256": "00eb544f2dc69201276dbe5cc666b2e68bea7ad706d512e8fefaec331d3cc623"
+        "sha256": "65a011243bd2b0321777de29b3a21901044ca4295b2958404ea6b2edabc5f270"
       },
       {
         "arquivo": "docs/aulas-interativas/realizador/matematica-olimpica/simulados/importacao/olimpica-obmep-3-fase-1.json",
-        "sha256": "46c5ef4ea9309b6672bafb0be47e1e737a50457de72b152ea849d56092d37c78"
+        "sha256": "9d71128f79ed9a93ac444be741253af0b8090c968f40c2c3bf1f8a533d56fc90"
       },
       {
         "arquivo": "docs/aulas-interativas/realizador/matematica-olimpica/simulados/importacao/olimpica-obmep-3-fase-2.json",
-        "sha256": "9c6883538b5771d0c7df2dd8b51ca8413c9f125b0671076113b251803877d8b1"
+        "sha256": "d37e7bf56330d9b78286319e00b57a496ac886430ed432e34b43096b6cab4faa"
       },
       {
         "arquivo": "docs/aulas-interativas/realizador/matematica-olimpica/simulados/intermediaria.privado.json",
-        "sha256": "4208eefda7f2b1c4bebaf0bf53ca739b0c292397cd72a65c83f25d7cbcd00a40"
+        "sha256": "9e8c9fba7cee64c96a6dee67cde00c7c3c2d3d7087334f39ec15b78770b41141"
       },
       {
         "arquivo": "docs/aulas-interativas/realizador/matematica-olimpica/simulados/olimpica-canguru-s.privado.json",
-        "sha256": "d8f3fefe4d86a2903472f9aa1b56b204dd2bb43b587f2925df15cf12c252eff9"
+        "sha256": "fa733df70badb7d3de047d4b5ab660df5ef8174bb404cbb85cfb78c77c39f167"
       },
       {
         "arquivo": "docs/aulas-interativas/realizador/matematica-olimpica/simulados/olimpica-obmep-3-fase-1.privado.json",
-        "sha256": "9dc340eae3c806988d24bf3b13571829b354f474d7c7225095afec51ec852921"
+        "sha256": "774abba0cd3f31198e96a16917c86bc4c122a4b48a27f1384ea1318cbb2314ca"
       },
       {
         "arquivo": "docs/aulas-interativas/realizador/matematica-olimpica/simulados/olimpica-obmep-3-fase-2.privado.json",
-        "sha256": "4240b416f261cb305c1528d6f3e6fa0298a1f5231e5d42d180f3f75638622b4d"
+        "sha256": "8a44ab0661d5d7cd001774d2a55c3b0d8334c6029848cb28603f5bc8cf87f972"
       },
       {
         "arquivo": "docs/aulas-interativas/visionario/matematica-olimpica/simulados/canguru-j.v2.privado.json",
-        "sha256": "cbeda8a9937f5113a40f82529f7cb653cdf6ba605f67a90d4391d122f77c110e"
+        "sha256": "28207e03afa58ca02b23ffcfbdaeeecac2fdb77f27ee4a94a519dd52204696ae"
       },
       {
         "arquivo": "docs/aulas-interativas/visionario/matematica-olimpica/simulados/canguru-s.v2.privado.json",
-        "sha256": "f666b5254b730e70407d456aa820d1a2cd366940ae6c79648a97f2bf95fb33d4"
+        "sha256": "08daf7cee8a7ae3d8a16d7e02c57a230454542888fd38174e9210b8c9ff751ba"
       },
       {
         "arquivo": "docs/aulas-interativas/visionario/matematica-olimpica/simulados/importacao/canguru-j.v2.json",
-        "sha256": "3b0486753b46256224c3211598850ad3d6f1a0566a489ada081df1579598a5d3"
+        "sha256": "88b05abe7e9c3da1faa7d65ce7fb63f25a01deafd574ad9d71422a028e38714a"
       },
       {
         "arquivo": "docs/aulas-interativas/visionario/matematica-olimpica/simulados/importacao/canguru-s.v2.json",
-        "sha256": "c9da1b84b52af9b23259a789dff36739284e5e503133feeb75647fbd23f36e4b"
+        "sha256": "a2c4918a9174a02f8b848dfc8f1a2d06ff175f0261f4daa08de43e0ba04e582f"
       },
       {
         "arquivo": "docs/aulas-interativas/visionario/matematica-olimpica/simulados/importacao/obmep-3-fase-1.v2.json",
-        "sha256": "353818d4429c5de5ab4041d3450ebe978d50574944a0063049907e62d29f655d"
+        "sha256": "919c4100b686b814c8be16e51ce2cb9356febd05e441363ec6943be4667eecd1"
       },
       {
         "arquivo": "docs/aulas-interativas/visionario/matematica-olimpica/simulados/importacao/obmep-3-fase-2.v2.json",
-        "sha256": "c4c6d5592bd603a078b70e1fdaae577724d027cd01104b715941f8c949685af4"
+        "sha256": "ea91feb14cb1601ea54c3512110f64ba019133be5d93e56e76c80108402ec0d4"
       },
       {
         "arquivo": "docs/aulas-interativas/visionario/matematica-olimpica/simulados/obmep-3-fase-1.v2.privado.json",
-        "sha256": "c705ab8ac79f9238097a44dee3b530379a47ab315de321c2d1a50028abc277c6"
+        "sha256": "6c260fe23c5b5fe25bd35c1e7f6d39cbd736a43c5d82218f43322d137e0d105e"
       },
       {
         "arquivo": "docs/aulas-interativas/visionario/matematica-olimpica/simulados/obmep-3-fase-2.v2.privado.json",
-        "sha256": "756a036aa0b50a31233f25e372b5c725e8b5eab8e9c0d99ea3344c0b0277d907"
+        "sha256": "e11f1e0a18ed011f556849a226c31206f9f81d4ea84955737918825e974a771b"
       }
     ]
   }

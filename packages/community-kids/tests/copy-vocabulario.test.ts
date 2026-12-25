@@ -28,7 +28,8 @@ test('os rótulos antigos não reaparecem em textos visíveis das duas comunidad
       .map((t) => `${relative(pacotes, arquivo)}:${t.linha}: ${t.texto}`),
   )
   expect(problemas).toEqual([])
-})
+  // Lê todas as telas do disco: passa dos 5 s padrão numa máquina ocupada.
+}, 30_000)
 
 test('a página inicial, o catálogo e as trilhas nomeiam cursos e aulas', () => {
   const arquivos = listarFontes(join(pacotes, 'community-kids/src/app/(app)')).filter((p) =>

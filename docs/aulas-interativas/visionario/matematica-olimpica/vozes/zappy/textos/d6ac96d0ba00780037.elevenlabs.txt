@@ -1,0 +1,1 @@
+[engaging, conversational voice] Uma sequência começa em 100 e diminui 7 a cada termo. Em que posição aparece o primeiro termo negativo?

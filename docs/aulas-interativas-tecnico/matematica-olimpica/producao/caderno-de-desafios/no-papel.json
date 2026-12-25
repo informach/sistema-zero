@@ -1,0 +1,426 @@
+{
+  "sobre": "O que muda quando a rodada vai para o papel. semBotoes e semDesenho valem para fotos.mjs e dados.ts; trocas dá números fixos às rodadas em que a criança monta livremente na tela.",
+  "semBotoes": [
+    "construtor basico 8.2",
+    "construtor basico 25.1",
+    "construtor basico 25.2",
+    "construtor intermediario 8.2",
+    "construtor intermediario 9.1",
+    "construtor intermediario 9.2",
+    "construtor intermediario 15.1",
+    "construtor intermediario 15.2",
+    "construtor intermediario 23.1",
+    "construtor avancado 1.1",
+    "construtor avancado 1.2",
+    "construtor avancado 13.1"
+  ],
+  "semDesenho": [
+    "construtor basico 17.1",
+    "construtor basico 17.2",
+    "construtor basico 21.2",
+    "construtor basico 21.3",
+    "construtor intermediario 8.2",
+    "construtor intermediario 19.1",
+    "construtor intermediario 19.3",
+    "construtor intermediario 20.2",
+    "construtor intermediario 20.3",
+    "construtor avancado 4.3",
+    "construtor avancado 5.1",
+    "construtor avancado 5.2",
+    "construtor avancado 5.3",
+    "construtor avancado 6.3",
+    "construtor avancado 8.1",
+    "construtor avancado 8.3",
+    "construtor avancado 9.3",
+    "construtor avancado 10.2",
+    "construtor avancado 21.1",
+    "construtor avancado 21.2",
+    "construtor avancado 21.3",
+    "inventor basico 3.1",
+    "inventor basico 4.2",
+    "inventor basico 4.3",
+    "inventor basico 12.1",
+    "inventor basico 12.2",
+    "inventor basico 12.3",
+    "inventor basico 16.3",
+    "inventor basico 17.3",
+    "inventor basico 19.3",
+    "inventor basico 23.2",
+    "inventor basico 25.2",
+    "inventor intermediario 18.1",
+    "inventor intermediario 19.1",
+    "inventor intermediario 20.2",
+    "inventor intermediario 23.3",
+    "inventor intermediario 25.2",
+    "inventor intermediario 25.3",
+    "inventor avancado 1.2",
+    "inventor avancado 12.2",
+    "inventor avancado 15.1",
+    "inventor avancado 17.2",
+    "inventor avancado 18.1",
+    "inventor avancado 20.1",
+    "inventor avancado 20.2",
+    "inventor avancado 24.1",
+    "inventor avancado 24.3",
+    "inventor avancado 25.1",
+    "inventor avancado 25.2",
+    "inventor avancado 25.3",
+    "arquiteto basico 1.1",
+    "arquiteto basico 1.2",
+    "arquiteto basico 1.3",
+    "arquiteto basico 6.3",
+    "arquiteto basico 11.1",
+    "arquiteto basico 11.2",
+    "arquiteto basico 19.1",
+    "arquiteto basico 23.2",
+    "arquiteto intermediario 8.1",
+    "arquiteto intermediario 10.1",
+    "arquiteto intermediario 20.3",
+    "arquiteto intermediario 21.1",
+    "arquiteto intermediario 21.2",
+    "arquiteto intermediario 21.3",
+    "arquiteto intermediario 22.1",
+    "arquiteto intermediario 22.2",
+    "arquiteto intermediario 22.3",
+    "arquiteto intermediario 23.1",
+    "arquiteto intermediario 23.3",
+    "arquiteto intermediario 24.2",
+    "arquiteto intermediario 24.3",
+    "arquiteto avancado 4.3",
+    "arquiteto avancado 12.2",
+    "arquiteto avancado 15.1",
+    "arquiteto avancado 15.2",
+    "arquiteto avancado 15.3",
+    "arquiteto avancado 20.1",
+    "arquiteto avancado 20.2",
+    "arquiteto avancado 20.3",
+    "arquiteto avancado 22.1",
+    "arquiteto avancado 22.2",
+    "arquiteto avancado 23.3",
+    "arquiteto avancado 25.1",
+    "visionario basico 3.2",
+    "visionario basico 5.1",
+    "visionario basico 5.3",
+    "visionario basico 8.1",
+    "visionario basico 8.2",
+    "visionario basico 9.1",
+    "visionario basico 10.2",
+    "visionario basico 12.2",
+    "visionario basico 13.1",
+    "visionario basico 13.2",
+    "visionario basico 15.1",
+    "visionario basico 18.2",
+    "visionario basico 19.2",
+    "visionario basico 20.3",
+    "visionario basico 23.3",
+    "visionario basico 24.2",
+    "visionario basico 25.1",
+    "visionario basico 25.3",
+    "visionario intermediario 1.3",
+    "visionario intermediario 4.1",
+    "visionario intermediario 7.1",
+    "visionario intermediario 7.2",
+    "visionario intermediario 8.1",
+    "visionario intermediario 10.2",
+    "visionario intermediario 11.1",
+    "visionario intermediario 12.2",
+    "visionario intermediario 12.3",
+    "visionario intermediario 14.2",
+    "visionario intermediario 25.2",
+    "visionario intermediario 27.3",
+    "visionario intermediario 28.2",
+    "visionario intermediario 30.2",
+    "visionario intermediario 31.2",
+    "visionario intermediario 32.1",
+    "visionario intermediario 35.2",
+    "visionario intermediario 35.3",
+    "visionario avancado 4.3",
+    "visionario avancado 6.3",
+    "visionario avancado 10.2",
+    "visionario avancado 19.1",
+    "visionario avancado 22.1",
+    "visionario avancado 23.3",
+    "visionario avancado 24.2",
+    "visionario avancado 25.2",
+    "visionario avancado 25.3",
+    "realizador basico 2.1",
+    "realizador basico 2.3",
+    "realizador basico 3.3",
+    "realizador basico 6.3",
+    "realizador basico 8.1",
+    "realizador basico 8.2",
+    "realizador basico 10.2",
+    "realizador basico 10.3",
+    "realizador basico 12.2",
+    "realizador basico 15.3",
+    "realizador basico 16.2",
+    "realizador basico 18.1",
+    "realizador basico 19.2",
+    "realizador basico 21.2",
+    "realizador basico 21.3",
+    "realizador basico 25.1",
+    "realizador basico 25.2",
+    "realizador basico 25.3",
+    "realizador intermediario 1.3",
+    "realizador intermediario 6.1",
+    "realizador intermediario 6.2",
+    "realizador intermediario 6.3",
+    "realizador intermediario 7.3",
+    "realizador intermediario 8.3",
+    "realizador intermediario 10.3",
+    "realizador intermediario 11.3",
+    "realizador intermediario 12.1",
+    "realizador intermediario 12.2",
+    "realizador intermediario 13.2",
+    "realizador intermediario 17.3",
+    "realizador intermediario 18.2",
+    "realizador intermediario 22.1",
+    "realizador intermediario 22.2",
+    "realizador intermediario 22.3",
+    "realizador intermediario 23.1",
+    "realizador intermediario 23.3",
+    "realizador intermediario 24.2",
+    "realizador intermediario 24.3",
+    "realizador intermediario 25.1",
+    "realizador intermediario 25.2",
+    "realizador intermediario 25.3",
+    "realizador avancado 2.2",
+    "realizador avancado 6.3",
+    "realizador avancado 9.3",
+    "realizador avancado 10.1",
+    "realizador avancado 22.3",
+    "realizador avancado 23.1",
+    "realizador avancado 24.1",
+    "realizador avancado 24.2",
+    "realizador avancado 24.3",
+    "realizador avancado 25.1",
+    "realizador avancado 25.2",
+    "realizador avancado 25.3"
+  ],
+  "comDesenho": ["inventor basico 13.2", "inventor basico 25.1"],
+  "semOutroCaso": [
+    "construtor avancado 13.1",
+    "construtor avancado 13.2",
+    "construtor avancado 13.3",
+    "inventor basico 13.1"
+  ],
+  "capa": {
+    "construtor": ["basico 1.1", "intermediario 6.1", "avancado 20.3"],
+    "inventor": ["basico 5.2", "basico 24.1", "basico 23.1"],
+    "arquiteto": ["basico 12.2", "basico 25.1", "avancado 16.3"],
+    "visionario": ["intermediario 11.3", "intermediario 32.2", "basico 22.1"],
+    "realizador": ["basico 19.3", "basico 24.2", "avancado 10.2"]
+  },
+  "trocas": {
+    "construtor basico 5.1": {
+      "pergunta": "Cada caixa pesa 4 kg. Há 2 caixas no prato da esquerda e 3 no da direita. Qual prato pesa mais? Quantos quilos a mais?",
+      "resposta": "O da direita, 4 kg a mais.",
+      "explicacao": "À esquerda são 2 × 4 = 8 kg. À direita são 3 × 4 = 12 kg. E 12 − 8 = 4."
+    },
+    "construtor basico 7.1": {
+      "pergunta": "A seta aponta para cima. Ela dá 3 quartos de volta, no sentido dos ponteiros do relógio. Para onde ela aponta no fim?",
+      "resposta": "Para a esquerda.",
+      "explicacao": "1 quarto: direita. 2 quartos: para baixo. 3 quartos: esquerda."
+    },
+    "construtor basico 10.1": {
+      "pergunta": "O robô está na coluna 2. Ele anda 2 casas para a direita e 1 para cima. Em que coluna ele para?",
+      "resposta": "Coluna 4.",
+      "explicacao": "2 + 2 = 4. Subir não muda a coluna."
+    },
+    "construtor basico 21.1": {
+      "pergunta": "São 17 fichas. Faça grupos de 5. Quantos grupos completos dá para fazer? Quantas fichas sobram?",
+      "resposta": "3 grupos, e sobram 2 fichas.",
+      "explicacao": "3 grupos de 5 usam 15 fichas. E 17 − 15 = 2."
+    },
+    "construtor avancado 11.3": {
+      "pergunta": "Vá da bolinha verde até a estrela sem passar pelas bolinhas pretas. Cada risco vale 1 passo. Quantos passos tem o caminho mais curto?",
+      "resposta": "4 passos.",
+      "explicacao": "Suba 2 e ande 2 para a direita. A estrela está 2 passos ao lado e 2 acima, então não dá para fazer com menos."
+    },
+    "construtor avancado 10.2": {
+      "pergunta": "A caixa tem 3 cubinhos de comprimento, 2 de largura e 2 de altura. As peças têm 1, 1, 2, 3 e 5 cubinhos. Elas enchem a caixa sem sobrar lugar? Faça a conta. Depois, monte na tela.",
+      "resposta": "A conta dá certo.",
+      "explicacao": "Na caixa cabem 3 × 2 × 2 = 12 cubinhos. As peças somam 1 + 1 + 2 + 3 + 5 = 12. A conta mostra que o total é igual; o encaixe se vê montando."
+    },
+    "inventor basico 25.2": {
+      "pergunta": "A caixa tem 3 cubinhos de comprimento, 2 de largura e 2 de altura. As peças têm 5, 6 e 1 cubinhos. Elas enchem a caixa sem sobrar lugar? Faça a conta. Depois, monte na tela.",
+      "resposta": "A conta dá certo.",
+      "explicacao": "Na caixa cabem 3 × 2 × 2 = 12 cubinhos. As peças somam 5 + 6 + 1 = 12. A conta mostra que o total é igual; o encaixe se vê montando."
+    },
+    "inventor intermediario 25.2": {
+      "pergunta": "A caixa tem 3 cubinhos de comprimento, 2 de largura e 2 de altura. As peças têm 5, 5, 1 e 1 cubinhos. Elas enchem a caixa sem sobrar lugar? Faça a conta. Depois, monte na tela.",
+      "resposta": "A conta dá certo.",
+      "explicacao": "Na caixa cabem 3 × 2 × 2 = 12 cubinhos. As peças somam 5 + 5 + 1 + 1 = 12. A conta mostra que o total é igual; o encaixe se vê montando."
+    },
+    "inventor avancado 25.2": {
+      "pergunta": "A caixa tem 3 cubinhos de comprimento, 2 de largura e 2 de altura. As peças têm 1, 2, 1, 6 e 2 cubinhos. Elas enchem a caixa sem sobrar lugar? Faça a conta. Depois, monte na tela.",
+      "resposta": "A conta dá certo.",
+      "explicacao": "Na caixa cabem 3 × 2 × 2 = 12 cubinhos. As peças somam 1 + 2 + 1 + 6 + 2 = 12. A conta mostra que o total é igual; o encaixe se vê montando."
+    },
+    "realizador basico 25.2": {
+      "pergunta": "A caixa tem 3 cubinhos de comprimento, 2 de largura e 2 de altura. As peças têm 3, 4 e 5 cubinhos. Elas enchem a caixa sem sobrar lugar? Faça a conta. Depois, monte na tela.",
+      "resposta": "A conta dá certo.",
+      "explicacao": "Na caixa cabem 3 × 2 × 2 = 12 cubinhos. As peças somam 3 + 4 + 5 = 12. A conta mostra que o total é igual; o encaixe se vê montando."
+    },
+    "realizador intermediario 25.2": {
+      "pergunta": "A caixa tem 3 cubinhos de comprimento, 2 de largura e 2 de altura. As peças têm 3, 3, 1 e 5 cubinhos. Elas enchem a caixa sem sobrar lugar? Faça a conta. Depois, monte na tela.",
+      "resposta": "A conta dá certo.",
+      "explicacao": "Na caixa cabem 3 × 2 × 2 = 12 cubinhos. As peças somam 3 + 3 + 1 + 5 = 12. A conta mostra que o total é igual; o encaixe se vê montando."
+    },
+    "realizador avancado 25.2": {
+      "pergunta": "A caixa tem 3 cubinhos de comprimento, 3 de largura e 2 de altura. As peças têm 6, 2, 2, 1, 4 e 3 cubinhos. Elas enchem a caixa sem sobrar lugar? Faça a conta. Depois, monte na tela.",
+      "resposta": "A conta dá certo.",
+      "explicacao": "Na caixa cabem 3 × 3 × 2 = 18 cubinhos. As peças somam 6 + 2 + 2 + 1 + 4 + 3 = 18. A conta mostra que o total é igual; o encaixe se vê montando."
+    },
+    "inventor basico 3.1": {
+      "pergunta": "Uma faixa foi dividida em 8 partes iguais. Debinha pintou a metade dela. Quantos oitavos da faixa ela pintou?",
+      "resposta": "4/8.",
+      "explicacao": "A metade de 8 partes são 4 partes. 4/8 é o mesmo que 1/2."
+    },
+    "inventor basico 15.3": {
+      "pergunta": "A figura amarela foi até o lugar da azul. Quantas casas ela andou para a direita? E para baixo? Qual é o x do lugar novo?",
+      "resposta": "2 para a direita e 1 para baixo. O novo x é 4.",
+      "explicacao": "Ela saiu de (2, 1) e chegou a (4, 0). O x foi de 2 para 4, e o y, de 1 para 0."
+    },
+    "inventor basico 16.3": {
+      "pergunta": "Dedé anda 3 passos em frente, vira à direita e anda mais 2. Cada passo tem 5 metros. Quantos metros ele andou?",
+      "resposta": "25 metros.",
+      "explicacao": "São 3 + 2 = 5 passos, e 5 × 5 = 25. Virar não aumenta a distância."
+    },
+    "inventor basico 20.1": {
+      "pergunta": "O ponto amarelo está 2 passos à direita do espelho, que é a linha em pé. A quantos passos do espelho fica o reflexo? De que lado?",
+      "resposta": "A 2 passos, do lado esquerdo.",
+      "explicacao": "O reflexo fica à mesma distância do espelho, do outro lado."
+    },
+    "inventor basico 20.2": {
+      "pergunta": "O ponto amarelo está em (3, 2), e o espelho é a linha em pé. Quantos passos separam o ponto do reflexo?",
+      "resposta": "6 passos.",
+      "explicacao": "São 3 passos do ponto ao espelho e mais 3 do espelho ao reflexo."
+    },
+    "inventor basico 20.3": {
+      "pergunta": "O espelho é a linha em pé. Compare o ponto amarelo com o reflexo. Que número trocou de sinal: o x ou o y?",
+      "resposta": "O x.",
+      "explicacao": "O ponto é (3, 2), e o reflexo é (−3, 2). A altura é a mesma, então o y não muda."
+    },
+    "inventor basico 22.1": {
+      "pergunta": "Um saco tem 4 fichas vermelhas e 6 azuis, iguais ao toque. Qual é a chance de sair vermelha? E se entrarem mais 2 vermelhas?",
+      "resposta": "4/10. Depois, 6/12.",
+      "explicacao": "No começo são 4 vermelhas em 10 fichas. Depois são 6 vermelhas em 12, que é a metade."
+    },
+    "inventor basico 23.3": {
+      "pergunta": "Dois dados foram lançados 30 vezes. A soma deu 7 em 6 dessas vezes. Em que fração dos lançamentos isso aconteceu?",
+      "resposta": "6/30, ou 1/5.",
+      "explicacao": "Foram 6 vezes em 30. Dividindo os dois números por 6, fica 1/5. Em outros 30 lançamentos, o resultado pode ser outro."
+    },
+    "inventor intermediario 6.3": {
+      "pergunta": "A faixa A tem 8 metros, e a faixa B tem 12. Debinha pintou 3/4 de cada uma. Quantos metros a parte pintada de B tem a mais que a de A?",
+      "resposta": "3 metros.",
+      "explicacao": "3/4 de 12 são 9, e 3/4 de 8 são 6. E 9 − 6 = 3. A fração é a mesma, mas os inteiros são diferentes."
+    },
+    "inventor intermediario 8.2": {
+      "pergunta": "Uma fita tem 3/4 de metro. Cada pedaço vai ter 1/8 de metro. Quantos pedaços dá para cortar?",
+      "resposta": "6 pedaços.",
+      "explicacao": "3/4 é o mesmo que 6/8. Em 6/8 cabem 6 pedaços de 1/8."
+    },
+    "inventor avancado 3.1": {
+      "pergunta": "Vá de A até B só para a direita ou para cima. Desenhe cada caminho diferente. Quantos são?",
+      "resposta": "6 caminhos.",
+      "explicacao": "São 2 passos para a direita (D) e 2 para cima (C): DDCC, DCDC, DCCD, CDDC, CDCD e CCDD."
+    },
+    "inventor avancado 10.1": {
+      "pergunta": "Uma sequência começa em 5 e cresce sempre de 3 em 3: 5, 8, 11, 14… Escreva a regra que dá o valor na posição n.",
+      "resposta": "3 × n + 2.",
+      "explicacao": "Cada posição soma 3, por isso 3 × n. Na posição 1, 3 × 1 = 3, e faltam 2 para chegar a 5."
+    },
+    "arquiteto basico 7.3": {
+      "pergunta": "Um tênis custava R$ 200 e subiu 25%. Quanto por cento do preço antigo ele custa agora? Quantos reais são?",
+      "resposta": "125%, ou R$ 250.",
+      "explicacao": "25% de 200 são 50. O preço antigo é 100%, e 100% + 25% = 125%."
+    },
+    "arquiteto basico 9.3": {
+      "pergunta": "Um carro anda 270 km em 3 horas, sempre na mesma velocidade. Quantos quilômetros ele anda em cada hora?",
+      "resposta": "90 km.",
+      "explicacao": "270 ÷ 3 = 90. São 90 km por hora."
+    },
+    "arquiteto basico 10.3": {
+      "pergunta": "Um retângulo mede 4 de largura e 3 de altura. Os dois lados são multiplicados por 3. Qual é a nova largura? A área fica quantas vezes maior?",
+      "resposta": "12 de largura. A área fica 9 vezes maior.",
+      "explicacao": "4 × 3 = 12 e 3 × 3 = 9. A área vai de 12 para 12 × 9 = 108, e 108 ÷ 12 = 9."
+    },
+    "arquiteto avancado 7.2": {
+      "pergunta": "A expressão n² + n + 41 dá um número primo para n = 1, 2, 3 e muitos outros. Ache um n em que o resultado não é primo.",
+      "resposta": "Por exemplo, n = 40.",
+      "explicacao": "40² + 40 + 41 = 1.681, que é 41 × 41. Um só exemplo derruba o “sempre”."
+    },
+    "arquiteto avancado 8.2": {
+      "pergunta": "Dizem: “Existe um aluno que resolveu todos os problemas.” Escreva a frase que diz exatamente o contrário.",
+      "resposta": "Cada aluno deixou pelo menos um problema sem resolver.",
+      "explicacao": "Negar “existe um” é dizer que nenhum serve. Negar “todos os problemas” é dizer que falta pelo menos um."
+    },
+    "arquiteto avancado 11.2": {
+      "pergunta": "Qual é o resto de 23⁴ na divisão por 6? Descubra os restos um a um, sem calcular 23⁴.",
+      "resposta": "Resto 1.",
+      "explicacao": "23 deixa resto 5. Para 23², 5 × 5 = 25 deixa resto 1. E 23⁴ = 23² × 23² deixa o resto de 1 × 1, que é 1."
+    },
+    "arquiteto avancado 11.3": {
+      "pergunta": "Qual é o menor número que deixa resto 3 na divisão por 5 e resto 1 na divisão por 6?",
+      "resposta": "13.",
+      "explicacao": "Os que deixam resto 3 por 5 são 3, 8, 13… Deles, 13 é o primeiro que deixa resto 1 por 6: 13 = 2 × 6 + 1."
+    },
+    "visionario basico 15.3": {
+      "pergunta": "O segundo retângulo é uma ampliação do primeiro. Quanto mede o lado A no segundo?",
+      "resposta": "6.",
+      "explicacao": "O lado B foi de 2 para 4: dobrou. O lado A também dobra, e 3 × 2 = 6."
+    },
+    "visionario intermediario 11.1": {
+      "pergunta": "f(x) = x² − 4x + 1. Troque o x por 5. Quanto vale f(5)?",
+      "resposta": "6.",
+      "explicacao": "5² − 4 × 5 + 1 = 25 − 20 + 1 = 6."
+    },
+    "visionario intermediario 29.1": {
+      "pergunta": "Neste triângulo, o ângulo em A mede 30°. A hipotenusa mede 10, e o lado BC, em frente ao ângulo, mede 5. Quanto vale o seno de 30°?",
+      "resposta": "0,5.",
+      "explicacao": "O seno é o lado em frente ao ângulo dividido pela hipotenusa: 5 ÷ 10 = 0,5."
+    },
+    "visionario avancado 8.2": {
+      "pergunta": "Quantos pares (x, y) servem nas duas contas, x + y = 5 e 2x + 2y = 10? E se a segunda for 2x + 2y = 12?",
+      "resposta": "No primeiro caso, infinitos. No segundo, nenhum.",
+      "explicacao": "2x + 2y = 10 é a primeira conta em dobro, então tudo que serve em uma serve na outra. Já 2x + 2y = 12 pede x + y = 6, e não dá para somar 5 e 6 ao mesmo tempo."
+    },
+    "visionario avancado 8.3": {
+      "pergunta": "P(x) = x³ − 4x. Escreva P(x) como um produto e ache as raízes.",
+      "resposta": "x(x − 2)(x + 2). As raízes são −2, 0 e 2.",
+      "explicacao": "Ponha x em evidência: x(x² − 4). E x² − 4 = (x − 2)(x + 2). O produto é zero quando um dos fatores é zero."
+    },
+    "visionario avancado 12.3": {
+      "pergunta": "Mostre que 1 + 2 + 3 + … + n = n(n + 1) ÷ 2 para todo n a partir de 1.",
+      "resposta": "Escreva a soma duas vezes, uma em cada sentido. Cada par soma n + 1, e são n pares.",
+      "explicacao": "As duas somas juntas dão n(n + 1). Uma só é a metade. Teste com n = 4: 1 + 2 + 3 + 4 = 10, e 4 × 5 ÷ 2 = 10."
+    },
+    "visionario avancado 13.2": {
+      "pergunta": "Use a indução para mostrar que 2ⁿ ≥ n + 1 para todo n a partir de 1.",
+      "resposta": "Com n = 1, 2 ≥ 2. Se vale para n, então 2ⁿ⁺¹ = 2 × 2ⁿ ≥ 2(n + 1), que é maior que n + 2.",
+      "explicacao": "O primeiro caso vale, e cada caso garante o seguinte. Por isso vale para todos."
+    },
+    "visionario avancado 18.2": {
+      "pergunta": "São 10 fichas em 3 caixas. A caixa mais cheia tem pelo menos quantas fichas? Por quê?",
+      "resposta": "4 fichas.",
+      "explicacao": "Se cada caixa tivesse no máximo 3, caberiam só 9. A décima ficha obriga uma caixa a ter 4."
+    },
+    "visionario avancado 21.3": {
+      "pergunta": "Mostre que n² + n é par para todo número inteiro n.",
+      "resposta": "n² + n = n(n + 1). São dois números seguidos, e um deles é par.",
+      "explicacao": "Um produto com um fator par é sempre par."
+    },
+    "visionario avancado 22.2": {
+      "pergunta": "Helena diz “eu sempre minto”. Júlio diz “Helena fala a verdade”. Helena pode falar sempre a verdade? E pode mentir sempre?",
+      "resposta": "Nenhuma das duas coisas.",
+      "explicacao": "Se falasse sempre a verdade, “eu sempre minto” seria verdade, e isso não combina. Se mentisse sempre, a frase seria verdadeira, e também não combina. A frase é falsa: Helena mente só às vezes. A de Júlio também é falsa."
+    },
+    "visionario avancado 24.3": {
+      "pergunta": "A planta desta sala está na escala 1 : 50, e cada quadradinho tem 1 cm. Quanto medem de verdade os lados de 6 cm e 8 cm? E o canto cortado?",
+      "resposta": "3 m e 4 m. O canto tem 1 m por 2 m.",
+      "explicacao": "Cada 1 cm da planta vale 50 cm. 6 × 50 = 300 cm e 8 × 50 = 400 cm. O canto tem 2 cm por 4 cm na planta."
+    }
+  }
+}

@@ -41,6 +41,12 @@ import {
 import { ErrorNote } from './activity-fields'
 import { ActivityManifestExport } from './activity-manifest-export'
 import { ActivityManifestImport } from './activity-manifest-import'
+import {
+  LearnerNameFields,
+  learnerNameDraft,
+  learnerNameOf,
+  learnerNameProblem,
+} from './learner-name-fields'
 import { stateVariant } from './libraries-list'
 import { MissaoSaberImport } from './missao-saber-import'
 
@@ -77,6 +83,7 @@ export function LibraryDetail({
   const [trailBadge, setTrailBadge] = useState<string | null>(library.trailBadge ?? null)
   const [description, setDescription] = useState(library.description)
   const [framework, setFramework] = useState(library.curriculumFramework ?? '')
+  const [learner, setLearner] = useState(learnerNameDraft(library.learner))
   const [newTitle, setNewTitle] = useState('')
   const [busy, setBusy] = useState<'save' | 'draft' | null>(null)
   const [manifestBusy, setManifestBusy] = useState(false)
@@ -93,6 +100,7 @@ export function LibraryDetail({
     setTitle(library.title)
     setDescription(library.description)
     setFramework(library.curriculumFramework ?? '')
+    setLearner(learnerNameDraft(library.learner))
   }, [library])
 
   const frameworkProblem = curriculumFrameworkProblem(framework)
@@ -100,7 +108,9 @@ export function LibraryDetail({
     trailBadge !== (library.trailBadge ?? null) ||
     title.trim() !== library.title ||
     description.trim() !== library.description ||
-    (framework.trim() || null) !== library.curriculumFramework
+    (framework.trim() || null) !== library.curriculumFramework ||
+    JSON.stringify(learnerNameOf(learner)) !==
+      JSON.stringify(learnerNameOf(learnerNameDraft(library.learner)))
 
   async function save(event: React.FormEvent) {
     event.preventDefault()
@@ -111,6 +121,7 @@ export function LibraryDetail({
       trailBadge,
       description: description.trim(),
       curriculumFramework: framework.trim() || null,
+      learner: learnerNameOf(learner),
     }
     setBusy('save')
     setFailure(null)
@@ -275,6 +286,12 @@ export function LibraryDetail({
                 onChange={(event) => setFramework(event.target.value)}
               />
             </Field>
+            <LearnerNameFields
+              id="library-edit"
+              value={learner}
+              onChange={setLearner}
+              disabled={!canWrite || busy !== null || manifestBusy}
+            />
             <Field label="Descrição" htmlFor="library-edit-description" className="sm:col-span-2">
               <Textarea
                 id="library-edit-description"
@@ -300,6 +317,7 @@ export function LibraryDetail({
                     !changed ||
                     title.trim().length < 3 ||
                     frameworkProblem !== undefined ||
+                    learnerNameProblem(learner) !== undefined ||
                     busy !== null ||
                     manifestBusy
                   }

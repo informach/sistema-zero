@@ -7,7 +7,12 @@ import {
 import type { FaiscaCatalogRound } from '@sistemazero/core/activity-games/catalog'
 import { EXPLORADOR_M1_ACTIVITIES } from '@sistemazero/core/activity-games/catalog-explorador-m1'
 import { evaluateFaiscaGame } from '@sistemazero/core/activity-games/evaluate'
+import { rodadaAntiga } from '../../../core/tests/fixtures/explorador-rodadas-antigas'
 import { exploradorCardFigure } from '../../src/components/activity-library/games/explorador'
+import {
+  PedidoDaVez,
+  type PedidosDoJogo,
+} from '../../src/components/activity-library/games/explorador/pedido-da-vez'
 import { FaiscaGameFields } from '../../src/components/activity-library/games/faisca-game-fields'
 import type { FaiscaGameMode } from '../../src/components/activity-library/games/faisca-game-kit'
 
@@ -31,22 +36,29 @@ async function mount(item: FaiscaCatalogRound, mode: FaiscaGameMode = 'play') {
   const container = document.createElement('div')
   document.body.append(container)
   const root = createRoot(container)
+  // A pergunta da vez vai para o balão do Zappy; aqui ela fica guardada para conferir.
+  const pedidos: Record<keyof PedidosDoJogo, string | null> = { parte: null, porque: null }
+  const dizer = (qual: keyof PedidosDoJogo, pergunta: string | null) => {
+    pedidos[qual] = pergunta
+  }
   const render = () =>
     root.render(
-      <FaiscaGameFields
-        id="jogo"
-        config={item.config}
-        state={state}
-        disabled={disabled}
-        marks={marks}
-        mode={mode}
-        onChange={(next) => {
-          state = next
-          marks = new Set()
-          render()
-        }}
-        onSay={(text) => said.push(text)}
-      />,
+      <PedidoDaVez.Provider value={dizer}>
+        <FaiscaGameFields
+          id="jogo"
+          config={item.config}
+          state={state}
+          disabled={disabled}
+          marks={marks}
+          mode={mode}
+          onChange={(next) => {
+            state = next
+            marks = new Set()
+            render()
+          }}
+          onSay={(text) => said.push(text)}
+        />
+      </PedidoDaVez.Provider>,
     )
   await act(async () => render())
   const buttons = () => [...container.querySelectorAll<HTMLButtonElement>('button')]
@@ -76,7 +88,19 @@ async function mount(item: FaiscaCatalogRound, mode: FaiscaGameMode = 'play') {
   /** Nenhum número como bolinha (o Explorador lê algarismos). */
   const noDots = () =>
     expect(container.querySelectorAll('.rounded-full.bg-current')).toHaveLength(0)
-  return { container, buttons, tap, said, state: () => state, evaluate, mark, lock, close, noDots }
+  return {
+    pedido: () => pedidos.porque ?? pedidos.parte,
+    container,
+    buttons,
+    tap,
+    said,
+    state: () => state,
+    evaluate,
+    mark,
+    lock,
+    close,
+    noDots,
+  }
 }
 
 const enabled = (buttons: HTMLButtonElement[]) =>
@@ -100,12 +124,16 @@ test('E01 R1: guardar de dez em dez e escolher 34; 43 troca dezenas e soltas', a
   const game = await mount(round(1, 0))
   game.noDots()
   expect(exploradorCardFigure(round(1, 0).config)).toBeNull()
+  // Primeiro o palpite (estimar): sem ele, nada entra no envelope.
+  await game.tap('Figurinha solta')
+  expect(game.said.at(-1)).toBe('Primeiro o seu palpite. Toque num dos números.')
+  expect(game.state().play).toMatchObject({ palpite: null, packed: [0, 0, 0, 0] })
+  await game.tap('30')
+  expect(game.said.at(-1)).toBe('Seu palpite: perto de 30. Agora guarde de 10 em 10 e confira.')
   for (let i = 0; i < 10; i++) await game.tap('Figurinha solta')
   expect(game.said.at(-1)).toBe('Fechou! Dez figurinhas.')
   for (let i = 0; i < 20; i++) await game.tap('Figurinha solta')
-  expect(game.said.at(-1)).toBe(
-    'Três envelopes cheios! As que sobraram não fecham outro. Quantas figurinhas há?',
-  )
+  expect(game.said.at(-1)).toBe('Três envelopes cheios! As que sobraram não fecham outro.')
   expect(game.state().play).toMatchObject({ packed: [10, 10, 10, 0] })
   expect(
     game.buttons().filter((b) => b.getAttribute('aria-label') === 'Envelope 1: fechado com 10'),
@@ -113,7 +141,7 @@ test('E01 R1: guardar de dez em dez e escolher 34; 43 troca dezenas e soltas', a
   await game.tap('43')
   expect(game.evaluate()).toMatchObject({
     result: 'not_yet',
-    feedback: 'Quatro são as soltas. Os envelopes são as dezenas: três!',
+    feedback: 'Olhe de novo: os envelopes cheios vêm antes das soltas.',
     marks: ['carta-43', 'envelopes'],
   })
   await game.mark(['carta-43', 'envelopes'])
@@ -121,7 +149,8 @@ test('E01 R1: guardar de dez em dez e escolher 34; 43 troca dezenas e soltas', a
   await game.tap('34')
   expect(game.evaluate()).toMatchObject({
     result: 'passed',
-    feedback: 'Isso! Três dezenas e quatro soltas: trinta e quatro.',
+    feedback:
+      'Isso! Três dezenas e quatro soltas: trinta e quatro. Seu palpite foi bom: 34 é perto de 30.',
   })
   await game.close()
 })
@@ -133,12 +162,10 @@ test('E01 R2: dar pacotes e soltas à Debinha até 42; passou devolve', async ()
   for (let i = 0; i < 2; i++) await game.tap('Figurinha solta da loja')
   expect(game.evaluate()).toMatchObject({
     result: 'not_yet',
-    feedback: 'A Debinha tem 38. O Dedé tem 42. Ainda falta.',
+    feedback: 'Debinha tem 38. Dedé tem 42. Ainda falta.',
   })
   for (let i = 0; i < 7; i++) await game.tap('Figurinha solta da loja')
-  expect(game.said.at(-1)).toBe(
-    'Passou! Agora a Debinha tem 45. Toque numa peça dela para devolver.',
-  )
+  expect(game.said.at(-1)).toBe('Passou! Agora Debinha tem 45. Toque numa peça dela para devolver.')
   for (let i = 0; i < 3; i++) await game.tap('Figurinha solta da Debinha')
   expect(game.state().play).toMatchObject({ tens: 1, ones: 6 })
   expect(game.evaluate()).toMatchObject({
@@ -194,8 +221,8 @@ test('E02 R1: completar estrela, bola, bola até o 12; o vagão errado treme', a
   await game.close()
 })
 
-test('E02 R2: 20 e 30 nos buracos; o 16 diz o porquê', async () => {
-  const game = await mount(round(2, 1))
+test('E02 R2 (de antes): 20 e 30 nos buracos; o 16 diz o porquê', async () => {
+  const game = await mount(rodadaAntiga('b2.2'))
   game.noDots()
   await game.tap('Carta 16')
   expect(game.evaluate()).toMatchObject({
@@ -329,7 +356,7 @@ test('E03 R3: o cartão (peça girada) e o brinquedo que gira o modelo', async (
 
 // ── E04 · Desenhe a história ─────────────────────────────────────────────────────────────
 
-test('E04 R1: dar 11 balas ao Beto; 3 é só a parte a mais', async () => {
+test('E04 R1: dar 11 balas a Dedé; 3 é só a parte a mais', async () => {
   const game = await mount(round(4, 0))
   game.noDots()
   expect(exploradorCardFigure(round(4, 0).config)).toBeNull()
@@ -337,39 +364,39 @@ test('E04 R1: dar 11 balas ao Beto; 3 é só a parte a mais', async () => {
   expect(game.said.at(-1)).toBe('3')
   expect(game.evaluate()).toMatchObject({
     result: 'not_yet',
-    feedback: 'Três é só a parte a mais. Beto também tem as oito!',
+    feedback: 'Três é só a parte a mais. Dedé também tem as oito!',
     marks: ['oito'],
   })
   const dashed = () => game.container.querySelectorAll('[style*="dashed"]').length
   const before = dashed()
   await game.mark(['oito'])
-  // As oito do Beto (o contorno tracejado) acendem.
+  // As oito de Dedé (o contorno tracejado) acendem.
   expect(dashed()).toBe(before + 1)
   for (let i = 0; i < 10; i++) await game.tap('Pote de balas')
   expect(game.evaluate()).toMatchObject({
     result: 'not_yet',
-    feedback: 'Passou! Depois da linha da Ana, Beto tem 5. Toque numa bala para devolver.',
+    feedback: 'Passou! Depois da linha de Debinha, Dedé tem 5. Toque numa bala para devolver.',
     marks: ['mais'],
   })
   await game.mark(['mais'])
   expect(game.container.textContent).toContain('5 a mais')
-  for (let i = 0; i < 2; i++) await game.tap('Bala do Beto')
+  for (let i = 0; i < 2; i++) await game.tap('Bala de Dedé')
   expect(game.state().play).toMatchObject({ count: 11 })
   expect(game.evaluate()).toMatchObject({
     result: 'passed',
-    feedback: 'Isso! As 8 da Ana e mais 3: Beto tem 11.',
+    feedback: 'Isso! As 8 de Debinha e mais 3: Dedé tem 11.',
   })
   await game.close()
 })
 
-test('E04 R2: a Ana com 5 bate no 12; passar avisa', async () => {
+test('E04 R2: Debinha com 5 bate no 12; passar avisa', async () => {
   const game = await mount(round(4, 1))
   game.noDots()
   for (let i = 0; i < 2; i++) await game.tap('Mais uma')
   expect(game.said.at(-1)).toBe('Juntos: 8.')
   expect(game.evaluate()).toMatchObject({
     result: 'not_yet',
-    feedback: 'Juntos têm 8. Ainda não chegou no 12. Ponha mais na Ana.',
+    feedback: 'Juntos têm 8. Ainda não chegou no 12. Ponha mais balas para Debinha.',
   })
   for (let i = 0; i < 3; i++) await game.tap('Mais uma')
   expect(game.said.at(-1)).toBe('Passou de 12. Toque no menos.')
@@ -378,7 +405,7 @@ test('E04 R2: a Ana com 5 bate no 12; passar avisa', async () => {
   expect(game.container.textContent).toContain('juntos: 12')
   expect(game.evaluate()).toMatchObject({
     result: 'passed',
-    feedback: 'Isso! Ana tem 5, Beto tem 7. Juntos, 12.',
+    feedback: 'Isso! Debinha tem 5, Dedé tem 7. Juntos, 12.',
   })
   await game.close()
 })

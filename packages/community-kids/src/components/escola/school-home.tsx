@@ -1,3 +1,4 @@
+import { activityLearnerTitle } from '@sistemazero/core/activity-library/activity-title'
 import type { SchoolStudentActivityView } from '@sistemazero/core/institutions'
 import type { SchoolClassRooms } from '@sistemazero/core/multiplayer/school-rooms'
 import { Gamepad2, MessageCircle, Users } from 'lucide-react'
@@ -76,7 +77,7 @@ export function SchoolHome({
               </p>
               <p className="text-muted-foreground text-sm">
                 {unread.length === 1
-                  ? `Recado novo em ${unread[0]?.content.title}.`
+                  ? `Recado novo em ${activityLearnerTitle(unread[0]?.content.title ?? '')}.`
                   : `Recados novos em ${unread.length} atividades.`}
               </p>
             </div>

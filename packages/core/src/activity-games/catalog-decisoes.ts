@@ -1,3 +1,4 @@
+import { libraryLearnerName } from '../activity-library/learner-names'
 import { ActivityManifestSchema } from '../activity-manifests/schemas'
 import type { FaiscaFinCatalogActivity } from './catalog-financas'
 import { cenaDecisao } from './cenas-decisoes'
@@ -84,7 +85,7 @@ const games = [
     answers: [
       {
         accepted: [0],
-        hint: 'Veja se Lia está protegida e se guardou o suficiente.',
+        hint: 'Veja se Debinha está protegida e se guardou o suficiente.',
         explanation: 'Com a capa e as fichas guardadas, a bola já é uma opção.',
       },
       {
@@ -158,13 +159,13 @@ const games = [
       },
       {
         accepted: [1],
-        hint: 'Cada cartão cobre dois espaços. Conte os cartões novos.',
-        explanation: 'Dois cartões trouxeram quatro fichas. Agora há oito.',
+        hint: 'Cada vez entram duas fichas. Conte os pares de fichas novas.',
+        explanation: 'Duas vezes duas são quatro fichas novas. Agora há oito.',
       },
       {
         accepted: [2],
-        hint: 'Deixe as duas primeiras no pote. Conte só os cartões que chegaram.',
-        explanation: 'Três cartões de duas fichas completaram a meta.',
+        hint: 'As duas primeiras já estavam no cofrinho. Conte só os pares que chegaram.',
+        explanation: 'Três vezes duas são seis. Com as duas do cofrinho, deu oito.',
       },
     ],
   },
@@ -176,18 +177,18 @@ const games = [
     answers: [
       {
         accepted: [0],
-        hint: 'Confira as fichas que estão fora do porquinho.',
+        hint: 'Confira as fichas que estão fora do cofrinho.',
         explanation: 'Você guardou duas para depois e deixou duas para hoje.',
       },
       {
         accepted: [1],
         hint: 'O tempo passou. Alguma ficha entrou ou saiu?',
-        explanation: 'As quatro continuam lá. Nesta caixa não há rendimento.',
+        explanation: 'As quatro continuam lá. Esta caixa só guarda. Ela não dá ficha a mais.',
       },
       {
         accepted: [4],
-        hint: 'Conte as quatro de antes e as duas que Lia colocou.',
-        explanation: 'Agora são seis. A diferença veio das duas que Lia guardou.',
+        hint: 'Conte as quatro de antes e as duas que Debinha colocou.',
+        explanation: 'Agora são seis. A diferença veio das duas que Debinha guardou.',
       },
     ],
   },
@@ -210,7 +211,7 @@ const games = [
       {
         accepted: [2],
         hint: 'As duas do cofrinho são para depois. Olhe só as livres.',
-        explanation: 'Você pode gastar até três sem abrir o porquinho.',
+        explanation: 'Você pode gastar até três sem abrir o cofrinho.',
       },
     ],
   },
@@ -222,18 +223,18 @@ const games = [
     answers: [
       {
         accepted: [0],
-        hint: 'Compare a bandeira da festa com a hora de abrir B.',
+        hint: 'Compare o dia da festa com o dia em que a caixa B abre.',
         explanation: 'B dá mais fichas, mas só abre depois da festa.',
       },
       {
         accepted: [2],
         hint: 'A festa mudou. Veja se a caixa B ainda está fechada na festa.',
-        explanation: 'Na quinta rodada as duas já abriram. O prazo agora serve para ambas.',
+        explanation: 'A festa é daqui a cinco dias. Até lá, as duas já abriram.',
       },
       {
         accepted: [1],
         hint: 'Pode abrir no dia da festa. Compare as duas quantidades.',
-        explanation: 'B abre na hora da festa e libera sete. A libera cinco.',
+        explanation: 'B abre no dia da festa e libera sete. A libera cinco.',
       },
     ],
   },
@@ -245,13 +246,13 @@ const games = [
     answers: [
       {
         accepted: [1],
-        hint: 'Se as duas abrem a tempo, o que mais você gostaria de saber?',
+        hint: 'Procure quantas fichas cada caixa devolve. A tela mostra esse número?',
         explanation: 'As duas abrem a tempo. Falta saber quanto cada uma devolve.',
       },
       {
         accepted: [0],
         hint: 'A caixa de hoje já está aberta. Quando a outra abre?',
-        explanation: 'A já está aberta. B só abre na terceira rodada.',
+        explanation: 'A já está aberta. B só abre daqui a três dias.',
       },
       {
         accepted: [2],
@@ -273,12 +274,12 @@ const games = [
       },
       {
         accepted: [0],
-        hint: 'Veja qual data fica antes da bandeira.',
-        explanation: 'A prevê devolver na segunda rodada. B só na quarta.',
+        hint: 'Ache a bandeira. Qual papel devolve antes dela?',
+        explanation: 'A devolve daqui a dois dias. B só devolve daqui a quatro.',
       },
       {
         accepted: [1],
-        hint: 'A data da própria festa também vale. Veja os totais.',
+        hint: 'O dia da bandeira também vale. Compare as fichas dos dois papéis.',
         explanation: 'Os dois prazos servem. B combina devolver seis em vez de cinco.',
       },
     ],
@@ -296,13 +297,13 @@ const games = [
       },
       {
         accepted: [1],
-        hint: 'Siga o novo pedido. Quem ficou com a ficha de Lia?',
+        hint: 'Siga o novo pedido. Quem ficou com a ficha da Debinha?',
         explanation: 'O banco recebeu. Mudou quem precisa devolver.',
       },
       {
         accepted: [3],
-        hint: 'Num título público, siga a seta até o prédio do governo.',
-        explanation: 'Quem recebe pelo título público é o governo. Ele combina a devolução.',
+        hint: 'No título público, siga a seta até o prédio do governo.',
+        explanation: 'No título público, quem pede emprestado é o governo. É ele quem devolve.',
       },
     ],
   },
@@ -318,9 +319,9 @@ const games = [
         explanation: 'Ela pode valer quatro ou seis. Subir não é certeza.',
       },
       {
-        accepted: [1],
-        hint: 'O que já aconteceu é diferente do que ainda pode acontecer.',
-        explanation: 'Subiu uma ficha hoje. Depois o preço pode cair.',
+        accepted: [0],
+        hint: 'Olhe o caminho do que pode vir depois. Quantas fichas ele mostra?',
+        explanation: 'Hoje ela subiu para seis. Amanhã pode cair para quatro.',
       },
       {
         accepted: [0],
@@ -336,9 +337,9 @@ const games = [
     slug: 'autoral-bolsa',
     answers: [
       {
-        accepted: [1],
-        hint: 'Veja o que aconteceu depois da troca por cinco.',
-        explanation: 'A bolsa organiza a troca. O preço ainda pode cair.',
+        accepted: [0],
+        hint: 'Olhe a etiqueta nova. Ela continua em cinco?',
+        explanation: 'O preço pode mudar, sim. Ele foi de cinco para quatro.',
       },
       {
         accepted: [1],
@@ -347,7 +348,7 @@ const games = [
       },
       {
         accepted: [2],
-        hint: 'Compare o que Lia pagou com o que receberia agora.',
+        hint: 'Compare o que Debinha pagou com o que receberia agora.',
         explanation: 'Pagou cinco. Receberia três. A diferença é de duas fichas.',
       },
     ],
@@ -361,7 +362,7 @@ const games = [
       {
         accepted: [1],
         hint: 'Veja se o outro caminho de cinco também subiu.',
-        explanation: 'Só subiu naquele caminho. O preço da participação pode cair.',
+        explanation: 'Ela só subiu naquele caminho. No outro, caiu para quatro.',
       },
       {
         accepted: [1],
@@ -434,6 +435,7 @@ export function createFaiscaFinancasAvancadoManifest() {
       description:
         'Moedinhas e planos. Compare compras, prazos e combinados em oito paradas e um baú, com três rodadas por jogo.',
       curriculumFramework: null,
+      learner: libraryLearnerName(key),
     },
     activities: DECISOES_FINANCEIRAS.map(financasActivityEntry),
   })

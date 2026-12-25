@@ -9,6 +9,15 @@ import {
   textos,
 } from './explorador/ano-rodadas'
 
+/** O teatro do cartão: 8 fileiras de 5 cadeiras, com 3 quebradas. */
+const TEATRO = Array.from({ length: 8 }, (_, fileira) =>
+  Array.from({ length: 5 }, (_, lugar) => ({
+    figura: ['1-3', '4-0', '6-2'].includes(`${fileira}-${lugar}`)
+      ? ('cadeira-quebrada' as const)
+      : ('cadeira' as const),
+  })),
+)
+
 /**
  * Catálogo editorial do Explorador · Intermediário, paradas 19 a 32 (o conteúdo da BNCC do 2º e do 3º
  * ano e da prova que as 18 primeiras não cobriam). Leva as soluções: uso exclusivo do gerador de
@@ -61,20 +70,20 @@ const JOGOS: readonly (readonly [string, readonly RodadaEscrita[]])[] = [
     'estrada-dos-numeros',
     [
       [
-        'Leve o pino até o 730.',
-        'Primeiro os saltos de 100, depois os de 10.',
+        'Sem fazer a conta exata: 287 mais 104 fica mais perto de 300, de 400 ou de 500? Leve o pino até lá.',
+        '287 é quase 300. E 104 é quase quanto?',
         rodadaDoAno(
           {
             tipo: 'reta',
             min: 0,
-            max: 1000,
+            max: 600,
             marcas: 100,
             inicio: 0,
-            alvo: 730,
-            saltos: [100, 10],
+            alvo: 400,
+            saltos: [100],
             mostraAlvo: false,
           },
-          'Isso! 7 saltos de 100 e 3 de 10.',
+          'Isso! 287 é quase 300 e 104 é quase 100. Juntos ficam perto de 400.',
         ),
       ],
       [
@@ -135,7 +144,10 @@ const JOGOS: readonly (readonly [string, readonly RodadaEscrita[]])[] = [
       ],
       [
         'De 203, tire 85. Não há dezenas: abra 1 centena.',
-        'A centena vira 10 dezenas. Abra uma delas em 10 unidades.',
+        [
+          'A centena vira 10 dezenas. Abra uma delas em 10 unidades.',
+          'Junte o que saiu com o que sobrou. Tem que voltar ao 203.',
+        ],
         rodadaDoAno(
           {
             tipo: 'blocos',
@@ -163,6 +175,15 @@ const JOGOS: readonly (readonly [string, readonly RodadaEscrita[]])[] = [
           'Isso! 245 mais 138 são 383. Menos 27 ficam 356.',
           {
             cartao: {
+              cena: {
+                fileiras: [
+                  [
+                    { figura: 'livro', texto: 'tinha 245' },
+                    { figura: 'livro', texto: 'chegaram 138' },
+                    { figura: 'livro', texto: 'emprestou 27' },
+                  ],
+                ],
+              },
               brinquedo: 'Já juntamos 245 e 138. Tire 2 dezenas e 7 unidades.',
               opcoes: [
                 [218, 'Faltou juntar os que chegaram.'],
@@ -190,7 +211,7 @@ const JOGOS: readonly (readonly [string, readonly RodadaEscrita[]])[] = [
       ],
       [
         'Monte 4 vezes 3.',
-        'Quatro fileiras com 3 em cada uma.',
+        ['Quatro fileiras com 3 em cada uma.', '8 fileiras são duas vezes 4 fileiras.'],
         rodadaDoAno(
           { tipo: 'grupos', figura: 'flor', grupos: 4, cada: 3, mexe: 'ambos' },
           'Isso! O dobro de fileiras dá o dobro do total: 24.',
@@ -208,10 +229,18 @@ const JOGOS: readonly (readonly [string, readonly RodadaEscrita[]])[] = [
         'Um teatro tem 8 fileiras com 5 cadeiras. Três cadeiras estão quebradas. Quantas dá para usar?',
         'Primeiro todas as cadeiras. Depois tire as quebradas.',
         rodadaDoAno(
-          { tipo: 'grupos', figura: 'quadrado', grupos: 8, cada: 5, mexe: 'ambos' },
+          {
+            tipo: 'grupos',
+            figura: 'cadeira',
+            grupos: 8,
+            cada: 5,
+            mexe: 'ambos',
+            nomes: ['fileiras', 'cadeiras em cada fileira'],
+          },
           'Isso! 8 vezes 5 são 40, menos 3 são 37.',
           {
             cartao: {
+              cena: { fileiras: TEATRO },
               brinquedo: 'Monte as 8 fileiras com 5 cadeiras. Depois pense nas quebradas.',
               opcoes: [
                 [10, 'Somou 8 e 5 e tirou 3. São 8 grupos de 5.'],
@@ -239,12 +268,15 @@ const JOGOS: readonly (readonly [string, readonly RodadaEscrita[]])[] = [
       ],
       [
         'Invente um problema para a conta 30 dividido por 5.',
-        'O total vem primeiro. Depois, em quantas partes repartir.',
+        [
+          'O total vem primeiro. Depois, em quantas partes repartir.',
+          'Junte as 5 partes iguais. Tem que voltar ao 30.',
+        ],
         rodadaDoAno(
           {
             tipo: 'problema',
             partes: historia(
-              ['A pirata Lia', 'O pirata Téo', 'A pirata Bia'],
+              ['A pirata Debinha', 'O pirata Dedé', 'O pirata Zappy'],
               'repartiu',
               ['5', '30'],
               ['moedas', 'pérolas', 'conchas'],
@@ -274,7 +306,7 @@ const JOGOS: readonly (readonly [string, readonly RodadaEscrita[]])[] = [
         ),
       ],
       [
-        'Téo tinha 18 livros e deu a terça parte. Com quantos ele ficou?',
+        'O Dedé tinha 18 livros e deu a terça parte. Com quantos ele ficou?',
         'Reparta em 3 montes. Ele deu só um deles.',
         rodadaDoAno(
           { tipo: 'partes', figura: 'livro', total: 18, partes: 3 },
@@ -308,7 +340,10 @@ const JOGOS: readonly (readonly [string, readonly RodadaEscrita[]])[] = [
       ],
       [
         'Agora a mesma barra tem 10 partes iguais. Pinte a décima parte.',
-        'Mais partes na mesma barra: cada uma fica maior ou menor?',
+        [
+          'Décima parte: uma das dez partes iguais.',
+          'Mais partes na mesma barra: cada uma fica maior ou menor?',
+        ],
         rodadaDoAno(
           { tipo: 'pintar', forma: 'barra', partes: 10, alvo: 1 },
           'Isso! A quinta parte é maior. Cortar em mais partes deixa cada uma menor.',
@@ -322,7 +357,7 @@ const JOGOS: readonly (readonly [string, readonly RodadaEscrita[]])[] = [
         ),
       ],
       [
-        'Um livro tem 20 páginas. Ana leu a quarta parte. Quantas páginas faltam?',
+        'Um livro tem 20 páginas. Debinha leu a quarta parte. Quantas páginas faltam?',
         'Ache a quarta parte e veja o que sobra.',
         rodadaDoAno(
           { tipo: 'pintar', forma: 'malha', partes: 20, alvo: 5, colunas: 5 },
@@ -372,7 +407,10 @@ const JOGOS: readonly (readonly [string, readonly RodadaEscrita[]])[] = [
       ],
       [
         'Só faces planas ou com parte redonda? Separe os sólidos.',
-        'Passe o dedo em volta. Ele faz curva?',
+        [
+          'Passe o dedo em volta. Ele faz curva?',
+          'Conte a base e depois os triângulos em volta dela.',
+        ],
         rodadaDoAno(
           {
             tipo: 'separar',
@@ -444,7 +482,10 @@ const JOGOS: readonly (readonly [string, readonly RodadaEscrita[]])[] = [
       ],
       [
         'Deslize a figura 4 casas para a direita e 1 para baixo.',
-        'Leve uma casa por vez, sempre com o mesmo caminho.',
+        [
+          'Leve uma casa por vez, sempre com o mesmo caminho.',
+          'Compare as duas: o tamanho e a forma mudaram?',
+        ],
         rodadaDoAno(
           {
             tipo: 'malha',
@@ -512,7 +553,7 @@ const JOGOS: readonly (readonly [string, readonly RodadaEscrita[]])[] = [
       ],
       [
         'Dobrei o papel ao meio e fiz 3 furos. Marque os furos do outro lado.',
-        'Conte as casas de cada furo até a dobra.',
+        ['Conte as casas de cada furo até a dobra.', 'Conte os furos dos dois lados da dobra.'],
         rodadaDoAno(
           { tipo: 'malha', modo: 'dobra', colunas: 8, linhas: 4, modelo: [3, 9, 26], eixo: 'v' },
           'Isso! Cada furo aparece duas vezes: 3 viram 6.',
@@ -569,7 +610,10 @@ const JOGOS: readonly (readonly [string, readonly RodadaEscrita[]])[] = [
       ],
       [
         'É de tarde. Leia os ponteiros e acerte o relógio digital.',
-        'O ponteiro pequeno está quase no 5. O grande está no 10.',
+        [
+          'O ponteiro pequeno está quase no 5. O grande está no 10.',
+          'Depois do meio-dia, tire 12 das horas.',
+        ],
         rodadaDoAno(
           {
             tipo: 'relogio',
@@ -591,27 +635,28 @@ const JOGOS: readonly (readonly [string, readonly RodadaEscrita[]])[] = [
         ),
       ],
       [
-        'O trem sai às 9:40 e a viagem dura 35 minutos. A que horas ele chega?',
-        'De 9:40 até as 10 faltam 20 minutos. Quanto resta dos 35?',
+        'O trem da noite sai às 21 horas e chega às 7 horas da manhã. Quantas horas dura a viagem?',
+        'Conte primeiro das 21 horas até a meia-noite. Depois, da meia-noite até as 7.',
         rodadaDoAno(
           {
             tipo: 'relogio',
             modo: 'ponteiros',
-            inicio: 580,
-            alvo: 615,
-            passo: 5,
+            inicio: 1260,
+            alvo: 420,
+            passo: 30,
             mostraAlvo: false,
           },
-          'Isso! 20 minutos até as 10:00 e mais 15: 10:15.',
+          'Isso! Das 21 até a meia-noite são 3 horas. Da meia-noite até as 7, mais 7. São 10 horas.',
           {
             cartao: {
-              brinquedo: 'Ande 35 minutos, de 5 em 5.',
+              brinquedo:
+                'O relógio marca 21 horas, 9 da noite. Ande de 1 em 1 hora até as 7 e conte.',
               opcoes: [
-                ['9:75', 'Depois de 60 minutos, a hora vira.'],
-                ['9:35', 'O trem chega depois de sair.'],
-                ['10:05', 'Andou só 25 minutos.'],
-                ['10:15', ''],
-                ['10:35', 'Contou os 35 a partir das 10.'],
+                [7, 'Sete horas é só depois da meia-noite.'],
+                [10, ''],
+                [11, 'Contou também a hora da saída. Conte só as horas que passam.'],
+                [14, 'Fez 21 menos 7. O trem anda para a frente e passa da meia-noite.'],
+                [28, 'Somou 21 e 7. Conte as horas que passam.'],
               ],
             },
           },
@@ -624,7 +669,7 @@ const JOGOS: readonly (readonly [string, readonly RodadaEscrita[]])[] = [
     [
       [
         'Iguale a balança: 2 quilos e 500 gramas.',
-        'Meio quilo são 500 gramas.',
+        ['Meio quilo são 500 gramas.', 'Um quilo tem 1000 gramas. E dois quilos?'],
         rodadaDoAno(
           {
             tipo: 'medidas',
@@ -633,20 +678,23 @@ const JOGOS: readonly (readonly [string, readonly RodadaEscrita[]])[] = [
             rotulo: '2 kg e 500 g',
             pecas: pecas([1000, '1 kg'], [500, '500 g']),
           },
-          'Isso! 1 grama tem 1000 miligramas. O sal de um biscoito é tão pouco que vem em miligramas.',
+          'Isso! 2 quilos são 2000 gramas. Com mais 500, são 2500 gramas.',
           {
-            depois: 'No rótulo do biscoito, quanto sal faz sentido?',
+            depois: 'Quantos gramas pesa o pacote de 2 quilos e meio?',
             cartas: [
-              ['90 quilos', 'Noventa quilos é o peso de uma pessoa grande.'],
-              ['90 gramas', 'Seriam muitas colheradas de sal num biscoito.'],
-              ['90 miligramas', ''],
+              ['250', 'Um quilo só já tem 1000 gramas.'],
+              ['2005', 'Meio quilo são 500 gramas, não 5.'],
+              ['2500', ''],
             ],
           },
         ),
       ],
       [
         'Junte fitas até ficar do tamanho de 5 centímetros.',
-        'Cada centímetro tem 10 milímetros.',
+        [
+          'Junte uma fita de cada vez, até chegar ao fim da medida.',
+          'Cada centímetro tem 10 milímetros. Conte de 10 em 10.',
+        ],
         rodadaDoAno(
           {
             tipo: 'medidas',
@@ -713,16 +761,16 @@ const JOGOS: readonly (readonly [string, readonly RodadaEscrita[]])[] = [
       ],
       [
         'Ponha 8 bolas. Verde pode sair, mas com menos chance que azul.',
-        'Menos chance não é nenhuma.',
+        ['Menos chance não é nenhuma.', 'Conte as bolas de cada cor.'],
         rodadaDoAno(
           { tipo: 'saco', cores: ['azul', 'verde'], total: 8, regra: 'menos', cor: 1 },
-          'Isso! Improvável quase nunca acontece. Impossível não pode acontecer.',
+          'Isso! Há mais bolas azuis. Com 99 azuis e 1 verde, sair a verde seria improvável: quase nunca acontece.',
           {
-            depois: 'Num pote com 99 bolas verdes e 1 azul, sair azul é…',
+            depois: 'Neste saco, qual cor tem mais chance?',
             cartas: [
-              ['impossível', 'Há uma azul no pote. Ela pode sair.'],
-              ['muito provável', 'Quase todas são verdes.'],
-              ['improvável', ''],
+              ['verde', 'Há menos bolas verdes do que azuis.'],
+              ['as duas igual', 'Seria igual com o mesmo número de bolas das duas cores.'],
+              ['azul', ''],
             ],
           },
         ),
@@ -731,11 +779,18 @@ const JOGOS: readonly (readonly [string, readonly RodadaEscrita[]])[] = [
         'Jogo um dado de 6 faces. O que é mais provável?',
         'Conte quantas faces servem em cada caso.',
         rodadaDoAno(
-          { tipo: 'pintar', forma: 'barra', partes: 6, alvo: 5 },
+          {
+            tipo: 'pintar',
+            forma: 'malha',
+            partes: 6,
+            alvo: 5,
+            colunas: 6,
+            nomes: ['1', '2', '3', '4', '5', '6'],
+          },
           'Isso! 1, 2, 3, 4 e 5 servem: são 5 das 6 faces.',
           {
             cartao: {
-              brinquedo: 'Cada parte é uma face do dado. Pinte as que são menores que 6.',
+              brinquedo: 'Estas são as 6 faces do dado. Pinte as que são menores que 6.',
               opcoes: [
                 ['sair o 6', 'Só uma face serve.'],
                 ['sair o 7', 'O dado não tem 7: é impossível.'],
@@ -754,7 +809,10 @@ const JOGOS: readonly (readonly [string, readonly RodadaEscrita[]])[] = [
     [
       [
         'Quantas crianças do 3º ano escolheram peixe? Toque no número da tabela.',
-        'Siga a linha do peixe e a coluna do 3º ano até elas se encontrarem.',
+        [
+          'Siga a linha do peixe e a coluna do 3º ano até elas se encontrarem.',
+          'Ache os dois números na coluna do 3º ano. Quanto falta de um para o outro?',
+        ],
         rodadaDoAno(
           {
             tipo: 'tabela',
@@ -780,7 +838,10 @@ const JOGOS: readonly (readonly [string, readonly RodadaEscrita[]])[] = [
       ],
       [
         'A turma votou na fruta do lanche. Monte o gráfico.',
-        'Não escolheu banana: escolheu outra fruta.',
+        [
+          'Conte uma fruta de cada vez.',
+          'Não escolheu banana: escolheu outra fruta. Some as outras.',
+        ],
         rodadaDoAno(
           {
             tipo: 'pesquisa',
@@ -810,6 +871,7 @@ const JOGOS: readonly (readonly [string, readonly RodadaEscrita[]])[] = [
           'Isso! De 4 até 8 faltam 4.',
           {
             cartao: {
+              cena: { valores: [8, 5, 4] },
               brinquedo: 'Monte o gráfico e compare as colunas do gato e do peixe.',
               opcoes: [
                 [1, 'Comparou com o cachorro.'],
@@ -828,35 +890,35 @@ const JOGOS: readonly (readonly [string, readonly RodadaEscrita[]])[] = [
     'clube-dos-detetives',
     [
       [
-        'Cada criança rega a horta num dia. Descubra o dia de cada uma.',
-        'Comece por quem foi antes de todos.',
+        'Quem chegou primeiro à festa? Toque nos nomes, na ordem em que chegaram.',
+        'Ninguém chegou antes de uma delas. Leia as pistas e procure quem é.',
         rodadaDoAno(
           {
-            tipo: 'separar',
-            itens: textos('Ana', 'Beto', 'Caio', 'Duda'),
-            destinos: textos('segunda', 'terça', 'quarta', 'quinta'),
+            tipo: 'ordenar',
+            itens: textos('Debinha', 'Dedé', 'Zappy', 'Helena'),
             pistas: [
-              'Ana regou antes de todos.',
-              'Duda regou no dia seguinte ao da Ana.',
-              'Beto não regou na quinta.',
+              'Debinha chegou depois de Dedé e antes de Zappy.',
+              'Helena chegou antes de Dedé.',
             ],
-            unico: true,
           },
-          'Isso! Ana na segunda, Duda na terça, Beto na quarta e Caio na quinta.',
+          'Isso! Helena chegou primeiro. Depois vieram Dedé, Debinha e Zappy.',
           {
-            certo: [0, 2, 3, 1],
+            certo: [3, 1, 0, 2],
             porItem: [
-              'Quem vem antes de todos fica no primeiro dia.',
-              'Beto não fica na quinta. Que outro dia sobrou?',
-              'Caio fica com o dia que sobrou.',
-              'O dia seguinte ao da Ana.',
+              'Debinha chegou depois de Dedé e antes de Zappy.',
+              'Helena chegou antes de Dedé. E Debinha, depois dele.',
+              'Debinha chegou antes de Zappy.',
+              'Helena chegou antes de Dedé.',
             ],
           },
         ),
       ],
       [
         'Trace o caminho da entrada até a saída. Passe pelo bebedouro e pela mesa.',
-        'Toque num quadradinho vizinho de cada vez e desvie das árvores.',
+        [
+          'Toque num quadradinho vizinho de cada vez e desvie das árvores.',
+          'Comece no bebedouro e ande até a mesa. Para que lados você foi?',
+        ],
         rodadaDoAno(
           {
             tipo: 'planta',
@@ -889,23 +951,23 @@ const JOGOS: readonly (readonly [string, readonly RodadaEscrita[]])[] = [
         ),
       ],
       [
-        'Ana: “Foi o Beto.” Beto: “Não fui eu.” Caio: “Não fui eu.” Só um disse a verdade. Quem comeu o bolo?',
+        'Debinha: “Foi Dedé.” Dedé: “Não fui eu.” Zappy: “Não fui eu.” Só um disse a verdade. Quem comeu o bolo?',
         'Suponha que foi cada um e conte as frases verdadeiras.',
         rodadaDoAno(
           {
             tipo: 'separar',
-            itens: textos('Ana: “Foi o Beto.”', 'Beto: “Não fui eu.”', 'Caio: “Não fui eu.”'),
+            itens: textos('Debinha: “Foi Dedé.”', 'Dedé: “Não fui eu.”', 'Zappy: “Não fui eu.”'),
             destinos: textos('verdade', 'mentira'),
           },
-          'Isso! Se foi o Caio, só a frase do Beto é verdade.',
+          'Isso! Se foi Zappy, só a frase de Dedé é verdade.',
           {
             certo: [1, 0, 1],
             cartao: {
-              brinquedo: 'Suponha que foi o Caio e separe as três frases. Quantas são verdade?',
+              brinquedo: 'Suponha que foi Zappy e separe as três frases. Quantas são verdade?',
               opcoes: [
-                ['Ana', 'Então Beto e Caio diriam a verdade: seriam dois.'],
-                ['Beto', 'Então Ana e Caio diriam a verdade: seriam dois.'],
-                ['Caio', ''],
+                ['Debinha', 'Então Dedé e Zappy diriam a verdade: seriam dois.'],
+                ['Dedé', 'Então Debinha e Zappy diriam a verdade: seriam dois.'],
+                ['Zappy', ''],
                 ['os três juntos', 'As frases falam de uma pessoa só.'],
                 ['não dá para saber', 'Teste um por um. Só um caso deixa uma verdade.'],
               ],

@@ -8,7 +8,12 @@
     "slug": "matematica-inventor-avancado",
     "title": "Matemática · Inventor · Avançado",
     "description": "25 jogos em cinco áreas. Explore três rodadas, registre seus testes no diário e resolva o desafio final de cada jogo.",
-    "curriculumFramework": null
+    "curriculumFramework": null,
+    "learner": {
+      "title": "Casos Impossíveis",
+      "invitation": "Dá para garantir? Dá para provar que não dá? Aqui um exemplo só não basta.",
+      "label": "Matemática · 3 de 3"
+    }
   },
   "activities": [
     {
@@ -16,8 +21,8 @@
       "key": "mo.inventor.conjuntos.advanced.3",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 70",
-        "description": "Resolver, conferir e explicar uma relação de conjuntos.",
+        "title": "Suco e leite em porcentagem",
+        "description": "Resolver, conferir e explicar: dois grupos com porcentagem.",
         "objectives": [
           {
             "key": "objetivo",
@@ -85,24 +90,42 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Em um grupo de 21, 13 usam A, 9 usam B e 3 usam ambos. Quantas não usam nenhum? Mostre uma divisão em regiões que confira o total.",
+                    "prompt": "Numa turma de 40 alunos, 75% gostam de suco e 55% gostam de leite. Todo mundo gosta de pelo menos um. Quantos alunos gostam dos dois?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Passe as porcentagens para alunos. Quanto é 75% de 40?",
+                      "São 30 de suco e 22 de leite, em 40 alunos. A soma passa de 40. Quanto?"
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "União: 19. Nenhum: 2. Só A=10; só B=6; ambos=3; nenhum=2.",
-                      "rubric": [
-                        "Conta a interseção uma vez.",
-                        "Determina o complemento.",
-                        "Confere regiões disjuntas e total."
+                      "value": 12,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 52,
+                          "feedback": "52 contou duas vezes quem gosta dos dois."
+                        },
+                        {
+                          "value": 30,
+                          "feedback": "30 é a parte dos dois em porcentagem, ou quem gosta de suco. Passe para alunos."
+                        },
+                        {
+                          "value": 22,
+                          "feedback": "22 são os que gostam de leite."
+                        },
+                        {
+                          "value": 18,
+                          "feedback": "18 são os que só gostam de suco."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "10 são os que não gostam de suco."
+                        }
                       ],
-                      "explanation": "União: 19. Nenhum: 2. Só A=10; só B=6; ambos=3; nenhum=2."
+                      "explanation": "São 30 de suco e 22 de leite: 52. A turma tem 40, então 52 − 40 = 12 gostam dos dois."
                     },
                     "representationTools": "math-board"
                   }
@@ -172,8 +195,8 @@
       "key": "mo.inventor.conjuntos.advanced.4",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 71",
-        "description": "Resolver, conferir e explicar uma relação de conjuntos.",
+        "title": "Música, teatro ou nenhum",
+        "description": "Conjuntos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -241,10 +264,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Em um grupo de 18, 9 usam A, 10 usam B e 3 usam ambos. Quantas não usam nenhum? Mostre uma divisão em regiões que confira o total.",
+                    "prompt": "Numa turma de 18, 9 fazem música, 10 fazem teatro e 3 fazem as duas aulas. Quantos não fazem nenhuma? Conte como conferiu o total.",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Separe a turma em partes: só música, só teatro, os dois e nenhum.",
+                      "Só música são 9 − 3 = 6. Só teatro são 10 − 3 = 7. Junte com os 3 do meio."
                     ],
                     "kind": "justification",
                     "config": {
@@ -252,13 +275,12 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "União: 16. Nenhum: 2. Só A=6; só B=7; ambos=3; nenhum=2.",
+                      "sampleResponse": "Só música: 9 − 3 = 6. Só teatro: 10 − 3 = 7. Os dois: 3. Juntos são 16, e 18 − 16 = 2 não fazem nenhum. Conferindo: 6 + 7 + 3 + 2 = 18.",
                       "rubric": [
-                        "Conta a interseção uma vez.",
-                        "Determina o complemento.",
-                        "Confere regiões disjuntas e total."
+                        "Contei uma vez só quem faz os dois.",
+                        "Conferi se as partes somam a turma toda."
                       ],
-                      "explanation": "União: 16. Nenhum: 2. Só A=6; só B=7; ambos=3; nenhum=2."
+                      "explanation": "Só música: 9 − 3 = 6. Só teatro: 10 − 3 = 7. Os dois: 3. Juntos são 16, e 18 − 16 = 2 não fazem nenhum. Conferindo: 6 + 7 + 3 + 2 = 18."
                     },
                     "representationTools": "math-board"
                   }
@@ -328,8 +350,8 @@
       "key": "mo.inventor.operacoes.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 72",
-        "description": "Resolver, conferir e explicar uma relação de operacoes.",
+        "title": "Esta divisão já terminou?",
+        "description": "Operações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -397,24 +419,35 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma divisão de um número natural por 5 deixou resto 5. Essa divisão terminou? Explique e corrija sem conhecer o dividendo.",
+                    "prompt": "Uma divisão por 5 deixou resto 5. Ela já terminou?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Sobraram 5. Dá para formar mais um grupo de 5?",
+                      "Forme mais um grupo com os 5 que sobraram. O que muda no resto?"
                     ],
-                    "kind": "justification",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "choices": [
+                        {
+                          "id": "opcao-bdeba375b5d1f403ef85ec2d",
+                          "label": "Sim, o resto pode ser 5"
+                        },
+                        {
+                          "id": "opcao-95517650c4f0488bb8fb5a19",
+                          "label": "Não, ainda dá mais um grupo"
+                        },
+                        {
+                          "id": "opcao-e1f39bbd8fecbc673ce13a41",
+                          "label": "Sim, qualquer resto serve"
+                        }
+                      ]
                     },
                     "solution": {
-                      "sampleResponse": "Não. O resto ainda contém um grupo completo do tamanho do divisor. Aumente o quociente em um e transforme o resto em zero.",
-                      "rubric": [
-                        "Relaciona resto e divisor.",
-                        "Corrige o quociente.",
-                        "Confere a identidade da divisão."
-                      ],
-                      "explanation": "Não. O resto ainda contém um grupo completo do tamanho do divisor. Aumente o quociente em um e transforme o resto em zero."
+                      "answerId": "opcao-95517650c4f0488bb8fb5a19",
+                      "explanation": "Os 5 que sobraram formam mais um grupo. O resultado aumenta 1, e o resto vira 0.",
+                      "feedbackByChoiceId": {
+                        "opcao-bdeba375b5d1f403ef85ec2d": "Com 5 sobrando, ainda cabe mais um grupo de 5.",
+                        "opcao-e1f39bbd8fecbc673ce13a41": "O resto é o que não dá mais para repartir. Com 5, ainda dá."
+                      }
                     },
                     "representationTools": "math-board"
                   }
@@ -448,7 +481,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Operacoes",
+              "topic": "Operações",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -484,8 +517,8 @@
       "key": "mo.inventor.operacoes.advanced.2",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 73",
-        "description": "Resolver, conferir e explicar uma relação de operacoes.",
+        "title": "O maior resto que cabe",
+        "description": "Operações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -553,24 +586,42 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma divisão de um número natural por 6 deixou resto 6. Essa divisão terminou? Explique e corrija sem conhecer o dividendo.",
+                    "prompt": "Numa divisão por 6, qual é o maior resto que pode sobrar?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Se sobrarem 6, dá para formar mais um grupo?",
+                      "O resto precisa ser menor que 6. Qual é o maior número assim?"
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "Não. O resto ainda contém um grupo completo do tamanho do divisor. Aumente o quociente em um e transforme o resto em zero.",
-                      "rubric": [
-                        "Relaciona resto e divisor.",
-                        "Corrige o quociente.",
-                        "Confere a identidade da divisão."
+                      "value": 5,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "Com 6 sobrando, ainda cabe mais um grupo de 6."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "7 passa de 6: cabe mais um grupo."
+                        },
+                        {
+                          "value": 0,
+                          "feedback": "0 é o menor resto. A pergunta quer o maior."
+                        },
+                        {
+                          "value": 1,
+                          "feedback": "1 pode ser resto, mas existe um maior."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "4 pode ser resto, mas existe um maior."
+                        }
                       ],
-                      "explanation": "Não. O resto ainda contém um grupo completo do tamanho do divisor. Aumente o quociente em um e transforme o resto em zero."
+                      "explanation": "Com 6 sobrando, dá para formar mais um grupo. Então o maior resto é 5."
                     },
                     "representationTools": "math-board"
                   }
@@ -604,7 +655,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Operacoes",
+              "topic": "Operações",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -640,8 +691,8 @@
       "key": "mo.inventor.operacoes.advanced.3",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 74",
-        "description": "Resolver, conferir e explicar uma relação de operacoes.",
+        "title": "Oito grupos e três sobrando",
+        "description": "Operações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -709,24 +760,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma divisão de um número natural por 3 deixou resto 3. Essa divisão terminou? Explique e corrija sem conhecer o dividendo.",
+                    "prompt": "Dedé formou grupos de 3 fichas. Fez 8 grupos e sobraram 3 fichas. Quantos grupos completos dá para ter?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Os 3 que sobraram ainda formam um grupo?",
+                      "Eram 8 grupos. Os 3 que sobraram formam mais um."
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "Não. O resto ainda contém um grupo completo do tamanho do divisor. Aumente o quociente em um e transforme o resto em zero.",
-                      "rubric": [
-                        "Relaciona resto e divisor.",
-                        "Corrige o quociente.",
-                        "Confere a identidade da divisão."
+                      "value": 9,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 8,
+                          "feedback": "Com 3 sobrando, ainda cabe mais um grupo de 3."
+                        },
+                        {
+                          "value": 11,
+                          "feedback": "11 é 8 + 3. As 3 fichas que sobraram formam um grupo só."
+                        },
+                        {
+                          "value": 27,
+                          "feedback": "27 é o total de fichas. A pergunta quer os grupos."
+                        },
+                        {
+                          "value": 24,
+                          "feedback": "24 são as fichas dos 8 grupos. A pergunta quer os grupos."
+                        }
                       ],
-                      "explanation": "Não. O resto ainda contém um grupo completo do tamanho do divisor. Aumente o quociente em um e transforme o resto em zero."
+                      "explanation": "As 3 fichas que sobraram formam mais um grupo: 8 + 1 = 9, e não sobra nada."
                     },
                     "representationTools": "math-board"
                   }
@@ -760,7 +825,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Operacoes",
+              "topic": "Operações",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -796,8 +861,8 @@
       "key": "mo.inventor.operacoes.advanced.4",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 75",
-        "description": "Resolver, conferir e explicar uma relação de operacoes.",
+        "title": "Resto quatro, jamais",
+        "description": "Operações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -865,10 +930,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma divisão de um número natural por 4 deixou resto 4. Essa divisão terminou? Explique e corrija sem conhecer o dividendo.",
+                    "prompt": "Numa divisão por 4, por que o resto nunca pode ser 4? Conte como pensou.",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Olhe as 4 fichas que sobraram. Dá para fazer algo com elas?",
+                      "Com 4 sobrando, cabe mais um grupo de 4. Qual é o maior resto que não deixa isso acontecer?"
                     ],
                     "kind": "justification",
                     "config": {
@@ -876,13 +941,12 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Não. O resto ainda contém um grupo completo do tamanho do divisor. Aumente o quociente em um e transforme o resto em zero.",
+                      "sampleResponse": "Se sobram 4, dá para formar mais um grupo de 4. Então a divisão ainda não terminou. Quando ela termina, sobram 0, 1, 2 ou 3: sempre menos que 4.",
                       "rubric": [
-                        "Relaciona resto e divisor.",
-                        "Corrige o quociente.",
-                        "Confere a identidade da divisão."
+                        "Disse o que dá para fazer com os 4 que sobram.",
+                        "Mostrei quais restos podem ficar."
                       ],
-                      "explanation": "Não. O resto ainda contém um grupo completo do tamanho do divisor. Aumente o quociente em um e transforme o resto em zero."
+                      "explanation": "Se sobram 4, dá para formar mais um grupo de 4. Então a divisão ainda não terminou. Quando ela termina, sobram 0, 1, 2 ou 3: sempre menos que 4."
                     },
                     "representationTools": "math-board"
                   }
@@ -916,7 +980,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Operacoes",
+              "topic": "Operações",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -952,8 +1016,8 @@
       "key": "mo.inventor.medidas-unidades.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 76",
-        "description": "Resolver, conferir e explicar uma relação de medidas unidades.",
+        "title": "Blocos grandes, blocos pequenos",
+        "description": "Resolver, conferir e explicar: a mesma medida com duas unidades.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1021,24 +1085,42 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma fita medida em blocos pequenos tem medida 12. A mesma fita mede 6 blocos grandes. O que se pode concluir sobre as unidades, se não há espaços nem sobreposição?",
+                    "prompt": "A mesma fita mede 12 blocos pequenos ou 8 blocos grandes. Cada bloco grande tem 3 cm. Quantos centímetros tem um bloco pequeno?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Quantos centímetros tem a fita inteira?",
+                      "A fita tem 8 × 3 = 24 cm. Reparta entre os 12 blocos pequenos."
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "Um bloco grande equivale a dois pequenos. O comprimento é o mesmo; a quantidade de unidades varia inversamente com o tamanho de cada unidade.",
-                      "rubric": [
-                        "Mantém a mesma fita.",
-                        "Relaciona as duas contagens.",
-                        "Distingue grandeza e unidade."
+                      "value": 2,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 4.5,
+                          "feedback": "4,5 é maior que o bloco grande. O pequeno precisa ser menor."
+                        },
+                        {
+                          "value": 24,
+                          "feedback": "24 é a fita inteira, em centímetros."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "4 são os blocos pequenos a mais."
+                        },
+                        {
+                          "value": 36,
+                          "feedback": "36 seria a fita se o pequeno tivesse 3 cm."
+                        },
+                        {
+                          "value": 1.5,
+                          "feedback": "Dois pequenos não valem um grande: são 12 para 8."
+                        }
                       ],
-                      "explanation": "Um bloco grande equivale a dois pequenos. O comprimento é o mesmo; a quantidade de unidades varia inversamente com o tamanho de cada unidade."
+                      "explanation": "A fita tem 8 × 3 = 24 cm. Cada pequeno tem 24 ÷ 12 = 2 cm."
                     },
                     "representationTools": "math-board"
                   }
@@ -1072,7 +1154,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Medidas unidades",
+              "topic": "Medidas e unidades",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -1108,8 +1190,8 @@
       "key": "mo.inventor.calendario.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 77",
-        "description": "Resolver, conferir e explicar uma relação de calendario.",
+        "title": "Acampamento na virada do mês",
+        "description": "Calendário: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1177,24 +1259,42 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "De 28 de abril a 3 de maio passaram cinco dias, mas alguém contou seis datas. Como as duas contagens podem ser explicadas?",
+                    "prompt": "Um acampamento foi de 28 de abril a 3 de maio. Contando o primeiro e o último dia, quantos dias ele durou?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Escreva os dias em ordem. O dia 28 e o dia 3 também contam.",
+                      "São 28, 29 e 30 de abril e mais 1, 2 e 3 de maio."
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "Há cinco intervalos de um dia. Contando ambas as datas extremas, aparecem seis datas. A duração não conta a partida como um dia já transcorrido.",
-                      "rubric": [
-                        "Lista ou representa as datas.",
-                        "Distingue intervalos de pontos.",
-                        "Responde à duração solicitada."
+                      "value": 6,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 5,
+                          "feedback": "5 são as passagens de um dia para o outro. Conte os dias, com o primeiro."
+                        },
+                        {
+                          "value": 25,
+                          "feedback": "25 é 28 − 3. O mês virou no meio."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "4 deixa de fora o primeiro e o último dia."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "Abril tem 30 dias. Depois do dia 30 vem 1 de maio."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "3 são só os dias de maio. Faltam os de abril."
+                        }
                       ],
-                      "explanation": "Há cinco intervalos de um dia. Contando ambas as datas extremas, aparecem seis datas. A duração não conta a partida como um dia já transcorrido."
+                      "explanation": "São 3 dias em abril e 3 em maio: 6 dias. De um dia para o outro são 5 passagens."
                     },
                     "representationTools": "math-board"
                   }
@@ -1228,7 +1328,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Calendario",
+              "topic": "Calendário",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -1264,8 +1364,8 @@
       "key": "mo.inventor.extremos.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 78",
-        "description": "Resolver, conferir e explicar uma relação de extremos.",
+        "title": "Mesma volta, espaço maior",
+        "description": "Resolver, conferir e explicar: maior área com o mesmo contorno.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1333,24 +1433,42 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Encontrar uma montagem de perímetro 14 com doze quadradinhos prova que 14 é o menor perímetro de um retângulo de lados inteiros? O que falta conferir?",
+                    "prompt": "Um retângulo tem contorno de 24 cm, e os lados são números inteiros. Qual é a maior área que ele pode ter, em centímetros quadrados?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Comprimento e largura juntos dão metade do contorno: 12 cm.",
+                      "Teste 3 e 9, depois 4 e 8. A área cresce quando os lados ficam parecidos?"
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "É preciso examinar todos os pares de fatores de doze ou provar um limite. Os pares 1×12, 2×6, 3×4 esgotam os retângulos, com perímetros 26,16,14.",
-                      "rubric": [
-                        "Distingue exemplo de prova do mínimo.",
-                        "Esgota os pares ou prova limite.",
-                        "Mantém o domínio de lados inteiros."
+                      "value": 36,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 35,
+                          "feedback": "35 é 5 por 7. Falta testar um par de lados."
+                        },
+                        {
+                          "value": 32,
+                          "feedback": "32 é 4 por 8. Dá para crescer."
+                        },
+                        {
+                          "value": 11,
+                          "feedback": "11 é 1 por 11, a menor de todas."
+                        },
+                        {
+                          "value": 144,
+                          "feedback": "144 é 12 por 12. O contorno seria 48."
+                        },
+                        {
+                          "value": 27,
+                          "feedback": "27 é 3 por 9. Dá para crescer."
+                        }
                       ],
-                      "explanation": "É preciso examinar todos os pares de fatores de doze ou provar um limite. Os pares 1×12, 2×6, 3×4 esgotam os retângulos, com perímetros 26,16,14."
+                      "explanation": "Os lados somam 12. A maior área é a do quadrado de 6 por 6: 36 cm². Todo quadrado também é retângulo."
                     },
                     "representationTools": "math-board"
                   }
@@ -1384,7 +1502,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Extremos",
+              "topic": "Maior e menor possível",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -1505,10 +1623,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Antes de montar, as peças têm, respectivamente, 1, 2, 1, 6, 2 unidades. Quantas unidades há ao todo? Conte todas as camadas.",
+                    "prompt": "As cinco peças têm 1, 2, 1, 6 e 2 cubinhos. Quantos cubinhos há ao todo?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Conte os cubinhos de cada peça, até os que ficam atrás.",
+                      "1 + 2 + 1 + 6 + 2 = ?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1516,152 +1634,29 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 12.0,
+                      "value": 12,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Some as células de cada peça. O alvo completo tem 3×2×2=12 unidades."
-                    },
-                    "representationTools": "math-board",
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "As unidades de cada peça",
-                      "description": "Cada quadradinho desenhado representa uma unidade. As peças estão separadas para contar sem repetir nenhuma.",
-                      "width": 800,
-                      "height": 440,
-                      "elements": [
+                      "misreads": [
                         {
-                          "shape": "text",
-                          "origin": [35, 65],
-                          "text": "Peça 1",
-                          "size": 22,
-                          "color": "ink"
+                          "value": 5,
+                          "feedback": "5 é a quantidade de peças. Conte os cubinhos."
                         },
                         {
-                          "shape": "rect",
-                          "origin": [35, 85],
-                          "width": 25,
-                          "height": 25,
-                          "color": "teal",
-                          "outline": true
+                          "value": 6,
+                          "feedback": "6 é só a peça maior. Faltam as outras quatro."
                         },
                         {
-                          "shape": "text",
-                          "origin": [290, 65],
-                          "text": "Peça 2",
-                          "size": 22,
-                          "color": "ink"
+                          "value": 10,
+                          "feedback": "Falta uma peça de 2 cubinhos."
                         },
                         {
-                          "shape": "rect",
-                          "origin": [290, 85],
-                          "width": 25,
-                          "height": 25,
-                          "color": "amber",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [318, 85],
-                          "width": 25,
-                          "height": 25,
-                          "color": "amber",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [545, 65],
-                          "text": "Peça 3",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [545, 85],
-                          "width": 25,
-                          "height": 25,
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [35, 200],
-                          "text": "Peça 4",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [35, 220],
-                          "width": 25,
-                          "height": 25,
-                          "color": "violet",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [63, 220],
-                          "width": 25,
-                          "height": 25,
-                          "color": "violet",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [91, 220],
-                          "width": 25,
-                          "height": 25,
-                          "color": "violet",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [119, 220],
-                          "width": 25,
-                          "height": 25,
-                          "color": "violet",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [147, 220],
-                          "width": 25,
-                          "height": 25,
-                          "color": "violet",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [175, 220],
-                          "width": 25,
-                          "height": 25,
-                          "color": "violet",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [290, 200],
-                          "text": "Peça 5",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [290, 220],
-                          "width": 25,
-                          "height": 25,
-                          "color": "green",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [318, 220],
-                          "width": 25,
-                          "height": 25,
-                          "color": "green",
-                          "outline": true
+                          "value": 11,
+                          "feedback": "Falta uma peça de 1 cubinho."
                         }
-                      ]
-                    }
+                      ],
+                      "explanation": "1 + 2 + 1 + 6 + 2 = 12 cubinhos. É o mesmo que uma caixa de 3 por 2 por 2."
+                    },
+                    "representationTools": "math-board"
                   }
                 },
                 "learning": {
@@ -1683,16 +1678,15 @@
                   "interaction": {
                     "version": 1,
                     "kind": "pieces",
-                    "prompt": "Cubra o alvo com todas as peças, sem sobreposição e sem espaços vazios.",
+                    "prompt": "Encha a caixa com todas as peças, sem deixar buraco.",
                     "hints": [
-                      "Procure os cantos e as bordas do alvo.",
-                      "Compare a peça escolhida em outra orientação.",
-                      "Nos sólidos, confira também uma vista diferente antes de concluir."
+                      "Comece pela peça maior, a P4. Ela pode girar.",
+                      "Encaixe a P4 num canto. Os buracos que sobram são das peças de 2 e de 1."
                     ],
                     "config": {
                       "challenge": {
                         "id": "mo-inventor-2",
-                        "nome": "Montagem 3×2×2",
+                        "nome": "Montagem 3 × 2 × 2",
                         "conhecidoComo": "Oficina de peças do Sistema Zero",
                         "faixa": "b",
                         "objetivo": "Cubra o alvo com todas as peças, sem sobreposição e sem espaços vazios.",
@@ -1789,7 +1783,7 @@
                     },
                     "solution": {
                       "engineVersion": "pieces-v1",
-                      "explanation": "A referência é uma solução possível. Qualquer montagem que preencha o alvo, com todas as peças dentro e sem sobreposição, é geometricamente válida.",
+                      "explanation": "A peça de 6, as duas de 2 e as duas de 1 enchem os 12 lugares da caixa.",
                       "referenceArrangement": {
                         "tipo": "malha",
                         "poses": {
@@ -1846,10 +1840,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Duas construções diferentes podem ter a mesma vista de frente? Mostre um exemplo e diga qual outra informação ajudaria a distingui-las.",
+                    "prompt": "Uma construção de cubinhos mostra um quadrado de 2 por 2 na vista de frente e outro na vista de cima. Qual é o menor número de cubinhos que ela pode ter? E o maior? Conte como pensou.",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "A vista de cima está cheia. Então nenhuma casa da base fica vazia. Quantos cubinhos isso pede?",
+                      "São 4 na base. De frente, cada uma das 2 colunas precisa ter 2 de altura. Quantos cubinhos faltam em cada uma?"
                     ],
                     "kind": "justification",
                     "config": {
@@ -1857,13 +1851,12 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Sim. Uma fileira de dois cubos e duas fileiras idênticas colocadas uma atrás da outra têm a mesma vista frontal de altura um. Uma vista superior ou lateral pode revelar a profundidade.",
+                      "sampleResponse": "No mínimo 6 e no máximo 8. De cima, as 4 casas da base têm cubinho. De frente, cada coluna tem 2 de altura, e basta 1 cubinho a mais em cada uma: 4 + 2 = 6. No máximo, tudo fica cheio: 2 × 2 × 2 = 8.",
                       "rubric": [
-                        "Constrói ou descreve dois exemplos válidos.",
-                        "Confere a mesma projeção frontal.",
-                        "Aponta uma informação que distingue os exemplos."
+                        "Disse o menor número e mostrei que ele basta.",
+                        "Disse o maior número e expliquei por quê."
                       ],
-                      "explanation": "Sim. Uma fileira de dois cubos e duas fileiras idênticas colocadas uma atrás da outra têm a mesma vista frontal de altura um. Uma vista superior ou lateral pode revelar a profundidade."
+                      "explanation": "No mínimo 6 e no máximo 8. De cima, as 4 casas da base têm cubinho. De frente, cada coluna tem 2 de altura, e basta 1 cubinho a mais em cada uma: 4 + 2 = 6. No máximo, tudo fica cheio: 2 × 2 × 2 = 8."
                     },
                     "representationTools": "math-board"
                   }

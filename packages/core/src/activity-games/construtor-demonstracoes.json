@@ -40,6 +40,11 @@
     "Volte uma rodada.",
     "Observe em qual conta o ganho passa a render."
   ],
+  "chart": [
+    "Cada ponto é o preço de um dia.",
+    "O ponto do dia 1 está na altura de R$ 6.",
+    "O do dia 2 está mais baixo, em R$ 5. Compare a altura dos pontos."
+  ],
   "pay": [
     "Toque na nota de dois reais.",
     "A nota entrou no caixa. Agora acrescente uma moeda.",
@@ -60,7 +65,7 @@
   ],
   "pix": [
     "Envie um real.",
-    "O saldo de Leo aumentou. Envie mais um.",
+    "O saldo de Dedé aumentou. Envie mais um.",
     "Agora devolva um real.",
     "Um saldo sobe e o outro desce pelo mesmo valor."
   ],

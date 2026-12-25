@@ -15,6 +15,7 @@ export const ADAPTADO_CANGURU_B: ProvaDoInventor = {
     {
       tema: 'Números negativos no termômetro',
       aula: 21,
+      treino: { nivel: 'basico', jogo: 3, caso: 'mo.inventor.medidas-unidades.basic.1' },
       pontos: 3,
       enunciado:
         'Às 6 h, o termômetro marcava −4 °C. Até o meio-dia, a temperatura subiu 2 graus a cada hora. Que temperatura ele marcava ao meio-dia?',
@@ -43,6 +44,7 @@ export const ADAPTADO_CANGURU_B: ProvaDoInventor = {
     {
       tema: 'Fração e porcentagem',
       aula: 3,
+      treino: { nivel: 'basico', jogo: 4, caso: 'mo.inventor.porcentagem.basic.4' },
       pontos: 3,
       enunciado:
         'Numa turma de 32 alunos, 3/8 vão de bicicleta para a escola. Que porcentagem da turma vai de bicicleta?',
@@ -68,6 +70,7 @@ export const ADAPTADO_CANGURU_B: ProvaDoInventor = {
     {
       tema: 'Escala de uma planta',
       aula: 4,
+      treino: { nivel: 'basico', jogo: 4, caso: 'mo.inventor.proporcao.basic.2' },
       pontos: 3,
       enunciado:
         'Na planta da escola, cada 1 cm vale 200 cm de verdade (escala 1 : 200). A quadra mede 14 cm na planta. Quanto ela mede de verdade?',
@@ -92,15 +95,16 @@ export const ADAPTADO_CANGURU_B: ProvaDoInventor = {
     {
       tema: 'Potências pequenas',
       aula: 7,
+      treino: { nivel: 'basico', jogo: 10, caso: 'mo.inventor.potencias.basic.2' },
       pontos: 3,
       enunciado:
-        'Na 1ª rodada, Lia manda um recado para 3 amigos. Em cada rodada seguinte, cada um que acabou de receber manda para 3 pessoas novas. Quantas recebem na 4ª rodada?',
+        'Na 1ª rodada, Debinha manda um recado para 3 amigos. Em cada rodada seguinte, cada um que acabou de receber manda para 3 pessoas novas. Quantas recebem na 4ª rodada?',
       figura: {
         desenho: 'inb-rodadas',
         titulo: 'O recado em rodadas',
         descricao:
-          'Lia à esquerda, com setas para 3 amigos na 1ª rodada. Cada amigo manda para 3 pessoas na 2ª rodada. Depois, a 3ª rodada com reticências e a 4ª rodada com um ponto de interrogação.',
-        valores: { nome: 'Lia', cada: 3 },
+          'Debinha à esquerda, com setas para 3 amigos na 1ª rodada. Cada amigo manda para 3 pessoas na 2ª rodada. Depois, a 3ª rodada com reticências e a 4ª rodada com um ponto de interrogação.',
+        valores: { nome: 'Debinha', cada: 3 },
       },
       alternativas: ['12', '81', '120', '27', '64'],
       certa: 1,
@@ -117,6 +121,7 @@ export const ADAPTADO_CANGURU_B: ProvaDoInventor = {
     {
       tema: 'Ângulos entre paralelas',
       aula: 11,
+      treino: { nivel: 'basico', jogo: 18, caso: 'mo.inventor.poligonos.basic.1' },
       pontos: 3,
       enunciado:
         'Duas ruas paralelas são cortadas por uma avenida. Na rua de cima, o ângulo marcado mede 65°. Quanto mede o ângulo marcado com ? na rua de baixo?',
@@ -139,39 +144,34 @@ export const ADAPTADO_CANGURU_B: ProvaDoInventor = {
         'Na rua de baixo, a avenida faz o mesmo desenho que na de cima: entre a avenida e a rua, à direita, também há 65°. O ? fica ao lado dele, na mesma rua reta: os dois juntos fazem 180°. 180 − 65 = 115°.',
     },
     {
-      tema: 'Coordenadas no 1º quadrante',
+      tema: 'O cartão que gira meia volta',
       aula: 10,
+      treino: { nivel: 'basico', jogo: 19, caso: 'simetria-1#5' },
       pontos: 3,
       enunciado:
-        'No mapa do parque, a fonte fica em (1, 2) e o quiosque, em (7, 6). Um banco fica no meio do caminho reto entre eles. Onde fica o banco?',
+        'O cartão mostra 1698 com algarismos de relógio digital. Ele gira meia volta, sem virar para o outro lado. Que número aparece?',
       figura: {
-        desenho: 'inb-plano',
-        titulo: 'O mapa do parque',
+        desenho: 'co2-cartao-girado',
+        titulo: 'O cartão e a meia volta',
         descricao:
-          'Uma malha com eixos de 0 a 8 na horizontal e de 0 a 7 na vertical. A fonte está no ponto (1, 2) e o quiosque no ponto (7, 6), ligados por um caminho reto tracejado.',
-        valores: {
-          ate: [8, 7],
-          pontos: [
-            [1, 2],
-            [7, 6],
-          ],
-          nomes: ['fonte', 'quiosque'],
-        },
+          'Um cartão escuro com o número 1698 em algarismos de relógio digital. Uma seta curva indica meia volta. Ao lado, um cartão tracejado com quatro pontos de interrogação.',
+        valores: { numero: '1698', legenda: 'depois de girar' },
       },
-      alternativas: ['(4, 4)', '(3, 2)', '(7, 2)', '(8, 8)', '(6, 4)'],
+      alternativas: ['8691', '8961', '1968', '1698', '8619'],
       certa: 0,
       porques: {
-        1: 'Achou metade do caminho, mas esqueceu de partir da fonte, em (1, 2).',
-        2: 'Pegou a horizontal do quiosque e a vertical da fonte. Esse é um canto, não o meio.',
-        3: 'Somou as coordenadas e não dividiu por 2.',
-        4: '6 e 4 são quanto se anda da fonte até o quiosque.',
+        1: 'Só leu de trás para a frente. Ao girar, o 6 vira 9, e o 9 vira 6.',
+        2: 'Trocou o 6 e o 9, mas não mudou a ordem. O último algarismo passa para a frente.',
+        3: 'O cartão girou: o 8, que estava no fim, agora vem primeiro.',
+        4: 'O 8 e o 6 estão certos. Depois vem o 6 do cartão, que vira 9, e só no fim o 1.',
       },
       comoPensar:
-        'Da fonte ao quiosque, anda-se 6 casas para a direita e 4 para cima. O meio é metade disso: 3 para a direita e 2 para cima, a partir da fonte. 1 + 3 = 4 e 2 + 2 = 4: o banco fica em (4, 4).',
+        'A meia volta faz duas coisas: põe o último algarismo na frente e deixa cada um de cabeça para baixo. De trás para a frente, o cartão tem 8, 9, 6 e 1. De cabeça para baixo, o 8 continua 8, o 9 vira 6, o 6 vira 9 e o 1 continua 1. Aparece 8691.',
     },
     {
       tema: 'Média e amplitude',
       aula: 20,
+      treino: { nivel: 'basico', jogo: 23, caso: 'mo.inventor.dados.basic.3' },
       pontos: 3,
       enunciado:
         'Nos 5 jogos do campeonato, o time fez 3, 0, 5, 2 e 5 gols. Qual é a média de gols por jogo e qual é a amplitude?',
@@ -206,6 +206,7 @@ export const ADAPTADO_CANGURU_B: ProvaDoInventor = {
     {
       tema: 'Divisores',
       aula: 7,
+      treino: { nivel: 'basico', jogo: 9, caso: 'mo.inventor.mdc.basic.2' },
       pontos: 3,
       enunciado:
         '36 alunos vão formar grupos do mesmo tamanho, sem sobrar ninguém. Cada grupo terá de 2 a 12 alunos. Quantos tamanhos de grupo são possíveis?',
@@ -230,6 +231,7 @@ export const ADAPTADO_CANGURU_B: ProvaDoInventor = {
     {
       tema: 'Balança em equilíbrio',
       aula: 8,
+      treino: { nivel: 'basico', jogo: 12, caso: 'mo.inventor.igualdade.basic.3' },
       pontos: 3,
       enunciado:
         'A balança está equilibrada: num prato, 4 caixas iguais e um peso de 3 kg; no outro, pesos de 8 kg e de 7 kg. Quanto pesa cada caixa?',
@@ -255,6 +257,7 @@ export const ADAPTADO_CANGURU_B: ProvaDoInventor = {
     {
       tema: 'Unidades de capacidade',
       aula: 30,
+      treino: { nivel: 'basico', jogo: 3, caso: 'mo.inventor.medidas-unidades.basic.4' },
       pontos: 3,
       enunciado:
         'Um bolo leva 750 mL de leite. Para fazer 6 bolos, quantas caixas de 1 litro de leite é preciso comprar, no mínimo?',
@@ -280,6 +283,7 @@ export const ADAPTADO_CANGURU_B: ProvaDoInventor = {
     {
       tema: 'Equação de 1º grau conferida no caso',
       aula: 8,
+      treino: { nivel: 'basico', jogo: 12, caso: 'mo.inventor.equacao.basic.2' },
       pontos: 4,
       enunciado:
         'Um táxi cobra 6 reais de saída e mais 4 reais por quilômetro. Uma corrida custou 50 reais. Quantos quilômetros teve a corrida?',
@@ -303,33 +307,35 @@ export const ADAPTADO_CANGURU_B: ProvaDoInventor = {
       simbolos: '6 + 4 × ? = 50 → 4 × ? = 44 → ? = 11',
     },
     {
-      tema: 'Proporção inversa',
-      aula: 4,
+      tema: 'As marcas da folha dobrada',
+      aula: 31,
+      treino: { nivel: 'basico', jogo: 10, caso: 'mo.inventor.potencias.basic.1' },
       pontos: 4,
       enunciado:
-        'Com 4 torneiras iguais abertas, um tanque enche em 30 minutos. Com 6 torneiras iguais a essas, em quantos minutos o mesmo tanque enche?',
+        'Uma folha comprida é dobrada ao meio 5 vezes, sempre na mesma direção. Depois, ela é aberta. Quantas marcas de dobra aparecem?',
       figura: {
-        desenho: 'inb-torneiras',
-        titulo: 'Torneiras e tanques',
+        desenho: 'vcs-dobras',
+        titulo: 'As camadas da folha dobrada',
         descricao:
-          'À esquerda, 4 torneiras sobre um tanque: 30 minutos. À direita, 6 torneiras iguais sobre um tanque igual: um ponto de interrogação.',
-        valores: { torneiras: [4, 6], tempos: ['30 min', '? min'] },
+          'Três pilhas vistas de lado: a folha, com 1 camada; depois de 1 dobra, 2 camadas; depois de 2 dobras, 4 camadas. Reticências e a pergunta: 5 dobras, quantas marcas?',
+        valores: { pergunta: '5 dobras: ? marcas' },
       },
-      alternativas: ['45 min', '20 min', '28 min', '120 min', '15 min'],
+      alternativas: ['10', '31', '32', '16', '5'],
       certa: 1,
       porques: {
-        0: 'Achou que mais torneiras levam mais tempo. Com mais torneiras, enche mais depressa.',
-        2: 'Tirou 1 minuto por torneira a mais. O tempo não cai assim.',
-        3: '120 minutos seria o tempo de uma torneira só.',
-        4: 'Achou que o tempo cai pela metade. As torneiras não dobraram.',
+        0: 'Contou 2 marcas em cada dobra. A dobra marca todas as camadas, e elas aumentam.',
+        2: '32 são os pedaços entre as marcas. As marcas são uma a menos.',
+        3: '16 são só as marcas da 5ª dobra. Faltam as das outras quatro.',
+        4: '5 são as dobras. Da 2ª em diante, cada dobra marca mais de uma camada.',
       },
       comoPensar:
-        'Com 1 torneira só, o tanque levaria 4 vezes mais: 4 × 30 = 120 minutos. Com 6 torneiras, leva 6 vezes menos: 120 ÷ 6 = 20 minutos.',
-      simbolos: '4 × 30 = 6 × 20 = 120',
+        'Cada dobra marca todas as camadas que existem. A 1ª marca 1 camada. A folha fica com 2 camadas, e a 2ª dobra faz 2 marcas. Depois são 4, 8 e 16 marcas. Ao todo: 1 + 2 + 4 + 8 + 16 = 31. Confira: 5 dobras fazem 32 pedaços, e entre 32 pedaços há 31 marcas.',
+      simbolos: '2 × 2 × 2 × 2 × 2 − 1 = 31',
     },
     {
       tema: 'Área do trapézio por decomposição',
       aula: 12,
+      treino: { nivel: 'basico', jogo: 17, caso: 'mo.inventor.area.basic.2' },
       pontos: 4,
       enunciado:
         'Um canteiro tem a forma de um trapézio. Os lados paralelos medem 10 m e 6 m, e a distância entre eles é 4 m. Qual é a área?',
@@ -355,6 +361,7 @@ export const ADAPTADO_CANGURU_B: ProvaDoInventor = {
     {
       tema: 'Comprimento da circunferência',
       aula: 12,
+      treino: { nivel: 'basico', jogo: 17, caso: 'mo.inventor.area.basic.3' },
       pontos: 4,
       enunciado:
         'A roda de uma bicicleta tem 60 cm de diâmetro. Usando π ≈ 3, quantos metros a bicicleta anda enquanto a roda dá 50 voltas?',
@@ -380,6 +387,7 @@ export const ADAPTADO_CANGURU_B: ProvaDoInventor = {
     {
       tema: 'Contagem com restrição',
       aula: 14,
+      treino: { nivel: 'basico', jogo: 5, caso: 'mo.inventor.operacoes.basic.4' },
       pontos: 4,
       enunciado:
         'Com os cartões 0, 2, 5 e 7, sem repetir cartão, quantos números de três algarismos dá para formar? Número de três algarismos não começa com 0.',
@@ -402,32 +410,34 @@ export const ADAPTADO_CANGURU_B: ProvaDoInventor = {
         'Na centena, 3 escolhas: 2, 5 ou 7. Na dezena, sobram 3 cartões, agora com o 0. Na unidade, sobram 2. São 3 × 3 × 2 = 18 números. Confira: com o 2 na frente, são 6 números (205, 207, 250, 257, 270, 275).',
     },
     {
-      tema: 'Chance com dois dados',
+      tema: 'Chance com dois cartões',
       aula: 16,
+      treino: { nivel: 'basico', jogo: 22, caso: 'mo.inventor.probabilidade.basic.3' },
       pontos: 4,
       enunciado:
-        'Dois dados comuns são lançados e os pontos são somados. Qual é a chance de a soma ser 8?',
+        'Cinco cartões iguais têm os números de 1 a 5. Sem olhar, Júlio tira dois cartões de uma vez. Qual é a chance de a soma ser 7?',
       figura: {
-        desenho: 'inb-dados',
-        titulo: 'A tabela dos dois dados',
+        desenho: 'cp-cartas',
+        titulo: 'Os cinco cartões',
         descricao:
-          'Uma tabela de 6 por 6, vazia: nas colunas, os pontos do dado azul, de 1 a 6; nas linhas, os pontos do dado vermelho, de 1 a 6.',
-        valores: { dados: ['azul', 'vermelho'], pergunta: 'soma 8: ?' },
+          'Cinco cartões com os números 1, 2, 3, 4 e 5. Embaixo, duas casas vazias para os cartões tirados. Legenda: a soma precisa ser 7.',
+        valores: { cartas: [1, 2, 3, 4, 5], vazias: 2, legenda: 'a soma precisa ser 7' },
       },
-      alternativas: ['1/11', '5/36', '3/36', '1/6', '8/36'],
+      alternativas: ['1/10', '1/5', '1/7', '4/25', '2/5'],
       certa: 1,
       porques: {
-        0: 'Tratou as 11 somas, de 2 a 12, como igualmente prováveis. Elas não são.',
-        2: 'Contou 2 + 6 e 6 + 2 como um caso só. São resultados diferentes.',
-        3: '1/6 é a chance de sair um número num dado só.',
-        4: 'Usou o próprio 8 como número de casos.',
+        0: 'Contou um par só. A soma 7 sai de dois pares: 2 e 5, e 3 e 4.',
+        2: 'Usou o 7 da soma como total. O total são todos os pares que podem sair: 10.',
+        3: 'Contou como se o primeiro cartão voltasse para a mesa. Aqui os dois saem juntos.',
+        4: 'Os 2 pares estão certos, mas o total não são os 5 cartões: são os 10 pares.',
       },
       comoPensar:
-        'Preencha a tabela: são 6 × 6 = 36 resultados, todos com a mesma chance. A soma 8 aparece em 2 + 6, 3 + 5, 4 + 4, 5 + 3 e 6 + 2: 5 casas. A chance é 5 em 36.',
+        'Liste os pares: com o 1, são 4 (1 e 2, 1 e 3, 1 e 4, 1 e 5); com o 2, mais 3; com o 3, mais 2; com o 4, mais 1. São 10 pares, todos com a mesma chance. A soma 7 sai em 2: 2 e 5, 3 e 4. A chance é 2 em 10, que é 1 em 5: 1/5.',
     },
     {
       tema: 'Três conjuntos no diagrama',
       aula: 22,
+      treino: { nivel: 'basico', jogo: 5, caso: 'mo.inventor.operacoes.basic.2' },
       pontos: 4,
       enunciado:
         'No diagrama, cada aluno da turma pratica pelo menos um dos três esportes. Ao todo, 16 alunos jogam futebol. Quantos alunos tem a turma?',
@@ -455,37 +465,39 @@ export const ADAPTADO_CANGURU_B: ProvaDoInventor = {
         'Dentro do futebol há 7 + 3 + 2 + o meio = 16, então o meio tem 4. Agora some cada parte uma vez: 7 + 5 + 4 + 3 + 2 + 4 + 4 = 29. Confira: os 16 do futebol e mais quem está fora dele, 5 + 4 + 4 = 13, dão 29.',
     },
     {
-      tema: 'Resto que se repete',
+      tema: 'A conta do meio do colar',
       aula: 5,
+      treino: { nivel: 'basico', jogo: 11, caso: 'padroes-1#3' },
       pontos: 4,
       enunciado:
-        'As contas de um colar seguem a ordem vermelha, laranja, amarela, verde, azul, roxa, e a ordem recomeça. Qual é a cor da 87ª conta?',
+        'Um colar tem 41 contas em fila. A ordem é vermelha, laranja, amarela, verde, azul, roxa, e recomeça. Qual é a cor da conta do meio?',
       figura: {
         desenho: 'inb-colar',
         titulo: 'O colar de contas',
         descricao:
-          'As 12 primeiras contas do colar, numeradas: vermelha, laranja, amarela, verde, azul, roxa, e de novo a mesma ordem. Depois, reticências e a 87ª conta com um ponto de interrogação.',
+          'As 12 primeiras contas do colar, numeradas: vermelha, laranja, amarela, verde, azul, roxa, e de novo a mesma ordem. Depois, reticências e a conta do meio com um ponto de interrogação.',
         valores: {
           cores: ['vermelha', 'laranja', 'amarela', 'verde', 'azul', 'roxa'],
           mostrar: 12,
-          pergunta: '87ª',
+          pergunta: 'a do meio',
         },
       },
-      alternativas: ['verde', 'roxa', 'vermelha', 'laranja', 'amarela'],
+      alternativas: ['verde', 'roxa', 'azul', 'laranja', 'amarela'],
       certa: 4,
       porques: {
-        0: 'Contou a 84ª como começo de volta. A 84ª é roxa: fecha a 14ª volta.',
-        1: 'Achou que 87 fecha uma volta. 87 não é múltiplo de 6.',
-        2: 'Olhou só o 7 do fim. A volta tem 6 contas, então conta-se o 87 inteiro.',
-        3: 'Usou o 85 como fim de volta. 85 não é múltiplo de 6; o 84 é.',
+        0: 'Verde é a 22ª conta. Ela tem 21 contas antes e só 19 depois.',
+        1: 'Roxa é a última da volta. A 18ª e a 24ª são roxas, mas nenhuma delas é a do meio.',
+        2: 'Azul é a 41ª, a última do colar. A pergunta é a do meio.',
+        3: 'Laranja é a 20ª conta. Ela tem 19 antes e 21 depois.',
       },
       comoPensar:
-        'A cada 6 contas a ordem recomeça: a 6ª, a 12ª, a 18ª… são roxas. 84 = 14 × 6, então a 84ª é roxa. Depois vêm a 85ª vermelha, a 86ª laranja e a 87ª amarela.',
-      simbolos: '87 = 14 × 6 + 3 → resto 3: a 3ª cor, amarela',
+        'Ache a posição do meio: tirando essa conta, sobram 40, 20 de cada lado. Então ela é a 21ª. A cada 6 contas a ordem recomeça, e a 18ª é roxa. Depois vêm a 19ª vermelha, a 20ª laranja e a 21ª amarela.',
+      simbolos: '41 = 20 + 1 + 20; 21 = 3 × 6 + 3 → resto 3: a 3ª cor, amarela',
     },
     {
       tema: 'Divisibilidade por 3 e por 9',
       aula: 5,
+      treino: { nivel: 'basico', jogo: 7, caso: 'mo.inventor.divisao-euclidiana.basic.3' },
       pontos: 4,
       enunciado:
         'No número 3■52, o ■ é um algarismo. O número é divisível por 3, mas não é divisível por 9. Que valores o ■ pode ter?',
@@ -514,6 +526,7 @@ export const ADAPTADO_CANGURU_B: ProvaDoInventor = {
     {
       tema: 'Dois sinais na linha do tempo',
       aula: 31,
+      treino: { nivel: 'basico', jogo: 10, caso: 'mo.inventor.ciclo.basic.3' },
       pontos: 4,
       enunciado:
         'Dois sinais acenderam juntos agora. Um acende a cada 6 minutos, e o outro, a cada 8 minutos. Daqui a quantos minutos eles acendem juntos de novo?',
@@ -540,6 +553,7 @@ export const ADAPTADO_CANGURU_B: ProvaDoInventor = {
     {
       tema: 'Pior caso com duas condições',
       aula: 15,
+      treino: { nivel: 'avancado', jogo: 5, caso: 'mo.inventor.gavetas.advanced.4' },
       pontos: 5,
       enunciado:
         'Uma gaveta tem 6 meias azuis, 8 pretas e 10 brancas. No escuro, quantas meias é preciso tirar para garantir pelo menos 2 brancas e 1 preta?',
@@ -568,65 +582,68 @@ export const ADAPTADO_CANGURU_B: ProvaDoInventor = {
     {
       tema: 'Tabela de possibilidades',
       aula: 17,
+      treino: { nivel: 'basico', jogo: 14, caso: 'mo.inventor.fila.basic.4' },
       pontos: 5,
       enunciado:
-        'Ana, Beto, Caio e Duda fazem, cada um, um esporte diferente: natação, judô, vôlei ou xadrez. Use as pistas do quadro. Quem faz judô?',
+        'Os times Azul, Verde, Rosa e Roxo treinam, cada um, um esporte diferente: natação, judô, vôlei ou xadrez. Use as pistas do quadro. Que time treina judô?',
       figura: {
         desenho: 'inb-tabela-logica',
         titulo: 'As pistas e a tabela',
         descricao:
-          'Uma tabela vazia com Ana, Beto, Caio e Duda nas linhas e natação, judô, vôlei e xadrez nas colunas. Pistas: 1. Ana não faz judô nem joga xadrez. 2. Beto não faz judô. 3. Caio faz um esporte na piscina.',
+          'Uma tabela vazia com os times Azul, Verde, Rosa e Roxo nas linhas e natação, judô, vôlei e xadrez nas colunas. Pistas: 1. Azul não faz judô nem joga xadrez. 2. Verde não faz judô. 3. Rosa faz um esporte na piscina.',
         valores: {
-          nomes: ['Ana', 'Beto', 'Caio', 'Duda'],
+          nomes: ['Azul', 'Verde', 'Rosa', 'Roxo'],
           esportes: ['natação', 'judô', 'vôlei', 'xadrez'],
           pistas: [
-            '1. Ana não faz judô',
+            '1. Azul não faz judô',
             'nem joga xadrez.',
-            '2. Beto não faz judô.',
-            '3. Caio faz um esporte',
+            '2. Verde não faz judô.',
+            '3. Rosa faz um esporte',
             'na piscina.',
           ],
         },
       },
-      alternativas: ['Ana', 'Beto', 'Não dá para saber', 'Caio', 'Duda'],
+      alternativas: ['Azul', 'Verde', 'Não dá para saber', 'Rosa', 'Roxo'],
       certa: 4,
       porques: {
-        0: 'A pista 1 tira o judô da Ana.',
-        1: 'A pista 2 tira o judô do Beto.',
-        2: 'Dá, sim. As pistas não falam da Duda, mas a tabela fecha cada esporte.',
-        3: 'Caio faz o esporte da piscina: natação.',
+        0: 'A pista 1 tira o judô do time Azul.',
+        1: 'A pista 2 tira o judô do time Verde.',
+        2: 'Dá, sim. As pistas não falam do time Roxo, mas a tabela fecha cada esporte.',
+        3: 'O time Rosa faz o esporte da piscina: natação.',
       },
       comoPensar:
-        'Pela pista 3, Caio faz natação. A Ana não faz judô nem xadrez, e a natação já é do Caio: ela joga vôlei. O Beto não faz judô: sobra o xadrez para ele. O judô fica com a Duda.',
+        'Pela pista 3, o Rosa faz natação. O Azul não faz judô nem xadrez, e a natação já é do Rosa: ele joga vôlei. O Verde não faz judô: sobra o xadrez para ele. O judô fica com o time Roxo.',
     },
     {
       tema: 'Padrão: dos casos à expressão',
       aula: 9,
+      treino: { nivel: 'basico', jogo: 11, caso: 'padroes-1#6' },
       pontos: 5,
       enunciado:
-        'Rui faz quadrados em fila com palitos: 1 quadrado usa 4 palitos, 2 quadrados usam 7, e 3 usam 10. Quantos palitos são necessários para 25 quadrados em fila?',
+        'As bordas são feitas de quadradinhos: a 1ª figura usa 8, a 2ª usa 12 e a 3ª usa 16. Quantos quadradinhos usa a 25ª figura?',
       figura: {
-        desenho: 'inb-palitos',
-        titulo: 'Quadrados de palitos',
+        desenho: 'coe-bordas',
+        titulo: 'As bordas de quadradinhos',
         descricao:
-          'Três filas de quadrados de palitos: 1 quadrado com 4 palitos, 2 quadrados com 7 palitos e 3 quadrados com 10 palitos. Ao lado: 25 quadrados, ?.',
-        valores: { casos: [1, 2, 3], pergunta: '25 quadrados: ?' },
+          'Três bordas de quadrado feitas de quadradinhos, vazias por dentro: a 1ª figura tem 3 quadradinhos de lado, a 2ª tem 4 e a 3ª tem 5. Depois, reticências e a pergunta: 25ª figura, quantos quadradinhos?',
+        valores: { mostra: 3, legenda: '25ª figura: quantos quadradinhos?' },
       },
-      alternativas: ['100', '76', '75', '79', '50'],
+      alternativas: ['100', '104', '200', '108', '729'],
       certa: 1,
       porques: {
-        0: 'Contou 4 palitos para cada quadrado. Quadrados vizinhos dividem um palito.',
-        2: 'Contou 3 palitos por quadrado, mas esqueceu o primeiro palito da esquerda.',
-        3: 'Contou o primeiro quadrado duas vezes: 4 palitos e mais 3.',
-        4: 'Contou só os palitos de cima e de baixo. Faltam os de pé.',
+        0: 'Fez 4 × 25. A 1ª figura já tem 8 quadradinhos, não 4.',
+        2: 'Fez 8 × 25. Cada figura ganha 4 quadradinhos, não 8.',
+        3: 'Fez 4 lados de 27 e contou cada canto duas vezes.',
+        4: '729 é o quadrado cheio, de 27 por 27. A figura é só a borda.',
       },
       comoPensar:
-        'Monte a tabela: 1 → 4, 2 → 7, 3 → 10. Cada quadrado novo usa 3 palitos. O primeiro precisa ainda do palito da esquerda: 1 + 3 × 25 = 76. Confira: 25 em cima, 25 embaixo e 26 de pé, 76.',
-      simbolos: 'quadrados n → 3 × n + 1 palitos; 3 × 25 + 1 = 76',
+        'A 1ª figura tem 3 quadradinhos de lado; a 2ª, 4; a 3ª, 5. A 25ª tem 27. Em cada lado, conte até antes do próximo canto: 26. São 4 lados: 4 × 26 = 104. Confira na 1ª: 4 × 2 = 8. Outro jeito: do 8 são mais 24 saltos de 4, e 8 + 96 = 104.',
+      simbolos: 'figura n → 4 × (n + 1) quadradinhos; 4 × 26 = 104',
     },
     {
       tema: 'Procurar o maior com tabela',
       aula: 32,
+      treino: { nivel: 'basico', jogo: 17, caso: 'medidas-recuperacao-2#2' },
       pontos: 5,
       enunciado:
         'Uma cantina vende 60 lanches por dia, a 8 reais cada. A cada 1 real a mais no preço, vende 5 lanches a menos. Qual é a maior arrecadação possível?',
@@ -655,6 +672,7 @@ export const ADAPTADO_CANGURU_B: ProvaDoInventor = {
     {
       tema: 'Planificação do cubo',
       aula: 13,
+      treino: { nivel: 'basico', jogo: 25, caso: 'mo.inventor.oficina-pecas.basic#1' },
       pontos: 5,
       enunciado:
         'A planificação é dobrada e forma um cubo. Que figura fica na face oposta à da estrela?',
@@ -679,6 +697,7 @@ export const ADAPTADO_CANGURU_B: ProvaDoInventor = {
     {
       tema: 'Código com pistas',
       aula: 19,
+      treino: { nivel: 'basico', jogo: 5, caso: 'mo.inventor.contagem.basic.3' },
       pontos: 5,
       enunciado:
         'A senha do cadeado tem 3 algarismos e segue as três pistas do cartão. Qual é a senha?',
@@ -712,6 +731,7 @@ export const ADAPTADO_CANGURU_B: ProvaDoInventor = {
     {
       tema: 'Soma dos ângulos pela decomposição em triângulos',
       aula: 26,
+      treino: { nivel: 'basico', jogo: 18, caso: 'mo.inventor.poligonos.basic.3' },
       pontos: 5,
       enunciado:
         'Num pentágono, quatro ângulos medem 100°, 120°, 95° e 115°. Quanto mede o quinto ângulo?',
@@ -736,6 +756,7 @@ export const ADAPTADO_CANGURU_B: ProvaDoInventor = {
     {
       tema: 'Cubo pintado 3 × 3 × 3',
       aula: 13,
+      treino: { nivel: 'basico', jogo: 25, caso: 'mo.inventor.oficina-pecas.basic#3' },
       pontos: 5,
       enunciado:
         'Um cubo 3 × 3 × 3, feito de 27 cubinhos, foi pintado por fora, menos a base, que estava no chão. Quantos cubinhos ficaram com exatamente uma face pintada?',
@@ -763,6 +784,7 @@ export const ADAPTADO_CANGURU_B: ProvaDoInventor = {
     {
       tema: 'Dominós e cores',
       aula: 6,
+      treino: { nivel: 'basico', jogo: 8, caso: 'mo.inventor.paridade.basic.3' },
       pontos: 5,
       enunciado:
         'O tabuleiro 6 × 6, pintado como o de xadrez, perdeu 4 casas pretas. Cada dominó cobre duas casas vizinhas. No máximo, quantos dominós cabem nele, sem sobrepor?',
@@ -795,6 +817,7 @@ export const ADAPTADO_CANGURU_B: ProvaDoInventor = {
     {
       tema: 'Ciclos longos',
       aula: 25,
+      treino: { nivel: 'basico', jogo: 7, caso: 'mo.inventor.divisao-euclidiana.basic.4' },
       pontos: 5,
       enunciado:
         'Uma sequência repete sempre o bloco 3, 1, 4, 1, 5: 3, 1, 4, 1, 5, 3, 1, 4, … Qual é a soma dos 102 primeiros números?',

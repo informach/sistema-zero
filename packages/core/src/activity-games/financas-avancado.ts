@@ -5,7 +5,7 @@ export const JOGOS_AVANCADOS = [
   { name: 'Mercadinho', scene: 'A cesta do piquenique' },
   { name: 'De volta pra casa', scene: 'A viagem de volta' },
   { name: 'Cartão e saldo', scene: 'O cartão do suco' },
-  { name: 'Na mochila', scene: 'O passeio de Lia' },
+  { name: 'Na mochila', scene: 'O passeio da Debinha' },
   { name: 'Duas barracas', scene: 'O preço da entrega' },
   { name: 'Os pacotes', scene: 'Maçãs para repartir' },
   { name: 'Cofrinho da bola', scene: 'Falta pouco!' },
@@ -30,7 +30,7 @@ export const PARADAS_AVANCADAS = PARADAS_FINANCEIRAS.map((stop, i) => ({
       'Mostre com fichas o que faltou ou sobrou.',
       'Peça para mostrar quanto ficou livre para o lanche.',
       'Acompanhem as fichas da conta até a loja.',
-      'O que falta na mochila de Lia?',
+      'O que falta na mochila da Debinha?',
       'Juntem a entrega ao preço de cada suco.',
       'Contem os pacotes inteiros e incluam uma entrega.',
       'Montem grupos de duas fichas até a meta.',
@@ -39,7 +39,7 @@ export const PARADAS_AVANCADAS = PARADAS_FINANCEIRAS.map((stop, i) => ({
       'Mostre na linha qual caixa abre a tempo.',
       'Vejam se as fichas estarão disponíveis no dia certo.',
       'Compare a data prometida com o dia da festa.',
-      'Quem recebeu as fichas de Lia?',
+      'Quem recebeu as fichas da Debinha?',
       'Usem duas fileiras para mostrar dois resultados possíveis.',
       'Mostre quem ficou com a ação e quem recebeu as fichas.',
       'Compare um valor combinado com dois resultados possíveis.',
@@ -74,7 +74,7 @@ export const PAGINAS_AVANCADAS: Readonly<Record<number, FaiscaPagina>> = {
     observar: ['Quanto sobra para brincar?', 'Consegue explicar a escolha usando o desenho?'],
   },
   '3': {
-    fala: 'Lia tem um cartão de débito. A conta está vazia.',
+    fala: 'Debinha tem um cartão de débito. A conta está vazia.',
     rodadas: [
       'Passe o cartão para tentar comprar o suco.',
       'Pague o suco com o cartão.',
@@ -87,14 +87,14 @@ export const PAGINAS_AVANCADAS: Readonly<Record<number, FaiscaPagina>> = {
     observar: ['Quanto falta para o bolo?', 'Consegue explicar a escolha usando o desenho?'],
   },
   '4': {
-    fala: 'Lia já tem uma capa. Ela quer uma bola.',
+    fala: 'Debinha já tem uma capa. Ela quer uma bola.',
     rodadas: [
-      'Descubra se Lia já guardou o preço da bola.',
-      'Abra as pistas do material que Lia ganhou.',
+      'Descubra se Debinha já guardou o preço da bola.',
+      'Abra as pistas do material que Debinha ganhou.',
       'Abra as pistas da saída da escola.',
     ],
     ajudar: [
-      'Veja as pistas de Lia antes de escolher.',
+      'Veja as pistas da Debinha antes de escolher.',
       'Convide a criança a prever e conferir com as peças.',
     ],
     observar: [
@@ -137,16 +137,16 @@ export const PAGINAS_AVANCADAS: Readonly<Record<number, FaiscaPagina>> = {
   '7': {
     fala: 'Já temos quatro fichas para a bola.',
     rodadas: [
-      'Guarde um cartão de duas fichas.',
-      'Complete a fileira com cartões de duas fichas.',
-      'Complete o pote, duas fichas por vez.',
+      'Guarde mais duas fichas no cofrinho da bola.',
+      'Complete a fileira. Entram duas fichas de cada vez.',
+      'Complete o cofrinho. Entram duas fichas de cada vez.',
     ],
     ajudar: [
-      'Cada cartão acrescenta duas fichas à fileira.',
+      'Cada vez entram duas fichas na fileira.',
       'Convide a criança a prever e conferir com as peças.',
     ],
     observar: [
-      'Quantos cartões de duas você usou?',
+      'Quantas vezes você guardou duas fichas?',
       'Consegue explicar a escolha usando o desenho?',
     ],
   },
@@ -166,7 +166,7 @@ export const PAGINAS_AVANCADAS: Readonly<Record<number, FaiscaPagina>> = {
   '9': {
     fala: 'Há sete fichas. A bola custa duas.',
     rodadas: [
-      'Use quatro no suco e guarde duas no porquinho.',
+      'Use quatro no suco e guarde duas no cofrinho.',
       'Use quatro no suco e guarde duas para depois.',
       'Use três no pão e guarde duas para amanhã.',
     ],
@@ -180,11 +180,11 @@ export const PAGINAS_AVANCADAS: Readonly<Record<number, FaiscaPagina>> = {
     ],
   },
   '10': {
-    fala: 'A caixa B devolve mais. A festa é na rodada dois.',
+    fala: 'A caixa B devolve mais. A festa é daqui a dois dias.',
     rodadas: [
-      'Teste as duas caixas até a festa.',
-      'Teste outra vez. Quais abrem até a festa?',
-      'Veja os prazos e as fichas das caixas.',
+      'Toque nas duas caixas. Veja o dia em que cada uma abre.',
+      'Toque nas duas caixas outra vez.',
+      'Veja o dia e as fichas de cada caixa.',
     ],
     ajudar: [
       'A bandeira marca a hora em que você precisa das fichas.',
@@ -196,39 +196,39 @@ export const PAGINAS_AVANCADAS: Readonly<Record<number, FaiscaPagina>> = {
     ],
   },
   '11': {
-    fala: 'Uma caixa abre hoje. Outra, daqui a três rodadas.',
+    fala: 'Uma caixa abre hoje. A outra abre daqui a três dias.',
     rodadas: [
-      'Teste as duas caixas para a quarta rodada.',
-      'Confira quais abrem até a segunda rodada.',
-      'Teste as caixas para a segunda rodada.',
+      'Precisamos das fichas daqui a quatro dias. Toque nas duas caixas.',
+      'Toque nas duas caixas. Veja quais abrem até lá.',
+      'Precisamos das fichas daqui a dois dias. Toque nas duas caixas.',
     ],
     ajudar: [
       'A bandeira marca a hora em que você precisa das fichas.',
       'Convide a criança a prever e conferir com as peças.',
     ],
     observar: [
-      'Quantas fichas estão livres nessa rodada?',
+      'Quantas fichas dá para usar daqui a dois dias?',
       'Consegue explicar a escolha usando o desenho?',
     ],
   },
   '12': {
-    fala: 'Dois empréstimos começam com quatro fichas cada.',
+    fala: 'Quem empresta fica sem as fichas por um tempo. No dia combinado, elas voltam com mais uma.',
     rodadas: [
-      'Abra os cartões dos dois combinados.',
-      'Compare as duas datas de devolução.',
-      'Confira quanto volta e quando.',
+      'Toque nos dois combinados e veja o dia de cada um.',
+      'Toque nos dois combinados. Veja o dia em que cada um devolve.',
+      'Veja quantas fichas voltam e em que dia.',
     ],
     ajudar: [
       'Confira a data que cada um combinou para devolver.',
       'Convide a criança a prever e conferir com as peças.',
     ],
     observar: [
-      'Qual promete devolver mais até a quarta rodada?',
+      'Qual papel promete devolver mais fichas em até quatro dias?',
       'Consegue explicar a escolha usando o desenho?',
     ],
   },
   '13': {
-    fala: 'Lia emprestou fichas ao governo num título público.',
+    fala: 'O governo cuida da rua, da escola e do hospital. Para fazer uma ponte, ele pede fichas emprestadas.',
     rodadas: [
       'Siga a seta do título e veja quem recebeu.',
       'Leve a ficha a quem pediu desta vez.',
@@ -239,12 +239,12 @@ export const PAGINAS_AVANCADAS: Readonly<Record<number, FaiscaPagina>> = {
       'Convide a criança a prever e conferir com as peças.',
     ],
     observar: [
-      'Quem deve devolver as fichas a Lia?',
+      'Quem deve devolver as fichas para Debinha?',
       'Consegue explicar a escolha usando o desenho?',
     ],
   },
   '14': {
-    fala: 'Uma ação é um pedacinho de uma empresa.',
+    fala: 'A padaria foi dividida em pedacinhos iguais. Debinha comprou um. Esse pedacinho se chama ação.',
     rodadas: [
       'Teste dois caminhos para a ação de cinco.',
       'Veja o preço de hoje e teste o que pode vir depois.',
@@ -260,7 +260,7 @@ export const PAGINAS_AVANCADAS: Readonly<Record<number, FaiscaPagina>> = {
     ],
   },
   '15': {
-    fala: 'Na bolsa, Lia compra uma ação de Léo.',
+    fala: 'Esta bolsa não é de carregar. É o lugar onde as pessoas compram e vendem ações.',
     rodadas: [
       'Faça a troca e veja o novo preço.',
       'Troque a ação e confira a nova etiqueta.',
@@ -276,9 +276,9 @@ export const PAGINAS_AVANCADAS: Readonly<Record<number, FaiscaPagina>> = {
     ],
   },
   '16': {
-    fala: 'Emprestar tem um combinado. Participar é virar sócio.',
+    fala: 'Quem empresta recebe de volta. Quem compra um pedacinho da padaria vira dono junto.',
     rodadas: [
-      'Teste os dois caminhos da participação.',
+      'A ação custou cinco. Teste os dois caminhos dela.',
       'Compare o caminho de três e o de sete.',
       'Veja o valor combinado e os dois caminhos da ação.',
     ],

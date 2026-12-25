@@ -4,13 +4,56 @@
 
 Todo o ensino necessário está nos roteiros integrais dos vídeos. A apostila é apoio visual para relembrar, consultar e fixar. A prática principal acontece nas atividades interativas do computador. Os cadernos de atividades, resoluções e simulados em PDF/Word são apoios opcionais; podem ser impressos para uma prática adicional. A conclusão da trilha não exige impressão nem escrita em papel.
 
-As bibliotecas contêm atividades nativas, com resposta, pistas, correção e rubricas. A composição conserva 622 atividades do acervo, sendo 311 laboratórios, e acrescenta 2169 atividades autorais e 21 oficinas novas de peças. Dentro das atividades autorais, 12 tarefas do Faísca agora usam montagem manipulável antes da pergunta de contagem. Isso representa duas evidências: organizar e contar. O motor aceita qualquer organização geometricamente válida, sem impor uma ordem arbitrária entre peças equivalentes.
+As bibliotecas contêm atividades nativas, com resposta, pistas, correção e rubricas. Em 25/12/2026 a composição tem 2.787 atividades nos três níveis das sete faixas: 570 do acervo, sendo 292 laboratórios, 2.202 autorais e 15 oficinas de peças (Construtor em diante). No Faísca e no Explorador são os jogos próprios da faixa, com 13 e 32 por nível. A contagem por biblioteca sai de `producao/indice-de-atividades.py`, que refaz `pesquisa/indice-atividades.json` e `pesquisa/resumo-bibliotecas.json`; rode depois de `producao/preparar-cadastro.py`. Nas oficinas, o motor aceita qualquer organização geometricamente válida, sem impor uma ordem arbitrária entre peças equivalentes.
 
 O painel **Minha representação com peças** oferece círculos, quadrados, triângulos, estrelas, sol e lua, com cores, toque, teclado, giro, arrasto e desfazer. É um apoio autoral: não resolve o problema nem atribui correção pela aparência do desenho. O rascunho permanece no aparelho. Nas justificativas, a pessoa pode incluir a descrição de sua representação no registro enviado. As montagens do motor de peças e as respostas da atividade seguem o mecanismo persistido da plataforma. As representações auxiliares ficam desligadas nas tentativas reservadas.
 
 ## Receita visual aplicada
 
-O gerador usa diretamente [visual.ts](../recursos/caderno-visual/visual.ts) e a [receita de capa e seções](../recursos/caderno-visual/README.md): `capaHtml`, `cssDoCaderno`, `cabecalho`, `caixa`, `passo`, `nota`, `entrega`, `icone` e `rodape`. A capa conserva arte superior, painel, pílula, título em duas cores e marca canônica. O nome do material é Apostila do curso, porque a preparação não é um projeto de jogo. As marcas adultas usam os arquivos canônicos correspondentes, sem recolorir.
+**Faísca e Explorador têm o Caderno da família** (`materiais/caderno-da-familia.pdf`), no lugar dos cadernos antigos de atividades e resoluções. É uma página por jogo, com a foto de cada rodada, a pergunta, a dica, como ajudar, o que observar e as respostas. Ele é material da área da família: não vai anexado nas aulas. Mudou um jogo, uma pergunta ou uma resposta dessas duas bibliotecas? Refaça o caderno, com a bancada no ar (`packages/community-kids/qa/bibliotecas/`):
+
+```bash
+cd docs/aulas-interativas-tecnico/matematica-olimpica/producao/caderno-da-familia
+BANCADA=http://127.0.0.1:5311 node fotos.mjs faisca/matematica/basico 4.3   # só as rodadas mexidas (ou 1-13)
+bun gerar.ts faisca explorador        # textos vêm dos manifestos e do Core
+python imprimir.py faisca explorador  # reprova página que passa do rodapé
+```
+
+A solução escrita das rodadas em que o Zappy só comemora fica em `complementos.ts`, e ela se confere pela configuração da rodada.
+
+**Do Construtor ao Realizador há o Caderno de desafios e as Resoluções** (`materiais/atividades.*` e `materiais/resolucoes.*`, em PDF e Word). É uma página por jogo, com o mesmo número e nome da biblioteca, as três rodadas, o desenho da tela, espaço para resolver e outro caso. As perguntas e as respostas saem dos mesmos arquivos da biblioteca (`mapa-<nivel>.json` e `importacao/`). Mudou um jogo dessas faixas? Refaça o caderno, com a bancada no ar:
+
+```bash
+D=docs/aulas-interativas-tecnico/matematica-olimpica/producao/caderno-de-desafios
+BANCADA=http://127.0.0.1:5311 node $D/fotos.mjs construtor/matematica/basico 5.1 7.3   # só as rodadas mexidas
+bun $D/gerar.ts construtor          # avisa a rodada que precisa da foto de outro caso (--pedidos)
+python $D/imprimir.py construtor    # PDF; reprova página que passa do rodapé
+python $D/word.py construtor        # Word; mede no Word instalado e mantém um jogo por página
+```
+
+`no-papel.json` guarda o que muda ao sair da tela: botões que não vão para a foto, desenhos que mostram só o começo de uma ferramenta (e por isso não vão) e as rodadas de montagem livre reescritas com números fixos.
+
+**As apostilas do Explorador, da família e de quem ensina** (`materiais/apostila.pdf` e `.docx`) têm gerador próprio. São duas páginas por aula, com os números, os desenhos e os exemplos do vídeo. A do Explorador traz a explicação, um engano comum, três perguntas e as respostas no fim: a criança lê e resolve sozinha. As dos adultos trazem a história da aula, as três ideias, dois casos para decidir e um quadro para a semana. O texto e os desenhos ficam em `aulas/*.ts`, escritos a partir do `curso-editorial.json`, dos roteiros e dos storyboards. Mudou uma aula desses três cursos? Corrija a página dela e refaça:
+
+```bash
+A=docs/aulas-interativas-tecnico/matematica-olimpica/producao/apostilas
+bun $A/gerar.ts explorador          # ou familia, professores
+python $A/imprimir.py explorador    # PDF, capa e fotos dos desenhos; não grava se algo passar da página ou encostar
+python $A/word.py explorador        # Word; mede no Word instalado e mantém a mesma numeração do PDF
+```
+
+Depois de imprimir, olhe todas as páginas. A conferência automática pega texto fora da página, desenho pequeno e linha sobre texto, mas não pega um desenho errado.
+
+**Regras das provas citadas nas apostilas** (consulta em 25/12/2026, nos sites oficiais; o regulamento de 2027 não apareceu em nenhum dos dois). Quando sair um regulamento novo, confira estes números e troque o ano no texto das aulas 7 (família) e 6 (quem ensina):
+
+| O que a apostila diz | Fonte |
+| --- | --- |
+| OBMEP, primeira fase: 20 questões de múltipla escolha, 2 h 30 min, sem celular | [regulamento da 21ª OBMEP, 2026](https://obmep.org.br/docs/2026/21a_OBMEP_REGULAMENTO-2.pdf), itens 4.1.1, 4.2.2 e 4.4.14 |
+| OBMEP, segunda fase: discursiva, 6 questões, 3 h, sem calculadora nem celular | o mesmo regulamento, itens 5.1.1, 5.2.7 e 5.4.5 |
+| Cada escola classifica um número limitado de alunos por nível, pelas notas | o mesmo regulamento, itens 4.6 e 4.7 |
+| OBMEP Mirim: 15 questões de múltipla escolha, 1 h 30 min nas duas fases, sem aparelho eletrônico | [regulamento da 5ª Olimpíada Mirim, 2026](https://olimpiadamirim.obmep.org.br/regulamento), itens 7.1, 9.4, 9.7, 12.5 e 12.7 |
+
+As outras apostilas e os simulados usam o gerador comum. Ele usa diretamente [visual.ts](../recursos/caderno-visual/visual.ts) e a [receita de capa e seções](../recursos/caderno-visual/README.md): `capaHtml`, `cssDoCaderno`, `cabecalho`, `caixa`, `passo`, `nota`, `entrega`, `icone` e `rodape`. A capa conserva arte superior, painel, pílula, título em duas cores e marca canônica. O nome do material é Apostila do curso, porque a preparação não é um projeto de jogo. As marcas adultas usam os arquivos canônicos correspondentes, sem recolorir.
 
 A adaptação por perfil altera densidade, fonte, apoio visual, mediação e forma de resposta. Faísca tem ilustração dominante e comando curto. Nas faixas seguintes, diagramas conectam casos, registros e relações. No Realizador, a apresentação e o tratamento são adultos. [Didática por perfil](PERFIS-E-DIDATICA.md), [continuidade dos personagens](IDENTIDADE-E-PERSONAGENS.md).
 

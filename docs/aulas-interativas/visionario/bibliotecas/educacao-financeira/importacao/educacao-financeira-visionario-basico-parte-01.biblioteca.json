@@ -8,7 +8,12 @@
     "slug": "educacao-financeira-visionario-basico",
     "title": "Educação financeira • Visionário • Básico",
     "description": "Autoria Sistema Zero. Preparação e retomadas com dificuldade relativa à faixa. Importação cria rascunhos; publicação é uma etapa distinta.",
-    "curriculumFramework": null
+    "curriculumFramework": null,
+    "learner": {
+      "title": "Meu Dinheiro, Minhas Regras",
+      "invitation": "Festival, viagem e cineclube: decida com números, e não na pressão.",
+      "label": "Educação financeira · 1 de 3"
+    }
   },
   "activities": [
     {

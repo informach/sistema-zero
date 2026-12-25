@@ -586,10 +586,10 @@ const agruparConfig = z
 const agruparPlay = z
   .strictObject({
     mechanic: z.literal('agrupar'),
-    /** R1: as caixas abertas (os bolinhos vão para a mesa) e os soltos postos na mesa. */
+    /** R1: as caixas abertas (os biscoitos vão para a mesa) e os soltos postos na mesa. */
     abertas: z.array(xint(0, 5)).max(6).refine(xunique).readonly(),
     soltos: z.boolean(),
-    /** R1: quantos bolinhos em cada prato. */
+    /** R1: quantos biscoitos em cada prato. */
     pratos: z.array(xint(0, 9)).max(8).readonly(),
     /** R2: as fileiras contadas, na ordem do toque. */
     contadas: z.array(xint(0, 7)).max(8).refine(xunique).readonly(),
@@ -616,7 +616,7 @@ const agruparSolution = z
 type AgruparConfig = z.infer<typeof agruparConfig>
 type AgruparPlay = z.infer<typeof agruparPlay>
 
-/** R1: quantos bolinhos há ao todo (a etapa 1, pública: o contador acende ao chegar). */
+/** R1: quantos biscoitos há ao todo (a etapa 1, pública: o contador acende ao chegar). */
 export const agruparTotal = (config: AgruparConfig) =>
   (config.caixas ?? 0) * (config.porCaixa ?? 0) + (config.soltos ?? 0)
 /** R1: quantos já saíram das caixas (mesa + pratos). */
@@ -666,7 +666,7 @@ const agrupar = defineExplorador(
         config.stage === 'objeto' &&
         (config.pratos ?? 0) * (config.prato ?? 0) < agruparTotal(config)
       )
-        return [['pratos'], 'Os pratos não levam todos os bolinhos.']
+        return [['pratos'], 'Os pratos não levam todos os biscoitos.']
       return null
     },
     solutionIssue(config, solution) {
@@ -697,7 +697,7 @@ const agrupar = defineExplorador(
         if (play.abertas.some((i) => i >= (config.caixas ?? 0))) return 'Caixa desconhecida.'
         if (play.pratos.length !== (config.pratos ?? 0)) return 'Um número para cada prato.'
         if (play.pratos.some((n) => n > (config.prato ?? 0))) return 'O prato não leva tantos.'
-        if (soma(play.pratos) > agruparContei(config, play)) return 'Mais bolinhos do que na mesa.'
+        if (soma(play.pratos) > agruparContei(config, play)) return 'Mais biscoitos do que na mesa.'
         return null
       }
       if (config.stage === 'desenho')

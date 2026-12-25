@@ -7,56 +7,16 @@
       "titulo": "Escolhas e senhas",
       "rodadas": [
         [
-          {
-            "chave": "contagem-casos-1",
-            "etapa": 1,
-            "caso": 0,
-            "transferencia": false
-          },
-          {
-            "chave": "contagem-casos-1",
-            "etapa": 2,
-            "caso": 1,
-            "transferencia": false
-          },
-          {
-            "chave": "contagem-casos-1",
-            "etapa": 3,
-            "caso": 2,
-            "transferencia": false
-          },
-          {
-            "chave": "contagem-casos-1",
-            "etapa": 4,
-            "caso": 3,
-            "transferencia": false
-          },
-          {
-            "chave": "contagem-casos-1",
-            "etapa": 5,
-            "caso": 4,
-            "transferencia": false
-          },
-          {
-            "chave": "contagem-casos-1",
-            "etapa": 6,
-            "caso": 5,
-            "transferencia": false
-          },
-          {
-            "chave": "contagem-casos-1",
-            "etapa": 7,
-            "caso": 6,
-            "transferencia": false
-          }
+          { "chave": "contagem-casos-1", "etapa": 1, "caso": 0, "transferencia": false },
+          { "chave": "contagem-casos-1", "etapa": 2, "caso": 1, "transferencia": false },
+          { "chave": "contagem-casos-1", "etapa": 3, "caso": 2, "transferencia": false },
+          { "chave": "contagem-casos-1", "etapa": 4, "caso": 3, "transferencia": false },
+          { "chave": "contagem-casos-1", "etapa": 5, "caso": 4, "transferencia": false },
+          { "chave": "contagem-casos-1", "etapa": 6, "caso": 5, "transferencia": false },
+          { "chave": "contagem-casos-1", "etapa": 7, "caso": 6, "transferencia": false }
         ],
         [
-          {
-            "chave": "contagem-casos-1",
-            "etapa": 8,
-            "caso": 7,
-            "transferencia": false
-          },
+          { "chave": "contagem-casos-1", "etapa": 8, "caso": 7, "transferencia": false },
           {
             "chave": "mo.arquiteto.contagem.intermediate.1",
             "etapa": 1,
@@ -152,68 +112,18 @@
       "titulo": "Equipes e caminhos",
       "rodadas": [
         [
-          {
-            "chave": "contagem-casos-4",
-            "etapa": 1,
-            "caso": 22,
-            "transferencia": false
-          },
-          {
-            "chave": "contagem-casos-4",
-            "etapa": 2,
-            "caso": 23,
-            "transferencia": false
-          },
-          {
-            "chave": "contagem-casos-4",
-            "etapa": 3,
-            "caso": 24,
-            "transferencia": false
-          },
-          {
-            "chave": "contagem-casos-4",
-            "etapa": 4,
-            "caso": 25,
-            "transferencia": false
-          },
-          {
-            "chave": "contagem-casos-4",
-            "etapa": 5,
-            "caso": 26,
-            "transferencia": false
-          },
-          {
-            "chave": "contagem-casos-4",
-            "etapa": 6,
-            "caso": 27,
-            "transferencia": false
-          },
-          {
-            "chave": "contagem-casos-4",
-            "etapa": 7,
-            "caso": 28,
-            "transferencia": false
-          }
+          { "chave": "contagem-casos-4", "etapa": 1, "caso": 22, "transferencia": false },
+          { "chave": "contagem-casos-4", "etapa": 2, "caso": 23, "transferencia": false },
+          { "chave": "contagem-casos-4", "etapa": 3, "caso": 24, "transferencia": false },
+          { "chave": "contagem-casos-4", "etapa": 4, "caso": 25, "transferencia": false },
+          { "chave": "contagem-casos-4", "etapa": 5, "caso": 26, "transferencia": false },
+          { "chave": "contagem-casos-4", "etapa": 6, "caso": 27, "transferencia": false },
+          { "chave": "contagem-casos-4", "etapa": 7, "caso": 28, "transferencia": false }
         ],
         [
-          {
-            "chave": "contagem-casos-4",
-            "etapa": 8,
-            "caso": 29,
-            "transferencia": false
-          },
-          {
-            "chave": "contagem-casos-4",
-            "etapa": 9,
-            "caso": 30,
-            "transferencia": false
-          },
-          {
-            "chave": "contagem-casos-4",
-            "etapa": 10,
-            "caso": 31,
-            "transferencia": false
-          },
+          { "chave": "contagem-casos-4", "etapa": 8, "caso": 29, "transferencia": false },
+          { "chave": "contagem-casos-4", "etapa": 9, "caso": 30, "transferencia": false },
+          { "chave": "contagem-casos-4", "etapa": 10, "caso": 31, "transferencia": false },
           {
             "chave": "laboratorio.l12.contagem-dupla",
             "etapa": 1,
@@ -284,61 +194,21 @@
           }
         ]
       ],
-      "ponte": "Três passos para a direita e um para cima formam quantos caminhos mínimos?"
+      "ponte": "Um caminho tem 3 passos para a direita e 1 para cima. Quantos caminhos diferentes há?"
     },
     {
       "numero": 3,
       "titulo": "Grupos e chances",
       "rodadas": [
         [
-          {
-            "chave": "contagem-casos-2",
-            "etapa": 1,
-            "caso": 43,
-            "transferencia": false
-          },
-          {
-            "chave": "contagem-casos-2",
-            "etapa": 2,
-            "caso": 44,
-            "transferencia": false
-          },
-          {
-            "chave": "contagem-casos-2",
-            "etapa": 3,
-            "caso": 45,
-            "transferencia": false
-          },
-          {
-            "chave": "contagem-casos-2",
-            "etapa": 4,
-            "caso": 46,
-            "transferencia": false
-          },
-          {
-            "chave": "contagem-casos-2",
-            "etapa": 5,
-            "caso": 47,
-            "transferencia": false
-          },
-          {
-            "chave": "contagem-casos-2",
-            "etapa": 6,
-            "caso": 48,
-            "transferencia": false
-          },
-          {
-            "chave": "contagem-casos-2",
-            "etapa": 7,
-            "caso": 49,
-            "transferencia": false
-          },
-          {
-            "chave": "contagem-casos-2",
-            "etapa": 8,
-            "caso": 50,
-            "transferencia": false
-          },
+          { "chave": "contagem-casos-2", "etapa": 1, "caso": 43, "transferencia": false },
+          { "chave": "contagem-casos-2", "etapa": 2, "caso": 44, "transferencia": false },
+          { "chave": "contagem-casos-2", "etapa": 3, "caso": 45, "transferencia": false },
+          { "chave": "contagem-casos-2", "etapa": 4, "caso": 46, "transferencia": false },
+          { "chave": "contagem-casos-2", "etapa": 5, "caso": 47, "transferencia": false },
+          { "chave": "contagem-casos-2", "etapa": 6, "caso": 48, "transferencia": false },
+          { "chave": "contagem-casos-2", "etapa": 7, "caso": 49, "transferencia": false },
+          { "chave": "contagem-casos-2", "etapa": 8, "caso": 50, "transferencia": false },
           {
             "chave": "mo.arquiteto.conjuntos.intermediate.1",
             "etapa": 1,
@@ -453,81 +323,26 @@
           }
         ]
       ],
-      "ponte": "Numa urna com duas A e duas B, tirar uma A e deixá-la fora muda a chance de outra A?"
+      "ponte": "Um saco tem duas fichas A e duas B. Você tira uma A e deixa fora. A chance de sair outra A muda?"
     },
     {
       "numero": 4,
       "titulo": "Pistas e conclusões",
       "rodadas": [
         [
-          {
-            "chave": "logica-n2-1",
-            "etapa": 1,
-            "caso": 69,
-            "transferencia": false
-          },
-          {
-            "chave": "logica-n2-1",
-            "etapa": 2,
-            "caso": 70,
-            "transferencia": false
-          },
-          {
-            "chave": "logica-n2-1",
-            "etapa": 3,
-            "caso": 71,
-            "transferencia": false
-          },
-          {
-            "chave": "logica-n2-1",
-            "etapa": 4,
-            "caso": 72,
-            "transferencia": false
-          },
-          {
-            "chave": "logica-n2-1",
-            "etapa": 5,
-            "caso": 73,
-            "transferencia": false
-          },
-          {
-            "chave": "logica-n2-1",
-            "etapa": 6,
-            "caso": 74,
-            "transferencia": false
-          },
-          {
-            "chave": "logica-n2-1",
-            "etapa": 7,
-            "caso": 75,
-            "transferencia": false
-          },
-          {
-            "chave": "logica-n2-1",
-            "etapa": 8,
-            "caso": 76,
-            "transferencia": false
-          },
-          {
-            "chave": "logica-n2-recuperacao-1",
-            "etapa": 1,
-            "caso": 77,
-            "transferencia": false
-          },
-          {
-            "chave": "logica-n2-recuperacao-1",
-            "etapa": 2,
-            "caso": 78,
-            "transferencia": false
-          }
+          { "chave": "logica-n2-1", "etapa": 1, "caso": 69, "transferencia": false },
+          { "chave": "logica-n2-1", "etapa": 2, "caso": 70, "transferencia": false },
+          { "chave": "logica-n2-1", "etapa": 3, "caso": 71, "transferencia": false },
+          { "chave": "logica-n2-1", "etapa": 4, "caso": 72, "transferencia": false },
+          { "chave": "logica-n2-1", "etapa": 5, "caso": 73, "transferencia": false },
+          { "chave": "logica-n2-1", "etapa": 6, "caso": 74, "transferencia": false },
+          { "chave": "logica-n2-1", "etapa": 7, "caso": 75, "transferencia": false },
+          { "chave": "logica-n2-1", "etapa": 8, "caso": 76, "transferencia": false },
+          { "chave": "logica-n2-recuperacao-1", "etapa": 1, "caso": 77, "transferencia": false },
+          { "chave": "logica-n2-recuperacao-1", "etapa": 2, "caso": 78, "transferencia": false }
         ],
         [
-          {
-            "chave": "logica-n2-recuperacao-1",
-            "etapa": 3,
-            "caso": 79,
-            "transferencia": false
-          },
+          { "chave": "logica-n2-recuperacao-1", "etapa": 3, "caso": 79, "transferencia": false },
           {
             "chave": "laboratorio.l15.quantificadores",
             "etapa": 1,
@@ -540,74 +355,19 @@
             "caso": 81,
             "transferencia": true
           },
-          {
-            "chave": "logica-n2-2",
-            "etapa": 1,
-            "caso": 82,
-            "transferencia": false
-          },
-          {
-            "chave": "logica-n2-2",
-            "etapa": 2,
-            "caso": 83,
-            "transferencia": false
-          },
-          {
-            "chave": "logica-n2-2",
-            "etapa": 3,
-            "caso": 84,
-            "transferencia": false
-          },
-          {
-            "chave": "logica-n2-2",
-            "etapa": 4,
-            "caso": 85,
-            "transferencia": false
-          },
-          {
-            "chave": "logica-n2-2",
-            "etapa": 5,
-            "caso": 86,
-            "transferencia": false
-          },
-          {
-            "chave": "logica-n2-2",
-            "etapa": 6,
-            "caso": 87,
-            "transferencia": false
-          }
+          { "chave": "logica-n2-2", "etapa": 1, "caso": 82, "transferencia": false },
+          { "chave": "logica-n2-2", "etapa": 2, "caso": 83, "transferencia": false },
+          { "chave": "logica-n2-2", "etapa": 3, "caso": 84, "transferencia": false },
+          { "chave": "logica-n2-2", "etapa": 4, "caso": 85, "transferencia": false },
+          { "chave": "logica-n2-2", "etapa": 5, "caso": 86, "transferencia": false },
+          { "chave": "logica-n2-2", "etapa": 6, "caso": 87, "transferencia": false }
         ],
         [
-          {
-            "chave": "logica-n2-2",
-            "etapa": 7,
-            "caso": 88,
-            "transferencia": false
-          },
-          {
-            "chave": "logica-n2-2",
-            "etapa": 8,
-            "caso": 89,
-            "transferencia": false
-          },
-          {
-            "chave": "logica-n2-recuperacao-2",
-            "etapa": 1,
-            "caso": 90,
-            "transferencia": false
-          },
-          {
-            "chave": "logica-n2-recuperacao-2",
-            "etapa": 2,
-            "caso": 91,
-            "transferencia": false
-          },
-          {
-            "chave": "logica-n2-recuperacao-2",
-            "etapa": 3,
-            "caso": 92,
-            "transferencia": false
-          },
+          { "chave": "logica-n2-2", "etapa": 7, "caso": 88, "transferencia": false },
+          { "chave": "logica-n2-2", "etapa": 8, "caso": 89, "transferencia": false },
+          { "chave": "logica-n2-recuperacao-2", "etapa": 1, "caso": 90, "transferencia": false },
+          { "chave": "logica-n2-recuperacao-2", "etapa": 2, "caso": 91, "transferencia": false },
+          { "chave": "logica-n2-recuperacao-2", "etapa": 3, "caso": 92, "transferencia": false },
           {
             "chave": "mo.arquiteto.logica.intermediate.1",
             "etapa": 1,
@@ -640,155 +400,45 @@
           }
         ]
       ],
-      "ponte": "Se todo A é B, um objeto B é necessariamente A?"
+      "ponte": "Todo quadrado é um retângulo. Todo retângulo é um quadrado?"
     },
     {
       "numero": 5,
       "titulo": "O que se conserva?",
       "rodadas": [
         [
-          {
-            "chave": "invariantes-1",
-            "etapa": 1,
-            "caso": 98,
-            "transferencia": false
-          },
-          {
-            "chave": "invariantes-1",
-            "etapa": 2,
-            "caso": 99,
-            "transferencia": false
-          },
-          {
-            "chave": "invariantes-1",
-            "etapa": 3,
-            "caso": 100,
-            "transferencia": false
-          },
-          {
-            "chave": "invariantes-1",
-            "etapa": 4,
-            "caso": 101,
-            "transferencia": false
-          },
-          {
-            "chave": "invariantes-1",
-            "etapa": 5,
-            "caso": 102,
-            "transferencia": false
-          },
-          {
-            "chave": "invariantes-1",
-            "etapa": 6,
-            "caso": 103,
-            "transferencia": false
-          },
-          {
-            "chave": "invariantes-1",
-            "etapa": 7,
-            "caso": 104,
-            "transferencia": false
-          },
-          {
-            "chave": "invariantes-1",
-            "etapa": 8,
-            "caso": 105,
-            "transferencia": false
-          },
-          {
-            "chave": "invariantes-recuperacao-1",
-            "etapa": 1,
-            "caso": 106,
-            "transferencia": false
-          }
+          { "chave": "invariantes-1", "etapa": 1, "caso": 98, "transferencia": false },
+          { "chave": "invariantes-1", "etapa": 2, "caso": 99, "transferencia": false },
+          { "chave": "invariantes-1", "etapa": 3, "caso": 100, "transferencia": false },
+          { "chave": "invariantes-1", "etapa": 4, "caso": 101, "transferencia": false },
+          { "chave": "invariantes-1", "etapa": 5, "caso": 102, "transferencia": false },
+          { "chave": "invariantes-1", "etapa": 6, "caso": 103, "transferencia": false },
+          { "chave": "invariantes-1", "etapa": 7, "caso": 104, "transferencia": false },
+          { "chave": "invariantes-1", "etapa": 8, "caso": 105, "transferencia": false },
+          { "chave": "invariantes-recuperacao-1", "etapa": 1, "caso": 106, "transferencia": false }
         ],
         [
-          {
-            "chave": "invariantes-recuperacao-1",
-            "etapa": 2,
-            "caso": 107,
-            "transferencia": false
-          },
-          {
-            "chave": "invariantes-recuperacao-1",
-            "etapa": 3,
-            "caso": 108,
-            "transferencia": false
-          },
+          { "chave": "invariantes-recuperacao-1", "etapa": 2, "caso": 107, "transferencia": false },
+          { "chave": "invariantes-recuperacao-1", "etapa": 3, "caso": 108, "transferencia": false },
           {
             "chave": "mo.arquiteto.paridade.intermediate.1",
             "etapa": 1,
             "caso": 109,
             "transferencia": false
           },
-          {
-            "chave": "invariantes-2",
-            "etapa": 1,
-            "caso": 110,
-            "transferencia": false
-          },
-          {
-            "chave": "invariantes-2",
-            "etapa": 2,
-            "caso": 111,
-            "transferencia": false
-          },
-          {
-            "chave": "invariantes-2",
-            "etapa": 3,
-            "caso": 112,
-            "transferencia": false
-          },
-          {
-            "chave": "invariantes-2",
-            "etapa": 4,
-            "caso": 113,
-            "transferencia": false
-          },
-          {
-            "chave": "invariantes-2",
-            "etapa": 5,
-            "caso": 114,
-            "transferencia": false
-          },
-          {
-            "chave": "invariantes-2",
-            "etapa": 6,
-            "caso": 115,
-            "transferencia": false
-          },
-          {
-            "chave": "invariantes-2",
-            "etapa": 7,
-            "caso": 116,
-            "transferencia": false
-          }
+          { "chave": "invariantes-2", "etapa": 1, "caso": 110, "transferencia": false },
+          { "chave": "invariantes-2", "etapa": 2, "caso": 111, "transferencia": false },
+          { "chave": "invariantes-2", "etapa": 3, "caso": 112, "transferencia": false },
+          { "chave": "invariantes-2", "etapa": 4, "caso": 113, "transferencia": false },
+          { "chave": "invariantes-2", "etapa": 5, "caso": 114, "transferencia": false },
+          { "chave": "invariantes-2", "etapa": 6, "caso": 115, "transferencia": false },
+          { "chave": "invariantes-2", "etapa": 7, "caso": 116, "transferencia": false }
         ],
         [
-          {
-            "chave": "invariantes-2",
-            "etapa": 8,
-            "caso": 117,
-            "transferencia": false
-          },
-          {
-            "chave": "invariantes-recuperacao-2",
-            "etapa": 1,
-            "caso": 118,
-            "transferencia": false
-          },
-          {
-            "chave": "invariantes-recuperacao-2",
-            "etapa": 2,
-            "caso": 119,
-            "transferencia": false
-          },
-          {
-            "chave": "invariantes-recuperacao-2",
-            "etapa": 3,
-            "caso": 120,
-            "transferencia": false
-          },
+          { "chave": "invariantes-2", "etapa": 8, "caso": 117, "transferencia": false },
+          { "chave": "invariantes-recuperacao-2", "etapa": 1, "caso": 118, "transferencia": false },
+          { "chave": "invariantes-recuperacao-2", "etapa": 2, "caso": 119, "transferencia": false },
+          { "chave": "invariantes-recuperacao-2", "etapa": 3, "caso": 120, "transferencia": false },
           {
             "chave": "mo.arquiteto.invariante.intermediate.1",
             "etapa": 1,
@@ -821,61 +471,21 @@
           }
         ]
       ],
-      "ponte": "Retirar ou adicionar 4 a um número ímpar pode torná-lo par?"
+      "ponte": "Você tem um número ímpar e soma ou tira 4. Ele pode virar par?"
     },
     {
       "numero": 6,
       "titulo": "Restos e divisores",
       "rodadas": [
         [
-          {
-            "chave": "restos-2",
-            "etapa": 1,
-            "caso": 126,
-            "transferencia": false
-          },
-          {
-            "chave": "restos-2",
-            "etapa": 2,
-            "caso": 127,
-            "transferencia": false
-          },
-          {
-            "chave": "restos-2",
-            "etapa": 3,
-            "caso": 128,
-            "transferencia": false
-          },
-          {
-            "chave": "restos-2",
-            "etapa": 4,
-            "caso": 129,
-            "transferencia": false
-          },
-          {
-            "chave": "restos-2",
-            "etapa": 5,
-            "caso": 130,
-            "transferencia": false
-          },
-          {
-            "chave": "restos-2",
-            "etapa": 6,
-            "caso": 131,
-            "transferencia": false
-          },
-          {
-            "chave": "restos-2",
-            "etapa": 7,
-            "caso": 132,
-            "transferencia": false
-          },
-          {
-            "chave": "restos-2",
-            "etapa": 8,
-            "caso": 133,
-            "transferencia": false
-          }
+          { "chave": "restos-2", "etapa": 1, "caso": 126, "transferencia": false },
+          { "chave": "restos-2", "etapa": 2, "caso": 127, "transferencia": false },
+          { "chave": "restos-2", "etapa": 3, "caso": 128, "transferencia": false },
+          { "chave": "restos-2", "etapa": 4, "caso": 129, "transferencia": false },
+          { "chave": "restos-2", "etapa": 5, "caso": 130, "transferencia": false },
+          { "chave": "restos-2", "etapa": 6, "caso": 131, "transferencia": false },
+          { "chave": "restos-2", "etapa": 7, "caso": 132, "transferencia": false },
+          { "chave": "restos-2", "etapa": 8, "caso": 133, "transferencia": false }
         ],
         [
           {
@@ -890,56 +500,16 @@
             "caso": 135,
             "transferencia": true
           },
-          {
-            "chave": "laboratorio.l10.restos",
-            "etapa": 1,
-            "caso": 136,
-            "transferencia": false
-          },
-          {
-            "chave": "laboratorio.l10.restos",
-            "etapa": 1,
-            "caso": 137,
-            "transferencia": true
-          },
-          {
-            "chave": "restos-recuperacao-1",
-            "etapa": 1,
-            "caso": 138,
-            "transferencia": false
-          },
-          {
-            "chave": "restos-recuperacao-1",
-            "etapa": 2,
-            "caso": 139,
-            "transferencia": false
-          },
-          {
-            "chave": "restos-recuperacao-1",
-            "etapa": 3,
-            "caso": 140,
-            "transferencia": false
-          }
+          { "chave": "laboratorio.l10.restos", "etapa": 1, "caso": 136, "transferencia": false },
+          { "chave": "laboratorio.l10.restos", "etapa": 1, "caso": 137, "transferencia": true },
+          { "chave": "restos-recuperacao-1", "etapa": 1, "caso": 138, "transferencia": false },
+          { "chave": "restos-recuperacao-1", "etapa": 2, "caso": 139, "transferencia": false },
+          { "chave": "restos-recuperacao-1", "etapa": 3, "caso": 140, "transferencia": false }
         ],
         [
-          {
-            "chave": "restos-recuperacao-2",
-            "etapa": 1,
-            "caso": 141,
-            "transferencia": false
-          },
-          {
-            "chave": "restos-recuperacao-2",
-            "etapa": 2,
-            "caso": 142,
-            "transferencia": false
-          },
-          {
-            "chave": "restos-recuperacao-2",
-            "etapa": 3,
-            "caso": 143,
-            "transferencia": false
-          },
+          { "chave": "restos-recuperacao-2", "etapa": 1, "caso": 141, "transferencia": false },
+          { "chave": "restos-recuperacao-2", "etapa": 2, "caso": 142, "transferencia": false },
+          { "chave": "restos-recuperacao-2", "etapa": 3, "caso": 143, "transferencia": false },
           {
             "chave": "mo.arquiteto.divisao-euclidiana.intermediate.1",
             "etapa": 1,
@@ -972,75 +542,25 @@
           }
         ]
       ],
-      "ponte": "Se n deixa resto 3 por 5, qual é o resto de 2n?"
+      "ponte": "Um número deixa resto 3 na divisão por 5. O dobro dele deixa que resto?"
     },
     {
       "numero": 7,
       "titulo": "Ciclos e encontros",
       "rodadas": [
         [
-          {
-            "chave": "restos-4",
-            "etapa": 1,
-            "caso": 149,
-            "transferencia": false
-          },
-          {
-            "chave": "restos-4",
-            "etapa": 2,
-            "caso": 150,
-            "transferencia": false
-          },
-          {
-            "chave": "restos-4",
-            "etapa": 3,
-            "caso": 151,
-            "transferencia": false
-          },
-          {
-            "chave": "restos-4",
-            "etapa": 4,
-            "caso": 152,
-            "transferencia": false
-          },
-          {
-            "chave": "restos-4",
-            "etapa": 5,
-            "caso": 153,
-            "transferencia": false
-          },
-          {
-            "chave": "restos-4",
-            "etapa": 6,
-            "caso": 154,
-            "transferencia": false
-          },
-          {
-            "chave": "restos-4",
-            "etapa": 7,
-            "caso": 155,
-            "transferencia": false
-          },
-          {
-            "chave": "restos-4",
-            "etapa": 8,
-            "caso": 156,
-            "transferencia": false
-          }
+          { "chave": "restos-4", "etapa": 1, "caso": 149, "transferencia": false },
+          { "chave": "restos-4", "etapa": 2, "caso": 150, "transferencia": false },
+          { "chave": "restos-4", "etapa": 3, "caso": 151, "transferencia": false },
+          { "chave": "restos-4", "etapa": 4, "caso": 152, "transferencia": false },
+          { "chave": "restos-4", "etapa": 5, "caso": 153, "transferencia": false },
+          { "chave": "restos-4", "etapa": 6, "caso": 154, "transferencia": false },
+          { "chave": "restos-4", "etapa": 7, "caso": 155, "transferencia": false },
+          { "chave": "restos-4", "etapa": 8, "caso": 156, "transferencia": false }
         ],
         [
-          {
-            "chave": "restos-4",
-            "etapa": 9,
-            "caso": 157,
-            "transferencia": false
-          },
-          {
-            "chave": "restos-4",
-            "etapa": 10,
-            "caso": 158,
-            "transferencia": false
-          },
+          { "chave": "restos-4", "etapa": 9, "caso": 157, "transferencia": false },
+          { "chave": "restos-4", "etapa": 10, "caso": 158, "transferencia": false },
           {
             "chave": "laboratorio.l10.aritmetica-modular",
             "etapa": 1,
@@ -1129,7 +649,7 @@
           }
         ]
       ],
-      "ponte": "Dois sinais tocam juntos agora e se repetem a cada 6 e 10 segundos. Quando se reencontram?"
+      "ponte": "Dois sinais tocam juntos agora. Um toca a cada 6 segundos e o outro, a cada 10. Quando tocam juntos de novo?"
     },
     {
       "numero": 8,
@@ -1262,75 +782,25 @@
           }
         ]
       ],
-      "ponte": "Qual conta confere a diferença entre 700 e 386?"
+      "ponte": "Quanto é 101 × 99, de cabeça?"
     },
     {
       "numero": 9,
       "titulo": "Máquinas e sequências",
       "rodadas": [
         [
-          {
-            "chave": "logica-n2-4",
-            "etapa": 1,
-            "caso": 193,
-            "transferencia": false
-          },
-          {
-            "chave": "logica-n2-4",
-            "etapa": 2,
-            "caso": 194,
-            "transferencia": false
-          },
-          {
-            "chave": "logica-n2-4",
-            "etapa": 3,
-            "caso": 195,
-            "transferencia": false
-          },
-          {
-            "chave": "logica-n2-4",
-            "etapa": 4,
-            "caso": 196,
-            "transferencia": false
-          },
-          {
-            "chave": "logica-n2-4",
-            "etapa": 5,
-            "caso": 197,
-            "transferencia": false
-          },
-          {
-            "chave": "logica-n2-4",
-            "etapa": 6,
-            "caso": 198,
-            "transferencia": false
-          },
-          {
-            "chave": "logica-n2-4",
-            "etapa": 7,
-            "caso": 199,
-            "transferencia": false
-          }
+          { "chave": "logica-n2-4", "etapa": 1, "caso": 193, "transferencia": false },
+          { "chave": "logica-n2-4", "etapa": 2, "caso": 194, "transferencia": false },
+          { "chave": "logica-n2-4", "etapa": 3, "caso": 195, "transferencia": false },
+          { "chave": "logica-n2-4", "etapa": 4, "caso": 196, "transferencia": false },
+          { "chave": "logica-n2-4", "etapa": 5, "caso": 197, "transferencia": false },
+          { "chave": "logica-n2-4", "etapa": 6, "caso": 198, "transferencia": false },
+          { "chave": "logica-n2-4", "etapa": 7, "caso": 199, "transferencia": false }
         ],
         [
-          {
-            "chave": "logica-n2-4",
-            "etapa": 8,
-            "caso": 200,
-            "transferencia": false
-          },
-          {
-            "chave": "logica-n2-4",
-            "etapa": 9,
-            "caso": 201,
-            "transferencia": false
-          },
-          {
-            "chave": "logica-n2-4",
-            "etapa": 10,
-            "caso": 202,
-            "transferencia": false
-          },
+          { "chave": "logica-n2-4", "etapa": 8, "caso": 200, "transferencia": false },
+          { "chave": "logica-n2-4", "etapa": 9, "caso": 201, "transferencia": false },
+          { "chave": "logica-n2-4", "etapa": 10, "caso": 202, "transferencia": false },
           {
             "chave": "laboratorio.l09.maquinas-condicionais",
             "etapa": 1,
@@ -1357,18 +827,8 @@
           }
         ],
         [
-          {
-            "chave": "laboratorio.l09.pa-soma",
-            "etapa": 1,
-            "caso": 207,
-            "transferencia": false
-          },
-          {
-            "chave": "laboratorio.l09.pa-soma",
-            "etapa": 1,
-            "caso": 208,
-            "transferencia": true
-          },
+          { "chave": "laboratorio.l09.pa-soma", "etapa": 1, "caso": 207, "transferencia": false },
+          { "chave": "laboratorio.l09.pa-soma", "etapa": 1, "caso": 208, "transferencia": true },
           {
             "chave": "mo.arquiteto.algoritmos.intermediate.1",
             "etapa": 1,
@@ -1401,7 +861,7 @@
           }
         ]
       ],
-      "ponte": "A máquina dobra e soma 3. Qual entrada gera 17?"
+      "ponte": "Uma máquina dobra o número e soma 3. Saiu 17. Que número entrou?"
     },
     {
       "numero": 10,
@@ -1510,7 +970,7 @@
           }
         ]
       ],
-      "ponte": "Qual é o resto de x² + 2 na divisão por x − 3?"
+      "ponte": "x² = 36 tem quantas soluções?"
     },
     {
       "numero": 11,
@@ -1541,56 +1001,16 @@
             "caso": 233,
             "transferencia": false
           },
-          {
-            "chave": "porcentagem-n2-1",
-            "etapa": 1,
-            "caso": 234,
-            "transferencia": false
-          },
-          {
-            "chave": "porcentagem-n2-1",
-            "etapa": 2,
-            "caso": 235,
-            "transferencia": false
-          },
-          {
-            "chave": "porcentagem-n2-1",
-            "etapa": 3,
-            "caso": 236,
-            "transferencia": false
-          },
-          {
-            "chave": "porcentagem-n2-1",
-            "etapa": 4,
-            "caso": 237,
-            "transferencia": false
-          },
-          {
-            "chave": "porcentagem-n2-1",
-            "etapa": 5,
-            "caso": 238,
-            "transferencia": false
-          },
-          {
-            "chave": "porcentagem-n2-1",
-            "etapa": 6,
-            "caso": 239,
-            "transferencia": false
-          }
+          { "chave": "porcentagem-n2-1", "etapa": 1, "caso": 234, "transferencia": false },
+          { "chave": "porcentagem-n2-1", "etapa": 2, "caso": 235, "transferencia": false },
+          { "chave": "porcentagem-n2-1", "etapa": 3, "caso": 236, "transferencia": false },
+          { "chave": "porcentagem-n2-1", "etapa": 4, "caso": 237, "transferencia": false },
+          { "chave": "porcentagem-n2-1", "etapa": 5, "caso": 238, "transferencia": false },
+          { "chave": "porcentagem-n2-1", "etapa": 6, "caso": 239, "transferencia": false }
         ],
         [
-          {
-            "chave": "porcentagem-n2-1",
-            "etapa": 7,
-            "caso": 240,
-            "transferencia": false
-          },
-          {
-            "chave": "porcentagem-n2-1",
-            "etapa": 8,
-            "caso": 241,
-            "transferencia": false
-          },
+          { "chave": "porcentagem-n2-1", "etapa": 7, "caso": 240, "transferencia": false },
+          { "chave": "porcentagem-n2-1", "etapa": 8, "caso": 241, "transferencia": false },
           {
             "chave": "laboratorio.l03.pontos-percentuais",
             "etapa": 1,
@@ -1641,123 +1061,33 @@
           }
         ],
         [
-          {
-            "chave": "porcentagem-n2-4",
-            "etapa": 1,
-            "caso": 250,
-            "transferencia": false
-          },
-          {
-            "chave": "porcentagem-n2-4",
-            "etapa": 2,
-            "caso": 251,
-            "transferencia": false
-          },
-          {
-            "chave": "porcentagem-n2-4",
-            "etapa": 3,
-            "caso": 252,
-            "transferencia": false
-          },
-          {
-            "chave": "porcentagem-n2-4",
-            "etapa": 4,
-            "caso": 253,
-            "transferencia": false
-          },
-          {
-            "chave": "porcentagem-n2-4",
-            "etapa": 5,
-            "caso": 254,
-            "transferencia": false
-          },
-          {
-            "chave": "porcentagem-n2-4",
-            "etapa": 6,
-            "caso": 255,
-            "transferencia": false
-          },
-          {
-            "chave": "porcentagem-n2-4",
-            "etapa": 7,
-            "caso": 256,
-            "transferencia": false
-          },
-          {
-            "chave": "porcentagem-n2-4",
-            "etapa": 8,
-            "caso": 257,
-            "transferencia": false
-          },
-          {
-            "chave": "porcentagem-n2-4",
-            "etapa": 9,
-            "caso": 258,
-            "transferencia": false
-          },
-          {
-            "chave": "porcentagem-n2-4",
-            "etapa": 10,
-            "caso": 259,
-            "transferencia": false
-          }
+          { "chave": "porcentagem-n2-4", "etapa": 1, "caso": 250, "transferencia": false },
+          { "chave": "porcentagem-n2-4", "etapa": 2, "caso": 251, "transferencia": false },
+          { "chave": "porcentagem-n2-4", "etapa": 3, "caso": 252, "transferencia": false },
+          { "chave": "porcentagem-n2-4", "etapa": 4, "caso": 253, "transferencia": false },
+          { "chave": "porcentagem-n2-4", "etapa": 5, "caso": 254, "transferencia": false },
+          { "chave": "porcentagem-n2-4", "etapa": 6, "caso": 255, "transferencia": false },
+          { "chave": "porcentagem-n2-4", "etapa": 7, "caso": 256, "transferencia": false },
+          { "chave": "porcentagem-n2-4", "etapa": 8, "caso": 257, "transferencia": false },
+          { "chave": "porcentagem-n2-4", "etapa": 9, "caso": 258, "transferencia": false },
+          { "chave": "porcentagem-n2-4", "etapa": 10, "caso": 259, "transferencia": false }
         ]
       ],
-      "ponte": "Uma taxa subiu de 20% para 30%. Qual foi a variação relativa?"
+      "ponte": "Uma taxa foi de 20% para 30%. De quantos por cento foi o aumento?"
     },
     {
       "numero": 12,
       "titulo": "Mudanças sucessivas",
       "rodadas": [
         [
-          {
-            "chave": "porcentagem-n2-2",
-            "etapa": 1,
-            "caso": 260,
-            "transferencia": false
-          },
-          {
-            "chave": "porcentagem-n2-2",
-            "etapa": 2,
-            "caso": 261,
-            "transferencia": false
-          },
-          {
-            "chave": "porcentagem-n2-2",
-            "etapa": 3,
-            "caso": 262,
-            "transferencia": false
-          },
-          {
-            "chave": "porcentagem-n2-2",
-            "etapa": 4,
-            "caso": 263,
-            "transferencia": false
-          },
-          {
-            "chave": "porcentagem-n2-2",
-            "etapa": 5,
-            "caso": 264,
-            "transferencia": false
-          },
-          {
-            "chave": "porcentagem-n2-2",
-            "etapa": 6,
-            "caso": 265,
-            "transferencia": false
-          },
-          {
-            "chave": "porcentagem-n2-2",
-            "etapa": 7,
-            "caso": 266,
-            "transferencia": false
-          },
-          {
-            "chave": "porcentagem-n2-2",
-            "etapa": 8,
-            "caso": 267,
-            "transferencia": false
-          }
+          { "chave": "porcentagem-n2-2", "etapa": 1, "caso": 260, "transferencia": false },
+          { "chave": "porcentagem-n2-2", "etapa": 2, "caso": 261, "transferencia": false },
+          { "chave": "porcentagem-n2-2", "etapa": 3, "caso": 262, "transferencia": false },
+          { "chave": "porcentagem-n2-2", "etapa": 4, "caso": 263, "transferencia": false },
+          { "chave": "porcentagem-n2-2", "etapa": 5, "caso": 264, "transferencia": false },
+          { "chave": "porcentagem-n2-2", "etapa": 6, "caso": 265, "transferencia": false },
+          { "chave": "porcentagem-n2-2", "etapa": 7, "caso": 266, "transferencia": false },
+          { "chave": "porcentagem-n2-2", "etapa": 8, "caso": 267, "transferencia": false }
         ],
         [
           {
@@ -1860,75 +1190,25 @@
           }
         ]
       ],
-      "ponte": "Após subir 25% e cair 20%, o preço fica como?"
+      "ponte": "Um preço sobe 25% e depois cai 20%. Como ele fica?"
     },
     {
       "numero": 13,
       "titulo": "Preço e decisão",
       "rodadas": [
         [
-          {
-            "chave": "porcentagem-n2-3",
-            "etapa": 1,
-            "caso": 284,
-            "transferencia": false
-          },
-          {
-            "chave": "porcentagem-n2-3",
-            "etapa": 2,
-            "caso": 285,
-            "transferencia": false
-          },
-          {
-            "chave": "porcentagem-n2-3",
-            "etapa": 3,
-            "caso": 286,
-            "transferencia": false
-          },
-          {
-            "chave": "porcentagem-n2-3",
-            "etapa": 4,
-            "caso": 287,
-            "transferencia": false
-          },
-          {
-            "chave": "porcentagem-n2-3",
-            "etapa": 5,
-            "caso": 288,
-            "transferencia": false
-          },
-          {
-            "chave": "porcentagem-n2-3",
-            "etapa": 6,
-            "caso": 289,
-            "transferencia": false
-          },
-          {
-            "chave": "porcentagem-n2-3",
-            "etapa": 7,
-            "caso": 290,
-            "transferencia": false
-          },
-          {
-            "chave": "porcentagem-n2-3",
-            "etapa": 8,
-            "caso": 291,
-            "transferencia": false
-          }
+          { "chave": "porcentagem-n2-3", "etapa": 1, "caso": 284, "transferencia": false },
+          { "chave": "porcentagem-n2-3", "etapa": 2, "caso": 285, "transferencia": false },
+          { "chave": "porcentagem-n2-3", "etapa": 3, "caso": 286, "transferencia": false },
+          { "chave": "porcentagem-n2-3", "etapa": 4, "caso": 287, "transferencia": false },
+          { "chave": "porcentagem-n2-3", "etapa": 5, "caso": 288, "transferencia": false },
+          { "chave": "porcentagem-n2-3", "etapa": 6, "caso": 289, "transferencia": false },
+          { "chave": "porcentagem-n2-3", "etapa": 7, "caso": 290, "transferencia": false },
+          { "chave": "porcentagem-n2-3", "etapa": 8, "caso": 291, "transferencia": false }
         ],
         [
-          {
-            "chave": "porcentagem-n2-3",
-            "etapa": 9,
-            "caso": 292,
-            "transferencia": false
-          },
-          {
-            "chave": "porcentagem-n2-3",
-            "etapa": 10,
-            "caso": 293,
-            "transferencia": false
-          },
+          { "chave": "porcentagem-n2-3", "etapa": 9, "caso": 292, "transferencia": false },
+          { "chave": "porcentagem-n2-3", "etapa": 10, "caso": 293, "transferencia": false },
           {
             "chave": "laboratorio.l03.recuperar-base",
             "etapa": 1,
@@ -1941,137 +1221,42 @@
             "caso": 295,
             "transferencia": true
           },
-          {
-            "chave": "porcentagem-n2-5",
-            "etapa": 1,
-            "caso": 296,
-            "transferencia": false
-          },
-          {
-            "chave": "porcentagem-n2-5",
-            "etapa": 2,
-            "caso": 297,
-            "transferencia": false
-          },
-          {
-            "chave": "porcentagem-n2-5",
-            "etapa": 3,
-            "caso": 298,
-            "transferencia": false
-          },
-          {
-            "chave": "porcentagem-n2-5",
-            "etapa": 4,
-            "caso": 299,
-            "transferencia": false
-          }
+          { "chave": "porcentagem-n2-5", "etapa": 1, "caso": 296, "transferencia": false },
+          { "chave": "porcentagem-n2-5", "etapa": 2, "caso": 297, "transferencia": false },
+          { "chave": "porcentagem-n2-5", "etapa": 3, "caso": 298, "transferencia": false },
+          { "chave": "porcentagem-n2-5", "etapa": 4, "caso": 299, "transferencia": false }
         ],
         [
-          {
-            "chave": "porcentagem-n2-5",
-            "etapa": 5,
-            "caso": 300,
-            "transferencia": false
-          },
-          {
-            "chave": "porcentagem-n2-5",
-            "etapa": 6,
-            "caso": 301,
-            "transferencia": false
-          },
-          {
-            "chave": "porcentagem-n2-5",
-            "etapa": 7,
-            "caso": 302,
-            "transferencia": false
-          },
-          {
-            "chave": "porcentagem-n2-5",
-            "etapa": 8,
-            "caso": 303,
-            "transferencia": false
-          },
-          {
-            "chave": "porcentagem-n2-5",
-            "etapa": 9,
-            "caso": 304,
-            "transferencia": false
-          },
-          {
-            "chave": "porcentagem-n2-5",
-            "etapa": 10,
-            "caso": 305,
-            "transferencia": false
-          },
+          { "chave": "porcentagem-n2-5", "etapa": 5, "caso": 300, "transferencia": false },
+          { "chave": "porcentagem-n2-5", "etapa": 6, "caso": 301, "transferencia": false },
+          { "chave": "porcentagem-n2-5", "etapa": 7, "caso": 302, "transferencia": false },
+          { "chave": "porcentagem-n2-5", "etapa": 8, "caso": 303, "transferencia": false },
+          { "chave": "porcentagem-n2-5", "etapa": 9, "caso": 304, "transferencia": false },
+          { "chave": "porcentagem-n2-5", "etapa": 10, "caso": 305, "transferencia": false },
           {
             "chave": "laboratorio.l16.leve-pague",
             "etapa": 1,
             "caso": 306,
             "transferencia": false
           },
-          {
-            "chave": "laboratorio.l16.leve-pague",
-            "etapa": 1,
-            "caso": 307,
-            "transferencia": true
-          }
+          { "chave": "laboratorio.l16.leve-pague", "etapa": 1, "caso": 307, "transferencia": true }
         ]
       ],
-      "ponte": "Com 20% de desconto, uma peça custa R$ 64. Qual era o preço?"
+      "ponte": "Com 20% de desconto, uma peça custa R$ 64. Quanto custava antes?"
     },
     {
       "numero": 14,
       "titulo": "Razões e escalas",
       "rodadas": [
         [
-          {
-            "chave": "proporcao-1",
-            "etapa": 1,
-            "caso": 308,
-            "transferencia": false
-          },
-          {
-            "chave": "proporcao-1",
-            "etapa": 2,
-            "caso": 309,
-            "transferencia": false
-          },
-          {
-            "chave": "proporcao-1",
-            "etapa": 3,
-            "caso": 310,
-            "transferencia": false
-          },
-          {
-            "chave": "proporcao-1",
-            "etapa": 4,
-            "caso": 311,
-            "transferencia": false
-          },
-          {
-            "chave": "proporcao-1",
-            "etapa": 5,
-            "caso": 312,
-            "transferencia": false
-          },
-          {
-            "chave": "proporcao-1",
-            "etapa": 6,
-            "caso": 313,
-            "transferencia": false
-          },
-          {
-            "chave": "proporcao-1",
-            "etapa": 7,
-            "caso": 314,
-            "transferencia": false
-          },
-          {
-            "chave": "proporcao-1",
-            "etapa": 8,
-            "caso": 315,
-            "transferencia": false
-          }
+          { "chave": "proporcao-1", "etapa": 1, "caso": 308, "transferencia": false },
+          { "chave": "proporcao-1", "etapa": 2, "caso": 309, "transferencia": false },
+          { "chave": "proporcao-1", "etapa": 3, "caso": 310, "transferencia": false },
+          { "chave": "proporcao-1", "etapa": 4, "caso": 311, "transferencia": false },
+          { "chave": "proporcao-1", "etapa": 5, "caso": 312, "transferencia": false },
+          { "chave": "proporcao-1", "etapa": 6, "caso": 313, "transferencia": false },
+          { "chave": "proporcao-1", "etapa": 7, "caso": 314, "transferencia": false },
+          { "chave": "proporcao-1", "etapa": 8, "caso": 315, "transferencia": false }
         ],
         [
           {
@@ -2086,68 +1271,18 @@
             "caso": 317,
             "transferencia": true
           },
-          {
-            "chave": "proporcao-3",
-            "etapa": 1,
-            "caso": 318,
-            "transferencia": false
-          },
-          {
-            "chave": "proporcao-3",
-            "etapa": 2,
-            "caso": 319,
-            "transferencia": false
-          },
-          {
-            "chave": "proporcao-3",
-            "etapa": 3,
-            "caso": 320,
-            "transferencia": false
-          },
-          {
-            "chave": "proporcao-3",
-            "etapa": 4,
-            "caso": 321,
-            "transferencia": false
-          },
-          {
-            "chave": "proporcao-3",
-            "etapa": 5,
-            "caso": 322,
-            "transferencia": false
-          },
-          {
-            "chave": "proporcao-3",
-            "etapa": 6,
-            "caso": 323,
-            "transferencia": false
-          }
+          { "chave": "proporcao-3", "etapa": 1, "caso": 318, "transferencia": false },
+          { "chave": "proporcao-3", "etapa": 2, "caso": 319, "transferencia": false },
+          { "chave": "proporcao-3", "etapa": 3, "caso": 320, "transferencia": false },
+          { "chave": "proporcao-3", "etapa": 4, "caso": 321, "transferencia": false },
+          { "chave": "proporcao-3", "etapa": 5, "caso": 322, "transferencia": false },
+          { "chave": "proporcao-3", "etapa": 6, "caso": 323, "transferencia": false }
         ],
         [
-          {
-            "chave": "proporcao-3",
-            "etapa": 7,
-            "caso": 324,
-            "transferencia": false
-          },
-          {
-            "chave": "proporcao-3",
-            "etapa": 8,
-            "caso": 325,
-            "transferencia": false
-          },
-          {
-            "chave": "proporcao-3",
-            "etapa": 9,
-            "caso": 326,
-            "transferencia": false
-          },
-          {
-            "chave": "proporcao-3",
-            "etapa": 10,
-            "caso": 327,
-            "transferencia": false
-          },
+          { "chave": "proporcao-3", "etapa": 7, "caso": 324, "transferencia": false },
+          { "chave": "proporcao-3", "etapa": 8, "caso": 325, "transferencia": false },
+          { "chave": "proporcao-3", "etapa": 9, "caso": 326, "transferencia": false },
+          { "chave": "proporcao-3", "etapa": 10, "caso": 327, "transferencia": false },
           {
             "chave": "mo.arquiteto.proporcao.intermediate.1",
             "etapa": 1,
@@ -2174,75 +1309,25 @@
           }
         ]
       ],
-      "ponte": "Na escala 1 para 500, quantos metros representam 4 cm?"
+      "ponte": "Um mapa tem escala 1 : 500. Cada 1 cm vale 500 cm. Quantos metros são 4 cm do mapa?"
     },
     {
       "numero": 15,
       "titulo": "Ritmo e trabalho",
       "rodadas": [
         [
-          {
-            "chave": "proporcao-4",
-            "etapa": 1,
-            "caso": 332,
-            "transferencia": false
-          },
-          {
-            "chave": "proporcao-4",
-            "etapa": 2,
-            "caso": 333,
-            "transferencia": false
-          },
-          {
-            "chave": "proporcao-4",
-            "etapa": 3,
-            "caso": 334,
-            "transferencia": false
-          },
-          {
-            "chave": "proporcao-4",
-            "etapa": 4,
-            "caso": 335,
-            "transferencia": false
-          },
-          {
-            "chave": "proporcao-4",
-            "etapa": 5,
-            "caso": 336,
-            "transferencia": false
-          },
-          {
-            "chave": "proporcao-4",
-            "etapa": 6,
-            "caso": 337,
-            "transferencia": false
-          }
+          { "chave": "proporcao-4", "etapa": 1, "caso": 332, "transferencia": false },
+          { "chave": "proporcao-4", "etapa": 2, "caso": 333, "transferencia": false },
+          { "chave": "proporcao-4", "etapa": 3, "caso": 334, "transferencia": false },
+          { "chave": "proporcao-4", "etapa": 4, "caso": 335, "transferencia": false },
+          { "chave": "proporcao-4", "etapa": 5, "caso": 336, "transferencia": false },
+          { "chave": "proporcao-4", "etapa": 6, "caso": 337, "transferencia": false }
         ],
         [
-          {
-            "chave": "proporcao-4",
-            "etapa": 7,
-            "caso": 338,
-            "transferencia": false
-          },
-          {
-            "chave": "proporcao-4",
-            "etapa": 8,
-            "caso": 339,
-            "transferencia": false
-          },
-          {
-            "chave": "proporcao-4",
-            "etapa": 9,
-            "caso": 340,
-            "transferencia": false
-          },
-          {
-            "chave": "proporcao-4",
-            "etapa": 10,
-            "caso": 341,
-            "transferencia": false
-          },
+          { "chave": "proporcao-4", "etapa": 7, "caso": 338, "transferencia": false },
+          { "chave": "proporcao-4", "etapa": 8, "caso": 339, "transferencia": false },
+          { "chave": "proporcao-4", "etapa": 9, "caso": 340, "transferencia": false },
+          { "chave": "proporcao-4", "etapa": 10, "caso": 341, "transferencia": false },
           {
             "chave": "laboratorio.l03.inversa-produto-constante",
             "etapa": 1,
@@ -2257,101 +1342,31 @@
           }
         ],
         [
-          {
-            "chave": "proporcao-recuperacao-1",
-            "etapa": 1,
-            "caso": 344,
-            "transferencia": false
-          },
-          {
-            "chave": "proporcao-recuperacao-1",
-            "etapa": 2,
-            "caso": 345,
-            "transferencia": false
-          },
-          {
-            "chave": "proporcao-recuperacao-1",
-            "etapa": 3,
-            "caso": 346,
-            "transferencia": false
-          },
-          {
-            "chave": "proporcao-recuperacao-2",
-            "etapa": 1,
-            "caso": 347,
-            "transferencia": false
-          },
-          {
-            "chave": "proporcao-recuperacao-2",
-            "etapa": 2,
-            "caso": 348,
-            "transferencia": false
-          },
-          {
-            "chave": "proporcao-recuperacao-2",
-            "etapa": 3,
-            "caso": 349,
-            "transferencia": false
-          }
+          { "chave": "proporcao-recuperacao-1", "etapa": 1, "caso": 344, "transferencia": false },
+          { "chave": "proporcao-recuperacao-1", "etapa": 2, "caso": 345, "transferencia": false },
+          { "chave": "proporcao-recuperacao-1", "etapa": 3, "caso": 346, "transferencia": false },
+          { "chave": "proporcao-recuperacao-2", "etapa": 1, "caso": 347, "transferencia": false },
+          { "chave": "proporcao-recuperacao-2", "etapa": 2, "caso": 348, "transferencia": false },
+          { "chave": "proporcao-recuperacao-2", "etapa": 3, "caso": 349, "transferencia": false }
         ]
       ],
-      "ponte": "Três bombas iguais esvaziam um tanque em 8 horas. Sem entrada de água, quanto tempo levariam 6 bombas iguais?"
+      "ponte": "3 bombas iguais esvaziam um tanque em 8 horas. Quanto tempo levam 6 bombas iguais?"
     },
     {
       "numero": 16,
       "titulo": "Equações em equilíbrio",
       "rodadas": [
         [
-          {
-            "chave": "equacoes-2",
-            "etapa": 1,
-            "caso": 350,
-            "transferencia": false
-          },
-          {
-            "chave": "equacoes-2",
-            "etapa": 2,
-            "caso": 351,
-            "transferencia": false
-          },
-          {
-            "chave": "equacoes-2",
-            "etapa": 3,
-            "caso": 352,
-            "transferencia": false
-          },
-          {
-            "chave": "equacoes-2",
-            "etapa": 4,
-            "caso": 353,
-            "transferencia": false
-          },
-          {
-            "chave": "equacoes-2",
-            "etapa": 5,
-            "caso": 354,
-            "transferencia": false
-          },
-          {
-            "chave": "equacoes-2",
-            "etapa": 6,
-            "caso": 355,
-            "transferencia": false
-          }
+          { "chave": "equacoes-2", "etapa": 1, "caso": 350, "transferencia": false },
+          { "chave": "equacoes-2", "etapa": 2, "caso": 351, "transferencia": false },
+          { "chave": "equacoes-2", "etapa": 3, "caso": 352, "transferencia": false },
+          { "chave": "equacoes-2", "etapa": 4, "caso": 353, "transferencia": false },
+          { "chave": "equacoes-2", "etapa": 5, "caso": 354, "transferencia": false },
+          { "chave": "equacoes-2", "etapa": 6, "caso": 355, "transferencia": false }
         ],
         [
-          {
-            "chave": "equacoes-2",
-            "etapa": 7,
-            "caso": 356,
-            "transferencia": false
-          },
-          {
-            "chave": "equacoes-2",
-            "etapa": 8,
-            "caso": 357,
-            "transferencia": false
-          },
+          { "chave": "equacoes-2", "etapa": 7, "caso": 356, "transferencia": false },
+          { "chave": "equacoes-2", "etapa": 8, "caso": 357, "transferencia": false },
           {
             "chave": "laboratorio.l08.dois-lados-e-parenteses",
             "etapa": 1,
@@ -2364,44 +1379,14 @@
             "caso": 359,
             "transferencia": true
           },
-          {
-            "chave": "equacoes-recuperacao-1",
-            "etapa": 1,
-            "caso": 360,
-            "transferencia": false
-          },
-          {
-            "chave": "equacoes-recuperacao-1",
-            "etapa": 2,
-            "caso": 361,
-            "transferencia": false
-          }
+          { "chave": "equacoes-recuperacao-1", "etapa": 1, "caso": 360, "transferencia": false },
+          { "chave": "equacoes-recuperacao-1", "etapa": 2, "caso": 361, "transferencia": false }
         ],
         [
-          {
-            "chave": "equacoes-recuperacao-1",
-            "etapa": 3,
-            "caso": 362,
-            "transferencia": false
-          },
-          {
-            "chave": "equacoes-recuperacao-2",
-            "etapa": 1,
-            "caso": 363,
-            "transferencia": false
-          },
-          {
-            "chave": "equacoes-recuperacao-2",
-            "etapa": 2,
-            "caso": 364,
-            "transferencia": false
-          },
-          {
-            "chave": "equacoes-recuperacao-2",
-            "etapa": 3,
-            "caso": 365,
-            "transferencia": false
-          },
+          { "chave": "equacoes-recuperacao-1", "etapa": 3, "caso": 362, "transferencia": false },
+          { "chave": "equacoes-recuperacao-2", "etapa": 1, "caso": 363, "transferencia": false },
+          { "chave": "equacoes-recuperacao-2", "etapa": 2, "caso": 364, "transferencia": false },
+          { "chave": "equacoes-recuperacao-2", "etapa": 3, "caso": 365, "transferencia": false },
           {
             "chave": "laboratorio.l08.traduzir-e-resolver",
             "etapa": 1,
@@ -2416,135 +1401,35 @@
           }
         ]
       ],
-      "ponte": "Como retirar o 4 em 3x + 4 = 16 sem alterar a igualdade?"
+      "ponte": "Como tirar o 4 de 3x + 4 = 16 sem estragar a igualdade?"
     },
     {
       "numero": 17,
       "titulo": "Duas condições",
       "rodadas": [
         [
-          {
-            "chave": "equacoes-3",
-            "etapa": 1,
-            "caso": 368,
-            "transferencia": false
-          },
-          {
-            "chave": "equacoes-3",
-            "etapa": 2,
-            "caso": 369,
-            "transferencia": false
-          },
-          {
-            "chave": "equacoes-3",
-            "etapa": 3,
-            "caso": 370,
-            "transferencia": false
-          },
-          {
-            "chave": "equacoes-3",
-            "etapa": 4,
-            "caso": 371,
-            "transferencia": false
-          },
-          {
-            "chave": "equacoes-3",
-            "etapa": 5,
-            "caso": 372,
-            "transferencia": false
-          },
-          {
-            "chave": "equacoes-3",
-            "etapa": 6,
-            "caso": 373,
-            "transferencia": false
-          },
-          {
-            "chave": "equacoes-3",
-            "etapa": 7,
-            "caso": 374,
-            "transferencia": false
-          },
-          {
-            "chave": "equacoes-3",
-            "etapa": 8,
-            "caso": 375,
-            "transferencia": false
-          },
-          {
-            "chave": "equacoes-3",
-            "etapa": 9,
-            "caso": 376,
-            "transferencia": false
-          },
-          {
-            "chave": "equacoes-3",
-            "etapa": 10,
-            "caso": 377,
-            "transferencia": false
-          }
+          { "chave": "equacoes-3", "etapa": 1, "caso": 368, "transferencia": false },
+          { "chave": "equacoes-3", "etapa": 2, "caso": 369, "transferencia": false },
+          { "chave": "equacoes-3", "etapa": 3, "caso": 370, "transferencia": false },
+          { "chave": "equacoes-3", "etapa": 4, "caso": 371, "transferencia": false },
+          { "chave": "equacoes-3", "etapa": 5, "caso": 372, "transferencia": false },
+          { "chave": "equacoes-3", "etapa": 6, "caso": 373, "transferencia": false },
+          { "chave": "equacoes-3", "etapa": 7, "caso": 374, "transferencia": false },
+          { "chave": "equacoes-3", "etapa": 8, "caso": 375, "transferencia": false },
+          { "chave": "equacoes-3", "etapa": 9, "caso": 376, "transferencia": false },
+          { "chave": "equacoes-3", "etapa": 10, "caso": 377, "transferencia": false }
         ],
         [
-          {
-            "chave": "equacoes-4",
-            "etapa": 1,
-            "caso": 378,
-            "transferencia": false
-          },
-          {
-            "chave": "equacoes-4",
-            "etapa": 2,
-            "caso": 379,
-            "transferencia": false
-          },
-          {
-            "chave": "equacoes-4",
-            "etapa": 3,
-            "caso": 380,
-            "transferencia": false
-          },
-          {
-            "chave": "equacoes-4",
-            "etapa": 4,
-            "caso": 381,
-            "transferencia": false
-          },
-          {
-            "chave": "equacoes-4",
-            "etapa": 5,
-            "caso": 382,
-            "transferencia": false
-          },
-          {
-            "chave": "equacoes-4",
-            "etapa": 6,
-            "caso": 383,
-            "transferencia": false
-          },
-          {
-            "chave": "equacoes-4",
-            "etapa": 7,
-            "caso": 384,
-            "transferencia": false
-          },
-          {
-            "chave": "equacoes-4",
-            "etapa": 8,
-            "caso": 385,
-            "transferencia": false
-          },
-          {
-            "chave": "equacoes-4",
-            "etapa": 9,
-            "caso": 386,
-            "transferencia": false
-          },
-          {
-            "chave": "equacoes-4",
-            "etapa": 10,
-            "caso": 387,
-            "transferencia": false
-          }
+          { "chave": "equacoes-4", "etapa": 1, "caso": 378, "transferencia": false },
+          { "chave": "equacoes-4", "etapa": 2, "caso": 379, "transferencia": false },
+          { "chave": "equacoes-4", "etapa": 3, "caso": 380, "transferencia": false },
+          { "chave": "equacoes-4", "etapa": 4, "caso": 381, "transferencia": false },
+          { "chave": "equacoes-4", "etapa": 5, "caso": 382, "transferencia": false },
+          { "chave": "equacoes-4", "etapa": 6, "caso": 383, "transferencia": false },
+          { "chave": "equacoes-4", "etapa": 7, "caso": 384, "transferencia": false },
+          { "chave": "equacoes-4", "etapa": 8, "caso": 385, "transferencia": false },
+          { "chave": "equacoes-4", "etapa": 9, "caso": 386, "transferencia": false },
+          { "chave": "equacoes-4", "etapa": 10, "caso": 387, "transferencia": false }
         ],
         [
           {
@@ -2609,101 +1494,31 @@
           }
         ]
       ],
-      "ponte": "Qual par tem soma 17 e diferença 5?"
+      "ponte": "Quais números somam 17 e têm diferença 5?"
     },
     {
       "numero": 18,
       "titulo": "Rotas no plano",
       "rodadas": [
         [
-          {
-            "chave": "coordenadas-2",
-            "etapa": 1,
-            "caso": 398,
-            "transferencia": false
-          },
-          {
-            "chave": "coordenadas-2",
-            "etapa": 2,
-            "caso": 399,
-            "transferencia": false
-          },
-          {
-            "chave": "coordenadas-2",
-            "etapa": 3,
-            "caso": 400,
-            "transferencia": false
-          },
-          {
-            "chave": "coordenadas-2",
-            "etapa": 4,
-            "caso": 401,
-            "transferencia": false
-          },
-          {
-            "chave": "coordenadas-2",
-            "etapa": 5,
-            "caso": 402,
-            "transferencia": false
-          },
-          {
-            "chave": "coordenadas-2",
-            "etapa": 6,
-            "caso": 403,
-            "transferencia": false
-          }
+          { "chave": "coordenadas-2", "etapa": 1, "caso": 398, "transferencia": false },
+          { "chave": "coordenadas-2", "etapa": 2, "caso": 399, "transferencia": false },
+          { "chave": "coordenadas-2", "etapa": 3, "caso": 400, "transferencia": false },
+          { "chave": "coordenadas-2", "etapa": 4, "caso": 401, "transferencia": false },
+          { "chave": "coordenadas-2", "etapa": 5, "caso": 402, "transferencia": false },
+          { "chave": "coordenadas-2", "etapa": 6, "caso": 403, "transferencia": false }
         ],
         [
-          {
-            "chave": "coordenadas-2",
-            "etapa": 7,
-            "caso": 404,
-            "transferencia": false
-          },
-          {
-            "chave": "coordenadas-2",
-            "etapa": 8,
-            "caso": 405,
-            "transferencia": false
-          },
-          {
-            "chave": "coordenadas-recuperacao-1",
-            "etapa": 1,
-            "caso": 406,
-            "transferencia": false
-          },
-          {
-            "chave": "coordenadas-recuperacao-1",
-            "etapa": 2,
-            "caso": 407,
-            "transferencia": false
-          },
-          {
-            "chave": "coordenadas-recuperacao-1",
-            "etapa": 3,
-            "caso": 408,
-            "transferencia": false
-          },
-          {
-            "chave": "coordenadas-recuperacao-2",
-            "etapa": 1,
-            "caso": 409,
-            "transferencia": false
-          }
+          { "chave": "coordenadas-2", "etapa": 7, "caso": 404, "transferencia": false },
+          { "chave": "coordenadas-2", "etapa": 8, "caso": 405, "transferencia": false },
+          { "chave": "coordenadas-recuperacao-1", "etapa": 1, "caso": 406, "transferencia": false },
+          { "chave": "coordenadas-recuperacao-1", "etapa": 2, "caso": 407, "transferencia": false },
+          { "chave": "coordenadas-recuperacao-1", "etapa": 3, "caso": 408, "transferencia": false },
+          { "chave": "coordenadas-recuperacao-2", "etapa": 1, "caso": 409, "transferencia": false }
         ],
         [
-          {
-            "chave": "coordenadas-recuperacao-2",
-            "etapa": 2,
-            "caso": 410,
-            "transferencia": false
-          },
-          {
-            "chave": "coordenadas-recuperacao-2",
-            "etapa": 3,
-            "caso": 411,
-            "transferencia": false
-          },
+          { "chave": "coordenadas-recuperacao-2", "etapa": 2, "caso": 410, "transferencia": false },
+          { "chave": "coordenadas-recuperacao-2", "etapa": 3, "caso": 411, "transferencia": false },
           {
             "chave": "laboratorio.l07.deslocamentos-caminhos",
             "etapa": 1,
@@ -2730,75 +1545,25 @@
           }
         ]
       ],
-      "ponte": "De (1, 1) até (4, 5), andando só pela malha, quantos passos mínimos?"
+      "ponte": "Você anda pela malha de (1, 1) até (4, 5). Quantas casas tem o caminho mais curto?"
     },
     {
       "numero": 19,
       "titulo": "Distâncias e áreas",
       "rodadas": [
         [
-          {
-            "chave": "coordenadas-3",
-            "etapa": 1,
-            "caso": 416,
-            "transferencia": false
-          },
-          {
-            "chave": "coordenadas-3",
-            "etapa": 2,
-            "caso": 417,
-            "transferencia": false
-          },
-          {
-            "chave": "coordenadas-3",
-            "etapa": 3,
-            "caso": 418,
-            "transferencia": false
-          },
-          {
-            "chave": "coordenadas-3",
-            "etapa": 4,
-            "caso": 419,
-            "transferencia": false
-          },
-          {
-            "chave": "coordenadas-3",
-            "etapa": 5,
-            "caso": 420,
-            "transferencia": false
-          },
-          {
-            "chave": "coordenadas-3",
-            "etapa": 6,
-            "caso": 421,
-            "transferencia": false
-          },
-          {
-            "chave": "coordenadas-3",
-            "etapa": 7,
-            "caso": 422,
-            "transferencia": false
-          }
+          { "chave": "coordenadas-3", "etapa": 1, "caso": 416, "transferencia": false },
+          { "chave": "coordenadas-3", "etapa": 2, "caso": 417, "transferencia": false },
+          { "chave": "coordenadas-3", "etapa": 3, "caso": 418, "transferencia": false },
+          { "chave": "coordenadas-3", "etapa": 4, "caso": 419, "transferencia": false },
+          { "chave": "coordenadas-3", "etapa": 5, "caso": 420, "transferencia": false },
+          { "chave": "coordenadas-3", "etapa": 6, "caso": 421, "transferencia": false },
+          { "chave": "coordenadas-3", "etapa": 7, "caso": 422, "transferencia": false }
         ],
         [
-          {
-            "chave": "coordenadas-3",
-            "etapa": 8,
-            "caso": 423,
-            "transferencia": false
-          },
-          {
-            "chave": "coordenadas-3",
-            "etapa": 9,
-            "caso": 424,
-            "transferencia": false
-          },
-          {
-            "chave": "coordenadas-3",
-            "etapa": 10,
-            "caso": 425,
-            "transferencia": false
-          },
+          { "chave": "coordenadas-3", "etapa": 8, "caso": 423, "transferencia": false },
+          { "chave": "coordenadas-3", "etapa": 9, "caso": 424, "transferencia": false },
+          { "chave": "coordenadas-3", "etapa": 10, "caso": 425, "transferencia": false },
           {
             "chave": "laboratorio.l05.area-coordenadas",
             "etapa": 1,
@@ -2875,125 +1640,35 @@
           }
         ]
       ],
-      "ponte": "Qual é a distância em linha reta de (0, 0) a (6, 8)?"
+      "ponte": "Qual é a distância em linha reta de (0, 0) até (6, 8)?"
     },
     {
       "numero": 20,
       "titulo": "Simetria e escala",
       "rodadas": [
         [
-          {
-            "chave": "coordenadas-4",
-            "etapa": 1,
-            "caso": 438,
-            "transferencia": false
-          },
-          {
-            "chave": "coordenadas-4",
-            "etapa": 2,
-            "caso": 439,
-            "transferencia": false
-          },
-          {
-            "chave": "coordenadas-4",
-            "etapa": 3,
-            "caso": 440,
-            "transferencia": false
-          },
-          {
-            "chave": "coordenadas-4",
-            "etapa": 4,
-            "caso": 441,
-            "transferencia": false
-          },
-          {
-            "chave": "coordenadas-4",
-            "etapa": 5,
-            "caso": 442,
-            "transferencia": false
-          },
-          {
-            "chave": "coordenadas-4",
-            "etapa": 6,
-            "caso": 443,
-            "transferencia": false
-          },
-          {
-            "chave": "coordenadas-4",
-            "etapa": 7,
-            "caso": 444,
-            "transferencia": false
-          },
-          {
-            "chave": "coordenadas-4",
-            "etapa": 8,
-            "caso": 445,
-            "transferencia": false
-          }
+          { "chave": "coordenadas-4", "etapa": 1, "caso": 438, "transferencia": false },
+          { "chave": "coordenadas-4", "etapa": 2, "caso": 439, "transferencia": false },
+          { "chave": "coordenadas-4", "etapa": 3, "caso": 440, "transferencia": false },
+          { "chave": "coordenadas-4", "etapa": 4, "caso": 441, "transferencia": false },
+          { "chave": "coordenadas-4", "etapa": 5, "caso": 442, "transferencia": false },
+          { "chave": "coordenadas-4", "etapa": 6, "caso": 443, "transferencia": false },
+          { "chave": "coordenadas-4", "etapa": 7, "caso": 444, "transferencia": false },
+          { "chave": "coordenadas-4", "etapa": 8, "caso": 445, "transferencia": false }
         ],
         [
-          {
-            "chave": "coordenadas-4",
-            "etapa": 9,
-            "caso": 446,
-            "transferencia": false
-          },
-          {
-            "chave": "coordenadas-4",
-            "etapa": 10,
-            "caso": 447,
-            "transferencia": false
-          },
-          {
-            "chave": "semelhanca-1",
-            "etapa": 1,
-            "caso": 448,
-            "transferencia": false
-          },
-          {
-            "chave": "semelhanca-1",
-            "etapa": 2,
-            "caso": 449,
-            "transferencia": false
-          },
-          {
-            "chave": "semelhanca-1",
-            "etapa": 3,
-            "caso": 450,
-            "transferencia": false
-          },
-          {
-            "chave": "semelhanca-1",
-            "etapa": 4,
-            "caso": 451,
-            "transferencia": false
-          },
-          {
-            "chave": "semelhanca-1",
-            "etapa": 5,
-            "caso": 452,
-            "transferencia": false
-          },
-          {
-            "chave": "semelhanca-1",
-            "etapa": 6,
-            "caso": 453,
-            "transferencia": false
-          }
+          { "chave": "coordenadas-4", "etapa": 9, "caso": 446, "transferencia": false },
+          { "chave": "coordenadas-4", "etapa": 10, "caso": 447, "transferencia": false },
+          { "chave": "semelhanca-1", "etapa": 1, "caso": 448, "transferencia": false },
+          { "chave": "semelhanca-1", "etapa": 2, "caso": 449, "transferencia": false },
+          { "chave": "semelhanca-1", "etapa": 3, "caso": 450, "transferencia": false },
+          { "chave": "semelhanca-1", "etapa": 4, "caso": 451, "transferencia": false },
+          { "chave": "semelhanca-1", "etapa": 5, "caso": 452, "transferencia": false },
+          { "chave": "semelhanca-1", "etapa": 6, "caso": 453, "transferencia": false }
         ],
         [
-          {
-            "chave": "semelhanca-1",
-            "etapa": 7,
-            "caso": 454,
-            "transferencia": false
-          },
-          {
-            "chave": "semelhanca-1",
-            "etapa": 8,
-            "caso": 455,
-            "transferencia": false
-          },
+          { "chave": "semelhanca-1", "etapa": 7, "caso": 454, "transferencia": false },
+          { "chave": "semelhanca-1", "etapa": 8, "caso": 455, "transferencia": false },
           {
             "chave": "laboratorio.l06.escala-e-area",
             "etapa": 1,
@@ -3032,101 +1707,31 @@
           }
         ]
       ],
-      "ponte": "Uma figura é refletida e depois ampliada, dobrando todas as medidas lineares. Por quanto sua área foi multiplicada?"
+      "ponte": "Uma figura olha para um espelho. Depois, todos os lados dela dobram. A área final é quantas vezes a do começo?"
     },
     {
       "numero": 21,
       "titulo": "Triângulos semelhantes",
       "rodadas": [
         [
-          {
-            "chave": "semelhanca-2",
-            "etapa": 1,
-            "caso": 462,
-            "transferencia": false
-          },
-          {
-            "chave": "semelhanca-2",
-            "etapa": 2,
-            "caso": 463,
-            "transferencia": false
-          },
-          {
-            "chave": "semelhanca-2",
-            "etapa": 3,
-            "caso": 464,
-            "transferencia": false
-          },
-          {
-            "chave": "semelhanca-2",
-            "etapa": 4,
-            "caso": 465,
-            "transferencia": false
-          },
-          {
-            "chave": "semelhanca-2",
-            "etapa": 5,
-            "caso": 466,
-            "transferencia": false
-          },
-          {
-            "chave": "semelhanca-2",
-            "etapa": 6,
-            "caso": 467,
-            "transferencia": false
-          },
-          {
-            "chave": "semelhanca-2",
-            "etapa": 7,
-            "caso": 468,
-            "transferencia": false
-          }
+          { "chave": "semelhanca-2", "etapa": 1, "caso": 462, "transferencia": false },
+          { "chave": "semelhanca-2", "etapa": 2, "caso": 463, "transferencia": false },
+          { "chave": "semelhanca-2", "etapa": 3, "caso": 464, "transferencia": false },
+          { "chave": "semelhanca-2", "etapa": 4, "caso": 465, "transferencia": false },
+          { "chave": "semelhanca-2", "etapa": 5, "caso": 466, "transferencia": false },
+          { "chave": "semelhanca-2", "etapa": 6, "caso": 467, "transferencia": false },
+          { "chave": "semelhanca-2", "etapa": 7, "caso": 468, "transferencia": false }
         ],
         [
-          {
-            "chave": "semelhanca-2",
-            "etapa": 8,
-            "caso": 469,
-            "transferencia": false
-          },
-          {
-            "chave": "semelhanca-recuperacao-1",
-            "etapa": 1,
-            "caso": 470,
-            "transferencia": false
-          },
-          {
-            "chave": "semelhanca-recuperacao-1",
-            "etapa": 2,
-            "caso": 471,
-            "transferencia": false
-          },
-          {
-            "chave": "semelhanca-recuperacao-1",
-            "etapa": 3,
-            "caso": 472,
-            "transferencia": false
-          },
-          {
-            "chave": "semelhanca-recuperacao-2",
-            "etapa": 1,
-            "caso": 473,
-            "transferencia": false
-          },
-          {
-            "chave": "semelhanca-recuperacao-2",
-            "etapa": 2,
-            "caso": 474,
-            "transferencia": false
-          }
+          { "chave": "semelhanca-2", "etapa": 8, "caso": 469, "transferencia": false },
+          { "chave": "semelhanca-recuperacao-1", "etapa": 1, "caso": 470, "transferencia": false },
+          { "chave": "semelhanca-recuperacao-1", "etapa": 2, "caso": 471, "transferencia": false },
+          { "chave": "semelhanca-recuperacao-1", "etapa": 3, "caso": 472, "transferencia": false },
+          { "chave": "semelhanca-recuperacao-2", "etapa": 1, "caso": 473, "transferencia": false },
+          { "chave": "semelhanca-recuperacao-2", "etapa": 2, "caso": 474, "transferencia": false }
         ],
         [
-          {
-            "chave": "semelhanca-recuperacao-2",
-            "etapa": 3,
-            "caso": 475,
-            "transferencia": false
-          },
+          { "chave": "semelhanca-recuperacao-2", "etapa": 3, "caso": 475, "transferencia": false },
           {
             "chave": "laboratorio.l18.alturas-e-projecoes",
             "etapa": 1,
@@ -3165,61 +1770,21 @@
           }
         ]
       ],
-      "ponte": "Um poste de 4 m projeta 3 m de sombra. Na mesma hora e no mesmo terreno plano, uma árvore vertical projeta uma sombra de 9 m. Qual é a altura dela?"
+      "ponte": "Um poste de 4 m faz uma sombra de 3 m. Na mesma hora, uma árvore faz sombra de 9 m. Que altura ela tem?"
     },
     {
       "numero": 22,
       "titulo": "Catetos e diagonais",
       "rodadas": [
         [
-          {
-            "chave": "pitagoras-2",
-            "etapa": 1,
-            "caso": 482,
-            "transferencia": false
-          },
-          {
-            "chave": "pitagoras-2",
-            "etapa": 2,
-            "caso": 483,
-            "transferencia": false
-          },
-          {
-            "chave": "pitagoras-2",
-            "etapa": 3,
-            "caso": 484,
-            "transferencia": false
-          },
-          {
-            "chave": "pitagoras-2",
-            "etapa": 4,
-            "caso": 485,
-            "transferencia": false
-          },
-          {
-            "chave": "pitagoras-2",
-            "etapa": 5,
-            "caso": 486,
-            "transferencia": false
-          },
-          {
-            "chave": "pitagoras-2",
-            "etapa": 6,
-            "caso": 487,
-            "transferencia": false
-          },
-          {
-            "chave": "pitagoras-2",
-            "etapa": 7,
-            "caso": 488,
-            "transferencia": false
-          },
-          {
-            "chave": "pitagoras-2",
-            "etapa": 8,
-            "caso": 489,
-            "transferencia": false
-          },
+          { "chave": "pitagoras-2", "etapa": 1, "caso": 482, "transferencia": false },
+          { "chave": "pitagoras-2", "etapa": 2, "caso": 483, "transferencia": false },
+          { "chave": "pitagoras-2", "etapa": 3, "caso": 484, "transferencia": false },
+          { "chave": "pitagoras-2", "etapa": 4, "caso": 485, "transferencia": false },
+          { "chave": "pitagoras-2", "etapa": 5, "caso": 486, "transferencia": false },
+          { "chave": "pitagoras-2", "etapa": 6, "caso": 487, "transferencia": false },
+          { "chave": "pitagoras-2", "etapa": 7, "caso": 488, "transferencia": false },
+          { "chave": "pitagoras-2", "etapa": 8, "caso": 489, "transferencia": false },
           {
             "chave": "laboratorio.l18.cateto-desconhecido",
             "etapa": 1,
@@ -3246,104 +1811,24 @@
             "caso": 493,
             "transferencia": true
           },
-          {
-            "chave": "pitagoras-recuperacao-1",
-            "etapa": 1,
-            "caso": 494,
-            "transferencia": false
-          },
-          {
-            "chave": "pitagoras-recuperacao-1",
-            "etapa": 2,
-            "caso": 495,
-            "transferencia": false
-          },
-          {
-            "chave": "pitagoras-recuperacao-1",
-            "etapa": 3,
-            "caso": 496,
-            "transferencia": false
-          },
-          {
-            "chave": "pitagoras-recuperacao-2",
-            "etapa": 1,
-            "caso": 497,
-            "transferencia": false
-          },
-          {
-            "chave": "pitagoras-recuperacao-2",
-            "etapa": 2,
-            "caso": 498,
-            "transferencia": false
-          },
-          {
-            "chave": "pitagoras-recuperacao-2",
-            "etapa": 3,
-            "caso": 499,
-            "transferencia": false
-          },
-          {
-            "chave": "pitagoras-5",
-            "etapa": 1,
-            "caso": 500,
-            "transferencia": false
-          },
-          {
-            "chave": "pitagoras-5",
-            "etapa": 2,
-            "caso": 501,
-            "transferencia": false
-          }
+          { "chave": "pitagoras-recuperacao-1", "etapa": 1, "caso": 494, "transferencia": false },
+          { "chave": "pitagoras-recuperacao-1", "etapa": 2, "caso": 495, "transferencia": false },
+          { "chave": "pitagoras-recuperacao-1", "etapa": 3, "caso": 496, "transferencia": false },
+          { "chave": "pitagoras-recuperacao-2", "etapa": 1, "caso": 497, "transferencia": false },
+          { "chave": "pitagoras-recuperacao-2", "etapa": 2, "caso": 498, "transferencia": false },
+          { "chave": "pitagoras-recuperacao-2", "etapa": 3, "caso": 499, "transferencia": false },
+          { "chave": "pitagoras-5", "etapa": 1, "caso": 500, "transferencia": false },
+          { "chave": "pitagoras-5", "etapa": 2, "caso": 501, "transferencia": false }
         ],
         [
-          {
-            "chave": "pitagoras-5",
-            "etapa": 3,
-            "caso": 502,
-            "transferencia": false
-          },
-          {
-            "chave": "pitagoras-5",
-            "etapa": 4,
-            "caso": 503,
-            "transferencia": false
-          },
-          {
-            "chave": "pitagoras-5",
-            "etapa": 5,
-            "caso": 504,
-            "transferencia": false
-          },
-          {
-            "chave": "pitagoras-5",
-            "etapa": 6,
-            "caso": 505,
-            "transferencia": false
-          },
-          {
-            "chave": "pitagoras-5",
-            "etapa": 7,
-            "caso": 506,
-            "transferencia": false
-          },
-          {
-            "chave": "pitagoras-5",
-            "etapa": 8,
-            "caso": 507,
-            "transferencia": false
-          },
-          {
-            "chave": "pitagoras-5",
-            "etapa": 9,
-            "caso": 508,
-            "transferencia": false
-          },
-          {
-            "chave": "pitagoras-5",
-            "etapa": 10,
-            "caso": 509,
-            "transferencia": false
-          },
+          { "chave": "pitagoras-5", "etapa": 3, "caso": 502, "transferencia": false },
+          { "chave": "pitagoras-5", "etapa": 4, "caso": 503, "transferencia": false },
+          { "chave": "pitagoras-5", "etapa": 5, "caso": 504, "transferencia": false },
+          { "chave": "pitagoras-5", "etapa": 6, "caso": 505, "transferencia": false },
+          { "chave": "pitagoras-5", "etapa": 7, "caso": 506, "transferencia": false },
+          { "chave": "pitagoras-5", "etapa": 8, "caso": 507, "transferencia": false },
+          { "chave": "pitagoras-5", "etapa": 9, "caso": 508, "transferencia": false },
+          { "chave": "pitagoras-5", "etapa": 10, "caso": 509, "transferencia": false },
           {
             "chave": "laboratorio.l18.classificar-distancias",
             "etapa": 1,
@@ -3358,75 +1843,25 @@
           }
         ]
       ],
-      "ponte": "Um triângulo de lados 6, 8 e 11 é retângulo?"
+      "ponte": "Um triângulo tem lados 6, 8 e 11. Ele é retângulo?"
     },
     {
       "numero": 23,
       "titulo": "Alturas e recortes",
       "rodadas": [
         [
-          {
-            "chave": "pitagoras-3",
-            "etapa": 1,
-            "caso": 512,
-            "transferencia": false
-          },
-          {
-            "chave": "pitagoras-3",
-            "etapa": 2,
-            "caso": 513,
-            "transferencia": false
-          },
-          {
-            "chave": "pitagoras-3",
-            "etapa": 3,
-            "caso": 514,
-            "transferencia": false
-          },
-          {
-            "chave": "pitagoras-3",
-            "etapa": 4,
-            "caso": 515,
-            "transferencia": false
-          },
-          {
-            "chave": "pitagoras-3",
-            "etapa": 5,
-            "caso": 516,
-            "transferencia": false
-          },
-          {
-            "chave": "pitagoras-3",
-            "etapa": 6,
-            "caso": 517,
-            "transferencia": false
-          },
-          {
-            "chave": "pitagoras-3",
-            "etapa": 7,
-            "caso": 518,
-            "transferencia": false
-          },
-          {
-            "chave": "pitagoras-3",
-            "etapa": 8,
-            "caso": 519,
-            "transferencia": false
-          }
+          { "chave": "pitagoras-3", "etapa": 1, "caso": 512, "transferencia": false },
+          { "chave": "pitagoras-3", "etapa": 2, "caso": 513, "transferencia": false },
+          { "chave": "pitagoras-3", "etapa": 3, "caso": 514, "transferencia": false },
+          { "chave": "pitagoras-3", "etapa": 4, "caso": 515, "transferencia": false },
+          { "chave": "pitagoras-3", "etapa": 5, "caso": 516, "transferencia": false },
+          { "chave": "pitagoras-3", "etapa": 6, "caso": 517, "transferencia": false },
+          { "chave": "pitagoras-3", "etapa": 7, "caso": 518, "transferencia": false },
+          { "chave": "pitagoras-3", "etapa": 8, "caso": 519, "transferencia": false }
         ],
         [
-          {
-            "chave": "pitagoras-3",
-            "etapa": 9,
-            "caso": 520,
-            "transferencia": false
-          },
-          {
-            "chave": "pitagoras-3",
-            "etapa": 10,
-            "caso": 521,
-            "transferencia": false
-          },
+          { "chave": "pitagoras-3", "etapa": 9, "caso": 520, "transferencia": false },
+          { "chave": "pitagoras-3", "etapa": 10, "caso": 521, "transferencia": false },
           {
             "chave": "laboratorio.l18.altura-para-area",
             "etapa": 1,
@@ -3439,68 +1874,18 @@
             "caso": 523,
             "transferencia": true
           },
-          {
-            "chave": "pitagoras-4",
-            "etapa": 1,
-            "caso": 524,
-            "transferencia": false
-          },
-          {
-            "chave": "pitagoras-4",
-            "etapa": 2,
-            "caso": 525,
-            "transferencia": false
-          },
-          {
-            "chave": "pitagoras-4",
-            "etapa": 3,
-            "caso": 526,
-            "transferencia": false
-          },
-          {
-            "chave": "pitagoras-4",
-            "etapa": 4,
-            "caso": 527,
-            "transferencia": false
-          },
-          {
-            "chave": "pitagoras-4",
-            "etapa": 5,
-            "caso": 528,
-            "transferencia": false
-          }
+          { "chave": "pitagoras-4", "etapa": 1, "caso": 524, "transferencia": false },
+          { "chave": "pitagoras-4", "etapa": 2, "caso": 525, "transferencia": false },
+          { "chave": "pitagoras-4", "etapa": 3, "caso": 526, "transferencia": false },
+          { "chave": "pitagoras-4", "etapa": 4, "caso": 527, "transferencia": false },
+          { "chave": "pitagoras-4", "etapa": 5, "caso": 528, "transferencia": false }
         ],
         [
-          {
-            "chave": "pitagoras-4",
-            "etapa": 6,
-            "caso": 529,
-            "transferencia": false
-          },
-          {
-            "chave": "pitagoras-4",
-            "etapa": 7,
-            "caso": 530,
-            "transferencia": false
-          },
-          {
-            "chave": "pitagoras-4",
-            "etapa": 8,
-            "caso": 531,
-            "transferencia": false
-          },
-          {
-            "chave": "pitagoras-4",
-            "etapa": 9,
-            "caso": 532,
-            "transferencia": false
-          },
-          {
-            "chave": "pitagoras-4",
-            "etapa": 10,
-            "caso": 533,
-            "transferencia": false
-          },
+          { "chave": "pitagoras-4", "etapa": 6, "caso": 529, "transferencia": false },
+          { "chave": "pitagoras-4", "etapa": 7, "caso": 530, "transferencia": false },
+          { "chave": "pitagoras-4", "etapa": 8, "caso": 531, "transferencia": false },
+          { "chave": "pitagoras-4", "etapa": 9, "caso": 532, "transferencia": false },
+          { "chave": "pitagoras-4", "etapa": 10, "caso": 533, "transferencia": false },
           {
             "chave": "laboratorio.l18.quadrilateros-e-alturas",
             "etapa": 1,
@@ -3521,7 +1906,7 @@
           }
         ]
       ],
-      "ponte": "Qual é a área de um triângulo com base 12 e altura 7?"
+      "ponte": "Qual é a área de um triângulo de base 12 e altura 7?"
     },
     {
       "numero": 24,
@@ -3606,7 +1991,7 @@
           }
         ]
       ],
-      "ponte": "Qual fração do círculo ocupa um setor de 120°?"
+      "ponte": "Um setor é uma fatia do círculo. Que parte do círculo é um setor de 120°?"
     },
     {
       "numero": 25,
@@ -3709,7 +2094,7 @@
           }
         ]
       ],
-      "ponte": "Blocos com a mesma vista frontal têm sempre o mesmo volume?"
+      "ponte": "Duas construções são iguais de frente. Elas têm sempre a mesma quantidade de cubos?"
     }
   ]
 }

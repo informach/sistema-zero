@@ -7,8 +7,13 @@
   "library": {
     "slug": "computacao-explorador-avancado",
     "title": "Computação • Explorador • Avançado",
-    "description": "Parque das Descobertas para crianças de 7 e 8 anos. Seis missões sobre repetição com condição, decomposição, formatos de arquivo, pesquisa e privacidade.",
-    "curriculumFramework": "BNCC"
+    "description": "Parque das Descobertas para crianças de 7 e 8 anos. Sete missões sobre repetição com condição, decomposição, formatos de arquivo, pesquisa, privacidade e como conferir o que o computador sugere.",
+    "curriculumFramework": "BNCC",
+    "learner": {
+      "title": "Parque das Descobertas",
+      "invitation": "Pare no sino, siga o som e conte a história do tucano no show das luzes.",
+      "label": "Computação · 3 de 3"
+    }
   },
   "activities": [
     {
@@ -66,7 +71,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "O robô anda para a direita, um passo de cada vez. Onde parar para tocar o sino?",
+        "startingInstructions": "O robô vai fazer dim-dom! Ele anda um passo de cada vez. Até onde ele vai?",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -107,7 +112,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é a parada? O robô anda para a direita, um passo de cada vez. Onde parar para tocar o sino?",
+                    "prompt": "Qual é a parada? O robô vai fazer dim-dom! Ele anda um passo de cada vez. Até onde ele vai?",
                     "hints": [
                       "Procure o sino no caminho. O robô anda até encontrar a figura que você escolher."
                     ],
@@ -251,18 +256,18 @@
       "contentVersion": 1,
       "content": {
         "title": "Caminho e som",
-        "description": "Decompor o plano em caminho e toque, testar a direção e reunir as duas partes.",
+        "description": "Dividir a missão em partes, testar a direção e reunir o caminho e o toque.",
         "objectives": [
           {
             "key": "jogar",
-            "observableResult": "Decompor o plano em caminho e toque, testar a direção e reunir as duas partes.",
+            "observableResult": "Dividir a missão em partes, testar a direção e reunir o caminho e o toque.",
             "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
           }
         ],
         "criteria": [
           {
             "key": "rodada-1",
-            "statement": "Separa deslocamento e toque e ordena as partes.",
+            "statement": "Divide a missão em quatro partes e põe as partes em ordem.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -300,7 +305,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "O robô precisa chegar e tocar. Escolha as duas tarefas na ordem certa.",
+        "startingInstructions": "O robô está na bandeira, de costas para o sino. Ele toca o sino e volta para a bandeira. Monte os quatro passos.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -309,7 +314,7 @@
           "Como saber se o erro está no caminho ou no som?"
         ],
         "professionalGuidance": [
-          "Decompor o plano em caminho e toque, testar a direção e reunir as duas partes.",
+          "Dividir a missão em partes, testar a direção e reunir o caminho e o toque.",
           "A criança controla as duas ações. Peça que explique como testar o caminho antes de programar o toque.",
           "Como saber se o erro está no caminho ou no som?"
         ],
@@ -335,31 +340,39 @@
             "steps": [
               {
                 "key": "rodada-1",
-                "title": "Duas partes, uma missão",
+                "title": "Uma missão em quatro partes",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Duas partes, uma missão O robô precisa chegar e tocar. Escolha as duas tarefas na ordem certa.",
-                    "hints": ["O que precisa acontecer antes de tocar o sino?"],
+                    "prompt": "Uma missão em quatro partes O robô está na bandeira, de costas para o sino. Ele toca o sino e volta para a bandeira. Monte os quatro passos.",
+                    "hints": ["Para que lado o robô está olhando? Resolva isso antes de andar."],
                     "kind": "ordering",
                     "config": {
                       "steps": [
                         {
                           "id": "ring",
-                          "label": "Tocar"
+                          "label": "Tocar o sino"
+                        },
+                        {
+                          "id": "home",
+                          "label": "Voltar à bandeira"
                         },
                         {
                           "id": "go",
-                          "label": "Chegar"
+                          "label": "Andar até o sino"
+                        },
+                        {
+                          "id": "turn",
+                          "label": "Virar"
                         }
                       ]
                     },
                     "solution": {
                       "mode": "exact",
-                      "order": ["go", "ring"],
-                      "explanation": "Primeiro chegar, depois tocar. Você separou a missão em duas partes."
+                      "order": ["turn", "go", "ring", "home"],
+                      "explanation": "Virar, andar, tocar e voltar. A missão grande virou quatro partes pequenas."
                     }
                   }
                 },
@@ -375,7 +388,9 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "O sino está à direita. Como chegar e tocar só uma vez?",
-                    "hints": ["Siga na direção do sino. Faça o som só na chegada."],
+                    "hints": [
+                      "Para que lado fica o sino? E em que lugar o robô precisa estar para tocar nele?"
+                    ],
                     "kind": "choice",
                     "config": {
                       "choices": [
@@ -400,9 +415,9 @@
                     "solution": {
                       "answerId": "right-last",
                       "feedbackByChoiceId": {
-                        "left-each": "Siga na direção do sino. Faça o som só na chegada.",
-                        "right-each": "Siga na direção do sino. Faça o som só na chegada.",
-                        "left-last": "Siga na direção do sino. Faça o som só na chegada."
+                        "left-each": "Para que lado fica o sino? E em que lugar o robô precisa estar para tocar nele?",
+                        "right-each": "Para que lado fica o sino? E em que lugar o robô precisa estar para tocar nele?",
+                        "left-last": "Para que lado fica o sino? E em que lugar o robô precisa estar para tocar nele?"
                       },
                       "explanation": "A seta levou o robô ao sino. O som veio só no final!"
                     }
@@ -483,7 +498,7 @@
               },
               "status": "reviewed",
               "rationale": "A criança controla as duas ações. Peça que explique como testar o caminho antes de programar o toque.",
-              "objective": "Decompor o plano em caminho e toque, testar a direção e reunir as duas partes.",
+              "objective": "Dividir a missão em partes, testar a direção e reunir o caminho e o toque.",
               "prerequisites": ["Apontar ou selecionar uma imagem com apoio, se necessário."],
               "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
               "rubricVersion": 1
@@ -687,7 +702,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Abra a imagem e depois o texto. Coloque primeiro a palavra escolhida para substituir “encontrou” e por último a outra palavra.",
-                    "hints": ["Procure primeiro o desenho. Depois abra o arquivo com as letras."],
+                    "hints": ["Abra um arquivo de cada vez. Em qual deles dá para ver a fruta?"],
                     "kind": "ordering",
                     "config": {
                       "steps": [
@@ -803,7 +818,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Na busca do jogo, escolha tucano e comida. Abra o resultado e marque o alimento.",
+        "startingInstructions": "Descubra o que o tucano come. Escolha duas palavras para a busca e marque a resposta.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -844,9 +859,9 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O que o tucano come? Na busca do jogo, escolha tucano e comida. Abra o resultado e marque o alimento.",
+                    "prompt": "O que o tucano come? Descubra o que o tucano come. Escolha duas palavras para a busca e marque a resposta.",
                     "hints": [
-                      "Escolha o tucano e o assunto comida. Toque em Buscar e abra a página."
+                      "Leia a pergunta de novo. Qual é o bicho? O que você quer saber dele?"
                     ],
                     "kind": "choice",
                     "config": {
@@ -868,8 +883,8 @@
                     "solution": {
                       "answerId": "toucan-food-fruit",
                       "feedbackByChoiceId": {
-                        "toucan-food-fish": "Escolha o tucano e o assunto comida. Toque em Buscar e abra a página.",
-                        "macaw-food-fruit": "Escolha o tucano e o assunto comida. Toque em Buscar e abra a página."
+                        "toucan-food-fish": "Leia a pergunta de novo. Qual é o bicho? O que você quer saber dele?",
+                        "macaw-food-fruit": "Leia a pergunta de novo. Qual é o bicho? O que você quer saber dele?"
                       },
                       "explanation": "Você encontrou a informação na página do tucano!"
                     }
@@ -1046,7 +1061,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Mostre a foto só para a turma da Bia. Veja quem vai receber.",
+        "startingInstructions": "A Debinha quer mostrar a foto para quem estuda com ela. Quem pode ver?",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -1087,9 +1102,9 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Quem vai ver a foto? Mostre a foto só para a turma da Bia. Veja quem vai receber.",
+                    "prompt": "Quem vai ver a foto? A Debinha quer mostrar a foto para quem estuda com ela. Quem pode ver?",
                     "hints": [
-                      "Só eu deixa a turma de fora. Todo mundo inclui pessoas que a Bia não conhece."
+                      "Veja quem aparece na lista de cada botão. Em qual delas só tem gente da sala da Debinha?"
                     ],
                     "kind": "choice",
                     "config": {
@@ -1111,8 +1126,8 @@
                     "solution": {
                       "answerId": "classroom",
                       "feedbackByChoiceId": {
-                        "me": "Só eu deixa a turma de fora. Todo mundo inclui pessoas que a Bia não conhece.",
-                        "all": "Só eu deixa a turma de fora. Todo mundo inclui pessoas que a Bia não conhece."
+                        "me": "Veja quem aparece na lista de cada botão. Em qual delas só tem gente da sala da Debinha?",
+                        "all": "Veja quem aparece na lista de cada botão. Em qual delas só tem gente da sala da Debinha?"
                       },
                       "explanation": "Só a turma entrou na lista. O público muda quem pode ver a foto."
                     }
@@ -1123,40 +1138,40 @@
               },
               {
                 "key": "rodada-2",
-                "title": "O Leo pediu para não aparecer",
+                "title": "O Dedé pediu para não aparecer",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O Leo pediu para não aparecer A foto é para a turma. Proteja o Leo antes de mostrar o desenho.",
+                    "prompt": "O Dedé pediu para não aparecer A foto é para a turma. Proteja o Dedé antes de mostrar o desenho.",
                     "hints": [
-                      "Mude o que aparece na foto. Mesmo só na turma, a vontade do Leo importa."
+                      "Mude o que aparece na foto. Mesmo só na turma, a vontade do Dedé importa."
                     ],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "restore-classroom",
-                          "label": "Mostrar o Leo à turma"
+                          "label": "Mostrar o Dedé à turma"
                         },
                         {
                           "id": "crop-all",
-                          "label": "Tirar o Leo e mostrar a todos"
+                          "label": "Tirar o Dedé e mostrar a todos"
                         },
                         {
                           "id": "crop-classroom",
-                          "label": "Tirar o Leo e mostrar à turma"
+                          "label": "Tirar o Dedé e mostrar à turma"
                         }
                       ]
                     },
                     "solution": {
                       "answerId": "crop-classroom",
                       "feedbackByChoiceId": {
-                        "restore-classroom": "Mude o que aparece na foto. Mesmo só na turma, a vontade do Leo importa.",
-                        "crop-all": "Mude o que aparece na foto. Mesmo só na turma, a vontade do Leo importa."
+                        "restore-classroom": "Mude o que aparece na foto. Mesmo só na turma, a vontade do Dedé importa.",
+                        "crop-all": "Mude o que aparece na foto. Mesmo só na turma, a vontade do Dedé importa."
                       },
-                      "explanation": "Você respeitou o Leo e manteve o desenho na foto da turma."
+                      "explanation": "Você respeitou o Dedé e manteve o desenho na foto da turma."
                     }
                   }
                 },
@@ -1171,10 +1186,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "E se alguém repassar? Outra pessoa pode repassar a foto. Proteja o endereço e mostre só à família.",
-                    "hints": [
-                      "Olhe a placa na foto. Cubra o endereço e confira a lista de quem pode ver."
-                    ],
+                    "prompt": "E se alguém repassar? A foto é para a avó da Debinha. O que você arruma antes? E quem pode ver?",
+                    "hints": ["Olhe a foto com calma. O que nela um desconhecido não pode ler?"],
                     "kind": "choice",
                     "config": {
                       "choices": [
@@ -1195,8 +1208,8 @@
                     "solution": {
                       "answerId": "cover-family-drawing",
                       "feedbackByChoiceId": {
-                        "cover-family-address": "Olhe a placa na foto. Cubra o endereço e confira a lista de quem pode ver.",
-                        "uncover-all-address": "Olhe a placa na foto. Cubra o endereço e confira a lista de quem pode ver."
+                        "cover-family-address": "Olhe a foto com calma. O que nela um desconhecido não pode ler?",
+                        "uncover-all-address": "Olhe a foto com calma. O que nela um desconhecido não pode ler?"
                       },
                       "explanation": "Mesmo se alguém repassar a foto, o endereço não aparece."
                     }
@@ -1246,18 +1259,18 @@
       "contentVersion": 1,
       "content": {
         "title": "O show das luzes",
-        "description": "Programar uma caminhada até a estrela e acender as luzes uma única vez na chegada.",
+        "description": "Dividir um show em partes, escolher o que faz parte dele e refazer só a parte que falhou.",
         "objectives": [
           {
             "key": "jogar",
-            "observableResult": "Programar uma caminhada até a estrela e acender as luzes uma única vez na chegada.",
+            "observableResult": "Dividir um show em partes, escolher o que faz parte dele e refazer só a parte que falhou.",
             "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
           }
         ],
         "criteria": [
           {
             "key": "rodada-1",
-            "statement": "Transfere a regra de parada do sino para a estrela.",
+            "statement": "Coloca em ordem duas paradas, cada uma com a sua luz.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -1265,7 +1278,7 @@
           },
           {
             "key": "rodada-2",
-            "statement": "Combina a condição de parada com a iluminação final.",
+            "statement": "Escolhe as tarefas que fazem parte do show e deixa as outras de fora.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -1273,7 +1286,7 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Reorienta o percurso e coordena três decisões sem ajuda obrigatória.",
+            "statement": "Testa o plano, encontra a parte que falhou e refaz só essa parte.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -1295,18 +1308,18 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Escolha a cor do show e uma regra para o robô parar na estrela.",
+        "startingInstructions": "O show tem duas paradas. Na bandeira, acende azul. Na estrela, acende rosa. Monte os quatro passos.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Aplique a ideia do sino a uma nova tarefa. A criança escolhe a cor da apresentação e combina o movimento com o acendimento das luzes.",
-          "Que outra coisa poderia marcar o fim do caminho?"
+          "A criança divide o show em partes: monta duas paradas, escolhe quais tarefas fazem parte e refaz só a parte que falhou.",
+          "Se a música falhasse, que parte você refaria?"
         ],
         "professionalGuidance": [
-          "Programar uma caminhada até a estrela e acender as luzes uma única vez na chegada.",
-          "Aplique a ideia do sino a uma nova tarefa. A criança escolhe a cor da apresentação e combina o movimento com o acendimento das luzes.",
-          "Que outra coisa poderia marcar o fim do caminho?"
+          "Dividir um show em partes, escolher o que faz parte dele e refazer só a parte que falhou.",
+          "A criança divide o show em partes: monta duas paradas, escolhe quais tarefas fazem parte e refaz só a parte que falhou.",
+          "Se a música falhasse, que parte você refaria?"
         ],
         "variants": [
           {
@@ -1330,45 +1343,41 @@
             "steps": [
               {
                 "key": "rodada-1",
-                "title": "Até a estrela",
+                "title": "Duas paradas",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Ponha sua cor preferida primeiro, depois as outras e termine com a regra que leva o robô à estrela.",
+                    "prompt": "Duas paradas O show tem duas paradas. Na bandeira, acende azul. Na estrela, acende rosa. Monte os quatro passos.",
                     "hints": [
-                      "A bandeira aparece antes da estrela. Qual figura marca o fim do caminho?"
+                      "O robô encontra a bandeira ou a estrela primeiro? Depois de chegar a cada parada, acenda a luz dela."
                     ],
                     "kind": "ordering",
                     "config": {
                       "steps": [
                         {
-                          "id": "pinklight",
-                          "label": "Rosa"
-                        },
-                        {
-                          "id": "star",
+                          "id": "tostar",
                           "label": "Andar até a estrela"
                         },
                         {
-                          "id": "bluelight",
-                          "label": "Azul"
+                          "id": "pinklight",
+                          "label": "Acender rosa"
                         },
                         {
-                          "id": "sunlight",
-                          "label": "Amarelo"
+                          "id": "bluelight",
+                          "label": "Acender azul"
+                        },
+                        {
+                          "id": "toflag",
+                          "label": "Andar até a bandeira"
                         }
                       ]
                     },
                     "solution": {
-                      "mode": "precedence",
-                      "constraints": [
-                        ["pinklight", "star"],
-                        ["bluelight", "star"],
-                        ["sunlight", "star"]
-                      ],
-                      "explanation": "O robô encontrou a estrela e acendeu o palco com a sua cor."
+                      "mode": "exact",
+                      "order": ["toflag", "bluelight", "tostar", "pinklight"],
+                      "explanation": "O robô parou duas vezes e acendeu a cor certa em cada parada!"
                     }
                   }
                 },
@@ -1377,38 +1386,45 @@
               },
               {
                 "key": "rodada-2",
-                "title": "O caminho ficou maior",
+                "title": "As partes do show",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O caminho ficou maior Monte as duas partes do show. Vá até a estrela e acenda as luzes só na chegada.",
-                    "hints": ["Primeiro escolha onde parar. Depois escolha quando ligar as luzes."],
+                    "prompt": "As partes do show Um show tem caminho, luz e som. Marque só as tarefas que fazem parte dele e teste.",
+                    "hints": [
+                      "Pense no que o robô faz para o show acontecer. O que pode ficar para depois do show?"
+                    ],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
-                          "id": "right-two-last",
-                          "label": "Andar duas casas e acender"
+                          "id": "path-lights",
+                          "label": "Andar até a estrela e acender as luzes"
                         },
                         {
-                          "id": "right-star-each",
-                          "label": "Acender a cada passo até a estrela"
+                          "id": "path-lights-song",
+                          "label": "Andar até a estrela, acender as luzes e tocar a música"
                         },
                         {
-                          "id": "right-star-last",
-                          "label": "Andar até a estrela e só então acender"
+                          "id": "path-lights-song-snack",
+                          "label": "Andar, acender as luzes, tocar a música e comer um lanche"
+                        },
+                        {
+                          "id": "path-song-reading",
+                          "label": "Andar, tocar a música e ler um livro"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "right-star-last",
+                      "answerId": "path-lights-song",
                       "feedbackByChoiceId": {
-                        "right-two-last": "Primeiro escolha onde parar. Depois escolha quando ligar as luzes.",
-                        "right-star-each": "Primeiro escolha onde parar. Depois escolha quando ligar as luzes."
+                        "path-lights": "Pense no que o robô faz para o show acontecer. O que pode ficar para depois do show?",
+                        "path-lights-song-snack": "Pense no que o robô faz para o show acontecer. O que pode ficar para depois do show?",
+                        "path-song-reading": "Pense no que o robô faz para o show acontecer. O que pode ficar para depois do show?"
                       },
-                      "explanation": "A estrela mudou de lugar e seu plano ainda funciona!"
+                      "explanation": "Três partes e um show inteiro. O que não ajudava ficou de fora!"
                     }
                   }
                 },
@@ -1417,45 +1433,45 @@
               },
               {
                 "key": "rodada-3",
-                "title": "Grande final",
+                "title": "Uma parte falhou",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Grande final Agora a estrela está do outro lado. Monte a regra e acenda o palco só no final.",
+                    "prompt": "O robô chegou à estrela e a música tocou na chegada. As luzes acenderam antes de ele sair. O que refazer?",
                     "hints": [
-                      "Compare a posição do robô e da estrela. Escolha a direção, a parada e o momento de acender."
+                      "Veja o caminho, a luz e o som, um de cada vez. Qual deles aconteceu na hora errada?"
                     ],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
-                          "id": "right-star-last",
-                          "label": "Ir à direita e acender na estrela"
+                          "id": "flag-last-songlast",
+                          "label": "Parar na bandeira e acender as luzes na chegada"
                         },
                         {
-                          "id": "left-star-each",
-                          "label": "Ir à esquerda e acender a cada passo"
+                          "id": "star-last-songlast",
+                          "label": "Deixar o caminho e o som e acender as luzes na chegada"
                         },
                         {
-                          "id": "left-flag-last",
-                          "label": "Ir à esquerda e acender na bandeira"
+                          "id": "star-last-songeach",
+                          "label": "Acender as luzes na chegada e tocar a música a cada passo"
                         },
                         {
-                          "id": "left-star-last",
-                          "label": "Ir à esquerda e acender só na estrela"
+                          "id": "star-before-songlast",
+                          "label": "Deixar o plano como está"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "left-star-last",
+                      "answerId": "star-last-songlast",
                       "feedbackByChoiceId": {
-                        "right-star-last": "Compare a posição do robô e da estrela. Escolha a direção, a parada e o momento de acender.",
-                        "left-star-each": "Compare a posição do robô e da estrela. Escolha a direção, a parada e o momento de acender.",
-                        "left-flag-last": "Compare a posição do robô e da estrela. Escolha a direção, a parada e o momento de acender."
+                        "flag-last-songlast": "Veja o caminho, a luz e o som, um de cada vez. Qual deles aconteceu na hora errada?",
+                        "star-last-songeach": "Veja o caminho, a luz e o som, um de cada vez. Qual deles aconteceu na hora errada?",
+                        "star-before-songlast": "Veja o caminho, a luz e o som, um de cada vez. Qual deles aconteceu na hora errada?"
                       },
-                      "explanation": "Você combinou as três decisões. O show está pronto!"
+                      "explanation": "Você achou a parte que falhou e deixou as outras como estavam. O show está pronto!"
                     }
                   }
                 },
@@ -1486,8 +1502,257 @@
                 "to": "advanced"
               },
               "status": "reviewed",
-              "rationale": "Aplique a ideia do sino a uma nova tarefa. A criança escolhe a cor da apresentação e combina o movimento com o acendimento das luzes.",
-              "objective": "Programar uma caminhada até a estrela e acender as luzes uma única vez na chegada.",
+              "rationale": "A criança divide o show em partes: monta duas paradas, escolhe quais tarefas fazem parte e refaz só a parte que falhou.",
+              "objective": "Dividir um show em partes, escolher o que faz parte dele e refazer só a parte que falhou.",
+              "prerequisites": ["Apontar ou selecionar uma imagem com apoio, se necessário."],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-explorador-avancado-ajudante",
+      "contentVersion": 1,
+      "content": {
+        "title": "O ajudante sugeriu",
+        "description": "Comparar a figura do ajudante com o pedido e decidir se ela serve, parte por parte.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Comparar a figura do ajudante com o pedido e decidir se ela serve, parte por parte.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Compara a figura com o pedido e responde sim ou não sobre a ave e sobre a fruta.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Escolhe, entre três figuras, a que tem a ave e a fruta do pedido.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Monta o pedido a partir da história e diz que parte da figura não serve.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF03CO01",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "O ajudante do computador mostrou uma figura para o seu pedido. A ave é a mesma? E a fruta?",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "O ajudante é de brincadeira, e as figuras já estão prontas no jogo. A criança compara cada figura com o pedido e decide sozinha se ela serve. Uma figura do computador pode vir errada, mesmo quando o pedido está certo.",
+          "Por que é bom olhar com calma o que o computador mostra?"
+        ],
+        "professionalGuidance": [
+          "Comparar a figura do ajudante com o pedido e decidir se ela serve, parte por parte.",
+          "O ajudante é de brincadeira, e as figuras já estão prontas no jogo. A criança compara cada figura com o pedido e decide sozinha se ela serve. Uma figura do computador pode vir errada, mesmo quando o pedido está certo.",
+          "Por que é bom olhar com calma o que o computador mostra?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar o parque",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Escolher com o teclado."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Igual ao pedido?",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Igual ao pedido? O ajudante do computador mostrou uma figura para o seu pedido. A ave é a mesma? E a fruta?",
+                    "hints": [
+                      "Olhe o bico e as cores da ave. Depois olhe a fruta. Compare com o seu pedido."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "avesim-frutasim",
+                          "label": "A ave é um tucano, e a fruta é uma banana."
+                        },
+                        {
+                          "id": "avesim-frutanao",
+                          "label": "A ave é um tucano, e a fruta não é uma banana."
+                        },
+                        {
+                          "id": "avenao-frutanao",
+                          "label": "A ave não é um tucano, e a fruta não é uma banana."
+                        },
+                        {
+                          "id": "avenao-frutasim",
+                          "label": "A ave não é um tucano, e a fruta é uma banana."
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "avenao-frutasim",
+                      "feedbackByChoiceId": {
+                        "avesim-frutasim": "Olhe o bico e as cores da ave. Depois olhe a fruta. Compare com o seu pedido.",
+                        "avesim-frutanao": "Olhe o bico e as cores da ave. Depois olhe a fruta. Compare com o seu pedido.",
+                        "avenao-frutanao": "Olhe o bico e as cores da ave. Depois olhe a fruta. Compare com o seu pedido."
+                      },
+                      "explanation": "A fruta é a banana, mas a ave é uma arara. Essa figura não serve. O ajudante também erra!"
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Qual figura serve?",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Qual figura serve? O ajudante mostrou três figuras para um novo pedido. Escolha a que serve.",
+                    "hints": ["Em cada figura, confira duas coisas: a ave e a fruta."],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "figa",
+                          "label": "Figura 1: tucano com banana"
+                        },
+                        {
+                          "id": "figb",
+                          "label": "Figura 2: tucano com maçã"
+                        },
+                        {
+                          "id": "figc",
+                          "label": "Figura 3: arara com maçã"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "figb",
+                      "feedbackByChoiceId": {
+                        "figa": "Em cada figura, confira duas coisas: a ave e a fruta.",
+                        "figc": "Em cada figura, confira duas coisas: a ave e a fruta."
+                      },
+                      "explanation": "Tucano e maçã, igual ao pedido. Desta vez, uma das figuras serviu!"
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Monte o pedido",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A história diz que a arara encontrou um cacho de uvas. O ajudante mostrou uma arara com uma maçã. Qual é o pedido, e a figura serve?",
+                    "hints": ["Quem aparece na história? O que essa ave achou?"],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "macaw-grape-serve",
+                          "label": "Pedir arara e uva. A figura serve."
+                        },
+                        {
+                          "id": "macaw-grape-outrafruta",
+                          "label": "Pedir arara e uva. A figura não serve, a fruta é outra."
+                        },
+                        {
+                          "id": "macaw-grape-outraave",
+                          "label": "Pedir arara e uva. A figura não serve, a ave é outra."
+                        },
+                        {
+                          "id": "toucan-grape-serve",
+                          "label": "Pedir tucano e uva. A figura serve."
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "macaw-grape-outrafruta",
+                      "feedbackByChoiceId": {
+                        "macaw-grape-serve": "Quem aparece na história? O que essa ave achou?",
+                        "macaw-grape-outraave": "Quem aparece na história? O que essa ave achou?",
+                        "toucan-grape-serve": "Quem aparece na história? O que essa ave achou?"
+                      },
+                      "explanation": "Seu pedido estava certo, e mesmo assim veio a fruta errada. Quem decide se a figura serve é você!"
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 2,
+            "to": 3
+          },
+          "suggestedAges": {
+            "from": 7,
+            "to": 8
+          },
+          "primaryArea": "pc-logica-decisoes",
+          "secondaryAreas": [],
+          "ageBand": "explorador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "explorador",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "O ajudante é de brincadeira, e as figuras já estão prontas no jogo. A criança compara cada figura com o pedido e decide sozinha se ela serve. Uma figura do computador pode vir errada, mesmo quando o pedido está certo.",
+              "objective": "Comparar a figura do ajudante com o pedido e decidir se ela serve, parte por parte.",
               "prerequisites": ["Apontar ou selecionar uma imagem com apoio, se necessário."],
               "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
               "rubricVersion": 1

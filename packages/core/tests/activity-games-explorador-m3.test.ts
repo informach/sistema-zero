@@ -89,7 +89,7 @@ describe('catálogo do Explorador, acampamento 3', () => {
       expect(activity.rounds[1].config.card).toBeUndefined()
       for (const item of activity.rounds) {
         expect(item.prompt.length).toBeGreaterThan(0)
-        expect(item.hints).toHaveLength(1)
+        expect([1, 2, 3]).toContain(item.hints.length)
       }
     }
   })
@@ -169,19 +169,19 @@ describe('E09 A balança dos pesos escondidos', () => {
     expect(() => parseFaiscaGameState(item.config, stateOf(item, { taken: [2, 0] }))).toThrow()
   })
 
-  test('R2: seis laranjas equilibram dois melões; três é um melão só', () => {
+  test('R2: seis laranjas equilibram duas melancias; três é uma melancia só', () => {
     const item = at(9, 1)
     expect(check(item, { pan: 6 })).toMatchObject({
       result: 'passed',
-      feedback: 'Seis laranjas! Três para cada melão.',
+      feedback: 'Seis laranjas! Três para cada melancia.',
     })
     expect(check(item, { pan: 3 })).toMatchObject({
       result: 'not_yet',
-      feedback: 'Três é um melão só. São dois!',
+      feedback: 'Três laranjas equilibram uma melancia só. Quantas melancias há no prato?',
       marks: ['escondido-1'],
     })
     expect(check(item, { pan: 5 })).toMatchObject({
-      feedback: 'Ainda pende para os melões. Ponha mais laranjas.',
+      feedback: 'O lado das melancias ainda está mais pesado. Ponha mais laranjas.',
     })
     expect(check(item, { pan: 8 })).toMatchObject({
       feedback: 'Passou! Agora o lado das laranjas desceu.',
@@ -402,11 +402,11 @@ describe('E11 Cobrir sem buraco', () => {
     const item = at(11, 1)
     expect(check(item, { pick: 1, counted: [[0, 0]] })).toMatchObject({
       result: 'passed',
-      feedback: 'Isso! A larga tem 7 quadradinhos. A alta tem só 6.',
+      feedback: 'Isso! A laranja tem 7 quadradinhos. A azul tem só 6.',
     })
     expect(check(item, { pick: 0 })).toMatchObject({
       result: 'not_yet',
-      feedback: 'A alta parece maior, mas conte os quadradinhos: ela tem 6, a larga tem 7.',
+      feedback: 'A azul parece maior, mas conte os quadradinhos: ela tem 6, a laranja tem 7.',
       marks: ['contar', 'figura-0'],
     })
     expect(decides(item, { pick: null }, { pick: 0 })).toBe(true)

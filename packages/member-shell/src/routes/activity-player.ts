@@ -556,8 +556,13 @@ export function createActivityPlayerRoutes(deps: {
           .strictObject({
             activityId: IdentityUuidSchema.optional(),
             libraryId: IdentityUuidSchema.optional(),
+            // As entregas da atividade também, com a forma de cada uma.
+            history: z.literal('true').optional(),
           })
-          .refine(({ activityId, libraryId }) => !(activityId && libraryId))
+          .refine(
+            ({ activityId, libraryId, history }) =>
+              !(activityId && libraryId) && (!history || !!activityId),
+          )
           .safeParse(Object.fromEntries(new URL(request.url).searchParams))
         if (!query.success) return failure('INVALID_PAGE', 'Atividade inválida.', 400)
         return guarded(

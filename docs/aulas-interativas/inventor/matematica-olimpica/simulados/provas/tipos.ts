@@ -1,3 +1,5 @@
+import type { TreinoDaQuestao } from '../../../../../../packages/core/src/activity-games/jogos-de-matematica'
+
 /**
  * Uma questão das provas do Inventor (11 e 12 anos, 6º e 7º anos), no padrão do canvas do simulado
  * do Inventor:
@@ -28,8 +30,10 @@ type Base = Readonly<{
   /** O tema, em palavras do adulto (aparece no relatório). */
   tema: string
   /** A aula do curso do Inventor (1–32). O jogo do Básico que a correção abre sai da tabela
-   * `JOGO_DA_AULA_DO_INVENTOR` (member-shell, `modelo-inventor.tsx`). */
+   * `JOGO_DA_AULA_DO_INVENTOR` (member-shell, `modelo-inventor.tsx`), se a questão não tem `treino`. */
   aula: number
+  /** O jogo que o "Treinar" da correção abre: o nível, o jogo e o caso do mapa da mesma conta. */
+  treino?: TreinoDaQuestao
   enunciado: string
   figura: FiguraDaQuestao
   comoPensar: string
@@ -85,6 +89,8 @@ export type QuestaoEmItens = Readonly<{
   tipo: 'itens'
   tema: string
   aula: number
+  /** O destino do "Treinar", o mesmo nos três itens. */
+  treino?: TreinoDaQuestao
   /** O contexto comum aos três itens. */
   enunciado: string
   figura: FiguraDaQuestao

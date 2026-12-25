@@ -8,7 +8,12 @@
     "slug": "educacao-financeira-construtor-avancado",
     "title": "Educação financeira • Construtor • Avançado",
     "description": "44 atividades para planejar, comparar e explicar decisões. Três estrelas por atividade, com exemplos, pistas e novas tentativas.",
-    "curriculumFramework": null
+    "curriculumFramework": null,
+    "learner": {
+      "title": "O Grande Projeto",
+      "invitation": "Dois planos, dois prazos e muitas pistas. Qual deles fica de pé?",
+      "label": "Educação financeira · 3 de 3"
+    }
   },
   "activities": [
     {
@@ -111,7 +116,7 @@
                       "accepted": [[0, 2], [2, 1], [4, 0]],
                       "reason": -1,
                       "explanation": "O número de notas mudou. A carteira ainda vale R$ 20.",
-                      "lesson": "Conte quanto vale cada nota. Duas de R$ 5 valem uma de R$ 10."
+                      "lesson": "A carteira vale a soma das notas, não o número de notas."
                     }
                   }
                 },
@@ -147,7 +152,7 @@
                       "accepted": [[1, 3]],
                       "reason": -1,
                       "explanation": "Três notas de R$ 10 e uma de R$ 5 valem os mesmos R$ 35.",
-                      "lesson": "Conte quanto vale cada nota. Duas de R$ 5 valem uma de R$ 10."
+                      "lesson": "Com notas maiores, a mesma quantia cabe em menos papel."
                     }
                   }
                 },
@@ -169,7 +174,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Lia trocou quatro notas de R$ 5 por uma de R$ 20. Confira o recibo.",
+                    "prompt": "Debinha trocou três notas de R$ 20 por uma de R$ 50 e uma de R$ 10. Confira o recibo.",
                     "hints": ["Compare os valores de cada carteira."],
                     "kind": "faisca_game",
                     "config": {
@@ -182,8 +187,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[1, 2]],
                       "reason": 1,
-                      "explanation": "Você usou as pistas para explicar sua decisão.",
-                      "lesson": "Faltariam R$ 10 para completar a troca."
+                      "explanation": "3 × R$ 20 = R$ 60. R$ 50 + R$ 10 = R$ 60. As duas carteiras valem o mesmo.",
+                      "lesson": "R$ 60 − R$ 50 = R$ 10. A troca ficaria incompleta."
                     }
                   }
                 },
@@ -336,8 +341,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[2, 0, 1]],
                       "reason": -1,
-                      "explanation": "Você ligou cada ficha à situação certa.",
-                      "lesson": "Descubra quem faz a oferta e quem decide a meta nacional."
+                      "explanation": "Banco, Copom e Pix têm tarefas diferentes.",
+                      "lesson": "O Copom decide a meta do país. Cada banco decide só as suas ofertas."
                     }
                   }
                 },
@@ -375,7 +380,7 @@
                       "accepted": [[3, 0]],
                       "reason": -1,
                       "explanation": "Quem define a oferta não decide a meta nacional.",
-                      "lesson": "Descubra quem faz a oferta e quem decide a meta nacional."
+                      "lesson": "O banco pode mudar o CDB sem mexer na meta da Selic."
                     }
                   }
                 },
@@ -410,8 +415,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[1, 1, 0]],
                       "reason": 0,
-                      "explanation": "Você usou as pistas para explicar sua decisão.",
-                      "lesson": "A nova oferta não prova que a meta mudou."
+                      "explanation": "O banco cuida da própria oferta. A meta do país é decisão do Copom.",
+                      "lesson": "São decisões diferentes. A meta só muda quando o Copom decide."
                     }
                   }
                 },
@@ -552,7 +557,9 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "A turma vai comprar material. Separe o que faz falta, o extra e a propaganda.",
-                    "hints": ["Compare o preço do conjunto com o preço de tudo que Ana vai usar."],
+                    "hints": [
+                      "Sem isso, dá para fazer a prova? E quem escreveu a frase quer ajudar ou vender?"
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_construtor",
@@ -564,8 +571,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[0, 1, 2]],
                       "reason": -1,
-                      "explanation": "Você ligou cada ficha à situação certa.",
-                      "lesson": "Compare o preço do conjunto com o preço de tudo que Ana vai usar."
+                      "explanation": "O lápis faz falta, o chaveiro é extra e a frase é propaganda.",
+                      "lesson": "Precisar, querer e ser convencido são coisas diferentes."
                     }
                   }
                 },
@@ -600,8 +607,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[0, 1]],
                       "reason": -1,
-                      "explanation": "Você conferiu as duas condições. Três avulsos custam R$ 30. Refaça a conta para quatro.",
-                      "lesson": "Três avulsos custam R$ 30. Refaça a conta para quatro."
+                      "explanation": "Três avulsos custam R$ 30. Quatro custam R$ 40, e o pacote sai por R$ 34.",
+                      "lesson": "O pacote só vale a pena quando você usa tudo o que vem nele."
                     }
                   }
                 },
@@ -623,7 +630,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O estojo custa R$ 24 ou R$ 30 com um chaveiro que Ana não usa.",
+                    "prompt": "O estojo custa R$ 24 ou R$ 30 com um chaveiro que Debinha não usa.",
                     "hints": ["O preço do conjunto inclui o chaveiro."],
                     "kind": "faisca_game",
                     "config": {
@@ -636,8 +643,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[0, 2]],
                       "reason": 2,
-                      "explanation": "Você usou as pistas para explicar sua decisão.",
-                      "lesson": "O conjunto economiza R$ 3."
+                      "explanation": "O conjunto custa R$ 30. São R$ 6 a mais por um chaveiro que ela não usa.",
+                      "lesson": "Separados: R$ 24 + R$ 9 = R$ 33. O conjunto custa R$ 30."
                     }
                   }
                 },
@@ -733,7 +740,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Hoje há R$ 100. Uma conta de R$ 50 já está combinada. Cabe uma compra de R$ 55?",
+        "startingInstructions": "Há R$ 100 hoje e uma conta de R$ 50 já combinada. Marque os recibos para testar se cabe uma compra de R$ 55.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -777,7 +784,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Hoje há R$ 100. Uma conta de R$ 50 já está combinada. Cabe uma compra de R$ 55?",
+                    "prompt": "Há R$ 100 hoje e uma conta de R$ 50 já combinada. Marque os recibos para testar se cabe uma compra de R$ 55.",
                     "hints": ["O dinheiro prometido para a conta também precisa sair da carteira."],
                     "kind": "faisca_game",
                     "config": {
@@ -790,8 +797,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[1, 1, 1]],
                       "reason": -1,
-                      "explanation": "Faltam R$ 5. A conta reservada limita a compra.",
-                      "lesson": "O dinheiro prometido para a conta também precisa sair da carteira."
+                      "explanation": "R$ 100 − R$ 50 − R$ 55: faltam R$ 5. A compra não cabe.",
+                      "lesson": "O dinheiro da conta já está prometido."
                     }
                   }
                 },
@@ -826,8 +833,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[1, 0, 1]],
                       "reason": -1,
-                      "explanation": "Há R$ 60 livres. Faltam R$ 10 para o tênis.",
-                      "lesson": "Inclua o que está na carteira e desconte a reserva. O presente ainda não chegou."
+                      "explanation": "R$ 120 − R$ 60 = R$ 60 livres. Faltam R$ 10 para o tênis.",
+                      "lesson": "O presente ainda não chegou. Ele não paga nada hoje."
                     }
                   }
                 },
@@ -849,7 +856,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Rui tem R$ 120. A conta de R$ 60 vence amanhã. O tênis custa R$ 70.",
+                    "prompt": "Júlio tem R$ 120. A conta de R$ 60 vence amanhã. O tênis custa R$ 70.",
                     "hints": ["Retire do total o que vai para a conta."],
                     "kind": "faisca_game",
                     "config": {
@@ -862,8 +869,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[0, 1]],
                       "reason": 1,
-                      "explanation": "Você usou as pistas para explicar sua decisão.",
-                      "lesson": "Sobram R$ 5."
+                      "explanation": "R$ 120 − R$ 60 = R$ 60 livres. Para o tênis de R$ 70, faltam R$ 10.",
+                      "lesson": "R$ 120 + R$ 15 = R$ 135. Tirando R$ 60 e R$ 70, sobram R$ 5."
                     }
                   }
                 },
@@ -1016,8 +1023,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[1, 1, 1]],
                       "reason": -1,
-                      "explanation": "A loja B custa R$ 34 a menos. Você comparou as duas compras completas.",
-                      "lesson": "Pacotes são fechados. Some a entrega só uma vez por loja."
+                      "explanation": "A loja A só vende o par: R$ 69. Na B, um livro custa R$ 35: R$ 34 a menos.",
+                      "lesson": "Quem precisa de um só não aproveita o preço do par."
                     }
                   }
                 },
@@ -1039,7 +1046,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Você precisa de 2 livros. Qual loja sai mais barata com a entrega?",
+                    "prompt": "Você precisa de 2 livros. Compre tudo na mesma loja. Qual sai mais barata com a entrega?",
                     "hints": ["Pacotes são fechados. Some a entrega só uma vez por loja."],
                     "kind": "faisca_game",
                     "config": {
@@ -1052,8 +1059,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[1, 2, 0]],
                       "reason": -1,
-                      "explanation": "A loja A custa R$ 1 a menos. Você comparou as duas compras completas.",
-                      "lesson": "Pacotes são fechados. Some a entrega só uma vez por loja."
+                      "explanation": "A: R$ 69. B: R$ 70. A loja A custa R$ 1 a menos.",
+                      "lesson": "Agora os dois livros do par vão ser usados."
                     }
                   }
                 },
@@ -1075,7 +1082,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A vende dois cadernos por R$ 79. B vende um por R$ 40. Só precisamos de um.",
+                    "prompt": "A vende três cadernos por R$ 75. B vende um por R$ 28. Precisamos de cinco. Compre tudo na mesma loja.",
                     "hints": [
                       "Multiplique o valor por unidade e confira quanto vai pagar no caixa."
                     ],
@@ -1088,10 +1095,10 @@
                     },
                     "solution": {
                       "mechanic": "fin_construtor",
-                      "accepted": [[1, 1, 1]],
+                      "accepted": [[2, 5, 1]],
                       "reason": 0,
-                      "explanation": "Você usou as pistas para explicar sua decisão.",
-                      "lesson": "O par economiza R$ 1."
+                      "explanation": "A: 2 pacotes por R$ 150, e sobra um caderno. B: 5 × R$ 28 = R$ 140. A loja B custa R$ 10 a menos.",
+                      "lesson": "Seis avulsos custam R$ 168. Os dois pacotes custam R$ 150."
                     }
                   }
                 },
@@ -1185,7 +1192,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "A meta subiu para R$ 120. Há R$ 20. Guarde R$ 20 por semana, sem juros. Quando a meta será atingida?",
+        "startingInstructions": "A meta subiu para R$ 90. Há R$ 30. Guarde R$ 20 por semana, sem juros. Quando a meta será atingida?",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -1229,7 +1236,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A meta subiu para R$ 120. Há R$ 20. Guarde R$ 20 por semana, sem juros. Quando a meta será atingida?",
+                    "prompt": "A meta subiu para R$ 90. Há R$ 30. Guarde R$ 20 por semana, sem juros. Quando a meta será atingida?",
                     "hints": [
                       "O valor inicial já está no cofrinho. Se faltar um pouco, é necessária outra semana."
                     ],
@@ -1242,10 +1249,10 @@
                     },
                     "solution": {
                       "mechanic": "fin_construtor",
-                      "accepted": [[5]],
+                      "accepted": [[3]],
                       "reason": -1,
-                      "explanation": "Em 5 semanas há R$ 120. A meta foi alcançada.",
-                      "lesson": "O valor inicial já está no cofrinho. Se faltar um pouco, é necessária outra semana."
+                      "explanation": "R$ 30 do começo + 3 depósitos de R$ 20 = R$ 90. Deu em 3 semanas.",
+                      "lesson": "O dinheiro do começo já conta para a meta."
                     }
                   }
                 },
@@ -1282,8 +1289,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[5]],
                       "reason": -1,
-                      "explanation": "Em 5 semanas há R$ 145. A sobra é de R$ 10.",
-                      "lesson": "O valor inicial já está no cofrinho. Se faltar um pouco, é necessária outra semana."
+                      "explanation": "R$ 20 do começo + 5 depósitos de R$ 25 = R$ 145. Sobram R$ 10.",
+                      "lesson": "Na semana 4 havia R$ 120. Ainda não dava."
                     }
                   }
                 },
@@ -1305,7 +1312,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A bola subiu de R$ 100 para R$ 120. Já há R$ 20. Cada semana traz R$ 20.",
+                    "prompt": "A bola subiu de R$ 100 para R$ 130. Já há R$ 40. Cada semana traz R$ 15.",
                     "hints": ["Desconte o que já está guardado. Conte os depósitos que faltam."],
                     "kind": "faisca_game",
                     "config": {
@@ -1316,10 +1323,10 @@
                     },
                     "solution": {
                       "mechanic": "fin_construtor",
-                      "accepted": [[5]],
+                      "accepted": [[6]],
                       "reason": 2,
-                      "explanation": "Você usou as pistas para explicar sua decisão.",
-                      "lesson": "Faltam R$ 10 ao fim da quinta semana."
+                      "explanation": "R$ 40 do começo + 6 depósitos de R$ 15 = R$ 130. Dá para comprar a bola.",
+                      "lesson": "O cofrinho chega a R$ 125, e a bola custa R$ 130."
                     }
                   }
                 },
@@ -1472,8 +1479,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[2, 2]],
                       "reason": -1,
-                      "explanation": "Há 40 peças de um lado e 80 do outro.",
-                      "lesson": "Cada quarto de 80 tem 20. Cada quarto de 160 tem 40."
+                      "explanation": "Metade de 80 são 40. Metade de 160 são 80.",
+                      "lesson": "A mesma metade dá mais peças quando a caixa é maior."
                     }
                   }
                 },
@@ -1495,7 +1502,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Separe metade de 120 e um quarto de 240. As quantidades coincidem?",
+                    "prompt": "Separe metade da caixa de 120 e um quarto da caixa de 240. Depois compare as duas partes.",
                     "hints": [
                       "Quantos quartos formam a metade? O tamanho de um quarto depende do total."
                     ],
@@ -1510,8 +1517,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[2, 1]],
                       "reason": -1,
-                      "explanation": "A metade de 120 e um quarto de 240 valem 60.",
-                      "lesson": "Metade são dois quartos. O tamanho de um quarto depende do total."
+                      "explanation": "Metade de 120 são 60. Um quarto de 240 também são 60.",
+                      "lesson": "Um quarto de uma caixa grande pode ser igual à metade de uma menor."
                     }
                   }
                 },
@@ -1533,8 +1540,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Duas caixas têm 120 e 240 peças. Vamos doar metade de cada uma.",
-                    "hints": ["Cada metade precisa caber duas vezes na caixa."],
+                    "prompt": "Duas caixas têm 120 e 240 peças. A menor doa 25% e a maior doa 10%.",
+                    "hints": ["25% é uma de quatro partes iguais. 10% é uma de dez partes iguais."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_construtor",
@@ -1546,8 +1553,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[0, 1]],
                       "reason": 1,
-                      "explanation": "Você usou as pistas para explicar sua decisão.",
-                      "lesson": "Cada caixa doará 60 peças."
+                      "explanation": "120 ÷ 4 = 30 e 240 ÷ 10 = 24. A caixa menor doou mais, porque a porcentagem dela é maior.",
+                      "lesson": "20% são duas vezes 10%: 2 × 24 = 48."
                     }
                   }
                 },
@@ -1643,7 +1650,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Um produto de R$ 200 sobe 10% e depois recebe 10% de desconto. Quanto fica?",
+        "startingInstructions": "Um produto de R$ 200 sobe 20% e depois recebe 20% de desconto. Quanto fica?",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -1687,9 +1694,9 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um produto de R$ 200 sobe 10% e depois recebe 10% de desconto. Quanto fica?",
+                    "prompt": "Um produto de R$ 200 sobe 20% e depois recebe 20% de desconto. Quanto fica?",
                     "hints": [
-                      "Dez por cento é um décimo. O desconto acompanha o preço que está na etiqueta naquele momento."
+                      "Vinte por cento é uma de cinco partes iguais. O desconto acompanha o preço que está na etiqueta naquele momento."
                     ],
                     "kind": "faisca_game",
                     "config": {
@@ -1702,8 +1709,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[1, 1]],
                       "reason": -1,
-                      "explanation": "O preço passou a R$ 220. O desconto de R$ 22 levou o total a R$ 198.",
-                      "lesson": "Dez por cento é um décimo. O desconto acompanha o preço que está na etiqueta naquele momento."
+                      "explanation": "R$ 200 + R$ 40 = R$ 240. Depois, R$ 240 − R$ 48 = R$ 192.",
+                      "lesson": "O desconto foi calculado sobre um preço maior do que o do aumento."
                     }
                   }
                 },
@@ -1725,7 +1732,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "R$ 200 com desconto de 10%. Depois a loja aumenta 10%. O preço volta ao início?",
+                    "prompt": "R$ 200 com desconto de 50%. Depois a loja aumenta 50%. O preço volta ao início?",
                     "hints": ["O aumento usa o preço que já recebeu o desconto."],
                     "kind": "faisca_game",
                     "config": {
@@ -1738,8 +1745,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[1, 1]],
                       "reason": -1,
-                      "explanation": "O preço caiu para R$ 180. Depois subiu R$ 18 e ficou em R$ 198.",
-                      "lesson": "O aumento usa o preço que já recebeu o desconto."
+                      "explanation": "R$ 200 − R$ 100 = R$ 100. Depois, R$ 100 + R$ 50 = R$ 150.",
+                      "lesson": "Metade de R$ 200 são R$ 100. Metade de R$ 100 são só R$ 50."
                     }
                   }
                 },
@@ -1761,8 +1768,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A mochila de R$ 200 subiu 10%. Depois veio um desconto de 10%.",
-                    "hints": ["Para achar dez por cento, divida o preço por dez."],
+                    "prompt": "A mochila de R$ 300 subiu 20%. Depois veio um desconto de 10%.",
+                    "hints": ["10% é uma de dez partes iguais. 20% são duas dessas partes."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_construtor",
@@ -1774,8 +1781,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[0, 0]],
                       "reason": 0,
-                      "explanation": "Você usou as pistas para explicar sua decisão.",
-                      "lesson": "O preço voltaria a R$ 200."
+                      "explanation": "O aumento foi de R$ 60 e o desconto foi de R$ 36. O preço ficou em R$ 324.",
+                      "lesson": "R$ 360 − R$ 60 = R$ 300. Um valor fixo não depende do preço."
                     }
                   }
                 },
@@ -1871,7 +1878,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Juros simples de 10% por rodada. Qual valor gera o segundo ganho?",
+        "startingInstructions": "São R$ 500 a juros simples de 20% por rodada. Qual valor gera o segundo ganho?",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -1915,7 +1922,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Juros simples de 10% por rodada. Qual valor gera o segundo ganho?",
+                    "prompt": "São R$ 500 a juros simples de 20% por rodada. Qual valor gera o segundo ganho?",
                     "hints": ["Em juros simples, use o capital do início em todas as rodadas."],
                     "kind": "faisca_game",
                     "config": {
@@ -1928,8 +1935,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[1, 2], [1, 3], [1, 6], [1, 7]],
                       "reason": -1,
-                      "explanation": "A base é R$ 200. Após duas rodadas há R$ 240.",
-                      "lesson": "Em juros simples, use o capital do início em todas as rodadas."
+                      "explanation": "A base é R$ 500. Após duas rodadas há R$ 700.",
+                      "lesson": "Nos juros simples, a base é sempre o dinheiro do início."
                     }
                   }
                 },
@@ -1951,7 +1958,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Juros simples de 5% por rodada. Qual valor gera o segundo ganho?",
+                    "prompt": "São R$ 400 a juros simples de 5% por rodada. Qual valor gera o terceiro ganho?",
                     "hints": ["Em juros simples, use o capital do início em todas as rodadas."],
                     "kind": "faisca_game",
                     "config": {
@@ -1964,8 +1971,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[2, 5], [2, 6], [2, 7]],
                       "reason": -1,
-                      "explanation": "A base é R$ 400. Após duas rodadas há R$ 440.",
-                      "lesson": "Em juros simples, use o capital do início em todas as rodadas."
+                      "explanation": "A base é R$ 400. Após três rodadas há R$ 460.",
+                      "lesson": "5% de R$ 400 são R$ 20. O terceiro ganho é igual ao primeiro."
                     }
                   }
                 },
@@ -1987,7 +1994,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O saldo passou de R$ 100 a R$ 110 e depois a R$ 120. A taxa é 10% por rodada.",
+                    "prompt": "O saldo passou de R$ 300 a R$ 345 e depois a R$ 390. A taxa é 15% por rodada.",
                     "hints": ["Em cada etapa tire o saldo anterior do novo saldo."],
                     "kind": "faisca_game",
                     "config": {
@@ -2000,8 +2007,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[1, 0]],
                       "reason": 2,
-                      "explanation": "Você usou as pistas para explicar sua decisão.",
-                      "lesson": "R$ 130, pois entram mais R$ 10."
+                      "explanation": "R$ 345 − R$ 300 = R$ 45 e R$ 390 − R$ 345 = R$ 45. Os dois ganhos são iguais.",
+                      "lesson": "A base não muda, e o ganho também não: R$ 390 + R$ 45 = R$ 435."
                     }
                   }
                 },
@@ -2097,7 +2104,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Juros compostos de 10% por rodada. Qual valor gera o segundo ganho?",
+        "startingInstructions": "São R$ 500 a juros compostos de 20% por rodada. Qual valor gera o segundo ganho?",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -2141,7 +2148,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Juros compostos de 10% por rodada. Qual valor gera o segundo ganho?",
+                    "prompt": "São R$ 500 a juros compostos de 20% por rodada. Qual valor gera o segundo ganho?",
                     "hints": [
                       "O primeiro ganho ficou na conta. Em juros compostos ele também rende."
                     ],
@@ -2156,8 +2163,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[0, 1], [0, 3], [0, 5], [0, 7]],
                       "reason": -1,
-                      "explanation": "A base é R$ 220. Após duas rodadas há R$ 242.",
-                      "lesson": "O primeiro ganho ficou na conta. Em juros compostos ele também rende."
+                      "explanation": "A base é R$ 600. Após duas rodadas há R$ 720.",
+                      "lesson": "O primeiro ganho ficou na conta e também rendeu."
                     }
                   }
                 },
@@ -2179,9 +2186,9 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Juros compostos de 5% por rodada. Qual valor gera o segundo ganho?",
+                    "prompt": "São R$ 400 a juros compostos de 5% por rodada. Qual valor gera o terceiro ganho?",
                     "hints": [
-                      "O primeiro ganho ficou na conta. Em juros compostos ele também rende."
+                      "Os dois primeiros ganhos ficaram na conta. Em juros compostos eles também rendem."
                     ],
                     "kind": "faisca_game",
                     "config": {
@@ -2194,8 +2201,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[1, 3], [1, 6], [1, 7]],
                       "reason": -1,
-                      "explanation": "A base é R$ 420. Após duas rodadas há R$ 441.",
-                      "lesson": "O primeiro ganho ficou na conta. Em juros compostos ele também rende."
+                      "explanation": "A base é R$ 441. Após três rodadas há R$ 463,05.",
+                      "lesson": "5% de R$ 441 são R$ 22,05. No primeiro ganho, eram R$ 20."
                     }
                   }
                 },
@@ -2217,8 +2224,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "R$ 100 viraram R$ 110 e depois R$ 121. A taxa é 10% por rodada.",
-                    "hints": ["O segundo período começou com R$ 110."],
+                    "prompt": "R$ 300 viraram R$ 360 e depois R$ 432. A taxa é 20% por rodada.",
+                    "hints": ["O segundo período começou com R$ 360."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_construtor",
@@ -2230,8 +2237,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[2, 0]],
                       "reason": 1,
-                      "explanation": "Você usou as pistas para explicar sua decisão.",
-                      "lesson": "R$ 100 voltam a render."
+                      "explanation": "O primeiro ganho foi de R$ 60. O segundo foi de R$ 72, porque a base era R$ 360.",
+                      "lesson": "Sem o ganho na conta, sobram os R$ 300 do início para render."
                     }
                   }
                 },
@@ -2384,8 +2391,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[1, 1, 1, 0]],
                       "reason": -1,
-                      "explanation": "Faltam R$ 35. O preço menor ainda pode ameaçar a conta.",
-                      "lesson": "Use só uma forma de pagar a bicicleta."
+                      "explanation": "R$ 90 − R$ 50 − R$ 75: faltam R$ 35. À vista é mais barato, mas a conta fica sem dinheiro.",
+                      "lesson": "Preço menor não basta. O dinheiro precisa dar para tudo."
                     }
                   }
                 },
@@ -2422,8 +2429,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[1, 1, 0, 1]],
                       "reason": -1,
-                      "explanation": "Restam R$ 10 hoje, mas ainda haverá R$ 60 para pagar.",
-                      "lesson": "Use o saldo, reserve a conta e tire uma parcela. As outras duas ainda vão vencer."
+                      "explanation": "R$ 90 − R$ 30 − R$ 50 = R$ 10. Ainda faltam duas parcelas: R$ 60.",
+                      "lesson": "A parcela cabe hoje. As outras duas ainda vão pedir dinheiro."
                     }
                   }
                 },
@@ -2445,8 +2452,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Há R$ 90 e uma conta de R$ 50 amanhã. A bike custa R$ 75 ou 3 vezes de R$ 30.",
-                    "hints": ["Primeiro tire a conta do saldo. Depois some as parcelas."],
+                    "prompt": "A fatura do cartão de Júlio veio em R$ 200. Ele pagou só R$ 50. Neste exemplo, o cartão cobra 10% por mês sobre o que faltou.",
+                    "hints": [
+                      "Primeiro tire o que Júlio pagou. Os juros são sobre o que sobrou da fatura."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_construtor",
@@ -2456,10 +2465,10 @@
                     },
                     "solution": {
                       "mechanic": "fin_construtor",
-                      "accepted": [[0, 0]],
+                      "accepted": [[0, 1]],
                       "reason": 0,
-                      "explanation": "Você usou as pistas para explicar sua decisão.",
-                      "lesson": "Separar os R$ 50 e adiar a bike."
+                      "explanation": "R$ 200 − R$ 50 = R$ 150 sem pagar. 10% de R$ 150 são R$ 15 de juros.",
+                      "lesson": "R$ 150 + R$ 15 = R$ 165. Quem paga a fatura inteira no dia certo não paga juros."
                     }
                   }
                 },
@@ -2555,7 +2564,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Antes, R$ 10 compravam 5 livros. Agora há R$ 10 e cada livro custa R$ 5. Quantos cabem?",
+        "startingInstructions": "Antes, R$ 24 compravam 6 livros. Agora há R$ 32 e cada livro custa R$ 6. Quantos cabem?",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -2599,7 +2608,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Antes, R$ 10 compravam 5 livros. Agora há R$ 10 e cada livro custa R$ 5. Quantos cabem?",
+                    "prompt": "Antes, R$ 24 compravam 6 livros. Agora há R$ 32 e cada livro custa R$ 6. Quantos cabem?",
                     "hints": ["Use livros inteiros. Veja se a sobra paga mais um livro."],
                     "kind": "faisca_game",
                     "config": {
@@ -2610,10 +2619,10 @@
                     },
                     "solution": {
                       "mechanic": "fin_construtor",
-                      "accepted": [[2]],
+                      "accepted": [[5]],
                       "reason": -1,
-                      "explanation": "Agora cabem 2 livros. São 3 a menos.",
-                      "lesson": "Use livros inteiros. Veja se a sobra paga mais um livro."
+                      "explanation": "Cabem 5 livros, que custam R$ 30. Sobram R$ 2. É 1 livro a menos.",
+                      "lesson": "Os R$ 2 que sobram não pagam outro livro. O preço subiu mais que o dinheiro."
                     }
                   }
                 },
@@ -2635,7 +2644,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Antes, R$ 10 compravam 5 livros. Agora há R$ 12 e cada livro custa R$ 4. Quantos cabem?",
+                    "prompt": "Antes, R$ 24 compravam 6 livros. Agora há R$ 45 e cada livro custa R$ 7. Quantos cabem?",
                     "hints": ["Use livros inteiros. Veja se a sobra paga mais um livro."],
                     "kind": "faisca_game",
                     "config": {
@@ -2646,10 +2655,10 @@
                     },
                     "solution": {
                       "mechanic": "fin_construtor",
-                      "accepted": [[3]],
+                      "accepted": [[6]],
                       "reason": -1,
-                      "explanation": "Agora cabem 3 livros. São 2 a menos.",
-                      "lesson": "Use livros inteiros. Veja se a sobra paga mais um livro."
+                      "explanation": "Cabem 6 livros, que custam R$ 42. Sobram R$ 3. A quantidade não mudou.",
+                      "lesson": "O dinheiro quase dobrou, e a cesta continuou do mesmo tamanho. O preço também quase dobrou."
                     }
                   }
                 },
@@ -2671,7 +2680,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dez fichas compravam cinco sucos. Hoje compram só dois iguais.",
+                    "prompt": "Sessenta fichas compravam doze sucos. Hoje compram só quatro iguais.",
                     "hints": ["Divida as fichas pela quantidade de sucos."],
                     "kind": "faisca_game",
                     "config": {
@@ -2684,8 +2693,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[0, 2]],
                       "reason": 2,
-                      "explanation": "Você usou as pistas para explicar sua decisão.",
-                      "lesson": "Três sucos e sobra uma ficha."
+                      "explanation": "Antes: 60 ÷ 12 = 5 fichas. Hoje: 60 ÷ 4 = 15 fichas. O suco ficou três vezes mais caro.",
+                      "lesson": "7 sucos custam 56 fichas. As 4 que sobram não pagam outro."
                     }
                   }
                 },
@@ -2826,7 +2835,9 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "O jornal misturou preços e juros. Recoloque as manchetes nas seções certas.",
-                    "hints": ["Uma referência influencia a oferta sem determinar todos os custos."],
+                    "hints": [
+                      "Veja quem fala: o Copom, uma loja que empresta ou os preços da cesta."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_construtor",
@@ -2838,8 +2849,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[2, 0, 1]],
                       "reason": -1,
-                      "explanation": "Você ligou cada ficha à situação certa.",
-                      "lesson": "Uma referência influencia a oferta sem determinar todos os custos."
+                      "explanation": "O IPCA mostra os preços, o Copom decide a meta e a loja empresta.",
+                      "lesson": "A meta influencia o crédito. Quem define cada empréstimo é a loja ou o banco."
                     }
                   }
                 },
@@ -2875,7 +2886,7 @@
                       "accepted": [[3, 0]],
                       "reason": -1,
                       "explanation": "A meta influencia os juros. Cada oferta tem custos próprios.",
-                      "lesson": "Uma referência influencia a oferta sem determinar todos os custos."
+                      "lesson": "De 12% para 10% são 2 pontos percentuais a menos."
                     }
                   }
                 },
@@ -2912,8 +2923,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[1, 1, 0]],
                       "reason": 1,
-                      "explanation": "Você usou as pistas para explicar sua decisão.",
-                      "lesson": "Conferir as condições e os custos de cada um."
+                      "explanation": "Os 10% são a referência. Os 16% também têm custos e risco.",
+                      "lesson": "A meta caiu, mas cada empréstimo tem a sua taxa e as suas tarifas."
                     }
                   }
                 },
@@ -3066,8 +3077,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[10, 3]],
                       "reason": -1,
-                      "explanation": "O preço maior explica o aumento em reais.",
-                      "lesson": "A quantidade não mudou. Qual preço vezes dez dá trinta?"
+                      "explanation": "10 pães × R$ 3 = R$ 30. O total cresceu só por causa do preço.",
+                      "lesson": "Receber mais reais não é o mesmo que fazer mais pães."
                     }
                   }
                 },
@@ -3104,8 +3115,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[6, 5]],
                       "reason": -1,
-                      "explanation": "O valor pode crescer mesmo com menos pães.",
-                      "lesson": "Multiplique quantidade pelo preço. Tente dividir 30 em grupos de 5."
+                      "explanation": "6 pães × R$ 5 = R$ 30. São menos pães e mais reais.",
+                      "lesson": "Antes eram 10 pães e R$ 20. O total cresceu com menos pães."
                     }
                   }
                 },
@@ -3127,7 +3138,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A padaria vendia 10 pães a R$ 2. Agora vende 10 a R$ 3.",
+                    "prompt": "A padaria vendia 10 pães a R$ 2. Agora vende 12 a R$ 3.",
                     "hints": ["Multiplique o número de pães pelo preço de cada um."],
                     "kind": "faisca_game",
                     "config": {
@@ -3138,10 +3149,10 @@
                     },
                     "solution": {
                       "mechanic": "fin_construtor",
-                      "accepted": [[2, 2]],
+                      "accepted": [[2, 1]],
                       "reason": 0,
-                      "explanation": "Você usou as pistas para explicar sua decisão.",
-                      "lesson": "Menos pães e mais reais."
+                      "explanation": "Eram R$ 20 e agora são R$ 36. Subiram os pães e o preço.",
+                      "lesson": "8 × R$ 5 = R$ 40. São 4 pães a menos e R$ 4 a mais."
                     }
                   }
                 },
@@ -3282,7 +3293,9 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "O passeio está marcado. Descubra o que é meta, prazo de acesso e risco.",
-                    "hints": ["Marque no calendário a data de cada objetivo e o fim do bloqueio."],
+                    "hints": [
+                      "Objetivo é para quê. Acesso é quando. Risco é o que pode dar errado."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_construtor",
@@ -3294,8 +3307,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[0, 1, 2]],
                       "reason": -1,
-                      "explanation": "Você ligou cada ficha à situação certa.",
-                      "lesson": "Marque no calendário a data de cada objetivo e o fim do bloqueio."
+                      "explanation": "O passeio é o objetivo, a sexta é o acesso e a queda é o risco.",
+                      "lesson": "Um bom plano responde a três perguntas: para quê, quando e com que risco."
                     }
                   }
                 },
@@ -3330,8 +3343,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[0, 1]],
                       "reason": -1,
-                      "explanation": "Você conferiu as duas condições. Primeiro elimine os planos que atrasam. Depois compare os valores.",
-                      "lesson": "Primeiro elimine os planos que atrasam. Depois compare os valores."
+                      "explanation": "Para o dia 5, só o plano Sol chega. Para o dia 9, os dois chegam, e o Lua rende mais.",
+                      "lesson": "Só vale comparar o ganho dos planos que chegam a tempo."
                     }
                   }
                 },
@@ -3353,8 +3366,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Lia precisa do dinheiro amanhã. Bia só daqui a um ano. Um plano trava por 90 dias.",
-                    "hints": ["Marque no calendário a data de cada objetivo e o fim do bloqueio."],
+                    "prompt": "Helena precisa do dinheiro amanhã. Júlio, só daqui a um ano. Um plano trava por 90 dias.",
+                    "hints": ["Compare a data de cada pessoa com os 90 dias."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_construtor",
@@ -3366,8 +3379,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[1, 1, 0]],
                       "reason": 2,
-                      "explanation": "Você usou as pistas para explicar sua decisão.",
-                      "lesson": "O bloqueio de 90 dias atrapalha as duas."
+                      "explanation": "O bloqueio passa do prazo de Helena. Para Júlio, ainda falta ver o risco.",
+                      "lesson": "Amanhã chega antes dos 90 dias. Nenhum dos dois poderia usar o dinheiro."
                     }
                   }
                 },
@@ -3522,8 +3535,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[0, 1, 2]],
                       "reason": -1,
-                      "explanation": "Você ligou cada ficha à situação certa.",
-                      "lesson": "A proteção de crédito trata de quem deve pagar. E se o preço mudar?"
+                      "explanation": "Não pagar é risco de crédito. A oferta menor é o preço. O saque em dois dias é liquidez.",
+                      "lesson": "Não receber, valer menos e demorar para sair são três riscos diferentes."
                     }
                   }
                 },
@@ -3558,8 +3571,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[3, 0]],
                       "reason": -1,
-                      "explanation": "Queda de preço e falta de pagamento são riscos diferentes.",
-                      "lesson": "A proteção de crédito trata de quem deve pagar. E se o preço mudar?"
+                      "explanation": "A oferta do dia explica os R$ 8 a menos. Queda de preço não é falta de pagamento.",
+                      "lesson": "A cobertura vale quando quem deve não paga. Vender por menos é outra coisa."
                     }
                   }
                 },
@@ -3596,8 +3609,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[0, 1, 1]],
                       "reason": 1,
-                      "explanation": "Você usou as pistas para explicar sua decisão.",
-                      "lesson": "O preço de mercado mudou."
+                      "explanation": "A proteção tem condições e não cobre a queda do preço de venda.",
+                      "lesson": "Quem devia pagou. A perda veio do preço aceito na venda."
                     }
                   }
                 },
@@ -3738,7 +3751,9 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Leia as etiquetas de rendimento. O que está combinado em cada uma?",
-                    "hints": ["Confira a diferença entre vender agora e esperar até o fim."],
+                    "hints": [
+                      "Procure o que o cartão cita: só um número, só uma sigla ou os dois juntos."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_construtor",
@@ -3750,8 +3765,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[0, 1, 2]],
                       "reason": -1,
-                      "explanation": "Você ligou cada ficha à situação certa.",
-                      "lesson": "Confira a diferença entre vender agora e esperar até o fim."
+                      "explanation": "Número escrito é prefixado, sigla é pós-fixado e os dois juntos são híbrido.",
+                      "lesson": "No prefixado, o número já está escrito. No pós-fixado, ele depende da taxa do período."
                     }
                   }
                 },
@@ -3786,8 +3801,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[1, 0]],
                       "reason": -1,
-                      "explanation": "Você conferiu as duas condições. Compare cada preço de venda com os R$ 100 pagos no começo.",
-                      "lesson": "Compare cada preço de venda com os R$ 100 pagos no começo."
+                      "explanation": "R$ 103 − R$ 100 = ganho de R$ 3. De R$ 100 para R$ 96, perda de R$ 4.",
+                      "lesson": "Antes do fim, vale o preço que alguém oferece hoje."
                     }
                   }
                 },
@@ -3822,8 +3837,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[1, 1]],
                       "reason": 0,
-                      "explanation": "Você usou as pistas para explicar sua decisão.",
-                      "lesson": "Muda a oferta de venda antecipada."
+                      "explanation": "Vender hoje dá R$ 96. Esperar o vencimento dá R$ 110.",
+                      "lesson": "O contrato continua em R$ 110 no vencimento. Só a venda de hoje mudou."
                     }
                   }
                 },
@@ -3964,7 +3979,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "A turma vai comparar aplicações. Descubra o que cada dado mede.",
-                    "hints": ["Compare o mesmo período e o mesmo valor inicial."],
+                    "hints": ["Pergunte: isso é tempo, preço ou juros?"],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_construtor",
@@ -3976,8 +3991,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[2, 0, 1]],
                       "reason": -1,
-                      "explanation": "Você ligou cada ficha à situação certa.",
-                      "lesson": "Compare o mesmo período e o mesmo valor inicial."
+                      "explanation": "De janeiro a junho é tempo, o CDI é juros e o IPCA é preço.",
+                      "lesson": "Para comparar aplicações, é preciso saber o que cada dado mede."
                     }
                   }
                 },
@@ -4014,8 +4029,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[3, 0]],
                       "reason": -1,
-                      "explanation": "Mantenha o período e o valor inicial iguais para comparar os ganhos em reais.",
-                      "lesson": "Compare o mesmo período e o mesmo valor inicial."
+                      "explanation": "O registro A tem o mesmo mês e os mesmos R$ 100 do fundo A.",
+                      "lesson": "Com prazo ou valor diferente, a comparação engana."
                     }
                   }
                 },
@@ -4052,8 +4067,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[0, 1, 1]],
                       "reason": 2,
-                      "explanation": "Você usou as pistas para explicar sua decisão.",
-                      "lesson": "O segundo rendeu R$ 2 a mais antes dos custos."
+                      "explanation": "Um mês contra um ano não dá para comparar. Falta o mesmo período.",
+                      "lesson": "R$ 8 − R$ 6 = R$ 2. Isso conta o que já passou, não o que virá."
                     }
                   }
                 },
@@ -4194,9 +4209,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Veja o que aconteceu na poupança. Ligue os movimentos e a data de crédito.",
-                    "hints": [
-                      "Procure a faixa da Selic e a data do depósito na regra da poupança."
-                    ],
+                    "hints": ["Tirar é saque. Colocar é depósito. Aniversário é uma data."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_construtor",
@@ -4208,8 +4221,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[2, 0, 1]],
                       "reason": -1,
-                      "explanation": "Você ligou cada ficha à situação certa.",
-                      "lesson": "Procure a faixa da Selic e a data do depósito na regra da poupança."
+                      "explanation": "Helena fez um saque e um depósito. O aniversário é a data do rendimento.",
+                      "lesson": "O rendimento entra no aniversário de cada depósito."
                     }
                   }
                 },
@@ -4246,7 +4259,7 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[1, 0]],
                       "reason": -1,
-                      "explanation": "Você conferiu as duas condições. A palavra “até” inclui o próprio limite.",
+                      "explanation": "A meta de 9% passa de 8,5%: faixa B. Exatamente 8,5% fica na faixa A.",
                       "lesson": "A palavra “até” inclui o próprio limite."
                     }
                   }
@@ -4284,8 +4297,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[1, 0, 1]],
                       "reason": 1,
-                      "explanation": "Você usou as pistas para explicar sua decisão.",
-                      "lesson": "Confira também a data do depósito."
+                      "explanation": "A meta pode mudar de faixa. Por isso é bom conferir a regra que vale hoje.",
+                      "lesson": "Depósitos antigos podem seguir outra regra. A data mostra qual vale."
                     }
                   }
                 },
@@ -4426,7 +4439,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "A família está estudando títulos públicos. Relacione cada regra ao título.",
-                    "hints": ["Leia a regra de acesso do título exato que está no cartaz."],
+                    "hints": ["Faça a conta: 5 anos têm 60 meses. E 20 anos?"],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_construtor",
@@ -4438,8 +4451,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[2, 0, 1]],
                       "reason": -1,
-                      "explanation": "Você ligou cada ficha à situação certa.",
-                      "lesson": "Leia a regra de acesso do título exato que está no cartaz."
+                      "explanation": "O IPCA+ segue a inflação, o Educa+ paga 60 vezes e o RendA+ paga 240.",
+                      "lesson": "5 anos × 12 meses = 60 pagamentos. 20 anos × 12 meses = 240."
                     }
                   }
                 },
@@ -4476,8 +4489,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[3, 1]],
                       "reason": -1,
-                      "explanation": "Mesmo emissor não significa mesmo acesso.",
-                      "lesson": "Leia a regra de acesso do título exato que está no cartaz."
+                      "explanation": "Os títulos são do mesmo governo, mas cada um tem o seu horário.",
+                      "lesson": "O símbolo na capa não conta as regras. As regras de resgate contam."
                     }
                   }
                 },
@@ -4512,8 +4525,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[1, 1, 0]],
                       "reason": 0,
-                      "explanation": "Você usou as pistas para explicar sua decisão.",
-                      "lesson": "O prazo e as regras de resgate."
+                      "explanation": "Ser do Tesouro não deixa os horários iguais. Cada título tem a sua regra.",
+                      "lesson": "O prazo e o resgate mudam de um título para outro."
                     }
                   }
                 },
@@ -4609,7 +4622,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Lia encontrou três comprovantes. Em qual deles ela virou sócia?",
+        "startingInstructions": "Helena recebeu três comprovantes. Descubra o que ela fez em cada um.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -4653,8 +4666,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Lia encontrou três comprovantes. Em qual deles ela virou sócia?",
-                    "hints": ["Procure o nome da instituição que recebeu o depósito."],
+                    "prompt": "Helena recebeu três comprovantes. Descubra o que ela fez em cada um.",
+                    "hints": [
+                      "Procure quem recebeu o dinheiro: um banco, uma cooperativa ou uma fábrica."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_construtor",
@@ -4666,8 +4681,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[0, 1, 2]],
                       "reason": -1,
-                      "explanation": "Você ligou cada ficha à situação certa.",
-                      "lesson": "Procure o nome da instituição que recebeu o depósito."
+                      "explanation": "Helena fez um CDB no banco, um RDC na cooperativa e comprou uma ação.",
+                      "lesson": "Nos dois depósitos, ela emprestou dinheiro. Na ação, virou sócia."
                     }
                   }
                 },
@@ -4704,8 +4719,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[1, 0]],
                       "reason": -1,
-                      "explanation": "Você conferiu as duas condições. O aplicativo mostra os dois, mas cada recibo identifica quem recebeu o dinheiro.",
-                      "lesson": "O aplicativo mostra os dois, mas cada recibo identifica quem recebeu o dinheiro."
+                      "explanation": "A cooperativa emite o RDC. O banco emite o CDB.",
+                      "lesson": "O aplicativo só mostra. Quem emite é quem deve pagar."
                     }
                   }
                 },
@@ -4727,7 +4742,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Lia vê um CDB de um banco e um RDC de uma cooperativa.",
+                    "prompt": "Helena vê um CDB de um banco e um RDC de uma cooperativa.",
                     "hints": ["Procure o nome da instituição que recebeu o depósito."],
                     "kind": "faisca_game",
                     "config": {
@@ -4740,8 +4755,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[1, 0, 1]],
                       "reason": 2,
-                      "explanation": "Você usou as pistas para explicar sua decisão.",
-                      "lesson": "O banco emite o CDB e a cooperativa emite o RDC."
+                      "explanation": "O banco emite o CDB e a cooperativa recebe o depósito do RDC. Não há ações.",
+                      "lesson": "Estar no mesmo aplicativo não muda quem recebeu o dinheiro."
                     }
                   }
                 },
@@ -4882,7 +4897,9 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Um aplicativo oferece três produtos. Identifique cada um antes de investigar a proteção.",
-                    "hints": ["Verifique o tipo de produto e o emissor, além do aplicativo."],
+                    "hints": [
+                      "O dinheiro foi para um banco, para uma fábrica ou para uma carteira de várias pessoas?"
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_construtor",
@@ -4894,8 +4911,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[0, 1, 2]],
                       "reason": -1,
-                      "explanation": "Você ligou cada ficha à situação certa.",
-                      "lesson": "Verifique o tipo de produto e o emissor, além do aplicativo."
+                      "explanation": "Um é depósito, outro é cota de fundo e o último é dívida de empresa.",
+                      "lesson": "O aplicativo é o mesmo, mas os três produtos são diferentes."
                     }
                   }
                 },
@@ -4917,7 +4934,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "No mesmo aplicativo há duas ofertas. Qual pode ter cobertura ordinária do FGC?",
+                    "prompt": "No mesmo aplicativo há duas ofertas. Qual pode ter a proteção do FGC?",
                     "hints": ["A cobertura depende também do produto."],
                     "kind": "faisca_game",
                     "config": {
@@ -4930,8 +4947,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[3, 1]],
                       "reason": -1,
-                      "explanation": "A cobertura depende também do produto.",
-                      "lesson": "Verifique o tipo de produto e o emissor, além do aplicativo."
+                      "explanation": "O CDB é um depósito no banco. A cota de fundo não tem FGC.",
+                      "lesson": "Ser vendido por um banco não dá FGC a um fundo."
                     }
                   }
                 },
@@ -4953,7 +4970,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma corretora mostra um CDB elegível ao FGC, um fundo e uma debênture.",
+                    "prompt": "Uma corretora mostra um CDB de um banco associado, um fundo e uma debênture.",
                     "hints": ["Verifique o tipo de produto e o emissor, além do aplicativo."],
                     "kind": "faisca_game",
                     "config": {
@@ -4966,8 +4983,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[1, 1, 0]],
                       "reason": 1,
-                      "explanation": "Você usou as pistas para explicar sua decisão.",
-                      "lesson": "Produto, emissor e limites."
+                      "explanation": "Só o CDB pode ter FGC, até o limite. O aplicativo não protege os outros.",
+                      "lesson": "Trocar de loja não muda o produto nem quem o emitiu."
                     }
                   }
                 },
@@ -5107,7 +5124,7 @@
                     "version": 1,
                     "prompt": "A ação custou R$ 50. Abra os dois finais e calcule o resultado bruto do final A.",
                     "hints": [
-                      "Junte venda e distribuição. Desconte o preço de compra e os custos indicados."
+                      "Junte a venda e o dividendo. Tire o preço de compra e os custos indicados."
                     ],
                     "kind": "faisca_game",
                     "config": {
@@ -5120,8 +5137,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[3, -3]],
                       "reason": -1,
-                      "explanation": "No final A, houve perda de R$ 3. O outro final também era possível.",
-                      "lesson": "Junte venda e distribuição. Desconte o preço de compra e os custos indicados."
+                      "explanation": "R$ 41 da venda + R$ 6 de dividendo − R$ 50 da compra = perda de R$ 3.",
+                      "lesson": "Receber dividendo não garante ganho. O preço também conta."
                     }
                   }
                 },
@@ -5145,7 +5162,7 @@
                     "version": 1,
                     "prompt": "A ação custou R$ 50. Abra os dois finais e calcule o resultado líquido do final B.",
                     "hints": [
-                      "Junte venda e distribuição. Desconte o preço de compra e os custos indicados."
+                      "Junte a venda e o dividendo. Tire o preço de compra e os custos indicados."
                     ],
                     "kind": "faisca_game",
                     "config": {
@@ -5158,8 +5175,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[3, 6]],
                       "reason": -1,
-                      "explanation": "No final B, houve ganho de R$ 6. O outro final também era possível.",
-                      "lesson": "Junte venda e distribuição. Desconte o preço de compra e os custos indicados."
+                      "explanation": "R$ 52 da venda + R$ 6 de dividendo − R$ 50 da compra − R$ 2 de custos = ganho de R$ 6.",
+                      "lesson": "O resultado líquido é o que fica depois dos custos."
                     }
                   }
                 },
@@ -5181,8 +5198,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma ação distribuiu R$ 6. Ninguém informou o preço de compra nem de venda.",
-                    "hints": ["Some o que recebeu e compare com o que pagou."],
+                    "prompt": "Uma ação pagou R$ 6 de dividendo. Ninguém informou o preço de compra nem o de venda.",
+                    "hints": [
+                      "Para saber o ganho, falta quanto custou e por quanto vendeu. A tela mostra isso?"
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_construtor",
@@ -5194,8 +5213,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[0, 1, 1]],
                       "reason": 0,
-                      "explanation": "Você usou as pistas para explicar sua decisão.",
-                      "lesson": "Perda de R$ 3."
+                      "explanation": "Os R$ 6 são um pagamento. Sem a compra e a venda, não dá para saber o resultado.",
+                      "lesson": "R$ 41 + R$ 6 = R$ 47. Faltam R$ 3 para os R$ 50 da compra."
                     }
                   }
                 },
@@ -5348,8 +5367,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[2, 0, 1]],
                       "reason": -1,
-                      "explanation": "Você ligou cada ficha à situação certa.",
-                      "lesson": "Olhe os bens e créditos da carteira de cada fundo."
+                      "explanation": "O ETF segue um índice, o FII tem galpões e o Fiagro é do campo.",
+                      "lesson": "O nome ajuda, mas é a carteira que mostra onde o fundo investe."
                     }
                   }
                 },
@@ -5384,8 +5403,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[1, 0]],
                       "reason": -1,
-                      "explanation": "Você conferiu as duas condições. Investigue o setor dos ativos que compõem cada fundo.",
-                      "lesson": "Investigue o setor dos ativos que compõem cada fundo."
+                      "explanation": "O FII tem imóveis urbanos. O Fiagro tem crédito para safras.",
+                      "lesson": "A cor da capa não diz nada sobre o fundo."
                     }
                   }
                 },
@@ -5420,8 +5439,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[1, 1, 0]],
                       "reason": 2,
-                      "explanation": "Você usou as pistas para explicar sua decisão.",
-                      "lesson": "Ainda é preciso comparar as carteiras."
+                      "explanation": "Imóveis são pista de FII. Negócios do campo são pista de Fiagro.",
+                      "lesson": "A bolsa é só o lugar da negociação. Ela não muda a carteira."
                     }
                   }
                 },
@@ -5574,8 +5593,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[2, 0, 1]],
                       "reason": -1,
-                      "explanation": "Você ligou cada ficha à situação certa.",
-                      "lesson": "Se alguém exige segredo ou código, pare e peça ajuda."
+                      "explanation": "O código é dado privado, o minuto é pressão e o “não conte” é segredo.",
+                      "lesson": "O golpe mistura pressa, segredo e pedido de dados."
                     }
                   }
                 },
@@ -5611,7 +5630,7 @@
                       "accepted": [[3, 1]],
                       "reason": -1,
                       "explanation": "Use um canal conhecido fora da conversa suspeita.",
-                      "lesson": "Se alguém exige segredo ou código, pare e peça ajuda."
+                      "lesson": "Quem manda correr não quer que você confira."
                     }
                   }
                 },
@@ -5646,8 +5665,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[0, 1, 2]],
                       "reason": 1,
-                      "explanation": "Você usou as pistas para explicar sua decisão.",
-                      "lesson": "Fale com ele por outro canal conhecido."
+                      "explanation": "Primeiro parar, depois pedir ajuda e só então conferir.",
+                      "lesson": "Foto e nome podem ser copiados. Por isso a conferência é por outro canal."
                     }
                   }
                 },
@@ -5800,8 +5819,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[1, 0, 1, 1]],
                       "reason": -1,
-                      "explanation": "O total com a entrega é R$ 55.",
-                      "lesson": "O dinheiro na carteira indica seu limite e não é parte do preço."
+                      "explanation": "R$ 20 + R$ 30 + R$ 5 = R$ 55.",
+                      "lesson": "O saldo mostra quanto você tem. Ele não faz parte do preço."
                     }
                   }
                 },
@@ -5836,8 +5855,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[1, 0, 1, 0]],
                       "reason": -1,
-                      "explanation": "Os livros custam R$ 50. Confira sempre o que a pergunta pede.",
-                      "lesson": "O saldo não é gasto. O frete não faz parte do preço dos livros."
+                      "explanation": "R$ 20 + R$ 30 = R$ 50. A pergunta era só sobre os livros.",
+                      "lesson": "A loja é a mesma, mas a pergunta mudou. A conta também muda."
                     }
                   }
                 },
@@ -5859,8 +5878,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Ivo já fez um exemplo com R$ 20. Ajude a conferir se ele entendeu.",
-                    "hints": ["Altere um número e repita a regra para ver se ela funciona."],
+                    "prompt": "Dedé diz: 2 livros de R$ 20, com R$ 10 de entrega, custam R$ 50. Como conferir se a regra dele funciona?",
+                    "hints": ["Primeiro mude um número. Depois faça a conta. No fim, compare."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_construtor",
@@ -5872,8 +5891,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[0, 1, 2]],
                       "reason": 0,
-                      "explanation": "Você usou as pistas para explicar sua decisão.",
-                      "lesson": "O gasto dobra."
+                      "explanation": "Com livros de R$ 30, a conta dá R$ 70. A regra de Dedé funciona.",
+                      "lesson": "3 × R$ 30 = R$ 90. A entrega é paga uma vez: R$ 90 + R$ 10 = R$ 100."
                     }
                   }
                 },
@@ -6026,8 +6045,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[0, 1, 2]],
                       "reason": -1,
-                      "explanation": "Você ligou cada ficha à situação certa.",
-                      "lesson": "Quem fiscaliza o serviço não é quem vende o produto."
+                      "explanation": "Banco é com o Banco Central, ações com a CVM e seguro com a Susep.",
+                      "lesson": "Vender um produto é uma tarefa. Fiscalizar é outra."
                     }
                   }
                 },
@@ -6064,8 +6083,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[1, 0]],
                       "reason": -1,
-                      "explanation": "Você conferiu as duas condições. A atividade supervisionada é a pista. Quem fiscaliza não é o vendedor.",
-                      "lesson": "A atividade supervisionada é a pista. Quem fiscaliza não é o vendedor."
+                      "explanation": "Seguro é com a Susep. Oferta de ações é com a CVM.",
+                      "lesson": "É o assunto que mostra quem fiscaliza."
                     }
                   }
                 },
@@ -6100,8 +6119,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[0, 1, 1]],
                       "reason": 2,
-                      "explanation": "Você usou as pistas para explicar sua decisão.",
-                      "lesson": "Quem emite e quem supervisiona essa atividade."
+                      "explanation": "O banco oferece. O Banco Central confere se ele cumpre as regras.",
+                      "lesson": "A fiscalização acompanha o tipo de atividade, não a propaganda."
                     }
                   }
                 },
@@ -6252,8 +6271,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[10, 2]],
                       "reason": -1,
-                      "explanation": "120% de 10 são 12 pontos, e não 120 pontos.",
-                      "lesson": "Cada bloco vale um décimo da referência."
+                      "explanation": "100% de 10 são 10. Mais 20%, que são 2. Ao todo, 12 pontos.",
+                      "lesson": "Passar de 100% é ter a referência inteira e mais uma parte."
                     }
                   }
                 },
@@ -6290,8 +6309,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[10, 1]],
                       "reason": -1,
-                      "explanation": "Os 110% da referência valem 22 pontos.",
-                      "lesson": "Dez blocos são o total. O bloco extra vale dois pontos."
+                      "explanation": "100% de 20 são 20. Mais 10%, que são 2. Ao todo, 22 pontos.",
+                      "lesson": "Com uma referência maior, a parte extra também vale mais."
                     }
                   }
                 },
@@ -6313,8 +6332,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma oferta paga 110% do CDI. Teste um CDI de 10 pontos antes de prever o futuro.",
-                    "hints": ["Cada 10% corresponde a um décimo da referência."],
+                    "prompt": "Uma oferta paga 130% do CDI. Teste um CDI de 20 pontos antes de prever o futuro.",
+                    "hints": [
+                      "Dez por cento é um décimo. Quanto é um décimo de 20? E três décimos?"
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_construtor",
@@ -6326,8 +6347,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[0, 1]],
                       "reason": 1,
-                      "explanation": "Você usou as pistas para explicar sua decisão.",
-                      "lesson": "Não. Ainda falta o CDI do período."
+                      "explanation": "Neste teste, a oferta paga 20 + 6 = 26 pontos.",
+                      "lesson": "Os 20 pontos eram só um teste. O CDI de verdade ainda vai aparecer."
                     }
                   }
                 },
@@ -6478,8 +6499,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[1, 1, 0, 1]],
                       "reason": -1,
-                      "explanation": "Dos R$ 83, só R$ 3 são juros.",
-                      "lesson": "Some o saldo inicial e as duas entradas de hoje."
+                      "explanation": "R$ 60 + R$ 20 + R$ 3 = R$ 83. Só R$ 3 são juros.",
+                      "lesson": "O depósito aumentou o saldo, mas não é ganho."
                     }
                   }
                 },
@@ -6514,8 +6535,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[1, 1, 1, 1]],
                       "reason": -1,
-                      "explanation": "O rendimento foi de R$ 10.",
-                      "lesson": "O saque diminuiu o saldo. Para isolar o ganho, some esse valor de volta."
+                      "explanation": "R$ 85 − R$ 60 − R$ 20 + R$ 5 = R$ 10 de rendimento.",
+                      "lesson": "O saque escondeu R$ 5. Por isso esse valor volta no cálculo."
                     }
                   }
                 },
@@ -6537,7 +6558,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O extrato começou em R$ 60 e terminou em R$ 80. Houve um depósito de R$ 20.",
+                    "prompt": "O extrato começou em R$ 60 e terminou em R$ 95. Houve um depósito de R$ 20.",
                     "hints": ["A diferença entre os saldos inclui o que a pessoa colocou."],
                     "kind": "faisca_game",
                     "config": {
@@ -6548,10 +6569,10 @@
                     },
                     "solution": {
                       "mechanic": "fin_construtor",
-                      "accepted": [[1, 1]],
+                      "accepted": [[1, 2]],
                       "reason": 0,
-                      "explanation": "Você usou as pistas para explicar sua decisão.",
-                      "lesson": "R$ 3 além do depósito."
+                      "explanation": "O saldo subiu R$ 35, e R$ 20 vieram do depósito. O rendimento foi de R$ 15.",
+                      "lesson": "R$ 80 − R$ 60 − R$ 20 = zero. O saldo pode subir sem render nada."
                     }
                   }
                 },
@@ -6690,7 +6711,9 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "A turma achou três títulos do Tesouro. Confira qual regra acompanha cada um.",
-                    "hints": ["Veja se a venda acontece antes ou na data do vencimento."],
+                    "hints": [
+                      "Veja o que muda o ganho de cada um: os preços, os juros do Copom ou nada."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_construtor",
@@ -6702,8 +6725,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[2, 0, 1]],
                       "reason": -1,
-                      "explanation": "Você ligou cada ficha à situação certa.",
-                      "lesson": "Veja se a venda acontece antes ou na data do vencimento."
+                      "explanation": "O IPCA+ segue a inflação, o Prefixado tem taxa fixa e o Tesouro Selic segue a taxa básica.",
+                      "lesson": "Cada título segue uma regra, e a regra aparece na descrição."
                     }
                   }
                 },
@@ -6738,8 +6761,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[1, 0]],
                       "reason": -1,
-                      "explanation": "Você conferiu as duas condições. A regra do vencimento não fixa o preço de uma venda antecipada.",
-                      "lesson": "A regra do vencimento não fixa o preço de uma venda antecipada."
+                      "explanation": "Com R$ 94, a perda é de R$ 6. Com R$ 107, o ganho é de R$ 7.",
+                      "lesson": "Antes do vencimento, vale o preço de hoje."
                     }
                   }
                 },
@@ -6774,8 +6797,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[1, 0, 1]],
                       "reason": 2,
-                      "explanation": "Você usou as pistas para explicar sua decisão.",
-                      "lesson": "É preciso conferir o preço disponível amanhã."
+                      "explanation": "O IPCA+ soma inflação e taxa fixa. Antes do fim, o preço pode subir ou cair.",
+                      "lesson": "Amanhã ainda é antes do vencimento. O que conta é o preço do dia."
                     }
                   }
                 },
@@ -6926,8 +6949,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[1, 1, 0]],
                       "reason": -1,
-                      "explanation": "Entraram R$ 40, mas só R$ 8 são rendimento.",
-                      "lesson": "A parcela mistura uma parte do investimento e uma parte de ganho."
+                      "explanation": "R$ 32 + R$ 8 = R$ 40. Só R$ 8 são rendimento.",
+                      "lesson": "O pagamento mistura ganho e dinheiro que já era da pessoa."
                     }
                   }
                 },
@@ -6962,8 +6985,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[1, 1, 0]],
                       "reason": -1,
-                      "explanation": "R$ 12 vieram do rendimento.",
-                      "lesson": "O capital devolvido não é ganho novo."
+                      "explanation": "R$ 50 − R$ 38 = R$ 12 de rendimento.",
+                      "lesson": "Os outros R$ 38 já eram da pessoa."
                     }
                   }
                 },
@@ -6985,7 +7008,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um pagamento de R$ 40 contém R$ 32 do dinheiro investido e R$ 8 de rendimento.",
+                    "prompt": "Um pagamento de R$ 75 contém R$ 57 do dinheiro investido. O resto é rendimento.",
                     "hints": ["Confira quais partes somam exatamente o pagamento."],
                     "kind": "faisca_game",
                     "config": {
@@ -6998,8 +7021,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[0, 1]],
                       "reason": 1,
-                      "explanation": "Você usou as pistas para explicar sua decisão.",
-                      "lesson": "R$ 5."
+                      "explanation": "R$ 75 − R$ 57 = R$ 18 de rendimento.",
+                      "lesson": "R$ 75 − R$ 62 = R$ 13."
                     }
                   }
                 },
@@ -7150,8 +7173,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[2, 0, 1]],
                       "reason": -1,
-                      "explanation": "Você ligou cada ficha à situação certa.",
-                      "lesson": "O percentual descreve rendimento. Onde está o horário de acesso?"
+                      "explanation": "Uma pista era o plano, outra era o ganho e a última era o acesso.",
+                      "lesson": "Uma taxa boa não diz a que horas o dinheiro sai."
                     }
                   }
                 },
@@ -7173,7 +7196,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Há manutenção das 13h até as 15h. Use a última opção disponível antes de cada conta.",
+                    "prompt": "Uma aplicação do Banco Sol para das 13h às 15h. Use a última opção disponível antes de cada conta.",
                     "hints": ["Use o horário mais perto do pagamento que ainda chega a tempo."],
                     "kind": "faisca_game",
                     "config": {
@@ -7186,8 +7209,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[0, 1]],
                       "reason": -1,
-                      "explanation": "Você conferiu as duas condições. Use o horário mais perto do pagamento que ainda chega a tempo.",
-                      "lesson": "Use o horário mais perto do pagamento que ainda chega a tempo."
+                      "explanation": "Para a conta das 14h, o resgate das 12h. Para a das 17h, o das 16h.",
+                      "lesson": "Entre 13h e 15h, a aplicação fica parada."
                     }
                   }
                 },
@@ -7222,8 +7245,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[0, 1, 1]],
                       "reason": 0,
-                      "explanation": "Você usou as pistas para explicar sua decisão.",
-                      "lesson": "Planejar o acesso antes da pausa."
+                      "explanation": "Os 100% da Selic falam do ganho. O acesso tem uma pausa, e é preciso conferir.",
+                      "lesson": "A taxa não libera o sistema. Quem se adianta não fica sem o dinheiro."
                     }
                   }
                 },
@@ -7376,8 +7399,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[0, 1, 2]],
                       "reason": -1,
-                      "explanation": "Você ligou cada ficha à situação certa.",
-                      "lesson": "Veja se o comprador recebe uma propriedade ou um direito de crédito."
+                      "explanation": "A LCI é de imóveis, a LCA é do campo e o terreno é propriedade.",
+                      "lesson": "Quem compra uma letra empresta dinheiro. Não vira dono do imóvel."
                     }
                   }
                 },
@@ -7412,8 +7435,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[0, 1]],
                       "reason": -1,
-                      "explanation": "Você conferiu as duas condições. Um valor maior pode chegar tarde. Compare as duas datas primeiro.",
-                      "lesson": "Um valor maior pode chegar tarde. Compare as duas datas primeiro."
+                      "explanation": "Para o mês 10, só a LCI Sol chega. Para o mês 15, a LCI Lua chega e vale mais.",
+                      "lesson": "O maior valor só serve se chegar até a data de uso."
                     }
                   }
                 },
@@ -7450,8 +7473,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[1, 1, 0]],
                       "reason": 2,
-                      "explanation": "Você usou as pistas para explicar sua decisão.",
-                      "lesson": "O emissor, a taxa e o prazo."
+                      "explanation": "A letra rende e tem prazo. Ela não torna ninguém dono de terreno.",
+                      "lesson": "O nome diz só o tipo. O documento de cada uma traz o resto."
                     }
                   }
                 },
@@ -7604,8 +7627,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[0, 1, 2]],
                       "reason": -1,
-                      "explanation": "Você ligou cada ficha à situação certa.",
-                      "lesson": "Confira a instituição que emitiu o produto e as condições do fundo."
+                      "explanation": "O RDC é da cooperativa, o RDB é do banco e o FGCoop é o fundo das cooperativas.",
+                      "lesson": "Cooperativa e banco têm recibos e fundos diferentes."
                     }
                   }
                 },
@@ -7627,7 +7650,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Os emissores são associados aos respectivos fundos. Onde conferir cada depósito elegível?",
+                    "prompt": "O banco e a cooperativa são associados aos seus fundos. Onde conferir a proteção de cada depósito?",
                     "hints": ["Compare o tipo de instituição e as regras de cobertura."],
                     "kind": "faisca_game",
                     "config": {
@@ -7640,8 +7663,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[1, 0]],
                       "reason": -1,
-                      "explanation": "Você conferiu as duas condições. Compare o tipo de instituição e as regras de cobertura.",
-                      "lesson": "Compare o tipo de instituição e as regras de cobertura."
+                      "explanation": "RDB de banco: FGC. RDC de cooperativa: FGCoop.",
+                      "lesson": "Quem emitiu o recibo mostra qual fundo consultar."
                     }
                   }
                 },
@@ -7676,8 +7699,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[0, 1, 1]],
                       "reason": 1,
-                      "explanation": "Você usou as pistas para explicar sua decisão.",
-                      "lesson": "O FGC e seus limites."
+                      "explanation": "O FGCoop é das cooperativas. Trocar as siglas não basta.",
+                      "lesson": "O RDB é do banco, e o fundo dos bancos é o FGC."
                     }
                   }
                 },
@@ -7828,8 +7851,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[6, 5]],
                       "reason": -1,
-                      "explanation": "Onze blocos no mesmo grupo passam do teto por um.",
-                      "lesson": "Dois aplicativos podem vender produtos do mesmo grupo."
+                      "explanation": "6 + 5 = 11 blocos. O teto é 10, então passa 1.",
+                      "lesson": "Os dois aplicativos vendem produtos do mesmo grupo. O teto é um só."
                     }
                   }
                 },
@@ -7864,8 +7887,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[6, 4]],
                       "reason": -1,
-                      "explanation": "Um dos 11 blocos ficou fora do teto.",
-                      "lesson": "A e B pertencem ao mesmo grupo. Use um só limite."
+                      "explanation": "6 + 4 = 10 blocos. Um dos 11 ficou fora do teto.",
+                      "lesson": "O teto vale para o grupo inteiro."
                     }
                   }
                 },
@@ -7887,8 +7910,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A mesma pessoa tem dois CDBs elegíveis do mesmo grupo. O teto do jogo é 10 blocos. Há 6 e 5.",
-                    "hints": ["O teto do exemplo vale para o grupo inteiro."],
+                    "prompt": "Uma pessoa tem três CDBs do grupo Sol: 6, 5 e 4 blocos. No grupo Lua, tem 3. O teto do jogo é 10 por grupo.",
+                    "hints": ["Cada grupo tem o seu teto. Some só o que está no grupo Sol."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_construtor",
@@ -7898,10 +7921,10 @@
                     },
                     "solution": {
                       "mechanic": "fin_construtor",
-                      "accepted": [[0, 0]],
+                      "accepted": [[0, 2]],
                       "reason": 0,
-                      "explanation": "Você usou as pistas para explicar sua decisão.",
-                      "lesson": "A soma passa a caber no teto do jogo."
+                      "explanation": "6 + 5 + 4 = 15 blocos. Passam 5 do teto. Os 3 do grupo Lua não entram nesta soma.",
+                      "lesson": "No grupo Sol ficam 6 + 4 = 10 blocos. No grupo Lua, 3 + 5 = 8. Nenhum passa de 10."
                     }
                   }
                 },
@@ -8040,7 +8063,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Dois fundos divulgaram resultados. Encontre a carteira e as regras de cada um.",
-                    "hints": ["Confira qual mês já terminou e qual pagamento ainda é incerto."],
+                    "hints": ["Quem aluga galpões? Quem planta? Quem escreve as regras?"],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_construtor",
@@ -8052,8 +8075,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[2, 0, 1]],
                       "reason": -1,
-                      "explanation": "Você ligou cada ficha à situação certa.",
-                      "lesson": "Confira qual mês já terminou e qual pagamento ainda é incerto."
+                      "explanation": "O regulamento traz as regras, o FII aluga galpões e o Fiagro é do campo.",
+                      "lesson": "O nome mostra o setor. O regulamento mostra as regras."
                     }
                   }
                 },
@@ -8090,8 +8113,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[0, 0, 1, 2], [0, 1, 0, 2], [1, 0, 0, 2]],
                       "reason": -1,
-                      "explanation": "Apenas uma sala rende R$ 10. A renda caiu R$ 20.",
-                      "lesson": "Conte só as salas ocupadas. O prédio continua no fundo mesmo se uma sala ficar vazia."
+                      "explanation": "Uma sala alugada rende R$ 10. A renda caiu de R$ 30 para R$ 10.",
+                      "lesson": "O prédio continua no fundo, mas sala vazia não paga aluguel."
                     }
                   }
                 },
@@ -8113,7 +8136,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um FII distribuiu R$ 5 por cota em maio. Não há notícia de junho.",
+                    "prompt": "Um FII pagou R$ 5 por cota em maio. Ainda não há notícia de junho.",
                     "hints": [
                       "Leia cada frase. Ela fala de um mês que já terminou ou de um que ainda vai chegar?"
                     ],
@@ -8128,8 +8151,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[0, 1, 1]],
                       "reason": 2,
-                      "explanation": "Você usou as pistas para explicar sua decisão.",
-                      "lesson": "Pode receber menos aluguel."
+                      "explanation": "Maio já passou e é conhecido. Junho ainda pode mudar.",
+                      "lesson": "Sala vazia não paga aluguel, e o fundo recebe menos."
                     }
                   }
                 },
@@ -8282,8 +8305,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[2, 0, 1]],
                       "reason": -1,
-                      "explanation": "Você ligou cada ficha à situação certa.",
-                      "lesson": "Veja o que o certificado representa e em qual moeda o ativo é negociado."
+                      "explanation": "O dólar é câmbio, o ETF segue um índice e o BDR representa uma ação de fora.",
+                      "lesson": "A sigla é só o nome. O que importa é o que ela representa."
                     }
                   }
                 },
@@ -8320,8 +8343,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[3, 0]],
                       "reason": -1,
-                      "explanation": "O certificado representa outro ativo. Descubra qual.",
-                      "lesson": "Veja o que o certificado representa e em qual moeda o ativo é negociado."
+                      "explanation": "O registro A mostra o ativo e a moeda. É daí que vem o risco.",
+                      "lesson": "Preço igual não quer dizer risco igual."
                     }
                   }
                 },
@@ -8356,8 +8379,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[1, 0, 1]],
                       "reason": 1,
-                      "explanation": "Você usou as pistas para explicar sua decisão.",
-                      "lesson": "O valor em reais pode variar."
+                      "explanation": "A sigla não conta tudo. É preciso ver o ativo e o câmbio.",
+                      "lesson": "O preço em dólar ficou igual, mas o valor do dólar mudou."
                     }
                   }
                 },
@@ -8497,7 +8520,7 @@
                     "version": 1,
                     "prompt": "A ação custou R$ 50. Abra os dois finais e calcule o resultado bruto do final A.",
                     "hints": [
-                      "Junte venda e distribuição. Desconte o preço de compra e os custos indicados."
+                      "Junte a venda e o dividendo. Tire o preço de compra e os custos indicados."
                     ],
                     "kind": "faisca_game",
                     "config": {
@@ -8510,8 +8533,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[3, -2]],
                       "reason": -1,
-                      "explanation": "No final A, houve perda de R$ 2. O outro final também era possível.",
-                      "lesson": "Junte venda e distribuição. Desconte o preço de compra e os custos indicados."
+                      "explanation": "R$ 44 da venda + R$ 4 de dividendo − R$ 50 da compra = perda de R$ 2.",
+                      "lesson": "O dividendo ajudou, mas não cobriu a queda."
                     }
                   }
                 },
@@ -8535,7 +8558,7 @@
                     "version": 1,
                     "prompt": "A ação custou R$ 50. Abra os dois finais e calcule o resultado líquido do final B.",
                     "hints": [
-                      "Junte venda e distribuição. Desconte o preço de compra e os custos indicados."
+                      "Junte a venda e o dividendo. Tire o preço de compra e os custos indicados."
                     ],
                     "kind": "faisca_game",
                     "config": {
@@ -8548,8 +8571,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[3, 7]],
                       "reason": -1,
-                      "explanation": "No final B, houve ganho de R$ 7. O outro final também era possível.",
-                      "lesson": "Junte venda e distribuição. Desconte o preço de compra e os custos indicados."
+                      "explanation": "R$ 55 da venda + R$ 4 de dividendo − R$ 50 da compra − R$ 2 de custos = ganho de R$ 7.",
+                      "lesson": "O preço subiu e o dividendo entrou. Só os custos saíram."
                     }
                   }
                 },
@@ -8571,8 +8594,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma empresa distribuiu R$ 4 por ação em abril. Maio ainda não terminou.",
-                    "hints": ["Considere a mudança do preço junto com o pagamento recebido."],
+                    "prompt": "Uma empresa pagou R$ 4 de dividendo por ação em abril. Maio ainda não terminou.",
+                    "hints": ["Qual frase fala de um mês que já passou? E qual promete o futuro?"],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_construtor",
@@ -8584,8 +8607,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[1, 1, 0]],
                       "reason": 0,
-                      "explanation": "Você usou as pistas para explicar sua decisão.",
-                      "lesson": "Perda de R$ 2."
+                      "explanation": "Abril já aconteceu. O valor de maio ainda pode ser outro.",
+                      "lesson": "Foram R$ 6 a menos no preço e R$ 4 de dividendo. Faltam R$ 2."
                     }
                   }
                 },
@@ -8679,7 +8702,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Use 5 moedas no lanche e guarde 6. Quantas das 12 continuam livres?",
+        "startingInstructions": "Das 12 moedas, use um terço no lanche e guarde metade das 12. Quantas continuam livres?",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -8723,9 +8746,9 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Use 5 moedas no lanche e guarde 6. Quantas das 12 continuam livres?",
+                    "prompt": "Das 12 moedas, use um terço no lanche e guarde metade das 12. Quantas continuam livres?",
                     "hints": [
-                      "Cada moeda só pode ocupar um lugar. Devolva uma antes de usá-la em outro destino."
+                      "Um terço é uma de três partes iguais. As duas contas usam as 12 moedas."
                     ],
                     "kind": "faisca_game",
                     "config": {
@@ -8736,10 +8759,10 @@
                     },
                     "solution": {
                       "mechanic": "fin_construtor",
-                      "accepted": [[5, 6]],
+                      "accepted": [[4, 6]],
                       "reason": -1,
-                      "explanation": "Você distribuiu 11 moedas e ficaram 1 livres.",
-                      "lesson": "Cada moeda só pode ocupar um lugar. Devolva uma antes de usá-la em outro destino."
+                      "explanation": "Um terço de 12 é 4 e metade de 12 é 6. Ficaram 2 livres.",
+                      "lesson": "Cada moeda só pode ter um destino."
                     }
                   }
                 },
@@ -8777,7 +8800,7 @@
                       "accepted": [[4, 7], [5, 6], [6, 5]],
                       "reason": -1,
                       "explanation": "Você cumpriu as duas metas. Também pode experimentar outra divisão.",
-                      "lesson": "Depois dos dois mínimos, escolha para onde vão as duas moedas extras."
+                      "lesson": "4 + 7 e 5 + 6 dão 11. As duas divisões deixam 1 moeda livre."
                     }
                   }
                 },
@@ -8799,8 +8822,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Há 12 moedas. O lanche usa 5 e a viagem pede 6.",
-                    "hints": ["Some os dois destinos. Nenhuma moeda pode ser contada duas vezes."],
+                    "prompt": "Há 15 moedas. O lanche usa um terço delas e a viagem pede 60% das 15.",
+                    "hints": [
+                      "Para achar um terço, divida em três partes. Para achar 60%, divida em cinco partes e pegue três."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_construtor",
@@ -8810,10 +8835,10 @@
                     },
                     "solution": {
                       "mechanic": "fin_construtor",
-                      "accepted": [[5, 6]],
+                      "accepted": [[5, 9]],
                       "reason": 2,
-                      "explanation": "Você usou as pistas para explicar sua decisão.",
-                      "lesson": "Uma moeda."
+                      "explanation": "Um terço de 15 é 5. Três quintos de 15 são 9. Das 15 moedas, ficou 1 livre.",
+                      "lesson": "5 + 11 = 16 moedas. Só há 15."
                     }
                   }
                 },
@@ -8909,7 +8934,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "As contas começam com R$ 200 a 10% por rodada. Que valor rende na 2ª rodada dos juros compostos?",
+        "startingInstructions": "As contas começam com R$ 300. Nos juros compostos, sobre qual valor são calculados os 10% da 2ª rodada?",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -8953,7 +8978,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "As contas começam com R$ 200 a 10% por rodada. Que valor rende na 2ª rodada dos juros compostos?",
+                    "prompt": "As contas começam com R$ 300. Nos juros compostos, sobre qual valor são calculados os 10% da 2ª rodada?",
                     "hints": [
                       "Nos juros compostos, veja o saldo logo antes da rodada. Nos simples, a base fica igual."
                     ],
@@ -8968,8 +8993,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[2, 0]],
                       "reason": -1,
-                      "explanation": "A base foi R$ 220. Os juros anteriores também renderam.",
-                      "lesson": "Nos juros compostos, veja o saldo logo antes da rodada. Nos simples, a base fica igual."
+                      "explanation": "A base foi R$ 330. Os juros anteriores também renderam.",
+                      "lesson": "Nos juros simples, a base continuaria em R$ 300."
                     }
                   }
                 },
@@ -8991,7 +9016,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "As contas começam com R$ 100 a 10% por rodada. Que valor rende na 3ª rodada dos juros compostos?",
+                    "prompt": "As contas começam com R$ 200. Nos juros compostos, sobre qual valor são calculados os 10% da 3ª rodada?",
                     "hints": [
                       "Nos juros compostos, veja o saldo logo antes da rodada. Nos simples, a base fica igual."
                     ],
@@ -9006,8 +9031,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[3, 2]],
                       "reason": -1,
-                      "explanation": "A base foi R$ 121. Os juros anteriores também renderam.",
-                      "lesson": "Nos juros compostos, veja o saldo logo antes da rodada. Nos simples, a base fica igual."
+                      "explanation": "A base foi R$ 242. Os juros anteriores também renderam.",
+                      "lesson": "A base cresceu a cada rodada: R$ 200, R$ 220 e R$ 242."
                     }
                   }
                 },
@@ -9029,7 +9054,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "As duas contas começam em R$ 100 a 10% por rodada. Não há saques.",
+                    "prompt": "As duas contas começam em R$ 200 a 20% por rodada. Não há saques.",
                     "hints": ["Nos juros compostos, os juros da primeira rodada também rendem."],
                     "kind": "faisca_game",
                     "config": {
@@ -9042,8 +9067,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[0, 1]],
                       "reason": 1,
-                      "explanation": "Você usou as pistas para explicar sua decisão.",
-                      "lesson": "R$ 121, com os dois ganhos."
+                      "explanation": "Simples: R$ 280. Compostos: R$ 288. Os R$ 8 a mais vieram do ganho que rendeu.",
+                      "lesson": "Nos juros compostos, o saldo inteiro rende: R$ 240 + R$ 48 = R$ 288."
                     }
                   }
                 },
@@ -9194,8 +9219,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[8]],
                       "reason": -1,
-                      "explanation": "Agora cabem 8 livros. São 2 a menos.",
-                      "lesson": "Use livros inteiros. Veja se a sobra paga mais um livro."
+                      "explanation": "R$ 24 ÷ R$ 3 = 8 livros. São 2 a menos.",
+                      "lesson": "O dinheiro subiu, mas o preço subiu mais."
                     }
                   }
                 },
@@ -9230,8 +9255,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[12]],
                       "reason": -1,
-                      "explanation": "Agora cabem 12 livros. São 2 a mais.",
-                      "lesson": "Use livros inteiros. Veja se a sobra paga mais um livro."
+                      "explanation": "R$ 24 ÷ R$ 2 = 12 livros. São 2 a mais.",
+                      "lesson": "O preço não mudou. Por isso o dinheiro a mais compra mais."
                     }
                   }
                 },
@@ -9253,7 +9278,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Antes havia R$ 20 e a fruta custava R$ 2. Hoje há R$ 24 e a fruta custa R$ 3.",
+                    "prompt": "Antes havia R$ 30 e a fruta custava R$ 2. Hoje há R$ 42 e a fruta custa R$ 3.",
                     "hints": ["Divida o dinheiro de cada dia pelo preço daquele dia."],
                     "kind": "faisca_game",
                     "config": {
@@ -9266,8 +9291,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[1, 1]],
                       "reason": 0,
-                      "explanation": "Você usou as pistas para explicar sua decisão.",
-                      "lesson": "12 frutas."
+                      "explanation": "Antes cabiam 15 frutas. Hoje cabem 14, mesmo com mais dinheiro.",
+                      "lesson": "R$ 42 ÷ R$ 2 = 21."
                     }
                   }
                 },
@@ -9420,8 +9445,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[1, 0]],
                       "reason": -1,
-                      "explanation": "O plano A libera a tempo. O outro só libera após o prazo.",
-                      "lesson": "Compare cada liberação com o prazo. Um ganho maior não antecipa o acesso."
+                      "explanation": "O plano A libera no dia 4. O B só libera no dia 7, depois do pagamento.",
+                      "lesson": "Um ganho maior não antecipa a data."
                     }
                   }
                 },
@@ -9458,8 +9483,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[1, 1]],
                       "reason": -1,
-                      "explanation": "Desta vez os dois planos chegam a tempo. O prazo mudou a decisão.",
-                      "lesson": "Compare cada liberação com o prazo. Um ganho maior não antecipa o acesso."
+                      "explanation": "Os dois planos liberam antes do dia 8.",
+                      "lesson": "Com mais prazo, dá para comparar também o ganho."
                     }
                   }
                 },
@@ -9481,8 +9506,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O pagamento é no dia 5. A libera no dia 4 e B no dia 7, com ganho maior.",
-                    "hints": ["Desenhe a data do pagamento e compare as duas liberações."],
+                    "prompt": "O pagamento é no dia 9. A libera no dia 7 e B no dia 11, com ganho maior.",
+                    "hints": ["Compare o dia 9 com o dia de cada plano."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_construtor",
@@ -9494,8 +9519,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[1, 0]],
                       "reason": 2,
-                      "explanation": "Você usou as pistas para explicar sua decisão.",
-                      "lesson": "Os dois chegam antes do prazo."
+                      "explanation": "O plano A libera no dia 7. O plano B atrasa dois dias.",
+                      "lesson": "Dia 7 e dia 11 vêm antes do dia 12."
                     }
                   }
                 },
@@ -9589,7 +9614,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Você precisa de 3 maçãs. Qual loja sai mais barata com a entrega?",
+        "startingInstructions": "Você precisa de 3 maçãs. Compre tudo na mesma loja. Qual sai mais barata com a entrega?",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -9633,7 +9658,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Você precisa de 3 maçãs. Qual loja sai mais barata com a entrega?",
+                    "prompt": "Você precisa de 3 maçãs. Compre tudo na mesma loja. Qual sai mais barata com a entrega?",
                     "hints": ["Pacotes são fechados. Some a entrega só uma vez por loja."],
                     "kind": "faisca_game",
                     "config": {
@@ -9646,8 +9671,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[2, 3, 1]],
                       "reason": -1,
-                      "explanation": "A loja B custa R$ 2 a menos. Você comparou as duas compras completas.",
-                      "lesson": "Pacotes são fechados. Some a entrega só uma vez por loja."
+                      "explanation": "A: R$ 16 + R$ 1 = R$ 17. B: R$ 15. A loja B custa R$ 2 a menos.",
+                      "lesson": "Com pares, você levaria 4 maçãs para usar 3."
                     }
                   }
                 },
@@ -9669,7 +9694,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Você precisa de 4 maçãs. Qual loja sai mais barata com a entrega?",
+                    "prompt": "Você precisa de 4 maçãs. Compre tudo na mesma loja. Qual sai mais barata com a entrega?",
                     "hints": ["Pacotes são fechados. Some a entrega só uma vez por loja."],
                     "kind": "faisca_game",
                     "config": {
@@ -9682,8 +9707,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[2, 4, 0]],
                       "reason": -1,
-                      "explanation": "A loja A custa R$ 3 a menos. Você comparou as duas compras completas.",
-                      "lesson": "Pacotes são fechados. Some a entrega só uma vez por loja."
+                      "explanation": "A: R$ 16 + R$ 1 = R$ 17. B: R$ 20. A loja A custa R$ 3 a menos.",
+                      "lesson": "Agora as 4 maçãs dos pares vão ser usadas."
                     }
                   }
                 },
@@ -9705,7 +9730,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Precisamos de 3 maçãs. A vende pares a R$ 8. B vende avulsas a R$ 5.",
+                    "prompt": "Precisamos de 5 maçãs. A vende pares a R$ 8. B vende avulsas a R$ 5. Compre tudo na mesma loja.",
                     "hints": [
                       "Pacotes fechados obrigam a levar quantas maçãs para atender ao pedido?"
                     ],
@@ -9718,10 +9743,10 @@
                     },
                     "solution": {
                       "mechanic": "fin_construtor",
-                      "accepted": [[2, 3, 1]],
+                      "accepted": [[3, 5, 0]],
                       "reason": 1,
-                      "explanation": "Você usou as pistas para explicar sua decisão.",
-                      "lesson": "Dois pares em A por R$ 16."
+                      "explanation": "A: 3 pares por R$ 24. B: 5 maçãs por R$ 25. A loja A custa R$ 1 a menos, e ainda sobra uma maçã.",
+                      "lesson": "R$ 24 + R$ 3 = R$ 27. As cinco avulsas custam R$ 25."
                     }
                   }
                 },
@@ -9876,8 +9901,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[2, 0, 1]],
                       "reason": -1,
-                      "explanation": "Você ligou cada ficha à situação certa.",
-                      "lesson": "Confira quem assinou um empréstimo e quem comprou parte da empresa."
+                      "explanation": "Quem lança os papéis é o emissor, quem empresta é credor e quem compra ação é sócio.",
+                      "lesson": "Quem empresta espera o combinado. Quem tem ação divide os resultados."
                     }
                   }
                 },
@@ -9899,7 +9924,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Lia comprou uma ação por R$ 50. João emprestou R$ 50 e tem R$ 53 a receber, se tudo for pago.",
+                    "prompt": "Helena comprou uma ação por R$ 50. Júlio emprestou R$ 50 e tem R$ 53 a receber, se tudo for pago.",
                     "hints": ["O credor segue o contrato. A sócia vende ao preço do mercado."],
                     "kind": "faisca_game",
                     "config": {
@@ -9912,8 +9937,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[0, 1]],
                       "reason": -1,
-                      "explanation": "Você conferiu as duas condições. O credor segue o contrato. A sócia vende ao preço do mercado.",
-                      "lesson": "O credor segue o contrato. A sócia vende ao preço do mercado."
+                      "explanation": "Helena vende a ação ao preço do dia. Júlio cobra o que está no contrato.",
+                      "lesson": "Os dois puseram R$ 50, mas com riscos diferentes."
                     }
                   }
                 },
@@ -9935,7 +9960,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Ana emprestou à empresa. Rui comprou uma ação da mesma empresa.",
+                    "prompt": "Júlio emprestou à empresa. Helena comprou uma ação da mesma empresa.",
                     "hints": [
                       "Confira quem assinou um empréstimo e quem comprou parte da empresa."
                     ],
@@ -9950,8 +9975,8 @@
                       "mechanic": "fin_construtor",
                       "accepted": [[1, 0, 1]],
                       "reason": 0,
-                      "explanation": "Você usou as pistas para explicar sua decisão.",
-                      "lesson": "A ação pode cair e o empréstimo pode atrasar."
+                      "explanation": "Júlio é credor e tem um acordo. Helena é sócia e divide os resultados.",
+                      "lesson": "Os dois correm risco, cada um do seu jeito."
                     }
                   }
                 },

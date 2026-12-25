@@ -11,10 +11,16 @@ import type { FaiscaCardOption, FaiscaGameConfig, FaiscaGameSolution } from './s
  */
 const round = (
   prompt: string,
-  hint: string,
+  /** A dica; com mais de uma parte na rodada, uma lista: a da primeira, a da segunda… */
+  hint: string | readonly string[],
   config: FaiscaGameConfig,
   solution: FaiscaGameSolution,
-): FaiscaCatalogRound => ({ prompt, hints: [hint], config, solution })
+): FaiscaCatalogRound => ({
+  prompt,
+  hints: typeof hint === 'string' ? [hint] : hint,
+  config,
+  solution,
+})
 
 const numbers = (...values: number[]): FaiscaCardOption[] =>
   values.map((value) => ({ kind: 'numero', value }))
@@ -96,7 +102,7 @@ export const EXPLORADOR_I5_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
               'Fez conta de número comum. Uma hora tem 60 minutos, não 100!',
               '',
               'Das 8h35 às 9h são 25 minutos, não 15.',
-              'Conte de novo: 25 até as 9h, 60 até as 10h, mais 10.',
+              'Passou. Das 8h35 às 10h35 já são 120 minutos, e ela termina antes.',
               'Olhou só os minutos.',
             ),
           },
@@ -120,7 +126,10 @@ export const EXPLORADOR_I5_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
       ),
       round(
         'Com 12 quadradinhos, faça todos os retângulos. Mude a largura e guarde cada um no álbum.',
-        'Tente larguras 1, 2, 3…',
+        [
+          'Tente larguras 1, 2, 3…',
+          'Compare quantos palitos cada retângulo do álbum tem em volta.',
+        ],
         { mechanic: 'melhor', stage: 'desenho', goal: 'retangulos', area: 12 },
         {
           mechanic: 'melhor',

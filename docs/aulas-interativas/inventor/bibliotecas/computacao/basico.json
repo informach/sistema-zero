@@ -8,7 +8,12 @@
     "slug": "computacao-inventor-basico",
     "title": "Computação • Inventor • Básico",
     "description": "Rali Lunar para 11 e 12 anos. Programe e depure um placar, reconstrua uma foto enviada em pacotes e teste ideias com colegas simulados.",
-    "curriculumFramework": "BNCC"
+    "curriculumFramework": "BNCC",
+    "learner": {
+      "title": "Rali Lunar",
+      "invitation": "Um placar confiável, uma foto em pacotes e uma equipe que precisa se entender.",
+      "label": "Computação · 1 de 3"
+    }
   },
   "activities": [
     {
@@ -28,7 +33,7 @@
         "criteria": [
           {
             "key": "rodada-1",
-            "statement": "Classifica texto, número e valor lógico nos dados de entrada e identifica a saída.",
+            "statement": "Classifica texto, número e valor lógico nas entradas e reconhece a saída do programa.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -72,7 +77,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Toque em cada dado e no grupo certo. Depois escolha o tipo de dado que o placar devolve.",
+        "startingInstructions": "Toque em cada dado e no grupo certo. Depois escolha a saída, o que o programa calcula e mostra no fim.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -107,26 +112,26 @@
             "steps": [
               {
                 "key": "rodada-1",
-                "title": "Separe os dados",
+                "title": "O que entra, o que sai",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Separe os dados Toque em cada dado e no grupo certo. Depois escolha o tipo de dado que o placar devolve.",
+                    "prompt": "O que entra, o que sai Toque em cada dado e no grupo certo. Depois escolha a saída, o que o programa calcula e mostra no fim.",
                     "hints": [
-                      "Aspas indicam texto. Um apelido pode parecer um número. Os pontos servem para calcular. O bônus responde a uma pergunta."
+                      "Aspas indicam texto. Um apelido pode parecer um número. Os pontos entram na conta. O bônus responde sim ou não."
                     ],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "types-012021-1",
-                          "label": "Apelidos como texto, pontos como números, bônus lógico e total numérico"
+                          "label": "Apelidos como texto, pontos como números, bônus lógico e o total como saída"
                         },
                         {
                           "id": "types-012021-0",
-                          "label": "Total como texto"
+                          "label": "O apelido como saída"
                         },
                         {
                           "id": "mixed",
@@ -134,18 +139,18 @@
                         },
                         {
                           "id": "types-012021-2",
-                          "label": "Total lógico"
+                          "label": "O bônus como saída"
                         }
                       ]
                     },
                     "solution": {
                       "answerId": "types-012021-1",
                       "feedbackByChoiceId": {
-                        "types-012021-0": "Aspas indicam texto. Um apelido pode parecer um número. Os pontos servem para calcular. O bônus responde a uma pergunta.",
-                        "mixed": "Aspas indicam texto. Um apelido pode parecer um número. Os pontos servem para calcular. O bônus responde a uma pergunta.",
-                        "types-012021-2": "Aspas indicam texto. Um apelido pode parecer um número. Os pontos servem para calcular. O bônus responde a uma pergunta."
+                        "types-012021-0": "Aspas indicam texto. Um apelido pode parecer um número. Os pontos entram na conta. O bônus responde sim ou não.",
+                        "mixed": "Aspas indicam texto. Um apelido pode parecer um número. Os pontos entram na conta. O bônus responde sim ou não.",
+                        "types-012021-2": "Aspas indicam texto. Um apelido pode parecer um número. Os pontos entram na conta. O bônus responde sim ou não."
                       },
-                      "explanation": "Você separou apelidos, pontos e bônus. O programa lê os três e devolve um total numérico."
+                      "explanation": "Os seis dados são as entradas: texto, número e sim ou não. A saída é o total, que o programa calcula com elas."
                     }
                   }
                 },
@@ -347,12 +352,12 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Use cartões numerados em dois trajetos. Troque a ordem de entrega e peça à criança que reconstrua a foto, explicando como percebeu a ausência de um pacote.",
+          "A criança envia a foto por dois caminhos, põe os pacotes em ordem pelo número e descobre qual deles falta. Pergunte como ela percebeu a ausência.",
           "Se os pacotes viessem sem número, como você saberia onde encaixar um pedaço de céu?"
         ],
         "professionalGuidance": [
           "Distribuir os pacotes entre roteadores, recompor uma imagem pela numeração e pedir apenas a parte ausente.",
-          "Use cartões numerados em dois trajetos. Troque a ordem de entrega e peça à criança que reconstrua a foto, explicando como percebeu a ausência de um pacote.",
+          "A criança envia a foto por dois caminhos, põe os pacotes em ordem pelo número e descobre qual deles falta. Pergunte como ela percebeu a ausência.",
           "Se os pacotes viessem sem número, como você saberia onde encaixar um pedaço de céu?"
         ],
         "variants": [
@@ -538,7 +543,7 @@
                 "to": "basic"
               },
               "status": "reviewed",
-              "rationale": "Use cartões numerados em dois trajetos. Troque a ordem de entrega e peça à criança que reconstrua a foto, explicando como percebeu a ausência de um pacote.",
+              "rationale": "A criança envia a foto por dois caminhos, põe os pacotes em ordem pelo número e descobre qual deles falta. Pergunte como ela percebeu a ausência.",
               "objective": "Distribuir os pacotes entre roteadores, recompor uma imagem pela numeração e pedir apenas a parte ausente.",
               "prerequisites": [
                 "Ler instruções curtas, comparar informações e somar números naturais pequenos."
@@ -600,7 +605,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Investigue o relato de Iara. Teste a mesma pista nas duas telas. Deixe selecionada a combinação que esconde os pontos.",
+        "startingInstructions": "Investigue o relato da Debinha. Teste a mesma pista nas duas telas. Deixe selecionada a combinação que esconde os pontos.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -641,7 +646,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O que aconteceu? Investigue o relato de Iara. Teste a mesma pista nas duas telas. Deixe selecionada a combinação que esconde os pontos.",
+                    "prompt": "O que aconteceu? Investigue o relato da Debinha. Teste a mesma pista nas duas telas. Deixe selecionada a combinação que esconde os pontos.",
                     "hints": [
                       "Teste a mesma pista em telas de tamanhos diferentes. Em qual combinação o relógio cobre os pontos?"
                     ],
@@ -710,7 +715,7 @@
                         "sequence": "Comece pelo teste. Depois descreva o que aparece na tela. Termine com um pedido que a equipe possa experimentar.",
                         "attack": "Comece pelo teste. Depois descreva o que aparece na tela. Termine com um pedido que a equipe possa experimentar."
                       },
-                      "explanation": "Seu recado informa o contexto, descreve o problema e propõe uma ação. Iara tem como verificar a sugestão."
+                      "explanation": "Seu recado informa o contexto, descreve o problema e propõe uma ação. Debinha tem como verificar a sugestão."
                     }
                   }
                 },
@@ -725,7 +730,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Responda à colega Iara fez uma mudança. Teste a nova tela e monte uma resposta que reconheça a ajuda e combine a próxima verificação.",
+                    "prompt": "Responda à colega Debinha fez uma mudança. Teste a nova tela e monte uma resposta que reconheça a ajuda e combine a próxima verificação.",
                     "hints": [
                       "Verifique se os dois números estão visíveis. Conte o resultado sem supor que a mudança funcionou em todos os aparelhos."
                     ],
@@ -762,7 +767,7 @@
                         "reply-10": "Verifique se os dois números estão visíveis. Conte o resultado sem supor que a mudança funcionou em todos os aparelhos.",
                         "untested": "Verifique se os dois números estão visíveis. Conte o resultado sem supor que a mudança funcionou em todos os aparelhos."
                       },
-                      "explanation": "Você reconheceu a contribuição de Iara, informou o resultado e combinou outro teste."
+                      "explanation": "Você reconheceu a contribuição da Debinha, informou o resultado e combinou outro teste."
                     }
                   }
                 },
@@ -905,7 +910,7 @@
                       "choices": [
                         {
                           "id": "reasons-01",
-                          "label": "Davi quer perceber o fim e Mel quer ler os pontos"
+                          "label": "Dedé quer perceber o fim e Júlio quer ler os pontos"
                         },
                         {
                           "id": "reasons-10",
@@ -1050,6 +1055,477 @@
               "status": "reviewed",
               "rationale": "A sala é simulada. Observe se o estudante reconhece os dois pontos de vista e propõe um teste que atenda aos dois.",
               "objective": "Reconhecer razões diferentes, defender uma posição sem ataque e testar se a chegada preserva a leitura do placar.",
+              "prerequisites": [
+                "Ler instruções curtas, comparar informações e somar números naturais pequenos."
+              ],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-inventor-basico-entrada-saida",
+      "contentVersion": 1,
+      "content": {
+        "title": "Da entrada à saída",
+        "description": "Separar entradas e saídas de um problema, descobrir por testes a regra de uma máquina e corrigir o tipo de um dado.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Separar entradas e saídas de um problema, descobrir por testes a regra de uma máquina e corrigir o tipo de um dado.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Separa os dados do passeio em entrada, saída e o que o programa não usa.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Testa a máquina com três pares de números, descobre que ela multiplica e prevê a saída 10 para 5 e 2.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Reconhece que o programa esperava um número e corrige a entrada de “sete” para 7.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF06CO05",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF06CO01",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Um programa calcula quantos ônibus alugar para o passeio. Para esse programa, cada ficha é entrada, saída ou não serve?",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "O estudante olha um problema e diz o que o programa precisa receber, o que ele devolve e o que não faz diferença. Depois descobre a regra de uma máquina pelos testes e conserta uma entrada com o tipo de dado errado.",
+          "Escolha um aplicativo que você usa. O que entra nele e o que sai?"
+        ],
+        "professionalGuidance": [
+          "Separar entradas e saídas de um problema, descobrir por testes a regra de uma máquina e corrigir o tipo de um dado.",
+          "O estudante olha um problema e diz o que o programa precisa receber, o que ele devolve e o que não faz diferença. Depois descobre a regra de uma máquina pelos testes e conserta uma entrada com o tipo de dado errado.",
+          "Escolha um aplicativo que você usa. O que entra nele e o que sai?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar o Rali Lunar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Apontar e pedir que um adulto toque."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "O passeio da turma",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O passeio da turma Um programa calcula quantos ônibus alugar para o passeio. Para esse programa, cada ficha é entrada, saída ou não serve?",
+                    "hints": [
+                      "Entrada é o que o programa precisa saber antes da conta. Saída é a resposta que ele devolve. O que não muda a conta fica de fora."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "outra",
+                          "label": "Trocar o lugar de uma ficha"
+                        },
+                        {
+                          "id": "certa",
+                          "label": "Pessoas no passeio: Entrada. Lugares em cada ônibus: Entrada. Cor dos ônibus: Não serve. Ônibus para alugar: Saída"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "certa",
+                      "feedbackByChoiceId": {
+                        "outra": "Entrada é o que o programa precisa saber antes da conta. Saída é a resposta que ele devolve. O que não muda a conta fica de fora."
+                      },
+                      "explanation": "Entram 84 pessoas e 42 lugares. Saem 2 ônibus. A cor não muda a conta."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "A máquina misteriosa",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A máquina misteriosa A máquina recebe dois números e devolve um. Faça os três testes, descubra o que ela faz e diga o que sai com 5 e 2.",
+                    "hints": [
+                      "Faça a mesma conta nos três testes. A regra só serve se acertar os três."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "outra",
+                          "label": "Outra combinação de respostas"
+                        },
+                        {
+                          "id": "certa",
+                          "label": "Multiplica os dois números · 10"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "certa",
+                      "feedbackByChoiceId": {
+                        "outra": "Faça a mesma conta nos três testes. A regra só serve se acertar os três."
+                      },
+                      "explanation": "A máquina multiplica: 5 vezes 2 é 10. A regra acertou os três testes, e não só o primeiro."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "O programa parou",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O programa parou O programa pergunta quantas pessoas vão e separa 2 lanches para cada uma. Digitaram “sete” e ele parou. Que tipo de dado ele esperava, e o que digitar?",
+                    "hints": [
+                      "Para multiplicar, o programa precisa de um dado com que dá para fazer conta."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "outra",
+                          "label": "Outra combinação de respostas"
+                        },
+                        {
+                          "id": "certa",
+                          "label": "Número · 7"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "certa",
+                      "feedbackByChoiceId": {
+                        "outra": "Para multiplicar, o programa precisa de um dado com que dá para fazer conta."
+                      },
+                      "explanation": "O programa esperava um número. Com 7 na entrada, a saída é 14 lanches."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 6,
+            "to": 7
+          },
+          "suggestedAges": {
+            "from": 11,
+            "to": 12
+          },
+          "primaryArea": "pc-dados-organizados",
+          "secondaryAreas": [],
+          "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "O estudante olha um problema e diz o que o programa precisa receber, o que ele devolve e o que não faz diferença. Depois descobre a regra de uma máquina pelos testes e conserta uma entrada com o tipo de dado errado.",
+              "objective": "Separar entradas e saídas de um problema, descobrir por testes a regra de uma máquina e corrigir o tipo de um dado.",
+              "prerequisites": [
+                "Ler instruções curtas, comparar informações e somar números naturais pequenos."
+              ],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-inventor-basico-solucao",
+      "contentVersion": 1,
+      "content": {
+        "title": "Conte a solução",
+        "description": "Descrever uma solução com precisão: ordenar os passos, completar o que falta e escolher a explicação que serve para qualquer quantidade.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Descrever uma solução com precisão: ordenar os passos, completar o que falta e escolher a explicação que serve para qualquer quantidade.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Ordena os quatro passos que calculam o total e obtém 15 no teste.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Encontra o passo do bônus que faltou, coloca no lugar certo e o total passa de 9 para 11.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Escolhe a explicação que acha o maior placar com qualquer número de jogadores.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF06CO03",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Dedé vai explicar ao computador como somar os pontos de três rodadas. Ponha os passos na ordem e teste.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "O estudante escreve uma solução com precisão: põe os passos em ordem, encontra o passo que faltou e escolhe a explicação que serve para qualquer número de jogadores. Cada escolha é testada na tela.",
+          "Conte, passo a passo, como achar a maior carta de um baralho. Outra pessoa conseguiria seguir?"
+        ],
+        "professionalGuidance": [
+          "Descrever uma solução com precisão: ordenar os passos, completar o que falta e escolher a explicação que serve para qualquer quantidade.",
+          "O estudante escreve uma solução com precisão: põe os passos em ordem, encontra o passo que faltou e escolhe a explicação que serve para qualquer número de jogadores. Cada escolha é testada na tela.",
+          "Conte, passo a passo, como achar a maior carta de um baralho. Outra pessoa conseguiria seguir?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar o Rali Lunar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Apontar e pedir que um adulto toque."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Do zero ao total",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Do zero ao total Dedé vai explicar ao computador como somar os pontos de três rodadas. Ponha os passos na ordem e teste.",
+                    "hints": [
+                      "Antes de somar, o total precisa começar em algum número. O resultado só aparece quando as rodadas acabam."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "outra",
+                          "label": "Deixar um passo fora do lugar"
+                        },
+                        {
+                          "id": "certa",
+                          "label": "Pôr os passos na ordem que funciona no teste"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "certa",
+                      "feedbackByChoiceId": {
+                        "outra": "Antes de somar, o total precisa começar em algum número. O resultado só aparece quando as rodadas acabam."
+                      },
+                      "explanation": "O total começou em 0, somou 4, 6 e 5 e mostrou 15. Cada passo ficou claro, e o computador conseguiu seguir."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "O passo que faltou",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O passo que faltou No jogo, a rodada com estrela vale 2 pontos a mais. O total certo é 11, mas a explicação deu 9. Que passo faltou, e onde ele entra?",
+                    "hints": [
+                      "Siga a explicação com o dedo na rodada da estrela. Em que momento os 2 pontos deveriam entrar?"
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "outra",
+                          "label": "Outra combinação de respostas"
+                        },
+                        {
+                          "id": "certa",
+                          "label": "Se a rodada teve estrela, some mais 2 · Entre os passos 2 e 3"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "certa",
+                      "feedbackByChoiceId": {
+                        "outra": "Siga a explicação com o dedo na rodada da estrela. Em que momento os 2 pontos deveriam entrar?"
+                      },
+                      "explanation": "Com o passo da estrela logo depois da soma, o total foi de 3 para 9 e terminou em 11."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Serve para qualquer turma?",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Serve para qualquer turma? O clube quer achar o maior placar com 2, 5 ou 30 jogadores. Qual explicação serve sempre? Teste com 5 jogadores.",
+                    "hints": [
+                      "Troque o número de jogadores e leia a explicação de novo. Algum jogador ficou de fora?"
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Compare o placar do jogador 1 com o do jogador 2. Mostre o maior dos dois"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Olhe todos os placares com atenção. Veja quem ganhou e mostre na tela"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Guarde o primeiro placar. Veja um por um e, se for maior, troque. No fim, mostre"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-3",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Troque o número de jogadores e leia a explicação de novo. Algum jogador ficou de fora?",
+                        "opcao-2": "Troque o número de jogadores e leia a explicação de novo. Algum jogador ficou de fora?"
+                      },
+                      "explanation": "Guardar o maior e comparar com o próximo, até acabar, serve para 2, 5 ou 30 jogadores. O maior placar era 45."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 6,
+            "to": 7
+          },
+          "suggestedAges": {
+            "from": 11,
+            "to": 12
+          },
+          "primaryArea": "pc-algoritmos-sequencia",
+          "secondaryAreas": [],
+          "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "O estudante escreve uma solução com precisão: põe os passos em ordem, encontra o passo que faltou e escolhe a explicação que serve para qualquer número de jogadores. Cada escolha é testada na tela.",
+              "objective": "Descrever uma solução com precisão: ordenar os passos, completar o que falta e escolher a explicação que serve para qualquer quantidade.",
               "prerequisites": [
                 "Ler instruções curtas, comparar informações e somar números naturais pequenos."
               ],

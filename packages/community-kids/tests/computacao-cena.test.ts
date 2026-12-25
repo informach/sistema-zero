@@ -38,7 +38,7 @@ const items = games.map((g) => ({
   learningArea: 'computacao',
   publishedAt: new Date().toISOString(),
 }))
-test('a Feira em Cena exige as dez missões, a área, a faixa e as variantes do avançado', () => {
+test('a Feira em Cena exige todas as missões, a área, a faixa e as variantes do avançado', () => {
   expect(mapaDeComputacao(items)).toBe('construtor-avancado')
   expect(ordemDosJogos([...items].reverse())).toEqual(items)
   expect(ordemDosJogos(items.slice(1))).toBeNull()
@@ -46,10 +46,10 @@ test('a Feira em Cena exige as dez missões, a área, a faixa e as variantes do 
   expect(ordemDosJogos(items.map((a) => ({ ...a, variants: [] })))).toBeNull()
   expect(ordemDosJogos(items.map((a) => ({ ...a, learningArea: 'matematica' })))).toBeNull()
 })
-test('as 30 rodadas e suas evidências correspondem ao roteiro e às dez habilidades do nível', () => {
+test('as rodadas e suas evidências correspondem ao roteiro e às habilidades do nível', () => {
   const map = JSON.parse(readFileSync(resolve(dir, 'mapa-avancado.json'), 'utf8'))
   expect(map.biblioteca).toBe('computacao-construtor-avancado')
-  expect(map.paradas).toHaveLength(10)
+  expect(map.paradas).toHaveLength(13)
   expect(games.map((g) => g.title)).toEqual([...cena])
   for (const [i, g] of games.entries()) {
     const game = roteiro.games[i]!
@@ -68,6 +68,7 @@ test('as 30 rodadas e suas evidências correspondem ao roteiro e às dez habilid
   }
   expect([...new Set(roteiro.games.flatMap((g) => g.bncc.split(' · ')))].sort()).toEqual([
     'EF04CO03',
+    'EF04CO06',
     'EF05CO011',
     'EF05CO08',
     'EF05CO10',
@@ -104,7 +105,7 @@ const plays = [
   [{ picks: [2, 1, 0] }, { list: [1, 2, 0] }, { focus: 3, picks: [0] }],
   [{ list: [1, 2, 0] }, { picks: [0, 1] }, { picks: [1, 0] }],
   [{ picks: [1, 2, 0] }, { sound: true, picks: [1, 1] }, { list: [2, 0, 1] }],
-  [{ bits: '110010011' }, { list: [0, 1, 0, 1] }, { list: [3, 4, 7, 8] }],
+  [{ bits: '101000000' }, { list: [0, 1, 0, 1] }, { list: [3, 4, 7, 8] }],
   [
     { seen, picks: [1] },
     { seen, picks: [0] },
@@ -113,32 +114,53 @@ const plays = [
   [{ seen, picks: [0] }, { seen, picks: [1, 0] }, { picks: [1, 1] }],
   [
     { net: true, tests: [2, 1], picks: [0] },
-    { net: false, tests: [0, 1], picks: [1] },
-    { net: false, current: true, tests: [-1, 2], picks: [0] },
+    { net: false, current: true, tests: [0, 2], picks: [0] },
+    { picks: [2, 0, 1] },
   ],
   [{ seen, picks: [1] }, { seen, picks: [0, 1] }, { picks: [1, 0, 1] }],
   [{ seen, picks: [1] }, { picks: [1, 0] }, { picks: [1, 0, 1] }],
+  [{ list: [1, 0, 3, 2] }, { picks: [1, 2, 0] }, { picks: [1, 2], custom: 'Sede no pátio' }],
+  [
+    { seen, picks: [1, 1] },
+    { seen, picks: [2, 0] },
+    { seen, picks: [0, 2] },
+  ],
+  [{ seen, picks: [1, 2] }, { seen, picks: [0, 1] }, { picks: [1, 2, 0] }],
 ]
-test('o Core reconhece as trinta soluções e distingue erros nas dez atividades', () => {
+test('o Core reconhece as 39 soluções e distingue erros em cada atividade', () => {
   for (const [i, rounds] of plays.entries())
     for (const [j, state] of rounds.entries()) expect(verify(i, j, state)).toBe('passed')
   expect(verify(0, 2, { rows: 3, picks: [1] })).toBe('not_yet')
   expect(verify(1, 2, { focus: 3, picks: [1] })).toBe('not_yet')
   expect(verify(2, 2, { picks: [1, 1] })).toBe('not_yet')
   expect(verify(3, 1, { sound: false, picks: [1, 1] })).toBe('not_yet')
+  expect(verify(4, 0, { bits: '100100000' })).toBe('not_yet')
   expect(verify(4, 1, { list: [1, 0, 0, 1] })).toBe('not_yet')
   expect(verify(5, 1, { seen: [0], picks: [0] })).toBe('not_yet')
   expect(verify(6, 2, { picks: [1, -1] })).toBe('not_yet')
-  expect(verify(7, 2, { net: false, current: false, tests: [-1, 1], picks: [0] })).toBe('not_yet')
+  expect(verify(7, 1, { net: false, current: false, tests: [0, 1], picks: [0] })).toBe('not_yet')
+  expect(verify(7, 2, { picks: [2, 1, 0] })).toBe('not_yet')
   expect(verify(8, 2, { picks: [1, 0, -1] })).toBe('not_yet')
   expect(verify(9, 2, { picks: [1, 1, 1] })).toBe('not_yet')
+  expect(verify(10, 0, { list: [0, 1, 3, 2] })).toBe('not_yet')
+  expect(verify(10, 2, { picks: [1, 2] })).toBe('not_yet')
+  expect(verify(11, 0, { seen, picks: [0, 1] })).toBe('not_yet')
+  expect(verify(11, 2, { seen: [0], picks: [0, 2] })).toBe('not_yet')
+  expect(verify(12, 2, { picks: [0, 1, 2] })).toBe('not_yet')
+})
+test('a tela aceita avisar a turma depois do teste do som', () => {
+  // Os rótulos estavam trocados: "Após o teste" era recusado e "Ao montar" passava.
+  expect(js).toContain(
+    "pair(1, 'Quando avisar?', ['Ao montar', 'Após o teste', 'Com a feira aberta'])",
+  )
+  expect(verify(3, 1, { sound: true, picks: [1, 0] })).toBe('not_yet')
 })
 test('aceita os dois formatos de guia e mantém o título autoral fora da tentativa', () => {
   expect(verify(8, 2, { picks: [1, 0, 0] })).toBe('passed')
   expect(verify(6, 2, { picks: [0, -1], custom: 'Minha foto' })).toBe('passed')
   expect(encode(6, 2, { picks: [0, -1], custom: 'Minha foto' })).toBe('story')
 })
-test('as estrelas das dez missões voltam pela tentativa mesmo sem rascunho local', async () => {
+test('as estrelas das missões voltam pela tentativa mesmo sem rascunho local', async () => {
   for (const game of plays.keys())
     for (const count of [1, 2, 3]) {
       const item = items[game]!,
@@ -199,7 +221,7 @@ test('as estrelas das dez missões voltam pela tentativa mesmo sem rascunho loca
     }
 })
 
-test('o painel associa as evidências das dez habilidades ao avançado', () => {
+test('o painel associa as evidências das habilidades ao avançado', () => {
   const panel = readFileSync(
     resolve(import.meta.dirname, '../public/computacao-explorador/bncc.html'),
     'utf8',
@@ -214,4 +236,23 @@ test('o painel associa as evidências das dez habilidades ao avançado', () => {
       expect(lesson?.[4]).toBe('Manifesto')
       expect(lesson?.[5]).toEqual(roteiro.evidence[i]!)
     }
+})
+
+/** Todas as ordens de n peças. */
+const ordens = (n: number): number[][] =>
+  n === 0
+    ? [[]]
+    : ordens(n - 1).flatMap((x) =>
+        Array.from({ length: n }, (_, i) => [...x.slice(0, i), n - 1, ...x.slice(i)]),
+      )
+
+test('cada ordem errada diz o que ficou fora do lugar, com o nome do que está na tela', () => {
+  const certas = { 1: [1, 2, 0], 2: [1, 2, 0], 3: [2, 0, 1], 10: [1, 0, 3, 2] } as const
+  for (const [jogo, certa] of Object.entries(certas)) {
+    const recados: string[][] = roteiro.msg.ordem[jogo as keyof typeof roteiro.msg.ordem]
+    for (const ordem of ordens(certa.length)) {
+      const n = ordem.findIndex((v, i) => v !== certa[i])
+      if (n >= 0) expect(recados[n]?.[ordem[n]!], `${jogo}: ${ordem}`).toMatch(/\S.+[.]$/)
+    }
+  }
 })

@@ -131,6 +131,7 @@ export function M3Quadro({
   return (
     <div
       ref={caixa}
+      data-fg-quadro=""
       className={cn('relative max-w-full', className)}
       style={{
         width: largura,
@@ -147,6 +148,7 @@ export function M3Quadro({
           height: altura,
           transform: escala < 1 ? `scale(${escala})` : undefined,
           transformOrigin: 'top left',
+          ['--fg-quadro' as string]: escala,
         }}
       >
         <FaiscaEscala.Provider value={fora * escala}>{children}</FaiscaEscala.Provider>
@@ -432,31 +434,31 @@ function M3TabelaDeitada({
   )
 }
 
-/** A moldura das figuras paradas dos cartões (o `cartao_fig` do canvas, 1104 × 262). */
+/**
+ * A moldura das figuras paradas dos cartões (o `cartao_fig` do canvas, 1104 × 262). A pergunta fica
+ * só no balão do Zappy: o desenho começa em `topo`, sem a faixa em que ela ficava.
+ */
 export function M3FiguraCartao({
   label,
-  pergunta,
+  topo,
   children,
-}: Readonly<{ label: string; pergunta: string; children: ReactNode }>) {
-  // A pergunta cabe numa linha: perguntas longas encolhem um pouco a letra.
-  const letra = Math.min(26, Math.floor(1040 / (pergunta.length * 0.56)))
+}: Readonly<{ label: string; topo: number; children: ReactNode }>) {
   return (
     <svg
       role="img"
       aria-label={label}
-      viewBox="0 0 1104 262"
+      viewBox={`0 ${topo} 1104 ${262 - topo}`}
       className="block h-auto w-full"
       style={{ maxWidth: 1104, margin: '0 auto' }}
     >
-      <rect x="0" y="0" width="1104" height="262" rx="22" style={{ fill: M3_COR.fundo }} />
-      <text
-        x="552"
-        y="40"
-        textAnchor="middle"
-        style={{ fontFamily: M3_NUNITO, fontWeight: 900, fontSize: letra, fill: M3_COR.tinta }}
-      >
-        {pergunta}
-      </text>
+      <rect
+        x="0"
+        y={topo}
+        width="1104"
+        height={262 - topo}
+        rx="22"
+        style={{ fill: M3_COR.fundo }}
+      />
       {children}
     </svg>
   )

@@ -1,0 +1,1 @@
+[engaging, conversational voice] Um código tem 1 vogal e depois 2 algarismos diferentes, de 0 a 9. Quantos códigos existem?

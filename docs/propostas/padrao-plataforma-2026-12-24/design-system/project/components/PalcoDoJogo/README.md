@@ -15,7 +15,7 @@ Fica embaixo de todo jogo, com os mesmos três botões nos mesmos lugares.
 
 ## O que muda por faixa
 
-Só o tamanho. O jogo que roda algo tem "Testar" no palco, e o Conferir continua no pé.
+Só o tamanho. A ação fica sempre no pé, uma só: "Testar" no jogo que roda um plano, "Conferir" nos outros.
 
 ## No código
 

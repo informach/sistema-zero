@@ -1,0 +1,1 @@
+[engaging, conversational voice] Se sobram 4, dá para formar mais um grupo de 4. Então a divisão ainda não terminou. Quando ela termina, sobram 0, 1, 2 ou 3: sempre menos que 4.

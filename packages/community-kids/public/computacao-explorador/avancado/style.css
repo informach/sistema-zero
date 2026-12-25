@@ -297,7 +297,7 @@ li {
   top: var(--y);
   left: var(--x);
   transform: translate(-50%, -50%);
-  width: 29%;
+  width: 24%;
   text-align: center;
 }
 .node {

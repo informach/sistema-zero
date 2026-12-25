@@ -111,30 +111,8 @@ function clock(m) {
       pt(100, 100, 6, red),
   )
 }
-function block(len, height = 2) {
-  return svg(
-    320,
-    230,
-    rep(height, (z) =>
-      rep(2, (y) =>
-        rep(
-          len,
-          (x) =>
-            '<g transform="translate(' +
-            (160 + (x - y - (len - 2) / 2) * 39) +
-            ',' +
-            (50 + (x + y) * 19 - z * 38) +
-            ')">' +
-            path('M0 0 39 19 0 38 -39 19Z', z ? '#9fd3ff' : gold) +
-            path('M-39 19 0 38V76L-39 57Z', z ? blue : '#ffa048') +
-            path('M0 38 39 19V57L0 76Z', z ? '#2864d4' : '#e77821') +
-            '</g>',
-        ),
-      ),
-    ),
-  )
-}
-function poly(len, lines = []) {
+// `lines` sai do canto dourado; com `todos`, cada linha é um par de cantos e todos têm número.
+function poly(len, lines = [], todos = false) {
   const p = range(len).map((j) => [
     120 + 99 * Math.sin((2 * Math.PI * j) / len),
     120 - 99 * Math.cos((2 * Math.PI * j) / len),
@@ -143,124 +121,415 @@ function poly(len, lines = []) {
     240,
     240,
     path('M' + p.join('L') + 'Z', '#b2f2dd') +
-      lines.map((j) => path('M120 21L' + p[j])).join('') +
+      lines.map((j) => path('M' + (todos ? p[j[0]] + 'L' + p[j[1]] : '120 21L' + p[j]))).join('') +
       p
         .map(
           ([u, v], j) =>
-            pt(u, v, 13, j ? '#263767' : gold) + (j ? tx(u, v + 5, j, 15, 'white') : ''),
+            pt(u, v, 13, j || todos ? '#263767' : gold) +
+            (j || todos ? tx(u, v + 5, todos ? j + 1 : j, 15, 'white') : ''),
         )
         .join(''),
   )
 }
-function diagram() {
-  const [x, y] = data[i][0].match(/\d+/g)?.map(Number) || []
-  switch (game) {
-    case 0:
-      return i === 4
-        ? svg(
-            370,
-            150,
-            rep(
-              5,
-              (j) =>
-                '<g transform="translate(' +
-                (j * 69 + 5) +
-                ' ' +
-                (j % 2 ? 70 : 5) +
-                ')">' +
-                pt(15, 48, 11, mint) +
-                pt(46, 48, 14, gold) +
-                path('M15 48l14-22 16 22M29 26H13M46 48 37 12H26M15 48H6') +
-                pt(7, 50, 8, red) +
-                '</g>',
-            ),
-          )
-        : box(
-            '5 fileiras',
-            rep(5, () => dots(4) + '<br>'),
-          )
-    case 1:
-      return clock(0) + tag('Duração • ' + y + ' min')
-    case 2:
-      return big(x + ' → ' + (x + 3) + ' → ' + (x + 6) + ' → ?')
-    case 3:
+// Uma roleta com partes iguais e o ponteiro em cima.
+function roleta(nomes, cores = [gold, mint, '#d9e6ff']) {
+  const q = nomes.length,
+    ponto = (a, r) => [100 + r * Math.sin(a), 108 - r * Math.cos(a)]
+  return figura(
+    190,
+    200,
+    204,
+    rep(q, (j) => {
+      const a = (2 * Math.PI * j) / q,
+        b = (2 * Math.PI * (j + 1)) / q
       return (
-        tag(x + ' cm') +
-        svg(
-          340,
-          62,
-          rep(6, (j) => rect(4 + j * 55, 5, 55, 45, j ? mint : gold, 1)) + tx(31, 34, '?'),
+        path(
+          'M100 108L' + ponto(a, 88) + 'A88 88 0 ' + (q < 2 ? 1 : 0) + ' 1 ' + ponto(b, 88) + 'Z',
+          cores[j % cores.length],
+        ) + tx(ponto((a + b) / 2, 54)[0], ponto((a + b) / 2, 54)[1] + 9, nomes[j], 28)
+      )
+    }) + path('M88 4H112L100 32Z', red),
+  )
+}
+// O molde do cubo, dobrado em 3 passos: o 1 é o chão, os vizinhos sobem e o 3 fecha por cima.
+function molde(passo) {
+  const g = (passo * Math.PI) / 6,
+    [c, q] = [Math.cos(g), Math.sin(g)],
+    [c2, q2] = [1 + c + Math.cos(2 * g), q + Math.sin(2 * g)],
+    faces = [
+      [5, [0, 1, 0], [1, 1, 0], [1, 1 + c, q], [0, 1 + c, q]],
+      [1, [0, 0, 0], [1, 0, 0], [1, 1, 0], [0, 1, 0]],
+      [2, [0, 0, 0], [0, 1, 0], [-c, 1, q], [-c, 0, q]],
+      [4, [1, 0, 0], [1, 1, 0], [1 + c, 1, q], [1 + c, 0, q]],
+      [3, [1 + c, 0, q], [1 + c, 1, q], [c2, 1, q2], [c2, 0, q2]],
+      [6, [0, 0, 0], [1, 0, 0], [1, -c, q], [0, -c, q]],
+    ],
+    ponto = ([x, y, z]) => [106 + 74 * x + 40 * y, 190 - 38 * y - 74 * z]
+  return svg(
+    390,
+    232,
+    faces
+      .map(([nome, ...v]) => {
+        const p = v.map(ponto),
+          meio = [0, 1].map((k) => p.reduce((t, u) => t + u[k], 0) / 4)
+        return (
+          '<g fill-opacity=".72">' +
+          path('M' + p.join('L') + 'Z', nome === 1 ? gold : '#c7dbff') +
+          '</g>' +
+          tx(meio[0], meio[1] + 9, nome, 26)
         )
+      })
+      .join(''),
+  )
+}
+// As coisas que vão para os grupos e para a balança. Cada uma cabe num quadrado de 40.
+const COISAS = {
+  bolinha: () => pt(0, 5, 14, blue),
+  nova: () => pt(0, 5, 14, gold),
+  caixa: () => rect(-18, -13, 36, 33, '#ffdc85', 3) + path('M-18 -5H18'),
+  pacote: () => path('M-8 -9Q-25 20 -13 20H13Q25 20 8 -9L12 -18H-12ZM-8 -9H8', '#e6cfa2'),
+  peso: () => path('M-13 -9H13L19 20H-19Z', '#c3cfe4') + path('M-5 -9V-14H5V-9'),
+  crianca: () =>
+    pt(0, 4, 15, '#f2c49b') +
+    pt(-6, 3, 2, '#172541') +
+    pt(6, 3, 2, '#172541') +
+    path('M-4 10Q0 14 4 10') +
+    path('M-15 3Q-17 -16 0 -16Q17 -16 15 3Q8 -8 -15 3Z', '#6b4a2f'),
+  menina: () => path('M-15 20Q-20 -16 0 -16Q20 -16 15 20Z', '#6b4a2f') + COISAS.crianca(),
+}
+// `coisa('peso:35 g')` desenha o peso com o texto escrito nele.
+function coisa(nome, x, y, escala = 1) {
+  const [tipo, texto] = String(nome).split(':')
+  return (
+    '<g transform="translate(' +
+    x +
+    ' ' +
+    y +
+    ') scale(' +
+    escala +
+    ')">' +
+    COISAS[tipo]() +
+    (texto ? tx(0, 14, texto, texto.length > 3 ? 12 : texto.length > 2 ? 13 : 17) : '') +
+    '</g>'
+  )
+}
+// Um monte de coisas em fileiras, apoiado em (x, chao).
+function monte(lista, x, chao) {
+  const colunas = Math.max(
+      Math.min(3, lista.length),
+      Math.ceil(Math.sqrt(lista.length * (lista.length > 6 ? 2 : 1.6))),
+    ),
+    lado = Math.min(38, 116 / Math.max(1, colunas)),
+    fileiras = Math.ceil(lista.length / colunas)
+  return lista
+    .map((t, j) => {
+      const f = Math.floor(j / colunas),
+        nesta = f === fileiras - 1 ? lista.length - f * colunas : colunas
+      return coisa(
+        t,
+        x + ((j % colunas) - (nesta - 1) / 2) * lado,
+        chao - (f + 0.5) * lado,
+        lado / 40,
       )
-    case 4:
-      return big(x + ' + □ = ' + y)
-    case 5:
-      return block(x) + tag(x + ' × 2 × 2')
-    case 6:
-      return big('↑ &nbsp; ↻ &nbsp; ?')
-    case 7:
-      return svg(
-        230,
-        185,
-        rect(42, 30, 141, 141, mint) + tx(112, 21, x + ' cm') + tx(208, 100, y + ' cm', 15),
-      )
-    case 8:
-      return (
-        big('★ ◆ ● ▲ ■'.split(' ').slice(0, x).join(' ')) + tag(y + ' molduras para cada símbolo')
-      )
-    case 9:
-      return svg(
-        275,
-        168,
-        rep(3, (j) => rep(x + 1, (k) => rect(13 + k * 50, 8 + j * 50, 50, 50, 'white', 2))) +
-          pt(38, 133, 13, blue) +
-          tx(38 + x * 50, 43, '★', 32),
-      )
-    case 10:
-      return row([x, y, 3].map((v, j) => box('ABC'[j], big(v))).join(''))
-    case 11:
-      return svg(180, 140, path('M90 9 168 131H12Z', gold) + tx(90, 104, '?', 48))
-    case 12:
-      return (
-        tag('Total • ' + y) +
-        svg(
-          320,
-          85,
-          rep(4, (j) => rect(4 + 78 * j, 8, 78, 65, j ? 'white' : gold, 2)) + tx(43, 49, '25%', 23),
+    })
+    .join('')
+}
+// Balança de dois pratos. `lado`: abaixo de zero desce a esquerda, zero fica reta.
+function balanca(esquerda, direita, lado = 0) {
+  const dy = 16 * Math.sign(lado),
+    prato = (x, y, lista, cor) =>
+      path(
+        'M' +
+          [x - 60, y] +
+          'Q' +
+          [x - 54, y + 21, x, y + 21] +
+          'Q' +
+          [x + 54, y + 21, x + 60, y] +
+          'Z',
+        cor,
+      ) + monte(lista, x, y - 1)
+  return svg(
+    390,
+    216,
+    rect(139, 196, 112, 13, '#8ea5cb') +
+      path('M170 196L195 116L220 196Z', gold) +
+      path('M66 ' + (124 - dy) + 'L324 ' + (124 + dy)) +
+      pt(195, 124, 9, '#ffad28') +
+      prato(66, 122 - dy, esquerda, '#85dbc6') +
+      prato(324, 122 + dy, direita, '#c7dbff'),
+  )
+}
+// O desenho de um grupo, na largura dada.
+const figura = (largura, w, h, dentro) =>
+  svg(w, h, dentro).replace(
+    'class=art',
+    'style="width:' + largura + 'px;max-width:100%;display:block"',
+  )
+const roda = (x, y, r = 13) => pt(x, y, r, 'white') + pt(x, y, 3, '#172541')
+const GRUPO = {
+  mao: () =>
+    figura(
+      84,
+      100,
+      104,
+      rep(4, (j) => rect(24 + j * 16, [16, 6, 9, 20][j], 14, 50, '#f2c49b', 7)) +
+        '<g transform="rotate(-42 24 74)">' +
+        rect(14, 40, 14, 42, '#f2c49b', 7) +
+        '</g>' +
+        rect(24, 48, 62, 50, '#f2c49b', 14),
+    ),
+  livros: () =>
+    figura(
+      300,
+      300,
+      60,
+      rep(10, (j) =>
+        rect(12 + j * 27, 6 + (j % 3) * 4, 24, 44 - (j % 3) * 4, [blue, gold, mint, red][j % 4], 3),
+      ) + rect(2, 50, 296, 8, '#8a5a34', 2),
+    ),
+  cadeiras: () =>
+    figura(
+      240,
+      240,
+      60,
+      rep(
+        4,
+        (j) =>
+          '<g transform="translate(' +
+          (14 + j * 58) +
+          ' 4)">' +
+          rect(4, 0, 30, 26, gold, 4) +
+          rect(0, 26, 38, 9, '#8a5a34', 3) +
+          path('M5 35V52M33 35V52') +
+          '</g>',
+      ),
+    ),
+  cachorro: () =>
+    figura(
+      118,
+      130,
+      90,
+      path('M22 34Q8 26 8 12') +
+        rep(4, (j) => rect([26, 40, 72, 86][j], 52, 10, 32, '#c99a6b', 4)) +
+        rect(20, 30, 78, 32, '#c99a6b', 14) +
+        pt(100, 26, 18, '#c99a6b') +
+        path('M88 14Q78 18 82 36Q90 34 91 22Z', '#8a5a34') +
+        pt(105, 22, 2, '#172541') +
+        pt(117, 28, 3, '#172541'),
+    ),
+  ovos: () =>
+    figura(
+      210,
+      210,
+      84,
+      rect(3, 3, 204, 78, '#d9b98a', 12) +
+        rep(
+          12,
+          (j) =>
+            '<ellipse cx="' +
+            (24 + (j % 6) * 32.5) +
+            '" cy="' +
+            (24 + Math.floor(j / 6) * 36) +
+            '" rx="11" ry="14" fill="white"/>',
+        ),
+    ),
+  bicicleta: () =>
+    figura(
+      104,
+      112,
+      74,
+      roda(24, 50, 19) +
+        roda(88, 50, 19) +
+        path('M24 50L42 22H76L54 50ZM42 22L54 50M76 22L88 50M36 20H48M76 22L73 10H84'),
+    ),
+  triciclo: () =>
+    figura(
+      104,
+      112,
+      74,
+      roda(20, 56, 13) +
+        roda(44, 56, 13) +
+        roda(90, 48, 21) +
+        path('M20 56L38 30H66L44 56M66 30L90 48L78 14M70 12H88') +
+        rect(24, 22, 24, 9, red, 4),
+    ),
+  paes: (cheios = 4) =>
+    figura(
+      200,
+      200,
+      42,
+      rep(4, (j) =>
+        j < cheios
+          ? rect(8 + j * 48, 6, 40, 30, '#e3a75c', 14) +
+            path('M' + (18 + j * 48) + ' 14l8 12M' + (28 + j * 48) + ' 12l8 12')
+          : '<rect x="' +
+            (8 + j * 48) +
+            '" y="6" width="40" height="30" rx="14" fill="white" stroke-dasharray="4 5"/>',
+      ),
+    ),
+}
+// Itens lado a lado, com o número de colunas dado.
+const emColunas = (n, itens) =>
+  '<div style="display:grid;grid-template-columns:repeat(' +
+  n +
+  ',auto);gap:8px;justify-content:center;align-items:center;max-width:100%">' +
+  itens.join('') +
+  '</div>'
+// Uma fila de lugares numerados. O que ainda não foi descoberto fica com "?".
+function pista(valores, nomes, abertos) {
+  const colunas = valores.length > 6 ? 5 : valores.length,
+    linhas = Math.ceil(valores.length / colunas)
+  return svg(
+    colunas * 78,
+    linhas * 84,
+    valores
+      .map((t, j) => {
+        const x = 39 + (j % colunas) * 78,
+          y = 30 + Math.floor(j / colunas) * 84
+        return (
+          (j % colunas ? path('M' + (x - 50) + ' ' + y + 'h20') : '') +
+          pt(x, y, 27, j < abertos ? (j ? mint : gold) : 'white') +
+          tx(x, y + 7, j < abertos ? t : '?', 21) +
+          tx(x, y + 45, nomes[j], 15)
         )
-      )
-    case 13:
-      return big('○ '.repeat(x)) + big('● '.repeat(y)) + tag('E com ' + 2 * x + ' claras?')
-    case 14:
-      return row(dots(x)) + row(rep(y, (j) => box(j + 1, '▱')))
-    case 15:
-      return big(x + ' pessoas') + row(box('Grupo A', y) + box('Grupo B', '?'))
-    case 16:
-      return row(box('Centenas', x) + box('Dezenas', y) + box('Unidades', 2))
-    case 17:
-      return row(rep(x, (j) => box('Caixa ' + (j + 1), dots(y))))
-    case 18:
-      return big(' ' + x + '<br>+ ' + y + '<hr> ?')
-    case 19:
-      return svg(
-        300,
-        140,
-        rect(10, 23, 177, 106, blue) +
-          rect(187, 23, 92, 106, gold) +
-          tx(97, 17, '10') +
-          tx(231, 17, y - 10) +
-          tx(96, 85, x + ' × 10', 25) +
-          tx(232, 85, x + ' × ' + (y - 10), 21),
-      )
-    case 20:
-      return big(x + ' ÷ 7') + tag('Grupos completos')
-    case 21:
-      return row(rep(x, () => box('1 m', '↔')))
-    case 22:
-      return big('Seg → +' + x + ' dias') + tag('S • T • Q • Q • S • S • D')
-    case 23:
-      return row([0, y, y + 1].map((t) => box('Carta', big(t))).join(''))
-    case 24:
-      return poly(x)
-  }
+      })
+      .join(''),
+  )
+}
+// Cubinhos em pé. Cada um é [x, y, z, cor]: x vai para a direita, y vem para a frente, z sobe.
+const LADOS = {
+    amarelo: [gold, '#ffa048', '#e77821'],
+    azul: ['#9fd3ff', blue, '#2864d4'],
+    verde: ['#a5f0dc', mint, '#169c7c'],
+    vazio: ['none', 'none', 'none'],
+  },
+  CAMADAS = ['amarelo', 'azul', 'verde']
+function cubos(lista, afasta = 0) {
+  const onde = ([x, y, z]) => [(x - y) * 30, (x + y) * 15 - z * (30 + afasta)],
+    pos = lista.map(onde),
+    x0 = Math.min(...pos.map((p) => p[0])) - 32,
+    y0 = Math.min(...pos.map((p) => p[1])) - 2,
+    w = Math.max(...pos.map((p) => p[0])) + 32 - x0,
+    h = Math.max(...pos.map((p) => p[1])) + 62 - y0
+  return svg(
+    w,
+    h,
+    [...lista]
+      .sort((p, q) => p[2] - q[2] || p[0] + p[1] - q[0] - q[1])
+      .map((c) => {
+        const [X, Y] = onde(c),
+          [topo, esq, dir] = LADOS[c[3]]
+        return (
+          '<g transform="translate(' +
+          (X - x0) +
+          ',' +
+          (Y - y0) +
+          ')"' +
+          (c[3] === 'vazio' ? ' stroke-dasharray="3 4"' : '') +
+          '>' +
+          path('M0 0 30 15 0 30 -30 15Z', topo) +
+          path('M-30 15 0 30V60L-30 45Z', esq) +
+          path('M0 30 30 15V45L0 60Z', dir) +
+          '</g>'
+        )
+      })
+      .join(''),
+  )
+}
+const bloco = (w, d, h) =>
+  range(w * d * h).map((j) => {
+    const z = Math.floor(j / (w * d))
+    return [j % w, Math.floor(j / w) % d, z, CAMADAS[z % 3]]
+  })
+// O que gira: uma seta ou uma peça com a ponta vermelha. O contorno mostra como estava no começo.
+function giro(tipo, inicio, quartos) {
+  const forma = tipo === 'seta' ? 'M100 24L136 74H114V164H86V74H64Z' : 'M84 60H116V132H160V164H84Z',
+    copia = (graus, dentro) => '<g transform="rotate(' + graus + ' 100 100)">' + dentro + '</g>'
+  return svg(
+    200,
+    200,
+    (quartos
+      ? copia(inicio, '<path d="' + forma + '" fill="none" stroke-dasharray="4 6" opacity=".55"/>')
+      : '') +
+      copia(
+        inicio + quartos * 90,
+        path(forma, blue) + (tipo === 'seta' ? '' : path('M84 60L100 28L116 60Z', red)),
+      ),
+  )
+}
+// Mapa de casas. `trilha` é a lista de casas por onde o robô passou, da saída até agora.
+function mapaDeCasas({ colunas, linhas, letras, trilha, estrela, pedras = [], numeros = true }) {
+  const T = 46,
+    E = 30,
+    centro = ([x, y]) => [E + (x + 0.5) * T, 4 + (linhas - 1 - y + 0.5) * T],
+    [rx, ry] = centro(trilha.at(-1))
+  return svg(
+    E + colunas * T + 6,
+    linhas * T + 34,
+    rep(linhas, (y) =>
+      rep(colunas, (x) => {
+        const [cx, cy] = centro([x, y])
+        return rect(
+          cx - T / 2,
+          cy - T / 2,
+          T,
+          T,
+          trilha.some(([u, v]) => u === x && v === y) ? '#d8f6ec' : 'white',
+          2,
+        )
+      }),
+    ) +
+      (numeros ? rep(linhas, (y) => tx(14, centro([0, y])[1] + 6, y + 1, 17)) : '') +
+      rep(colunas, (x) =>
+        tx(centro([x, 0])[0], linhas * T + 26, letras ? 'ABCDEFG'[x] : x + 1, 17),
+      ) +
+      pedras
+        .map((c) => {
+          const [x, y] = centro(c)
+          return path('M' + (x - 17) + ' ' + (y + 15) + 'l5 -22l12 -8l13 9l5 21Z', '#aeb9ca')
+        })
+        .join('') +
+      (estrela ? tx(centro(estrela)[0], centro(estrela)[1] + 11, '★', 32, '#e08a00') : '') +
+      (trilha.length > 1
+        ? '<g stroke="#07877e" stroke-width="4" stroke-dasharray="2 8">' +
+          path('M' + trilha.map(centro).join('L')) +
+          '</g>'
+        : '') +
+      rect(rx - 14, ry - 12, 28, 26, blue, 7) +
+      pt(rx - 5, ry - 1, 3, 'white') +
+      pt(rx + 5, ry - 1, 3, 'white') +
+      path('M' + rx + ' ' + (ry - 12) + 'v-6'),
+  )
+}
+// Gráfico de colunas com as linhas de 2 em 2. As colunas marcadas ganham uma linha até o eixo.
+function grafico(nomes, valores, marcadas) {
+  const topo = 2 * Math.ceil((Math.max(...valores.map((t) => t ?? 0)) + 1) / 2),
+    alto = 200 / topo,
+    y = (t) => 214 - t * alto,
+    largo = 340 / nomes.length
+  return svg(
+    400,
+    246,
+    '<g stroke-width="1">' +
+      rep(topo / 2 + 1, (j) => path('M44 ' + y(2 * j) + 'H392') + tx(28, y(2 * j) + 6, 2 * j, 16)) +
+      '</g>' +
+      nomes
+        .map((nome, j) => {
+          const x = 48 + j * largo + largo * 0.22,
+            w = largo * 0.56,
+            v = valores[j]
+          return (
+            (v === null
+              ? tx(x + w / 2, 204, '?', 30)
+              : rect(x, y(v), w, v * alto, [blue, gold, mint, red][j % 4], 3)) +
+            (marcadas.includes(j)
+              ? '<g stroke="#db4e24" stroke-width="3" stroke-dasharray="5 6">' +
+                path('M44 ' + y(v) + 'H' + (x + w)) +
+                '</g>'
+              : '') +
+            tx(x + w / 2, 238, nome, 16)
+          )
+        })
+        .join(''),
+  )
 }

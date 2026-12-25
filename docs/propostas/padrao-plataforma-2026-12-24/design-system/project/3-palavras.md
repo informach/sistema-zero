@@ -15,7 +15,7 @@
 | Ver mais | Carregar mais, Mostrar mais |
 | Tirar daqui e Trazer de volta | Excluir, Deletar, Desfazer exclusão |
 | Trazer um arquivo e Baixar | Importar, Exportar |
-| Pôr no Mural | Publicar, Compartilhar, Colocar no Mural |
+| Compartilhar (o botão do Estúdio) e Pôr no Mural (o passo seguinte) | Publicar, Colocar no Mural |
 | Minhas criações | Meu acervo, Meus projetos |
 | Meu personagem | Meu avatar |
 | Meu quarto | Meu ambiente 3D |

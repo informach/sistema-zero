@@ -11,7 +11,12 @@
       "tema": "Comparar frações de um mesmo inteiro",
       "aula": 2,
       "jogo": 1,
-      "prompt": "Ana comeu ⅔ de uma barra de 12 quadradinhos. Beto comeu ¾ de outra barra igual. Quantos quadradinhos Beto comeu a mais que Ana?",
+      "treino": {
+        "nivel": "basico",
+        "jogo": 1,
+        "caso": "mo.inventor.fracoes.basic.1"
+      },
+      "prompt": "Dedé pintou ⅔ de um painel de 12 quadradinhos. Debinha pintou ¾ de outro painel igual. Quantos quadradinhos Debinha pintou a mais que Dedé?",
       "correctChoice": "C",
       "answer": "1"
     },
@@ -20,6 +25,11 @@
       "tema": "Desconto em porcentagem",
       "aula": 3,
       "jogo": 4,
+      "treino": {
+        "nivel": "basico",
+        "jogo": 4,
+        "caso": "mo.inventor.porcentagem.basic.3"
+      },
       "prompt": "Uma camiseta custa 80 reais. Na promoção, ela tem 15% de desconto. Quanto custa a camiseta na promoção?",
       "correctChoice": "A",
       "answer": "68"
@@ -29,6 +39,11 @@
       "tema": "Números negativos no termômetro",
       "aula": 21,
       "jogo": 3,
+      "treino": {
+        "nivel": "basico",
+        "jogo": 3,
+        "caso": "mo.inventor.medidas-unidades.basic.1"
+      },
       "prompt": "De manhã o termômetro marcava −3 °C. À tarde a temperatura subiu 8 graus e, à noite, caiu 6 graus. Que temperatura marcava à noite?",
       "correctChoice": "D",
       "answer": "−1 °C"
@@ -38,6 +53,11 @@
       "tema": "Coordenadas no plano",
       "aula": 10,
       "jogo": 15,
+      "treino": {
+        "nivel": "basico",
+        "jogo": 15,
+        "caso": "mo.inventor.coordenadas.basic.2"
+      },
       "prompt": "Três cantos de um retângulo estão em A = (1, 1), B = (6, 1) e C = (6, 4). Onde fica o quarto canto, D?",
       "correctChoice": "B",
       "answer": "(1, 4)"
@@ -47,6 +67,11 @@
       "tema": "Padrão que cresce",
       "aula": 9,
       "jogo": 11,
+      "treino": {
+        "nivel": "basico",
+        "jogo": 11,
+        "caso": "padroes-1#6"
+      },
       "prompt": "A 1ª figura tem 3 bolinhas, a 2ª tem 5 e a 3ª tem 7. Seguindo o padrão, qual figura terá 41 bolinhas?",
       "correctChoice": "E",
       "answer": "a 20ª"
@@ -56,6 +81,11 @@
       "tema": "Escala de um mapa",
       "aula": 4,
       "jogo": 4,
+      "treino": {
+        "nivel": "basico",
+        "jogo": 4,
+        "caso": "mo.inventor.proporcao.basic.2"
+      },
       "prompt": "Num mapa, 2 cm valem 5 km. A trilha mede 7 cm no mapa. Quantos quilômetros a trilha tem de verdade?",
       "correctChoice": "B",
       "answer": "17,5"
@@ -65,6 +95,11 @@
       "tema": "Ciclos do calendário",
       "aula": 31,
       "jogo": 10,
+      "treino": {
+        "nivel": "basico",
+        "jogo": 10,
+        "caso": "mo.inventor.calendario.basic.1"
+      },
       "prompt": "Hoje é segunda-feira. Que dia da semana será daqui a 100 dias?",
       "correctChoice": "E",
       "answer": "quarta-feira"
@@ -74,6 +109,11 @@
       "tema": "Ângulos do triângulo",
       "aula": 11,
       "jogo": 18,
+      "treino": {
+        "nivel": "basico",
+        "jogo": 18,
+        "caso": "mo.inventor.angulos.basic.1"
+      },
       "prompt": "Num triângulo, um ângulo é reto e outro mede o dobro do terceiro. Quanto mede o maior dos dois ângulos que não são retos?",
       "correctChoice": "A",
       "answer": "60°"
@@ -83,7 +123,12 @@
       "tema": "Média e o valor que falta",
       "aula": 20,
       "jogo": 23,
-      "prompt": "Lia tirou 6, 8, 7 e 9 nas quatro primeiras provas. Que nota ela precisa na 5ª prova para a média das cinco ser 8?",
+      "treino": {
+        "nivel": "basico",
+        "jogo": 23,
+        "caso": "mo.inventor.dados.basic.4"
+      },
+      "prompt": "Dedé tirou 6, 8, 7 e 9 nas quatro primeiras provas. Que nota ele precisa tirar na 5ª prova para a média das cinco ser 8?",
       "correctChoice": "D",
       "answer": "10"
     },
@@ -92,6 +137,11 @@
       "tema": "Área de um triângulo na malha",
       "aula": 12,
       "jogo": 17,
+      "treino": {
+        "nivel": "basico",
+        "jogo": 17,
+        "caso": "mo.inventor.perimetro.basic.4"
+      },
       "prompt": "Na malha, cada quadradinho tem 1 cm². Qual é a área do triângulo azul?",
       "correctChoice": "C",
       "answer": "12 cm²"
@@ -101,6 +151,11 @@
       "tema": "Trocar para comparar",
       "aula": 8,
       "jogo": 12,
+      "treino": {
+        "nivel": "basico",
+        "jogo": 12,
+        "caso": "mo.inventor.equacao.basic.4"
+      },
       "prompt": "Duas maçãs pesam o mesmo que três laranjas. Uma maçã e uma laranja juntas pesam 250 g. Quanto pesa uma maçã?",
       "correctChoice": "D",
       "answer": "150 g"
@@ -110,6 +165,11 @@
       "tema": "Contar com uma restrição",
       "aula": 14,
       "jogo": 5,
+      "treino": {
+        "nivel": "basico",
+        "jogo": 5,
+        "caso": "mo.inventor.operacoes.basic.3"
+      },
       "prompt": "Há 2 pães, 3 recheios e 4 sucos. Um lanche leva um de cada, mas pão integral não combina com atum. Quantos lanches diferentes dá para montar?",
       "correctChoice": "B",
       "answer": "20"
@@ -119,6 +179,11 @@
       "tema": "Chance como fração",
       "aula": 16,
       "jogo": 22,
+      "treino": {
+        "nivel": "basico",
+        "jogo": 22,
+        "caso": "mo.inventor.probabilidade.basic.2"
+      },
       "prompt": "Numa urna há 3 bolas azuis e 5 vermelhas. Quantas bolas azuis é preciso acrescentar para a chance de sair azul ficar igual à de sair vermelha?",
       "correctChoice": "A",
       "answer": "2"
@@ -128,6 +193,11 @@
       "tema": "Garantir no pior caso",
       "aula": 15,
       "jogo": 9,
+      "treino": {
+        "nivel": "basico",
+        "jogo": 9,
+        "caso": "mo.inventor.gavetas.basic.3"
+      },
       "prompt": "Quantos alunos, no mínimo, garantem que pelo menos 3 deles nasceram no mesmo dia da semana?",
       "correctChoice": "E",
       "answer": "15"
@@ -137,6 +207,11 @@
       "tema": "O que não muda",
       "aula": 6,
       "jogo": 8,
+      "treino": {
+        "nivel": "basico",
+        "jogo": 8,
+        "caso": "mo.inventor.paridade.basic.2"
+      },
       "prompt": "Há 25 cartas, todas com a face para cima. Em cada jogada, você vira exatamente 2 cartas, quaisquer. Depois de várias jogadas, quantas podem estar com a face para cima?",
       "correctChoice": "C",
       "answer": "13"
@@ -146,6 +221,11 @@
       "tema": "Restos que se repetem",
       "aula": 5,
       "jogo": 7,
+      "treino": {
+        "nivel": "basico",
+        "jogo": 7,
+        "caso": "mo.inventor.multiplicar-decompor.basic.3"
+      },
       "prompt": "Quantos números de 1 a 100 deixam resto 2 quando divididos por 7?",
       "correctChoice": "A",
       "answer": "15"
@@ -155,15 +235,25 @@
       "tema": "Testar cada caso",
       "aula": 17,
       "jogo": 14,
-      "prompt": "Sobre quem quebrou o vaso, Ana diz: “Foi a Bia”. Bia diz: “Foi o Caio”. Caio diz: “Não fui eu”. Só uma fala é mentira. Quem quebrou?",
+      "treino": {
+        "nivel": "basico",
+        "jogo": 14,
+        "caso": "mo.inventor.fila.basic.3"
+      },
+      "prompt": "Sobre quem quebrou o vaso, Debinha diz: “Foi a Helena”. Helena diz: “Foi o Dedé”. Dedé diz: “Não fui eu”. Só uma fala é mentira. Quem quebrou?",
       "correctChoice": "C",
-      "answer": "Bia"
+      "answer": "Helena"
     },
     {
       "numero": 18,
       "tema": "Montagem a partir de duas vistas",
       "aula": 13,
       "jogo": 25,
+      "treino": {
+        "nivel": "avancado",
+        "jogo": 20,
+        "caso": "mo.inventor.circulo.advanced.1"
+      },
       "prompt": "A figura mostra a vista de frente e a vista de cima de uma montagem de cubos iguais. No máximo, quantos cubos a montagem pode ter?",
       "correctChoice": "D",
       "answer": "12"
@@ -173,6 +263,11 @@
       "tema": "Contar organizando",
       "aula": 7,
       "jogo": 6,
+      "treino": {
+        "nivel": "basico",
+        "jogo": 5,
+        "caso": "mo.inventor.contagem.basic.4"
+      },
       "prompt": "Quantos números de três algarismos têm a soma dos algarismos igual a 5?",
       "correctChoice": "B",
       "answer": "15"
@@ -182,7 +277,12 @@
       "tema": "Procurar o maior",
       "aula": 32,
       "jogo": 17,
-      "prompt": "Bia tem 24 metros de cerca para um canteiro retangular. Cada lado mede um número inteiro de metros. Qual é a maior área que o canteiro pode ter?",
+      "treino": {
+        "nivel": "basico",
+        "jogo": 17,
+        "caso": "medidas-recuperacao-2#2"
+      },
+      "prompt": "Helena tem 24 metros de cerca para um canteiro retangular. Cada lado mede um número inteiro de metros. Qual é a maior área que o canteiro pode ter?",
       "correctChoice": "E",
       "answer": "36 m²"
     }

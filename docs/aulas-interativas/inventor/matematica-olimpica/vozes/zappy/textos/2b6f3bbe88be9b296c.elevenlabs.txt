@@ -1,0 +1,1 @@
+[engaging, conversational voice] Com os cartões 0, 4 e 5, sem repetir, quantas senhas de três algarismos existem? A senha pode começar com 0.

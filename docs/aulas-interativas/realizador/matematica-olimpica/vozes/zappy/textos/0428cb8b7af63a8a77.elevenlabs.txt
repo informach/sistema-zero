@@ -1,0 +1,1 @@
+[engaging, conversational voice] Escreva em cada cruzamento a soma do que vem da esquerda e de baixo. Acima da diagonal, ponha 0.

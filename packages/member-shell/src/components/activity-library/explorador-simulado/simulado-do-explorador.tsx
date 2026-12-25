@@ -10,6 +10,7 @@ import {
   useSimulado,
 } from './estado'
 import {
+  chaveDoTreino,
   faltamTexto,
   leituraDaQuestao,
   lerSimulado,
@@ -18,6 +19,8 @@ import {
   textoDosPontos,
   valeTreinar,
 } from './modelo'
+import { ehDeComputacao, quaisFaltam, rotuloDeSeguir } from './modelo-computacao'
+import { type AcaoDaProva, useOutraProva } from './outra-prova'
 import { BarraDoSimulado, Botao3, type Ponto, T, ZappyDoSimulado } from './pecas'
 import {
   AberturaDoArquiteto,
@@ -155,6 +158,7 @@ function comecaGrupo(simulado: Simulado, i: number) {
 
 function Player({
   abrirTreino,
+  outraProva,
   simulado,
   ...props
 }: PropsDoSimulado & Readonly<{ simulado: Simulado }>) {
@@ -195,6 +199,8 @@ function Player({
     irResultado,
     sair,
   } = estado
+  const outra = useOutraProva(!!correcao, outraProva)
+  const recado = aviso ?? outra.erro
 
   // ── O que aparece ──
   const questao = simulado.questoes[q] as Questao
@@ -224,7 +230,10 @@ function Player({
     'Respire fundo e estique os braços. Se quiser parar, pode sair: fica tudo guardado para continuar outro dia.'
   const pontosDaProva = textoDosPontos(correcao)
   const acertos = correcao?.filter((c) => c.acertou).length ?? 0
-  const treinarTexto = correcao ? valeTreinar(simulado, correcao, retrato ? 3 : 5) : ''
+  // Em Computação cada linha leva o nome do jogo: três cabem na caixa.
+  const daComputacao = ehDeComputacao(simulado)
+  const treinarTexto = correcao ? valeTreinar(simulado, correcao, 3) : ''
+  const faltamTxt = daComputacao ? `${quaisFaltam(resp)}.` : faltamTexto(faltam)
   const corr = correcao?.[q]
   const suaResposta = corr ? textoDaSuaResposta(questao, corr) : ''
 
@@ -239,7 +248,7 @@ function Player({
             ? [
                 `As ${total} questões.`,
                 'Toque numa questão para ver ou mudar. Quando quiser, entregue.',
-                ...(confirmar ? [`${faltamTexto(faltam)} Quer entregar mesmo assim?`] : []),
+                ...(confirmar ? [`${faltamTxt} Quer entregar mesmo assim?`] : []),
               ]
             : tela === 'resultado'
               ? [
@@ -291,7 +300,7 @@ function Player({
           resp[i] ? 'respondida' : puladas.has(i) ? 'pulada' : 'sem resposta',
         )}
         confirmar={confirmar}
-        faltam={faltam}
+        faltam={faltamTxt}
         entrega={entrega}
         onAbrir={irQuestao}
         onEntregar={entregar}
@@ -306,6 +315,7 @@ function Player({
         correcao={correcao}
         treinar={treinarTexto}
         onVer={verCorrecao}
+        outraProva={outra.acao}
       />
     ) : corr ? (
       <TelaCorrecao
@@ -314,12 +324,13 @@ function Player({
         total={total}
         correcao={corr}
         suaResposta={suaResposta}
-        treino={corr.aula !== null ? (treino?.[corr.aula] ?? null) : null}
+        treino={treino?.[chaveDoTreino(corr)] ?? null}
         onTreinar={(href) => (abrirTreino ? abrirTreino(href) : globalThis.location?.assign(href))}
       />
     ) : null
 
   const alturaBotao = retrato ? 72 : 84
+  const seguir = rotuloDeSeguir(simulado, !!resp[q], retrato)
   const botoes =
     tela === 'questao' ? (
       <>
@@ -330,7 +341,8 @@ function Player({
           largura={retrato ? 'calc((100% - 10px) * 0.38)' : undefined}
           disabled={entrega.enviando}
         >
-          {retrato ? 'Pular' : 'Pular por agora'}
+          {/* Com o "Guardar e ir para a próxima" ao lado, o nome curto cabe na linha. */}
+          {retrato || (q < ultima && seguir !== 'Próxima') ? 'Pular' : 'Pular por agora'}
         </Botao3>
         <Botao3
           primario
@@ -339,7 +351,7 @@ function Player({
           fonte={retrato ? 22 : 26}
           largura={retrato ? 'calc((100% - 10px) * 0.62)' : undefined}
         >
-          {q >= ultima ? (retrato ? 'Revisar' : 'Revisar e entregar') : 'Próxima'}
+          {q >= ultima ? (retrato ? 'Revisar' : 'Revisar e entregar') : seguir}
         </Botao3>
       </>
     ) : tela === 'correcao' ? (
@@ -385,6 +397,7 @@ function Player({
         contador={comQuestao ? `${q + 1}/${total}` : null}
         contadorLongo={comQuestao ? `Questão ${q + 1} de ${total}` : `${total} questões`}
         pontos={pontos}
+        onPonto={tela === 'questao' && !entrega.enviando ? irQuestao : undefined}
         ouvir={ouvir}
         ouvirChave={`${tela}:${q}:${confirmar}`}
         onOuvir={estado.ouviu}
@@ -394,7 +407,7 @@ function Player({
       <Palco retrato={retrato} folha={comQuestao}>
         {telaAtual}
       </Palco>
-      {aviso ? (
+      {recado ? (
         <p
           role="alert"
           className="m-0 rounded-2xl px-4 py-2 text-center"
@@ -404,23 +417,39 @@ function Player({
             fontWeight: 800,
           }}
         >
-          {aviso}
+          {recado}
         </p>
       ) : null}
-      <div className={retrato ? 'flex flex-col gap-3' : 'flex items-end justify-between gap-4'}>
-        <ZappyDoSimulado
-          fala={fala}
-          retrato={retrato}
-          expressao={
-            tela === 'resultado'
-              ? 'celebrating'
-              : tela === 'correcao' && !corr?.acertou
-                ? 'thinking'
-                : 'happy'
-          }
-        />
+      {/* Tela deitada e baixa: o balão fica ao lado dos botões, para eles não saírem da tela. */}
+      <div
+        className={
+          retrato
+            ? 'flex flex-col gap-3 landscape:min-[48rem]:flex-row landscape:min-[48rem]:items-center'
+            : 'flex items-end justify-between gap-4'
+        }
+      >
+        <div className="min-w-0 landscape:min-[48rem]:flex-1">
+          <ZappyDoSimulado
+            fala={fala}
+            retrato={retrato}
+            expressao={
+              tela === 'resultado'
+                ? 'celebrating'
+                : tela === 'correcao' && !corr?.acertou
+                  ? 'thinking'
+                  : 'happy'
+            }
+          />
+        </div>
         {botoes ? (
-          <div className="flex items-center" style={{ gap: retrato ? 10 : 14 }}>
+          <div
+            className={
+              retrato
+                ? 'flex items-center landscape:min-[48rem]:w-[48%]'
+                : 'flex shrink-0 items-center'
+            }
+            style={{ gap: retrato ? 10 : 14 }}
+          >
             {botoes}
           </div>
         ) : null}
@@ -440,7 +469,9 @@ export function AberturaDoSimulado({
   ...props
 }: Readonly<{
   content: ActivityPlayerView['content']
-  acao: Readonly<{ rotulo: string; onClick: () => void; disabled?: boolean }> | null
+  acao: AcaoDaProva | null
+  /** Com a prova entregue: "Fazer de novo" ou "Fazer outra prova", ao lado de "Ver o resultado". */
+  outraProva?: AcaoDaProva | null
   mensagem?: string | null
   onSair: () => void
   /** A casca da faixa (padrão: Explorador). */
@@ -461,11 +492,13 @@ export function AberturaDoSimulado({
 function AberturaDoExplorador({
   content,
   acao,
+  outraProva,
   mensagem,
   onSair,
 }: Readonly<{
   content: ActivityPlayerView['content']
-  acao: Readonly<{ rotulo: string; onClick: () => void; disabled?: boolean }> | null
+  acao: AcaoDaProva | null
+  outraProva?: AcaoDaProva | null
   mensagem?: string | null
   onSair: () => void
 }>) {
@@ -509,6 +542,7 @@ function AberturaDoExplorador({
           relogio={abertura.relogio}
           convite={abertura.convite}
           acao={acao}
+          outraProva={outraProva}
           mensagem={mensagem}
         />
       </Palco>

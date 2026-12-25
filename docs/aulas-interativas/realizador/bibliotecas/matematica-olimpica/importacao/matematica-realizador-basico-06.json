@@ -8,7 +8,12 @@
     "slug": "matematica-realizador-basico",
     "title": "Matemática · Realizador · Básico",
     "description": "25 jogos em cinco áreas. Resolva situações práticas em três rodadas por jogo, consulte exemplos e registre suas estratégias antes do desafio final.",
-    "curriculumFramework": null
+    "curriculumFramework": null,
+    "learner": {
+      "title": "De Volta aos Números",
+      "invitation": "Troco, desconto, medida e horário: a matemática que você já usa, agora com segurança.",
+      "label": "Matemática · 1 de 3"
+    }
   },
   "activities": [
     {
@@ -16,8 +21,8 @@
       "key": "mo.realizador.recorrencia.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 176",
-        "description": "Resolver, conferir e explicar uma relação de recorrencia.",
+        "title": "Descendo de quatro em quatro",
+        "description": "Recorrências: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -85,10 +90,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma PA começa em 6 e tem razão 3. Qual é o décimo termo?",
+                    "prompt": "Numa progressão aritmética (PA), soma-se sempre o mesmo número. Uma PA começa em 40 e soma −4 a cada termo. Qual é o décimo termo?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Os primeiros termos são 40, 36, 32… Quantas vezes você tira 4 até o décimo?",
+                      "São 9 vezes. Quanto é 9 × 4? Tire de 40."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -96,10 +101,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 33.0,
+                      "value": 4.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "a10=6+9×3=33."
+                      "misreads": [
+                        {
+                          "value": 0,
+                          "feedback": "Você andou 10 vezes. Até o décimo termo são 9."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "Esse é o nono termo."
+                        },
+                        {
+                          "value": 36,
+                          "feedback": "Esse é o segundo termo."
+                        },
+                        {
+                          "value": 76,
+                          "feedback": "Você somou 36. A sequência diminui."
+                        }
+                      ],
+                      "explanation": "40 − 9 × 4 = 40 − 36 = 4."
                     },
                     "representationTools": "math-board"
                   }
@@ -130,7 +152,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Recorrencia",
+              "topic": "Recorrências",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -166,8 +188,8 @@
       "key": "mo.realizador.recorrencia.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 177",
-        "description": "Resolver, conferir e explicar uma relação de recorrencia.",
+        "title": "Do terceiro volta ao primeiro",
+        "description": "Recorrências: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -235,10 +257,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma PA começa em 2 e tem razão 3. Qual é o décimo termo?",
+                    "prompt": "Numa PA, soma-se sempre o mesmo número. O terceiro termo é 11 e o quinto é 19. Qual é o primeiro?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Do terceiro ao quinto termo são 2 passos. Quanto subiu?",
+                      "Subiu 8 em 2 passos, então cada passo vale 4. Volte 2 passos a partir do 11."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -246,10 +268,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 29.0,
+                      "value": 3.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "a10=2+9×3=29."
+                      "misreads": [
+                        {
+                          "value": 7,
+                          "feedback": "Esse é o segundo termo."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "Essa é a diferença entre o terceiro e o quinto."
+                        },
+                        {
+                          "value": 15,
+                          "feedback": "Esse é o quarto termo."
+                        },
+                        {
+                          "value": -5,
+                          "feedback": "O aumento de cada termo é 4, não 8."
+                        }
+                      ],
+                      "explanation": "O passo é (19 − 11) ÷ 2 = 4. Voltando do terceiro: 11 − 4 − 4 = 3."
                     },
                     "representationTools": "math-board"
                   }
@@ -280,7 +319,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Recorrencia",
+              "topic": "Recorrências",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -316,8 +355,8 @@
       "key": "mo.realizador.recorrencia.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 178",
-        "description": "Resolver, conferir e explicar uma relação de recorrencia.",
+        "title": "Poupança de janeiro a dezembro",
+        "description": "Recorrências: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -385,21 +424,41 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma PA começa em 3 e tem razão 3. Qual é o décimo termo?",
+                    "prompt": "Você guarda R$ 20 em janeiro. A cada mês, guarda R$ 5 a mais que no mês anterior. Quantos reais guarda em dezembro?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "De janeiro a dezembro, quantas vezes o valor aumenta?",
+                      "São 11 aumentos de R$ 5. Junte com os R$ 20."
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "acceptedForms": ["integer", "decimal", "fraction"],
+                      "unit": {
+                        "symbol": "reais"
+                      }
                     },
                     "solution": {
-                      "value": 30.0,
+                      "value": 75.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "a10=3+9×3=30."
+                      "misreads": [
+                        {
+                          "value": 55,
+                          "feedback": "Faltaram os R$ 20 de janeiro."
+                        },
+                        {
+                          "value": 60,
+                          "feedback": "Faltaram os R$ 20 de janeiro e sobrou um aumento."
+                        },
+                        {
+                          "value": 80,
+                          "feedback": "De janeiro a dezembro são 11 aumentos, não 12."
+                        },
+                        {
+                          "value": 570,
+                          "feedback": "Esse é o total do ano. A pergunta é só sobre dezembro."
+                        }
+                      ],
+                      "explanation": "20 + 11 × 5 = R$ 75."
                     },
                     "representationTools": "math-board"
                   }
@@ -430,7 +489,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Recorrencia",
+              "topic": "Recorrências",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -466,8 +525,8 @@
       "key": "mo.realizador.inducao.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 179",
-        "description": "Resolver, conferir e explicar uma relação de inducao.",
+        "title": "Sete ímpares somados",
+        "description": "Indução: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -535,11 +594,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Calcule a soma dos primeiros 7 números ímpares, sabendo que ela é n².",
-                    "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
-                    ],
+                    "prompt": "Some os 7 primeiros números ímpares: 1 + 3 + 5 + ... A soma de n ímpares dá n × n. Quanto dá aqui?",
+                    "hints": ["São 7 números ímpares, então n vale 7.", "Faça 7 × 7."],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
@@ -548,8 +604,25 @@
                     "solution": {
                       "value": 49.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "7²=49. Este cálculo aplica a fórmula; não é uma prova por indução."
+                      "misreads": [
+                        {
+                          "value": 13,
+                          "feedback": "13 é o último ímpar da lista. A pergunta é a soma de todos."
+                        },
+                        {
+                          "value": 14,
+                          "feedback": "Você dobrou o 7. A conta é 7 vezes 7."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "Você somou só os três primeiros. São 7 números."
+                        },
+                        {
+                          "value": 36,
+                          "feedback": "Faltou um número. São 7 ímpares."
+                        }
+                      ],
+                      "explanation": "7 × 7 = 49. Os 7 primeiros ímpares formam um quadrado de lado 7."
                     },
                     "representationTools": "math-board"
                   }
@@ -580,7 +653,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Inducao",
+              "topic": "Indução",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -616,8 +689,8 @@
       "key": "mo.realizador.inducao.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 180",
-        "description": "Resolver, conferir e explicar uma relação de inducao.",
+        "title": "Todos os números até vinte",
+        "description": "Indução: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -685,10 +758,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Calcule a soma dos primeiros 8 números ímpares, sabendo que ela é n².",
+                    "prompt": "Some os números de 1 a 20: 1 + 2 + 3 + … + 20. Quanto dá?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Junte o primeiro com o último: 1 + 20. Depois 2 + 19.",
+                      "Cada par soma 21. Quantos pares dá para formar com 20 números?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -696,10 +769,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 64.0,
+                      "value": 210.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "8²=64. Este cálculo aplica a fórmula; não é uma prova por indução."
+                      "misreads": [
+                        {
+                          "value": 190,
+                          "feedback": "Essa é a soma até 19."
+                        },
+                        {
+                          "value": 200,
+                          "feedback": "São 10 pares que somam 21, não 20."
+                        },
+                        {
+                          "value": 400,
+                          "feedback": "Essa é a soma dos 20 primeiros ímpares."
+                        },
+                        {
+                          "value": 420,
+                          "feedback": "Cada número entrou duas vezes. São 10 pares."
+                        }
+                      ],
+                      "explanation": "São 10 pares que somam 21: 10 × 21 = 210."
                     },
                     "representationTools": "math-board"
                   }
@@ -730,7 +820,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Inducao",
+              "topic": "Indução",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -766,8 +856,8 @@
       "key": "mo.realizador.inducao.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 181",
-        "description": "Resolver, conferir e explicar uma relação de inducao.",
+        "title": "Quadrados feitos de palitos",
+        "description": "Indução: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -835,10 +925,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Calcule a soma dos primeiros 4 números ímpares, sabendo que ela é n².",
+                    "prompt": "Palitos formam quadrados em fila, e cada quadrado aproveita um lado do anterior. Um quadrado usa 4 palitos, dois usam 7 e três usam 10. Quantos palitos usam 20 quadrados?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Depois do primeiro, cada quadrado acrescenta quantos palitos?",
+                      "São 4 no primeiro e 3 em cada um dos outros 19."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -846,10 +936,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 16.0,
+                      "value": 61.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "4²=16. Este cálculo aplica a fórmula; não é uma prova por indução."
+                      "misreads": [
+                        {
+                          "value": 58,
+                          "feedback": "Essa é a conta para 19 quadrados."
+                        },
+                        {
+                          "value": 60,
+                          "feedback": "O primeiro quadrado usa 4 palitos, não 3."
+                        },
+                        {
+                          "value": 64,
+                          "feedback": "Essa é a conta para 21 quadrados."
+                        },
+                        {
+                          "value": 80,
+                          "feedback": "Do segundo quadrado em diante, um lado já está pronto."
+                        }
+                      ],
+                      "explanation": "4 + 19 × 3 = 61 palitos. A regra é 3 × quadrados + 1."
                     },
                     "representationTools": "math-board"
                   }
@@ -880,7 +987,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Inducao",
+              "topic": "Indução",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -916,8 +1023,8 @@
       "key": "mo.realizador.inducao.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 182",
-        "description": "Resolver, conferir e explicar uma relação de inducao.",
+        "title": "Dobrando até o oitavo termo",
+        "description": "Indução: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -985,10 +1092,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Calcule a soma dos primeiros 5 números ímpares, sabendo que ela é n².",
+                    "prompt": "Uma progressão geométrica (PG) multiplica sempre pelo mesmo número. Uma PG começa em 3 e dobra a cada termo. Qual é o oitavo termo?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Escreva os termos: 3, 6, 12, 24…",
+                      "O quinto termo é 48. Dobre mais 3 vezes."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -996,10 +1103,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 25.0,
+                      "value": 384.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "5²=25. Este cálculo aplica a fórmula; não é uma prova por indução."
+                      "misreads": [
+                        {
+                          "value": 17,
+                          "feedback": "Você somou 2 a cada termo. A PG multiplica por 2."
+                        },
+                        {
+                          "value": 24,
+                          "feedback": "Você somou 3 a cada termo. A PG multiplica."
+                        },
+                        {
+                          "value": 192,
+                          "feedback": "Esse é o sétimo termo."
+                        },
+                        {
+                          "value": 768,
+                          "feedback": "Você dobrou 8 vezes. Do 1º ao 8º termo são 7."
+                        }
+                      ],
+                      "explanation": "3 × 2⁷ = 3 × 128 = 384."
                     },
                     "representationTools": "math-board"
                   }
@@ -1030,7 +1154,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Inducao",
+              "topic": "Indução",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1066,8 +1190,8 @@
       "key": "mo.realizador.condicional.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 183",
-        "description": "Resolver, conferir e explicar uma relação de condicional.",
+        "title": "Chance de somar sete",
+        "description": "Probabilidade condicional: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1135,10 +1259,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um dado justo foi lançado e sabemos que saiu número par. Qual é a probabilidade de ter saído 6?",
+                    "prompt": "Dois dados comuns são lançados. Qual é a chance de a soma dar 7? Responda em fração.",
                     "hints": [
-                      "Atualize o conjunto de possibilidades pela informação recebida.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Os dois dados juntos têm 6 × 6 = 36 resultados.",
+                      "Escreva os que somam 7: 1 e 6, 2 e 5, 3 e 4… Depois troque a ordem."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1146,10 +1270,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 0.3333333333333333,
+                      "value": 0.16666666666666666,
                       "tolerance": 1e-9,
-                      "misreads": [],
-                      "explanation": "O novo universo é {2,4,6}, três possibilidades equiprováveis."
+                      "misreads": [
+                        {
+                          "value": 0.09090909090909091,
+                          "feedback": "As somas de 2 a 12 não têm a mesma chance. O 7 sai de vários jeitos."
+                        },
+                        {
+                          "value": 0.08333333333333333,
+                          "feedback": "Conte 2 e 5 como um caso e 5 e 2 como outro."
+                        },
+                        {
+                          "value": 0.19444444444444445,
+                          "feedback": "Conte só os pares de dados que somam 7."
+                        }
+                      ],
+                      "explanation": "São 6 resultados com soma 7 em 36: 6/36 = 1/6."
                     },
                     "representationTools": "math-board"
                   }
@@ -1180,7 +1317,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Condicional",
+              "topic": "Probabilidade condicional",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1216,8 +1353,8 @@
       "key": "mo.realizador.trigonometria.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 184",
-        "description": "Resolver, conferir e explicar uma relação de trigonometria.",
+        "title": "Triângulo de três, quatro e cinco",
+        "description": "Trigonometria: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1285,10 +1422,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Num triângulo retângulo, os catetos são 15 e 20. Qual é o seno do ângulo oposto ao cateto 15?",
+                    "prompt": "Num triângulo retângulo, os lados medem 3, 4 e 5. O seno é o lado em frente ao ângulo dividido pelo lado maior. Qual é o seno do ângulo em frente ao lado 3?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Qual é o lado maior do triângulo?",
+                      "O lado maior é 5 e o que fica em frente ao ângulo é 3. Divida."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1298,8 +1435,25 @@
                     "solution": {
                       "value": 0.6,
                       "tolerance": 1e-9,
-                      "misreads": [],
-                      "explanation": "A hipotenusa é 5a. Seno=oposto/hipotenusa=3/5."
+                      "misreads": [
+                        {
+                          "value": 3,
+                          "feedback": "Falta dividir pelo lado maior."
+                        },
+                        {
+                          "value": 0.75,
+                          "feedback": "Você dividiu pelo outro lado menor. O seno usa o lado maior."
+                        },
+                        {
+                          "value": 0.8,
+                          "feedback": "Esse é o seno do outro ângulo."
+                        },
+                        {
+                          "value": 1.6666666666666667,
+                          "feedback": "Está de cabeça para baixo. O lado maior fica embaixo."
+                        }
+                      ],
+                      "explanation": "3 dividido por 5: o seno é 3/5, ou 0,6."
                     },
                     "representationTools": "math-board"
                   }
@@ -1366,8 +1520,8 @@
       "key": "mo.realizador.trigonometria.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 185",
-        "description": "Resolver, conferir e explicar uma relação de trigonometria.",
+        "title": "Seno sem o lado maior",
+        "description": "Trigonometria: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1435,10 +1589,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Num triângulo retângulo, os catetos são 18 e 24. Qual é o seno do ângulo oposto ao cateto 18?",
+                    "prompt": "Num triângulo retângulo, os lados menores medem 5 e 12. Qual é o seno do ângulo em frente ao lado 5?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Ache o lado maior: 5² + 12² = 25 + 144.",
+                      "Dá 169, que é 13 × 13. Divida o lado em frente ao ângulo por 13."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1446,10 +1600,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 0.6,
+                      "value": 0.38461538461538464,
                       "tolerance": 1e-9,
-                      "misreads": [],
-                      "explanation": "A hipotenusa é 5a. Seno=oposto/hipotenusa=3/5."
+                      "misreads": [
+                        {
+                          "value": 0.4166666666666667,
+                          "feedback": "O seno divide pelo lado maior, que ainda falta achar."
+                        },
+                        {
+                          "value": 0.9230769230769231,
+                          "feedback": "Esse é o seno do outro ângulo."
+                        },
+                        {
+                          "value": 0.29411764705882354,
+                          "feedback": "O lado maior não é 5 + 12. Use os quadrados."
+                        },
+                        {
+                          "value": 2.6,
+                          "feedback": "Está de cabeça para baixo."
+                        }
+                      ],
+                      "explanation": "O lado maior mede √169 = 13. O seno é 5/13."
                     },
                     "representationTools": "math-board"
                   }
@@ -1516,8 +1687,8 @@
       "key": "mo.realizador.trigonometria.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 186",
-        "description": "Resolver, conferir e explicar uma relação de trigonometria.",
+        "title": "Rampa de trinta graus",
+        "description": "Trigonometria: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1585,21 +1756,41 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Num triângulo retângulo, os catetos são 6 e 8. Qual é o seno do ângulo oposto ao cateto 6?",
+                    "prompt": "Uma rampa tem 8 m de comprimento e faz 30° com o chão. O seno de 30° é 1/2. Que altura ela alcança, em metros?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "O seno é a altura dividida pela rampa: altura ÷ 8 = 1/2.",
+                      "Que número, dividido por 8, dá 1/2?"
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "acceptedForms": ["integer", "decimal", "fraction"],
+                      "unit": {
+                        "symbol": "m"
+                      }
                     },
                     "solution": {
-                      "value": 0.6,
+                      "value": 4.0,
                       "tolerance": 1e-9,
-                      "misreads": [],
-                      "explanation": "A hipotenusa é 5a. Seno=oposto/hipotenusa=3/5."
+                      "misreads": [
+                        {
+                          "value": 15,
+                          "feedback": "Você usou o ângulo no lugar do seno."
+                        },
+                        {
+                          "value": 16,
+                          "feedback": "Você dividiu 8 por 1/2. A altura é menor que a rampa."
+                        },
+                        {
+                          "value": 0.5,
+                          "feedback": "Esse é o seno. Falta multiplicar pela rampa."
+                        },
+                        {
+                          "value": 6.93,
+                          "feedback": "Esse é o avanço no chão."
+                        }
+                      ],
+                      "explanation": "8 × 1/2 = 4 m."
                     },
                     "representationTools": "math-board"
                   }
@@ -1666,8 +1857,8 @@
       "key": "mo.realizador.trigonometria.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 187",
-        "description": "Resolver, conferir e explicar uma relação de trigonometria.",
+        "title": "O lado encostado no ângulo",
+        "description": "Trigonometria: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1735,10 +1926,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Num triângulo retângulo, os catetos são 9 e 12. Qual é o seno do ângulo oposto ao cateto 9?",
+                    "prompt": "Num triângulo retângulo de lados 8, 15 e 17, o cosseno é o lado encostado no ângulo dividido pelo lado maior. Qual é o cosseno do ângulo em frente ao lado 8?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "O ângulo fica em frente ao 8. Que lado menor encosta nele?",
+                      "O lado 15 encosta no ângulo. O lado maior é 17."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1746,10 +1937,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 0.6,
+                      "value": 0.8823529411764706,
                       "tolerance": 1e-9,
-                      "misreads": [],
-                      "explanation": "A hipotenusa é 5a. Seno=oposto/hipotenusa=3/5."
+                      "misreads": [
+                        {
+                          "value": 0.47058823529411764,
+                          "feedback": "Esse é o seno. O cosseno usa o lado encostado no ângulo."
+                        },
+                        {
+                          "value": 0.5333333333333333,
+                          "feedback": "O cosseno divide pelo lado maior."
+                        },
+                        {
+                          "value": 1.1333333333333333,
+                          "feedback": "Está de cabeça para baixo."
+                        },
+                        {
+                          "value": 1.875,
+                          "feedback": "O cosseno divide pelo lado maior."
+                        }
+                      ],
+                      "explanation": "O lado encostado é 15 e o maior é 17: o cosseno é 15/17."
                     },
                     "representationTools": "math-board"
                   }
@@ -1816,8 +2024,8 @@
       "key": "mo.realizador.analitica3d.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 188",
-        "description": "Resolver, conferir e explicar uma relação de analitica3d.",
+        "title": "A maior vara na caixa",
+        "description": "Geometria com coordenadas no espaço: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1885,10 +2093,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é a distância da origem ao ponto (2,3,6)?",
+                    "prompt": "Uma caixa mede 2 m por 3 m por 6 m. Qual é a maior vara reta que cabe dentro dela, em metros?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "A vara vai de um canto ao canto oposto. Some 2 × 2, 3 × 3 e 6 × 6.",
+                      "4 + 9 + 36 = 49. Que número, vezes ele mesmo, dá 49?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1898,8 +2106,25 @@
                     "solution": {
                       "value": 7.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Raiz de 2²+3²+6²=raiz de 49=7."
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "De um canto ao canto oposto cabe mais que isso."
+                        },
+                        {
+                          "value": 11,
+                          "feedback": "Você somou as três medidas. A vara vai em linha reta."
+                        },
+                        {
+                          "value": 49,
+                          "feedback": "Esse é o quadrado da medida. Falta a raiz."
+                        },
+                        {
+                          "value": 6.32,
+                          "feedback": "Você usou só duas medidas."
+                        }
+                      ],
+                      "explanation": "4 + 9 + 36 = 49 e 7 × 7 = 49. A vara mede 7 m."
                     },
                     "representationTools": "math-board"
                   }
@@ -1930,7 +2155,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Analitica3d",
+              "topic": "Geometria com coordenadas no espaço",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1966,8 +2191,8 @@
       "key": "mo.realizador.funcional.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 189",
-        "description": "Resolver, conferir e explicar uma relação de funcional.",
+        "title": "Cinco cópias, por favor",
+        "description": "Funções e equações funcionais: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2035,11 +2260,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "f(x)=3x é definida nos reais. Quanto vale f(5)?",
-                    "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
-                    ],
+                    "prompt": "O preço de x cópias, em reais, é f(x)=3x. Quanto custam 5 cópias, ou seja, quanto vale f(5)?",
+                    "hints": ["Ponha 5 no lugar do x.", "3x quer dizer 3 vezes o x. Faça 3 × 5."],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
@@ -2048,7 +2270,20 @@
                     "solution": {
                       "value": 15.0,
                       "tolerance": 0,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 8,
+                          "feedback": "Você somou. 3x quer dizer 3 vezes x."
+                        },
+                        {
+                          "value": 35,
+                          "feedback": "No lugar do x entra o 5, e 3x é 3 vezes 5."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "5 é a quantidade de cópias. Falta o preço de cada uma."
+                        }
+                      ],
                       "explanation": "3×5=15."
                     },
                     "representationTools": "math-board"
@@ -2080,7 +2315,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Funcional",
+              "topic": "Funções e equações funcionais",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2116,8 +2351,8 @@
       "key": "mo.realizador.funcional.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 190",
-        "description": "Resolver, conferir e explicar uma relação de funcional.",
+        "title": "Cópias por 42 reais",
+        "description": "Funções e equações funcionais: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2185,10 +2420,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "f(x)=3x é definida nos reais. Quanto vale f(6)?",
+                    "prompt": "Cada cópia custa R$ 3. Você pagou R$ 42. Quantas cópias fez?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "10 cópias custam R$ 30. Quanto falta até R$ 42?",
+                      "Faltam R$ 12. Quantas cópias são?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2196,10 +2431,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 18.0,
+                      "value": 14.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "3×6=18."
+                      "misreads": [
+                        {
+                          "value": 12,
+                          "feedback": "12 cópias custam R$ 36."
+                        },
+                        {
+                          "value": 39,
+                          "feedback": "Você tirou uma cópia só."
+                        },
+                        {
+                          "value": 126,
+                          "feedback": "Você multiplicou. Os R$ 42 já são o total."
+                        }
+                      ],
+                      "explanation": "42 ÷ 3 = 14 cópias."
                     },
                     "representationTools": "math-board"
                   }
@@ -2230,7 +2478,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Funcional",
+              "topic": "Funções e equações funcionais",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2266,8 +2514,8 @@
       "key": "mo.realizador.funcional.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 191",
-        "description": "Resolver, conferir e explicar uma relação de funcional.",
+        "title": "Sete horas de serviço",
+        "description": "Funções e equações funcionais: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2335,21 +2583,37 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "f(x)=3x é definida nos reais. Quanto vale f(2)?",
+                    "prompt": "Um serviço cobra por hora. 2 horas custam R$ 30 e 4 horas custam R$ 60. Quantos reais custam 7 horas?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quanto custa 1 hora, se 2 custam R$ 30?",
+                      "Cada hora custa R$ 15. Faça para 7 horas."
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "acceptedForms": ["integer", "decimal", "fraction"],
+                      "unit": {
+                        "symbol": "reais"
+                      }
                     },
                     "solution": {
-                      "value": 6.0,
+                      "value": 105.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "3×2=6."
+                      "misreads": [
+                        {
+                          "value": 63,
+                          "feedback": "Você somou 3 reais. Cada hora custa mais que isso."
+                        },
+                        {
+                          "value": 90,
+                          "feedback": "Esse é o preço de 6 horas."
+                        },
+                        {
+                          "value": 210,
+                          "feedback": "Os R$ 30 são de 2 horas, não de uma."
+                        }
+                      ],
+                      "explanation": "30 ÷ 2 = 15 reais por hora. 7 × 15 = R$ 105."
                     },
                     "representationTools": "math-board"
                   }
@@ -2380,7 +2644,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Funcional",
+              "topic": "Funções e equações funcionais",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2416,8 +2680,8 @@
       "key": "mo.realizador.funcional.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 192",
-        "description": "Resolver, conferir e explicar uma relação de funcional.",
+        "title": "Cinco horas no estacionamento",
+        "description": "Funções e equações funcionais: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2485,21 +2749,41 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "f(x)=3x é definida nos reais. Quanto vale f(3)?",
+                    "prompt": "Um estacionamento cobra R$ 8 pela primeira hora e R$ 3 por hora a mais. Quantos reais custam 5 horas?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "A primeira hora custa R$ 8. Quantas horas a mais são?",
+                      "São 4 horas a mais, de R$ 3 cada. Junte com os R$ 8."
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "acceptedForms": ["integer", "decimal", "fraction"],
+                      "unit": {
+                        "symbol": "reais"
+                      }
                     },
                     "solution": {
-                      "value": 9.0,
+                      "value": 20.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "3×3=9."
+                      "misreads": [
+                        {
+                          "value": 15,
+                          "feedback": "Faltou o preço da primeira hora."
+                        },
+                        {
+                          "value": 23,
+                          "feedback": "A primeira hora já está nos R$ 8. Sobram 4 horas a mais."
+                        },
+                        {
+                          "value": 40,
+                          "feedback": "Só a primeira hora custa R$ 8."
+                        },
+                        {
+                          "value": 55,
+                          "feedback": "Você somou 8 + 3 e multiplicou. Só a primeira hora custa R$ 8."
+                        }
+                      ],
+                      "explanation": "8 + 4 × 3 = R$ 20."
                     },
                     "representationTools": "math-board"
                   }
@@ -2530,7 +2814,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Funcional",
+              "topic": "Funções e equações funcionais",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2566,8 +2850,8 @@
       "key": "mo.realizador.repeticao-combinatoria.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 193",
-        "description": "Resolver, conferir e explicar uma relação de repeticao combinatoria.",
+        "title": "Duas letras A, duas B",
+        "description": "Combinações com repetição: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2635,10 +2919,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Quantas palavras diferentes se formam com as letras A, A e B, usando todas?",
+                    "prompt": "Quantas ordens diferentes têm as letras A, A, B e B, usando todas?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Escolha em quais 2 das 4 casas ficam os A. Os B ocupam o resto.",
+                      "Com um A na primeira casa, o outro tem 3 lugares. Falta o caso em que B vem primeiro."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2646,10 +2930,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 3.0,
+                      "value": 6.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "São AAB, ABA e BAA. Os dois As não são distinguíveis."
+                      "misreads": [
+                        {
+                          "value": 4,
+                          "feedback": "Escreva também ABAB e BABA."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "Você descontou só uma das letras repetidas."
+                        },
+                        {
+                          "value": 24,
+                          "feedback": "Trocar um A pelo outro não muda nada. O mesmo vale para os B."
+                        }
+                      ],
+                      "explanation": "As ordens são AABB, ABAB, ABBA, BAAB, BABA e BBAA: 6."
                     },
                     "representationTools": "math-board"
                   }
@@ -2680,7 +2977,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Repeticao combinatoria",
+              "topic": "Combinações com repetição",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2716,8 +3013,8 @@
       "key": "mo.realizador.radicais.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 194",
-        "description": "Resolver, conferir e explicar uma relação de radicais.",
+        "title": "Lado de uma sala quadrada",
+        "description": "Radicais: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2785,21 +3082,37 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é a raiz quadrada não negativa de 25?",
+                    "prompt": "Uma sala quadrada tem 81 m² de piso. Quantos metros mede cada lado?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "A área é o lado vezes ele mesmo. Teste 7 × 7.",
+                      "7 × 7 = 49 é pouco. Teste números maiores."
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "acceptedForms": ["integer", "decimal", "fraction"],
+                      "unit": {
+                        "symbol": "m"
+                      }
                     },
                     "solution": {
-                      "value": 5.0,
+                      "value": 9.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "5²=25; a raiz principal é não negativa."
+                      "misreads": [
+                        {
+                          "value": 162,
+                          "feedback": "Você dobrou. O lado é menor que 81."
+                        },
+                        {
+                          "value": 20.25,
+                          "feedback": "Você dividiu por 4. Isso serve para o contorno, não para a área."
+                        },
+                        {
+                          "value": 40.5,
+                          "feedback": "Você dividiu por 2. O lado vezes ele mesmo dá 81."
+                        }
+                      ],
+                      "explanation": "9 × 9 = 81. Cada lado mede 9 m, a raiz quadrada de 81."
                     },
                     "representationTools": "math-board"
                   }
@@ -2866,8 +3179,8 @@
       "key": "mo.realizador.radicais.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 195",
-        "description": "Resolver, conferir e explicar uma relação de radicais.",
+        "title": "Raiz espremida entre inteiros",
+        "description": "Radicais: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2935,10 +3248,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é a raiz quadrada não negativa de 36?",
+                    "prompt": "A raiz quadrada de 50 fica entre dois números inteiros seguidos. Qual é o menor deles?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Teste números inteiros vezes eles mesmos: 6 × 6, 7 × 7…",
+                      "7 × 7 = 49 e 8 × 8 = 64. Entre quais está o 50?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2946,10 +3259,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 6.0,
+                      "value": 7.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "6²=36; a raiz principal é não negativa."
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "6 × 6 = 36. Ainda dá para subir mais um."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "8 × 8 = 64 já passa de 50. Esse é o maior dos dois."
+                        },
+                        {
+                          "value": 25,
+                          "feedback": "Essa é a metade de 50. Procure um número que, vezes ele mesmo, chegue perto de 50."
+                        }
+                      ],
+                      "explanation": "7 × 7 = 49 e 8 × 8 = 64. A raiz de 50 fica entre 7 e 8."
                     },
                     "representationTools": "math-board"
                   }
@@ -3016,8 +3342,8 @@
       "key": "mo.realizador.radicais.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 196",
-        "description": "Resolver, conferir e explicar uma relação de radicais.",
+        "title": "Aresta de uma caixa cúbica",
+        "description": "Radicais: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3085,21 +3411,37 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é a raiz quadrada não negativa de 4?",
+                    "prompt": "Uma caixa em forma de cubo tem volume de 27 cm³. Quantos centímetros mede cada aresta, ou seja, cada lado?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "O volume é aresta × aresta × aresta. Teste 2.",
+                      "2 × 2 × 2 = 8 é pouco. Teste o próximo."
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "acceptedForms": ["integer", "decimal", "fraction"],
+                      "unit": {
+                        "symbol": "cm"
+                      }
                     },
                     "solution": {
-                      "value": 2.0,
+                      "value": 3.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "2²=4; a raiz principal é não negativa."
+                      "misreads": [
+                        {
+                          "value": 9,
+                          "feedback": "Você dividiu por 3. A aresta entra três vezes na multiplicação."
+                        },
+                        {
+                          "value": 5.2,
+                          "feedback": "Essa é perto da raiz quadrada. Num cubo são três medidas."
+                        },
+                        {
+                          "value": 13.5,
+                          "feedback": "Você dividiu por 2."
+                        }
+                      ],
+                      "explanation": "3 × 3 × 3 = 27. A aresta mede 3 cm."
                     },
                     "representationTools": "math-board"
                   }
@@ -3166,8 +3508,8 @@
       "key": "mo.realizador.radicais.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 197",
-        "description": "Resolver, conferir e explicar uma relação de radicais.",
+        "title": "Duas raízes, um número inteiro",
+        "description": "Radicais: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3235,10 +3577,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é a raiz quadrada não negativa de 9?",
+                    "prompt": "√20 × √5 dá um número inteiro. Qual é ele?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Raiz vezes raiz é a raiz do produto: √(20 × 5).",
+                      "20 × 5 = 100. Que número, vezes ele mesmo, dá 100?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3246,10 +3588,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 3.0,
+                      "value": 10.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "3²=9; a raiz principal é não negativa."
+                      "misreads": [
+                        {
+                          "value": 5,
+                          "feedback": "√25 é 5, mas a conta é de vezes, não de somar."
+                        },
+                        {
+                          "value": 25,
+                          "feedback": "Você somou 20 + 5."
+                        },
+                        {
+                          "value": 100,
+                          "feedback": "Esse é o 20 × 5. Falta tirar a raiz."
+                        }
+                      ],
+                      "explanation": "√20 × √5 = √100 = 10."
                     },
                     "representationTools": "math-board"
                   }
@@ -3401,10 +3756,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Antes de montar, as peças têm, respectivamente, 3, 4, 5 unidades. Quantas unidades há ao todo? Conte todas as camadas.",
+                    "prompt": "As três peças têm 3, 4 e 5 cubinhos. Quantos cubinhos são ao todo?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Some os cubinhos das três peças.",
+                      "Comece por 3 + 4. Depois some 5."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3414,8 +3769,21 @@
                     "solution": {
                       "value": 12.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Some as células de cada peça. O alvo completo tem 3×2×2=12 unidades."
+                      "misreads": [
+                        {
+                          "value": 3,
+                          "feedback": "3 é o número de peças. Some os cubinhos de cada uma."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "Faltou a peça de 5 cubinhos."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 cubinhos formam uma camada. São duas."
+                        }
+                      ],
+                      "explanation": "3 + 4 + 5 = 12. É a mesma quantidade do bloco de 3 × 2 × 2."
                     },
                     "representationTools": "math-board",
                     "figure": {
@@ -3567,9 +3935,8 @@
                     "kind": "pieces",
                     "prompt": "Cubra o alvo com todas as peças, sem sobreposição e sem espaços vazios.",
                     "hints": [
-                      "Procure os cantos e as bordas do alvo.",
-                      "Compare a peça escolhida em outra orientação.",
-                      "Nos sólidos, confira também uma vista diferente antes de concluir."
+                      "Confira o comprimento e a profundidade antes de encaixar cada peça.",
+                      "Encaixe a peça de cinco cubos ao longo de uma fileira. Veja as posições livres nas duas camadas."
                     ],
                     "config": {
                       "challenge": {
@@ -3687,8 +4054,8 @@
                     "version": 1,
                     "prompt": "Duas construções diferentes podem ter a mesma vista de frente? Mostre um exemplo e diga qual outra informação ajudaria a distingui-las.",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Compare uma fileira com duas alinhadas atrás dela. Alterne entre frente e topo.",
+                      "Descreva o que a vista de frente esconde e qual vista mostra isso."
                     ],
                     "kind": "justification",
                     "config": {

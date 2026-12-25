@@ -2,10 +2,13 @@ import { z } from 'zod'
 import { card, cardSolution, type FaiscaCardOption } from '../comum'
 import {
   defineExplorador,
+  exploradorPrimeiroAPlaca,
   xachados,
+  xconcordaCom,
   xconcordou,
   xescolheuPorque,
   xexplanation,
+  xfalaCerta,
   xint,
   xnotYet,
   xok,
@@ -84,8 +87,6 @@ function whysIssue(options: readonly number[] | undefined, answer: number, whys:
     return 'O porquê é de uma carta que não existe.'
   return null
 }
-
-const PRIMEIRO_A_PLACA = 'Primeiro diga: vale sempre ou não vale?'
 
 // ── V09 O triplo e a troca ──────────────────────────────────────────────────────────────────
 
@@ -272,7 +273,7 @@ const triplo = defineExplorador(
       const n = play.n
       const { iguais } = exploradorTriploPotes(n, P)
       const summary = `Debinha ${n}, Dedé ${3 * n}${play.passou ? `, passou ${P}` : ''}; casos que não dão: ${play.achados.join(', ') || 'nenhum'}.`
-      if (play.veredito === null) return xnotYet(PRIMEIRO_A_PLACA, summary)
+      if (play.veredito === null) return xnotYet(exploradorPrimeiroAPlaca(config.placa), summary)
       if (play.passou && iguais) {
         if (play.achados.length) return xok(solution.explanation, summary)
         return xnotYet(
@@ -680,6 +681,8 @@ const metadeSolution = z
     mechanic: z.literal('metade'),
     /** Desenho: o porquê de “Vale sempre” (o engano do Dedé). */
     agree: xshortText.optional(),
+    /** A fala da placa é verdadeira. */
+    falaCerta: xfalaCerta,
     /** O porquê das cartas erradas. */
     whys: xwhys,
     porque: xporqueSolucao.optional(),
@@ -797,7 +800,7 @@ const metade = defineExplorador(
         if (!play.virou[0]) return xnotYet('Ponha um triângulo em cima do outro.', summary)
         return xnotYet('Quantos quadradinhos de área tem um triângulo?', summary)
       }
-      if (play.veredito === null) return xnotYet(PRIMEIRO_A_PLACA, summary)
+      if (play.veredito === null) return xnotYet(exploradorPrimeiroAPlaca(config.placa), summary)
       if (play.escolha !== null) {
         if (play.escolha === area) return xok(solution.explanation, summary)
         const ponta = config.ponta ?? 0
@@ -812,9 +815,12 @@ const metade = defineExplorador(
         return errada(play.escolha, onde, 'Cada pedaço é metade do seu retângulo.')
       }
       if (play.veredito === 'certo' && !play.cortou)
-        return xnotYet(solution.agree ?? 'Será? Corte o retângulo na linha da ponta.', summary, [
-          'placa',
-        ])
+        return xconcordaCom(
+          solution,
+          solution.agree ?? 'Será? Corte o retângulo na linha da ponta.',
+          summary,
+          ['placa'],
+        )
       if (!play.cortou) return xnotYet('Corte o retângulo na linha da ponta.', summary)
       if (!(play.virou[0] && play.virou[1]))
         return xnotYet('Toque nos dois pedaços para virar.', summary)
@@ -988,7 +994,7 @@ const toques = defineExplorador(
           [`carta-${n}`, 'intervalos'],
         )
       if (config.stage === 'objeto') {
-        if (play.veredito === null) return xnotYet(PRIMEIRO_A_PLACA, summary)
+        if (play.veredito === null) return xnotYet(exploradorPrimeiroAPlaca(config.placa), summary)
         if (play.escolha !== null) {
           if (play.escolha === tempo)
             return xporqueAvalia(config, solution, play.porque, xok(solution.explanation, summary))

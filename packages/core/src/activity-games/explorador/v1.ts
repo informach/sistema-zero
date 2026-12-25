@@ -2,10 +2,13 @@ import { z } from 'zod'
 import { card, cardSolution, EXPLORADOR_SHAPES, type FaiscaCardOption } from '../comum'
 import {
   defineExplorador,
+  exploradorPrimeiroAPlaca,
   xachados,
+  xconcordaCom,
   xconcordou,
   xescolheuPorque,
   xexplanation,
+  xfalaCerta,
   xint,
   xnotYet,
   xok,
@@ -341,9 +344,9 @@ const naofalta = defineExplorador(
         )
       }
       if (play.veredito === 'certo')
-        return xnotYet(solution.agree ?? 'Será? Teste no quadro.', 'Disse que a frase vale sempre.')
+        return xnotYet(solution.agree ?? 'Será? Teste no quadro.', 'Concordou com a placa.')
       if (play.veredito == null)
-        return xnotYet('Primeiro decida: vale sempre ou não vale?', 'Sem resposta à placa.')
+        return xnotYet(exploradorPrimeiroAPlaca(config.placa), 'Sem resposta à placa.')
       return xnotYet('Escolha nas cartas: quanto ficou?', 'Sem carta.')
     },
     hasCheckButton: () => false,
@@ -941,12 +944,12 @@ const menoscubos = defineExplorador(
       if (config.stage === 'brinquedo')
         return xnotYet('Escolha uma das cartas, de A até E.', 'Brinquedo.')
       if (config.stage === 'objeto' && play.veredito == null)
-        return xnotYet('Primeiro decida: vale sempre ou não vale?', 'Sem resposta à placa.')
+        return xnotYet(exploradorPrimeiroAPlaca(config.placa), 'Sem resposta à placa.')
       const heights = play.heights ?? []
       const soma = menoscubosSoma(heights)
       if (soma === 0) {
         if (play.veredito === 'certo')
-          return xnotYet(solution.agree ?? 'Será? Teste na planta.', 'Disse que vale sempre.')
+          return xnotYet(solution.agree ?? 'Será? Teste na planta.', 'Concordou com a placa.')
         return xnotYet('Toque nas casas da planta para pôr cubos.', 'Planta vazia.')
       }
       const erro = menoscubosErro(config, heights)
@@ -1000,7 +1003,7 @@ export const DUASVEZES_PALAVRAS: Readonly<
 const acontece = z.enum(['chegam', 'saem'])
 
 /**
- * Fila (objeto e brinquedo do cartão): crianças em fila e uma delas marcada (a Debinha, o Téo),
+ * Fila (objeto e brinquedo do cartão): crianças em fila e uma delas marcada (a Debinha, o Dedé),
  * contada da esquerda; “+ criança” e “− criança” mudam a fila pela direita até ela ficar na
  * posição pedida da direita. No objeto, o Dedé diz que é só somar (“Vale sempre” / “Não vale”);
  * com a fila certa vêm as cartas e, com a certa, o porquê. História (desenho): a criança monta um
@@ -1011,7 +1014,7 @@ const duasvezesConfig = z
   .strictObject({
     mechanic: z.literal('duasvezes'),
     stage: xstage,
-    /** Fila: quem está marcada (a Debinha, com a foto, ou o Téo, só em texto). */
+    /** Fila: quem está marcada (a Debinha, com a foto, ou o Dedé, só em texto; a chave é `teo`). */
     quem: z.enum(['debinha', 'teo']).optional(),
     /** Fila: quantas crianças no começo, o lugar dela da esquerda e o lugar pedido da direita. */
     fila: xint(2, 14).optional(),
@@ -1048,6 +1051,8 @@ const duasvezesSolution = z
     answer: xint(0, 999).optional(),
     whys: xwhys,
     agree: xshortText.optional(),
+    /** A fala da placa é verdadeira. */
+    falaCerta: xfalaCerta,
     explanation: xexplanation,
     porque: xporqueSolucao.optional(),
     card: cardSolution.optional(),
@@ -1058,7 +1063,7 @@ type DuasvezesConfig = z.infer<typeof duasvezesConfig>
 /** Quem está marcada na fila: o nome com o artigo e a terminação do ordinal. */
 export function duasvezesQuem(config: DuasvezesConfig) {
   return config.quem === 'teo'
-    ? { nome: 'o Téo', Nome: 'O Téo', o: 'º' }
+    ? { nome: 'o Dedé', Nome: 'O Dedé', o: 'º' }
     : { nome: 'a Debinha', Nome: 'A Debinha', o: 'ª' }
 }
 
@@ -1237,9 +1242,13 @@ const duasvezes = defineExplorador(
         )
       }
       if (play.veredito === 'certo')
-        return xnotYet(solution.agree ?? 'Será? Monte a fila.', 'Disse que vale sempre.')
+        return xconcordaCom(
+          solution,
+          solution.agree ?? 'Será? Monte a fila.',
+          'Concordou com a placa.',
+        )
       if (play.veredito == null)
-        return xnotYet('Primeiro decida: vale sempre ou não vale?', 'Sem resposta à placa.')
+        return xnotYet(exploradorPrimeiroAPlaca(config.placa), 'Sem resposta à placa.')
       const Q = duasvezesQuem(config)
       return xnotYet(
         `Use mais e menos até ${Q.nome} ser ${Q.nome.slice(0, 1)} ${config.direita}${Q.o} da direita.`,

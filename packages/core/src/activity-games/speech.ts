@@ -48,6 +48,7 @@ export const FAISCA_PICTURE_NAMES: Record<(typeof FAISCA_PICTURES)[number], stri
   tarde: 'tarde',
   noite: 'noite',
   ovos: 'ovinhos',
+  ovinhos: 'ovinhos na folha',
   lagarta: 'lagarta',
   casulo: 'casulo',
   borboleta: 'borboleta',
@@ -123,10 +124,14 @@ const HOUSE_PEOPLE: Record<FaiscaHouseClue['item'], string> = {
   caio: 'Caio',
   lia: 'Lia',
   teo: 'Téo',
+  debinha: 'Debinha',
+  dede: 'Dedé',
+  zappy: 'Zappy',
   gato: 'o gato',
   cachorro: 'o cachorro',
   coelho: 'o coelho',
 }
+const HOUSE_WOMEN: ReadonlySet<FaiscaHouseClue['item']> = new Set(['debinha', 'ana', 'bia', 'lia'])
 
 /** A frase da pista das casas ou da fila: “O gato mora na casa amarela.” */
 export function faiscaHouseClueSpeech(
@@ -149,8 +154,10 @@ export function faiscaHouseClueSpeech(
       return `${who} mora numa ponta.`
     case 'nao_pontas':
       return `${who} não mora nas pontas.`
+    case 'direita':
+      return `${who} mora à direita ${clue.other ? `de ${HOUSE_PEOPLE[clue.other]}`.replace(/^de o /, 'do ') : ''}.`
     case 'antes':
-      return `${who} é mais alta que ${clue.other ? HOUSE_PEOPLE[clue.other] : ''}.`
+      return `${who} é mais ${HOUSE_WOMEN.has(clue.item) ? 'alta' : 'alto'} que ${clue.other ? HOUSE_PEOPLE[clue.other] : ''}.`
   }
 }
 

@@ -5,10 +5,10 @@ import type { RealizadorTrack } from '@sistemazero/core/activity-learning/realiz
  * aberta da intermediária ("Depois: A questão aberta" no resultado) e as outras olímpicas. Cada
  * prova é uma biblioteca de uma atividade só (`gerar-simulados-realizador.ts`, `composicao.json`).
  *
- * A biblioteca é achada no catálogo da pessoa como o "Treinar" acha o jogo. O catálogo da pessoa
- * (`/api/bibliotecas`) não traz o slug, só o título: o `slug` fica aqui como a chave do cadastro e
- * a busca usa o `titulo` da biblioteca que o gerador escreve junto com ele. Sem a biblioteca no
- * catálogo, a sondagem leva à trilha (`DESTINO_SEM_A_PROVA`) e "A questão aberta" some.
+ * A biblioteca é achada no catálogo da pessoa (`/api/bibliotecas`) pelo `slug`, o endereço fixo: o
+ * nome que a pessoa lê é outro e pode mudar no Admin. O `titulo` (o nome interno que o gerador
+ * escreve) só vale quando o servidor ainda não manda o slug. Sem a biblioteca no catálogo, a
+ * sondagem leva à trilha (`DESTINO_SEM_A_PROVA`) e "A questão aberta" some.
  */
 export type ProvaDoRealizador =
   | RealizadorTrack

@@ -16,6 +16,7 @@ import { readFileSync } from 'node:fs'
 import { readFile, writeFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import { deriveCompletionPolicy } from '../../../../../packages/core/src/activity-attempts'
+import { trechoDoTreino } from '../../../../../packages/core/src/activity-games/jogos-de-matematica'
 import { ActivityInteractionFigureSchema } from '../../../../../packages/core/src/activity-interactions'
 import { ActivityPublicationContentSchema } from '../../../../../packages/core/src/activity-library/content'
 import {
@@ -184,7 +185,7 @@ function passo(prova: ProvaDoConstrutor, q: QuestaoDaProva, i: number) {
     },
     learning: {
       skillKey: `construtor-aula-${nn(q.aula)}`,
-      problemFamilyKey: `simulado-construtor:${prova.arquivo}${q.pontos ? `:${q.pontos}pts` : ''}`,
+      problemFamilyKey: `simulado-construtor:${prova.arquivo}${trechoDoTreino(q.treino)}${q.pontos ? `:${q.pontos}pts` : ''}`,
       purpose: 'assessment',
       domain: 'common',
       sourceItemId: `exam.mo.${prova.arquivo}.v${versao(prova)}.${i + 1}`,
@@ -267,6 +268,7 @@ function privado(prova: ProvaDoConstrutor) {
       numero: i + 1,
       tema: q.tema,
       aula: q.aula,
+      ...(q.treino ? { treino: q.treino } : {}),
       prompt: q.enunciado,
       ...(ehNumero(q)
         ? { answer: String(q.resposta), ...(q.unidade ? { unit: q.unidade } : {}) }

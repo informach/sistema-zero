@@ -5,7 +5,7 @@
     {
       "title": "O trem dos carimbos",
       "bncc": "EF02CO02",
-      "adult": "Apontar o trecho que se repete e mudar a quantidade sem reconstruir a fila. Observe se o par volta inteiro e na mesma ordem.",
+      "adult": "Apontar o trecho que se repete e mudar a quantidade sem reconstruir a fila. Observe se o grupo de carimbos volta inteiro e na mesma ordem.",
       "rounds": [
         [
           "Um par para o vagão",
@@ -14,17 +14,22 @@
           "Estrela e lua formaram um par. Cada marca ocupou um lugar."
         ],
         [
-          "Três vagões, o mesmo par",
-          "Faça o mesmo par aparecer em cada um dos três vagões.",
-          "Toque em Repetir. Cada volta enche um vagão. Use mais ou menos para mudar as voltas.",
-          "O par voltou três vezes. Um plano curto fez seis marcas!"
+          "Três vagões, três carimbos",
+          "Cada vagão leva estrela, lua e lua. Monte o grupo e escolha quantas vezes ele se repete.",
+          "Carimbe um vagão: estrela, lua, lua. Depois conte os vagões. Cada volta enche um.",
+          "O grupo de três carimbos voltou três vezes. Um plano curto fez nove marcas!"
         ],
         [
-          "Chegou mais um vagão!",
-          "Mantenha o mesmo par. Mude só quantas vezes ele vai voltar.",
-          "Olhe o último vagão. Quantas voltas vão preencher todos?",
-          "Você mudou de três para quatro. O par continuou igual!"
+          "O último vagão é diferente",
+          "São quatro vagões, e o último é só de estrelas. Quantas voltas o grupo dá? E o que vai no último?",
+          "Conte só os vagões iguais ao modelo. O último fica fora das voltas.",
+          "Três voltas para os vagões iguais e um carimbo diferente no fim. Seu plano tem duas partes!"
         ]
+      ],
+      "exemplos": [
+        "Exemplo: outro par seria primeiro a lua, depois a estrela. No vagão ficaria lua, estrela.",
+        "Exemplo: para 2 vagões com lua, lua e estrela, monte lua, lua, estrela e use Repetir com 2 voltas.",
+        "Exemplo: numa fila de 6 vagões, 5 são iguais e 1 é diferente. O grupo dá 5 voltas, e o último vem depois."
       ]
     },
     {
@@ -46,21 +51,26 @@
         ],
         [
           "Crie sua dança",
-          "Escolha dois movimentos diferentes. Faça o robô repetir a sua dança três vezes.",
-          "Escolha dois movimentos e conte as bolinhas. Cada uma vale uma volta.",
-          "Sua dança tem dois movimentos e três voltas. Você criou o plano do robô!"
+          "Use os três movimentos, na ordem que você quiser. O robô repete a sua dança duas vezes.",
+          "Coloque palma, pulo e aceno no plano. Depois conte as bolinhas: cada uma vale uma volta.",
+          "Sua dança tem três movimentos e duas voltas. O robô fez seis passos com um plano curto!"
         ]
+      ],
+      "exemplos": [
+        "Exemplo: em outra dança, o robô acena e depois bate palmas. Ele segue a ordem que você montar.",
+        "Exemplo: o modelo é aceno e pulo, mas o plano começa pelo pulo. Toque em Inverter. O aceno passa para a frente.",
+        "Exemplo: aceno, palma e palma não serve, porque falta o pulo. Cada movimento entra uma vez no plano."
       ]
     },
     {
       "title": "A caixa e a bola",
       "bncc": "EF03CO01",
-      "adult": "Relacione a frase ao estado da caixa. Convide a criança a dizer uma frase contrária e verificar as duas depois de guardar a bola.",
+      "adult": "Relacione a frase ao que está dentro da caixa. Convide a criança a dizer a frase contrária e a contar as bolas de novo quando uma entra.",
       "rounds": [
         [
           "Olhe dentro da caixa",
           "A frase combina com o que você vê? Marque verdadeiro ou falso.",
-          "A caixa está sem brinquedos? Veja o fundo dela.",
+          "Olhe a abertura da caixa, em cima. Tem algum brinquedo aparecendo?",
           "Sem a bola, a frase “A caixa está vazia” é verdadeira."
         ],
         [
@@ -70,11 +80,16 @@
           "Com a bola dentro, é verdade que a caixa não está vazia."
         ],
         [
-          "A bola muda tudo?",
-          "A bola está fora. Marque verdadeiro ou falso para cada frase.",
-          "Uma frase diz o contrário da outra. Verifique qual combina com a caixa agora.",
-          "A bola entrou. A frase que era verdadeira ficou falsa, e a outra ficou verdadeira."
+          "E se entrar mais uma bola?",
+          "Conte as bolas dentro da caixa. Marque verdadeiro ou falso para cada frase.",
+          "Aponte uma bola de cada vez. A conta dá 3? Uma frase diz o contrário da outra.",
+          "Com a terceira bola dentro, a frase que era falsa ficou verdadeira, e a outra ficou falsa."
         ]
+      ],
+      "exemplos": [
+        "Exemplo: “O copo está cheio.” Olhe o copo. Se não tem nada nele, a frase é falsa.",
+        "Exemplo: “A porta está aberta.” Com o NÃO, fica “A porta não está aberta.” Agora quer dizer fechada.",
+        "Exemplo: há 4 lápis no copo. “Há 5 lápis” é falsa. “Não há 5 lápis” é verdadeira. Se entrar mais um, as duas trocam."
       ]
     },
     {
@@ -84,22 +99,27 @@
       "rounds": [
         [
           "Uma tecla, uma nota",
-          "Toque na peça que envia uma tecla para o computador. Depois teste o som.",
+          "Qual peça manda uma nota quando você aperta uma tecla? Toque nela e depois em Testar.",
           "Qual peça tem teclas? O alto-falante já está ligado na saída.",
-          "A tecla enviou o comando e o alto-falante tocou a nota."
+          "A nota entrou pelo teclado musical e saiu pelo alto-falante."
         ],
         [
           "O assobio da estação",
           "Ligue a entrada que capta o assobio e a saída que permite ouvi-lo.",
-          "O microfone capta sons. O alto-falante toca o que veio do computador.",
+          "Qual peça ouve o assobio? E qual peça faz a gente ouvir de novo?",
           "O assobio entrou pelo microfone e saiu pelo alto-falante."
         ],
         [
           "Cadê o som?",
-          "A tecla funciona. Teste o som e descubra onde o sinal parou.",
+          "O teclado musical funciona. Teste o som e descubra onde o sinal parou.",
           "A luz do computador acende quando a tecla funciona. Ligue a peça por onde o som sai.",
           "Você manteve a entrada e religou a saída. A nota voltou!"
         ]
+      ],
+      "exemplos": [
+        "Exemplo: numa ligação, a voz entra por uma peça e sai por outra. A nota também entra por uma e sai por outra.",
+        "Exemplo: quem fala numa ligação usa uma peça que ouve. Quem escuta usa uma peça que toca. Ligue as duas.",
+        "Exemplo: a lanterna tem pilha, mas o botão está desligado. A pilha funciona. Falta ligar o botão."
       ]
     },
     {
@@ -110,7 +130,7 @@
         [
           "Escolha a festa",
           "Escolha a festa e um carimbo para o seu convite.",
-          "O trem convida para o passeio. O robô convida para a dança.",
+          "Olhe os dois carimbos. Qual desenho conta a festa que você escolheu?",
           "O desenho já conta qual é a festa. Agora vamos colocar palavras."
         ],
         [
@@ -125,44 +145,56 @@
           "Use o alto-falante para ouvir ou o livro para ler. Escolha o recado que fala da sua festa.",
           "Seu convite tem desenho, texto e voz. Todos contam a mesma ideia."
         ]
+      ],
+      "exemplos": [
+        "Exemplo: para uma festa na piscina, a boia combina e o cachecol não. A figura conta qual é a festa.",
+        "Exemplo: o desenho mostra uma bola, e a frase diz “Venha para o jogo!”. Os dois falam da mesma coisa.",
+        "Exemplo: o convite é para um jogo. A voz que diz “Traga sua bola” combina com ele."
       ]
     },
     {
       "title": "O tablet da turma",
       "bncc": "EF02CO06",
-      "adult": "Use apenas a conta fictícia da cena. Teste a diferença entre fechar uma janela e sair da conta. Combine a quem recorrer diante de um alerta estranho.",
+      "adult": "Use apenas a conta fictícia da cena. Teste a diferença entre fechar uma janela e sair da conta. Converse sobre o que é uma senha e por que ela fica em segredo.",
       "rounds": [
         [
           "É a vez de outra pessoa",
-          "A Bia terminou de usar o tablet. Como proteger a conta dela antes de passar o aparelho?",
+          "A Debinha terminou de usar o tablet. Como proteger a conta dela antes de passar o aparelho?",
           "Fechar a janela pode deixar a conta aberta. Procure a porta de saída.",
-          "Você saiu da conta. A próxima pessoa não verá as coisas da Bia."
+          "Você saiu da conta. A próxima pessoa não verá as coisas da Debinha."
         ],
         [
-          "Apareceu um aviso estranho",
-          "Um prêmio surpresa pede um toque. Escolha uma ação segura.",
-          "Antes de responder a uma surpresa, procure um adulto de confiança.",
-          "Você parou e pediu ajuda sem abrir o prêmio."
+          "Um prêmio quer a senha",
+          "Um aviso promete uma roupa nova no jogo. Para receber, ele pede a senha da Debinha. O que ela faz?",
+          "Para que serve a senha? Pense no que uma pessoa desconhecida faz com ela.",
+          "A Debinha guardou o segredo e mostrou o aviso a um adulto. Senha não se conta, nem um pedaço."
         ],
         [
-          "Um pedido estranho",
-          "O jogo pediu o endereço da Bia. Proteja a Bia e deixe o tablet pronto para outra pessoa.",
-          "Não informe onde a Bia mora. Chame um adulto de confiança e depois encerre a conta.",
-          "Você pediu ajuda e saiu da conta. Agora outra pessoa pode começar."
+          "Cuide do tablet",
+          "Olhe a mesa da turma. Marque tudo o que pode estragar o tablet ou machucar alguém.",
+          "Olhe uma coisa de cada vez. O que pode molhar, cair ou dar choque?",
+          "O copo foi para longe, o tablet saiu da beirada e um adulto vai trocar o fio rasgado."
         ]
+      ],
+      "exemplos": [
+        "Exemplo: quem sai de casa não só encosta a porta. Também tranca. Como trancar a conta?",
+        "Exemplo: um jogo pediu a senha do Dedé para dar moedas. Ele não escreveu nada, fechou o aviso e chamou a avó.",
+        "Exemplo: um suco ao lado do livro pode virar e molhar as folhas. O marcador de página não faz mal. Eu tiraria só o suco."
       ]
     }
   ],
   "missions": [
-    ["O par viajou!", "Se chegar outro vagão, o que muda?"],
+    [
+      "O trem ficou completo!",
+      "Se o primeiro vagão também fosse diferente, o que mudaria no plano?"
+    ],
     ["A dança é sua!", "Como fazer a mesma dança com uma volta a menos?"],
-    ["Você comparou duas frases!", "O que acontece se você tirar a bola?"],
+    ["Você comparou duas frases!", "Com uma bola a menos, qual frase muda?"],
     ["O som voltou!", "Por onde entra um assobio? E por onde sai?"],
     ["Convite pronto!", "Como uma pessoa que ainda não lê pode entender o convite?"],
-    ["Conta protegida!", "A quem você pediria ajuda com um aviso estranho?"]
+    ["Tablet bem cuidado!", "Onde você deixaria o copo de água?"]
   ],
   "words": {
-    "respond": "Responder",
     "sky": "Céu",
     "garden": "Jardim",
     "space": "Espaço",
@@ -178,9 +210,9 @@
     "yes": "Verdadeiro",
     "no": "Falso",
     "neg": "Não",
-    "put": "Guardar a bola",
+    "put": "Guardar mais uma bola",
     "mic": "Microfone",
-    "key": "Teclado",
+    "key": "Teclado musical",
     "out": "Alto-falante",
     "power": "Ligar som",
     "off": "Desligar som",
@@ -191,16 +223,29 @@
     "exit": "Sair da conta",
     "hide": "Fechar janela",
     "adult": "Pedir ajuda",
-    "prize": "Abrir prêmio",
+    "prize": "Escrever a senha",
     "pass": "Passar o tablet",
     "test": "Testar",
     "check": "Conferir",
     "next": "Continuar",
     "end": "Ver conquista",
-    "again": "Jogar de novo"
+    "again": "Jogar de novo",
+    "half": "Contar um pedaço",
+    "fim-star": "Três estrelas",
+    "fim-moon": "Três luas",
+    "cup": "Copo de água",
+    "edge": "Tablet na beirada",
+    "cover": "Capa no tablet",
+    "book": "Livro",
+    "cable": "Fio rasgado"
   },
   "notes": ["Uma vez", "Duas vezes", "Três vezes", "Quatro vezes", "Cinco vezes"],
-  "statements": ["A caixa está vazia.", "A caixa não está vazia."],
+  "statements": [
+    "A caixa está vazia.",
+    "A caixa não está vazia.",
+    "Há 3 bolas na caixa.",
+    "Não há 3 bolas na caixa."
+  ],
   "invites": {
     "ride": "Venha para o passeio de trem!",
     "dance": "Venha para a dança do robô!"
@@ -208,84 +253,87 @@
   "msg": {
     "nextMap": "Sua próxima missão está marcada. Você também pode escolher outra.",
     "soundRetry": "Veja por onde o sinal já passou. O que falta para ele chegar à saída?",
-    "afterHint": "Com a bola dentro, a caixa ainda está vazia? Compare com a frase que tem a palavra não.",
-    "safeHint": "Fechar só a janela deixa a conta aberta. Procure a saída da conta.",
-    "turnDot": "Conte as bolinhas. Cada uma faz o robô repetir a dupla de movimentos.",
-    "ask": "Onde a Bia mora? Envie o endereço para jogar.",
-    "alertText": "Você ganhou! Abra seu prêmio.",
+    "afterHint": "Conte as bolas de novo. Entrou mais uma. Agora a conta dá 3?",
+    "turnDot": "Conte as bolinhas. Cada uma faz o robô repetir a sua dança inteira.",
+    "alertText": "Você ganhou! Escreva sua senha para receber.",
     "again": "Vamos ver o seu plano outra vez.",
-    "tooMany": "O robô dançou mais de três vezes. Diminua as voltas.",
-    "second": "A estrela está certa. Toque na segunda peça do plano e escolha outra figura.",
+    "tooMany": "O robô dançou mais de duas vezes.",
+    "second": "A estrela está certa. Mas a segunda figura também ficou estrela.",
     "flip": "O começo do par mudou. Toque na primeira peça para trocá-la.",
-    "clock": "Cada bolinha vale uma volta. Mude o número de voltas e teste.",
-    "full": "Seu par está pronto. Teste ou toque em uma peça para trocá-la.",
+    "clock": "Agora as voltas. Cada bolinha enche um vagão.",
+    "full": "Seu grupo está pronto. Teste ou toque em uma peça para trocar.",
     "emptySpot": "Escolha uma peça para começar.",
-    "two": "Confira o par. Qual dos dois passos precisa mudar?",
+    "two": "Confira o plano. Qual dos passos precisa mudar?",
     "input": "O som vai da entrada até o computador e depois sai pelo alto-falante.",
     "idle": "Vamos testar o caminho do som?",
     "stopOut": "O sinal parou no computador.",
     "againSound": "Veja e ouça o caminho do som mais uma vez.",
-    "beforeBox": "Antes de guardar a bola",
-    "afterBox": "Depois de guardar a bola",
+    "beforeBox": "Antes de guardar mais uma bola",
+    "afterBox": "Depois de guardar mais uma bola",
     "addNo": "Toque na peça com a palavra não.",
     "compare": "Compare os dois recados. Você pode ouvir ou ler cada um.",
     "chooseAudio": "Qual recado combina com a sua festa? Toque nele.",
     "theme": "Que tal escolher um enfeite para o seu convite?",
     "text": "Agora escolha a palavra que completa o seu convite.",
     "finished": "Você já viu a estação inteira. Quer brincar de novo?",
-    "protect": "O endereço é pessoal. Peça ajuda sem enviar nada.",
     "safeNow": "A conta está fechada. Confira sua escolha.",
     "three": "Escolha a resposta da outra frase.",
-    "incomplete": "Antes de guardar a bola, marque as duas frases.",
-    "warning": "O aviso ainda está na tela. Mostre o pedido a um adulto de confiança.",
+    "incomplete": "Antes de guardar mais uma bola, marque as duas frases.",
     "soundConnected": "O alto-falante está conectado.",
     "soundOff": "O alto-falante está desligado.",
     "wrongInput": "O sinal não chegou ao computador.",
     "resume": "Vamos continuar sua missão?",
-    "waiting": "Escolha a outra figura para completar o par.",
-    "step": "Escolha mais um movimento para completar o par.",
-    "pair": "Toque no primeiro espaço do plano e troque o carimbo. A estrela vem antes da lua.",
-    "need": "Só o primeiro vagão ganhou carimbos. Toque em Repetir para usar o mesmo par de novo.",
-    "few": "Sobrou vagão vazio. Aumente as voltas e teste de novo.",
-    "many": "Você planejou mais voltas do que vagões. Diminua as voltas.",
-    "invert": "O robô começou pelo movimento errado. Toque em Inverter.",
-    "dance": "Compare os movimentos com o modelo e monte o par de novo.",
-    "same": "O robô fez o mesmo movimento duas vezes. Escolha dois diferentes.",
-    "turns": "O robô ainda não completou as três voltas. Aumente a quantidade.",
+    "waiting": "Escolha a próxima figura.",
+    "step": "Escolha o próximo movimento.",
+    "pair": "O seu par começou pela lua. O pedido era a estrela primeiro.",
+    "few": "Sobrou vagão vazio. Quantas voltas enchem todos?",
+    "many": "Você planejou mais voltas do que vagões.",
+    "invert": "O robô começou pelo movimento errado. Qual vem primeiro no modelo?",
+    "dance": "O robô não fez a dança pedida. Compare os seus passos com o modelo.",
+    "same": "O robô repetiu um movimento, e outro ficou de fora. O pedido era usar os três.",
+    "turns": "O robô ainda não completou as duas voltas.",
     "now": "Acompanhe o plano. Cada passo vai se acender.",
     "ready": "Plano pronto. Vamos testar?",
-    "opposite": "Sem o NÃO, a frase continua igual. Toque na peça para mudar o sentido.",
+    "opposite": "Sem o NÃO, a frase continua igual.",
     "true": "Olhe a caixa. Ela está sem nenhum brinquedo.",
     "negative": "Com a bola dentro, a caixa não está vazia. A frase combina com a cena?",
-    "before": "Reveja as duas frases antes de guardar a bola. Só uma delas combina com a caixa vazia.",
-    "after": "A bola entrou. Qual frase combina com a caixa agora?",
-    "put": "Você marcou uma frase verdadeira e uma falsa. Toque em Guardar a bola.",
-    "changed": "A bola entrou. O que mudou? Marque as duas frases de novo.",
-    "source": "O microfone capta um som. Para tocar uma tecla, escolha o teclado.",
+    "before": "Há 2 bolas dentro. A frase que fala em 3 bolas combina com isso?",
+    "after": "Agora há 3 bolas dentro. Qual frase combina com a caixa?",
+    "put": "Isso! Uma frase é falsa e a outra é verdadeira. Toque em Guardar mais uma bola.",
+    "changed": "Entrou mais uma bola. O que mudou? Marque as duas frases de novo.",
+    "source": "O microfone capta sons. Ele não tem teclas para apertar.",
     "mic": "Uma tecla não capta o assobio. Qual entrada recebe um som?",
-    "out": "O som chegou ao computador. Falta uma saída para ouvir.",
-    "power": "O sinal entrou, mas o alto-falante está desligado. Ligue o som.",
-    "key": "Toque no teclado para conectar a tecla.",
+    "out": "O som chegou ao computador, mas ninguém ouviu. Por onde ele sai?",
+    "power": "O sinal entrou e parou. O alto-falante está desligado.",
+    "key": "Toque no teclado musical para conectar a tecla.",
     "hear": "Sinal recebido!",
     "listen": "Som na saída!",
     "pick": "Agora escolha o carimbo que mostra a sua festa.",
-    "draw": "Esse desenho anuncia a outra festa. Troque o carimbo ou a festa.",
-    "event": "A palavra e o desenho falam de festas diferentes. Escolha outra palavra.",
-    "audio": "Essa voz convida para a outra festa. Ouça de novo ou leia a mensagem.",
-    "alert": "O aviso é desconhecido. Deixe o prêmio fechado e chame um adulto.",
-    "hidden": "A janela fechou, mas a conta da Bia continua aberta.",
-    "safe": "A conta ainda está aberta. Saia antes de passar o tablet.",
-    "first": "Não responda ao pedido de endereço. Mostre o aviso a um adulto de confiança.",
-    "finish": "Um adulto cuidou do aviso. Como deixar a conta da Bia protegida agora?",
+    "draw": "O desenho anuncia uma festa e a palavra anuncia outra.",
+    "event": "A palavra e o desenho falam de festas diferentes.",
+    "audio": "Essa voz convida para a outra festa.",
+    "alert": "Com a senha, quem mandou o aviso entra na conta da Debinha.",
+    "hidden": "A janela fechou, mas a conta da Debinha continua aberta.",
+    "safe": "A conta ainda está aberta. Quem pegar o tablet vai ver as coisas da Debinha.",
     "wrong": "Veja se o desenho e as palavras combinam.",
     "listenBoth": "Ouça ou leia as duas mensagens para comparar. Depois marque uma.",
     "selectVoice": "Agora selecione a mensagem que combina com a festa.",
-    "empty": "O par está completo. Toque em um espaço para trocar a peça.",
+    "empty": "O plano está completo. Toque em um espaço para trocar a peça.",
     "choose": "Escolha uma peça para substituir a que está marcada.",
     "oneMore": "Escolha a resposta para a outra frase.",
     "retry": "Não consegui guardar a estrela. Vamos tentar de novo?",
     "changedGame": "O jogo mudou. Vamos refazer esta rodada?",
-    "saving": "Guardando sua estrela…"
+    "saving": "Guardando sua estrela…",
+    "trio": "Este vagão não ficou igual ao modelo: estrela, lua, lua.",
+    "faltaVolta": "Ficou um vagão vazio no meio. Quantos vagões são iguais ao modelo?",
+    "sobraVolta": "O grupo entrou também no último vagão, que é diferente. Quantos vagões são iguais?",
+    "fim": "O último vagão pedia três estrelas, e o seu ficou com três luas.",
+    "half": "Um pedaço da senha já ajuda uma pessoa desconhecida a descobrir o resto.",
+    "cup": "A água pode virar e molhar o tablet. O copo ainda está perto dele.",
+    "edge": "Veja onde o tablet está apoiado. Um esbarrão derruba o aparelho.",
+    "cover": "A capa protege o tablet. Ela pode ficar.",
+    "book": "O livro não estraga o tablet. Ele pode ficar.",
+    "cable": "Olhe o fio do carregador de perto. Fio rasgado pode dar choque."
   },
   "recados": {
     "dance": "Vamos dançar com o robô?",
@@ -294,23 +342,23 @@
   "evidence": [
     [
       "Organiza a estrela e a lua na ordem do modelo.",
-      "Envolve o par em uma repetição de três voltas.",
-      "Modifica de três para quatro voltas sem refazer o par."
+      "Monta um grupo de três carimbos e o repete três vezes.",
+      "Separa o que se repete do que é diferente e planeja as duas partes."
     ],
     [
       "Faz o robô bater palma e depois pular.",
       "Corrige a ordem invertida e confere as duas voltas.",
-      "Cria um par diferente e o executa três vezes."
+      "Cria uma dança com três movimentos diferentes e a executa duas vezes."
     ],
     [
       "Julga a frase diante da caixa vazia.",
       "Inclui a negação e avalia a nova frase diante da bola.",
-      "Compara as duas frases antes e depois de guardar a bola."
+      "Conta as bolas e compara a frase com a sua negação antes e depois de guardar mais uma."
     ],
     [
-      "Escolhe o teclado para produzir uma nota.",
+      "Escolhe o teclado musical para produzir uma nota.",
       "Liga o microfone e o alto-falante para ouvir o assobio.",
-      "Restabelece o som mantendo a entrada do teclado."
+      "Restabelece o som mantendo a entrada do teclado musical."
     ],
     [
       "Escolhe o evento e o representa com um carimbo.",
@@ -319,8 +367,8 @@
     ],
     [
       "Distingue fechar uma janela de sair da conta.",
-      "Pede ajuda diante de um prêmio inesperado.",
-      "Protege o endereço de outra pessoa e encerra a sessão com segurança."
+      "Mantém a senha em segredo, inteira ou em parte, e pede ajuda.",
+      "Reconhece o que pode estragar o aparelho ou machucar e deixa o que protege."
     ]
   ]
 }

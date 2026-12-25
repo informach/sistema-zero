@@ -1,5 +1,6 @@
 'use client'
 
+import { activityLearnerTitle } from '@sistemazero/core/activity-library/activity-title'
 import type {
   SchoolStudentActivityView,
   SchoolStudentAttemptView,
@@ -129,7 +130,9 @@ export function SchoolActivityView({
         <span className="self-start rounded-full bg-(--band-menta) px-3 py-1 font-bold text-sm">
           {`Da escola · ${teacher}`}
         </span>
-        <h1 className="sz-display text-[clamp(2rem,4vw,2.75rem)]">{activity.content.title}</h1>
+        <h1 className="sz-display text-[clamp(2rem,4vw,2.75rem)]">
+          {activityLearnerTitle(activity.content.title)}
+        </h1>
         <p className="text-muted-foreground text-xl">{subtitle}</p>
       </div>
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">

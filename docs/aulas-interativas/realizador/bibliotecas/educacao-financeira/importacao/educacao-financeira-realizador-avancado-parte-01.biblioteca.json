@@ -8,7 +8,12 @@
     "slug": "educacao-financeira-realizador-avancado",
     "title": "Educação financeira • Realizador • Avançado",
     "description": "Autoria Sistema Zero. Preparação e retomadas com dificuldade relativa à faixa. Importação cria rascunhos; publicação é uma etapa distinta.",
-    "curriculumFramework": null
+    "curriculumFramework": null,
+    "learner": {
+      "title": "Decisões Grandes",
+      "invitation": "Crédito, imposto e risco: refaça a conta antes de assinar.",
+      "label": "Educação financeira · 3 de 3"
+    }
   },
   "activities": [
     {

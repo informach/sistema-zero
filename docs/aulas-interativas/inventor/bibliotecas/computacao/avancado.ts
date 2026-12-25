@@ -6,11 +6,13 @@ import {
   evidence,
   games,
 } from '../../../../../packages/community-kids/public/computacao-inventor/avancado/roteiro.json'
+import { libraryLearnerName } from '../../../../../packages/core/src/activity-library/learner-names'
 import { diagnoseActivityDraft } from '../../../../../packages/core/src/activity-library/publication-readiness'
 import {
   ActivityManifestSchema,
   materializeActivityManifestContent,
 } from '../../../../../packages/core/src/activity-manifests'
+import { respostasDaRodada } from './rodadas'
 
 const key = 'computacao-inventor-avancado'
 const sourceNamespace = 'informach.computacao'
@@ -46,6 +48,21 @@ const temas = [
     'pc-dados-organizados',
     'Criar e documentar um boletim multimídia com fonte e descrição, publicar no mural local e preparar a circulação autorizada.',
   ],
+  [
+    'rotina',
+    'pc-decomposicao-reuso',
+    'Criar uma rotina, usar a mesma rotina em várias casas e mudar todas as janelas num lugar só, com o tamanho como valor recebido.',
+  ],
+  [
+    'termometro',
+    'pc-dados-organizados',
+    'Guardar as temperaturas da semana numa lista, programar a média e escolher a regra que liga o aviso de calor.',
+  ],
+  [
+    'senha',
+    'pc-logica-decisoes',
+    'Reconhecer senhas fáceis de adivinhar, trocar as senhas iguais depois de um vazamento e verificar um programa recebido antes de abrir.',
+  ],
 ] as const
 function interaction(i: number, j: number, row: string[]) {
   const [title, prompt, hint, explanation] = row
@@ -66,6 +83,8 @@ function interaction(i: number, j: number, row: string[]) {
       },
     }
   }
+  const nova = respostasDaRodada(games[i]!, j)
+  if (nova) return choice(nova.certa, nova.opcoes)
   switch (i) {
     case 0:
       if (!j)
@@ -105,9 +124,10 @@ function interaction(i: number, j: number, row: string[]) {
         return choice('h7', { other: 'Misturar envios ou posições', h7: 'H7 na ordem 1, 2, 3' })
       if (j === 1)
         return choice('missing', {
-          other: 'Pedir H7',
-          duplicate: 'Pedir H8, parte 3',
-          missing: 'Pedir H8, parte 2',
+          other: 'Pedir H7, parte 3',
+          duplicate: 'Pedir H8, parte 5',
+          missing: 'Pedir H8, parte 3',
+          none: 'Não pedir nada, porque chegaram cinco pacotes',
         })
       return choice('ack', {
         ack: 'Manter a válvula fechada e confirmar H9',
@@ -143,9 +163,9 @@ function interaction(i: number, j: number, row: string[]) {
           shop: 'Comparar os três locais e escolher a oficina',
         })
       return choice('verify', {
-        rumor: 'Usar uma mensagem sem autoria',
+        rumor: 'Usar uma página antiga de uma loja',
         verify: 'Consultar o localizador e reconhecer o risco de contaminação',
-        failure: 'Associar o descarte a uma falha na internet',
+        failure: 'Achar que o risco é o ponto de coleta ficar cheio',
       })
     case 5:
       if (!j)
@@ -180,6 +200,7 @@ const manifest = ActivityManifestSchema.parse({
     description:
       'Horta em Rede para 11 e 12 anos. Programe a chuva e a rega, transmita mensagens, investigue o destino dos sensores e produza um boletim acessível.',
     curriculumFramework: 'BNCC',
+    learner: libraryLearnerName(key),
   },
   activities: games.map((game, i) => {
     const [slug, primaryArea, goal] = temas[i]!

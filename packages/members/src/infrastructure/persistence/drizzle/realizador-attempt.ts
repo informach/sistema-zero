@@ -12,3 +12,10 @@ export const realizadorAttempt = sql<boolean>`exists (select 1 from members.acti
   cross join lateral jsonb_array_elements(r.content->'variants') v
   where r.id=${activityAttempts.revisionId} and v->>'id'=${activityAttempts.variantId}::text
     and ${realizadorVariant(sql`v`)})`
+
+/** A prova de Educação financeira, em qualquer faixa (`simulado-<faixa>:educacao-financeira:…`). */
+export const financeAttempt = sql<boolean>`exists (select 1 from members.activity_revisions r
+  cross join lateral jsonb_array_elements(r.content->'variants') v
+  cross join lateral jsonb_array_elements(v->'steps') s
+  where r.id=${activityAttempts.revisionId} and v->>'id'=${activityAttempts.variantId}::text
+    and s->'learning'->>'problemFamilyKey' like 'simulado-%:educacao-financeira:%')`

@@ -8,7 +8,12 @@
     "slug": "matematica-realizador-basico",
     "title": "Matemática · Realizador · Básico",
     "description": "25 jogos em cinco áreas. Resolva situações práticas em três rodadas por jogo, consulte exemplos e registre suas estratégias antes do desafio final.",
-    "curriculumFramework": null
+    "curriculumFramework": null,
+    "learner": {
+      "title": "De Volta aos Números",
+      "invitation": "Troco, desconto, medida e horário: a matemática que você já usa, agora com segurança.",
+      "label": "Matemática · 1 de 3"
+    }
   },
   "activities": [
     {
@@ -16,8 +21,8 @@
       "key": "mo.realizador.mdc.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 106",
-        "description": "Resolver, conferir e explicar uma relação de mdc.",
+        "title": "O maior que divide os dois",
+        "description": "Divisores e múltiplos em comum: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -85,10 +90,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é o máximo divisor comum de 30 e 45?",
+                    "prompt": "Qual é o maior número que divide 30 e 45 sem deixar resto? Ele é o máximo divisor comum (MDC).",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Liste os números que dividem 30 sem deixar resto.",
+                      "Dividem 30 sem resto: 1, 2, 3, 5, 6, 10, 15, 30. Qual é o maior deles que também divide 45?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -98,8 +103,25 @@
                     "solution": {
                       "value": 15.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "30=2×15; 45=3×15; como 2 e 3 são coprimos, o MDC é 15."
+                      "misreads": [
+                        {
+                          "value": 5,
+                          "feedback": "5 divide os dois, mas existe um número maior que também divide."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "3 divide os dois, mas existe um número maior que também divide."
+                        },
+                        {
+                          "value": 90,
+                          "feedback": "90 é múltiplo de 30 e de 45. Aqui é o contrário: um número que divide os dois."
+                        },
+                        {
+                          "value": 30,
+                          "feedback": "30 divide 30, mas não divide 45 sem resto."
+                        }
+                      ],
+                      "explanation": "30 = 2 × 15 e 45 = 3 × 15. Nenhum número maior divide os dois. O MDC é 15."
                     },
                     "representationTools": "math-board"
                   }
@@ -130,7 +152,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Mdc",
+              "topic": "Divisores e múltiplos em comum",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -166,8 +188,8 @@
       "key": "mo.realizador.mdc.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 107",
-        "description": "Resolver, conferir e explicar uma relação de mdc.",
+        "title": "Cabos diferentes, pedaços iguais",
+        "description": "Divisores e múltiplos em comum: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -235,21 +257,41 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é o máximo divisor comum de 36 e 54?",
+                    "prompt": "Cabos de 2,4 m e 3,6 m serão cortados em pedaços iguais, sem sobra. Qual é o maior pedaço possível, em centímetros?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Passe para centímetros: 240 e 360. Que números dividem os dois sem sobra?",
+                      "O pedaço de 60 cm serve. Teste o dobro dele."
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "acceptedForms": ["integer", "decimal", "fraction"],
+                      "unit": {
+                        "symbol": "cm"
+                      }
                     },
                     "solution": {
-                      "value": 18.0,
+                      "value": 120.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "36=2×18; 54=3×18; como 2 e 3 são coprimos, o MDC é 18."
+                      "misreads": [
+                        {
+                          "value": 12,
+                          "feedback": "Confira a troca de metros para centímetros: 2,4 m são 240 cm."
+                        },
+                        {
+                          "value": 60,
+                          "feedback": "Pedaços de 60 cm não deixam sobra, mas há um pedaço maior que também serve."
+                        },
+                        {
+                          "value": 240,
+                          "feedback": "Com 240 cm sobra um resto no cabo de 3,6 m."
+                        },
+                        {
+                          "value": 1.2,
+                          "feedback": "Esse é o valor em metros. A pergunta pede centímetros."
+                        }
+                      ],
+                      "explanation": "240 = 2 × 120 e 360 = 3 × 120. O maior pedaço mede 120 cm."
                     },
                     "representationTools": "math-board"
                   }
@@ -280,7 +322,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Mdc",
+              "topic": "Divisores e múltiplos em comum",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -316,8 +358,8 @@
       "key": "mo.realizador.mdc.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 108",
-        "description": "Resolver, conferir e explicar uma relação de mdc.",
+        "title": "Dois ônibus saindo juntos",
+        "description": "Divisores e múltiplos em comum: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -385,21 +427,37 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é o máximo divisor comum de 12 e 18?",
+                    "prompt": "Um ônibus sai a cada 12 minutos e outro a cada 18. Os dois saíram juntos agora. Daqui a quantos minutos saem juntos de novo?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Escreva as saídas de cada um. O primeiro sai aos 12, 24… O segundo sai aos 18…",
+                      "Continue as duas listas. Procure o primeiro número que aparece nas duas."
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "acceptedForms": ["integer", "decimal", "fraction"],
+                      "unit": {
+                        "symbol": "min"
+                      }
                     },
                     "solution": {
-                      "value": 6.0,
+                      "value": 36.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "12=2×6; 18=3×6; como 2 e 3 são coprimos, o MDC é 6."
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "Esse é o maior número que divide os dois. Aqui a pergunta é quando os horários se encontram."
+                        },
+                        {
+                          "value": 30,
+                          "feedback": "Você somou. O encontro tem que estar nas duas listas de horários."
+                        },
+                        {
+                          "value": 216,
+                          "feedback": "Em 216 eles também se encontram, mas há um encontro antes."
+                        }
+                      ],
+                      "explanation": "As saídas são 12, 24, 36 e 18, 36. O primeiro encontro é aos 36 minutos."
                     },
                     "representationTools": "math-board"
                   }
@@ -430,7 +488,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Mdc",
+              "topic": "Divisores e múltiplos em comum",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -466,8 +524,8 @@
       "key": "mo.realizador.mdc.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 109",
-        "description": "Resolver, conferir e explicar uma relação de mdc.",
+        "title": "A maior lajota sem corte",
+        "description": "Divisores e múltiplos em comum: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -535,21 +593,41 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é o máximo divisor comum de 18 e 27?",
+                    "prompt": "Um piso de 4,8 m por 3 m recebe lajotas quadradas iguais, sem cortar nenhuma. Qual é o maior lado possível da lajota, em centímetros?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "O lado da lajota precisa dividir 480 e 300 sem sobra. Teste 30.",
+                      "O 30 serve. Teste o dobro dele nos dois lados."
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "acceptedForms": ["integer", "decimal", "fraction"],
+                      "unit": {
+                        "symbol": "cm"
+                      }
                     },
                     "solution": {
-                      "value": 9.0,
+                      "value": 60.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "18=2×9; 27=3×9; como 2 e 3 são coprimos, o MDC é 9."
+                      "misreads": [
+                        {
+                          "value": 30,
+                          "feedback": "A lajota de 30 cm serve, mas há uma maior."
+                        },
+                        {
+                          "value": 120,
+                          "feedback": "Com 120 cm não cabe um número inteiro de lajotas em 3 m."
+                        },
+                        {
+                          "value": 300,
+                          "feedback": "Com 300 cm sobra um pedaço no lado de 4,8 m."
+                        },
+                        {
+                          "value": 0.6,
+                          "feedback": "Esse é o valor em metros. A pergunta pede centímetros."
+                        }
+                      ],
+                      "explanation": "480 = 8 × 60 e 300 = 5 × 60. O maior lado possível é 60 cm."
                     },
                     "representationTools": "math-board"
                   }
@@ -580,7 +658,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Mdc",
+              "topic": "Divisores e múltiplos em comum",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -616,8 +694,8 @@
       "key": "mo.realizador.paridade.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 110",
-        "description": "Resolver, conferir e explicar uma relação de paridade.",
+        "title": "Falta o último algarismo",
+        "description": "Pares e ímpares: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -685,10 +763,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é o resto de 15 na divisão por 2?",
+                    "prompt": "Que algarismo completa 4.57_ para o número se dividir por 2 e por 5 sem sobrar nada?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Para dividir por 5 sem sobra, o número termina em 0 ou em 5.",
+                      "Dos dois, 0 e 5, qual também deixa o número par?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -696,10 +774,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 1.0,
+                      "value": 0.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Um número ímpar deixa resto um ao ser repartido em pares."
+                      "misreads": [
+                        {
+                          "value": 2,
+                          "feedback": "Terminado em 2, ele se divide por 2, mas não por 5."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "Terminado em 5, ele se divide por 5, mas sobra 1 na divisão por 2."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "Cabe um algarismo só, de 0 a 9."
+                        }
+                      ],
+                      "explanation": "Só o zero serve: 4.570 é par e termina em 0, então se divide por 2 e por 5."
                     },
                     "representationTools": "math-board"
                   }
@@ -730,7 +821,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Paridade",
+              "topic": "Pares e ímpares",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -766,8 +857,8 @@
       "key": "mo.realizador.paridade.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 111",
-        "description": "Resolver, conferir e explicar uma relação de paridade.",
+        "title": "Complete para dividir por nove",
+        "description": "Pares e ímpares: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -835,10 +926,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é o resto de 17 na divisão por 2?",
+                    "prompt": "Que algarismo completa 52_ para o número se dividir por 9 sem sobrar nada?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Um número se divide por 9 quando a soma dos algarismos dele também se divide.",
+                      "5 + 2 = 7. Quanto falta para a soma chegar a 9?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -846,10 +937,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 1.0,
+                      "value": 2.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Um número ímpar deixa resto um ao ser repartido em pares."
+                      "misreads": [
+                        {
+                          "value": 0,
+                          "feedback": "520 deixa resto 7 na divisão por 9."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "5 + 2 já somam 7. Quanto falta para 9?"
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "A soma fica 5 + 2 + 9 = 16. O 9 não divide 16."
+                        }
+                      ],
+                      "explanation": "5 + 2 + 2 = 9. A soma se divide por 9, e 522 = 9 × 58 também."
                     },
                     "representationTools": "math-board"
                   }
@@ -880,7 +984,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Paridade",
+              "topic": "Pares e ímpares",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -916,8 +1020,8 @@
       "key": "mo.realizador.paridade.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 112",
-        "description": "Resolver, conferir e explicar uma relação de paridade.",
+        "title": "Copos de boca para baixo",
+        "description": "Pares e ímpares: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -985,10 +1089,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é o resto de 9 na divisão por 2?",
+                    "prompt": "Três copos estão de boca para baixo. Em cada jogada você vira dois copos quaisquer. Qual é o menor número de copos que podem ficar para baixo?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Vire dois copos. Quantos ficam para baixo?",
+                      "Ficou 1 para baixo. Virando mais dois, o número vira 1 ou 3. Ele pode ser 0?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -998,8 +1102,21 @@
                     "solution": {
                       "value": 1.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Um número ímpar deixa resto um ao ser repartido em pares."
+                      "misreads": [
+                        {
+                          "value": 0,
+                          "feedback": "Tente mais uma vez. Cada jogada muda sempre dois copos de uma vez."
+                        },
+                        {
+                          "value": 2,
+                          "feedback": "Dá para chegar a menos que dois."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "Já na primeira jogada dois ficam para cima."
+                        }
+                      ],
+                      "explanation": "O número de copos para baixo muda de 2 em 2 ou não muda. Começou em 3, então é sempre ímpar. O menor é 1."
                     },
                     "representationTools": "math-board"
                   }
@@ -1030,7 +1147,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Paridade",
+              "topic": "Pares e ímpares",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1066,8 +1183,8 @@
       "key": "mo.realizador.paridade.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 113",
-        "description": "Resolver, conferir e explicar uma relação de paridade.",
+        "title": "Nove torres ligadas por cabos",
+        "description": "Pares e ímpares: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1135,10 +1252,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é o resto de 11 na divisão por 2?",
+                    "prompt": "Num mapa há 9 torres. De cada torre saem 4 cabos, e cada cabo liga duas torres. Quantos cabos são?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Conte as pontas dos cabos: 9 torres com 4 pontas cada.",
+                      "São 36 pontas. Cada cabo tem 2 pontas."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1146,10 +1263,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 1.0,
+                      "value": 18.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Um número ímpar deixa resto um ao ser repartido em pares."
+                      "misreads": [
+                        {
+                          "value": 9,
+                          "feedback": "Cada torre tem 4 cabos. Conte as pontas deles."
+                        },
+                        {
+                          "value": 13,
+                          "feedback": "Você somou 9 + 4."
+                        },
+                        {
+                          "value": 36,
+                          "feedback": "Cada cabo foi contado duas vezes, uma em cada torre."
+                        }
+                      ],
+                      "explanation": "9 × 4 = 36 pontas. Cada cabo tem 2 pontas: 36 ÷ 2 = 18 cabos."
                     },
                     "representationTools": "math-board"
                   }
@@ -1180,7 +1310,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Paridade",
+              "topic": "Pares e ímpares",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1216,8 +1346,8 @@
       "key": "mo.realizador.equacao.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 114",
-        "description": "Resolver, conferir e explicar uma relação de equacao.",
+        "title": "Três x mais cinco",
+        "description": "Equações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1285,10 +1415,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Resolva 3x+5=23.",
+                    "prompt": "Resolva 3x+5=23. Quanto vale x?",
                     "hints": [
-                      "Diga o domínio e substitua a resposta nas condições originais.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Tire 5 dos dois lados. Quanto vale 3x?",
+                      "3x vale 18. Divida por 3."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1298,8 +1428,17 @@
                     "solution": {
                       "value": 6.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "3x=18; x=6. Conferir na equação inicial."
+                      "misreads": [
+                        {
+                          "value": 18,
+                          "feedback": "18 é o valor de 3x. Falta descobrir um x só."
+                        },
+                        {
+                          "value": 15,
+                          "feedback": "Você subtraiu 3. Para desfazer 3 vezes x, divida por 3."
+                        }
+                      ],
+                      "explanation": "3x = 18; x = 6. Confira: 3 × 6 + 5 = 23."
                     },
                     "representationTools": "math-board"
                   }
@@ -1330,7 +1469,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Equacao",
+              "topic": "Equações",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1366,8 +1505,8 @@
       "key": "mo.realizador.equacao.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 115",
-        "description": "Resolver, conferir e explicar uma relação de equacao.",
+        "title": "Três prestações e uma taxa",
+        "description": "Equações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1435,21 +1574,37 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Resolva 3x+6=15.",
+                    "prompt": "Três prestações iguais e uma taxa de R$ 15 somam R$ 135. De quantos reais é cada prestação?",
                     "hints": [
-                      "Diga o domínio e substitua a resposta nas condições originais.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Tire a taxa do total: 135 − 15.",
+                      "Sobraram R$ 120 para três prestações iguais."
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "acceptedForms": ["integer", "decimal", "fraction"],
+                      "unit": {
+                        "symbol": "reais"
+                      }
                     },
                     "solution": {
-                      "value": 3.0,
+                      "value": 40.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "3x=9; x=3. Conferir na equação inicial."
+                      "misreads": [
+                        {
+                          "value": 45,
+                          "feedback": "Você dividiu 135 por 3. Antes, tire a taxa."
+                        },
+                        {
+                          "value": 50,
+                          "feedback": "Você somou a taxa em vez de tirar."
+                        },
+                        {
+                          "value": 120,
+                          "feedback": "Essas são as três prestações juntas."
+                        }
+                      ],
+                      "explanation": "135 − 15 = 120 e 120 ÷ 3 = R$ 40."
                     },
                     "representationTools": "math-board"
                   }
@@ -1480,7 +1635,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Equacao",
+              "topic": "Equações",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1516,8 +1671,8 @@
       "key": "mo.realizador.equacao.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 116",
-        "description": "Resolver, conferir e explicar uma relação de equacao.",
+        "title": "Tem x dos dois lados",
+        "description": "Equações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1585,10 +1740,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Resolva 3x+2=14.",
+                    "prompt": "Resolva 5x − 7 = 2x + 8. Quanto vale x?",
                     "hints": [
-                      "Diga o domínio e substitua a resposta nas condições originais.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Tire 2x dos dois lados. Quanto x sobra na esquerda?",
+                      "Ficou 3x − 7 = 8. Some 7 aos dois lados."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1596,10 +1751,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 4.0,
+                      "value": 5.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "3x=12; x=4. Conferir na equação inicial."
+                      "misreads": [
+                        {
+                          "value": 1,
+                          "feedback": "O 7 está sendo tirado. Para sair daquele lado, ele soma do outro."
+                        },
+                        {
+                          "value": 15,
+                          "feedback": "Esse é o valor de 3x. Falta dividir por 3."
+                        },
+                        {
+                          "value": 2.14,
+                          "feedback": "Você juntou 5x com 2x. Os dois lados são iguais: tire 2x de cada um."
+                        }
+                      ],
+                      "explanation": "3x = 15, então x = 5. Confira: 5 × 5 − 7 = 18 e 2 × 5 + 8 = 18."
                     },
                     "representationTools": "math-board"
                   }
@@ -1630,7 +1798,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Equacao",
+              "topic": "Equações",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1666,8 +1834,8 @@
       "key": "mo.realizador.equacao.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 117",
-        "description": "Resolver, conferir e explicar uma relação de equacao.",
+        "title": "Um número sem a quarta parte",
+        "description": "Equações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1735,10 +1903,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Resolva 3x+3=18.",
+                    "prompt": "Um número menos a quarta parte dele dá 36. Qual é o número?",
                     "hints": [
-                      "Diga o domínio e substitua a resposta nas condições originais.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Se sai uma parte de 4, quantas partes sobram?",
+                      "36 são 3 partes iguais. Quanto vale cada uma? Depois monte as 4."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1746,10 +1914,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 5.0,
+                      "value": 48.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "3x=15; x=5. Conferir na equação inicial."
+                      "misreads": [
+                        {
+                          "value": 12,
+                          "feedback": "Essa é a quarta parte do número."
+                        },
+                        {
+                          "value": 27,
+                          "feedback": "Você tirou a quarta parte de 36. O número é maior que 36."
+                        },
+                        {
+                          "value": 45,
+                          "feedback": "Você somou a quarta parte de 36. É a quarta parte do número que você procura."
+                        },
+                        {
+                          "value": 144,
+                          "feedback": "Você multiplicou 36 por 4. 36 são três quartos do número."
+                        }
+                      ],
+                      "explanation": "36 são 3 partes, então cada parte vale 12. O número tem 4 partes: 48."
                     },
                     "representationTools": "math-board"
                   }
@@ -1780,7 +1965,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Equacao",
+              "topic": "Equações",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1816,8 +2001,8 @@
       "key": "mo.realizador.potencias.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 118",
-        "description": "Resolver, conferir e explicar uma relação de potencias.",
+        "title": "Dois à quinta",
+        "description": "Potências e raízes: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1887,8 +2072,8 @@
                     "version": 1,
                     "prompt": "Quanto vale 2 elevado a 5?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "O 5 diz quantas vezes o 2 aparece na multiplicação.",
+                      "Faça 2 × 2 × 2 × 2 × 2, uma multiplicação de cada vez."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1898,8 +2083,21 @@
                     "solution": {
                       "value": 32.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Multiplique 5 fatores iguais a dois: 32."
+                      "misreads": [
+                        {
+                          "value": 10,
+                          "feedback": "Você multiplicou 2 por 5. Aqui o 2 se repete 5 vezes na multiplicação."
+                        },
+                        {
+                          "value": 25,
+                          "feedback": "Você repetiu o 5. O número que se repete é o 2."
+                        },
+                        {
+                          "value": 16,
+                          "feedback": "Faltou multiplicar por 2 mais uma vez."
+                        }
+                      ],
+                      "explanation": "2 × 2 × 2 × 2 × 2 = 32."
                     },
                     "representationTools": "math-board"
                   }
@@ -1930,7 +2128,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Potencias",
+              "topic": "Potências e raízes",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1966,8 +2164,8 @@
       "key": "mo.realizador.potencias.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 119",
-        "description": "Resolver, conferir e explicar uma relação de potencias.",
+        "title": "Cada um avisa mais três",
+        "description": "Potências e raízes: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2035,10 +2233,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Quanto vale 2 elevado a 6?",
+                    "prompt": "Uma pessoa manda uma mensagem para 3 pessoas novas. Cada uma delas manda para mais 3, e assim por diante. Quantas pessoas novas recebem na quarta rodada?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Na primeira rodada são 3. Na segunda, 3 × 3.",
+                      "Na terceira são 27. Multiplique por 3 mais uma vez."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2046,10 +2244,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 64.0,
+                      "value": 81.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Multiplique 6 fatores iguais a dois: 64."
+                      "misreads": [
+                        {
+                          "value": 12,
+                          "feedback": "Você somou 3 + 3 + 3 + 3. Cada pessoa manda para outras 3."
+                        },
+                        {
+                          "value": 27,
+                          "feedback": "Essa é a terceira rodada."
+                        },
+                        {
+                          "value": 64,
+                          "feedback": "Você fez 4 × 4 × 4. São 4 rodadas, cada uma vezes 3."
+                        },
+                        {
+                          "value": 120,
+                          "feedback": "Essas são todas as rodadas juntas."
+                        }
+                      ],
+                      "explanation": "3 × 3 × 3 × 3 = 81."
                     },
                     "representationTools": "math-board"
                   }
@@ -2080,7 +2295,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Potencias",
+              "topic": "Potências e raízes",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2116,8 +2331,8 @@
       "key": "mo.realizador.potencias.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 120",
-        "description": "Resolver, conferir e explicar uma relação de potencias.",
+        "title": "Potências de dois multiplicadas",
+        "description": "Potências e raízes: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2185,10 +2400,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Quanto vale 2 elevado a 2?",
+                    "prompt": "2³ × 2⁴ = 2ⁿ. Quanto vale n?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "2³ é 2 × 2 × 2. E 2⁴, quantos 2 tem?",
+                      "São três 2 num grupo e quatro no outro. Quantos ao todo?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2196,10 +2411,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 4.0,
+                      "value": 7.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Multiplique 2 fatores iguais a dois: 4."
+                      "misreads": [
+                        {
+                          "value": 1,
+                          "feedback": "Você fez 4 − 3. Os dois grupos de 2 se juntam."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "Você multiplicou 3 por 4. Conte quantos 2 aparecem na conta."
+                        },
+                        {
+                          "value": 128,
+                          "feedback": "Esse é o resultado da conta. A pergunta pede o expoente."
+                        }
+                      ],
+                      "explanation": "São 3 + 4 = 7 fatores iguais a 2. Então n = 7."
                     },
                     "representationTools": "math-board"
                   }
@@ -2230,7 +2458,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Potencias",
+              "topic": "Potências e raízes",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2266,8 +2494,8 @@
       "key": "mo.realizador.potencias.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 121",
-        "description": "Resolver, conferir e explicar uma relação de potencias.",
+        "title": "Do Sol até a Terra",
+        "description": "Potências e raízes: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2335,10 +2563,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Quanto vale 2 elevado a 3?",
+                    "prompt": "O Sol fica a uns 150.000.000 km da Terra. Isso se escreve 1,5 × 10ⁿ. Quanto vale n?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Cada vez que se multiplica por 10, a vírgula anda uma casa para a direita.",
+                      "De 1,5 até 15 é uma casa. Depois ainda há sete zeros."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2348,8 +2576,21 @@
                     "solution": {
                       "value": 8.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Multiplique 3 fatores iguais a dois: 8."
+                      "misreads": [
+                        {
+                          "value": 7,
+                          "feedback": "Você contou só os zeros. A vírgula também passa pelo 5."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "Conte de novo as casas: 1,5 → 15 → 150…"
+                        },
+                        {
+                          "value": 1.5,
+                          "feedback": "Esse é o número da frente."
+                        }
+                      ],
+                      "explanation": "A vírgula anda 8 casas de 1,5 até 150.000.000: n = 8."
                     },
                     "representationTools": "math-board"
                   }
@@ -2380,7 +2621,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Potencias",
+              "topic": "Potências e raízes",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2416,8 +2657,8 @@
       "key": "mo.realizador.angulos.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 122",
-        "description": "Resolver, conferir e explicar uma relação de angulos.",
+        "title": "Três ângulos, só dois medidos",
+        "description": "Ângulos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2485,10 +2726,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um triângulo tem ângulos de 35° e 55°. Quanto mede o terceiro?",
+                    "prompt": "Um triângulo tem ângulos de 40° e 65°. Quanto mede o terceiro?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Os três ângulos de um triângulo somam 180°. Some os dois que você conhece.",
+                      "40 + 65 = 105. Quanto falta para 180?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2499,48 +2740,25 @@
                       }
                     },
                     "solution": {
-                      "value": 90.0,
+                      "value": 75.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "A soma dos dois é 90°; 180°−90°=90°."
-                    },
-                    "representationTools": "math-board",
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "Observe e mostre sua ideia",
-                      "description": "Um triângulo tem ângulos de 35° e 55°. Quanto mede o terceiro?",
-                      "width": 800,
-                      "height": 440,
-                      "elements": [
+                      "misreads": [
                         {
-                          "shape": "polygon",
-                          "points": [[120, 335], [650, 335], [500, 70]],
-                          "color": "teal",
-                          "outline": true
+                          "value": 85,
+                          "feedback": "Confira: 40 + 65 + 85 passa de 180."
                         },
                         {
-                          "shape": "text",
-                          "origin": [165, 310],
-                          "text": "35°",
-                          "size": 30,
-                          "color": "ink"
+                          "value": 105,
+                          "feedback": "Essa é a soma dos dois ângulos. Falta tirar de 180°."
                         },
                         {
-                          "shape": "text",
-                          "origin": [545, 310],
-                          "text": "55°",
-                          "size": 30,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [480, 125],
-                          "text": "?",
-                          "size": 35,
-                          "color": "ink"
+                          "value": 255,
+                          "feedback": "Num triângulo, os ângulos somam 180°, não 360°."
                         }
-                      ]
-                    }
+                      ],
+                      "explanation": "40 + 65 = 105. 180 − 105 = 75°."
+                    },
+                    "representationTools": "math-board"
                   }
                 },
                 "learning": {
@@ -2569,7 +2787,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Angulos",
+              "topic": "Ângulos",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2605,8 +2823,8 @@
       "key": "mo.realizador.angulos.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 123",
-        "description": "Resolver, conferir e explicar uma relação de angulos.",
+        "title": "Dois lados iguais e 40 graus",
+        "description": "Ângulos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2674,10 +2892,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um triângulo tem ângulos de 36° e 54°. Quanto mede o terceiro?",
+                    "prompt": "Um triângulo tem dois lados iguais. O ângulo entre eles mede 40°. Quantos graus mede cada um dos outros dois ângulos?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Os três ângulos somam 180°. Tire os 40°.",
+                      "Sobram 140° para dois ângulos iguais."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2688,48 +2906,25 @@
                       }
                     },
                     "solution": {
-                      "value": 90.0,
+                      "value": 70.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "A soma dos dois é 90°; 180°−90°=90°."
-                    },
-                    "representationTools": "math-board",
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "Observe e mostre sua ideia",
-                      "description": "Um triângulo tem ângulos de 36° e 54°. Quanto mede o terceiro?",
-                      "width": 800,
-                      "height": 440,
-                      "elements": [
+                      "misreads": [
                         {
-                          "shape": "polygon",
-                          "points": [[120, 335], [650, 335], [500, 70]],
-                          "color": "teal",
-                          "outline": true
+                          "value": 40,
+                          "feedback": "O ângulo de 40° é o que fica entre os lados iguais."
                         },
                         {
-                          "shape": "text",
-                          "origin": [165, 310],
-                          "text": "36°",
-                          "size": 30,
-                          "color": "ink"
+                          "value": 100,
+                          "feedback": "Você tirou 40 duas vezes. Só um ângulo mede 40°."
                         },
                         {
-                          "shape": "text",
-                          "origin": [545, 310],
-                          "text": "54°",
-                          "size": 30,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [480, 125],
-                          "text": "?",
-                          "size": 35,
-                          "color": "ink"
+                          "value": 140,
+                          "feedback": "Esses são os dois juntos. Eles são iguais."
                         }
-                      ]
-                    }
+                      ],
+                      "explanation": "180 − 40 = 140 e 140 ÷ 2 = 70°."
+                    },
+                    "representationTools": "math-board"
                   }
                 },
                 "learning": {
@@ -2758,7 +2953,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Angulos",
+              "topic": "Ângulos",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2794,8 +2989,8 @@
       "key": "mo.realizador.angulos.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 124",
-        "description": "Resolver, conferir e explicar uma relação de angulos.",
+        "title": "Duas ruas que se cruzam",
+        "description": "Ângulos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2863,10 +3058,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um triângulo tem ângulos de 32° e 58°. Quanto mede o terceiro?",
+                    "prompt": "Duas ruas retas se cruzam. Um dos ângulos mede 125°. Quantos graus mede o ângulo ao lado dele?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Os dois ângulos, um ao lado do outro, formam uma linha reta. Quantos graus ela tem?",
+                      "Uma linha reta tem 180°. Quanto falta de 125 até 180?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2877,48 +3072,25 @@
                       }
                     },
                     "solution": {
-                      "value": 90.0,
+                      "value": 55.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "A soma dos dois é 90°; 180°−90°=90°."
-                    },
-                    "representationTools": "math-board",
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "Observe e mostre sua ideia",
-                      "description": "Um triângulo tem ângulos de 32° e 58°. Quanto mede o terceiro?",
-                      "width": 800,
-                      "height": 440,
-                      "elements": [
+                      "misreads": [
                         {
-                          "shape": "polygon",
-                          "points": [[120, 335], [650, 335], [500, 70]],
-                          "color": "teal",
-                          "outline": true
+                          "value": 65,
+                          "feedback": "Confira: 125 + 65 passa de 180."
                         },
                         {
-                          "shape": "text",
-                          "origin": [165, 310],
-                          "text": "32°",
-                          "size": 30,
-                          "color": "ink"
+                          "value": 125,
+                          "feedback": "Esse é o ângulo do outro lado do cruzamento, em frente."
                         },
                         {
-                          "shape": "text",
-                          "origin": [545, 310],
-                          "text": "58°",
-                          "size": 30,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [480, 125],
-                          "text": "?",
-                          "size": 35,
-                          "color": "ink"
+                          "value": 235,
+                          "feedback": "Os dois juntos formam meia volta, não a volta inteira."
                         }
-                      ]
-                    }
+                      ],
+                      "explanation": "Os dois formam uma linha reta: 180 − 125 = 55°."
+                    },
+                    "representationTools": "math-board"
                   }
                 },
                 "learning": {
@@ -2947,7 +3119,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Angulos",
+              "topic": "Ângulos",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2983,8 +3155,8 @@
       "key": "mo.realizador.angulos.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 125",
-        "description": "Resolver, conferir e explicar uma relação de angulos.",
+        "title": "Ponteiros às quatro em ponto",
+        "description": "Ângulos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3052,10 +3224,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um triângulo tem ângulos de 33° e 57°. Quanto mede o terceiro?",
+                    "prompt": "Um relógio marca 4 horas em ponto. Quantos graus tem o menor ângulo entre os ponteiros?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "A volta inteira tem 360° e 12 números. Quantos graus há entre dois números seguidos?",
+                      "São 30° de um número ao outro. Do 12 ao 4 são 4 espaços."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3066,48 +3238,29 @@
                       }
                     },
                     "solution": {
-                      "value": 90.0,
+                      "value": 120.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "A soma dos dois é 90°; 180°−90°=90°."
-                    },
-                    "representationTools": "math-board",
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "Observe e mostre sua ideia",
-                      "description": "Um triângulo tem ângulos de 33° e 57°. Quanto mede o terceiro?",
-                      "width": 800,
-                      "height": 440,
-                      "elements": [
+                      "misreads": [
                         {
-                          "shape": "polygon",
-                          "points": [[120, 335], [650, 335], [500, 70]],
-                          "color": "teal",
-                          "outline": true
+                          "value": 4,
+                          "feedback": "Conte os graus entre um número e outro."
                         },
                         {
-                          "shape": "text",
-                          "origin": [165, 310],
-                          "text": "33°",
-                          "size": 30,
-                          "color": "ink"
+                          "value": 20,
+                          "feedback": "Entre um número e o seguinte há 30°, não 5°."
                         },
                         {
-                          "shape": "text",
-                          "origin": [545, 310],
-                          "text": "57°",
-                          "size": 30,
-                          "color": "ink"
+                          "value": 90,
+                          "feedback": "Isso acontece às 3 horas."
                         },
                         {
-                          "shape": "text",
-                          "origin": [480, 125],
-                          "text": "?",
-                          "size": 35,
-                          "color": "ink"
+                          "value": 240,
+                          "feedback": "Esse é o ângulo maior, pelo outro lado."
                         }
-                      ]
-                    }
+                      ],
+                      "explanation": "Cada espaço tem 360 ÷ 12 = 30°. Do 12 ao 4 são 4 espaços: 120°."
+                    },
+                    "representationTools": "math-board"
                   }
                 },
                 "learning": {
@@ -3136,7 +3289,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Angulos",
+              "topic": "Ângulos",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -3172,8 +3325,8 @@
       "key": "mo.realizador.circulo.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 126",
-        "description": "Resolver, conferir e explicar uma relação de circulo.",
+        "title": "Quantos pi tem o círculo?",
+        "description": "Círculo e circunferência: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3241,10 +3394,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é a área dividida por π de um círculo de raio 5?",
+                    "prompt": "A área de um círculo é π × raio × raio. Com raio 5, que número fica multiplicando o π?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Na conta da área, o raio aparece duas vezes na multiplicação.",
+                      "Faça 5 × 5. O π fica de fora."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3254,14 +3407,27 @@
                     "solution": {
                       "value": 25.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "A=πr²=25π."
+                      "misreads": [
+                        {
+                          "value": 10,
+                          "feedback": "Você dobrou o raio. A conta é raio × raio."
+                        },
+                        {
+                          "value": 78.5,
+                          "feedback": "Você já multiplicou por π. A pergunta pede antes disso: só raio × raio."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "5 é o raio. Falta multiplicar por ele mesmo."
+                        }
+                      ],
+                      "explanation": "5 × 5 = 25. A área é 25π."
                     },
                     "representationTools": "math-board",
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe e mostre sua ideia",
-                      "description": "Qual é a área dividida por π de um círculo de raio 5?",
+                      "description": "A área de um círculo é π × raio × raio. Com raio 5, que número fica multiplicando o π?",
                       "width": 800,
                       "height": 440,
                       "elements": [
@@ -3315,7 +3481,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Circulo",
+              "topic": "Círculo e circunferência",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -3351,8 +3517,8 @@
       "key": "mo.realizador.circulo.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 127",
-        "description": "Resolver, conferir e explicar uma relação de circulo.",
+        "title": "Quanto anda uma roda?",
+        "description": "Círculo e circunferência: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3420,52 +3586,43 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é a área dividida por π de um círculo de raio 6?",
+                    "prompt": "Uma roda tem raio de 30 cm. Use π = 3,14. Quantos centímetros ela anda em uma volta completa?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Em uma volta, a roda anda o tamanho do contorno dela: 2 × π × raio.",
+                      "2 × 30 = 60. Multiplique por 3,14."
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "acceptedForms": ["integer", "decimal", "fraction"],
+                      "unit": {
+                        "symbol": "cm"
+                      }
                     },
                     "solution": {
-                      "value": 36.0,
+                      "value": 188.4,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "A=πr²=36π."
-                    },
-                    "representationTools": "math-board",
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "Observe e mostre sua ideia",
-                      "description": "Qual é a área dividida por π de um círculo de raio 6?",
-                      "width": 800,
-                      "height": 440,
-                      "elements": [
+                      "misreads": [
                         {
-                          "shape": "circle",
-                          "center": [370, 220],
-                          "radius": 160,
-                          "color": "teal",
-                          "outline": true
+                          "value": 60,
+                          "feedback": "Esse é o diâmetro. Falta multiplicar por π."
                         },
                         {
-                          "shape": "line",
-                          "points": [[370, 220], [530, 220]],
-                          "color": "blue",
-                          "dashed": false
+                          "value": 2826,
+                          "feedback": "Essa é a área. A volta é o contorno."
                         },
                         {
-                          "shape": "text",
-                          "origin": [410, 205],
-                          "text": "r = 6",
-                          "size": 29,
-                          "color": "ink"
+                          "value": 94.2,
+                          "feedback": "Você usou o raio uma vez só. O contorno é 2 × π × raio."
+                        },
+                        {
+                          "value": 376.8,
+                          "feedback": "O raio entra duas vezes, não quatro."
                         }
-                      ]
-                    }
+                      ],
+                      "explanation": "2 × 3,14 × 30 = 188,4 cm."
+                    },
+                    "representationTools": "math-board"
                   }
                 },
                 "learning": {
@@ -3494,7 +3651,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Circulo",
+              "topic": "Círculo e circunferência",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -3530,8 +3687,8 @@
       "key": "mo.realizador.circulo.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 128",
-        "description": "Resolver, conferir e explicar uma relação de circulo.",
+        "title": "Pizza medida pelo diâmetro",
+        "description": "Círculo e circunferência: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3599,10 +3756,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é a área dividida por π de um círculo de raio 2?",
+                    "prompt": "Uma pizza tem diâmetro de 40 cm. A área de um círculo é π × raio × raio. Que número fica multiplicando o π?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "O diâmetro atravessa o círculo inteiro. Qual é o raio?",
+                      "O raio é 20. Faça 20 × 20."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3610,41 +3767,29 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 4.0,
+                      "value": 400.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "A=πr²=4π."
-                    },
-                    "representationTools": "math-board",
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "Observe e mostre sua ideia",
-                      "description": "Qual é a área dividida por π de um círculo de raio 2?",
-                      "width": 800,
-                      "height": 440,
-                      "elements": [
+                      "misreads": [
                         {
-                          "shape": "circle",
-                          "center": [370, 220],
-                          "radius": 160,
-                          "color": "teal",
-                          "outline": true
+                          "value": 20,
+                          "feedback": "Esse é o raio. Falta multiplicar por ele mesmo."
                         },
                         {
-                          "shape": "line",
-                          "points": [[370, 220], [530, 220]],
-                          "color": "blue",
-                          "dashed": false
+                          "value": 40,
+                          "feedback": "Você somou 20 + 20. A conta é de vezes."
                         },
                         {
-                          "shape": "text",
-                          "origin": [410, 205],
-                          "text": "r = 2",
-                          "size": 29,
-                          "color": "ink"
+                          "value": 80,
+                          "feedback": "O raio entra vezes ele mesmo, não vezes 4."
+                        },
+                        {
+                          "value": 1600,
+                          "feedback": "Você usou o diâmetro. O raio é a metade dele."
                         }
-                      ]
-                    }
+                      ],
+                      "explanation": "O raio é 20 cm. 20 × 20 = 400, então a área é 400π cm²."
+                    },
+                    "representationTools": "math-board"
                   }
                 },
                 "learning": {
@@ -3673,7 +3818,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Circulo",
+              "topic": "Círculo e circunferência",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -3709,8 +3854,8 @@
       "key": "mo.realizador.circulo.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 129",
-        "description": "Resolver, conferir e explicar uma relação de circulo.",
+        "title": "Disco com furo no centro",
+        "description": "Círculo e circunferência: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3778,10 +3923,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é a área dividida por π de um círculo de raio 3?",
+                    "prompt": "Um disco de raio 6 cm tem um furo redondo no centro, de raio 3 cm. A área que sobra é um número vezes π. Que número é esse?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Ache o número do disco inteiro: 6 × 6. Depois o do furo: 3 × 3.",
+                      "São 36 e 9. O furo sai do disco."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3789,41 +3934,29 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 9.0,
+                      "value": 27.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "A=πr²=9π."
-                    },
-                    "representationTools": "math-board",
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "Observe e mostre sua ideia",
-                      "description": "Qual é a área dividida por π de um círculo de raio 3?",
-                      "width": 800,
-                      "height": 440,
-                      "elements": [
+                      "misreads": [
                         {
-                          "shape": "circle",
-                          "center": [370, 220],
-                          "radius": 160,
-                          "color": "teal",
-                          "outline": true
+                          "value": 3,
+                          "feedback": "Essa é a diferença dos raios."
                         },
                         {
-                          "shape": "line",
-                          "points": [[370, 220], [530, 220]],
-                          "color": "blue",
-                          "dashed": false
+                          "value": 9,
+                          "feedback": "Você tirou os raios antes: (6 − 3) × (6 − 3). Faça a área de cada círculo."
                         },
                         {
-                          "shape": "text",
-                          "origin": [410, 205],
-                          "text": "r = 3",
-                          "size": 29,
-                          "color": "ink"
+                          "value": 36,
+                          "feedback": "Essa é a área do disco sem furo."
+                        },
+                        {
+                          "value": 45,
+                          "feedback": "Você somou as áreas. O furo sai."
                         }
-                      ]
-                    }
+                      ],
+                      "explanation": "36π − 9π = 27π cm²."
+                    },
+                    "representationTools": "math-board"
                   }
                 },
                 "learning": {
@@ -3852,7 +3985,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Circulo",
+              "topic": "Círculo e circunferência",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -3888,8 +4021,8 @@
       "key": "mo.realizador.coordenadas.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 130",
-        "description": "Resolver, conferir e explicar uma relação de coordenadas.",
+        "title": "Três casas para a direita",
+        "description": "Coordenadas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3957,10 +4090,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O ponto (5,6) anda três unidades para a direita. Qual fica sendo sua coordenada horizontal?",
+                    "prompt": "O ponto (5,6) anda três casas para a direita. Qual é a nova coordenada horizontal (x)?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "No par (5,6), o primeiro número diz a posição na horizontal.",
+                      "Ande 3 casas para a direita a partir do 5."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3970,14 +4103,27 @@
                     "solution": {
                       "value": 8.0,
                       "tolerance": 0,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 5,
+                          "feedback": "5 é o lugar de partida. Falta andar três casas."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "Você mudou a altura. Para a direita, muda o primeiro número."
+                        },
+                        {
+                          "value": 2,
+                          "feedback": "Você andou para a esquerda. Para a direita, o x aumenta."
+                        }
+                      ],
                       "explanation": "Apenas x aumenta três: x=8."
                     },
                     "representationTools": "math-board",
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe e mostre sua ideia",
-                      "description": "O ponto (5,6) anda três unidades para a direita. Qual fica sendo sua coordenada horizontal?",
+                      "description": "O ponto (5,6) anda três casas para a direita. Qual é a nova coordenada horizontal (x)?",
                       "width": 800,
                       "height": 440,
                       "elements": [
@@ -4086,8 +4232,8 @@
       "key": "mo.realizador.coordenadas.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 131",
-        "description": "Resolver, conferir e explicar uma relação de coordenadas.",
+        "title": "Reflexo no espelho d’água",
+        "description": "Coordenadas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4155,10 +4301,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O ponto (6,3) anda três unidades para a direita. Qual fica sendo sua coordenada horizontal?",
+                    "prompt": "O ponto (2, 5) é refletido no eixo horizontal, como num espelho d’água. Qual é a nova coordenada vertical (y)?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "O ponto está 5 acima do eixo. O reflexo fica à mesma distância, para baixo.",
+                      "Conte 5 casas abaixo do zero."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4166,60 +4312,29 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 9.0,
+                      "value": -5.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Apenas x aumenta três: x=9."
-                    },
-                    "representationTools": "math-board",
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "Observe e mostre sua ideia",
-                      "description": "O ponto (6,3) anda três unidades para a direita. Qual fica sendo sua coordenada horizontal?",
-                      "width": 800,
-                      "height": 440,
-                      "elements": [
+                      "misreads": [
                         {
-                          "shape": "line",
-                          "points": [[110, 355], [710, 355]],
-                          "color": "ink",
-                          "dashed": false
+                          "value": 0,
+                          "feedback": "O eixo está no zero, mas o reflexo fica além dele."
                         },
                         {
-                          "shape": "line",
-                          "points": [[110, 355], [110, 55]],
-                          "color": "ink",
-                          "dashed": false
+                          "value": 2,
+                          "feedback": "Esse é o x. Ele não muda."
                         },
                         {
-                          "shape": "circle",
-                          "center": [380, 250],
-                          "radius": 10,
-                          "color": "blue",
-                          "outline": false
+                          "value": 5,
+                          "feedback": "O reflexo fica do outro lado do eixo, abaixo dele."
                         },
                         {
-                          "shape": "text",
-                          "origin": [390, 237],
-                          "text": "(6; 3)",
-                          "size": 24,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "line",
-                          "points": [[380, 250], [515, 250]],
-                          "color": "amber",
-                          "dashed": false
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [285, 410],
-                          "text": "Três unidades para a direita",
-                          "size": 28,
-                          "color": "ink"
+                          "value": -2,
+                          "feedback": "O espelho muda a altura. O x continua igual."
                         }
-                      ]
-                    }
+                      ],
+                      "explanation": "O x não muda. A altura 5 vira −5: o reflexo é (2, −5)."
+                    },
+                    "representationTools": "math-board"
                   }
                 },
                 "learning": {
@@ -4284,8 +4399,8 @@
       "key": "mo.realizador.coordenadas.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 132",
-        "description": "Resolver, conferir e explicar uma relação de coordenadas.",
+        "title": "Bem no meio das lojas",
+        "description": "Coordenadas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4353,10 +4468,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O ponto (2,4) anda três unidades para a direita. Qual fica sendo sua coordenada horizontal?",
+                    "prompt": "Uma loja fica no ponto (2, 3) e outra no ponto (8, 3). Qual é o x do ponto que fica bem no meio das duas?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Qual é a distância entre as duas lojas? Vá de 2 até 8.",
+                      "São 6 casas. Ande metade delas a partir do 2."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4366,58 +4481,27 @@
                     "solution": {
                       "value": 5.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Apenas x aumenta três: x=5."
-                    },
-                    "representationTools": "math-board",
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "Observe e mostre sua ideia",
-                      "description": "O ponto (2,4) anda três unidades para a direita. Qual fica sendo sua coordenada horizontal?",
-                      "width": 800,
-                      "height": 440,
-                      "elements": [
+                      "misreads": [
                         {
-                          "shape": "line",
-                          "points": [[110, 355], [710, 355]],
-                          "color": "ink",
-                          "dashed": false
+                          "value": 3,
+                          "feedback": "Essa é metade da distância. Some à posição da primeira loja."
                         },
                         {
-                          "shape": "line",
-                          "points": [[110, 355], [110, 55]],
-                          "color": "ink",
-                          "dashed": false
+                          "value": 4,
+                          "feedback": "Conte: de 2 a 4 há 2 casas, de 4 a 8 há 4."
                         },
                         {
-                          "shape": "circle",
-                          "center": [200, 215],
-                          "radius": 10,
-                          "color": "blue",
-                          "outline": false
+                          "value": 6,
+                          "feedback": "Essa é a distância entre as lojas."
                         },
                         {
-                          "shape": "text",
-                          "origin": [210, 202],
-                          "text": "(2; 4)",
-                          "size": 24,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "line",
-                          "points": [[200, 215], [335, 215]],
-                          "color": "amber",
-                          "dashed": false
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [285, 410],
-                          "text": "Três unidades para a direita",
-                          "size": 28,
-                          "color": "ink"
+                          "value": 10,
+                          "feedback": "Você somou 2 + 8. Falta dividir por 2."
                         }
-                      ]
-                    }
+                      ],
+                      "explanation": "(2 + 8) ÷ 2 = 5. O ponto (5, 3) fica a 3 casas de cada loja."
+                    },
+                    "representationTools": "math-board"
                   }
                 },
                 "learning": {
@@ -4482,8 +4566,8 @@
       "key": "mo.realizador.coordenadas.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 133",
-        "description": "Resolver, conferir e explicar uma relação de coordenadas.",
+        "title": "Entrega pelo caminho mais curto",
+        "description": "Coordenadas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4551,10 +4635,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O ponto (3,5) anda três unidades para a direita. Qual fica sendo sua coordenada horizontal?",
+                    "prompt": "Um entregador vai do ponto (1, 2) ao (4, 6) andando só na horizontal e na vertical. Quantos quarteirões ele anda no caminho mais curto?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quantos quarteirões ele anda na horizontal, de 1 até 4?",
+                      "São 3 na horizontal. E na vertical, de 2 até 6?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4562,60 +4646,29 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 6.0,
+                      "value": 7.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Apenas x aumenta três: x=6."
-                    },
-                    "representationTools": "math-board",
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "Observe e mostre sua ideia",
-                      "description": "O ponto (3,5) anda três unidades para a direita. Qual fica sendo sua coordenada horizontal?",
-                      "width": 800,
-                      "height": 440,
-                      "elements": [
+                      "misreads": [
                         {
-                          "shape": "line",
-                          "points": [[110, 355], [710, 355]],
-                          "color": "ink",
-                          "dashed": false
+                          "value": 3,
+                          "feedback": "Falta a parte na vertical."
                         },
                         {
-                          "shape": "line",
-                          "points": [[110, 355], [110, 55]],
-                          "color": "ink",
-                          "dashed": false
+                          "value": 4,
+                          "feedback": "Falta a parte na horizontal."
                         },
                         {
-                          "shape": "circle",
-                          "center": [245, 180],
-                          "radius": 10,
-                          "color": "blue",
-                          "outline": false
+                          "value": 5,
+                          "feedback": "Essa é a distância em linha reta. Ele não atravessa os quarteirões."
                         },
                         {
-                          "shape": "text",
-                          "origin": [255, 167],
-                          "text": "(3; 5)",
-                          "size": 24,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "line",
-                          "points": [[245, 180], [380, 180]],
-                          "color": "amber",
-                          "dashed": false
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [285, 410],
-                          "text": "Três unidades para a direita",
-                          "size": 28,
-                          "color": "ink"
+                          "value": 10,
+                          "feedback": "Você somou 4 + 6. Ele não sai do zero."
                         }
-                      ]
-                    }
+                      ],
+                      "explanation": "4 − 1 = 3 na horizontal e 6 − 2 = 4 na vertical. Ao todo, 7 quarteirões."
+                    },
+                    "representationTools": "math-board"
                   }
                 },
                 "learning": {
@@ -4680,8 +4733,8 @@
       "key": "mo.realizador.probabilidade.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 134",
-        "description": "Resolver, conferir e explicar uma relação de probabilidade.",
+        "title": "Com prêmio ou sem prêmio",
+        "description": "Probabilidade: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4749,10 +4802,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma urna tem 5 peças A e 6 peças B, todas com igual chance de retirada. Qual é a chance de A, como fração?",
+                    "prompt": "Um sorteio tem 5 cupons com prêmio e 6 sem prêmio. Todos têm a mesma chance. Qual é a chance de sair um com prêmio? Responda em fração.",
                     "hints": [
-                      "Defina os resultados possíveis e confira se têm a mesma chance.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Conte todos os cupons: 5 + 6.",
+                      "São 11 cupons, e 5 têm prêmio. Escreva os com prêmio sobre o total."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4762,8 +4815,21 @@
                     "solution": {
                       "value": 0.45454545454545453,
                       "tolerance": 1e-9,
-                      "misreads": [],
-                      "explanation": "Casos favoráveis=5; possíveis=11; chance=5/11."
+                      "misreads": [
+                        {
+                          "value": 0.8333333333333334,
+                          "feedback": "Você comparou os cupons com prêmio e os sem prêmio. Embaixo vai o total de cupons."
+                        },
+                        {
+                          "value": 0.5454545454545454,
+                          "feedback": "Essa é a chance de sair um cupom sem prêmio."
+                        },
+                        {
+                          "value": 0.09090909090909091,
+                          "feedback": "Essa é a chance de um cupom só. São 5 com prêmio."
+                        }
+                      ],
+                      "explanation": "São 11 cupons, e 5 têm prêmio: 5/11."
                     },
                     "representationTools": "math-board"
                   }
@@ -4830,8 +4896,8 @@
       "key": "mo.realizador.probabilidade.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 135",
-        "description": "Resolver, conferir e explicar uma relação de probabilidade.",
+        "title": "Um prêmio a cada quatro",
+        "description": "Probabilidade: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4899,10 +4965,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma urna tem 6 peças A e 3 peças B, todas com igual chance de retirada. Qual é a chance de A, como fração?",
+                    "prompt": "Um sorteio tem 20 cupons. A chance de sair um com prêmio é de 1 em cada 4. Quantos cupons têm prêmio?",
                     "hints": [
-                      "Defina os resultados possíveis e confira se têm a mesma chance.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Separe os 20 cupons em grupos de 4. Quantos grupos dão?",
+                      "São 5 grupos. Em cada grupo, quantos têm prêmio?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4910,10 +4976,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 0.6666666666666666,
+                      "value": 5.0,
                       "tolerance": 1e-9,
-                      "misreads": [],
-                      "explanation": "Casos favoráveis=6; possíveis=9; chance=6/9."
+                      "misreads": [
+                        {
+                          "value": 4,
+                          "feedback": "É 1 em cada 4. Quantos grupos de 4 há em 20?"
+                        },
+                        {
+                          "value": 15,
+                          "feedback": "Esses são os cupons sem prêmio."
+                        },
+                        {
+                          "value": 16,
+                          "feedback": "Você tirou 4 de 20. A chance é uma parte do total."
+                        },
+                        {
+                          "value": 80,
+                          "feedback": "Você multiplicou. Só há 20 cupons."
+                        }
+                      ],
+                      "explanation": "20 ÷ 4 = 5 grupos. Cada um tem 1 cupom com prêmio: 5 ao todo."
                     },
                     "representationTools": "math-board"
                   }
@@ -4980,8 +5063,8 @@
       "key": "mo.realizador.probabilidade.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 136",
-        "description": "Resolver, conferir e explicar uma relação de probabilidade.",
+        "title": "Saiu par, será o seis?",
+        "description": "Probabilidade: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5049,10 +5132,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma urna tem 2 peças A e 4 peças B, todas com igual chance de retirada. Qual é a chance de A, como fração?",
+                    "prompt": "Um dado comum foi lançado e saiu um número par. Qual é a chance de ter saído o 6? Responda em fração.",
                     "hints": [
-                      "Defina os resultados possíveis e confira se têm a mesma chance.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Risque os ímpares. Quais resultados ainda são possíveis?",
+                      "Sobram 2, 4 e 6. Em quantos deles saiu o 6?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5062,8 +5145,21 @@
                     "solution": {
                       "value": 0.3333333333333333,
                       "tolerance": 1e-9,
-                      "misreads": [],
-                      "explanation": "Casos favoráveis=2; possíveis=6; chance=2/6."
+                      "misreads": [
+                        {
+                          "value": 0.16666666666666666,
+                          "feedback": "Essa é a chance sem a pista. Você já sabe que saiu um par."
+                        },
+                        {
+                          "value": 0.5,
+                          "feedback": "Essa é a chance de sair um par."
+                        },
+                        {
+                          "value": 0.6666666666666666,
+                          "feedback": "Essa é a chance de não ser o 6."
+                        }
+                      ],
+                      "explanation": "Com a pista de par, sobram 2, 4 e 6. O 6 é um dos três: 1/3."
                     },
                     "representationTools": "math-board"
                   }
@@ -5130,8 +5226,8 @@
       "key": "mo.realizador.probabilidade.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 137",
-        "description": "Resolver, conferir e explicar uma relação de probabilidade.",
+        "title": "E se não chover?",
+        "description": "Probabilidade: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5199,10 +5295,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma urna tem 3 peças A e 5 peças B, todas com igual chance de retirada. Qual é a chance de A, como fração?",
+                    "prompt": "A previsão dá 30% de chance de chuva. Qual é a chance de não chover, em porcentagem?",
                     "hints": [
-                      "Defina os resultados possíveis e confira se têm a mesma chance.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Ou chove ou não chove. As duas chances juntas dão quanto?",
+                      "Juntas dão 100%. Tire os 30% da chuva."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5210,10 +5306,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 0.375,
+                      "value": 70.0,
                       "tolerance": 1e-9,
-                      "misreads": [],
-                      "explanation": "Casos favoráveis=3; possíveis=8; chance=3/8."
+                      "misreads": [
+                        {
+                          "value": 30,
+                          "feedback": "Essa é a chance de chover."
+                        },
+                        {
+                          "value": 50,
+                          "feedback": "Só há dois resultados, mas eles não têm a mesma chance."
+                        },
+                        {
+                          "value": 130,
+                          "feedback": "Nenhuma chance passa de 100%."
+                        }
+                      ],
+                      "explanation": "100% − 30% = 70%."
                     },
                     "representationTools": "math-board"
                   }
@@ -5280,8 +5389,8 @@
       "key": "mo.realizador.invariante.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 138",
-        "description": "Resolver, conferir e explicar uma relação de invariante.",
+        "title": "Duas peças a menos",
+        "description": "O que nunca muda: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5349,10 +5458,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma operação retira duas peças de uma coleção. A paridade da quantidade muda?",
+                    "prompt": "De uma coleção são retiradas duas peças. A quantidade muda de par para ímpar, ou de ímpar para par?",
                     "hints": [
-                      "Compare uma operação com a propriedade que ela pode preservar.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Pense em 13 peças arrumadas em pares. Uma fica sem par.",
+                      "Sai um par inteiro. A peça que estava sem par ganhou companhia?"
                     ],
                     "kind": "justification",
                     "config": {
@@ -5362,7 +5471,7 @@
                     "solution": {
                       "sampleResponse": "Não. Subtrair dois conserva o resto na divisão por dois.",
                       "rubric": ["Relaciona a operação à paridade."],
-                      "explanation": "Não. Subtrair dois conserva o resto na divisão por dois."
+                      "explanation": "Não. Saem duas peças, que são um par inteiro. O que estava sem par continua sem par."
                     },
                     "representationTools": "math-board"
                   }
@@ -5393,7 +5502,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Invariante",
+              "topic": "O que nunca muda",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -5429,8 +5538,8 @@
       "key": "mo.realizador.quadrados-magicos.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 139",
-        "description": "Resolver, conferir e explicar uma relação de quadrados magicos.",
+        "title": "O preço do terceiro item",
+        "description": "Quadrados mágicos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5498,10 +5607,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um quadrado mágico tem soma 20. Uma linha contém 8 e 1. Qual é o terceiro número?",
+                    "prompt": "Uma compra de três itens deu R$ 20. Dois deles custaram R$ 8 e R$ 1. Quanto custou o terceiro?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Some os dois preços que você já sabe: 8 + 1.",
+                      "Os dois juntos custaram R$ 9. Quanto falta para chegar a R$ 20?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5511,8 +5620,21 @@
                     "solution": {
                       "value": 11.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "20−8−1=11."
+                      "misreads": [
+                        {
+                          "value": 29,
+                          "feedback": "Você somou tudo. Os R$ 20 já são o total dos três itens."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "R$ 9 é o que os dois itens custaram juntos. Falta o terceiro."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "Você tirou só o item de R$ 8. Falta tirar também o de R$ 1."
+                        }
+                      ],
+                      "explanation": "20 − 8 − 1 = 11. O terceiro item custou R$ 11."
                     },
                     "representationTools": "math-board"
                   }
@@ -5543,7 +5665,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Quadrados magicos",
+              "topic": "Quadrados mágicos",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -5579,8 +5701,8 @@
       "key": "mo.realizador.quadrados-magicos.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 140",
-        "description": "Resolver, conferir e explicar uma relação de quadrados magicos.",
+        "title": "Conta maior que o saldo",
+        "description": "Quadrados mágicos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5648,21 +5770,37 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um quadrado mágico tem soma 21. Uma linha contém 8 e 1. Qual é o terceiro número?",
+                    "prompt": "Seu saldo é de R$ 40. Cai uma conta de R$ 65. Qual é o saldo agora, em reais?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Os R$ 40 pagam uma parte da conta. Quanto falta pagar dos R$ 65?",
+                      "Faltam R$ 25. Como a conta passou do saldo, ele fica negativo."
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "acceptedForms": ["integer", "decimal", "fraction"],
+                      "unit": {
+                        "symbol": "reais"
+                      }
                     },
                     "solution": {
-                      "value": 12.0,
+                      "value": -25.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "21−8−1=12."
+                      "misreads": [
+                        {
+                          "value": 25,
+                          "feedback": "A conta era maior que o saldo. O saldo fica abaixo de zero, com sinal de menos."
+                        },
+                        {
+                          "value": 105,
+                          "feedback": "Você somou. A conta tira dinheiro do saldo."
+                        },
+                        {
+                          "value": -65,
+                          "feedback": "Os R$ 40 pagam uma parte da conta."
+                        }
+                      ],
+                      "explanation": "40 − 65 = −25. O saldo negativo mostra uma dívida de R$ 25."
                     },
                     "representationTools": "math-board"
                   }
@@ -5693,7 +5831,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Quadrados magicos",
+              "topic": "Quadrados mágicos",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"

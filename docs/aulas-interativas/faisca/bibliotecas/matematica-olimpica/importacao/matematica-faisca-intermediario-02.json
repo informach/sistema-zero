@@ -7,8 +7,13 @@
   "library": {
     "slug": "matematica-faisca-intermediario",
     "title": "Matemática · Faísca · Intermediário",
-    "description": "13 jogos para 5 e 6 anos que juntam duas condições: contar de dois em dois, trocas, padrões longe da vista, espelho, caminhos com paradas, medidas, dias da semana, pistas, chance e combinações. A terceira rodada é um cartão de desafio com cinco alternativas, lidas pelo Zappy.",
-    "curriculumFramework": null
+    "description": "13 jogos para 5 e 6 anos que juntam duas condições: contar de dois em dois, trocas, padrões longe da vista, espelho, caminhos com paradas, medidas, dias da semana, pistas, chance e combinações. A terceira rodada é um cartão de desafio com três alternativas, lidas pelo Zappy.",
+    "curriculumFramework": null,
+    "learner": {
+      "title": "A Ilha das Surpresas",
+      "invitation": "Tem trem, ônibus e uma borboleta no espelho. O que será que falta?",
+      "label": "Matemática · 2 de 3"
+    }
   },
   "activities": [
     {
@@ -191,15 +196,7 @@
                           },
                           {
                             "kind": "numero",
-                            "value": 8
-                          },
-                          {
-                            "kind": "numero",
                             "value": 10
-                          },
-                          {
-                            "kind": "numero",
-                            "value": 12
                           }
                         ],
                         "toyPrompt": "Dê duas minhocas para cada filhote. Depois conte as minhocas nos ninhos."
@@ -210,13 +207,11 @@
                       "answer": 10,
                       "explanation": "Isso! Dez minhocas: duas, quatro, seis, oito, dez.",
                       "card": {
-                        "answer": 3,
+                        "answer": 2,
                         "reasons": [
                           "Cinco dá uma minhoca para cada. Cada um come duas!",
                           "Com sete, ainda tem filhote com fome.",
-                          "Com oito, um filhote fica com fome.",
-                          "",
-                          "Com doze, sobram minhocas."
+                          ""
                         ]
                       }
                     }
@@ -256,11 +251,11 @@
                 "to": "intermediate"
               },
               "status": "reviewed",
-              "rationale": "Duas condições combinadas em rodadas crescentes; a terceira é um cartão de desafio com cinco alternativas, no formato das olimpíadas.",
+              "rationale": "Duas condições combinadas em rodadas crescentes; a terceira é um cartão de desafio com três alternativas, no formato das olimpíadas.",
               "objective": "Resolver e conferir as rodadas de “Duas minhocas para cada filhote”.",
               "prerequisites": ["O jogo do Básico da mesma aula: “Cada passarinho no seu ninho”."],
               "supports": [
-                "Voz do Zappy, figuras grandes, cartas de bolinhas, cartão com cinco alternativas lidas em voz alta, brinquedo para testar e alternativa por toque para todo arraste."
+                "Voz do Zappy, figuras grandes, cartas de bolinhas, cartão com três alternativas lidas em voz alta, brinquedo para testar e alternativa por toque para todo arraste."
               ],
               "rubricVersion": 1
             }
@@ -333,9 +328,9 @@
           "Lógica, raciocínio e resolver problemas: pergunte como ela pensou depois de cada rodada."
         ],
         "professionalGuidance": [
-          "A criança prevê com uma carta e depois vê a viagem; em cada parada gente entra e sai. Rodadas: 3 com +2 e −1; 4 com +3 e −3 na mesma parada e depois +1 (a carta 8 é a armadilha de somar tudo); cartão “no fim 6, entraram 2: quantas antes?”, com o botão Voltar o filme.",
+          "A criança prevê com uma carta e depois vê a viagem; em cada parada gente entra e sai. Rodadas: 3 com +2 e −1; o ônibus número 5, com duas pessoas dentro (o número como nome, contra o ônibus 3 com cinco pessoas); cartão “no fim 6, entraram 2: quantas antes?”, com o botão Voltar o filme.",
           "Objetivo olímpico: estado, transformação e estado inicial (trabalhar de trás para frente), presente na OBMEP Mirim e no Canguru.",
-          "Observe se a criança ignora a parada que entra e sai o mesmo e se, no cartão, desfaz a mudança em vez de somar de novo."
+          "Observe se a criança separa o número do ônibus de quantas pessoas há dentro e se, no cartão, desfaz a mudança em vez de somar de novo."
         ],
         "variants": [
           {
@@ -409,29 +404,66 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na parada 1, entram três e saem três. Quantas pessoas no fim?",
-                    "hints": ["Na parada 1, entram três e saem três. Mudou alguma coisa?"],
+                    "prompt": "O ônibus da Debinha é o número cinco. Toque no ônibus dela.",
+                    "hints": [
+                      "O número do ônibus fica na bolinha da frente. Não é quantas pessoas tem dentro."
+                    ],
                     "kind": "faisca_game",
                     "config": {
-                      "mechanic": "barquinho",
-                      "start": 4,
-                      "stops": [
+                      "mechanic": "pergunta",
+                      "cena": {
+                        "quadros": [
+                          {
+                            "tipo": "figuras",
+                            "itens": [
+                              {
+                                "figura": "debinha"
+                              }
+                            ]
+                          },
+                          {
+                            "tipo": "numero",
+                            "valor": 5,
+                            "so": true
+                          }
+                        ]
+                      },
+                      "cartas": [
                         {
-                          "in": 3,
-                          "out": 3
+                          "fala": "Ônibus número três, com cinco pessoas.",
+                          "desenho": {
+                            "tipo": "onibus",
+                            "numero": 3,
+                            "pessoas": 5
+                          }
                         },
                         {
-                          "in": 1,
-                          "out": 0
+                          "fala": "Ônibus número cinco, com duas pessoas.",
+                          "desenho": {
+                            "tipo": "onibus",
+                            "numero": 5,
+                            "pessoas": 2
+                          }
+                        },
+                        {
+                          "fala": "Ônibus número dois, com quatro pessoas.",
+                          "desenho": {
+                            "tipo": "onibus",
+                            "numero": 2,
+                            "pessoas": 4
+                          }
                         }
-                      ],
-                      "theme": "onibus",
-                      "options": [4, 5, 7, 8]
+                      ]
                     },
                     "solution": {
-                      "mechanic": "barquinho",
-                      "answer": 5,
-                      "explanation": "Isso! Entraram três e saíram três: continuou quatro. Depois entrou um: cinco."
+                      "mechanic": "pergunta",
+                      "certa": 1,
+                      "porques": [
+                        "Esse tem cinco pessoas dentro. Mas o número dele é três.",
+                        "",
+                        "O número desse é dois. Olhe a bolinha da frente."
+                      ],
+                      "explanation": "Isso! Aqui o cinco é o nome do ônibus. Não diz quantas pessoas tem dentro."
                     }
                   }
                 },
@@ -453,7 +485,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "No fim da viagem há seis pessoas. Na última parada entraram duas e ninguém saiu. Quantas havia antes?",
+                    "prompt": "Agora há seis pessoas no ônibus. Duas acabaram de entrar. Quantas havia antes?",
                     "hints": ["Volte o filme: tire do ônibus as duas que entraram."],
                     "kind": "faisca_game",
                     "config": {
@@ -472,10 +504,6 @@
                         "options": [
                           {
                             "kind": "numero",
-                            "value": 2
-                          },
-                          {
-                            "kind": "numero",
                             "value": 4
                           },
                           {
@@ -485,10 +513,6 @@
                           {
                             "kind": "numero",
                             "value": 8
-                          },
-                          {
-                            "kind": "numero",
-                            "value": 3
                           }
                         ],
                         "toyPrompt": "Aperte Voltar o filme e veja as duas pessoas saírem. Quantas ficam?"
@@ -499,13 +523,11 @@
                       "answer": 4,
                       "explanation": "Isso! Eram quatro: quatro e mais duas dão seis.",
                       "card": {
-                        "answer": 1,
+                        "answer": 0,
                         "reasons": [
-                          "Dois são os que entraram. E quantas já estavam lá?",
                           "",
                           "Seis é o fim da viagem. E antes?",
-                          "Oito seria depois de entrar mais duas.",
-                          "Volte o filme: tire só as duas que entraram."
+                          "Oito seria depois de entrar mais duas."
                         ]
                       }
                     }
@@ -545,11 +567,11 @@
                 "to": "intermediate"
               },
               "status": "reviewed",
-              "rationale": "Duas condições combinadas em rodadas crescentes; a terceira é um cartão de desafio com cinco alternativas, no formato das olimpíadas.",
+              "rationale": "Duas condições combinadas em rodadas crescentes; a terceira é um cartão de desafio com três alternativas, no formato das olimpíadas.",
               "objective": "Resolver e conferir as rodadas de “O ônibus da Debinha”.",
               "prerequisites": ["O jogo do Básico da mesma aula: “O barquinho dos sapos”."],
               "supports": [
-                "Voz do Zappy, figuras grandes, cartas de bolinhas, cartão com cinco alternativas lidas em voz alta, brinquedo para testar e alternativa por toque para todo arraste."
+                "Voz do Zappy, figuras grandes, cartas de bolinhas, cartão com três alternativas lidas em voz alta, brinquedo para testar e alternativa por toque para todo arraste."
               ],
               "rubricVersion": 1
             }
@@ -728,7 +750,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma melancia pesa o mesmo que três maçãs. Duas melancias pesam o mesmo que quantas maçãs?",
+                    "prompt": "Uma melancia pesa como três maçãs. Quantas maçãs pesam como duas melancias?",
                     "hints": ["Cada melancia vale três maçãs. Conte de três em três."],
                     "kind": "faisca_game",
                     "config": {
@@ -744,10 +766,6 @@
                         "options": [
                           {
                             "kind": "numero",
-                            "value": 2
-                          },
-                          {
-                            "kind": "numero",
                             "value": 3
                           },
                           {
@@ -757,10 +775,6 @@
                           {
                             "kind": "numero",
                             "value": 6
-                          },
-                          {
-                            "kind": "numero",
-                            "value": 9
                           }
                         ],
                         "toyPrompt": "Ponha maçãs no prato até a balança ficar reta."
@@ -770,13 +784,11 @@
                       "mechanic": "balanca",
                       "explanation": "Isso! Seis maçãs: três e mais três.",
                       "card": {
-                        "answer": 3,
+                        "answer": 2,
                         "reasons": [
-                          "Dois é o número de melancias. Cada uma vale três maçãs.",
                           "Três maçãs equilibram uma melancia só.",
                           "Cinco ainda é leve. Conte de três em três.",
-                          "",
-                          "Nove seria para três melancias."
+                          ""
                         ]
                       }
                     }
@@ -816,11 +828,11 @@
                 "to": "intermediate"
               },
               "status": "reviewed",
-              "rationale": "Duas condições combinadas em rodadas crescentes; a terceira é um cartão de desafio com cinco alternativas, no formato das olimpíadas.",
+              "rationale": "Duas condições combinadas em rodadas crescentes; a terceira é um cartão de desafio com três alternativas, no formato das olimpíadas.",
               "objective": "Resolver e conferir as rodadas de “A balança da melancia”.",
               "prerequisites": ["O jogo do Básico da mesma aula: “A balança das maçãs”."],
               "supports": [
-                "Voz do Zappy, figuras grandes, cartas de bolinhas, cartão com cinco alternativas lidas em voz alta, brinquedo para testar e alternativa por toque para todo arraste."
+                "Voz do Zappy, figuras grandes, cartas de bolinhas, cartão com três alternativas lidas em voz alta, brinquedo para testar e alternativa por toque para todo arraste."
               ],
               "rubricVersion": 1
             }
@@ -1021,14 +1033,6 @@
                           },
                           {
                             "kind": "numero",
-                            "value": 4
-                          },
-                          {
-                            "kind": "numero",
-                            "value": 5
-                          },
-                          {
-                            "kind": "numero",
                             "value": 6
                           },
                           {
@@ -1044,11 +1048,9 @@
                       "block": ["amarelo", "azul", "azul"],
                       "explanation": "Isso! Seis luas: duas em cada pedaço, três pedaços.",
                       "card": {
-                        "answer": 3,
+                        "answer": 1,
                         "reasons": [
                           "Três são os sóis. E as luas?",
-                          "Quatro é pouco. Cada pedaço tem duas luas.",
-                          "Quase! Conte de novo, pedaço por pedaço.",
                           "",
                           "Nove são todos os vagões, com os sóis."
                         ]
@@ -1090,11 +1092,11 @@
                 "to": "intermediate"
               },
               "status": "reviewed",
-              "rationale": "Duas condições combinadas em rodadas crescentes; a terceira é um cartão de desafio com cinco alternativas, no formato das olimpíadas.",
+              "rationale": "Duas condições combinadas em rodadas crescentes; a terceira é um cartão de desafio com três alternativas, no formato das olimpíadas.",
               "objective": "Resolver e conferir as rodadas de “O trem das figuras”.",
               "prerequisites": ["O jogo do Básico da mesma aula: “O colar que se repete”."],
               "supports": [
-                "Voz do Zappy, figuras grandes, cartas de bolinhas, cartão com cinco alternativas lidas em voz alta, brinquedo para testar e alternativa por toque para todo arraste."
+                "Voz do Zappy, figuras grandes, cartas de bolinhas, cartão com três alternativas lidas em voz alta, brinquedo para testar e alternativa por toque para todo arraste."
               ],
               "rubricVersion": 1
             }
@@ -1346,21 +1348,6 @@
                                 "y": 0
                               },
                               {
-                                "shape": "triangulo_direita",
-                                "x": 0,
-                                "y": 2
-                              }
-                            ]
-                          },
-                          {
-                            "kind": "folha",
-                            "marks": [
-                              {
-                                "shape": "bola",
-                                "x": 2,
-                                "y": 0
-                              },
-                              {
                                 "shape": "bola",
                                 "x": 5,
                                 "y": 0
@@ -1411,43 +1398,8 @@
                                 "y": 0
                               },
                               {
-                                "shape": "bola",
-                                "x": 0,
-                                "y": 0
-                              },
-                              {
                                 "shape": "triangulo_direita",
                                 "x": 0,
-                                "y": 2
-                              },
-                              {
-                                "shape": "triangulo_direita",
-                                "x": 2,
-                                "y": 2
-                              }
-                            ]
-                          },
-                          {
-                            "kind": "folha",
-                            "marks": [
-                              {
-                                "shape": "bola",
-                                "x": 2,
-                                "y": 0
-                              },
-                              {
-                                "shape": "triangulo_esquerda",
-                                "x": 3,
-                                "y": 0
-                              },
-                              {
-                                "shape": "triangulo_direita",
-                                "x": 0,
-                                "y": 2
-                              },
-                              {
-                                "shape": "bola",
-                                "x": 5,
                                 "y": 2
                               }
                             ]
@@ -1460,13 +1412,11 @@
                       "mechanic": "espelho",
                       "explanation": "Isso! Cada furo aparece dos dois lados, como num espelho.",
                       "card": {
-                        "answer": 2,
+                        "answer": 1,
                         "reasons": [
-                          "Ao abrir, o outro lado também foi furado!",
                           "Esse foi copiado igual. No espelho fica virado.",
                           "",
-                          "Os furos ficaram todos de um lado só.",
-                          "Olhe bem: a bolinha e o triângulo trocaram de lugar."
+                          "Ao abrir, o outro lado também foi furado!"
                         ]
                       }
                     }
@@ -1506,11 +1456,11 @@
                 "to": "intermediate"
               },
               "status": "reviewed",
-              "rationale": "Duas condições combinadas em rodadas crescentes; a terceira é um cartão de desafio com cinco alternativas, no formato das olimpíadas.",
+              "rationale": "Duas condições combinadas em rodadas crescentes; a terceira é um cartão de desafio com três alternativas, no formato das olimpíadas.",
               "objective": "Resolver e conferir as rodadas de “A borboleta do espelho”.",
               "prerequisites": ["O jogo do Básico da mesma aula: “Gira e encaixa”."],
               "supports": [
-                "Voz do Zappy, figuras grandes, cartas de bolinhas, cartão com cinco alternativas lidas em voz alta, brinquedo para testar e alternativa por toque para todo arraste."
+                "Voz do Zappy, figuras grandes, cartas de bolinhas, cartão com três alternativas lidas em voz alta, brinquedo para testar e alternativa por toque para todo arraste."
               ],
               "rubricVersion": 1
             }
@@ -1747,6 +1697,11 @@
                         "options": [
                           {
                             "kind": "casa",
+                            "x": 3,
+                            "y": 0
+                          },
+                          {
+                            "kind": "casa",
                             "x": 2,
                             "y": 0
                           },
@@ -1754,21 +1709,6 @@
                             "kind": "casa",
                             "x": 3,
                             "y": 4
-                          },
-                          {
-                            "kind": "casa",
-                            "x": 3,
-                            "y": 0
-                          },
-                          {
-                            "kind": "casa",
-                            "x": 4,
-                            "y": 0
-                          },
-                          {
-                            "kind": "casa",
-                            "x": 3,
-                            "y": 1
                           }
                         ],
                         "toyPrompt": "As setas já estão prontas. Aperte Voar e veja onde o Zappy para."
@@ -1777,15 +1717,13 @@
                     "solution": {
                       "mechanic": "caminho",
                       "goal": "reach",
-                      "explanation": "Isso! Ele para na casa C.",
+                      "explanation": "Isso! Ele para na casa A.",
                       "card": {
-                        "answer": 2,
+                        "answer": 0,
                         "reasons": [
-                          "Falta a última seta para a direita!",
-                          "A seta para cima sobe, não desce.",
                           "",
-                          "Conte de novo as setas para a direita: são três.",
-                          "São duas setas para cima, não uma."
+                          "Falta a última seta para a direita!",
+                          "A seta para cima sobe, não desce."
                         ]
                       }
                     }
@@ -1825,11 +1763,11 @@
                 "to": "intermediate"
               },
               "status": "reviewed",
-              "rationale": "Duas condições combinadas em rodadas crescentes; a terceira é um cartão de desafio com cinco alternativas, no formato das olimpíadas.",
+              "rationale": "Duas condições combinadas em rodadas crescentes; a terceira é um cartão de desafio com três alternativas, no formato das olimpíadas.",
               "objective": "Resolver e conferir as rodadas de “Zappy passa pela maçã”.",
               "prerequisites": ["O jogo do Básico da mesma aula: “Zappy volta pra casa”."],
               "supports": [
-                "Voz do Zappy, figuras grandes, cartas de bolinhas, cartão com cinco alternativas lidas em voz alta, brinquedo para testar e alternativa por toque para todo arraste."
+                "Voz do Zappy, figuras grandes, cartas de bolinhas, cartão com três alternativas lidas em voz alta, brinquedo para testar e alternativa por toque para todo arraste."
               ],
               "rubricVersion": 1
             }
@@ -2080,19 +2018,9 @@
                       "target": [[3, 1], [4, 1], [4, 2], [4, 3]],
                       "pieces": [
                         {
-                          "id": "a",
-                          "cells": [[0, 0], [1, 0], [2, 0], [1, 1]],
-                          "color": "rosa"
-                        },
-                        {
                           "id": "b",
                           "cells": [[0, 0], [1, 0], [2, 0], [2, 1]],
                           "color": "azul"
-                        },
-                        {
-                          "id": "c",
-                          "cells": [[1, 0], [2, 0], [0, 1], [1, 1]],
-                          "color": "amarelo"
                         },
                         {
                           "id": "d",
@@ -2100,9 +2028,9 @@
                           "color": "laranja"
                         },
                         {
-                          "id": "e",
-                          "cells": [[0, 0], [1, 0], [2, 0], [0, 1], [1, 1]],
-                          "color": "roxo"
+                          "id": "a",
+                          "cells": [[0, 0], [1, 0], [2, 0], [1, 1]],
+                          "color": "rosa"
                         }
                       ],
                       "blocked": [
@@ -2124,18 +2052,8 @@
                         "options": [
                           {
                             "kind": "peca",
-                            "cells": [[0, 0], [1, 0], [2, 0], [1, 1]],
-                            "color": "rosa"
-                          },
-                          {
-                            "kind": "peca",
                             "cells": [[0, 0], [1, 0], [2, 0], [2, 1]],
                             "color": "azul"
-                          },
-                          {
-                            "kind": "peca",
-                            "cells": [[1, 0], [2, 0], [0, 1], [1, 1]],
-                            "color": "amarelo"
                           },
                           {
                             "kind": "peca",
@@ -2144,8 +2062,8 @@
                           },
                           {
                             "kind": "peca",
-                            "cells": [[0, 0], [1, 0], [2, 0], [0, 1], [1, 1]],
-                            "color": "roxo"
+                            "cells": [[0, 0], [1, 0], [2, 0], [1, 1]],
+                            "color": "rosa"
                           }
                         ],
                         "toyPrompt": "Arraste as peças até o buraco. Toque na peça para girar."
@@ -2163,13 +2081,11 @@
                       ],
                       "explanation": "Isso! A peça laranja só precisava girar.",
                       "card": {
-                        "answer": 3,
+                        "answer": 1,
                         "reasons": [
-                          "O T tem uma ponta no meio. O buraco não tem.",
                           "Essa é a peça espelhada. Girar não deixa ela igual ao buraco.",
-                          "O zigue-zague não forma o L do buraco.",
                           "",
-                          "Essa tem cinco quadradinhos. O buraco tem quatro."
+                          "O T tem uma ponta no meio. O buraco não tem."
                         ]
                       }
                     }
@@ -2209,11 +2125,11 @@
                 "to": "intermediate"
               },
               "status": "reviewed",
-              "rationale": "Duas condições combinadas em rodadas crescentes; a terceira é um cartão de desafio com cinco alternativas, no formato das olimpíadas.",
+              "rationale": "Duas condições combinadas em rodadas crescentes; a terceira é um cartão de desafio com três alternativas, no formato das olimpíadas.",
               "objective": "Resolver e conferir as rodadas de “A peça que sobra”.",
               "prerequisites": ["O jogo do Básico da mesma aula: “Duas peças, um quadrado”."],
               "supports": [
-                "Voz do Zappy, figuras grandes, cartas de bolinhas, cartão com cinco alternativas lidas em voz alta, brinquedo para testar e alternativa por toque para todo arraste."
+                "Voz do Zappy, figuras grandes, cartas de bolinhas, cartão com três alternativas lidas em voz alta, brinquedo para testar e alternativa por toque para todo arraste."
               ],
               "rubricVersion": 1
             }
@@ -2318,7 +2234,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Cubra a fita de cima com blocos pequenos e a de baixo com grandes. Quantos grandes couberam?",
+                    "prompt": "Cubra as duas fitas com blocos.",
                     "hints": ["Ponha os blocos um depois do outro, sem buraco."],
                     "kind": "faisca_game",
                     "config": {
@@ -2424,70 +2340,6 @@
                       "mechanic": "medir",
                       "trails": [
                         {
-                          "id": "a",
-                          "color": "azul",
-                          "points": [
-                            {
-                              "x": 0,
-                              "y": 2
-                            },
-                            {
-                              "x": 1,
-                              "y": 2
-                            },
-                            {
-                              "x": 2,
-                              "y": 2
-                            },
-                            {
-                              "x": 3,
-                              "y": 2
-                            },
-                            {
-                              "x": 4,
-                              "y": 2
-                            },
-                            {
-                              "x": 5,
-                              "y": 2
-                            }
-                          ]
-                        },
-                        {
-                          "id": "b",
-                          "color": "laranja",
-                          "points": [
-                            {
-                              "x": 0,
-                              "y": 1
-                            },
-                            {
-                              "x": 1,
-                              "y": 1
-                            },
-                            {
-                              "x": 2,
-                              "y": 1
-                            },
-                            {
-                              "x": 3,
-                              "y": 1
-                            },
-                            {
-                              "x": 4,
-                              "y": 1
-                            },
-                            {
-                              "x": 5,
-                              "y": 1
-                            },
-                            {
-                              "x": 6,
-                              "y": 1
-                            }
-                          ]
-                        },
-                        {
                           "id": "c",
                           "color": "verde",
                           "points": [
@@ -2526,6 +2378,40 @@
                           ]
                         },
                         {
+                          "id": "b",
+                          "color": "laranja",
+                          "points": [
+                            {
+                              "x": 0,
+                              "y": 1
+                            },
+                            {
+                              "x": 1,
+                              "y": 1
+                            },
+                            {
+                              "x": 2,
+                              "y": 1
+                            },
+                            {
+                              "x": 3,
+                              "y": 1
+                            },
+                            {
+                              "x": 4,
+                              "y": 1
+                            },
+                            {
+                              "x": 5,
+                              "y": 1
+                            },
+                            {
+                              "x": 6,
+                              "y": 1
+                            }
+                          ]
+                        },
+                        {
                           "id": "d",
                           "color": "rosa",
                           "points": [
@@ -2558,43 +2444,13 @@
                               "y": 3
                             }
                           ]
-                        },
-                        {
-                          "id": "e",
-                          "color": "roxo",
-                          "points": [
-                            {
-                              "x": 1,
-                              "y": 3
-                            },
-                            {
-                              "x": 2,
-                              "y": 3
-                            },
-                            {
-                              "x": 3,
-                              "y": 3
-                            },
-                            {
-                              "x": 3,
-                              "y": 2
-                            },
-                            {
-                              "x": 3,
-                              "y": 1
-                            },
-                            {
-                              "x": 3,
-                              "y": 0
-                            }
-                          ]
                         }
                       ],
                       "card": {
                         "options": [
                           {
                             "kind": "trilha",
-                            "id": "a"
+                            "id": "c"
                           },
                           {
                             "kind": "trilha",
@@ -2602,15 +2458,7 @@
                           },
                           {
                             "kind": "trilha",
-                            "id": "c"
-                          },
-                          {
-                            "kind": "trilha",
                             "id": "d"
-                          },
-                          {
-                            "kind": "trilha",
-                            "id": "e"
                           }
                         ],
                         "toyPrompt": "Toque em cada caminho. A formiga conta os pedacinhos."
@@ -2620,15 +2468,13 @@
                     },
                     "solution": {
                       "mechanic": "medir",
-                      "explanation": "Isso! O caminho C tem sete pedacinhos.",
+                      "explanation": "Isso! O caminho A tem sete pedacinhos.",
                       "card": {
-                        "answer": 2,
+                        "answer": 0,
                         "reasons": [
-                          "O A tem cinco pedacinhos.",
-                          "O B é retinho e parece maior, mas tem seis pedacinhos.",
                           "",
-                          "O D tem seis pedacinhos.",
-                          "O E tem cinco pedacinhos."
+                          "O B é retinho e parece maior, mas tem seis pedacinhos.",
+                          "O C tem seis pedacinhos."
                         ]
                       }
                     }
@@ -2668,11 +2514,11 @@
                 "to": "intermediate"
               },
               "status": "reviewed",
-              "rationale": "Duas condições combinadas em rodadas crescentes; a terceira é um cartão de desafio com cinco alternativas, no formato das olimpíadas.",
+              "rationale": "Duas condições combinadas em rodadas crescentes; a terceira é um cartão de desafio com três alternativas, no formato das olimpíadas.",
               "objective": "Resolver e conferir as rodadas de “Medir com dois blocos”.",
               "prerequisites": ["O jogo do Básico da mesma aula: “Qual cobrinha é maior?”."],
               "supports": [
-                "Voz do Zappy, figuras grandes, cartas de bolinhas, cartão com cinco alternativas lidas em voz alta, brinquedo para testar e alternativa por toque para todo arraste."
+                "Voz do Zappy, figuras grandes, cartas de bolinhas, cartão com três alternativas lidas em voz alta, brinquedo para testar e alternativa por toque para todo arraste."
               ],
               "rubricVersion": 1
             }
@@ -2745,7 +2591,7 @@
           "Lógica, raciocínio e resolver problemas: pergunte como ela pensou depois de cada rodada."
         ],
         "professionalGuidance": [
-          "Roda com os sete dias: a criança anda com o Zappy (botões ou arrastar) e toca no dia. Rodadas: segunda e daqui a 2 dias (quarta); sexta e daqui a 3 (segunda, a roda dá a volta); cartão “ontem foi domingo: que dia vai ser amanhã?”.",
+          "Roda com os sete dias: a criança anda com o Zappy (botões ou arrastar) e toca no dia. Rodadas: sexta e daqui a 3 dias (segunda, a roda dá a volta); o calendário do mês, do dia 5 para daqui a 3 dias (dia 8); cartão “ontem foi domingo: que dia vai ser amanhã?”.",
           "Objetivo olímpico: contagem cíclica e referências de tempo (ontem, hoje, amanhã), frequentes na OBMEP Mirim.",
           "Observe se a criança volta ao domingo depois do sábado e se, no cartão, descobre o “hoje” antes de contar."
         ],
@@ -2777,19 +2623,21 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Hoje é segunda. A natação é daqui a dois dias. Toque no dia da natação.",
-                    "hints": ["Ande com o Zappy duas vezes e veja onde ele para."],
+                    "prompt": "Hoje é sexta. A festa é daqui a três dias. Toque no dia da festa.",
+                    "hints": [
+                      "Ande com o Zappy três vezes e veja onde ele para. Depois do sábado vem o domingo."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "roda",
-                      "start": 1,
+                      "start": 5,
                       "label": "hoje",
-                      "steps": 2
+                      "steps": 3
                     },
                     "solution": {
                       "mechanic": "roda",
-                      "answer": 3,
-                      "explanation": "Isso! De segunda, dois dias depois: terça, quarta."
+                      "answer": 1,
+                      "explanation": "Isso! Sábado, domingo, segunda. A semana dá a volta!"
                     }
                   }
                 },
@@ -2811,19 +2659,59 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Hoje é sexta. A festa é daqui a três dias. Toque no dia da festa.",
-                    "hints": ["Depois do sábado vem o domingo. A roda continua!"],
+                    "prompt": "Hoje é dia cinco: ele está pintado no calendário. O passeio é daqui a três dias. Que dia vai ser?",
+                    "hints": [
+                      "Comece no dia depois do cinco e ande três dias. Não conte o dia de hoje."
+                    ],
                     "kind": "faisca_game",
                     "config": {
-                      "mechanic": "roda",
-                      "start": 5,
-                      "label": "hoje",
-                      "steps": 3
+                      "mechanic": "pergunta",
+                      "cena": {
+                        "quadros": [
+                          {
+                            "tipo": "calendario",
+                            "dias": 30,
+                            "comeca": 3,
+                            "hoje": 5
+                          }
+                        ]
+                      },
+                      "cartas": [
+                        {
+                          "fala": "Dia três.",
+                          "desenho": {
+                            "tipo": "numero",
+                            "valor": 3,
+                            "so": true
+                          }
+                        },
+                        {
+                          "fala": "Dia sete.",
+                          "desenho": {
+                            "tipo": "numero",
+                            "valor": 7,
+                            "so": true
+                          }
+                        },
+                        {
+                          "fala": "Dia oito.",
+                          "desenho": {
+                            "tipo": "numero",
+                            "valor": 8,
+                            "so": true
+                          }
+                        }
+                      ]
                     },
                     "solution": {
-                      "mechanic": "roda",
-                      "answer": 1,
-                      "explanation": "Isso! Sábado, domingo, segunda. A semana dá a volta!"
+                      "mechanic": "pergunta",
+                      "certa": 2,
+                      "porques": [
+                        "Três é quantos dias faltam. Em que dia você chega?",
+                        "Sete é daqui a dois dias. Ande mais um.",
+                        ""
+                      ],
+                      "explanation": "Isso! Seis, sete, oito: o passeio é no dia oito."
                     }
                   }
                 },
@@ -2857,10 +2745,6 @@
                         "options": [
                           {
                             "kind": "dia",
-                            "day": 0
-                          },
-                          {
-                            "kind": "dia",
                             "day": 1
                           },
                           {
@@ -2870,10 +2754,6 @@
                           {
                             "kind": "dia",
                             "day": 3
-                          },
-                          {
-                            "kind": "dia",
-                            "day": 6
                           }
                         ],
                         "toyPrompt": "O Zappy está no domingo, que foi ontem. Ande e toque no dia de amanhã."
@@ -2884,14 +2764,8 @@
                       "answer": 2,
                       "explanation": "Isso! Ontem domingo, hoje segunda, amanhã terça.",
                       "card": {
-                        "answer": 2,
-                        "reasons": [
-                          "Domingo foi ontem!",
-                          "Segunda é hoje! E amanhã?",
-                          "",
-                          "Quarta é depois de amanhã.",
-                          "Sábado foi antes de ontem."
-                        ]
+                        "answer": 1,
+                        "reasons": ["Segunda é hoje! E amanhã?", "", "Quarta é depois de amanhã."]
                       }
                     }
                   }
@@ -2930,11 +2804,11 @@
                 "to": "intermediate"
               },
               "status": "reviewed",
-              "rationale": "Duas condições combinadas em rodadas crescentes; a terceira é um cartão de desafio com cinco alternativas, no formato das olimpíadas.",
+              "rationale": "Duas condições combinadas em rodadas crescentes; a terceira é um cartão de desafio com três alternativas, no formato das olimpíadas.",
               "objective": "Resolver e conferir as rodadas de “A roda dos dias”.",
               "prerequisites": ["O jogo do Básico da mesma aula: “O que vem primeiro?”."],
               "supports": [
-                "Voz do Zappy, figuras grandes, cartas de bolinhas, cartão com cinco alternativas lidas em voz alta, brinquedo para testar e alternativa por toque para todo arraste."
+                "Voz do Zappy, figuras grandes, cartas de bolinhas, cartão com três alternativas lidas em voz alta, brinquedo para testar e alternativa por toque para todo arraste."
               ],
               "rubricVersion": 1
             }
@@ -3007,9 +2881,9 @@
           "Lógica, raciocínio e resolver problemas: pergunte como ela pensou depois de cada rodada."
         ],
         "professionalGuidance": [
-          "Três casas (azul, amarela, verde) e três bichos; as pistas acendem verde ou vermelho conforme a arrumação. Rodadas: uma pista afirmativa e uma com NÃO; duas pistas com NÃO (“não mora nas pontas”); cartão “Ana > Bia > Caio: quem é o mais baixo?”, com a fila das alturas no brinquedo.",
-          "Objetivo olímpico: lógica de atribuição com negação e transitividade, presente no Canguru e na OBMEP Mirim.",
-          "Observe se a criança usa as pistas com NÃO para eliminar lugares e se junta as duas comparações no cartão."
+          "Três casas (azul, amarela, verde) e três bichos; as pistas acendem verde ou vermelho conforme a arrumação. Rodadas: o gato na casa amarela e o coelho à direita dele; o presente que não tem ponta e fica em pé sem rolar (a lata, contra o chapéu de festa e a bola); cartão “Debinha > Dedé > Zappy: quem é o mais baixo?”, com a fila das alturas no brinquedo.",
+          "Objetivo olímpico: posição (direita e esquerda), sólidos pelas características, negação e transitividade, presente no Canguru e na OBMEP Mirim.",
+          "Observe se a criança usa a pista com NÃO para eliminar um objeto e se junta as duas comparações no cartão."
         ],
         "variants": [
           {
@@ -3040,7 +2914,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Cada bicho mora numa casa. Ouça as pistas e leve cada um para a sua casa.",
-                    "hints": ["Comece pela pista que diz certinho onde o bicho mora."],
+                    "hints": ["Comece pelo gato. Depois siga a seta: ela mostra a direita."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "casas",
@@ -3054,15 +2928,15 @@
                         },
                         {
                           "item": "coelho",
-                          "rule": "nao_em",
-                          "slot": 2
+                          "rule": "direita",
+                          "other": "gato"
                         }
                       ]
                     },
                     "solution": {
                       "mechanic": "casas",
-                      "slots": [1, 2, 0],
-                      "explanation": "Isso! O gato na amarela. O coelho não podia na verde: foi para a azul."
+                      "slots": [1, 0, 2],
+                      "explanation": "Isso! O gato na amarela. O coelho à direita dele, na verde. Sobrou a azul."
                     }
                   }
                 },
@@ -3084,29 +2958,71 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Agora as duas pistas dizem NÃO. Onde cada bicho pode morar?",
-                    "hints": ["Nas pontas ficam a azul e a verde. Onde o cachorro pode morar?"],
+                    "prompt": "Tem um presente na casinha. Ele não tem ponta. Em pé, ele fica parado, sem rolar. O que é?",
+                    "hints": [
+                      "Tire primeiro o que tem ponta. Do que sobrou, qual fica em pé sem rolar?"
+                    ],
                     "kind": "faisca_game",
                     "config": {
-                      "mechanic": "casas",
-                      "mode": "casas",
-                      "items": ["coelho", "gato", "cachorro"],
-                      "clues": [
+                      "mechanic": "pergunta",
+                      "cena": {
+                        "quadros": [
+                          {
+                            "tipo": "figuras",
+                            "itens": [
+                              {
+                                "figura": "casa"
+                              }
+                            ]
+                          }
+                        ],
+                        "falta": true
+                      },
+                      "cartas": [
                         {
-                          "item": "cachorro",
-                          "rule": "nao_pontas"
+                          "fala": "O chapéu de festa.",
+                          "desenho": {
+                            "tipo": "figuras",
+                            "itens": [
+                              {
+                                "figura": "chapeu-de-festa"
+                              }
+                            ]
+                          }
                         },
                         {
-                          "item": "gato",
-                          "rule": "nao_em",
-                          "slot": 2
+                          "fala": "A bola.",
+                          "desenho": {
+                            "tipo": "figuras",
+                            "itens": [
+                              {
+                                "figura": "bola"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "fala": "A lata.",
+                          "desenho": {
+                            "tipo": "figuras",
+                            "itens": [
+                              {
+                                "figura": "lata"
+                              }
+                            ]
+                          }
                         }
                       ]
                     },
                     "solution": {
-                      "mechanic": "casas",
-                      "slots": [2, 0, 1],
-                      "explanation": "Isso! O cachorro no meio. O gato não na verde: azul. Sobrou a verde para o coelho."
+                      "mechanic": "pergunta",
+                      "certa": 2,
+                      "porques": [
+                        "O chapéu de festa tem uma ponta em cima. O presente não tem ponta.",
+                        "A bola não tem ponta, mas rola para todo lado.",
+                        ""
+                      ],
+                      "explanation": "Isso! A lata não tem ponta e fica parada em pé. A forma dela se chama cilindro."
                     }
                   }
                 },
@@ -3128,63 +3044,53 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Ana é mais alta que Bia. Bia é mais alta que Caio. Quem é o mais baixo?",
+                    "prompt": "Debinha é mais alta que Dedé. Dedé é mais alto que Zappy. Quem é o mais baixo?",
                     "hints": ["Quem é mais alta que todo mundo? Comece por ela."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "casas",
                       "mode": "fila",
-                      "items": ["caio", "ana", "bia"],
+                      "items": ["zappy", "debinha", "dede"],
                       "clues": [
                         {
-                          "item": "ana",
+                          "item": "debinha",
                           "rule": "antes",
-                          "other": "bia"
+                          "other": "dede"
                         },
                         {
-                          "item": "bia",
+                          "item": "dede",
                           "rule": "antes",
-                          "other": "caio"
+                          "other": "zappy"
                         }
                       ],
                       "card": {
                         "options": [
                           {
                             "kind": "pessoas",
-                            "ids": ["ana"]
+                            "ids": ["debinha"]
                           },
                           {
                             "kind": "pessoas",
-                            "ids": ["bia"]
+                            "ids": ["dede"]
                           },
                           {
                             "kind": "pessoas",
-                            "ids": ["caio"]
-                          },
-                          {
-                            "kind": "pessoas",
-                            "ids": ["bia", "caio"]
-                          },
-                          {
-                            "kind": "pessoas",
-                            "ids": []
+                            "ids": ["zappy"]
                           }
                         ],
-                        "toyPrompt": "Ponha as três crianças em fila, da mais alta para a mais baixa. Use as pistas."
+                        "toyPrompt": "Ponha os três em fila, do mais alto para o mais baixo. Use as pistas."
                       }
                     },
                     "solution": {
                       "mechanic": "casas",
                       "slots": [2, 0, 1],
-                      "explanation": "Isso! O Caio é o mais baixo. Ana passa a Bia, e a Bia passa o Caio.",
+                      "explanation": "Isso! Zappy é o mais baixo. Debinha é maior que Dedé, e Dedé é maior que Zappy.",
                       "card": {
                         "answer": 2,
                         "reasons": [
-                          "A Ana é a mais alta de todas!",
-                          "A Bia é mais alta que o Caio.",
-                          "",
-                          "A pista diz que a Bia é MAIS alta que o Caio.",
-                          "Dá sim! Junte as duas pistas."
+                          "Debinha é a mais alta de todos!",
+                          "Dedé ganha de alguém. Quem é mais baixo que ele?",
+                          ""
                         ]
                       }
                     }
@@ -3224,11 +3130,11 @@
                 "to": "intermediate"
               },
               "status": "reviewed",
-              "rationale": "Duas condições combinadas em rodadas crescentes; a terceira é um cartão de desafio com cinco alternativas, no formato das olimpíadas.",
+              "rationale": "Duas condições combinadas em rodadas crescentes; a terceira é um cartão de desafio com três alternativas, no formato das olimpíadas.",
               "objective": "Resolver e conferir as rodadas de “Quem mora em cada casa?”.",
               "prerequisites": ["O jogo do Básico da mesma aula: “Quem é o monstrinho?”."],
               "supports": [
-                "Voz do Zappy, figuras grandes, cartas de bolinhas, cartão com cinco alternativas lidas em voz alta, brinquedo para testar e alternativa por toque para todo arraste."
+                "Voz do Zappy, figuras grandes, cartas de bolinhas, cartão com três alternativas lidas em voz alta, brinquedo para testar e alternativa por toque para todo arraste."
               ],
               "rubricVersion": 1
             }
@@ -3369,7 +3275,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Arrume o saquinho para estrela e lua terem a MESMA chance. Toque para tirar ou pôr.",
+                    "prompt": "Deixe o mesmo tanto de estrelas e de luas no saquinho.",
                     "hints": ["Tire estrelas ou ponha luas até ficar o mesmo tanto."],
                     "kind": "faisca_game",
                     "config": {
@@ -3404,7 +3310,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "No saquinho há três luas e uma estrela. Sem olhar, quantas preciso tirar para ter CERTEZA de pegar a estrela?",
+                    "prompt": "Olhe o saquinho. Vou tirar sem olhar. Quantas peças tiro para a estrela sair com certeza?",
                     "hints": ["Pense no azar: e se saírem todas as luas antes?"],
                     "kind": "faisca_game",
                     "config": {
@@ -3421,19 +3327,11 @@
                           },
                           {
                             "kind": "numero",
-                            "value": 2
-                          },
-                          {
-                            "kind": "numero",
                             "value": 3
                           },
                           {
                             "kind": "numero",
                             "value": 4
-                          },
-                          {
-                            "kind": "numero",
-                            "value": 5
                           }
                         ],
                         "toyPrompt": "Tire sem olhar, uma de cada vez. E se der azar?"
@@ -3444,13 +3342,11 @@
                       "answers": [],
                       "explanation": "Isso! Quatro. Mesmo com azar, as três luas saem e a quarta é a estrela.",
                       "card": {
-                        "answer": 3,
+                        "answer": 2,
                         "reasons": [
                           "Com uma só, pode sair lua!",
-                          "Com duas, podem sair duas luas.",
                           "E se as três primeiras forem luas?",
-                          "",
-                          "Cinco não dá: só tem quatro coisas no saquinho."
+                          ""
                         ]
                       }
                     }
@@ -3490,11 +3386,11 @@
                 "to": "intermediate"
               },
               "status": "reviewed",
-              "rationale": "Duas condições combinadas em rodadas crescentes; a terceira é um cartão de desafio com cinco alternativas, no formato das olimpíadas.",
+              "rationale": "Duas condições combinadas em rodadas crescentes; a terceira é um cartão de desafio com três alternativas, no formato das olimpíadas.",
               "objective": "Resolver e conferir as rodadas de “Os dois saquinhos”.",
               "prerequisites": ["O jogo do Básico da mesma aula: “O que vai sair do saquinho?”."],
               "supports": [
-                "Voz do Zappy, figuras grandes, cartas de bolinhas, cartão com cinco alternativas lidas em voz alta, brinquedo para testar e alternativa por toque para todo arraste."
+                "Voz do Zappy, figuras grandes, cartas de bolinhas, cartão com três alternativas lidas em voz alta, brinquedo para testar e alternativa por toque para todo arraste."
               ],
               "rubricVersion": 1
             }
@@ -3665,7 +3561,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Cada sorvete tem um sabor e uma cobertura. Há três sabores e duas coberturas. Quantos sorvetes diferentes?",
+                    "prompt": "Escolha um sabor e uma cobertura. Quantos sorvetes diferentes dá para fazer?",
                     "hints": ["Um sabor de cada vez, com cada cobertura."],
                     "kind": "faisca_game",
                     "config": {
@@ -3686,14 +3582,6 @@
                           {
                             "kind": "numero",
                             "value": 6
-                          },
-                          {
-                            "kind": "numero",
-                            "value": 8
-                          },
-                          {
-                            "kind": "numero",
-                            "value": 9
                           }
                         ],
                         "toyPrompt": "Monte cada sorvete e tire uma foto. O álbum mostra quantos são."
@@ -3707,9 +3595,7 @@
                         "reasons": [
                           "Três são só os sabores.",
                           "Três mais dois conta as coisas, não os sorvetes.",
-                          "",
-                          "Oito é demais: tem sorvete repetido.",
-                          "Nove é demais: só tem duas coberturas."
+                          ""
                         ]
                       }
                     }
@@ -3749,11 +3635,11 @@
                 "to": "intermediate"
               },
               "status": "reviewed",
-              "rationale": "Duas condições combinadas em rodadas crescentes; a terceira é um cartão de desafio com cinco alternativas, no formato das olimpíadas.",
+              "rationale": "Duas condições combinadas em rodadas crescentes; a terceira é um cartão de desafio com três alternativas, no formato das olimpíadas.",
               "objective": "Resolver e conferir as rodadas de “Todas as roupas do Zappy”.",
               "prerequisites": ["O jogo do Básico da mesma aula: “Mostre do seu jeito”."],
               "supports": [
-                "Voz do Zappy, figuras grandes, cartas de bolinhas, cartão com cinco alternativas lidas em voz alta, brinquedo para testar e alternativa por toque para todo arraste."
+                "Voz do Zappy, figuras grandes, cartas de bolinhas, cartão com três alternativas lidas em voz alta, brinquedo para testar e alternativa por toque para todo arraste."
               ],
               "rubricVersion": 1
             }
@@ -3826,7 +3712,7 @@
           "Lógica, raciocínio e resolver problemas: pergunte como ela pensou depois de cada rodada."
         ],
         "professionalGuidance": [
-          "Construção de cubinhos em CSS 3D que gira; os buracos da caixa aparecem tracejados e a criança pode pôr cubinhos neles. Rodadas: cubo 2×2×2 com 6 (faltam 2); bloco 3×2×2 com 8 (faltam 4, um atrás); cartão com 5 cubinhos (faltam 3).",
+          "Construção de cubinhos em CSS 3D que gira; os buracos da caixa aparecem tracejados e a criança pode pôr cubinhos neles. Rodadas: a parede de 10 cubinhos com 6 (faltam 4 para dez); bloco 3×2×2 com 8 (faltam 4, um atrás); cartão com 5 cubinhos (faltam 3).",
           "Objetivo olímpico: visualização espacial e contagem do que falta, inclusive o escondido, frequente no Canguru.",
           "Observe se a criança gira para procurar buracos atrás e se usa “o cubão tem 8” para calcular o que falta."
         ],
@@ -3858,19 +3744,19 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Quantos cubinhos faltam para virar um cubão? Os buracos estão tracejados.",
+                    "prompt": "Aqui cabem dez cubinhos. Já tem seis. Quantos faltam para dez?",
                     "hints": ["Olhe os buracos tracejados. Ponha um cubinho em cada."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "cubos3d",
-                      "cubes": [[0, 0, 0], [1, 0, 0], [0, 0, 1], [1, 0, 1], [0, 1, 1], [1, 1, 1]],
-                      "options": [1, 2, 3],
-                      "target": [2, 2, 2]
+                      "cubes": [[0, 0, 0], [1, 0, 0], [2, 0, 0], [3, 0, 0], [4, 0, 0], [0, 1, 0]],
+                      "options": [3, 4, 5],
+                      "target": [5, 2, 1]
                     },
                     "solution": {
                       "mechanic": "cubos3d",
-                      "answer": 2,
-                      "explanation": "Isso! O cubão tem oito. Tinha seis: faltavam dois."
+                      "answer": 4,
+                      "explanation": "Isso! Seis e mais quatro são dez."
                     }
                   }
                 },
@@ -3955,15 +3841,7 @@
                           },
                           {
                             "kind": "numero",
-                            "value": 4
-                          },
-                          {
-                            "kind": "numero",
                             "value": 5
-                          },
-                          {
-                            "kind": "numero",
-                            "value": 7
                           }
                         ],
                         "toyPrompt": "Gire e ponha um cubinho em cada buraco. Conte quantos você pôs."
@@ -3978,9 +3856,7 @@
                         "reasons": [
                           "Olhe a camada de cima: tem mais buraco.",
                           "",
-                          "Já tem um cubinho em cima, lá no fundo.",
-                          "Cinco é quantos já tem.",
-                          "Sete faltaria se tivesse só um."
+                          "Cinco é quantos já tem."
                         ]
                       }
                     }
@@ -4020,11 +3896,11 @@
                 "to": "intermediate"
               },
               "status": "reviewed",
-              "rationale": "Duas condições combinadas em rodadas crescentes; a terceira é um cartão de desafio com cinco alternativas, no formato das olimpíadas.",
+              "rationale": "Duas condições combinadas em rodadas crescentes; a terceira é um cartão de desafio com três alternativas, no formato das olimpíadas.",
               "objective": "Resolver e conferir as rodadas de “Quantos faltam para o cubão?”.",
               "prerequisites": ["O jogo do Básico da mesma aula: “Quantos cubinhos?”."],
               "supports": [
-                "Voz do Zappy, figuras grandes, cartas de bolinhas, cartão com cinco alternativas lidas em voz alta, brinquedo para testar e alternativa por toque para todo arraste."
+                "Voz do Zappy, figuras grandes, cartas de bolinhas, cartão com três alternativas lidas em voz alta, brinquedo para testar e alternativa por toque para todo arraste."
               ],
               "rubricVersion": 1
             }

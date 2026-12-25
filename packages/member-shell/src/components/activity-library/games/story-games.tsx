@@ -286,17 +286,20 @@ export function SorteioGame(props: FaiscaGameProps<'sorteio'>) {
   return <SaquinhoPerguntas {...props} />
 }
 
-/** O "Pronto!" do canvas: a criança diz que terminou de arrumar, e o jogo confere. */
-function ProntoButton({ disabled, onClick }: Readonly<{ disabled: boolean; onClick: () => void }>) {
+/** A criança terminou de arrumar o saquinho: o nome é o dos outros jogos, "Conferir". */
+function ConferirSaquinho({
+  disabled,
+  onClick,
+}: Readonly<{ disabled: boolean; onClick: () => void }>) {
   return (
     <GameButton
-      label="Pronto!"
+      label="Conferir"
       tone="green"
       disabled={disabled}
       onClick={onClick}
       className="min-h-16 px-8 text-xl"
     >
-      <Check className="size-7" aria-hidden="true" /> Pronto!
+      <Check className="size-7" aria-hidden="true" /> Conferir
     </GameButton>
   )
 }
@@ -403,18 +406,18 @@ function SaquinhoPerguntas({
         ) : null}
       </div>
       {config.arrange && config.questions.length === 0 && falta === config.draws ? (
-        <ProntoButton disabled={disabled} onClick={() => (onDecide ?? onPlay)(play)} />
+        <ConferirSaquinho disabled={disabled} onClick={() => (onDecide ?? onPlay)(play)} />
       ) : null}
       {config.draws > 0 && !pergunta ? (
         <div className="flex flex-wrap items-center justify-center gap-4">
           <GameButton
-            label="Tirar do saquinho"
+            label="Sortear"
             tone="violet"
             disabled={disabled || falta <= 0}
             onClick={draw}
             className="min-h-16 px-6 text-xl"
           >
-            <Hand className="size-7" aria-hidden="true" /> Tirar uma
+            <Hand className="size-7" aria-hidden="true" /> Sortear
           </GameButton>
           <ol className="m-0 flex list-none gap-2 p-0" aria-label="O que saiu">
             {Array.from({ length: config.draws }, (_, index) => {
@@ -615,7 +618,7 @@ function DoisSaquinhos({
       })}
       {mode === 'play' ? (
         <div className="flex w-full justify-center">
-          <ProntoButton disabled={disabled} onClick={() => (onDecide ?? onPlay)(play)} />
+          <ConferirSaquinho disabled={disabled} onClick={() => (onDecide ?? onPlay)(play)} />
         </div>
       ) : null}
     </div>
@@ -683,7 +686,7 @@ function IgualarSaquinho({
         {outside.map(piece)}
       </div>
       {mode === 'play' ? (
-        <ProntoButton disabled={disabled} onClick={() => (onDecide ?? onPlay)(play)} />
+        <ConferirSaquinho disabled={disabled} onClick={() => (onDecide ?? onPlay)(play)} />
       ) : null}
     </div>
   )

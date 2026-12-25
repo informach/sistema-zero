@@ -14,8 +14,8 @@ Arrumar o quarto com as peças que a pessoa tem.
 
 | Faixa | O que muda |
 | --- | --- |
-| Faísca | Quatro famílias de peças e "Ver mais". Para mexer: mudar de lugar, girar e tirar. |
-| Explorador | Oito famílias. Entram a busca, os filtros, Construir, No quarto, as setas, a cor, o preço, Tirar foto e Guardar tudo na caixa. |
+| Faísca | Quatro famílias de peças e "Ver mais". Para mexer: mudar de lugar, girar, mudar a cor e tirar. |
+| Explorador | Oito famílias à vista, com Construir e No quarto no alto. Entram a busca, os filtros, as setas, o preço em cada peça, Tirar foto e Guardar tudo na caixa. |
 | Construtor | Seis peças por vez. Entram Refazer, as paredes, a grade, chegar perto, o tecido e copiar cores. Construir passa de quatro partes para seis. |
 | Inventor | Igual ao Construtor. |
 | Arquiteto | Painel mais estreito, e o quarto ganha espaço. |

@@ -1,0 +1,1 @@
+[engaging, conversational voice] f(2) é igual a f(1) mais f(1) é igual a 5 mais 5. Continue somando 5 até chegar a f(6). Quantas vezes o 5 entra na soma?

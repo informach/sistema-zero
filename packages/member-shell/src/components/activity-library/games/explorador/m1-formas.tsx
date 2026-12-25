@@ -24,7 +24,6 @@ import {
   BotaoDaCena,
   COR,
   em,
-  Frase,
   NUNITO,
   Quadro,
   SOMBRA_BOTAO,
@@ -189,12 +188,7 @@ function Varal({ config, play, disabled, marks, onPlay, onSay }: ExploradorGameP
             )
           })}
         </svg>
-        <Frase
-          tamanho={retrato ? 26 : 30}
-          style={{ ...(retrato ? em(14, 330, 472) : em(28, 238, 1096)), textAlign: 'center' }}
-        >
-          Leve todos os quadrados para a caixa.
-        </Frase>
+
         <button
           type="button"
           data-fg-drop="caixa"
@@ -674,9 +668,7 @@ function Giro({ config, play, disabled, onPlay, onSay }: ExploradorGameProps<'fo
         >
           {turns ? `Girou ${turns} ${turns === 1 ? 'vez' : 'vezes'}` : ''}
         </span>
-        <Frase tamanho={L.frasePx} style={L.frase}>
-          Qual é a mesma peça, só que girada?
-        </Frase>
+
         {pecas.map((peca, i) => {
           const certa = igual(peca.cells)
           const errada = ruim === i
@@ -750,21 +742,10 @@ export function FormasCartao({ model }: Readonly<{ model: readonly FormasCell[] 
     <svg
       role="img"
       aria-label="Uma peça modelo feita de quadradinhos, e a seta de girar."
-      viewBox="0 0 1104 262"
+      viewBox="0 39 1104 223"
       className="h-auto w-full"
     >
-      <rect x="0" y="0" width="1104" height="262" rx="22" fill={COR.fundo} />
-      <text
-        x="552"
-        y="44"
-        textAnchor="middle"
-        fontFamily="Nunito, sans-serif"
-        fontWeight="900"
-        fontSize="28"
-        fill={COR.tinta}
-      >
-        Qual destas é a mesma peça, só que girada?
-      </text>
+      <rect y="39" width="1104" height="223" rx="22" fill={COR.fundo} />
       <rect
         x="460"
         y="64"

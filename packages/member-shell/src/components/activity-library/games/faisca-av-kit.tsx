@@ -7,6 +7,7 @@ import {
   faiscaGameClaim,
   faiscaWayCheck,
 } from '@sistemazero/core/activity-games'
+import { Check, X } from 'lucide-react'
 import { type ReactNode, useState } from 'react'
 import { cn } from '../../../lib/cn'
 import type { FaiscaGameProps } from './faisca-game-kit'
@@ -46,7 +47,10 @@ export const FAISCA_ROUND_INERTE: FaiscaRound = {
   onDone: () => {},
 }
 
-export const PEDIR_VEREDITO = 'Primeiro me diga se acertei.'
+export const PEDIR_VEREDITO = 'Primeiro me diga: está certo ou não está?'
+/** Os dois botões da placa, para quem ainda não lê. */
+export const LEITURA_DA_PLACA =
+  'O botão com o certinho é: está certo. O botão com o xis é: não está.'
 
 /** As props de um jogo do Avançado: as de sempre, com `round` garantido. */
 export type FaiscaAvGameProps<M extends FaiscaGameMechanic> = FaiscaGameProps<M> &
@@ -57,28 +61,22 @@ export type FaiscaAvGameProps<M extends FaiscaGameMechanic> = FaiscaGameProps<M>
  * placa (`faiscaGameClaim(config)` = null) e depois que a criança responde.
  *
  * Uso: `<PlacaDoZappy config={config} round={round} onSay={onSay} disabled={disabled} />`
- * no topo do brinquedo. Ao responder, grava o veredito e o Zappy fala: “Não está” → `errado`
- * (a fala `mostre`); “Está certo” → `certo` (a fala `entaoMostre`). O jogo confere a
- * demonstração, não o veredito; enquanto a placa está à vista, o brinquedo pode ficar travado
- * (`placaAberta(config, round)`).
+ * no topo do brinquedo. Ao responder, grava o veredito, e o pedido da prova entra no alto do balão
+ * (`pedidoDaVez`). O Zappy diz a mesma coisa nos dois casos: às vezes ele acerta, às vezes não, e
+ * quem descobre é a criança. O jogo confere a demonstração, não o veredito; enquanto a placa está à
+ * vista, o brinquedo pode ficar travado (`placaAberta(config, round)`).
  */
 export function PlacaDoZappy({
   config,
   round,
   onSay,
   disabled,
-  mostre = 'Então mostre no brinquedo!',
-  entaoMostre = 'Será? Então mostre no brinquedo!',
   className,
 }: Readonly<{
   config: FaiscaGameConfig
   round: FaiscaRound
   onSay: (text: string) => void
   disabled?: boolean
-  /** O que o Zappy diz quando a criança aperta “Não está”. */
-  mostre?: string
-  /** O que o Zappy diz quando a criança aperta “Está certo”. */
-  entaoMostre?: string
   className?: string
 }>) {
   const claim = faiscaGameClaim(config)
@@ -91,25 +89,31 @@ export function PlacaDoZappy({
       <legend className="sr-only">A afirmação está certa?</legend>
       <button
         type="button"
+        aria-label="Está certo"
         disabled={disabled}
         onClick={() => {
           round.onVerdict('certo')
-          onSay(entaoMostre)
+          onSay('Vamos descobrir juntos!')
         }}
         className="min-h-16 rounded-[1.25rem] bg-white px-4 text-lg font-black text-slate-900 shadow-[0_0_0_3px_#d6deea,0_5px_0_3px_#b9c6d9] transition active:translate-y-1 disabled:opacity-50"
       >
-        Está certo
+        <span className="flex items-center gap-2">
+          <Check className="size-6" strokeWidth={4} aria-hidden="true" /> Está certo
+        </span>
       </button>
       <button
         type="button"
+        aria-label="Não está"
         disabled={disabled}
         onClick={() => {
           round.onVerdict('errado')
-          onSay(mostre)
+          onSay('Vamos descobrir juntos!')
         }}
-        className="min-h-16 rounded-[1.25rem] bg-[var(--fg-ilha,#10b981)] px-4 text-lg font-black text-white shadow-[0_5px_0_var(--fg-ilha-escura,#047857)] transition active:translate-y-1 disabled:opacity-50"
+        className="min-h-16 rounded-[1.25rem] bg-white px-4 text-lg font-black text-slate-900 shadow-[0_0_0_3px_#d6deea,0_5px_0_3px_#b9c6d9] transition active:translate-y-1 disabled:opacity-50"
       >
-        Não está
+        <span className="flex items-center gap-2">
+          <X className="size-6" strokeWidth={4} aria-hidden="true" /> Não está
+        </span>
       </button>
     </fieldset>
   )

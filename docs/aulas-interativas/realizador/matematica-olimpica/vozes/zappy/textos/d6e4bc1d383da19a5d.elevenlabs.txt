@@ -1,0 +1,1 @@
+[engaging, conversational voice] Mostre que, entre 5 números inteiros quaisquer, sempre há dois com diferença múltipla de 4.

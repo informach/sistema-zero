@@ -9,12 +9,25 @@ export const ActivityLibraryStateSchema = z.enum(ACTIVITY_LIBRARY_STATES)
 const libraryTitle = z.string().trim().min(3).max(120)
 const libraryDescription = z.string().trim().max(2_000)
 /**
+ * O que a criança lê no lugar do nome interno: o nome, o convite e a etiqueta pequena (a matéria e a
+ * ordem, como "Matemática · 1 de 3"). `title` e `description` continuam sendo da equipe. Sem
+ * apresentação, a tela da criança cai no nome interno.
+ */
+export const LibraryLearnerPresentationSchema = z
+  .strictObject({
+    title: z.string().trim().min(3).max(60),
+    invitation: z.string().trim().min(3).max(160),
+    label: z.string().trim().min(3).max(60),
+  })
+  .readonly()
+/**
  * Política editorial da biblioteca. `curriculumFramework` (ex.: `BNCC`) exige, na publicação de
  * cada atividade, ao menos uma referência curricular daquele marco; `null` não exige nenhuma.
  */
 const libraryFields = {
   title: libraryTitle,
   description: libraryDescription,
+  learner: LibraryLearnerPresentationSchema.nullable().optional(),
   trailBadge: TrailBadgeSchema,
   curriculumFramework: ContentRefSchema.nullable(),
 }
@@ -68,6 +81,7 @@ export const PublishedActivityLibraryQuerySchema = z
 export const PublishedActivityLibraryAnswerSchema = z
   .strictObject({ slug: ActivityLibrarySlugSchema, libraryId: IdentityUuidSchema.nullable() })
   .readonly()
+export type LibraryLearnerPresentation = z.infer<typeof LibraryLearnerPresentationSchema>
 export type ActivityLibraryState = z.infer<typeof ActivityLibraryStateSchema>
 export type ActivityLibraryView = z.infer<typeof ActivityLibraryViewSchema>
 export type ActivityLibraryPolicy = Pick<ActivityLibraryView, 'curriculumFramework'>

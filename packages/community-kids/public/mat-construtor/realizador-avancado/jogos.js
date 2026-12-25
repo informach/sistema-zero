@@ -5,8 +5,23 @@ function initialBoard() {
 function firstHint() {
   return guidance()[0]
 }
-function nextHint() {
-  return guidance()[1]
+const exemploPronto = 'Toque em “Ver exemplo”. Ele resolve um caso parecido, com outros números.'
+// As frases já ditas nesta etapa: nem a dica nem o recado de erro repetem o que está na tela.
+function dito(x) {
+  return (S.ditos || []).some((y) => y.includes(x))
+}
+function anotar(x) {
+  S.ditos = [...(S.ditos || []), x].slice(-9)
+  save()
+  return x
+}
+// Primeiro erro: só o engano, com os números da tela. Depois, o próximo passo e o exemplo resolvido.
+function recado(engano) {
+  const [a, b] = guidance(),
+    frase =
+      [engano || a, b, exemploPronto].find((x) => !dito(x)) ??
+      (S.ditos.at(-1).includes(b) ? exemploPronto : b)
+  return anotar(engano || frase === exemploPronto ? frase : 'Ainda não deu certo. ' + frase)
 }
 function fillAnswer(x) {
   ans = x
@@ -142,11 +157,7 @@ function announce(text) {
   node.innerText = text
 }
 function reportV(n) {
-  const lines = [
-    'Matemática · Realizador · Avançado',
-    games[game][0],
-    'Aplicação prática · ' + bridges[game][0],
-  ]
+  const lines = [biblioteca.title, games[game][0], 'Aplicação prática · ' + bridges[game][0]]
   if (n.strategy != null) lines.push('Estratégia escolhida · ' + strategyNames[n.strategy])
   if (n[0]) lines.push('Previsão\n' + n[0])
   for (const k of all(game)) {
@@ -194,389 +205,389 @@ function reportV(n) {
 
 const walkR = {
   decimal: [
-    'Primeiro algarismo',
-    'Que números de dois algarismos diferentes saem de 0, 1 e 8?',
+    'Todos os números, sem faltar nenhum',
+    'Que números de dois algarismos diferentes se formam com 0, 1 e 8?',
     '10 · 18 · 80 · 81',
-    'Separe os casos pelo primeiro algarismo. Liste os finais possíveis para cada início válido.',
-    'Teste começar por zero. Quantas casas tem o valor que aparece?',
+    'Separe pelo primeiro algarismo. Com 1 na frente são dois números, e com 8 também. O 0 não pode vir na frente.',
+    'Tente começar por zero. Quantos algarismos tem o número que aparece?',
   ],
   igualdade: [
-    'Transferência',
-    'Uma caixa tem o dobro da outra. Transferir 3 unidades iguala as duas.',
+    'Passar de uma para outra',
+    'Uma caixa tem o dobro da outra. Ao passar 3 peças da maior para a menor, elas ficam iguais. Quantas havia em cada uma?',
     '2x − 3 = x + 3 → x = 6',
-    'Antes havia 12 e 6. Depois há 9 em cada. A soma se conserva.',
-    'Escreva os dois saldos após a transferência usando a menor quantidade como x.',
+    'Havia 6 e 12. Depois da troca, ficam 9 em cada uma. O total continua 18.',
+    'A maior perde e a menor ganha a mesma quantidade. Que diferença havia entre as duas?',
   ],
   invariante: [
-    'Quantidade conservada',
-    'Posso ir de (2, 5) a (4, 3) somando um ao primeiro e tirando um do segundo?',
+    'O que não muda',
+    'De (2, 5) dá para chegar a (4, 3), somando 1 ao primeiro número e tirando 1 do segundo?',
     '(2, 5) → (3, 4) → (4, 3)',
-    'Cada passo soma zero ao total. Aqui dois passos bastam para atingir o alvo.',
-    'Compare a soma inicial com a soma no alvo antes de fazer os movimentos.',
+    'Dá, em dois passos. A soma dos dois números é sempre 7, do começo ao fim.',
+    'Faça um passo a partir do começo. O que acontece com a soma dos dois números?',
   ],
   'trocas-posicionais': [
-    'Valor de posição',
-    'Como escrever 43 usando uma dezena a menos?',
-    '4 × 10 + 3 = 3 × 10 + 13',
-    'Uma dezena vale dez unidades. Contar em unidades permite conferir a troca.',
-    'Expresse a centena e as dezenas na mesma unidade.',
+    'Trocar uma dezena',
+    'Ao trocar uma dezena por dez unidades, o 43 muda de valor?',
+    '40 + 3 = 43 → 30 + 13 = 43',
+    'Não muda. Uma dezena vale dez unidades: só mudou o jeito de escrever.',
+    'Escreva a centena e as dezenas em unidades.',
   ],
   'multiplicar-decompor': [
-    'Propriedade distributiva',
-    'Como calcular 15 grupos de 12?',
-    '15 × (10 + 2) = 150 + 30',
-    'Separar cada grupo em duas partes preserva a quantidade total.',
-    'Localize as duas partes na figura e confira se cobrem o retângulo.',
+    'Separar em duas partes',
+    'Por que 15 × 12 pode ser calculado como 15 × 10 + 15 × 2?',
+    '15 × 10 = 150 e 15 × 2 = 30 → 150 + 30 = 180',
+    'São 12 grupos de 15. Primeiro contam-se 10 grupos, depois os 2 que faltam. Nenhum fica de fora.',
+    'Veja as duas partes na figura. Elas cobrem o retângulo inteiro?',
   ],
   'divisao-euclidiana': [
-    'Capacidade',
-    'Cada caixa comporta 6 garrafas. Quantas caixas levam 20?',
-    '20 = 3 × 6 + 2',
-    'Três caixas ficam cheias. As duas garrafas restantes precisam de uma quarta caixa.',
-    'Multiplique a capacidade pelo número de veículos e compare com a demanda.',
+    'Quem sobra também conta',
+    'Cada caixa leva 6 garrafas. Quantas caixas levam 20?',
+    '20 = 3 × 6 + 2 → 4 caixas',
+    'Três caixas ficam cheias. As 2 garrafas que sobram precisam de mais uma.',
+    'Encha todos os veículos que der. Alguém ficou de fora?',
   ],
   operacoes: [
-    'Divisão completa',
-    'Alguém organizou 4 lotes de 5 com 7 unidades soltas. Pode melhorar?',
-    '4 × 5 + 7 = 5 × 5 + 2',
-    'Retire outro lote do resto. A conta só termina quando o resto é menor que o divisor.',
+    'A divisão terminou?',
+    'Uma divisão por 5 deu quociente 4 e resto 7. Ela terminou?',
+    '4 × 5 + 7 = 27 → 5 × 5 + 2 = 27',
+    'Não. No resto 7 ainda cabia um grupo de 5. A divisão termina quando o resto é menor que 5.',
     'Tente formar mais um grupo com o que sobrou.',
   ],
   fila: [
-    'Contagem em duas direções',
-    'Quem está em terceiro de uma ponta e segundo da outra ocupa que lugar em qual fila?',
-    '3 + 2 − 1 = 4',
-    'Uma pessoa aparece nas duas contagens. São quatro pessoas na fila, com a pessoa indicada em terceiro de um dos lados.',
-    'Marque a pessoa em comum e conte quem fica de cada lado.',
+    'Contar dos dois lados',
+    'Uma pessoa é a terceira da esquerda e a segunda da direita. Quantas pessoas há na fila?',
+    '3 + 2 = 5 → 5 − 1 = 4',
+    'Ela foi contada dos dois lados. Tire uma dessas contagens: são 4 pessoas.',
+    'Marque a pessoa e conte quem fica de cada lado.',
   ],
   relogio: [
-    'Intervalos',
-    'Há três avisos separados por 4 minutos. Quando soa o último em relação ao primeiro?',
-    '0 → 4 → 8 min',
-    'Entre três instantes há dois espaços de tempo.',
-    'Coloque o primeiro sinal no instante zero.',
+    'Toques e intervalos',
+    'Um aviso toca 3 vezes, com 4 minutos entre um toque e outro. Quanto tempo passa do primeiro ao último?',
+    '0 → 4 → 8 minutos',
+    'Entre 3 toques há 2 intervalos: 2 × 4 = 8.',
+    'Desenhe os toques em uma linha. Conte os espaços entre eles.',
   ],
   calendario: [
-    'Datas e duração',
-    'Quantas noites há de segunda à quinta da mesma semana?',
+    'Datas e dias que passam',
+    'De segunda a quinta da mesma semana, quantas noites passam?',
     'Seg → Ter → Qua → Qui',
-    'Quatro datas delimitam três noites. Cada seta representa uma passagem.',
-    'Observe o que muda quando você inclui a data de partida.',
+    'São 4 datas e 3 noites. Cada seta é a passagem de um dia para o outro.',
+    'Veja o que muda quando a data de partida também é contada.',
   ],
   regua: [
-    'Medições',
-    'Seis réguas de 5 cm cobrem o mesmo que três de 10 cm?',
-    '6 × 5 = 3 × 10 = 30 cm',
-    'Compare os comprimentos na mesma unidade e confira as condições da medição.',
-    'Multiplique o tamanho de cada peça pelo número de repetições.',
+    'Duas medidas da mesma mesa',
+    'Uma peça de 5 cm coube 6 vezes. Uma de 10 cm coube 3 vezes. As duas medidas combinam?',
+    '6 × 5 = 30 → 3 × 10 = 30',
+    'Combinam. As duas dão 30 cm. A peça maior cabe menos vezes.',
+    'Multiplique o tamanho de cada peça pelo número de vezes que ela coube.',
   ],
   'medidas-unidades': [
-    'Unidade de medida',
-    'Uma parede mede 15 módulos curtos ou 5 longos.',
+    'Blocos pequenos e grandes',
+    'Uma parede mede 15 blocos curtos ou 5 blocos longos. Quantos curtos cabem em um longo?',
     '15 ÷ 5 = 3',
-    'Cada módulo longo substitui três curtos porque a parede continua a mesma.',
-    'Agrupe as unidades pequenas até coincidir com as grandes.',
+    'Cada bloco longo ocupa o lugar de 3 curtos. A parede é a mesma.',
+    'Junte blocos pequenos até ficarem do tamanho de um grande.',
   ],
   mdc: [
-    'Máximo divisor comum',
-    'Como cortar 16 e 24 cm em trechos iguais sem sobras?',
-    'Divisores comuns · 1, 2, 4 e 8',
-    'O maior dos comprimentos comuns é 8 cm. Verificar a lista completa prova o máximo.',
-    'Um corte sem sobra precisa dividir as duas tiras e também a diferença entre elas.',
+    'Maior corte sem sobra',
+    'Tiras de 16 cm e 24 cm serão cortadas em pedaços iguais, sem sobra. Qual é o maior pedaço?',
+    'Dividem 16 e 24: 1, 2, 4 e 8',
+    'O maior é 8 cm. A lista está completa, então nenhum pedaço maior serve.',
+    'Um pedaço que serve precisa caber certinho nas duas tiras.',
   ],
   algoritmos: [
-    'Algoritmo de Euclides',
+    'Os mesmos divisores',
     'Por que 26 e 10 têm os mesmos divisores comuns que 10 e 6?',
-    '26 − 2 × 10 = 6 ↔ 2 × 10 + 6 = 26',
-    'Um divisor comum divide cada combinação inteira dos dois valores. A operação inversa garante a volta.',
-    'Expresse r em função de a e b. Depois reconstrua a a partir de b e r.',
+    '26 − 2 × 10 = 6 → 2 × 10 + 6 = 26',
+    'Quem divide 26 e 10 divide também a diferença, que é 6. Quem divide 10 e 6 divide também a soma, que é 26.',
+    'Faça a divisão de a por b e veja o resto. Quem divide os dois divide também o que sobra?',
   ],
   fracoes: [
-    'Partes do restante',
-    'De 80 itens, retiro um quarto e depois metade do que ficou.',
-    '80 × 3/4 × 1/2 = 30',
-    'Ficam 60 após a primeira retirada e 30 ao final. Multiplique pelas frações que permanecem.',
-    'Identifique a base de cada retirada e compare as frações que sobram.',
+    'Partes do que restou',
+    'De 80 itens sai um quarto. Depois sai metade do que ficou. Quantos sobram?',
+    '80 − 20 = 60 → 60 ÷ 2 = 30',
+    'A metade é tirada dos 60 que ficaram, e não dos 80.',
+    'Faça uma retirada de cada vez. A segunda sai do que restou.',
   ],
   porcentagem: [
-    'Variação sucessiva',
-    'O que acontece ao subir e depois baixar 10% a partir de 200?',
-    '200 × 1,10 × 0,90 = 198',
-    'O aumento foi de 20 e a queda foi de 22. Compare sempre com a base da etapa.',
-    'Represente cada taxa por um fator e multiplique os dois.',
+    'Subir e descer',
+    'Um valor de R$ 200 sobe 10% e depois cai 10%. Volta a R$ 200?',
+    '200 + 20 = 220 → 220 − 22 = 198',
+    'Não volta. O aumento foi de R$ 20 e a queda foi de R$ 22, porque foi tirada de um valor maior.',
+    'Escolha um valor para começar e faça primeiro só o aumento.',
   ],
   perimetro: [
-    'Bordas externas',
-    'Compare retângulos de 8 peças com uma e duas linhas.',
-    '2 × (8 + 1) = 18 · 2 × (4 + 2) = 12',
-    'As bordas entre duas peças ficam no interior. Com mais contatos sobra menos contorno.',
-    'Conte só os lados expostos e confira se a área se manteve.',
+    'Borda de fora',
+    'Com 8 quadradinhos, qual tem a borda maior: uma fila ou duas linhas de 4?',
+    'Fila: 8 + 1 + 8 + 1 = 18 · Duas linhas: 4 + 2 + 4 + 2 = 12',
+    'Em duas linhas, mais lados ficam encostados uns nos outros. Sobra menos borda.',
+    'Conte só os lados que ficam por fora em cada montagem.',
   ],
   extremos: [
-    'Mínimo global',
-    'Qual é o menor perímetro retangular com 18 quadrados e lados inteiros?',
-    '1 × 18 → 38 · 2 × 9 → 22 · 3 × 6 → 18',
-    'A lista termina quando inverter os lados apenas repete uma opção já vista.',
-    'Liste os divisores até os lados trocarem de ordem.',
+    'O menor de todos',
+    'Qual é o menor perímetro de um retângulo com 18 quadradinhos?',
+    '1 × 18: 38 · 2 × 9: 22 · 3 × 6: 18',
+    'O menor é 18. Dá para ter certeza porque não existe outro retângulo para testar.',
+    'Um exemplo mostra que dá para chegar ali. Existem outros retângulos para comparar?',
   ],
   dados: [
-    'Sensibilidade a extremos',
-    'Os tempos 2, 3 e 4 recebem mais uma observação de 31.',
-    'Média 3 → 10 · Mediana 3 → 3,5',
-    'A média usa toda a soma. Com quatro dados, a mediana é a média dos dois termos centrais da lista ordenada.',
-    'Calcule as duas medidas antes e depois. Compare a distância entre cada par.',
+    'Média e mediana',
+    'Os tempos eram 2, 3 e 4. Entrou mais um, de 31. O que mudou mais, a média ou a mediana?',
+    'Média: 3 → 10 · Mediana: 3 → 3,5',
+    'A média mudou mais, porque soma todos os valores. A mediana só olha os do meio.',
+    'Ache a média e a mediana antes da nova medida. Depois refaça com ela.',
   ],
   conjuntos: [
-    'Regiões exclusivas',
-    'De 18 pessoas, 8 têm A, 7 têm B e 2 têm ambos.',
-    'Só A 6 · Ambos 2 · Só B 5 · Fora 5',
-    'Separe a interseção antes de somar. As quatro regiões precisam recompor o grupo.',
-    'Retire quem está em ambos de cada grupo antes de somar as regiões.',
+    'Quatro partes do grupo',
+    'De 18 pessoas, 8 usam A, 7 usam B e 2 usam os dois. Quantas não usam nenhum?',
+    'Só A 6 · Os dois 2 · Só B 5 → 18 − 13 = 5',
+    'São 13 pessoas que usam pelo menos um. Sobram 5. Confira: 6 + 2 + 5 + 5 = 18.',
+    'Separe quem usa os dois antes de somar.',
   ],
   contagem: [
-    'Pares ordenados',
-    'Quantos pares distintos saem de A, B e C sem repetir letras?',
+    'Com ordem e sem ordem',
+    'Quantos códigos de duas letras diferentes se formam com A, B e C?',
     'AB, AC, BA, BC, CA, CB',
-    'Se a ordem não importa, AB e BA contam juntos. Seis códigos formam três pares.',
-    'Compare um código e seu inverso. Conte quantas vezes o mesmo par aparece.',
+    'São 6 códigos. Se a ordem não importar, AB e BA valem como um só: ficam 3.',
+    'Escolha a primeira letra. Quantas sobram para a segunda?',
   ],
   'repeticao-combinatoria': [
-    'Objetos idênticos',
-    'Duas peças iguais são colocadas em duas caixas identificadas.',
-    '(2, 0) · (1, 1) · (0, 2)',
-    'Escolher A depois B ou B depois A deixa a mesma distribuição. Conte estados finais.',
-    'Compare duas sequências de depósitos que terminam com o mesmo conteúdo.',
+    'Peças iguais',
+    'De quantos jeitos 2 peças iguais ficam em 2 caixas, A e B?',
+    '2 e 0 · 1 e 1 · 0 e 2',
+    'São 3 jeitos. Pôr em A e depois em B dá o mesmo que pôr em B e depois em A.',
+    'Compare duas ordens de guardar as peças que terminam com as mesmas caixas.',
   ],
   gavetas: [
-    'Garantia mínima',
-    'Quantas cartas em três caixas garantem três na mesma?',
-    '3 × 2 + 1 = 7',
-    'Seis podem ficar duas a duas. A sétima obriga alguma caixa a chegar a três.',
-    'Tente evitar o limite em todas as caixas. Depois acrescente uma peça.',
+    'Quantidade que dá certeza',
+    'Quantas cartas em 3 caixas dão a certeza de que alguma tem pelo menos três?',
+    '3 × 2 = 6 → 6 + 1 = 7',
+    'Seis cartas ainda podem ficar duas a duas. A sétima faz alguma caixa chegar a três.',
+    'Tente guardar o máximo sem que nenhuma caixa chegue à quantidade pedida.',
   ],
   combinatoria: [
-    'Contagem pelo complemento',
-    'Com cinco pessoas e um par incompatível, quantas duplas são válidas?',
-    '5 × 4 ÷ 2 − 1 = 9',
-    'Retire das dez duplas a única proibida. Em grupos maiores, conte todos os modos de completar o par proibido.',
-    'Conte os trios sem ordem e depois fixe o par proibido. Quem pode ocupar a vaga restante?',
+    'Tirar os que não podem',
+    'Entre 5 pessoas, duas não podem trabalhar juntas. Quantas duplas dá para formar?',
+    '5 × 4 ÷ 2 = 10 → 10 − 1 = 9',
+    'Conte todas as duplas. Depois tire a única que é proibida.',
+    'Conte primeiro como se todos pudessem ficar juntos.',
   ],
   logica: [
-    'Negação',
-    'Como negar que todos os pedidos foram entregues?',
-    'Existe ao menos um pedido pendente.',
-    'Um pedido entregue e outro pendente derrubam a frase original e também a ideia de que nenhum foi entregue.',
-    'Monte um conjunto misto. Verifique as palavras “todo”, “algum” e “nenhum”.',
+    'Dizer o contrário',
+    'Qual frase nega “todos os pedidos foram entregues”?',
+    'Existe pelo menos um pedido que não foi entregue.',
+    'Basta um pedido pendente para a primeira frase falhar. Os outros podem ter sido entregues.',
+    'Procure o menor número de cartões que faz a frase com “todo” falhar.',
   ],
   probabilidade: [
-    'Resultados equiprováveis',
-    'Ao lançar duas moedas justas e independentes, uma cara é tão provável quanto duas?',
-    'Uma cara · 2/4. Duas caras · 1/4.',
-    'Há duas ordens para uma cara e uma coroa. Agrupar resultados muda a frequência.',
-    'Conte pares ordenados de faces para cada soma.',
+    'Resultados com a mesma chance',
+    'Duas moedas são lançadas. Sair uma cara é tão provável quanto sair duas?',
+    'Uma cara: 2 de 4 · Duas caras: 1 de 4',
+    'Não. Uma cara sai de dois jeitos: cara e coroa ou coroa e cara. Duas caras saem de um jeito só.',
+    'Escreva os pares de faces que dão cada soma.',
   ],
   condicional: [
-    'Independência',
-    'Num dado justo, A é sair 1 e B é sair 2. Os eventos são independentes?',
-    'P(A e B) = 0 ≠ 1/6 × 1/6',
-    'Aqui os eventos são disjuntos. Para verificar independência, compare a interseção com o produto.',
-    'Liste os resultados de cada evento, inclusive os que aparecem nas duas listas.',
+    'Juntos ou separados',
+    'No lançamento de um dado, A é sair 1 e B é sair 2. São disjuntos? São independentes?',
+    'Os dois juntos: 0 de 6 · 1/6 × 1/6 = 1/36',
+    'São disjuntos, porque nunca saem juntos. Não são independentes, porque 0 é diferente de 1/36.',
+    'Liste as faces de A e as faces de B. Alguma aparece nas duas listas?',
   ],
   caminhos: [
-    'Rotas pela malha',
-    'Para ir de (0,0) a (2,1) com passos à direita ou para cima, quantas rotas passam por (1,0)?',
-    '→ → ↑ ou → ↑ →',
-    'Fixar o primeiro passo deixa duas opções. A terceira rota começa para cima e evita o ponto.',
-    'Divida o trajeto no ponto indicado. Combine os trechos e confira pelo total.',
+    'Passar por um ponto',
+    'De (0,0) a (2,1), só para a direita ou para cima, quantos caminhos passam por (1,0)?',
+    '→→↑ · →↑→',
+    'São 2. O terceiro caminho começa para cima e não passa por ali.',
+    'Corte o caminho no ponto indicado e conte cada pedaço.',
   ],
   ciclo: [
-    'Período',
-    'Uma escala repete A, B, C, D. A posição 14 tem a mesma letra que a 22?',
+    'Bloco que se repete',
+    'As letras A, B, C, D se repetem. As posições 14 e 22 têm a mesma letra?',
     '22 − 14 = 8 = 2 × 4',
-    'A diferença representa dois blocos completos. As posições têm a mesma letra.',
-    'Compare a diferença entre posições com o comprimento do bloco.',
+    'Têm. Entre elas cabem 2 blocos inteiros de 4 letras.',
+    'Conte quantos símbolos o bloco tem antes de recomeçar.',
   ],
   recorrencia: [
-    'Estado de uma sequência',
-    'Comece em 0 e 1 e use o resto da soma por 2.',
-    '0, 1, 1, 0, 1, 1, …',
-    'A dupla 0 e 1 retorna após três passos. Como a regra só usa a dupla, o ciclo recomeça.',
-    'Marque o retorno de dois termos consecutivos na mesma ordem.',
+    'Quando a sequência volta',
+    'Uma sequência começa em 0 e 1. Cada novo termo é o resto da soma dos dois anteriores por 2. Ela se repete?',
+    '0, 1, 1, 0, 1, 1…',
+    'O par 0 e 1 volta depois de 3 termos. Como a regra só usa os dois últimos, tudo se repete.',
+    'Some 1 e 2 e divida por 3. O resto é o próximo termo.',
   ],
   'quadrados-magicos': [
-    'Contagem repetida',
-    'Duas listas somam 17 e 20. Juntas, sem repetições, somam 30. Um número aparece nas duas.',
-    '17 + 20 − 30 = 7',
-    'O excesso corresponde à cópia adicional do termo comum.',
-    'Compare a soma de todas as casas com a das quatro linhas que passam pelo centro.',
+    'Número contado mais de uma vez',
+    'Duas listas somam 17 e 20. Juntas, sem repetir, somam 30. Que número está nas duas?',
+    '17 + 20 = 37 → 37 − 30 = 7',
+    'O 7 foi contado duas vezes. Por isso o total passou em 7.',
+    'Ache primeiro a soma de cada linha: some os números de 1 a 9 e divida por 3.',
   ],
   equacao: [
-    'Domínio das soluções',
-    'Uma medida satisfaz x² = 49. O que muda se x é uma distância?',
-    '7² = 49 e (−7)² = 49',
-    'Os dois valores resolvem a equação nos reais. Uma distância descarta o negativo.',
-    'Teste também o oposto do valor encontrado e depois aplique a restrição.',
+    'Duas soluções',
+    'Quais números, ao quadrado, dão 49? E se for uma distância?',
+    '7 × 7 = 49 e (−7) × (−7) = 49',
+    'Os dois servem na equação. Uma distância não pode ser negativa, então fica só o 7.',
+    'Teste também um número negativo.',
   ],
   sistemas: [
-    'Equações equivalentes',
-    'As equações x + y = 2 e 3x + 3y = 6 representam a mesma condição?',
-    '3 × (x + y) = 3 × 2',
-    'Todo par da primeira satisfaz a segunda. Se só um lado mudar, as condições entram em conflito.',
-    'Dobre os dois lados da primeira equação e compare com cada segunda equação.',
+    'A mesma equação ou outra',
+    'x + y = 2 e 3x + 3y = 6 dizem a mesma coisa?',
+    '3 × (x + y) = 3 × 2 = 6',
+    'Dizem. Todo par que soma 2 serve nas duas. Com 3x + 3y = 7, nenhum par serviria.',
+    'Escolha um par que some 4 e ponha na segunda equação.',
   ],
   potencias: [
-    'Teste pelo quadrado',
-    'A raiz de 16 + 1 vale 4 + 1?',
-    '5² = 25 ≠ 17',
-    'O quadrado da soma tem uma parcela extra, duas vezes o produto das parcelas.',
-    'Eleve a resposta sugerida ao quadrado e compare com o radicando.',
+    'Testar a raiz',
+    'A raiz quadrada de 16 + 1 é 4 + 1?',
+    '5 × 5 = 25 → 16 + 1 = 17',
+    'Não é. O quadrado de 5 dá 25, que passa de 17.',
+    'Multiplique a resposta do colega por ela mesma.',
   ],
   radicais: [
-    'Raiz principal',
-    'Quanto vale √((−8)²)?',
-    '√64 = 8',
-    'O resultado da raiz quadrada principal é sempre não negativo.',
-    'Teste um valor positivo, o oposto e zero. Que operação produz os mesmos resultados?',
+    'Raiz de um quadrado',
+    'Quanto vale a raiz quadrada de (−8)²?',
+    '(−8) × (−8) = 64 → √64 = 8',
+    'A raiz quadrada nunca dá número negativo. O −8 voltou como 8.',
+    'Teste um número positivo e um negativo.',
   ],
   funcao: [
-    'Mínimo de uma função',
-    'Quanto vale o mínimo de (x − 1)² + 9?',
-    'x = 1 → 0 + 9',
-    'Todo quadrado real é não negativo. Além de achar um limite inferior, mostre que ele pode ser atingido.',
-    'Procure a entrada que zera o quadrado.',
+    'Menor valor',
+    'Qual é o menor valor de (x − 1)² + 9?',
+    'x = 1 → 0 + 9 = 9',
+    'Um quadrado nunca é negativo. O menor que ele pode dar é 0, e isso acontece em x = 1.',
+    'Teste três valores de x e veja quando o quadrado fica menor.',
   ],
   funcional: [
-    'Função aditiva',
-    'Se g é aditiva e g(1) = 8, quanto vale g(3/4)?',
-    '4g(3/4) = g(3) = 24',
-    'Some a fração quatro vezes e use a regra para inteiros. Divida por quatro ao final.',
-    'Some p/q consigo mesmo q vezes. Justifique a regra também para zero e negativos.',
+    'Somar partes iguais',
+    'A regra é g(x + y) = g(x) + g(y), e g(1) = 8. Quanto vale g(3/4)?',
+    '4 × g(3/4) = g(3) = 24 → 24 ÷ 4 = 6',
+    'Quatro partes de 3/4 formam 3. E g(3) é 8 + 8 + 8.',
+    'Escreva o 1 como 1/2 + 1/2 e use a regra.',
   ],
   polinomio: [
-    'Fatoração',
-    'Como fatorar x² − 7x + 12?',
-    '(x − 3)(x − 4)',
-    'Os números somam 7 e multiplicam 12. Cada fator se anula em uma das raízes.',
-    'Escolha fatores do termo constante e confira o coeficiente de x ao expandir.',
+    'Escrever como multiplicação',
+    'Quais são as raízes de x² − 7x + 12?',
+    '3 + 4 = 7 e 3 × 4 = 12 → (x − 3) × (x − 4)',
+    'As raízes são 3 e 4: cada uma deixa um dos fatores igual a zero.',
+    'Teste números pequenos no lugar do x. Quais deixam P(x) igual a zero?',
   ],
   paridade: [
-    'Coloração',
-    'Um dominó pode cobrir duas casas da mesma cor num tabuleiro alternado?',
-    'Cada peça cobre 1 clara e 1 escura.',
-    'Uma cobertura completa usaria quantidades iguais das duas cores.',
+    'Contar as cores',
+    'Um tabuleiro 3 × 3 alterna duas cores. Dá para cobrir tudo com dominós?',
+    '5 casas de uma cor e 4 da outra',
+    'Não dá. Cada dominó cobre uma casa de cada cor, e as quantidades são diferentes.',
     'Conte quantas casas de cada cor precisam ser cobertas.',
   ],
   divisibilidade: [
-    'Consecutivos',
-    'Por que o produto de dois inteiros consecutivos é par?',
-    'n e n + 1 têm restos 0 e 1 em alguma ordem.',
-    'Um dos fatores é par. Para a soma é preciso um argumento próprio.',
-    'Escreva o trio em torno do número central e veja também os restos por três.',
+    'Números seguidos',
+    'Por que o produto de dois números inteiros seguidos é sempre par?',
+    '4 × 5 = 20 · 7 × 8 = 56',
+    'De dois números seguidos, um é sempre par. Qualquer número vezes um par dá par.',
+    'Escreva três números seguidos e olhe para o do meio.',
   ],
   inducao: [
-    'Prova por indução',
-    'Como provar que a soma dos n primeiros ímpares vale n²?',
-    '1 = 1² · k² + (2k + 1) = (k + 1)²',
-    'Confira o início. Suponha a regra para k e some o próximo termo para demonstrar a passagem.',
-    'Adicione k + 1 aos dois lados da hipótese e coloque o fator comum em evidência.',
+    'Provar para todos',
+    'Como provar que a soma dos n primeiros ímpares é n × n?',
+    '1 = 1 × 1 → k × k + (2k + 1) = (k + 1) × (k + 1)',
+    'Confira o primeiro caso. Depois suponha que vale até k e some o próximo ímpar: continua valendo.',
+    'Comece pelo caso mais simples: n = 1.',
   ],
   area: [
-    'Decomposição',
-    'Um retângulo 6 por 4 é dividido por uma diagonal. Qual a área de cada parte?',
-    '6 × 4 ÷ 2 = 12',
-    'As duas partes coincidem após um giro de meia volta.',
-    'Tente completar uma figura com outra cópia do triângulo.',
+    'Metade do retângulo',
+    'Um retângulo 6 por 4 é cortado por uma diagonal. Qual é a área de cada parte?',
+    '6 × 4 = 24 → 24 ÷ 2 = 12',
+    'Gire uma parte meia volta e ela cobre a outra. As duas têm a mesma área.',
+    'Junte outra cópia do triângulo e veja que figura aparece.',
   ],
   proporcao: [
-    'Fator de área',
-    'Uma foto 4 por 6 é ampliada pelo fator 3.',
-    '24 → 12 × 18 = 216',
-    'O fator aparece uma vez na largura e outra na altura.',
-    'Conte quantas cópias da figura original cabem em cada direção.',
+    'Ampliar os lados',
+    'Uma foto de 4 por 6 tem os lados multiplicados por 3. O que acontece com a área?',
+    '4 × 6 = 24 → 12 × 18 = 216 → 216 ÷ 24 = 9',
+    'O 3 entra uma vez na largura e outra na altura. A área fica 9 vezes maior.',
+    'Veja quantas cópias da figura menor cabem na maior.',
   ],
   semelhanca: [
-    'Razão de áreas',
-    'Dois triângulos semelhantes têm lados na razão 1 para 3.',
-    'Área menor ÷ maior = 1/3 × 1/3',
-    'A base e a altura correspondentes mudam pela mesma razão.',
-    'Verifique o paralelismo do segmento e compare a altura e a base dos dois triângulos.',
+    'Área do menor',
+    'Um triângulo tem lados 3 vezes menores que os de outro, com a mesma forma. Que parte da área ele tem?',
+    '1/3 × 1/3 = 1/9',
+    'A base é um terço da outra, e a altura também. A área fica um nono.',
+    'Compare a base e a altura do triângulo menor com as do maior.',
   ],
   poligonos: [
-    'Ângulos e média',
-    'Um quadrilátero com soma interna de 360° precisa ser um retângulo?',
+    'Mesma soma, ângulos diferentes',
+    'Os ângulos de uma figura de 4 lados somam 360°. Ela precisa ser um retângulo?',
     '70° + 110° + 70° + 110° = 360°',
-    'Um paralelogramo inclinado mantém a soma e tem ângulos diferentes.',
-    'Experimente alterar um ângulo e compensar em outro.',
+    'Não precisa. A soma é a mesma, e nenhum ângulo mede 90°.',
+    'Procure seis ângulos diferentes que somem 720°.',
   ],
   angulos: [
-    'Ângulo suplementar',
-    'Um ângulo de 65° está junto de outro sobre uma reta. Qual é a outra abertura?',
+    'Ângulos lado a lado',
+    'Um ângulo de 65° está ao lado de outro, sobre uma reta. Quanto mede o outro?',
     '180° − 65° = 115°',
-    'A soma dos dois forma um ângulo raso.',
-    'Escreva duas somas iguais a 180° que incluam o mesmo ângulo interno.',
+    'Juntos, os dois formam meia volta, que tem 180°.',
+    'Escreva uma soma que dá 180° com o ângulo de fora. Depois escreva outra com os três de dentro.',
   ],
   trigonometria: [
-    'Altura máxima',
-    'Uma base de 6 e um lado de 4 limitam a altura de um triângulo.',
-    'Área ≤ 6 × 4 ÷ 2 = 12',
-    'A projeção vertical atinge o comprimento do lado quando ele fica perpendicular à base.',
-    'Teste a abertura entre os lados e identifique o limite do seno.',
+    'Maior altura',
+    'Dois lados de um triângulo medem 6 e 4. Qual é a maior área possível?',
+    '6 × 4 ÷ 2 = 12',
+    'Com o 6 na base, a altura não passa de 4. Ela chega a 4 quando os lados formam 90°.',
+    'Abra e feche os dois lados no painel. O que acontece com a altura?',
   ],
   coordenadas: [
-    'Ponto médio',
-    'Qual o meio de um segmento de (2, 2) a (6, 8)?',
-    '((2 + 6)/2, (2 + 8)/2) = (4, 5)',
-    'Faça a média de cada coordenada. Confira as distâncias com os deslocamentos horizontal e vertical.',
-    'Calcule o meio da diagonal e compare as distâncias aos três pontos.',
+    'Ponto do meio',
+    'Qual é o ponto do meio entre (2, 2) e (6, 8)?',
+    '(2 + 6) ÷ 2 = 4 e (2 + 8) ÷ 2 = 5 → (4, 5)',
+    'Ache o meio na horizontal e depois o meio na vertical.',
+    'O ponto do meio fica na metade do caminho nas duas direções.',
   ],
   pitagoras: [
-    'Recíproca de Pitágoras',
-    'Um triângulo de lados 5, 12 e 13 é retângulo?',
-    '25 + 144 = 169 = 13²',
-    'A igualdade entre os quadrados garante o ângulo reto oposto ao maior lado.',
-    'Identifique o maior lado e teste a condição da recíproca.',
+    'Conferir o ângulo reto',
+    'Um triângulo de lados 5, 12 e 13 tem ângulo reto?',
+    '5 × 5 + 12 × 12 = 169 → 13 × 13 = 169',
+    'Tem. Quando os dois resultados são iguais, o ângulo na frente do maior lado é reto.',
+    'Separe o maior lado. Os outros dois entram na soma.',
   ],
   analitica3d: [
     'Reta e plano',
-    'Uma reta tem z = 1 + t. Em qual ponto do parâmetro cruza z = 4?',
+    'Uma reta tem z = 1 + t. Para qual t ela encontra o plano z = 4?',
     '1 + t = 4 → t = 3',
-    'Resolva a condição do plano. Uma coordenada constante pode satisfazê-la sempre ou nunca.',
-    'Observe o valor da terceira coordenada para todo t.',
+    'Só o z importa para esse plano. Quando t é 3, o z chega a 4.',
+    'Olhe só para o terceiro número dos pontos da reta.',
   ],
   circulo: [
-    'Medidas circulares',
-    'Se o raio triplica, como variam as medidas?',
-    '2π(3r) = 3 × 2πr · π(3r)² = 9πr²',
-    'A potência do raio determina o efeito da escala.',
-    'Substitua o novo raio nas fórmulas de comprimento e área.',
+    'Aumentar o raio',
+    'O raio de um círculo triplica. O que acontece com a volta e com a área?',
+    'Volta: × 3 · Área: 3 × 3 = × 9',
+    'O raio entra uma vez na conta da volta e duas vezes na conta da área.',
+    'Teste com raio 1 e depois com raio 2.',
   ],
   espacial: [
-    'Volume cilíndrico',
-    'O que ocorre se só a altura de um cilindro triplica?',
-    'πr² × 3h = 3V',
-    'O volume é o produto da área da base pela altura. Considere cada fator separadamente.',
-    'Aplique o fator do raio duas vezes e depois o da altura.',
+    'Volume do cilindro',
+    'Só a altura de um cilindro triplica. O que acontece com o volume?',
+    'área da base × altura → × 3',
+    'A base continua igual. Com 3 vezes a altura, o volume fica 3 vezes maior.',
+    'Faça uma mudança de cada vez: primeiro o raio, depois a altura.',
   ],
   transformacoes: [
-    'Ordem das operações',
-    'Andar dois passos para a frente e então girar 90° dá no mesmo que girar e depois andar?',
-    'Deslocamento para norte ou para leste',
-    'Mantenha o mesmo ponto de partida e compare os destinos de cada sequência.',
-    'Fixe um espelho vertical e acompanhe a ponta e a marca da mesma seta.',
+    'A ordem importa',
+    'Andar 2 passos para a frente e depois girar 90° dá no mesmo que girar e depois andar?',
+    'Andar e girar: 2 passos ao norte · Girar e andar: 2 passos ao leste',
+    'Não dá no mesmo. Os dois caminhos terminam em lugares diferentes.',
+    'Acompanhe a ponta da seta em cada movimento.',
   ],
   cubos: [
-    'Perfis de altura',
-    'Duas pilhas alinhadas em profundidade têm alturas 3 e 1. O que aparece de frente?',
-    'Altura visível = máximo(3, 1) = 3',
-    'A pilha menor fica oculta. Uma projeção mostra o máximo em cada alinhamento.',
-    'Mantenha uma pilha alta em cada linha e coluna. Mude as outras.',
+    'O que fica escondido',
+    'Duas pilhas estão uma atrás da outra, com alturas 3 e 1. O que aparece de frente?',
+    'De frente aparece só a altura 3',
+    'A pilha maior esconde a menor. A mesma vista serve para mais de uma montagem.',
+    'Tire um cubo de uma pilha e olhe de frente e de lado. A vista mudou?',
   ],
   'oficina-pecas': [
-    'Total de cubos',
-    'Uma peça ocupa três células embaixo e duas em cima. Quantos cubos há?',
+    'Total de cubinhos',
+    'Uma peça tem 3 cubinhos embaixo e 2 em cima. Quantos cubinhos são?',
     '3 + 2 = 5',
-    'Conte cada camada uma vez. Gire a peça para conferir os cubos ocultos.',
-    'Separe os subtotais por peça e confira o total pela capacidade do alvo.',
+    'Conte uma camada de cada vez. Gire a peça para ver os cubinhos escondidos.',
+    'Some os cubinhos das peças, uma de cada vez.',
   ],
 }
 const heroArt = `<svg class="blueprint" viewBox="0 0 510 176" aria-hidden="true" fill="none">
@@ -712,12 +723,12 @@ function menu() {
       history.replaceState(null, '', location.pathname + location.search)
     } catch {}
   home.innerHTML = `<div class="rWrap">
- <div class="rHead"><div class="eyebrow"><div class="bookR">${ui['book-open']}</div>Matemática <i>${ui['chevron-right']}</i> Realizador <i>${ui['chevron-right']}</i> <b>Avançado</b></div>
+ <div class="rHead"><div class="eyebrow"><div class="bookR">${ui['book-open']}</div>${biblioteca.label}</div>
  <div class="tallyR"><div class="rProgress"><div>Rodadas <strong class="score">${total} / 75</strong></div><progress max="75" value="${total}" aria-label="Rodadas concluídas"></progress></div><div class="rProgress"><div>Desafios finais<strong class="score">${finals} / 25</strong></div><progress aria-label="Desafios concluídos" max="25" value="${finals}"></progress></div></div></div>
  <div class="feature">${heroArt}<div class="nextR"><div class="kicker"><b>Jogo ${String(focus + 1).padStart(2, '0')}</b> ${islands[Math.floor(focus / 5)]}</div>
  <div class="nextTitle">${games[focus][0]}</div><div class="purposeR">${purpose[focus]}</div>
  <button id="goMap" onclick="resumeGame(${focus})">${start} ${ui['arrow-right']}</button></div></div>
- <div class="toolsR"><div class="titleR"><h1>Mapa de atividades</h1><span id="found" aria-live="polite"></span></div>
+ <div class="toolsR"><div class="titleR"><h1>${biblioteca.title}</h1><span id="found" aria-live="polite"></span></div>
  <div class="findR">${ui.search}<input id="searchR" type="search" value="${esc(filter)}" oninput="filter=this.value;filterMap()" placeholder="Buscar assunto ou aplicação" aria-label="Buscar por assunto ou aplicação"><button id="resetSearch" aria-label="Limpar busca" onclick="filter=get('searchR').value='';filterMap();get('searchR').focus()">${ui.x}</button></div>
  <button id="pending" onclick="pendingOnly=!pendingOnly;filterMap()">${ui['circle-check']}Pendentes</button><button onclick="mapHelp()">${ui.compass}Como usar</button></div>
  <div class="rAreas">${islands
@@ -919,24 +930,25 @@ function worked() {
   book.examples[id] = true
   save()
   const [name, q, math, ex] = workedData()
-  openBox(`<div class="workedR"><div class="labelR">${ui['book-open']} Exemplo resolvido</div><h2>${name}</h2><p>${q}</p><div class="calcExample">${math}</div><p>${ex}</p>
+  openBox(`<div class="workedR"><div class="labelR">${ui['book-open']} Exemplo resolvido</div><h2>${name}</h2><p><strong>1. Leia.</strong> ${q}</p><p><strong>2. Resolva.</strong></p><div class="calcExample">${math}</div><p><strong>3. Entenda.</strong> ${ex}</p>
  <div class="taskR"><strong>Agora, na sua atividade</strong><p>${esc(D.q)}</p>${firstHint() || D.hint}</div><div class="flex"><button class="voiceR" onclick="say(this.closest('.workedR').innerText.split('Ouvir exemplo')[0])">${ui['volume-2']} Ouvir exemplo</button><button class="primary" onclick="library.close()">Voltar à atividade</button></div></div>`)
 }
 function addSupports() {
   const side = get('question').parentElement
-  side.querySelectorAll('.aboutR,.learnR').forEach((el) => {
-    el.remove()
-  })
   if (!win && !review) {
-    const label = walkR[D.t][0]
+    const label = D.n?.r ?? walkR[D.t][0]
     const n = get('num')
-    if (n) {
+    if (n && !openQ()) {
       get('instruction').textContent = label
       n.setAttribute('aria-label', label)
-      const fraction = ['condicional', 'probabilidade'].includes(D.t)
+      const fraction = D.n ? !!D.n.fr : ['condicional', 'probabilidade'].includes(D.t)
       n.inputMode = fraction ? 'text' : 'decimal'
       n.placeholder =
-        D.t === 'probabilidade' ? 'Ex. 1/2 ou 0,5' : fraction ? 'Fração ou decimal' : 'Sua resposta'
+        !D.n && D.t === 'probabilidade'
+          ? 'Ex. 1/2 ou 0,5'
+          : fraction
+            ? 'Fração ou decimal'
+            : 'Sua resposta'
       const val = modelValue()
       if (
         Number.isFinite(val) &&
@@ -954,15 +966,11 @@ function addSupports() {
         )
       n.addEventListener('input', mobileCheck)
     }
-    get('tray').insertAdjacentHTML(
-      'afterend',
-      '<button type="button" class="learnR" onclick="worked()">' +
-        ui['book-open'] +
-        'Ver exemplo resolvido' +
-        ui['chevron-right'] +
-        '</button>',
-    )
   }
+  // “Ver exemplo” fica no pé, ao lado da Dica, até a etapa terminar.
+  const exemplo = get('exampleButton')
+  exemplo.hidden = win || review
+  exemplo.onclick = worked
   const icon = get('tray').querySelector('.purple')
   if (icon)
     icon.innerHTML =
@@ -984,7 +992,8 @@ function guideGame() {
         ? 'Falta um jogo.'
         : 'Faltam ' + g + ' jogos.'
   say(
-    'Matemática, Realizador, avançado. ' +
+    biblioteca.title +
+      '. ' +
       txt +
       ' ' +
       get('goMap').innerText +
@@ -1040,29 +1049,1725 @@ let proposed
 function workedData() {
   if (D.t === 'oficina-pecas' && D.j === 1)
     return [
-      'Orientação das peças',
-      'Uma peça em L ocupa duas casas da base e uma no topo. Como inverter as camadas?',
-      'Tombe duas vezes na mesma direção.',
-      'Meia volta troca a posição das camadas. Confira o modelo antes de encaixar.',
+      'Virar uma peça',
+      'Uma peça em L tem dois cubinhos embaixo e um em cima. Como deixar dois em cima e um embaixo?',
+      'Tombe duas vezes para o mesmo lado',
+      'Duas tombadas dão meia volta: o que estava embaixo vai para cima. Confira o tracejado antes de encaixar.',
     ]
   if (D.t === 'oficina-pecas' && D.j === 2)
     return [
-      'Vistas de um sólido',
-      'Um bloco tem 4 de largura, 3 de altura e 2 de profundidade.',
-      'Frente 4 × 3 • Topo 4 × 2',
-      'A largura aparece nas duas vistas. A altura só aparece na frente e a profundidade aparece de cima.',
+      'O que cada vista mostra',
+      'Um bloco tem 4 cubinhos de largura, 3 de altura e 2 de profundidade. O que se vê de frente e de cima?',
+      'De frente: 4 × 3 • De cima: 4 × 2',
+      'A largura aparece nas duas vistas. A altura só aparece de frente, e a profundidade só aparece de cima.',
     ]
-  return walkR[D.t]
+  return D.n?.x ? [D.n.r, ...D.n.x] : walkR[D.t]
+}
+// Nas perguntas abertas, a tela confere respostas curtas (itens a, b…) antes de pedir a explicação.
+// p: pergunta · r: resposta · o: alternativas · v: recado de cada engano previsto
+// g: recado de qualquer outro engano · d: primeira dica (nas de escolha; nas de número é o g)
+// n: próximo passo, na segunda dica e a partir do segundo erro · c: frase do acerto
+const simNao = ['Sim', 'Não'],
+  letraItem = (k) => 'abcd'[k] + ') '
+function itemAtual() {
+  if (!openQ() || win) return null
+  const k = S.feitas || 0,
+    item = itens()[k]
+  return item ? { ...item, k } : null
+}
+// O painel não mostra a resposta de um item antes de a pessoa responder.
+function mostraItem(k, x) {
+  return openQ() && !win && !review && (S.feitas || 0) <= k ? '?' : x
+}
+function itensFeitos() {
+  return itens()
+    .slice(0, S.feitas || 0)
+    .map((x, k) => letraItem(k) + x.p + '\u00a0' + qMilhar(S.valores?.[k]))
+}
+function listaFeitos() {
+  return itensFeitos()
+    .map((t) => '<strong class="ok">✓ ' + esc(t) + '</strong>')
+    .join('')
+}
+function feitosAcima() {
+  return itensFeitos()
+    .map((t) => '<span class="good">✓ ' + esc(t) + '</span><br>')
+    .join('')
+}
+function campoItem(item) {
+  if (item.o)
+    return item.o
+      .map(
+        (x, j) =>
+          '<button type="button" class="' +
+          (S.item === x ? 'on' : '') +
+          '" aria-pressed="' +
+          (S.item === x) +
+          '" onclick="marcarItem(' +
+          j +
+          ')">' +
+          esc(x) +
+          '</button>',
+      )
+      .join('')
+  return (
+    '<input id="num" autocomplete="off" inputmode="text" maxlength="40" placeholder="Sua resposta" aria-label="' +
+    esc(item.p) +
+    '" value="' +
+    esc(S.item) +
+    '" oninput="S.item=this.value;save()" onkeydown="if(event.key===\'Enter\')verify()">'
+  )
+}
+function marcarItem(j) {
+  S.item = itemAtual().o[j]
+  repeatQ()
+  save()
+  draw()
+  get('answer').querySelectorAll('button')[j]?.focus({ preventScroll: true })
+}
+// A unidade escrita junto do número (90°, 36 segundos) não atrapalha a resposta.
+function lerItem(x) {
+  return number(
+    String(x)
+      .trim()
+      .replace(/^[-−–]\s*/, '-')
+      .replace(/\s*(?:°|graus?|cm[²2]?|segundos?|s|peças?|pessoas?|vezes)\.?$/i, ''),
+  )
+}
+function conferirItem(item) {
+  const dito = String(S.item ?? '').trim()
+  if (!dito) {
+    get('answer').scrollIntoView({ block: 'nearest' })
+    get('num')?.focus()
+    return msg(item.o ? 'Toque em uma das respostas.' : 'Escreva sua resposta no campo.')
+  }
+  const valor = item.o ? dito : lerItem(dito)
+  if (!item.o && !Number.isFinite(valor))
+    return msg('Escreva só o número. Pode usar vírgula ou fração, como 3/2.')
+  if (item.o ? valor !== item.r : Math.abs(valor - item.r) > 1e-9) {
+    return msg(recado(item.v?.[valor]))
+  }
+  S.valores = [...(S.valores || []), dito]
+  S.feitas = item.k + 1
+  S.ditos = []
+  S.item = ''
+  save()
+  draw()
+  msg('Certo! ' + item.c, 2)
+  get('answer').scrollIntoView({ block: 'nearest' })
+  mobileCheck()
+}
+function perguntaAtual() {
+  const item = itemAtual()
+  return item
+    ? letraItem(item.k) + item.p
+    : letraItem(itens().length) + 'Como você chegou à sua conclusão?'
+}
+// O registro leva as respostas curtas junto da explicação.
+function textoEnviado() {
+  return [...itensFeitos(), String(ans).trim()]
+    .filter(Boolean)
+    .join('\n')
+    .replaceAll('\u00a0', ' ')
+    .slice(0, D.limit ?? 4000)
+}
+function itens() {
+  if (D.n?.itens) return D.n.itens
+  const [a, b, c, d, e, f] = digitsI()
+  switch (D.t) {
+    case 'decimal':
+      return [
+        {
+          p: 'Qual algarismo não pode ficar na centena?',
+          o: [a, b, c].map(String),
+          r: '0',
+          v: {
+            [b]: `Com ${b} na centena você forma ${b}0${c}. Esse número tem três algarismos.`,
+            [c]: `Com ${c} na centena você forma ${c}0${b}. Esse número tem três algarismos.`,
+          },
+          d: 'O número precisa ter três algarismos. Veja o que cada um faz quando fica na frente.',
+          n: 'Ponha cada algarismo na centena. Com qual deles sobra um número de só dois algarismos?',
+          c: `0${b}${c} é o mesmo que ${b}${c}, que só tem dois algarismos.`,
+        },
+        {
+          p: 'Quantos números existem?',
+          r: 4,
+          v: {
+            6: 'Você contou também os dois que começam com 0.',
+            2: `Você contou só um dos começos. O número pode começar com ${b} ou com ${c}.`,
+            3: 'Falta um. Em cada começo, os outros dois algarismos podem trocar de lugar.',
+          },
+          g: `São os números de três algarismos feitos com 0, ${b} e ${c}, sem repetir e sem começar com 0.`,
+          n: `Quantos números começam com ${b}? E quantos começam com ${c}? Some.`,
+          c: `São ${b}0${c}, ${b}${c}0, ${c}0${b} e ${c}${b}0.`,
+        },
+      ]
+    case 'igualdade': {
+      return [
+        {
+          p: 'Quantas peças havia na coleção menor?',
+          r: a,
+          v: {
+            [2 * a]:
+              `Com ${2 * a}, você já somou as ${a} peças que ela recebeu. Quantas havia antes?`,
+            [3 * a]: `${3 * a} é a quantidade da coleção maior.`,
+          },
+          g: `Com esse começo, tirar ${a} da maior e dar à menor não deixa as duas iguais.`,
+          n: `Teste a menor com 4 e a maior com 12. Passe ${a} peças de uma para a outra. Ficaram iguais? Mude o começo e teste de novo.`,
+          c: `Depois da troca ela fica com ${2 * a}.`,
+        },
+        {
+          p: 'Quantas havia na coleção maior?',
+          r: 3 * a,
+          v: {
+            [2 * a]: `${2 * a} é a quantidade depois da troca. A pergunta é sobre o começo.`,
+            [a]: `${a} é a quantidade da menor. A maior tem o triplo.`,
+          },
+          g: `A maior começa com o triplo de ${a}.`,
+          n: `Faça 3 × ${a}.`,
+          c: `${3 * a} − ${a} = ${2 * a}. As duas ficaram com ${2 * a}.`,
+        },
+      ]
+    }
+    case 'invariante':
+      return [
+        {
+          p: 'Dá para chegar a (5, 8)?',
+          o: simNao,
+          r: 'Não',
+          v: {
+            Sim: 'Comece em (3, 9) e faça as trocas: (4, 8), (5, 7), (6, 6). O par (5, 8) não apareceu.',
+          },
+          d: 'Faça algumas trocas a partir de (3, 9). Observe o que acontece com a soma dos dois números.',
+          n: 'Some os dois números em (3, 9). Some também em (5, 8). A troca muda essa soma?',
+          c: 'A soma começa em 12 e nunca muda. Em (5, 8) a soma é 13.',
+        },
+        {
+          p: 'Qual destes pares dá para alcançar?',
+          o: ['(6, 7)', '(5, 7)', '(4, 9)'],
+          r: '(5, 7)',
+          v: {
+            '(6, 7)': '6 + 7 dá 13. No começo a soma é 12.',
+            '(4, 9)': '4 + 9 dá 13. No começo a soma é 12.',
+          },
+          d: 'Na troca, um número sobe 1 e o outro desce 1. Use o que não muda.',
+          n: 'Some os dois números de cada par. Em qual deles a soma continua 12?',
+          c: 'São duas trocas: (3, 9), (4, 8) e (5, 7).',
+        },
+      ]
+    case 'trocas-posicionais':
+      return [
+        {
+          p: 'Dez dezenas são quantas unidades?',
+          r: 100,
+          v: {
+            10: '10 unidades formam uma dezena só. Aqui são dez dezenas.',
+            1000: '1000 são dez centenas. Aqui são dez dezenas.',
+          },
+          g: 'Cada dezena vale 10 unidades, e aqui são dez dezenas.',
+          n: 'Faça 10 × 10.',
+          c: 'Uma centena também tem 100 unidades.',
+        },
+        {
+          p: 'Na troca, o número muda de valor?',
+          o: simNao,
+          r: 'Não',
+          v: {
+            Sim: 'Você tirou uma centena e pôs dez dezenas no lugar. As duas valem 100 unidades.',
+          },
+          d: 'Pense no que saiu do número e no que entrou no lugar.',
+          n: 'Compare o que saiu, uma centena, com o que entrou, dez dezenas. Quantas unidades tem cada uma?',
+          c: 'Saíram 100 unidades e entraram 100 unidades.',
+        },
+      ]
+    case 'multiplicar-decompor':
+      return [
+        {
+          p: 'Quanto dá 26 × 4?',
+          r: 104,
+          v: {
+            30: '30 é 26 + 4. Aqui são 4 grupos de 26.',
+            84: 'Você multiplicou o 20 e esqueceu de levar 2 dezenas do 6 × 4.',
+          },
+          g: 'São 4 grupos de 26: o 26 somado quatro vezes.',
+          n: 'Faça 20 × 4 e 6 × 4. Some os dois resultados.',
+          c: '80 + 24 = 104.',
+        },
+        {
+          p: 'Quanto dá 26 × 14?',
+          r: 364,
+          v: {
+            260: '260 é 26 × 10. Faltam os outros 4 grupos.',
+            104: '104 é 26 × 4. Faltam os outros 10 grupos.',
+            40: '40 é 26 + 14. Aqui são 14 grupos de 26.',
+          },
+          g: 'Os 14 grupos são os 10 primeiros mais os 4 do item a.',
+          n: 'Faça 26 × 10. Some o resultado do item a.',
+          c: '260 + 104 = 364.',
+        },
+      ]
+    case 'divisao-euclidiana':
+      return [
+        {
+          p: 'Enchendo todos os veículos que der, quantas pessoas sobram?',
+          r: 2,
+          v: { 176: '176 é o número de veículos cheios. Quantas pessoas ficam de fora deles?' },
+          g: 'A sobra é o resto de 1234 dividido por 7. Ela é menor que 7.',
+          n: 'São 176 veículos cheios. Faça 176 × 7 e compare com 1234.',
+          c: '176 × 7 = 1232, e 1234 − 1232 = 2.',
+        },
+        {
+          p: 'Quantos veículos levam todo mundo?',
+          r: 177,
+          v: {
+            176: 'Com 176 veículos, 2 pessoas ficam sem lugar.',
+            178: 'As 2 pessoas que sobram cabem no mesmo veículo.',
+          },
+          g: 'São os veículos cheios e mais um lugar para quem sobrou.',
+          n: 'São 176 veículos cheios. Junte o veículo das 2 pessoas que sobraram.',
+          c: 'O último veículo leva só 2 pessoas, mas ele é necessário.',
+        },
+      ]
+    case 'operacoes':
+      return [
+        {
+          p: 'A divisão terminou?',
+          o: simNao,
+          r: 'Não',
+          v: { Sim: `Sobraram ${b}, e cada grupo tem ${a}. Ainda dá para formar um grupo.` },
+          d: `Sobraram ${b}, e cada grupo tem ${a}. Dá para formar mais um grupo?`,
+          n: `Uma divisão por ${a} só termina quando o resto é menor que ${a}. Compare com ${b}.`,
+          c: `Com ${b} soltos dá para formar mais um grupo de ${a}.`,
+        },
+        {
+          p: 'Depois de formar mais um grupo, qual é o resto?',
+          r: 0,
+          v: {
+            [b]: `${b} era o resto antes. Tire dele um grupo de ${a}.`,
+            1: '1 é quanto o quociente aumenta. A pergunta é sobre o que sobra.',
+          },
+          g: `Havia ${b} soltos e um grupo leva ${a}.`,
+          n: `Faça ${b} − ${a}.`,
+          c: 'O quociente aumenta 1 e não sobra nada.',
+        },
+      ]
+    case 'fila':
+      return [
+        {
+          p: 'Quantas pessoas há na fila?',
+          r: 11,
+          v: {
+            12: '5 + 7 dá 12, mas a mesma pessoa entrou nas duas contas.',
+            10: 'Você tirou a pessoa duas vezes. Ela também está na fila.',
+          },
+          g: 'Conte quem está à esquerda dela, ela mesma e quem está à direita.',
+          n: 'Ela foi contada nas duas posições. Quantas vezes deve contar no total?',
+          c: '5 + 7 − 1 = 11.',
+        },
+        {
+          p: 'Quantas pessoas ficam à direita dela?',
+          r: 6,
+          v: {
+            7: 'O 7 inclui a própria pessoa.',
+            4: '4 é quantas ficam à esquerda dela.',
+          },
+          g: 'Ela é a sétima contando da direita.',
+          n: 'Contando da direita, quantas pessoas vêm antes da sétima?',
+          c: 'São 4 à esquerda, ela e 6 à direita.',
+        },
+      ]
+    case 'relogio':
+      return [
+        {
+          p: `Quantos intervalos há entre ${a} toques?`,
+          r: a - 1,
+          v: {
+            [a]: `${a} é o número de toques. Conte só os espaços entre um toque e o próximo.`,
+            [a + 1]: 'Não há espaço antes do primeiro toque nem depois do último.',
+          },
+          g: 'Um intervalo é o espaço entre um toque e o próximo.',
+          n: `Com 2 toques há 1 intervalo. Com 3 toques há 2. E com ${a}?`,
+          c: `${a} toques têm ${a - 1} espaços entre eles.`,
+        },
+        {
+          p: 'Quantos segundos passam ao todo?',
+          r: (a - 1) * b,
+          v: {
+            [a * b]: `${a * b} segundos seriam ${a} intervalos. No item a você contou ${a - 1}.`,
+          },
+          g: `São ${a - 1} intervalos de ${b} segundos.`,
+          n: `Faça ${a - 1} × ${b}.`,
+          c: `${a - 1} × ${b} = ${(a - 1) * b} segundos.`,
+        },
+      ]
+    case 'calendario':
+      return [
+        {
+          p: 'O que são os cinco dias que passaram?',
+          o: ['As datas do calendário', 'As passagens de uma data para a outra'],
+          r: 'As passagens de uma data para a outra',
+          v: {
+            'As datas do calendário': 'As datas são seis: 28, 29 e 30 de abril, 1º, 2 e 3 de maio.',
+          },
+          d: 'Escreva as datas, de 28 de abril a 3 de maio, e conte quantas são.',
+          n: 'De 28 para 29 de abril há uma passagem. Conte as passagens até 3 de maio.',
+          c: 'São seis datas e cinco passagens entre elas.',
+        },
+        {
+          p: 'De 28 de abril a 5 de maio, quantos dias passam?',
+          r: 7,
+          v: {
+            8: '8 é o número de datas, contando o dia 28. Conte as passagens.',
+            6: 'Falta uma passagem. Abril tem 30 dias.',
+          },
+          g: 'Conte uma passagem para cada mudança de data. Abril tem 30 dias.',
+          n: 'De 28 a 30 de abril são 2 passagens. De 30 de abril a 5 de maio, quantas são?',
+          c: '2 + 5 = 7 dias.',
+        },
+      ]
+    case 'regua':
+      return [
+        {
+          p: 'Pela peça de 10 cm, quantos centímetros mede a mesa?',
+          r: 120,
+          v: { 22: '22 é 12 + 10. Aqui são 12 peças de 10 cm.' },
+          g: 'A peça de 10 cm coube 12 vezes na mesa.',
+          n: 'Faça 12 × 10.',
+          c: '12 × 10 = 120 cm.',
+        },
+        {
+          p: 'As duas medidas podem estar corretas?',
+          o: simNao,
+          r: 'Sim',
+          v: { Não: 'A contagem mudou de 12 para 8, mas a peça também mudou de tamanho.' },
+          d: 'Passe também a segunda medida para centímetros.',
+          n: 'Faça 8 × 15 e compare com o resultado do item a.',
+          c: '8 × 15 também dá 120 cm.',
+        },
+      ]
+    case 'medidas-unidades':
+      return [
+        {
+          p: 'Quantos blocos pequenos cabem em 1 grande?',
+          r: 2,
+          v: {
+            6: '6 é o número de blocos grandes na fita toda. Olhe só para 1 bloco grande.',
+            0.5: '1 bloco pequeno é metade de um grande. A pergunta é ao contrário.',
+          },
+          g: '12 blocos pequenos cobrem a mesma fita que 6 grandes.',
+          n: 'Reparta os 12 blocos pequenos entre os 6 grandes.',
+          c: '12 ÷ 6 = 2.',
+        },
+        {
+          p: 'A fita ficou de outro tamanho na segunda medida?',
+          o: simNao,
+          r: 'Não',
+          v: { Sim: 'É a mesma fita. Só o bloco usado para medir mudou.' },
+          d: 'As duas pessoas mediram a mesma fita. Veja o que foi trocado entre uma medida e outra.',
+          n: 'O que mudou entre as duas medidas: a fita ou o bloco?',
+          c: 'O bloco ficou maior, por isso o número ficou menor.',
+        },
+      ]
+    case 'mdc': {
+      const g = b - a
+      return [
+        {
+          p: 'Qual é o maior comprimento que serve, em centímetros?',
+          r: g,
+          v: Object.fromEntries(
+            range(b)
+              .map((k) => k + 1)
+              .filter((k) => k !== g)
+              .map((k) => [
+                k,
+                k > a
+                  ? `${k} cm não cabe na tira de ${a} cm.`
+                  : a % k
+                    ? `Com ${k} cm sobra ${a % k} cm na tira de ${a}.`
+                    : b % k
+                      ? `Com ${k} cm sobra ${b % k} cm na tira de ${b}.`
+                      : `${k} cm serve para as duas tiras, mas existe um corte maior.`,
+              ]),
+          ),
+          g: `O corte precisa caber sem sobra em ${a} cm e em ${b} cm.`,
+          n: `Veja quais cortes não deixam sobra na tira de ${a} cm. Teste cada um na de ${b} cm, do maior para o menor.`,
+          c: `${a} ÷ ${g} = ${a / g} e ${b} ÷ ${g} = ${b / g}, sem sobra.`,
+        },
+        {
+          p: 'Quantos centímetros uma tira tem a mais que a outra?',
+          r: g,
+          v: { [a + b]: `${a + b} é a soma das duas tiras.` },
+          g: `Compare a tira de ${b} cm com a de ${a} cm.`,
+          n: `Faça ${b} − ${a}.`,
+          c: `Um corte que serve para as duas tiras também cabe sem sobra nessa diferença. Por isso ele não passa de ${g} cm.`,
+        },
+      ]
+    }
+    case 'algoritmos':
+      return [
+        {
+          p: 'Com a = 45 e b = 18, qual é o resto r?',
+          r: 9,
+          v: { 2: '2 é o quociente. O resto é o que sobra depois dos 2 grupos de 18.' },
+          g: 'O resto de 45 dividido por 18 é menor que 18.',
+          n: '2 × 18 dá 36. Quanto falta para 45?',
+          c: '45 = 2 × 18 + 9.',
+        },
+        {
+          p: 'Qual é o maior divisor comum de 45 e 18?',
+          r: 9,
+          v: {
+            2: '2 divide 18, mas não divide 45: sobra 1.',
+            3: '3 divide os dois, mas existe um divisor comum maior.',
+            6: '6 divide 18, mas não divide 45: sobram 3.',
+            18: '18 não divide 45: sobram 9.',
+          },
+          g: 'Procure o maior número que divide 45 e 18 sem deixar sobra.',
+          n: 'Os divisores de 18 são 1, 2, 3, 6, 9 e 18. Teste do maior para o menor: qual também divide 45?',
+          c: 'O maior divisor comum de 18 e 9 também é 9. O par mudou e ele continuou igual.',
+        },
+      ]
+    case 'fracoes':
+      return [
+        {
+          p: 'Quantas peças sobram para A?',
+          r: a / 3,
+          v: {
+            [a / 2]: `${a / 2} é o que sobra depois da primeira retirada. Ainda falta a segunda.`,
+            [a / 6]: `${a / 6} é o que A usou na segunda vez. Quanto ficou?`,
+          },
+          g: `A usa metade das ${a} peças. Depois usa um terço do que ficou.`,
+          n: `Metade de ${a} é ${a / 2}. Tire um terço dessas ${a / 2}.`,
+          c: `${a / 2} − ${a / 6} = ${a / 3}.`,
+        },
+        {
+          p: 'Quantas sobram para B?',
+          r: a / 3,
+          v: {
+            [(2 * a) / 3]:
+              `${(2 * a) / 3} é o que sobra depois da primeira retirada. Ainda falta a segunda.`,
+          },
+          g: `B usa um terço das ${a} peças. Depois usa metade do que ficou.`,
+          n: `Um terço de ${a} é ${a / 3}. Ficam ${(2 * a) / 3}. Tire metade dessas.`,
+          c: `Metade de ${(2 * a) / 3} é ${a / 3}. Os dois terminam iguais.`,
+        },
+      ]
+    case 'porcentagem':
+      return [
+        {
+          p: 'Comece com 200. Quanto fica depois do aumento de 20%?',
+          r: 240,
+          v: {
+            220: '20% de 200 não são 20 unidades. 10% de 200 já são 20.',
+            40: '40 é só o aumento. Some ao 200.',
+          },
+          g: 'O aumento é 20% de 200, somado ao 200.',
+          n: '10% de 200 são 20. Quanto são 20%? Some ao 200.',
+          c: '200 + 40 = 240.',
+        },
+        {
+          p: 'E quanto fica depois da queda de 20%?',
+          r: 192,
+          v: {
+            200: 'A queda é 20% de 240, e não de 200. Ela é maior que o aumento.',
+            220: '20% de 240 não são 20 unidades. 10% de 240 já são 24.',
+            48: '48 é só a queda. Tire do 240.',
+          },
+          g: 'A queda é 20% de 240, tirada do 240.',
+          n: '10% de 240 são 24. Quanto são 20%? Tire do 240.',
+          c: '240 − 48 = 192. São 8 a menos que 200, ou 4%.',
+        },
+      ]
+    case 'perimetro':
+      return [
+        {
+          p: 'Qual é o perímetro do retângulo de duas linhas?',
+          r: a + 4,
+          v: {
+            [a / 2 + 2]: `${a / 2 + 2} é 2 + ${a / 2}. Você somou só dois lados.`,
+            [a]: `${a} é o número de quadradinhos. O perímetro é a volta por fora.`,
+          },
+          g: `O retângulo mede 2 por ${a / 2}. O perímetro é a soma dos quatro lados.`,
+          n: `Faça 2 + ${a / 2} + 2 + ${a / 2}.`,
+          c: `2 + ${a / 2} + 2 + ${a / 2} = ${a + 4}.`,
+        },
+        {
+          p: 'Qual é o perímetro da fila?',
+          r: 2 * a + 2,
+          v: {
+            [a + 1]: `${a + 1} é 1 + ${a}. Você somou só dois lados.`,
+            [a]: `${a} é o número de quadradinhos. O perímetro é a volta por fora.`,
+            [2 * a]: 'Faltaram as duas pontas da fila.',
+          },
+          g: `A fila mede 1 por ${a}. O perímetro é a soma dos quatro lados.`,
+          n: `Faça 1 + ${a} + 1 + ${a}.`,
+          c: `${2 * a + 2} é maior que ${a + 4}. Na fila, mais bordas ficam para fora.`,
+        },
+      ]
+    case 'extremos':
+      return [
+        {
+          p: 'Achar um retângulo de perímetro 14 já prova que 14 é o menor?',
+          o: simNao,
+          r: 'Não',
+          v: {
+            Sim: 'Isso mostra que 14 é possível. Outro retângulo ainda poderia ter perímetro menor.',
+          },
+          d: 'Um exemplo mostra que uma medida é possível. Veja se ele também mostra que não existe outra menor.',
+          n: 'Para dizer “o menor”, é preciso ter visto os outros. Você já viu todos os retângulos?',
+          c: 'Falta conferir os outros retângulos.',
+        },
+        {
+          p: 'Quantos retângulos usam 12 quadradinhos? Conte 3 por 4 e 4 por 3 como um só.',
+          r: 3,
+          v: {
+            6: 'Você contou cada retângulo duas vezes, em pé e deitado.',
+            2: 'Falta um. Procure mais um par de números que multiplicados dão 12.',
+            1: 'Existem outros. Procure mais pares de números que multiplicados dão 12.',
+          },
+          g: 'Cada retângulo é um par de números inteiros que multiplicados dão 12.',
+          n: 'Comece com 1 × 12. Depois tente um lado 2, um lado 3 e um lado 4.',
+          c: '1 por 12, 2 por 6 e 3 por 4 têm perímetros 26, 16 e 14.',
+        },
+      ]
+    case 'dados': {
+      const antes = (a + b + c) / 3,
+        depois = (a + b + c + d) / 4
+      return [
+        {
+          p: 'Qual é a nova média?',
+          r: depois,
+          v: {
+            [antes]: `${antes} é a média de antes, sem o ${d}.`,
+            [(a + b + c + d) / 3]: 'Agora são quatro medidas. Divida por 4.',
+            [a + b + c + d]: `${a + b + c + d} é a soma. Falta dividir por 4.`,
+          },
+          g: `A média usa as quatro medidas: ${a}, ${b}, ${c} e ${d}.`,
+          n: `Faça ${a} + ${b} + ${c} + ${d} e divida por 4.`,
+          c: `${a + b + c + d} ÷ 4 = ${fmt(depois)}. Antes a média era ${antes}.`,
+        },
+        {
+          p: 'Qual é a nova mediana?',
+          r: (b + c) / 2,
+          v: {
+            [b]: `${b} é a mediana de antes. Com quatro medidas, duas ficam no meio.`,
+            [c]: `${c} é só uma das duas medidas do meio.`,
+            [b + c]: `${b + c} é a soma das duas do meio. Falta dividir por 2.`,
+          },
+          g: `Em ordem: ${a}, ${b}, ${c} e ${d}. Duas medidas ficam no meio.`,
+          n: `As duas do meio são ${b} e ${c}. Some as duas e divida por 2.`,
+          c: `Antes a mediana era ${b}. Agora é ${fmt((b + c) / 2)}.`,
+        },
+        {
+          p: 'Qual das duas mudou mais?',
+          o: ['A média', 'A mediana'],
+          r: 'A média',
+          v: {
+            'A mediana': `A mediana foi de ${b} para ${fmt((b + c) / 2)}. A média foi de ${antes} para ${fmt(depois)}.`,
+          },
+          d: `A média foi de ${antes} para ${fmt(depois)}. A mediana foi de ${b} para ${fmt((b + c) / 2)}.`,
+          n: `Faça ${fmt(depois)} − ${antes} e ${fmt((b + c) / 2)} − ${b}. Qual diferença é maior?`,
+          c: `A média subiu ${fmt(depois - antes)} e a mediana subiu ${fmt((b + c) / 2 - b)}.`,
+        },
+      ]
+    }
+    case 'conjuntos': {
+      const u = b + c - d
+      return [
+        {
+          p: 'Quantas pessoas usam pelo menos um dos dois?',
+          r: u,
+          v: {
+            [b + c]: `Em ${b} + ${c}, as ${d} pessoas que usam os dois entraram duas vezes.`,
+            [b + c - 2 * d]: `Você tirou as ${d} pessoas das duas contas. Elas contam uma vez.`,
+            [b + c + d]: `As ${d} pessoas já estão nos dois grupos. Não some de novo.`,
+          },
+          g: `Conte cada pessoa uma vez só: ${b} usam A, ${c} usam B e ${d} estão nos dois.`,
+          n: `Faça ${b} + ${c} e tire uma vez as ${d} pessoas repetidas.`,
+          c: `${b} + ${c} − ${d} = ${u}.`,
+        },
+        {
+          p: 'Quantas não usam nenhum?',
+          r: a - u,
+          v: { [u]: `${u} é quem usa pelo menos um.` },
+          g: `O grupo tem ${a} pessoas, e ${u} usam pelo menos um.`,
+          n: `Faça ${a} − ${u}.`,
+          c: `Só A: ${b - d}. Só B: ${c - d}. Os dois: ${d}. Nenhum: ${a - u}. Total: ${a}.`,
+        },
+      ]
+    }
+    case 'contagem':
+      return [
+        {
+          p: 'Quantos códigos existem?',
+          r: a * (a - 1),
+          v: {
+            [a * a]:
+              `${a * a} inclui códigos com letra repetida, como AA. As duas letras precisam ser diferentes.`,
+            [(a * (a - 1)) / 2]:
+              'Você contou AB e BA como um só. Aqui eles são códigos diferentes.',
+            [2 * a]: `${2 * a} é ${a} + ${a}. Cada primeira letra combina com todas as que sobram.`,
+            [2 * a - 1]:
+              `${2 * a - 1} é ${a} + ${a - 1}. Cada primeira letra combina com todas as que sobram.`,
+          },
+          g: `São ${a} letras para a primeira posição. A segunda não pode repetir a primeira.`,
+          n: `A primeira letra tem ${a} opções. Quantas sobram para a segunda? Multiplique.`,
+          c: `${a} × ${a - 1} = ${a * (a - 1)}.`,
+        },
+        {
+          p: 'E se a ordem não importar, quantos são?',
+          r: (a * (a - 1)) / 2,
+          v: { [a * (a - 1)]: 'Agora AB e BA valem como um só.' },
+          g: `Sem ordem, cada par de letras aparece duas vezes nos ${a * (a - 1)} códigos.`,
+          n: `Faça ${a * (a - 1)} ÷ 2.`,
+          c: `${a * (a - 1)} ÷ 2 = ${(a * (a - 1)) / 2}.`,
+        },
+      ]
+    case 'repeticao-combinatoria':
+      return [
+        {
+          p: 'Quanto dá 3⁴?',
+          r: 81,
+          v: {
+            12: '3⁴ não é 3 × 4. O 3 aparece quatro vezes na multiplicação.',
+            64: '64 é 4 × 4 × 4. Aqui o número que se repete é o 3.',
+            27: '27 é 3 × 3 × 3. Falta multiplicar por 3 mais uma vez.',
+          },
+          g: '3⁴ é o 3 multiplicado quatro vezes.',
+          n: 'Faça 3 × 3 × 3 × 3.',
+          c: 'São 81 sequências de escolhas.',
+        },
+        {
+          p: 'De quantos jeitos as 4 peças iguais ficam nas 3 caixas?',
+          r: 15,
+          v: {
+            81: '81 conta a ordem das escolhas. Com peças iguais, só importa quantas ficam em cada caixa.',
+            12: '12 é 3 × 4. Conte os arranjos: quantas peças ficam em cada caixa.',
+          },
+          g: 'Só importa quantas peças ficam em cada caixa. Pode haver caixas vazias.',
+          n: 'Com 4 na caixa A, há 1 jeito. Com 3, há 2 jeitos. Com 2, há 3. Siga até a caixa A ficar vazia e some.',
+          c: '1 + 2 + 3 + 4 + 5 = 15. É bem menos que 81.',
+        },
+      ]
+    case 'gavetas': {
+      const m = (a - 1) * b
+      return [
+        {
+          p: `Quantas peças cabem sem que nenhuma caixa chegue a ${a}?`,
+          r: m,
+          v: {
+            [a * b]: `Com ${a * b} peças dá para pôr ${a} em cada caixa. O limite aqui é ${a - 1}.`,
+            [a - 1]: `${a - 1} é o máximo de uma caixa só. São ${b} caixas.`,
+          },
+          g: `Cada caixa pode ter no máximo ${a - 1} peças. São ${b} caixas.`,
+          n: `Faça ${a - 1} × ${b}.`,
+          c: `${a - 1} × ${b} = ${m}. Com ${m} peças, ainda dá para nenhuma caixa ter ${a}.`,
+        },
+        {
+          p: 'Qual é a menor quantidade que garante?',
+          r: m + 1,
+          v: {
+            [m]: `Com ${m} ainda dá para pôr ${a - 1} em cada caixa.`,
+            [a * b]: `${a * b} garante, mas uma quantidade menor já basta.`,
+          },
+          g: `${m} peças ainda não garantem. Procure a primeira quantidade que não cabe mais.`,
+          n: `Com ${m}, todas as caixas estão no limite. O que acontece com mais uma peça?`,
+          c: `A peça ${m + 1} faz alguma caixa chegar a ${a}.`,
+        },
+      ]
+    }
+    case 'combinatoria': {
+      const total = (a * (a - 1) * (a - 2)) / 6
+      return [
+        {
+          p: `Sem a restrição, quantos grupos de três há entre ${a} pessoas?`,
+          r: total,
+          v: {
+            [total * 6]: `${total * 6} conta a ordem. O mesmo grupo de três apareceu 6 vezes.`,
+            [total * 2]: 'Cada grupo de três pessoas aparece em 6 ordens, e não em 3.',
+            [total * 3]: 'Cada grupo de três pessoas aparece em 6 ordens, e não em 2.',
+          },
+          g: 'Em um grupo de três, a ordem das pessoas não importa.',
+          n: `Faça ${a} × ${a - 1} × ${a - 2} e divida por 6, que é o número de ordens de três pessoas.`,
+          c: `${a * (a - 1) * (a - 2)} ÷ 6 = ${total}.`,
+        },
+        {
+          p: 'Em quantos desses grupos as duas pessoas estão juntas?',
+          r: a - 2,
+          v: {
+            [a]: `As duas já estão no grupo. A terceira vaga não pode ser delas.`,
+            [a - 1]: 'A terceira vaga não pode ser de nenhuma das duas.',
+          },
+          g: 'As duas ocupam duas vagas. Falta escolher só a terceira pessoa.',
+          n: `Tire as duas das ${a} pessoas. Quantas podem ocupar a terceira vaga?`,
+          c: `A terceira vaga tem ${a} − 2 = ${a - 2} opções.`,
+        },
+        {
+          p: 'Quantos grupos são permitidos?',
+          r: total - a + 2,
+          v: { [total]: `${total} inclui os grupos em que as duas estão juntas.` },
+          g: `De ${total} grupos, ${a - 2} não podem.`,
+          n: `Faça ${total} − ${a - 2}.`,
+          c: `${total} − ${a - 2} = ${total - a + 2}.`,
+        },
+      ]
+    }
+    case 'logica':
+      return [
+        {
+          p: 'Qual frase nega “todo cartão triangular é listrado”?',
+          o: [
+            'Existe um triangular que não é listrado',
+            'Nenhum triangular é listrado',
+            'Todo listrado é triangular',
+          ],
+          r: 'Existe um triangular que não é listrado',
+          v: {
+            'Nenhum triangular é listrado':
+              'Essa vai longe demais. Basta um triangular sem listras para a primeira frase falhar.',
+            'Todo listrado é triangular':
+              'Essa só troca a ordem das palavras. Ela não diz que a primeira frase falhou.',
+          },
+          d: 'A frase diz “todo”. Pense no que basta encontrar para ela falhar.',
+          n: 'O que você precisa mostrar para provar que a palavra “todo” está errada?',
+          c: 'Um triangular sem listras já derruba o “todo”.',
+        },
+        {
+          p: 'Há 3 triangulares com listras e 1 sem. É verdade que nenhum triangular é listrado?',
+          o: simNao,
+          r: 'Não',
+          v: { Sim: 'Três dos triangulares têm listras.' },
+          d: 'Conte os triangulares que têm listras.',
+          n: 'A palavra “nenhum” pede zero triangulares com listras. Quantos há aqui?',
+          c: 'Aqui a negação vale e a frase com “nenhum” não vale. Ela exige mais.',
+        },
+      ]
+    case 'probabilidade':
+      return [
+        {
+          p: 'Em quantos dos 36 pares a soma é 2?',
+          r: 1,
+          v: { 2: 'O par 1 e 1 é um só. Trocar os dados não cria outro par.' },
+          g: 'Procure os pares de faces que somam 2.',
+          n: 'A menor face é 1. Que par de faces soma 2?',
+          c: 'Só o par 1 e 1. A chance é 1/36.',
+        },
+        {
+          p: 'Em quantos dos 36 pares a soma é 7?',
+          r: 6,
+          v: {
+            3: 'Você contou 1 e 6 junto com 6 e 1. São dois dados, então esses pares são diferentes.',
+            7: '7 é a soma. A pergunta é quantos pares dão essa soma.',
+          },
+          g: 'Conte a ordem: 1 e 6 é um par, e 6 e 1 é outro.',
+          n: 'Se o primeiro dado dá 1, o segundo precisa dar 6. Faça o mesmo com 2, 3, 4, 5 e 6 no primeiro.',
+          c: 'A chance é 6/36, ou 1/6. É seis vezes a da soma 2.',
+        },
+      ]
+    case 'condicional':
+      return [
+        {
+          p: 'Qual face é par e também múltipla de três?',
+          r: 6,
+          v: {
+            2: '2 é par, mas não é múltiplo de três.',
+            3: '3 é múltiplo de três, mas não é par.',
+            4: '4 é par, mas não é múltiplo de três.',
+          },
+          g: 'A face precisa estar nas duas listas: a dos pares e a dos múltiplos de três.',
+          n: 'Os pares são 2, 4 e 6. Qual deles é múltiplo de três?',
+          c: 'Só o 6 está nas duas listas.',
+        },
+        {
+          p: 'Os eventos são disjuntos, ou seja, nunca acontecem juntos?',
+          o: simNao,
+          r: 'Não',
+          v: { Sim: 'Quando sai 6, os dois acontecem ao mesmo tempo.' },
+          d: 'Olhe o item a. Veja o que acontece quando sai essa face.',
+          n: 'Se existe uma face nas duas listas, os dois podem acontecer juntos. Existe?',
+          c: 'Com o 6, os dois acontecem juntos.',
+        },
+        {
+          p: 'São independentes, ou seja, a chance dos dois juntos é igual a 1/2 × 1/3?',
+          o: simNao,
+          r: 'Sim',
+          v: { Não: '1/2 × 1/3 dá 1/6. Só uma das seis faces está nas duas listas.' },
+          d: 'A chance dos dois juntos é a chance de sair a face do item a: uma em seis.',
+          n: 'Faça 1/2 × 1/3. Compare com a chance de sair 6.',
+          c: 'As duas contas dão 1/6.',
+        },
+      ]
+    case 'caminhos': {
+      const total = ((c + 2) * (c + 1)) / 2,
+        passam = 2 * c
+      return [
+        {
+          p: `Quantos caminhos há de (0, 0) até (${c}, ${d}), ao todo?`,
+          r: total,
+          v: {
+            [c + d]: `${c + d} é o número de passos de um caminho.`,
+            [c * d]: `${c * d} é ${c} × ${d}. Conte as ordens dos passos.`,
+          },
+          g: `Cada caminho tem ${c} passos para a direita e ${d} para cima. Só a ordem muda.`,
+          n: `São ${c + d} passos. Escolha em quais 2 deles você sobe: ${c + d} × ${c + d - 1} ÷ 2.`,
+          c: `${c + d} × ${c + d - 1} ÷ 2 = ${total}.`,
+        },
+        {
+          p: `Quantos passam por (${e}, ${f})?`,
+          r: passam,
+          v: {
+            ...(c === 2
+              ? {}
+              : {
+                  [c + 2]:
+                    `${c + 2} é ${c} + 2. Cada começo combina com cada final, então as contas se multiplicam.`,
+                }),
+            [c]: `${c} é só até o ponto. Falta chegar ao fim.`,
+          },
+          g: `Separe em dois trechos: até (${e}, ${f}) e dali até (${c}, ${d}).`,
+          n: `Até (${e}, ${f}) há ${c} caminhos. Dali até o fim há 2. Multiplique.`,
+          c: `${c} × 2 = ${passam}.`,
+        },
+        {
+          p: 'Quantos evitam esse ponto?',
+          r: total - passam,
+          v: { [passam]: `${passam} é quantos passam pelo ponto.` },
+          g: `Ao todo são ${total} caminhos, e ${passam} passam pelo ponto.`,
+          n: `Faça ${total} − ${passam}.`,
+          c: `${total} − ${passam} = ${total - passam}.`,
+        },
+      ]
+    }
+    case 'ciclo':
+      return [
+        {
+          p: 'De quantas em quantas posições o mesmo símbolo volta?',
+          r: 3,
+          v: {
+            2: 'Entre duas vezes o mesmo símbolo há 2 outros. A distância conta também o passo que chega nele.',
+          },
+          g: 'O bloco que se repete é estrela, círculo, quadrado.',
+          n: 'Conte quantos símbolos tem um bloco.',
+          c: 'O bloco tem 3 símbolos.',
+        },
+        {
+          p: `Na lista, qual outra posição tem o mesmo símbolo da ${a}?`,
+          r: a + 3,
+          v: {
+            [a]: `A ${a} é a posição dada. Procure outra.`,
+            ...Object.fromEntries(
+              [1, 2, 4, 5].map((k) => [
+                a + k,
+                `A ${a + k} fica a ${k} ${k === 1 ? 'posição' : 'posições'} da ${a}. O símbolo volta de 3 em 3.`,
+              ]),
+            ),
+          },
+          g: `A lista vai de ${a} a ${a + 5}.`,
+          n: `Some 3 a ${a}.`,
+          c: `${a} + 3 = ${a + 3}.`,
+        },
+      ]
+    case 'recorrencia':
+      return [
+        {
+          p: 'Qual é o terceiro termo?',
+          r: 0,
+          v: { 3: '3 é a soma de 1 e 2. O termo é o resto dessa soma na divisão por 3.' },
+          g: 'O terceiro termo é o resto da soma dos dois primeiros na divisão por 3.',
+          n: '1 + 2 dá 3. Quanto sobra quando você divide 3 por 3?',
+          c: '3 ÷ 3 dá 1 e sobra 0.',
+        },
+        {
+          p: 'De quantos em quantos termos a sequência se repete?',
+          r: 8,
+          v: {
+            9: 'O 1 seguido de 2 volta nas posições 9 e 10. Ele estava nas posições 1 e 2.',
+            10: 'O 1 seguido de 2 volta nas posições 9 e 10. Ele estava nas posições 1 e 2.',
+          },
+          g: 'Um termo igual não basta. É preciso voltar o par 1 e 2, nessa ordem.',
+          n: 'Os termos são 1, 2, 0, 2, 2, 1, 0, 1 e depois 1, 2 de novo. Quantos vieram antes de o par voltar?',
+          c: 'Depois de 8 termos, o par 1 e 2 volta. Como cada termo só depende dos dois anteriores, tudo se repete.',
+        },
+      ]
+    case 'quadrados-magicos':
+      return [
+        {
+          p: 'Quanto soma cada linha?',
+          r: 15,
+          v: { 45: '45 é a soma dos nove números. São três linhas.' },
+          g: 'As três linhas têm a mesma soma e usam os números de 1 a 9.',
+          n: 'De 1 a 9 a soma é 45. Reparta entre as 3 linhas.',
+          c: '45 ÷ 3 = 15.',
+        },
+        {
+          p: 'Quanto somam, juntas, as quatro linhas que passam pelo centro?',
+          r: 60,
+          v: {
+            45: '45 conta cada número uma vez. Aqui o centro entra em todas as quatro linhas.',
+            15: '15 é a soma de uma linha só.',
+          },
+          g: 'São a linha do meio, a coluna do meio e as duas diagonais. Cada uma soma 15.',
+          n: 'Faça 4 × 15.',
+          c: '60 − 45 = 15. Esses 15 são o centro contado 3 vezes a mais.',
+        },
+      ]
+    case 'equacao':
+      return [
+        {
+          p: `Que outro número, ao quadrado, também dá ${a}?`,
+          r: -b,
+          v: { [b]: `O ${b} é o que a pessoa já achou. Falta outro.` },
+          g: `Procure outro número que, multiplicado por ele mesmo, dá ${a}.`,
+          n: 'Multiplique dois números negativos iguais. Que sinal tem o resultado?',
+          c: `(−${b}) × (−${b}) = ${a}.`,
+        },
+        {
+          p: 'Se x for um comprimento, quantas dessas respostas servem?',
+          r: 1,
+          v: {
+            2: `−${b} não serve como comprimento.`,
+            0: `Um comprimento de ${b} existe.`,
+          },
+          g: `As respostas são ${b} e −${b}. Um comprimento é sempre positivo.`,
+          n: `Qual das duas pode ser a medida de um lado: ${b} ou −${b}?`,
+          c: `Só o ${b} serve.`,
+        },
+      ]
+    case 'sistemas':
+      return [
+        {
+          p: 'Se x + y = 4, quanto dá 2x + 2y?',
+          r: 8,
+          v: { 4: '4 é x + y. Aqui tudo dobrou.', 6: 'Dobrar não é somar 2.' },
+          g: '2x + 2y é o dobro de x + y.',
+          n: 'Dobre o 4.',
+          c: '2 × 4 = 8.',
+        },
+        {
+          p: 'Quantas soluções tem o sistema com 2x + 2y = 8?',
+          o: ['Nenhuma', 'Uma', 'Infinitas'],
+          r: 'Infinitas',
+          v: {
+            Uma: 'x = 1 e y = 3 serve. x = 2 e y = 2 também serve.',
+            Nenhuma: 'x = 1 e y = 3 serve nas duas equações.',
+          },
+          d: 'Procure pares que somam 4 e teste cada um em 2x + 2y = 8.',
+          n: 'A segunda equação é o dobro da primeira. Ela traz alguma condição nova?',
+          c: 'Todo par que soma 4 serve nas duas.',
+        },
+        {
+          p: 'E o sistema com 2x + 2y = 9?',
+          o: ['Nenhuma', 'Uma', 'Infinitas'],
+          r: 'Nenhuma',
+          v: {
+            Uma: 'Se x + y é 4, então 2x + 2y é 8. Aqui a conta teria que dar 9.',
+            Infinitas: 'Se x + y é 4, então 2x + 2y é 8. Aqui a conta teria que dar 9.',
+          },
+          d: 'No item a, você viu quanto dá 2x + 2y quando x + y = 4. Compare com 9.',
+          n: '2x + 2y pode ser 8 e 9 ao mesmo tempo?',
+          c: 'O dobro de 4 nunca é 9.',
+        },
+      ]
+    case 'potencias': {
+      const r = Math.floor(Math.sqrt(a + b))
+      return [
+        {
+          p: `${c} × ${c} dá o mesmo que ${a} + ${b}?`,
+          o: simNao,
+          r: 'Não',
+          v: { Sim: `${c} × ${c} dá ${c * c}. E ${a} + ${b} dá ${a + b}.` },
+          d: `Se ${c} for a raiz de ${a} + ${b}, então ${c} × ${c} tem que dar essa soma.`,
+          n: `Faça as duas contas: ${c} × ${c} e ${a} + ${b}.`,
+          c: `${c} × ${c} = ${c * c}, e ${a} + ${b} = ${a + b}.`,
+        },
+        {
+          p: `A raiz de ${a + b} fica entre dois números inteiros seguidos. Qual é o menor deles?`,
+          r,
+          v: {
+            [r + 1]:
+              `${r + 1} × ${r + 1} dá ${(r + 1) ** 2}, que já passa de ${a + b}. Esse é o maior dos dois.`,
+            [c]: `${c} × ${c} dá ${c * c}, que passa de ${a + b}.`,
+          },
+          g: `Procure um número que, ao quadrado, chega perto de ${a + b} sem passar.`,
+          n: `Calcule ${r - 1} × ${r - 1}, ${r} × ${r} e ${r + 1} × ${r + 1}. Qual é o último que não passa de ${a + b}?`,
+          c: `${r} × ${r} = ${r * r} e ${r + 1} × ${r + 1} = ${(r + 1) ** 2}. A raiz de ${a + b} é menor que ${c}.`,
+        },
+      ]
+    }
+    case 'radicais':
+      return [
+        {
+          p: 'Com x = −3, quanto dá a raiz quadrada de x²?',
+          r: 3,
+          v: {
+            '-3': 'A raiz quadrada é sempre zero ou positiva.',
+            9: '9 é o quadrado de −3. Falta tirar a raiz.',
+          },
+          g: 'Primeiro calcule (−3) × (−3). Depois tire a raiz.',
+          n: '(−3) × (−3) = 9. Qual é a raiz quadrada de 9?',
+          c: 'A raiz de 9 é 3, e x era −3.',
+        },
+        {
+          p: 'A igualdade vale para todo número real?',
+          o: simNao,
+          r: 'Não',
+          v: { Sim: 'Com x = −3, a raiz deu 3. Os dois números são diferentes.' },
+          d: 'Para valer sempre, a igualdade precisa valer também com números negativos.',
+          n: 'Olhe o item a. O resultado da raiz foi igual ao x?',
+          c: 'O certo é: a raiz de x² é o valor de x sem o sinal, que se escreve |x|.',
+        },
+      ]
+    case 'funcao':
+      return [
+        {
+          p: 'Qual é o menor valor da expressão?',
+          r: b,
+          v: {
+            0: `Zero é o menor valor do quadrado. Ainda falta somar ${b}.`,
+            [a]: `${a} é o valor de x. A pergunta é sobre o resultado da expressão.`,
+          },
+          g: `O quadrado nunca fica abaixo de zero. Depois dele ainda entra o ${b}.`,
+          n: `Qual é o menor valor que (x − ${a})² pode ter? Some ${b}.`,
+          c: `0 + ${b} = ${b}.`,
+        },
+        {
+          p: 'Para qual x isso acontece?',
+          r: a,
+          v: {
+            [-a]: `Com x = −${a}, a conta x − ${a} dá −${2 * a}, e não zero.`,
+            0: `Com x = 0, a conta x − ${a} dá −${a}, e o quadrado vale ${a * a}.`,
+            [b]: `${b} é o menor valor. A pergunta agora é sobre x.`,
+          },
+          g: `O quadrado precisa valer zero.`,
+          n: `Que número deixa x − ${a} igual a zero?`,
+          c: `${a} − ${a} = 0.`,
+        },
+      ]
+    case 'funcional':
+      return [
+        {
+          p: 'Quanto vale f(1/2)?',
+          r: 1.5,
+          v: {
+            3: '3 é f(1). Duas parcelas de f(1/2) juntas é que dão 3.',
+            6: '6 é f(2). Meio é menor que 1.',
+          },
+          g: '1/2 + 1/2 = 1. Então f(1/2) + f(1/2) = f(1).',
+          n: 'Duas parcelas iguais somam 3. Quanto vale cada uma?',
+          c: '3 ÷ 2 = 1,5, o mesmo que 3/2.',
+        },
+        {
+          p: 'Quanto vale f(−2)?',
+          r: -6,
+          v: {
+            6: '6 é f(2). E f(−2) + f(2) precisa dar f(0), que é zero.',
+            '-2': '−2 é a entrada. A pergunta é sobre a saída.',
+          },
+          g: 'f(−2) + f(2) = f(0) = 0.',
+          n: 'f(2) = 3 + 3. Que número somado a ele dá zero?',
+          c: 'O mesmo raciocínio dá f(p/q) = 3 × p/q.',
+        },
+      ]
+    case 'polinomio': {
+      const x1 = range(a).find((k) => k > 0 && k * (a - k) === b),
+        x2 = a - x1,
+        teste = (x) => x * x - a * x + b,
+        erros = (certo, outro, texto) => ({
+          ...Object.fromEntries(
+            range(2 * a + 1)
+              .map((k) => k - a)
+              .filter((k) => k !== certo && k !== outro)
+              .map((k) => [
+                k,
+                `Com x = ${k < 0 ? '−' + -k : k}, P(x) dá ${teste(k) < 0 ? '−' + -teste(k) : teste(k)}. Numa raiz, o resultado é zero.`,
+              ]),
+          ),
+          [outro]: texto,
+        })
+      return [
+        {
+          p: 'Qual é a menor raiz?',
+          r: x1,
+          v: erros(x1, x2, `${x2} é uma raiz, mas é a maior das duas.`),
+          g: 'A raiz é o x que deixa P(x) igual a zero.',
+          n: `Teste pares de números que somam ${a}, começando por 1 e ${a - 1}. Em qual deles a multiplicação dá ${b}?`,
+          c: `${x1} × ${x1} − ${a} × ${x1} + ${b} = 0.`,
+        },
+        {
+          p: 'Qual é a maior raiz?',
+          r: x2,
+          v: erros(x2, x1, `${x1} é a menor das duas.`),
+          g: `As duas raízes somam ${a}.`,
+          n: `Uma raiz é ${x1}. Quanto falta para ${a}?`,
+          c: `${x1} + ${x2} = ${a} e ${x1} × ${x2} = ${b}. Então P(x) = (x − ${x1})(x − ${x2}).`,
+        },
+      ]
+    }
+    case 'paridade':
+      return [
+        {
+          p: 'Quantas casas tem o tabuleiro?',
+          r: 25,
+          v: {
+            10: '10 é 5 + 5. São 5 linhas com 5 casas cada.',
+            20: '20 é a soma dos quatro lados.',
+          },
+          g: 'São 5 linhas com 5 casas cada.',
+          n: 'Faça 5 × 5.',
+          c: '5 × 5 = 25.',
+        },
+        {
+          p: 'Dá para cobrir tudo com dominós?',
+          o: simNao,
+          r: 'Não',
+          v: { Sim: 'Cada dominó cobre 2 casas. Com 12 dominós são 24 casas, e com 13 são 26.' },
+          d: 'Pense em quantas casas ficam cobertas com 1, 2 e 3 dominós.',
+          n: 'Cada dominó cobre 2 casas. Dá para dividir 25 em grupos de 2 sem sobrar?',
+          c: '25 é ímpar. Sempre sobra uma casa.',
+        },
+      ]
+    case 'divisibilidade':
+      return [
+        {
+          p: '4 + 5 + 6 é quantas vezes o número do meio?',
+          r: 3,
+          v: { 15: '15 é a soma. Quantos 5 cabem em 15?', 5: '5 é o número do meio.' },
+          g: 'A soma é 15 e o número do meio é 5.',
+          n: 'Faça 15 ÷ 5.',
+          c: '15 = 3 × 5. O 4 e o 6 juntos valem dois 5.',
+        },
+        {
+          p: 'O produto de três inteiros consecutivos também é sempre divisível por três?',
+          o: simNao,
+          r: 'Sim',
+          v: { Não: 'Em 4 × 5 × 6, o 6 é múltiplo de três. O produto também é.' },
+          d: 'Uma multiplicação é divisível por três quando um dos números multiplicados é múltiplo de três.',
+          n: 'Entre três números seguidos, quantos são múltiplos de três? Teste 4, 5, 6 e depois 7, 8, 9.',
+          c: 'Um dos três é sempre múltiplo de três, e ele está na multiplicação.',
+        },
+      ]
+    case 'inducao':
+      return [
+        {
+          p: 'Pela fórmula, quanto dá 1 + 2 + 3 + 4 + 5 + 6?',
+          r: 21,
+          v: {
+            42: '42 é 6 × 7. Falta dividir por 2.',
+            15: '15 é a soma até 5. Falta o 6.',
+            18: '18 é 6 × 6 ÷ 2. Na fórmula entram o 6 e o 7.',
+          },
+          g: 'Na fórmula, n é o último número da soma. Aqui n vale 6.',
+          n: 'Faça 6 × 7 ÷ 2.',
+          c: '6 × 7 ÷ 2 = 21.',
+        },
+        {
+          p: 'Some o próximo número. Quanto dá a soma até 7?',
+          r: 28,
+          v: {
+            27: 'O próximo número é 7, e não 6.',
+            56: '56 é 7 × 8. Falta dividir por 2.',
+          },
+          g: 'A soma até 6 é 21. O próximo número é 7.',
+          n: 'Faça 21 + 7.',
+          c: 'A fórmula com 7 também dá 28: 7 × 8 ÷ 2.',
+        },
+      ]
+    case 'area':
+      return [
+        {
+          p: 'Quantas cópias do triângulo formam um paralelogramo com a mesma base e a mesma altura?',
+          r: 2,
+          v: {
+            1: 'Uma cópia só ainda é o triângulo.',
+            4: 'Com 4 cópias a figura fica maior. Use só o necessário.',
+          },
+          g: 'Junte cópias iguais do triângulo até formar uma figura de quatro lados.',
+          n: 'Gire uma cópia meia volta e encoste no triângulo. Quantas peças há agora?',
+          c: 'O paralelogramo tem a mesma área do retângulo.',
+        },
+        {
+          p: 'A área do triângulo é que parte da área do retângulo?',
+          o: ['A metade', 'Um terço', 'Um quarto'],
+          r: 'A metade',
+          v: {
+            'Um terço': 'São 2 triângulos iguais para completar a mesma área, e não 3.',
+            'Um quarto': 'São 2 triângulos iguais para completar a mesma área, e não 4.',
+          },
+          d: 'Use o item a: quantos triângulos iguais formam a figura de quatro lados?',
+          n: 'Dois triângulos iguais têm a área do retângulo. E um só?',
+          c: 'Por isso a conta é base × altura ÷ 2.',
+        },
+      ]
+    case 'proporcao':
+      return [
+        {
+          p: 'Um retângulo de 3 por 2 tem os lados dobrados. Qual é a nova área?',
+          r: 24,
+          v: {
+            12: '12 é o dobro de 6. Os dois lados dobraram: agora são 6 e 4.',
+            6: '6 é a área de antes.',
+            20: '20 é a soma dos quatro lados. A área é largura × altura.',
+          },
+          g: 'Os novos lados são o dobro de 3 e o dobro de 2.',
+          n: 'Os novos lados são 6 e 4. Faça 6 × 4.',
+          c: '6 × 4 = 24.',
+        },
+        {
+          p: 'A área foi multiplicada por quanto?',
+          r: 4,
+          v: {
+            2: 'Com × 2 a área seria 12. Ela é 24.',
+            18: '18 é a diferença entre 24 e 6. A pergunta é por quanto o 6 foi multiplicado.',
+          },
+          g: 'A área era 6 e passou a 24.',
+          n: 'Faça 24 ÷ 6.',
+          c: 'A largura dobra e a altura também: 2 × 2 = 4.',
+        },
+      ]
+    case 'semelhanca':
+      return [
+        {
+          p: 'Os lados do triângulo menor são que parte dos lados do maior?',
+          o: ['A metade', 'Um terço', 'Um quarto'],
+          r: 'A metade',
+          v: {
+            'Um terço': 'O segmento une pontos do meio. Ele corta cada lado em 2 partes iguais.',
+            'Um quarto': 'Um quarto é a comparação das áreas. A pergunta é sobre os lados.',
+          },
+          d: 'O segmento liga os pontos do meio de dois lados. Compare um lado do menor com o lado inteiro.',
+          n: 'O ponto do meio divide um lado em quantas partes iguais?',
+          c: 'Cada lado do menor é metade do lado do maior.',
+        },
+        {
+          p: 'Quantos triângulos iguais ao menor formam o maior?',
+          r: 4,
+          v: {
+            2: 'A metade vale para os lados. Na área, a base e a altura caem pela metade.',
+            3: 'Falta o do centro, que fica de cabeça para baixo.',
+          },
+          g: 'Ligue os três pontos do meio dos lados e conte todos os triângulos pequenos.',
+          n: 'Toque em “Dividir em partes” e conte. Olhe também o do centro.',
+          c: 'O menor ocupa 1 das 4 partes: um quarto da área.',
+        },
+      ]
+    case 'poligonos':
+      return [
+        {
+          p: 'Cinco ângulos somam 610°. Quanto mede o sexto, em graus?',
+          r: 110,
+          v: { 120: 'Com 120°, a soma seria 730°. Ela precisa ser 720°.' },
+          g: 'Os seis ângulos juntos somam 720°.',
+          n: 'Faça 720 − 610.',
+          c: '720 − 610 = 110. Esse ângulo não mede 120°.',
+        },
+        {
+          p: 'A soma de 720° garante que cada ângulo mede 120°?',
+          o: simNao,
+          r: 'Não',
+          v: { Sim: 'No item a, um ângulo mediu 110° e a soma continuou 720°.' },
+          d: 'Veja se os seis ângulos podem ser diferentes e ainda somar 720°.',
+          n: 'Olhe o item a. O sexto ângulo mediu 120°?',
+          c: 'Só dá para garantir quando os seis ângulos são iguais.',
+        },
+      ]
+    case 'angulos':
+      return [
+        {
+          p: 'Um ângulo de dentro mede 60°. Quanto mede o de fora, ao lado dele?',
+          r: 120,
+          v: {
+            60: '60° é o de dentro. Os dois juntos formam uma linha reta.',
+            300: '300° completa uma volta. Os dois formam meia volta, 180°.',
+          },
+          g: 'O de dentro e o de fora, juntos, formam uma linha reta: 180°.',
+          n: 'Faça 180 − 60.',
+          c: '180 − 60 = 120.',
+        },
+        {
+          p: 'Quanto somam os outros dois ângulos de dentro?',
+          r: 120,
+          v: {
+            180: '180° é a soma dos três de dentro. Tire o de 60°.',
+            60: '60° seria só um deles.',
+          },
+          g: 'Os três ângulos de dentro somam 180°, e um deles mede 60°.',
+          n: 'Tire 60 dos 180 graus.',
+          c: 'É a mesma medida do ângulo de fora. Nas duas contas você tirou 60 de 180.',
+        },
+      ]
+    case 'trigonometria':
+      return [
+        {
+          p: 'Qual é a maior área possível?',
+          r: 17.5,
+          v: {
+            35: '35 é 5 × 7, a área do retângulo. O triângulo tem a metade.',
+            12: '12 é 5 + 7. A área pede multiplicação.',
+          },
+          g: 'A área é base × altura ÷ 2. Com base 7, a altura não passa de 5.',
+          n: 'Faça 7 × 5 ÷ 2.',
+          c: '7 × 5 ÷ 2 = 17,5.',
+        },
+        {
+          p: 'Qual é o ângulo entre os dois lados nesse caso, em graus?',
+          r: 90,
+          v: {
+            45: 'Com 45°, o lado de 5 fica inclinado e a altura é menor que 5.',
+            60: 'Com 60°, o lado de 5 fica inclinado e a altura é menor que 5.',
+            180: 'Com 180°, os lados ficam na mesma linha e não há triângulo.',
+          },
+          g: 'A altura é maior quando o lado de 5 fica em pé, reto sobre a base.',
+          n: 'Que ângulo um lado em pé forma com a base deitada?',
+          c: 'Com 90°, a altura é o lado de 5 inteiro.',
+        },
+      ]
+    case 'coordenadas':
+      return [
+        {
+          p: 'Qual é o x do ponto médio de AC?',
+          r: 2,
+          v: { 4: '4 é o x de C. Procure o meio entre 0 e 4.' },
+          g: 'O x de A é 0 e o x de C é 4.',
+          n: 'Some 0 e 4 e divida por 2.',
+          c: 'O meio entre 0 e 4 é 2.',
+        },
+        {
+          p: 'E qual é o y dele?',
+          r: 1.5,
+          v: {
+            3: '3 é o y de C. Procure o meio entre 0 e 3.',
+            2: '2 é o x do ponto. Agora use o 0 e o 3.',
+          },
+          g: 'O y de A é 0 e o y de C é 3.',
+          n: 'Some 0 e 3 e divida por 2.',
+          c: 'O ponto médio é (2; 1,5).',
+        },
+        {
+          p: 'Qual é a distância dele até A?',
+          r: 2.5,
+          v: {
+            3.5: '3,5 é 2 + 1,5. A linha reta é mais curta que os dois pedaços.',
+            5: '5 é a distância inteira, de A até C.',
+            6.25: '6,25 é a soma dos quadrados. Falta tirar a raiz.',
+          },
+          g: 'De A até ele são 2 para o lado e 1,5 para cima.',
+          n: 'Faça 2 × 2 + 1,5 × 1,5 e tire a raiz quadrada.',
+          c: '4 + 2,25 = 6,25, e a raiz é 2,5. Até B e até C também dá 2,5.',
+        },
+      ]
+    case 'pitagoras':
+      return [
+        {
+          p: 'Quanto dá 6² + 8²?',
+          r: 100,
+          v: {
+            196: '196 é 14 × 14. Faça os quadrados antes de somar.',
+            28: '28 é 12 + 16. O quadrado de 6 é 6 × 6.',
+            14: '14 é 6 + 8. Faltam os quadrados.',
+          },
+          g: 'Calcule 6 × 6 e 8 × 8. Depois some.',
+          n: '6 × 6 = 36 e 8 × 8 = 64. Some os dois.',
+          c: '36 + 64 = 100.',
+        },
+        {
+          p: 'Quanto dá 10²?',
+          r: 100,
+          v: { 20: '20 é 10 × 2. O quadrado de 10 é 10 × 10.' },
+          g: 'O quadrado de 10 é 10 vezes ele mesmo.',
+          n: 'Faça 10 × 10.',
+          c: 'As duas contas dão 100. Só um triângulo com ângulo reto tem essa igualdade.',
+        },
+      ]
+    case 'analitica3d':
+      return [
+        {
+          p: 'Qual é o z de todos os pontos dessa reta?',
+          r: 0,
+          v: {
+            1: '1 é quanto x e y crescem. O z cresce 0.',
+            2: '2 é o z do plano. A pergunta é sobre a reta.',
+          },
+          g: 'O z começa em 0 e soma t × 0.',
+          n: 'Quanto é 0 + t × 0, para qualquer t?',
+          c: '0 + t × 0 = 0, para qualquer t.',
+        },
+        {
+          p: 'A reta encontra o plano z = 2?',
+          o: simNao,
+          r: 'Não',
+          v: { Sim: 'No plano, z vale 2. Na reta, z vale 0 em todos os pontos.' },
+          d: 'Para estar no plano z = 2, o ponto precisa ter z igual a 2.',
+          n: 'Algum ponto da reta tem z igual a 2?',
+          c: 'O z da reta nunca chega a 2.',
+        },
+        {
+          p: 'E o plano z = 0? Onde a reta encontra esse plano?',
+          o: ['Em nenhum ponto', 'Em um ponto só', 'Em todos os pontos da reta'],
+          r: 'Em todos os pontos da reta',
+          v: {
+            'Em nenhum ponto': 'Todo ponto da reta tem z = 0, igual ao plano.',
+            'Em um ponto só': 'Mude o t: x e y mudam, mas z continua 0.',
+          },
+          d: 'Para estar no plano z = 0, o ponto precisa ter z igual a 0. Olhe o item a.',
+          n: 'Quais pontos da reta têm z igual a 0?',
+          c: 'A reta inteira está dentro desse plano.',
+        },
+      ]
+    case 'circulo':
+      return [
+        {
+          p: 'O raio dobra. O comprimento da volta é multiplicado por quanto?',
+          r: 2,
+          v: { 4: '4 é o que acontece com a área. O comprimento usa o raio uma vez só.' },
+          g: 'O comprimento é 2 × π × raio. O raio aparece uma vez.',
+          n: 'Troque o raio por 2 vezes o raio. Quantas vezes o 2 novo entra na conta?',
+          c: 'O raio aparece uma vez na conta do comprimento.',
+        },
+        {
+          p: 'E a área é multiplicada por quanto?',
+          r: 4,
+          v: {
+            2: 'Na área o raio entra duas vezes: raio × raio.',
+            8: 'O raio entra duas vezes na área, e não três.',
+          },
+          g: 'A área é π × raio × raio. O raio aparece duas vezes.',
+          n: 'Faça 2 × 2.',
+          c: 'O raio aparece duas vezes: 2 × 2 = 4.',
+        },
+      ]
+    case 'espacial':
+      return [
+        {
+          p: 'Com o raio dobrado, a área da base é multiplicada por quanto?',
+          r: 4,
+          v: { 2: 'Na área do círculo, o raio entra duas vezes: raio × raio.' },
+          g: 'A base é um círculo: π × raio × raio.',
+          n: 'Faça 2 × 2.',
+          c: '2 × 2 = 4.',
+        },
+        {
+          p: 'E o volume, com metade da altura, é multiplicado por quanto?',
+          r: 2,
+          v: {
+            4: '4 é só a mudança da base. A altura caiu pela metade.',
+            1: 'A base ficou 4 vezes maior. A metade da altura não anula isso.',
+            8: 'A altura caiu pela metade. Ela não dobrou.',
+          },
+          g: 'A base ficou 4 vezes maior e a altura ficou a metade.',
+          n: 'Pegue a metade de 4.',
+          c: '4 ÷ 2 = 2. O volume dobra.',
+        },
+      ]
+    case 'transformacoes': {
+      const o = ['Para cima', 'Para baixo', 'Para a esquerda', 'Para a direita']
+      return [
+        {
+          p: 'A seta aponta para a direita. Gire 90° no sentido do relógio e depois espelhe, trocando esquerda e direita. Para onde ela aponta?',
+          o,
+          r: 'Para baixo',
+          v: {
+            'Para cima':
+              'No sentido do relógio, da direita a ponta vai para baixo. O espelho não troca cima e baixo.',
+            'Para a esquerda': 'Isso é só espelhar, sem girar.',
+            'Para a direita': 'Essa é a seta antes do giro.',
+          },
+          d: 'Faça uma mudança de cada vez. Primeiro o giro: para onde a ponta vai?',
+          n: 'Depois do giro a seta aponta para baixo. Esse espelho troca só esquerda e direita. Ele muda a ponta?',
+          c: 'O giro leva a ponta para baixo, e o espelho não muda isso.',
+        },
+        {
+          p: 'A mesma seta, na outra ordem: espelhe primeiro e depois gire. Para onde ela aponta?',
+          o,
+          r: 'Para cima',
+          v: {
+            'Para baixo': 'Essa é a resposta do item a. Agora o espelho vem primeiro.',
+            'Para a esquerda': 'Isso é só espelhar. Falta girar.',
+            'Para a direita': 'O espelho já mudou a ponta para a esquerda. Falta girar.',
+          },
+          d: 'Volte a seta para a direita. Agora o espelho vem primeiro: para onde a ponta vai?',
+          n: 'Depois do espelho a seta aponta para a esquerda. No sentido do relógio, da esquerda a ponta vai para onde?',
+          c: 'Da esquerda, o giro leva a ponta para cima. A ordem mudou o resultado.',
+        },
+      ]
+    }
+    case 'cubos':
+      return [
+        {
+          p: 'As duas vistas obrigam a ter oito cubos?',
+          o: simNao,
+          r: 'Não',
+          v: { Sim: 'Tire os dois cubos de uma pilha só. As duas vistas continuam 2 e 2.' },
+          d: 'Comece com quatro pilhas de altura 2. Esvazie uma e olhe as duas vistas de novo.',
+          n: 'Cada vista mostra só a pilha mais alta de cada lado. Uma pilha menor pode ficar escondida atrás?',
+          c: 'A vista só mostra a pilha mais alta de cada lado.',
+        },
+        {
+          p: 'Qual é o menor número de cubos que dá as mesmas vistas?',
+          r: 4,
+          v: {
+            2: 'Com 2 cubos não dá para ter duas pilhas de altura 2.',
+            3: 'Com 3 cubos não dá para ter duas pilhas de altura 2.',
+            5: '5 funciona, mas dá para usar menos.',
+            6: '6 funciona, mas dá para usar menos.',
+            7: '7 funciona, mas dá para usar menos.',
+            8: '8 funciona, mas dá para usar menos.',
+          },
+          g: 'Nas duas vistas, os dois lados precisam mostrar altura 2.',
+          n: 'Deixe duas pilhas de altura 2 em cantos opostos e esvazie as outras. Quantos cubos são?',
+          c: 'Duas pilhas de altura 2, em cantos opostos: 2 + 2 = 4.',
+        },
+      ]
+    default:
+      return [
+        {
+          p: 'Duas construções diferentes podem ter a mesma vista de frente?',
+          o: simNao,
+          r: 'Sim',
+          v: { Não: 'Acrescente uma fileira atrás. Olhando de frente, ela fica escondida.' },
+          d: 'De frente, você vê a largura e a altura. Você vê quantas fileiras existem atrás?',
+          n: 'Mude o número de fileiras no painel e olhe de frente. A vista mudou?',
+          c: 'As fileiras de trás ficam escondidas na vista de frente.',
+        },
+        {
+          p: 'Qual informação mostraria a diferença entre elas?',
+          o: ['Outra foto de frente', 'A vista de cima ou de lado', 'A cor dos cubos'],
+          r: 'A vista de cima ou de lado',
+          v: {
+            'Outra foto de frente': 'De frente as duas continuam iguais.',
+            'A cor dos cubos': 'A cor não diz quantas fileiras existem.',
+          },
+          d: 'As construções mudam no número de fileiras. Procure uma informação que mostre isso.',
+          n: 'De onde dá para ver quantas fileiras há, uma atrás da outra?',
+          c: 'De cima ou de lado dá para contar as fileiras.',
+        },
+      ]
+  }
+}
+// A segunda dica é o próximo passo da conta que está na tela, com os números dela.
+// O texto do exemplo resolvido (walkR) fala de outro problema e não serve de dica.
+function segundaDica() {
+  const [a, b, c, d, e, f] = digitsI()
+  switch (D.t) {
+    case 'decimal':
+      return `Escreva os números que começam com ${b}. Depois escreva os que começam com ${c}. Em cada começo, os outros dois algarismos podem trocar de lugar.`
+    case 'igualdade':
+      return `Chame a menor de x. A maior tem 3x. Depois da troca, uma fica com 3x − ${a} e a outra com x + ${a}. Quando as duas são iguais?`
+    case 'invariante':
+      return 'Some os dois números no começo e no alvo. A troca muda essa soma?'
+    case 'trocas-posicionais':
+      return 'Uma centena tem 100 unidades. Dez dezenas têm quantas unidades? Compare as duas.'
+    case 'multiplicar-decompor':
+      return 'São 14 grupos de 26. Separe 10 grupos e depois os outros 4. Ficou algum grupo de fora?'
+    case 'divisao-euclidiana':
+      return '176 veículos levam 176 × 7 pessoas. Compare com 1234. Quem ficou de fora também precisa viajar.'
+    case 'operacoes':
+      return `O resto é ${b} e cada grupo tem ${a}. Dá para formar mais um grupo? O que muda no quociente?`
+    case 'fila':
+      return 'Essa pessoa foi contada nas duas posições. Quantas vezes ela deve contar no total?'
+    case 'relogio':
+      return `O primeiro toque acontece no segundo 0. O próximo acontece no segundo ${b}. Avance ${b} segundos por vez até o último dos ${a} toques.`
+    case 'calendario':
+      return 'As datas são 28, 29 e 30 de abril e 1º, 2 e 3 de maio. Conte as datas. Depois conte as passagens de uma para a outra.'
+    case 'regua':
+      return '12 peças de 10 cm medem quantos centímetros? E 8 peças de 15 cm?'
+    case 'medidas-unidades':
+      return '12 blocos pequenos medem o mesmo que 6 grandes. Quantos pequenos cabem em 1 grande?'
+    case 'mdc':
+      return `Liste os divisores de ${a} e os de ${b}. Qual é o maior que aparece nas duas listas?`
+    case 'algoritmos':
+      return 'Teste com a = 45 e b = 18. Liste os divisores comuns dos dois. Depois faça o mesmo com 18 e o resto da divisão.'
+    case 'fracoes':
+      return `Para A, divida ${a} por 2 e tire um terço do que ficou. Para B, tire um terço de ${a} e depois metade do que ficou.`
+    case 'porcentagem':
+      return 'Escolha um número para começar e aumente 20%. A queda de 20% é tirada desse valor novo, que é maior.'
+    case 'perimetro':
+      return `O retângulo de duas linhas mede 2 por ${a / 2}. A fila mede 1 por ${a}. Some os quatro lados de cada um.`
+    case 'extremos':
+      return 'Procure todos os pares de números inteiros que, multiplicados, dão 12. Calcule o perímetro de cada par antes de decidir.'
+    case 'dados':
+      return `Some ${a} + ${b} + ${c} + ${d} e divida por 4. Para a mediana, use as duas medidas do meio: ${b} e ${c}.`
+    case 'conjuntos':
+      return `Some ${b} e ${c}. Tire as ${d} pessoas que entraram duas vezes. Depois compare com as ${a} do grupo.`
+    case 'contagem':
+      return `A primeira letra tem ${a} opções. A segunda tem uma a menos. Depois junte cada código com o seu inverso, como AB e BA.`
+    case 'repeticao-combinatoria':
+      return 'Pôr as peças na ordem A, A, B, C ou na ordem C, B, A, A deixa as caixas iguais. Na contagem, as duas ordens valem como uma só.'
+    case 'gavetas':
+      return `Ponha ${a - 1} peças em cada uma das ${b} caixas. Nenhuma chegou a ${a}. O que acontece com mais uma peça?`
+    case 'combinatoria':
+      return `Conte todos os grupos de três: ${a} × ${a - 1} × ${a - 2} ÷ 6. Depois tire os grupos em que as duas pessoas estão juntas.`
+    case 'logica':
+      return 'Pense em quatro cartões triangulares: três com listras e um liso. A frase com “todo” falhou. A frase com “nenhum” vale?'
+    case 'probabilidade':
+      return 'Liste os pares que somam 2. Depois liste os que somam 7: comece com 1 e 6, passe para 2 e 5 e siga até o primeiro dado dar 6.'
+    case 'condicional':
+      return 'Quais faces são pares e também múltiplas de três? Se existe alguma, os dois eventos podem acontecer juntos.'
+    case 'caminhos':
+      return `Conte os caminhos de (0, 0) até (${e}, ${f}). Depois conte os que vão de (${e}, ${f}) até (${c}, ${d}). Cada começo combina com cada final.`
+    case 'ciclo':
+      return `O mesmo símbolo volta depois de um bloco inteiro, que tem 3 posições. Quais números da lista ficam a 3, 6 ou 9 posições da ${a}?`
+    case 'recorrencia':
+      return 'Some os dois últimos termos e fique com o resto da divisão por 3. Siga até aparecer de novo o 1 seguido do 2.'
+    case 'quadrados-magicos':
+      return 'Some a linha do meio, a coluna do meio e as duas diagonais. Quantas vezes o número do centro entra nessa soma?'
+    case 'equacao':
+      return `Um número negativo vezes ele mesmo dá um resultado positivo. Existe outro número que ao quadrado dá ${a}? Ele serve como comprimento?`
+    case 'sistemas':
+      return 'Dobre x + y = 4 dos dois lados. Compare o que aparece com 2x + 2y = 8 e depois com 2x + 2y = 9.'
+    case 'potencias':
+      return `Some ${a} + ${b}. Depois faça ${c} × ${c}. Os dois resultados são iguais?`
+    case 'radicais':
+      return 'Teste x = 3 e depois x = −3. A raiz de x² devolve o próprio x nos dois casos?'
+    case 'funcao':
+      return `Um quadrado nunca fica abaixo de zero. Qual x deixa (x − ${a})² igual a zero? Some ${b} a esse zero.`
+    case 'funcional':
+      return 'Some f(1/2) com f(1/2): dá f(1), que vale 3. Faça o mesmo com q parcelas iguais a f(1/q).'
+    case 'polinomio':
+      return `Procure dois números que multiplicados dão ${b} e somados dão ${a}.`
+    case 'paridade':
+      return 'Cada dominó cobre uma casa de cada cor. Conte as casas de cada cor no tabuleiro 5 × 5. As quantidades são iguais?'
+    case 'divisibilidade':
+      return 'Teste com 4, 5 e 6. Compare a soma com 3 × 5. Depois procure o múltiplo de três entre os três números.'
+    case 'inducao':
+      return 'Confira o começo: com n = 1, a conta 1 × 2 ÷ 2 dá 1. Depois some k + 1 ao total até k e junte as duas parcelas.'
+    case 'area':
+      return 'Gire uma cópia do triângulo meia volta e encoste as duas. Que figura aparece? Quantos triângulos ela tem?'
+    case 'proporcao':
+      return 'Dobre os lados de um retângulo de 3 por 2. Quantos retângulos de 3 por 2 cabem no novo?'
+    case 'semelhanca':
+      return 'Marque também o ponto do meio do terceiro lado e ligue os três pontos. Em quantos triângulos iguais o maior ficou dividido?'
+    case 'poligonos':
+      return 'Diminua um ângulo em 10° e aumente outro em 10°. A soma muda? Os ângulos continuam iguais?'
+    case 'angulos':
+      return 'O ângulo de fora e o vizinho de dentro somam 180°. Os três de dentro também somam 180°. O que as duas somas têm em comum?'
+    case 'trigonometria':
+      return 'Use o lado de 7 como base. A altura muda com a abertura. Qual é a maior altura que o lado de 5 alcança?'
+    case 'coordenadas':
+      return 'Ache o meio entre 0 e 4 e o meio entre 0 e 3. Depois meça a distância desse ponto até A, até B e até C.'
+    case 'pitagoras':
+      return 'Faça 6 × 6 + 8 × 8. Depois faça 10 × 10. Os dois resultados são iguais?'
+    case 'analitica3d':
+      return 'Veja o terceiro número dos pontos com t = 0, t = 1 e t = 2. Ele muda? Compare com 2 e com 0.'
+    case 'circulo':
+      return 'Troque r por 2r nas duas contas: 2 × π × r e π × r × r. Quantas vezes o 2 novo aparece em cada uma?'
+    case 'espacial':
+      return 'O raio entra duas vezes na área da base. A altura entra uma vez só no volume. Faça as duas mudanças juntas.'
+    case 'transformacoes':
+      return 'Comece com uma seta para a direita. Gire e depois espelhe. Volte ao começo, espelhe e depois gire. Compare as pontas.'
+    case 'cubos':
+      return 'Comece com quatro pilhas de altura 2. Tire os cubos de uma pilha por vez. Quando a vista de frente ou a de lado muda?'
+    default:
+      return D.j
+        ? 'Mantenha a largura e a altura e mude apenas a quantidade de fileiras.'
+        : 'Junte primeiro 6 + 4. Some depois 3, 2, 2 e 1.'
+  }
 }
 function guidance() {
+  const item = !review && itemAtual()
+  if (item) return [item.d || item.g, item.n]
+  if (D.n) return D.n.d
   if (D.kind === 'pieces') return [fitAdviceA(), tip]
-  if (D.t === 'oficina-pecas' && D.j === 2)
-    return [tip, 'Mantenha a largura e a altura e mude apenas a quantidade de fileiras.']
-  return [walkR[D.t][4], walkR[D.t][3]]
-}
-function responseTip() {
-  if (D.kind !== 'numeric') return ''
-  return 'Some os cubos das seis peças. Verifique as duas camadas do bloco.'
+  return [D.t === 'oficina-pecas' && D.j ? tip : walkR[D.t][4], segundaDica()]
 }
 function boardText() {
   const b = get('board')
@@ -1098,14 +2803,16 @@ function boardText() {
         .join(' • ') || b.innerText.slice(0, 230)
   )
 }
-const digitsI = () => D.q.match(/\d+/g)?.map(Number) || []
+const digitsI = () => D.n?.v || D.q.match(/\d+/g)?.map(Number) || []
 function modelValue() {
+  if (D.n?.p) return valorDoQuadro()
   return S.touched ? proposed : null
 }
 function demonstration() {
   return D.kind === 'numeric'
 }
 function desk() {
+  if (D.n?.p) return quadro()
   return D.t === 'oficina-pecas' ? workshop(D.j) : interactiveI(false)
 }
 function solutionPanel() {
@@ -1113,6 +2820,13 @@ function solutionPanel() {
   const solution = win && !showDraft && demonstration()
   get('board').classList.toggle('solvedR', solution)
   if (!solution) return desk()
+  if (D.n?.p) {
+    const meu = S
+    S = quadroResolvido()
+    const h = quadro()
+    S = meu
+    return h.replace(D.n.p[1], 'Uma forma de resolver')
+  }
   if (D.t === 'oficina-pecas') {
     return panel(
       'Uma forma de resolver',
@@ -1165,7 +2879,7 @@ const scalesI = (list) =>
   '<div class="barsI">' +
   list
     .map(
-      ([l, n], j) =>
+      ([l, n, texto], j) =>
         '<div><span>' +
         l +
         '</span>' +
@@ -1176,7 +2890,7 @@ const scalesI = (list) =>
           [blueI, tealI, goldI][j % 3],
         ) +
         '<b>' +
-        fmt(n) +
+        (texto ?? fmt(n)) +
         '</b></div>',
     )
     .join('') +
@@ -1346,7 +3060,7 @@ function interactiveI() {
             txt(18 + x * 14 + (14 - x) * 7, 22, 14 - x) +
             txt(276, 100, '26 linhas'),
         ),
-        '26 × ' + x + ' + 26 × ' + (14 - x) + ' = ' + 26 * x + ' + ' + (14 - x) * 26,
+        '26 × ' + x + ' + 26 × ' + (14 - x) + ' = ' + mostraItem(1, 26 * x + ' + ' + (14 - x) * 26),
         x,
         1,
         13,
@@ -1399,8 +3113,16 @@ function interactiveI() {
     case 'relogio':
       return test(
         'Percorra os sinais',
-        lineA(a, v, (k) => k * b + ' s'),
-        'Toque ' + (v + 1) + ' de ' + a + ' · ' + v + ' intervalos de ' + b + ' s',
+        lineA(a, v, (k) => (k < a - 1 ? k * b : mostraItem(1, k * b)) + ' s'),
+        'Toque ' +
+          (v + 1) +
+          ' de ' +
+          a +
+          ' · ' +
+          (v < a - 1 ? v : mostraItem(0, v)) +
+          ' intervalos de ' +
+          b +
+          ' s',
         v,
         0,
         a - 1,
@@ -1433,7 +3155,9 @@ function interactiveI() {
             join(n, (j) => box(31 + j * r * sc, 101, r * sc - 2, 42, tealI)) +
             txt(200, 175, n + ' × ' + r + (is ? ' cm' : ' un.')),
         ),
-        total * m + ' e ' + n * r + (is ? ' centímetros' : ' unidades pequenas'),
+        is
+          ? mostraItem(0, total * m) + ' e ' + mostraItem(1, n * r) + ' centímetros'
+          : total * m + ' e ' + n * r + ' unidades pequenas',
         x,
         1,
         is ? 16 : 5,
@@ -1489,8 +3213,8 @@ function interactiveI() {
       return make(
         'Compare as duas sequências',
         scalesI([
-          ['Pessoa A', l[v]],
-          ['Pessoa B', r[v]],
+          ['Pessoa A', l[v], v === 2 ? mostraItem(0, fmt(l[v])) : undefined],
+          ['Pessoa B', r[v], v === 2 ? mostraItem(1, fmt(r[v])) : undefined],
           ['Inicial', a],
         ]),
         [
@@ -1525,7 +3249,12 @@ function interactiveI() {
       return make(
         'Mantenha a área e mude os lados',
         matI(l, h, (i, x, y) => ((x + y) % 2 ? tealI : blueI)),
-        l + ' × ' + h + ' · Contorno de ' + 2 * (l + h) + ' unidades',
+        l +
+          ' × ' +
+          h +
+          ' · Contorno de ' +
+          (t === 'perimetro' ? mostraItem(v ? 0 : 1, 2 * (l + h)) : 2 * (l + h)) +
+          ' unidades',
         choiceI(
           range(t === 'extremos' ? 3 : 2).map((i) => i + 1 + (i ? ' linhas' : ' linha')),
           'v',
@@ -1540,7 +3269,12 @@ function interactiveI() {
       return make(
         'Efeito da quarta medida',
         E([a, b, c, x].join(' · ')) +
-          pair('Média', fmt(r) + ' → ' + fmt(m), 'Mediana', b + ' → ' + fmt((b + c) / 2)),
+          pair(
+            'Média',
+            fmt(r) + ' → ' + (x === d ? mostraItem(0, fmt(m)) : fmt(m)),
+            'Mediana',
+            b + ' → ' + mostraItem(1, fmt((b + c) / 2)),
+          ),
         'Compare as mudanças nas duas medidas.',
         K(x, c, 160, 'Novo valor') + flex(btn('Testar ' + d, 'edit({v:' + d + '})', x === d)),
       )
@@ -1562,7 +3296,12 @@ function interactiveI() {
         ),
         out < 0
           ? 'A união excede o grupo em ' + -out + '.'
-          : 'Nos grupos · ' + (a - out) + ' de ' + a + ' · Fora · ' + out,
+          : 'Nos grupos · ' +
+              mostraItem(0, a - out) +
+              ' de ' +
+              a +
+              ' · Fora · ' +
+              mostraItem(1, out),
         x,
         0,
         Math.min(b, c),
@@ -1662,7 +3401,7 @@ function interactiveI() {
           ' × ' +
           (a - 2) +
           ' ÷ 6 = ' +
-          m,
+          mostraItem(0, m),
         flex(btn('Fixar A e B', 'edit({picks:[0,1]})') + btn('Limpar', 'edit({picks:[]})')),
       )
     }
@@ -1770,9 +3509,13 @@ function interactiveI() {
       return make(
         'Compare as posições do bloco',
         cellsA(3, 6, (k) =>
-          btn(k + a + ' ' + symbols[(k + a - 1) % 3], 'edit({v:' + (k + a) + '})', k + a === n),
+          btn(
+            k + a + ' ' + (k ? mostraItem(1, symbols[(k + a - 1) % 3]) : symbols[(a - 1) % 3]),
+            'edit({v:' + (k + a) + '})',
+            k + a === n,
+          ),
         ),
-        name[(n - 1) % 3] +
+        (n > a ? mostraItem(1, name[(n - 1) % 3]) : name[(n - 1) % 3]) +
           ' · Posição ' +
           n +
           ' · Deslocamento ' +
@@ -1824,7 +3567,11 @@ function interactiveI() {
             (k === 4 ? 'c' : m[k]) +
             '</span>',
         ),
-        'Soma das linhas · ' + 15 * (v + 1) + ' · Centro contado ' + (v + 1) + '×',
+        'Soma das linhas · ' +
+          (v % 3 ? 15 * (v + 1) : mostraItem(v ? 1 : 0, 15 * (v + 1))) +
+          ' · Centro contado ' +
+          (v + 1) +
+          '×',
         choose('Horizontal', '+ Vertical', '+ Diagonal', '+ Outra diagonal'),
       )
     }
@@ -1860,7 +3607,7 @@ function interactiveI() {
       )
     }
     case 'potencias': {
-      const x = V(c)
+      const x = V(1)
       return test(
         'Confira a raiz pelo caminho inverso',
         scalesI([
@@ -2187,18 +3934,21 @@ function interactiveI() {
         svg(draw(95, 39, 114, blueI) + draw(285, 39 * r, 57 * h, tealI)),
         cyl
           ? 'Área da base × ' +
-              r * r +
+              (v ? mostraItem(0, 4) : 1) +
               ' · Altura × ' +
               fmt(h / 2) +
               ' · Volume × ' +
-              fmt((r * r * h) / 2)
-          : 'Comprimento × ' + r + ' · Área × ' + r * r,
+              (v ? mostraItem(1, fmt((r * r * h) / 2)) : fmt(h / 2))
+          : 'Comprimento × ' +
+              (v ? mostraItem(0, 2) : 1) +
+              ' · Área × ' +
+              (v ? mostraItem(1, 4) : 1),
         choose('Raio inicial', 'Dobrar raio') +
           (cyl ? alt('Altura inicial', 'Metade da altura') : ''),
       )
     }
     case 'transformacoes': {
-      const x = V(90),
+      const x = V(0),
         arrow = (X, m) =>
           '<g transform="translate(' +
           X +
@@ -2250,128 +4000,8 @@ function interactiveI() {
       throw Error(t)
   }
 }
-function reflectA() {
-  const promptsA = {
-    decimal: [
-      'Quais números você conseguiu formar?',
-      'Como você agrupou os números?',
-      'Que início precisa ser descartado?',
-      'Como provar que a lista está completa?',
-    ],
-    igualdade: [
-      'Como ficaram os dois saldos?',
-      'Quanto a diferença mudou?',
-      'Qual conta confirma a transferência?',
-      'Como mostrar que só há uma solução?',
-    ],
-    relogio: [
-      'Quantos intervalos você contou?',
-      'Onde começa a contagem do tempo?',
-      'O que muda ao contar os toques?',
-      'Que regra vale para qualquer número de toques?',
-    ],
-    operacoes: [
-      'Ainda cabe um grupo? Por quê?',
-      'Como corrigir a divisão?',
-      'Qual igualdade confirma a troca?',
-      'Que regra vale para qualquer divisor positivo?',
-    ],
-    mdc: [
-      'Como conferir as duas sobras?',
-      'Que comprimentos servem para as duas tiras?',
-      'Como descartar cortes maiores?',
-      'Como provar que esse é o maior corte?',
-    ],
-    fracoes: [
-      'O que restou em cada ordem?',
-      'Qual é a base da segunda retirada?',
-      'Como conferir usando frações?',
-      'Por que a conclusão vale nas duas ordens?',
-    ],
-    perimetro: [
-      'Que bordas você contou?',
-      'Como os contatos alteram a borda?',
-      'Qual desenho tem o maior contorno?',
-      'Que regra explica a diferença?',
-    ],
-    dados: [
-      'O que mudou em cada medida?',
-      'Qual medida foi mais sensível?',
-      'Que cálculo confirma a diferença?',
-      'Como explicaria o efeito do valor extremo?',
-    ],
-    conjuntos: [
-      'Como separou os grupos?',
-      'Qual região contaria duas vezes?',
-      'Como conferiu a soma das regiões?',
-      'Como explicar o cálculo a outra pessoa?',
-    ],
-    contagem: [
-      'Que escolhas são permitidas?',
-      'O que muda ao inverter o código?',
-      'Como você evitou repetições?',
-      'Por que a ordem altera a contagem?',
-    ],
-    gavetas: [
-      'Como adiar o limite?',
-      'Por que uma peça a menos pode falhar?',
-      'Como confirmar a garantia?',
-      'Qual argumento prova o mínimo?',
-    ],
-    combinatoria: [
-      'Quantos grupos seriam possíveis sem restrição?',
-      'Como contou os trios proibidos?',
-      'Algum trio foi contado duas vezes?',
-      'Como verificar a contagem pelo complemento?',
-    ],
-    caminhos: [
-      'Como separou as rotas?',
-      'Como combinar os dois trechos?',
-      'Como conferir o total de caminhos?',
-    ],
-    ciclo: [
-      'Que distância separa as repetições?',
-      'O que indica o resto da divisão?',
-      'Como avançar sem desenhar o bloco?',
-      'Que regra vale para qualquer posição?',
-    ],
-    equacao: [
-      'Quais valores você testou?',
-      'O sinal muda o quadrado?',
-      'O que é admissível como medida?',
-      'Como provar que não há outra solução real?',
-    ],
-    potencias: [
-      'Que conta testa a afirmação?',
-      'O que ocorre ao elevar a soma ao quadrado?',
-      'Qual parcela explica a diferença?',
-      'Por que a regra proposta falha?',
-    ],
-    funcao: [
-      'Qual valor você encontrou?',
-      'Quando o quadrado zera?',
-      'Como sabe que é um mínimo?',
-      'Como provar que o limite é atingido?',
-    ],
-    polinomio: [
-      'Como você escolheu os fatores?',
-      'Que raízes anulam o produto?',
-      'A soma e o produto conferem?',
-      'Como verificar a fatoração por expansão?',
-    ],
-  }
-  return promptsA[D.t]?.[D.variant - 1] || 'Como você chegou à sua conclusão?'
-}
-function localMathA(s) {
-  return D.t === 'dados'
-    ? s
-        .replace(/(\d)\.(\d+)/g, '$1,$2')
-        .replace(/,0\b/g, '')
-        .replaceAll('; ', '. ')
-        .replaceAll('=', ' = ')
-    : s
-}
 function describeA() {
+  if (D.n?.p) return ''
   let s = '',
     v = S.v ?? 0
   switch (D.t) {
@@ -2386,7 +4016,7 @@ function describeA() {
       break
     case 'transformacoes': {
       const names = ['direita', 'baixo', 'esquerda', 'cima'],
-        m = (S.v ?? 90) / 90
+        m = (S.v ?? 0) / 90
       s =
         'Giro antes do espelho · ' +
         names[(6 - m) % 4] +
@@ -2434,12 +4064,6 @@ function describeA() {
 function concisePrompt() {
   return D.q
 }
-get('retry').insertAdjacentHTML(
-  'beforebegin',
-  '<button id="shortExample" onclick="worked()" aria-label="Ver exemplo resolvido" title="Ver exemplo resolvido">' +
-    ui['book-open'] +
-    '</button>',
-)
 function mapHighlight() {
   const rows = [...document.querySelectorAll('.stop')],
     visible = rows.flatMap((b, i) => (b.hidden ? [] : [i])),
@@ -2522,9 +4146,9 @@ function stageContinuation() {
     f.setAttribute('aria-describedby', 'normal')
   }
   const field = get('num')
-  if (!field) return
+  if (!field || openQ()) return
   field.setAttribute('aria-describedby', 'normal')
-  if (D.t === 'probabilidade' || D.t === 'condicional') {
+  if (D.n ? D.n.fr : D.t === 'probabilidade' || D.t === 'condicional') {
     field.inputMode = 'text'
     field.placeholder = 'Fração ou decimal'
   }
@@ -2595,7 +4219,7 @@ function plainI(x) {
   if (/^[1-9]\d{0,2}(?:\.\d{3})+,\d+$/.test(s)) return s.replaceAll('.', '')
   if (
     /^[1-9]\d{0,2}(?:\.\d{3})+$/.test(s) &&
-    ['trocas-posicionais', 'poligonos', 'angulos'].includes(D.t)
+    (D.n || ['trocas-posicionais', 'poligonos', 'angulos'].includes(D.t))
   )
     return s.replaceAll('.', '')
   return s
@@ -2704,6 +4328,7 @@ const finalFeedback = [
   ],
 ]
 function feedbackA() {
+  if (D.n) return ''
   const [a, b, c, d] = digitsI(),
     V = (n) => S.v ?? n,
     v = V(0),
@@ -3050,7 +4675,7 @@ function feedbackA() {
         ? 'As duas alterações estão aplicadas. Multiplique o fator da base pelo da altura.'
         : 'Aplique ao mesmo tempo o dobro do raio e a metade da altura para testar o recipiente solicitado.'
     case 'transformacoes':
-      return V(90) % 180
+      return V(0) % 180
         ? 'Os resultados diferem. Identifique o eixo e o ângulo usados no seu contraexemplo.'
         : 'Neste giro as duas ordens coincidem. Teste um quarto de volta antes de concluir.'
     case 'cubos': {
@@ -3173,7 +4798,7 @@ function pathsA() {
 }
 function panelToolsA() {
   const b = get('board')
-  if (D.t === 'caminhos' && !win && !review) b.insertAdjacentHTML('beforeend', pathsA())
+  if (D.t === 'caminhos' && !D.n && !win && !review) b.insertAdjacentHTML('beforeend', pathsA())
   if (D.kind === 'pieces' && !win) {
     const cells = S.ar || [],
       count = cells.filter(Boolean).length
@@ -3186,9 +4811,9 @@ function panelToolsA() {
       }
     })
   }
-  if (!win && !review && openQ()) {
+  if (!win && !review && openQ() && !itemAtual()) {
     const box = get('written')
-    box.setAttribute('aria-label', 'Minha explicação. ' + reflectA())
+    box.setAttribute('aria-label', 'Minha explicação')
     const sayBtn = get('answer').querySelector('.oral')
     const update = () => {
       sayBtn.textContent = box.value.trim() ? 'Comparar meu texto' : 'Expliquei em voz alta'
@@ -3201,7 +4826,6 @@ function panelToolsA() {
     const box = get('written')
     box.hidden = true
     box.classList.add('spokenA')
-    get('instruction').textContent = 'Autoavaliação oral'
   }
   if (review && !win) {
     const f = get('answer').querySelector('.self')
@@ -3233,6 +4857,7 @@ function panelToolsA() {
   }
 }
 function fallbackA() {
+  if (D.n) return ''
   const allDigits = digitsI()
   if (D.t === 'potencias') {
     const [a, b, c] = allDigits

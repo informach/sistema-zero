@@ -1,6 +1,8 @@
 // Adaptado de informach/informach-apps, Missão Saber, e26917c48774e10cd3587b060056de831790f597.
 import { z } from 'zod'
+import { linhaDoVisionario } from '../../client/visionario'
 import type { ToolLaunch, ToolModule } from '../types'
+import { provaDoVisionario } from '../visionario'
 import { activity, choiceAssessment, ensureMode, numberAssessment, openAssessment } from './common'
 import { matchingTool } from './matching'
 import { processTool } from './processes'
@@ -57,7 +59,7 @@ export const logicDefinitions: Record<string, LogicDefinition> = {
     title: 'Uma fala sobre quem a diz',
     kind: 'truth',
     question:
-      'Ana diz “eu sempre minto”; Beto diz “Ana fala a verdade”. P afirma que Ana fala a verdade e Q que Beto fala a verdade. A atribuição selecionada é coerente com ambas as falas, supondo que cada pessoa sempre mente ou sempre fala a verdade?',
+      'Helena diz “eu sempre minto”; Júlio diz “Helena fala a verdade”. P afirma que Helena fala a verdade e Q que Júlio fala a verdade. A atribuição selecionada é coerente com ambas as falas, supondo que cada pessoa sempre mente ou sempre fala a verdade?',
   },
   'pistas-com-desenho': {
     title: 'Quem vem antes?',
@@ -86,7 +88,7 @@ export const logicDefinitions: Record<string, LogicDefinition> = {
     title: 'Toda solução ou somente uma?',
     kind: 'order',
     question:
-      'Pela única pista Gato antes de Raposa, como classificar a afirmação “Panda está no meio”?',
+      'Siga as pistas da tela. O Panda ficar no meio é necessário, só possível ou impossível?',
   },
   implicacoes: {
     title: 'Quando uma implicação falha?',
@@ -128,7 +130,7 @@ export const logicDefinitions: Record<string, LogicDefinition> = {
     title: 'As falas combinam com os falantes?',
     kind: 'truth',
     question:
-      'Ana diz: “Beto mente”. Beto diz: “Ana e eu mentimos”. P indica que Ana fala a verdade e Q indica que Beto fala a verdade. A atribuição selecionada é coerente com as duas falas?',
+      'Helena diz: “Júlio mente”. Júlio diz: “Helena e eu mentimos”. P indica que Helena fala a verdade e Q indica que Júlio fala a verdade. A atribuição selecionada é coerente com as duas falas?',
   },
   contraexemplos: {
     title: 'Um caso que derruba o “todo”',
@@ -247,6 +249,8 @@ export function logicDefinition(launch: ToolLaunch) {
 }
 
 export function proofScene(launch: ToolLaunch): ProofScene {
+  const propria = provaDoVisionario(launch)
+  if (propria) return propria
   const shift = launch.variant
   if (launch.mode === 'inducao-somas-desigualdades' && shift === 1)
     return {
@@ -521,14 +525,18 @@ export const allOrders = [
   ['Raposa', 'Panda', 'Gato'],
 ]
 export function orderClues(launch: ToolLaunch): string[] {
-  if (launch.mode === 'necessario-ou-possivel') return ['Gato vem antes de Raposa.']
+  if (launch.mode === 'necessario-ou-possivel')
+    return launch.variant === 0
+      ? ['Gato vem antes de Raposa.']
+      : ['Panda vem antes de Gato.', 'Gato vem antes de Raposa.']
   return launch.variant === 0
     ? ['Gato vem antes de Panda.', 'Raposa vem depois de Panda.']
     : ['Panda vem antes de Raposa.', 'Gato vem depois de Raposa.']
 }
 export function orderValid(launch: ToolLaunch, order: readonly string[]) {
   return launch.mode === 'necessario-ou-possivel'
-    ? order.indexOf('Gato') < order.indexOf('Raposa')
+    ? order.indexOf('Gato') < order.indexOf('Raposa') &&
+        (launch.variant === 0 || order.indexOf('Panda') < order.indexOf('Gato'))
     : launch.variant === 0
       ? order.indexOf('Gato') < order.indexOf('Panda') &&
         order.indexOf('Panda') < order.indexOf('Raposa')
@@ -536,6 +544,8 @@ export function orderValid(launch: ToolLaunch, order: readonly string[]) {
         order.indexOf('Raposa') < order.indexOf('Gato')
 }
 export function truthValue(launch: ToolLaunch, p: boolean, q: boolean, r: boolean) {
+  const propria = linhaDoVisionario(launch, p, q)
+  if (propria !== undefined) return propria
   switch (launch.mode) {
     case 'conectivos-basicos':
       return launch.variant === 0 ? p && q : p || q
@@ -587,20 +597,64 @@ export function counterexample(launch: ToolLaunch, value: number) {
     valid: divisor !== null,
   }
 }
-export function quantifierChoices(launch: ToolLaunch) {
-  return launch.mode === 'quantificadores'
-    ? [
+/** Cada variante nega outra frase: a segunda troca quem é “todo” e quem é “existe”. */
+const quantifierCases: Readonly<
+  Record<string, readonly { question: string; choices: readonly string[]; expected: number }[]>
+> = {
+  quantificadores: [
+    {
+      question: 'Qual frase nega corretamente “Todos os alunos resolveram pelo menos um problema”?',
+      choices: [
         'Nenhum aluno resolveu um problema',
         'Existe um aluno que não resolveu nenhum problema',
         'Todos resolveram todos os problemas',
         'Existe um problema que ninguém resolveu',
-      ]
-    : [
+      ],
+      expected: 1,
+    },
+    {
+      question: 'Qual frase nega corretamente “Existe um problema que ninguém resolveu”?',
+      choices: [
+        'Todos os alunos resolveram todos os problemas',
+        'Cada aluno resolveu pelo menos um problema',
+        'Cada problema foi resolvido por pelo menos um aluno',
+        'Nenhum aluno resolveu nenhum problema',
+      ],
+      expected: 2,
+    },
+  ],
+  'quantificadores-negacao': [
+    {
+      question:
+        'Qual frase nega “Existe um aluno que resolveu todos os problemas”? O universo de alunos e de problemas não é vazio.',
+      choices: [
         'Nenhum aluno resolveu nenhum problema',
         'Todos resolveram pelo menos um problema',
         'Para cada aluno, existe um problema que ele não resolveu',
         'Existe um problema que ninguém resolveu',
-      ]
+      ],
+      expected: 2,
+    },
+    {
+      question:
+        'Qual frase nega “Existe um problema que todos os alunos resolveram”? O universo de alunos e de problemas não é vazio.',
+      choices: [
+        'Nenhum aluno resolveu nenhum problema',
+        'Todos os alunos resolveram pelo menos um problema',
+        'Para cada aluno, existe um problema que ele não resolveu',
+        'Para cada problema, existe um aluno que não o resolveu',
+      ],
+      expected: 3,
+    },
+  ],
+}
+function quantifierCase(launch: ToolLaunch) {
+  const found = quantifierCases[launch.mode]?.[launch.variant]
+  if (!found) throw new Error('Negação não definida.')
+  return found
+}
+export function quantifierChoices(launch: ToolLaunch): string[] {
+  return [...quantifierCase(launch).choices]
 }
 export function summarizeLogic(launch: ToolLaunch, state: LogicState) {
   if (state.kind === 'order')
@@ -633,7 +687,7 @@ const deductionTool: ToolModule = {
     const scene = definition.kind === 'proof' ? proofScene(launch) : null
     return activity({
       title: definition.title,
-      prompt: `${definition.question}${scene ? ` ${scene.claim}` : ''}${launch.mode === 'conectivos-basicos' ? ` Avalie P ${launch.variant === 0 ? 'e' : 'ou'} Q na linha selecionada.` : ''}${launch.mode === 'conjectura-ou-teorema' ? ` Expressão: n² ${launch.variant === 0 ? '+' : '−'} n + 41.` : ''}${launch.mode === 'contraexemplos-primos' ? (launch.variant === 0 ? ' Afirmação: todo inteiro positivo ímpar é primo.' : ' Afirmação: todo número primo é ímpar.') : ''}`,
+      prompt: `${definition.kind === 'quantifier' ? quantifierCase(launch).question : definition.question}${scene ? ` ${scene.claim}` : ''}${launch.mode === 'conectivos-basicos' ? ` Avalie P ${launch.variant === 0 ? 'e' : 'ou'} Q na linha selecionada.` : ''}${launch.mode === 'conjectura-ou-teorema' ? ` Expressão: n² ${launch.variant === 0 ? '+' : '−'} n + 41.` : ''}${launch.mode === 'contraexemplos-primos' ? (launch.variant === 0 ? ' Afirmação: todo inteiro positivo ímpar é primo.' : ' Afirmação: todo número primo é ímpar.') : ''}`,
       initialState: logicInitial(launch),
       answerLabel: scene
         ? 'Seu argumento (revise com a rubrica)'
@@ -658,10 +712,11 @@ const deductionTool: ToolModule = {
         answer,
         truthValue(launch, state.p, state.q, state.r) ? 'Verdadeiro' : 'Falso',
         summary,
-        'Confira os valores da expressão na linha escolhida. Uma tabela completa prova uma equivalência entre essas formas proposicionais; exemplos numéricos isolados não provam uma afirmação sobre todos os inteiros.',
+        'Troque cada letra pelo valor dela na linha escolhida e resolva por partes, começando pelos parênteses.',
       )
     if (state.kind === 'quantifier') {
-      const expected = quantifierChoices(launch)[launch.mode === 'quantificadores' ? 1 : 2]
+      const { choices, expected: index } = quantifierCase(launch)
+      const expected = choices[index]
       if (!expected) throw new Error('Negação não definida.')
       return choiceAssessment(
         answer,
@@ -688,9 +743,11 @@ const deductionTool: ToolModule = {
     if (launch.mode === 'necessario-ou-possivel')
       return choiceAssessment(
         answer,
-        'Possível, mas não necessário',
+        launch.variant === 0 ? 'Possível, mas não necessário' : 'Impossível',
         summary,
-        'Gato–Panda–Raposa satisfaz a frase, mas Panda–Gato–Raposa também respeita a pista e deixa Panda fora do meio.',
+        launch.variant === 0
+          ? 'Gato, Panda e Raposa segue a pista. Panda, Gato e Raposa também segue, e nela o Panda não está no meio.'
+          : 'Com as duas pistas só existe uma fila: Panda, Gato e Raposa. O Panda é sempre o primeiro.',
       )
     if (
       !orderValid(launch, state.order) ||

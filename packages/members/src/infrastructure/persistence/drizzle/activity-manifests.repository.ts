@@ -117,6 +117,8 @@ const metadata = (row: Library): ActivityManifestMetadata => ({
   slug: row.slug,
   title: row.title,
   description: row.description,
+  // Sem apresentação, a chave some: a impressão das bibliotecas já importadas continua a mesma.
+  ...(row.learner ? { learner: row.learner } : {}),
   curriculumFramework: row.curriculumFramework,
 })
 const conflict = (message: string) =>
@@ -882,6 +884,7 @@ export class DrizzleActivityManifestRepository implements ActivityManifestReposi
         .set({
           title: source.library.title,
           description: source.library.description,
+          learner: source.library.learner ?? null,
           curriculumFramework: source.library.curriculumFramework,
           version: plan.library.version + 1,
           updatedBy: actorId,

@@ -15,6 +15,7 @@ import { cn } from '../../../../lib/cn'
 import { useFaiscaDrag } from '../faisca-game-kit'
 import { em, Quadro, useRetrato } from './m1-pecas'
 import { M5_ANEL_ERRO, M5_COR, M5_NUNITO, M5_TEXTO } from './m5-pecas'
+import { usePedidoDaVez } from './pedido-da-vez'
 import type { ExploradorGameProps } from './tipos'
 
 /**
@@ -191,7 +192,6 @@ function Par({
   const formado = melhorValor(cards, casas)
   const pares = melhorPares(cards)
   const verQuadro = disabled && mode === 'play' && formado !== null && formado === pares[0]
-  const destaque = (frase: ReactNode) => <b style={{ color: M5_COR.ilha }}>{frase}</b>
   const bandeja = {
     x: L.carta.x - 8,
     y: L.carta.y - 8,
@@ -202,17 +202,6 @@ function Par({
   return (
     <div ref={medida} className="overflow-hidden">
       <Quadro largura={L.W} altura={L.H} fundo="transparent" borda={false}>
-        <span
-          style={{
-            ...BALOO,
-            ...(retrato ? em(10, 0, 322) : em(36, 24, 540)),
-            fontSize: retrato ? 20 : 34,
-            lineHeight: 1.12,
-            color: TINTA,
-          }}
-        >
-          Forme o {destaque('MAIOR')} número {destaque('PAR')} com as três cartas.
-        </span>
         <div data-fg-drop="bandeja" style={{ ...em(bandeja.x, bandeja.y, bandeja.w, bandeja.h) }} />
         {[0, 1, 2].map((k) => {
           const errado = marks.has(`casa-0-${k}`)
@@ -387,6 +376,7 @@ function Retangulos({
   const h = Math.ceil(area / w)
   const decidir = onDecide ?? onPlay
   const completo = todos.every((key) => play.album.includes(key))
+  usePedidoDaVez(completo ? 'Qual retângulo tem o menor contorno? Toque nele no álbum.' : null)
 
   const largura = (dl: number) => {
     if (disabled) return
@@ -421,7 +411,7 @@ function Retangulos({
     onPlay({ ...play, album })
     onSay(
       album.length === todos.length
-        ? 'Achou todos! Qual tem o menor contorno? Toque no álbum.'
+        ? 'Achou todos!'
         : `Guardou o ${a} por ${b}. Ache outro retângulo.`,
     )
   }
@@ -568,33 +558,17 @@ function Retangulos({
           />
         ))}
         {retrato ? null : (
-          <>
-            <span
-              style={{
-                ...BALOO,
-                ...em(676, 22, 450),
-                fontSize: 30,
-                lineHeight: 1.12,
-                color: TINTA,
-              }}
-            >
-              Com <b style={{ color: M5_COR.ilha }}>{area} quadradinhos</b>, ache{' '}
-              <b style={{ color: M5_COR.ilha }}>todos</b> os retângulos.
-            </span>
-            <span
-              style={{
-                ...BALOO,
-                ...em(676, 296, 450),
-                fontSize: 28,
-                lineHeight: 1.12,
-                color: completo ? M5_COR.ilha : '#46536e',
-              }}
-            >
-              {completo
-                ? 'Achou todos! Qual tem o menor contorno?'
-                : `No álbum: ${play.album.length}`}
-            </span>
-          </>
+          <span
+            style={{
+              ...BALOO,
+              ...em(676, 296, 450),
+              fontSize: 28,
+              lineHeight: 1.12,
+              color: completo ? M5_COR.ilha : '#46536e',
+            }}
+          >
+            {completo ? 'Achou todos!' : `No álbum: ${play.album.length}`}
+          </span>
         )}
         {todos.map((_, j) => {
           const k = play.album[j]
@@ -904,18 +878,6 @@ function MelhorFigura({ config }: Readonly<{ config: Config }>) {
   const pergunta = `Com as cartas ${lista}, faço o maior e o menor número de três algarismos.`
   const label = `${pergunta} Qual é a diferença entre eles? As cartas ${lista}.`
   const B = BALOO.fontFamily
-  const texto = (x: number, y: number, size: number, children: ReactNode) => (
-    <text
-      x={x}
-      y={y}
-      textAnchor="middle"
-      fontWeight={900}
-      fontSize={size}
-      style={{ fontFamily: M5_NUNITO, fill: TINTA }}
-    >
-      {children}
-    </text>
-  )
   const carta = (
     x: number,
     y: number,
@@ -945,14 +907,11 @@ function MelhorFigura({ config }: Readonly<{ config: Config }>) {
         <svg
           role="img"
           aria-label={label}
-          viewBox="0 0 342 236"
+          viewBox="0 78 342 158"
           className="mx-auto block h-auto w-full"
           style={{ maxWidth: 342 }}
         >
-          <rect width="342" height="236" rx="18" style={{ fill: M5_COR.fundo }} />
-          {texto(171, 26, 16, `Com as cartas ${lista}, faço o maior`)}
-          {texto(171, 48, 16, 'e o menor número de três algarismos.')}
-          {texto(171, 70, 16, 'Qual é a diferença entre eles?')}
+          <rect y="78" width="342" height="158" rx="18" style={{ fill: M5_COR.fundo }} />
           {cards.map((d, i) => carta(22 + i * 78, 96, 66, 92, 52, d, i))}
           <text
             x="171"
@@ -969,13 +928,11 @@ function MelhorFigura({ config }: Readonly<{ config: Config }>) {
         <svg
           role="img"
           aria-label={label}
-          viewBox="0 0 1104 262"
+          viewBox="0 62 1104 200"
           className="mx-auto block h-auto w-full"
           style={{ maxWidth: 1104 }}
         >
-          <rect width="1104" height="262" rx="22" style={{ fill: M5_COR.fundo }} />
-          {texto(552, 40, 26, pergunta)}
-          {texto(552, 76, 26, 'Qual é a diferença entre eles?')}
+          <rect y="62" width="1104" height="200" rx="22" style={{ fill: M5_COR.fundo }} />
           {cards.map((d, i) => carta(250 + i * 118, 96, 96, 128, 76, d, i))}
           <text
             x={250 + cards.length * 118 + 14}

@@ -1,4 +1,5 @@
 import type { FaiscaCatalogActivity, FaiscaCatalogRound } from './catalog'
+import { rodadaDoAno, textos } from './explorador/ano-rodadas'
 import { EXPLORADOR_AVANCADO_STOPS } from './explorador-avancado'
 import type { FaiscaCardOption, FaiscaGameConfig, FaiscaGameSolution } from './schemas'
 
@@ -12,10 +13,23 @@ import type { FaiscaCardOption, FaiscaGameConfig, FaiscaGameSolution } from './s
  */
 const round = (
   prompt: string,
-  hint: string,
+  /** A dica; com mais de uma parte na rodada, uma lista: a da primeira, a da segunda… */
+  hint: string | readonly string[],
   config: FaiscaGameConfig,
   solution: FaiscaGameSolution,
-): FaiscaCatalogRound => ({ prompt, hints: [hint], config, solution })
+): FaiscaCatalogRound => ({
+  prompt,
+  hints: typeof hint === 'string' ? [hint] : hint,
+  config,
+  solution,
+})
+
+/** Uma rodada com o quadro do conteúdo do ano, dentro de um jogo de 1 a 18. */
+const doAno = (
+  prompt: string,
+  hint: string | readonly string[],
+  { config, solution }: ReturnType<typeof rodadaDoAno>,
+) => round(prompt, hint, config, solution)
 
 const numbers = (...values: number[]): FaiscaCardOption[] =>
   values.map((value) => ({ kind: 'numero', value }))
@@ -47,14 +61,17 @@ export const EXPLORADOR_V2_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
     slug: 'medidas-que-nao-brigam',
     rounds: [
       round(
-        'A mesa tem 120 cm. Com peças de 10 deu 12; com peças de 15 deu 8. O que o Dedé diz vale sempre?',
-        'Encha a trilha de cima com as amarelas. Depois a de baixo.',
+        'A mesa deu 12 peças de 10 e 8 peças de 15. O Dedé diz: um dos dois errou. Está certo?',
+        [
+          'Encha a trilha de cima com as amarelas. Depois a de baixo.',
+          'Compare as duas peças: qual cobre mais mesa de cada vez?',
+        ],
         {
           mechanic: 'medidas',
           stage: 'objeto',
           mesa: 120,
           pecas: [10, 15],
-          placa: geral('dede', 'os números são diferentes, então um dos dois errou.'),
+          placa: { quem: 'dede', texto: 'os números são diferentes, então um dos dois errou.' },
           porque: {
             pergunta: 'Por que com a peça maior o número é menor?',
             itens: [
@@ -125,8 +142,11 @@ export const EXPLORADOR_V2_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
     slug: 'a-ordem-dos-giros',
     rounds: [
       round(
-        'A: girar e depois espelhar. B: espelhar e depois girar. O que a Debinha diz vale sempre?',
-        'Faça o caminho A até o fim. Depois o B.',
+        'A Debinha diz: girar e espelhar dá igual a espelhar e girar. Está certo?',
+        [
+          'Faça o caminho A até o fim. Depois o B.',
+          'Para ser sempre igual, todos os casos precisam dar igual.',
+        ],
         {
           mechanic: 'giros',
           stage: 'objeto',
@@ -135,7 +155,7 @@ export const EXPLORADOR_V2_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
             ['girar', 'espelhar'],
             ['espelhar', 'girar'],
           ],
-          placa: geral('debinha', 'a ordem não importa. Sempre dá a mesma bota.'),
+          placa: { quem: 'debinha', texto: 'girar e espelhar dá igual a espelhar e girar.' },
           porque: {
             pergunta: 'O que mostra que a Debinha errou?',
             itens: [
@@ -151,13 +171,13 @@ export const EXPLORADOR_V2_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
           porque: {
             certo: 2,
             falas: [
-              'Não precisa: um só caso já mostra que não é sempre.',
+              'Não precisa: um caso diferente já mostra que não é igual.',
               'Com um círculo daria igual. A bota mostra para onde virou.',
-              "Girar e espelhar: bico para baixo. Espelhar e girar: bico para cima. Um caso derruba o 'sempre'!",
+              'Girar e espelhar: bico para baixo. Espelhar e girar: bico para cima. Não é igual!',
             ],
           },
           explanation:
-            "Girar e espelhar: bico para baixo. Espelhar e girar: bico para cima. Um caso derruba o 'sempre'!",
+            'Girar e espelhar: bico para baixo. Espelhar e girar: bico para cima. Não é igual!',
         },
       ),
       round(
@@ -219,7 +239,10 @@ export const EXPLORADOR_V2_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
     rounds: [
       round(
         'Forme todos os códigos de duas letras diferentes. AB e BA são diferentes. Guarde cada um na tabela.',
-        'Comece pelos códigos com A na frente: AB, AC, AD.',
+        [
+          'Comece pelos códigos com A na frente: AB, AC, AD.',
+          'Conte os códigos que começam com A. Quantas letras podem ficar na frente?',
+        ],
         {
           mechanic: 'codigos',
           stage: 'objeto',
@@ -249,7 +272,7 @@ export const EXPLORADOR_V2_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
       ),
       round(
         'E se a ordem não importar? AB e BA viram a mesma dupla. Toque num código e depois no seu par.',
-        'Ache o espelho do código: AB e BA.',
+        ['Ache o espelho do código: AB e BA.', 'Cada dupla aparece em dois códigos: AB e BA.'],
         { mechanic: 'codigos', stage: 'desenho', letras: 4, outras: 5, options: [10, 20, 25, 5] },
         {
           mechanic: 'codigos',
@@ -297,7 +320,11 @@ export const EXPLORADOR_V2_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
     rounds: [
       round(
         'As plantas mediram 7, 12 e 5 cubos. Nivele as torres: toque numa torre alta e depois numa baixa.',
-        'Passe cubos da torre de 12 para a de 5.',
+        [
+          'Passe cubos da torre de 12 para a de 5.',
+          'Nivele de novo. Depois olhe quem ficou no meio da fila.',
+          'Olhe a fila em ordem. Onde fica a planta que cresceu?',
+        ],
         {
           mechanic: 'nivelar',
           stage: 'objeto',
@@ -327,55 +354,65 @@ export const EXPLORADOR_V2_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
           explanation: 'A nivelada pulou de 8 para 16. A do meio ficou 7!',
         },
       ),
-      round(
-        'Cinco plantas. A nivelada é 9 e a do meio é 9. Toque em +10 na maior e olhe as plaquinhas.',
-        'Olhe a plaquinha da do meio cada vez que a maior cresce.',
-        {
-          mechanic: 'nivelar',
-          stage: 'desenho',
-          plantas: [4, 6, 9, 11, 15],
-          mais: 10,
-          toques: 2,
-          maior: 115,
-          options: [9, 29, 115, 11],
-        },
-        {
-          mechanic: 'nivelar',
-          whys: whys(
-            [29, '29 seria a nivelada. A pergunta é a do meio.'],
-            [115, 'Essa é a maior: fica no fim da fila.'],
-            [11, '11 é a quarta da fila. A do meio é a terceira.'],
-          ),
-          explanation: 'Por maior que seja a última, a do meio continua 9.',
-        },
+      doAno(
+        'De manhã fez 18 graus. À tarde, 26. Leve o termômetro até o número bem no meio dos dois.',
+        [
+          'Ande um grau para cima do 18 e um para baixo do 26, até os dois se encontrarem.',
+          'Comece no 18 e conte os graus até o 26.',
+        ],
+        rodadaDoAno(
+          {
+            tipo: 'reta',
+            desenho: 'termometro',
+            min: 10,
+            max: 30,
+            marcas: 5,
+            inicio: 10,
+            alvo: 22,
+            saltos: [5, 1],
+            mostraAlvo: false,
+            pontos: [
+              { valor: 18, nome: 'de manhã' },
+              { valor: 26, nome: 'à tarde' },
+            ],
+          },
+          'Isso! De 18 até 26 são 8 graus. O meio fica 4 graus acima do 18: no 22.',
+          {
+            depois: 'O meio é 22 graus. Quantos graus a temperatura subiu da manhã até a tarde?',
+            cartas: [
+              ['4', 'Quatro é só até o meio. Vá do 18 até o 26.'],
+              ['8', ''],
+              ['44', 'Somou os dois. Subir é ir do 18 até o 26.'],
+            ],
+          },
+        ),
       ),
-      round(
-        'As notas foram 6, 8, 10, 12 e 39. Pondo em ordem, qual é a do meio?',
-        'Ponha as notas da menor para a maior. A do meio é a terceira.',
-        {
-          mechanic: 'nivelar',
-          stage: 'brinquedo',
-          notas: [12, 39, 6, 10, 8],
-          card: {
-            options: numbers(15, 39, 10, 12, 8),
-            toyPrompt:
-              'Ponha as notas nos lugares, da menor para a maior. Depois toque no lugar do meio.',
+      doAno(
+        'A Debinha tem 9 reais, o Dedé tem 2 e o Zappy tem 7. Eles juntam e repartem igual. Quanto cada um recebe?',
+        'Primeiro junte o dinheiro dos três. Depois reparta em 3 partes iguais.',
+        rodadaDoAno(
+          { tipo: 'partes', figura: 'moeda', total: 18, partes: 3 },
+          'Isso! 9 mais 2 mais 7 são 18 reais. 18 repartido em 3 dá 6 para cada um.',
+          {
+            cartao: {
+              cena: {
+                fileiras: [
+                  textos('Debinha: 9 reais'),
+                  textos('Dedé: 2 reais'),
+                  textos('Zappy: 7 reais'),
+                ],
+              },
+              brinquedo: 'Aqui estão todas as moedas juntas. Reparta entre os três.',
+              opcoes: [
+                [3, 'Três são os amigos. A pergunta é sobre os reais.'],
+                [6, ''],
+                [7, 'Sete é o que o Zappy tinha. Junte tudo antes de repartir.'],
+                [9, 'Nove é o que a Debinha tinha. Junte tudo antes de repartir.'],
+                [18, 'Esse é o dinheiro dos três juntos. Falta repartir.'],
+              ],
+            },
           },
-        },
-        {
-          mechanic: 'nivelar',
-          explanation: 'Isso! Em ordem, a do meio é 10.',
-          card: {
-            answer: 2,
-            reasons: reasons(
-              '15 é a nivelada, não a do meio.',
-              '39 é a maior: fica no fim da fila.',
-              '',
-              '12 é a quarta da fila. A do meio é a terceira.',
-              '8 é a segunda. Conte: são cinco notas.',
-            ),
-          },
-        },
+        ),
       ),
     ],
   },

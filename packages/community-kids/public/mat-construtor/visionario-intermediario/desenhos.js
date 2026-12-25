@@ -49,10 +49,6 @@ function matches(cells, target) {
 }
 function workshop(j) {
   const amount = pieces.length === 6 ? 'seis' : 'cinco'
-  tip =
-    pieces.length === 6
-      ? 'Observe as três camadas. Comece pela peça 1, com onze cubos, e reserve uma coluna inteira para a peça 3. Gire a base e compare as duas vistas antes de encaixar as demais.'
-      : 'Observe as três camadas. Comece pela peça 4, que ocupa as três camadas e alcança as duas bordas da base. Gire a base e compare as duas vistas antes de encaixar as demais.'
   if (!j)
     return panel(
       `Previsão · ${amount} peças`,
@@ -129,7 +125,6 @@ function workshop(j) {
   )
 }
 function compareBlocks() {
-  tip = 'Mude a profundidade e observe de frente. Depois, confira de cima.'
   const v = S.face || 0,
     u = S.u || 1
   return panel(
@@ -242,7 +237,7 @@ function enhance() {
         .join('') +
       '</div>',
   )
-  if (openQ() && !win && !review)
+  if (openQ() && !win && !review && !before())
     get('answer').insertAdjacentHTML(
       'beforeend',
       '<button class="oral" onclick="oralExplain()">Expliquei em voz alta</button>',
@@ -318,41 +313,66 @@ const fmt = (x) => Number(x.toFixed(3)).toLocaleString('pt-BR'),
 function sample() {
   const oral = ans === 'Expliquei em voz alta'
   return (
-    '<div class="self"><b>O que já expliquei?</b>' +
-    stepCriteria()
-      .map(
-        (t, i) =>
-          '<label><input type="checkbox" ' +
-          (S.reviewed?.includes(i) ? 'checked' : '') +
-          ' onchange="S.reviewed=this.checked?[...(S.reviewed||[]),' +
-          i +
-          ']:(S.reviewed||[]).filter(n=>n!==' +
-          i +
-          ');save()"><span>' +
-          esc(t) +
-          '</span></label>',
-      )
-      .join('') +
-    '<details class="example"><summary>Ver uma resposta possível</summary><p>' +
+    '<div class="self"><div class="example"><b>Uma resposta possível</b><p>' +
     esc(D.e) +
-    '</p></details>' +
+    '</p></div><b>E a sua resposta?</b>' +
+    stepCriteria()
+      .map((t, i) => '<p>' + esc(t) + '</p>' + flex(criterion(i, t, true) + criterion(i, t, false)))
+      .join('') +
     (S.firstTry && S.firstTry !== String(ans) && S.firstTry !== 'Expliquei em voz alta'
       ? '<details class="example"><summary>Comparar com minha primeira ideia</summary><p>' +
         esc(S.firstTry) +
         '</p></details>'
       : '') +
-    '' +
     flex(btn(oral ? 'Explicar de novo' : 'Editar minha ideia', 'backToIdea()')) +
     '</div>'
   )
 }
+function criterion(i, t, ok) {
+  const on = !!S[ok ? 'reviewed' : 'lacking']?.includes(i),
+    label = ok ? 'Sim' : 'Ainda não'
+  return btn(
+    label,
+    'markCriterion(this,' + i + ',' + ok + ')',
+    on,
+    'aria-pressed="' + on + '" aria-label="' + label + ' · ' + esc(t) + '"',
+  )
+}
+function markCriterion(el, i, ok) {
+  for (const key of ['reviewed', 'lacking']) S[key] = (S[key] || []).filter((n) => n !== i)
+  S[ok ? 'reviewed' : 'lacking'].push(i)
+  for (const b of el.parentElement.children) {
+    b.classList.toggle('on', b === el)
+    b.setAttribute('aria-pressed', String(b === el))
+  }
+  save()
+}
+// Cada critério pede uma marca, e o que falta leva de volta à ideia: sem isso, "não sei" passava.
+const criterionName = (i) => '“' + stepCriteria()[i] + '”'
+function reviewGap() {
+  const list = stepCriteria(),
+    marked = [...(S.reviewed || []), ...(S.lacking || [])],
+    open = list.findIndex((_, i) => !marked.includes(i))
+  if (open >= 0) return 'Falta responder: ' + criterionName(open)
+  if (!S.lacking?.length) return ''
+  return (
+    'Falta uma parte: ' +
+    criterionName(Math.min(...S.lacking)) +
+    ' Toque em “' +
+    (ans === 'Expliquei em voz alta' ? 'Explicar de novo' : 'Editar minha ideia') +
+    '” e complete.'
+  )
+}
 function backToIdea() {
+  const gap = S.lacking?.length ? criterionName(Math.min(...S.lacking)) : ''
   review = false
   S.reviewed = []
+  S.lacking = []
   if (ans === 'Expliquei em voz alta') ans = ''
   draw()
   save()
-  repeatQ()
+  if (gap) msg('Complete a sua ideia: ' + gap)
+  else repeatQ()
   get('written')?.focus()
 }
 function snapshots() {
@@ -588,16 +608,14 @@ function resetTest() {
   } else enter(id, true)
 }
 function readQuestion(one) {
-  const board = get('board')
-  const labs = speakBoard()
   const spoken = [
-    D.q,
-    labs,
+    asked(),
+    win ? '' : options.join('. '),
     get('feedback').textContent,
     one ? '' : get('instruction').innerText,
-    one ? '' : options.join('. '),
+    one ? '' : speakBoard(),
+    review ? 'Uma resposta possível. ' + D.e : '',
     review ? stepCriteria().join('. ') : '',
-    review && get('answer').querySelector('details.example[open]') ? D.e : '',
   ]
     .filter(Boolean)
     .join('. ')
@@ -705,7 +723,7 @@ function addLiveTools() {
         'beforebegin',
         flex(
           btn(
-            'Reusar previsão · ' + esc(String(S.previous).slice(0, 16)),
+            'Reusar resposta · ' + esc(String(S.previous).slice(0, 16)),
             'fillAnswer(S.previous)',
             false,
             'data-reuse',
@@ -713,7 +731,7 @@ function addLiveTools() {
         ),
       )
     input.maxLength = 40
-    input.placeholder = D.lab ? 'Sua previsão' : 'Sua resposta'
+    input.placeholder = 'Sua resposta'
   }
   if (D.kind === 'pieces' && win) {
     const board = get('board')
@@ -755,29 +773,76 @@ function traceDisplay(r) {
 function normalizedAnswer() {
   return String(ans).trim().replaceAll('−', '-')
 }
-function clue() {
-  if (tip) return tip
-  if (D.kind === 'ordering') return D.hint
-  if (D.lab) return null || prompts[game]
-  return D.hint?.startsWith('Represente as quantidades') ? prompts[game] : D.hint || prompts[game]
-}
+// As duas dicas na ordem. A que o recado do erro já mostrou não volta primeiro.
 function learnHint() {
-  supportHint()
+  const pair = guidance()
+  S.said ??= []
+  let k = pair.findIndex((t) => !S.said.includes(t))
+  if (k < 0) k = S.said.lastIndexOf(pair[0]) > S.said.lastIndexOf(pair[1]) ? 1 : 0
+  S.said.push(pair[k])
+  book.aid ??= {}
+  book.aid[id] = Math.max(book.aid[id] ?? 0, k + 1)
+  save()
+  msg('Dica ' + (k + 1) + ' de 2 · ' + pair[k])
 }
-function oldHint() {
-  let a = firstHint() || clue(),
-    b = nextHint() || D.hint || prompts[game]
-  if (b === a || b.startsWith('Teste um caso pequeno')) b = prompts[game]
-  msg(get('feedback').textContent === a ? b : a)
+// 1º erro: só o engano. Do 2º em diante: o próximo passo, sem repetir a frase de antes.
+// Na escolha, o recado do gabarito traz o engano e, depois da linha em branco, a conta inteira.
+function mistake(feedback) {
+  const [why, sum] =
+      !feedback || feedback.startsWith('Seu valor ficou') ? [] : feedback.split('\n\n'),
+    own = responseTip(why) || why,
+    steps = [sum, ...guidance()].filter(Boolean)
+  S.said ??= []
+  S.tries = (S.tries || 0) + 1
+  const last = S.said.at(-1),
+    out = own && !S.said.includes(own) ? [own] : []
+  if (!out.length || (sum && S.tries > 1))
+    out.push(steps.find((t) => !S.said.includes(t)) ?? steps.find((t) => t !== last))
+  S.said.push(...out)
+  save()
+  return (
+    (own || options.length || !['numeric', 'lab'].includes(D.kind)
+      ? ''
+      : 'Ainda não é ' + ans + '. ') + out.join(' ')
+  )
 }
-
-function labMistake() {
-  return 'Revise sua previsão. ' + (firstHint() || clue())
+// Toda pergunta aberta começa por uma parte que a tela confere. Só depois vem o texto.
+function firstPart() {
+  if (!before()) return 'Agora explique com as suas palavras.'
+  if (D.antes) return D.antes.q
+  return D.scene.givenSteps
+    ? 'Marque a primeira linha errada. Depois confira.'
+    : 'Ponha as ideias em ordem. Depois confira.'
+}
+function firstDone() {
+  const done = D.antes
+    ? D.antes.q + ' ' + S.before
+    : D.scene.givenSteps
+      ? 'Você achou a linha errada.'
+      : 'As ideias estão em ordem.'
+  return '<br><small class="reflect">✓ ' + esc(done) + '</small>'
+}
+function checkFirst() {
+  const k = D.antes ? options.indexOf(ans) : 0
+  if (k < 0) {
+    get('answer').scrollIntoView({ block: 'nearest' })
+    return msg('Escolha uma resposta antes de conferir.')
+  }
+  const miss = D.antes ? D.antes.e[k] : proofMiss()
+  if (miss) return msg(mistake(miss))
+  S.before = D.antes ? ans : String(S.steps)
+  if (D.antes) ans = ''
+  save()
+  draw()
+  msg('Isso! Agora explique com as suas palavras.', 2)
 }
 function finishStage() {
   const { i, j } = D
   const active = get('board')
-  if (!win && !review && openQ()) get('written').placeholder = 'Minha ideia e como testei…'
+  if (get('written') && !review) {
+    get('written').placeholder = 'Minha ideia e como testei…'
+    get('instruction').insertAdjacentHTML('beforeend', firstDone())
+  }
   for (const b of active.querySelectorAll('button')) {
     if (b.classList.contains('on')) b.setAttribute('aria-pressed', 'true')
     if (b.closest('.lattice') && b.textContent === '·')
@@ -797,7 +862,7 @@ function finishStage() {
   if (!get('feedback').hasAttribute('aria-live'))
     get('feedback').setAttribute('aria-live', 'polite')
 
-  if (win || review)
+  if ((win && !parked) || review)
     active.querySelectorAll('button').forEach((b) => {
       b.setAttribute('tabindex', '-1')
     })
@@ -916,51 +981,53 @@ function mobileCheck() {
     stage.scrollTop + stage.clientHeight < stage.scrollHeight - 3
   const label = jump
     ? 'Responder ↓'
-    : win
-      ? lastStep()
-        ? 'Desafio final →'
-        : 'Continuar →'
-      : review
-        ? 'Revisei'
-        : openQ()
-          ? 'Comparar'
-          : 'Conferir'
+    : win && S.asking
+      ? 'Comparar'
+      : win
+        ? lastStep()
+          ? 'Desafio final →'
+          : 'Continuar →'
+        : review
+          ? 'Revisei'
+          : openQ() && !before()
+            ? 'Comparar'
+            : 'Conferir'
   c.classList.toggle('jumpTo', !!jump)
   if (c.textContent !== label) c.textContent = label
   c.setAttribute('aria-label', jump ? 'Ir para a resposta' : label.replace(' →', ''))
 }
+// A frase que pergunta: a última com “?” ou, sem nenhuma, a última do enunciado.
+function mainQuestion() {
+  const parts = asked().split(/(?<=[.?!:])\s+/)
+  return parts.findLast((t) => t.endsWith('?')) ?? parts.at(-1)
+}
 function updateSpeech() {
   const s = get('speech'),
     f = get('feedback'),
-    n = get('normal')
+    n = get('normal'),
+    over = () => s.scrollHeight > s.clientHeight + 3
   s.classList.remove('trim')
   get('expandQ').hidden = true
-  n.textContent = D.q
-  const short = shortQuestion()
-  const long = s.scrollHeight > s.clientHeight + 3
-  if (long) {
-    if (f.hidden) {
-      const split = D.q.split('\n\n')
-      if (short) n.textContent = short
-    } else n.textContent = ''
+  get('readagain').hidden = !narracao
+  n.textContent = asked()
+  s.scrollTop = 0
+  if (!over()) return
+  // Sem lugar para o enunciado inteiro, a pergunta fica e o recado entra embaixo dela.
+  n.textContent = mainQuestion()
+  get('expandQ').hidden = false
+  get('readagain').hidden = true
+  if (!f.hidden || !over()) return
+  s.classList.add('trim')
+  const words = n.textContent.split(' ')
+  let l = 0,
+    h = words.length
+  while (l < h) {
+    const m = Math.ceil((h + l) / 2)
+    n.textContent = words.slice(0, m).join(' ') + '…'
+    if (over()) h = m - 1
+    else l = m
   }
-  get('expandQ').hidden = !long
-  if (long) {
-    s.classList.add('trim')
-    s.scrollTop = 0
-    if (f.hidden && s.scrollHeight > s.clientHeight + 3) {
-      let words = n.textContent.split(' '),
-        l = 0,
-        h = words.length
-      while (l < h) {
-        const m = Math.ceil((h + l) / 2)
-        n.textContent = words.slice(0, m).join(' ') + '…'
-        if (s.scrollHeight > s.clientHeight + 2) h = m - 1
-        else l = m
-      }
-      n.textContent = words.slice(0, l).join(' ') + '…'
-    }
-  } else s.scrollTop = 0
+  n.textContent = words.slice(0, l).join(' ') + '…'
 }
 function fullQuestion() {
   const f = get('feedback')
@@ -968,7 +1035,7 @@ function fullQuestion() {
     '<h2>' +
       games[game][0] +
       '</h2><p class="originalText">' +
-      esc(D.q) +
+      esc(asked()) +
       '</p>' +
       (!f.hidden ? '<p class="expandedReply">' + esc(f.textContent) + '</p>' : '') +
       flex(
@@ -989,3 +1056,340 @@ window.addEventListener('resize', () => {
     mobileCheck()
   }
 })
+// —— Peças dos quadros das rodadas novas ——
+/** Os números da pergunta, na ordem. “1.000” é mil. */
+const lidos = (q = D.q) =>
+  D.ns ??
+  [...q.matchAll(/\d+(?:\.\d{3})*(?:,\d+)?/g)].map((m) =>
+    Number(m[0].replaceAll('.', '').replace(',', '.')),
+  )
+/** Linhas do quadro: [rótulo, valor] ou uma frase. */
+const linhas = (...L) =>
+  L.filter(Boolean)
+    .map((l) => (typeof l === 'string' ? noteV(l) : readout(l[0], l[1])))
+    .join('')
+/** O número que responde a pergunta só aparece depois do acerto. */
+const fecha = (v) => (win ? v : '?')
+/** O valor que o quadro oferece no botão “Usar”. */
+const oferece = (v) => '<span data-send="' + esc(v) + '"></span>'
+const milhar = (x) =>
+  Number(x).toLocaleString('pt-BR', { maximumFractionDigits: 6 }).replace('-', '−')
+function regua(k, nome, v, lo, hi, inc = 1) {
+  const vai = (d) => Number(Math.min(hi, Math.max(lo, v + d)).toFixed(6))
+  return row(
+    btn(
+      '−',
+      'edit({' + k + ':' + vai(-inc) + '})',
+      false,
+      (v <= lo ? 'disabled ' : '') + 'aria-label="Diminuir ' + nome + '"',
+    ),
+    num(k, nome, v, lo, hi, inc),
+    btn(
+      '+',
+      'edit({' + k + ':' + vai(inc) + '})',
+      false,
+      (v >= hi ? 'disabled ' : '') + 'aria-label="Aumentar ' + nome + '"',
+    ),
+  )
+}
+/** Um valor para mexer e o que muda com ele. */
+function testar(cap, nome, ini, lo, hi, ver, inc = 1, usar = true) {
+  const x = S.v ?? ini
+  return (
+    panel(cap, ver(x), regua('v', nome, x, lo, hi, inc)) + (usar && S.v != null ? oferece(x) : '')
+  )
+}
+function mudaCasa(i, d) {
+  const casas = [...S.casas]
+  casas[i] += d
+  edit({ casas })
+}
+/** Quantas escolhas em cada casa. O total só aparece depois do acerto. */
+function contaCasas(cap, nomes, max = 26, junta = ' × ', arte = '') {
+  const v = nomes.map((_, i) => S['c' + i] ?? 1),
+    total = junta === ' × ' ? v.reduce((a, b) => a * b, 1) : sum(v)
+  return panel(
+    cap,
+    arte + big(v.join(junta) + ' = ' + fecha(milhar(total))),
+    nomes.map((nome, i) => regua('c' + i, nome, v[i], 0, max)).join(''),
+  )
+}
+const emReais = (x) =>
+  'R$ ' +
+  x.toLocaleString('pt-BR', { minimumFractionDigits: x % 1 ? 2 : 0, maximumFractionDigits: 2 })
+/** Fita repartida: [tamanho, rótulo, cor]. */
+function fitaPartes(partes, y = 62, h = 58) {
+  const total = sum(partes.map((p) => p[0])) || 1
+  let x = 20
+  return partes
+    .map(([n, rotulo, cor], i) => {
+      const w = (360 * n) / total,
+        art = n
+          ? box(x, y, w, h, cor ?? [teal, blue, gold, pink][i % 4]) +
+            txt(x + w / 2, y + h + 20, rotulo)
+          : ''
+      x += w
+      return art
+    })
+    .join('')
+}
+/** Fila de bolinhas numeradas; as marcadas ficam cheias. */
+const filaDe = (n, marcadas = []) =>
+  row(
+    range(n)
+      .map(
+        (k) =>
+          '<span class="tokenV ' +
+          (marcadas.includes(k + 1) ? '' : 'dim') +
+          '">' +
+          (k + 1) +
+          '</span>',
+      )
+      .join(''),
+  )
+/** Reta com marcas: [valor, rótulo, cor]. */
+function retaDe(lo, hi, marcas, cada = 1) {
+  const X = (v) => 24 + (352 * (v - lo)) / (hi - lo)
+  return svg(
+    line(X(lo), 100, X(hi), 100, '#8594ad', 3) +
+      range(Math.floor((hi - lo) / cada) + 1)
+        .map(
+          (k) =>
+            line(X(lo + k * cada), 94, X(lo + k * cada), 106, '#8594ad', 2) +
+            txt(X(lo + k * cada), 128, milhar(lo + k * cada)),
+        )
+        .join('') +
+      marcas
+        .map(([v, r, c = pink], i) => point(X(v), 100, 8, c) + txt(X(v), i % 2 ? 60 : 78, r))
+        .join(''),
+  )
+}
+/** Tabela simples: a primeira linha é o cabeçalho. */
+const tabelaDe = (cabeca, corpo) =>
+  '<table class="freq"><thead><tr>' +
+  cabeca.map((c) => '<th>' + c + '</th>').join('') +
+  '</tr></thead><tbody>' +
+  corpo
+    .map(
+      (l) =>
+        '<tr>' +
+        l.map((c, i) => (i ? '<td>' + c + '</td>' : '<th>' + c + '</th>')).join('') +
+        '</tr>',
+    )
+    .join('') +
+  '</tbody></table>'
+/** Dois grupos que podem ter gente em comum. */
+function doisGrupos(a, b, so, ambos, sob, fora) {
+  return svg(
+    circle(150, 92, 66, blue) +
+      circle(250, 92, 66, pink) +
+      txt(118, 97, so) +
+      txt(200, 97, ambos) +
+      txt(282, 97, sob) +
+      txt(96, 18, a) +
+      txt(304, 18, b) +
+      (fora == null ? '' : txt(372, 180, fora)),
+  )
+}
+/** Toque na ficha para marcar ou desmarcar. */
+const marcar = (lista, k = 'marks') => row(lista.map((r, i) => select(k, i, r)).join(''))
+function poeCasa({ casa }) {
+  const k = S.sel ?? D.grade.findIndex((x) => !x)
+  edit({ sel: k, q: { ...S.q, [k]: casa } })
+}
+/** Grade com os eixos no meio (ou no canto, se `lo` for 0). */
+function gradeDe(lo, hi, arte) {
+  const u = 170 / (hi - lo),
+    X = (v) => 200 + (v - (lo + hi) / 2) * u,
+    Y = (v) => 95 - (v - (lo + hi) / 2) * u,
+    cada = hi - lo > 14 ? 3 : 1
+  return svg(
+    range(Math.floor((hi - lo) / cada) + 1)
+      .map(
+        (k) =>
+          line(X(lo + k * cada), Y(lo), X(lo + k * cada), Y(hi), '#dce2ee', 1) +
+          line(X(lo), Y(lo + k * cada), X(hi), Y(lo + k * cada), '#dce2ee', 1),
+      )
+      .join('') +
+      line(X(lo), Y(0), X(hi), Y(0), '#667393', 2) +
+      line(X(0), Y(lo), X(0), Y(hi), '#667393', 2) +
+      txt(X(hi) + 12, Y(0) + 4, 'x') +
+      txt(X(0) + 12, Y(hi) + 4, 'y') +
+      arte(X, Y),
+  )
+}
+/** Pessoas numa roda; as linhas ligam as `k` primeiras a todas as outras. */
+function rodaDe(n, k) {
+  const P = range(n).map((i) => [
+    200 + 125 * Math.sin((2 * Math.PI * i) / n),
+    95 - 78 * Math.cos((2 * Math.PI * i) / n),
+  ])
+  return svg(
+    P.map((a, i) =>
+      P.slice(i + 1)
+        .map((b, j) => (i < k ? line(a[0], a[1], b[0], b[1], i === k - 1 ? pink : blue, 2) : ''))
+        .join(''),
+    ).join('') + P.map((a, i) => point(a[0], a[1], 8, i < k ? pink : teal)).join(''),
+  )
+}
+/** Setor de um círculo, em graus, a partir do alto. */
+function setorDe(graus, x = 200, y = 92, r = 78, cor = gold) {
+  const f = ([g, q]) => [
+      x + q * Math.sin((g * Math.PI) / 180),
+      y - q * Math.cos((g * Math.PI) / 180),
+    ],
+    [u, v] = f([Math.min(359.9, graus), r])
+  return (
+    circle(x, y, r, blue) +
+    (graus > 0
+      ? '<path d="M' +
+        x +
+        ' ' +
+        y +
+        'L' +
+        x +
+        ' ' +
+        (y - r) +
+        'A' +
+        r +
+        ' ' +
+        r +
+        ' 0 ' +
+        (graus > 180 ? 1 : 0) +
+        ' 1 ' +
+        u +
+        ' ' +
+        v +
+        'Z" fill="' +
+        cor +
+        '"/>'
+      : '')
+  )
+}
+const mdc = (a, b) => (b ? mdc(b, a % b) : a)
+/** Mostra a conta uma linha por vez. A última só aparece depois do acerto. */
+function revela(cap, cabeca, corpo, arte = '', botoes = null) {
+  const k = S.k ?? 0,
+    fim = corpo.length - 1
+  return panel(
+    cap,
+    arte +
+      tabelaDe(
+        cabeca,
+        corpo.map(([nome, valor], i) => [nome, i > k ? '·' : i === fim ? fecha(valor) : valor]),
+      ),
+    botoes
+      ? toggleRow('k', botoes, k)
+      : row(
+          btn('← Voltar', 'edit({k:' + (k - 1) + '})', false, k ? '' : 'disabled'),
+          btn('Próxima linha', 'edit({k:' + (k + 1) + '})', false, k < fim ? '' : 'disabled'),
+        ),
+  )
+}
+const sobrescrito = (n) => [...String(n)].map((d) => '⁰¹²³⁴⁵⁶⁷⁸⁹'[d] ?? '⁻').join('')
+/** Círculo com `n` pontos numerados e linhas entre os pares dados. */
+function relogioDe(n, pares = [], marcados = [], inicio = 0) {
+  const P = range(n).map((i) => [
+    200 + 78 * Math.sin((2 * Math.PI * i) / n),
+    95 - 78 * Math.cos((2 * Math.PI * i) / n),
+  ])
+  return svg(
+    circle(200, 95, 78, blue) +
+      pares.map(([a, b]) => line(P[a][0], P[a][1], P[b][0], P[b][1], pink, 3)).join('') +
+      P.map(
+        (p, i) =>
+          point(p[0], p[1], 11, marcados.includes(i) ? pink : '#dfe7f5') +
+          txt(p[0], p[1] + 4, i + inicio),
+      ).join(''),
+  )
+}
+/** Cada pessoa ligada às duas vizinhas e à da frente. Com número ímpar, uma fica sem par. */
+function tresCada(n) {
+  const P = range(n).map((i) => [
+      200 + 125 * Math.sin((2 * Math.PI * i) / n),
+      95 - 78 * Math.cos((2 * Math.PI * i) / n),
+    ]),
+    m = Math.floor(n / 2),
+    pares = [...P.map((_, i) => [i, (i + 1) % n]), ...range(m).map((i) => [i, i + m])]
+  return svg(
+    pares.map(([a, b]) => line(P[a][0], P[a][1], P[b][0], P[b][1], blue, 3)).join('') +
+      P.map((p, i) => point(p[0], p[1], 9, n % 2 && i === n - 1 ? pink : teal)).join(''),
+  )
+}
+/** Programa em linhas. A linha da vez leva a seta. */
+const codigoDe = (programa, vez = -1) =>
+  tabelaDe(
+    ['', 'Programa'],
+    programa.map((t, i) => [i === vez ? '▶' : i + 1, i === vez ? '<b>' + t + '</b>' : t]),
+  )
+/** Anda pelo programa. Cada passo é [linha da vez, [rótulo, valor], …]. */
+function rodaPrograma(cap, programa, passos) {
+  const k = S.k ?? 0,
+    [vez, ...mostra] = passos[k]
+  return panel(
+    cap,
+    codigoDe(programa, vez) + linhas(...mostra),
+    row(
+      btn('← Voltar', 'edit({k:' + (k - 1) + '})', false, k ? '' : 'disabled'),
+      btn(
+        'Próximo passo',
+        'edit({k:' + (k + 1) + '})',
+        false,
+        k < passos.length - 1 ? '' : 'disabled',
+      ),
+    ),
+  )
+}
+/** Fluxograma de uma pergunta só. `lado`: 0 segue o “sim”, 1 segue o “não”. */
+function fluxoDe(entra, pergunta, sim, nao, lado) {
+  const cor = (i) => (i === lado ? pink : '#8594ad'),
+    seta = (x, y, c) =>
+      '<polygon points="' + [x - 6, y - 9, x + 6, y - 9, x, y].join(' ') + '" fill="' + c + '"/>',
+    casa = (x, y, w, t, c) =>
+      box(x, y, w, 30, '#eef2fa') + line(x, y + 30, x + w, y + 30, c, 3) + txt(x + w / 2, y + 20, t)
+  return svg(
+    casa(140, 4, 120, entra, blue) +
+      line(200, 34, 200, 48, blue, 3) +
+      seta(200, 54, blue) +
+      '<polygon points="200,54 300,88 200,122 100,88" fill="#fff3cf" stroke="' +
+      gold +
+      '" stroke-width="3"/>' +
+      txt(200, 93, pergunta) +
+      line(100, 88, 70, 88, cor(0), 3) +
+      line(70, 88, 70, 142, cor(0), 3) +
+      seta(70, 150, cor(0)) +
+      txt(84, 80, 'sim') +
+      line(300, 88, 330, 88, cor(1), 3) +
+      line(330, 88, 330, 142, cor(1), 3) +
+      seta(330, 150, cor(1)) +
+      txt(316, 80, 'não') +
+      casa(10, 152, 130, sim, cor(0)) +
+      casa(260, 152, 130, nao, cor(1)),
+  )
+}
+/** O globo e o mapa feito num cilindro encostado no Equador. A linha rosa é a volta na latitude dada. */
+function globoMapa(lat) {
+  const g = (lat * Math.PI) / 180,
+    r = 70 * Math.cos(g),
+    y = 100 - 70 * Math.sin(g),
+    m = 100 - 38 * Math.log(Math.tan(Math.PI / 4 + g / 2))
+  return svg(
+    circle(95, 100, 70, blue) +
+      '<ellipse cx="95" cy="100" rx="70" ry="12" fill="none" stroke="#8594ad" stroke-width="2"/>' +
+      '<ellipse cx="95" cy="' +
+      y +
+      '" rx="' +
+      r +
+      '" ry="' +
+      r * 0.17 +
+      '" fill="none" stroke="' +
+      pink +
+      '" stroke-width="4"/>' +
+      box(210, 18, 170, 164, '#e6eefb') +
+      line(210, 100, 380, 100, '#8594ad', 2) +
+      line(210, m, 380, m, pink, 4) +
+      txt(95, 20, 'Globo') +
+      txt(295, 12, 'Mapa'),
+  )
+}
+// —— Fim das peças dos quadros das rodadas novas ——

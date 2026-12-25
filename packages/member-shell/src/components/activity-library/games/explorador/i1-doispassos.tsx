@@ -12,14 +12,15 @@ import { CriancaCorpo } from '../faisca-arte'
 import { useFaiscaDrag } from '../faisca-game-kit'
 import { AcaoI, CartasI, QuadroI, RotuloI } from './i1-pecas'
 import { ANEL_ACESO, BALOO, COR, em, NUNITO, useRetrato } from './m1-pecas'
+import { usePedidoDaVez } from './pedido-da-vez'
 import type { ExploradorGameProps } from './tipos'
 
 /**
  * I04 · Histórias em dois passos (protótipo `I04-DoisPassos`, largo e celular). R1: a fila de
  * crianças (no celular, 3 linhas de 5 ligadas pela trilha) e as etiquetas do Dedé e da
  * Debinha: arrastar (ou tocar e tocar) para os lugares; tocar numa criança conta a partir da ponta
- * mais perto. Com os dois certos, quem está entre acende e as cartas aparecem. R2: a barra da Lia
- * e a do Téo, montada com peças de 10 e de 1 (tocar na barra do Téo devolve a última); com a barra
+ * mais perto. Com os dois certos, quem está entre acende e as cartas aparecem. R2: a barra da Debinha
+ * e a do Dedé, montada com peças de 10 e de 1 (tocar na barra do Dedé devolve a última); com a barra
  * certa, “Juntar as barras” e as cartas. Brinquedo do cartão: caixas iguais com − e +.
  */
 export function DoisPassosView(props: ExploradorGameProps<'doispassos'>) {
@@ -99,6 +100,7 @@ function Fila({
   const alvo = doispassosLugares(config)
   const tags = play.tags ?? { dede: null, debinha: null }
   const ok2 = doispassosAchou(config, play)
+  usePedidoDaVez(ok2 && mode === 'play' ? 'Quantas crianças há entre o Dedé e a Debinha?' : null)
   const [sel, setSel] = useState<Quem | null>(null)
   const [cont, setCont] = useState<number | null>(null)
   const [ruim, setRuim] = useState<Quem | null>(null)
@@ -126,7 +128,7 @@ function Fila({
     if (i === alvo[quem]) {
       if (ruim === quem) setRuim(null)
       if (next[outro] === alvo[outro])
-        return onSay('Achou os dois! Agora conte só quem está entre eles. Quantas crianças?')
+        return onSay('Achou os dois! Agora conte só quem está entre eles.')
       return onSay(
         quem === 'dede'
           ? `Isso! O Dedé é o ${ordinal(config.dede ?? 1, 'dede')} da esquerda.`
@@ -326,18 +328,6 @@ function Fila({
   return (
     <div ref={medida}>
       <QuadroI largura={L.W} altura={L.H} corte={retrato ? 64 : 0}>
-        <span
-          aria-hidden="true"
-          style={{
-            ...BALOO,
-            ...em(L.q.x, L.q.y, L.q.w),
-            fontSize: L.q.fs,
-            lineHeight: 1.12,
-            color: COR.noite,
-          }}
-        >
-          {`O Dedé é o ${ordinal(config.dede ?? 1, 'dede')} da esquerda. A Debinha é a ${ordinal(config.debinha ?? 1, 'debinha')} da direita. Quantas crianças há entre eles?`}
-        </span>
         <svg
           aria-hidden="true"
           width={L.W}
@@ -398,7 +388,7 @@ function Fila({
   )
 }
 
-// ── R2: as barras da Lia e do Téo ────────────────────────────────────────────────────────
+// ── R2: as barras da Debinha e do Dedé ────────────────────────────────────────────────────────
 
 const BARRAS = {
   largo: {
@@ -480,24 +470,25 @@ function Barras({
   const tot = doispassosTeo(play)
   const pronto = doispassosTeoErro(config, tot) === null
   const junto = Boolean(play.juntou)
+  usePedidoDaVez(pronto && mode === 'play' ? 'Quantas figurinhas os dois têm juntos?' : null)
 
   function porPeca(v: 10 | 1) {
     if (parado || pronto) return
     if (tot + v > 59) return onSay('Não cabe mais na barra.')
     onPlay({ ...play, teo: [...teo, v] })
-    if (tot + v === lia + more) onSay(`O Téo tem ${lia + more}! Agora junte as barras.`)
+    if (tot + v === lia + more) onSay(`O Dedé tem ${lia + more}! Agora junte as barras.`)
     else onSay(String(tot + v))
   }
   function tirarPeca() {
     if (parado) return
-    if (pronto) return onSay(`A barra do Téo já está pronta: ${tot}.`)
-    if (!teo.length) return onSay('Toque nas peças para montar a barra do Téo.')
+    if (pronto) return onSay(`A barra do Dedé já está pronta: ${tot}.`)
+    if (!teo.length) return onSay('Toque nas peças para montar a barra do Dedé.')
     onPlay({ ...play, teo: teo.slice(0, -1) })
   }
   function juntar() {
     if (parado) return
     onPlay({ ...play, juntou: true })
-    onSay('Uma barra só: a Lia e o Téo juntos. Quantas figurinhas?')
+    onSay('Uma barra só: a Debinha e o Dedé juntos.')
   }
   const drag = useFaiscaDrag((item, target) => {
     if (target === 'teo' && (item === 'dez' || item === 'um')) porPeca(item === 'dez' ? 10 : 1)
@@ -553,30 +544,30 @@ function Barras({
           tamanho={L.fl}
           cor={COR.azulEscuro}
           style={{ ...BALOO, ...em(8, 78) }}
-        >{`Lia: ${lia}`}</RotuloI>,
+        >{`Debinha: ${lia}`}</RotuloI>,
         <RotuloI
           key="t"
           tamanho={L.fl}
           cor={pronto ? COR.verdeEscuro : '#c2410c'}
           style={{ ...BALOO, ...em(8, 142) }}
-        >{`Téo: ${tot}`}</RotuloI>,
+        >{`Dedé: ${tot}`}</RotuloI>,
       ]
     : [
         <RotuloI
           key="l"
           tamanho={L.fl}
           cor={COR.azulEscuro}
-          style={{ ...BALOO, ...em(28, L.lb + 8) }}
+          style={{ ...BALOO, ...em(12, L.lb + 8) }}
         >
-          Lia
+          Debinha
         </RotuloI>,
         <RotuloI
           key="t"
           tamanho={L.fl}
           cor={pronto ? COR.verdeEscuro : '#c2410c'}
-          style={{ ...BALOO, ...em(28, L.tr + L.trh / 2 - 13), zIndex: 5 }}
+          style={{ ...BALOO, ...em(12, L.tr + L.trh / 2 - 13), zIndex: 5 }}
         >
-          Téo
+          Dedé
         </RotuloI>,
         <RotuloI
           key="l2"
@@ -620,8 +611,8 @@ function Barras({
         type="button"
         aria-label={
           id === 'dez'
-            ? 'Barra de 10: toque para pôr na barra do Téo'
-            : 'Quadradinho de 1: toque para pôr na barra do Téo'
+            ? 'Barra de 10: toque para pôr na barra do Dedé'
+            : 'Quadradinho de 1: toque para pôr na barra do Dedé'
         }
         disabled={parado}
         onPointerDown={b.onPointerDown}
@@ -667,23 +658,11 @@ function Barras({
   return (
     <div ref={medida}>
       <QuadroI largura={L.W} altura={L.H} corte={retrato ? 70 : 0}>
-        <span
-          aria-hidden="true"
-          style={{
-            ...BALOO,
-            ...em(L.q.x, L.q.y, L.q.w),
-            fontSize: L.q.fs,
-            lineHeight: 1.12,
-            color: COR.noite,
-          }}
-        >
-          {`A Lia tem ${lia} figurinhas. O Téo tem ${more} a mais que a Lia. Quantas eles têm juntos?`}
-        </span>
         {rotulos}
         <button
           type="button"
           data-fg-drop="teo"
-          aria-label={`Barra do Téo com ${tot}. Toque para tirar a última peça.`}
+          aria-label={`Barra do Dedé com ${tot}. Toque para tirar a última peça.`}
           disabled={parado}
           onClick={tirarPeca}
           className={cn(acesoTeo && 'fg-wrong')}
@@ -728,7 +707,7 @@ function Barras({
         {pronto ? null : (
           <>
             <RotuloI tamanho={retrato ? 15 : 19} style={em(B.x, B.ty)}>
-              Toque ou arraste para a barra do Téo:
+              Toque ou arraste para a barra do Dedé:
             </RotuloI>
             {banco}
           </>
@@ -949,18 +928,6 @@ function Caixas({
   return (
     <div ref={medida}>
       <QuadroI largura={L.W} altura={L.H} corte={retrato ? 72 : 0}>
-        <span
-          aria-hidden="true"
-          style={{
-            ...BALOO,
-            ...em(L.q.x, L.q.y, L.q.w),
-            fontSize: L.q.fs,
-            lineHeight: 1.12,
-            color: COR.noite,
-          }}
-        >
-          {`${['', 'Uma', 'Duas', 'Três', 'Quatro', 'Cinco'][boxes]} caixas iguais e mais ${loose} balas somam ${total}. Quantas balas em cada caixa?`}
-        </span>
         {segs}
         <span
           aria-hidden="true"
@@ -1177,41 +1144,19 @@ export function DoisPassosCartao({
     )
     return out
   }
-  const texto = {
-    textAnchor: 'middle' as const,
-    fontFamily: 'Nunito, sans-serif',
-    fontWeight: 900,
-    fill: COR.tinta,
-  }
   if (retrato)
     return (
       <div ref={medida}>
-        <svg role="img" aria-label={aria} viewBox="0 0 342 236" className="h-auto w-full">
-          <rect width="342" height="236" rx="18" fill={COR.fundo} />
-          <text
-            x="171"
-            y="26"
-            {...texto}
-            fontSize="16"
-          >{`${nb} caixas iguais e mais ${loose} balas`}</text>
-          <text
-            x="171"
-            y="47"
-            {...texto}
-            fontSize="16"
-          >{`somam ${total} balas. Quantas balas`}</text>
-          <text x="171" y="68" {...texto} fontSize="16">
-            há em cada caixa?
-          </text>
+        <svg role="img" aria-label={aria} viewBox="0 70 342 166" className="h-auto w-full">
+          <rect y="70" width="342" height="166" rx="18" fill={COR.fundo} />
           {barra(15, 138, 12, 58, 34, 18)}
         </svg>
       </div>
     )
   return (
     <div ref={medida}>
-      <svg role="img" aria-label={aria} viewBox="0 0 1104 262" className="h-auto w-full">
-        <rect width="1104" height="262" rx="22" fill={COR.fundo} />
-        <text x="552" y="40" {...texto} fontSize="26">{`${q1} ${q2}`}</text>
+      <svg role="img" aria-label={aria} viewBox="0 46 1104 216" className="h-auto w-full">
+        <rect y="46" width="1104" height="216" rx="22" fill={COR.fundo} />
         {barra(162, 126, 30, 84, 46, 24)}
       </svg>
     </div>

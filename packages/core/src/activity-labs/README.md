@@ -14,6 +14,20 @@ funções, combinatória, probabilidade, dados, lógica, orçamento, finanças, 
 - `engine/`: matemática e avaliadores privados da fonte. Os 48 arquivos preservam o programa
   original; `capture-labs.ts --check` compara hashes de origem e código transpilado, permitindo
   somente diferenças de comentários, TypeScript e formatação.
+- `client/inventor.ts` e `engine/inventor.ts`: casos próprios do Sistema Zero para a Matemática do
+  Inventor. Entram do ano 8 em diante em quatro modos (`combinacoes-visuais`, `listar-sem-repetir`,
+  `pistas-com-desenho` e `pistas-e-eliminacao`); até o ano 7 vale o caso da fonte. As mesmas pistas
+  estão em `mat-construtor/inventor-intermediario/desenhos.js`, e `inventor-respostas.test.ts` do Kids
+  confere que a tela e o servidor respondem igual.
+- `client/visionario.ts` e `engine/visionario.ts`: casos próprios do Sistema Zero para a Matemática do
+  Visionário (ensino médio). Aqui o caso é escolhido pelo ano exato, porque o acervo Missão Saber do
+  Visionário usa os mesmos modos nos anos vizinhos e guarda o caso da fonte: ano 12 para as onze provas
+  e para o segundo caso de `torres-de-hanoi`, `uniao-complemento-independencia` e
+  `valor-esperado-e-risco`; ano 11 para o segundo caso de `auto-referencia`, `validade-falacias` e
+  `verdade-mentira`. O segundo caso muda a condição ou a pergunta, e não só o número. Os ganchos ficam
+  em `proofScene`, `truthValue`, `probabilityDefinition` e nos dois `registry.ts`. As mesmas cenas estão
+  em `mat-construtor/visionario-avancado/mapa.js`, e `visionario-matematica.test.ts` do Kids confere que
+  a tela e o servidor dizem o mesmo.
 - `editorial.ts`: cria a definição com os dois casos, rubricas separadas e proveniência. Somente
   o Admin e os geradores usam essa entrada.
 - `evaluate.ts`: avalia no servidor contra a definição da revisão fixada. Recebe estado e respostas,
@@ -75,6 +89,8 @@ habilidade principal escolhida e a identifica como prática guiada.
 
 - `packages/core/tests/activity-labs.test.ts`: 8.314 contextos válidos, estados/limites,
   projeção pública, dois casos e distinção entre argumento registrado e acerto.
+- `packages/core/tests/activity-labs-visionario.test.ts`: contas dos casos próprios refeitas por
+  procura, textos das provas, rubrica só no servidor e caso da fonte intacto nos outros anos.
 - `packages/core/tests/activity-labs-manifests.test.ts`: 379 modos, identidade, classificação,
   limites, arquivos e ciclo de materialização/exportação.
 - `packages/admin/tests/activity-lab-editor.test.tsx`: autoria nativa, casos independentes,
