@@ -3255,12 +3255,16 @@
   }
   /* No celular, com símbolo e Ouvir, a pergunta fica na linha de baixo com a largura toda. */
   @media (width < 30rem) {
-    .kz-janela__titulo:has(> :is(.kz-ladrilho, .kz-letra)):has(> .kz-ouvir) {
+    .kz-janela__titulo:has(> :first-child:not(.kz-secao)):has(> .kz-ouvir) {
       flex-wrap: wrap;
       justify-content: center;
       padding-inline: 0;
     }
-    .kz-janela__titulo:has(> :is(.kz-ladrilho, .kz-letra)):has(> .kz-ouvir) > .kz-secao {
+    .kz-janela__miolo[data-alinhado="esquerda"]
+      .kz-janela__titulo:has(> :first-child:not(.kz-secao)):has(> .kz-ouvir) {
+      justify-content: start;
+    }
+    .kz-janela__titulo:has(> :first-child:not(.kz-secao)):has(> .kz-ouvir) > .kz-secao {
       flex: 1 0 100%;
       order: 1;
     }

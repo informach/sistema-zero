@@ -3984,7 +3984,8 @@
     .pz-historia__passos {
       grid-template-columns: minmax(0, 1fr);
     }
-    .pz-historia__passos > li[aria-hidden] {
+    /* Só a seta gira: o item inteiro tem a largura da tela e, de pé, cobriria os botões. */
+    .pz-historia__passos > li[aria-hidden] > svg {
       transform: rotate(90deg);
     }
     .pz-lugar,
