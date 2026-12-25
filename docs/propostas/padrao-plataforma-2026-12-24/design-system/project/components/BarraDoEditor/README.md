@@ -9,8 +9,8 @@
 
 ## Como é
 
-- **Partes:** Esquerda: Voltar, miniatura, nome, Guardado. Meio: comandos da ferramenta, como Carinhas. Direita: Apoios, ajuda, Desfazer e Pronto!.
-- **Texto:** "Pronto!" termina, nas quatro ferramentas.
+- **Partes:** Esquerda: Voltar, miniatura, nome, Guardado. Meio: comandos da ferramenta, como Carinhas. Direita: Apoios, ajuda, Desfazer e o último botão, que é Pronto! no Pinta, no Molda e no Pensa e Compartilhar no Estúdio.
+- **Texto:** "Pronto!" termina no Pinta, no Molda e no Pensa. No Estúdio o último botão é "Compartilhar", que leva o jogo ao Mural.
 - **Para todos usarem:** A ordem é a mesma nas quatro, também para o teclado.
 
 ## O que muda por faixa

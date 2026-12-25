@@ -4,10 +4,10 @@ Mostrar quem é a pessoa, o que ela já fez e as portas para o que é dela.
 
 ## De cima para baixo
 
-1. Alto: título, Ouvir, números e Apoios
+1. Alto: título, Ouvir, Apoios e, no Explorador, os números
 2. Destaque com personagem, nome, faixa, liga e quarto
 3. Meu percurso, com quatro números
-4. Seis portas
+4. Seis portas, com uma frase em cada
 5. Acabou de ganhar, com "Ver todas"
 6. Meu diário
 
@@ -15,11 +15,11 @@ Mostrar quem é a pessoa, o que ela já fez e as portas para o que é dela.
 
 | Faixa | O que muda |
 | --- | --- |
-| Faísca | Destaque laranja com rosto e estrelas. Adesivos, medalhas, três portas e Do meu jeito na mesma página. |
-| Explorador | Seis portas. Entram a liga, o XP, as moedas e os dias seguidos. Do meu jeito ganha página própria. O aviso de que a família vê fica no fim. |
-| Construtor | Entram Meu percurso e uma frase em cada porta. Conquistas, dias e Do meu jeito, que hoje ficam no meio do perfil, viram portas. |
+| Faísca | Destaque laranja com rosto e estrelas. Adesivos, conquistas, faixas, duas portas, a viagem e Do meu jeito na mesma página. |
+| Explorador | Seis portas, com uma frase em cada. Entram a liga, o XP, as moedas e os dias seguidos. Conquistas, dias e Do meu jeito ganham página própria. O aviso de que a família vê fica no fim. |
+| Construtor | Entra Meu percurso, e os números saem do alto. Conquistas, dias e Do meu jeito, que hoje ficam no meio do perfil, viram portas. |
 | Inventor | Entra Meu diário. |
-| Arquiteto | O destaque passa para um cartão branco, a página fica mais densa, e os números descem para o pé do menu. Meu diário continua. |
+| Arquiteto | O destaque passa para um cartão branco, e a página fica mais densa. Meu diário continua. |
 | Visionário | Igual ao Arquiteto. |
 | Realizador | Igual ao Arquiteto. |
 

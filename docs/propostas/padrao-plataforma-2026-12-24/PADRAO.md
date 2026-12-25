@@ -161,7 +161,7 @@ entre elas. O porquê de cada escolha está em "Do Guia de Perfis Pedagógicos a
 - Tudo tem Ouvir com a palavra, e cada tela pede uma coisa por vez.
 - Figuras fazem o papel das frases. Falar vem antes de escrever.
 - Menu com cinco itens: Início, Aprender, Criar, Mural e Meu espaço.
-- O Mural é para ver, jogar, tocar em "Gostei!" e mandar um recadinho escolhendo uma figura. Para mostrar um jogo, a criança chama um adulto.
+- O Mural é para ver, jogar, tocar em "Gostei!" e mandar um recadinho escolhendo uma figura, sem texto escrito. Para mostrar um jogo, a criança chama um adulto.
 - Zappy grande nos balões, nas esperas e nas festas de tela cheia.
 - Galeria sem busca e sem arquivos. Meu espaço com três portas grandes.
 
@@ -178,6 +178,7 @@ entre elas. O porquê de cada escolha está em "Do Guia de Perfis Pedagógicos a
 - O Ouvir fica só com o desenho. Embaixo do título entra uma frase curta.
 - O Mural passa a fazer parte da Comunidade, com Clube e Nossa turma. "Me ajuda" passa a se chamar "Como fazer".
 - "Chamar um adulto" aparece só quando algo está fechado.
+- O Zappy entra nas ferramentas para conversar e ajudar. O Pinta ganha as funções completas e o Molda, o nível intermediário.
 - A aula mostra "Parte 2 de 5", e a resposta vem com explicação.
 - Nas ferramentas entram Plano, Versões e Conferir; nas galerias, filtros e a vista em tabela.
 - Nas bibliotecas entra o caderno. A abertura do jogo aparece só na primeira vez.
@@ -185,15 +186,17 @@ entre elas. O porquê de cada escolha está em "Do Guia de Perfis Pedagógicos a
 ### Inventor, 11 e 12 anos
 
 - Entram Oficinas no menu e Meu diário no Meu espaço.
+- O Estúdio ganha a Ponte: os blocos com o código ao lado. Antes do Inventor ela não aparece.
 - Nas ferramentas entram Registro e arquivos.
 - A parada mostra as três rodadas, e a data mostra a hora.
 - Dedé e Debinha passam a ter 11 anos.
 
 ### Arquiteto, 13 e 14 anos
 
-- A tela fica mais densa e os números da semana ficam no pé do menu.
+- A tela fica mais densa e os números da semana (dias, XP e moedas) ficam no pé do menu.
 - O Ouvir sai da tela e volta para quem liga "Botão para ouvir" em Apoios. "Chamar um adulto" não aparece mais.
 - Esperas e festas passam da tela cheia para um cartão. As janelas ficam sem figura.
+- O Estúdio ganha o Pro, com código escrito, para quem já terminou um curso naquela linguagem. O Molda passa ao nível profissional.
 - Nas ferramentas entra Decisões. No mapa entra "Todas as paradas", com busca.
 - O certificado ganha "Copiar link".
 - Dedé e Debinha passam a ter 13 anos.
@@ -201,7 +204,7 @@ entre elas. O porquê de cada escolha está em "Do Guia de Perfis Pedagógicos a
 ### Visionário, 15 a 17 anos
 
 - O visual é o do Arquiteto: o mesmo menu, as mesmas cores, o mesmo relevo e o Zappy.
-- Entram Proposta, Entrega e o portfólio. Cada lugar do mapa mostra uma barra de progresso.
+- Entram Proposta e Entrega. As criações do Estúdio, do Pinta, do Molda e do Pensa aparecem em cartões grandes, três por linha. Cada lugar do mapa mostra uma barra de progresso.
 - Dedé e Debinha passam a ter 16 anos.
 
 ### Realizador, 18 anos ou mais
@@ -228,7 +231,7 @@ Medidas em pixels. "Botões maiores", em Apoios, usa os tamanhos da faixa anteri
 | Selo da etapa de agora | 144 | 112 | 104 | 98 | 90 | 88 | 86 |
 | Distância de uma etapa à outra no caminho | 260 | 228 | 210 | 198 | 184 | 180 | 176 |
 | Zappy ao lado do balão | 118 | 100 | 84 | 72 | 60 | 56 | 52 |
-| Canto do botão | 22 | 18 | 16 | 15 | 14 | 14 | 14 |
+| Canto do botão (o botão grande soma 3) | 22 | 18 | 16 | 15 | 14 | 14 | 14 |
 | Canto do cartão | 28 | 26 | 24 | 22 | 20 | 20 | 20 |
 | Canto da janela | 36 | 32 | 28 | 26 | 22 | 22 | 22 |
 | Altura do degrau | 5 | 5 | 4 | 4 | 4 | 4 | 4 |
@@ -237,6 +240,8 @@ Medidas em pixels. "Botões maiores", em Apoios, usa os tamanhos da faixa anteri
 | Margem da página no computador | 52 | 48 | 44 | 40 | 40 | 38 | 36 |
 | Largura do menu | 276 | 268 | 260 | 252 | 240 | 236 | 232 |
 | Largura da janela | 880 | 736 | 680 | 640 | 600 | 600 | 600 |
+| Janela larga: duas colunas, comparar ou escolher | 1000 | 960 | 900 | 860 | 800 | 800 | 800 |
+| Janela inteira: materiais e galerias | 1240 | 1240 | 1240 | 1240 | 1240 | 1240 | 1240 |
 | Título da página | 56 | 48 | 44 | 42 | 38 | 36 | 34 |
 | Título de parte da página | 36 | 32 | 28 | 26 | 24 | 23 | 22 |
 | Nome no cartão | 24 | 22 | 21 | 20 | 19 | 19 | 18 |
@@ -314,7 +319,7 @@ Meu espaço leva a personagem, quarto, criações, certificados e ranking. Perso
 | Ver mais | Carregar mais, Mostrar mais |
 | Tirar daqui e Trazer de volta | Excluir, Deletar, Desfazer exclusão |
 | Trazer um arquivo e Baixar | Importar, Exportar |
-| Pôr no Mural | Publicar, Compartilhar, Colocar no Mural |
+| Compartilhar (o botão do Estúdio) e Pôr no Mural (o passo seguinte) | Publicar, Colocar no Mural |
 | Minhas criações | Meu acervo, Meus projetos |
 | Meu personagem | Meu avatar |
 | Meu quarto | Meu ambiente 3D |
@@ -345,7 +350,7 @@ Toda tela passa por esta lista antes de ser mostrada.
 5. A mesma voz do começo ao fim. Sem a voz do Zappy pronta, não há Ouvir.
 6. Um desenho para cada significado.
 7. Texto inteiro: sem corte, sem reticências no nome de parada, aula ou criação.
-8. Alvo de 44 ou mais.
+8. Alvo de 44 ou mais. A exceção é a peça pequena que vem em fileira, como a tinta da paleta e a parada do mapa no celular: 36 ou mais, com respiro em volta.
 9. Contraste de 4,5 para 1 no texto e de 3 para 1 em ícone, contorno e título grande.
 10. Nada escondido atrás de outra coisa: alça, opções e avisos não cobrem botão nem desenho.
 11. A tela é usada inteira. Uma criação aberta vai de borda a borda.
@@ -363,9 +368,10 @@ Escolher quem vai usar, antes de a plataforma saber a faixa.
 #### De cima para baixo
 
 1. A marca
-2. A pergunta "Quem vai criar hoje?", com Ouvir
-3. O rosto e o nome de cada pessoa
-4. Entrar com o código e pedir ajuda
+2. Antes de tudo, "Quem vai entrar?": a criança ou o adulto
+3. A pergunta "Quem vai criar hoje?", com Ouvir
+4. O rosto e o nome de cada pessoa
+5. Entrar com o código e pedir ajuda
 
 #### O que muda por faixa
 
@@ -387,11 +393,16 @@ Escolher quem vai usar, antes de a plataforma saber a faixa.
 
 #### Outros estados desta página
 
+- Quem vai entrar?
 - O número secreto
 - O número secreto não é esse
 - Entrar com o código
 - O código não serviu
 - Ajuda para entrar
+- Entrando
+- O acesso acabou ou está acabando
+- Muitas tentativas
+- Os perfis não vieram
 - Um jogo que não abriu
 
 Eles estão desenhados no canvas de cada faixa.
@@ -402,7 +413,7 @@ Mostrar por onde continuar e o que já foi feito.
 
 #### De cima para baixo
 
-1. Alto: "Oi, nome!", Ouvir, números e Apoios
+1. Alto: "Oi, nome!" ("Olá, nome!" do Construtor em diante), Ouvir, números e Apoios
 2. Destaque com a aula de agora e um botão amarelo
 3. O que a faixa precisa para se organizar: o dia, a semana ou o que ficou para retomar
 4. Minhas criações, com "Ver todas"
@@ -414,8 +425,8 @@ Mostrar por onde continuar e o que já foi feito.
 | Faixa | O que muda |
 | --- | --- |
 | Faísca | Sem números no alto e sem missões. Uma figura grande por parte. |
-| Explorador | Entram dias seguidos, moedas, XP, missões e liga. As partes da aula aparecem numeradas. |
-| Construtor | Cada parte da aula ganha nome. Entram "Últimos lançamentos" e o Tema do mês. |
+| Explorador | Entram dias seguidos, moedas, XP, missões e liga. As partes da aula aparecem com número e nome. |
+| Construtor | Entram a frase embaixo da saudação, "Últimos lançamentos" e o Tema do mês. As partes viram uma lista, com o nome ao lado do número. |
 | Inventor | Entram a hipótese em aberto e a meta do dia. O botão diz "Continuar o teste". |
 | Arquiteto | O destaque passa para um cartão branco, com a próxima parte e o objetivo dela. Entram "Para retomar", "Sua trilha agora" e "Quer ir além?". O dia vira a semana. |
 | Visionário | Sem missões, sem liga e sem semana. "Para retomar" e as criações ajudam a pessoa a escolher em que trabalhar. Entram "Outros trabalhos" e "Explorar outros percursos". |
@@ -614,7 +625,7 @@ Juntar num lugar só o que a escola pediu, o que a família sugeriu e o que fico
 1. Voltar para Aprender e o título
 2. Fala do Zappy
 3. Da escola
-4. Da sua família
+4. Da família
 5. O que você começou
 6. “Você já fez”, no Explorador, ou “Cada coisa no seu lugar”, do Construtor em diante
 
@@ -665,8 +676,8 @@ Assistir, fazer e seguir, sem sair do lugar.
 | Explorador | Entram as duas colunas e as partes na barra. O que falta fica numa faixa com Ouvir. |
 | Construtor | Entra o nome da aula no alto. O que falta vira uma linha no pé. |
 | Inventor | Igual à anterior. |
-| Arquiteto | Entram “Parte 1 de 5”, os pontos da aula e “Como fazer” no alto. “Preciso de ajuda” vai para o pé. Sai o Ouvir de cada bloco. |
-| Visionário | Igual à anterior, sem os pontos no alto. |
+| Arquiteto | Entram “Parte 1 de 5”, o XP da aula e “Como fazer” no alto. As moedas saem. “Preciso de ajuda” vai para o pé. Sai o Ouvir de cada bloco. |
+| Visionário | Igual à anterior, sem o XP no alto. |
 | Realizador | Igual à anterior. |
 
 #### Regras
@@ -706,8 +717,8 @@ Ver o que a pessoa entendeu e explicar o porquê.
 | Faixa | O que muda |
 | --- | --- |
 | Faísca | Uma pergunta falada, com figuras grandes. |
-| Explorador | Três figuras com palavra. A resposta e o porquê aparecem na hora. |
-| Construtor | Entram a abertura, três perguntas seguidas, letras nas respostas e a figura ao lado. A correção vem no fim, com o porquê de cada uma. A meta é em acertos. |
+| Explorador | O palco parado, a previsão e três figuras com letra e palavra. O palco roda, e a criança compara na hora. |
+| Construtor | Entram a abertura, três perguntas seguidas, respostas em lista e a figura ao lado. A correção vem no fim, com o porquê de cada uma. A meta é em acertos. |
 | Inventor | A meta passa a ser em porcentagem. |
 | Arquiteto | Sai o Ouvir do balão. |
 | Visionário | Igual à anterior. |
@@ -748,15 +759,16 @@ Montar o projeto da aula com o vídeo ao lado.
 | --- | --- |
 | Faísca | Poucos blocos com figura, um de cada vez. |
 | Explorador | Gavetas direto na coluna, palco e Rodar à vista. |
-| Construtor | O Estúdio com abas, e os objetivos viram testes que passam ou ainda não. |
-| Inventor | Entram as hipóteses no plano. |
-| Arquiteto | Os testes ganham casos. Sai o plano da coluna da esquerda. |
+| Construtor | O Estúdio com abas. Entram a previsão e, depois de verificar, a lista de conferência. |
+| Inventor | O plano vira investigação, e o teste vai para o diário. |
+| Arquiteto | O envio mostra os casos de teste. Sai o plano da coluna da esquerda. |
 | Visionário | O Estúdio desta faixa, com o mesmo desenho de aula. |
 | Realizador | O Estúdio original, sem personalização, na mesma moldura. |
 
 #### Regras
 
 - O Estúdio de dentro da aula é o mesmo de fora.
+- Verificar projeto e Enviar são azuis nas sete faixas, como nos vídeos gravados.
 - Depois de verificar, o que passou aparece antes do que falta, com uma pista.
 - O selo de guardado fica sempre à vista.
 - Expandir abre o Estúdio na tela toda sem sair da aula.
@@ -791,7 +803,7 @@ Mostrar o que foi feito e por onde seguir.
 | Faixa | O que muda |
 | --- | --- |
 | Faísca | Três estrelas, uma frase e um botão. |
-| Explorador | XP, moedas e previsão. “Conte o que você mudou”, com respostas de tocar, falar ou desenhar. |
+| Explorador | XP, moedas e previsão. “Conte o que você mudou”, com respostas de tocar, escrever, falar ou desenhar. |
 | Construtor | Entram os casos testados e os dias seguidos. A resposta é escrita ou falada. |
 | Inventor | “Investigação concluída!”, com testes e hipóteses. A resposta separa o que sabe, supõe e vai verificar. |
 | Arquiteto | Vira cartão, com a liga e “O que você fez”. A pergunta do fim sai. |
@@ -817,7 +829,7 @@ Mostrar o caminho de uma matéria e levar para a próxima parada.
 
 #### De cima para baixo
 
-1. Barra: Voltar, placa com o nome do mapa, estrelas, caderno ou diário, "Para o adulto" e Ouvir
+1. Barra: Voltar, placa com o título do mapa e a matéria embaixo, estrelas, caderno ou diário, "Para o adulto" e Ouvir
 2. Convite para a próxima parada, com o botão amarelo
 3. Níveis, quando a pessoa tem mais de um
 4. "Todas as paradas", em Matemática e Educação financeira
@@ -954,7 +966,7 @@ Resolver uma rodada mexendo no palco e conferir a resposta.
 | --- | --- |
 | Faísca | Instrução curta, Dica e Conferir. |
 | Explorador | Entram “Ver como”, o Recomeçar com nome e a segunda linha da plaquinha. Em Educação financeira, também a Descoberta. |
-| Construtor | Entram Desfazer e tocar na estrela para ir à rodada. Em Educação financeira, a Descoberta vira caderno de palavras. |
+| Construtor | Entram Desfazer e tocar na estrela para ir à rodada. Em Educação financeira, do Intermediário em diante, a Descoberta vira caderno de palavras. |
 | Inventor | O diário de testes entra nas três matérias. Entra escrever a resposta. |
 | Arquiteto | Entra guardar um teste para comparar. |
 | Visionário | Igual à anterior, com casos mais difíceis. |
@@ -1081,7 +1093,7 @@ Escolher uma ferramenta ou voltar para uma criação.
 3. Do Arquiteto em diante, a orientação dita pelo Zappy
 4. As quatro ferramentas, cada uma na sua cor
 5. Minhas criações
-6. O que vem na próxima faixa, até o Inventor
+6. O que vem na próxima faixa, no Construtor e no Inventor
 
 #### O que muda por faixa
 
@@ -1089,7 +1101,7 @@ Escolher uma ferramenta ou voltar para uma criação.
 | --- | --- |
 | Faísca | O Zappy fala as escolhas. Cada ferramenta é um bloco de cor com o verbo. Sem datas. |
 | Explorador | Entram a data, a arte em cada bloco e “Ver todas”. |
-| Construtor | As ferramentas ganham o nome, o nível e uma frase. Minhas criações vira lista, com filtro e situação: Editável, Publicado e Imagem. |
+| Construtor | As ferramentas ganham o nome, o nível e uma frase. Minhas criações vira lista, com filtro e situação: Editável, Publicado e Imagem. Entra o aviso da próxima faixa. |
 | Inventor | A lista ganha o tamanho e a hora. O Zappy conta da Ponte. |
 | Arquiteto | O “Continuar” vira cartão branco. Entram a orientação e a grade com filtro, com as dúvidas abertas do Pensa. |
 | Visionário | As criações vêm num cartão por ferramenta, com “Abrir galeria” e os planos do Pensa. |
@@ -1129,8 +1141,8 @@ Guardar e achar o que foi feito em uma ferramenta. É a mesma página no Estúdi
 
 | Faixa | O que muda |
 | --- | --- |
-| Faísca | Continuar, dois começos e “Tudo o que eu fiz”. Ouvir em cada cartão. Sem busca e sem data. |
-| Explorador | Entram a data, a ordem e a caixa de 30 dias. A busca aparece com 13 criações ou mais. |
+| Faísca | O Zappy fala, vem o Continuar, dois começos e “Todos os meus desenhos”. Ouvir e o tipo em cada cartão. Sem busca e sem data. |
+| Explorador | Entram a data no Continuar, a ordem e a caixa de 30 dias. A busca aparece com 13 criações ou mais. |
 | Construtor | As criações vêm em tabela. Entram o nível da faixa, a busca sempre à vista, os filtros e baixar. |
 | Inventor | Entram trazer foto, arquivo e mapa no Pinta, e trazer arquivo no Molda. |
 | Arquiteto | As criações vêm em cartões. O começo vai para o alto, em amarelo. O Pensa mostra as dúvidas abertas. |
@@ -1168,7 +1180,7 @@ Escolher o que vai ser criado, em poucos passos, e abrir a ferramenta.
 1. A pergunta, no alto da janela
 2. Em que passo a pessoa está
 3. As escolhas em cartões, com a primeira já marcada
-4. Voltar e o botão amarelo
+4. O botão amarelo e, depois, Voltar
 
 #### O que muda por faixa
 
@@ -1271,8 +1283,9 @@ Montar em 3D em tela toda, com as peças sempre no mesmo lugar.
 
 #### Regras
 
-- Nenhuma opção fica por cima do modelo, fora os botões de aumentar e diminuir.
+- Nenhum botão fica por cima do modelo. No Realizador, os de aproximar e afastar ficam no canto da mesa.
 - O painel aberto pela barra fica no lugar da coluna da direita.
+- No Arquiteto e no Visionário, as partes da coluna abrem e fecham, com o título sempre à vista.
 - A vista muda só de onde se olha. O modelo não muda.
 - Carinhas tem o rosto e o nome escrito.
 
@@ -1304,10 +1317,10 @@ Juntar ideias, ligar uma à outra e retomar depois.
 | Faixa | O que muda |
 | --- | --- |
 | Faísca | Uma história em três figuras, com voz. |
-| Explorador | Começo, Acontece e Final já ligados. A ideia aberta tem texto e quatro ações. |
-| Construtor | Entram Grupo, Ver lista, Encontrar e Versões à vista, e o tipo de cada registro. |
+| Explorador | Começo, Acontece e Final já ligados. A ideia aberta tem texto, quatro ações e as setas de levar. Sem Zappy de ideias. |
+| Construtor | Entram Grupo, Ver lista, Encontrar e Versões à vista, o tipo de cada registro e o Zappy de ideias. |
 | Inventor | Partes que dependem de outras, dúvida e hipótese. |
-| Arquiteto | Começa vazio. Critérios, fontes e “Dúvida resolvida”. |
+| Arquiteto | Começa vazio. A legenda dos tipos, critérios, fontes e “Dúvida resolvida”. |
 | Visionário | Começa vazio. Proposta, referências e marcos. |
 | Realizador | O mesmo quadro, com a dica “Comece com uma ideia”. |
 
@@ -1335,7 +1348,7 @@ Montar o jogo e ver o que cada mudança faz, na mesma tela.
 
 #### De cima para baixo
 
-1. Barra: Voltar, miniatura, nome, Guardado, Rodar, Versões, Zappy, Apoios, Desfazer, Refazer, Mais opções e Pronto!
+1. Barra: Voltar, miniatura, nome, Guardado, Rodar e Parar, Blocos e Ponte (do Inventor em diante), Versões, Zappy, Apoios, Desfazer, Refazer, Mais opções e Compartilhar
 2. À esquerda, as gavetas de blocos
 3. No meio, os blocos
 4. À direita, o jogo
@@ -1347,24 +1360,26 @@ Montar o jogo e ver o que cada mudança faz, na mesma tela.
 | Faixa | O que muda |
 | --- | --- |
 | Faísca | Uma cena, poucas fichas e um passo por vez. |
-| Explorador | Seis gavetas à vista. Rodar, Parar e Começo ficam embaixo do jogo. |
-| Construtor | Entram as setas do jogo, a gaveta de baixo e Valores do jogo. |
-| Inventor | Entram Fichas e coleções, Partes do projeto e Investigar. |
-| Arquiteto | Entram Python e texto quando a trilha libera, e a janela Trazer materiais. |
+| Explorador | Seis gavetas coloridas e blocos com figura e palavra, como hoje. Rodar (verde), Parar (vermelho) e Começo ficam em cima do jogo. Sem Ponte e sem Zappy. |
+| Construtor | Rodar (azul) e Parar passam para a barra. Entram o Zappy, a Lista de conferência em cima do jogo e a gaveta de baixo, com Valores do jogo. |
+| Inventor | Entram a Ponte, as Partes do projeto em cima do jogo e, em Programação, Fichas e coleções. |
+| Arquiteto | Valores do jogo vira Investigar. Entram o Estúdio Pro, o Python e a janela Trazer materiais. Saem as Versões, a Lista de conferência e as Partes. |
 | Visionário | As mesmas partes do Arquiteto, como no app de hoje. |
 | Realizador | É a ferramenta original: as mesmas partes, com o desenho da plataforma. |
 
 #### Regras
 
+- O miolo do Estúdio da Faísca e do Explorador está fechado: os vídeos das aulas gravam essa tela. Cor, figura, nome e lugar das gavetas, dos blocos e dos botões do jogo não mudam.
 - O erro marca o bloco e aparece por escrito.
 - O jogo fica ao lado dos blocos, nunca por cima.
-- Python, texto e Ponte aparecem quando a trilha libera, não pela faixa.
+- A Ponte vem da faixa: do Inventor em diante. O Python pede um curso de Python concluído. O Estúdio Pro pede a faixa (do Arquiteto em diante) e um curso concluído na linguagem.
 - Mais opções abre ao lado, em grupos, com desenho e palavra.
 
 #### Outros estados desta página
 
 - Estúdio, jogando
 - Estúdio, quando o jogo para
+- Estúdio, com o Zappy aberto
 - Estúdio, com a missão aberta
 - Estúdio, conferindo o jogo
 - Estúdio, Mais opções
@@ -1379,10 +1394,10 @@ Mostrar quem é a pessoa, o que ela já fez e as portas para o que é dela.
 
 #### De cima para baixo
 
-1. Alto: título, Ouvir, números e Apoios
+1. Alto: título, Ouvir, Apoios e, no Explorador, os números
 2. Destaque com personagem, nome, faixa, liga e quarto
 3. Meu percurso, com quatro números
-4. Seis portas
+4. Seis portas, com uma frase em cada
 5. Acabou de ganhar, com "Ver todas"
 6. Meu diário
 
@@ -1390,11 +1405,11 @@ Mostrar quem é a pessoa, o que ela já fez e as portas para o que é dela.
 
 | Faixa | O que muda |
 | --- | --- |
-| Faísca | Destaque laranja com rosto e estrelas. Adesivos, medalhas, três portas e Do meu jeito na mesma página. |
-| Explorador | Seis portas. Entram a liga, o XP, as moedas e os dias seguidos. Do meu jeito ganha página própria. O aviso de que a família vê fica no fim. |
-| Construtor | Entram Meu percurso e uma frase em cada porta. Conquistas, dias e Do meu jeito, que hoje ficam no meio do perfil, viram portas. |
+| Faísca | Destaque laranja com rosto e estrelas. Adesivos, conquistas, faixas, duas portas, a viagem e Do meu jeito na mesma página. |
+| Explorador | Seis portas, com uma frase em cada. Entram a liga, o XP, as moedas e os dias seguidos. Conquistas, dias e Do meu jeito ganham página própria. O aviso de que a família vê fica no fim. |
+| Construtor | Entra Meu percurso, e os números saem do alto. Conquistas, dias e Do meu jeito, que hoje ficam no meio do perfil, viram portas. |
 | Inventor | Entra Meu diário. |
-| Arquiteto | O destaque passa para um cartão branco, a página fica mais densa, e os números descem para o pé do menu. Meu diário continua. |
+| Arquiteto | O destaque passa para um cartão branco, e a página fica mais densa. Meu diário continua. |
 | Visionário | Igual ao Arquiteto. |
 | Realizador | Igual ao Arquiteto. |
 
@@ -1428,7 +1443,7 @@ Mudar o rosto, o cabelo e a roupa, e ver o resultado na hora.
 | Faixa | O que muda |
 | --- | --- |
 | Faísca | Quatro partes por vez e cores grandes. O resto fica em "Mais partes". |
-| Explorador | Cinco partes. Entram as moedas, o preço, os tipos de roupa e o botão "Quais roupas". |
+| Explorador | Cinco partes. Entram o preço em cada peça, os tipos de roupa e o botão "Quais roupas". |
 | Construtor | O nome da peça fica à vista, o filtro "Peças de" fica aberto e aparecem oito peças por vez. |
 | Inventor | Igual ao Construtor. |
 | Arquiteto | Painel mais estreito. As janelas do Zappy ficam sem figura. |
@@ -1472,8 +1487,8 @@ Arrumar o quarto com as peças que a pessoa tem.
 
 | Faixa | O que muda |
 | --- | --- |
-| Faísca | Quatro famílias de peças e "Ver mais". Para mexer: mudar de lugar, girar e tirar. |
-| Explorador | Oito famílias. Entram a busca, os filtros, Construir, No quarto, as setas, a cor, o preço, Tirar foto e Guardar tudo na caixa. |
+| Faísca | Quatro famílias de peças e "Ver mais". Para mexer: mudar de lugar, girar, mudar a cor e tirar. |
+| Explorador | Oito famílias à vista, com Construir e No quarto no alto. Entram a busca, os filtros, as setas, o preço em cada peça, Tirar foto e Guardar tudo na caixa. |
 | Construtor | Seis peças por vez. Entram Refazer, as paredes, a grade, chegar perto, o tecido e copiar cores. Construir passa de quatro partes para seis. |
 | Inventor | Igual ao Construtor. |
 | Arquiteto | Painel mais estreito, e o quarto ganha espaço. |
@@ -1560,7 +1575,7 @@ Mostrar a liga da semana e o ranking do mês da faixa.
 
 | Faixa | O que muda |
 | --- | --- |
-| Faísca | Nasce desligado e não tem porta. Quem chega pelo endereço vê um recado do Zappy. |
+| Faísca | Nasce desligado e não tem porta. Quem chega pelo endereço vê um recado do Zappy. Se a família ligar, é igual ao Explorador. |
 | Explorador | Entram a liga, as divisões, quem sobe e o pódio do mês. |
 | Construtor | Entram a seta de quem sobe e de quem desce, a linha de quem desce e quanto vale cada coisa. |
 | Inventor | Igual ao Construtor. |
@@ -1594,11 +1609,11 @@ Ver e jogar o que outras pessoas criaram, e mostrar uma criação.
 #### De cima para baixo
 
 1. Alto: título, frase, Avisos da equipe e Apoios
-2. Convite com o Zappy e o único botão amarelo: mostrar ou publicar um jogo
+2. Convite com o Zappy e o único botão amarelo: mostrar um jogo
 3. Os pedidos que a criança fez a um adulto, até o Inventor
 4. Tema do mês, com os jogos dele
-5. Jogos para jogar, com a ordem em cima
-6. Cartões iguais: figura do jogo, rosto, nome, “de Fulano” e Jogar
+5. Jogos para jogar, com a ordem em cima e, do Construtor em diante, “Quem criou”
+6. Cartões iguais: figura do jogo, rosto, nome, “de Fulano” e Jogar. Jogo da equipe leva o selo no lugar do rosto
 7. Ver mais
 
 #### O que muda por faixa
@@ -1607,9 +1622,9 @@ Ver e jogar o que outras pessoas criaram, e mostrar uma criação.
 | --- | --- |
 | Faísca | Só ver, jogar e tocar em “Gostei!”. O recadinho é uma figura. |
 | Explorador | Entram Novos e Mais jogados, o tema do mês, o número de “Gostei”, Meus pedidos e, quando a família libera, o Clube. |
-| Construtor | Passa a morar em Comunidade. O cartão ganha a frase do jogo, comentários, jogadas e o primeiro comentário. Todos os pedidos ficam na página. |
+| Construtor | Passa a morar em Comunidade. O cartão ganha a frase do jogo, os números de comentários, reações e jogadas e o primeiro comentário. Todos os pedidos ficam na página. |
 | Inventor | Igual à anterior. |
-| Arquiteto | Quatro cartões na fileira, sem “Gostei” nem primeiro comentário no cartão. Entra “Minha turma”. Publica direto do Estúdio, sem pedido. |
+| Arquiteto | Quatro cartões na fileira, sem reações nem primeiro comentário no cartão. Entra “Minha turma”. Põe no Mural direto do Estúdio, sem pedido. |
 | Visionário | As ordens são Atividade, Mais jogados e Novidades. |
 | Realizador | Igual à anterior. |
 
@@ -1649,14 +1664,14 @@ Jogar, dizer o que achou e, se quiser, fazer a própria versão.
 | Construtor | Entram comentário escrito, três começos de frase, oito reações com número, Copiar link e Cartão. |
 | Inventor | Os começos de frase falam de teste, sugestão e dúvida. |
 | Arquiteto | Saem os começos de frase. Entra o quadro com decisões, próximo teste e créditos. |
-| Visionário | No lugar do quadro ficam a descrição e de onde o jogo veio. |
+| Visionário | No lugar do quadro ficam a descrição e de onde vieram os desenhos e os sons. |
 | Realizador | Igual à anterior. |
 
 #### Regras
 
 - O comentário aparece primeiro só para quem escreveu, com “A equipe está olhando”.
 - Reação é ícone com número, sem emoji.
-- Com acesso de presente, o aviso ocupa o lugar de comentar e o resto funciona.
+- Com acesso de presente, o aviso ocupa o lugar de comentar e não há “Fazer a minha versão”. O resto funciona.
 
 #### Outros estados desta página
 
@@ -1669,12 +1684,12 @@ Eles estão desenhados no canvas de cada faixa.
 
 ### Comunidade
 
-Reunir a turma, o Mural, o Clube e os recados da equipe.
+Reunir a turma, o Mural, o Clube e os Recados.
 
 #### De cima para baixo
 
 1. Alto: título, frase da faixa e Apoios
-2. As portas com cena: Mural, Clube e Recados da equipe
+2. As portas com cena: Mural, Clube e Recados
 3. Um bom comentário ajuda a criar
 4. O lembrete de segurança
 
@@ -1684,16 +1699,16 @@ Reunir a turma, o Mural, o Clube e os recados da equipe.
 | --- | --- |
 | Faísca | Não existe. O Mural fica direto no menu. |
 | Explorador | Não existe. O Mural fica direto no menu, e o Clube abre por ele. |
-| Construtor | Aparece no menu, com três começos de comentário. |
-| Inventor | Os começos falam de teste e de dúvida. |
-| Arquiteto | Entra a porta Nossa turma, com os colegas da oficina. As dicas viram quatro critérios, com um exemplo na fala do Zappy. |
+| Construtor | Aparece no menu, com três começos de comentário. O título é Nossa turma, igual ao item do menu. |
+| Inventor | As dicas falam de teste e de discordar com respeito. |
+| Arquiteto | O título passa a ser Comunidade. Entra a porta Nossa turma, com os colegas da oficina. As dicas viram quatro critérios, com um exemplo na fala do Zappy. |
 | Visionário | Sai a porta Nossa turma. Três coisas que cabem em qualquer comentário: algo que gostou, uma dúvida e uma ideia. |
 | Realizador | Igual à anterior. A frase do alto fala com participantes adultos. |
 
 #### Regras
 
 - As portas têm a mesma altura e a mesma ordem do menu.
-- A porta mostra o número de recados novos.
+- A porta mostra o número de recados não lidos.
 
 #### Outros estados desta página
 
@@ -1710,16 +1725,17 @@ Entrar no encontro ao vivo e achar os próximos e os que já passaram.
 
 1. Alto: título e frase
 2. O encontro de agora, com a Helena e o botão amarelo
-3. Próximos encontros, um por linha, com o estado
-4. Já aconteceram, com Ver de novo
+3. Suas oficinas, com quantos encontros a turma tem
+4. Próximos encontros, um por linha, com o estado
+5. Já aconteceram, com Ver de novo
 
 #### O que muda por faixa
 
 | Faixa | O que muda |
 | --- | --- |
 | Faísca | Sem lugar no menu. Mostra um encontro só, e um adulto entra junto. |
-| Explorador | Sem lugar no menu. O convite aparece no Início em dia de oficina. O Zappy lembra de chamar um adulto para o vídeo. |
-| Construtor | Sem lugar no menu. Entra a data até quando dá para rever. |
+| Explorador | Sem lugar no menu. O convite aparece no Início em dia de oficina. Os encontros são cartões, um ao lado do outro. O Zappy lembra de chamar um adulto para o vídeo. |
+| Construtor | Sem lugar no menu. Os encontros viram linhas. Entram “Suas oficinas” e a data até quando dá para rever. |
 | Inventor | Entra no menu. A pessoa escolhe como participar: com câmera, sem câmera ou só pela conversa. |
 | Arquiteto | A escolha de como participar é só do Inventor. As linhas ficam mais juntas. |
 | Visionário | Igual à anterior. |
@@ -1788,7 +1804,7 @@ Ler a conversa inteira com a equipe e responder.
 #### De cima para baixo
 
 1. Alto: Voltar para Recados e o nome do que a conversa fala
-2. O jogo, o desenho ou a aula, com o botão de abrir
+2. De onde a conversa veio: no Explorador, o jogo ou a aula, com o botão de abrir; do Construtor em diante, a parte da aula, com “Voltar à parte”
 3. A conversa: a equipe à esquerda, com rosto; você à direita
 4. Responder
 
@@ -1797,7 +1813,7 @@ Ler a conversa inteira com a equipe e responder.
 | Faixa | O que muda |
 | --- | --- |
 | Faísca | Uma mensagem por vez, três figuras para responder e falar. |
-| Explorador | A conversa inteira. Três frases prontas, falar ou escrever. |
+| Explorador | A conversa inteira. Três frases prontas, que saem no toque, falar ou escrever. |
 | Construtor | Saem as frases prontas. O lugar de escrever fica aberto, com o microfone ao lado. |
 | Inventor | Igual à anterior. |
 | Arquiteto | Os rostos ficam menores e as mensagens mais juntas. |
@@ -1852,6 +1868,7 @@ Achar quem ajuda ou ver como se faz.
 
 - Um assunto da ajuda
 - Uma explicação
+- Uma explicação, com a ferramenta ainda não liberada
 - Procurando na ajuda
 - Procura sem resposta
 - Um assunto ainda sem explicação
@@ -1989,7 +2006,7 @@ Dizer o que não abriu, que está tudo guardado e o que fazer agora.
 - Outra pessoa entrou
 - É preciso entrar de novo
 - O baú não abriu
-- Clube em pausa
+- Clube desligado pela família
 - Mural fechado
 - Erro no tablet
 - Erro no celular
@@ -2253,7 +2270,7 @@ Cada função tem uma cor, um desenho e uma palavra, iguais nas sete faixas.
 
 ##### Quando usar
 
-- **Usar:** Amarelo segue. Verde termina. Azul tenta de novo. Branco é a outra escolha. Marinho chama um adulto. Vermelho tira ou para.
+- **Usar:** Amarelo segue. Verde termina. Azul tenta de novo. Branco é a outra escolha. Marinho chama um adulto. Vermelho tira ou para. No projeto da aula, Verificar projeto e Enviar meu projeto são azuis, porque os vídeos gravados mostram assim. No Estúdio, Rodar é verde com a bandeira e fica junto do jogo na Faísca e no Explorador; do Construtor em diante é azul com o triângulo e fica na barra. Parar é vermelho e Compartilhar é amarelo nas sete faixas.
 - **Não usar:** Dois botões amarelos na mesma tela, cor diferente para a mesma função, vermelho para recomeçar.
 
 ##### Como é
@@ -2625,7 +2642,7 @@ Pede uma decisão ou mostra algo curto sem sair da tela.
 ##### Como é
 
 - **Partes:** Figura, título, frase, Fechar e até dois botões. No celular os botões ocupam a largura.
-- **Texto:** O botão de sair é sempre "Agora não". Apagar diz o que vai sumir e se dá para trazer de volta.
+- **Texto:** São três larguras e só três: a comum, a larga (duas colunas, comparar ou escolher) e a inteira (materiais e galerias). A gaveta que abre do lado direito (caderno, calculadora, para o adulto) tem sempre 540. O botão principal vem primeiro e o de sair vem depois, sempre "Agora não". Apagar diz o que vai sumir e se dá para trazer de volta.
 - **Para todos usarem:** O foco fica dentro, Esc fecha e o foco volta para quem abriu.
 
 ##### O que muda por faixa
@@ -3050,7 +3067,7 @@ Fica embaixo de todo jogo, com os mesmos três botões nos mesmos lugares.
 
 ##### O que muda por faixa
 
-Só o tamanho. O jogo que roda algo tem "Testar" no palco, e o Conferir continua no pé.
+Só o tamanho. A ação fica sempre no pé, uma só: "Testar" no jogo que roda um plano, "Conferir" nos outros.
 
 ##### No código
 
@@ -3094,8 +3111,8 @@ A festa diminui aos poucos. Do Visionário em diante aparece o resumo do que foi
 
 ##### Como é
 
-- **Partes:** Esquerda: Voltar, miniatura, nome, Guardado. Meio: comandos da ferramenta, como Carinhas. Direita: Apoios, ajuda, Desfazer e Pronto!.
-- **Texto:** "Pronto!" termina, nas quatro ferramentas.
+- **Partes:** Esquerda: Voltar, miniatura, nome, Guardado. Meio: comandos da ferramenta, como Carinhas. Direita: Apoios, ajuda, Desfazer e o último botão, que é Pronto! no Pinta, no Molda e no Pensa e Compartilhar no Estúdio.
+- **Texto:** "Pronto!" termina no Pinta, no Molda e no Pensa. No Estúdio o último botão é "Compartilhar", que leva o jogo ao Mural.
 - **Para todos usarem:** A ordem é a mesma nas quatro, também para o teclado.
 
 ##### O que muda por faixa

@@ -4,6 +4,7 @@ import { FAIXAS, REGUA, SUPERFICIES, CORES, ESTADOS, ELENCO } from './faixas.mjs
 import { PECAS, medidasCSS, coresCSS, nomeToken, tela } from './pecas.mjs'
 import { FICHAS, GRUPOS, comArte } from './fichas.mjs'
 import * as T from './textos.mjs'
+import { MUDANCAS_MD } from './mudancas.mjs'
 const RAIZ = new URL('../', import.meta.url).pathname.replace(/^\/(\w:)/, '$1')
 export const SAIDA = RAIZ + 'design-system/project/'
 const PROP = RAIZ + '../'
@@ -87,7 +88,10 @@ ${p.ordem.map((x, i) => `${i + 1}. ${x}`).join('\n')}
 
 ${T.tabela(['Faixa', 'O que muda'], FAIXAS.map((x) => [x.nome, p.muda[x.id] ?? 'Igual à faixa anterior.']))}
 ${p.regras.length ? `\n## Regras\n\n${p.regras.map((x) => '- ' + x).join('\n')}\n` : ''}${p.estados.length ? `\n## Outros estados desta página\n\n${p.estados.map((x) => '- ' + x).join('\n')}\n\nEles estão desenhados no canvas de cada faixa.\n` : ''}`
-const paginaHTML = (p) => `<div class="folha c2">${FAIXAS.map((x) => { const c = p.fotos[x.id]; return `<figure class="faixa" style="margin:0"><b>${x.nome}<span>${x.idade}</span></b>${c ? `<span style="display:block;overflow:hidden;aspect-ratio:${p.larg}/${c.h};background:#e9eef6"><img src="/_blob/${PB['pag-' + p.arq]?.id ?? 'pag-' + p.arq}" alt="${p.nome} na faixa ${x.nome}" style="display:block;width:100%;height:auto;margin-top:-${(c.y / p.larg * 100).toFixed(4)}%"></span>` : `<span style="display:grid;place-items:center;min-height:120px;padding:20px;background:#e9eef6;font-weight:800;color:#46536e">Esta faixa não tem esta página.</span>`}</figure>` }).join('')}</div>`
+/* No alto, as sete faixas juntas e pequenas, para comparar de uma olhada; embaixo, cada uma grande. JUNTAS é a altura desse pedaço. */
+const JUNTAS = 486, foto = (p, x, h, st = '') => { const c = p.fotos[x.id]; return c ? `<span style="display:block;overflow:hidden;aspect-ratio:${p.larg}/${h ?? c.h};background:#e9eef6${st}"><img src="/_blob/${PB['pag-' + p.arq]?.id ?? 'pag-' + p.arq}" alt="${p.nome} na faixa ${x.nome}" style="display:block;width:100%;height:auto;margin-top:-${(c.y / p.larg * 100).toFixed(4)}%"></span>` : '' }
+const juntas = (p) => `<b style="display:block;height:30px;padding:0 4px;font:800 18px/24px Nunito,'Trebuchet MS',sans-serif;color:#46536e">As sete faixas de uma olhada</b><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;height:444px;margin-bottom:12px">${FAIXAS.map((x) => { const c = p.fotos[x.id]; return `<figure style="margin:0;height:216px;border-radius:14px;overflow:hidden;background:#e9eef6"><b style="display:block;height:32px;padding:0 12px;background:#fff;font:900 15px/32px Nunito,'Trebuchet MS',sans-serif;color:#0f1a33">${x.nome}</b><span aria-hidden="true" style="display:block;height:184px;overflow:hidden">${c ? foto(p, x, Math.min(c.h, 468)).replace(/alt="[^"]*"/, 'alt=""') : `<span style="display:grid;place-items:center;height:100%;padding:14px;text-align:center;font:800 15px/1.35 Nunito,'Trebuchet MS',sans-serif;color:#46536e">Não tem esta página</span>`}</span></figure>` }).join('')}</div>`
+const paginaHTML = (p) => `${juntas(p)}<div class="folha c2">${FAIXAS.map((x) => { const c = p.fotos[x.id]; return `<figure class="faixa" style="margin:0"><b>${x.nome}<span>${x.idade}</span></b>${c ? foto(p, x) : `<span style="display:grid;place-items:center;min-height:120px;padding:20px;background:#e9eef6;font-weight:800;color:#46536e">Esta faixa não tem esta página.</span>`}</figure>` }).join('')}</div>`
 const tituloDaPagina = (g, n) => `<div style="display:flex;align-items:baseline;gap:14px;height:62px;padding:0 4px;font-family:'Baloo 2','Trebuchet MS',sans-serif;color:#0f1a33"><b style="font-weight:800;font-size:38px;line-height:1.3">${n}</b>${g === n ? '' : `<span style="font:800 18px Nunito,'Trebuchet MS',sans-serif;color:#46536e">${g}</span>`}</div>`
 const ASSUNTOS = [...new Set(PAGINAS.map((p) => p.grupo))]
 const TODAS_ALT = 150 + Math.ceil(ASSUNTOS.length / 3) * 40 + Math.max(0, ...ASSUNTOS.map((g) => PAGINAS.filter((p) => p.grupo === g).length)) * 28 * Math.ceil(ASSUNTOS.length / 3)
@@ -96,7 +100,7 @@ export async function escreve() {
   const w = (p, x) => { const f = SAIDA + p; mkdirSync(f.slice(0, f.lastIndexOf('/')), { recursive: true }); writeFileSync(f, x.endsWith('\n') ? x : x + '\n') }
   if (existsSync(SAIDA + 'components')) for (const d of readdirSync(SAIDA + 'components')) if (!d.startsWith('bundle.') && d !== 'Cover' && d !== 'Pagina00_Todas' && !FICHAS.some((f) => f.id === d) && !PAGINAS.some((p) => p.id === d)) rmSync(SAIDA + 'components/' + d, { recursive: true })
   const t = tokens(); w('tokens.json', JSON.stringify(t, null, 1)); writeFileSync(RAIZ + 'gen/.tokens-de-prova.css', compila(t))
-  w('README.md', T.README); w('1-faixas.md', T.FAIXAS_MD); w('2-telas.md', T.TELAS_MD); w('3-palavras.md', T.PALAVRAS_MD); w('4-acabamento.md', T.ACABAMENTO_MD); w('5-pedagogia.md', T.PEDAGOGIA_MD); w('6-personagens.md', T.PERSONAGENS_MD)
+  w('README.md', T.README); w('1-faixas.md', T.FAIXAS_MD); w('2-telas.md', T.TELAS_MD); w('3-palavras.md', T.PALAVRAS_MD); w('4-acabamento.md', T.ACABAMENTO_MD); w('5-pedagogia.md', T.PEDAGOGIA_MD); w('6-personagens.md', T.PERSONAGENS_MD); w('7-o-que-muda.md', MUDANCAS_MD)
   w('components/bundle.css', `/* Peças da plataforma Kids. Gerado por docs/propostas/padrao-plataforma-2026-12-24/gen/ds.mjs */\n${medidasCSS(true)}\n${PECAS}${EXEMPLO}`)
   for (const g of GRUPOS) for (const f of FICHAS.filter((x) => x.grupo === g)) {
     w(`components/${f.id}/README.md`, `# ${nome(f)}\n\n${fichaMD(f)}`)
@@ -104,7 +108,7 @@ export async function escreve() {
   }
   for (const p of PAGINAS) {
     w(`components/${p.id}/README.md`, `# ${p.nome}\n\n${paginaMD(p)}`)
-    w(`components/${p.id}/preview.html`, `<!-- @dsCard page name="${p.nome}" group="Páginas ${p.ordem_do_grupo}: ${p.grupo}" height=${p.alt + 74} width=1180 subtitle="${p.nome}, nas sete faixas" -->\n${LETRAS}\n${tituloDaPagina(p.grupo, p.nome)}${paginaHTML(p)}`)
+    w(`components/${p.id}/preview.html`, `<!-- @dsCard page name="${p.nome}" group="Páginas ${p.ordem_do_grupo}: ${p.grupo}" height=${p.alt + 74 + JUNTAS} width=1180 subtitle="${p.nome}, nas sete faixas" -->\n${LETRAS}\n${tituloDaPagina(p.grupo, p.nome)}${paginaHTML(p)}`)
   }
   if (PAGINAS.length) {
     w('components/Pagina00_Todas/README.md', `# Todas as páginas\n\nDaqui para baixo estão as páginas inteiras da plataforma, montadas com os componentes acima. Cada uma aparece nas sete faixas, com a ordem das peças, o que muda por faixa e as regras.\n`)

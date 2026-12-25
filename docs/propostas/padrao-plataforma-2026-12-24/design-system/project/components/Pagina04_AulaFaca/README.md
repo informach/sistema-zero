@@ -19,8 +19,8 @@ Assistir, fazer e seguir, sem sair do lugar.
 | Explorador | Entram as duas colunas e as partes na barra. O que falta fica numa faixa com Ouvir. |
 | Construtor | Entra o nome da aula no alto. O que falta vira uma linha no pé. |
 | Inventor | Igual à anterior. |
-| Arquiteto | Entram “Parte 1 de 5”, os pontos da aula e “Como fazer” no alto. “Preciso de ajuda” vai para o pé. Sai o Ouvir de cada bloco. |
-| Visionário | Igual à anterior, sem os pontos no alto. |
+| Arquiteto | Entram “Parte 1 de 5”, o XP da aula e “Como fazer” no alto. As moedas saem. “Preciso de ajuda” vai para o pé. Sai o Ouvir de cada bloco. |
+| Visionário | Igual à anterior, sem o XP no alto. |
 | Realizador | Igual à anterior. |
 
 ## Regras
