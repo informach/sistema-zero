@@ -1164,6 +1164,15 @@
   .kz-passos > [data-feito]::after {
     background: var(--kz-verde);
   }
+  .kz-passos--em-pe {
+    display: grid;
+    width: fit-content;
+    margin-inline: auto;
+    text-align: start;
+  }
+  .kz-passos.kz-passos--em-pe > li::after {
+    display: none;
+  }
   /* No celular os passos quebram a linha: o traço ficaria apontando para o nada. */
   @media (width < 40rem) {
     .kz-passos > li::after {
