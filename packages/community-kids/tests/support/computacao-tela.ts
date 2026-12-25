@@ -4,7 +4,7 @@ import { runInNewContext } from 'node:vm'
 import { prepararEstudio } from '../../src/components/kids/computacao/estudio'
 import { textosDoJogo } from '../../src/components/kids/computacao/falas'
 import { prepararMissao } from '../../src/components/kids/computacao/pacote'
-import { nomeDaBiblioteca } from '../../src/components/kids/computacao/tela'
+import { roteiroDaTela } from '../../src/components/kids/computacao/tela'
 
 // Abre os jogos de Computação como a `tela.ts` monta o iframe, sem navegador, mídia nem conta.
 const pasta = resolve(import.meta.dirname, '../../public')
@@ -35,11 +35,10 @@ interface Mensagem {
 export function abrirTela(faixa: Faixa, nivel: Nivel, inicio: { stars?: number; auto?: boolean }) {
   const base = 'computacao-' + faixa + '/'
   const local = base + (nivel === 'basico' && NA_RAIZ.includes(faixa) ? '' : nivel + '/')
-  const roteiro = JSON.parse(ler(local + 'roteiro.json'))
-  // O nome da biblioteca é o que a criança lê, como a página faz ao abrir a tela.
-  const nome = nomeDaBiblioteca(faixa === 'faisca' ? nivel : `${faixa}-${nivel}`)
-  roteiro.title = nome.title
-  roteiro.label = nome.label
+  const roteiro = roteiroDaTela(
+    JSON.parse(ler(local + 'roteiro.json')),
+    faixa === 'faisca' ? nivel : `${faixa}-${nivel}`,
+  )
   const icons =
     faixa === 'realizador' ? {} : JSON.parse(ler(local + 'icons.json').replace(/^\uFEFF/, ''))
   const fala = ler('computacao-comum/fala.js')

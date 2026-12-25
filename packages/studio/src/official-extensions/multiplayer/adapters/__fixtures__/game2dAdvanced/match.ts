@@ -29,6 +29,7 @@ import { createGame2dAdvancedAdapter } from '../../game2dAdvanced'
 import { GAME_2D_ADVANCED_PRESENTATION } from '../../game2dAdvancedPhysics'
 import {
   createGame2dAdvancedRuntimeBridge,
+  type Game2dAdvancedCampaignView,
   type Game2dAdvancedReplicaAppearance,
   type Game2dAdvancedRuntimeHost,
   game2dAdvancedControls,
@@ -162,6 +163,10 @@ export async function openAdvancedMatch(options: {
   network?: NetworkProfile
   adapter?: (bridge: Game2dAdvancedRuntimeBridge) => Adapter
   windows?: (slot: PlayerSlot) => GameKitWindow
+  /** A aparência aprovada (padrão: a da fixture de plataforma). */
+  appearance?: (rules: unknown) => Game2dAdvancedReplicaAppearance[]
+  /** A aventura na tela de cada vaga (MP-35): a fase da partida vai para a ponte a cada tick. */
+  campaign?: (slot: PlayerSlot) => Game2dAdvancedCampaignView
 }): Promise<AdvancedMatch> {
   const factory = options.adapter ?? createGame2dAdvancedAdapter
   const room = await createLocalRoom({
@@ -182,9 +187,10 @@ export async function openAdvancedMatch(options: {
       const host = createGame2dAdvancedRuntimeBridge({
         api: window.api,
         events: window.events,
-        appearance: appearanceList(options.rules),
+        appearance: (options.appearance ?? appearanceList)(options.rules),
         descriptor: GAME_2D_ADVANCED_PRESENTATION,
         controls,
+        ...(options.campaign ? { campaign: options.campaign(slot) } : {}),
       })
       const record: SeatRecord = {
         bound: new Map(),
@@ -268,6 +274,7 @@ export async function openAdvancedMatch(options: {
         if (!state.confirmed) return
         seat.state = state.confirmed
         seat.render = state.render
+        guard(seat, () => seat.host.campaignPhase(state.confirmed!.publicState.phaseId))
         for (const effect of state.effects)
           if (effect.recipient === null || effect.recipient === seat.slot)
             seat.seen.add(effect.effectId)

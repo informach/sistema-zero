@@ -1,9 +1,9 @@
 # Revisão das bibliotecas e dos desafios do Kids (24/12/2026)
 
-Revisão de conteúdo e didática, pedida em 24/12/2026. O desenho das telas é de outra frente e ficou fora. **Nada foi alterado nas atividades.**
+Revisão de conteúdo e didática, pedida em 24/12/2026. O desenho das telas é de outra frente e ficou fora. A primeira leitura foi feita sem editar as atividades. A seção [Consertos já feitos](#consertos-já-feitos) registra as correções posteriores.
 
 - 108 coleções: 63 bibliotecas, 40 desafios e provas e 5 avaliações reservadas (Missão Saber).
-- 735 pontos: 28 graves, 123 altos, 483 médios e 101 baixos. Os graves e altos (menos o da Missão Saber) passaram por uma segunda conferência independente (`conferencia/`): nenhum caiu por inteiro, 56 valem em parte e o campo `ajuste` corrige sugestões. Leia o `ajuste` antes de arrumar.
+- Na primeira contagem, 735 pontos: 28 graves, 123 altos, 483 médios e 101 baixos. Os graves e altos (menos o da Missão Saber) passaram por uma segunda conferência independente (`conferencia/`): nenhum caiu por inteiro, 56 valem em parte e o campo `ajuste` corrige sugestões. Leia o `ajuste` antes de arrumar.
 - O detalhe de cada biblioteca está em `pareceres/` e `achados/`. As regras de hoje de Educação financeira, com as fontes, em `REGRAS-ATUAIS.md`. O programa das olimpíadas, em `OLIMPIADAS.md`.
 - Este texto e a página do relatório saem da mesma fonte. Ao arrumar um ponto, anote no fim deste arquivo.
 
@@ -300,7 +300,9 @@ Falta ensinar:
 
 ## Consertos já feitos
 
-739 de 739 pontos fechados. O que mudou em cada um, com a prova, está em `consertos/`, um arquivo por frente.
+A conferência final registra 739 pontos fechados. São 738 entradas em `achados/` e o caso adicional
+`visionario-financeira#novo-738`, registrado em `consertos/`. Cada identificador entra uma vez,
+mesmo que tenha passado por várias correções. A publicação em staging é conferida em separado.
 
 | Grupo de pontos | Total | Fechados | Em parte |
 | --- | ---: | ---: | ---: |

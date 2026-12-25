@@ -213,7 +213,7 @@ function bffDa(
             ? await tentativa.api.resume(PLAYER_IDS.attempt, comando.expectedVersion)
             : resto === '/complete'
               ? await tentativa.api.complete(PLAYER_IDS.attempt, comando.expectedVersion)
-              : await tentativa.api.interact(PLAYER_IDS.attempt, body as never)
+              : await tentativa.interactions(PLAYER_IDS.attempt, body)
     return Response.json(view)
   })
 }

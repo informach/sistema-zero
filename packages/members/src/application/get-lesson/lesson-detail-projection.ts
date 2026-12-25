@@ -67,11 +67,6 @@ export function buildLessonBaseView(input: {
     })
   }
 
-  // A prévia editorial fica livre. Em estudo, vale a faixa do curso, mesmo que o
-  // aluno tenha mudado de faixa ou entre por uma sessão da escola.
-  const videoBeforeActivity = course.videoBeforeActivity && !privileged
-  const videoBeforeEditors =
-    videoBeforeActivity && course.audience === 'kids' && course.ageBand === 'faisca'
   return {
     ...toLessonDetailView(
       lesson,
@@ -84,8 +79,8 @@ export function buildLessonBaseView(input: {
       // (é assim que a autoria confere a aula pelo "Ver como aluno").
       privileged,
     ),
-    videoBeforeActivity,
-    ...(videoBeforeEditors ? { videoBeforeEditors } : {}),
+    // A equipe confere a aula inteira sem esperar vídeo nenhum.
+    videoBeforeActivity: course.videoBeforeActivity && !privileged,
   }
 }
 
@@ -155,7 +150,7 @@ export function decorateLessonDetailView(input: {
       const video = structure.progress.blocks.find((candidate) => candidate.blockId === id)
       const duration =
         readVideoCoverage(video?.answers ?? {})?.duration ?? block.content.durationSeconds
-      // O limiar que libera a próxima parte é 90%, não o fim do vídeo. Na dúvida,
+      // O limiar que libera a próxima parte é 95%, não o fim do vídeo. Na dúvida,
       // mantenha a parte salva; só avance quando a posição arredondada chegou ao fim.
       return (
         video?.positionSeconds == null ||

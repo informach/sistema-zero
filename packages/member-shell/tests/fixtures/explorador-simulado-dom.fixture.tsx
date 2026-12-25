@@ -295,6 +295,8 @@ test('só com toques: abertura, 5 questões, pausa, pular, sair e voltar, entreg
   // Entregou: cada questão uma vez, com o branco nas que faltaram, e depois encerra.
   const entregues = tentativa.chamadas.filter((c) => c.action === 'submit')
   expect(entregues).toHaveLength(15)
+  // A prova inteira num pedido só.
+  expect(new Set(entregues.map((c) => c.operationId)).size).toBe(1)
   expect(entregues.map((c) => c.choiceId)).toEqual(
     Array.from({ length: 15 }, (_, i) => escolhas[i] ?? 'blank'),
   )
@@ -458,17 +460,15 @@ test('o tempo na tela da questão e as leituras pedidas vão no apoio; pausa e p
   agora += 60_000
 
   // A primeira entrega grava e a resposta se perde: a repetição é o MESMO comando.
-  tentativa.falharDepois('interact')
+  tentativa.falharDepois('submitAll')
   await p2.tocar('Entregar o simulado')
   await p2.tocar('Entregar assim')
   expect(p2.tem('Não deu para entregar agora.')).toBe(true)
   await p2.tocar('Tentar de novo')
   expect(p2.tela()).toBe('resultado')
   const entregues = tentativa.chamadas.filter((c) => c.action === 'submit')
-  expect(entregues).toHaveLength(16)
-  expect(entregues[1]?.stepId).toBe(entregues[0]?.stepId)
-  expect(entregues[1]?.operationId).toBe(entregues[0]?.operationId)
-  expect(entregues[1]?.support).toEqual(entregues[0]?.support)
+  expect(entregues).toHaveLength(30)
+  expect(entregues.slice(15)).toEqual(entregues.slice(0, 15))
 
   const enviada = (i: number) => entregues.filter((c) => c.stepId === passos[i]?.id).at(-1)
   expect(enviada(0)).toMatchObject({ choiceId: 'a', support: apoio(2, 45) })

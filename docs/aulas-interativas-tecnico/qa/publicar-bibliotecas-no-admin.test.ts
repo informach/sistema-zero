@@ -31,7 +31,13 @@ function admin(publicado: Record<string, string | null>, conteudo: Record<string
           current: corpo.manifest.la ?? { title: 'Editada lá', description: 'd' },
           incoming: { title: 'A', description: 'd', learner: { title: 'O Rio' } },
         },
-        items: corpo.manifest.activities.map((key: string) => ({ key, status: 'update' })),
+        items: corpo.manifest.activities.map((key: string) => ({
+          key,
+          sourceNamespace: 'ns',
+          status: 'update',
+          draftVersion: 3,
+          draftId: key,
+        })),
       }
     if (caminho === '/manifests/apply') {
       const biblioteca = corpo.manifest.library?.slug ?? 'b'
@@ -42,6 +48,8 @@ function admin(publicado: Record<string, string | null>, conteudo: Record<string
         items: corpo.manifest.activities.map((key: string) => ({
           key,
           draftId: key,
+          sourceNamespace: 'ns',
+          status: 'updated',
           activityId: key,
         })),
       }
@@ -114,7 +122,11 @@ describe('publicar bibliotecas pelo Admin', () => {
 
   test('a revisão responde por cada variante e critério', async () => {
     const a = admin({ um: null }, { um: 'novo' })
-    await publicarAtividade({ draftId: 'um', activityId: 'um', key: 'um' }, RESUMO, a.chamar)
+    await publicarAtividade(
+      { draftId: 'um', activityId: 'um', key: 'um', versaoImportada: 4 },
+      RESUMO,
+      a.chamar,
+    )
     const revisao = a.pedidos.find((p) => p.caminho.endsWith('/reviews'))!.corpo
     expect(revisao.criteria.map((c: any) => [c.variantId, c.criterionId])).toEqual([
       ['v1', 'c1'],
@@ -250,4 +262,51 @@ test('recusa por excesso: a rota inteira espera a janela esvaziar e ninguém fal
   // Um pedido recusado, uma janela de silêncio e os seis em fila.
   expect(pedidos).toHaveLength(7)
   expect(pedidos[1]! - pedidos[0]!).toBeGreaterThanOrEqual(61_000)
+})
+
+test('a edição de outra pessoa durante a fila não recebe prévia, aprovação nem publicação', async () => {
+  const a = admin({}, { um: '1', dois: '2' })
+  const chamar = async (caminho: string, metodo = 'GET', corpo?: any) => {
+    const resposta = await a.chamar(caminho, metodo, corpo)
+    return caminho === '/drafts/um' ? { ...resposta, version: 5 } : resposta
+  }
+  const resultado = await publicarTudo({
+    manifestos: [{ activities: ['um', 'dois'] }],
+    resumo: RESUMO,
+    chamar,
+    conta: undefined,
+  })
+  expect(resultado.publicada).toBe(1)
+  expect(resultado.falhas).toMatchObject([{ key: 'um' }])
+  expect(a.pedidos.some((p) => p.caminho === '/drafts/um/previews')).toBe(false)
+  expect(a.vigente.has('um')).toBe(false)
+  expect(a.vigente.get('dois')).toBe('2')
+})
+
+test('a versão prevista respeita o namespace, a criação e a reimportação sem mudança', async () => {
+  const chamar = async (caminho: string) =>
+    caminho.endsWith('/preview')
+      ? {
+          library: { status: 'unchanged' },
+          fingerprint: 'f',
+          items: [
+            { key: 'x', sourceNamespace: 'a', draftId: null, draftVersion: null, status: 'create' },
+            {
+              key: 'x',
+              sourceNamespace: 'b',
+              draftId: 'id2',
+              draftVersion: 7,
+              status: 'unchanged',
+            },
+          ],
+        }
+      : {
+          libraryId: 'b',
+          items: [
+            { key: 'x', sourceNamespace: 'b', draftId: 'id2', status: 'unchanged' },
+            { key: 'x', sourceNamespace: 'a', draftId: 'id1', status: 'created' },
+          ],
+        }
+  const { itens } = await importar({}, chamar)
+  expect(itens).toMatchObject([{ versaoImportada: 7 }, { versaoImportada: 1 }])
 })

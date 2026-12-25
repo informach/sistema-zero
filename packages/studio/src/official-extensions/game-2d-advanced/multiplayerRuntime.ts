@@ -2,6 +2,7 @@ import { buildProjectRunContextRuntime } from '#extensions'
 import { compactOfficialRuntimeSource } from '../runtimeSource'
 import { composeGameKitEngineSource, type GameKitNativeHostHooks } from './runtime'
 import {
+  gameKitMultiplayerCampaignDraw,
   gameKitMultiplayerCharacterCreated,
   gameKitMultiplayerDeclarations,
   gameKitMultiplayerEntityVisible,
@@ -19,6 +20,7 @@ export const GAME_KIT_MULTIPLAYER_HOOKS: GameKitNativeHostHooks = Object.freeze(
   framePrepare: gameKitMultiplayerFramePrepare,
   framePaint: gameKitMultiplayerFramePaint,
   framePaintHud: gameKitMultiplayerFramePaintHud,
+  campaignDraw: gameKitMultiplayerCampaignDraw,
 })
 
 /** Carregado só pelo executor Multiplayer, separado do chunk dos jogos individuais. */

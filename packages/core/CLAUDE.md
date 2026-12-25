@@ -2990,7 +2990,7 @@ A regra de cada meta está no motor, comentada. Aqui fica o que costuma pegar qu
 
 `SectionCompletion.materialItems` seleciona IDs de arquivos de blocos `materials` explicitamente
 incluídos em `blockIds`. O validador exige itens `file` existentes e o avaliador combina todos os
-arquivos selecionados com outros critérios da seção, como 90% do vídeo. Progresso do download é
+arquivos selecionados com outros critérios da seção, como 95% do vídeo. Progresso do download é
 `answers.downloadedMaterialItemIds` na revisão corrente do bloco; o cliente não pode gravá-lo pelo
 POST genérico de aprendizagem.
 

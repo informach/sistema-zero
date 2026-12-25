@@ -1,5 +1,26 @@
 # @sistemazero/studio
 
+## Passo 3, lote C: a aventura do Jogo 2D Avançado na partida (25/12/2026)
+
+Recibo: `docs/qa/multiplayer/PASSO3-FISICA-LOTE-C-20261225.md`. O que não pode regredir:
+
+- **A aventura é regra do kernel.** `multiplayer/adapters/game2dAdvancedCampaign.ts`
+  (`withCampaignStages`) junta às regras o que os blocos de aventura declaram (lidos como literais
+  no nível principal por `compiler/lower-js.ts`); recusa com fase, lugar e sugestão o que não cabe
+  (`isCampaignRefusal`, `LabProblem('campaign')`). Os nomes e o desenho do mundo (fases a 600 tiles,
+  `campaignStageOfX`) moram em `game2dAdvancedCampaignIds.ts`, SEM o índice do Core: a ponte vai ao
+  editor.
+- **A física é a da campanha, medida.** O impulso do pulo compensa os integradores (campanha a
+  60 Hz, Rapier a 240 Hz: J = v + g·(1/60 + 1/240)/2). Mudou `campaignPhysics.ts` ou o kernel:
+  rode `game2dAdvancedPhysics.test.ts` e `tests/multiplayer/controller-parity.test.ts`.
+- **`controller-parity` no harness** (Jogo 2D Avançado, três modos): controle a 1 px; contato
+  (pouso, borda, quina) relatado, nunca somado à tolerância. Entra na evidência do
+  `adapter-support.json`.
+- **A fase é do kernel.** A porta nativa (`runtime/multiplayerHost.ts`, só a variante Multiplayer)
+  tem `campaign.show(index)`: a aventura local para e a tela desenha o cenário da fase confirmada;
+  a ponte põe cada réplica na fase dela (`campaignPhase`, chamado antes das réplicas). O motor
+  individual conserva os bytes.
+
 ## Passo 3 Python do Multiplayer: harness comum, adapter-support.json e a criança põe o Multiplayer (24/12/2026)
 
 Recibo: `docs/qa/multiplayer/PASSO3-PYTHON-20261224.md`. O que não pode regredir:

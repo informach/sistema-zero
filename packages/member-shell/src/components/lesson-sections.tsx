@@ -323,7 +323,7 @@ function BlockScope({
         children
       )}
       {/* O que falta para seguir (inclusive o vídeo) mora na faixa do rodapé da aula, na voz
-          da criança. A linha "N% assistido · veja 90% para continuar" que ficava aqui repetia a
+          da criança. A linha "N% assistido · veja 95% para continuar" que ficava aqui repetia a
           faixa sem formatação e saiu a pedido dela (02/10/2026). O aviso de falha fica: ele
           pede uma ação que só existe aqui. */}
       {saveError && block.kind === 'video' && (
@@ -772,7 +772,7 @@ function LessonSectionsContent({
     else videoControls.current.delete(blockId)
   }, [])
   // O quanto foi visto, medido pelo player. Só re-renderiza a aula a cada 5 pontos ou ao cruzar
-  // os 90%: o player mede várias vezes por segundo.
+  // os 95%: o player mede várias vezes por segundo.
   const [localWatched, setLocalWatched] = useState<LocalWatched>({})
   const setVideoWatched = useCallback((blockId: string, revision: string, fraction: number) => {
     setLocalWatched((all) => {
@@ -902,7 +902,6 @@ function LessonSectionsContent({
     learningProgress: player?.learningProgress ?? lesson.learningProgress,
     localWatched,
     enabled: lesson.videoBeforeActivity === true && player !== null,
-    includeEditors: lesson.videoBeforeEditors === true,
     sectionCompleted:
       lesson.completed ||
       state?.sections.some((s) => s.id === section.id && s.status === 'completed') === true,

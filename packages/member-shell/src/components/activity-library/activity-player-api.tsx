@@ -4,6 +4,7 @@ import {
   type ActivityPlayerView,
   ActivityPlayerViewSchema,
   type RecordActivityInteractionCommand,
+  type SubmitActivityInteractionsCommand,
 } from '@sistemazero/core/activity-attempts'
 import {
   type GuardianActivityDemo,
@@ -198,6 +199,9 @@ export function createActivityPlayerApi(base: string) {
       }),
     interact: (attemptId: string, input: RecordActivityInteractionCommand, signal?: AbortSignal) =>
       postWithReceipt(`${attempt(attemptId)}/interactions`, input, signal),
+    /** A entrega da prova: várias respostas num pedido só (todas ou nenhuma). */
+    submitAll: (attemptId: string, input: SubmitActivityInteractionsCommand) =>
+      postWithReceipt(`${attempt(attemptId)}/interactions`, input),
     loadProject: (attemptId: string, stepId: string) =>
       loadProjectAt(`${attempt(attemptId)}/projetos/${stepId}`),
     saveProject: (

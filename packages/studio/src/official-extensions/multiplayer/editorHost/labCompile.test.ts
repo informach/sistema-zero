@@ -42,6 +42,22 @@ describe('laboratório do Multiplayer: compilação no editor', () => {
     expect(compiled.rules.entities.length).toBeGreaterThan(0)
   })
 
+  test('a aventura que não cabe vira a frase da aventura, com a fase e o lugar (MP-35)', async () => {
+    const project = familyProject('cooperative', 'game-2d-advanced')
+    // Um bloco de trocar de fase: na partida, quem troca a fase é a saída da aventura.
+    project.files['script.js'] +=
+      '\nSZGameKit.onFixedUpdate(function () { SZGameKit.goToStage("campo-2"); });'
+    const prepared = await prepareEditableStudioProject(project)
+    const problem = await compileForLab(
+      prepared,
+      COMMITTED_KERNEL_HASH,
+      new AbortController().signal,
+    ).catch((error) => error)
+    expect(problem).toBeInstanceOf(LabProblem)
+    expect((problem as LabProblem).code).toBe('campaign')
+    expect((problem as LabProblem).detail).toContain('saída da aventura')
+  })
+
   test('regras quebradas viram um problema de regras, com o detalhe do compilador', async () => {
     const project = familyProject('cooperative', 'game-2d')
     // Regra declarada por um apelido: o compilador recusa (ver compiler.test.ts).

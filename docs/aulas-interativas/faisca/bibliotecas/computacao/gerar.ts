@@ -7,7 +7,7 @@ import { games as avancado } from '../../../../../packages/community-kids/public
 import { games as ritmo } from '../../../../../packages/community-kids/public/computacao-faisca/intermediario/roteiro.json'
 import {
   games as basico,
-  label,
+  figuras as label,
 } from '../../../../../packages/community-kids/public/computacao-faisca/roteiro.json'
 import { libraryLearnerName } from '../../../../../packages/core/src/activity-library/learner-names'
 import { diagnoseActivityDraft } from '../../../../../packages/core/src/activity-library/publication-readiness'

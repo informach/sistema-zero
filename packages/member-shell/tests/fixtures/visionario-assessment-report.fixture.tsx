@@ -87,7 +87,7 @@ test('acertos e tempo: o plano do dia, os enganos e o tempo por trecho, sem o pr
   try {
     const t = view.text()
     expect(t.includes('Planejou 2 trechos por dia.')).toBe(true)
-    expect(t.includes('Contou casos de menos ou de mais: 1')).toBe(true)
+    expect(t.includes('Contou de menos ou de mais: 1')).toBe(true)
     expect(t.includes('A pessoa escolheu mostrar os acertos e o tempo.')).toBe(true)
     expect(t.includes('Tempo por trecho')).toBe(true)
     expect(t.includes('rapidez não é domínio')).toBe(true)

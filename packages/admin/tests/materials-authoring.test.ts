@@ -90,7 +90,7 @@ describe('autoria dos materiais complementares', () => {
     d.sections[0]!.blockIds.unshift('b-video')
     const candidates = sectionCompletionCandidates(d, d.sections[0]!)
     expect(candidates.map((candidate) => candidate.model)).toEqual([
-      'Assistir a 90% do vídeo',
+      'Assistir a 95% do vídeo',
       'Baixar arquivos selecionados',
     ])
     expect(candidates.every((candidate) => !candidate.issue)).toBe(true)
@@ -117,7 +117,7 @@ describe('autoria dos materiais complementares', () => {
       true,
     )
     expect(sectionCompletionSummary(section, d.blocks)).toBe(
-      'Assistir a 90% do vídeo + Baixar Caderno do aluno',
+      'Assistir a 95% do vídeo + Baixar Caderno do aluno',
     )
   })
 
