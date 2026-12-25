@@ -87,55 +87,34 @@
                     "version": 1,
                     "prompt": "Um retângulo tem lados 6 cm e 3 cm. Qual é o perímetro?",
                     "hints": [
-                      "Acompanhe somente o contorno externo; observe bordas compartilhadas.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "O perímetro é a volta inteira. Some os quatro lados.",
+                      "6 + 3 = 9. A volta tem isso duas vezes: 2 × 9 = ?"
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"],
-                      "unit": {
-                        "symbol": "cm"
-                      }
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 18.0,
+                      "value": 18,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "6+3+6+3=18 cm."
-                    },
-                    "representationTools": "math-board",
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "Observe e mostre sua ideia",
-                      "description": "Um retângulo tem lados 6 cm e 3 cm. Qual é o perímetro?",
-                      "width": 800,
-                      "height": 440,
-                      "elements": [
+                      "misreads": [
                         {
-                          "shape": "rect",
-                          "origin": [170, 110],
-                          "width": 420,
-                          "height": 210,
-                          "color": "teal",
-                          "outline": true
+                          "value": 9,
+                          "feedback": "9 soma só dois lados. O retângulo tem quatro."
                         },
                         {
-                          "shape": "text",
-                          "origin": [345, 365],
-                          "text": "6 cm",
-                          "size": 30,
-                          "color": "ink"
+                          "value": 15,
+                          "feedback": "Falta um lado de 3 cm."
                         },
                         {
-                          "shape": "text",
-                          "origin": [620, 230],
-                          "text": "3 cm",
-                          "size": 30,
-                          "color": "ink"
+                          "value": 12,
+                          "feedback": "Falta um lado de 6 cm."
                         }
-                      ]
-                    }
+                      ],
+                      "explanation": "6 + 3 + 6 + 3 = 18 cm."
+                    },
+                    "representationTools": "math-board"
                   }
                 },
                 "learning": {
@@ -274,55 +253,34 @@
                     "version": 1,
                     "prompt": "Um retângulo tem lados 2 cm e 4 cm. Qual é o perímetro?",
                     "hints": [
-                      "Acompanhe somente o contorno externo; observe bordas compartilhadas.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "O perímetro é a volta inteira. Some os quatro lados.",
+                      "2 + 4 = 6. A volta tem isso duas vezes: 2 × 6 = ?"
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"],
-                      "unit": {
-                        "symbol": "cm"
-                      }
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 12.0,
+                      "value": 12,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "2+4+2+4=12 cm."
-                    },
-                    "representationTools": "math-board",
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "Observe e mostre sua ideia",
-                      "description": "Um retângulo tem lados 2 cm e 4 cm. Qual é o perímetro?",
-                      "width": 800,
-                      "height": 440,
-                      "elements": [
+                      "misreads": [
                         {
-                          "shape": "rect",
-                          "origin": [170, 110],
-                          "width": 420,
-                          "height": 210,
-                          "color": "teal",
-                          "outline": true
+                          "value": 8,
+                          "feedback": "Falta um lado de 4 cm."
                         },
                         {
-                          "shape": "text",
-                          "origin": [345, 365],
-                          "text": "2 cm",
-                          "size": 30,
-                          "color": "ink"
+                          "value": 6,
+                          "feedback": "6 soma só dois lados. O retângulo tem quatro."
                         },
                         {
-                          "shape": "text",
-                          "origin": [620, 230],
-                          "text": "4 cm",
-                          "size": 30,
-                          "color": "ink"
+                          "value": 10,
+                          "feedback": "Falta um lado de 2 cm."
                         }
-                      ]
-                    }
+                      ],
+                      "explanation": "2 + 4 + 2 + 4 = 12 cm."
+                    },
+                    "representationTools": "math-board"
                   }
                 },
                 "learning": {
@@ -459,192 +417,33 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um retângulo tem 4 linhas e 5 colunas de quadradinhos unitários. Qual é a área?",
-                    "hints": [
-                      "Marque a superfície contada e explique a unidade quadrada.",
-                      "Procure a relação que permanece ou organize os casos."
-                    ],
+                    "prompt": "Um retângulo tem 4 linhas e 5 colunas de quadradinhos. Quantos quadradinhos formam a área dele?",
+                    "hints": ["São 4 linhas, e cada linha tem 5 quadradinhos.", "4 × 5 = ?"],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 20.0,
+                      "value": 20,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "4×5=20 unidades quadradas."
-                    },
-                    "representationTools": "math-board",
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "Observe e mostre sua ideia",
-                      "description": "Um retângulo tem 4 linhas e 5 colunas de quadradinhos unitários. Qual é a área?",
-                      "width": 800,
-                      "height": 440,
-                      "elements": [
+                      "misreads": [
                         {
-                          "shape": "rect",
-                          "origin": [100.0, 70.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
+                          "value": 18,
+                          "feedback": "18 é a medida da volta. A área conta os quadradinhos de dentro."
                         },
                         {
-                          "shape": "rect",
-                          "origin": [158.0, 70.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
+                          "value": 9,
+                          "feedback": "9 é 4 + 5. Cada uma das 4 linhas tem 5 quadradinhos."
                         },
                         {
-                          "shape": "rect",
-                          "origin": [216.0, 70.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [274.0, 70.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [332.0, 70.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [100.0, 128.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [158.0, 128.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [216.0, 128.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [274.0, 128.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [332.0, 128.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [100.0, 186.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [158.0, 186.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [216.0, 186.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [274.0, 186.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [332.0, 186.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [100.0, 244.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [158.0, 244.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [216.0, 244.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [274.0, 244.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [332.0, 244.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
+                          "value": 15,
+                          "feedback": "Falta uma linha de 5 quadradinhos."
                         }
-                      ]
-                    }
+                      ],
+                      "explanation": "4 linhas de 5: 4 × 5 = 20 quadradinhos."
+                    },
+                    "representationTools": "math-board"
                   }
                 },
                 "learning": {
@@ -781,272 +580,33 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um retângulo tem 5 linhas e 6 colunas de quadradinhos unitários. Qual é a área?",
-                    "hints": [
-                      "Marque a superfície contada e explique a unidade quadrada.",
-                      "Procure a relação que permanece ou organize os casos."
-                    ],
+                    "prompt": "Um retângulo tem 5 linhas e 6 colunas de quadradinhos. Quantos quadradinhos formam a área dele?",
+                    "hints": ["São 5 linhas, e cada linha tem 6 quadradinhos.", "5 × 6 = ?"],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 30.0,
+                      "value": 30,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "5×6=30 unidades quadradas."
-                    },
-                    "representationTools": "math-board",
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "Observe e mostre sua ideia",
-                      "description": "Um retângulo tem 5 linhas e 6 colunas de quadradinhos unitários. Qual é a área?",
-                      "width": 800,
-                      "height": 440,
-                      "elements": [
+                      "misreads": [
                         {
-                          "shape": "rect",
-                          "origin": [100.0, 70.0],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
+                          "value": 22,
+                          "feedback": "22 é a medida da volta. A área conta os quadradinhos de dentro."
                         },
                         {
-                          "shape": "rect",
-                          "origin": [148.33333333333334, 70.0],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
+                          "value": 11,
+                          "feedback": "11 é 5 + 6. Cada uma das 5 linhas tem 6 quadradinhos."
                         },
                         {
-                          "shape": "rect",
-                          "origin": [196.66666666666669, 70.0],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [245.0, 70.0],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [293.33333333333337, 70.0],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [341.6666666666667, 70.0],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [100.0, 118.33333333333334],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [148.33333333333334, 118.33333333333334],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [196.66666666666669, 118.33333333333334],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [245.0, 118.33333333333334],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [293.33333333333337, 118.33333333333334],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [341.6666666666667, 118.33333333333334],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [100.0, 166.66666666666669],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [148.33333333333334, 166.66666666666669],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [196.66666666666669, 166.66666666666669],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [245.0, 166.66666666666669],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [293.33333333333337, 166.66666666666669],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [341.6666666666667, 166.66666666666669],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [100.0, 215.0],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [148.33333333333334, 215.0],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [196.66666666666669, 215.0],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [245.0, 215.0],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [293.33333333333337, 215.0],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [341.6666666666667, 215.0],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [100.0, 263.33333333333337],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [148.33333333333334, 263.33333333333337],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [196.66666666666669, 263.33333333333337],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [245.0, 263.33333333333337],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [293.33333333333337, 263.33333333333337],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [341.6666666666667, 263.33333333333337],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
+                          "value": 24,
+                          "feedback": "Falta uma linha de 6 quadradinhos."
                         }
-                      ]
-                    }
+                      ],
+                      "explanation": "5 linhas de 6: 5 × 6 = 30 quadradinhos."
+                    },
+                    "representationTools": "math-board"
                   }
                 },
                 "learning": {
@@ -1183,176 +743,29 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um retângulo tem 6 linhas e 3 colunas de quadradinhos unitários. Qual é a área?",
-                    "hints": [
-                      "Marque a superfície contada e explique a unidade quadrada.",
-                      "Procure a relação que permanece ou organize os casos."
-                    ],
+                    "prompt": "Um retângulo tem 6 linhas e 3 colunas de quadradinhos. Quantos quadradinhos formam a área dele?",
+                    "hints": ["São 6 linhas, e cada linha tem 3 quadradinhos.", "6 × 3 = ?"],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 18.0,
+                      "value": 18,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "6×3=18 unidades quadradas."
-                    },
-                    "representationTools": "math-board",
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "Observe e mostre sua ideia",
-                      "description": "Um retângulo tem 6 linhas e 3 colunas de quadradinhos unitários. Qual é a área?",
-                      "width": 800,
-                      "height": 440,
-                      "elements": [
+                      "misreads": [
                         {
-                          "shape": "rect",
-                          "origin": [100.0, 70.0],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
+                          "value": 9,
+                          "feedback": "9 é 6 + 3. Cada uma das 6 linhas tem 3 quadradinhos."
                         },
                         {
-                          "shape": "rect",
-                          "origin": [148.33333333333334, 70.0],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [196.66666666666669, 70.0],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [100.0, 118.33333333333334],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [148.33333333333334, 118.33333333333334],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [196.66666666666669, 118.33333333333334],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [100.0, 166.66666666666669],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [148.33333333333334, 166.66666666666669],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [196.66666666666669, 166.66666666666669],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [100.0, 215.0],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [148.33333333333334, 215.0],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [196.66666666666669, 215.0],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [100.0, 263.33333333333337],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [148.33333333333334, 263.33333333333337],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [196.66666666666669, 263.33333333333337],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [100.0, 311.6666666666667],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [148.33333333333334, 311.6666666666667],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [196.66666666666669, 311.6666666666667],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
+                          "value": 15,
+                          "feedback": "Falta uma linha de 3 quadradinhos."
                         }
-                      ]
-                    }
+                      ],
+                      "explanation": "6 linhas de 3: 6 × 3 = 18 quadradinhos."
+                    },
+                    "representationTools": "math-board"
                   }
                 },
                 "learning": {
@@ -1489,96 +902,33 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um retângulo tem 2 linhas e 4 colunas de quadradinhos unitários. Qual é a área?",
-                    "hints": [
-                      "Marque a superfície contada e explique a unidade quadrada.",
-                      "Procure a relação que permanece ou organize os casos."
-                    ],
+                    "prompt": "Um retângulo tem 2 linhas e 4 colunas de quadradinhos. Quantos quadradinhos formam a área dele?",
+                    "hints": ["São 2 linhas, e cada linha tem 4 quadradinhos.", "2 × 4 = ?"],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 8.0,
+                      "value": 8,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "2×4=8 unidades quadradas."
-                    },
-                    "representationTools": "math-board",
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "Observe e mostre sua ideia",
-                      "description": "Um retângulo tem 2 linhas e 4 colunas de quadradinhos unitários. Qual é a área?",
-                      "width": 800,
-                      "height": 440,
-                      "elements": [
+                      "misreads": [
                         {
-                          "shape": "rect",
-                          "origin": [100, 70],
-                          "width": 65,
-                          "height": 65,
-                          "color": "teal",
-                          "outline": true
+                          "value": 12,
+                          "feedback": "12 é a medida da volta. A área conta os quadradinhos de dentro."
                         },
                         {
-                          "shape": "rect",
-                          "origin": [165, 70],
-                          "width": 65,
-                          "height": 65,
-                          "color": "teal",
-                          "outline": true
+                          "value": 6,
+                          "feedback": "6 é 2 + 4. Cada uma das 2 linhas tem 4 quadradinhos."
                         },
                         {
-                          "shape": "rect",
-                          "origin": [230, 70],
-                          "width": 65,
-                          "height": 65,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [295, 70],
-                          "width": 65,
-                          "height": 65,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [100, 135],
-                          "width": 65,
-                          "height": 65,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [165, 135],
-                          "width": 65,
-                          "height": 65,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [230, 135],
-                          "width": 65,
-                          "height": 65,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [295, 135],
-                          "width": 65,
-                          "height": 65,
-                          "color": "teal",
-                          "outline": true
+                          "value": 4,
+                          "feedback": "Falta uma linha de 4 quadradinhos."
                         }
-                      ]
-                    }
+                      ],
+                      "explanation": "2 linhas de 4: 2 × 4 = 8 quadradinhos."
+                    },
+                    "representationTools": "math-board"
                   }
                 },
                 "learning": {
@@ -1717,8 +1067,8 @@
                     "version": 1,
                     "prompt": "Um bloco tem 4 cubinhos de comprimento, 2 de largura e 2 de altura, sem vazios. Quantos cubinhos há?",
                     "hints": [
-                      "Diferencie cubos, faces e vistas; confira o que pode ficar escondido.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Conte os cubinhos de uma camada: 4 de comprimento e 2 de largura.",
+                      "Uma camada tem 4 × 2 = 8 cubinhos. São 2 camadas: 2 × 8 = ?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1726,60 +1076,21 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 16.0,
+                      "value": 16,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "São duas camadas com 8 cubos: 16."
-                    },
-                    "representationTools": "math-board",
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "Observe e mostre sua ideia",
-                      "description": "Um bloco tem 4 cubinhos de comprimento, 2 de largura e 2 de altura, sem vazios. Quantos cubinhos há?",
-                      "width": 800,
-                      "height": 440,
-                      "elements": [
+                      "misreads": [
                         {
-                          "shape": "polygon",
-                          "points": [[180, 150], [460, 150], [560, 80], [280, 80]],
-                          "color": "blue",
-                          "outline": true
+                          "value": 8,
+                          "feedback": "8 soma as três medidas. Conte uma camada e multiplique."
                         },
                         {
-                          "shape": "polygon",
-                          "points": [[180, 150], [460, 150], [460, 330], [180, 330]],
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "polygon",
-                          "points": [[460, 150], [560, 80], [560, 260], [460, 330]],
-                          "color": "violet",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [285, 390],
-                          "text": "4",
-                          "size": 31,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [575, 190],
-                          "text": "2",
-                          "size": 31,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [100, 250],
-                          "text": "2",
-                          "size": 31,
-                          "color": "ink"
+                          "value": 40,
+                          "feedback": "Você contou os quadradinhos do lado de fora. Conte os cubinhos."
                         }
-                      ]
-                    }
+                      ],
+                      "explanation": "Uma camada tem 4 × 2 = 8 cubinhos. Com 2 camadas, são 16."
+                    },
+                    "representationTools": "math-board"
                   }
                 },
                 "learning": {
@@ -1918,8 +1229,8 @@
                     "version": 1,
                     "prompt": "Um bloco tem 5 cubinhos de comprimento, 2 de largura e 2 de altura, sem vazios. Quantos cubinhos há?",
                     "hints": [
-                      "Diferencie cubos, faces e vistas; confira o que pode ficar escondido.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Conte os cubinhos de uma camada: 5 de comprimento e 2 de largura.",
+                      "Uma camada tem 5 × 2 = 10 cubinhos. São 2 camadas: 2 × 10 = ?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1927,60 +1238,25 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 20.0,
+                      "value": 20,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "São duas camadas com 10 cubos: 20."
-                    },
-                    "representationTools": "math-board",
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "Observe e mostre sua ideia",
-                      "description": "Um bloco tem 5 cubinhos de comprimento, 2 de largura e 2 de altura, sem vazios. Quantos cubinhos há?",
-                      "width": 800,
-                      "height": 440,
-                      "elements": [
+                      "misreads": [
                         {
-                          "shape": "polygon",
-                          "points": [[180, 150], [460, 150], [560, 80], [280, 80]],
-                          "color": "blue",
-                          "outline": true
+                          "value": 10,
+                          "feedback": "10 é uma camada só. O bloco tem 2."
                         },
                         {
-                          "shape": "polygon",
-                          "points": [[180, 150], [460, 150], [460, 330], [180, 330]],
-                          "color": "teal",
-                          "outline": true
+                          "value": 9,
+                          "feedback": "9 soma as três medidas. Conte uma camada e multiplique."
                         },
                         {
-                          "shape": "polygon",
-                          "points": [[460, 150], [560, 80], [560, 260], [460, 330]],
-                          "color": "violet",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [285, 390],
-                          "text": "5",
-                          "size": 31,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [575, 190],
-                          "text": "2",
-                          "size": 31,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [100, 250],
-                          "text": "2",
-                          "size": 31,
-                          "color": "ink"
+                          "value": 48,
+                          "feedback": "Você contou os quadradinhos do lado de fora. Conte os cubinhos."
                         }
-                      ]
-                    }
+                      ],
+                      "explanation": "Uma camada tem 5 × 2 = 10 cubinhos. Com 2 camadas, são 20."
+                    },
+                    "representationTools": "math-board"
                   }
                 },
                 "learning": {
@@ -2119,8 +1395,8 @@
                     "version": 1,
                     "prompt": "Um bloco tem 6 cubinhos de comprimento, 2 de largura e 2 de altura, sem vazios. Quantos cubinhos há?",
                     "hints": [
-                      "Diferencie cubos, faces e vistas; confira o que pode ficar escondido.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Conte os cubinhos de uma camada: 6 de comprimento e 2 de largura.",
+                      "Uma camada tem 6 × 2 = 12 cubinhos. São 2 camadas: 2 × 12 = ?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2128,60 +1404,25 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 24.0,
+                      "value": 24,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "São duas camadas com 12 cubos: 24."
-                    },
-                    "representationTools": "math-board",
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "Observe e mostre sua ideia",
-                      "description": "Um bloco tem 6 cubinhos de comprimento, 2 de largura e 2 de altura, sem vazios. Quantos cubinhos há?",
-                      "width": 800,
-                      "height": 440,
-                      "elements": [
+                      "misreads": [
                         {
-                          "shape": "polygon",
-                          "points": [[180, 150], [460, 150], [560, 80], [280, 80]],
-                          "color": "blue",
-                          "outline": true
+                          "value": 12,
+                          "feedback": "12 é uma camada só. O bloco tem 2."
                         },
                         {
-                          "shape": "polygon",
-                          "points": [[180, 150], [460, 150], [460, 330], [180, 330]],
-                          "color": "teal",
-                          "outline": true
+                          "value": 10,
+                          "feedback": "10 soma as três medidas. Conte uma camada e multiplique."
                         },
                         {
-                          "shape": "polygon",
-                          "points": [[460, 150], [560, 80], [560, 260], [460, 330]],
-                          "color": "violet",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [285, 390],
-                          "text": "6",
-                          "size": 31,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [575, 190],
-                          "text": "2",
-                          "size": 31,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [100, 250],
-                          "text": "2",
-                          "size": 31,
-                          "color": "ink"
+                          "value": 56,
+                          "feedback": "Você contou os quadradinhos do lado de fora. Conte os cubinhos."
                         }
-                      ]
-                    }
+                      ],
+                      "explanation": "Uma camada tem 6 × 2 = 12 cubinhos. Com 2 camadas, são 24."
+                    },
+                    "representationTools": "math-board"
                   }
                 },
                 "learning": {
@@ -2320,8 +1561,8 @@
                     "version": 1,
                     "prompt": "Um bloco tem 2 cubinhos de comprimento, 2 de largura e 2 de altura, sem vazios. Quantos cubinhos há?",
                     "hints": [
-                      "Diferencie cubos, faces e vistas; confira o que pode ficar escondido.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Conte os cubinhos de uma camada: 2 de comprimento e 2 de largura.",
+                      "Uma camada tem 2 × 2 = 4 cubinhos. São 2 camadas: 2 × 4 = ?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2329,60 +1570,25 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 8.0,
+                      "value": 8,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "São duas camadas com 4 cubos: 8."
-                    },
-                    "representationTools": "math-board",
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "Observe e mostre sua ideia",
-                      "description": "Um bloco tem 2 cubinhos de comprimento, 2 de largura e 2 de altura, sem vazios. Quantos cubinhos há?",
-                      "width": 800,
-                      "height": 440,
-                      "elements": [
+                      "misreads": [
                         {
-                          "shape": "polygon",
-                          "points": [[180, 150], [460, 150], [560, 80], [280, 80]],
-                          "color": "blue",
-                          "outline": true
+                          "value": 4,
+                          "feedback": "4 é uma camada só. O bloco tem 2."
                         },
                         {
-                          "shape": "polygon",
-                          "points": [[180, 150], [460, 150], [460, 330], [180, 330]],
-                          "color": "teal",
-                          "outline": true
+                          "value": 6,
+                          "feedback": "6 soma as três medidas. Conte uma camada e multiplique."
                         },
                         {
-                          "shape": "polygon",
-                          "points": [[460, 150], [560, 80], [560, 260], [460, 330]],
-                          "color": "violet",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [285, 390],
-                          "text": "2",
-                          "size": 31,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [575, 190],
-                          "text": "2",
-                          "size": 31,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [100, 250],
-                          "text": "2",
-                          "size": 31,
-                          "color": "ink"
+                          "value": 24,
+                          "feedback": "Você contou os quadradinhos do lado de fora. Conte os cubinhos."
                         }
-                      ]
-                    }
+                      ],
+                      "explanation": "Uma camada tem 2 × 2 = 4 cubinhos. Com 2 camadas, são 8."
+                    },
+                    "representationTools": "math-board"
                   }
                 },
                 "learning": {
@@ -2521,8 +1727,8 @@
                     "version": 1,
                     "prompt": "Dividindo 21 por 5, qual é o resto?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Forme grupos de 5 até não dar mais. Quantas sobram?",
+                      "5 × 4 = 20. De 20 até 21 faltam quantos?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2530,10 +1736,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 1.0,
+                      "value": 1,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "21=5×4+1; 1 é menor que 5."
+                      "misreads": [
+                        {
+                          "value": 4,
+                          "feedback": "4 é a quantidade de grupos. A pergunta quer o que sobra."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "Sobrando 6, ainda dá para formar outro grupo de 5."
+                        },
+                        {
+                          "value": 0,
+                          "feedback": "5 × 4 = 20, e não 21. Alguma coisa sobra."
+                        }
+                      ],
+                      "explanation": "21 = 5 × 4 + 1. O resto é 1."
                     },
                     "representationTools": "math-board"
                   }
@@ -2674,8 +1893,8 @@
                     "version": 1,
                     "prompt": "Dividindo 31 por 6, qual é o resto?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Forme grupos de 6 até não dar mais. Quantas sobram?",
+                      "6 × 5 = 30. De 30 até 31 faltam quantos?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2683,10 +1902,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 1.0,
+                      "value": 1,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "31=6×5+1; 1 é menor que 6."
+                      "misreads": [
+                        {
+                          "value": 5,
+                          "feedback": "5 é a quantidade de grupos. A pergunta quer o que sobra."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "Sobrando 7, ainda dá para formar outro grupo de 6."
+                        },
+                        {
+                          "value": 0,
+                          "feedback": "6 × 5 = 30, e não 31. Alguma coisa sobra."
+                        }
+                      ],
+                      "explanation": "31 = 6 × 5 + 1. O resto é 1."
                     },
                     "representationTools": "math-board"
                   }
@@ -2827,8 +2059,8 @@
                     "version": 1,
                     "prompt": "Dividindo 19 por 3, qual é o resto?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Forme grupos de 3 até não dar mais. Quantas sobram?",
+                      "3 × 6 = 18. De 18 até 19 faltam quantos?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2836,10 +2068,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 1.0,
+                      "value": 1,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "19=3×6+1; 1 é menor que 3."
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "6 é a quantidade de grupos. A pergunta quer o que sobra."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "Sobrando 4, ainda dá para formar outro grupo de 3."
+                        },
+                        {
+                          "value": 0,
+                          "feedback": "3 × 6 = 18, e não 19. Alguma coisa sobra."
+                        }
+                      ],
+                      "explanation": "19 = 3 × 6 + 1. O resto é 1."
                     },
                     "representationTools": "math-board"
                   }
@@ -2980,8 +2225,8 @@
                     "version": 1,
                     "prompt": "Dividindo 9 por 4, qual é o resto?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Forme grupos de 4 até não dar mais. Quantas sobram?",
+                      "4 × 2 = 8. De 8 até 9 faltam quantos?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2989,10 +2234,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 1.0,
+                      "value": 1,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "9=4×2+1; 1 é menor que 4."
+                      "misreads": [
+                        {
+                          "value": 2,
+                          "feedback": "2 é a quantidade de grupos. A pergunta quer o que sobra."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "Sobrando 5, ainda dá para formar outro grupo de 4."
+                        },
+                        {
+                          "value": 0,
+                          "feedback": "4 × 2 = 8, e não 9. Alguma coisa sobra."
+                        }
+                      ],
+                      "explanation": "9 = 4 × 2 + 1. O resto é 1."
                     },
                     "representationTools": "math-board"
                   }
@@ -3133,8 +2391,8 @@
                     "version": 1,
                     "prompt": "Qual é o máximo divisor comum de 24 e 36?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Liste os números que dividem 24 sem sobra. Quais deles também dividem 36?",
+                      "1, 2, 3, 4, 6, 8, 12, 24 dividem 24. Teste cada um em 36, começando pelo maior."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3142,10 +2400,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 12.0,
+                      "value": 12,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "24=2×12; 36=3×12; como 2 e 3 são coprimos, o MDC é 12."
+                      "misreads": [
+                        {
+                          "value": 72,
+                          "feedback": "72 é múltiplo dos dois. O máximo divisor comum cabe dentro dos dois."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 divide os dois números, mas existe um maior."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "4 divide os dois números, mas existe um maior."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "3 divide os dois números, mas existe um maior."
+                        },
+                        {
+                          "value": 2,
+                          "feedback": "2 divide os dois números, mas existe um maior."
+                        }
+                      ],
+                      "explanation": "24 = 2 × 12 e 36 = 3 × 12. Nenhum número maior que 12 divide os dois. O máximo divisor comum (MDC) é 12."
                     },
                     "representationTools": "math-board"
                   }
@@ -3286,8 +2565,8 @@
                     "version": 1,
                     "prompt": "Qual é o máximo divisor comum de 30 e 45?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Liste os números que dividem 30 sem sobra. Quais deles também dividem 45?",
+                      "1, 2, 3, 5, 6, 10, 15, 30 dividem 30. Teste cada um em 45, começando pelo maior."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3295,10 +2574,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 15.0,
+                      "value": 15,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "30=2×15; 45=3×15; como 2 e 3 são coprimos, o MDC é 15."
+                      "misreads": [
+                        {
+                          "value": 90,
+                          "feedback": "90 é múltiplo dos dois. O máximo divisor comum cabe dentro dos dois."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "5 divide os dois números, mas existe um maior."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "3 divide os dois números, mas existe um maior."
+                        },
+                        {
+                          "value": 1,
+                          "feedback": "1 divide qualquer número. Procure um maior."
+                        }
+                      ],
+                      "explanation": "30 = 2 × 15 e 45 = 3 × 15. Nenhum número maior que 15 divide os dois. O máximo divisor comum (MDC) é 15."
                     },
                     "representationTools": "math-board"
                   }
@@ -3439,8 +2735,8 @@
                     "version": 1,
                     "prompt": "Qual é o máximo divisor comum de 36 e 54?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Liste os números que dividem 36 sem sobra. Quais deles também dividem 54?",
+                      "1, 2, 3, 4, 6, 9, 12, 18, 36 dividem 36. Teste cada um em 54, começando pelo maior."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3448,10 +2744,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 18.0,
+                      "value": 18,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "36=2×18; 54=3×18; como 2 e 3 são coprimos, o MDC é 18."
+                      "misreads": [
+                        {
+                          "value": 108,
+                          "feedback": "108 é múltiplo dos dois. O máximo divisor comum cabe dentro dos dois."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "9 divide os dois números, mas existe um maior."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 divide os dois números, mas existe um maior."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "3 divide os dois números, mas existe um maior."
+                        },
+                        {
+                          "value": 2,
+                          "feedback": "2 divide os dois números, mas existe um maior."
+                        }
+                      ],
+                      "explanation": "36 = 2 × 18 e 54 = 3 × 18. Nenhum número maior que 18 divide os dois. O máximo divisor comum (MDC) é 18."
                     },
                     "representationTools": "math-board"
                   }
@@ -3592,8 +2909,8 @@
                     "version": 1,
                     "prompt": "Qual é o máximo divisor comum de 12 e 18?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Liste os números que dividem 12 sem sobra. Quais deles também dividem 18?",
+                      "1, 2, 3, 4, 6, 12 dividem 12. Teste cada um em 18, começando pelo maior."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3601,10 +2918,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 6.0,
+                      "value": 6,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "12=2×6; 18=3×6; como 2 e 3 são coprimos, o MDC é 6."
+                      "misreads": [
+                        {
+                          "value": 36,
+                          "feedback": "36 é múltiplo dos dois. O máximo divisor comum cabe dentro dos dois."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "3 divide os dois números, mas existe um maior."
+                        },
+                        {
+                          "value": 2,
+                          "feedback": "2 divide os dois números, mas existe um maior."
+                        },
+                        {
+                          "value": 1,
+                          "feedback": "1 divide qualquer número. Procure um maior."
+                        }
+                      ],
+                      "explanation": "12 = 2 × 6 e 18 = 3 × 6. Nenhum número maior que 6 divide os dois. O máximo divisor comum (MDC) é 6."
                     },
                     "representationTools": "math-board"
                   }
@@ -3745,8 +3079,8 @@
                     "version": 1,
                     "prompt": "Qual é o resto de 13 na divisão por 2?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Forme pares com 13 peças. Sobra alguma sem par?",
+                      "6 pares usam 12 peças. De 12 até 13 falta quanto?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3754,10 +3088,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 1.0,
+                      "value": 1,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Um número ímpar deixa resto um ao ser repartido em pares."
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "6 é a quantidade de pares. A pergunta quer o que sobra."
+                        },
+                        {
+                          "value": 0,
+                          "feedback": "Resto 0 é dos números pares. 13 é ímpar."
+                        },
+                        {
+                          "value": 2,
+                          "feedback": "Se sobram 2, dá para formar mais um par."
+                        }
+                      ],
+                      "explanation": "13 = 2 × 6 + 1. O resto é 1, porque 13 é ímpar."
                     },
                     "representationTools": "math-board"
                   }
@@ -3898,8 +3245,8 @@
                     "version": 1,
                     "prompt": "Qual é o resto de 15 na divisão por 2?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Forme pares com 15 peças. Sobra alguma sem par?",
+                      "7 pares usam 14 peças. De 14 até 15 falta quanto?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3907,10 +3254,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 1.0,
+                      "value": 1,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Um número ímpar deixa resto um ao ser repartido em pares."
+                      "misreads": [
+                        {
+                          "value": 7,
+                          "feedback": "7 é a quantidade de pares. A pergunta quer o que sobra."
+                        },
+                        {
+                          "value": 0,
+                          "feedback": "Resto 0 é dos números pares. 15 é ímpar."
+                        },
+                        {
+                          "value": 2,
+                          "feedback": "Se sobram 2, dá para formar mais um par."
+                        }
+                      ],
+                      "explanation": "15 = 2 × 7 + 1. O resto é 1, porque 15 é ímpar."
                     },
                     "representationTools": "math-board"
                   }
@@ -4051,8 +3411,8 @@
                     "version": 1,
                     "prompt": "Qual é o resto de 17 na divisão por 2?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Forme pares com 17 peças. Sobra alguma sem par?",
+                      "8 pares usam 16 peças. De 16 até 17 falta quanto?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4060,10 +3420,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 1.0,
+                      "value": 1,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Um número ímpar deixa resto um ao ser repartido em pares."
+                      "misreads": [
+                        {
+                          "value": 8,
+                          "feedback": "8 é a quantidade de pares. A pergunta quer o que sobra."
+                        },
+                        {
+                          "value": 0,
+                          "feedback": "Resto 0 é dos números pares. 17 é ímpar."
+                        },
+                        {
+                          "value": 2,
+                          "feedback": "Se sobram 2, dá para formar mais um par."
+                        }
+                      ],
+                      "explanation": "17 = 2 × 8 + 1. O resto é 1, porque 17 é ímpar."
                     },
                     "representationTools": "math-board"
                   }
@@ -4204,8 +3577,8 @@
                     "version": 1,
                     "prompt": "Qual é o resto de 9 na divisão por 2?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Forme pares com 9 peças. Sobra alguma sem par?",
+                      "4 pares usam 8 peças. De 8 até 9 falta quanto?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4213,10 +3586,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 1.0,
+                      "value": 1,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Um número ímpar deixa resto um ao ser repartido em pares."
+                      "misreads": [
+                        {
+                          "value": 4,
+                          "feedback": "4 é a quantidade de pares. A pergunta quer o que sobra."
+                        },
+                        {
+                          "value": 0,
+                          "feedback": "Resto 0 é dos números pares. 9 é ímpar."
+                        },
+                        {
+                          "value": 2,
+                          "feedback": "Se sobram 2, dá para formar mais um par."
+                        }
+                      ],
+                      "explanation": "9 = 2 × 4 + 1. O resto é 1, porque 9 é ímpar."
                     },
                     "representationTools": "math-board"
                   }
@@ -4355,10 +3741,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Você distribui 5 peças em 4 caixas. Qual é a menor quantidade que alguma caixa certamente terá, ou mais?",
+                    "prompt": "Você guarda 5 peças em 4 caixas, do jeito que quiser. Uma das caixas sempre fica com pelo menos quantas peças?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Tente deixar todas as caixas com o menor número de peças. Ponha uma em cada.",
+                      "Com 1 em cada caixa, cabem só 4 peças. Para onde vai a peça 5?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4366,10 +3752,19 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 2.0,
+                      "value": 2,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Se cada caixa tivesse no máximo uma, só caberiam 4 peças."
+                      "misreads": [
+                        {
+                          "value": 1,
+                          "feedback": "1 é a peça que sobrou. Ela entra numa caixa que já tem outra."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "5 numa caixa só pode acontecer, mas não acontece sempre."
+                        }
+                      ],
+                      "explanation": "Com 1 em cada caixa cabem só 4 peças. A peça que falta entra numa caixa que já tem 1. Alguma caixa fica com pelo menos 2."
                     },
                     "representationTools": "math-board"
                   }
@@ -4508,10 +3903,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Você distribui 6 peças em 5 caixas. Qual é a menor quantidade que alguma caixa certamente terá, ou mais?",
+                    "prompt": "Você guarda 6 peças em 5 caixas, do jeito que quiser. Uma das caixas sempre fica com pelo menos quantas peças?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Tente deixar todas as caixas com o menor número de peças. Ponha uma em cada.",
+                      "Com 1 em cada caixa, cabem só 5 peças. Para onde vai a peça 6?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4519,10 +3914,19 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 2.0,
+                      "value": 2,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Se cada caixa tivesse no máximo uma, só caberiam 5 peças."
+                      "misreads": [
+                        {
+                          "value": 1,
+                          "feedback": "1 é a peça que sobrou. Ela entra numa caixa que já tem outra."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 numa caixa só pode acontecer, mas não acontece sempre."
+                        }
+                      ],
+                      "explanation": "Com 1 em cada caixa cabem só 5 peças. A peça que falta entra numa caixa que já tem 1. Alguma caixa fica com pelo menos 2."
                     },
                     "representationTools": "math-board"
                   }
@@ -4661,10 +4065,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Você distribui 7 peças em 6 caixas. Qual é a menor quantidade que alguma caixa certamente terá, ou mais?",
+                    "prompt": "Você guarda 7 peças em 6 caixas, do jeito que quiser. Uma das caixas sempre fica com pelo menos quantas peças?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Tente deixar todas as caixas com o menor número de peças. Ponha uma em cada.",
+                      "Com 1 em cada caixa, cabem só 6 peças. Para onde vai a peça 7?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4672,10 +4076,19 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 2.0,
+                      "value": 2,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Se cada caixa tivesse no máximo uma, só caberiam 6 peças."
+                      "misreads": [
+                        {
+                          "value": 1,
+                          "feedback": "1 é a peça que sobrou. Ela entra numa caixa que já tem outra."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "7 numa caixa só pode acontecer, mas não acontece sempre."
+                        }
+                      ],
+                      "explanation": "Com 1 em cada caixa cabem só 6 peças. A peça que falta entra numa caixa que já tem 1. Alguma caixa fica com pelo menos 2."
                     },
                     "representationTools": "math-board"
                   }
@@ -4814,10 +4227,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Você distribui 3 peças em 2 caixas. Qual é a menor quantidade que alguma caixa certamente terá, ou mais?",
+                    "prompt": "Você guarda 3 peças em 2 caixas, do jeito que quiser. Uma das caixas sempre fica com pelo menos quantas peças?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Tente deixar todas as caixas com o menor número de peças. Ponha uma em cada.",
+                      "Com 1 em cada caixa, cabem só 2 peças. Para onde vai a peça 3?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4825,10 +4238,19 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 2.0,
+                      "value": 2,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Se cada caixa tivesse no máximo uma, só caberiam 2 peças."
+                      "misreads": [
+                        {
+                          "value": 1,
+                          "feedback": "1 é a peça que sobrou. Ela entra numa caixa que já tem outra."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "3 numa caixa só pode acontecer, mas não acontece sempre."
+                        }
+                      ],
+                      "explanation": "Com 1 em cada caixa cabem só 2 peças. A peça que falta entra numa caixa que já tem 1. Alguma caixa fica com pelo menos 2."
                     },
                     "representationTools": "math-board"
                   }
@@ -4969,8 +4391,8 @@
                     "version": 1,
                     "prompt": "Resolva 3x+4=19.",
                     "hints": [
-                      "Diga o domínio e substitua a resposta nas condições originais.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "3x quer dizer 3 vezes x. Tire 4 dos dois lados da balança.",
+                      "19 − 4 = 15. Então 3x = 15. Divida por 3."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4978,10 +4400,19 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 5.0,
+                      "value": 5,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "3x=15; x=5. Conferir na equação inicial."
+                      "misreads": [
+                        {
+                          "value": 15,
+                          "feedback": "15 é 3x, três vezes o valor. Falta dividir por 3."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "3x é 3 vezes x. Para desfazer, divida por 3, não tire 3."
+                        }
+                      ],
+                      "explanation": "19 − 4 = 15 e 15 ÷ 3 = 5. Conferindo, 3 × 5 + 4 = 19."
                     },
                     "representationTools": "math-board"
                   }
@@ -5122,8 +4553,8 @@
                     "version": 1,
                     "prompt": "Resolva 3x+5=23.",
                     "hints": [
-                      "Diga o domínio e substitua a resposta nas condições originais.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "3x quer dizer 3 vezes x. Tire 5 dos dois lados da balança.",
+                      "23 − 5 = 18. Então 3x = 18. Divida por 3."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5131,10 +4562,19 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 6.0,
+                      "value": 6,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "3x=18; x=6. Conferir na equação inicial."
+                      "misreads": [
+                        {
+                          "value": 18,
+                          "feedback": "18 é 3x, três vezes o valor. Falta dividir por 3."
+                        },
+                        {
+                          "value": 15,
+                          "feedback": "3x é 3 vezes x. Para desfazer, divida por 3, não tire 3."
+                        }
+                      ],
+                      "explanation": "23 − 5 = 18 e 18 ÷ 3 = 6. Conferindo, 3 × 6 + 5 = 23."
                     },
                     "representationTools": "math-board"
                   }
@@ -5275,8 +4715,8 @@
                     "version": 1,
                     "prompt": "Resolva 3x+6=15.",
                     "hints": [
-                      "Diga o domínio e substitua a resposta nas condições originais.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "3x quer dizer 3 vezes x. Tire 6 dos dois lados da balança.",
+                      "15 − 6 = 9. Então 3x = 9. Divida por 3."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5284,10 +4724,19 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 3.0,
+                      "value": 3,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "3x=9; x=3. Conferir na equação inicial."
+                      "misreads": [
+                        {
+                          "value": 9,
+                          "feedback": "9 é 3x, três vezes o valor. Falta dividir por 3."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "3x é 3 vezes x. Para desfazer, divida por 3, não tire 3."
+                        }
+                      ],
+                      "explanation": "15 − 6 = 9 e 9 ÷ 3 = 3. Conferindo, 3 × 3 + 6 = 15."
                     },
                     "representationTools": "math-board"
                   }
@@ -5428,8 +4877,8 @@
                     "version": 1,
                     "prompt": "Resolva 3x+2=14.",
                     "hints": [
-                      "Diga o domínio e substitua a resposta nas condições originais.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "3x quer dizer 3 vezes x. Tire 2 dos dois lados da balança.",
+                      "14 − 2 = 12. Então 3x = 12. Divida por 3."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5437,10 +4886,19 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 4.0,
+                      "value": 4,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "3x=12; x=4. Conferir na equação inicial."
+                      "misreads": [
+                        {
+                          "value": 12,
+                          "feedback": "12 é 3x, três vezes o valor. Falta dividir por 3."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "3x é 3 vezes x. Para desfazer, divida por 3, não tire 3."
+                        }
+                      ],
+                      "explanation": "14 − 2 = 12 e 12 ÷ 3 = 4. Conferindo, 3 × 4 + 2 = 14."
                     },
                     "representationTools": "math-board"
                   }
@@ -5581,8 +5039,8 @@
                     "version": 1,
                     "prompt": "Quanto vale 2 elevado a 4?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "2 elevado a 4 é 2 × 2 × 2 × 2. Multiplique dois por vez.",
+                      "2 elevado a 3 é 8. Dobre: 2 × 8 = ?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5590,10 +5048,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 16.0,
+                      "value": 16,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Multiplique 4 fatores iguais a dois: 16."
+                      "misreads": [
+                        {
+                          "value": 8,
+                          "feedback": "8 é 2 elevado a 3. Falta multiplicar por 2 mais uma vez."
+                        },
+                        {
+                          "value": 32,
+                          "feedback": "32 é 2 elevado a 5. Você multiplicou uma vez a mais."
+                        },
+                        {
+                          "value": 24,
+                          "feedback": "O número pequeno não fica ao lado. Ele diz quantas vezes o 2 se repete."
+                        }
+                      ],
+                      "explanation": "2 × 2 × 2 × 2 = 16."
                     },
                     "representationTools": "math-board"
                   }
@@ -5734,8 +5205,8 @@
                     "version": 1,
                     "prompt": "Quanto vale 2 elevado a 5?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "2 elevado a 5 é 2 × 2 × 2 × 2 × 2. Multiplique dois por vez.",
+                      "2 elevado a 4 é 16. Dobre: 2 × 16 = ?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5743,10 +5214,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 32.0,
+                      "value": 32,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Multiplique 5 fatores iguais a dois: 32."
+                      "misreads": [
+                        {
+                          "value": 10,
+                          "feedback": "10 é 2 × 5. Aqui o 2 é multiplicado por ele mesmo."
+                        },
+                        {
+                          "value": 25,
+                          "feedback": "O número pequeno não fica ao lado. Ele diz quantas vezes o 2 se repete."
+                        },
+                        {
+                          "value": 16,
+                          "feedback": "16 é 2 elevado a 4. Falta multiplicar por 2 mais uma vez."
+                        },
+                        {
+                          "value": 64,
+                          "feedback": "64 é 2 elevado a 6. Você multiplicou uma vez a mais."
+                        }
+                      ],
+                      "explanation": "2 × 2 × 2 × 2 × 2 = 32."
                     },
                     "representationTools": "math-board"
                   }
@@ -5887,8 +5375,8 @@
                     "version": 1,
                     "prompt": "Quanto vale 2 elevado a 6?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "2 elevado a 6 é 2 × 2 × 2 × 2 × 2 × 2. Multiplique dois por vez.",
+                      "2 elevado a 5 é 32. Dobre: 2 × 32 = ?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5896,10 +5384,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 64.0,
+                      "value": 64,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Multiplique 6 fatores iguais a dois: 64."
+                      "misreads": [
+                        {
+                          "value": 12,
+                          "feedback": "12 é 2 × 6. Aqui o 2 é multiplicado por ele mesmo."
+                        },
+                        {
+                          "value": 36,
+                          "feedback": "36 é 6 × 6. O número que se repete é o 2."
+                        },
+                        {
+                          "value": 32,
+                          "feedback": "32 é 2 elevado a 5. Falta multiplicar por 2 mais uma vez."
+                        },
+                        {
+                          "value": 128,
+                          "feedback": "128 é 2 elevado a 7. Você multiplicou uma vez a mais."
+                        },
+                        {
+                          "value": 26,
+                          "feedback": "O número pequeno não fica ao lado. Ele diz quantas vezes o 2 se repete."
+                        }
+                      ],
+                      "explanation": "2 × 2 × 2 × 2 × 2 × 2 = 64."
                     },
                     "representationTools": "math-board"
                   }
@@ -6039,20 +5548,30 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Quanto vale 2 elevado a 2?",
-                    "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
-                    ],
+                    "hints": ["2 elevado a 2 é 2 × 2. Multiplique dois por vez.", "2 × 2 = ?"],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 4.0,
+                      "value": 4,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Multiplique 2 fatores iguais a dois: 4."
+                      "misreads": [
+                        {
+                          "value": 2,
+                          "feedback": "2 é 2 elevado a 1. Falta multiplicar por 2 mais uma vez."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "8 é 2 elevado a 3. Você multiplicou uma vez a mais."
+                        },
+                        {
+                          "value": 22,
+                          "feedback": "O número pequeno não fica ao lado. Ele diz quantas vezes o 2 se repete."
+                        }
+                      ],
+                      "explanation": "2 × 2 = 4. Aqui a potência é igual a 2 + 2, mas isso só acontece com o 2 elevado a 2."
                     },
                     "representationTools": "math-board"
                   }
@@ -6191,62 +5710,44 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um triângulo tem ângulos de 34° e 56°. Quanto mede o terceiro?",
+                    "prompt": "Um triângulo tem ângulos de 34° e 71°. Quanto mede o terceiro?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Os três ângulos de um triângulo somam 180°. Some os dois que você já tem.",
+                      "34 + 71 = 105. Agora 180 − 105 = ?"
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"],
-                      "unit": {
-                        "symbol": "graus"
-                      }
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 90.0,
+                      "value": 75,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "A soma dos dois é 90°; 180°−90°=90°."
-                    },
-                    "representationTools": "math-board",
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "Observe e mostre sua ideia",
-                      "description": "Um triângulo tem ângulos de 34° e 56°. Quanto mede o terceiro?",
-                      "width": 800,
-                      "height": 440,
-                      "elements": [
+                      "misreads": [
                         {
-                          "shape": "polygon",
-                          "points": [[120, 335], [650, 335], [500, 70]],
-                          "color": "teal",
-                          "outline": true
+                          "value": 105,
+                          "feedback": "105° é a soma dos dois ângulos. Quanto falta para 180°?"
                         },
                         {
-                          "shape": "text",
-                          "origin": [165, 310],
-                          "text": "34°",
-                          "size": 30,
-                          "color": "ink"
+                          "value": 255,
+                          "feedback": "Você usou 360°. Os ângulos do triângulo somam 180°."
                         },
                         {
-                          "shape": "text",
-                          "origin": [545, 310],
-                          "text": "56°",
-                          "size": 30,
-                          "color": "ink"
+                          "value": 146,
+                          "feedback": "Falta tirar também o ângulo de 71°."
                         },
                         {
-                          "shape": "text",
-                          "origin": [480, 125],
-                          "text": "?",
-                          "size": 35,
-                          "color": "ink"
+                          "value": 109,
+                          "feedback": "Falta tirar também o ângulo de 34°."
+                        },
+                        {
+                          "value": 90,
+                          "feedback": "90° é um ângulo reto. Faça a conta com os 180°."
                         }
-                      ]
-                    }
+                      ],
+                      "explanation": "34 + 71 = 105 e 180 − 105 = 75. O terceiro ângulo mede 75°."
+                    },
+                    "representationTools": "math-board"
                   }
                 },
                 "learning": {

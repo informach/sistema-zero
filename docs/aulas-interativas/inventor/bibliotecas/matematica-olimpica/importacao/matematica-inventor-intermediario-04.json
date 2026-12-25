@@ -85,10 +85,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "De um retângulo 5 por 6, retira-se um retângulo 3 por 2, sem sobreposição adicional. Qual área sobra?",
+                    "prompt": "De uma placa de 5 por 6 quadradinhos foi cortado um pedaço de 3 por 2. Quantos quadradinhos sobraram?",
                     "hints": [
-                      "Marque a superfície contada e explique a unidade quadrada.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Calcule a placa inteira e o pedaço cortado.",
+                      "5 × 6 = 30 e 3 × 2 = 6. Agora tire."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -96,10 +96,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 24.0,
+                      "value": 24,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Área total 30, menos 6: 24."
+                      "misreads": [
+                        {
+                          "value": 30,
+                          "feedback": "30 é a placa inteira. Falta tirar o pedaço cortado."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 é o pedaço cortado. A pergunta quer o que sobrou."
+                        },
+                        {
+                          "value": 36,
+                          "feedback": "Você somou o pedaço. Ele saiu da placa."
+                        },
+                        {
+                          "value": 25,
+                          "feedback": "Você tirou 3 + 2. O pedaço tem 3 × 2 quadradinhos."
+                        },
+                        {
+                          "value": 22,
+                          "feedback": "Essa é a volta da placa. A área é o que está dentro."
+                        }
+                      ],
+                      "explanation": "5 × 6 = 30 e 3 × 2 = 6. 30 − 6 = 24."
                     },
                     "representationTools": "math-board"
                   }
@@ -238,173 +259,41 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma construção tem três colunas de alturas 4, 5 e 6, todas apoiadas na mesa e completas. Quantos cubinhos há?",
-                    "hints": [
-                      "Diferencie cubos, faces e vistas; confira o que pode ficar escondido.",
-                      "Procure a relação que permanece ou organize os casos."
-                    ],
+                    "prompt": "Uma construção tem três colunas de cubinhos, com alturas 4, 5 e 6. Quantos cubinhos há ao todo?",
+                    "hints": ["Conte os cubinhos de uma coluna de cada vez.", "4 + 5 + 6 = ?"],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 15.0,
+                      "value": 15,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Somando as alturas: 4+5+6=15."
-                    },
-                    "representationTools": "math-board",
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "Observe e mostre sua ideia",
-                      "description": "Uma construção tem três colunas de alturas 4, 5 e 6, todas apoiadas na mesa e completas. Quantos cubinhos há?",
-                      "width": 800,
-                      "height": 440,
-                      "elements": [
+                      "misreads": [
                         {
-                          "shape": "rect",
-                          "origin": [140, 310],
-                          "width": 80,
-                          "height": 40,
-                          "color": "teal",
-                          "outline": true
+                          "value": 120,
+                          "feedback": "Você multiplicou as alturas. São três colunas separadas: some."
                         },
                         {
-                          "shape": "rect",
-                          "origin": [140, 270],
-                          "width": 80,
-                          "height": 40,
-                          "color": "teal",
-                          "outline": true
+                          "value": 6,
+                          "feedback": "6 é só a coluna mais alta."
                         },
                         {
-                          "shape": "rect",
-                          "origin": [140, 230],
-                          "width": 80,
-                          "height": 40,
-                          "color": "teal",
-                          "outline": true
+                          "value": 9,
+                          "feedback": "Falta a coluna de altura 6."
                         },
                         {
-                          "shape": "rect",
-                          "origin": [140, 190],
-                          "width": 80,
-                          "height": 40,
-                          "color": "teal",
-                          "outline": true
+                          "value": 11,
+                          "feedback": "Falta a coluna de altura 4."
                         },
                         {
-                          "shape": "text",
-                          "origin": [165, 405],
-                          "text": "4",
-                          "size": 28,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [360, 310],
-                          "width": 80,
-                          "height": 40,
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [360, 270],
-                          "width": 80,
-                          "height": 40,
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [360, 230],
-                          "width": 80,
-                          "height": 40,
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [360, 190],
-                          "width": 80,
-                          "height": 40,
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [360, 150],
-                          "width": 80,
-                          "height": 40,
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [385, 405],
-                          "text": "5",
-                          "size": 28,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [580, 310],
-                          "width": 80,
-                          "height": 40,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [580, 270],
-                          "width": 80,
-                          "height": 40,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [580, 230],
-                          "width": 80,
-                          "height": 40,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [580, 190],
-                          "width": 80,
-                          "height": 40,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [580, 150],
-                          "width": 80,
-                          "height": 40,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [580, 110],
-                          "width": 80,
-                          "height": 40,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [605, 405],
-                          "text": "6",
-                          "size": 28,
-                          "color": "ink"
+                          "value": 10,
+                          "feedback": "Falta a coluna de altura 5."
                         }
-                      ]
-                    }
+                      ],
+                      "explanation": "4 + 5 + 6 = 15 cubinhos."
+                    },
+                    "representationTools": "math-board"
                   }
                 },
                 "learning": {
@@ -541,197 +430,41 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma construção tem três colunas de alturas 5, 6 e 7, todas apoiadas na mesa e completas. Quantos cubinhos há?",
-                    "hints": [
-                      "Diferencie cubos, faces e vistas; confira o que pode ficar escondido.",
-                      "Procure a relação que permanece ou organize os casos."
-                    ],
+                    "prompt": "Uma construção tem três colunas de cubinhos, com alturas 5, 6 e 7. Quantos cubinhos há ao todo?",
+                    "hints": ["Conte os cubinhos de uma coluna de cada vez.", "5 + 6 + 7 = ?"],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 18.0,
+                      "value": 18,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Somando as alturas: 5+6+7=18."
-                    },
-                    "representationTools": "math-board",
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "Observe e mostre sua ideia",
-                      "description": "Uma construção tem três colunas de alturas 5, 6 e 7, todas apoiadas na mesa e completas. Quantos cubinhos há?",
-                      "width": 800,
-                      "height": 440,
-                      "elements": [
+                      "misreads": [
                         {
-                          "shape": "rect",
-                          "origin": [140, 312.85714285714283],
-                          "width": 80,
-                          "height": 37.142857142857146,
-                          "color": "teal",
-                          "outline": true
+                          "value": 210,
+                          "feedback": "Você multiplicou as alturas. São três colunas separadas: some."
                         },
                         {
-                          "shape": "rect",
-                          "origin": [140, 275.7142857142857],
-                          "width": 80,
-                          "height": 37.142857142857146,
-                          "color": "teal",
-                          "outline": true
+                          "value": 7,
+                          "feedback": "7 é só a coluna mais alta."
                         },
                         {
-                          "shape": "rect",
-                          "origin": [140, 238.57142857142856],
-                          "width": 80,
-                          "height": 37.142857142857146,
-                          "color": "teal",
-                          "outline": true
+                          "value": 11,
+                          "feedback": "Falta a coluna de altura 7."
                         },
                         {
-                          "shape": "rect",
-                          "origin": [140, 201.42857142857142],
-                          "width": 80,
-                          "height": 37.142857142857146,
-                          "color": "teal",
-                          "outline": true
+                          "value": 13,
+                          "feedback": "Falta a coluna de altura 5."
                         },
                         {
-                          "shape": "rect",
-                          "origin": [140, 164.28571428571428],
-                          "width": 80,
-                          "height": 37.142857142857146,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [165, 405],
-                          "text": "5",
-                          "size": 28,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [360, 312.85714285714283],
-                          "width": 80,
-                          "height": 37.142857142857146,
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [360, 275.7142857142857],
-                          "width": 80,
-                          "height": 37.142857142857146,
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [360, 238.57142857142856],
-                          "width": 80,
-                          "height": 37.142857142857146,
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [360, 201.42857142857142],
-                          "width": 80,
-                          "height": 37.142857142857146,
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [360, 164.28571428571428],
-                          "width": 80,
-                          "height": 37.142857142857146,
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [360, 127.14285714285711],
-                          "width": 80,
-                          "height": 37.142857142857146,
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [385, 405],
-                          "text": "6",
-                          "size": 28,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [580, 312.85714285714283],
-                          "width": 80,
-                          "height": 37.142857142857146,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [580, 275.7142857142857],
-                          "width": 80,
-                          "height": 37.142857142857146,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [580, 238.57142857142856],
-                          "width": 80,
-                          "height": 37.142857142857146,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [580, 201.42857142857142],
-                          "width": 80,
-                          "height": 37.142857142857146,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [580, 164.28571428571428],
-                          "width": 80,
-                          "height": 37.142857142857146,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [580, 127.14285714285711],
-                          "width": 80,
-                          "height": 37.142857142857146,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [580, 90.0],
-                          "width": 80,
-                          "height": 37.142857142857146,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [605, 405],
-                          "text": "7",
-                          "size": 28,
-                          "color": "ink"
+                          "value": 12,
+                          "feedback": "Falta a coluna de altura 6."
                         }
-                      ]
-                    }
+                      ],
+                      "explanation": "5 + 6 + 7 = 18 cubinhos."
+                    },
+                    "representationTools": "math-board"
                   }
                 },
                 "learning": {
@@ -868,221 +601,41 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma construção tem três colunas de alturas 6, 7 e 8, todas apoiadas na mesa e completas. Quantos cubinhos há?",
-                    "hints": [
-                      "Diferencie cubos, faces e vistas; confira o que pode ficar escondido.",
-                      "Procure a relação que permanece ou organize os casos."
-                    ],
+                    "prompt": "Uma construção tem três colunas de cubinhos, com alturas 6, 7 e 8. Quantos cubinhos há ao todo?",
+                    "hints": ["Conte os cubinhos de uma coluna de cada vez.", "6 + 7 + 8 = ?"],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 21.0,
+                      "value": 21,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Somando as alturas: 6+7+8=21."
-                    },
-                    "representationTools": "math-board",
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "Observe e mostre sua ideia",
-                      "description": "Uma construção tem três colunas de alturas 6, 7 e 8, todas apoiadas na mesa e completas. Quantos cubinhos há?",
-                      "width": 800,
-                      "height": 440,
-                      "elements": [
+                      "misreads": [
                         {
-                          "shape": "rect",
-                          "origin": [140, 317.5],
-                          "width": 80,
-                          "height": 32.5,
-                          "color": "teal",
-                          "outline": true
+                          "value": 336,
+                          "feedback": "Você multiplicou as alturas. São três colunas separadas: some."
                         },
                         {
-                          "shape": "rect",
-                          "origin": [140, 285.0],
-                          "width": 80,
-                          "height": 32.5,
-                          "color": "teal",
-                          "outline": true
+                          "value": 8,
+                          "feedback": "8 é só a coluna mais alta."
                         },
                         {
-                          "shape": "rect",
-                          "origin": [140, 252.5],
-                          "width": 80,
-                          "height": 32.5,
-                          "color": "teal",
-                          "outline": true
+                          "value": 13,
+                          "feedback": "Falta a coluna de altura 8."
                         },
                         {
-                          "shape": "rect",
-                          "origin": [140, 220.0],
-                          "width": 80,
-                          "height": 32.5,
-                          "color": "teal",
-                          "outline": true
+                          "value": 15,
+                          "feedback": "Falta a coluna de altura 6."
                         },
                         {
-                          "shape": "rect",
-                          "origin": [140, 187.5],
-                          "width": 80,
-                          "height": 32.5,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [140, 155.0],
-                          "width": 80,
-                          "height": 32.5,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [165, 405],
-                          "text": "6",
-                          "size": 28,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [360, 317.5],
-                          "width": 80,
-                          "height": 32.5,
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [360, 285.0],
-                          "width": 80,
-                          "height": 32.5,
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [360, 252.5],
-                          "width": 80,
-                          "height": 32.5,
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [360, 220.0],
-                          "width": 80,
-                          "height": 32.5,
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [360, 187.5],
-                          "width": 80,
-                          "height": 32.5,
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [360, 155.0],
-                          "width": 80,
-                          "height": 32.5,
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [360, 122.5],
-                          "width": 80,
-                          "height": 32.5,
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [385, 405],
-                          "text": "7",
-                          "size": 28,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [580, 317.5],
-                          "width": 80,
-                          "height": 32.5,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [580, 285.0],
-                          "width": 80,
-                          "height": 32.5,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [580, 252.5],
-                          "width": 80,
-                          "height": 32.5,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [580, 220.0],
-                          "width": 80,
-                          "height": 32.5,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [580, 187.5],
-                          "width": 80,
-                          "height": 32.5,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [580, 155.0],
-                          "width": 80,
-                          "height": 32.5,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [580, 122.5],
-                          "width": 80,
-                          "height": 32.5,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [580, 90.0],
-                          "width": 80,
-                          "height": 32.5,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [605, 405],
-                          "text": "8",
-                          "size": 28,
-                          "color": "ink"
+                          "value": 14,
+                          "feedback": "Falta a coluna de altura 7."
                         }
-                      ]
-                    }
+                      ],
+                      "explanation": "6 + 7 + 8 = 21 cubinhos."
+                    },
+                    "representationTools": "math-board"
                   }
                 },
                 "learning": {
@@ -1219,125 +772,41 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma construção tem três colunas de alturas 2, 3 e 4, todas apoiadas na mesa e completas. Quantos cubinhos há?",
-                    "hints": [
-                      "Diferencie cubos, faces e vistas; confira o que pode ficar escondido.",
-                      "Procure a relação que permanece ou organize os casos."
-                    ],
+                    "prompt": "Uma construção tem três colunas de cubinhos, com alturas 2, 3 e 4. Quantos cubinhos há ao todo?",
+                    "hints": ["Conte os cubinhos de uma coluna de cada vez.", "2 + 3 + 4 = ?"],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 9.0,
+                      "value": 9,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Somando as alturas: 2+3+4=9."
-                    },
-                    "representationTools": "math-board",
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "Observe e mostre sua ideia",
-                      "description": "Uma construção tem três colunas de alturas 2, 3 e 4, todas apoiadas na mesa e completas. Quantos cubinhos há?",
-                      "width": 800,
-                      "height": 440,
-                      "elements": [
+                      "misreads": [
                         {
-                          "shape": "rect",
-                          "origin": [140, 310],
-                          "width": 80,
-                          "height": 40,
-                          "color": "teal",
-                          "outline": true
+                          "value": 24,
+                          "feedback": "Você multiplicou as alturas. São três colunas separadas: some."
                         },
                         {
-                          "shape": "rect",
-                          "origin": [140, 270],
-                          "width": 80,
-                          "height": 40,
-                          "color": "teal",
-                          "outline": true
+                          "value": 4,
+                          "feedback": "4 é só a coluna mais alta."
                         },
                         {
-                          "shape": "text",
-                          "origin": [165, 405],
-                          "text": "2",
-                          "size": 28,
-                          "color": "ink"
+                          "value": 5,
+                          "feedback": "Falta a coluna de altura 4."
                         },
                         {
-                          "shape": "rect",
-                          "origin": [360, 310],
-                          "width": 80,
-                          "height": 40,
-                          "color": "blue",
-                          "outline": true
+                          "value": 7,
+                          "feedback": "Falta a coluna de altura 2."
                         },
                         {
-                          "shape": "rect",
-                          "origin": [360, 270],
-                          "width": 80,
-                          "height": 40,
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [360, 230],
-                          "width": 80,
-                          "height": 40,
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [385, 405],
-                          "text": "3",
-                          "size": 28,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [580, 310],
-                          "width": 80,
-                          "height": 40,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [580, 270],
-                          "width": 80,
-                          "height": 40,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [580, 230],
-                          "width": 80,
-                          "height": 40,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [580, 190],
-                          "width": 80,
-                          "height": 40,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [605, 405],
-                          "text": "4",
-                          "size": 28,
-                          "color": "ink"
+                          "value": 6,
+                          "feedback": "Falta a coluna de altura 3."
                         }
-                      ]
-                    }
+                      ],
+                      "explanation": "2 + 3 + 4 = 9 cubinhos."
+                    },
+                    "representationTools": "math-board"
                   }
                 },
                 "learning": {
@@ -1474,10 +943,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um número deixa resto 2 na divisão por 5. Qual resto seu triplo mais 1 deixa por 5?",
+                    "prompt": "Um número deixa resto 2 na divisão por 5. Você faz o triplo dele e soma 1. Que resto o resultado deixa na divisão por 5?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Teste com o 7, que deixa resto 2 na divisão por 5.",
+                      "3 × 7 + 1 = 22. Que resto 22 deixa na divisão por 5?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1485,10 +954,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 2.0,
+                      "value": 2,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "3×2+1=7, cujo resto por 5 é 2."
+                      "misreads": [
+                        {
+                          "value": 7,
+                          "feedback": "Em 7 ainda cabe um grupo de 5."
+                        },
+                        {
+                          "value": 1,
+                          "feedback": "Você fez só 3 × 2 = 6, que deixa resto 1. Falta somar 1."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "Você somou 2 + 1. Falta fazer o triplo."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 é só o triplo do resto. Some 1 e tire o grupo de 5."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "O resto 2 vira 6 com o triplo. Some 1 e tire 5."
+                        }
+                      ],
+                      "explanation": "Com o 7: 3 × 7 + 1 = 22, e 22 = 4 × 5 + 2. O resto é 2."
                     },
                     "representationTools": "math-board"
                   }
@@ -1629,22 +1119,40 @@
                     "version": 1,
                     "prompt": "Dois sinais repetem a cada 16 e 24 segundos. Tocam juntos agora. Daqui a quantos segundos voltam a coincidir?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Conte de 16 em 16 e de 24 em 24. Qual é o primeiro número que aparece nas duas listas?",
+                      "De 16 em 16: 16, 32, 48… De 24 em 24: 24, 48, 72… Procure o primeiro igual."
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"],
-                      "unit": {
-                        "symbol": "s"
-                      }
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 48.0,
+                      "value": 48,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "MMC(16,24)=48."
+                      "misreads": [
+                        {
+                          "value": 384,
+                          "feedback": "Em 384 eles tocam juntos, mas já tocaram juntos antes."
+                        },
+                        {
+                          "value": 40,
+                          "feedback": "40 é 16 + 24. Conte os toques de cada sinal."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "8 divide os dois números. A pergunta quer um tempo em que os dois tocam."
+                        },
+                        {
+                          "value": 96,
+                          "feedback": "Em 96 eles tocam juntos pela segunda vez."
+                        },
+                        {
+                          "value": 24,
+                          "feedback": "Em 24 segundos só um dos sinais toca."
+                        }
+                      ],
+                      "explanation": "De 16 em 16: 16, 32, 48. De 24 em 24: 24, 48. Eles se encontram em 48 segundos."
                     },
                     "representationTools": "math-board"
                   }
@@ -1785,22 +1293,40 @@
                     "version": 1,
                     "prompt": "Dois sinais repetem a cada 20 e 30 segundos. Tocam juntos agora. Daqui a quantos segundos voltam a coincidir?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Conte de 20 em 20 e de 30 em 30. Qual é o primeiro número que aparece nas duas listas?",
+                      "De 20 em 20: 20, 40, 60… De 30 em 30: 30, 60, 90… Procure o primeiro igual."
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"],
-                      "unit": {
-                        "symbol": "s"
-                      }
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 60.0,
+                      "value": 60,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "MMC(20,30)=60."
+                      "misreads": [
+                        {
+                          "value": 600,
+                          "feedback": "Em 600 eles tocam juntos, mas já tocaram juntos antes."
+                        },
+                        {
+                          "value": 50,
+                          "feedback": "50 é 20 + 30. Conte os toques de cada sinal."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "10 divide os dois números. A pergunta quer um tempo em que os dois tocam."
+                        },
+                        {
+                          "value": 120,
+                          "feedback": "Em 120 eles tocam juntos pela segunda vez."
+                        },
+                        {
+                          "value": 30,
+                          "feedback": "Em 30 segundos só um dos sinais toca."
+                        }
+                      ],
+                      "explanation": "De 20 em 20: 20, 40, 60. De 30 em 30: 30, 60. Eles se encontram em 60 segundos."
                     },
                     "representationTools": "math-board"
                   }
@@ -1941,22 +1467,40 @@
                     "version": 1,
                     "prompt": "Dois sinais repetem a cada 24 e 36 segundos. Tocam juntos agora. Daqui a quantos segundos voltam a coincidir?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Conte de 24 em 24 e de 36 em 36. Qual é o primeiro número que aparece nas duas listas?",
+                      "De 24 em 24: 24, 48, 72… De 36 em 36: 36, 72, 108… Procure o primeiro igual."
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"],
-                      "unit": {
-                        "symbol": "s"
-                      }
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 72.0,
+                      "value": 72,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "MMC(24,36)=72."
+                      "misreads": [
+                        {
+                          "value": 864,
+                          "feedback": "Em 864 eles tocam juntos, mas já tocaram juntos antes."
+                        },
+                        {
+                          "value": 60,
+                          "feedback": "60 é 24 + 36. Conte os toques de cada sinal."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "12 divide os dois números. A pergunta quer um tempo em que os dois tocam."
+                        },
+                        {
+                          "value": 144,
+                          "feedback": "Em 144 eles tocam juntos pela segunda vez."
+                        },
+                        {
+                          "value": 36,
+                          "feedback": "Em 36 segundos só um dos sinais toca."
+                        }
+                      ],
+                      "explanation": "De 24 em 24: 24, 48, 72. De 36 em 36: 36, 72. Eles se encontram em 72 segundos."
                     },
                     "representationTools": "math-board"
                   }
@@ -2097,22 +1641,40 @@
                     "version": 1,
                     "prompt": "Dois sinais repetem a cada 8 e 12 segundos. Tocam juntos agora. Daqui a quantos segundos voltam a coincidir?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Conte de 8 em 8 e de 12 em 12. Qual é o primeiro número que aparece nas duas listas?",
+                      "De 8 em 8: 8, 16, 24… De 12 em 12: 12, 24, 36… Procure o primeiro igual."
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"],
-                      "unit": {
-                        "symbol": "s"
-                      }
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 24.0,
+                      "value": 24,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "MMC(8,12)=24."
+                      "misreads": [
+                        {
+                          "value": 96,
+                          "feedback": "Em 96 eles tocam juntos, mas já tocaram juntos antes."
+                        },
+                        {
+                          "value": 20,
+                          "feedback": "20 é 8 + 12. Conte os toques de cada sinal."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "4 divide os dois números. A pergunta quer um tempo em que os dois tocam."
+                        },
+                        {
+                          "value": 48,
+                          "feedback": "Em 48 eles tocam juntos pela segunda vez."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "Em 12 segundos só um dos sinais toca."
+                        }
+                      ],
+                      "explanation": "De 8 em 8: 8, 16, 24. De 12 em 12: 12, 24. Eles se encontram em 24 segundos."
                     },
                     "representationTools": "math-board"
                   }
@@ -2251,10 +1813,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "É possível que a soma de três números ímpares seja par? Explique por pares ou por expressões.",
+                    "prompt": "A soma de três números ímpares pode ser par? Conte por quê.",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Teste com 1 + 3 + 5 e com 5 + 7 + 9.",
+                      "Dois ímpares dão um par. O que acontece ao somar o terceiro?"
                     ],
                     "kind": "justification",
                     "config": {
@@ -2262,12 +1824,12 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Não. Dois ímpares somam um par; somar outro ímpar produz ímpar.",
+                      "sampleResponse": "Não. Cada ímpar tem 1 sobrando. Com três ímpares sobram 3: duas sobras formam um par e ainda fica 1. Então a soma é sempre ímpar, como 1 + 3 + 5 = 9.",
                       "rubric": [
-                        "Usa a paridade de cada parcela.",
-                        "Explica a soma dos três, não só um exemplo."
+                        "Dei um exemplo com números.",
+                        "Disse o que acontece com as sobras."
                       ],
-                      "explanation": "Não. Dois ímpares somam um par; somar outro ímpar produz ímpar."
+                      "explanation": "Não. Cada ímpar tem 1 sobrando. Com três ímpares sobram 3: duas sobras formam um par e ainda fica 1. Então a soma é sempre ímpar, como 1 + 3 + 5 = 9."
                     },
                     "representationTools": "math-board"
                   }
@@ -2408,8 +1970,8 @@
                     "version": 1,
                     "prompt": "Qual é a menor quantidade de peças que garante pelo menos quatro numa mesma caixa, usando 4 caixas?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Encha as caixas o máximo que der sem chegar a 4 em nenhuma.",
+                      "3 em cada caixa são 4 × 3 = 12 peças. E se vier mais uma?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2417,10 +1979,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 13.0,
+                      "value": 13,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Sem quatro, cabem no máximo três por caixa: 12; mais uma garante quatro."
+                      "misreads": [
+                        {
+                          "value": 12,
+                          "feedback": "Com 12 podem ficar 3 em cada caixa, sem nenhuma com 4."
+                        },
+                        {
+                          "value": 16,
+                          "feedback": "Com 16 acontece, mas dá para garantir com menos."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "Com 5 você garante só 2 numa caixa."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "4 peças podem ir para caixas diferentes."
+                        }
+                      ],
+                      "explanation": "O pior caso é 3 em cada caixa: 12 peças. A próxima completa 4: são 13."
                     },
                     "representationTools": "math-board"
                   }
@@ -2561,8 +2140,8 @@
                     "version": 1,
                     "prompt": "Qual é a menor quantidade de peças que garante pelo menos quatro numa mesma caixa, usando 5 caixas?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Encha as caixas o máximo que der sem chegar a 4 em nenhuma.",
+                      "3 em cada caixa são 5 × 3 = 15 peças. E se vier mais uma?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2570,10 +2149,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 16.0,
+                      "value": 16,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Sem quatro, cabem no máximo três por caixa: 15; mais uma garante quatro."
+                      "misreads": [
+                        {
+                          "value": 15,
+                          "feedback": "Com 15 podem ficar 3 em cada caixa, sem nenhuma com 4."
+                        },
+                        {
+                          "value": 20,
+                          "feedback": "Com 20 acontece, mas dá para garantir com menos."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "Com 6 você garante só 2 numa caixa."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "4 peças podem ir para caixas diferentes."
+                        }
+                      ],
+                      "explanation": "O pior caso é 3 em cada caixa: 15 peças. A próxima completa 4: são 16."
                     },
                     "representationTools": "math-board"
                   }
@@ -2714,8 +2310,8 @@
                     "version": 1,
                     "prompt": "Qual é a menor quantidade de peças que garante pelo menos quatro numa mesma caixa, usando 6 caixas?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Encha as caixas o máximo que der sem chegar a 4 em nenhuma.",
+                      "3 em cada caixa são 6 × 3 = 18 peças. E se vier mais uma?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2723,10 +2319,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 19.0,
+                      "value": 19,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Sem quatro, cabem no máximo três por caixa: 18; mais uma garante quatro."
+                      "misreads": [
+                        {
+                          "value": 18,
+                          "feedback": "Com 18 podem ficar 3 em cada caixa, sem nenhuma com 4."
+                        },
+                        {
+                          "value": 24,
+                          "feedback": "Com 24 acontece, mas dá para garantir com menos."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "Com 7 você garante só 2 numa caixa."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "4 peças podem ir para caixas diferentes."
+                        }
+                      ],
+                      "explanation": "O pior caso é 3 em cada caixa: 18 peças. A próxima completa 4: são 19."
                     },
                     "representationTools": "math-board"
                   }
@@ -2867,8 +2480,8 @@
                     "version": 1,
                     "prompt": "Qual é a menor quantidade de peças que garante pelo menos quatro numa mesma caixa, usando 2 caixas?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Encha as caixas o máximo que der sem chegar a 4 em nenhuma.",
+                      "3 em cada caixa são 2 × 3 = 6 peças. E se vier mais uma?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2876,10 +2489,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 7.0,
+                      "value": 7,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Sem quatro, cabem no máximo três por caixa: 6; mais uma garante quatro."
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "Com 6 podem ficar 3 em cada caixa, sem nenhuma com 4."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "Com 8 acontece, mas dá para garantir com menos."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "Com 3 você garante só 2 numa caixa."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "4 peças podem ir para caixas diferentes."
+                        }
+                      ],
+                      "explanation": "O pior caso é 3 em cada caixa: 6 peças. A próxima completa 4: são 7."
                     },
                     "representationTools": "math-board"
                   }
@@ -3020,8 +2650,8 @@
                     "version": 1,
                     "prompt": "Dois números somam 9; a diferença entre o maior e o menor é 1. Qual é o maior?",
                     "hints": [
-                      "Diga o domínio e substitua a resposta nas condições originais.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Tire a diferença do total. O que sobra são duas partes iguais.",
+                      "9 − 1 = 8. Metade disso é o menor. O maior tem mais 1."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3029,10 +2659,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 5.0,
+                      "value": 5,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Somando as equações, duas vezes o maior é 10; maior=5."
+                      "misreads": [
+                        {
+                          "value": 4,
+                          "feedback": "4 é o menor. A pergunta quer o maior."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "8 é 9 − 1. Falta repartir em duas partes iguais."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "10 é 9 + 1. Falta dividir por 2."
+                        },
+                        {
+                          "value": 4.5,
+                          "feedback": "Se os dois fossem 4,5, não haveria diferença."
+                        }
+                      ],
+                      "explanation": "9 − 1 = 8 e 8 ÷ 2 = 4, que é o menor. O maior é 4 + 1 = 5."
                     },
                     "representationTools": "math-board"
                   }
@@ -3173,8 +2820,8 @@
                     "version": 1,
                     "prompt": "Dois números somam 11; a diferença entre o maior e o menor é 1. Qual é o maior?",
                     "hints": [
-                      "Diga o domínio e substitua a resposta nas condições originais.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Tire a diferença do total. O que sobra são duas partes iguais.",
+                      "11 − 1 = 10. Metade disso é o menor. O maior tem mais 1."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3182,10 +2829,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 6.0,
+                      "value": 6,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Somando as equações, duas vezes o maior é 12; maior=6."
+                      "misreads": [
+                        {
+                          "value": 5,
+                          "feedback": "5 é o menor. A pergunta quer o maior."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "10 é 11 − 1. Falta repartir em duas partes iguais."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "12 é 11 + 1. Falta dividir por 2."
+                        },
+                        {
+                          "value": 5.5,
+                          "feedback": "Se os dois fossem 5,5, não haveria diferença."
+                        }
+                      ],
+                      "explanation": "11 − 1 = 10 e 10 ÷ 2 = 5, que é o menor. O maior é 5 + 1 = 6."
                     },
                     "representationTools": "math-board"
                   }
@@ -3326,8 +2990,8 @@
                     "version": 1,
                     "prompt": "Dois números somam 9; a diferença entre o maior e o menor é 3. Qual é o maior?",
                     "hints": [
-                      "Diga o domínio e substitua a resposta nas condições originais.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Tire a diferença do total. O que sobra são duas partes iguais.",
+                      "9 − 3 = 6. Metade disso é o menor. O maior tem mais 3."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3335,10 +2999,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 6.0,
+                      "value": 6,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Somando as equações, duas vezes o maior é 12; maior=6."
+                      "misreads": [
+                        {
+                          "value": 3,
+                          "feedback": "3 é o menor. A pergunta quer o maior."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "12 é 9 + 3. Falta dividir por 2."
+                        },
+                        {
+                          "value": 4.5,
+                          "feedback": "Se os dois fossem 4,5, não haveria diferença."
+                        }
+                      ],
+                      "explanation": "9 − 3 = 6 e 6 ÷ 2 = 3, que é o menor. O maior é 3 + 3 = 6."
                     },
                     "representationTools": "math-board"
                   }
@@ -3479,8 +3156,8 @@
                     "version": 1,
                     "prompt": "Dois números somam 6; a diferença entre o maior e o menor é 2. Qual é o maior?",
                     "hints": [
-                      "Diga o domínio e substitua a resposta nas condições originais.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Tire a diferença do total. O que sobra são duas partes iguais.",
+                      "6 − 2 = 4. Metade disso é o menor. O maior tem mais 2."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3488,10 +3165,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 4.0,
+                      "value": 4,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Somando as equações, duas vezes o maior é 8; maior=4."
+                      "misreads": [
+                        {
+                          "value": 2,
+                          "feedback": "2 é o menor. A pergunta quer o maior."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "8 é 6 + 2. Falta dividir por 2."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "Se os dois fossem 3, não haveria diferença."
+                        }
+                      ],
+                      "explanation": "6 − 2 = 4 e 4 ÷ 2 = 2, que é o menor. O maior é 2 + 2 = 4."
                     },
                     "representationTools": "math-board"
                   }
@@ -3630,10 +3320,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Calcule a raiz quadrada principal de 64.",
+                    "prompt": "Que número vezes ele mesmo dá 64? Ele se chama raiz quadrada de 64.",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Procure um número que, vezes ele mesmo, dá 64.",
+                      "7 × 7 = 49, que é pouco. Tente um número maior."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3641,10 +3331,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 8.0,
+                      "value": 8,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "8²=64; a raiz principal é não negativa."
+                      "misreads": [
+                        {
+                          "value": 32,
+                          "feedback": "32 é a metade de 64. Quanto é 32 × 32?"
+                        },
+                        {
+                          "value": 16,
+                          "feedback": "16 é um quarto de 64. Quanto é 16 × 16?"
+                        },
+                        {
+                          "value": 4096,
+                          "feedback": "Você fez 64 × 64. A pergunta é ao contrário."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "7 × 7 = 49. É pouco."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "9 × 9 = 81. Passou."
+                        }
+                      ],
+                      "explanation": "8 × 8 = 64. Esse número se chama raiz quadrada de 64."
                     },
                     "representationTools": "math-board"
                   }
@@ -3783,10 +3494,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Calcule a raiz quadrada principal de 100.",
+                    "prompt": "Que número vezes ele mesmo dá 100? Ele se chama raiz quadrada de 100.",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Procure um número que, vezes ele mesmo, dá 100.",
+                      "9 × 9 = 81, que é pouco. Tente um número maior."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3794,10 +3505,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 10.0,
+                      "value": 10,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "10²=100; a raiz principal é não negativa."
+                      "misreads": [
+                        {
+                          "value": 50,
+                          "feedback": "50 é a metade de 100. Quanto é 50 × 50?"
+                        },
+                        {
+                          "value": 25,
+                          "feedback": "25 é um quarto de 100. Quanto é 25 × 25?"
+                        },
+                        {
+                          "value": 10000,
+                          "feedback": "Você fez 100 × 100. A pergunta é ao contrário."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "9 × 9 = 81. É pouco."
+                        },
+                        {
+                          "value": 11,
+                          "feedback": "11 × 11 = 121. Passou."
+                        }
+                      ],
+                      "explanation": "10 × 10 = 100. Esse número se chama raiz quadrada de 100."
                     },
                     "representationTools": "math-board"
                   }
@@ -3936,10 +3668,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Calcule a raiz quadrada principal de 144.",
+                    "prompt": "Que número vezes ele mesmo dá 144? Ele se chama raiz quadrada de 144.",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Procure um número que, vezes ele mesmo, dá 144.",
+                      "11 × 11 = 121, que é pouco. Tente um número maior."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3947,10 +3679,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 12.0,
+                      "value": 12,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "12²=144; a raiz principal é não negativa."
+                      "misreads": [
+                        {
+                          "value": 72,
+                          "feedback": "72 é a metade de 144. Quanto é 72 × 72?"
+                        },
+                        {
+                          "value": 36,
+                          "feedback": "36 é um quarto de 144. Quanto é 36 × 36?"
+                        },
+                        {
+                          "value": 20736,
+                          "feedback": "Você fez 144 × 144. A pergunta é ao contrário."
+                        },
+                        {
+                          "value": 11,
+                          "feedback": "11 × 11 = 121. É pouco."
+                        },
+                        {
+                          "value": 13,
+                          "feedback": "13 × 13 = 169. Passou."
+                        }
+                      ],
+                      "explanation": "12 × 12 = 144. Esse número se chama raiz quadrada de 144."
                     },
                     "representationTools": "math-board"
                   }
@@ -4089,10 +3842,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Calcule a raiz quadrada principal de 16.",
+                    "prompt": "Que número vezes ele mesmo dá 16? Ele se chama raiz quadrada de 16.",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Procure um número que, vezes ele mesmo, dá 16.",
+                      "3 × 3 = 9, que é pouco. Tente um número maior."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4100,10 +3853,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 4.0,
+                      "value": 4,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "4²=16; a raiz principal é não negativa."
+                      "misreads": [
+                        {
+                          "value": 8,
+                          "feedback": "8 é a metade de 16. Quanto é 8 × 8?"
+                        },
+                        {
+                          "value": 256,
+                          "feedback": "Você fez 16 × 16. A pergunta é ao contrário."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "3 × 3 = 9. É pouco."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "5 × 5 = 25. Passou."
+                        }
+                      ],
+                      "explanation": "4 × 4 = 16. Esse número se chama raiz quadrada de 16."
                     },
                     "representationTools": "math-board"
                   }
@@ -4242,24 +4012,42 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um polígono regular tem 6 lados. Quanto mede a soma dos ângulos internos?",
+                    "prompt": "Uma figura tem 6 lados. Quanto dá a soma de todos os ângulos de dentro dela, em graus?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "De um canto só, trace as linhas até os outros cantos. Quantos triângulos apareceram?",
+                      "Aparecem 4 triângulos, e cada um soma 180°: 4 × 180 = ?"
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"],
-                      "unit": {
-                        "symbol": "graus"
-                      }
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 720.0,
+                      "value": 720,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "De um vértice, dividimos em 4 triângulos: 720°."
+                      "misreads": [
+                        {
+                          "value": 1080,
+                          "feedback": "São 6 lados, mas só 4 triângulos."
+                        },
+                        {
+                          "value": 180,
+                          "feedback": "180° é a soma de um triângulo só."
+                        },
+                        {
+                          "value": 360,
+                          "feedback": "360° é a soma de uma figura de 4 lados."
+                        },
+                        {
+                          "value": 900,
+                          "feedback": "Você contou 5 triângulos. São 4."
+                        },
+                        {
+                          "value": 120,
+                          "feedback": "Esse é um ângulo só. A pergunta quer todos juntos."
+                        }
+                      ],
+                      "explanation": "São 4 triângulos de 180°: 4 × 180 = 720°."
                     },
                     "representationTools": "math-board"
                   }
@@ -4398,24 +4186,42 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um polígono regular tem 7 lados. Quanto mede a soma dos ângulos internos?",
+                    "prompt": "Uma figura tem 7 lados. Quanto dá a soma de todos os ângulos de dentro dela, em graus?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "De um canto só, trace as linhas até os outros cantos. Quantos triângulos apareceram?",
+                      "Aparecem 5 triângulos, e cada um soma 180°: 5 × 180 = ?"
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"],
-                      "unit": {
-                        "symbol": "graus"
-                      }
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 900.0,
+                      "value": 900,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "De um vértice, dividimos em 5 triângulos: 900°."
+                      "misreads": [
+                        {
+                          "value": 1260,
+                          "feedback": "São 7 lados, mas só 5 triângulos."
+                        },
+                        {
+                          "value": 180,
+                          "feedback": "180° é a soma de um triângulo só."
+                        },
+                        {
+                          "value": 360,
+                          "feedback": "360° é a soma de uma figura de 4 lados."
+                        },
+                        {
+                          "value": 1080,
+                          "feedback": "Você contou 6 triângulos. São 5."
+                        },
+                        {
+                          "value": 128.57142857142858,
+                          "feedback": "Esse é um ângulo só. A pergunta quer todos juntos."
+                        }
+                      ],
+                      "explanation": "São 5 triângulos de 180°: 5 × 180 = 900°."
                     },
                     "representationTools": "math-board"
                   }
@@ -4554,24 +4360,42 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um polígono regular tem 8 lados. Quanto mede a soma dos ângulos internos?",
+                    "prompt": "Uma figura tem 8 lados. Quanto dá a soma de todos os ângulos de dentro dela, em graus?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "De um canto só, trace as linhas até os outros cantos. Quantos triângulos apareceram?",
+                      "Aparecem 6 triângulos, e cada um soma 180°: 6 × 180 = ?"
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"],
-                      "unit": {
-                        "symbol": "graus"
-                      }
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 1080.0,
+                      "value": 1080,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "De um vértice, dividimos em 6 triângulos: 1080°."
+                      "misreads": [
+                        {
+                          "value": 1440,
+                          "feedback": "São 8 lados, mas só 6 triângulos."
+                        },
+                        {
+                          "value": 180,
+                          "feedback": "180° é a soma de um triângulo só."
+                        },
+                        {
+                          "value": 360,
+                          "feedback": "360° é a soma de uma figura de 4 lados."
+                        },
+                        {
+                          "value": 1260,
+                          "feedback": "Você contou 7 triângulos. São 6."
+                        },
+                        {
+                          "value": 135,
+                          "feedback": "Esse é um ângulo só. A pergunta quer todos juntos."
+                        }
+                      ],
+                      "explanation": "São 6 triângulos de 180°: 6 × 180 = 1080°."
                     },
                     "representationTools": "math-board"
                   }
@@ -4710,24 +4534,42 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um polígono regular tem 4 lados. Quanto mede a soma dos ângulos internos?",
+                    "prompt": "Uma figura tem 4 lados. Quanto dá a soma de todos os ângulos de dentro dela, em graus?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "De um canto só, trace as linhas até os outros cantos. Quantos triângulos apareceram?",
+                      "Aparecem 2 triângulos, e cada um soma 180°: 2 × 180 = ?"
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"],
-                      "unit": {
-                        "symbol": "graus"
-                      }
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 360.0,
+                      "value": 360,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "De um vértice, dividimos em 2 triângulos: 360°."
+                      "misreads": [
+                        {
+                          "value": 720,
+                          "feedback": "São 4 lados, mas só 2 triângulos."
+                        },
+                        {
+                          "value": 180,
+                          "feedback": "180° é a soma de um triângulo só."
+                        },
+                        {
+                          "value": 270,
+                          "feedback": "Falta um ângulo."
+                        },
+                        {
+                          "value": 540,
+                          "feedback": "Você contou 3 triângulos. São 2."
+                        },
+                        {
+                          "value": 90,
+                          "feedback": "Esse é um ângulo só. A pergunta quer todos juntos."
+                        }
+                      ],
+                      "explanation": "São 2 triângulos de 180°: 2 × 180 = 360°."
                     },
                     "representationTools": "math-board"
                   }
@@ -4866,10 +4708,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um setor circular tem raio 8 e ângulo de 90°. Qual é sua área dividida por π?",
+                    "prompt": "Um círculo tem raio 8, e a área dele é raio × raio × π. Uma fatia de 90° tem quantas vezes π de área?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "A fatia de 90° é que parte do círculo?",
+                      "O círculo todo tem 8 × 8 × π. A fatia é um quarto: 64 ÷ 4 = ?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4877,10 +4719,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 16.0,
+                      "value": 16,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "É um quarto do círculo: π×64/4=16π."
+                      "misreads": [
+                        {
+                          "value": 64,
+                          "feedback": "64 é do círculo todo. A fatia de 90° é um quarto."
+                        },
+                        {
+                          "value": 32,
+                          "feedback": "Você calculou meio círculo. 90° é um quarto."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "8 é o raio."
+                        },
+                        {
+                          "value": 5760,
+                          "feedback": "90° é um quarto da volta: divida por 4."
+                        }
+                      ],
+                      "explanation": "O círculo todo tem 8 × 8 = 64 vezes π. Um quarto disso é 16."
                     },
                     "representationTools": "math-board"
                   }
@@ -5019,10 +4878,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um setor circular tem raio 10 e ângulo de 90°. Qual é sua área dividida por π?",
+                    "prompt": "Um círculo tem raio 10, e a área dele é raio × raio × π. Uma fatia de 90° tem quantas vezes π de área?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "A fatia de 90° é que parte do círculo?",
+                      "O círculo todo tem 10 × 10 × π. A fatia é um quarto: 100 ÷ 4 = ?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5030,10 +4889,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 25.0,
+                      "value": 25,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "É um quarto do círculo: π×100/4=25π."
+                      "misreads": [
+                        {
+                          "value": 100,
+                          "feedback": "100 é do círculo todo. A fatia de 90° é um quarto."
+                        },
+                        {
+                          "value": 50,
+                          "feedback": "Você calculou meio círculo. 90° é um quarto."
+                        },
+                        {
+                          "value": 20,
+                          "feedback": "Você fez 10 × 2. A área usa 10 × 10."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "10 é o raio."
+                        },
+                        {
+                          "value": 9000,
+                          "feedback": "90° é um quarto da volta: divida por 4."
+                        }
+                      ],
+                      "explanation": "O círculo todo tem 10 × 10 = 100 vezes π. Um quarto disso é 25."
                     },
                     "representationTools": "math-board"
                   }
@@ -5172,10 +5052,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um setor circular tem raio 12 e ângulo de 90°. Qual é sua área dividida por π?",
+                    "prompt": "Um círculo tem raio 12, e a área dele é raio × raio × π. Uma fatia de 90° tem quantas vezes π de área?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "A fatia de 90° é que parte do círculo?",
+                      "O círculo todo tem 12 × 12 × π. A fatia é um quarto: 144 ÷ 4 = ?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5183,10 +5063,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 36.0,
+                      "value": 36,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "É um quarto do círculo: π×144/4=36π."
+                      "misreads": [
+                        {
+                          "value": 144,
+                          "feedback": "144 é do círculo todo. A fatia de 90° é um quarto."
+                        },
+                        {
+                          "value": 72,
+                          "feedback": "Você calculou meio círculo. 90° é um quarto."
+                        },
+                        {
+                          "value": 24,
+                          "feedback": "Você fez 12 × 2. A área usa 12 × 12."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "12 é o raio."
+                        },
+                        {
+                          "value": 12960,
+                          "feedback": "90° é um quarto da volta: divida por 4."
+                        }
+                      ],
+                      "explanation": "O círculo todo tem 12 × 12 = 144 vezes π. Um quarto disso é 36."
                     },
                     "representationTools": "math-board"
                   }
@@ -5325,10 +5226,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um setor circular tem raio 4 e ângulo de 90°. Qual é sua área dividida por π?",
+                    "prompt": "Um círculo tem raio 4, e a área dele é raio × raio × π. Uma fatia de 90° tem quantas vezes π de área?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "A fatia de 90° é que parte do círculo?",
+                      "O círculo todo tem 4 × 4 × π. A fatia é um quarto: 16 ÷ 4 = ?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5336,10 +5237,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 4.0,
+                      "value": 4,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "É um quarto do círculo: π×16/4=4π."
+                      "misreads": [
+                        {
+                          "value": 16,
+                          "feedback": "16 é do círculo todo. A fatia de 90° é um quarto."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "Você fez 4 × 2. A área usa 4 × 4."
+                        },
+                        {
+                          "value": 1440,
+                          "feedback": "90° é um quarto da volta: divida por 4."
+                        }
+                      ],
+                      "explanation": "O círculo todo tem 4 × 4 = 16 vezes π. Um quarto disso é 4."
                     },
                     "representationTools": "math-board"
                   }
@@ -5478,10 +5392,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A=(0,0) e B=(24,32). Qual é a distância AB?",
+                    "prompt": "A está no ponto (0,0) e B está no ponto (24,32). Qual é a distância de A até B, em linha reta?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "O caminho anda 24 para o lado e 32 para cima. A linha reta é o lado maior desse triângulo.",
+                      "24 × 24 + 32 × 32 = 1600. Que número, vezes ele mesmo, dá isso?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5489,10 +5403,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 40.0,
+                      "value": 40,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Pitágoras: raiz de 576+1024=40."
+                      "misreads": [
+                        {
+                          "value": 1600,
+                          "feedback": "1600 é a distância vezes ela mesma. Falta achar o número."
+                        },
+                        {
+                          "value": 56,
+                          "feedback": "56 é andar para o lado e depois para cima. A linha reta é mais curta."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "Você tirou um do outro. Use os dois lados do triângulo."
+                        },
+                        {
+                          "value": 32,
+                          "feedback": "32 é só o quanto ele sobe."
+                        }
+                      ],
+                      "explanation": "24 × 24 + 32 × 32 = 1600, e 40 × 40 = 1600. A distância é 40."
                     },
                     "representationTools": "math-board"
                   }
@@ -5631,10 +5562,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A=(0,0) e B=(30,40). Qual é a distância AB?",
+                    "prompt": "A está no ponto (0,0) e B está no ponto (30,40). Qual é a distância de A até B, em linha reta?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "O caminho anda 30 para o lado e 40 para cima. A linha reta é o lado maior desse triângulo.",
+                      "30 × 30 + 40 × 40 = 2500. Que número, vezes ele mesmo, dá isso?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5642,10 +5573,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 50.0,
+                      "value": 50,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Pitágoras: raiz de 900+1600=50."
+                      "misreads": [
+                        {
+                          "value": 2500,
+                          "feedback": "2500 é a distância vezes ela mesma. Falta achar o número."
+                        },
+                        {
+                          "value": 70,
+                          "feedback": "70 é andar para o lado e depois para cima. A linha reta é mais curta."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "Você tirou um do outro. Use os dois lados do triângulo."
+                        },
+                        {
+                          "value": 40,
+                          "feedback": "40 é só o quanto ele sobe."
+                        }
+                      ],
+                      "explanation": "30 × 30 + 40 × 40 = 2500, e 50 × 50 = 2500. A distância é 50."
                     },
                     "representationTools": "math-board"
                   }
@@ -5784,10 +5732,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A=(0,0) e B=(36,48). Qual é a distância AB?",
+                    "prompt": "A está no ponto (0,0) e B está no ponto (36,48). Qual é a distância de A até B, em linha reta?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "O caminho anda 36 para o lado e 48 para cima. A linha reta é o lado maior desse triângulo.",
+                      "36 × 36 + 48 × 48 = 3600. Que número, vezes ele mesmo, dá isso?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5795,10 +5743,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 60.0,
+                      "value": 60,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Pitágoras: raiz de 1296+2304=60."
+                      "misreads": [
+                        {
+                          "value": 3600,
+                          "feedback": "3600 é a distância vezes ela mesma. Falta achar o número."
+                        },
+                        {
+                          "value": 84,
+                          "feedback": "84 é andar para o lado e depois para cima. A linha reta é mais curta."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "Você tirou um do outro. Use os dois lados do triângulo."
+                        },
+                        {
+                          "value": 48,
+                          "feedback": "48 é só o quanto ele sobe."
+                        }
+                      ],
+                      "explanation": "36 × 36 + 48 × 48 = 3600, e 60 × 60 = 3600. A distância é 60."
                     },
                     "representationTools": "math-board"
                   }
@@ -5937,10 +5902,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A=(0,0) e B=(12,16). Qual é a distância AB?",
+                    "prompt": "A está no ponto (0,0) e B está no ponto (12,16). Qual é a distância de A até B, em linha reta?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "O caminho anda 12 para o lado e 16 para cima. A linha reta é o lado maior desse triângulo.",
+                      "12 × 12 + 16 × 16 = 400. Que número, vezes ele mesmo, dá isso?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5948,10 +5913,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 20.0,
+                      "value": 20,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Pitágoras: raiz de 144+256=20."
+                      "misreads": [
+                        {
+                          "value": 400,
+                          "feedback": "400 é a distância vezes ela mesma. Falta achar o número."
+                        },
+                        {
+                          "value": 28,
+                          "feedback": "28 é andar para o lado e depois para cima. A linha reta é mais curta."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "Você tirou um do outro. Use os dois lados do triângulo."
+                        },
+                        {
+                          "value": 16,
+                          "feedback": "16 é só o quanto ele sobe."
+                        }
+                      ],
+                      "explanation": "12 × 12 + 16 × 16 = 400, e 20 × 20 = 400. A distância é 20."
                     },
                     "representationTools": "math-board"
                   }

@@ -87,8 +87,8 @@
                     "version": 1,
                     "prompt": "Calcule 22×14 decompondo o segundo fator em 10+4.",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Separe o 14 em 10 + 4. Multiplique 22 por cada parte e some.",
+                      "22 × 10 = 220 e 22 × 4 = 88. Agora some: 220 + 88 = ?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -96,10 +96,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 308.0,
+                      "value": 308,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "22×10=220 e 22×4=88; total 308."
+                      "misreads": [
+                        {
+                          "value": 220,
+                          "feedback": "220 é só 22 × 10. Falta 22 × 4."
+                        },
+                        {
+                          "value": 88,
+                          "feedback": "88 é só 22 × 4. Falta 22 × 10."
+                        },
+                        {
+                          "value": 224,
+                          "feedback": "224 soma 4. Mas é 22 × 4 que falta somar."
+                        },
+                        {
+                          "value": 36,
+                          "feedback": "36 é 22 + 14. A conta é de multiplicar."
+                        }
+                      ],
+                      "explanation": "22 × 10 = 220 e 22 × 4 = 88. 220 + 88 = 308."
                     },
                     "representationTools": "math-board"
                   }
@@ -240,8 +257,8 @@
                     "version": 1,
                     "prompt": "Qual é o quociente inteiro de 1085 dividido por 7?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quantos grupos de 7 cabem em 1085? Comece com 100 grupos, que são 700.",
+                      "150 grupos de 7 são 1050. Sobram 35. Quantos 7 ainda cabem em 35?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -249,10 +266,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 155.0,
+                      "value": 155,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "1085=7×155+0; o resto é menor que sete."
+                      "misreads": [
+                        {
+                          "value": 156,
+                          "feedback": "7 × 156 = 1092, que passa de 1085."
+                        },
+                        {
+                          "value": 154,
+                          "feedback": "7 × 154 = 1078. Ainda cabe mais um grupo de 7."
+                        },
+                        {
+                          "value": 150,
+                          "feedback": "Com 150 grupos ainda sobram 35. Dá para formar mais grupos de 7."
+                        }
+                      ],
+                      "explanation": "7 × 155 = 1085, sem sobra. O quociente inteiro, a quantidade de grupos completos, é 155."
                     },
                     "representationTools": "math-board"
                   }
@@ -393,8 +423,8 @@
                     "version": 1,
                     "prompt": "Qual é o quociente inteiro de 1106 dividido por 7?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quantos grupos de 7 cabem em 1106? Comece com 100 grupos, que são 700.",
+                      "150 grupos de 7 são 1050. Sobram 56. Quantos 7 ainda cabem em 56?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -402,10 +432,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 158.0,
+                      "value": 158,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "1106=7×158+0; o resto é menor que sete."
+                      "misreads": [
+                        {
+                          "value": 159,
+                          "feedback": "7 × 159 = 1113, que passa de 1106."
+                        },
+                        {
+                          "value": 157,
+                          "feedback": "7 × 157 = 1099. Ainda cabe mais um grupo de 7."
+                        },
+                        {
+                          "value": 150,
+                          "feedback": "Com 150 grupos ainda sobram 56. Dá para formar mais grupos de 7."
+                        }
+                      ],
+                      "explanation": "7 × 158 = 1106, sem sobra. O quociente inteiro, a quantidade de grupos completos, é 158."
                     },
                     "representationTools": "math-board"
                   }
@@ -546,8 +589,8 @@
                     "version": 1,
                     "prompt": "Qual é o quociente inteiro de 1123 dividido por 7?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quantos grupos de 7 cabem em 1123? Comece com 100 grupos, que são 700.",
+                      "150 grupos de 7 são 1050. Sobram 73. Quantos 7 ainda cabem em 73?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -555,10 +598,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 160.0,
+                      "value": 160,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "1123=7×160+3; o resto é menor que sete."
+                      "misreads": [
+                        {
+                          "value": 161,
+                          "feedback": "7 × 161 = 1127, que passa de 1123."
+                        },
+                        {
+                          "value": 159,
+                          "feedback": "7 × 159 = 1113. Ainda cabe mais um grupo de 7."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "3 é o que sobra. A pergunta quer quantos grupos se formam."
+                        },
+                        {
+                          "value": 150,
+                          "feedback": "Com 150 grupos ainda sobram 73. Dá para formar mais grupos de 7."
+                        }
+                      ],
+                      "explanation": "7 × 160 = 1120 e sobram 3. O quociente inteiro, a quantidade de grupos completos, é 160."
                     },
                     "representationTools": "math-board"
                   }
@@ -699,8 +759,8 @@
                     "version": 1,
                     "prompt": "Qual é o quociente inteiro de 1044 dividido por 7?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quantos grupos de 7 cabem em 1044? Comece com 100 grupos, que são 700.",
+                      "140 grupos de 7 são 980. Sobram 64. Quantos 7 ainda cabem em 64?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -708,10 +768,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 149.0,
+                      "value": 149,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "1044=7×149+1; o resto é menor que sete."
+                      "misreads": [
+                        {
+                          "value": 150,
+                          "feedback": "7 × 150 = 1050, que passa de 1044."
+                        },
+                        {
+                          "value": 148,
+                          "feedback": "7 × 148 = 1036. Ainda cabe mais um grupo de 7."
+                        },
+                        {
+                          "value": 1,
+                          "feedback": "1 é o que sobra. A pergunta quer quantos grupos se formam."
+                        },
+                        {
+                          "value": 140,
+                          "feedback": "Com 140 grupos ainda sobram 64. Dá para formar mais grupos de 7."
+                        }
+                      ],
+                      "explanation": "7 × 149 = 1043 e sobra 1. O quociente inteiro, a quantidade de grupos completos, é 149."
                     },
                     "representationTools": "math-board"
                   }
@@ -852,8 +929,8 @@
                     "version": 1,
                     "prompt": "Um polígono convexo tem 7 lados. Em quantos triângulos ele se divide ao traçar todas as diagonais a partir de um vértice?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Fique em um vértice só. Ligue esse vértice a cada um que não é vizinho dele.",
+                      "Saem 4 diagonais. Conte os triângulos: há um a mais que as diagonais."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -861,10 +938,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 5.0,
+                      "value": 5,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "De um vértice, a divisão produz n−2: 7−2=5."
+                      "misreads": [
+                        {
+                          "value": 4,
+                          "feedback": "4 é a quantidade de diagonais. Conte os triângulos entre elas."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "7 é a quantidade de lados. Conte os triângulos do desenho."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "O vértice de onde você sai tem dois vizinhos. Não dá para fazer triângulo com esses dois lados sozinhos."
+                        }
+                      ],
+                      "explanation": "De um vértice saem 4 diagonais, que formam 5 triângulos: 7 − 2 = 5."
                     },
                     "representationTools": "math-board"
                   }
@@ -1005,8 +1095,8 @@
                     "version": 1,
                     "prompt": "Um polígono convexo tem 8 lados. Em quantos triângulos ele se divide ao traçar todas as diagonais a partir de um vértice?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Fique em um vértice só. Ligue esse vértice a cada um que não é vizinho dele.",
+                      "Saem 5 diagonais. Conte os triângulos: há um a mais que as diagonais."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1014,10 +1104,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 6.0,
+                      "value": 6,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "De um vértice, a divisão produz n−2: 8−2=6."
+                      "misreads": [
+                        {
+                          "value": 5,
+                          "feedback": "5 é a quantidade de diagonais. Conte os triângulos entre elas."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "8 é a quantidade de lados. Conte os triângulos do desenho."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "O vértice de onde você sai tem dois vizinhos. Não dá para fazer triângulo com esses dois lados sozinhos."
+                        }
+                      ],
+                      "explanation": "De um vértice saem 5 diagonais, que formam 6 triângulos: 8 − 2 = 6."
                     },
                     "representationTools": "math-board"
                   }
@@ -1158,8 +1261,8 @@
                     "version": 1,
                     "prompt": "Um polígono convexo tem 9 lados. Em quantos triângulos ele se divide ao traçar todas as diagonais a partir de um vértice?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Fique em um vértice só. Ligue esse vértice a cada um que não é vizinho dele.",
+                      "Saem 6 diagonais. Conte os triângulos: há um a mais que as diagonais."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1167,10 +1270,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 7.0,
+                      "value": 7,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "De um vértice, a divisão produz n−2: 9−2=7."
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "6 é a quantidade de diagonais. Conte os triângulos entre elas."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "9 é a quantidade de lados. Conte os triângulos do desenho."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "O vértice de onde você sai tem dois vizinhos. Não dá para fazer triângulo com esses dois lados sozinhos."
+                        }
+                      ],
+                      "explanation": "De um vértice saem 6 diagonais, que formam 7 triângulos: 9 − 2 = 7."
                     },
                     "representationTools": "math-board"
                   }
@@ -1311,8 +1427,8 @@
                     "version": 1,
                     "prompt": "Um polígono convexo tem 5 lados. Em quantos triângulos ele se divide ao traçar todas as diagonais a partir de um vértice?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Fique em um vértice só. Ligue esse vértice a cada um que não é vizinho dele.",
+                      "Saem 2 diagonais. Conte os triângulos: há um a mais que as diagonais."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1320,10 +1436,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 3.0,
+                      "value": 3,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "De um vértice, a divisão produz n−2: 5−2=3."
+                      "misreads": [
+                        {
+                          "value": 2,
+                          "feedback": "2 é a quantidade de diagonais. Conte os triângulos entre elas."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "5 é a quantidade de lados. Conte os triângulos do desenho."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "O vértice de onde você sai tem dois vizinhos. Não dá para fazer triângulo com esses dois lados sozinhos."
+                        }
+                      ],
+                      "explanation": "De um vértice saem 2 diagonais, que formam 3 triângulos: 5 − 2 = 3."
                     },
                     "representationTools": "math-board"
                   }
@@ -1464,8 +1593,8 @@
                     "version": 1,
                     "prompt": "Neste quadrado mágico, toda linha, toda coluna e toda diagonal soma 15. Na primeira linha já estão 8 e 1. Que número falta?",
                     "hints": [
-                      "Olhe só para a primeira linha.",
-                      "Some 8 e 1. Quanto falta para chegar a 15?"
+                      "Some 8 e 1, que já estão na linha. Quanto falta para chegar a 15?",
+                      "8 + 1 = 9. Agora 15 − 9 = ?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1483,6 +1612,14 @@
                         {
                           "value": 15,
                           "feedback": "15 é a soma da linha inteira. 8 e 1 já estão lá."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "7 é 15 − 8. Falta tirar o 1 também."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "5 é um terço da soma: é o número do meio do quadrado."
                         }
                       ],
                       "explanation": "8 + 1 = 9. De 9 até 15 faltam 6. Agora todas as linhas, colunas e diagonais somam 15."
@@ -1626,8 +1763,8 @@
                     "version": 1,
                     "prompt": "Neste quadrado mágico, toda linha, toda coluna e toda diagonal soma 18. Na primeira linha já estão 9 e 2. Que número falta?",
                     "hints": [
-                      "Olhe só para a primeira linha.",
-                      "Some 9 e 2. Quanto falta para chegar a 18?"
+                      "Some 9 e 2, que já estão na linha. Quanto falta para chegar a 18?",
+                      "9 + 2 = 11. Agora 18 − 11 = ?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1645,6 +1782,14 @@
                         {
                           "value": 18,
                           "feedback": "18 é a soma da linha inteira. 9 e 2 já estão lá."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "9 é 18 − 9. Falta tirar o 2 também."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 é um terço da soma: é o número do meio do quadrado."
                         }
                       ],
                       "explanation": "9 + 2 = 11. De 11 até 18 faltam 7. Agora todas as linhas, colunas e diagonais somam 18."
@@ -1788,8 +1933,8 @@
                     "version": 1,
                     "prompt": "Neste quadrado mágico, toda linha, toda coluna e toda diagonal soma 21. Na primeira linha já estão 10 e 3. Que número falta?",
                     "hints": [
-                      "Olhe só para a primeira linha.",
-                      "Some 10 e 3. Quanto falta para chegar a 21?"
+                      "Some 10 e 3, que já estão na linha. Quanto falta para chegar a 21?",
+                      "10 + 3 = 13. Agora 21 − 13 = ?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1807,6 +1952,14 @@
                         {
                           "value": 21,
                           "feedback": "21 é a soma da linha inteira. 10 e 3 já estão lá."
+                        },
+                        {
+                          "value": 11,
+                          "feedback": "11 é 21 − 10. Falta tirar o 3 também."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "7 é um terço da soma: é o número do meio do quadrado."
                         }
                       ],
                       "explanation": "10 + 3 = 13. De 13 até 21 faltam 8. Agora todas as linhas, colunas e diagonais somam 21."
@@ -1950,8 +2103,8 @@
                     "version": 1,
                     "prompt": "Neste quadrado mágico, toda linha, toda coluna e toda diagonal soma 24. Na primeira linha já estão 11 e 4. Que número falta?",
                     "hints": [
-                      "Olhe só para a primeira linha.",
-                      "Some 11 e 4. Quanto falta para chegar a 24?"
+                      "Some 11 e 4, que já estão na linha. Quanto falta para chegar a 24?",
+                      "11 + 4 = 15. Agora 24 − 15 = ?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1969,6 +2122,14 @@
                         {
                           "value": 24,
                           "feedback": "24 é a soma da linha inteira. 11 e 4 já estão lá."
+                        },
+                        {
+                          "value": 13,
+                          "feedback": "13 é 24 − 11. Falta tirar o 4 também."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "8 é um terço da soma: é o número do meio do quadrado."
                         }
                       ],
                       "explanation": "11 + 4 = 15. De 15 até 24 faltam 9. Agora todas as linhas, colunas e diagonais somam 24."
@@ -2112,8 +2273,8 @@
                     "version": 1,
                     "prompt": "Uma máquina dobra a entrada e soma 5. Qual saída produz a entrada 4?",
                     "hints": [
-                      "Registre o estado a cada ação e respeite a ordem e a parada.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Faça na ordem da máquina: primeiro dobre, depois some.",
+                      "2 × 4 = 8. Agora some 5."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2121,10 +2282,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 13.0,
+                      "value": 13,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Primeiro 2×4, depois +5: 13."
+                      "misreads": [
+                        {
+                          "value": 18,
+                          "feedback": "18 somou 5 antes de dobrar. A máquina dobra primeiro."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "8 é só o dobro. Falta somar 5."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "9 é 4 + 5. Falta dobrar o 4 primeiro."
+                        },
+                        {
+                          "value": -0.5,
+                          "feedback": "Você desfez a máquina. A pergunta quer o que sai."
+                        }
+                      ],
+                      "explanation": "Primeiro 2 × 4 = 8. Depois 8 + 5 = 13."
                     },
                     "representationTools": "math-board"
                   }
@@ -2265,8 +2443,8 @@
                     "version": 1,
                     "prompt": "Uma máquina dobra a entrada e soma 6. Qual saída produz a entrada 5?",
                     "hints": [
-                      "Registre o estado a cada ação e respeite a ordem e a parada.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Faça na ordem da máquina: primeiro dobre, depois some.",
+                      "2 × 5 = 10. Agora some 6."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2274,10 +2452,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 16.0,
+                      "value": 16,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Primeiro 2×5, depois +6: 16."
+                      "misreads": [
+                        {
+                          "value": 22,
+                          "feedback": "22 somou 6 antes de dobrar. A máquina dobra primeiro."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "10 é só o dobro. Falta somar 6."
+                        },
+                        {
+                          "value": 11,
+                          "feedback": "11 é 5 + 6. Falta dobrar o 5 primeiro."
+                        },
+                        {
+                          "value": -0.5,
+                          "feedback": "Você desfez a máquina. A pergunta quer o que sai."
+                        }
+                      ],
+                      "explanation": "Primeiro 2 × 5 = 10. Depois 10 + 6 = 16."
                     },
                     "representationTools": "math-board"
                   }
@@ -2418,8 +2613,8 @@
                     "version": 1,
                     "prompt": "Uma máquina dobra a entrada e soma 3. Qual saída produz a entrada 6?",
                     "hints": [
-                      "Registre o estado a cada ação e respeite a ordem e a parada.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Faça na ordem da máquina: primeiro dobre, depois some.",
+                      "2 × 6 = 12. Agora some 3."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2427,10 +2622,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 15.0,
+                      "value": 15,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Primeiro 2×6, depois +3: 15."
+                      "misreads": [
+                        {
+                          "value": 18,
+                          "feedback": "18 somou 3 antes de dobrar. A máquina dobra primeiro."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "12 é só o dobro. Falta somar 3."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "9 é 6 + 3. Falta dobrar o 6 primeiro."
+                        },
+                        {
+                          "value": 1.5,
+                          "feedback": "Você desfez a máquina. A pergunta quer o que sai."
+                        }
+                      ],
+                      "explanation": "Primeiro 2 × 6 = 12. Depois 12 + 3 = 15."
                     },
                     "representationTools": "math-board"
                   }
@@ -2571,8 +2783,8 @@
                     "version": 1,
                     "prompt": "Uma máquina dobra a entrada e soma 4. Qual saída produz a entrada 2?",
                     "hints": [
-                      "Registre o estado a cada ação e respeite a ordem e a parada.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Faça na ordem da máquina: primeiro dobre, depois some.",
+                      "2 × 2 = 4. Agora some 4."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2580,10 +2792,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 8.0,
+                      "value": 8,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Primeiro 2×2, depois +4: 8."
+                      "misreads": [
+                        {
+                          "value": 12,
+                          "feedback": "12 somou 4 antes de dobrar. A máquina dobra primeiro."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "4 é só o dobro. Falta somar 4."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 é 2 + 4. Falta dobrar o 2 primeiro."
+                        },
+                        {
+                          "value": -1,
+                          "feedback": "Você desfez a máquina. A pergunta quer o que sai."
+                        }
+                      ],
+                      "explanation": "Primeiro 2 × 2 = 4. Depois 4 + 4 = 8."
                     },
                     "representationTools": "math-board"
                   }
@@ -2724,8 +2953,8 @@
                     "version": 1,
                     "prompt": "Um número tem 4 centenas, 5 dezenas e 2 unidades. Qual é ele?",
                     "hints": [
-                      "Relacione cada algarismo ao valor da posição que ocupa.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "4 centenas valem 400. 5 dezenas valem 50. Junte tudo.",
+                      "400 + 50 + 2 = ?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2733,170 +2962,25 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 452.0,
+                      "value": 452,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "4×100+5×10+2=452."
-                    },
-                    "representationTools": "math-board",
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "Observe e mostre sua ideia",
-                      "description": "Um número tem 4 centenas, 5 dezenas e 2 unidades. Qual é ele?",
-                      "width": 800,
-                      "height": 440,
-                      "elements": [
+                      "misreads": [
                         {
-                          "shape": "rect",
-                          "origin": [40, 80],
-                          "width": 95,
-                          "height": 65,
-                          "color": "teal",
-                          "outline": true
+                          "value": 11,
+                          "feedback": "11 soma os algarismos. Cada um vale pela casa em que está."
                         },
                         {
-                          "shape": "text",
-                          "origin": [44, 124],
-                          "text": "100",
-                          "size": 22,
-                          "color": "ink"
+                          "value": 254,
+                          "feedback": "254 trocou a casa das centenas com a das unidades."
                         },
                         {
-                          "shape": "rect",
-                          "origin": [145, 80],
-                          "width": 95,
-                          "height": 65,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [149, 124],
-                          "text": "100",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [250, 80],
-                          "width": 95,
-                          "height": 65,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [254, 124],
-                          "text": "100",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [355, 80],
-                          "width": 95,
-                          "height": 65,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [359, 124],
-                          "text": "100",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [40, 210],
-                          "width": 95,
-                          "height": 65,
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [48, 254],
-                          "text": "10",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [145, 210],
-                          "width": 95,
-                          "height": 65,
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [153, 254],
-                          "text": "10",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [250, 210],
-                          "width": 95,
-                          "height": 65,
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [258, 254],
-                          "text": "10",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [355, 210],
-                          "width": 95,
-                          "height": 65,
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [363, 254],
-                          "text": "10",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [460, 210],
-                          "width": 95,
-                          "height": 65,
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [468, 254],
-                          "text": "10",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "circle",
-                          "center": [65, 355],
-                          "radius": 18,
-                          "color": "amber",
-                          "outline": false
-                        },
-                        {
-                          "shape": "circle",
-                          "center": [170, 355],
-                          "radius": 18,
-                          "color": "amber",
-                          "outline": false
+                          "value": 425,
+                          "feedback": "425 trocou as dezenas com as unidades."
                         }
-                      ]
-                    }
+                      ],
+                      "explanation": "400 + 50 + 2 = 452."
+                    },
+                    "representationTools": "math-board"
                   }
                 },
                 "learning": {
@@ -3035,8 +3119,8 @@
                     "version": 1,
                     "prompt": "Um número tem 5 centenas, 6 dezenas e 2 unidades. Qual é ele?",
                     "hints": [
-                      "Relacione cada algarismo ao valor da posição que ocupa.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "5 centenas valem 500. 6 dezenas valem 60. Junte tudo.",
+                      "500 + 60 + 2 = ?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3044,200 +3128,25 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 562.0,
+                      "value": 562,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "5×100+6×10+2=562."
-                    },
-                    "representationTools": "math-board",
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "Observe e mostre sua ideia",
-                      "description": "Um número tem 5 centenas, 6 dezenas e 2 unidades. Qual é ele?",
-                      "width": 800,
-                      "height": 440,
-                      "elements": [
+                      "misreads": [
                         {
-                          "shape": "rect",
-                          "origin": [40, 80],
-                          "width": 95,
-                          "height": 65,
-                          "color": "teal",
-                          "outline": true
+                          "value": 13,
+                          "feedback": "13 soma os algarismos. Cada um vale pela casa em que está."
                         },
                         {
-                          "shape": "text",
-                          "origin": [44, 124],
-                          "text": "100",
-                          "size": 22,
-                          "color": "ink"
+                          "value": 265,
+                          "feedback": "265 trocou a casa das centenas com a das unidades."
                         },
                         {
-                          "shape": "rect",
-                          "origin": [145, 80],
-                          "width": 95,
-                          "height": 65,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [149, 124],
-                          "text": "100",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [250, 80],
-                          "width": 95,
-                          "height": 65,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [254, 124],
-                          "text": "100",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [355, 80],
-                          "width": 95,
-                          "height": 65,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [359, 124],
-                          "text": "100",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [460, 80],
-                          "width": 95,
-                          "height": 65,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [464, 124],
-                          "text": "100",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [40, 210],
-                          "width": 95,
-                          "height": 65,
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [48, 254],
-                          "text": "10",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [145, 210],
-                          "width": 95,
-                          "height": 65,
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [153, 254],
-                          "text": "10",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [250, 210],
-                          "width": 95,
-                          "height": 65,
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [258, 254],
-                          "text": "10",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [355, 210],
-                          "width": 95,
-                          "height": 65,
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [363, 254],
-                          "text": "10",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [460, 210],
-                          "width": 95,
-                          "height": 65,
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [468, 254],
-                          "text": "10",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [565, 210],
-                          "width": 95,
-                          "height": 65,
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [573, 254],
-                          "text": "10",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "circle",
-                          "center": [65, 355],
-                          "radius": 18,
-                          "color": "amber",
-                          "outline": false
-                        },
-                        {
-                          "shape": "circle",
-                          "center": [170, 355],
-                          "radius": 18,
-                          "color": "amber",
-                          "outline": false
+                          "value": 526,
+                          "feedback": "526 trocou as dezenas com as unidades."
                         }
-                      ]
-                    }
+                      ],
+                      "explanation": "500 + 60 + 2 = 562."
+                    },
+                    "representationTools": "math-board"
                   }
                 },
                 "learning": {
@@ -3376,8 +3285,8 @@
                     "version": 1,
                     "prompt": "Um número tem 6 centenas, 3 dezenas e 2 unidades. Qual é ele?",
                     "hints": [
-                      "Relacione cada algarismo ao valor da posição que ocupa.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "6 centenas valem 600. 3 dezenas valem 30. Junte tudo.",
+                      "600 + 30 + 2 = ?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3385,170 +3294,25 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 632.0,
+                      "value": 632,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "6×100+3×10+2=632."
-                    },
-                    "representationTools": "math-board",
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "Observe e mostre sua ideia",
-                      "description": "Um número tem 6 centenas, 3 dezenas e 2 unidades. Qual é ele?",
-                      "width": 800,
-                      "height": 440,
-                      "elements": [
+                      "misreads": [
                         {
-                          "shape": "rect",
-                          "origin": [40, 80],
-                          "width": 95,
-                          "height": 65,
-                          "color": "teal",
-                          "outline": true
+                          "value": 11,
+                          "feedback": "11 soma os algarismos. Cada um vale pela casa em que está."
                         },
                         {
-                          "shape": "text",
-                          "origin": [44, 124],
-                          "text": "100",
-                          "size": 22,
-                          "color": "ink"
+                          "value": 236,
+                          "feedback": "236 trocou a casa das centenas com a das unidades."
                         },
                         {
-                          "shape": "rect",
-                          "origin": [145, 80],
-                          "width": 95,
-                          "height": 65,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [149, 124],
-                          "text": "100",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [250, 80],
-                          "width": 95,
-                          "height": 65,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [254, 124],
-                          "text": "100",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [355, 80],
-                          "width": 95,
-                          "height": 65,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [359, 124],
-                          "text": "100",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [460, 80],
-                          "width": 95,
-                          "height": 65,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [464, 124],
-                          "text": "100",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [565, 80],
-                          "width": 95,
-                          "height": 65,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [569, 124],
-                          "text": "100",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [40, 210],
-                          "width": 95,
-                          "height": 65,
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [48, 254],
-                          "text": "10",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [145, 210],
-                          "width": 95,
-                          "height": 65,
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [153, 254],
-                          "text": "10",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [250, 210],
-                          "width": 95,
-                          "height": 65,
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [258, 254],
-                          "text": "10",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "circle",
-                          "center": [65, 355],
-                          "radius": 18,
-                          "color": "amber",
-                          "outline": false
-                        },
-                        {
-                          "shape": "circle",
-                          "center": [170, 355],
-                          "radius": 18,
-                          "color": "amber",
-                          "outline": false
+                          "value": 623,
+                          "feedback": "623 trocou as dezenas com as unidades."
                         }
-                      ]
-                    }
+                      ],
+                      "explanation": "600 + 30 + 2 = 632."
+                    },
+                    "representationTools": "math-board"
                   }
                 },
                 "learning": {
@@ -3687,8 +3451,8 @@
                     "version": 1,
                     "prompt": "Um número tem 2 centenas, 4 dezenas e 2 unidades. Qual é ele?",
                     "hints": [
-                      "Relacione cada algarismo ao valor da posição que ocupa.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "2 centenas valem 200. 4 dezenas valem 40. Junte tudo.",
+                      "200 + 40 + 2 = ?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3696,125 +3460,21 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 242.0,
+                      "value": 242,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "2×100+4×10+2=242."
-                    },
-                    "representationTools": "math-board",
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "Observe e mostre sua ideia",
-                      "description": "Um número tem 2 centenas, 4 dezenas e 2 unidades. Qual é ele?",
-                      "width": 800,
-                      "height": 440,
-                      "elements": [
+                      "misreads": [
                         {
-                          "shape": "rect",
-                          "origin": [40, 80],
-                          "width": 95,
-                          "height": 65,
-                          "color": "teal",
-                          "outline": true
+                          "value": 8,
+                          "feedback": "8 soma os algarismos. Cada um vale pela casa em que está."
                         },
                         {
-                          "shape": "text",
-                          "origin": [44, 124],
-                          "text": "100",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [145, 80],
-                          "width": 95,
-                          "height": 65,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [149, 124],
-                          "text": "100",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [40, 210],
-                          "width": 95,
-                          "height": 65,
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [48, 254],
-                          "text": "10",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [145, 210],
-                          "width": 95,
-                          "height": 65,
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [153, 254],
-                          "text": "10",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [250, 210],
-                          "width": 95,
-                          "height": 65,
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [258, 254],
-                          "text": "10",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [355, 210],
-                          "width": 95,
-                          "height": 65,
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [363, 254],
-                          "text": "10",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "circle",
-                          "center": [65, 355],
-                          "radius": 18,
-                          "color": "amber",
-                          "outline": false
-                        },
-                        {
-                          "shape": "circle",
-                          "center": [170, 355],
-                          "radius": 18,
-                          "color": "amber",
-                          "outline": false
+                          "value": 224,
+                          "feedback": "224 trocou as dezenas com as unidades."
                         }
-                      ]
-                    }
+                      ],
+                      "explanation": "200 + 40 + 2 = 242."
+                    },
+                    "representationTools": "math-board"
                   }
                 },
                 "learning": {
@@ -3953,8 +3613,8 @@
                     "version": 1,
                     "prompt": "4+□=9. Qual é o número escondido?",
                     "hints": [
-                      "Mostre o que os dois lados representam e preserve a equivalência.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Tire 4 dos dois pratos da balança. O que sobra no outro?",
+                      "9 − 4 = ?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3962,10 +3622,19 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 5.0,
+                      "value": 5,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "9−4=5."
+                      "misreads": [
+                        {
+                          "value": 13,
+                          "feedback": "13 é 4 + 9. O 9 já é o total."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "9 é o total dos dois juntos. Uma parte dele é 4."
+                        }
+                      ],
+                      "explanation": "9 − 4 = 5. Conferindo, 4 + 5 = 9."
                     },
                     "representationTools": "math-board"
                   }
@@ -4106,8 +3775,8 @@
                     "version": 1,
                     "prompt": "5+□=11. Qual é o número escondido?",
                     "hints": [
-                      "Mostre o que os dois lados representam e preserve a equivalência.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Tire 5 dos dois pratos da balança. O que sobra no outro?",
+                      "11 − 5 = ?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4115,10 +3784,19 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 6.0,
+                      "value": 6,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "11−5=6."
+                      "misreads": [
+                        {
+                          "value": 16,
+                          "feedback": "16 é 5 + 11. O 11 já é o total."
+                        },
+                        {
+                          "value": 11,
+                          "feedback": "11 é o total dos dois juntos. Uma parte dele é 5."
+                        }
+                      ],
+                      "explanation": "11 − 5 = 6. Conferindo, 5 + 6 = 11."
                     },
                     "representationTools": "math-board"
                   }
@@ -4259,8 +3937,8 @@
                     "version": 1,
                     "prompt": "6+□=9. Qual é o número escondido?",
                     "hints": [
-                      "Mostre o que os dois lados representam e preserve a equivalência.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Tire 6 dos dois pratos da balança. O que sobra no outro?",
+                      "9 − 6 = ?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4268,10 +3946,19 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 3.0,
+                      "value": 3,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "9−6=3."
+                      "misreads": [
+                        {
+                          "value": 15,
+                          "feedback": "15 é 6 + 9. O 9 já é o total."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "9 é o total dos dois juntos. Uma parte dele é 6."
+                        }
+                      ],
+                      "explanation": "9 − 6 = 3. Conferindo, 6 + 3 = 9."
                     },
                     "representationTools": "math-board"
                   }
@@ -4412,8 +4099,8 @@
                     "version": 1,
                     "prompt": "2+□=6. Qual é o número escondido?",
                     "hints": [
-                      "Mostre o que os dois lados representam e preserve a equivalência.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Tire 2 dos dois pratos da balança. O que sobra no outro?",
+                      "6 − 2 = ?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4421,10 +4108,19 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 4.0,
+                      "value": 4,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "6−2=4."
+                      "misreads": [
+                        {
+                          "value": 8,
+                          "feedback": "8 é 2 + 6. O 6 já é o total."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 é o total dos dois juntos. Uma parte dele é 2."
+                        }
+                      ],
+                      "explanation": "6 − 2 = 4. Conferindo, 2 + 4 = 6."
                     },
                     "representationTools": "math-board"
                   }
@@ -4565,8 +4261,8 @@
                     "version": 1,
                     "prompt": "Há 14 pessoas em fila. Uma está em terceiro lugar da esquerda. Quantas estão antes dela?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quem está na frente da pessoa? Conte só esses.",
+                      "Ela é a 3ª. Conte a 1ª e a 2ª pessoa."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4574,10 +4270,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 2.0,
+                      "value": 2,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Antes da terceira posição existem duas posições."
+                      "misreads": [
+                        {
+                          "value": 3,
+                          "feedback": "3 conta a própria pessoa também."
+                        },
+                        {
+                          "value": 11,
+                          "feedback": "11 são as pessoas que estão depois dela."
+                        },
+                        {
+                          "value": 13,
+                          "feedback": "13 são todas as outras pessoas da fila."
+                        }
+                      ],
+                      "explanation": "Antes da 3ª estão a 1ª e a 2ª pessoa. São 2."
                     },
                     "representationTools": "math-board"
                   }
@@ -4718,8 +4427,8 @@
                     "version": 1,
                     "prompt": "Há 15 pessoas em fila. Uma está em terceiro lugar da esquerda. Quantas estão antes dela?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quem está na frente da pessoa? Conte só esses.",
+                      "Ela é a 3ª. Conte a 1ª e a 2ª pessoa."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4727,10 +4436,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 2.0,
+                      "value": 2,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Antes da terceira posição existem duas posições."
+                      "misreads": [
+                        {
+                          "value": 3,
+                          "feedback": "3 conta a própria pessoa também."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "12 são as pessoas que estão depois dela."
+                        },
+                        {
+                          "value": 14,
+                          "feedback": "14 são todas as outras pessoas da fila."
+                        }
+                      ],
+                      "explanation": "Antes da 3ª estão a 1ª e a 2ª pessoa. São 2."
                     },
                     "representationTools": "math-board"
                   }
@@ -4871,8 +4593,8 @@
                     "version": 1,
                     "prompt": "Há 16 pessoas em fila. Uma está em terceiro lugar da esquerda. Quantas estão antes dela?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quem está na frente da pessoa? Conte só esses.",
+                      "Ela é a 3ª. Conte a 1ª e a 2ª pessoa."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4880,10 +4602,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 2.0,
+                      "value": 2,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Antes da terceira posição existem duas posições."
+                      "misreads": [
+                        {
+                          "value": 3,
+                          "feedback": "3 conta a própria pessoa também."
+                        },
+                        {
+                          "value": 13,
+                          "feedback": "13 são as pessoas que estão depois dela."
+                        },
+                        {
+                          "value": 15,
+                          "feedback": "15 são todas as outras pessoas da fila."
+                        }
+                      ],
+                      "explanation": "Antes da 3ª estão a 1ª e a 2ª pessoa. São 2."
                     },
                     "representationTools": "math-board"
                   }
@@ -5024,8 +4759,8 @@
                     "version": 1,
                     "prompt": "Há 12 pessoas em fila. Uma está em terceiro lugar da esquerda. Quantas estão antes dela?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quem está na frente da pessoa? Conte só esses.",
+                      "Ela é a 3ª. Conte a 1ª e a 2ª pessoa."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5033,10 +4768,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 2.0,
+                      "value": 2,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Antes da terceira posição existem duas posições."
+                      "misreads": [
+                        {
+                          "value": 3,
+                          "feedback": "3 conta a própria pessoa também."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "9 são as pessoas que estão depois dela."
+                        },
+                        {
+                          "value": 11,
+                          "feedback": "11 são todas as outras pessoas da fila."
+                        }
+                      ],
+                      "explanation": "Antes da 3ª estão a 1ª e a 2ª pessoa. São 2."
                     },
                     "representationTools": "math-board"
                   }
@@ -5177,8 +4925,8 @@
                     "version": 1,
                     "prompt": "A sequência começa em 4 e aumenta sempre de 3 em 3. Qual é o quarto termo?",
                     "hints": [
-                      "Marque o bloco declarado e relacione a posição ao lugar dentro dele.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "O primeiro número é 4. Dele até o quarto são quantos aumentos?",
+                      "São 3 aumentos de 3: 4 + 3 × 3 = ?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5186,10 +4934,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 13.0,
+                      "value": 13,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Existem três saltos: 4+3×3=13."
+                      "misreads": [
+                        {
+                          "value": 16,
+                          "feedback": "16 é 4 × 4. A sequência soma 3 de cada vez."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "10 é o terceiro número. Falta um aumento."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "12 é 4 × 3. A sequência não começa no zero: começa em 4."
+                        }
+                      ],
+                      "explanation": "Os números são 4, 7, 10, 13. São 3 aumentos: 4 + 3 × 3 = 13."
                     },
                     "representationTools": "math-board"
                   }
@@ -5330,8 +5091,8 @@
                     "version": 1,
                     "prompt": "A sequência começa em 5 e aumenta sempre de 3 em 3. Qual é o quarto termo?",
                     "hints": [
-                      "Marque o bloco declarado e relacione a posição ao lugar dentro dele.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "O primeiro número é 5. Dele até o quarto são quantos aumentos?",
+                      "São 3 aumentos de 3: 5 + 3 × 3 = ?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5339,10 +5100,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 14.0,
+                      "value": 14,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Existem três saltos: 5+3×3=14."
+                      "misreads": [
+                        {
+                          "value": 17,
+                          "feedback": "17 é o quinto número. Do primeiro ao quarto são só 3 aumentos."
+                        },
+                        {
+                          "value": 11,
+                          "feedback": "11 é o terceiro número. Falta um aumento."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "12 é 4 × 3. A sequência não começa no zero: começa em 5."
+                        },
+                        {
+                          "value": 20,
+                          "feedback": "20 é 5 × 4. A sequência soma 3 de cada vez."
+                        }
+                      ],
+                      "explanation": "Os números são 5, 8, 11, 14. São 3 aumentos: 5 + 3 × 3 = 14."
                     },
                     "representationTools": "math-board"
                   }
@@ -5483,8 +5261,8 @@
                     "version": 1,
                     "prompt": "A sequência começa em 6 e aumenta sempre de 3 em 3. Qual é o quarto termo?",
                     "hints": [
-                      "Marque o bloco declarado e relacione a posição ao lugar dentro dele.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "O primeiro número é 6. Dele até o quarto são quantos aumentos?",
+                      "São 3 aumentos de 3: 6 + 3 × 3 = ?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5492,10 +5270,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 15.0,
+                      "value": 15,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Existem três saltos: 6+3×3=15."
+                      "misreads": [
+                        {
+                          "value": 18,
+                          "feedback": "18 é o quinto número. Do primeiro ao quarto são só 3 aumentos."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "12 é 4 × 3. A sequência não começa no zero: começa em 6."
+                        },
+                        {
+                          "value": 24,
+                          "feedback": "24 é 6 × 4. A sequência soma 3 de cada vez."
+                        }
+                      ],
+                      "explanation": "Os números são 6, 9, 12, 15. São 3 aumentos: 6 + 3 × 3 = 15."
                     },
                     "representationTools": "math-board"
                   }
@@ -5636,8 +5427,8 @@
                     "version": 1,
                     "prompt": "A sequência começa em 2 e aumenta sempre de 3 em 3. Qual é o quarto termo?",
                     "hints": [
-                      "Marque o bloco declarado e relacione a posição ao lugar dentro dele.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "O primeiro número é 2. Dele até o quarto são quantos aumentos?",
+                      "São 3 aumentos de 3: 2 + 3 × 3 = ?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5645,10 +5436,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 11.0,
+                      "value": 11,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Existem três saltos: 2+3×3=11."
+                      "misreads": [
+                        {
+                          "value": 14,
+                          "feedback": "14 é o quinto número. Do primeiro ao quarto são só 3 aumentos."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "8 é 2 × 4. A sequência soma 3 de cada vez."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "12 é 4 × 3. A sequência não começa no zero: começa em 2."
+                        }
+                      ],
+                      "explanation": "Os números são 2, 5, 8, 11. São 3 aumentos: 2 + 3 × 3 = 11."
                     },
                     "representationTools": "math-board"
                   }
@@ -5789,8 +5593,8 @@
                     "version": 1,
                     "prompt": "Um bloco retangular tem dimensões 4, 5 e 2. Qual é seu volume?",
                     "hints": [
-                      "Identifique base, altura perpendicular e a grandeza pedida.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "O volume é comprimento × largura × altura. Comece pelos dois primeiros.",
+                      "4 × 5 = 20. Agora 20 × 2 = ?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5798,10 +5602,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 40.0,
+                      "value": 40,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "V=4×5×2=40."
+                      "misreads": [
+                        {
+                          "value": 20,
+                          "feedback": "20 é só o fundo do bloco. Falta multiplicar pela altura, 2."
+                        },
+                        {
+                          "value": 11,
+                          "feedback": "11 soma as medidas. O volume multiplica."
+                        },
+                        {
+                          "value": 76,
+                          "feedback": "Essa é a medida das faces de fora. O volume conta o que cabe dentro."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "Falta multiplicar por 4."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "Falta multiplicar por 5."
+                        }
+                      ],
+                      "explanation": "4 × 5 × 2 = 40. Cabem 40 cubos de medida 1."
                     },
                     "representationTools": "math-board"
                   }
@@ -5942,8 +5767,8 @@
                     "version": 1,
                     "prompt": "Um bloco retangular tem dimensões 5, 6 e 2. Qual é seu volume?",
                     "hints": [
-                      "Identifique base, altura perpendicular e a grandeza pedida.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "O volume é comprimento × largura × altura. Comece pelos dois primeiros.",
+                      "5 × 6 = 30. Agora 30 × 2 = ?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5951,10 +5776,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 60.0,
+                      "value": 60,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "V=5×6×2=60."
+                      "misreads": [
+                        {
+                          "value": 30,
+                          "feedback": "30 é só o fundo do bloco. Falta multiplicar pela altura, 2."
+                        },
+                        {
+                          "value": 13,
+                          "feedback": "13 soma as medidas. O volume multiplica."
+                        },
+                        {
+                          "value": 104,
+                          "feedback": "Essa é a medida das faces de fora. O volume conta o que cabe dentro."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "Falta multiplicar por 5."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "Falta multiplicar por 6."
+                        }
+                      ],
+                      "explanation": "5 × 6 × 2 = 60. Cabem 60 cubos de medida 1."
                     },
                     "representationTools": "math-board"
                   }

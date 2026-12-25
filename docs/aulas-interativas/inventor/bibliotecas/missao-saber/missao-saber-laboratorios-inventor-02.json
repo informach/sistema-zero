@@ -3338,7 +3338,7 @@
               },
               "status": "reviewed",
               "rationale": "A equiprobabilidade das fichas é explícita; conta favoráveis e total para formar a razão.",
-              "objective": "Investigar a situação proposta: Uma ficha é retirada ao acaso. Todas as fichas físicas têm a mesma chance. Qual é a probabilidade de sair uma ficha R?",
+              "objective": "Investigar a situação proposta: Uma ficha sai da urna ao acaso, e todas têm a mesma chance. Qual é a probabilidade de sair uma vermelha?",
               "prerequisites": [
                 "Distinguir um resultado possível de um evento e interpretar razão entre quantidades."
               ],
@@ -3694,7 +3694,7 @@
               },
               "status": "reviewed",
               "rationale": "Compara proporções em urnas com totais diferentes, distinguindo quantidade favorável de chance.",
-              "objective": "Investigar a situação proposta: Mude as quantidades das duas cores e compare a razão R/total. Qual é a chance de uma R na urna atual?",
+              "objective": "Investigar a situação proposta: Mude as quantidades e compare as vermelhas com o total. Na urna que está na tela, qual é a chance de sair uma vermelha?",
               "prerequisites": [
                 "Distinguir um resultado possível de um evento e interpretar razão entre quantidades."
               ],
@@ -4050,7 +4050,7 @@
               },
               "status": "reviewed",
               "rationale": "Coordena a primeira e a segunda retirada e compara a mudança do denominador com ou sem reposição.",
-              "objective": "Investigar a situação proposta: Qual é a probabilidade de duas R seguidas? Compare retirar com reposição e sem reposição. As fichas são distinguidas por número.",
+              "objective": "Investigar a situação proposta: Qual é a probabilidade de saírem duas vermelhas seguidas? Compare devolver e não devolver a primeira ficha.",
               "prerequisites": [
                 "Distinguir um resultado possível de um evento e interpretar razão entre quantidades."
               ],
@@ -4412,7 +4412,7 @@
               },
               "status": "reviewed",
               "rationale": "Coordena caminhos alternativos e alteração do espaço amostral com ou sem reposição, evitando duplicações.",
-              "objective": "Investigar a situação proposta: Qual é a probabilidade de exatamente uma R em duas retiradas? Una os caminhos R–A e A–R sem esquecer a regra de reposição.",
+              "objective": "Investigar a situação proposta: Em duas retiradas, qual é a probabilidade de sair exatamente uma vermelha? Ela pode vir primeiro ou por último.",
               "prerequisites": [
                 "Distinguir um resultado possível de um evento e interpretar razão entre quantidades."
               ],
@@ -4774,7 +4774,7 @@
               },
               "status": "reviewed",
               "rationale": "Compara um modelo teórico a resultados simulados sem confundir variação da amostra com mudança da chance.",
-              "objective": "Investigar a situação proposta: Simule várias retiradas e compare a frequência observada com o modelo. Informe a probabilidade teórica de R; a amostra não precisa coincidir com ela.",
+              "objective": "Investigar a situação proposta: Simule várias retiradas e compare com a conta. Pela conta, qual é a probabilidade de sair uma vermelha?",
               "prerequisites": [
                 "Distinguir um resultado possível de um evento e interpretar razão entre quantidades."
               ],
@@ -6859,7 +6859,7 @@
       "contentVersion": 3,
       "content": {
         "title": "Toda solução ou somente uma?",
-        "description": "Lógica, argumentos e provas. Pela única pista Gato antes de Raposa, como classificar a afirmação “Panda está no meio”?",
+        "description": "Lógica, argumentos e provas. Siga as pistas da tela. O Panda ficar no meio é necessário, só possível ou impossível?",
         "objectives": [
           {
             "key": "investigar",
@@ -6886,7 +6886,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Pela única pista Gato antes de Raposa, como classificar a afirmação “Panda está no meio”?\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
+        "startingInstructions": "Siga as pistas da tela. O Panda ficar no meio é necessário, só possível ou impossível?\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -6937,7 +6937,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Pela única pista Gato antes de Raposa, como classificar a afirmação “Panda está no meio”?",
+                    "prompt": "Siga as pistas da tela. O Panda ficar no meio é necessário, só possível ou impossível?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -6949,7 +6949,7 @@
                       },
                       "activity": {
                         "title": "Toda solução ou somente uma?",
-                        "prompt": "Pela única pista Gato antes de Raposa, como classificar a afirmação “Panda está no meio”?",
+                        "prompt": "Siga as pistas da tela. O Panda ficar no meio é necessário, só possível ou impossível?",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -6970,7 +6970,7 @@
                         },
                         "activity": {
                           "title": "Toda solução ou somente uma?",
-                          "prompt": "Pela única pista Gato antes de Raposa, como classificar a afirmação “Panda está no meio”?",
+                          "prompt": "Siga as pistas da tela. O Panda ficar no meio é necessário, só possível ou impossível?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -7054,7 +7054,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Pela única pista Gato antes de Raposa, como classificar a afirmação “Panda está no meio”?",
+                    "prompt": "Siga as pistas da tela. O Panda ficar no meio é necessário, só possível ou impossível?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -7066,7 +7066,7 @@
                       },
                       "activity": {
                         "title": "Toda solução ou somente uma?",
-                        "prompt": "Pela única pista Gato antes de Raposa, como classificar a afirmação “Panda está no meio”?",
+                        "prompt": "Siga as pistas da tela. O Panda ficar no meio é necessário, só possível ou impossível?",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -7087,7 +7087,7 @@
                         },
                         "activity": {
                           "title": "Toda solução ou somente uma?",
-                          "prompt": "Pela única pista Gato antes de Raposa, como classificar a afirmação “Panda está no meio”?",
+                          "prompt": "Siga as pistas da tela. O Panda ficar no meio é necessário, só possível ou impossível?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -7160,7 +7160,7 @@
               },
               "status": "reviewed",
               "rationale": "Compara todas as configurações compatíveis com uma pista e distingue uma afirmação possível de uma necessária.",
-              "objective": "Investigar a situação proposta: Pela única pista Gato antes de Raposa, como classificar a afirmação “Panda está no meio”?",
+              "objective": "Investigar a situação proposta: Siga as pistas da tela. O Panda ficar no meio é necessário, só possível ou impossível?",
               "prerequisites": [
                 "Compreender as pistas ou hipóteses fornecidas e distinguir uma afirmação de sua negação."
               ],

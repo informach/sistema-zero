@@ -87,8 +87,8 @@
                     "version": 1,
                     "prompt": "Uma máquina dobra e depois soma 6. Sua saída foi 16. Qual era a entrada?",
                     "hints": [
-                      "Registre o estado a cada ação e respeite a ordem e a parada.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "A última conta da máquina foi + 6. Desfaça essa primeiro.",
+                      "16 − 6 = 10. Agora desfaça o dobro."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -96,10 +96,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 5.0,
+                      "value": 5,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Desfaça na ordem inversa: (16−6)/2=5."
+                      "misreads": [
+                        {
+                          "value": 38,
+                          "feedback": "Você passou 16 pela máquina. 16 é a saída."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "10 é o primeiro passo da volta. Falta desfazer o dobro."
+                        },
+                        {
+                          "value": 20,
+                          "feedback": "Para desfazer o dobro, divida por 2."
+                        },
+                        {
+                          "value": 11,
+                          "feedback": "Para desfazer uma soma, use a subtração."
+                        },
+                        {
+                          "value": 2,
+                          "feedback": "Você desfez na mesma ordem. Comece pela última conta."
+                        }
+                      ],
+                      "explanation": "16 − 6 = 10 e 10 ÷ 2 = 5. Conferindo: 2 × 5 + 6 = 16."
                     },
                     "representationTools": "math-board"
                   }
@@ -240,8 +261,8 @@
                     "version": 1,
                     "prompt": "Uma máquina dobra e depois soma 3. Sua saída foi 15. Qual era a entrada?",
                     "hints": [
-                      "Registre o estado a cada ação e respeite a ordem e a parada.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "A última conta da máquina foi + 3. Desfaça essa primeiro.",
+                      "15 − 3 = 12. Agora desfaça o dobro."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -249,10 +270,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 6.0,
+                      "value": 6,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Desfaça na ordem inversa: (15−3)/2=6."
+                      "misreads": [
+                        {
+                          "value": 33,
+                          "feedback": "Você passou 15 pela máquina. 15 é a saída."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "12 é o primeiro passo da volta. Falta desfazer o dobro."
+                        },
+                        {
+                          "value": 24,
+                          "feedback": "Para desfazer o dobro, divida por 2."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "Para desfazer uma soma, use a subtração."
+                        },
+                        {
+                          "value": 4.5,
+                          "feedback": "Você desfez na mesma ordem. Comece pela última conta."
+                        }
+                      ],
+                      "explanation": "15 − 3 = 12 e 12 ÷ 2 = 6. Conferindo: 2 × 6 + 3 = 15."
                     },
                     "representationTools": "math-board"
                   }
@@ -393,8 +435,8 @@
                     "version": 1,
                     "prompt": "Uma máquina dobra e depois soma 4. Sua saída foi 8. Qual era a entrada?",
                     "hints": [
-                      "Registre o estado a cada ação e respeite a ordem e a parada.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "A última conta da máquina foi + 4. Desfaça essa primeiro.",
+                      "8 − 4 = 4. Agora desfaça o dobro."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -402,10 +444,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 2.0,
+                      "value": 2,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Desfaça na ordem inversa: (8−4)/2=2."
+                      "misreads": [
+                        {
+                          "value": 20,
+                          "feedback": "Você passou 8 pela máquina. 8 é a saída."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "4 é o primeiro passo da volta. Falta desfazer o dobro."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "Para desfazer o dobro, divida por 2."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "Para desfazer uma soma, use a subtração."
+                        },
+                        {
+                          "value": 0,
+                          "feedback": "Você desfez na mesma ordem. Comece pela última conta."
+                        }
+                      ],
+                      "explanation": "8 − 4 = 4 e 4 ÷ 2 = 2. Conferindo: 2 × 2 + 4 = 8."
                     },
                     "representationTools": "math-board"
                   }
@@ -546,8 +609,8 @@
                     "version": 1,
                     "prompt": "Forme o maior número de três algarismos usando uma vez cada um: 0, 4, 5.",
                     "hints": [
-                      "Relacione cada algarismo ao valor da posição que ocupa.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "O maior algarismo vai na casa que vale mais.",
+                      "Centena: 5. Agora ponha o maior dos que sobraram na dezena."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -555,10 +618,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 540.0,
+                      "value": 540,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "A maior ordem recebe 5, depois 4; zero fica na unidade."
+                      "misreads": [
+                        {
+                          "value": 450,
+                          "feedback": "450 pode crescer. Troque o algarismo das centenas."
+                        },
+                        {
+                          "value": 504,
+                          "feedback": "504 pode crescer. Deixe o 0 na casa que vale menos."
+                        },
+                        {
+                          "value": 45,
+                          "feedback": "0 na frente deixa o número com só dois algarismos."
+                        }
+                      ],
+                      "explanation": "O maior algarismo vai nas centenas e o 0 fica nas unidades: 540."
                     },
                     "representationTools": "math-board"
                   }
@@ -699,8 +775,8 @@
                     "version": 1,
                     "prompt": "Forme o maior número de três algarismos usando uma vez cada um: 0, 5, 6.",
                     "hints": [
-                      "Relacione cada algarismo ao valor da posição que ocupa.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "O maior algarismo vai na casa que vale mais.",
+                      "Centena: 6. Agora ponha o maior dos que sobraram na dezena."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -708,10 +784,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 650.0,
+                      "value": 650,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "A maior ordem recebe 6, depois 5; zero fica na unidade."
+                      "misreads": [
+                        {
+                          "value": 560,
+                          "feedback": "560 pode crescer. Troque o algarismo das centenas."
+                        },
+                        {
+                          "value": 605,
+                          "feedback": "605 pode crescer. Deixe o 0 na casa que vale menos."
+                        },
+                        {
+                          "value": 56,
+                          "feedback": "0 na frente deixa o número com só dois algarismos."
+                        }
+                      ],
+                      "explanation": "O maior algarismo vai nas centenas e o 0 fica nas unidades: 650."
                     },
                     "representationTools": "math-board"
                   }
@@ -852,8 +941,8 @@
                     "version": 1,
                     "prompt": "Forme o maior número de três algarismos usando uma vez cada um: 0, 6, 7.",
                     "hints": [
-                      "Relacione cada algarismo ao valor da posição que ocupa.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "O maior algarismo vai na casa que vale mais.",
+                      "Centena: 7. Agora ponha o maior dos que sobraram na dezena."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -861,10 +950,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 760.0,
+                      "value": 760,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "A maior ordem recebe 7, depois 6; zero fica na unidade."
+                      "misreads": [
+                        {
+                          "value": 670,
+                          "feedback": "670 pode crescer. Troque o algarismo das centenas."
+                        },
+                        {
+                          "value": 706,
+                          "feedback": "706 pode crescer. Deixe o 0 na casa que vale menos."
+                        },
+                        {
+                          "value": 67,
+                          "feedback": "0 na frente deixa o número com só dois algarismos."
+                        }
+                      ],
+                      "explanation": "O maior algarismo vai nas centenas e o 0 fica nas unidades: 760."
                     },
                     "representationTools": "math-board"
                   }
@@ -1005,8 +1107,8 @@
                     "version": 1,
                     "prompt": "Forme o maior número de três algarismos usando uma vez cada um: 0, 2, 3.",
                     "hints": [
-                      "Relacione cada algarismo ao valor da posição que ocupa.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "O maior algarismo vai na casa que vale mais.",
+                      "Centena: 3. Agora ponha o maior dos que sobraram na dezena."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1014,10 +1116,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 320.0,
+                      "value": 320,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "A maior ordem recebe 3, depois 2; zero fica na unidade."
+                      "misreads": [
+                        {
+                          "value": 230,
+                          "feedback": "230 pode crescer. Troque o algarismo das centenas."
+                        },
+                        {
+                          "value": 302,
+                          "feedback": "302 pode crescer. Deixe o 0 na casa que vale menos."
+                        },
+                        {
+                          "value": 23,
+                          "feedback": "0 na frente deixa o número com só dois algarismos."
+                        }
+                      ],
+                      "explanation": "O maior algarismo vai nas centenas e o 0 fica nas unidades: 320."
                     },
                     "representationTools": "math-board"
                   }
@@ -1156,10 +1271,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Duas peças iguais e mais 4 unidades somam 14. Quanto vale cada peça?",
+                    "prompt": "Na balança, duas peças iguais mais 4 unidades fazem 14 unidades. Quanto vale cada peça?",
                     "hints": [
-                      "Mostre o que os dois lados representam e preserve a equivalência.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Tire as 4 unidades dos dois lados da balança.",
+                      "14 − 4 = 10. São duas peças iguais: 10 ÷ 2 = ?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1167,10 +1282,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 5.0,
+                      "value": 5,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Retire 4: sobram 10; divida por duas peças: 5."
+                      "misreads": [
+                        {
+                          "value": 10,
+                          "feedback": "10 é o peso das duas peças juntas. A pergunta quer uma."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "Você dividiu 14 por 2. Tire antes as 4 unidades."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "As 4 unidades saem do 14. Tire, em vez de somar."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "Tire as 4 unidades antes de dividir por 2."
+                        }
+                      ],
+                      "explanation": "14 − 4 = 10 e 10 ÷ 2 = 5. Conferindo: 5 + 5 + 4 = 14."
                     },
                     "representationTools": "math-board"
                   }
@@ -1309,10 +1441,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Duas peças iguais e mais 5 unidades somam 17. Quanto vale cada peça?",
+                    "prompt": "Na balança, duas peças iguais mais 5 unidades fazem 17 unidades. Quanto vale cada peça?",
                     "hints": [
-                      "Mostre o que os dois lados representam e preserve a equivalência.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Tire as 5 unidades dos dois lados da balança.",
+                      "17 − 5 = 12. São duas peças iguais: 12 ÷ 2 = ?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1320,10 +1452,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 6.0,
+                      "value": 6,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Retire 5: sobram 12; divida por duas peças: 6."
+                      "misreads": [
+                        {
+                          "value": 12,
+                          "feedback": "12 é o peso das duas peças juntas. A pergunta quer uma."
+                        },
+                        {
+                          "value": 8.5,
+                          "feedback": "Você dividiu 17 por 2. Tire antes as 5 unidades."
+                        },
+                        {
+                          "value": 11,
+                          "feedback": "As 5 unidades saem do 17. Tire, em vez de somar."
+                        },
+                        {
+                          "value": 3.5,
+                          "feedback": "Tire as 5 unidades antes de dividir por 2."
+                        }
+                      ],
+                      "explanation": "17 − 5 = 12 e 12 ÷ 2 = 6. Conferindo: 6 + 6 + 5 = 17."
                     },
                     "representationTools": "math-board"
                   }
@@ -1462,10 +1611,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Duas peças iguais e mais 6 unidades somam 12. Quanto vale cada peça?",
+                    "prompt": "Na balança, duas peças iguais mais 6 unidades fazem 12 unidades. Quanto vale cada peça?",
                     "hints": [
-                      "Mostre o que os dois lados representam e preserve a equivalência.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Tire as 6 unidades dos dois lados da balança.",
+                      "12 − 6 = 6. São duas peças iguais: 6 ÷ 2 = ?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1473,10 +1622,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 3.0,
+                      "value": 3,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Retire 6: sobram 6; divida por duas peças: 3."
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "Você dividiu 12 por 2. Tire antes as 6 unidades."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "As 6 unidades saem do 12. Tire, em vez de somar."
+                        },
+                        {
+                          "value": 0,
+                          "feedback": "Tire as 6 unidades antes de dividir por 2."
+                        }
+                      ],
+                      "explanation": "12 − 6 = 6 e 6 ÷ 2 = 3. Conferindo: 3 + 3 + 6 = 12."
                     },
                     "representationTools": "math-board"
                   }
@@ -1615,10 +1777,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Duas peças iguais e mais 2 unidades somam 10. Quanto vale cada peça?",
+                    "prompt": "Na balança, duas peças iguais mais 2 unidades fazem 10 unidades. Quanto vale cada peça?",
                     "hints": [
-                      "Mostre o que os dois lados representam e preserve a equivalência.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Tire as 2 unidades dos dois lados da balança.",
+                      "10 − 2 = 8. São duas peças iguais: 8 ÷ 2 = ?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1626,10 +1788,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 4.0,
+                      "value": 4,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Retire 2: sobram 8; divida por duas peças: 4."
+                      "misreads": [
+                        {
+                          "value": 8,
+                          "feedback": "8 é o peso das duas peças juntas. A pergunta quer uma."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "Você dividiu 10 por 2. Tire antes as 2 unidades."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "As 2 unidades saem do 10. Tire, em vez de somar."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "Tire as 2 unidades antes de dividir por 2."
+                        }
+                      ],
+                      "explanation": "10 − 2 = 8 e 8 ÷ 2 = 4. Conferindo: 4 + 4 + 2 = 10."
                     },
                     "representationTools": "math-board"
                   }
@@ -1770,8 +1949,8 @@
                     "version": 1,
                     "prompt": "Numa fila de 14 pessoas, A está na posição 3 da esquerda e B na posição 4 da direita. Quantas pessoas há entre elas?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Conte as pessoas até A e as pessoas de B em diante. Tire todas do total.",
+                      "Até A são 3. De B em diante são 4. 14 − 3 − 4 = ?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1779,10 +1958,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 7.0,
+                      "value": 7,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "B está na posição 11 da esquerda. Entre eles: 11−3−1=7."
+                      "misreads": [
+                        {
+                          "value": 5,
+                          "feedback": "A e B já saíram quando você tirou 3 e 4. Não tire de novo."
+                        },
+                        {
+                          "value": 11,
+                          "feedback": "Você tirou só as 3 até A. Falta tirar as de B em diante."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "Você tirou só as 4 de B em diante. Falta tirar as até A."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "Confira se A e B ficaram fora da conta."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "A e B não estão entre eles. Tire os dois."
+                        }
+                      ],
+                      "explanation": "Até A são 3 e de B em diante são 4. 14 − 3 − 4 = 7 pessoas."
                     },
                     "representationTools": "math-board"
                   }
@@ -1923,8 +2123,8 @@
                     "version": 1,
                     "prompt": "Numa fila de 15 pessoas, A está na posição 3 da esquerda e B na posição 4 da direita. Quantas pessoas há entre elas?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Conte as pessoas até A e as pessoas de B em diante. Tire todas do total.",
+                      "Até A são 3. De B em diante são 4. 15 − 3 − 4 = ?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1932,10 +2132,35 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 8.0,
+                      "value": 8,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "B está na posição 12 da esquerda. Entre eles: 12−3−1=8."
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "A e B já saíram quando você tirou 3 e 4. Não tire de novo."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "Você tirou só as 3 até A. Falta tirar as de B em diante."
+                        },
+                        {
+                          "value": 11,
+                          "feedback": "Você tirou só as 4 de B em diante. Falta tirar as até A."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "7 são as pessoas até A e de B em diante. A pergunta quer as do meio."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "Confira se A e B ficaram fora da conta."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "A e B não estão entre eles. Tire os dois."
+                        }
+                      ],
+                      "explanation": "Até A são 3 e de B em diante são 4. 15 − 3 − 4 = 8 pessoas."
                     },
                     "representationTools": "math-board"
                   }
@@ -2076,8 +2301,8 @@
                     "version": 1,
                     "prompt": "Numa fila de 16 pessoas, A está na posição 3 da esquerda e B na posição 4 da direita. Quantas pessoas há entre elas?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Conte as pessoas até A e as pessoas de B em diante. Tire todas do total.",
+                      "Até A são 3. De B em diante são 4. 16 − 3 − 4 = ?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2085,10 +2310,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 9.0,
+                      "value": 9,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "B está na posição 13 da esquerda. Entre eles: 13−3−1=9."
+                      "misreads": [
+                        {
+                          "value": 7,
+                          "feedback": "7 são as pessoas até A e de B em diante. A pergunta quer as do meio."
+                        },
+                        {
+                          "value": 13,
+                          "feedback": "Você tirou só as 3 até A. Falta tirar as de B em diante."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "Você tirou só as 4 de B em diante. Falta tirar as até A."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "Confira se A e B ficaram fora da conta."
+                        },
+                        {
+                          "value": 11,
+                          "feedback": "A e B não estão entre eles. Tire os dois."
+                        }
+                      ],
+                      "explanation": "Até A são 3 e de B em diante são 4. 16 − 3 − 4 = 9 pessoas."
                     },
                     "representationTools": "math-board"
                   }
@@ -2229,8 +2475,8 @@
                     "version": 1,
                     "prompt": "Numa fila de 12 pessoas, A está na posição 3 da esquerda e B na posição 4 da direita. Quantas pessoas há entre elas?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Conte as pessoas até A e as pessoas de B em diante. Tire todas do total.",
+                      "Até A são 3. De B em diante são 4. 12 − 3 − 4 = ?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2238,10 +2484,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 5.0,
+                      "value": 5,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "B está na posição 9 da esquerda. Entre eles: 9−3−1=5."
+                      "misreads": [
+                        {
+                          "value": 3,
+                          "feedback": "A e B já saíram quando você tirou 3 e 4. Não tire de novo."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "Você tirou só as 3 até A. Falta tirar as de B em diante."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "Você tirou só as 4 de B em diante. Falta tirar as até A."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "A e B não estão entre eles. Tire os dois."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "Confira se A e B ficaram fora da conta."
+                        }
+                      ],
+                      "explanation": "Até A são 3 e de B em diante são 4. 12 − 3 − 4 = 5 pessoas."
                     },
                     "representationTools": "math-board"
                   }
@@ -2382,8 +2649,8 @@
                     "version": 1,
                     "prompt": "Estrela, círculo e quadrado se repetem nessa ordem. Que símbolo fica na posição 35?",
                     "hints": [
-                      "Os símbolos formam grupos de 3.",
-                      "Quantos grupos de 3 cabem em 35? Sobra alguma posição?"
+                      "Quantos grupos de 3 cabem em 35? Sobra alguma posição?",
+                      "35 = 11 × 3 + 2. Conte 2 no começo do grupo."
                     ],
                     "kind": "choice",
                     "config": {
@@ -2404,10 +2671,10 @@
                     },
                     "solution": {
                       "answerId": "opcao-b6802094bd531d172289cfea",
-                      "explanation": "35 = 11 × 3 + 2. Depois de 11 grupos, sobram 2 posições: é a segunda do grupo, círculo.",
+                      "explanation": "35 = 11 × 3 + 2. É a 2ª figura do grupo: círculo.",
                       "feedbackByChoiceId": {
-                        "opcao-2f6412b83fb63667d8c4b260": "A estrela fica nas posições 1, 4, 7, 10… Ela chega na 34. E a seguinte?",
-                        "opcao-cb0a64bafea0d47775b7153d": "O quadrado fica nas posições 3, 6, 9… São os múltiplos de 3. 35 é múltiplo de 3?"
+                        "opcao-2f6412b83fb63667d8c4b260": "A estrela fica nas posições 1, 4, 7, 10… A 35 está nessa fila?",
+                        "opcao-cb0a64bafea0d47775b7153d": "O quadrado fica nas posições 3, 6, 9… 35 é múltiplo de 3?"
                       }
                     },
                     "representationTools": "math-board"
@@ -2549,8 +2816,8 @@
                     "version": 1,
                     "prompt": "Estrela, círculo e quadrado se repetem nessa ordem. Que símbolo fica na posição 36?",
                     "hints": [
-                      "Os símbolos formam grupos de 3.",
-                      "Quantos grupos de 3 cabem em 36? Sobra alguma posição?"
+                      "Quantos grupos de 3 cabem em 36? Sobra alguma posição?",
+                      "36 = 12 × 3. A posição fecha um grupo."
                     ],
                     "kind": "choice",
                     "config": {
@@ -2571,10 +2838,10 @@
                     },
                     "solution": {
                       "answerId": "opcao-cb0a64bafea0d47775b7153d",
-                      "explanation": "36 ÷ 3 = 12, sem sobra. A posição 36 fecha o grupo 12, e o último do grupo é o quadrado.",
+                      "explanation": "36 = 12 × 3. A posição fecha um grupo, e o último é o quadrado.",
                       "feedbackByChoiceId": {
-                        "opcao-2f6412b83fb63667d8c4b260": "A estrela é a primeira de cada grupo de 3. Ao dividir 36 por 3, sobra alguma posição?",
-                        "opcao-b6802094bd531d172289cfea": "O círculo é o segundo de cada grupo de 3. Ao dividir 36 por 3, sobram 2 posições?"
+                        "opcao-2f6412b83fb63667d8c4b260": "A estrela fica nas posições 1, 4, 7, 10… A 36 está nessa fila?",
+                        "opcao-b6802094bd531d172289cfea": "O círculo fica nas posições 2, 5, 8, 11… A 36 está nessa fila?"
                       }
                     },
                     "representationTools": "math-board"
@@ -2716,8 +2983,8 @@
                     "version": 1,
                     "prompt": "Estrela, círculo e quadrado se repetem nessa ordem. Que símbolo fica na posição 37?",
                     "hints": [
-                      "Os símbolos formam grupos de 3.",
-                      "Quantos grupos de 3 cabem em 37? Sobra alguma posição?"
+                      "Quantos grupos de 3 cabem em 37? Sobra alguma posição?",
+                      "37 = 12 × 3 + 1. Conte 1 no começo do grupo."
                     ],
                     "kind": "choice",
                     "config": {
@@ -2738,10 +3005,10 @@
                     },
                     "solution": {
                       "answerId": "opcao-2f6412b83fb63667d8c4b260",
-                      "explanation": "37 = 12 × 3 + 1. Depois de 12 grupos, sobra 1 posição: é a primeira do grupo, estrela.",
+                      "explanation": "37 = 12 × 3 + 1. É a 1ª figura do grupo: estrela.",
                       "feedbackByChoiceId": {
-                        "opcao-b6802094bd531d172289cfea": "O círculo aparece quando sobram 2 posições depois dos grupos de 3. Quantas sobram em 37?",
-                        "opcao-cb0a64bafea0d47775b7153d": "O quadrado fecha cada grupo de 3. Em 37 posições, os grupos ficam completos?"
+                        "opcao-b6802094bd531d172289cfea": "O círculo fica nas posições 2, 5, 8, 11… A 37 está nessa fila?",
+                        "opcao-cb0a64bafea0d47775b7153d": "O quadrado fica nas posições 3, 6, 9… 37 é múltiplo de 3?"
                       }
                     },
                     "representationTools": "math-board"
@@ -2881,10 +3148,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Repete-se estrela, círculo, quadrado. Qual símbolo ocupa a posição 38? Explique.",
+                    "prompt": "Estrela, círculo e quadrado se repetem nessa ordem. Que símbolo fica na posição 38? Conte como você descobriu.",
                     "hints": [
-                      "Marque o bloco declarado e relacione a posição ao lugar dentro dele.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Separe 38 em grupos de 3. Quantas posições sobram?",
+                      "38 = 12 × 3 + 2. Que símbolo é o 2º do grupo?"
                     ],
                     "kind": "justification",
                     "config": {
@@ -2892,12 +3159,13 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "círculo; use o resto da posição na divisão por três, com resto zero indicando o terceiro símbolo.",
+                      "sampleResponse": "Cada volta tem 3 símbolos. 38 = 12 × 3 + 2: são 12 voltas completas e sobram 2. O 2º da volta é o círculo, então a posição 38 é um círculo.",
                       "rubric": [
-                        "Identifica o bloco de três.",
-                        "Relaciona resto e posição corretamente."
+                        "Disse quantos símbolos há em cada volta.",
+                        "Mostrei a conta.",
+                        "Disse qual símbolo é."
                       ],
-                      "explanation": "círculo; use o resto da posição na divisão por três, com resto zero indicando o terceiro símbolo."
+                      "explanation": "Cada volta tem 3 símbolos. 38 = 12 × 3 + 2: são 12 voltas completas e sobram 2. O 2º da volta é o círculo, então a posição 38 é um círculo."
                     },
                     "representationTools": "math-board"
                   }
@@ -3036,10 +3304,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma pirâmide tem área da base 60 e altura 2. Qual é seu volume?",
+                    "prompt": "Uma pirâmide tem base com área 60 e altura 2. Qual é o volume dela?",
                     "hints": [
-                      "Identifique base, altura perpendicular e a grandeza pedida.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Três pirâmides iguais enchem um prisma de mesma base e altura.",
+                      "O prisma tem 60 × 2 = 120. Uma pirâmide é um terço disso."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3047,10 +3315,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 40.0,
+                      "value": 40,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "V=Ab×h/3=60×2/3=40."
+                      "misreads": [
+                        {
+                          "value": 120,
+                          "feedback": "120 é o volume do prisma. A pirâmide é um terço."
+                        },
+                        {
+                          "value": 60,
+                          "feedback": "A pirâmide é um terço do prisma, não a metade."
+                        },
+                        {
+                          "value": 62,
+                          "feedback": "Você somou. Para o volume, multiplique a base pela altura."
+                        },
+                        {
+                          "value": 20,
+                          "feedback": "Falta multiplicar pela altura."
+                        }
+                      ],
+                      "explanation": "O prisma tem 60 × 2 = 120. A pirâmide é um terço: 120 ÷ 3 = 40."
                     },
                     "representationTools": "math-board"
                   }
@@ -3189,10 +3474,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma pirâmide tem área da base 90 e altura 2. Qual é seu volume?",
+                    "prompt": "Uma pirâmide tem base com área 90 e altura 2. Qual é o volume dela?",
                     "hints": [
-                      "Identifique base, altura perpendicular e a grandeza pedida.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Três pirâmides iguais enchem um prisma de mesma base e altura.",
+                      "O prisma tem 90 × 2 = 180. Uma pirâmide é um terço disso."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3200,10 +3485,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 60.0,
+                      "value": 60,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "V=Ab×h/3=90×2/3=60."
+                      "misreads": [
+                        {
+                          "value": 180,
+                          "feedback": "180 é o volume do prisma. A pirâmide é um terço."
+                        },
+                        {
+                          "value": 90,
+                          "feedback": "A pirâmide é um terço do prisma, não a metade."
+                        },
+                        {
+                          "value": 92,
+                          "feedback": "Você somou. Para o volume, multiplique a base pela altura."
+                        },
+                        {
+                          "value": 30,
+                          "feedback": "Falta multiplicar pela altura."
+                        }
+                      ],
+                      "explanation": "O prisma tem 90 × 2 = 180. A pirâmide é um terço: 180 ÷ 3 = 60."
                     },
                     "representationTools": "math-board"
                   }
@@ -3342,10 +3644,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma pirâmide tem área da base 54 e altura 2. Qual é seu volume?",
+                    "prompt": "Uma pirâmide tem base com área 54 e altura 2. Qual é o volume dela?",
                     "hints": [
-                      "Identifique base, altura perpendicular e a grandeza pedida.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Três pirâmides iguais enchem um prisma de mesma base e altura.",
+                      "O prisma tem 54 × 2 = 108. Uma pirâmide é um terço disso."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3353,10 +3655,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 36.0,
+                      "value": 36,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "V=Ab×h/3=54×2/3=36."
+                      "misreads": [
+                        {
+                          "value": 108,
+                          "feedback": "108 é o volume do prisma. A pirâmide é um terço."
+                        },
+                        {
+                          "value": 54,
+                          "feedback": "A pirâmide é um terço do prisma, não a metade."
+                        },
+                        {
+                          "value": 56,
+                          "feedback": "Você somou. Para o volume, multiplique a base pela altura."
+                        },
+                        {
+                          "value": 18,
+                          "feedback": "Falta multiplicar pela altura."
+                        }
+                      ],
+                      "explanation": "O prisma tem 54 × 2 = 108. A pirâmide é um terço: 108 ÷ 3 = 36."
                     },
                     "representationTools": "math-board"
                   }
@@ -3495,10 +3814,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma pirâmide tem área da base 24 e altura 2. Qual é seu volume?",
+                    "prompt": "Uma pirâmide tem base com área 24 e altura 2. Qual é o volume dela?",
                     "hints": [
-                      "Identifique base, altura perpendicular e a grandeza pedida.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Três pirâmides iguais enchem um prisma de mesma base e altura.",
+                      "O prisma tem 24 × 2 = 48. Uma pirâmide é um terço disso."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3506,10 +3825,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 16.0,
+                      "value": 16,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "V=Ab×h/3=24×2/3=16."
+                      "misreads": [
+                        {
+                          "value": 48,
+                          "feedback": "48 é o volume do prisma. A pirâmide é um terço."
+                        },
+                        {
+                          "value": 24,
+                          "feedback": "A pirâmide é um terço do prisma, não a metade."
+                        },
+                        {
+                          "value": 26,
+                          "feedback": "Você somou. Para o volume, multiplique a base pela altura."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "Falta multiplicar pela altura."
+                        }
+                      ],
+                      "explanation": "O prisma tem 24 × 2 = 48. A pirâmide é um terço: 48 ÷ 3 = 16."
                     },
                     "representationTools": "math-board"
                   }
@@ -3648,10 +3984,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "11 pessoas usam A, 11 usam B e 3 usam ambos. Quantas usam pelo menos um?",
+                    "prompt": "11 pessoas fazem natação, 11 fazem futebol e 3 fazem os dois. Quantas fazem pelo menos um?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quem faz os dois aparece na natação e também no futebol.",
+                      "11 + 11 = 22. Os 3 que fazem os dois foram contados duas vezes."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3659,10 +3995,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 19.0,
+                      "value": 19,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Some e retire a interseção: 11+11−3=19."
+                      "misreads": [
+                        {
+                          "value": 22,
+                          "feedback": "Os 3 que fazem os dois foram contados duas vezes."
+                        },
+                        {
+                          "value": 25,
+                          "feedback": "Você somou os 3 mais uma vez. Eles já estão nas duas listas."
+                        },
+                        {
+                          "value": 16,
+                          "feedback": "Quem faz os dois também faz pelo menos um. Conte essas pessoas uma vez."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "3 são só os que fazem os dois."
+                        }
+                      ],
+                      "explanation": "11 + 11 = 22. Tirando a repetição: 22 − 3 = 19 pessoas."
                     },
                     "representationTools": "math-board"
                   }
@@ -3801,10 +4154,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "12 pessoas usam A, 12 usam B e 3 usam ambos. Quantas usam pelo menos um?",
+                    "prompt": "12 pessoas fazem natação, 12 fazem futebol e 3 fazem os dois. Quantas fazem pelo menos um?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quem faz os dois aparece na natação e também no futebol.",
+                      "12 + 12 = 24. Os 3 que fazem os dois foram contados duas vezes."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3812,10 +4165,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 21.0,
+                      "value": 21,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Some e retire a interseção: 12+12−3=21."
+                      "misreads": [
+                        {
+                          "value": 24,
+                          "feedback": "Os 3 que fazem os dois foram contados duas vezes."
+                        },
+                        {
+                          "value": 27,
+                          "feedback": "Você somou os 3 mais uma vez. Eles já estão nas duas listas."
+                        },
+                        {
+                          "value": 18,
+                          "feedback": "Quem faz os dois também faz pelo menos um. Conte essas pessoas uma vez."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "3 são só os que fazem os dois."
+                        }
+                      ],
+                      "explanation": "12 + 12 = 24. Tirando a repetição: 24 − 3 = 21 pessoas."
                     },
                     "representationTools": "math-board"
                   }
@@ -3954,10 +4324,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "13 pessoas usam A, 9 usam B e 3 usam ambos. Quantas usam pelo menos um?",
+                    "prompt": "13 pessoas fazem natação, 9 fazem futebol e 3 fazem os dois. Quantas fazem pelo menos um?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quem faz os dois aparece na natação e também no futebol.",
+                      "13 + 9 = 22. Os 3 que fazem os dois foram contados duas vezes."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3965,10 +4335,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 19.0,
+                      "value": 19,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Some e retire a interseção: 13+9−3=19."
+                      "misreads": [
+                        {
+                          "value": 22,
+                          "feedback": "Os 3 que fazem os dois foram contados duas vezes."
+                        },
+                        {
+                          "value": 25,
+                          "feedback": "Você somou os 3 mais uma vez. Eles já estão nas duas listas."
+                        },
+                        {
+                          "value": 16,
+                          "feedback": "Quem faz os dois também faz pelo menos um. Conte essas pessoas uma vez."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "3 são só os que fazem os dois."
+                        }
+                      ],
+                      "explanation": "13 + 9 = 22. Tirando a repetição: 22 − 3 = 19 pessoas."
                     },
                     "representationTools": "math-board"
                   }
@@ -4107,10 +4494,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "9 pessoas usam A, 10 usam B e 3 usam ambos. Quantas usam pelo menos um?",
+                    "prompt": "9 pessoas fazem natação, 10 fazem futebol e 3 fazem os dois. Quantas fazem pelo menos um?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quem faz os dois aparece na natação e também no futebol.",
+                      "9 + 10 = 19. Os 3 que fazem os dois foram contados duas vezes."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4118,10 +4505,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 16.0,
+                      "value": 16,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Some e retire a interseção: 9+10−3=16."
+                      "misreads": [
+                        {
+                          "value": 19,
+                          "feedback": "Os 3 que fazem os dois foram contados duas vezes."
+                        },
+                        {
+                          "value": 22,
+                          "feedback": "Você somou os 3 mais uma vez. Eles já estão nas duas listas."
+                        },
+                        {
+                          "value": 13,
+                          "feedback": "Quem faz os dois também faz pelo menos um. Conte essas pessoas uma vez."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "3 são só os que fazem os dois."
+                        }
+                      ],
+                      "explanation": "9 + 10 = 19. Tirando a repetição: 19 − 3 = 16 pessoas."
                     },
                     "representationTools": "math-board"
                   }
@@ -4262,8 +4666,8 @@
                     "version": 1,
                     "prompt": "Guarde 21 peças em caixas que comportam no máximo 5. Qual é a menor quantidade de caixas para guardar todas?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Encha as caixas com 5 peças. Sobrou alguma peça sem caixa?",
+                      "4 caixas cheias guardam 20 peças. Falta 1. Onde ela vai?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4271,10 +4675,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 5.0,
+                      "value": 5,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "4 caixas guardam 20, mas sobra uma peça. É necessária a caixa 5."
+                      "misreads": [
+                        {
+                          "value": 4,
+                          "feedback": "4 caixas guardam 20 peças. Uma peça fica de fora."
+                        },
+                        {
+                          "value": 1,
+                          "feedback": "1 é o que sobra. A pergunta quer as caixas."
+                        },
+                        {
+                          "value": 16,
+                          "feedback": "16 é 21 − 5. Encha uma caixa de cada vez."
+                        }
+                      ],
+                      "explanation": "21 = 5 × 4 + 1. São 4 caixas cheias e mais uma para o que sobrou: 5 caixas."
                     },
                     "representationTools": "math-board"
                   }
@@ -4415,8 +4832,8 @@
                     "version": 1,
                     "prompt": "Guarde 31 peças em caixas que comportam no máximo 6. Qual é a menor quantidade de caixas para guardar todas?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Encha as caixas com 6 peças. Sobrou alguma peça sem caixa?",
+                      "5 caixas cheias guardam 30 peças. Falta 1. Onde ela vai?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4424,10 +4841,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 6.0,
+                      "value": 6,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "5 caixas guardam 30, mas sobra uma peça. É necessária a caixa 6."
+                      "misreads": [
+                        {
+                          "value": 5,
+                          "feedback": "5 caixas guardam 30 peças. Uma peça fica de fora."
+                        },
+                        {
+                          "value": 1,
+                          "feedback": "1 é o que sobra. A pergunta quer as caixas."
+                        },
+                        {
+                          "value": 25,
+                          "feedback": "25 é 31 − 6. Encha uma caixa de cada vez."
+                        }
+                      ],
+                      "explanation": "31 = 6 × 5 + 1. São 5 caixas cheias e mais uma para o que sobrou: 6 caixas."
                     },
                     "representationTools": "math-board"
                   }
@@ -4568,8 +4998,8 @@
                     "version": 1,
                     "prompt": "Guarde 19 peças em caixas que comportam no máximo 3. Qual é a menor quantidade de caixas para guardar todas?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Encha as caixas com 3 peças. Sobrou alguma peça sem caixa?",
+                      "6 caixas cheias guardam 18 peças. Falta 1. Onde ela vai?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4577,10 +5007,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 7.0,
+                      "value": 7,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "6 caixas guardam 18, mas sobra uma peça. É necessária a caixa 7."
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "6 caixas guardam 18 peças. Uma peça fica de fora."
+                        },
+                        {
+                          "value": 1,
+                          "feedback": "1 é o que sobra. A pergunta quer as caixas."
+                        },
+                        {
+                          "value": 16,
+                          "feedback": "16 é 19 − 3. Encha uma caixa de cada vez."
+                        }
+                      ],
+                      "explanation": "19 = 3 × 6 + 1. São 6 caixas cheias e mais uma para o que sobrou: 7 caixas."
                     },
                     "representationTools": "math-board"
                   }
@@ -4721,8 +5164,8 @@
                     "version": 1,
                     "prompt": "Guarde 9 peças em caixas que comportam no máximo 4. Qual é a menor quantidade de caixas para guardar todas?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Encha as caixas com 4 peças. Sobrou alguma peça sem caixa?",
+                      "2 caixas cheias guardam 8 peças. Falta 1. Onde ela vai?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4730,10 +5173,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 3.0,
+                      "value": 3,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "2 caixas guardam 8, mas sobra uma peça. É necessária a caixa 3."
+                      "misreads": [
+                        {
+                          "value": 2,
+                          "feedback": "2 caixas guardam 8 peças. Uma peça fica de fora."
+                        },
+                        {
+                          "value": 1,
+                          "feedback": "1 é o que sobra. A pergunta quer as caixas."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "5 é 9 − 4. Encha uma caixa de cada vez."
+                        }
+                      ],
+                      "explanation": "9 = 4 × 2 + 1. São 2 caixas cheias e mais uma para o que sobrou: 3 caixas."
                     },
                     "representationTools": "math-board"
                   }
@@ -4872,24 +5328,42 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma caixa suporta 4 kg. Já contém 3650 g. Quantos gramas ainda pode receber?",
+                    "prompt": "Uma caixa aguenta até 4 kg. Ela já tem 3650 g. Quantos gramas ainda cabem?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Passe os 4 kg para gramas. Um quilo tem 1000 gramas.",
+                      "4 kg são 4000 g. 4000 − 3650 = ?"
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"],
-                      "unit": {
-                        "symbol": "g"
-                      }
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 350.0,
+                      "value": 350,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "O limite é 4000 g; subtraindo a massa presente, sobram 350 g."
+                      "misreads": [
+                        {
+                          "value": 3646,
+                          "feedback": "4 kg são quantos gramas? Faça a conta toda em gramas."
+                        },
+                        {
+                          "value": 4000,
+                          "feedback": "4000 g é o que a caixa aguenta. Já há 3650 g nela."
+                        },
+                        {
+                          "value": 7650,
+                          "feedback": "Você somou. A pergunta quer o quanto ainda cabe."
+                        },
+                        {
+                          "value": 0.35,
+                          "feedback": "Escreva em gramas."
+                        },
+                        {
+                          "value": 450,
+                          "feedback": "Confira a conta das centenas."
+                        }
+                      ],
+                      "explanation": "4 kg são 4000 g. 4000 − 3650 = 350 g."
                     },
                     "representationTools": "math-board"
                   }
@@ -5028,24 +5502,42 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma caixa suporta 5 kg. Já contém 4650 g. Quantos gramas ainda pode receber?",
+                    "prompt": "Uma caixa aguenta até 5 kg. Ela já tem 4650 g. Quantos gramas ainda cabem?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Passe os 5 kg para gramas. Um quilo tem 1000 gramas.",
+                      "5 kg são 5000 g. 5000 − 4650 = ?"
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"],
-                      "unit": {
-                        "symbol": "g"
-                      }
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 350.0,
+                      "value": 350,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "O limite é 5000 g; subtraindo a massa presente, sobram 350 g."
+                      "misreads": [
+                        {
+                          "value": 4645,
+                          "feedback": "5 kg são quantos gramas? Faça a conta toda em gramas."
+                        },
+                        {
+                          "value": 5000,
+                          "feedback": "5000 g é o que a caixa aguenta. Já há 4650 g nela."
+                        },
+                        {
+                          "value": 9650,
+                          "feedback": "Você somou. A pergunta quer o quanto ainda cabe."
+                        },
+                        {
+                          "value": 0.35,
+                          "feedback": "Escreva em gramas."
+                        },
+                        {
+                          "value": 450,
+                          "feedback": "Confira a conta das centenas."
+                        }
+                      ],
+                      "explanation": "5 kg são 5000 g. 5000 − 4650 = 350 g."
                     },
                     "representationTools": "math-board"
                   }
@@ -5184,24 +5676,42 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma caixa suporta 6 kg. Já contém 5650 g. Quantos gramas ainda pode receber?",
+                    "prompt": "Uma caixa aguenta até 6 kg. Ela já tem 5650 g. Quantos gramas ainda cabem?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Passe os 6 kg para gramas. Um quilo tem 1000 gramas.",
+                      "6 kg são 6000 g. 6000 − 5650 = ?"
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"],
-                      "unit": {
-                        "symbol": "g"
-                      }
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 350.0,
+                      "value": 350,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "O limite é 6000 g; subtraindo a massa presente, sobram 350 g."
+                      "misreads": [
+                        {
+                          "value": 5644,
+                          "feedback": "6 kg são quantos gramas? Faça a conta toda em gramas."
+                        },
+                        {
+                          "value": 6000,
+                          "feedback": "6000 g é o que a caixa aguenta. Já há 5650 g nela."
+                        },
+                        {
+                          "value": 11650,
+                          "feedback": "Você somou. A pergunta quer o quanto ainda cabe."
+                        },
+                        {
+                          "value": 0.35,
+                          "feedback": "Escreva em gramas."
+                        },
+                        {
+                          "value": 450,
+                          "feedback": "Confira a conta das centenas."
+                        }
+                      ],
+                      "explanation": "6 kg são 6000 g. 6000 − 5650 = 350 g."
                     },
                     "representationTools": "math-board"
                   }
@@ -5340,24 +5850,42 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma caixa suporta 2 kg. Já contém 1650 g. Quantos gramas ainda pode receber?",
+                    "prompt": "Uma caixa aguenta até 2 kg. Ela já tem 1650 g. Quantos gramas ainda cabem?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Passe os 2 kg para gramas. Um quilo tem 1000 gramas.",
+                      "2 kg são 2000 g. 2000 − 1650 = ?"
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"],
-                      "unit": {
-                        "symbol": "g"
-                      }
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 350.0,
+                      "value": 350,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "O limite é 2000 g; subtraindo a massa presente, sobram 350 g."
+                      "misreads": [
+                        {
+                          "value": 1648,
+                          "feedback": "2 kg são quantos gramas? Faça a conta toda em gramas."
+                        },
+                        {
+                          "value": 2000,
+                          "feedback": "2000 g é o que a caixa aguenta. Já há 1650 g nela."
+                        },
+                        {
+                          "value": 3650,
+                          "feedback": "Você somou. A pergunta quer o quanto ainda cabe."
+                        },
+                        {
+                          "value": 0.35,
+                          "feedback": "Escreva em gramas."
+                        },
+                        {
+                          "value": 450,
+                          "feedback": "Confira a conta das centenas."
+                        }
+                      ],
+                      "explanation": "2 kg são 2000 g. 2000 − 1650 = 350 g."
                     },
                     "representationTools": "math-board"
                   }

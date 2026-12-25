@@ -3814,7 +3814,7 @@
               },
               "status": "reviewed",
               "rationale": "Coordena dois resultados sucessivos e distingue probabilidade de cada par físico da probabilidade de uma categoria de cores.",
-              "objective": "Investigar a situação proposta: Retire duas fichas. Qual é a probabilidade de sair exatamente uma R? Observe que resultados de cores podem ter probabilidades diferentes.",
+              "objective": "Investigar a situação proposta: Retire duas fichas. Qual é a probabilidade de sair exatamente uma vermelha?",
               "prerequisites": [
                 "Distinguir um resultado possível de um evento e interpretar razão entre quantidades."
               ],
@@ -4176,7 +4176,7 @@
               },
               "status": "reviewed",
               "rationale": "Relaciona contagem ordenada e não ordenada ao mesmo evento e preserva o espaço amostral de retiradas sem reposição.",
-              "objective": "Investigar a situação proposta: Sem reposição, duas fichas são escolhidas. Qual é a chance de ambas serem R? Compare os pares ordenados com as duplas sem ordem.",
+              "objective": "Investigar a situação proposta: Duas fichas saem, e nenhuma volta para a urna. Qual é a chance de as duas serem vermelhas?",
               "prerequisites": [
                 "Distinguir um resultado possível de um evento e interpretar razão entre quantidades."
               ],
@@ -4538,7 +4538,7 @@
               },
               "status": "reviewed",
               "rationale": "Compara estratégias por união e complementar, corrige interseções e verifica quando a independência pode ser usada.",
-              "objective": "Investigar a situação proposta: Qual é a probabilidade de pelo menos uma R em duas retiradas? Compare R na primeira, R na segunda e a interseção. Independência só vale com reposição neste modelo.",
+              "objective": "Investigar a situação proposta: Em duas retiradas, qual é a probabilidade de sair pelo menos uma vermelha?",
               "prerequisites": [
                 "Distinguir um resultado possível de um evento e interpretar razão entre quantidades."
               ],
@@ -4900,7 +4900,7 @@
               },
               "status": "reviewed",
               "rationale": "Atualiza o espaço de possibilidades diante da informação sobre a primeira retirada.",
-              "objective": "Investigar a situação proposta: A primeira ficha foi A. Qual é a probabilidade de a segunda ser R? O denominador agora considera somente os caminhos que começam com A.",
+              "objective": "Investigar a situação proposta: A primeira ficha foi azul. Qual é a probabilidade de a segunda ser vermelha?",
               "prerequisites": [
                 "Distinguir um resultado possível de um evento e interpretar razão entre quantidades."
               ],
@@ -5262,7 +5262,7 @@
               },
               "status": "reviewed",
               "rationale": "Coordena prêmio, custo certo e chance de ganhar e interpreta média sem prometer resultado de uma rodada.",
-              "objective": "Investigar a situação proposta: Uma rodada retira duas fichas. O prêmio só é pago se ambas forem R; a entrada é paga sempre. Qual é o ganho líquido esperado por rodada, em reais? Uma rodada pode terminar com perda mesmo com média positiva.",
+              "objective": "Investigar a situação proposta: Cada rodada retira duas fichas. O prêmio só sai se as duas forem vermelhas, e a entrada é paga sempre. Em média, quanto se ganha ou se perde por rodada, em reais?",
               "prerequisites": [
                 "Distinguir um resultado possível de um evento e interpretar razão entre quantidades."
               ],

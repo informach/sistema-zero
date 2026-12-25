@@ -57,3 +57,44 @@ new MutationObserver(() => port?.postMessage({ type: 'tela', jogo: !get('play').
       subtree: true,
     })
 }
+
+// Nenhuma palavra parte no meio dentro de um botão ("Depend-e"): quando a maior não cabe, a letra da
+// fila inteira encolhe até caber. A troca de pergunta refaz os botões, então nada fica guardado.
+{
+  const menor = 13
+  const partida = (botao) => {
+    const alcance = document.createRange()
+    const textos = document.createTreeWalker(botao, NodeFilter.SHOW_TEXT)
+    while (textos.nextNode()) {
+      const no = textos.currentNode
+      for (const { 0: palavra, index } of no.data.matchAll(/\p{L}{3,}/gu)) {
+        alcance.setStart(no, index)
+        alcance.setEnd(no, index + palavra.length)
+        const linhas = [...alcance.getClientRects()].map((r) => r.top)
+        if (Math.max(...linhas) - Math.min(...linhas) > 4) return true
+      }
+    }
+    return false
+  }
+  const caber = (area) => {
+    const filas = new Map()
+    for (const botao of area.querySelectorAll('button')) {
+      botao.style.removeProperty('font-size')
+      const fila = filas.get(botao.parentElement) ?? []
+      filas.set(botao.parentElement, [...fila, botao])
+    }
+    for (const fila of filas.values()) {
+      let letra = Math.min(...fila.map((b) => Number.parseFloat(getComputedStyle(b).fontSize)))
+      while (letra > menor && fila.some(partida)) {
+        letra -= 1
+        for (const botao of fila) botao.style.fontSize = letra + 'px'
+      }
+    }
+  }
+  for (const area of [get('answer'), get('board')]) {
+    const ajustar = () => caber(area)
+    new MutationObserver(ajustar).observe(area, { childList: true, subtree: true })
+    new ResizeObserver(ajustar).observe(area)
+    document.fonts.ready.then(ajustar)
+  }
+}

@@ -85,62 +85,44 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um triângulo tem ângulos de 35° e 55°. Quanto mede o terceiro?",
+                    "prompt": "Um triângulo tem ângulos de 48° e 95°. Quanto mede o terceiro?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Os três ângulos de um triângulo somam 180°. Some os dois que você já tem.",
+                      "48 + 95 = 143. Agora 180 − 143 = ?"
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"],
-                      "unit": {
-                        "symbol": "graus"
-                      }
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 90.0,
+                      "value": 37,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "A soma dos dois é 90°; 180°−90°=90°."
-                    },
-                    "representationTools": "math-board",
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "Observe e mostre sua ideia",
-                      "description": "Um triângulo tem ângulos de 35° e 55°. Quanto mede o terceiro?",
-                      "width": 800,
-                      "height": 440,
-                      "elements": [
+                      "misreads": [
                         {
-                          "shape": "polygon",
-                          "points": [[120, 335], [650, 335], [500, 70]],
-                          "color": "teal",
-                          "outline": true
+                          "value": 143,
+                          "feedback": "143° é a soma dos dois ângulos. Quanto falta para 180°?"
                         },
                         {
-                          "shape": "text",
-                          "origin": [165, 310],
-                          "text": "35°",
-                          "size": 30,
-                          "color": "ink"
+                          "value": 217,
+                          "feedback": "Você usou 360°. Os ângulos do triângulo somam 180°."
                         },
                         {
-                          "shape": "text",
-                          "origin": [545, 310],
-                          "text": "55°",
-                          "size": 30,
-                          "color": "ink"
+                          "value": 132,
+                          "feedback": "Falta tirar também o ângulo de 95°."
                         },
                         {
-                          "shape": "text",
-                          "origin": [480, 125],
-                          "text": "?",
-                          "size": 35,
-                          "color": "ink"
+                          "value": 85,
+                          "feedback": "Falta tirar também o ângulo de 48°."
+                        },
+                        {
+                          "value": 90,
+                          "feedback": "90° é um ângulo reto. Faça a conta com os 180°."
                         }
-                      ]
-                    }
+                      ],
+                      "explanation": "48 + 95 = 143 e 180 − 143 = 37. O terceiro ângulo mede 37°."
+                    },
+                    "representationTools": "math-board"
                   }
                 },
                 "learning": {
@@ -277,62 +259,40 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um triângulo tem ângulos de 36° e 54°. Quanto mede o terceiro?",
+                    "prompt": "Um triângulo tem ângulos de 25° e 25°. Quanto mede o terceiro?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Os três ângulos de um triângulo somam 180°. Some os dois que você já tem.",
+                      "25 + 25 = 50. Agora 180 − 50 = ?"
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"],
-                      "unit": {
-                        "symbol": "graus"
-                      }
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 90.0,
+                      "value": 130,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "A soma dos dois é 90°; 180°−90°=90°."
-                    },
-                    "representationTools": "math-board",
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "Observe e mostre sua ideia",
-                      "description": "Um triângulo tem ângulos de 36° e 54°. Quanto mede o terceiro?",
-                      "width": 800,
-                      "height": 440,
-                      "elements": [
+                      "misreads": [
                         {
-                          "shape": "polygon",
-                          "points": [[120, 335], [650, 335], [500, 70]],
-                          "color": "teal",
-                          "outline": true
+                          "value": 50,
+                          "feedback": "50° é a soma dos dois ângulos. Quanto falta para 180°?"
                         },
                         {
-                          "shape": "text",
-                          "origin": [165, 310],
-                          "text": "36°",
-                          "size": 30,
-                          "color": "ink"
+                          "value": 310,
+                          "feedback": "Você usou 360°. Os ângulos do triângulo somam 180°."
                         },
                         {
-                          "shape": "text",
-                          "origin": [545, 310],
-                          "text": "54°",
-                          "size": 30,
-                          "color": "ink"
+                          "value": 155,
+                          "feedback": "Falta tirar também o ângulo de 25°."
                         },
                         {
-                          "shape": "text",
-                          "origin": [480, 125],
-                          "text": "?",
-                          "size": 35,
-                          "color": "ink"
+                          "value": 90,
+                          "feedback": "90° é um ângulo reto. Faça a conta com os 180°."
                         }
-                      ]
-                    }
+                      ],
+                      "explanation": "25 + 25 = 50 e 180 − 50 = 130. O terceiro ângulo mede 130°."
+                    },
+                    "representationTools": "math-board"
                   }
                 },
                 "learning": {
@@ -469,62 +429,40 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um triângulo tem ângulos de 32° e 58°. Quanto mede o terceiro?",
+                    "prompt": "Um triângulo tem um ângulo reto, de 90°, e outro de 28°. Quanto mede o terceiro?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "O ângulo reto mede 90°. Os três ângulos do triângulo somam 180°.",
+                      "90 + 28 = 118. Agora 180 − 118 = ?"
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"],
-                      "unit": {
-                        "symbol": "graus"
-                      }
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 90.0,
+                      "value": 62,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "A soma dos dois é 90°; 180°−90°=90°."
-                    },
-                    "representationTools": "math-board",
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "Observe e mostre sua ideia",
-                      "description": "Um triângulo tem ângulos de 32° e 58°. Quanto mede o terceiro?",
-                      "width": 800,
-                      "height": 440,
-                      "elements": [
+                      "misreads": [
                         {
-                          "shape": "polygon",
-                          "points": [[120, 335], [650, 335], [500, 70]],
-                          "color": "teal",
-                          "outline": true
+                          "value": 118,
+                          "feedback": "118° é a soma dos dois ângulos. Quanto falta para 180°?"
                         },
                         {
-                          "shape": "text",
-                          "origin": [165, 310],
-                          "text": "32°",
-                          "size": 30,
-                          "color": "ink"
+                          "value": 152,
+                          "feedback": "152 é 180 − 28. Falta tirar também o ângulo reto, de 90°."
                         },
                         {
-                          "shape": "text",
-                          "origin": [545, 310],
-                          "text": "58°",
-                          "size": 30,
-                          "color": "ink"
+                          "value": 90,
+                          "feedback": "90° é o ângulo reto. A pergunta quer o terceiro ângulo."
                         },
                         {
-                          "shape": "text",
-                          "origin": [480, 125],
-                          "text": "?",
-                          "size": 35,
-                          "color": "ink"
+                          "value": 242,
+                          "feedback": "Você usou 360°. Os ângulos do triângulo somam 180°."
                         }
-                      ]
-                    }
+                      ],
+                      "explanation": "90 + 28 = 118 e 180 − 118 = 62. O terceiro ângulo mede 62°."
+                    },
+                    "representationTools": "math-board"
                   }
                 },
                 "learning": {
@@ -663,8 +601,8 @@
                     "version": 1,
                     "prompt": "Qual é a área dividida por π de um círculo de raio 4?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "A área do círculo é π × raio × raio. Tirando o π, o que sobra?",
+                      "Raio × raio: 4 × 4 = ?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -672,41 +610,25 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 16.0,
+                      "value": 16,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "A=πr²=16π."
-                    },
-                    "representationTools": "math-board",
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "Observe e mostre sua ideia",
-                      "description": "Qual é a área dividida por π de um círculo de raio 4?",
-                      "width": 800,
-                      "height": 440,
-                      "elements": [
+                      "misreads": [
                         {
-                          "shape": "circle",
-                          "center": [370, 220],
-                          "radius": 160,
-                          "color": "teal",
-                          "outline": true
+                          "value": 8,
+                          "feedback": "8 é o dobro do raio, o diâmetro. Aqui é raio × raio."
                         },
                         {
-                          "shape": "line",
-                          "points": [[370, 220], [530, 220]],
-                          "color": "blue",
-                          "dashed": false
+                          "value": 4,
+                          "feedback": "4 é o raio. Falta multiplicar por ele mesmo."
                         },
                         {
-                          "shape": "text",
-                          "origin": [410, 205],
-                          "text": "r = 4",
-                          "size": 29,
-                          "color": "ink"
+                          "value": 64,
+                          "feedback": "64 usa o diâmetro. Use o raio, 4."
                         }
-                      ]
-                    }
+                      ],
+                      "explanation": "A área é π × 4 × 4. Dividindo por π, sobra 4 × 4 = 16."
+                    },
+                    "representationTools": "math-board"
                   }
                 },
                 "learning": {
@@ -845,8 +767,8 @@
                     "version": 1,
                     "prompt": "Qual é a área dividida por π de um círculo de raio 5?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "A área do círculo é π × raio × raio. Tirando o π, o que sobra?",
+                      "Raio × raio: 5 × 5 = ?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -854,41 +776,25 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 25.0,
+                      "value": 25,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "A=πr²=25π."
-                    },
-                    "representationTools": "math-board",
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "Observe e mostre sua ideia",
-                      "description": "Qual é a área dividida por π de um círculo de raio 5?",
-                      "width": 800,
-                      "height": 440,
-                      "elements": [
+                      "misreads": [
                         {
-                          "shape": "circle",
-                          "center": [370, 220],
-                          "radius": 160,
-                          "color": "teal",
-                          "outline": true
+                          "value": 10,
+                          "feedback": "10 é o dobro do raio, o diâmetro. Aqui é raio × raio."
                         },
                         {
-                          "shape": "line",
-                          "points": [[370, 220], [530, 220]],
-                          "color": "blue",
-                          "dashed": false
+                          "value": 5,
+                          "feedback": "5 é o raio. Falta multiplicar por ele mesmo."
                         },
                         {
-                          "shape": "text",
-                          "origin": [410, 205],
-                          "text": "r = 5",
-                          "size": 29,
-                          "color": "ink"
+                          "value": 100,
+                          "feedback": "100 usa o diâmetro. Use o raio, 5."
                         }
-                      ]
-                    }
+                      ],
+                      "explanation": "A área é π × 5 × 5. Dividindo por π, sobra 5 × 5 = 25."
+                    },
+                    "representationTools": "math-board"
                   }
                 },
                 "learning": {
@@ -1027,8 +933,8 @@
                     "version": 1,
                     "prompt": "Qual é a área dividida por π de um círculo de raio 6?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "A área do círculo é π × raio × raio. Tirando o π, o que sobra?",
+                      "Raio × raio: 6 × 6 = ?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1036,41 +942,25 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 36.0,
+                      "value": 36,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "A=πr²=36π."
-                    },
-                    "representationTools": "math-board",
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "Observe e mostre sua ideia",
-                      "description": "Qual é a área dividida por π de um círculo de raio 6?",
-                      "width": 800,
-                      "height": 440,
-                      "elements": [
+                      "misreads": [
                         {
-                          "shape": "circle",
-                          "center": [370, 220],
-                          "radius": 160,
-                          "color": "teal",
-                          "outline": true
+                          "value": 12,
+                          "feedback": "12 é o dobro do raio, o diâmetro. Aqui é raio × raio."
                         },
                         {
-                          "shape": "line",
-                          "points": [[370, 220], [530, 220]],
-                          "color": "blue",
-                          "dashed": false
+                          "value": 6,
+                          "feedback": "6 é o raio. Falta multiplicar por ele mesmo."
                         },
                         {
-                          "shape": "text",
-                          "origin": [410, 205],
-                          "text": "r = 6",
-                          "size": 29,
-                          "color": "ink"
+                          "value": 144,
+                          "feedback": "144 usa o diâmetro. Use o raio, 6."
                         }
-                      ]
-                    }
+                      ],
+                      "explanation": "A área é π × 6 × 6. Dividindo por π, sobra 6 × 6 = 36."
+                    },
+                    "representationTools": "math-board"
                   }
                 },
                 "learning": {
@@ -1209,8 +1099,8 @@
                     "version": 1,
                     "prompt": "Qual é a área dividida por π de um círculo de raio 2?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "A área do círculo é π × raio × raio. Tirando o π, o que sobra?",
+                      "Raio × raio: 2 × 2 = ?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1218,41 +1108,21 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 4.0,
+                      "value": 4,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "A=πr²=4π."
-                    },
-                    "representationTools": "math-board",
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "Observe e mostre sua ideia",
-                      "description": "Qual é a área dividida por π de um círculo de raio 2?",
-                      "width": 800,
-                      "height": 440,
-                      "elements": [
+                      "misreads": [
                         {
-                          "shape": "circle",
-                          "center": [370, 220],
-                          "radius": 160,
-                          "color": "teal",
-                          "outline": true
+                          "value": 2,
+                          "feedback": "2 é o raio. Falta multiplicar por ele mesmo."
                         },
                         {
-                          "shape": "line",
-                          "points": [[370, 220], [530, 220]],
-                          "color": "blue",
-                          "dashed": false
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [410, 205],
-                          "text": "r = 2",
-                          "size": 29,
-                          "color": "ink"
+                          "value": 16,
+                          "feedback": "16 usa o diâmetro. Use o raio, 2."
                         }
-                      ]
-                    }
+                      ],
+                      "explanation": "A área é π × 2 × 2. Dividindo por π, sobra 2 × 2 = 4."
+                    },
+                    "representationTools": "math-board"
                   }
                 },
                 "learning": {
@@ -1391,8 +1261,8 @@
                     "version": 1,
                     "prompt": "O ponto (4,5) anda três unidades para a direita. Qual fica sendo sua coordenada horizontal?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Andar para a direita muda só o primeiro número, a posição horizontal.",
+                      "4 + 3 = ?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1400,60 +1270,29 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 7.0,
+                      "value": 7,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Apenas x aumenta três: x=7."
-                    },
-                    "representationTools": "math-board",
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "Observe e mostre sua ideia",
-                      "description": "O ponto (4,5) anda três unidades para a direita. Qual fica sendo sua coordenada horizontal?",
-                      "width": 800,
-                      "height": 440,
-                      "elements": [
+                      "misreads": [
                         {
-                          "shape": "line",
-                          "points": [[110, 355], [710, 355]],
-                          "color": "ink",
-                          "dashed": false
+                          "value": 5,
+                          "feedback": "5 é a posição vertical, a altura. Ela não mudou."
                         },
                         {
-                          "shape": "line",
-                          "points": [[110, 355], [110, 55]],
-                          "color": "ink",
-                          "dashed": false
+                          "value": 8,
+                          "feedback": "8 aumentou a altura. O ponto andou para a direita."
                         },
                         {
-                          "shape": "circle",
-                          "center": [290, 180],
-                          "radius": 10,
-                          "color": "blue",
-                          "outline": false
+                          "value": 1,
+                          "feedback": "1 é andar para a esquerda."
                         },
                         {
-                          "shape": "text",
-                          "origin": [300, 167],
-                          "text": "(4; 5)",
-                          "size": 24,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "line",
-                          "points": [[290, 180], [425, 180]],
-                          "color": "amber",
-                          "dashed": false
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [285, 410],
-                          "text": "Três unidades para a direita",
-                          "size": 28,
-                          "color": "ink"
+                          "value": 4,
+                          "feedback": "4 é a posição horizontal de antes de andar."
                         }
-                      ]
-                    }
+                      ],
+                      "explanation": "4 + 3 = 7. O ponto foi de (4, 5) para (7, 5)."
+                    },
+                    "representationTools": "math-board"
                   }
                 },
                 "learning": {
@@ -1592,8 +1431,8 @@
                     "version": 1,
                     "prompt": "O ponto (5,6) anda três unidades para a direita. Qual fica sendo sua coordenada horizontal?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Andar para a direita muda só o primeiro número, a posição horizontal.",
+                      "5 + 3 = ?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1601,60 +1440,29 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 8.0,
+                      "value": 8,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Apenas x aumenta três: x=8."
-                    },
-                    "representationTools": "math-board",
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "Observe e mostre sua ideia",
-                      "description": "O ponto (5,6) anda três unidades para a direita. Qual fica sendo sua coordenada horizontal?",
-                      "width": 800,
-                      "height": 440,
-                      "elements": [
+                      "misreads": [
                         {
-                          "shape": "line",
-                          "points": [[110, 355], [710, 355]],
-                          "color": "ink",
-                          "dashed": false
+                          "value": 6,
+                          "feedback": "6 é a posição vertical, a altura. Ela não mudou."
                         },
                         {
-                          "shape": "line",
-                          "points": [[110, 355], [110, 55]],
-                          "color": "ink",
-                          "dashed": false
+                          "value": 9,
+                          "feedback": "9 aumentou a altura. O ponto andou para a direita."
                         },
                         {
-                          "shape": "circle",
-                          "center": [335, 145],
-                          "radius": 10,
-                          "color": "blue",
-                          "outline": false
+                          "value": 2,
+                          "feedback": "2 é andar para a esquerda."
                         },
                         {
-                          "shape": "text",
-                          "origin": [345, 132],
-                          "text": "(5; 6)",
-                          "size": 24,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "line",
-                          "points": [[335, 145], [470, 145]],
-                          "color": "amber",
-                          "dashed": false
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [285, 410],
-                          "text": "Três unidades para a direita",
-                          "size": 28,
-                          "color": "ink"
+                          "value": 5,
+                          "feedback": "5 é a posição horizontal de antes de andar."
                         }
-                      ]
-                    }
+                      ],
+                      "explanation": "5 + 3 = 8. O ponto foi de (5, 6) para (8, 6)."
+                    },
+                    "representationTools": "math-board"
                   }
                 },
                 "learning": {
@@ -1793,8 +1601,8 @@
                     "version": 1,
                     "prompt": "O ponto (6,3) anda três unidades para a direita. Qual fica sendo sua coordenada horizontal?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Andar para a direita muda só o primeiro número, a posição horizontal.",
+                      "6 + 3 = ?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1802,60 +1610,21 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 9.0,
+                      "value": 9,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Apenas x aumenta três: x=9."
-                    },
-                    "representationTools": "math-board",
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "Observe e mostre sua ideia",
-                      "description": "O ponto (6,3) anda três unidades para a direita. Qual fica sendo sua coordenada horizontal?",
-                      "width": 800,
-                      "height": 440,
-                      "elements": [
+                      "misreads": [
                         {
-                          "shape": "line",
-                          "points": [[110, 355], [710, 355]],
-                          "color": "ink",
-                          "dashed": false
+                          "value": 3,
+                          "feedback": "3 é andar para a esquerda."
                         },
                         {
-                          "shape": "line",
-                          "points": [[110, 355], [110, 55]],
-                          "color": "ink",
-                          "dashed": false
-                        },
-                        {
-                          "shape": "circle",
-                          "center": [380, 250],
-                          "radius": 10,
-                          "color": "blue",
-                          "outline": false
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [390, 237],
-                          "text": "(6; 3)",
-                          "size": 24,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "line",
-                          "points": [[380, 250], [515, 250]],
-                          "color": "amber",
-                          "dashed": false
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [285, 410],
-                          "text": "Três unidades para a direita",
-                          "size": 28,
-                          "color": "ink"
+                          "value": 6,
+                          "feedback": "6 é a posição horizontal de antes de andar."
                         }
-                      ]
-                    }
+                      ],
+                      "explanation": "6 + 3 = 9. O ponto foi de (6, 3) para (9, 3)."
+                    },
+                    "representationTools": "math-board"
                   }
                 },
                 "learning": {
@@ -1994,8 +1763,8 @@
                     "version": 1,
                     "prompt": "O ponto (2,4) anda três unidades para a direita. Qual fica sendo sua coordenada horizontal?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Andar para a direita muda só o primeiro número, a posição horizontal.",
+                      "2 + 3 = ?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2003,60 +1772,29 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 5.0,
+                      "value": 5,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Apenas x aumenta três: x=5."
-                    },
-                    "representationTools": "math-board",
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "Observe e mostre sua ideia",
-                      "description": "O ponto (2,4) anda três unidades para a direita. Qual fica sendo sua coordenada horizontal?",
-                      "width": 800,
-                      "height": 440,
-                      "elements": [
+                      "misreads": [
                         {
-                          "shape": "line",
-                          "points": [[110, 355], [710, 355]],
-                          "color": "ink",
-                          "dashed": false
+                          "value": 4,
+                          "feedback": "4 é a posição vertical, a altura. Ela não mudou."
                         },
                         {
-                          "shape": "line",
-                          "points": [[110, 355], [110, 55]],
-                          "color": "ink",
-                          "dashed": false
+                          "value": 7,
+                          "feedback": "7 aumentou a altura. O ponto andou para a direita."
                         },
                         {
-                          "shape": "circle",
-                          "center": [200, 215],
-                          "radius": 10,
-                          "color": "blue",
-                          "outline": false
+                          "value": -1,
+                          "feedback": "-1 é andar para a esquerda."
                         },
                         {
-                          "shape": "text",
-                          "origin": [210, 202],
-                          "text": "(2; 4)",
-                          "size": 24,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "line",
-                          "points": [[200, 215], [335, 215]],
-                          "color": "amber",
-                          "dashed": false
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [285, 410],
-                          "text": "Três unidades para a direita",
-                          "size": 28,
-                          "color": "ink"
+                          "value": 2,
+                          "feedback": "2 é a posição horizontal de antes de andar."
                         }
-                      ]
-                    }
+                      ],
+                      "explanation": "2 + 3 = 5. O ponto foi de (2, 4) para (5, 4)."
+                    },
+                    "representationTools": "math-board"
                   }
                 },
                 "learning": {
@@ -2195,8 +1933,8 @@
                     "version": 1,
                     "prompt": "Há 4 símbolos e 5 molduras. Cada símbolo pode usar qualquer moldura. Quantos pares diferentes existem?",
                     "hints": [
-                      "Defina o que distingue dois resultados e organize os casos sem repetição.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Escolha um símbolo. Com quantas molduras ele combina? Repita para cada símbolo.",
+                      "Cada símbolo combina com 5 molduras: 4 × 5 = ?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2204,188 +1942,25 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 20.0,
+                      "value": 20,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Para cada símbolo há 5 molduras; 4×5=20."
-                    },
-                    "representationTools": "math-board",
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "Observe e mostre sua ideia",
-                      "description": "Há 4 símbolos e 5 molduras. Cada símbolo pode usar qualquer moldura. Quantos pares diferentes existem?",
-                      "width": 800,
-                      "height": 440,
-                      "elements": [
+                      "misreads": [
                         {
-                          "shape": "rect",
-                          "origin": [170.0, 80.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
+                          "value": 9,
+                          "feedback": "9 é 4 + 5. Mas cada símbolo combina com todas as 5 molduras."
                         },
                         {
-                          "shape": "rect",
-                          "origin": [228.0, 80.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
+                          "value": 5,
+                          "feedback": "5 são os pares de um símbolo só. São 4 símbolos."
                         },
                         {
-                          "shape": "rect",
-                          "origin": [286.0, 80.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [344.0, 80.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [402.0, 80.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [170.0, 138.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [228.0, 138.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [286.0, 138.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [344.0, 138.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [402.0, 138.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [170.0, 196.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [228.0, 196.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [286.0, 196.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [344.0, 196.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [402.0, 196.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [170.0, 254.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [228.0, 254.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [286.0, 254.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [344.0, 254.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [402.0, 254.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [100, 400],
-                          "text": "Uma possibilidade por casa. Confira as regras.",
-                          "size": 24,
-                          "color": "ink"
+                          "value": 40,
+                          "feedback": "40 conta cada par duas vezes. Símbolo com moldura e moldura com símbolo são o mesmo par."
                         }
-                      ]
-                    }
+                      ],
+                      "explanation": "Cada um dos 4 símbolos combina com 5 molduras: 4 × 5 = 20 pares."
+                    },
+                    "representationTools": "math-board"
                   }
                 },
                 "learning": {
@@ -2524,8 +2099,8 @@
                     "version": 1,
                     "prompt": "Há 5 símbolos e 6 molduras. Cada símbolo pode usar qualquer moldura. Quantos pares diferentes existem?",
                     "hints": [
-                      "Defina o que distingue dois resultados e organize os casos sem repetição.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Escolha um símbolo. Com quantas molduras ele combina? Repita para cada símbolo.",
+                      "Cada símbolo combina com 6 molduras: 5 × 6 = ?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2533,268 +2108,25 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 30.0,
+                      "value": 30,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Para cada símbolo há 6 molduras; 5×6=30."
-                    },
-                    "representationTools": "math-board",
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "Observe e mostre sua ideia",
-                      "description": "Há 5 símbolos e 6 molduras. Cada símbolo pode usar qualquer moldura. Quantos pares diferentes existem?",
-                      "width": 800,
-                      "height": 440,
-                      "elements": [
+                      "misreads": [
                         {
-                          "shape": "rect",
-                          "origin": [170.0, 80.0],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
+                          "value": 11,
+                          "feedback": "11 é 5 + 6. Mas cada símbolo combina com todas as 6 molduras."
                         },
                         {
-                          "shape": "rect",
-                          "origin": [218.33333333333334, 80.0],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
+                          "value": 6,
+                          "feedback": "6 são os pares de um símbolo só. São 5 símbolos."
                         },
                         {
-                          "shape": "rect",
-                          "origin": [266.6666666666667, 80.0],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [315.0, 80.0],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [363.33333333333337, 80.0],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [411.6666666666667, 80.0],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [170.0, 128.33333333333334],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [218.33333333333334, 128.33333333333334],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [266.6666666666667, 128.33333333333334],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [315.0, 128.33333333333334],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [363.33333333333337, 128.33333333333334],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [411.6666666666667, 128.33333333333334],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [170.0, 176.66666666666669],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [218.33333333333334, 176.66666666666669],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [266.6666666666667, 176.66666666666669],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [315.0, 176.66666666666669],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [363.33333333333337, 176.66666666666669],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [411.6666666666667, 176.66666666666669],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [170.0, 225.0],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [218.33333333333334, 225.0],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [266.6666666666667, 225.0],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [315.0, 225.0],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [363.33333333333337, 225.0],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [411.6666666666667, 225.0],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [170.0, 273.33333333333337],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [218.33333333333334, 273.33333333333337],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [266.6666666666667, 273.33333333333337],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [315.0, 273.33333333333337],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [363.33333333333337, 273.33333333333337],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [411.6666666666667, 273.33333333333337],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [100, 400],
-                          "text": "Uma possibilidade por casa. Confira as regras.",
-                          "size": 24,
-                          "color": "ink"
+                          "value": 60,
+                          "feedback": "60 conta cada par duas vezes. Símbolo com moldura e moldura com símbolo são o mesmo par."
                         }
-                      ]
-                    }
+                      ],
+                      "explanation": "Cada um dos 5 símbolos combina com 6 molduras: 5 × 6 = 30 pares."
+                    },
+                    "representationTools": "math-board"
                   }
                 },
                 "learning": {
@@ -2933,8 +2265,8 @@
                     "version": 1,
                     "prompt": "Há 6 símbolos e 3 molduras. Cada símbolo pode usar qualquer moldura. Quantos pares diferentes existem?",
                     "hints": [
-                      "Defina o que distingue dois resultados e organize os casos sem repetição.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Escolha um símbolo. Com quantas molduras ele combina? Repita para cada símbolo.",
+                      "Cada símbolo combina com 3 molduras: 6 × 3 = ?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2942,172 +2274,25 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 18.0,
+                      "value": 18,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Para cada símbolo há 3 molduras; 6×3=18."
-                    },
-                    "representationTools": "math-board",
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "Observe e mostre sua ideia",
-                      "description": "Há 6 símbolos e 3 molduras. Cada símbolo pode usar qualquer moldura. Quantos pares diferentes existem?",
-                      "width": 800,
-                      "height": 440,
-                      "elements": [
+                      "misreads": [
                         {
-                          "shape": "rect",
-                          "origin": [170.0, 80.0],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
+                          "value": 9,
+                          "feedback": "9 é 6 + 3. Mas cada símbolo combina com todas as 3 molduras."
                         },
                         {
-                          "shape": "rect",
-                          "origin": [218.33333333333334, 80.0],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
+                          "value": 3,
+                          "feedback": "3 são os pares de um símbolo só. São 6 símbolos."
                         },
                         {
-                          "shape": "rect",
-                          "origin": [266.6666666666667, 80.0],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [170.0, 128.33333333333334],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [218.33333333333334, 128.33333333333334],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [266.6666666666667, 128.33333333333334],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [170.0, 176.66666666666669],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [218.33333333333334, 176.66666666666669],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [266.6666666666667, 176.66666666666669],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [170.0, 225.0],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [218.33333333333334, 225.0],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [266.6666666666667, 225.0],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [170.0, 273.33333333333337],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [218.33333333333334, 273.33333333333337],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [266.6666666666667, 273.33333333333337],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [170.0, 321.6666666666667],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [218.33333333333334, 321.6666666666667],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [266.6666666666667, 321.6666666666667],
-                          "width": 48.333333333333336,
-                          "height": 48.333333333333336,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [100, 400],
-                          "text": "Uma possibilidade por casa. Confira as regras.",
-                          "size": 24,
-                          "color": "ink"
+                          "value": 36,
+                          "feedback": "36 conta cada par duas vezes. Símbolo com moldura e moldura com símbolo são o mesmo par."
                         }
-                      ]
-                    }
+                      ],
+                      "explanation": "Cada um dos 6 símbolos combina com 3 molduras: 6 × 3 = 18 pares."
+                    },
+                    "representationTools": "math-board"
                   }
                 },
                 "learning": {
@@ -3246,8 +2431,8 @@
                     "version": 1,
                     "prompt": "Há 2 símbolos e 4 molduras. Cada símbolo pode usar qualquer moldura. Quantos pares diferentes existem?",
                     "hints": [
-                      "Defina o que distingue dois resultados e organize os casos sem repetição.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Escolha um símbolo. Com quantas molduras ele combina? Repita para cada símbolo.",
+                      "Cada símbolo combina com 4 molduras: 2 × 4 = ?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3255,92 +2440,25 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 8.0,
+                      "value": 8,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Para cada símbolo há 4 molduras; 2×4=8."
-                    },
-                    "representationTools": "math-board",
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "Observe e mostre sua ideia",
-                      "description": "Há 2 símbolos e 4 molduras. Cada símbolo pode usar qualquer moldura. Quantos pares diferentes existem?",
-                      "width": 800,
-                      "height": 440,
-                      "elements": [
+                      "misreads": [
                         {
-                          "shape": "rect",
-                          "origin": [170, 80],
-                          "width": 60,
-                          "height": 60,
-                          "color": "teal",
-                          "outline": true
+                          "value": 6,
+                          "feedback": "6 é 2 + 4. Mas cada símbolo combina com todas as 4 molduras."
                         },
                         {
-                          "shape": "rect",
-                          "origin": [230, 80],
-                          "width": 60,
-                          "height": 60,
-                          "color": "teal",
-                          "outline": true
+                          "value": 4,
+                          "feedback": "4 são os pares de um símbolo só. São 2 símbolos."
                         },
                         {
-                          "shape": "rect",
-                          "origin": [290, 80],
-                          "width": 60,
-                          "height": 60,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [350, 80],
-                          "width": 60,
-                          "height": 60,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [170, 140],
-                          "width": 60,
-                          "height": 60,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [230, 140],
-                          "width": 60,
-                          "height": 60,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [290, 140],
-                          "width": 60,
-                          "height": 60,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [350, 140],
-                          "width": 60,
-                          "height": 60,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [100, 400],
-                          "text": "Uma possibilidade por casa. Confira as regras.",
-                          "size": 24,
-                          "color": "ink"
+                          "value": 16,
+                          "feedback": "16 conta cada par duas vezes. Símbolo com moldura e moldura com símbolo são o mesmo par."
                         }
-                      ]
-                    }
+                      ],
+                      "explanation": "Cada um dos 2 símbolos combina com 4 molduras: 2 × 4 = 8 pares."
+                    },
+                    "representationTools": "math-board"
                   }
                 },
                 "learning": {
@@ -3478,20 +2596,30 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Um trajeto tem 3 passos para a direita e 2 para cima, sem voltas. Quantos passos tem?",
-                    "hints": [
-                      "Marque partida, destino e movimentos permitidos antes de contar.",
-                      "Procure a relação que permanece ou organize os casos."
-                    ],
+                    "hints": ["Cada passo conta 1, para o lado ou para cima.", "3 + 2 = ?"],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 5.0,
+                      "value": 5,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "3+2=5."
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "6 é 3 × 2. Os passos são dados um depois do outro: some."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "3 são só os passos para a direita."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "10 conta a ida e a volta. O trajeto não volta."
+                        }
+                      ],
+                      "explanation": "3 para a direita e 2 para cima: 3 + 2 = 5 passos."
                     },
                     "representationTools": "math-board"
                   }
@@ -3631,20 +2759,30 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Um trajeto tem 4 passos para a direita e 2 para cima, sem voltas. Quantos passos tem?",
-                    "hints": [
-                      "Marque partida, destino e movimentos permitidos antes de contar.",
-                      "Procure a relação que permanece ou organize os casos."
-                    ],
+                    "hints": ["Cada passo conta 1, para o lado ou para cima.", "4 + 2 = ?"],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 6.0,
+                      "value": 6,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "4+2=6."
+                      "misreads": [
+                        {
+                          "value": 8,
+                          "feedback": "8 é 4 × 2. Os passos são dados um depois do outro: some."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "4 são só os passos para a direita."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "12 conta a ida e a volta. O trajeto não volta."
+                        }
+                      ],
+                      "explanation": "4 para a direita e 2 para cima: 4 + 2 = 6 passos."
                     },
                     "representationTools": "math-board"
                   }
@@ -3784,20 +2922,26 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Um trajeto tem 2 passos para a direita e 2 para cima, sem voltas. Quantos passos tem?",
-                    "hints": [
-                      "Marque partida, destino e movimentos permitidos antes de contar.",
-                      "Procure a relação que permanece ou organize os casos."
-                    ],
+                    "hints": ["Cada passo conta 1, para o lado ou para cima.", "2 + 2 = ?"],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 4.0,
+                      "value": 4,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "2+2=4."
+                      "misreads": [
+                        {
+                          "value": 2,
+                          "feedback": "2 são só os passos para a direita."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "8 conta a ida e a volta. O trajeto não volta."
+                        }
+                      ],
+                      "explanation": "2 para a direita e 2 para cima: 2 + 2 = 4 passos."
                     },
                     "representationTools": "math-board"
                   }
@@ -3938,8 +3082,8 @@
                     "version": 1,
                     "prompt": "Uma urna tem 4 peças A e 5 peças B, todas com igual chance de retirada. Qual é a chance de A, como fração?",
                     "hints": [
-                      "Defina os resultados possíveis e confira se têm a mesma chance.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Embaixo da fração vai o total de peças da urna: A e B juntas.",
+                      "No total são 4 + 5 = 9 peças. 4 delas são A. Escreva a fração."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3949,8 +3093,25 @@
                     "solution": {
                       "value": 0.4444444444444444,
                       "tolerance": 1e-9,
-                      "misreads": [],
-                      "explanation": "Casos favoráveis=4; possíveis=9; chance=4/9."
+                      "misreads": [
+                        {
+                          "value": 0.8,
+                          "feedback": "4/5 compara A com B. Embaixo vai o total de peças."
+                        },
+                        {
+                          "value": 0.5555555555555556,
+                          "feedback": "5/9 é a chance de sair B."
+                        },
+                        {
+                          "value": 0.1111111111111111,
+                          "feedback": "1/9 seria com uma peça A só. São 4."
+                        },
+                        {
+                          "value": 0.25,
+                          "feedback": "São 4 peças A entre 9."
+                        }
+                      ],
+                      "explanation": "São 4 peças A em 9 peças: a chance é 4/9."
                     },
                     "representationTools": "math-board"
                   }
@@ -4091,8 +3252,8 @@
                     "version": 1,
                     "prompt": "Uma urna tem 5 peças A e 6 peças B, todas com igual chance de retirada. Qual é a chance de A, como fração?",
                     "hints": [
-                      "Defina os resultados possíveis e confira se têm a mesma chance.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Embaixo da fração vai o total de peças da urna: A e B juntas.",
+                      "No total são 5 + 6 = 11 peças. 5 delas são A. Escreva a fração."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4102,8 +3263,25 @@
                     "solution": {
                       "value": 0.45454545454545453,
                       "tolerance": 1e-9,
-                      "misreads": [],
-                      "explanation": "Casos favoráveis=5; possíveis=11; chance=5/11."
+                      "misreads": [
+                        {
+                          "value": 0.8333333333333334,
+                          "feedback": "5/6 compara A com B. Embaixo vai o total de peças."
+                        },
+                        {
+                          "value": 0.5454545454545454,
+                          "feedback": "6/11 é a chance de sair B."
+                        },
+                        {
+                          "value": 0.09090909090909091,
+                          "feedback": "1/11 seria com uma peça A só. São 5."
+                        },
+                        {
+                          "value": 0.2,
+                          "feedback": "São 5 peças A entre 11."
+                        }
+                      ],
+                      "explanation": "São 5 peças A em 11 peças: a chance é 5/11."
                     },
                     "representationTools": "math-board"
                   }
@@ -4244,8 +3422,8 @@
                     "version": 1,
                     "prompt": "Uma urna tem 6 peças A e 3 peças B, todas com igual chance de retirada. Qual é a chance de A, como fração?",
                     "hints": [
-                      "Defina os resultados possíveis e confira se têm a mesma chance.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Embaixo da fração vai o total de peças da urna: A e B juntas.",
+                      "No total são 6 + 3 = 9 peças. 6 delas são A. Escreva a fração."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4255,8 +3433,25 @@
                     "solution": {
                       "value": 0.6666666666666666,
                       "tolerance": 1e-9,
-                      "misreads": [],
-                      "explanation": "Casos favoráveis=6; possíveis=9; chance=6/9."
+                      "misreads": [
+                        {
+                          "value": 2,
+                          "feedback": "6/3 compara A com B. Embaixo vai o total de peças."
+                        },
+                        {
+                          "value": 0.3333333333333333,
+                          "feedback": "3/9 é a chance de sair B."
+                        },
+                        {
+                          "value": 0.1111111111111111,
+                          "feedback": "1/9 seria com uma peça A só. São 6."
+                        },
+                        {
+                          "value": 0.16666666666666666,
+                          "feedback": "São 6 peças A entre 9."
+                        }
+                      ],
+                      "explanation": "São 6 peças A em 9 peças: a chance é 6/9, ou 2/3."
                     },
                     "representationTools": "math-board"
                   }
@@ -4397,8 +3592,8 @@
                     "version": 1,
                     "prompt": "Uma urna tem 2 peças A e 4 peças B, todas com igual chance de retirada. Qual é a chance de A, como fração?",
                     "hints": [
-                      "Defina os resultados possíveis e confira se têm a mesma chance.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Embaixo da fração vai o total de peças da urna: A e B juntas.",
+                      "No total são 2 + 4 = 6 peças. 2 delas são A. Escreva a fração."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4408,8 +3603,21 @@
                     "solution": {
                       "value": 0.3333333333333333,
                       "tolerance": 1e-9,
-                      "misreads": [],
-                      "explanation": "Casos favoráveis=2; possíveis=6; chance=2/6."
+                      "misreads": [
+                        {
+                          "value": 0.5,
+                          "feedback": "São 2 peças A entre 6."
+                        },
+                        {
+                          "value": 0.6666666666666666,
+                          "feedback": "4/6 é a chance de sair B."
+                        },
+                        {
+                          "value": 0.16666666666666666,
+                          "feedback": "1/6 seria com uma peça A só. São 2."
+                        }
+                      ],
+                      "explanation": "São 2 peças A em 6 peças: a chance é 2/6, ou 1/3."
                     },
                     "representationTools": "math-board"
                   }
@@ -4548,10 +3756,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma operação retira duas peças de uma coleção. A paridade da quantidade muda?",
+                    "prompt": "Tirar duas peças de uma coleção muda se a quantidade é par ou ímpar? Conte por quê.",
                     "hints": [
-                      "Compare uma operação com a propriedade que ela pode preservar.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Escolha uma quantidade ímpar, como 7. Tire duas peças e veja se ficou par ou ímpar.",
+                      "7 − 2 = 5. Agora teste com uma quantidade par, como 8."
                     ],
                     "kind": "justification",
                     "config": {
@@ -4559,9 +3767,12 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Não. Subtrair dois conserva o resto na divisão por dois.",
-                      "rubric": ["Relaciona a operação à paridade."],
-                      "explanation": "Não. Subtrair dois conserva o resto na divisão por dois."
+                      "sampleResponse": "Não muda. 7 é ímpar e 7 − 2 = 5 também é ímpar. 8 é par e 8 − 2 = 6 também é par. Sai um par inteiro, então a peça que sobrava continua sobrando.",
+                      "rubric": [
+                        "Testei com uma quantidade par e com uma ímpar.",
+                        "Contei por que tirar duas peças não muda."
+                      ],
+                      "explanation": "Não muda. 7 é ímpar e 7 − 2 = 5 também é ímpar. 8 é par e 8 − 2 = 6 também é par. Sai um par inteiro, então a peça que sobrava continua sobrando."
                     },
                     "representationTools": "math-board"
                   }
@@ -4700,10 +3911,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Todos os cartões triangulares são listrados. Um cartão é triangular. O que se pode concluir?",
+                    "prompt": "Todos os cartões triangulares têm listras. Este cartão é triangular. O que dá para concluir? Conte por quê.",
                     "hints": [
-                      "Confira cada pista sem trocar possível por necessário.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Leia a regra: todos os cartões triangulares têm listras. Este cartão é triangular?",
+                      "O cartão faz parte de “todos os triangulares”. O que a regra diz sobre eles?"
                     ],
                     "kind": "justification",
                     "config": {
@@ -4711,9 +3922,12 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Ele é listrado.",
-                      "rubric": ["Aplica a implicação na direção dada."],
-                      "explanation": "Ele é listrado."
+                      "sampleResponse": "O cartão tem listras. A regra vale para todos os triangulares, e este é triangular. Se ele não tivesse listras, a regra seria falsa.",
+                      "rubric": [
+                        "Usei a regra que vale para todos os triangulares.",
+                        "Terminei com uma frase sobre este cartão."
+                      ],
+                      "explanation": "O cartão tem listras. A regra vale para todos os triangulares, e este é triangular. Se ele não tivesse listras, a regra seria falsa."
                     },
                     "representationTools": "math-board"
                   }
@@ -4852,10 +4066,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma tabela tem frequências 4, 5 e 3 em categorias exclusivas. Qual é o total?",
+                    "prompt": "Cada pessoa votou uma vez: 4 em futebol, 5 em vôlei e 3 em natação. Quantas pessoas votaram?",
                     "hints": [
-                      "Leia categorias, unidade e escala antes de comparar números.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Cada pessoa votou uma vez. Junte os votos das três colunas.",
+                      "4 + 5 = 9. Agora some 3."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4863,10 +4077,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 12.0,
+                      "value": 12,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Somando as três frequências: 12."
+                      "misreads": [
+                        {
+                          "value": 9,
+                          "feedback": "Faltam os 3 votos em natação."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "Faltam os 4 votos em futebol."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "Faltam os 5 votos em vôlei."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "5 é só a coluna mais alta. Some as três."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "3 é a quantidade de colunas. Some os votos."
+                        }
+                      ],
+                      "explanation": "4 + 5 + 3 = 12 pessoas."
                     },
                     "representationTools": "math-board"
                   }
@@ -5005,10 +4240,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma tabela tem frequências 5, 6 e 3 em categorias exclusivas. Qual é o total?",
+                    "prompt": "Cada pessoa votou uma vez: 5 em ação, 6 em aventura e 3 em comédia. Quantas pessoas votaram?",
                     "hints": [
-                      "Leia categorias, unidade e escala antes de comparar números.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Cada pessoa votou uma vez. Junte os votos das três colunas.",
+                      "5 + 6 = 11. Agora some 3."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5016,10 +4251,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 14.0,
+                      "value": 14,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Somando as três frequências: 14."
+                      "misreads": [
+                        {
+                          "value": 11,
+                          "feedback": "Faltam os 3 votos em comédia."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "Faltam os 5 votos em ação."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "Faltam os 6 votos em aventura."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 é só a coluna mais alta. Some as três."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "3 é a quantidade de colunas. Some os votos."
+                        }
+                      ],
+                      "explanation": "5 + 6 + 3 = 14 pessoas."
                     },
                     "representationTools": "math-board"
                   }
@@ -5158,10 +4414,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma tabela tem frequências 6, 3 e 3 em categorias exclusivas. Qual é o total?",
+                    "prompt": "Cada pessoa votou uma vez: 6 em banana, 3 em uva e 3 em manga. Quantas pessoas votaram?",
                     "hints": [
-                      "Leia categorias, unidade e escala antes de comparar números.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Cada pessoa votou uma vez. Junte os votos das três colunas.",
+                      "6 + 3 = 9. Agora some 3."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5169,10 +4425,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 12.0,
+                      "value": 12,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Somando as três frequências: 12."
+                      "misreads": [
+                        {
+                          "value": 9,
+                          "feedback": "Faltam os 3 votos em uva."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 é só a coluna mais alta. Some as três."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "3 é a quantidade de colunas. Some os votos."
+                        }
+                      ],
+                      "explanation": "6 + 3 + 3 = 12 pessoas."
                     },
                     "representationTools": "math-board"
                   }
@@ -5311,10 +4580,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma tabela tem frequências 2, 4 e 3 em categorias exclusivas. Qual é o total?",
+                    "prompt": "Cada pessoa votou uma vez: 2 em gato, 4 em cachorro e 3 em peixe. Quantas pessoas votaram?",
                     "hints": [
-                      "Leia categorias, unidade e escala antes de comparar números.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Cada pessoa votou uma vez. Junte os votos das três colunas.",
+                      "2 + 4 = 6. Agora some 3."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5322,10 +4591,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 9.0,
+                      "value": 9,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Somando as três frequências: 9."
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "Faltam os 3 votos em peixe."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "Faltam os 2 votos em gato."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "Faltam os 4 votos em cachorro."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "4 é só a coluna mais alta. Some as três."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "3 é a quantidade de colunas. Some os votos."
+                        }
+                      ],
+                      "explanation": "2 + 4 + 3 = 9 pessoas."
                     },
                     "representationTools": "math-board"
                   }
@@ -5466,8 +4756,8 @@
                     "version": 1,
                     "prompt": "Calcule 1247+2358, mostrando as trocas entre ordens.",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Comece pelas unidades. Se passar de 9, troque 10 unidades por 1 dezena.",
+                      "Unidades: 7 + 8 = 15. Fica 5 e passa 1 dezena. Dezenas: 4 + 5 + 1 = ?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5475,10 +4765,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 3605.0,
+                      "value": 3605,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Unidades: 7+8=15, que se trocam por uma dezena e cinco unidades. Somando as ordens, o total é 3605."
+                      "misreads": [
+                        {
+                          "value": 3595,
+                          "feedback": "Faltou a dezena que veio da soma das unidades."
+                        },
+                        {
+                          "value": 3705,
+                          "feedback": "Sobrou uma centena. Confira se as dezenas passaram de 10."
+                        },
+                        {
+                          "value": 3505,
+                          "feedback": "Faltou a centena que veio da soma das dezenas."
+                        }
+                      ],
+                      "explanation": "Unidades: 7 + 8 = 15. Dezenas: 4 + 5 + 1 = 10. Com as trocas, 1247 + 2358 = 3605."
                     },
                     "representationTools": "math-board"
                   }
@@ -5619,8 +4922,8 @@
                     "version": 1,
                     "prompt": "Calcule 1257+2368, mostrando as trocas entre ordens.",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Comece pelas unidades. Se passar de 9, troque 10 unidades por 1 dezena.",
+                      "Unidades: 7 + 8 = 15. Fica 5 e passa 1 dezena. Dezenas: 5 + 6 + 1 = ?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5628,10 +4931,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 3625.0,
+                      "value": 3625,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Unidades: 7+8=15, que se trocam por uma dezena e cinco unidades. Somando as ordens, o total é 3625."
+                      "misreads": [
+                        {
+                          "value": 3515,
+                          "feedback": "Você somou cada coluna e deixou as trocas de fora. A cada 10 unidades, passa 1 para a esquerda."
+                        },
+                        {
+                          "value": 3615,
+                          "feedback": "Faltou a dezena que veio da soma das unidades."
+                        },
+                        {
+                          "value": 3725,
+                          "feedback": "Sobrou uma centena. Confira se as dezenas passaram de 10."
+                        },
+                        {
+                          "value": 3525,
+                          "feedback": "Faltou a centena que veio da soma das dezenas."
+                        }
+                      ],
+                      "explanation": "Unidades: 7 + 8 = 15. Dezenas: 5 + 6 + 1 = 12. Com as trocas, 1257 + 2368 = 3625."
                     },
                     "representationTools": "math-board"
                   }
@@ -5772,8 +5092,8 @@
                     "version": 1,
                     "prompt": "Calcule 1267+2338, mostrando as trocas entre ordens.",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Comece pelas unidades. Se passar de 9, troque 10 unidades por 1 dezena.",
+                      "Unidades: 7 + 8 = 15. Fica 5 e passa 1 dezena. Dezenas: 6 + 3 + 1 = ?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5781,10 +5101,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 3605.0,
+                      "value": 3605,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Unidades: 7+8=15, que se trocam por uma dezena e cinco unidades. Somando as ordens, o total é 3605."
+                      "misreads": [
+                        {
+                          "value": 3595,
+                          "feedback": "Faltou a dezena que veio da soma das unidades."
+                        },
+                        {
+                          "value": 3705,
+                          "feedback": "Sobrou uma centena. Confira se as dezenas passaram de 10."
+                        },
+                        {
+                          "value": 3505,
+                          "feedback": "Faltou a centena que veio da soma das dezenas."
+                        }
+                      ],
+                      "explanation": "Unidades: 7 + 8 = 15. Dezenas: 6 + 3 + 1 = 10. Com as trocas, 1267 + 2338 = 3605."
                     },
                     "representationTools": "math-board"
                   }
@@ -5925,8 +5258,8 @@
                     "version": 1,
                     "prompt": "Calcule 1227+2348, mostrando as trocas entre ordens.",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Comece pelas unidades. Se passar de 9, troque 10 unidades por 1 dezena.",
+                      "Unidades: 7 + 8 = 15. Fica 5 e passa 1 dezena. Dezenas: 2 + 4 + 1 = ?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5934,10 +5267,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 3575.0,
+                      "value": 3575,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Unidades: 7+8=15, que se trocam por uma dezena e cinco unidades. Somando as ordens, o total é 3575."
+                      "misreads": [
+                        {
+                          "value": 3565,
+                          "feedback": "Faltou a dezena que veio da soma das unidades."
+                        },
+                        {
+                          "value": 3675,
+                          "feedback": "Sobrou uma centena. Confira se as dezenas passaram de 10."
+                        },
+                        {
+                          "value": 3475,
+                          "feedback": "Faltou a centena que veio da soma das dezenas."
+                        }
+                      ],
+                      "explanation": "Unidades: 7 + 8 = 15. Dezenas: 2 + 4 + 1 = 7. Com as trocas, 1227 + 2348 = 3575."
                     },
                     "representationTools": "math-board"
                   }
@@ -6078,8 +5424,8 @@
                     "version": 1,
                     "prompt": "Calcule 24×15 decompondo o segundo fator em 10+5.",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Separe o 15 em 10 + 5. Multiplique 24 por cada parte e some.",
+                      "24 × 10 = 240 e 24 × 5 = 120. Agora some: 240 + 120 = ?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -6087,10 +5433,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 360.0,
+                      "value": 360,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "24×10=240 e 24×5=120; total 360."
+                      "misreads": [
+                        {
+                          "value": 240,
+                          "feedback": "240 é só 24 × 10. Falta 24 × 5."
+                        },
+                        {
+                          "value": 120,
+                          "feedback": "120 é só 24 × 5. Falta 24 × 10."
+                        },
+                        {
+                          "value": 245,
+                          "feedback": "245 soma 5. Mas é 24 × 5 que falta somar."
+                        },
+                        {
+                          "value": 39,
+                          "feedback": "39 é 24 + 15. A conta é de multiplicar."
+                        }
+                      ],
+                      "explanation": "24 × 10 = 240 e 24 × 5 = 120. 240 + 120 = 360."
                     },
                     "representationTools": "math-board"
                   }
@@ -6231,8 +5594,8 @@
                     "version": 1,
                     "prompt": "Calcule 25×16 decompondo o segundo fator em 10+6.",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Separe o 16 em 10 + 6. Multiplique 25 por cada parte e some.",
+                      "25 × 10 = 250 e 25 × 6 = 150. Agora some: 250 + 150 = ?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -6240,10 +5603,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 400.0,
+                      "value": 400,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "25×10=250 e 25×6=150; total 400."
+                      "misreads": [
+                        {
+                          "value": 250,
+                          "feedback": "250 é só 25 × 10. Falta 25 × 6."
+                        },
+                        {
+                          "value": 150,
+                          "feedback": "150 é só 25 × 6. Falta 25 × 10."
+                        },
+                        {
+                          "value": 256,
+                          "feedback": "256 soma 6. Mas é 25 × 6 que falta somar."
+                        },
+                        {
+                          "value": 41,
+                          "feedback": "41 é 25 + 16. A conta é de multiplicar."
+                        }
+                      ],
+                      "explanation": "25 × 10 = 250 e 25 × 6 = 150. 250 + 150 = 400."
                     },
                     "representationTools": "math-board"
                   }
@@ -6384,8 +5764,8 @@
                     "version": 1,
                     "prompt": "Calcule 26×13 decompondo o segundo fator em 10+3.",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Separe o 13 em 10 + 3. Multiplique 26 por cada parte e some.",
+                      "26 × 10 = 260 e 26 × 3 = 78. Agora some: 260 + 78 = ?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -6393,10 +5773,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 338.0,
+                      "value": 338,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "26×10=260 e 26×3=78; total 338."
+                      "misreads": [
+                        {
+                          "value": 260,
+                          "feedback": "260 é só 26 × 10. Falta 26 × 3."
+                        },
+                        {
+                          "value": 78,
+                          "feedback": "78 é só 26 × 3. Falta 26 × 10."
+                        },
+                        {
+                          "value": 263,
+                          "feedback": "263 soma 3. Mas é 26 × 3 que falta somar."
+                        },
+                        {
+                          "value": 39,
+                          "feedback": "39 é 26 + 13. A conta é de multiplicar."
+                        }
+                      ],
+                      "explanation": "26 × 10 = 260 e 26 × 3 = 78. 260 + 78 = 338."
                     },
                     "representationTools": "math-board"
                   }

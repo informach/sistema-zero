@@ -87,8 +87,8 @@
                     "version": 1,
                     "prompt": "Um bloco retangular tem dimensões 6, 3 e 2. Qual é seu volume?",
                     "hints": [
-                      "Identifique base, altura perpendicular e a grandeza pedida.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "O volume é comprimento × largura × altura. Comece pelos dois primeiros.",
+                      "6 × 3 = 18. Agora 18 × 2 = ?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -96,10 +96,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 36.0,
+                      "value": 36,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "V=6×3×2=36."
+                      "misreads": [
+                        {
+                          "value": 18,
+                          "feedback": "18 é só o fundo do bloco. Falta multiplicar pela altura, 2."
+                        },
+                        {
+                          "value": 11,
+                          "feedback": "11 soma as medidas. O volume multiplica."
+                        },
+                        {
+                          "value": 72,
+                          "feedback": "Essa é a medida das faces de fora. O volume conta o que cabe dentro."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "Falta multiplicar por 6."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "Falta multiplicar por 3."
+                        }
+                      ],
+                      "explanation": "6 × 3 × 2 = 36. Cabem 36 cubos de medida 1."
                     },
                     "representationTools": "math-board"
                   }
@@ -240,8 +261,8 @@
                     "version": 1,
                     "prompt": "Um bloco retangular tem dimensões 2, 4 e 2. Qual é seu volume?",
                     "hints": [
-                      "Identifique base, altura perpendicular e a grandeza pedida.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "O volume é comprimento × largura × altura. Comece pelos dois primeiros.",
+                      "2 × 4 = 8. Agora 8 × 2 = ?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -249,10 +270,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 16.0,
+                      "value": 16,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "V=2×4×2=16."
+                      "misreads": [
+                        {
+                          "value": 8,
+                          "feedback": "Falta multiplicar por 2."
+                        },
+                        {
+                          "value": 40,
+                          "feedback": "Essa é a medida das faces de fora. O volume conta o que cabe dentro."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "Falta multiplicar por 4."
+                        }
+                      ],
+                      "explanation": "2 × 4 × 2 = 16. Cabem 16 cubos de medida 1."
                     },
                     "representationTools": "math-board"
                   }
@@ -391,21 +425,31 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um grupo tem 9 participantes; 4 usam somente A e os demais somente B. Quantos usam B?",
-                    "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
-                    ],
+                    "prompt": "Dedé chamou 9 amigos. 4 jogam xadrez e os outros jogam damas. Quantos jogam damas?",
+                    "hints": ["Tire do total quem está no primeiro grupo.", "9 − 4 = ?"],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 5.0,
+                      "value": 5,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "9−4=5."
+                      "misreads": [
+                        {
+                          "value": 13,
+                          "feedback": "13 soma os 4 outra vez. Eles já estão dentro dos 9."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "4 é quem joga xadrez. A pergunta quer quem joga damas."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "9 são todos os amigos. Uma parte joga xadrez."
+                        }
+                      ],
+                      "explanation": "9 − 4 = 5. 5 amigos jogam damas."
                     },
                     "representationTools": "math-board"
                   }
@@ -544,21 +588,31 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um grupo tem 11 participantes; 5 usam somente A e os demais somente B. Quantos usam B?",
-                    "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
-                    ],
+                    "prompt": "Dedé chamou 11 amigos. 5 jogam basquete e os outros jogam vôlei. Quantos jogam vôlei?",
+                    "hints": ["Tire do total quem está no primeiro grupo.", "11 − 5 = ?"],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 6.0,
+                      "value": 6,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "11−5=6."
+                      "misreads": [
+                        {
+                          "value": 16,
+                          "feedback": "16 soma os 5 outra vez. Eles já estão dentro dos 11."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "5 é quem joga basquete. A pergunta quer quem joga vôlei."
+                        },
+                        {
+                          "value": 11,
+                          "feedback": "11 são todos os amigos. Uma parte joga basquete."
+                        }
+                      ],
+                      "explanation": "11 − 5 = 6. 6 amigos jogam vôlei."
                     },
                     "representationTools": "math-board"
                   }
@@ -697,21 +751,31 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um grupo tem 9 participantes; 6 usam somente A e os demais somente B. Quantos usam B?",
-                    "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
-                    ],
+                    "prompt": "Dedé chamou 9 amigos. 6 jogam dominó e os outros jogam memória. Quantos jogam memória?",
+                    "hints": ["Tire do total quem está no primeiro grupo.", "9 − 6 = ?"],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 3.0,
+                      "value": 3,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "9−6=3."
+                      "misreads": [
+                        {
+                          "value": 15,
+                          "feedback": "15 soma os 6 outra vez. Eles já estão dentro dos 9."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 é quem joga dominó. A pergunta quer quem joga memória."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "9 são todos os amigos. Uma parte joga dominó."
+                        }
+                      ],
+                      "explanation": "9 − 6 = 3. 3 amigos jogam memória."
                     },
                     "representationTools": "math-board"
                   }
@@ -850,21 +914,31 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um grupo tem 6 participantes; 2 usam somente A e os demais somente B. Quantos usam B?",
-                    "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
-                    ],
+                    "prompt": "Dedé chamou 6 amigos. 2 jogam pingue-pongue e os outros jogam peteca. Quantos jogam peteca?",
+                    "hints": ["Tire do total quem está no primeiro grupo.", "6 − 2 = ?"],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 4.0,
+                      "value": 4,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "6−2=4."
+                      "misreads": [
+                        {
+                          "value": 8,
+                          "feedback": "8 soma os 2 outra vez. Eles já estão dentro dos 6."
+                        },
+                        {
+                          "value": 2,
+                          "feedback": "2 é quem joga pingue-pongue. A pergunta quer quem joga peteca."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 são todos os amigos. Uma parte joga pingue-pongue."
+                        }
+                      ],
+                      "explanation": "6 − 2 = 4. 4 amigos jogam peteca."
                     },
                     "representationTools": "math-board"
                   }
@@ -1005,8 +1079,8 @@
                     "version": 1,
                     "prompt": "Há 4 caixas com 5 peças em cada. Quantas peças há ao todo?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "São 4 caixas, e cada uma tem 5 peças. Repita o 5 uma vez para cada caixa.",
+                      "4 × 5 = ?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1014,10 +1088,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 20.0,
+                      "value": 20,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "4 grupos de 5: 4×5=20."
+                      "misreads": [
+                        {
+                          "value": 9,
+                          "feedback": "9 é 4 + 5. Cada uma das 4 caixas tem 5 peças."
+                        },
+                        {
+                          "value": 16,
+                          "feedback": "16 conta 4 peças em cada caixa. São 5."
+                        },
+                        {
+                          "value": 15,
+                          "feedback": "15 são as peças de 3 caixas. Falta uma caixa."
+                        }
+                      ],
+                      "explanation": "4 caixas com 5 peças: 4 × 5 = 20 peças."
                     },
                     "representationTools": "math-board"
                   }
@@ -1158,8 +1245,8 @@
                     "version": 1,
                     "prompt": "Há 5 caixas com 6 peças em cada. Quantas peças há ao todo?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "São 5 caixas, e cada uma tem 6 peças. Repita o 6 uma vez para cada caixa.",
+                      "5 × 6 = ?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1167,10 +1254,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 30.0,
+                      "value": 30,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "5 grupos de 6: 5×6=30."
+                      "misreads": [
+                        {
+                          "value": 11,
+                          "feedback": "11 é 5 + 6. Cada uma das 5 caixas tem 6 peças."
+                        },
+                        {
+                          "value": 25,
+                          "feedback": "25 conta 5 peças em cada caixa. São 6."
+                        },
+                        {
+                          "value": 24,
+                          "feedback": "24 são as peças de 4 caixas. Falta uma caixa."
+                        }
+                      ],
+                      "explanation": "5 caixas com 6 peças: 5 × 6 = 30 peças."
                     },
                     "representationTools": "math-board"
                   }
@@ -1311,8 +1411,8 @@
                     "version": 1,
                     "prompt": "Há 6 caixas com 3 peças em cada. Quantas peças há ao todo?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "São 6 caixas, e cada uma tem 3 peças. Repita o 3 uma vez para cada caixa.",
+                      "6 × 3 = ?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1320,10 +1420,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 18.0,
+                      "value": 18,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "6 grupos de 3: 6×3=18."
+                      "misreads": [
+                        {
+                          "value": 9,
+                          "feedback": "9 é 6 + 3. Cada uma das 6 caixas tem 3 peças."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "12 conta 2 peças em cada caixa. São 3."
+                        },
+                        {
+                          "value": 15,
+                          "feedback": "15 são as peças de 5 caixas. Falta uma caixa."
+                        }
+                      ],
+                      "explanation": "6 caixas com 3 peças: 6 × 3 = 18 peças."
                     },
                     "representationTools": "math-board"
                   }
@@ -1464,8 +1577,8 @@
                     "version": 1,
                     "prompt": "Há 2 caixas com 4 peças em cada. Quantas peças há ao todo?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "São 2 caixas, e cada uma tem 4 peças. Repita o 4 uma vez para cada caixa.",
+                      "2 × 4 = ?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1473,10 +1586,19 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 8.0,
+                      "value": 8,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "2 grupos de 4: 2×4=8."
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "6 conta 3 peças em cada caixa. São 4."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "4 são as peças de 1 caixa. Falta uma caixa."
+                        }
+                      ],
+                      "explanation": "2 caixas com 4 peças: 2 × 4 = 8 peças."
                     },
                     "representationTools": "math-board"
                   }
@@ -1616,23 +1738,34 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "4 metros correspondem a quantos centímetros?",
-                    "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
-                    ],
+                    "hints": ["1 metro tem 100 centímetros. E 4 metros?", "4 × 100 = ?"],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"],
-                      "unit": {
-                        "symbol": "cm"
-                      }
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 400.0,
+                      "value": 400,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Cada metro tem 100 cm: 4×100=400."
+                      "misreads": [
+                        {
+                          "value": 40,
+                          "feedback": "40 é 4 × 10. Um metro tem 100 centímetros."
+                        },
+                        {
+                          "value": 4000,
+                          "feedback": "4000 é 4 × 1.000. Um metro tem 100 centímetros."
+                        },
+                        {
+                          "value": 104,
+                          "feedback": "104 é 100 + 4. São 4 vezes 100."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "Essa é a medida em metros. Troque cada metro por 100 centímetros."
+                        }
+                      ],
+                      "explanation": "4 × 100 = 400. 4 metros são 400 centímetros."
                     },
                     "representationTools": "math-board"
                   }
@@ -1772,23 +1905,34 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "5 metros correspondem a quantos centímetros?",
-                    "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
-                    ],
+                    "hints": ["1 metro tem 100 centímetros. E 5 metros?", "5 × 100 = ?"],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"],
-                      "unit": {
-                        "symbol": "cm"
-                      }
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 500.0,
+                      "value": 500,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Cada metro tem 100 cm: 5×100=500."
+                      "misreads": [
+                        {
+                          "value": 50,
+                          "feedback": "50 é 5 × 10. Um metro tem 100 centímetros."
+                        },
+                        {
+                          "value": 5000,
+                          "feedback": "5000 é 5 × 1.000. Um metro tem 100 centímetros."
+                        },
+                        {
+                          "value": 105,
+                          "feedback": "105 é 100 + 5. São 5 vezes 100."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "Essa é a medida em metros. Troque cada metro por 100 centímetros."
+                        }
+                      ],
+                      "explanation": "5 × 100 = 500. 5 metros são 500 centímetros."
                     },
                     "representationTools": "math-board"
                   }
@@ -1928,23 +2072,34 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "6 metros correspondem a quantos centímetros?",
-                    "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
-                    ],
+                    "hints": ["1 metro tem 100 centímetros. E 6 metros?", "6 × 100 = ?"],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"],
-                      "unit": {
-                        "symbol": "cm"
-                      }
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 600.0,
+                      "value": 600,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Cada metro tem 100 cm: 6×100=600."
+                      "misreads": [
+                        {
+                          "value": 60,
+                          "feedback": "60 é 6 × 10. Um metro tem 100 centímetros."
+                        },
+                        {
+                          "value": 6000,
+                          "feedback": "6000 é 6 × 1.000. Um metro tem 100 centímetros."
+                        },
+                        {
+                          "value": 106,
+                          "feedback": "106 é 100 + 6. São 6 vezes 100."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "Essa é a medida em metros. Troque cada metro por 100 centímetros."
+                        }
+                      ],
+                      "explanation": "6 × 100 = 600. 6 metros são 600 centímetros."
                     },
                     "representationTools": "math-board"
                   }
@@ -2084,23 +2239,34 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "2 metros correspondem a quantos centímetros?",
-                    "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
-                    ],
+                    "hints": ["1 metro tem 100 centímetros. E 2 metros?", "2 × 100 = ?"],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"],
-                      "unit": {
-                        "symbol": "cm"
-                      }
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 200.0,
+                      "value": 200,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Cada metro tem 100 cm: 2×100=200."
+                      "misreads": [
+                        {
+                          "value": 20,
+                          "feedback": "20 é 2 × 10. Um metro tem 100 centímetros."
+                        },
+                        {
+                          "value": 2000,
+                          "feedback": "2000 é 2 × 1.000. Um metro tem 100 centímetros."
+                        },
+                        {
+                          "value": 102,
+                          "feedback": "102 é 100 + 2. São 2 vezes 100."
+                        },
+                        {
+                          "value": 2,
+                          "feedback": "Essa é a medida em metros. Troque cada metro por 100 centímetros."
+                        }
+                      ],
+                      "explanation": "2 × 100 = 200. 2 metros são 200 centímetros."
                     },
                     "representationTools": "math-board"
                   }
@@ -2241,8 +2407,8 @@
                     "version": 1,
                     "prompt": "Hoje é segunda-feira. Que dia da semana será daqui a 30 dias?",
                     "hints": [
-                      "A cada 7 dias, o dia da semana se repete.",
-                      "Quantas semanas inteiras cabem em 30 dias? Quantos dias sobram?"
+                      "A cada 7 dias, o dia da semana se repete. Quantos dias sobram depois das semanas inteiras?",
+                      "30 = 7 × 4 + 2. Conte 2 dias a partir de hoje."
                     ],
                     "kind": "choice",
                     "config": {
@@ -2418,8 +2584,8 @@
                     "version": 1,
                     "prompt": "Hoje é segunda-feira. Que dia da semana será daqui a 40 dias?",
                     "hints": [
-                      "A cada 7 dias, o dia da semana se repete.",
-                      "Quantas semanas inteiras cabem em 40 dias? Quantos dias sobram?"
+                      "A cada 7 dias, o dia da semana se repete. Quantos dias sobram depois das semanas inteiras?",
+                      "40 = 7 × 5 + 5. Conte 5 dias a partir de hoje."
                     ],
                     "kind": "choice",
                     "config": {
@@ -2595,8 +2761,8 @@
                     "version": 1,
                     "prompt": "Hoje é segunda-feira. Que dia da semana será daqui a 45 dias?",
                     "hints": [
-                      "A cada 7 dias, o dia da semana se repete.",
-                      "Quantas semanas inteiras cabem em 45 dias? Quantos dias sobram?"
+                      "A cada 7 dias, o dia da semana se repete. Quantos dias sobram depois das semanas inteiras?",
+                      "45 = 7 × 6 + 3. Conte 3 dias a partir de hoje."
                     ],
                     "kind": "choice",
                     "config": {
@@ -2772,8 +2938,8 @@
                     "version": 1,
                     "prompt": "Hoje é terça-feira. Que dia da semana será daqui a 38 dias?",
                     "hints": [
-                      "A cada 7 dias, o dia da semana se repete.",
-                      "Quantas semanas inteiras cabem em 38 dias? Quantos dias sobram?"
+                      "A cada 7 dias, o dia da semana se repete. Quantos dias sobram depois das semanas inteiras?",
+                      "38 = 7 × 5 + 3. Conte 3 dias a partir de hoje."
                     ],
                     "kind": "choice",
                     "config": {
@@ -2949,8 +3115,8 @@
                     "version": 1,
                     "prompt": "Qual é o maior número de três algarismos formado usando 0, 4 e 5 uma única vez?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "A casa das centenas vale mais. Qual algarismo deve ir para lá?",
+                      "Centena: 5. Agora ponha o maior dos que sobraram na dezena."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2958,10 +3124,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 540.0,
+                      "value": 540,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "A centena recebe 5, a dezena 4 e a unidade zero."
+                      "misreads": [
+                        {
+                          "value": 450,
+                          "feedback": "450 pode crescer. Troque o algarismo das centenas."
+                        },
+                        {
+                          "value": 504,
+                          "feedback": "504 pode crescer. O 0 vale menos na casa das unidades."
+                        },
+                        {
+                          "value": 45,
+                          "feedback": "0 na frente deixa o número com só dois algarismos."
+                        }
+                      ],
+                      "explanation": "O maior algarismo vai nas centenas e o 0 fica nas unidades: 540."
                     },
                     "representationTools": "math-board"
                   }
@@ -3102,8 +3281,8 @@
                     "version": 1,
                     "prompt": "Qual é o maior número de três algarismos formado usando 0, 5 e 6 uma única vez?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "A casa das centenas vale mais. Qual algarismo deve ir para lá?",
+                      "Centena: 6. Agora ponha o maior dos que sobraram na dezena."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3111,10 +3290,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 650.0,
+                      "value": 650,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "A centena recebe 6, a dezena 5 e a unidade zero."
+                      "misreads": [
+                        {
+                          "value": 560,
+                          "feedback": "560 pode crescer. Troque o algarismo das centenas."
+                        },
+                        {
+                          "value": 605,
+                          "feedback": "605 pode crescer. O 0 vale menos na casa das unidades."
+                        },
+                        {
+                          "value": 56,
+                          "feedback": "0 na frente deixa o número com só dois algarismos."
+                        }
+                      ],
+                      "explanation": "O maior algarismo vai nas centenas e o 0 fica nas unidades: 650."
                     },
                     "representationTools": "math-board"
                   }
@@ -3255,8 +3447,8 @@
                     "version": 1,
                     "prompt": "Qual é o maior número de três algarismos formado usando 0, 6 e 7 uma única vez?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "A casa das centenas vale mais. Qual algarismo deve ir para lá?",
+                      "Centena: 7. Agora ponha o maior dos que sobraram na dezena."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3264,10 +3456,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 760.0,
+                      "value": 760,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "A centena recebe 7, a dezena 6 e a unidade zero."
+                      "misreads": [
+                        {
+                          "value": 670,
+                          "feedback": "670 pode crescer. Troque o algarismo das centenas."
+                        },
+                        {
+                          "value": 706,
+                          "feedback": "706 pode crescer. O 0 vale menos na casa das unidades."
+                        },
+                        {
+                          "value": 67,
+                          "feedback": "0 na frente deixa o número com só dois algarismos."
+                        }
+                      ],
+                      "explanation": "O maior algarismo vai nas centenas e o 0 fica nas unidades: 760."
                     },
                     "representationTools": "math-board"
                   }
@@ -3408,8 +3613,8 @@
                     "version": 1,
                     "prompt": "Qual é o maior número de três algarismos formado usando 0, 2 e 3 uma única vez?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "A casa das centenas vale mais. Qual algarismo deve ir para lá?",
+                      "Centena: 3. Agora ponha o maior dos que sobraram na dezena."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3417,10 +3622,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 320.0,
+                      "value": 320,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "A centena recebe 3, a dezena 2 e a unidade zero."
+                      "misreads": [
+                        {
+                          "value": 230,
+                          "feedback": "230 pode crescer. Troque o algarismo das centenas."
+                        },
+                        {
+                          "value": 302,
+                          "feedback": "302 pode crescer. O 0 vale menos na casa das unidades."
+                        },
+                        {
+                          "value": 23,
+                          "feedback": "0 na frente deixa o número com só dois algarismos."
+                        }
+                      ],
+                      "explanation": "O maior algarismo vai nas centenas e o 0 fica nas unidades: 320."
                     },
                     "representationTools": "math-board"
                   }
@@ -3575,10 +3793,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Antes de montar, as peças têm, respectivamente, 5, 6, 1 unidades. Quantas unidades há ao todo? Conte todas as camadas.",
+                    "prompt": "As três peças têm 5, 6 e 1 cubos. Quantos cubos elas têm ao todo?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Some os cubos das três peças. Depois confira quantos cabem na caixa.",
+                      "5 + 6 + 1 = ?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3586,138 +3804,25 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 12.0,
+                      "value": 12,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Some as células de cada peça. O alvo completo tem 3×2×2=12 unidades."
-                    },
-                    "representationTools": "math-board",
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "As unidades de cada peça",
-                      "description": "Cada quadradinho desenhado representa uma unidade. As peças estão separadas para contar sem repetir nenhuma.",
-                      "width": 800,
-                      "height": 440,
-                      "elements": [
+                      "misreads": [
                         {
-                          "shape": "text",
-                          "origin": [35, 65],
-                          "text": "Peça 1",
-                          "size": 22,
-                          "color": "ink"
+                          "value": 11,
+                          "feedback": "11 é 5 + 6. Falta a peça de 1 cubo."
                         },
                         {
-                          "shape": "rect",
-                          "origin": [35, 85],
-                          "width": 25,
-                          "height": 25,
-                          "color": "teal",
-                          "outline": true
+                          "value": 6,
+                          "feedback": "6 é só um andar da caixa, 3 × 2. São dois andares."
                         },
                         {
-                          "shape": "rect",
-                          "origin": [63, 85],
-                          "width": 25,
-                          "height": 25,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [91, 85],
-                          "width": 25,
-                          "height": 25,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [119, 85],
-                          "width": 25,
-                          "height": 25,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [147, 85],
-                          "width": 25,
-                          "height": 25,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [290, 65],
-                          "text": "Peça 2",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [290, 85],
-                          "width": 25,
-                          "height": 25,
-                          "color": "amber",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [318, 85],
-                          "width": 25,
-                          "height": 25,
-                          "color": "amber",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [346, 85],
-                          "width": 25,
-                          "height": 25,
-                          "color": "amber",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [374, 85],
-                          "width": 25,
-                          "height": 25,
-                          "color": "amber",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [402, 85],
-                          "width": 25,
-                          "height": 25,
-                          "color": "amber",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [430, 85],
-                          "width": 25,
-                          "height": 25,
-                          "color": "amber",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [545, 65],
-                          "text": "Peça 3",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [545, 85],
-                          "width": 25,
-                          "height": 25,
-                          "color": "blue",
-                          "outline": true
+                          "value": 30,
+                          "feedback": "30 é 5 × 6 × 1. Para juntar as peças, some."
                         }
-                      ]
-                    }
+                      ],
+                      "explanation": "5 + 6 + 1 = 12. Na caixa cabem 3 × 2 × 2 = 12 cubos, então as peças enchem a caixa sem sobrar."
+                    },
+                    "representationTools": "math-board"
                   }
                 },
                 "learning": {
@@ -3739,11 +3844,10 @@
                   "interaction": {
                     "version": 1,
                     "kind": "pieces",
-                    "prompt": "Cubra o alvo com todas as peças, sem sobreposição e sem espaços vazios.",
+                    "prompt": "Encha a caixa de 12 cubos com as 3 peças. Ela tem dois andares: Base e Topo. Escolha uma peça e toque nas casas que ela ocupa em cada andar.",
                     "hints": [
-                      "Procure os cantos e as bordas do alvo.",
-                      "Compare a peça escolhida em outra orientação.",
-                      "Nos sólidos, confira também uma vista diferente antes de concluir."
+                      "Comece pela peça de 6 cubos. Depois encaixe a de 5 e deixe a de 1 para o fim.",
+                      "Toque em “Ver modelo da peça”. Conte quantos cubos dela ficam na Base e quantos no Topo."
                     ],
                     "config": {
                       "challenge": {
@@ -3821,7 +3925,7 @@
                     },
                     "solution": {
                       "engineVersion": "pieces-v1",
-                      "explanation": "A referência é uma solução possível. Qualquer montagem que preencha o alvo, com todas as peças dentro e sem sobreposição, é geometricamente válida.",
+                      "explanation": "As três peças enchem os dois andares: 5 + 6 + 1 = 12 cubos, sem buraco e sem um cubo em cima do outro.",
                       "referenceArrangement": {
                         "tipo": "malha",
                         "poses": {
@@ -3866,10 +3970,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Duas construções diferentes podem ter a mesma vista de frente? Mostre um exemplo e diga qual outra informação ajudaria a distingui-las.",
+                    "prompt": "Duas construções diferentes podem ter a mesma vista de frente? Dê um exemplo e diga que outra vista mostra a diferença.",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Imagine uma fileira de dois cubos. Ponha outra igual atrás dela. O que muda de frente?",
+                      "De frente você vê 2 cubos nos dois casos. Olhe agora de cima."
                     ],
                     "kind": "justification",
                     "config": {
@@ -3877,13 +3981,12 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Sim. Uma fileira de dois cubos e duas fileiras idênticas colocadas uma atrás da outra têm a mesma vista frontal de altura um. Uma vista superior ou lateral pode revelar a profundidade.",
+                      "sampleResponse": "Sim. Uma fileira de 2 cubos e duas fileiras de 2, uma atrás da outra, mostram 2 quadrados de frente. Olhando de cima, uma mostra 2 quadrados e a outra mostra 4.",
                       "rubric": [
-                        "Constrói ou descreve dois exemplos válidos.",
-                        "Confere a mesma projeção frontal.",
-                        "Aponta uma informação que distingue os exemplos."
+                        "Dei um exemplo de duas construções.",
+                        "Disse que outra vista mostra a diferença."
                       ],
-                      "explanation": "Sim. Uma fileira de dois cubos e duas fileiras idênticas colocadas uma atrás da outra têm a mesma vista frontal de altura um. Uma vista superior ou lateral pode revelar a profundidade."
+                      "explanation": "Sim. Uma fileira de 2 cubos e duas fileiras de 2, uma atrás da outra, mostram 2 quadrados de frente. Olhando de cima, uma mostra 2 quadrados e a outra mostra 4."
                     },
                     "representationTools": "math-board"
                   }

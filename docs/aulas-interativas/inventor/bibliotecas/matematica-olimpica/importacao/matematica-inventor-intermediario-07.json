@@ -85,24 +85,42 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um evento começa às 9h45 e dura 80 minutos. Em quantos minutos passa das 10h?",
+                    "prompt": "Um filme começa às 9h45 e dura 80 minutos. Quantos minutos depois das 10h ele termina?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quantos minutos faltam de 9h45 até 10h? Tire esses minutos.",
+                      "De 9h45 até 10h são 15 minutos. 80 − 15 = ?"
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"],
-                      "unit": {
-                        "symbol": "min"
-                      }
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 65.0,
+                      "value": 65,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Faltam 15 minutos para as dez. Restam 80−15=65 minutos."
+                      "misreads": [
+                        {
+                          "value": 80,
+                          "feedback": "80 é a duração toda. Uma parte dela foi antes das 10h."
+                        },
+                        {
+                          "value": 15,
+                          "feedback": "15 minutos é a parte antes das 10h."
+                        },
+                        {
+                          "value": 35,
+                          "feedback": "Você tirou 45. De 9h45 até 10h são só 15 minutos."
+                        },
+                        {
+                          "value": 95,
+                          "feedback": "Você somou. Os 15 minutos ficam antes das 10h."
+                        },
+                        {
+                          "value": 125,
+                          "feedback": "Você somou os 45 minutos. Conte a partir das 10h."
+                        }
+                      ],
+                      "explanation": "De 9h45 até 10h são 15 minutos. 80 − 15 = 65 minutos depois das 10h."
                     },
                     "representationTools": "math-board"
                   }
@@ -241,24 +259,42 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um evento começa às 9h45 e dura 85 minutos. Em quantos minutos passa das 10h?",
+                    "prompt": "Um filme começa às 9h45 e dura 85 minutos. Quantos minutos depois das 10h ele termina?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quantos minutos faltam de 9h45 até 10h? Tire esses minutos.",
+                      "De 9h45 até 10h são 15 minutos. 85 − 15 = ?"
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"],
-                      "unit": {
-                        "symbol": "min"
-                      }
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 70.0,
+                      "value": 70,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Faltam 15 minutos para as dez. Restam 85−15=70 minutos."
+                      "misreads": [
+                        {
+                          "value": 85,
+                          "feedback": "85 é a duração toda. Uma parte dela foi antes das 10h."
+                        },
+                        {
+                          "value": 15,
+                          "feedback": "15 minutos é a parte antes das 10h."
+                        },
+                        {
+                          "value": 40,
+                          "feedback": "Você tirou 45. De 9h45 até 10h são só 15 minutos."
+                        },
+                        {
+                          "value": 100,
+                          "feedback": "Você somou. Os 15 minutos ficam antes das 10h."
+                        },
+                        {
+                          "value": 130,
+                          "feedback": "Você somou os 45 minutos. Conte a partir das 10h."
+                        }
+                      ],
+                      "explanation": "De 9h45 até 10h são 15 minutos. 85 − 15 = 70 minutos depois das 10h."
                     },
                     "representationTools": "math-board"
                   }
@@ -397,24 +433,42 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um evento começa às 9h45 e dura 90 minutos. Em quantos minutos passa das 10h?",
+                    "prompt": "Um filme começa às 9h45 e dura 90 minutos. Quantos minutos depois das 10h ele termina?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quantos minutos faltam de 9h45 até 10h? Tire esses minutos.",
+                      "De 9h45 até 10h são 15 minutos. 90 − 15 = ?"
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"],
-                      "unit": {
-                        "symbol": "min"
-                      }
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 75.0,
+                      "value": 75,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Faltam 15 minutos para as dez. Restam 90−15=75 minutos."
+                      "misreads": [
+                        {
+                          "value": 90,
+                          "feedback": "90 é a duração toda. Uma parte dela foi antes das 10h."
+                        },
+                        {
+                          "value": 15,
+                          "feedback": "15 minutos é a parte antes das 10h."
+                        },
+                        {
+                          "value": 45,
+                          "feedback": "Você tirou 45. De 9h45 até 10h são só 15 minutos."
+                        },
+                        {
+                          "value": 105,
+                          "feedback": "Você somou. Os 15 minutos ficam antes das 10h."
+                        },
+                        {
+                          "value": 135,
+                          "feedback": "Você somou os 45 minutos. Conte a partir das 10h."
+                        }
+                      ],
+                      "explanation": "De 9h45 até 10h são 15 minutos. 90 − 15 = 75 minutos depois das 10h."
                     },
                     "representationTools": "math-board"
                   }
@@ -553,24 +607,42 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um evento começa às 9h45 e dura 70 minutos. Em quantos minutos passa das 10h?",
+                    "prompt": "Um filme começa às 9h45 e dura 70 minutos. Quantos minutos depois das 10h ele termina?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quantos minutos faltam de 9h45 até 10h? Tire esses minutos.",
+                      "De 9h45 até 10h são 15 minutos. 70 − 15 = ?"
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"],
-                      "unit": {
-                        "symbol": "min"
-                      }
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 55.0,
+                      "value": 55,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Faltam 15 minutos para as dez. Restam 70−15=55 minutos."
+                      "misreads": [
+                        {
+                          "value": 70,
+                          "feedback": "70 é a duração toda. Uma parte dela foi antes das 10h."
+                        },
+                        {
+                          "value": 15,
+                          "feedback": "15 minutos é a parte antes das 10h."
+                        },
+                        {
+                          "value": 25,
+                          "feedback": "Você tirou 45. De 9h45 até 10h são só 15 minutos."
+                        },
+                        {
+                          "value": 85,
+                          "feedback": "Você somou. Os 15 minutos ficam antes das 10h."
+                        },
+                        {
+                          "value": 115,
+                          "feedback": "Você somou os 45 minutos. Conte a partir das 10h."
+                        }
+                      ],
+                      "explanation": "De 9h45 até 10h são 15 minutos. 70 − 15 = 55 minutos depois das 10h."
                     },
                     "representationTools": "math-board"
                   }
@@ -709,10 +781,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Com 12 quadradinhos, forme um retângulo com lados inteiros. Qual é o menor perímetro?",
+                    "prompt": "Com 12 quadradinhos, você monta um retângulo cheio. Qual é a menor volta (perímetro) que ele pode ter?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Que retângulos têm 12 quadradinhos? 1 por 12, 2 por 6…",
+                      "As voltas são: 1 por 12 → 26, 2 por 6 → 16. Falta o 3 por 4."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -720,10 +792,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 14.0,
+                      "value": 14,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Os pares de lados são 1×12, 2×6 e 3×4, com perímetros 26, 16 e 14."
+                      "misreads": [
+                        {
+                          "value": 26,
+                          "feedback": "26 é a volta do 1 por 12. Existe uma menor."
+                        },
+                        {
+                          "value": 16,
+                          "feedback": "16 é a volta do 2 por 6. Existe uma menor."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "12 é a quantidade de quadradinhos."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "7 é 3 + 4. Faltam os outros dois lados."
+                        }
+                      ],
+                      "explanation": "1 por 12 dá 26, 2 por 6 dá 16 e 3 por 4 dá 14. A menor volta é 14."
                     },
                     "representationTools": "math-board"
                   }
@@ -878,10 +967,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Antes de montar, as peças têm, respectivamente, 5, 5, 1, 1 unidades. Quantas unidades há ao todo? Conte todas as camadas.",
+                    "prompt": "As quatro peças têm 5, 5, 1 e 1 cubinhos. Quantos cubinhos há ao todo?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Conte os cubinhos de cada peça, até os que ficam atrás.",
+                      "5 + 5 + 1 + 1 = ?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -889,145 +978,29 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 12.0,
+                      "value": 12,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Some as células de cada peça. O alvo completo tem 3×2×2=12 unidades."
-                    },
-                    "representationTools": "math-board",
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "As unidades de cada peça",
-                      "description": "Cada quadradinho desenhado representa uma unidade. As peças estão separadas para contar sem repetir nenhuma.",
-                      "width": 800,
-                      "height": 440,
-                      "elements": [
+                      "misreads": [
                         {
-                          "shape": "text",
-                          "origin": [35, 65],
-                          "text": "Peça 1",
-                          "size": 22,
-                          "color": "ink"
+                          "value": 10,
+                          "feedback": "10 são só as duas peças maiores. Faltam as duas pequenas."
                         },
                         {
-                          "shape": "rect",
-                          "origin": [35, 85],
-                          "width": 25,
-                          "height": 25,
-                          "color": "teal",
-                          "outline": true
+                          "value": 4,
+                          "feedback": "4 é a quantidade de peças. Conte os cubinhos."
                         },
                         {
-                          "shape": "rect",
-                          "origin": [63, 85],
-                          "width": 25,
-                          "height": 25,
-                          "color": "teal",
-                          "outline": true
+                          "value": 11,
+                          "feedback": "Falta uma peça pequena."
                         },
                         {
-                          "shape": "rect",
-                          "origin": [91, 85],
-                          "width": 25,
-                          "height": 25,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [119, 85],
-                          "width": 25,
-                          "height": 25,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [147, 85],
-                          "width": 25,
-                          "height": 25,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [290, 65],
-                          "text": "Peça 2",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [290, 85],
-                          "width": 25,
-                          "height": 25,
-                          "color": "amber",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [318, 85],
-                          "width": 25,
-                          "height": 25,
-                          "color": "amber",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [346, 85],
-                          "width": 25,
-                          "height": 25,
-                          "color": "amber",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [374, 85],
-                          "width": 25,
-                          "height": 25,
-                          "color": "amber",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [402, 85],
-                          "width": 25,
-                          "height": 25,
-                          "color": "amber",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [545, 65],
-                          "text": "Peça 3",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [545, 85],
-                          "width": 25,
-                          "height": 25,
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [35, 200],
-                          "text": "Peça 4",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [35, 220],
-                          "width": 25,
-                          "height": 25,
-                          "color": "violet",
-                          "outline": true
+                          "value": 6,
+                          "feedback": "Falta uma das peças maiores."
                         }
-                      ]
-                    }
+                      ],
+                      "explanation": "5 + 5 + 1 + 1 = 12 cubinhos."
+                    },
+                    "representationTools": "math-board"
                   }
                 },
                 "learning": {
@@ -1049,11 +1022,10 @@
                   "interaction": {
                     "version": 1,
                     "kind": "pieces",
-                    "prompt": "Cubra o alvo com todas as peças, sem sobreposição e sem espaços vazios.",
+                    "prompt": "Encha a caixa com todas as peças, sem deixar buraco.",
                     "hints": [
-                      "Procure os cantos e as bordas do alvo.",
-                      "Compare a peça escolhida em outra orientação.",
-                      "Nos sólidos, confira também uma vista diferente antes de concluir."
+                      "Comece pelas duas peças maiores. Gire uma delas.",
+                      "Encaixe as duas peças de 5 cubinhos. Os dois buracos que sobram são das peças pequenas."
                     ],
                     "config": {
                       "challenge": {
@@ -1136,7 +1108,7 @@
                     },
                     "solution": {
                       "engineVersion": "pieces-v1",
-                      "explanation": "A referência é uma solução possível. Qualquer montagem que preencha o alvo, com todas as peças dentro e sem sobreposição, é geometricamente válida.",
+                      "explanation": "As duas peças de 5 e as duas de 1 enchem os 12 lugares da caixa.",
                       "referenceArrangement": {
                         "tipo": "malha",
                         "poses": {
@@ -1187,10 +1159,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Duas construções diferentes podem ter a mesma vista de frente? Mostre um exemplo e diga qual outra informação ajudaria a distingui-las.",
+                    "prompt": "Duas construções diferentes podem ter a mesma vista de frente? Conte com um exemplo e diga o que mais você olharia.",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "De frente, você vê quantas fileiras há atrás?",
+                      "Imagine 3 cubinhos em fila. Agora ponha outra fila igual atrás. O que muda de frente?"
                     ],
                     "kind": "justification",
                     "config": {
@@ -1198,13 +1170,12 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Sim. Uma fileira de dois cubos e duas fileiras idênticas colocadas uma atrás da outra têm a mesma vista frontal de altura um. Uma vista superior ou lateral pode revelar a profundidade.",
+                      "sampleResponse": "Podem. Uma fila de 3 cubinhos e duas filas iguais, uma atrás da outra, têm a mesma vista de frente. Olhando de cima, dá para ver que uma tem 3 cubinhos e a outra tem 6.",
                       "rubric": [
-                        "Constrói ou descreve dois exemplos válidos.",
-                        "Confere a mesma projeção frontal.",
-                        "Aponta uma informação que distingue os exemplos."
+                        "Dei um exemplo com duas construções.",
+                        "Disse que outra vista mostra a diferença."
                       ],
-                      "explanation": "Sim. Uma fileira de dois cubos e duas fileiras idênticas colocadas uma atrás da outra têm a mesma vista frontal de altura um. Uma vista superior ou lateral pode revelar a profundidade."
+                      "explanation": "Podem. Uma fila de 3 cubinhos e duas filas iguais, uma atrás da outra, têm a mesma vista de frente. Olhando de cima, dá para ver que uma tem 3 cubinhos e a outra tem 6."
                     },
                     "representationTools": "math-board"
                   }

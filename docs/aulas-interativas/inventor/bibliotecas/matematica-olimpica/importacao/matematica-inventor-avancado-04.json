@@ -85,10 +85,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Em um grupo de 28 pessoas, 13 fazem a oficina A, 9 fazem a oficina B e 3 fazem as duas. Quantas não fazem nenhuma?",
+                    "prompt": "Numa turma de 28, 13 jogam futebol, 9 jogam vôlei e 3 jogam os dois. Quantos não jogam nenhum?",
                     "hints": [
-                      "As 3 pessoas que fazem as duas estão dentro das 13 e também das 9.",
-                      "Quantas fazem só A? Quantas fazem só B? Junte as que fazem as duas."
+                      "Descubra quantos jogam pelo menos um. Os 3 do meio contam uma vez só.",
+                      "13 + 9 − 3 = 19. São 28 na turma: 28 − 19 = ?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -101,22 +101,26 @@
                       "misreads": [
                         {
                           "value": 19,
-                          "feedback": "19 é quem faz pelo menos uma oficina. A pergunta quer quem não faz nenhuma."
-                        },
-                        {
-                          "value": 6,
-                          "feedback": "Você tirou duas vezes as 3 pessoas que fazem as duas."
+                          "feedback": "19 são os que jogam pelo menos um. A pergunta quer quem não joga nenhum."
                         },
                         {
                           "value": 22,
-                          "feedback": "22 conta duas vezes as 3 pessoas que fazem as duas."
+                          "feedback": "22 conta duas vezes os 3 que jogam os dois."
                         },
                         {
                           "value": 3,
-                          "feedback": "3 é quem faz as duas oficinas."
+                          "feedback": "3 são os que jogam os dois."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "Você tirou duas vezes os 3 que jogam os dois."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "10 são os que jogam só futebol."
                         }
                       ],
-                      "explanation": "Só A: 13 − 3 = 10. Só B: 9 − 3 = 6. As duas: 3. Juntas, 10 + 6 + 3 = 19 pessoas. Sobram 28 − 19 = 9."
+                      "explanation": "Só futebol: 13 − 3 = 10. Só vôlei: 9 − 3 = 6. Os dois: 3. Juntos são 19, e 28 − 19 = 9."
                     },
                     "representationTools": "math-board"
                   }
@@ -255,10 +259,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Em um grupo de 18, 9 usam A, 10 usam B e 3 usam ambos. Quantas não usam nenhum? Mostre uma divisão em regiões que confira o total.",
+                    "prompt": "Numa turma de 18, 9 fazem música, 10 fazem teatro e 3 fazem as duas aulas. Quantos não fazem nenhuma? Conte como conferiu o total.",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Separe a turma em partes: só música, só teatro, os dois e nenhum.",
+                      "Só música são 9 − 3 = 6. Só teatro são 10 − 3 = 7. Junte com os 3 do meio."
                     ],
                     "kind": "justification",
                     "config": {
@@ -266,13 +270,12 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "União: 16. Nenhum: 2. Só A=6; só B=7; ambos=3; nenhum=2.",
+                      "sampleResponse": "Só música: 9 − 3 = 6. Só teatro: 10 − 3 = 7. Os dois: 3. Juntos são 16, e 18 − 16 = 2 não fazem nenhum. Conferindo: 6 + 7 + 3 + 2 = 18.",
                       "rubric": [
-                        "Conta a interseção uma vez.",
-                        "Determina o complemento.",
-                        "Confere regiões disjuntas e total."
+                        "Contei uma vez só quem faz os dois.",
+                        "Conferi se as partes somam a turma toda."
                       ],
-                      "explanation": "União: 16. Nenhum: 2. Só A=6; só B=7; ambos=3; nenhum=2."
+                      "explanation": "Só música: 9 − 3 = 6. Só teatro: 10 − 3 = 7. Os dois: 3. Juntos são 16, e 18 − 16 = 2 não fazem nenhum. Conferindo: 6 + 7 + 3 + 2 = 18."
                     },
                     "representationTools": "math-board"
                   }
@@ -411,24 +414,35 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma divisão de um número natural por 5 deixou resto 5. Essa divisão terminou? Explique e corrija sem conhecer o dividendo.",
+                    "prompt": "Uma divisão por 5 deixou resto 5. Ela já terminou?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Sobraram 5. Dá para formar mais um grupo de 5?",
+                      "Forme mais um grupo com os 5 que sobraram. O que muda no resto?"
                     ],
-                    "kind": "justification",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "choices": [
+                        {
+                          "id": "opcao-bdeba375b5d1f403ef85ec2d",
+                          "label": "Sim, o resto pode ser 5"
+                        },
+                        {
+                          "id": "opcao-95517650c4f0488bb8fb5a19",
+                          "label": "Não, ainda dá mais um grupo"
+                        },
+                        {
+                          "id": "opcao-e1f39bbd8fecbc673ce13a41",
+                          "label": "Sim, qualquer resto serve"
+                        }
+                      ]
                     },
                     "solution": {
-                      "sampleResponse": "Não. O resto ainda contém um grupo completo do tamanho do divisor. Aumente o quociente em um e transforme o resto em zero.",
-                      "rubric": [
-                        "Relaciona resto e divisor.",
-                        "Corrige o quociente.",
-                        "Confere a identidade da divisão."
-                      ],
-                      "explanation": "Não. O resto ainda contém um grupo completo do tamanho do divisor. Aumente o quociente em um e transforme o resto em zero."
+                      "answerId": "opcao-95517650c4f0488bb8fb5a19",
+                      "explanation": "Os 5 que sobraram formam mais um grupo. O resultado aumenta 1, e o resto vira 0.",
+                      "feedbackByChoiceId": {
+                        "opcao-bdeba375b5d1f403ef85ec2d": "Com 5 sobrando, ainda cabe mais um grupo de 5.",
+                        "opcao-e1f39bbd8fecbc673ce13a41": "O resto é o que não dá mais para repartir. Com 5, ainda dá."
+                      }
                     },
                     "representationTools": "math-board"
                   }
@@ -567,24 +581,42 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma divisão de um número natural por 6 deixou resto 6. Essa divisão terminou? Explique e corrija sem conhecer o dividendo.",
+                    "prompt": "Numa divisão por 6, qual é o maior resto que pode sobrar?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Se sobrarem 6, dá para formar mais um grupo?",
+                      "O resto precisa ser menor que 6. Qual é o maior número assim?"
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "Não. O resto ainda contém um grupo completo do tamanho do divisor. Aumente o quociente em um e transforme o resto em zero.",
-                      "rubric": [
-                        "Relaciona resto e divisor.",
-                        "Corrige o quociente.",
-                        "Confere a identidade da divisão."
+                      "value": 5,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "Com 6 sobrando, ainda cabe mais um grupo de 6."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "7 passa de 6: cabe mais um grupo."
+                        },
+                        {
+                          "value": 0,
+                          "feedback": "0 é o menor resto. A pergunta quer o maior."
+                        },
+                        {
+                          "value": 1,
+                          "feedback": "1 pode ser resto, mas existe um maior."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "4 pode ser resto, mas existe um maior."
+                        }
                       ],
-                      "explanation": "Não. O resto ainda contém um grupo completo do tamanho do divisor. Aumente o quociente em um e transforme o resto em zero."
+                      "explanation": "Com 6 sobrando, dá para formar mais um grupo. Então o maior resto é 5."
                     },
                     "representationTools": "math-board"
                   }
@@ -723,24 +755,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma divisão de um número natural por 3 deixou resto 3. Essa divisão terminou? Explique e corrija sem conhecer o dividendo.",
+                    "prompt": "Dedé formou grupos de 3 fichas. Fez 8 grupos e sobraram 3 fichas. Quantos grupos completos dá para ter?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Os 3 que sobraram ainda formam um grupo?",
+                      "Eram 8 grupos. Os 3 que sobraram formam mais um."
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "Não. O resto ainda contém um grupo completo do tamanho do divisor. Aumente o quociente em um e transforme o resto em zero.",
-                      "rubric": [
-                        "Relaciona resto e divisor.",
-                        "Corrige o quociente.",
-                        "Confere a identidade da divisão."
+                      "value": 9,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 8,
+                          "feedback": "Com 3 sobrando, ainda cabe mais um grupo de 3."
+                        },
+                        {
+                          "value": 11,
+                          "feedback": "11 é 8 + 3. As 3 fichas que sobraram formam um grupo só."
+                        },
+                        {
+                          "value": 27,
+                          "feedback": "27 é o total de fichas. A pergunta quer os grupos."
+                        },
+                        {
+                          "value": 24,
+                          "feedback": "24 são as fichas dos 8 grupos. A pergunta quer os grupos."
+                        }
                       ],
-                      "explanation": "Não. O resto ainda contém um grupo completo do tamanho do divisor. Aumente o quociente em um e transforme o resto em zero."
+                      "explanation": "As 3 fichas que sobraram formam mais um grupo: 8 + 1 = 9, e não sobra nada."
                     },
                     "representationTools": "math-board"
                   }
@@ -879,10 +925,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma divisão de um número natural por 4 deixou resto 4. Essa divisão terminou? Explique e corrija sem conhecer o dividendo.",
+                    "prompt": "Numa divisão por 4, por que o resto nunca pode ser 4? Conte como pensou.",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Olhe as 4 fichas que sobraram. Dá para fazer algo com elas?",
+                      "Com 4 sobrando, cabe mais um grupo de 4. Qual é o maior resto que não deixa isso acontecer?"
                     ],
                     "kind": "justification",
                     "config": {
@@ -890,13 +936,12 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Não. O resto ainda contém um grupo completo do tamanho do divisor. Aumente o quociente em um e transforme o resto em zero.",
+                      "sampleResponse": "Se sobram 4, dá para formar mais um grupo de 4. Então a divisão ainda não terminou. Quando ela termina, sobram 0, 1, 2 ou 3: sempre menos que 4.",
                       "rubric": [
-                        "Relaciona resto e divisor.",
-                        "Corrige o quociente.",
-                        "Confere a identidade da divisão."
+                        "Disse o que dá para fazer com os 4 que sobram.",
+                        "Mostrei quais restos podem ficar."
                       ],
-                      "explanation": "Não. O resto ainda contém um grupo completo do tamanho do divisor. Aumente o quociente em um e transforme o resto em zero."
+                      "explanation": "Se sobram 4, dá para formar mais um grupo de 4. Então a divisão ainda não terminou. Quando ela termina, sobram 0, 1, 2 ou 3: sempre menos que 4."
                     },
                     "representationTools": "math-board"
                   }
@@ -1035,24 +1080,42 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma fita medida em blocos pequenos tem medida 12. A mesma fita mede 6 blocos grandes. O que se pode concluir sobre as unidades, se não há espaços nem sobreposição?",
+                    "prompt": "Uma fita mede 12 blocos pequenos. A mesma fita mede 6 blocos grandes. Quantos blocos pequenos cabem num bloco grande?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "As duas medidas são da mesma fita. Pinte as duas no quadro.",
+                      "12 pequenos ocupam o mesmo que 6 grandes. Reparta 12 por 6."
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "Um bloco grande equivale a dois pequenos. O comprimento é o mesmo; a quantidade de unidades varia inversamente com o tamanho de cada unidade.",
-                      "rubric": [
-                        "Mantém a mesma fita.",
-                        "Relaciona as duas contagens.",
-                        "Distingue grandeza e unidade."
+                      "value": 2,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "6 é quantos blocos grandes a fita tem."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "12 é a fita inteira em blocos pequenos."
+                        },
+                        {
+                          "value": 18,
+                          "feedback": "18 junta duas medidas da mesma fita."
+                        },
+                        {
+                          "value": 72,
+                          "feedback": "72 é 12 × 6. Reparta os 12 pequenos entre os 6 grandes."
+                        },
+                        {
+                          "value": 0.5,
+                          "feedback": "É o contrário: o bloco grande é maior que o pequeno."
+                        }
                       ],
-                      "explanation": "Um bloco grande equivale a dois pequenos. O comprimento é o mesmo; a quantidade de unidades varia inversamente com o tamanho de cada unidade."
+                      "explanation": "12 ÷ 6 = 2. Um bloco grande tem o tamanho de 2 pequenos. A fita é a mesma, só muda o tamanho do bloco."
                     },
                     "representationTools": "math-board"
                   }
@@ -1191,24 +1254,42 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "De 28 de abril a 3 de maio passaram cinco dias, mas alguém contou seis datas. Como as duas contagens podem ser explicadas?",
+                    "prompt": "Um acampamento foi de 28 de abril a 3 de maio. Contando o primeiro e o último dia, quantos dias ele durou?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Escreva os dias em ordem. O dia 28 e o dia 3 também contam.",
+                      "São 28, 29 e 30 de abril e mais 1, 2 e 3 de maio."
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "Há cinco intervalos de um dia. Contando ambas as datas extremas, aparecem seis datas. A duração não conta a partida como um dia já transcorrido.",
-                      "rubric": [
-                        "Lista ou representa as datas.",
-                        "Distingue intervalos de pontos.",
-                        "Responde à duração solicitada."
+                      "value": 6,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 5,
+                          "feedback": "5 são as passagens de um dia para o outro. Conte os dias, com o primeiro."
+                        },
+                        {
+                          "value": 25,
+                          "feedback": "25 é 28 − 3. O mês virou no meio."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "4 deixa de fora o primeiro e o último dia."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "Abril tem 30 dias. Depois do dia 30 vem 1 de maio."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "3 são só os dias de maio. Faltam os de abril."
+                        }
                       ],
-                      "explanation": "Há cinco intervalos de um dia. Contando ambas as datas extremas, aparecem seis datas. A duração não conta a partida como um dia já transcorrido."
+                      "explanation": "São 3 dias em abril e 3 em maio: 6 dias. De um dia para o outro são 5 passagens."
                     },
                     "representationTools": "math-board"
                   }
@@ -1347,24 +1428,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Encontrar uma montagem de perímetro 14 com doze quadradinhos prova que 14 é o menor perímetro de um retângulo de lados inteiros? O que falta conferir?",
+                    "prompt": "Com 12 quadradinhos, monte um retângulo cheio. Qual é o menor contorno que ele pode ter?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Que retângulos têm 12 quadradinhos? Comece por 1 por 12.",
+                      "Os contornos são: 1 por 12 → 26 e 2 por 6 → 16. Falta o 3 por 4."
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "É preciso examinar todos os pares de fatores de doze ou provar um limite. Os pares 1×12, 2×6, 3×4 esgotam os retângulos, com perímetros 26,16,14.",
-                      "rubric": [
-                        "Distingue exemplo de prova do mínimo.",
-                        "Esgota os pares ou prova limite.",
-                        "Mantém o domínio de lados inteiros."
+                      "value": 14,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 26,
+                          "feedback": "26 é o do 1 por 12. Existe um menor."
+                        },
+                        {
+                          "value": 16,
+                          "feedback": "16 é o do 2 por 6. Existe um menor."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "12 é a quantidade de quadradinhos. Conte os lados de fora."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "7 é 3 + 4. Faltam os outros dois lados."
+                        }
                       ],
-                      "explanation": "É preciso examinar todos os pares de fatores de doze ou provar um limite. Os pares 1×12, 2×6, 3×4 esgotam os retângulos, com perímetros 26,16,14."
+                      "explanation": "Só há três retângulos: 1 por 12 dá 26, 2 por 6 dá 16 e 3 por 4 dá 14. O menor é 14."
                     },
                     "representationTools": "math-board"
                   }
@@ -1519,10 +1614,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Antes de montar, as peças têm, respectivamente, 1, 2, 1, 6, 2 unidades. Quantas unidades há ao todo? Conte todas as camadas.",
+                    "prompt": "As cinco peças têm 1, 2, 1, 6 e 2 cubinhos. Quantos cubinhos há ao todo?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Conte os cubinhos de cada peça, até os que ficam atrás.",
+                      "1 + 2 + 1 + 6 + 2 = ?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1530,152 +1625,29 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 12.0,
+                      "value": 12,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Some as células de cada peça. O alvo completo tem 3×2×2=12 unidades."
-                    },
-                    "representationTools": "math-board",
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "As unidades de cada peça",
-                      "description": "Cada quadradinho desenhado representa uma unidade. As peças estão separadas para contar sem repetir nenhuma.",
-                      "width": 800,
-                      "height": 440,
-                      "elements": [
+                      "misreads": [
                         {
-                          "shape": "text",
-                          "origin": [35, 65],
-                          "text": "Peça 1",
-                          "size": 22,
-                          "color": "ink"
+                          "value": 5,
+                          "feedback": "5 é a quantidade de peças. Conte os cubinhos."
                         },
                         {
-                          "shape": "rect",
-                          "origin": [35, 85],
-                          "width": 25,
-                          "height": 25,
-                          "color": "teal",
-                          "outline": true
+                          "value": 6,
+                          "feedback": "6 é só a peça maior. Faltam as outras quatro."
                         },
                         {
-                          "shape": "text",
-                          "origin": [290, 65],
-                          "text": "Peça 2",
-                          "size": 22,
-                          "color": "ink"
+                          "value": 10,
+                          "feedback": "Falta uma peça de 2 cubinhos."
                         },
                         {
-                          "shape": "rect",
-                          "origin": [290, 85],
-                          "width": 25,
-                          "height": 25,
-                          "color": "amber",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [318, 85],
-                          "width": 25,
-                          "height": 25,
-                          "color": "amber",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [545, 65],
-                          "text": "Peça 3",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [545, 85],
-                          "width": 25,
-                          "height": 25,
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [35, 200],
-                          "text": "Peça 4",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [35, 220],
-                          "width": 25,
-                          "height": 25,
-                          "color": "violet",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [63, 220],
-                          "width": 25,
-                          "height": 25,
-                          "color": "violet",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [91, 220],
-                          "width": 25,
-                          "height": 25,
-                          "color": "violet",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [119, 220],
-                          "width": 25,
-                          "height": 25,
-                          "color": "violet",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [147, 220],
-                          "width": 25,
-                          "height": 25,
-                          "color": "violet",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [175, 220],
-                          "width": 25,
-                          "height": 25,
-                          "color": "violet",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [290, 200],
-                          "text": "Peça 5",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [290, 220],
-                          "width": 25,
-                          "height": 25,
-                          "color": "green",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [318, 220],
-                          "width": 25,
-                          "height": 25,
-                          "color": "green",
-                          "outline": true
+                          "value": 11,
+                          "feedback": "Falta uma peça de 1 cubinho."
                         }
-                      ]
-                    }
+                      ],
+                      "explanation": "1 + 2 + 1 + 6 + 2 = 12 cubinhos. É o mesmo que uma caixa de 3 por 2 por 2."
+                    },
+                    "representationTools": "math-board"
                   }
                 },
                 "learning": {
@@ -1697,11 +1669,10 @@
                   "interaction": {
                     "version": 1,
                     "kind": "pieces",
-                    "prompt": "Cubra o alvo com todas as peças, sem sobreposição e sem espaços vazios.",
+                    "prompt": "Encha a caixa com todas as peças, sem deixar buraco.",
                     "hints": [
-                      "Procure os cantos e as bordas do alvo.",
-                      "Compare a peça escolhida em outra orientação.",
-                      "Nos sólidos, confira também uma vista diferente antes de concluir."
+                      "Comece pela peça maior, a P4. Ela pode girar.",
+                      "Encaixe a P4 num canto. Os buracos que sobram são das peças de 2 e de 1."
                     ],
                     "config": {
                       "challenge": {
@@ -1803,7 +1774,7 @@
                     },
                     "solution": {
                       "engineVersion": "pieces-v1",
-                      "explanation": "A referência é uma solução possível. Qualquer montagem que preencha o alvo, com todas as peças dentro e sem sobreposição, é geometricamente válida.",
+                      "explanation": "A peça de 6, as duas de 2 e as duas de 1 enchem os 12 lugares da caixa.",
                       "referenceArrangement": {
                         "tipo": "malha",
                         "poses": {
@@ -1860,10 +1831,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Duas construções diferentes podem ter a mesma vista de frente? Mostre um exemplo e diga qual outra informação ajudaria a distingui-las.",
+                    "prompt": "Duas construções diferentes podem ter a mesma vista de frente? Conte com um exemplo e diga de que outro lado você olharia.",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "De frente, dá para ver o que está atrás?",
+                      "No quadro, aumente para 2 fileiras. O que muda na vista de frente?"
                     ],
                     "kind": "justification",
                     "config": {
@@ -1871,13 +1842,12 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Sim. Uma fileira de dois cubos e duas fileiras idênticas colocadas uma atrás da outra têm a mesma vista frontal de altura um. Uma vista superior ou lateral pode revelar a profundidade.",
+                      "sampleResponse": "Podem. Uma parede de cubinhos e duas paredes iguais, uma atrás da outra, têm a mesma vista de frente. De cima dá para ver que uma construção tem 1 fileira e a outra tem 2.",
                       "rubric": [
-                        "Constrói ou descreve dois exemplos válidos.",
-                        "Confere a mesma projeção frontal.",
-                        "Aponta uma informação que distingue os exemplos."
+                        "Dei um exemplo com duas construções.",
+                        "Disse que outra vista mostra a diferença."
                       ],
-                      "explanation": "Sim. Uma fileira de dois cubos e duas fileiras idênticas colocadas uma atrás da outra têm a mesma vista frontal de altura um. Uma vista superior ou lateral pode revelar a profundidade."
+                      "explanation": "Podem. Uma parede de cubinhos e duas paredes iguais, uma atrás da outra, têm a mesma vista de frente. De cima dá para ver que uma construção tem 1 fileira e a outra tem 2."
                     },
                     "representationTools": "math-board"
                   }

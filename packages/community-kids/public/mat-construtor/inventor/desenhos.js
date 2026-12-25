@@ -10,7 +10,6 @@ function tool() {
     u = S.u ?? 1
   if (D.lab) return lab(i)
   if (t === 'medidas-unidades') {
-    tip = 'Cada metro tem cem centímetros.'
     return panel(
       'Régua de um metro por trecho',
       range(u)
@@ -20,7 +19,7 @@ function tool() {
     )
   }
   if (i <= 2 || t === 'fracoes' || t === 'porcentagem') {
-    let [whole, n, p] =
+    let [whole, n] =
       i <= 2
         ? [
             [
@@ -48,8 +47,6 @@ function tool() {
     if (i === 2 && j === 2) whole = 1
     if (n === 15) return simplify()
     if (whole === 1) {
-      tip =
-        'Compare as divisões usando a mesma largura total. Observe quantas partes ficam em branco.'
       return panel(
         'Marque a fração no inteiro',
         strip(n) +
@@ -57,7 +54,7 @@ function tool() {
           (n === 15 ? strip(5, 'pb') + big((S.pb?.length || 0) + ' / 5') : ''),
       )
     }
-    if (i === 1 && j === 2) tip = 'Cada coluna do painel tem três partes menores.'
+
     if (i === 1 && j === 2)
       return panel(
         'Uma faixa, duas divisões',
@@ -88,8 +85,6 @@ function tool() {
     t === 'perimetro'
   ) {
     if (t === 'proporcao') {
-      tip =
-        'Quantas vezes o grupo de peças claras se repetiu? Repita as escuras na mesma proporção.'
       return panel(
         'Um grupo por linha',
         range(u)
@@ -99,20 +94,16 @@ function tool() {
       )
     }
     if (t === 'conjuntos') {
-      tip = 'Cada participante está em um só grupo. Retire A do total.'
+      const g = q.match(/jogam (\S+) e os outros jogam ([^.]+)\./).slice(1)
       return panel(
-        'Distribua os participantes',
-        flex(dots(v, 0, 'A') + dots(a - v, 1, 'B')),
-        step('v', 'Grupo A', v, 0, a),
+        a + ' amigos · amarelo: ' + g[0] + ' · azul: ' + g[1],
+        flex(dots(v) + dots(a - v, 1)),
+        step('v', 'Jogam ' + g[0], v, 0, a),
       )
     }
     const vol = ['espacial', 'cubos'].includes(t),
       per = t === 'perimetro'
-    tip = vol
-      ? 'Descubra quantas unidades há em uma camada e multiplique pela altura.'
-      : per
-        ? 'Percorra os quatro lados. Conte duas vezes cada medida.'
-        : 'Cada linha se combina com todas as colunas. Conte uma linha de cada vez.'
+
     if (vol)
       return panel(
         a + ' × ' + b + ' por camada · altura ' + c,
@@ -134,8 +125,6 @@ function tool() {
   }
   if (i === 3) return measures(j)
   if (t === 'decimal' || t === 'extremos' || t === 'trocas-posicionais') {
-    tip =
-      'Comece pelas unidades na soma. Cada grupo de dez passa para a casa à esquerda. Para maximizar, comece pela maior centena.'
     if (t === 'trocas-posicionais') {
       const col = v % 4,
         x = +String(a)[3 - col],
@@ -158,10 +147,7 @@ function tool() {
       )
     }
     const seq = S.seq || []
-    tip =
-      t === 'decimal'
-        ? 'Ordene as centenas, depois as dezenas e por fim as unidades.'
-        : 'Use o maior algarismo na casa que vale mais.'
+
     return panel(
       'Centenas · dezenas · unidades',
       big(
@@ -198,7 +184,6 @@ function tool() {
   if (t === 'multiplicar-decompor' || t === 'divisao-euclidiana') return products(t, a, b)
   if (['paridade', 'divisibilidade', 'mdc', 'invariante', 'gavetas'].includes(t)) {
     if (t === 'gavetas') {
-      tip = 'Tente evitar que uma caixa receba a segunda peça. Onde fica a última?'
       const ar = S.ar || Array(b).fill(0)
       return panel(
         'Distribua uma peça por toque',
@@ -219,7 +204,6 @@ function tool() {
       )
     }
     if (t === 'invariante') {
-      tip = 'O que sobra ao formar pares antes e depois da retirada?'
       return panel(
         'Retire dois e compare',
         flex(dots(11 - v * 2)) + big(11 - v * 2 + ' peças'),
@@ -227,7 +211,7 @@ function tool() {
       )
     }
     const div = t === 'paridade' ? 2 : t === 'mdc' ? u : b
-    tip = 'Procure o maior número que deixa resto zero nas duas divisões.'
+
     if (t === 'mdc')
       return panel(
         'Teste o mesmo divisor nos dois números',
@@ -236,7 +220,7 @@ function tool() {
           .join(''),
         step('u', 'Divisor', u, 1, a),
       )
-    tip = 'Forme o máximo de grupos completos. O resto precisa ser menor que o tamanho do grupo.'
+
     const left = a - v * div
     return panel(
       'Faça grupos de ' + div,
@@ -246,13 +230,11 @@ function tool() {
           .join(''),
       ) +
         flex(dots(left)) +
-        big(a + ' − ' + v + ' × ' + div + ' = ' + left),
+        big(a + ' − ' + v + ' × ' + div + ' = ' + (left < div && !win ? '?' : left)),
       step('v', 'Grupos', v, 0, Math.floor(a / div)),
     )
   }
   if (t === 'potencias' || t === 'ciclo' || t === 'calendario' || i === 4 || t === 'algoritmos') {
-    tip =
-      'O valor inicial já conta como o primeiro termo. Identifique o que muda de uma posição para a próxima.'
     if (i === 4 && j === 2)
       return panel(
         'Azul · verde · amarelo',
@@ -261,39 +243,43 @@ function tool() {
             .map(
               (k) =>
                 '<span class="bead" style="background:' +
-                ['#1b5cf3', '#087d54', '#ffc02e'][k % 3] +
+                (k === 7 && !win ? '#e4eaf6' : ['#1b5cf3', '#087d54', '#ffc02e'][k % 3]) +
                 ';color:' +
-                (k % 3 === 2 ? 'black' : 'white') +
+                (k % 3 === 2 || (k === 7 && !win) ? 'black' : 'white') +
                 '">' +
-                (k + 1) +
+                (k === 7 && !win ? '?' : k + 1) +
                 '</span>',
             )
             .join(''),
         ),
-        step('u', 'Posição', u, 1, 10),
+        step('u', 'Posição', u, 1, 8),
       )
     if (t === 'algoritmos' || (i === 4 && [1, 5].includes(j))) {
       const p = t === 'algoritmos' ? a : j === 5 ? 5 : 0,
         m = j === 5 && i === 4 ? 1 : 2
-      tip = 'Siga as operações na ordem indicada. Para voltar, desfaça a última primeiro.'
+
       return panel(
         'Entrada → regra → saída',
-        big(u + ' → × ' + m + ' → + ' + p) + big('Saída · ' + (u * m + p)),
+        big(u + ' → × ' + m + ' → + ' + p) +
+          big('Saída · ' + (!win && j !== 5 && u === nums.at(-1) ? '?' : u * m + p)),
         step('u', 'Entrada', u, 1, 18),
       )
     }
-    const dbl = t === 'potencias' || (i === 4 && j === 4)
+    const dbl = t === 'potencias' || (i === 4 && j === 4),
+      last = t === 'potencias' ? b : i === 4 && !dbl ? 5 : 4
     return panel(
       dbl ? 'Dobre a cada avanço' : 'Some três a cada avanço',
       flex(
-        range(u)
+        range(Math.min(u, last))
           .map(
             (k) =>
-              '<span class="term">' + (dbl ? 2 ** (k + 1) : (i === 4 ? 4 : a) + 3 * k) + '</span>',
+              '<span class="term">' +
+              (k === last - 1 && !win ? '?' : dbl ? 2 ** (k + 1) : (i === 4 ? 4 : a) + 3 * k) +
+              '</span>',
           )
           .join(''),
       ),
-      step('u', 'Posição', u, 1, 7),
+      step('u', 'Posição', Math.min(u, last), 1, last),
     )
   }
   if (t === 'quadrados-magicos') return magicSquare(a, b, c, v)
@@ -303,7 +289,7 @@ function tool() {
       target = t === 'equacao' ? c : b,
       f = m * v + z,
       dy = Math.sign(f - target) * 24
-    tip = 'Retire o valor fixo dos dois lados. Divida o que restar pelo número de incógnitas.'
+
     return panel(
       'Teste o valor escondido',
       svg(
@@ -333,7 +319,6 @@ function tool() {
     )
   }
   if (t === 'fila' || t === 'logica') {
-    tip = 'Na fila, conte só quem vem antes. Na regra, comece com o que se sabe sobre o cartão.'
     if (t === 'fila')
       return panel(
         'Da esquerda para a direita',
@@ -397,7 +382,7 @@ function magicSquare(total, a, b, v) {
 function plane(x, y, dx, dy) {
   const a = S.a ?? 0,
     b = S.b ?? 0
-  tip = 'A direita aumenta x. Subir aumenta y. Some os deslocamentos ao ponto inicial.'
+
   return panel(
     'Partida (' + x + ', ' + y + ')',
     svg(
@@ -432,7 +417,6 @@ function plane(x, y, dx, dy) {
 function shapes(i, j, t, a, b) {
   const v = S.v || 0
   if (t === 'poligonos') {
-    tip = 'Use um só vértice. Evite ligar vértices que já são vizinhos.'
     const p = range(a).map((k) => [
       200 + 86 * Math.sin((k * 2 * Math.PI) / a),
       96 - 86 * Math.cos((k * 2 * Math.PI) / a),
@@ -451,7 +435,6 @@ function shapes(i, j, t, a, b) {
     )
   }
   if (t === 'circulo') {
-    tip = 'A área é π vezes o quadrado do raio. Qual fator sobra ao dividir por π?'
     return panel(
       'Raio e quadrado',
       svg(
@@ -466,7 +449,6 @@ function shapes(i, j, t, a, b) {
     )
   }
   if (t === 'angulos') {
-    tip = 'Os três ângulos internos juntos formam meia-volta.'
     const x = 82 + 230 * Math.cos((a * Math.PI) / 180) ** 2,
       y = 158 - 115 * Math.sin((2 * a * Math.PI) / 180)
     return panel(
@@ -481,11 +463,22 @@ function shapes(i, j, t, a, b) {
           txt(334, 163, b + '°') +
           txt(x, y - 10, '?'),
       ),
-      step('v', 'Terceiro ângulo em graus', v, 0, 180, 10) +
-        big(a + ' + ' + b + ' + ' + v + ' = ' + (a + b + v) + '°'),
+      big(
+        a +
+          '° + ' +
+          b +
+          '° + ' +
+          (v ? v + '° ' + (a + b + v === 180 ? '=' : a + b + v < 180 ? '&lt;' : '&gt;') : '? =') +
+          ' 180°',
+      ) +
+        step('v', 'Seu palpite em graus', v, 0, 180, 1) +
+        flex(
+          btn('− 10', 'edit({v:' + (v - 10) + '})', false, v < 10 ? 'disabled' : '') +
+            btn('+ 10', 'edit({v:' + (v + 10) + '})', false, v > 170 ? 'disabled' : ''),
+        ),
     )
   }
-  tip = 'Uma reflexão conserva as distâncias ao eixo e o tamanho. Girar meia-volta equivale a 180°.'
+
   if (j < 2) return mirror(-3, 1, 0, v)
   if (j === 4)
     return panel(
@@ -564,11 +557,10 @@ function mirror(x, y, h, v = 1, tx = null, ty = 0) {
   )
 }
 function chance(i, j, a, b, c) {
-  tip = 'Conte os resultados favoráveis e divida pelo total de resultados igualmente possíveis.'
   if (i >= 94 && i <= 97) {
-    tip = 'As categorias são exclusivas. Conte cada coluna apenas uma vez.'
+    const names = [...D.q.matchAll(/\d+ em (\p{L}+)/gu)].map((m) => m[1])
     return panel(
-      'Frequência por categoria',
+      'Votos de cada opção',
       svg(
         [a, b, c]
           .map(
@@ -583,15 +575,23 @@ function chance(i, j, a, b, c) {
               (S.pa?.includes(k) ? '#ffbd30' : 'var(--berry)') +
               '"/>' +
               txt(100 + k * 100, 150 - 18 * n, n) +
-              txt(100 + k * 100, 181, 'ABC'[k]),
+              txt(100 + k * 100, 181, names[k]),
           )
           .join(''),
       ),
       flex(
         range(3)
-          .map((k) => btn('ABC'[k], "mark('pa'," + k + ')', S.pa?.includes(k)))
+          .map((k) => btn(names[k], "mark('pa'," + k + ')', S.pa?.includes(k)))
           .join(''),
-      ) + big('Subtotal · ' + sum((S.pa || []).map((k) => [a, b, c][k]))),
+      ) +
+        big(
+          (S.pa || []).map((k) => [a, b, c][k]).join(' + ') +
+            (S.pa?.length === 3
+              ? ' = ?'
+              : S.pa?.length === 2
+                ? ' = ' + sum(S.pa.map((k) => [a, b, c][k]))
+                : ''),
+        ),
     )
   }
   const lab = i === 19,
@@ -617,9 +617,11 @@ function chance(i, j, a, b, c) {
             lab || urn
               ? l < x
                 ? lab
-                  ? 'R'
+                  ? 'V'
                   : 'A'
-                : 'B'
+                : lab
+                  ? 'A'
+                  : 'B'
               : j === 1 || j === 2
                 ? l + 1
                 : j === 3
@@ -657,57 +659,154 @@ function chance(i, j, a, b, c) {
       ? 'V = vermelha · marque e compare'
       : i === 5 && j === 0
         ? 'V = verde · A = amarela'
-        : 'Marque os resultados favoráveis',
+        : lab
+          ? 'V = vermelha · A = amarela'
+          : 'Marque os resultados favoráveis',
     chips(...ar, 'pa') +
       big((S.pa?.length || 0) + ' / ' + n) +
       (i === 5 && j === 5 ? chips(3, 5, 'pb') + big((S.pb?.length || 0) + ' / 8') : ''),
   )
 }
+// O que o laboratório responde: dica (`tip`), passo, enganos previstos e o que aconteceu na conta certa.
+let talk = {}
+const labTalk = () => ({ hint: tip, ...talk })
+const parts = (x, y) => {
+  const cut = (m, n) => (n ? cut(n, m % n) : m),
+    g = cut(x, y)
+  return x + '/' + y + (g > 1 ? ' = ' + (y === g ? x / g : x / g + '/' + y / g) : '')
+}
 function lab(i) {
-  const s = S,
-    change = 'Altere a montagem e observe o resultado antes de conferir.'
-  tip = 'Compare a montagem inicial com sua alteração. Modifique só uma variável por vez.'
-  if (!S.touched) ready = change
-  if ([10, 11, 12, 13, 14, 17, 18, 19, 20].includes(i)) ready = ''
+  const s = S
+  if (!S.touched) ready = 'Mexa na montagem antes de conferir.'
   if (i <= 9) {
     const w = s.first.pieces,
+      on = w.filter((_, k) => s.pa?.includes(k)),
+      off = w.filter((_, k) => !s.pa?.includes(k)),
       n = sum(w),
-      p = sum((s.pa || []).map((k) => w[k]))
-    tip = 'A faixa A vale oito unidades. O número em cada trecho mostra quantas unidades ele cobre.'
-    expected = (i === 7 ? n - p : p) / n
-    detail =
-      (i === 7 ? 'Parte que falta · ' + (n - p) : 'Parte pintada · ' + p) +
-      '/' +
-      n +
-      (i === 9 ? ' m' : '')
+      p = sum(on),
+      free = n - p
+    tip = 'A faixa toda vale ' + n + '. O número em cada trecho mostra quanto ele vale.'
+    expected = (i === 7 ? free : p) / n
+    talk =
+      i === 7
+        ? {
+            step:
+              'Trechos sem pintar: ' +
+              off.join(' + ') +
+              ' = ?. Escreva esse número sobre ' +
+              n +
+              '.',
+            slips: [
+              [p / n, 'Essa é a parte pintada. A pergunta quer a parte que ficou sem pintar.'],
+              [free, free + ' é quanto sobrou. Escreva como fração da faixa, que vale ' + n + '.'],
+              [
+                off.length / w.length,
+                'Você contou os trechos, mas eles têm tamanhos diferentes. Some os números deles.',
+              ],
+            ],
+            done:
+              'Você pintou ' +
+              p +
+              ' de ' +
+              n +
+              '. Ficou sem pintar ' +
+              parts(free, n) +
+              ' da faixa.',
+          }
+        : i === 8
+          ? {
+              step:
+                'Trechos pintados: ' +
+                on.join(' + ') +
+                ' = ?. Escreva esse número sobre ' +
+                n +
+                '.',
+              slips: [
+                [p, p + ' é quanto você pintou. Escreva como fração da faixa, que vale ' + n + '.'],
+                [
+                  on.length / w.length,
+                  'Você contou os trechos, mas eles têm tamanhos diferentes. Some os números deles.',
+                ],
+              ],
+              done: 'Você pintou 4/8 da faixa A e 2/4 da faixa B. É a mesma parte: 1/2.',
+            }
+          : {
+              step: 'A faixa toda é 1 metro. Divida: 1 ÷ 2 = ?',
+              slips: [
+                [p, p + ' é a soma dos números pintados. A faixa toda mede só 1 metro.'],
+                [50, '50 é a medida em centímetros. A pergunta quer em metros.'],
+                [5, '5 metros é mais que a faixa toda. Falta a vírgula.'],
+                [1, '1 metro é a faixa toda. A pergunta quer só a parte pintada.'],
+              ],
+              done: 'Metade de 1 metro é 0,5 metro, ou 1/2 metro. São 50 centímetros.',
+            }
     if (i === 7 && (!p || p === n)) ready = 'Pinte uma parte e deixe outra sem pintar.'
-    if (i !== 7 && p !== n / 2) ready = 'A primeira faixa precisa estar pintada até a metade.'
-    if (i === 8 && s.pb?.length !== 2) ready = 'Pinte também metade da faixa B.'
+    if (i !== 7 && p !== n / 2)
+      ready = 'Pinte a faixa A até a metade. Ela vale ' + n + ', e você pintou ' + p + '.'
+    if (i === 8 && p === n / 2 && s.pb?.length !== 2) ready = 'Pinte também a metade da faixa B.'
     return panel(
-      'A · ' + (i === 9 ? '1 metro' : 'um inteiro'),
+      i === 9
+        ? 'A faixa toda mede 1 metro'
+        : i === 8
+          ? 'Faixa A · vale ' + n
+          : 'A faixa toda vale ' + n,
       weighted(w) +
-        flex('Pintura de A · ' + p + ' de ' + n + ' unidades') +
-        (i === 8 ? '<b>B · mesmo inteiro</b>' + weighted([2, 2, 2, 2], 'pb') : ''),
+        flex('Você pintou ' + p + ' de ' + n) +
+        (i === 8 ? '<b>Faixa B · do mesmo tamanho</b>' + weighted([1, 1, 1, 1], 'pb') : ''),
       flex('Toque em cada trecho para pintar ou apagar.'),
     )
   }
   if (i === 10) {
-    expected = s.percent / 100
-    tip = 'Escreva a quantidade marcada sobre 100.'
-    detail = s.percent + '/100 = ' + String(expected).replace('.', ',')
+    const p = s.percent
+    expected = p / 100
+    if (p === D.lab.percent) ready = 'Mude a porcentagem antes de conferir.'
+    tip = '“Por cento” quer dizer “de cada 100”. A barra inteira tem 100 partes.'
+    talk = {
+      step: p + '% são ' + p + ' partes. Escreva esse número sobre o total de partes.',
+      slips: [
+        [p, p + ' é a porcentagem. Escreva como fração: quantas partes, de quantas ao todo?'],
+        [(100 - p) / 100, 'Essa é a parte da barra que ficou sem cor.'],
+        [p / 10, 'Você usou 10 partes. A barra inteira tem 100.'],
+      ],
+      done:
+        p + '% são ' + parts(p, 100) + '. Em decimal, ' + String(p / 100).replace('.', ',') + '.',
+    }
     return panel(
-      'Barra de 100%',
-      '<div class="meter"><div style="width:' + s.percent + '%"></div></div>',
-      step('percent', 'Porcentagem', s.percent, 5, 95, 5),
+      'A barra inteira é 100%',
+      '<div class="meter"><div style="width:' + p + '%"></div></div>',
+      step('percent', 'Porcentagem', p, 5, 95, 5),
     )
   }
   if (i === 11) {
-    expected = s.cells.filter(Boolean).length
-    detail = expected + ' quadradinhos de uma unidade.'
-    if (!expected) ready = 'Desenhe uma região.'
-    tip = 'Some quantas casas estão pintadas em cada linha.'
+    const rows = range(6).map((r) => s.cells.slice(r * 6, r * 6 + 6).filter(Boolean).length),
+      used = rows.filter(Boolean),
+      on = s.cells.flatMap((c, k) => (c ? [[k % 6, Math.floor(k / 6)]] : [])),
+      side = (z) => Math.max(...on.map((o) => o[z])) - Math.min(...on.map((o) => o[z])) + 1,
+      least = D.transfer ? 10 : 7
+    expected = on.length
+    if (expected < least)
+      ready = 'Pinte ' + least + ' quadradinhos ou mais. Você pintou ' + expected + '.'
+    else if (side(0) * side(1) === expected)
+      ready = 'Sua figura é um retângulo. Pinte ou apague casas para mudar a forma.'
+    tip = 'Conte os quadradinhos pintados linha por linha.'
+    talk = {
+      step: 'Linhas: ' + used.join(' + ') + ' = ?',
+      slips: [
+        [
+          sum(
+            on.map(
+              ([x, y]) => 4 - on.filter(([u, v]) => Math.abs(x - u) + Math.abs(y - v) === 1).length,
+            ),
+          ),
+          'Essa é a medida da volta da figura. A área conta os quadradinhos de dentro.',
+        ],
+        [expected - 1, 'Ficou um quadradinho de fora da conta.'],
+        [expected + 1, 'Um quadradinho foi contado duas vezes.'],
+      ],
+      done: 'Linha por linha: ' + used.join(' + ') + ' = ' + expected + ' quadradinhos.',
+    }
     return panel(
-      'Toque para cobrir ou apagar',
+      'Toque para pintar ou apagar',
       grid(6, 6, (k) =>
         btn(
           '',
@@ -720,24 +819,78 @@ function lab(i) {
   }
   if (i <= 14) {
     const h = s.axis === 'horizontal',
-      move = i === 13
-    expected = i === 12 ? s.x : move ? s.x + s.tx : h ? 'y' : 'x'
+      move = i === 13,
+      nx = s.x + s.tx,
+      side = s.tx < 0 ? ' para a esquerda' : ' para a direita',
+      far = Math.abs(s.tx),
+      sum2 = s.x + (s.tx < 0 ? ' − ' : ' + ') + far
+    expected = i === 12 ? s.x : move ? nx : h ? 'y' : 'x'
     if (i === 14) options = ['x', 'y']
-    tip = move
-      ? 'Some o deslocamento horizontal à posição inicial.'
-      : 'Conte na direção perpendicular ao espelho.'
-    detail = move
-      ? s.x + ' + (' + s.tx + ') = ' + expected
-      : 'A reflexão troca o sinal da coordenada perpendicular ao eixo e preserva a distância.'
+    if (move) {
+      if (s.tx === D.lab.tx && s.ty === D.lab.ty) ready = 'Ande com a figura antes de conferir.'
+      tip =
+        'O x só muda quando a figura anda para o lado. Para a direita soma, para a esquerda tira.'
+      talk = {
+        step: 'Ela saiu de x = ' + s.x + ' e andou ' + far + side + '. ' + sum2 + ' = ?',
+        slips: [
+          [s.y + s.ty, 'Esse é o novo y, a altura da figura.'],
+          [s.x, s.x + ' é o x de antes de andar.'],
+          [s.x - s.tx, 'Confira o lado: ela andou' + side + '.'],
+        ],
+        done:
+          'De x = ' +
+          s.x +
+          ', andou ' +
+          far +
+          side +
+          ': ' +
+          sum2 +
+          ' = ' +
+          nx +
+          '. O tamanho não mudou.',
+      }
+    } else if (i === 12) {
+      if (s.x === D.lab.x) ready = 'Leve o ponto para outro lugar antes de conferir.'
+      tip = 'O reflexo fica do outro lado do espelho, à mesma distância do ponto.'
+      talk = {
+        step: 'Conte os quadradinhos da linha do espelho até a marca do outro lado.',
+        slips: [
+          [2 * s.x, 'Você contou do ponto até o reflexo. Conte só do espelho até o reflexo.'],
+          [-s.x, 'A distância conta passos, então não leva o sinal de menos.'],
+          [s.y, 'Essa é a altura do ponto. Conte os passos para o lado.'],
+        ],
+        done: 'O ponto está a ' + s.x + ' passos do espelho, e o reflexo também, do outro lado.',
+      }
+    } else {
+      const from = '(' + s.x + ', ' + s.y + ')',
+        to = h ? '(' + s.x + ', −' + s.y + ')' : '(−' + s.x + ', ' + s.y + ')'
+      if (s.x === D.lab.x) ready = 'Leve o ponto para outro lugar antes de conferir.'
+      if (D.transfer && !h) ready = 'Escolha o espelho horizontal antes de conferir.'
+      if (!D.transfer && h) ready = 'Volte para o espelho vertical antes de conferir.'
+      tip = 'O x diz quanto o ponto está para o lado. O y diz a altura dele.'
+      talk = {
+        step:
+          'O ponto é ' +
+          from +
+          '. O reflexo foi para ' +
+          (h ? 'baixo' : 'o outro lado') +
+          '. Qual dos dois números mudou?',
+        slips: [
+          ['x', 'O reflexo continua na mesma coluna, então o x é o mesmo.'],
+          ['y', 'O reflexo continua na mesma altura, então o y é o mesmo.'],
+        ],
+        done: 'O ponto ' + from + ' vira ' + to + '. Só o ' + expected + ' trocou de sinal.',
+      }
+    }
     return (
       mirror(s.x, s.y, h, 1, move ? s.tx : null, s.ty) +
       (move
-        ? flex(step('tx', 'Δx', s.tx, -3, 3) + step('ty', 'Δy', s.ty, -2, 2))
-        : step('x', 'Posição x', s.x, 1, 6) +
+        ? flex(step('tx', 'Para o lado', s.tx, -3, 3) + step('ty', 'Para cima', s.ty, -2, 2))
+        : step('x', 'Posição do ponto', s.x, 1, 6) +
           (i === 14
             ? flex(
                 ['vertical', 'horizontal']
-                  .map((x) => btn(x, "edit({axis:'" + x + "'})", s.axis === x))
+                  .map((x) => btn('Espelho ' + x, "edit({axis:'" + x + "'})", s.axis === x))
                   .join(''),
               )
             : ''))
@@ -760,18 +913,61 @@ function lab(i) {
       }
       track += line(200 + 29 * X, 95 - 26 * Y, 200 + 29 * x, 95 - 26 * y)
     }
-    const turn = i === 15
-    if (turn && !s.commands.length) ready = 'Experimente um giro ou um passo antes de conferir.'
-    expected = turn ? dir[h] : s.commands.length * unit
-    if (turn) options = dir
-    if (!turn && (x !== s.target.x || y !== s.target.y))
-      ready = 'Leve a marca de A até B antes de medir.'
-    tip = turn
-      ? 'Girar muda a direção. Avançar conserva a direção.'
-      : 'Multiplique o número de passos pela escala, inclusive nas voltas.'
-    detail = turn
-      ? 'O último rumo é ' + dir[h] + '.'
-      : s.commands.length + ' × ' + unit + ' = ' + expected + ' m.'
+    const turn = i === 15,
+      turns = s.commands.filter((k) => k < 0),
+      n = s.commands.length
+    expected = turn ? dir[h] : n * unit
+    if (turn) {
+      options = dir
+      if (turns.length < 2)
+        ready = turns.length ? 'Falta 1 giro. Faça pelo menos dois.' : 'Faça pelo menos dois giros.'
+      const path = turns.reduce((a, k) => [...a, (a.at(-1) + (k === -1 ? 3 : 1)) % 4], [s.heading]),
+        first = path[1]
+      tip = 'Avançar não muda a direção. Só os giros mudam.'
+      talk = {
+        step:
+          'Do ' +
+          dir[s.heading] +
+          ', o primeiro giro leva para ' +
+          dir[first] +
+          '. Siga os outros giros, um por vez.',
+        slips: dir.map((d, k) => [
+          d,
+          k === s.heading
+            ? d + ' é a direção do começo. Você girou depois.'
+            : k === (h + 2) % 4
+              ? d + ' é a direção contrária. Confira para que lado foi cada giro.'
+              : d + ' não é a última. Siga os giros um por vez, sem contar os avanços.',
+        ]),
+        done: 'Você girou assim: ' + path.map((k) => dir[k]).join(', ') + '.',
+      }
+    } else {
+      ready = ''
+      if (x !== s.target.x || y !== s.target.y) ready = 'Leve a marca de A até B antes de conferir.'
+      tip = 'Conte os passos do seu caminho. Cada passo mede ' + unit + ' metros.'
+      talk = {
+        step: 'São ' + n + ' passos de ' + unit + ' metros: ' + n + ' × ' + unit + ' = ?',
+        slips: [
+          [n, n + ' é a quantidade de passos. Cada passo mede ' + unit + ' metros.'],
+          [
+            n + unit,
+            n +
+              unit +
+              ' é ' +
+              n +
+              ' + ' +
+              unit +
+              '. Os metros se repetem a cada passo: multiplique.',
+          ],
+          [
+            (s.target.x + s.target.y) * unit,
+            'Esse é o caminho mais curto. O seu deu mais voltas: conte todos os passos.',
+          ],
+        ],
+        done:
+          n + ' passos de ' + unit + ' metros: ' + n + ' × ' + unit + ' = ' + expected + ' metros.',
+      }
+    }
     function cmd(l, k) {
       const block =
         k >= 0 && (Math.abs(x + [0, 1, 0, -1][k]) > 5 || Math.abs(y + [1, 0, -1, 0][k]) > 3)
@@ -784,8 +980,8 @@ function lab(i) {
     }
     return panel(
       turn
-        ? 'Norte ↑ · início ' + dir[s.heading]
-        : '1 passo = ' + unit + ' m · ' + s.commands.length + ' passos',
+        ? 'Norte ↑ · você começou no ' + dir[s.heading]
+        : '1 passo = ' + unit + ' metros · ' + n + ' passos',
       svg(
         range(11)
           .map((k) => line(55 + k * 29, 17, 55 + k * 29, 173, '#ced8f2', 1))
@@ -819,18 +1015,43 @@ function lab(i) {
     )
   }
   if (i === 17) {
-    expected = s.start + (s.position - 1) * s.step
-    tip = 'A primeira posição já está ocupada. Quantos saltos faltam?'
-    detail = s.start + ' + ' + (s.position - 1) + ' × ' + s.step + ' = ' + expected
+    const n = s.position - 1
+    expected = s.start + n * s.step
+    if (s.position === D.lab.position) ready = 'Escolha outra posição antes de conferir.'
+    tip =
+      'O primeiro número já está na posição 1. Quantas vezes você soma até a posição ' +
+      s.position +
+      '?'
+    talk = {
+      step:
+        'Some ' + s.step + ' por ' + n + ' vezes: ' + s.start + ' + ' + n + ' × ' + s.step + ' = ?',
+      slips: [
+        [expected + s.step, 'Você somou uma vez a mais. O primeiro número já está na posição 1.'],
+        [expected - s.step, 'Você parou uma posição antes.'],
+        [s.position, s.position + ' é a posição. A pergunta quer o número que fica nela.'],
+      ],
+      done:
+        'São ' +
+        n +
+        ' aumentos de ' +
+        s.step +
+        ': ' +
+        s.start +
+        ' + ' +
+        n +
+        ' × ' +
+        s.step +
+        ' = ' +
+        expected +
+        '.',
+    }
     return panel(
       'Comece em ' + s.start + ' · some ' + s.step,
       flex(
         range(s.position)
           .map(
             (k) =>
-              '<span class="term">' +
-              (k === s.position - 1 ? '?' : s.start + s.step * k) +
-              '</span>',
+              '<span class="term">' + (k === n && !win ? '?' : s.start + s.step * k) + '</span>',
           )
           .join(''),
       ),
@@ -838,24 +1059,77 @@ function lab(i) {
     )
   }
   if (i === 18) {
+    const k = Math.min(s.k ?? 0, Math.floor(s.n / 2)),
+      loose = s.n - 2 * k,
+      left = s.n % 2
     options = ['Par', 'Ímpar']
-    expected = options[s.n % 2]
-    detail = s.n + ' = 2 × ' + Math.floor(s.n / 2) + ' + ' + (s.n % 2)
-    tip = 'Veja se a última dupla ficou completa.'
+    expected = options[left]
+    ready = loose > 1 ? 'Ainda dá para formar pares. Soltas: ' + loose + ' peças.' : ''
+    tip = 'Cada par usa 2 peças. No fim, ficou alguma peça sozinha?'
+    talk = {
+      step:
+        s.n +
+        ' peças formaram ' +
+        k +
+        ' pares. ' +
+        (left ? 'Uma peça ficou sem par.' : 'Nenhuma peça ficou sozinha.'),
+      slips: [
+        ['Par', 'Quando é par, todas as peças têm companheira. Olhe as peças soltas.'],
+        ['Ímpar', 'Quando é ímpar, fica uma peça sozinha. Olhe as peças soltas.'],
+      ],
+      done:
+        s.n +
+        ' = 2 × ' +
+        k +
+        (left ? ' + 1. Ficou uma peça sozinha' : '. Nenhuma ficou sozinha') +
+        ', então ' +
+        s.n +
+        ' é ' +
+        expected.toLowerCase() +
+        '.',
+    }
     return panel(
-      'Pares de peças',
+      s.n + ' peças · ' + k + (k === 1 ? ' par' : ' pares'),
       '<div class=pairs>' +
-        range(Math.ceil(s.n / 2))
-          .map((k) => '<span class="pair">' + dots(Math.min(2, s.n - k * 2)) + '</span>')
+        range(k)
+          .map(() => '<span class="pair">' + dots(2) + '</span>')
           .join('') +
-        '</div>',
-      step('n', 'Peças', s.n, 4, 36),
+        '</div>' +
+        flex(dots(loose, 1)),
+      step('n', 'Peças', s.n, 4, 36) +
+        flex(
+          btn('Formar 1 par', 'edit({k:' + (k + 1) + '})', false, loose < 2 ? 'disabled' : '') +
+            btn(
+              'Formar 5 pares',
+              'edit({k:' + (k + 5) + '})',
+              false,
+              loose < 10 ? 'disabled' : '',
+            ) +
+            btn('Soltar tudo', 'edit({k:0})', false, k ? '' : 'disabled'),
+        ),
     )
   }
   if (i === 19) {
-    expected = s.red / (s.red + s.blue)
-    detail = s.red + ' fichas R em ' + (s.red + s.blue) + ' fichas.'
-    return chance(i, 0, s.red, s.blue) + step('red', 'Fichas R', s.red, 1, 6)
+    const n = s.red + s.blue
+    expected = s.red / n
+    const art = chance(i, 0, s.red, s.blue) + step('red', 'Fichas vermelhas', s.red, 1, 6)
+    if (s.red === D.lab.red) ready = 'Mude a quantidade de fichas vermelhas antes de conferir.'
+    tip = 'Conte as fichas vermelhas. Depois conte todas as fichas da urna.'
+    talk = {
+      step:
+        'Ao todo são ' + s.red + ' + ' + s.blue + ' fichas. Escreva ' + s.red + ' sobre o total.',
+      slips: [
+        [
+          s.red / s.blue,
+          'Você comparou as vermelhas com as amarelas. Embaixo vai o total de fichas.',
+        ],
+        [s.blue / n, 'Essa é a chance de sair amarela.'],
+        [s.red, s.red + ' é a quantidade de vermelhas. A chance compara com o total de fichas.'],
+        [1 / n, 'São ' + s.red + ' fichas vermelhas, e não só uma.'],
+      ],
+      done: 'São ' + s.red + ' vermelhas em ' + n + ' fichas: a chance é ' + parts(s.red, n) + '.',
+    }
+    return art
   }
   let seed = s.seed,
     out = range(s.trials).map(() => {
@@ -863,25 +1137,45 @@ function lab(i) {
       const n = Math.floor(((seed - 1) / 2147483646) * 36)
       return 2 + (n % 6) + Math.floor(n / 6)
     }),
-    hits = out.filter((n) => n === s.sum).length
-  tip = 'Use o total de rodadas observadas como denominador.'
-  expected = hits / s.trials
-  detail = hits + ' ocorrências em ' + s.trials + ' lançamentos.'
+    hits = out.filter((n) => n === s.sum).length,
+    marked = s.pa ?? [],
+    total = s.trials
+  expected = hits / total
+  tip = 'Conte as vezes em que saiu ' + s.sum + '. Compare com todos os lançamentos.'
+  if (marked.some((k) => out[k] !== s.sum))
+    ready = 'Você marcou uma soma que não é ' + s.sum + '. Desmarque.'
+  else if (marked.length !== hits) ready = 'Ainda falta marcar soma ' + s.sum + ' nesta tabela.'
+  talk = {
+    step:
+      'Foram ' + total + ' lançamentos. Conte as marcas e escreva esse número sobre ' + total + '.',
+    slips: [
+      [hits, hits + ' é quantas vezes saiu. Escreva como fração dos ' + total + ' lançamentos.'],
+      [(total - hits) / total, 'Essa é a fração das outras somas.'],
+      [hits / (total - hits), 'Embaixo vai o total de lançamentos, contando também os marcados.'],
+    ],
+    done:
+      'A soma ' +
+      s.sum +
+      ' saiu ' +
+      hits +
+      ' vezes em ' +
+      total +
+      ' lançamentos: ' +
+      parts(hits, total) +
+      '.',
+  }
   return panel(
-    'Soma ' + s.sum + ' · ' + s.trials + ' lançamentos',
-    grid(s.trials === 36 ? 9 : 6, s.trials === 36 ? 4 : 5, (k) =>
-      btn(out[k], "mark('pa'," + k + ')', s.pa?.includes(k)),
+    total + ' lançamentos · marque a soma ' + s.sum,
+    grid(total === 36 ? 9 : 6, total === 36 ? 4 : 5, (k) =>
+      btn(out[k], "mark('pa'," + k + ')', marked.includes(k)),
     ),
     flex(
-      btn(
-        'Localizar soma ' + s.sum,
-        'edit({pa:[' + out.flatMap((n, k) => (n === s.sum ? [k] : [])) + ']})',
-      ) +
-        btn('Nova amostra', 'edit({seed:S.seed+1,pa:[]})') +
-        (s.seed === D.lab.seed ? '' : btn('Original', 'edit({seed:D.lab.seed,pa:[]})')),
+      btn('Nova amostra', 'edit({seed:S.seed+1,pa:[]})') +
+        (s.seed === D.lab.seed ? '' : btn('Voltar à primeira', 'edit({seed:D.lab.seed,pa:[]})')),
     ),
   )
 }
+
 function blocks(a, b, h, arr = null) {
   let p = '',
     d = Math.min(35, 318 / (a + b), 157 / ((a + b) * 0.46 + h)),

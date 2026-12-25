@@ -6,10 +6,11 @@ const data = [
       t: '0',
       q: 'Uma fita de 24 cm foi dividida em 6 partes iguais. Quantos centímetros mede cada parte?',
       o: ['4', '6', '18'],
-      hint: 'Aplicando a esta questão: As seis partes precisam recompor os 24 cm.',
+      hint: 'As 6 partes juntas medem 24 cm. Reparta os 24 cm em 6 partes iguais.',
       lab: null,
       label: null,
       transfer: false,
+      step: '24 ÷ 6 = ?',
     },
     {
       i: 0,
@@ -18,10 +19,11 @@ const data = [
       t: '0',
       q: 'Você coloriu 3 de 8 faixas iguais. Quantas faixas ainda faltam para completar o inteiro?',
       o: ['8', '3', '5'],
-      hint: 'Aplicando a esta questão: Conte também as faixas que não foram pintadas.',
+      hint: 'O inteiro tem 8 faixas. Quantas ainda estão sem cor?',
       lab: null,
       label: null,
       transfer: false,
+      step: '8 − 3 = ?',
     },
     {
       i: 0,
@@ -30,10 +32,11 @@ const data = [
       t: '0',
       q: 'Uma coleção tem 20 pedras. Um quarto delas é azul. Quantas pedras são azuis?',
       o: ['4', '16', '5'],
-      hint: 'Aplicando a esta questão: Um quarto é um de quatro grupos iguais.',
+      hint: 'Um quarto é uma de 4 partes iguais. Reparta as 20 pedras em 4 grupos.',
       lab: null,
       label: null,
       transfer: false,
+      step: '20 ÷ 4 = ?',
     },
     {
       i: 0,
@@ -42,10 +45,11 @@ const data = [
       t: '0',
       q: 'Dois terços de uma trilha de 18 km já foram percorridos. Quantos quilômetros foram percorridos?',
       o: ['16', '12', '6'],
-      hint: 'Aplicando a esta questão: Ache um terço antes de achar dois.',
+      hint: 'Ache primeiro um terço da trilha. Depois pegue dois terços.',
       lab: null,
       label: null,
       transfer: false,
+      step: 'Um terço: 18 ÷ 3 = 6. Dois terços: 2 × 6 = ?',
     },
     {
       i: 0,
@@ -54,10 +58,11 @@ const data = [
       t: '0',
       q: 'Um copo comporta 300 mL. Ele contém metade da capacidade. Quantos mL faltam para enchê-lo?',
       o: ['300', '150', '100'],
-      hint: 'Aplicando a esta questão: As duas metades têm o mesmo tamanho.',
+      hint: 'O copo cheio tem 300 mL. Reparta em duas partes iguais.',
       lab: null,
       label: null,
       transfer: false,
+      step: '300 ÷ 2 = ?',
     },
     {
       i: 0,
@@ -66,10 +71,11 @@ const data = [
       t: '0',
       q: 'Quatro pedaços iguais de uma corda medem, juntos, 28 m. Quantos metros medem três desses pedaços?',
       o: ['7', '21', '24'],
-      hint: 'Aplicando a esta questão: Descubra primeiro a medida de um pedaço.',
+      hint: 'Descubra primeiro quanto mede um pedaço.',
       lab: null,
       label: null,
       transfer: false,
+      step: 'Um pedaço: 28 ÷ 4 = 7 m. Três pedaços: 3 × 7 = ?',
     },
     {
       i: 21,
@@ -78,10 +84,11 @@ const data = [
       t: 'fracoes',
       q: 'Uma fita de 24 cm é repartida em seis partes iguais. Quanto mede cada parte?',
       o: [],
-      hint: null,
+      hint: 'As 6 partes juntas medem 24 cm. Reparta em 6 partes iguais.',
       lab: null,
       label: null,
       transfer: false,
+      step: '24 ÷ 6 = ?',
     },
     {
       i: 22,
@@ -90,10 +97,11 @@ const data = [
       t: 'fracoes',
       q: 'Uma fita de 30 cm é repartida em seis partes iguais. Quanto mede cada parte?',
       o: [],
-      hint: null,
+      hint: 'As 6 partes juntas medem 30 cm. Reparta em 6 partes iguais.',
       lab: null,
       label: null,
       transfer: false,
+      step: '30 ÷ 6 = ?',
     },
     {
       i: 23,
@@ -102,10 +110,11 @@ const data = [
       t: 'fracoes',
       q: 'Uma fita de 36 cm é repartida em seis partes iguais. Quanto mede cada parte?',
       o: [],
-      hint: null,
+      hint: 'As 6 partes juntas medem 36 cm. Reparta em 6 partes iguais.',
       lab: null,
       label: null,
       transfer: false,
+      step: '36 ÷ 6 = ?',
     },
     {
       i: 24,
@@ -114,10 +123,11 @@ const data = [
       t: 'fracoes',
       q: 'Uma fita de 12 cm é repartida em seis partes iguais. Quanto mede cada parte?',
       o: [],
-      hint: null,
+      hint: 'As 6 partes juntas medem 12 cm. Reparta em 6 partes iguais.',
       lab: null,
       label: null,
       transfer: false,
+      step: '12 ÷ 6 = ?',
     },
     {
       i: 1,
@@ -126,10 +136,11 @@ const data = [
       t: '1',
       q: 'Dos 42 livros do carrinho, 2/7 são de poesia. Quantos são de poesia?',
       o: [],
-      hint: 'Divida pelo denominador e multiplique pelo numerador.',
+      hint: 'Reparta os 42 livros em 7 partes iguais. Quantas dessas partes são de poesia?',
       lab: null,
       label: null,
       transfer: false,
+      step: 'Uma parte: 42 ÷ 7 = 6. Duas partes: 2 × 6 = ?',
     },
     {
       i: 1,
@@ -138,10 +149,11 @@ const data = [
       t: '1',
       q: 'Uma jarra estava cheia. Depois de servir 3/10 de sua capacidade, que fração da capacidade continua ocupada?',
       o: [],
-      hint: 'Subtraia a parte usada de uma unidade.',
+      hint: 'A jarra cheia é 10/10. Tire a parte que foi servida.',
       lab: null,
       label: null,
       transfer: false,
+      step: '10/10 − 3/10 = ?',
     },
     {
       i: 1,
@@ -150,10 +162,11 @@ const data = [
       t: '1',
       q: 'Em um painel, 7/9 da área está pintada. Se o painel for dividido em 27 partes iguais, quantas estarão pintadas?',
       o: [],
-      hint: 'Compare os denominadores antes de mudar o numerador.',
+      hint: 'O painel tem 27 partes. Cada nono vale quantas dessas partes?',
       lab: null,
       label: null,
       transfer: false,
+      step: '27 ÷ 9 = 3 partes em cada nono. 7 × 3 = ?',
     },
     {
       i: 2,
@@ -162,10 +175,11 @@ const data = [
       t: '2',
       q: 'Uma equipe examinou 5/8 de 64 sementes. Quantas sementes examinou?',
       o: [],
-      hint: 'Divida pelo denominador e multiplique pelo numerador.',
+      hint: 'Reparta as 64 sementes em 8 partes iguais. A equipe examinou 5 dessas partes.',
       lab: null,
       label: null,
       transfer: false,
+      step: 'Uma parte: 64 ÷ 8 = 8. Cinco partes: 5 × 8 = ?',
     },
     {
       i: 2,
@@ -174,10 +188,11 @@ const data = [
       t: '2',
       q: 'Uma bateria estava completamente carregada e perdeu 5/12 da carga completa. Que fração da carga completa restou?',
       o: [],
-      hint: 'Subtraia a parte usada de uma unidade.',
+      hint: 'A carga completa é 12/12. Tire a parte que a bateria perdeu.',
       lab: null,
       label: null,
       transfer: false,
+      step: '12/12 − 5/12 = ?',
     },
     {
       i: 2,
@@ -186,17 +201,18 @@ const data = [
       t: '2',
       q: 'Uma receita usa 6/15 de litro. Ao simplificar para uma fração com denominador 5, qual será o numerador?',
       o: [],
-      hint: 'Compare os denominadores antes de mudar o numerador.',
+      hint: 'O denominador foi de 15 para 5. Por quanto ele foi dividido? Faça o mesmo com o 6.',
       lab: null,
       label: null,
       transfer: false,
+      step: '15 ÷ 3 = 5. Então 6 ÷ 3 = ?',
     },
     {
       i: 7,
       j: 0,
       kind: 'lab',
       t: '7',
-      q: 'Pinte a parte que já foi usada. Que fração do inteiro ainda está sem pintar? Confira que a parte usada e a parte que falta somam um inteiro.',
+      q: 'Pinte uma parte da faixa. Que fração do inteiro ficou sem pintar?',
       o: [],
       hint: null,
       lab: {
@@ -205,7 +221,7 @@ const data = [
         quantity: 24,
         representation: 'faixa',
       },
-      label: 'Fração que falta para completar',
+      label: 'Fração que ficou sem pintar',
       transfer: false,
     },
     {
@@ -213,7 +229,7 @@ const data = [
       j: 0,
       kind: 'lab',
       t: '7',
-      q: 'Pinte a parte que já foi usada. Que fração do inteiro ainda está sem pintar? Confira que a parte usada e a parte que falta somam um inteiro.',
+      q: 'Pinte outra parte desta faixa. Que fração do inteiro ficou sem pintar?',
       o: [],
       hint: null,
       lab: {
@@ -226,7 +242,7 @@ const data = [
         quantity: 36,
         representation: 'faixa',
       },
-      label: 'Fração que falta para completar',
+      label: 'Fração que ficou sem pintar',
       transfer: true,
     },
     {
@@ -234,7 +250,7 @@ const data = [
       j: 0,
       kind: 'lab',
       t: '8',
-      q: 'Faça duas divisões diferentes e pinte metade de cada inteiro. Confira pela medida: 1/2 e 2/4 podem cobrir a mesma parte mesmo com números diferentes. Escreva a fração pintada na faixa A.',
+      q: 'A faixa A vale 8. Pinte a metade dela e a metade da faixa B. Quantos oitavos da faixa A você pintou? Escreva como fração.',
       o: [],
       hint: null,
       lab: {
@@ -243,7 +259,7 @@ const data = [
         quantity: 24,
         representation: 'faixa',
       },
-      label: 'Parte pintada do inteiro A',
+      label: 'Parte pintada da faixa A',
       transfer: false,
     },
     {
@@ -251,7 +267,7 @@ const data = [
       j: 0,
       kind: 'lab',
       t: '8',
-      q: 'Faça duas divisões diferentes e pinte metade de cada inteiro. Confira pela medida: 1/2 e 2/4 podem cobrir a mesma parte mesmo com números diferentes. Escreva a fração pintada na faixa A.',
+      q: 'A faixa A vale 8. Agora com outra divisão: pinte a metade dela e a metade da faixa B. Quantos oitavos da faixa A você pintou? Escreva como fração.',
       o: [],
       hint: null,
       lab: {
@@ -264,7 +280,7 @@ const data = [
         quantity: 36,
         representation: 'faixa',
       },
-      label: 'Parte pintada do inteiro A',
+      label: 'Parte pintada da faixa A',
       transfer: true,
     },
     {
@@ -272,7 +288,7 @@ const data = [
       j: 0,
       kind: 'lab',
       t: '9',
-      q: 'A faixa A inteira mede 1 m. Pinte metade dela e escreva o comprimento pintado. Você pode usar fração ou decimal. A unidade m já está indicada no campo.',
+      q: 'A faixa inteira mede 1 metro. Pinte até a metade. Quanto mede a parte pintada, em metros?',
       o: [],
       hint: null,
       lab: {
@@ -281,7 +297,7 @@ const data = [
         quantity: 24,
         representation: 'faixa',
       },
-      label: 'Seu valor em m',
+      label: 'Comprimento pintado, em metros',
       transfer: false,
     },
     {
@@ -289,7 +305,7 @@ const data = [
       j: 0,
       kind: 'lab',
       t: '9',
-      q: 'A faixa A inteira mede 1 m. Pinte metade dela e escreva o comprimento pintado. Você pode usar fração ou decimal. A unidade m já está indicada no campo.',
+      q: 'Esta faixa também mede 1 metro, com outra divisão. Pinte até a metade. Quanto mede a parte pintada, em metros?',
       o: [],
       hint: null,
       lab: {
@@ -302,7 +318,7 @@ const data = [
         quantity: 36,
         representation: 'faixa',
       },
-      label: 'Seu valor em m',
+      label: 'Comprimento pintado, em metros',
       transfer: true,
     },
     {
@@ -312,10 +328,11 @@ const data = [
       t: 'medidas-unidades',
       q: '4 metros correspondem a quantos centímetros?',
       o: [],
-      hint: null,
+      hint: '1 metro tem 100 centímetros. E 4 metros?',
       lab: null,
       label: null,
       transfer: false,
+      step: '4 × 100 = ?',
     },
     {
       i: 151,
@@ -324,10 +341,11 @@ const data = [
       t: 'medidas-unidades',
       q: '5 metros correspondem a quantos centímetros?',
       o: [],
-      hint: null,
+      hint: '1 metro tem 100 centímetros. E 5 metros?',
       lab: null,
       label: null,
       transfer: false,
+      step: '5 × 100 = ?',
     },
     {
       i: 152,
@@ -336,10 +354,11 @@ const data = [
       t: 'medidas-unidades',
       q: '6 metros correspondem a quantos centímetros?',
       o: [],
-      hint: null,
+      hint: '1 metro tem 100 centímetros. E 6 metros?',
       lab: null,
       label: null,
       transfer: false,
+      step: '6 × 100 = ?',
     },
     {
       i: 153,
@@ -348,17 +367,18 @@ const data = [
       t: 'medidas-unidades',
       q: '2 metros correspondem a quantos centímetros?',
       o: [],
-      hint: null,
+      hint: '1 metro tem 100 centímetros. E 2 metros?',
       lab: null,
       label: null,
       transfer: false,
+      step: '2 × 100 = ?',
     },
     {
       i: 10,
       j: 0,
       kind: 'lab',
       t: '10',
-      q: 'A barra inteira vale 100%. Escreva a porcentagem escolhida como fração ou decimal do inteiro. Procure uma fração equivalente mais simples.',
+      q: 'A barra inteira é 100%. Mude a porcentagem. Que fração do inteiro ficou marcada?',
       o: [],
       hint: null,
       lab: {
@@ -375,7 +395,7 @@ const data = [
         workers: 3,
         work: 24,
       },
-      label: 'Fração ou decimal do inteiro',
+      label: 'Fração do inteiro',
       transfer: false,
     },
     {
@@ -383,7 +403,7 @@ const data = [
       j: 0,
       kind: 'lab',
       t: '10',
-      q: 'A barra inteira vale 100%. Escreva a porcentagem escolhida como fração ou decimal do inteiro. Procure uma fração equivalente mais simples.',
+      q: 'Marque outra porcentagem nesta barra. Que fração do inteiro ela mostra?',
       o: [],
       hint: null,
       lab: {
@@ -400,7 +420,7 @@ const data = [
         workers: 4,
         work: 24,
       },
-      label: 'Fração ou decimal do inteiro',
+      label: 'Fração do inteiro',
       transfer: true,
     },
     {
@@ -410,10 +430,11 @@ const data = [
       t: 'porcentagem',
       q: 'Quanto é 25% de 80?',
       o: [],
-      hint: null,
+      hint: '25% é um quarto. Reparta 80 em 4 partes iguais.',
       lab: null,
       label: null,
       transfer: false,
+      step: '80 ÷ 4 = ?',
     },
     {
       i: 26,
@@ -422,10 +443,11 @@ const data = [
       t: 'porcentagem',
       q: 'Quanto é 25% de 100?',
       o: [],
-      hint: null,
+      hint: '25% é um quarto. Reparta 100 em 4 partes iguais.',
       lab: null,
       label: null,
       transfer: false,
+      step: '100 ÷ 4 = ?',
     },
     {
       i: 27,
@@ -434,10 +456,11 @@ const data = [
       t: 'porcentagem',
       q: 'Quanto é 25% de 120?',
       o: [],
-      hint: null,
+      hint: '25% é um quarto. Reparta 120 em 4 partes iguais.',
       lab: null,
       label: null,
       transfer: false,
+      step: '120 ÷ 4 = ?',
     },
     {
       i: 28,
@@ -446,10 +469,11 @@ const data = [
       t: 'porcentagem',
       q: 'Quanto é 25% de 40?',
       o: [],
-      hint: null,
+      hint: '25% é um quarto. Reparta 40 em 4 partes iguais.',
       lab: null,
       label: null,
       transfer: false,
+      step: '40 ÷ 4 = ?',
     },
     {
       i: 29,
@@ -458,10 +482,11 @@ const data = [
       t: 'proporcao',
       q: 'Para cada 4 peças claras há 5 escuras. Se há 8 claras, quantas escuras mantêm a razão?',
       o: [],
-      hint: null,
+      hint: 'De 4 para 8, as claras foram multiplicadas por quanto? Faça igual com as escuras.',
       lab: null,
       label: null,
       transfer: false,
+      step: '8 ÷ 4 = 2. Então 2 × 5 = ?',
     },
     {
       i: 30,
@@ -470,10 +495,11 @@ const data = [
       t: 'proporcao',
       q: 'Para cada 5 peças claras há 6 escuras. Se há 10 claras, quantas escuras mantêm a razão?',
       o: [],
-      hint: null,
+      hint: 'De 5 para 10, as claras foram multiplicadas por quanto? Faça igual com as escuras.',
       lab: null,
       label: null,
       transfer: false,
+      step: '10 ÷ 5 = 2. Então 2 × 6 = ?',
     },
     {
       i: 31,
@@ -482,10 +508,11 @@ const data = [
       t: 'proporcao',
       q: 'Para cada 6 peças claras há 3 escuras. Se há 12 claras, quantas escuras mantêm a razão?',
       o: [],
-      hint: null,
+      hint: 'De 6 para 12, as claras foram multiplicadas por quanto? Faça igual com as escuras.',
       lab: null,
       label: null,
       transfer: false,
+      step: '12 ÷ 6 = 2. Então 2 × 3 = ?',
     },
     {
       i: 32,
@@ -494,58 +521,63 @@ const data = [
       t: 'proporcao',
       q: 'Para cada 2 peças claras há 4 escuras. Se há 4 claras, quantas escuras mantêm a razão?',
       o: [],
-      hint: null,
+      hint: 'De 2 para 4, as claras foram multiplicadas por quanto? Faça igual com as escuras.',
       lab: null,
       label: null,
       transfer: false,
+      step: '4 ÷ 2 = 2. Então 2 × 4 = ?',
     },
     {
       i: 142,
       j: 0,
       kind: 'numeric',
       t: 'conjuntos',
-      q: 'Um grupo tem 9 participantes; 4 usam somente A e os demais somente B. Quantos usam B?',
+      q: 'Dedé chamou 9 amigos. 4 jogam xadrez e os outros jogam damas. Quantos jogam damas?',
       o: [],
-      hint: null,
+      hint: 'Tire do total quem está no primeiro grupo.',
       lab: null,
       label: null,
       transfer: false,
+      step: '9 − 4 = ?',
     },
     {
       i: 143,
       j: 0,
       kind: 'numeric',
       t: 'conjuntos',
-      q: 'Um grupo tem 11 participantes; 5 usam somente A e os demais somente B. Quantos usam B?',
+      q: 'Dedé chamou 11 amigos. 5 jogam basquete e os outros jogam vôlei. Quantos jogam vôlei?',
       o: [],
-      hint: null,
+      hint: 'Tire do total quem está no primeiro grupo.',
       lab: null,
       label: null,
       transfer: false,
+      step: '11 − 5 = ?',
     },
     {
       i: 144,
       j: 0,
       kind: 'numeric',
       t: 'conjuntos',
-      q: 'Um grupo tem 9 participantes; 6 usam somente A e os demais somente B. Quantos usam B?',
+      q: 'Dedé chamou 9 amigos. 6 jogam dominó e os outros jogam memória. Quantos jogam memória?',
       o: [],
-      hint: null,
+      hint: 'Tire do total quem está no primeiro grupo.',
       lab: null,
       label: null,
       transfer: false,
+      step: '9 − 6 = ?',
     },
     {
       i: 145,
       j: 0,
       kind: 'numeric',
       t: 'conjuntos',
-      q: 'Um grupo tem 6 participantes; 2 usam somente A e os demais somente B. Quantos usam B?',
+      q: 'Dedé chamou 6 amigos. 2 jogam pingue-pongue e os outros jogam peteca. Quantos jogam peteca?',
       o: [],
-      hint: null,
+      hint: 'Tire do total quem está no primeiro grupo.',
       lab: null,
       label: null,
       transfer: false,
+      step: '6 − 2 = ?',
     },
     {
       i: 146,
@@ -554,10 +586,11 @@ const data = [
       t: 'operacoes',
       q: 'Há 4 caixas com 5 peças em cada. Quantas peças há ao todo?',
       o: [],
-      hint: null,
+      hint: 'São 4 caixas, e cada uma tem 5 peças. Repita o 5 uma vez para cada caixa.',
       lab: null,
       label: null,
       transfer: false,
+      step: '4 × 5 = ?',
     },
     {
       i: 147,
@@ -566,10 +599,11 @@ const data = [
       t: 'operacoes',
       q: 'Há 5 caixas com 6 peças em cada. Quantas peças há ao todo?',
       o: [],
-      hint: null,
+      hint: 'São 5 caixas, e cada uma tem 6 peças. Repita o 6 uma vez para cada caixa.',
       lab: null,
       label: null,
       transfer: false,
+      step: '5 × 6 = ?',
     },
     {
       i: 148,
@@ -578,10 +612,11 @@ const data = [
       t: 'operacoes',
       q: 'Há 6 caixas com 3 peças em cada. Quantas peças há ao todo?',
       o: [],
-      hint: null,
+      hint: 'São 6 caixas, e cada uma tem 3 peças. Repita o 3 uma vez para cada caixa.',
       lab: null,
       label: null,
       transfer: false,
+      step: '6 × 3 = ?',
     },
     {
       i: 149,
@@ -590,10 +625,11 @@ const data = [
       t: 'operacoes',
       q: 'Há 2 caixas com 4 peças em cada. Quantas peças há ao todo?',
       o: [],
-      hint: null,
+      hint: 'São 2 caixas, e cada uma tem 4 peças. Repita o 4 uma vez para cada caixa.',
       lab: null,
       label: null,
       transfer: false,
+      step: '2 × 4 = ?',
     },
     {
       i: 81,
@@ -602,10 +638,11 @@ const data = [
       t: 'contagem',
       q: 'Há 4 símbolos e 5 molduras. Cada símbolo pode usar qualquer moldura. Quantos pares diferentes existem?',
       o: [],
-      hint: null,
+      hint: 'Escolha um símbolo. Com quantas molduras ele combina? Repita para cada símbolo.',
       lab: null,
       label: null,
       transfer: false,
+      step: 'Cada símbolo combina com 5 molduras: 4 × 5 = ?',
     },
     {
       i: 82,
@@ -614,10 +651,11 @@ const data = [
       t: 'contagem',
       q: 'Há 5 símbolos e 6 molduras. Cada símbolo pode usar qualquer moldura. Quantos pares diferentes existem?',
       o: [],
-      hint: null,
+      hint: 'Escolha um símbolo. Com quantas molduras ele combina? Repita para cada símbolo.',
       lab: null,
       label: null,
       transfer: false,
+      step: 'Cada símbolo combina com 6 molduras: 5 × 6 = ?',
     },
     {
       i: 83,
@@ -626,10 +664,11 @@ const data = [
       t: 'contagem',
       q: 'Há 6 símbolos e 3 molduras. Cada símbolo pode usar qualquer moldura. Quantos pares diferentes existem?',
       o: [],
-      hint: null,
+      hint: 'Escolha um símbolo. Com quantas molduras ele combina? Repita para cada símbolo.',
       lab: null,
       label: null,
       transfer: false,
+      step: 'Cada símbolo combina com 3 molduras: 6 × 3 = ?',
     },
     {
       i: 84,
@@ -638,10 +677,11 @@ const data = [
       t: 'contagem',
       q: 'Há 2 símbolos e 4 molduras. Cada símbolo pode usar qualquer moldura. Quantos pares diferentes existem?',
       o: [],
-      hint: null,
+      hint: 'Escolha um símbolo. Com quantas molduras ele combina? Repita para cada símbolo.',
       lab: null,
       label: null,
       transfer: false,
+      step: 'Cada símbolo combina com 4 molduras: 2 × 4 = ?',
     },
     {
       i: 122,
@@ -650,10 +690,11 @@ const data = [
       t: 'decimal',
       q: 'Um número tem 4 centenas, 5 dezenas e 2 unidades. Qual é ele?',
       o: [],
-      hint: null,
+      hint: '4 centenas valem 400. 5 dezenas valem 50. Junte tudo.',
       lab: null,
       label: null,
       transfer: false,
+      step: '400 + 50 + 2 = ?',
     },
     {
       i: 123,
@@ -662,10 +703,11 @@ const data = [
       t: 'decimal',
       q: 'Um número tem 5 centenas, 6 dezenas e 2 unidades. Qual é ele?',
       o: [],
-      hint: null,
+      hint: '5 centenas valem 500. 6 dezenas valem 60. Junte tudo.',
       lab: null,
       label: null,
       transfer: false,
+      step: '500 + 60 + 2 = ?',
     },
     {
       i: 124,
@@ -674,10 +716,11 @@ const data = [
       t: 'decimal',
       q: 'Um número tem 6 centenas, 3 dezenas e 2 unidades. Qual é ele?',
       o: [],
-      hint: null,
+      hint: '6 centenas valem 600. 3 dezenas valem 30. Junte tudo.',
       lab: null,
       label: null,
       transfer: false,
+      step: '600 + 30 + 2 = ?',
     },
     {
       i: 125,
@@ -686,10 +729,11 @@ const data = [
       t: 'decimal',
       q: 'Um número tem 2 centenas, 4 dezenas e 2 unidades. Qual é ele?',
       o: [],
-      hint: null,
+      hint: '2 centenas valem 200. 4 dezenas valem 40. Junte tudo.',
       lab: null,
       label: null,
       transfer: false,
+      step: '200 + 40 + 2 = ?',
     },
     {
       i: 158,
@@ -698,10 +742,11 @@ const data = [
       t: 'extremos',
       q: 'Qual é o maior número de três algarismos formado usando 0, 4 e 5 uma única vez?',
       o: [],
-      hint: null,
+      hint: 'A casa das centenas vale mais. Qual algarismo deve ir para lá?',
       lab: null,
       label: null,
       transfer: false,
+      step: 'Centena: 5. Agora ponha o maior dos que sobraram na dezena.',
     },
     {
       i: 159,
@@ -710,10 +755,11 @@ const data = [
       t: 'extremos',
       q: 'Qual é o maior número de três algarismos formado usando 0, 5 e 6 uma única vez?',
       o: [],
-      hint: null,
+      hint: 'A casa das centenas vale mais. Qual algarismo deve ir para lá?',
       lab: null,
       label: null,
       transfer: false,
+      step: 'Centena: 6. Agora ponha o maior dos que sobraram na dezena.',
     },
     {
       i: 160,
@@ -722,10 +768,11 @@ const data = [
       t: 'extremos',
       q: 'Qual é o maior número de três algarismos formado usando 0, 6 e 7 uma única vez?',
       o: [],
-      hint: null,
+      hint: 'A casa das centenas vale mais. Qual algarismo deve ir para lá?',
       lab: null,
       label: null,
       transfer: false,
+      step: 'Centena: 7. Agora ponha o maior dos que sobraram na dezena.',
     },
     {
       i: 161,
@@ -734,10 +781,11 @@ const data = [
       t: 'extremos',
       q: 'Qual é o maior número de três algarismos formado usando 0, 2 e 3 uma única vez?',
       o: [],
-      hint: null,
+      hint: 'A casa das centenas vale mais. Qual algarismo deve ir para lá?',
       lab: null,
       label: null,
       transfer: false,
+      step: 'Centena: 3. Agora ponha o maior dos que sobraram na dezena.',
     },
     {
       i: 98,
@@ -746,10 +794,11 @@ const data = [
       t: 'trocas-posicionais',
       q: 'Calcule 1247+2358, mostrando as trocas entre ordens.',
       o: [],
-      hint: null,
+      hint: 'Comece pelas unidades. Se passar de 9, troque 10 unidades por 1 dezena.',
       lab: null,
       label: null,
       transfer: false,
+      step: 'Unidades: 7 + 8 = 15. Fica 5 e passa 1 dezena. Dezenas: 4 + 5 + 1 = ?',
     },
     {
       i: 99,
@@ -758,10 +807,11 @@ const data = [
       t: 'trocas-posicionais',
       q: 'Calcule 1257+2368, mostrando as trocas entre ordens.',
       o: [],
-      hint: null,
+      hint: 'Comece pelas unidades. Se passar de 9, troque 10 unidades por 1 dezena.',
       lab: null,
       label: null,
       transfer: false,
+      step: 'Unidades: 7 + 8 = 15. Fica 5 e passa 1 dezena. Dezenas: 5 + 6 + 1 = ?',
     },
     {
       i: 100,
@@ -770,10 +820,11 @@ const data = [
       t: 'trocas-posicionais',
       q: 'Calcule 1267+2338, mostrando as trocas entre ordens.',
       o: [],
-      hint: null,
+      hint: 'Comece pelas unidades. Se passar de 9, troque 10 unidades por 1 dezena.',
       lab: null,
       label: null,
       transfer: false,
+      step: 'Unidades: 7 + 8 = 15. Fica 5 e passa 1 dezena. Dezenas: 6 + 3 + 1 = ?',
     },
     {
       i: 101,
@@ -782,10 +833,11 @@ const data = [
       t: 'trocas-posicionais',
       q: 'Calcule 1227+2348, mostrando as trocas entre ordens.',
       o: [],
-      hint: null,
+      hint: 'Comece pelas unidades. Se passar de 9, troque 10 unidades por 1 dezena.',
       lab: null,
       label: null,
       transfer: false,
+      step: 'Unidades: 7 + 8 = 15. Fica 5 e passa 1 dezena. Dezenas: 2 + 4 + 1 = ?',
     },
     {
       i: 102,
@@ -794,10 +846,11 @@ const data = [
       t: 'multiplicar-decompor',
       q: 'Calcule 24×15 decompondo o segundo fator em 10+5.',
       o: [],
-      hint: null,
+      hint: 'Separe o 15 em 10 + 5. Multiplique 24 por cada parte e some.',
       lab: null,
       label: null,
       transfer: false,
+      step: '24 × 10 = 240 e 24 × 5 = 120. Agora some: 240 + 120 = ?',
     },
     {
       i: 103,
@@ -806,10 +859,11 @@ const data = [
       t: 'multiplicar-decompor',
       q: 'Calcule 25×16 decompondo o segundo fator em 10+6.',
       o: [],
-      hint: null,
+      hint: 'Separe o 16 em 10 + 6. Multiplique 25 por cada parte e some.',
       lab: null,
       label: null,
       transfer: false,
+      step: '25 × 10 = 250 e 25 × 6 = 150. Agora some: 250 + 150 = ?',
     },
     {
       i: 104,
@@ -818,10 +872,11 @@ const data = [
       t: 'multiplicar-decompor',
       q: 'Calcule 26×13 decompondo o segundo fator em 10+3.',
       o: [],
-      hint: null,
+      hint: 'Separe o 13 em 10 + 3. Multiplique 26 por cada parte e some.',
       lab: null,
       label: null,
       transfer: false,
+      step: '26 × 10 = 260 e 26 × 3 = 78. Agora some: 260 + 78 = ?',
     },
     {
       i: 105,
@@ -830,10 +885,11 @@ const data = [
       t: 'multiplicar-decompor',
       q: 'Calcule 22×14 decompondo o segundo fator em 10+4.',
       o: [],
-      hint: null,
+      hint: 'Separe o 14 em 10 + 4. Multiplique 22 por cada parte e some.',
       lab: null,
       label: null,
       transfer: false,
+      step: '22 × 10 = 220 e 22 × 4 = 88. Agora some: 220 + 88 = ?',
     },
     {
       i: 106,
@@ -842,10 +898,11 @@ const data = [
       t: 'divisao-euclidiana',
       q: 'Qual é o quociente inteiro de 1085 dividido por 7?',
       o: [],
-      hint: null,
+      hint: 'Quantos grupos de 7 cabem em 1085? Comece com 100 grupos, que são 700.',
       lab: null,
       label: null,
       transfer: false,
+      step: '150 grupos de 7 são 1050. Sobram 35. Quantos 7 ainda cabem em 35?',
     },
     {
       i: 107,
@@ -854,10 +911,11 @@ const data = [
       t: 'divisao-euclidiana',
       q: 'Qual é o quociente inteiro de 1106 dividido por 7?',
       o: [],
-      hint: null,
+      hint: 'Quantos grupos de 7 cabem em 1106? Comece com 100 grupos, que são 700.',
       lab: null,
       label: null,
       transfer: false,
+      step: '150 grupos de 7 são 1050. Sobram 56. Quantos 7 ainda cabem em 56?',
     },
     {
       i: 108,
@@ -866,10 +924,11 @@ const data = [
       t: 'divisao-euclidiana',
       q: 'Qual é o quociente inteiro de 1123 dividido por 7?',
       o: [],
-      hint: null,
+      hint: 'Quantos grupos de 7 cabem em 1123? Comece com 100 grupos, que são 700.',
       lab: null,
       label: null,
       transfer: false,
+      step: '150 grupos de 7 são 1050. Sobram 73. Quantos 7 ainda cabem em 73?',
     },
     {
       i: 109,
@@ -878,10 +937,11 @@ const data = [
       t: 'divisao-euclidiana',
       q: 'Qual é o quociente inteiro de 1044 dividido por 7?',
       o: [],
-      hint: null,
+      hint: 'Quantos grupos de 7 cabem em 1044? Comece com 100 grupos, que são 700.',
       lab: null,
       label: null,
       transfer: false,
+      step: '140 grupos de 7 são 980. Sobram 64. Quantos 7 ainda cabem em 64?',
     },
     {
       i: 45,
@@ -890,10 +950,11 @@ const data = [
       t: 'divisibilidade',
       q: 'Dividindo 21 por 5, qual é o resto?',
       o: [],
-      hint: null,
+      hint: 'Forme grupos de 5 até não dar mais. Quantas sobram?',
       lab: null,
       label: null,
       transfer: false,
+      step: '5 × 4 = 20. De 20 até 21 faltam quantos?',
     },
     {
       i: 46,
@@ -902,10 +963,11 @@ const data = [
       t: 'divisibilidade',
       q: 'Dividindo 31 por 6, qual é o resto?',
       o: [],
-      hint: null,
+      hint: 'Forme grupos de 6 até não dar mais. Quantas sobram?',
       lab: null,
       label: null,
       transfer: false,
+      step: '6 × 5 = 30. De 30 até 31 faltam quantos?',
     },
     {
       i: 47,
@@ -914,10 +976,11 @@ const data = [
       t: 'divisibilidade',
       q: 'Dividindo 19 por 3, qual é o resto?',
       o: [],
-      hint: null,
+      hint: 'Forme grupos de 3 até não dar mais. Quantas sobram?',
       lab: null,
       label: null,
       transfer: false,
+      step: '3 × 6 = 18. De 18 até 19 faltam quantos?',
     },
     {
       i: 48,
@@ -926,10 +989,11 @@ const data = [
       t: 'divisibilidade',
       q: 'Dividindo 9 por 4, qual é o resto?',
       o: [],
-      hint: null,
+      hint: 'Forme grupos de 4 até não dar mais. Quantas sobram?',
       lab: null,
       label: null,
       transfer: false,
+      step: '4 × 2 = 8. De 8 até 9 faltam quantos?',
     },
     {
       i: 53,
@@ -938,10 +1002,11 @@ const data = [
       t: 'paridade',
       q: 'Qual é o resto de 13 na divisão por 2?',
       o: [],
-      hint: null,
+      hint: 'Forme pares com 13 peças. Sobra alguma sem par?',
       lab: null,
       label: null,
       transfer: false,
+      step: '6 pares usam 12 peças. De 12 até 13 falta quanto?',
     },
     {
       i: 54,
@@ -950,10 +1015,11 @@ const data = [
       t: 'paridade',
       q: 'Qual é o resto de 15 na divisão por 2?',
       o: [],
-      hint: null,
+      hint: 'Forme pares com 15 peças. Sobra alguma sem par?',
       lab: null,
       label: null,
       transfer: false,
+      step: '7 pares usam 14 peças. De 14 até 15 falta quanto?',
     },
     {
       i: 55,
@@ -962,10 +1028,11 @@ const data = [
       t: 'paridade',
       q: 'Qual é o resto de 17 na divisão por 2?',
       o: [],
-      hint: null,
+      hint: 'Forme pares com 17 peças. Sobra alguma sem par?',
       lab: null,
       label: null,
       transfer: false,
+      step: '8 pares usam 16 peças. De 16 até 17 falta quanto?',
     },
     {
       i: 56,
@@ -974,17 +1041,18 @@ const data = [
       t: 'paridade',
       q: 'Qual é o resto de 9 na divisão por 2?',
       o: [],
-      hint: null,
+      hint: 'Forme pares com 9 peças. Sobra alguma sem par?',
       lab: null,
       label: null,
       transfer: false,
+      step: '4 pares usam 8 peças. De 8 até 9 falta quanto?',
     },
     {
       i: 18,
       j: 0,
       kind: 'lab',
       t: '18',
-      q: 'Distribua os objetos em pares. A quantidade atual n é par ou ímpar? Veja se sobra um objeto sem par.',
+      q: 'Forme pares até não dar mais. A quantidade de peças é par ou ímpar?',
       o: [],
       hint: null,
       lab: {
@@ -1000,7 +1068,7 @@ const data = [
         remainderA: 3,
         remainderB: 1,
       },
-      label: 'Sua resposta',
+      label: 'A quantidade é',
       transfer: false,
     },
     {
@@ -1008,7 +1076,7 @@ const data = [
       j: 0,
       kind: 'lab',
       t: '18',
-      q: 'Distribua os objetos em pares. A quantidade atual n é par ou ímpar? Veja se sobra um objeto sem par.',
+      q: 'Agora a quantidade mudou. Forme pares até não dar mais. A quantidade de peças é par ou ímpar?',
       o: [],
       hint: null,
       lab: {
@@ -1024,7 +1092,7 @@ const data = [
         remainderA: 3,
         remainderB: 1,
       },
-      label: 'Sua resposta',
+      label: 'A quantidade é',
       transfer: true,
     },
     {
@@ -1032,13 +1100,26 @@ const data = [
       j: 0,
       kind: 'justification',
       t: 'invariante',
-      q: 'Uma operação retira duas peças de uma coleção. A paridade da quantidade muda?',
+      q: 'Tirar duas peças de uma coleção muda se a quantidade é par ou ímpar? Conte por quê.',
       o: [],
-      e: 'Não. Subtrair dois conserva o resto na divisão por dois.',
-      hint: null,
+      e: 'Não muda. 7 é ímpar e 7 − 2 = 5 também é ímpar. 8 é par e 8 − 2 = 6 também é par. Sai um par inteiro, então a peça que sobrava continua sobrando.',
+      hint: 'Escolha uma quantidade ímpar, como 7. Tire duas peças e veja se ficou par ou ímpar.',
       lab: null,
       label: null,
       transfer: false,
+      step: '7 − 2 = 5. Agora teste com uma quantidade par, como 8.',
+      rubric: [
+        'Testei com uma quantidade par e com uma ímpar.',
+        'Contei por que tirar duas peças não muda.',
+      ],
+      ask: {
+        q: 'Havia 11 peças. Saíram 2. A quantidade que ficou é par ou ímpar?',
+        o: ['Par', 'Ímpar'],
+        a: 'Ímpar',
+        r: { Par: '11 − 2 = 9. Forme pares com 9 peças: sobra uma?' },
+        e: '11 − 2 = 9, que é ímpar como o 11.',
+        h: 'Faça 11 − 2. Depois forme pares com o que ficou.',
+      },
     },
     {
       i: 49,
@@ -1047,10 +1128,11 @@ const data = [
       t: 'mdc',
       q: 'Qual é o máximo divisor comum de 24 e 36?',
       o: [],
-      hint: null,
+      hint: 'Liste os números que dividem 24 sem sobra. Quais deles também dividem 36?',
       lab: null,
       label: null,
       transfer: false,
+      step: '1, 2, 3, 4, 6, 8, 12, 24 dividem 24. Teste cada um em 36, começando pelo maior.',
     },
     {
       i: 50,
@@ -1059,10 +1141,11 @@ const data = [
       t: 'mdc',
       q: 'Qual é o máximo divisor comum de 30 e 45?',
       o: [],
-      hint: null,
+      hint: 'Liste os números que dividem 30 sem sobra. Quais deles também dividem 45?',
       lab: null,
       label: null,
       transfer: false,
+      step: '1, 2, 3, 5, 6, 10, 15, 30 dividem 30. Teste cada um em 45, começando pelo maior.',
     },
     {
       i: 51,
@@ -1071,10 +1154,11 @@ const data = [
       t: 'mdc',
       q: 'Qual é o máximo divisor comum de 36 e 54?',
       o: [],
-      hint: null,
+      hint: 'Liste os números que dividem 36 sem sobra. Quais deles também dividem 54?',
       lab: null,
       label: null,
       transfer: false,
+      step: '1, 2, 3, 4, 6, 9, 12, 18, 36 dividem 36. Teste cada um em 54, começando pelo maior.',
     },
     {
       i: 52,
@@ -1083,58 +1167,63 @@ const data = [
       t: 'mdc',
       q: 'Qual é o máximo divisor comum de 12 e 18?',
       o: [],
-      hint: null,
+      hint: 'Liste os números que dividem 12 sem sobra. Quais deles também dividem 18?',
       lab: null,
       label: null,
       transfer: false,
+      step: '1, 2, 3, 4, 6, 12 dividem 12. Teste cada um em 18, começando pelo maior.',
     },
     {
       i: 57,
       j: 0,
       kind: 'numeric',
       t: 'gavetas',
-      q: 'Você distribui 5 peças em 4 caixas. Qual é a menor quantidade que alguma caixa certamente terá, ou mais?',
+      q: 'Você guarda 5 peças em 4 caixas, do jeito que quiser. Uma das caixas sempre fica com pelo menos quantas peças?',
       o: [],
-      hint: null,
+      hint: 'Tente deixar todas as caixas com o menor número de peças. Ponha uma em cada.',
       lab: null,
       label: null,
       transfer: false,
+      step: 'Com 1 em cada caixa, cabem só 4 peças. Para onde vai a peça 5?',
     },
     {
       i: 58,
       j: 0,
       kind: 'numeric',
       t: 'gavetas',
-      q: 'Você distribui 6 peças em 5 caixas. Qual é a menor quantidade que alguma caixa certamente terá, ou mais?',
+      q: 'Você guarda 6 peças em 5 caixas, do jeito que quiser. Uma das caixas sempre fica com pelo menos quantas peças?',
       o: [],
-      hint: null,
+      hint: 'Tente deixar todas as caixas com o menor número de peças. Ponha uma em cada.',
       lab: null,
       label: null,
       transfer: false,
+      step: 'Com 1 em cada caixa, cabem só 5 peças. Para onde vai a peça 6?',
     },
     {
       i: 59,
       j: 0,
       kind: 'numeric',
       t: 'gavetas',
-      q: 'Você distribui 7 peças em 6 caixas. Qual é a menor quantidade que alguma caixa certamente terá, ou mais?',
+      q: 'Você guarda 7 peças em 6 caixas, do jeito que quiser. Uma das caixas sempre fica com pelo menos quantas peças?',
       o: [],
-      hint: null,
+      hint: 'Tente deixar todas as caixas com o menor número de peças. Ponha uma em cada.',
       lab: null,
       label: null,
       transfer: false,
+      step: 'Com 1 em cada caixa, cabem só 6 peças. Para onde vai a peça 7?',
     },
     {
       i: 60,
       j: 0,
       kind: 'numeric',
       t: 'gavetas',
-      q: 'Você distribui 3 peças em 2 caixas. Qual é a menor quantidade que alguma caixa certamente terá, ou mais?',
+      q: 'Você guarda 3 peças em 2 caixas, do jeito que quiser. Uma das caixas sempre fica com pelo menos quantas peças?',
       o: [],
-      hint: null,
+      hint: 'Tente deixar todas as caixas com o menor número de peças. Ponha uma em cada.',
       lab: null,
       label: null,
       transfer: false,
+      step: 'Com 1 em cada caixa, cabem só 2 peças. Para onde vai a peça 3?',
     },
     {
       i: 134,
@@ -1143,10 +1232,11 @@ const data = [
       t: 'ciclo',
       q: 'A sequência começa em 4 e aumenta sempre de 3 em 3. Qual é o quarto termo?',
       o: [],
-      hint: null,
+      hint: 'O primeiro número é 4. Dele até o quarto são quantos aumentos?',
       lab: null,
       label: null,
       transfer: false,
+      step: 'São 3 aumentos de 3: 4 + 3 × 3 = ?',
     },
     {
       i: 135,
@@ -1155,10 +1245,11 @@ const data = [
       t: 'ciclo',
       q: 'A sequência começa em 5 e aumenta sempre de 3 em 3. Qual é o quarto termo?',
       o: [],
-      hint: null,
+      hint: 'O primeiro número é 5. Dele até o quarto são quantos aumentos?',
       lab: null,
       label: null,
       transfer: false,
+      step: 'São 3 aumentos de 3: 5 + 3 × 3 = ?',
     },
     {
       i: 136,
@@ -1167,10 +1258,11 @@ const data = [
       t: 'ciclo',
       q: 'A sequência começa em 6 e aumenta sempre de 3 em 3. Qual é o quarto termo?',
       o: [],
-      hint: null,
+      hint: 'O primeiro número é 6. Dele até o quarto são quantos aumentos?',
       lab: null,
       label: null,
       transfer: false,
+      step: 'São 3 aumentos de 3: 6 + 3 × 3 = ?',
     },
     {
       i: 137,
@@ -1179,10 +1271,11 @@ const data = [
       t: 'ciclo',
       q: 'A sequência começa em 2 e aumenta sempre de 3 em 3. Qual é o quarto termo?',
       o: [],
-      hint: null,
+      hint: 'O primeiro número é 2. Dele até o quarto são quantos aumentos?',
       lab: null,
       label: null,
       transfer: false,
+      step: 'São 3 aumentos de 3: 2 + 3 × 3 = ?',
     },
     {
       i: 154,
@@ -1191,10 +1284,11 @@ const data = [
       t: 'calendario',
       q: 'Hoje é segunda-feira. Que dia da semana será daqui a 30 dias?',
       o: ['Segunda-feira', 'Terça-feira', 'Quarta-feira', 'Quinta-feira', 'Sexta-feira'],
-      hint: 'A cada 7 dias, o dia da semana se repete. Quantas semanas inteiras cabem em 30 dias? Quantos dias sobram?',
+      hint: 'A cada 7 dias, o dia da semana se repete. Quantos dias sobram depois das semanas inteiras?',
       lab: null,
       label: null,
       transfer: false,
+      step: '30 = 7 × 4 + 2. Conte 2 dias a partir de hoje.',
     },
     {
       i: 155,
@@ -1203,10 +1297,11 @@ const data = [
       t: 'calendario',
       q: 'Hoje é segunda-feira. Que dia da semana será daqui a 40 dias?',
       o: ['Segunda-feira', 'Quinta-feira', 'Sexta-feira', 'Sábado', 'Domingo'],
-      hint: 'A cada 7 dias, o dia da semana se repete. Quantas semanas inteiras cabem em 40 dias? Quantos dias sobram?',
+      hint: 'A cada 7 dias, o dia da semana se repete. Quantos dias sobram depois das semanas inteiras?',
       lab: null,
       label: null,
       transfer: false,
+      step: '40 = 7 × 5 + 5. Conte 5 dias a partir de hoje.',
     },
     {
       i: 156,
@@ -1215,10 +1310,11 @@ const data = [
       t: 'calendario',
       q: 'Hoje é segunda-feira. Que dia da semana será daqui a 45 dias?',
       o: ['Segunda-feira', 'Quarta-feira', 'Quinta-feira', 'Sexta-feira', 'Domingo'],
-      hint: 'A cada 7 dias, o dia da semana se repete. Quantas semanas inteiras cabem em 45 dias? Quantos dias sobram?',
+      hint: 'A cada 7 dias, o dia da semana se repete. Quantos dias sobram depois das semanas inteiras?',
       lab: null,
       label: null,
       transfer: false,
+      step: '45 = 7 × 6 + 3. Conte 3 dias a partir de hoje.',
     },
     {
       i: 157,
@@ -1227,10 +1323,11 @@ const data = [
       t: 'calendario',
       q: 'Hoje é terça-feira. Que dia da semana será daqui a 38 dias?',
       o: ['Terça-feira', 'Quinta-feira', 'Sexta-feira', 'Sábado', 'Domingo'],
-      hint: 'A cada 7 dias, o dia da semana se repete. Quantas semanas inteiras cabem em 38 dias? Quantos dias sobram?',
+      hint: 'A cada 7 dias, o dia da semana se repete. Quantos dias sobram depois das semanas inteiras?',
       lab: null,
       label: null,
       transfer: false,
+      step: '38 = 7 × 5 + 3. Conte 3 dias a partir de hoje.',
     },
     {
       i: 65,
@@ -1239,10 +1336,11 @@ const data = [
       t: 'potencias',
       q: 'Quanto vale 2 elevado a 4?',
       o: [],
-      hint: null,
+      hint: '2 elevado a 4 é 2 × 2 × 2 × 2. Multiplique dois por vez.',
       lab: null,
       label: null,
       transfer: false,
+      step: '2 elevado a 3 é 8. Dobre: 2 × 8 = ?',
     },
     {
       i: 66,
@@ -1251,10 +1349,11 @@ const data = [
       t: 'potencias',
       q: 'Quanto vale 2 elevado a 5?',
       o: [],
-      hint: null,
+      hint: '2 elevado a 5 é 2 × 2 × 2 × 2 × 2. Multiplique dois por vez.',
       lab: null,
       label: null,
       transfer: false,
+      step: '2 elevado a 4 é 16. Dobre: 2 × 16 = ?',
     },
     {
       i: 67,
@@ -1263,10 +1362,11 @@ const data = [
       t: 'potencias',
       q: 'Quanto vale 2 elevado a 6?',
       o: [],
-      hint: null,
+      hint: '2 elevado a 6 é 2 × 2 × 2 × 2 × 2 × 2. Multiplique dois por vez.',
       lab: null,
       label: null,
       transfer: false,
+      step: '2 elevado a 5 é 32. Dobre: 2 × 32 = ?',
     },
     {
       i: 68,
@@ -1275,10 +1375,11 @@ const data = [
       t: 'potencias',
       q: 'Quanto vale 2 elevado a 2?',
       o: [],
-      hint: null,
+      hint: '2 elevado a 2 é 2 × 2. Multiplique dois por vez.',
       lab: null,
       label: null,
       transfer: false,
+      step: '2 × 2 = ?',
     },
     {
       i: 4,
@@ -1287,10 +1388,11 @@ const data = [
       t: '4',
       q: 'Uma sequência começa em 4 e aumenta sempre 3. Qual é o quinto termo?',
       o: ['16', '19', '15'],
-      hint: 'Aplicando a esta questão: Conte aumentos, não apenas posições.',
+      hint: 'O primeiro número é 4. Do primeiro ao quinto são quantos aumentos?',
       lab: null,
       label: null,
       transfer: false,
+      step: 'São 4 aumentos de 3: 4 + 4 × 3 = ?',
     },
     {
       i: 4,
@@ -1299,10 +1401,11 @@ const data = [
       t: '4',
       q: 'Uma máquina dobra o número recebido. Que número produz ao receber 13?',
       o: ['26', '15', '169'],
-      hint: 'Aplicando a esta questão: Duas cópias da mesma quantidade.',
+      hint: 'Dobrar é juntar duas vezes a mesma quantidade.',
       lab: null,
       label: null,
       transfer: false,
+      step: '2 × 13 = ?',
     },
     {
       i: 4,
@@ -1311,10 +1414,11 @@ const data = [
       t: '4',
       q: 'A sequência repete azul, verde, amarelo. Qual cor ocupa a posição 8, começando em 1?',
       o: ['Verde', 'Amarelo', 'Azul'],
-      hint: 'Aplicando a esta questão: Separe as oito posições em ciclos de três.',
+      hint: 'As cores se repetem de 3 em 3. Separe as 8 posições em grupos de 3.',
       lab: null,
       label: null,
       transfer: false,
+      step: 'Dois grupos completos usam 6 posições. Conte da 7 até a 8: azul, ...',
     },
     {
       i: 4,
@@ -1323,10 +1427,11 @@ const data = [
       t: '4',
       q: 'Com palitos, uma fila de quadrados compartilha lados: 1 quadrado usa 4; cada novo acrescenta 3. Quantos palitos usam 5 quadrados?',
       o: ['20', '15', '16'],
-      hint: 'Aplicando a esta questão: O primeiro quadrado tem uma regra inicial diferente.',
+      hint: 'O primeiro quadrado usa 4 palitos. Cada quadrado novo usa um lado do vizinho.',
       lab: null,
       label: null,
       transfer: false,
+      step: 'O primeiro usa 4. Os outros 4 quadrados usam 3 cada: 4 + 4 × 3 = ?',
     },
     {
       i: 4,
@@ -1335,10 +1440,11 @@ const data = [
       t: '4',
       q: 'Uma sequência começa em 2 e dobra a cada passo. Qual é o quarto termo?',
       o: ['16', '8', '32'],
-      hint: 'Aplicando a esta questão: Escreva cada termo para acompanhar a posição.',
+      hint: 'Escreva os números um por um, sempre dobrando. O primeiro é 2.',
       lab: null,
       label: null,
       transfer: false,
+      step: '2, 4, 8, ... Dobre mais uma vez.',
     },
     {
       i: 4,
@@ -1347,17 +1453,18 @@ const data = [
       t: '4',
       q: 'Uma máquina soma 5 ao número recebido. Sua saída foi 17. Qual era a entrada?',
       o: ['22', '85', '12'],
-      hint: 'Aplicando a esta questão: Qual operação desfaz somar cinco?',
+      hint: 'A máquina somou 5 e saiu 17. O que desfaz “somar 5”?',
       lab: null,
       label: null,
       transfer: false,
+      step: '17 − 5 = ?',
     },
     {
       i: 17,
       j: 0,
       kind: 'lab',
       t: '17',
-      q: 'Comece com a quantidade indicada e faça sempre a mesma mudança. Qual quantidade aparece na posição escolhida? A primeira posição mostra o começo; para chegar à segunda, faça uma mudança.',
+      q: 'A sequência começa em 2 e soma 2 a cada posição. Escolha outra posição. Que número fica nela?',
       o: [],
       hint: null,
       lab: {
@@ -1372,7 +1479,7 @@ const data = [
         multiplyFirst: false,
         showSum: false,
       },
-      label: 'Sua resposta',
+      label: 'Número dessa posição',
       transfer: false,
     },
     {
@@ -1380,7 +1487,7 @@ const data = [
       j: 0,
       kind: 'lab',
       t: '17',
-      q: 'Comece com a quantidade indicada e faça sempre a mesma mudança. Qual quantidade aparece na posição escolhida? A primeira posição mostra o começo; para chegar à segunda, faça uma mudança.',
+      q: 'Agora a sequência começa em 3 e soma 3. Escolha outra posição. Que número fica nela?',
       o: [],
       hint: null,
       lab: {
@@ -1395,7 +1502,7 @@ const data = [
         multiplyFirst: true,
         showSum: false,
       },
-      label: 'Sua resposta',
+      label: 'Número dessa posição',
       transfer: true,
     },
     {
@@ -1405,10 +1512,11 @@ const data = [
       t: 'igualdade',
       q: '4+□=9. Qual é o número escondido?',
       o: [],
-      hint: null,
+      hint: 'Tire 4 dos dois pratos da balança. O que sobra no outro?',
       lab: null,
       label: null,
       transfer: false,
+      step: '9 − 4 = ?',
     },
     {
       i: 127,
@@ -1417,10 +1525,11 @@ const data = [
       t: 'igualdade',
       q: '5+□=11. Qual é o número escondido?',
       o: [],
-      hint: null,
+      hint: 'Tire 5 dos dois pratos da balança. O que sobra no outro?',
       lab: null,
       label: null,
       transfer: false,
+      step: '11 − 5 = ?',
     },
     {
       i: 128,
@@ -1429,10 +1538,11 @@ const data = [
       t: 'igualdade',
       q: '6+□=9. Qual é o número escondido?',
       o: [],
-      hint: null,
+      hint: 'Tire 6 dos dois pratos da balança. O que sobra no outro?',
       lab: null,
       label: null,
       transfer: false,
+      step: '9 − 6 = ?',
     },
     {
       i: 129,
@@ -1441,10 +1551,11 @@ const data = [
       t: 'igualdade',
       q: '2+□=6. Qual é o número escondido?',
       o: [],
-      hint: null,
+      hint: 'Tire 2 dos dois pratos da balança. O que sobra no outro?',
       lab: null,
       label: null,
       transfer: false,
+      step: '6 − 2 = ?',
     },
     {
       i: 61,
@@ -1453,10 +1564,11 @@ const data = [
       t: 'equacao',
       q: 'Resolva 3x+4=19.',
       o: [],
-      hint: null,
+      hint: '3x quer dizer 3 vezes x. Tire 4 dos dois lados da balança.',
       lab: null,
       label: null,
       transfer: false,
+      step: '19 − 4 = 15. Então 3x = 15. Divida por 3.',
     },
     {
       i: 62,
@@ -1465,10 +1577,11 @@ const data = [
       t: 'equacao',
       q: 'Resolva 3x+5=23.',
       o: [],
-      hint: null,
+      hint: '3x quer dizer 3 vezes x. Tire 5 dos dois lados da balança.',
       lab: null,
       label: null,
       transfer: false,
+      step: '23 − 5 = 18. Então 3x = 18. Divida por 3.',
     },
     {
       i: 63,
@@ -1477,10 +1590,11 @@ const data = [
       t: 'equacao',
       q: 'Resolva 3x+6=15.',
       o: [],
-      hint: null,
+      hint: '3x quer dizer 3 vezes x. Tire 6 dos dois lados da balança.',
       lab: null,
       label: null,
       transfer: false,
+      step: '15 − 6 = 9. Então 3x = 9. Divida por 3.',
     },
     {
       i: 64,
@@ -1489,10 +1603,11 @@ const data = [
       t: 'equacao',
       q: 'Resolva 3x+2=14.',
       o: [],
-      hint: null,
+      hint: '3x quer dizer 3 vezes x. Tire 2 dos dois lados da balança.',
       lab: null,
       label: null,
       transfer: false,
+      step: '14 − 2 = 12. Então 3x = 12. Divida por 3.',
     },
     {
       i: 114,
@@ -1501,10 +1616,11 @@ const data = [
       t: 'quadrados-magicos',
       q: 'Neste quadrado mágico, toda linha, toda coluna e toda diagonal soma 15. Na primeira linha já estão 8 e 1. Que número falta?',
       o: [],
-      hint: 'Some 8 e 1. Quanto falta para chegar a 15?',
+      hint: 'Some 8 e 1, que já estão na linha. Quanto falta para chegar a 15?',
       lab: null,
       label: null,
       transfer: false,
+      step: '8 + 1 = 9. Agora 15 − 9 = ?',
     },
     {
       i: 115,
@@ -1513,10 +1629,11 @@ const data = [
       t: 'quadrados-magicos',
       q: 'Neste quadrado mágico, toda linha, toda coluna e toda diagonal soma 18. Na primeira linha já estão 9 e 2. Que número falta?',
       o: [],
-      hint: 'Some 9 e 2. Quanto falta para chegar a 18?',
+      hint: 'Some 9 e 2, que já estão na linha. Quanto falta para chegar a 18?',
       lab: null,
       label: null,
       transfer: false,
+      step: '9 + 2 = 11. Agora 18 − 11 = ?',
     },
     {
       i: 116,
@@ -1525,10 +1642,11 @@ const data = [
       t: 'quadrados-magicos',
       q: 'Neste quadrado mágico, toda linha, toda coluna e toda diagonal soma 21. Na primeira linha já estão 10 e 3. Que número falta?',
       o: [],
-      hint: 'Some 10 e 3. Quanto falta para chegar a 21?',
+      hint: 'Some 10 e 3, que já estão na linha. Quanto falta para chegar a 21?',
       lab: null,
       label: null,
       transfer: false,
+      step: '10 + 3 = 13. Agora 21 − 13 = ?',
     },
     {
       i: 117,
@@ -1537,10 +1655,11 @@ const data = [
       t: 'quadrados-magicos',
       q: 'Neste quadrado mágico, toda linha, toda coluna e toda diagonal soma 24. Na primeira linha já estão 11 e 4. Que número falta?',
       o: [],
-      hint: 'Some 11 e 4. Quanto falta para chegar a 24?',
+      hint: 'Some 11 e 4, que já estão na linha. Quanto falta para chegar a 24?',
       lab: null,
       label: null,
       transfer: false,
+      step: '11 + 4 = 15. Agora 24 − 15 = ?',
     },
     {
       i: 118,
@@ -1549,10 +1668,11 @@ const data = [
       t: 'algoritmos',
       q: 'Uma máquina dobra a entrada e soma 5. Qual saída produz a entrada 4?',
       o: [],
-      hint: null,
+      hint: 'Faça na ordem da máquina: primeiro dobre, depois some.',
       lab: null,
       label: null,
       transfer: false,
+      step: '2 × 4 = 8. Agora some 5.',
     },
     {
       i: 119,
@@ -1561,10 +1681,11 @@ const data = [
       t: 'algoritmos',
       q: 'Uma máquina dobra a entrada e soma 6. Qual saída produz a entrada 5?',
       o: [],
-      hint: null,
+      hint: 'Faça na ordem da máquina: primeiro dobre, depois some.',
       lab: null,
       label: null,
       transfer: false,
+      step: '2 × 5 = 10. Agora some 6.',
     },
     {
       i: 120,
@@ -1573,10 +1694,11 @@ const data = [
       t: 'algoritmos',
       q: 'Uma máquina dobra a entrada e soma 3. Qual saída produz a entrada 6?',
       o: [],
-      hint: null,
+      hint: 'Faça na ordem da máquina: primeiro dobre, depois some.',
       lab: null,
       label: null,
       transfer: false,
+      step: '2 × 6 = 12. Agora some 3.',
     },
     {
       i: 121,
@@ -1585,10 +1707,11 @@ const data = [
       t: 'algoritmos',
       q: 'Uma máquina dobra a entrada e soma 4. Qual saída produz a entrada 2?',
       o: [],
-      hint: null,
+      hint: 'Faça na ordem da máquina: primeiro dobre, depois some.',
       lab: null,
       label: null,
       transfer: false,
+      step: '2 × 2 = 4. Agora some 4.',
     },
     {
       i: 130,
@@ -1597,10 +1720,11 @@ const data = [
       t: 'fila',
       q: 'Há 14 pessoas em fila. Uma está em terceiro lugar da esquerda. Quantas estão antes dela?',
       o: [],
-      hint: null,
+      hint: 'Quem está na frente da pessoa? Conte só esses.',
       lab: null,
       label: null,
       transfer: false,
+      step: 'Ela é a 3ª. Conte a 1ª e a 2ª pessoa.',
     },
     {
       i: 131,
@@ -1609,10 +1733,11 @@ const data = [
       t: 'fila',
       q: 'Há 15 pessoas em fila. Uma está em terceiro lugar da esquerda. Quantas estão antes dela?',
       o: [],
-      hint: null,
+      hint: 'Quem está na frente da pessoa? Conte só esses.',
       lab: null,
       label: null,
       transfer: false,
+      step: 'Ela é a 3ª. Conte a 1ª e a 2ª pessoa.',
     },
     {
       i: 132,
@@ -1621,10 +1746,11 @@ const data = [
       t: 'fila',
       q: 'Há 16 pessoas em fila. Uma está em terceiro lugar da esquerda. Quantas estão antes dela?',
       o: [],
-      hint: null,
+      hint: 'Quem está na frente da pessoa? Conte só esses.',
       lab: null,
       label: null,
       transfer: false,
+      step: 'Ela é a 3ª. Conte a 1ª e a 2ª pessoa.',
     },
     {
       i: 133,
@@ -1633,23 +1759,40 @@ const data = [
       t: 'fila',
       q: 'Há 12 pessoas em fila. Uma está em terceiro lugar da esquerda. Quantas estão antes dela?',
       o: [],
-      hint: null,
+      hint: 'Quem está na frente da pessoa? Conte só esses.',
       lab: null,
       label: null,
       transfer: false,
+      step: 'Ela é a 3ª. Conte a 1ª e a 2ª pessoa.',
     },
     {
       i: 93,
       j: 0,
       kind: 'justification',
       t: 'logica',
-      q: 'Todos os cartões triangulares são listrados. Um cartão é triangular. O que se pode concluir?',
+      q: 'Todos os cartões triangulares têm listras. Este cartão é triangular. O que dá para concluir? Conte por quê.',
       o: [],
-      e: 'Ele é listrado.',
-      hint: null,
+      e: 'O cartão tem listras. A regra vale para todos os triangulares, e este é triangular. Se ele não tivesse listras, a regra seria falsa.',
+      hint: 'Leia a regra: todos os cartões triangulares têm listras. Este cartão é triangular?',
       lab: null,
       label: null,
       transfer: false,
+      step: 'O cartão faz parte de “todos os triangulares”. O que a regra diz sobre eles?',
+      rubric: [
+        'Usei a regra que vale para todos os triangulares.',
+        'Terminei com uma frase sobre este cartão.',
+      ],
+      ask: {
+        q: 'O cartão tem listras?',
+        o: ['Sim, com certeza', 'Talvez', 'Não'],
+        a: 'Sim, com certeza',
+        r: {
+          Talvez: 'A regra diz “todos os triangulares”. Este cartão é triangular.',
+          Não: 'Um triangular sem listras quebraria a regra.',
+        },
+        e: 'A regra vale para todos os triangulares.',
+        h: 'O cartão faz parte de “todos os triangulares”. O que a regra diz sobre eles?',
+      },
     },
     {
       i: 77,
@@ -1658,10 +1801,11 @@ const data = [
       t: 'coordenadas',
       q: 'O ponto (4,5) anda três unidades para a direita. Qual fica sendo sua coordenada horizontal?',
       o: [],
-      hint: null,
+      hint: 'Andar para a direita muda só o primeiro número, a posição horizontal.',
       lab: null,
       label: null,
       transfer: false,
+      step: '4 + 3 = ?',
     },
     {
       i: 78,
@@ -1670,10 +1814,11 @@ const data = [
       t: 'coordenadas',
       q: 'O ponto (5,6) anda três unidades para a direita. Qual fica sendo sua coordenada horizontal?',
       o: [],
-      hint: null,
+      hint: 'Andar para a direita muda só o primeiro número, a posição horizontal.',
       lab: null,
       label: null,
       transfer: false,
+      step: '5 + 3 = ?',
     },
     {
       i: 79,
@@ -1682,10 +1827,11 @@ const data = [
       t: 'coordenadas',
       q: 'O ponto (6,3) anda três unidades para a direita. Qual fica sendo sua coordenada horizontal?',
       o: [],
-      hint: null,
+      hint: 'Andar para a direita muda só o primeiro número, a posição horizontal.',
       lab: null,
       label: null,
       transfer: false,
+      step: '6 + 3 = ?',
     },
     {
       i: 80,
@@ -1694,17 +1840,18 @@ const data = [
       t: 'coordenadas',
       q: 'O ponto (2,4) anda três unidades para a direita. Qual fica sendo sua coordenada horizontal?',
       o: [],
-      hint: null,
+      hint: 'Andar para a direita muda só o primeiro número, a posição horizontal.',
       lab: null,
       label: null,
       transfer: false,
+      step: '2 + 3 = ?',
     },
     {
       i: 13,
       j: 0,
       kind: 'lab',
       t: '13',
-      q: 'Desloque a figura horizontal e verticalmente. Observe que os lados não mudam. Qual é a nova coordenada x do ponto marcado?',
+      q: 'Ande com a figura para o lado e para cima ou para baixo. Qual é o novo x, a posição na horizontal?',
       o: [],
       hint: null,
       lab: {
@@ -1723,7 +1870,7 @@ const data = [
         near: 2,
         far: 4,
       },
-      label: 'Nova coordenada x',
+      label: 'Novo x',
       transfer: false,
     },
     {
@@ -1731,7 +1878,7 @@ const data = [
       j: 0,
       kind: 'lab',
       t: '13',
-      q: 'Desloque a figura horizontal e verticalmente. Observe que os lados não mudam. Qual é a nova coordenada x do ponto marcado?',
+      q: 'Ande com esta figura também. Qual é o novo x, a posição na horizontal?',
       o: [],
       hint: null,
       lab: {
@@ -1750,7 +1897,7 @@ const data = [
         near: 2,
         far: 5,
       },
-      label: 'Nova coordenada x',
+      label: 'Novo x',
       transfer: true,
     },
     {
@@ -1760,10 +1907,11 @@ const data = [
       t: 'caminhos',
       q: 'Um trajeto tem 3 passos para a direita e 2 para cima, sem voltas. Quantos passos tem?',
       o: [],
-      hint: null,
+      hint: 'Cada passo conta 1, para o lado ou para cima.',
       lab: null,
       label: null,
       transfer: false,
+      step: '3 + 2 = ?',
     },
     {
       i: 86,
@@ -1772,10 +1920,11 @@ const data = [
       t: 'caminhos',
       q: 'Um trajeto tem 4 passos para a direita e 2 para cima, sem voltas. Quantos passos tem?',
       o: [],
-      hint: null,
+      hint: 'Cada passo conta 1, para o lado ou para cima.',
       lab: null,
       label: null,
       transfer: false,
+      step: '4 + 2 = ?',
     },
     {
       i: 87,
@@ -1784,17 +1933,18 @@ const data = [
       t: 'caminhos',
       q: 'Um trajeto tem 2 passos para a direita e 2 para cima, sem voltas. Quantos passos tem?',
       o: [],
-      hint: null,
+      hint: 'Cada passo conta 1, para o lado ou para cima.',
       lab: null,
       label: null,
       transfer: false,
+      step: '2 + 2 = ?',
     },
     {
       i: 15,
       j: 0,
       kind: 'lab',
       t: '15',
-      q: 'Comece olhando na direção indicada. Gire à esquerda ou à direita, ou avance. Qual é a direção para a qual você olha no final?',
+      q: 'Você começa olhando para o Norte. Faça pelo menos dois giros. Para que direção você olha no fim?',
       o: [],
       hint: null,
       lab: {
@@ -1807,7 +1957,7 @@ const data = [
         horizontalAxis: 'x',
         recorded: [],
       },
-      label: 'Direção final',
+      label: 'Direção no fim',
       transfer: false,
     },
     {
@@ -1815,7 +1965,7 @@ const data = [
       j: 0,
       kind: 'lab',
       t: '15',
-      q: 'Comece olhando na direção indicada. Gire à esquerda ou à direita, ou avance. Qual é a direção para a qual você olha no final?',
+      q: 'Agora você começa olhando para o Leste. Faça pelo menos dois giros. Para que direção você olha no fim?',
       o: [],
       hint: null,
       lab: {
@@ -1828,7 +1978,7 @@ const data = [
         horizontalAxis: 'x',
         recorded: [],
       },
-      label: 'Direção final',
+      label: 'Direção no fim',
       transfer: true,
     },
     {
@@ -1836,7 +1986,7 @@ const data = [
       j: 0,
       kind: 'lab',
       t: '16',
-      q: 'Crie um caminho de A até B. Cada passo tem o comprimento indicado em metros. Qual é a distância total percorrida?',
+      q: 'Faça um caminho de A até B. O quadro mostra quantos metros tem cada passo. Quantos metros tem o seu caminho?',
       o: [],
       hint: null,
       lab: {
@@ -1849,7 +1999,7 @@ const data = [
         horizontalAxis: 'x',
         recorded: [],
       },
-      label: 'Distância total em m',
+      label: 'Metros do caminho',
       transfer: false,
     },
     {
@@ -1857,7 +2007,7 @@ const data = [
       j: 0,
       kind: 'lab',
       t: '16',
-      q: 'Crie um caminho de A até B. Cada passo tem o comprimento indicado em metros. Qual é a distância total percorrida?',
+      q: 'Agora o passo tem outra medida. Faça um caminho de A até B. Quantos metros tem o seu caminho?',
       o: [],
       hint: null,
       lab: {
@@ -1870,7 +2020,7 @@ const data = [
         horizontalAxis: 'x',
         recorded: [],
       },
-      label: 'Distância total em m',
+      label: 'Metros do caminho',
       transfer: true,
     },
     {
@@ -1880,10 +2030,11 @@ const data = [
       t: 'perimetro',
       q: 'Um retângulo tem lados 4 cm e 5 cm. Qual é o perímetro?',
       o: [],
-      hint: null,
+      hint: 'O perímetro é a volta inteira. Some os quatro lados.',
       lab: null,
       label: null,
       transfer: false,
+      step: '4 + 5 = 9. A volta tem isso duas vezes: 2 × 9 = ?',
     },
     {
       i: 34,
@@ -1892,10 +2043,11 @@ const data = [
       t: 'perimetro',
       q: 'Um retângulo tem lados 5 cm e 6 cm. Qual é o perímetro?',
       o: [],
-      hint: null,
+      hint: 'O perímetro é a volta inteira. Some os quatro lados.',
       lab: null,
       label: null,
       transfer: false,
+      step: '5 + 6 = 11. A volta tem isso duas vezes: 2 × 11 = ?',
     },
     {
       i: 35,
@@ -1904,10 +2056,11 @@ const data = [
       t: 'perimetro',
       q: 'Um retângulo tem lados 6 cm e 3 cm. Qual é o perímetro?',
       o: [],
-      hint: null,
+      hint: 'O perímetro é a volta inteira. Some os quatro lados.',
       lab: null,
       label: null,
       transfer: false,
+      step: '6 + 3 = 9. A volta tem isso duas vezes: 2 × 9 = ?',
     },
     {
       i: 36,
@@ -1916,58 +2069,63 @@ const data = [
       t: 'perimetro',
       q: 'Um retângulo tem lados 2 cm e 4 cm. Qual é o perímetro?',
       o: [],
-      hint: null,
+      hint: 'O perímetro é a volta inteira. Some os quatro lados.',
       lab: null,
       label: null,
       transfer: false,
+      step: '2 + 4 = 6. A volta tem isso duas vezes: 2 × 6 = ?',
     },
     {
       i: 37,
       j: 0,
       kind: 'numeric',
       t: 'area',
-      q: 'Um retângulo tem 4 linhas e 5 colunas de quadradinhos unitários. Qual é a área?',
+      q: 'Um retângulo tem 4 linhas e 5 colunas de quadradinhos. Quantos quadradinhos formam a área dele?',
       o: [],
-      hint: null,
+      hint: 'São 4 linhas, e cada linha tem 5 quadradinhos.',
       lab: null,
       label: null,
       transfer: false,
+      step: '4 × 5 = ?',
     },
     {
       i: 38,
       j: 0,
       kind: 'numeric',
       t: 'area',
-      q: 'Um retângulo tem 5 linhas e 6 colunas de quadradinhos unitários. Qual é a área?',
+      q: 'Um retângulo tem 5 linhas e 6 colunas de quadradinhos. Quantos quadradinhos formam a área dele?',
       o: [],
-      hint: null,
+      hint: 'São 5 linhas, e cada linha tem 6 quadradinhos.',
       lab: null,
       label: null,
       transfer: false,
+      step: '5 × 6 = ?',
     },
     {
       i: 39,
       j: 0,
       kind: 'numeric',
       t: 'area',
-      q: 'Um retângulo tem 6 linhas e 3 colunas de quadradinhos unitários. Qual é a área?',
+      q: 'Um retângulo tem 6 linhas e 3 colunas de quadradinhos. Quantos quadradinhos formam a área dele?',
       o: [],
-      hint: null,
+      hint: 'São 6 linhas, e cada linha tem 3 quadradinhos.',
       lab: null,
       label: null,
       transfer: false,
+      step: '6 × 3 = ?',
     },
     {
       i: 40,
       j: 0,
       kind: 'numeric',
       t: 'area',
-      q: 'Um retângulo tem 2 linhas e 4 colunas de quadradinhos unitários. Qual é a área?',
+      q: 'Um retângulo tem 2 linhas e 4 colunas de quadradinhos. Quantos quadradinhos formam a área dele?',
       o: [],
-      hint: null,
+      hint: 'São 2 linhas, e cada linha tem 4 quadradinhos.',
       lab: null,
       label: null,
       transfer: false,
+      step: '2 × 4 = ?',
     },
     {
       i: 3,
@@ -1976,10 +2134,11 @@ const data = [
       t: '3',
       q: 'Um canteiro retangular tem área 84 m² e largura 7 m. Qual é seu comprimento em m?',
       o: [],
-      hint: 'Divida a área pela largura para encontrar o comprimento.',
+      hint: 'A área é o comprimento vezes a largura. 7 vezes quanto dá 84?',
       lab: null,
       label: null,
       transfer: false,
+      step: '84 ÷ 7 = ?',
     },
     {
       i: 3,
@@ -1988,10 +2147,11 @@ const data = [
       t: '3',
       q: 'Uma moldura quadrada usa 148 cm de fita em uma volta. Quanto mede cada lado em cm?',
       o: [],
-      hint: 'No quadrado, divida o perímetro pelos quatro lados iguais.',
+      hint: 'O quadrado tem 4 lados iguais, e a fita dá a volta inteira.',
       lab: null,
       label: null,
       transfer: false,
+      step: '148 ÷ 4 = ?',
     },
     {
       i: 3,
@@ -2000,17 +2160,18 @@ const data = [
       t: '3',
       q: 'Dois retângulos de áreas 26 e 35 cm² são unidos sem sobreposição. Qual é a área da união em cm²?',
       o: [],
-      hint: 'Some as áreas das partes, pois não há sobreposição.',
+      hint: 'Os retângulos ficam lado a lado, sem um cobrir o outro. Junte as duas áreas.',
       lab: null,
       label: null,
       transfer: false,
+      step: '26 + 35 = ?',
     },
     {
       i: 11,
       j: 0,
       kind: 'lab',
       t: '11',
-      q: 'Cubra a região que você desenhar com quadrados inteiros, sem colocar dois no mesmo lugar. Conte a área da região atual.',
+      q: 'Pinte uma figura que não seja um retângulo, com 7 quadradinhos ou mais. Qual é a área dela?',
       o: [],
       hint: null,
       lab: {
@@ -2075,7 +2236,7 @@ const data = [
       j: 0,
       kind: 'lab',
       t: '11',
-      q: 'Cubra a região que você desenhar com quadrados inteiros, sem colocar dois no mesmo lugar. Conte a área da região atual.',
+      q: 'Pinte outra figura que não seja um retângulo, com 10 quadradinhos ou mais. Qual é a área dela?',
       o: [],
       hint: null,
       lab: {
@@ -2140,48 +2301,52 @@ const data = [
       j: 0,
       kind: 'numeric',
       t: 'angulos',
-      q: 'Um triângulo tem ângulos de 34° e 56°. Quanto mede o terceiro?',
+      q: 'Um triângulo tem ângulos de 34° e 71°. Quanto mede o terceiro?',
       o: [],
-      hint: null,
+      hint: 'Os três ângulos de um triângulo somam 180°. Some os dois que você já tem.',
       lab: null,
       label: null,
       transfer: false,
+      step: '34 + 71 = 105. Agora 180 − 105 = ?',
     },
     {
       i: 70,
       j: 0,
       kind: 'numeric',
       t: 'angulos',
-      q: 'Um triângulo tem ângulos de 35° e 55°. Quanto mede o terceiro?',
+      q: 'Um triângulo tem ângulos de 48° e 95°. Quanto mede o terceiro?',
       o: [],
-      hint: null,
+      hint: 'Os três ângulos de um triângulo somam 180°. Some os dois que você já tem.',
       lab: null,
       label: null,
       transfer: false,
+      step: '48 + 95 = 143. Agora 180 − 143 = ?',
     },
     {
       i: 71,
       j: 0,
       kind: 'numeric',
       t: 'angulos',
-      q: 'Um triângulo tem ângulos de 36° e 54°. Quanto mede o terceiro?',
+      q: 'Um triângulo tem ângulos de 25° e 25°. Quanto mede o terceiro?',
       o: [],
-      hint: null,
+      hint: 'Os três ângulos de um triângulo somam 180°. Some os dois que você já tem.',
       lab: null,
       label: null,
       transfer: false,
+      step: '25 + 25 = 50. Agora 180 − 50 = ?',
     },
     {
       i: 72,
       j: 0,
       kind: 'numeric',
       t: 'angulos',
-      q: 'Um triângulo tem ângulos de 32° e 58°. Quanto mede o terceiro?',
+      q: 'Um triângulo tem um ângulo reto, de 90°, e outro de 28°. Quanto mede o terceiro?',
       o: [],
-      hint: null,
+      hint: 'O ângulo reto mede 90°. Os três ângulos do triângulo somam 180°.',
       lab: null,
       label: null,
       transfer: false,
+      step: '90 + 28 = 118. Agora 180 − 118 = ?',
     },
     {
       i: 110,
@@ -2190,10 +2355,11 @@ const data = [
       t: 'poligonos',
       q: 'Um polígono convexo tem 7 lados. Em quantos triângulos ele se divide ao traçar todas as diagonais a partir de um vértice?',
       o: [],
-      hint: null,
+      hint: 'Fique em um vértice só. Ligue esse vértice a cada um que não é vizinho dele.',
       lab: null,
       label: null,
       transfer: false,
+      step: 'Saem 4 diagonais. Conte os triângulos: há um a mais que as diagonais.',
     },
     {
       i: 111,
@@ -2202,10 +2368,11 @@ const data = [
       t: 'poligonos',
       q: 'Um polígono convexo tem 8 lados. Em quantos triângulos ele se divide ao traçar todas as diagonais a partir de um vértice?',
       o: [],
-      hint: null,
+      hint: 'Fique em um vértice só. Ligue esse vértice a cada um que não é vizinho dele.',
       lab: null,
       label: null,
       transfer: false,
+      step: 'Saem 5 diagonais. Conte os triângulos: há um a mais que as diagonais.',
     },
     {
       i: 112,
@@ -2214,10 +2381,11 @@ const data = [
       t: 'poligonos',
       q: 'Um polígono convexo tem 9 lados. Em quantos triângulos ele se divide ao traçar todas as diagonais a partir de um vértice?',
       o: [],
-      hint: null,
+      hint: 'Fique em um vértice só. Ligue esse vértice a cada um que não é vizinho dele.',
       lab: null,
       label: null,
       transfer: false,
+      step: 'Saem 6 diagonais. Conte os triângulos: há um a mais que as diagonais.',
     },
     {
       i: 113,
@@ -2226,10 +2394,11 @@ const data = [
       t: 'poligonos',
       q: 'Um polígono convexo tem 5 lados. Em quantos triângulos ele se divide ao traçar todas as diagonais a partir de um vértice?',
       o: [],
-      hint: null,
+      hint: 'Fique em um vértice só. Ligue esse vértice a cada um que não é vizinho dele.',
       lab: null,
       label: null,
       transfer: false,
+      step: 'Saem 2 diagonais. Conte os triângulos: há um a mais que as diagonais.',
     },
     {
       i: 73,
@@ -2238,10 +2407,11 @@ const data = [
       t: 'circulo',
       q: 'Qual é a área dividida por π de um círculo de raio 4?',
       o: [],
-      hint: null,
+      hint: 'A área do círculo é π × raio × raio. Tirando o π, o que sobra?',
       lab: null,
       label: null,
       transfer: false,
+      step: 'Raio × raio: 4 × 4 = ?',
     },
     {
       i: 74,
@@ -2250,10 +2420,11 @@ const data = [
       t: 'circulo',
       q: 'Qual é a área dividida por π de um círculo de raio 5?',
       o: [],
-      hint: null,
+      hint: 'A área do círculo é π × raio × raio. Tirando o π, o que sobra?',
       lab: null,
       label: null,
       transfer: false,
+      step: 'Raio × raio: 5 × 5 = ?',
     },
     {
       i: 75,
@@ -2262,10 +2433,11 @@ const data = [
       t: 'circulo',
       q: 'Qual é a área dividida por π de um círculo de raio 6?',
       o: [],
-      hint: null,
+      hint: 'A área do círculo é π × raio × raio. Tirando o π, o que sobra?',
       lab: null,
       label: null,
       transfer: false,
+      step: 'Raio × raio: 6 × 6 = ?',
     },
     {
       i: 76,
@@ -2274,10 +2446,11 @@ const data = [
       t: 'circulo',
       q: 'Qual é a área dividida por π de um círculo de raio 2?',
       o: [],
-      hint: null,
+      hint: 'A área do círculo é π × raio × raio. Tirando o π, o que sobra?',
       lab: null,
       label: null,
       transfer: false,
+      step: 'Raio × raio: 2 × 2 = ?',
     },
     {
       i: 6,
@@ -2286,10 +2459,11 @@ const data = [
       t: '6',
       q: 'Um ponto está 3 quadradinhos à esquerda de um eixo vertical. Sua imagem refletida fica a quantos quadradinhos à direita?',
       o: ['3', '0', '6'],
-      hint: 'Aplicando a esta questão: A distância ao espelho é preservada.',
+      hint: 'O reflexo fica à mesma distância do espelho, do outro lado.',
       lab: null,
       label: null,
       transfer: false,
+      step: 'O ponto está a 3 quadradinhos do eixo. Conte essa distância do outro lado.',
     },
     {
       i: 6,
@@ -2298,10 +2472,11 @@ const data = [
       t: '6',
       q: 'Um ponto está 3 quadradinhos à esquerda de um eixo vertical e é refletido nesse eixo. O ponto e sua imagem estão separados por quantos quadradinhos?',
       o: ['9', '3', '6'],
-      hint: 'Aplicando a esta questão: Some as distâncias dos dois lados do eixo.',
+      hint: 'Conte do ponto até o eixo e depois do eixo até o reflexo.',
       lab: null,
       label: null,
       transfer: false,
+      step: '3 + 3 = ?',
     },
     {
       i: 6,
@@ -2310,10 +2485,11 @@ const data = [
       t: '6',
       q: 'Quantos eixos de simetria tem um quadrado?',
       o: ['2', '8', '4'],
-      hint: 'Aplicando a esta questão: Considere também dobrar pela diagonal.',
+      hint: 'Dobre o quadrado pela metade dos lados. Depois tente dobrar pelas pontas.',
       lab: null,
       label: null,
       transfer: false,
+      step: 'São 2 eixos pelo meio dos lados e mais os que passam pelas pontas. Quantos passam pelas pontas?',
     },
     {
       i: 6,
@@ -2322,10 +2498,11 @@ const data = [
       t: '6',
       q: 'Quantos eixos de simetria tem um retângulo de lados 3 e 5?',
       o: ['4', '0', '2'],
-      hint: 'Aplicando a esta questão: Teste se as duas metades realmente se sobrepõem.',
+      hint: 'Dobre em cada linha. As duas metades se cobrem certinho?',
       lab: null,
       label: null,
       transfer: false,
+      step: 'Pela diagonal, um lado de 3 cai em cima de um lado de 5. Conte só as linhas que funcionam.',
     },
     {
       i: 6,
@@ -2334,10 +2511,11 @@ const data = [
       t: '6',
       q: 'Uma seta aponta para cima. Após meia-volta, para onde aponta?',
       o: ['Para baixo', 'Para a direita', 'Para cima'],
-      hint: 'Aplicando a esta questão: Uma volta inteira retornaria à posição original.',
+      hint: 'Uma volta inteira volta para cima. Meia-volta é a metade disso.',
       lab: null,
       label: null,
       transfer: false,
+      step: 'Um quarto de volta leva a seta para a direita. Gire mais um quarto.',
     },
     {
       i: 6,
@@ -2346,17 +2524,18 @@ const data = [
       t: '6',
       q: 'Uma peça ocupa 7 quadradinhos. Quantos ocupa depois de ser refletida, sem deformação?',
       o: ['7', '14', '4'],
-      hint: 'Aplicando a esta questão: Espelhar não acrescenta nem retira peças.',
+      hint: 'O espelho muda a posição da peça. Ele muda o tamanho?',
       lab: null,
       label: null,
       transfer: false,
+      step: 'Conte os quadradinhos da peça no espelho.',
     },
     {
       i: 12,
       j: 0,
       kind: 'lab',
       t: '12',
-      q: 'Leve a marca para perto e para longe do espelho. O reflexo fica à mesma distância, do outro lado. A quantos passos do espelho fica a marca refletida?',
+      q: 'Leve o ponto para outro lugar. A quantos passos do espelho fica o reflexo?',
       o: [],
       hint: null,
       lab: {
@@ -2375,7 +2554,7 @@ const data = [
         near: 2,
         far: 4,
       },
-      label: 'Passos entre o espelho e o reflexo',
+      label: 'Passos do espelho até o reflexo',
       transfer: false,
     },
     {
@@ -2383,7 +2562,7 @@ const data = [
       j: 0,
       kind: 'lab',
       t: '12',
-      q: 'Leve a marca para perto e para longe do espelho. O reflexo fica à mesma distância, do outro lado. A quantos passos do espelho fica a marca refletida?',
+      q: 'Leve este ponto para outro lugar. A quantos passos do espelho fica o reflexo?',
       o: [],
       hint: null,
       lab: {
@@ -2402,7 +2581,7 @@ const data = [
         near: 2,
         far: 5,
       },
-      label: 'Passos entre o espelho e o reflexo',
+      label: 'Passos do espelho até o reflexo',
       transfer: true,
     },
     {
@@ -2410,7 +2589,7 @@ const data = [
       j: 0,
       kind: 'lab',
       t: '14',
-      q: 'Mova o ponto e escolha o eixo do espelho. Qual é a coordenada que muda de sinal na reflexão? Se o eixo é vertical, responda x; se é horizontal, responda y.',
+      q: 'Leve o ponto para outro lugar, com o espelho vertical. Que número troca de sinal no reflexo: o x ou o y?',
       o: [],
       hint: null,
       lab: {
@@ -2429,7 +2608,7 @@ const data = [
         near: 2,
         far: 4,
       },
-      label: 'Coordenada refletida que muda de sinal',
+      label: 'Número que troca de sinal',
       transfer: false,
     },
     {
@@ -2437,7 +2616,7 @@ const data = [
       j: 0,
       kind: 'lab',
       t: '14',
-      q: 'Mova o ponto e escolha o eixo do espelho. Qual é a coordenada que muda de sinal na reflexão? Se o eixo é vertical, responda x; se é horizontal, responda y.',
+      q: 'Agora escolha o espelho horizontal. Que número troca de sinal no reflexo: o x ou o y?',
       o: [],
       hint: null,
       lab: {
@@ -2456,7 +2635,7 @@ const data = [
         near: 2,
         far: 5,
       },
-      label: 'Coordenada refletida que muda de sinal',
+      label: 'Número que troca de sinal',
       transfer: true,
     },
     {
@@ -2466,10 +2645,11 @@ const data = [
       t: '5',
       q: 'Um saco tem 3 fichas verdes e 2 amarelas, iguais ao toque. Qual é a chance de sortear uma verde?',
       o: ['3/5', '3/2', '2/5'],
-      hint: 'Aplicando a esta questão: O denominador inclui fichas de todas as cores.',
+      hint: 'Conte as fichas verdes. Depois conte todas as fichas do saco.',
       lab: null,
       label: null,
       transfer: false,
+      step: 'São 3 verdes. No saco há 3 + 2 fichas. Escreva 3 sobre o total.',
     },
     {
       i: 5,
@@ -2478,10 +2658,11 @@ const data = [
       t: '5',
       q: 'Um dado comum e equilibrado tem faces de 1 a 6. Qual é a chance de sair um número par?',
       o: ['1/3', '2/3', '1/2'],
-      hint: 'Aplicando a esta questão: Liste as faces pares.',
+      hint: 'Quais faces do dado são pares? Conte.',
       lab: null,
       label: null,
       transfer: false,
+      step: 'As pares são 2, 4 e 6: são 3 em 6 faces. Simplifique 3/6.',
     },
     {
       i: 5,
@@ -2490,10 +2671,11 @@ const data = [
       t: '5',
       q: 'Um dado comum e equilibrado tem faces numeradas de 1 a 6. Qual é a chance de sair um número maior que 6?',
       o: ['1', '1/6', '0'],
-      hint: 'Aplicando a esta questão: Verifique quais faces existem.',
+      hint: 'Procure no dado uma face maior que 6. Existe?',
       lab: null,
       label: null,
       transfer: false,
+      step: 'São 0 faces em 6. Quanto é 0 ÷ 6?',
     },
     {
       i: 5,
@@ -2502,10 +2684,11 @@ const data = [
       t: '5',
       q: 'Uma caixa só contém bolas azuis. Qual é a chance de uma bola sorteada ser azul?',
       o: ['0', '1/2', '1'],
-      hint: 'Aplicando a esta questão: Existe alguma cor alternativa?',
+      hint: 'Existe bola de outra cor na caixa?',
       lab: null,
       label: null,
       transfer: false,
+      step: 'Todas as bolas são azuis. A chance é “todas” sobre “todas”.',
     },
     {
       i: 5,
@@ -2514,10 +2697,11 @@ const data = [
       t: '5',
       q: 'Uma roleta tem 8 setores de mesma área; 2 dão um prêmio. Qual é a chance de não ganhar?',
       o: ['1/4', '1/2', '3/4'],
-      hint: 'Aplicando a esta questão: Conte os setores sem prêmio.',
+      hint: 'Conte os setores que não dão prêmio.',
       lab: null,
       label: null,
       transfer: false,
+      step: '8 − 2 = 6 setores sem prêmio. Simplifique 6/8.',
     },
     {
       i: 5,
@@ -2526,17 +2710,18 @@ const data = [
       t: '5',
       q: 'Qual saco oferece maior chance de ficha vermelha: A com 2 vermelhas em 4, ou B com 3 vermelhas em 8?',
       o: ['A', 'B', 'Chances iguais'],
-      hint: 'Aplicando a esta questão: Mais fichas vermelhas não implica maior proporção.',
+      hint: 'Compare a parte vermelha de cada saco, não só a quantidade.',
       lab: null,
       label: null,
       transfer: false,
+      step: 'Em A são 2 em 4, ou 4 em 8. Em B são 3 em 8. Qual parte é maior?',
     },
     {
       i: 19,
       j: 0,
       kind: 'lab',
       t: '19',
-      q: 'Uma ficha é retirada ao acaso. Todas as fichas físicas têm a mesma chance. Qual é a probabilidade de sair uma ficha R?',
+      q: 'Uma ficha é tirada sem olhar. Todas têm a mesma chance de sair. Mude a quantidade de fichas vermelhas. Qual é a chance de sair vermelha?',
       o: [],
       hint: null,
       lab: {
@@ -2548,7 +2733,7 @@ const data = [
         prizeCents: 1000,
         ticketCents: 100,
       },
-      label: 'Probabilidade (de 0 a 1)',
+      label: 'Chance de sair vermelha',
       transfer: false,
     },
     {
@@ -2556,7 +2741,7 @@ const data = [
       j: 0,
       kind: 'lab',
       t: '19',
-      q: 'Uma ficha é retirada ao acaso. Todas as fichas físicas têm a mesma chance. Qual é a probabilidade de sair uma ficha R?',
+      q: 'Nesta urna, mude outra vez as fichas vermelhas. Todas têm a mesma chance de sair. Qual é a chance de sair vermelha?',
       o: [],
       hint: null,
       lab: {
@@ -2568,7 +2753,7 @@ const data = [
         prizeCents: 1200,
         ticketCents: 150,
       },
-      label: 'Probabilidade (de 0 a 1)',
+      label: 'Chance de sair vermelha',
       transfer: true,
     },
     {
@@ -2578,10 +2763,11 @@ const data = [
       t: 'probabilidade',
       q: 'Uma urna tem 4 peças A e 5 peças B, todas com igual chance de retirada. Qual é a chance de A, como fração?',
       o: [],
-      hint: null,
+      hint: 'Embaixo da fração vai o total de peças da urna: A e B juntas.',
       lab: null,
       label: null,
       transfer: false,
+      step: 'No total são 4 + 5 = 9 peças. 4 delas são A. Escreva a fração.',
     },
     {
       i: 89,
@@ -2590,10 +2776,11 @@ const data = [
       t: 'probabilidade',
       q: 'Uma urna tem 5 peças A e 6 peças B, todas com igual chance de retirada. Qual é a chance de A, como fração?',
       o: [],
-      hint: null,
+      hint: 'Embaixo da fração vai o total de peças da urna: A e B juntas.',
       lab: null,
       label: null,
       transfer: false,
+      step: 'No total são 5 + 6 = 11 peças. 5 delas são A. Escreva a fração.',
     },
     {
       i: 90,
@@ -2602,10 +2789,11 @@ const data = [
       t: 'probabilidade',
       q: 'Uma urna tem 6 peças A e 3 peças B, todas com igual chance de retirada. Qual é a chance de A, como fração?',
       o: [],
-      hint: null,
+      hint: 'Embaixo da fração vai o total de peças da urna: A e B juntas.',
       lab: null,
       label: null,
       transfer: false,
+      step: 'No total são 6 + 3 = 9 peças. 6 delas são A. Escreva a fração.',
     },
     {
       i: 91,
@@ -2614,69 +2802,74 @@ const data = [
       t: 'probabilidade',
       q: 'Uma urna tem 2 peças A e 4 peças B, todas com igual chance de retirada. Qual é a chance de A, como fração?',
       o: [],
-      hint: null,
+      hint: 'Embaixo da fração vai o total de peças da urna: A e B juntas.',
       lab: null,
       label: null,
       transfer: false,
+      step: 'No total são 2 + 4 = 6 peças. 2 delas são A. Escreva a fração.',
     },
     {
       i: 94,
       j: 0,
       kind: 'numeric',
       t: 'dados',
-      q: 'Uma tabela tem frequências 4, 5 e 3 em categorias exclusivas. Qual é o total?',
+      q: 'Cada pessoa votou uma vez: 4 em futebol, 5 em vôlei e 3 em natação. Quantas pessoas votaram?',
       o: [],
-      hint: null,
+      hint: 'Cada pessoa votou uma vez. Junte os votos das três colunas.',
       lab: null,
       label: null,
       transfer: false,
+      step: '4 + 5 = 9. Agora some 3.',
     },
     {
       i: 95,
       j: 0,
       kind: 'numeric',
       t: 'dados',
-      q: 'Uma tabela tem frequências 5, 6 e 3 em categorias exclusivas. Qual é o total?',
+      q: 'Cada pessoa votou uma vez: 5 em ação, 6 em aventura e 3 em comédia. Quantas pessoas votaram?',
       o: [],
-      hint: null,
+      hint: 'Cada pessoa votou uma vez. Junte os votos das três colunas.',
       lab: null,
       label: null,
       transfer: false,
+      step: '5 + 6 = 11. Agora some 3.',
     },
     {
       i: 96,
       j: 0,
       kind: 'numeric',
       t: 'dados',
-      q: 'Uma tabela tem frequências 6, 3 e 3 em categorias exclusivas. Qual é o total?',
+      q: 'Cada pessoa votou uma vez: 6 em banana, 3 em uva e 3 em manga. Quantas pessoas votaram?',
       o: [],
-      hint: null,
+      hint: 'Cada pessoa votou uma vez. Junte os votos das três colunas.',
       lab: null,
       label: null,
       transfer: false,
+      step: '6 + 3 = 9. Agora some 3.',
     },
     {
       i: 97,
       j: 0,
       kind: 'numeric',
       t: 'dados',
-      q: 'Uma tabela tem frequências 2, 4 e 3 em categorias exclusivas. Qual é o total?',
+      q: 'Cada pessoa votou uma vez: 2 em gato, 4 em cachorro e 3 em peixe. Quantas pessoas votaram?',
       o: [],
-      hint: null,
+      hint: 'Cada pessoa votou uma vez. Junte os votos das três colunas.',
       lab: null,
       label: null,
       transfer: false,
+      step: '2 + 4 = 6. Agora some 3.',
     },
     {
       i: 20,
       j: 0,
       kind: 'lab',
       t: '20',
-      q: 'Nesta amostra salva, qual é a frequência relativa da soma indicada? Divida ocorrências observadas por rodadas; aqui a pergunta é sobre a amostra, não a probabilidade teórica.',
+      q: 'Os dois dados foram lançados 30 vezes. Toque em todas as vezes em que a soma deu 7. Em que fração dos lançamentos isso aconteceu?',
       o: [],
       hint: null,
       lab: { faces: 6, sum: 7, face: 4, trials: 30, seed: 1879 },
-      label: 'Frequência relativa (de 0 a 1)',
+      label: 'Fração dos lançamentos',
       transfer: false,
     },
     {
@@ -2684,11 +2877,11 @@ const data = [
       j: 0,
       kind: 'lab',
       t: '20',
-      q: 'Nesta amostra salva, qual é a frequência relativa da soma indicada? Divida ocorrências observadas por rodadas; aqui a pergunta é sobre a amostra, não a probabilidade teórica.',
+      q: 'Agora são 36 lançamentos. Toque em todas as vezes em que a soma deu 8. Em que fração dos lançamentos isso aconteceu?',
       o: [],
       hint: null,
       lab: { faces: 6, sum: 8, face: 3, trials: 36, seed: 1976 },
-      label: 'Frequência relativa (de 0 a 1)',
+      label: 'Fração dos lançamentos',
       transfer: true,
     },
     {
@@ -2698,10 +2891,11 @@ const data = [
       t: 'cubos',
       q: 'Um bloco tem 4 cubinhos de comprimento, 2 de largura e 2 de altura, sem vazios. Quantos cubinhos há?',
       o: [],
-      hint: null,
+      hint: 'Conte os cubinhos de uma camada: 4 de comprimento e 2 de largura.',
       lab: null,
       label: null,
       transfer: false,
+      step: 'Uma camada tem 4 × 2 = 8 cubinhos. São 2 camadas: 2 × 8 = ?',
     },
     {
       i: 42,
@@ -2710,10 +2904,11 @@ const data = [
       t: 'cubos',
       q: 'Um bloco tem 5 cubinhos de comprimento, 2 de largura e 2 de altura, sem vazios. Quantos cubinhos há?',
       o: [],
-      hint: null,
+      hint: 'Conte os cubinhos de uma camada: 5 de comprimento e 2 de largura.',
       lab: null,
       label: null,
       transfer: false,
+      step: 'Uma camada tem 5 × 2 = 10 cubinhos. São 2 camadas: 2 × 10 = ?',
     },
     {
       i: 43,
@@ -2722,10 +2917,11 @@ const data = [
       t: 'cubos',
       q: 'Um bloco tem 6 cubinhos de comprimento, 2 de largura e 2 de altura, sem vazios. Quantos cubinhos há?',
       o: [],
-      hint: null,
+      hint: 'Conte os cubinhos de uma camada: 6 de comprimento e 2 de largura.',
       lab: null,
       label: null,
       transfer: false,
+      step: 'Uma camada tem 6 × 2 = 12 cubinhos. São 2 camadas: 2 × 12 = ?',
     },
     {
       i: 44,
@@ -2734,10 +2930,11 @@ const data = [
       t: 'cubos',
       q: 'Um bloco tem 2 cubinhos de comprimento, 2 de largura e 2 de altura, sem vazios. Quantos cubinhos há?',
       o: [],
-      hint: null,
+      hint: 'Conte os cubinhos de uma camada: 2 de comprimento e 2 de largura.',
       lab: null,
       label: null,
       transfer: false,
+      step: 'Uma camada tem 2 × 2 = 4 cubinhos. São 2 camadas: 2 × 4 = ?',
     },
     {
       i: 138,
@@ -2746,10 +2943,11 @@ const data = [
       t: 'espacial',
       q: 'Um bloco retangular tem dimensões 4, 5 e 2. Qual é seu volume?',
       o: [],
-      hint: null,
+      hint: 'O volume é comprimento × largura × altura. Comece pelos dois primeiros.',
       lab: null,
       label: null,
       transfer: false,
+      step: '4 × 5 = 20. Agora 20 × 2 = ?',
     },
     {
       i: 139,
@@ -2758,10 +2956,11 @@ const data = [
       t: 'espacial',
       q: 'Um bloco retangular tem dimensões 5, 6 e 2. Qual é seu volume?',
       o: [],
-      hint: null,
+      hint: 'O volume é comprimento × largura × altura. Comece pelos dois primeiros.',
       lab: null,
       label: null,
       transfer: false,
+      step: '5 × 6 = 30. Agora 30 × 2 = ?',
     },
     {
       i: 140,
@@ -2770,10 +2969,11 @@ const data = [
       t: 'espacial',
       q: 'Um bloco retangular tem dimensões 6, 3 e 2. Qual é seu volume?',
       o: [],
-      hint: null,
+      hint: 'O volume é comprimento × largura × altura. Comece pelos dois primeiros.',
       lab: null,
       label: null,
       transfer: false,
+      step: '6 × 3 = 18. Agora 18 × 2 = ?',
     },
     {
       i: 141,
@@ -2782,47 +2982,63 @@ const data = [
       t: 'espacial',
       q: 'Um bloco retangular tem dimensões 2, 4 e 2. Qual é seu volume?',
       o: [],
-      hint: null,
+      hint: 'O volume é comprimento × largura × altura. Comece pelos dois primeiros.',
       lab: null,
       label: null,
       transfer: false,
+      step: '2 × 4 = 8. Agora 8 × 2 = ?',
     },
     {
       i: 162,
       j: 0,
       kind: 'numeric',
       t: 'oficina-pecas',
-      q: 'Antes de montar, as peças têm, respectivamente, 5, 6, 1 unidades. Quantas unidades há ao todo? Conte todas as camadas.',
+      q: 'As três peças têm 5, 6 e 1 cubos. Quantos cubos elas têm ao todo?',
       o: [],
-      hint: null,
+      hint: 'Some os cubos das três peças. Depois confira quantos cabem na caixa.',
       lab: null,
       label: null,
       transfer: false,
+      step: '5 + 6 + 1 = ?',
     },
     {
       i: 162,
       j: 1,
       kind: 'pieces',
       t: 'oficina-pecas',
-      q: 'Cubra o alvo com todas as peças, sem sobreposição e sem espaços vazios.',
+      q: 'Encha a caixa de 12 cubos com as 3 peças. Ela tem dois andares: Base e Topo. Escolha uma peça e toque nas casas que ela ocupa em cada andar.',
       o: [],
-      hint: null,
+      hint: 'Comece pela peça de 6 cubos. Depois encaixe a de 5 e deixe a de 1 para o fim.',
       lab: null,
       label: null,
       transfer: false,
+      step: 'Toque em “Ver modelo da peça”. Conte quantos cubos dela ficam na Base e quantos no Topo.',
     },
     {
       i: 162,
       j: 2,
       kind: 'justification',
       t: 'oficina-pecas',
-      q: 'Duas construções diferentes podem ter a mesma vista de frente? Mostre um exemplo e diga qual outra informação ajudaria a distingui-las.',
+      q: 'Duas construções diferentes podem ter a mesma vista de frente? Dê um exemplo e diga que outra vista mostra a diferença.',
       o: [],
-      e: 'Sim. Uma fileira de dois cubos e duas fileiras idênticas colocadas uma atrás da outra têm a mesma vista frontal de altura um. Uma vista superior ou lateral pode revelar a profundidade.',
-      hint: null,
+      e: 'Sim. Uma fileira de 2 cubos e duas fileiras de 2, uma atrás da outra, mostram 2 quadrados de frente. Olhando de cima, uma mostra 2 quadrados e a outra mostra 4.',
+      hint: 'Imagine uma fileira de dois cubos. Ponha outra igual atrás dela. O que muda de frente?',
       lab: null,
       label: null,
       transfer: false,
+      step: 'De frente você vê 2 cubos nos dois casos. Olhe agora de cima.',
+      rubric: ['Dei um exemplo de duas construções.', 'Disse que outra vista mostra a diferença.'],
+      ask: {
+        q: 'Uma construção tem 2 cubos lado a lado. A outra tem mais 2 cubos escondidos atrás desses. De frente, quantos quadrados você vê?',
+        o: ['São 2 nas duas', '2 em uma e 4 na outra', 'São 4 nas duas'],
+        a: 'São 2 nas duas',
+        r: {
+          '2 em uma e 4 na outra': 'Os 2 cubos de trás ficam escondidos atrás dos da frente.',
+          'São 4 nas duas': 'A primeira construção só tem 2 cubos.',
+        },
+        e: 'De frente, os cubos de trás ficam escondidos.',
+        h: 'Olhe só de frente. Dá para ver um cubo que está atrás de outro?',
+      },
     },
   ],
   games = [
@@ -3111,150 +3327,175 @@ const bridges = [
     'dobra',
     'fica igual',
     'O mesmo número de partes reparte o dobro de comprimento. Cada parte passa de 4 para 8 cm.',
+    'A mesma quantidade de partes divide uma fita maior.',
   ],
   [
     'Uma bateria perdeu 1/4 e outra 2/8. O que sabemos?',
     'Restam os mesmos 3/4 em ambas.',
     'Restam os mesmos watts-hora.',
     'A fração restante é igual. A carga em watts-hora também depende da capacidade.',
+    'As baterias podem ter tamanhos diferentes. Só a fração é igual.',
   ],
   [
     'Qual etiqueta representa meio metro?',
     '50 cm',
     '5 cm',
     'Um metro tem 100 cm. Divida por dois.',
+    '5 cm é a metade de 10 cm. O metro tem 100 cm.',
   ],
   [
     '25% de R$ 80 supera 25% de R$ 40 em quanto?',
     'R$ 10',
     'R$ 40',
     'Os descontos são R$ 20 e R$ 10. A diferença é R$ 10.',
+    'R$ 40 é a diferença entre os preços. Calcule cada desconto.',
   ],
   [
     'Três símbolos podem receber duas molduras cada. Como contar os pares?',
     '3 × 2',
     '3 + 2',
     'Cada um dos três símbolos tem duas possibilidades.',
+    '3 + 2 conta os símbolos e as molduras separados.',
   ],
   [
     'Em 452, o 4 troca de lugar com o 5. Seu valor passa a ser…',
     '40',
     '400',
     'O algarismo 4 passa das centenas às dezenas.',
+    '400 é o valor antes da troca. O 4 foi para a casa das dezenas.',
   ],
   [
     'Qual conta confere 38 dividido por 7?',
     '7 × 5 + 3',
     '7 × 4 + 10',
     'Os dois totais dão 38, mas o resto precisa ser menor que 7.',
+    'Essa conta dá 38, mas no resto 10 ainda cabe um grupo de 7.',
   ],
   [
     'Retirar quatro peças de uma coleção ímpar deixa um total…',
     'ímpar',
     'par',
     'Cada par retirado preserva a paridade. Quatro peças formam dois pares.',
+    'Quatro peças são dois pares completos. A peça sozinha continua lá.',
   ],
   [
     'Qual tamanho de grupo divide 24 e 36 sem sobra?',
     '12',
     '8',
     '24 e 36 são múltiplos de 12. Dividir 36 por 8 deixa 4.',
+    '24 ÷ 8 dá certo, mas 36 ÷ 8 deixa sobra.',
   ],
   [
     'Partindo de 2, somar 2 e dobrar dão 4. E no passo seguinte?',
     '6 e 8',
     '8 e 8',
     'A primeira regra soma 2 a 4. A segunda multiplica 4 por 2.',
+    'A primeira regra soma 2. Ela parte do 4 e não dobra.',
   ],
   [
     'A sequência começa em 3. Qual segundo termo descarta a regra de somar 3?',
     '9',
     '6',
     'Somar 3 exige que o segundo termo seja 6. O 9 contradiz essa hipótese.',
+    '6 é o que a regra de somar 3 prevê. Ele não descarta a regra.',
   ],
   [
     'Em x + 4 = 9, somo 5 aos dois lados. O valor de x…',
     'continua 5',
     'passa a 10',
     'A igualdade vira x + 9 = 14. Subtraia 9 para conferir.',
+    'Os dois lados ganharam 5. O x não mudou.',
   ],
   [
     'Uma máquina dobra e soma 5. Para voltar da saída à entrada, primeiro…',
     'subtraio 5',
     'divido por 2',
     'Desfaça a última operação primeiro. Para sair de 13, volte a 8 e depois a 4.',
+    'Dobrar foi a primeira operação. Para voltar, comece pela última.',
   ],
   [
     'Todo triângulo tem listras. Um quadrado pode ter listras?',
     'Pode.',
     'Não pode.',
     'A regra fala dos triângulos e não restringe os quadrados.',
+    'A regra fala só dos triângulos. Ela não proíbe os quadrados.',
   ],
   [
     'De (3, 5), ande quatro unidades para a direita. Onde chega?',
     '(7, 5)',
     '(3, 9)',
     'Apenas a coordenada horizontal aumenta.',
+    'Andar para a direita muda o primeiro número, não o segundo.',
   ],
   [
     'É possível ir de A a B por um caminho dois passos mais longo?',
     'Sim.',
     'Não.',
     'Inclua um passo para a direita seguido de um para a esquerda. A posição final se mantém.',
+    'Imagine dar um passo para a direita e voltar. Você ainda chega a B?',
   ],
   [
     'Dois retângulos medem 2 × 6 e 3 × 4. O que é igual?',
     'Área',
     'Perímetro',
     'Ambos cobrem 12 quadrados. Os contornos medem 16 e 14 unidades.',
+    'Some os lados: um contorno dá 16 e o outro dá 14.',
   ],
   [
     'Ao passar de um pentágono para um hexágono convexo, quantos triângulos a mais surgem a partir de um vértice?',
     'Um',
     'Dois',
     'A contagem passa de três para quatro, pois são n − 2 triângulos.',
+    'Trace as linhas a partir de um canto só. Compare as duas figuras.',
   ],
   [
     'Qual figura tem mais eixos de simetria?',
     'Círculo',
     'Quadrado',
     'Todo diâmetro é um eixo de simetria do círculo. O quadrado tem quatro eixos.',
+    'O quadrado tem 4 eixos. Em quantas direções dá para dobrar um círculo ao meio?',
   ],
   [
     'Qual eixo de reflexão leva (2, 3) a (2, −3)?',
     'Horizontal',
     'Vertical',
     'A distância ao eixo horizontal é 3 nos dois pontos e x não muda.',
+    'No eixo vertical, quem troca de sinal é o x.',
   ],
   [
     'Em setores iguais, qual chance equivale a 2 em 8?',
     '3 em 12',
     '4 em 12',
     'Duas em oito e três em doze representam um quarto.',
+    '4 em 12 é um terço. 2 em 8 é um quarto.',
   ],
   [
-    'Ao dobrar a quantidade de cada cor na urna, a chance da ficha R…',
+    'Ao dobrar a quantidade de cada cor na urna, a chance de sair vermelha…',
     'fica igual',
     'dobra',
     'O total também dobra. Compare 2/5 com 4/10.',
+    'As vermelhas dobraram, mas o total também dobrou.',
   ],
   [
     'A soma 7 apareceu 5 vezes em 30 rodadas. Em mais 30, ela vai aparecer 5 vezes?',
     'Pode variar.',
     'Sempre 5 vezes.',
     'A frequência mede o que aconteceu na amostra. Uma nova sequência pode dar outro resultado.',
+    'Cada sequência de lançamentos pode dar um resultado diferente.',
   ],
   [
     'A base tem 12 cubos. Se a altura passar de duas para três camadas, o volume aumenta em…',
     '12 cubos',
     '6 cubos',
     'Uma camada completa acrescenta uma base de 12 cubos.',
+    '6 cubos são só meia camada. Cada camada tem 12.',
   ],
   [
     'Qual vista distingue dois blocos com mesma largura e altura, mas profundidades diferentes?',
     'De cima',
     'De frente',
     'Na vista superior você vê o número de fileiras que ficavam escondidas atrás da primeira.',
+    'De frente, os dois blocos parecem iguais.',
   ],
 ]
 const get = (id) => document.getElementById(id),
@@ -3314,14 +3555,28 @@ function readMap() {
       '. Ou escolha um dos vinte e cinco jogos.',
   )
 }
-function speak(one) {
+// “Ouvir” lê sempre a pergunta e o que há para escolher; o recado do Zappy vem no fim.
+function speak() {
+  const list = win
+    ? []
+    : asking()
+      ? D.ask.o
+      : D.order
+        ? D.order.map((x) => x.label)
+        : openQ()
+          ? []
+          : options
   say(
-    get('normal').innerText +
-      ' ' +
-      get('feedback').textContent +
-      (one ? '' : '. ' + get('instruction').innerText + ' ' + options.join(', '))
-        .replaceAll('×', ' vezes ')
-        .replaceAll('÷', ' dividido por '),
+    spoken(
+      [
+        D.q,
+        asking() ? D.ask.q : '',
+        list.length ? (D.order ? 'Passos: ' : 'Respostas: ') + list.join('; ') + '.' : '',
+        get('feedback').textContent,
+      ]
+        .filter(Boolean)
+        .join(' '),
+    ),
   )
 }
 function msg(s, p = 0) {
@@ -3336,6 +3591,138 @@ function msg(s, p = 0) {
 function repeatQ() {
   msg(D.q, 1)
 }
+const openQ = () => D.kind === 'justification'
+
+// As duas ajudas de cada conta: a dica diz por onde ir e o passo traz a conta começada, com “?” no que
+// falta. No laboratório as duas saem da montagem que está na tela (`labTalk`, no desenhos.js).
+const talkNow = () => (D.lab && D.kind === 'lab' ? labTalk() : D)
+function helps() {
+  if (asking()) return [D.ask.h]
+  const { hint, step } = talkNow()
+  return [hint || tip, step].filter(Boolean)
+}
+function remember(t) {
+  S.told = (S.told ?? []).filter((x) => x !== t).concat(t)
+}
+const unsaid = (list) =>
+  list.find((t) => !S.told?.includes(t)) ?? list.find((t) => t !== S.told.at(-1)) ?? list[0]
+// O mesmo aviso não sai duas vezes seguidas com as mesmas palavras.
+function reworded(list) {
+  const t = unsaid(list)
+  remember(t)
+  return t
+}
+// O mesmo erro não repete a frase: primeiro o engano, depois o passo, depois o que falta dizer.
+function mistake(own) {
+  const [hint, step = ''] = helps(),
+    first = !S.errors,
+    list = own
+      ? first
+        ? [own, hint, step]
+        : [S.told?.includes(own) ? '' : own, step, hint]
+      : first
+        ? [hint, step]
+        : [step, hint]
+  let text = unsaid(list.filter(Boolean))
+  S.errors = (S.errors ?? 0) + 1
+  remember(text)
+  if (!own && String(ans).trim() && D.kind !== 'ordering')
+    text = ans + ' ainda não dá certo. ' + text
+  else if (!first && text === own && step && !S.told.includes(step)) {
+    text = own + ' ' + step
+    remember(step)
+  }
+  save()
+  return text
+}
+// O engano que a montagem do laboratório deixa prever.
+const slip = () =>
+  labTalk().slips?.find(([v]) => v === ans || Math.abs(number(ans) - v) < 1e-9)?.[1] ?? ''
+const praise = (star) =>
+  lastStep() ? 'Três estrelas! ' : star ? 'Estrela conquistada! ' : 'Isso! '
+
+// A pergunta aberta começa por uma parte que a tela confere (`ask`); depois a pessoa conta como pensou.
+const asking = () => openQ() && !!D.ask && !S.asked && !win
+function pick(j) {
+  S.pick = D.ask.o[j]
+  repeatQ()
+  save()
+  draw()
+  get('answer').querySelectorAll('button')[j]?.focus({ preventScroll: true })
+}
+const askButtons = () =>
+  D.ask.o
+    .map((x, j) => btn(x, 'pick(' + j + ')', S.pick === x, 'aria-pressed="' + (S.pick === x) + '"'))
+    .join('')
+const askDone = () => (D.ask ? '<p>✓ ' + D.ask.q + ' <b>' + D.ask.a + '</b></p>' : '')
+function verifyAsk() {
+  if (S.pick == null) return msg('Escolha uma resposta antes de conferir.')
+  if (S.pick !== D.ask.a) return msg(mistake(D.ask.r[S.pick]))
+  S.asked = true
+  save()
+  draw()
+  msg('Isso! ' + D.ask.e + ' Agora conte como você pensou.', 1)
+}
+// “Não sei” e uma palavra solta não contam como explicação.
+function unready(t) {
+  const s = String(t).trim()
+  if (!s) return 'Escreva a sua ideia em uma frase ou toque em “Expliquei em voz alta”.'
+  if (s === 'Expliquei em voz alta') return ''
+  if (
+    /^(n[ãa]o (sei|entendi|consigo|consegui|lembro)|sei l[áa]|teste)(?![a-zà-ú])/i.test(s) &&
+    s.length < 45
+  )
+    return 'Tudo bem não saber ainda. Toque na Dica, descubra uma parte e escreva o que achou.'
+  return s.split(/\s+/).length < 3 ? 'Conte em uma frase inteira como você pensou.' : ''
+}
+const criteria = () =>
+  D.rubric?.length
+    ? D.rubric
+    : ['Dei um exemplo com números.', 'Terminei com uma frase que responde à pergunta.']
+const unmarked = () => {
+  const j = criteria().findIndex((_, i) => !S.reviewed?.includes(i))
+  return j < 0
+    ? ''
+    : 'Falta marcar: “' +
+        criteria()[j] +
+        '” Se a sua resposta ainda não tem isso, complete e marque.'
+}
+
+// A comparação da pergunta aberta: o exemplo e o que a pessoa marca que a resposta dela já tem.
+function sample() {
+  return (
+    '<p><b>Um jeito de responder</b><br>' +
+    esc(D.e) +
+    '</p><p><b>A minha resposta tem isto?</b></p>' +
+    criteria()
+      .map((t, i) => {
+        const on = !!S.reviewed?.includes(i)
+        return btn((on ? '✓ ' : '') + esc(t), 'tick(' + i + ')', on, 'aria-pressed="' + on + '"')
+      })
+      .join('')
+  )
+}
+function tick(i) {
+  const now = S.reviewed ?? []
+  S.reviewed = now.includes(i) ? now.filter((n) => n !== i) : [...now, i]
+  save()
+  draw()
+}
+
+// Na voz, os sinais viram palavras.
+const spoken = (t) =>
+  String(t)
+    .replace(/=\s*\?/g, ' é igual a quanto?')
+    .replace(/(\d)\s*\/\s*(\d)/g, '$1 sobre $2')
+    .replaceAll('×', ' vezes ')
+    .replaceAll('÷', ' dividido por ')
+    .replaceAll('−', ' menos ')
+    .replaceAll('+', ' mais ')
+    .replaceAll('=', ' é igual a ')
+    .replaceAll('²', ' ao quadrado')
+    .replaceAll('³', ' ao cubo')
+    .replaceAll('□', ' um número escondido ')
+    .replace(/ {2,}/g, ' ')
 let replay = false,
   redone = new Set(),
   fresh = new Set()
@@ -3579,42 +3966,49 @@ function draw() {
     list.length +
     '</span>'
   get('instruction').textContent = win
-    ? detail
+    ? openQ()
+      ? detail
+      : 'Sua resposta'
     : review
-      ? 'Compare com o exemplo e revise sua ideia.'
-      : D.label ||
-        {
-          pieces: 'Use todas as peças. Confira as duas camadas.',
-          justification: 'Explique sua conclusão com um exemplo.',
-        }[D.kind] ||
-        (options.length ? 'Escolha sua resposta.' : 'Qual é sua resposta?')
+      ? 'Compare com a sua ideia.'
+      : asking()
+        ? D.ask.q
+        : D.label ||
+          {
+            pieces: 'Use todas as peças. Confira as duas camadas.',
+            justification: 'Conte como você pensou.',
+          }[D.kind] ||
+          (options.length ? 'Escolha a sua resposta.' : 'Qual é a sua resposta?')
   get('answer').innerHTML = win
     ? '<strong class="ok">✓ ' +
-      esc(D.kind === 'justification' ? 'Revisão registrada' : ans || 'Montagem conferida') +
+      esc(openQ() ? 'Explicação guardada' : ans || 'Montagem conferida') +
       '</strong>'
-    : D.kind === 'justification'
-      ? '<textarea id="written" maxlength="4000" placeholder="Minha ideia…" aria-label="Minha explicação" oninput="ans=this.value;save()">' +
-        esc(ans) +
-        '</textarea>' +
-        (review ? '<p>Exemplo possível · ' + D.e + '</p>' : '')
-      : options.length
-        ? options
-            .map(
-              (x, j) =>
-                '<button class="' +
-                (ans === x ? 'on' : '') +
-                '" onclick="choose(' +
-                j +
-                ')">' +
-                x +
-                '</button>',
-            )
-            .join('')
-        : D.kind === 'pieces'
-          ? ''
-          : '<input id="num" maxlength="160" autocomplete="off" inputmode="text" placeholder="Número ou fração" aria-label="Resposta" value="' +
-            esc(ans) +
-            '" oninput="ans=this.value;save()" onkeydown="if(event.key===\'Enter\')verify()">'
+    : asking()
+      ? askButtons()
+      : openQ()
+        ? askDone() +
+          '<textarea id="written" maxlength="4000" placeholder="Minha ideia…" aria-label="Minha explicação" oninput="ans=this.value;save()">' +
+          esc(ans) +
+          '</textarea>' +
+          (review ? sample() : '')
+        : options.length
+          ? options
+              .map(
+                (x, j) =>
+                  '<button class="' +
+                  (ans === x ? 'on' : '') +
+                  '" onclick="choose(' +
+                  j +
+                  ')">' +
+                  x +
+                  '</button>',
+              )
+              .join('')
+          : D.kind === 'pieces'
+            ? ''
+            : '<input id="num" maxlength="160" autocomplete="off" inputmode="text" placeholder="Resposta" aria-label="Resposta" value="' +
+              esc(ans) +
+              '" oninput="ans=this.value;save()" onkeydown="if(event.key===\'Enter\')verify()">'
   get('tray').innerHTML = '<button class="purple" onclick="diary()">✎ Diário de testes</button>'
   if (D.lab && activeLabs.has(D.i))
     get('tray').insertAdjacentHTML(
@@ -3628,8 +4022,8 @@ function draw() {
       ? 'Desafio final →'
       : 'Continuar →'
     : review
-      ? 'Revisei minha ideia'
-      : D.kind === 'justification'
+      ? 'Já comparei'
+      : openQ() && !asking()
         ? 'Comparar'
         : 'Conferir'
 }
@@ -3655,11 +4049,11 @@ function edit(o) {
   document.querySelector('article').scrollTop = pos
 }
 function showHint() {
+  const t = unsaid(helps())
   S.helped = true
+  remember(t)
   save()
-  msg(
-    D.hint || tip || 'Compare dois testes e observe o que muda quando você altera só uma condição.',
-  )
+  msg(t)
 }
 const unitNames = [
   ['mm', 'milímetro'],
@@ -3697,7 +4091,12 @@ function plain(x) {
     named = unitOf(tail.toLowerCase().replace(/[²³]$/, '')),
     words = q.match(/[a-zà-ú°]+/g).reverse(),
     asked = unitOf(words.find((w) => unitOf(w) >= 0) ?? ''),
-    size = /volume|cúbic|m³/.test(q) ? 3 : /área|superfície|m²/.test(q) ? 2 : 1
+    wanted = q.split(/(?<=[.!]) /).at(-1),
+    size = /volume|cúbic|m³/.test(wanted)
+      ? 3
+      : /área|superfície|m²|metros? quadrad/.test(wanted)
+        ? 2
+        : 1
   if (named >= 0) return named === asked && power === size ? value : text
   return tail.length > 2 && q.includes(tail.toLowerCase()) ? value : text
 }
@@ -3711,27 +4110,45 @@ const onlyNumber = () =>
   /\/ *0+$/.test(plain(ans))
     ? 'Embaixo da fração não pode ficar zero.'
     : 'Escreva só o número, sem R$, % ou unidade. Ex.: 20 ou 3/4.'
+// O que ainda falta para conferir, com o nome da coisa.
+const missing = () => {
+  if (String(ans).trim()) return ''
+  get('answer').scrollIntoView({ block: 'nearest' })
+  return options.length
+    ? 'Escolha uma resposta antes de conferir.'
+    : 'Escreva uma resposta antes de conferir.'
+}
 function verify() {
   if (get('play').inert) return
   if (win) return proceed()
   if (ready) return msg(ready)
   if (D.kind === 'justification') {
-    if (String(ans).trim().length < 3)
-      return msg('Registre sua ideia ou escreva “oral” se preferiu explicar em voz alta.')
+    if (asking()) return verifyAsk()
+    const gap = unready(ans)
+    if (gap) {
+      get('answer').scrollIntoView({ block: 'nearest' })
+      return msg(gap)
+    }
     if (!review) {
       review = true
       draw()
       get('answer').scrollIntoView({ block: 'nearest' })
-      return msg('Confira se sua explicação usa as informações do problema.')
+      return msg('Compare a sua ideia com o exemplo e marque o que ela já tem.', 1)
     }
-    detail = 'Autoavaliação registrada. ' + D.e
+    if (unmarked()) return msg(unmarked())
+    detail = D.e
   } else if (D.kind !== 'pieces') {
-    if (!String(ans).trim()) return msg('Registre sua previsão antes de conferir.')
+    if (!String(ans).trim()) return msg(missing())
     if (D.t === 'probabilidade' && !/^[0-9]+\s*\/\s*[1-9]\d*$/.test(String(ans).trim()))
-      return msg('Registre a chance como fração. Use a barra para separar as duas quantidades.')
-    if (D.lab && (options.length ? ans !== expected : !equivalent(ans, expected)))
-      return msg(wrong())
+      return msg(
+        reworded([
+          'Escreva a chance como fração, com a barra no meio. Ex.: 1/2.',
+          'São dois números com a barra no meio. Depois da barra vai o total de peças.',
+        ]),
+      )
     if (!options.length && !Number.isFinite(number(ans))) return msg(onlyNumber())
+    if (D.lab && (options.length ? ans !== expected : !equivalent(ans, expected)))
+      return msg(mistake(slip()))
   }
   let labState
   if (D.lab) {
@@ -3762,20 +4179,20 @@ function verify() {
     helped: !!S.helped,
   })
 }
-function result({ error, passed, lab, feedback }) {
+function result({ error, passed: accepted, lab, feedback }) {
   get('play').inert = false
   draw()
   if (error) return msg('Não consegui salvar. Confira a conexão e tente novamente.')
   // O recado de quem trocou uma conta conhecida vale mais que a dica geral.
-  if (!passed)
-    return msg(
-      feedback && (D.kind === 'choice' || !/^Seu valor ficou/.test(feedback))
-        ? feedback
-        : wrong() || feedback,
-    )
+  if (!accepted)
+    return msg(mistake(D.lab ? slip() : /^Seu valor ficou/.test(feedback) ? '' : feedback))
   if (lab) activeLabs.add(D.i)
-  if (!D.lab && feedback) detail = feedback
-
+  const why = openQ() ? 'Sua explicação ficou guardada.' : D.lab ? labTalk().done : feedback
+  const star =
+    !passed(id) &&
+    rounds(game)
+      .find((a) => a.includes(id))
+      .every((k) => k === id || passed(k))
   book.done[id] = true
   if (replay) {
     redone.add(id)
@@ -3788,15 +4205,8 @@ function result({ error, passed, lab, feedback }) {
   win = true
   save()
   draw()
-  get('instruction').scrollIntoView({ block: 'nearest' })
-  msg(
-    D.kind === 'justification'
-      ? 'Ideia revisada.'
-      : lastStep()
-        ? 'Três estrelas! Leve sua ideia para o desafio final.'
-        : 'Conferido! Veja como a montagem se relaciona com a resposta.',
-    2,
-  )
+  document.querySelector('.side').scrollIntoView({ block: 'nearest' })
+  msg(praise(star) + why, 2)
 }
 const sum = (a) => a.reduce((s, v) => s + v, 0),
   flex = (h) => '<div class="flex">' + h + '</div>',

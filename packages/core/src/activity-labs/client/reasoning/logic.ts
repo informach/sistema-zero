@@ -89,7 +89,7 @@ export const logicDefinitions: Record<string, LogicDefinition> = {
     title: 'Toda solução ou somente uma?',
     kind: 'order',
     question:
-      'Pela única pista Gato antes de Raposa, como classificar a afirmação “Panda está no meio”?',
+      'Siga as pistas da tela. O Panda ficar no meio é necessário, só possível ou impossível?',
   },
   implicacoes: {
     title: 'Quando uma implicação falha?',
@@ -443,14 +443,18 @@ export const allOrders = [
   ['Raposa', 'Panda', 'Gato'],
 ]
 export function orderClues(launch: ToolLaunch): string[] {
-  if (launch.mode === 'necessario-ou-possivel') return ['Gato vem antes de Raposa.']
+  if (launch.mode === 'necessario-ou-possivel')
+    return launch.variant === 0
+      ? ['Gato vem antes de Raposa.']
+      : ['Panda vem antes de Gato.', 'Gato vem antes de Raposa.']
   return launch.variant === 0
     ? ['Gato vem antes de Panda.', 'Raposa vem depois de Panda.']
     : ['Panda vem antes de Raposa.', 'Gato vem depois de Raposa.']
 }
 export function orderValid(launch: ToolLaunch, order: readonly string[]) {
   return launch.mode === 'necessario-ou-possivel'
-    ? order.indexOf('Gato') < order.indexOf('Raposa')
+    ? order.indexOf('Gato') < order.indexOf('Raposa') &&
+        (launch.variant === 0 || order.indexOf('Panda') < order.indexOf('Gato'))
     : launch.variant === 0
       ? order.indexOf('Gato') < order.indexOf('Panda') &&
         order.indexOf('Panda') < order.indexOf('Raposa')

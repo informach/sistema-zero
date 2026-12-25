@@ -17,7 +17,7 @@
       "contentVersion": 3,
       "content": {
         "title": "Toda solução ou somente uma?",
-        "description": "Lógica, argumentos e provas. Pela única pista Gato antes de Raposa, como classificar a afirmação “Panda está no meio”?",
+        "description": "Lógica, argumentos e provas. Só há uma pista: o Gato vem antes da Raposa. O Panda fica no meio sempre (é necessário), às vezes (é possível) ou nunca (é impossível)?",
         "objectives": [
           {
             "key": "investigar",
@@ -44,7 +44,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Pela única pista Gato antes de Raposa, como classificar a afirmação “Panda está no meio”?\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
+        "startingInstructions": "Só há uma pista: o Gato vem antes da Raposa. O Panda fica no meio sempre (é necessário), às vezes (é possível) ou nunca (é impossível)?\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -95,7 +95,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Pela única pista Gato antes de Raposa, como classificar a afirmação “Panda está no meio”?",
+                    "prompt": "Só há uma pista: o Gato vem antes da Raposa. O Panda fica no meio sempre (é necessário), às vezes (é possível) ou nunca (é impossível)?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -107,7 +107,7 @@
                       },
                       "activity": {
                         "title": "Toda solução ou somente uma?",
-                        "prompt": "Pela única pista Gato antes de Raposa, como classificar a afirmação “Panda está no meio”?",
+                        "prompt": "Só há uma pista: o Gato vem antes da Raposa. O Panda fica no meio sempre (é necessário), às vezes (é possível) ou nunca (é impossível)?",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -128,7 +128,7 @@
                         },
                         "activity": {
                           "title": "Toda solução ou somente uma?",
-                          "prompt": "Pela única pista Gato antes de Raposa, como classificar a afirmação “Panda está no meio”?",
+                          "prompt": "Comece de outra fila, com a mesma pista: o Gato vem antes da Raposa. O Panda no meio é necessário (sempre), só possível (às vezes) ou impossível (nunca)?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -212,7 +212,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Pela única pista Gato antes de Raposa, como classificar a afirmação “Panda está no meio”?",
+                    "prompt": "Só há uma pista: o Gato vem antes da Raposa. O Panda fica no meio sempre (é necessário), às vezes (é possível) ou nunca (é impossível)?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -224,7 +224,7 @@
                       },
                       "activity": {
                         "title": "Toda solução ou somente uma?",
-                        "prompt": "Pela única pista Gato antes de Raposa, como classificar a afirmação “Panda está no meio”?",
+                        "prompt": "Só há uma pista: o Gato vem antes da Raposa. O Panda fica no meio sempre (é necessário), às vezes (é possível) ou nunca (é impossível)?",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -245,7 +245,7 @@
                         },
                         "activity": {
                           "title": "Toda solução ou somente uma?",
-                          "prompt": "Pela única pista Gato antes de Raposa, como classificar a afirmação “Panda está no meio”?",
+                          "prompt": "Comece de outra fila, com a mesma pista: o Gato vem antes da Raposa. O Panda no meio é necessário (sempre), só possível (às vezes) ou impossível (nunca)?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -318,7 +318,7 @@
               },
               "status": "reviewed",
               "rationale": "Compara todas as configurações compatíveis com uma pista e distingue uma afirmação possível de uma necessária.",
-              "objective": "Investigar a situação proposta: Pela única pista Gato antes de Raposa, como classificar a afirmação “Panda está no meio”?",
+              "objective": "Investigar a situação proposta: Só há uma pista: o Gato vem antes da Raposa. O Panda fica no meio sempre (é necessário), às vezes (é possível) ou nunca (é impossível)?",
               "prerequisites": [
                 "Compreender as pistas ou hipóteses fornecidas e distinguir uma afirmação de sua negação."
               ],
@@ -423,8 +423,8 @@
                     "version": 1,
                     "prompt": "Debinha e Dedé têm 48 peças cada um. Debinha usa metade e depois um terço do que sobrou. Dedé usa um terço e depois metade do que sobrou. Com quantas peças cada um fica?",
                     "hints": [
-                      "Depois da primeira vez, o todo muda. Quantas peças sobraram para Debinha?",
-                      "O um terço de Debinha é só do que sobrou, não das 48 peças."
+                      "Siga um dos dois de cada vez. O que sobra depois do primeiro uso?",
+                      "Debinha fica com 24 e ainda usa um terço disso. 24 ÷ 3 = 8. Quanto sobra?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -445,7 +445,7 @@
                         },
                         {
                           "value": 8,
-                          "feedback": "O segundo pedaço é só do que sobrou, não das 48 peças."
+                          "feedback": "8 é o que Debinha usa na segunda vez. A pergunta quer o que sobra."
                         }
                       ],
                       "explanation": "Debinha: metade de 48 são 24. Um terço de 24 são 8, e sobram 16. Dedé: um terço de 48 são 16, e sobram 32. Metade de 32 são 16, e sobram 16. Os dois ficam com 16."
@@ -589,8 +589,8 @@
                     "version": 1,
                     "prompt": "Debinha e Dedé têm 60 peças cada um. Debinha usa metade e depois um terço do que sobrou. Dedé usa um terço e depois metade do que sobrou. Com quantas peças cada um fica?",
                     "hints": [
-                      "Depois da primeira vez, o todo muda. Quantas peças sobraram para Debinha?",
-                      "O um terço de Debinha é só do que sobrou, não das 60 peças."
+                      "Siga um dos dois de cada vez. O que sobra depois do primeiro uso?",
+                      "Debinha fica com 30 e ainda usa um terço disso. 30 ÷ 3 = 10. Quanto sobra?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -611,7 +611,7 @@
                         },
                         {
                           "value": 10,
-                          "feedback": "O segundo pedaço é só do que sobrou, não das 60 peças."
+                          "feedback": "10 é o que Debinha usa na segunda vez. A pergunta quer o que sobra."
                         }
                       ],
                       "explanation": "Debinha: metade de 60 são 30. Um terço de 30 são 10, e sobram 20. Dedé: um terço de 60 são 20, e sobram 40. Metade de 40 são 20, e sobram 20. Os dois ficam com 20."
@@ -755,8 +755,8 @@
                     "version": 1,
                     "prompt": "Debinha e Dedé têm 72 peças cada um. Debinha usa metade e depois um terço do que sobrou. Dedé usa um terço e depois metade do que sobrou. Com quantas peças cada um fica?",
                     "hints": [
-                      "Depois da primeira vez, o todo muda. Quantas peças sobraram para Debinha?",
-                      "O um terço de Debinha é só do que sobrou, não das 72 peças."
+                      "Siga um dos dois de cada vez. O que sobra depois do primeiro uso?",
+                      "Debinha fica com 36 e ainda usa um terço disso. 36 ÷ 3 = 12. Quanto sobra?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -777,7 +777,7 @@
                         },
                         {
                           "value": 12,
-                          "feedback": "O segundo pedaço é só do que sobrou, não das 72 peças."
+                          "feedback": "12 é o que Debinha usa na segunda vez. A pergunta quer o que sobra."
                         }
                       ],
                       "explanation": "Debinha: metade de 72 são 36. Um terço de 36 são 12, e sobram 24. Dedé: um terço de 72 são 24, e sobram 48. Metade de 48 são 24, e sobram 24. Os dois ficam com 24."
@@ -921,8 +921,8 @@
                     "version": 1,
                     "prompt": "Debinha e Dedé têm 24 peças cada um. Debinha usa metade e depois um terço do que sobrou. Dedé usa um terço e depois metade do que sobrou. Com quantas peças cada um fica?",
                     "hints": [
-                      "Depois da primeira vez, o todo muda. Quantas peças sobraram para Debinha?",
-                      "O um terço de Debinha é só do que sobrou, não das 24 peças."
+                      "Siga um dos dois de cada vez. O que sobra depois do primeiro uso?",
+                      "Debinha fica com 12 e ainda usa um terço disso. 12 ÷ 3 = 4. Quanto sobra?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -943,7 +943,7 @@
                         },
                         {
                           "value": 4,
-                          "feedback": "O segundo pedaço é só do que sobrou, não das 24 peças."
+                          "feedback": "4 é o que Debinha usa na segunda vez. A pergunta quer o que sobra."
                         }
                       ],
                       "explanation": "Debinha: metade de 24 são 12. Um terço de 12 são 4, e sobram 8. Dedé: um terço de 24 são 8, e sobram 16. Metade de 16 são 8, e sobram 8. Os dois ficam com 8."
@@ -1085,24 +1085,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma quantidade aumenta 20% e depois diminui 20%. Ela volta ao início? Prove com fatores e explique a diferença entre as bases.",
+                    "prompt": "Um jogo custava 100 moedas. O preço subiu 20% e depois caiu 20%. Quantas moedas ele custa agora?",
                     "hints": [
-                      "Diga a qual quantidade a porcentagem se refere em cada etapa.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "O desconto é de 20% do preço novo, não do antigo.",
+                      "100 + 20 = 120. Quanto é 20% de 120? Tire do 120."
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "Não. O fator é 1,2×0,8=0,96: fica 4% abaixo do início. O desconto usa a base já aumentada.",
-                      "rubric": [
-                        "Usa bases sucessivas.",
-                        "Calcula o fator 0,96.",
-                        "Interpreta a redução de 4% sobre a base inicial."
+                      "value": 96,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 100,
+                          "feedback": "O desconto foi de 20% de 120, que é mais que 20."
+                        },
+                        {
+                          "value": 80,
+                          "feedback": "80 é 100 − 20. O preço já tinha subido para 120."
+                        },
+                        {
+                          "value": 120,
+                          "feedback": "120 é depois do aumento. Falta o desconto."
+                        },
+                        {
+                          "value": 24,
+                          "feedback": "24 é o valor do desconto. Tire do 120."
+                        }
                       ],
-                      "explanation": "Não. O fator é 1,2×0,8=0,96: fica 4% abaixo do início. O desconto usa a base já aumentada."
+                      "explanation": "100 + 20 = 120. Depois, 20% de 120 são 24: 120 − 24 = 96. Não voltou a 100, porque o desconto foi sobre um preço maior."
                     },
                     "representationTools": "math-board"
                   }
@@ -1241,10 +1255,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma figura é ampliada com todos os comprimentos dobrados. Um colega diz que a área também dobra. Mostre se isso é correto e explique.",
+                    "prompt": "Um retângulo de 3 por 2 teve todos os lados dobrados. Dedé diz que a área também dobrou. Ele está certo? Conte com números.",
                     "hints": [
-                      "Mantenha as grandezas e a unidade identificadas ao comparar a razão.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Conte os quadradinhos antes e depois.",
+                      "Antes: 3 × 2 = 6. Depois: 6 × 4 = 24. Quantas vezes 6 cabe em 24?"
                     ],
                     "kind": "justification",
                     "config": {
@@ -1252,13 +1266,12 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Não: a área quadruplica. Um retângulo de lados x,y passa a 2x,2y e sua área vira 4xy; a decomposição em unidades quadradas mostra o mesmo fator.",
+                      "sampleResponse": "Dedé errou: a área não dobra, ela fica 4 vezes a de antes. O retângulo de 3 por 2 tem 6 quadradinhos. Com os lados dobrados ele é 6 por 4 e tem 24. O comprimento dobrou e a largura também: 2 × 2 = 4.",
                       "rubric": [
-                        "Distingue comprimento e área.",
-                        "Apresenta uma demonstração ou decomposição.",
-                        "Explica o fator quadrático."
+                        "Calculei a área antes e depois.",
+                        "Disse quantas vezes ela ficou maior."
                       ],
-                      "explanation": "Não: a área quadruplica. Um retângulo de lados x,y passa a 2x,2y e sua área vira 4xy; a decomposição em unidades quadradas mostra o mesmo fator."
+                      "explanation": "Dedé errou: a área não dobra, ela fica 4 vezes a de antes. O retângulo de 3 por 2 tem 6 quadradinhos. Com os lados dobrados ele é 6 por 4 e tem 24. O comprimento dobrou e a largura também: 2 × 2 = 4."
                     },
                     "representationTools": "math-board"
                   }
@@ -1399,8 +1412,8 @@
                     "version": 1,
                     "prompt": "Com 8 quadradinhos de lado 1 cm, dá para montar uma fila ou um retângulo de duas linhas. Quantos centímetros mede o contorno da fila?",
                     "hints": [
-                      "O contorno é a volta por fora. Os lados encostados não contam.",
-                      "Conte os lados de cima, os de baixo e as duas pontas."
+                      "Conte os lados de cima, os de baixo e as duas pontas.",
+                      "Em cima são 8 e embaixo são 8. Cada ponta tem 1."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1569,8 +1582,8 @@
                     "version": 1,
                     "prompt": "Com 10 quadradinhos de lado 1 cm, dá para montar uma fila ou um retângulo de duas linhas. Quantos centímetros mede o contorno da fila?",
                     "hints": [
-                      "O contorno é a volta por fora. Os lados encostados não contam.",
-                      "Conte os lados de cima, os de baixo e as duas pontas."
+                      "Conte os lados de cima, os de baixo e as duas pontas.",
+                      "Em cima são 10 e embaixo são 10. Cada ponta tem 1."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1739,8 +1752,8 @@
                     "version": 1,
                     "prompt": "Com 12 quadradinhos de lado 1 cm, dá para montar uma fila ou um retângulo de duas linhas. Quantos centímetros mede o contorno da fila?",
                     "hints": [
-                      "O contorno é a volta por fora. Os lados encostados não contam.",
-                      "Conte os lados de cima, os de baixo e as duas pontas."
+                      "Conte os lados de cima, os de baixo e as duas pontas.",
+                      "Em cima são 12 e embaixo são 12. Cada ponta tem 1."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1909,8 +1922,8 @@
                     "version": 1,
                     "prompt": "Com 4 quadradinhos de lado 1 cm, dá para montar uma fila ou um retângulo de duas linhas. Quantos centímetros mede o contorno da fila?",
                     "hints": [
-                      "O contorno é a volta por fora. Os lados encostados não contam.",
-                      "Conte os lados de cima, os de baixo e as duas pontas."
+                      "Conte os lados de cima, os de baixo e as duas pontas.",
+                      "Em cima são 4 e embaixo são 4. Cada ponta tem 1."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2073,24 +2086,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um triângulo e um retângulo têm a mesma base e a mesma altura perpendicular. Compare suas áreas e explique usando uma composição.",
+                    "prompt": "Um triângulo tem base 8 cm e altura 5 cm. Quantos centímetros quadrados tem a área dele?",
                     "hints": [
-                      "Marque a superfície contada e explique a unidade quadrada.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Complete o retângulo com uma cópia do triângulo.",
+                      "O retângulo tem 8 × 5 = 40. Quantos triângulos cabem nele?"
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "O triângulo tem metade da área do retângulo. Duas cópias congruentes do triângulo formam um paralelogramo com essa base e altura; a área total é base×altura.",
-                      "rubric": [
-                        "Usa altura perpendicular.",
-                        "Apresenta composição ou decomposição válida.",
-                        "Conclui a razão de metade."
+                      "value": 20,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 40,
+                          "feedback": "40 é a área do retângulo. O triângulo é a metade."
+                        },
+                        {
+                          "value": 13,
+                          "feedback": "13 é 8 + 5. Para a área, multiplique."
+                        },
+                        {
+                          "value": 80,
+                          "feedback": "80 é o dobro do retângulo. O triângulo é a metade dele."
+                        },
+                        {
+                          "value": 26,
+                          "feedback": "26 é o contorno do retângulo. A pergunta quer a área."
+                        }
                       ],
-                      "explanation": "O triângulo tem metade da área do retângulo. Duas cópias congruentes do triângulo formam um paralelogramo com essa base e altura; a área total é base×altura."
+                      "explanation": "O retângulo tem 8 × 5 = 40, e nele cabem dois triângulos iguais: 40 ÷ 2 = 20."
                     },
                     "representationTools": "math-board"
                   }
@@ -2229,24 +2256,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma vista de frente mostra alturas 2 e 2; uma vista de lado também mostra 2 e 2. O alvo é uma base 2×2, sem cubos suspensos. As vistas obrigam a existência de oito cubos? Dê duas montagens e justifique.",
+                    "prompt": "Numa base de 2 por 2, a vista de frente mostra alturas 2 e 2. A vista de lado também. Qual é o menor número de cubos que dá essas vistas?",
                     "hints": [
-                      "Diferencie cubos, faces e vistas; confira o que pode ficar escondido.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Uma coluna atrás da outra fica escondida. Dá para tirar alguma?",
+                      "Deixe só duas colunas de altura 2, em cantos opostos. Confira a frente e o lado."
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "Não. Quatro colunas de altura 2 usam oito cubos. Duas colunas de altura 2 em cantos diagonais e as outras vazias usam quatro e produzem as mesmas alturas máximas em cada vista.",
-                      "rubric": [
-                        "Constrói duas montagens sem cubos suspensos.",
-                        "Confere as duas projeções.",
-                        "Distingue informação de vista e contagem total."
+                      "value": 4,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 8,
+                          "feedback": "8 é com as quatro colunas cheias. Dá para tirar algumas."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "Com 6 as vistas dão certo, mas ainda dá para tirar cubos."
+                        },
+                        {
+                          "value": 2,
+                          "feedback": "Com uma coluna só, falta altura num dos lados."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "Com 5 as vistas dão certo, mas ainda dá para tirar cubos."
+                        }
                       ],
-                      "explanation": "Não. Quatro colunas de altura 2 usam oito cubos. Duas colunas de altura 2 em cantos diagonais e as outras vazias usam quatro e produzem as mesmas alturas máximas em cada vista."
+                      "explanation": "Duas colunas de 2, em cantos opostos, mostram 2 e 2 de frente e de lado. São 4 cubos."
                     },
                     "representationTools": "math-board"
                   }
@@ -2385,10 +2426,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Prove que a soma de três inteiros consecutivos é divisível por três. Depois diga se o produto deles também é divisível por três e por quê.",
+                    "prompt": "Por que a soma de três números seguidos está sempre na tabuada do 3? Conte com um exemplo.",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Tire 1 do maior e dê para o menor. Como ficam os três?",
+                      "Em 7, 8 e 9, o 9 dá 1 para o 7. Ficam três números iguais."
                     ],
                     "kind": "justification",
                     "config": {
@@ -2396,13 +2437,12 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "A soma é n+(n+1)+(n+2)=3(n+1). Entre três consecutivos há um múltiplo de três, então o produto também é divisível por três.",
+                      "sampleResponse": "Em três números seguidos, o maior dá 1 para o menor e os três ficam iguais ao do meio. A soma é 3 vezes o do meio. Por exemplo, 7 + 8 + 9 = 3 × 8 = 24.",
                       "rubric": [
-                        "Representa os três consecutivos.",
-                        "Demonstra a soma.",
-                        "Justifica a existência de um fator múltiplo de três."
+                        "Dei um exemplo com três números seguidos.",
+                        "Mostrei que a soma é 3 vezes algum número."
                       ],
-                      "explanation": "A soma é n+(n+1)+(n+2)=3(n+1). Entre três consecutivos há um múltiplo de três, então o produto também é divisível por três."
+                      "explanation": "Em três números seguidos, o maior dá 1 para o menor e os três ficam iguais ao do meio. A soma é 3 vezes o do meio. Por exemplo, 7 + 8 + 9 = 3 × 8 = 24."
                     },
                     "representationTools": "math-board"
                   }
@@ -2543,8 +2583,8 @@
                     "version": 1,
                     "prompt": "Uma tira mede 24 cm e a outra mede 36 cm. Você vai cortar as duas em pedaços iguais, sem sobra. Quantos centímetros tem o maior pedaço que serve para as duas tiras?",
                     "hints": [
-                      "Que números dividem 24 sem sobra? Quais deles também dividem 36?",
-                      "Teste um corte no quadro. Se der sem sobra nas duas tiras, tente um maior."
+                      "O pedaço precisa caber certinho nas duas tiras. Teste um tamanho no quadro.",
+                      "Alguns que servem: 2, 3, 4, 6. Procure um maior que caiba em 24 e em 36."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2713,8 +2753,8 @@
                     "version": 1,
                     "prompt": "Uma tira mede 30 cm e a outra mede 45 cm. Você vai cortar as duas em pedaços iguais, sem sobra. Quantos centímetros tem o maior pedaço que serve para as duas tiras?",
                     "hints": [
-                      "Que números dividem 30 sem sobra? Quais deles também dividem 45?",
-                      "Teste um corte no quadro. Se der sem sobra nas duas tiras, tente um maior."
+                      "O pedaço precisa caber certinho nas duas tiras. Teste um tamanho no quadro.",
+                      "Alguns que servem: 3, 5. Procure um maior que caiba em 30 e em 45."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2879,8 +2919,8 @@
                     "version": 1,
                     "prompt": "Uma tira mede 36 cm e a outra mede 54 cm. Você vai cortar as duas em pedaços iguais, sem sobra. Quantos centímetros tem o maior pedaço que serve para as duas tiras?",
                     "hints": [
-                      "Que números dividem 36 sem sobra? Quais deles também dividem 54?",
-                      "Teste um corte no quadro. Se der sem sobra nas duas tiras, tente um maior."
+                      "O pedaço precisa caber certinho nas duas tiras. Teste um tamanho no quadro.",
+                      "Alguns que servem: 2, 3, 6, 9. Procure um maior que caiba em 36 e em 54."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3049,8 +3089,8 @@
                     "version": 1,
                     "prompt": "Uma tira mede 12 cm e a outra mede 18 cm. Você vai cortar as duas em pedaços iguais, sem sobra. Quantos centímetros tem o maior pedaço que serve para as duas tiras?",
                     "hints": [
-                      "Que números dividem 12 sem sobra? Quais deles também dividem 18?",
-                      "Teste um corte no quadro. Se der sem sobra nas duas tiras, tente um maior."
+                      "O pedaço precisa caber certinho nas duas tiras. Teste um tamanho no quadro.",
+                      "Alguns que servem: 2, 3. Procure um maior que caiba em 12 e em 18."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3213,24 +3253,35 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um tabuleiro 5×5 alterna duas cores e tem os quatro cantos da mesma cor. Pode ser coberto por dominós 1×2 sem cortar nem sobrepor? Apresente uma razão geral.",
+                    "prompt": "Dá para cobrir um tabuleiro de 5 por 5 casas com dominós de 2 casas, sem cortar e sem sobrepor?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Conte as casas do tabuleiro. Cada dominó cobre 2.",
+                      "São 5 × 5 = 25 casas. Dá para juntar 25 de 2 em 2?"
                     ],
-                    "kind": "justification",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "choices": [
+                        {
+                          "id": "opcao-f06ee942a5573ec979acf17d",
+                          "label": "Sim, com 12 dominós"
+                        },
+                        {
+                          "id": "opcao-b3fd2faa823783da665bc143",
+                          "label": "Não, sempre sobra uma casa"
+                        },
+                        {
+                          "id": "opcao-ff4a4b7abd250ef2a2f59350",
+                          "label": "Sim, com 13 dominós"
+                        }
+                      ]
                     },
                     "solution": {
-                      "sampleResponse": "Não. Há 25 casas, número ímpar, e cada dominó cobre duas. Também há 13 casas de uma cor e 12 da outra, enquanto cada dominó cobre uma de cada.",
-                      "rubric": [
-                        "Apresenta uma obstrução geral.",
-                        "Relaciona cada dominó a duas casas ou às cores.",
-                        "Conclui impossibilidade sem depender de tentativas."
-                      ],
-                      "explanation": "Não. Há 25 casas, número ímpar, e cada dominó cobre duas. Também há 13 casas de uma cor e 12 da outra, enquanto cada dominó cobre uma de cada."
+                      "answerId": "opcao-b3fd2faa823783da665bc143",
+                      "explanation": "São 25 casas, e cada dominó cobre 2. Sempre sobra uma.",
+                      "feedbackByChoiceId": {
+                        "opcao-f06ee942a5573ec979acf17d": "12 dominós cobrem 24 casas. São 25.",
+                        "opcao-ff4a4b7abd250ef2a2f59350": "13 dominós cobrem 26 casas. São só 25."
+                      }
                     },
                     "representationTools": "math-board"
                   }
@@ -3369,24 +3420,34 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é a menor quantidade de peças que garante pelo menos 5 numa das 4 caixas? Prove que sua quantidade garante e que uma a menos não garante.",
+                    "prompt": "Qual é o menor número de peças que garante pelo menos 5 numa das 4 caixas?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Encha as caixas sem deixar nenhuma com 5 peças.",
+                      "4 em cada caixa são 4 × 4 = 16. E se vier mais uma?"
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "17. Sem 5, cada caixa comporta no máximo 4, total 16. Essa distribuição é possível; acrescentar uma força o objetivo.",
-                      "rubric": [
-                        "Calcula o limite do pior caso.",
-                        "Prova a garantia.",
-                        "Constrói distribuição que falha com uma peça a menos."
+                      "value": 17,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 16,
+                          "feedback": "Com 16, dá para pôr 4 em cada caixa."
+                        },
+                        {
+                          "value": 20,
+                          "feedback": "Com 20 acontece, mas dá para garantir com menos."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "Com 5 você garante só 2 numa caixa."
+                        }
                       ],
-                      "explanation": "17. Sem 5, cada caixa comporta no máximo 4, total 16. Essa distribuição é possível; acrescentar uma força o objetivo."
+                      "explanation": "O pior caso é 4 em cada caixa: 16 peças. A próxima deixa uma caixa com 5: 17."
                     },
                     "representationTools": "math-board"
                   }
@@ -3525,24 +3586,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é a menor quantidade de peças que garante pelo menos 6 numa das 5 caixas? Prove que sua quantidade garante e que uma a menos não garante.",
+                    "prompt": "Nenhuma caixa pode ficar com 6 peças. São 5 caixas. Quantas peças dá para guardar, no máximo?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Encha cada caixa até o limite, sem chegar a 6.",
+                      "Cabem 5 peças em cada caixa. São 5 caixas: 5 × 5 = ?"
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "26. Sem 6, cada caixa comporta no máximo 5, total 25. Essa distribuição é possível; acrescentar uma força o objetivo.",
-                      "rubric": [
-                        "Calcula o limite do pior caso.",
-                        "Prova a garantia.",
-                        "Constrói distribuição que falha com uma peça a menos."
+                      "value": 25,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 30,
+                          "feedback": "30 é 5 × 6. Nenhuma caixa pode ter 6 peças."
+                        },
+                        {
+                          "value": 26,
+                          "feedback": "Com 26, alguma caixa já fica com 6."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "10 é 5 + 5. Cada uma das 5 caixas guarda 5 peças."
+                        },
+                        {
+                          "value": 11,
+                          "feedback": "11 é 6 + 5. Encha uma caixa de cada vez."
+                        }
                       ],
-                      "explanation": "26. Sem 6, cada caixa comporta no máximo 5, total 25. Essa distribuição é possível; acrescentar uma força o objetivo."
+                      "explanation": "Cada caixa guarda no máximo 5 peças: 5 × 5 = 25. Com 26, alguma chegaria a 6."
                     },
                     "representationTools": "math-board"
                   }
@@ -3681,24 +3756,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é a menor quantidade de peças que garante pelo menos 3 numa das 6 caixas? Prove que sua quantidade garante e que uma a menos não garante.",
+                    "prompt": "Qual é o menor número de peças que garante pelo menos 3 numa das 6 caixas?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Encha as caixas sem deixar nenhuma com 3 peças.",
+                      "2 em cada caixa são 6 × 2 = 12. E se vier mais uma?"
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "13. Sem 3, cada caixa comporta no máximo 2, total 12. Essa distribuição é possível; acrescentar uma força o objetivo.",
-                      "rubric": [
-                        "Calcula o limite do pior caso.",
-                        "Prova a garantia.",
-                        "Constrói distribuição que falha com uma peça a menos."
+                      "value": 13,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 12,
+                          "feedback": "Com 12, dá para pôr 2 em cada caixa."
+                        },
+                        {
+                          "value": 18,
+                          "feedback": "Com 18 acontece, mas dá para garantir com menos."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "3 peças podem ir para caixas diferentes."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "Com 7 você garante só 2 numa caixa."
+                        }
                       ],
-                      "explanation": "13. Sem 3, cada caixa comporta no máximo 2, total 12. Essa distribuição é possível; acrescentar uma força o objetivo."
+                      "explanation": "O pior caso é 2 em cada caixa: 12 peças. A próxima deixa uma caixa com 3: 13."
                     },
                     "representationTools": "math-board"
                   }
@@ -3837,24 +3926,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é a menor quantidade de peças que garante pelo menos 4 numa das 2 caixas? Prove que sua quantidade garante e que uma a menos não garante.",
+                    "prompt": "Qual é o menor número de peças que garante pelo menos 4 numa das 2 caixas?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Encha as caixas sem deixar nenhuma com 4 peças.",
+                      "3 em cada caixa são 2 × 3 = 6. E se vier mais uma?"
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "7. Sem 4, cada caixa comporta no máximo 3, total 6. Essa distribuição é possível; acrescentar uma força o objetivo.",
-                      "rubric": [
-                        "Calcula o limite do pior caso.",
-                        "Prova a garantia.",
-                        "Constrói distribuição que falha com uma peça a menos."
+                      "value": 7,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "Com 6, dá para pôr 3 em cada caixa."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "Com 8 acontece, mas dá para garantir com menos."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "4 peças podem ir para caixas diferentes."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "Com 3 você garante só 2 numa caixa."
+                        }
                       ],
-                      "explanation": "7. Sem 4, cada caixa comporta no máximo 3, total 6. Essa distribuição é possível; acrescentar uma força o objetivo."
+                      "explanation": "O pior caso é 3 em cada caixa: 6 peças. A próxima deixa uma caixa com 4: 7."
                     },
                     "representationTools": "math-board"
                   }
@@ -3993,24 +4096,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma pessoa escreve x²=16 e conclui que x=4. A conclusão contém todas as soluções reais? Justifique e depois explique o que muda se x for uma medida de comprimento positiva.",
+                    "prompt": "Um quadrado tem área de 16 cm². Quantos centímetros mede o lado dele?",
                     "hints": [
-                      "Diga o domínio e substitua a resposta nas condições originais.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "O lado, vezes ele mesmo, dá a área. Teste um número.",
+                      "3 × 3 = 9. Ainda é pouco. Tente o próximo lado."
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "As soluções reais são 4 e −4. Se x representa comprimento positivo, só 4 é admissível.",
-                      "rubric": [
-                        "Encontra as duas raízes.",
-                        "Confere ambas na equação.",
-                        "Distingue solução algébrica e restrição contextual."
+                      "value": 4,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 8,
+                          "feedback": "8 × 8 = 64. Você somou dois lados; procure um número vezes ele mesmo."
+                        },
+                        {
+                          "value": 16,
+                          "feedback": "16 é a área. A pergunta quer o lado."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "5 × 5 = 25, que passa de 16."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "3 × 3 = 9, que é menos que 16."
+                        }
                       ],
-                      "explanation": "As soluções reais são 4 e −4. Se x representa comprimento positivo, só 4 é admissível."
+                      "explanation": "4 × 4 = 16. Então o lado mede 4. O 4 é a raiz quadrada de 16."
                     },
                     "representationTools": "math-board"
                   }
@@ -4149,24 +4266,42 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma pessoa escreve x²=25 e conclui que x=5. A conclusão contém todas as soluções reais? Justifique e depois explique o que muda se x for uma medida de comprimento positiva.",
+                    "prompt": "Um quadrado tem área de 25 cm². Quantos centímetros mede o lado dele?",
                     "hints": [
-                      "Diga o domínio e substitua a resposta nas condições originais.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "O lado, vezes ele mesmo, dá a área. Teste um número.",
+                      "4 × 4 = 16. Ainda é pouco. Tente o próximo lado."
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "As soluções reais são 5 e −5. Se x representa comprimento positivo, só 5 é admissível.",
-                      "rubric": [
-                        "Encontra as duas raízes.",
-                        "Confere ambas na equação.",
-                        "Distingue solução algébrica e restrição contextual."
+                      "value": 5,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 10,
+                          "feedback": "10 × 10 = 100. Você somou dois lados; procure um número vezes ele mesmo."
+                        },
+                        {
+                          "value": 25,
+                          "feedback": "25 é a área. A pergunta quer o lado."
+                        },
+                        {
+                          "value": 20,
+                          "feedback": "20 é o contorno do quadrado. A pergunta quer um lado."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 × 6 = 36, que passa de 25."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "4 × 4 = 16, que é menos que 25."
+                        }
                       ],
-                      "explanation": "As soluções reais são 5 e −5. Se x representa comprimento positivo, só 5 é admissível."
+                      "explanation": "5 × 5 = 25. Então o lado mede 5. O 5 é a raiz quadrada de 25."
                     },
                     "representationTools": "math-board"
                   }
@@ -4305,24 +4440,46 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma pessoa escreve x²=36 e conclui que x=6. A conclusão contém todas as soluções reais? Justifique e depois explique o que muda se x for uma medida de comprimento positiva.",
+                    "prompt": "Um quadrado cheio usa 36 quadradinhos. Quantos quadradinhos tem cada lado?",
                     "hints": [
-                      "Diga o domínio e substitua a resposta nas condições originais.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "O lado, vezes ele mesmo, dá a área. Teste um número.",
+                      "5 × 5 = 25. Ainda é pouco. Tente o próximo lado."
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "As soluções reais são 6 e −6. Se x representa comprimento positivo, só 6 é admissível.",
-                      "rubric": [
-                        "Encontra as duas raízes.",
-                        "Confere ambas na equação.",
-                        "Distingue solução algébrica e restrição contextual."
+                      "value": 6,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 12,
+                          "feedback": "12 × 12 = 144. Você somou dois lados; procure um número vezes ele mesmo."
+                        },
+                        {
+                          "value": 36,
+                          "feedback": "36 é a área. A pergunta quer o lado."
+                        },
+                        {
+                          "value": 24,
+                          "feedback": "24 é o contorno do quadrado. A pergunta quer um lado."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "7 × 7 = 49, que passa de 36."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "5 × 5 = 25, que é menos que 36."
+                        },
+                        {
+                          "value": 18,
+                          "feedback": "18 é a metade de 36. O lado é o número que, vezes ele mesmo, dá 36."
+                        }
                       ],
-                      "explanation": "As soluções reais são 6 e −6. Se x representa comprimento positivo, só 6 é admissível."
+                      "explanation": "6 × 6 = 36. Então o lado mede 6. O 6 é a raiz quadrada de 36."
                     },
                     "representationTools": "math-board"
                   }
@@ -4461,24 +4618,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma pessoa escreve x²=4 e conclui que x=2. A conclusão contém todas as soluções reais? Justifique e depois explique o que muda se x for uma medida de comprimento positiva.",
+                    "prompt": "Um quadrado tem área de 4 cm². Quantos centímetros mede o lado dele?",
                     "hints": [
-                      "Diga o domínio e substitua a resposta nas condições originais.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "O lado, vezes ele mesmo, dá a área. Teste um número.",
+                      "1 × 1 = 1. Ainda é pouco. Tente o próximo lado."
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "As soluções reais são 2 e −2. Se x representa comprimento positivo, só 2 é admissível.",
-                      "rubric": [
-                        "Encontra as duas raízes.",
-                        "Confere ambas na equação.",
-                        "Distingue solução algébrica e restrição contextual."
+                      "value": 2,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 4,
+                          "feedback": "4 é a área. A pergunta quer o lado."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "8 é o contorno do quadrado. A pergunta quer um lado."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "3 × 3 = 9, que passa de 4."
+                        },
+                        {
+                          "value": 1,
+                          "feedback": "1 × 1 = 1, que é menos que 4."
+                        }
                       ],
-                      "explanation": "As soluções reais são 2 e −2. Se x representa comprimento positivo, só 2 é admissível."
+                      "explanation": "2 × 2 = 4. Então o lado mede 2. O 2 é a raiz quadrada de 4."
                     },
                     "representationTools": "math-board"
                   }
@@ -4617,24 +4788,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma pessoa afirma que a raiz quadrada de (16+25) é sempre 9. Dê uma conta que teste a afirmação e explique o erro geral.",
+                    "prompt": "Um quadrado usa 9 quadradinhos e outro usa 16. Junte todos e monte um quadrado só. Quantos quadradinhos tem cada lado dele?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Junte primeiro todos os quadradinhos. Só depois procure o lado.",
+                      "9 + 16 = 25. Que número, vezes ele mesmo, dá 25?"
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "(a+b)²=a²+2ab+b², e 2ab>0 para estes a,b positivos. Logo a raiz de a²+b² é menor que a+b.",
-                      "rubric": [
-                        "Compara quadrados ou dá contraexemplo correto.",
-                        "Explica a parcela 2ab.",
-                        "Não distribui raiz sobre soma."
+                      "value": 5,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 7,
+                          "feedback": "3 + 4 = 7 junta os lados. Um quadrado de lado 7 usa 49 quadradinhos."
+                        },
+                        {
+                          "value": 25,
+                          "feedback": "25 é a quantidade de quadradinhos. A pergunta quer o lado."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "4 é o lado do quadrado de 16. Faltam os outros 9."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "3 é o lado do quadrado de 9. Faltam os outros 16."
+                        }
                       ],
-                      "explanation": "(a+b)²=a²+2ab+b², e 2ab>0 para estes a,b positivos. Logo a raiz de a²+b² é menor que a+b."
+                      "explanation": "9 + 16 = 25, e 5 × 5 = 25. O lado mede 5. Somar os lados 3 e 4 daria 7, que não serve."
                     },
                     "representationTools": "math-board"
                   }
@@ -4773,24 +4958,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma pessoa afirma que a raiz quadrada de (25+36) é sempre 11. Dê uma conta que teste a afirmação e explique o erro geral.",
+                    "prompt": "Um quadrado usa 36 quadradinhos e outro usa 64. Junte todos e monte um quadrado só. Quantos quadradinhos tem cada lado dele?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Junte primeiro todos os quadradinhos. Só depois procure o lado.",
+                      "36 + 64 = 100. Que número, vezes ele mesmo, dá 100?"
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "(a+b)²=a²+2ab+b², e 2ab>0 para estes a,b positivos. Logo a raiz de a²+b² é menor que a+b.",
-                      "rubric": [
-                        "Compara quadrados ou dá contraexemplo correto.",
-                        "Explica a parcela 2ab.",
-                        "Não distribui raiz sobre soma."
+                      "value": 10,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 14,
+                          "feedback": "6 + 8 = 14 junta os lados. Um quadrado de lado 14 usa 196 quadradinhos."
+                        },
+                        {
+                          "value": 100,
+                          "feedback": "100 é a quantidade de quadradinhos. A pergunta quer o lado."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "8 é o lado do quadrado de 64. Faltam os outros 36."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 é o lado do quadrado de 36. Faltam os outros 64."
+                        }
                       ],
-                      "explanation": "(a+b)²=a²+2ab+b², e 2ab>0 para estes a,b positivos. Logo a raiz de a²+b² é menor que a+b."
+                      "explanation": "36 + 64 = 100, e 10 × 10 = 100. O lado mede 10. Somar os lados 6 e 8 daria 14, que não serve."
                     },
                     "representationTools": "math-board"
                   }
@@ -4929,24 +5128,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma pessoa afirma que a raiz quadrada de (36+9) é sempre 9. Dê uma conta que teste a afirmação e explique o erro geral.",
+                    "prompt": "Um quadrado usa 25 quadradinhos e outro usa 144. Junte todos e monte um quadrado só. Quantos quadradinhos tem cada lado dele?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Junte primeiro todos os quadradinhos. Só depois procure o lado.",
+                      "25 + 144 = 169. Que número, vezes ele mesmo, dá 169?"
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "(a+b)²=a²+2ab+b², e 2ab>0 para estes a,b positivos. Logo a raiz de a²+b² é menor que a+b.",
-                      "rubric": [
-                        "Compara quadrados ou dá contraexemplo correto.",
-                        "Explica a parcela 2ab.",
-                        "Não distribui raiz sobre soma."
+                      "value": 13,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 17,
+                          "feedback": "5 + 12 = 17 junta os lados. Um quadrado de lado 17 usa 289 quadradinhos."
+                        },
+                        {
+                          "value": 169,
+                          "feedback": "169 é a quantidade de quadradinhos. A pergunta quer o lado."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "12 é o lado do quadrado de 144. Faltam os outros 25."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "5 é o lado do quadrado de 25. Faltam os outros 144."
+                        }
                       ],
-                      "explanation": "(a+b)²=a²+2ab+b², e 2ab>0 para estes a,b positivos. Logo a raiz de a²+b² é menor que a+b."
+                      "explanation": "25 + 144 = 169, e 13 × 13 = 169. O lado mede 13. Somar os lados 5 e 12 daria 17, que não serve."
                     },
                     "representationTools": "math-board"
                   }
@@ -5085,10 +5298,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma pessoa afirma que a raiz quadrada de (4+16) é sempre 6. Dê uma conta que teste a afirmação e explique o erro geral.",
+                    "prompt": "Um quadrado usa 4 quadradinhos e outro usa 16. Os lados são 2 e 4. Juntando tudo, dá para montar um quadrado de lado 6? Conte por quê.",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Junte os quadradinhos. Quantos são ao todo?",
+                      "4 + 16 = 20. E um quadrado de lado 6, quantos quadradinhos usa?"
                     ],
                     "kind": "justification",
                     "config": {
@@ -5096,13 +5309,12 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "(a+b)²=a²+2ab+b², e 2ab>0 para estes a,b positivos. Logo a raiz de a²+b² é menor que a+b.",
+                      "sampleResponse": "Não dá. 4 + 16 são 20 quadradinhos, e um quadrado de lado 6 usa 6 × 6 = 36. Os lados 2 e 4 somam 6, mas somar os lados não é o mesmo que somar os quadradinhos.",
                       "rubric": [
-                        "Compara quadrados ou dá contraexemplo correto.",
-                        "Explica a parcela 2ab.",
-                        "Não distribui raiz sobre soma."
+                        "Contei os quadradinhos que existem.",
+                        "Contei quantos o quadrado de lado 6 usa."
                       ],
-                      "explanation": "(a+b)²=a²+2ab+b², e 2ab>0 para estes a,b positivos. Logo a raiz de a²+b² é menor que a+b."
+                      "explanation": "Não dá. 4 + 16 são 20 quadradinhos, e um quadrado de lado 6 usa 6 × 6 = 36. Os lados 2 e 4 somam 6, mas somar os lados não é o mesmo que somar os quadradinhos."
                     },
                     "representationTools": "math-board"
                   }
@@ -5241,24 +5453,42 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Em um triângulo, o ângulo externo num vértice é igual à soma dos dois internos não adjacentes. Prove essa relação.",
+                    "prompt": "Dois ângulos de um triângulo medem 50° e 60°. Quantos graus mede o ângulo de fora, no terceiro canto?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Os três ângulos de dentro somam 180°. Quanto mede o terceiro?",
+                      "O terceiro é 180 − 50 − 60 = 70. Dentro e fora, juntos, fazem 180."
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "O externo e o interno adjacente somam 180°. Os três internos também somam 180°. Subtrair o adjacente nas duas expressões deixa a soma dos outros dois.",
-                      "rubric": [
-                        "Usa suplementares.",
-                        "Usa a soma interna do triângulo.",
-                        "Relaciona as duas igualdades."
+                      "value": 110,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 70,
+                          "feedback": "70° é o ângulo de dentro. A pergunta quer o de fora."
+                        },
+                        {
+                          "value": 180,
+                          "feedback": "180° é a soma dos três de dentro."
+                        },
+                        {
+                          "value": 120,
+                          "feedback": "120 é 180 − 60. Ache primeiro o terceiro ângulo de dentro."
+                        },
+                        {
+                          "value": 130,
+                          "feedback": "130 é 180 − 50. Ache primeiro o terceiro ângulo de dentro."
+                        },
+                        {
+                          "value": 250,
+                          "feedback": "O ângulo de fora e o de dentro, juntos, fazem 180°."
+                        }
                       ],
-                      "explanation": "O externo e o interno adjacente somam 180°. Os três internos também somam 180°. Subtrair o adjacente nas duas expressões deixa a soma dos outros dois."
+                      "explanation": "O terceiro ângulo mede 180 − 50 − 60 = 70 graus. O de fora mede 180 − 70 = 110. É o mesmo que 50 + 60."
                     },
                     "representationTools": "math-board"
                   }
@@ -5397,24 +5627,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O raio de um círculo dobra. Compare o comprimento da circunferência e a área e explique por que os fatores são diferentes.",
+                    "prompt": "O diâmetro de um círculo dobrou. A volta do círculo ficou quantas vezes a de antes?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "A volta é o diâmetro vezes 3,14... O que muda quando o diâmetro dobra?",
+                      "Com diâmetro 2, a volta tem perto de 6,28. Com diâmetro 4, perto de 12,56. Compare."
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "Comprimento dobra: 2π·2r=2(2πr). Área quadruplica: π(2r)²=4πr².",
-                      "rubric": [
-                        "Usa as duas relações corretas.",
-                        "Identifica fator linear e quadrático.",
-                        "Distingue as grandezas e unidades."
+                      "value": 2,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 4,
+                          "feedback": "4 vezes é o que acontece com a área. Aqui é só a volta."
+                        },
+                        {
+                          "value": 1,
+                          "feedback": "O círculo cresceu, e a volta cresceu junto."
+                        },
+                        {
+                          "value": 3.14,
+                          "feedback": "3,14 é quantas vezes o diâmetro cabe na volta."
+                        },
+                        {
+                          "value": 6.28,
+                          "feedback": "6,28 é perto da volta de antes. A pergunta quer quantas vezes ela cresceu."
+                        }
                       ],
-                      "explanation": "Comprimento dobra: 2π·2r=2(2πr). Área quadruplica: π(2r)²=4πr²."
+                      "explanation": "12,56 ÷ 6,28 = 2. A volta cresce igual ao diâmetro: se ele dobra, ela dobra."
                     },
                     "representationTools": "math-board"
                   }
@@ -5553,24 +5797,35 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Os pontos A=(0,0), B=(4,0), C=(4,3) formam um triângulo. Encontre o ponto médio de AC e explique por que ele equidista dos três vértices.",
+                    "prompt": "Que ponto fica bem no meio do caminho reto de A (0, 0) até C (4, 6)?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "O ponto do meio anda metade para o lado e metade para cima.",
+                      "De A até C são 4 para o lado e 6 para cima. Qual é a metade de cada um?"
                     ],
-                    "kind": "justification",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "choices": [
+                        {
+                          "id": "opcao-d9be5fa3adc725a6919a36c4",
+                          "label": "(4, 3)"
+                        },
+                        {
+                          "id": "opcao-dc4307c0856536f8d790253f",
+                          "label": "(2, 3)"
+                        },
+                        {
+                          "id": "opcao-f64870f1c33a5090b84693cf",
+                          "label": "(2, 6)"
+                        }
+                      ]
                     },
                     "solution": {
-                      "sampleResponse": "M=(2; 1,5), onde 1,5 é a coordenada vertical. MA=MC=2,5; MB também é raiz de 2²+1,5²=2,5. É o ponto médio da hipotenusa de um triângulo retângulo.",
-                      "rubric": [
-                        "Calcula o ponto médio.",
-                        "Compara as três distâncias.",
-                        "Explica a relação geométrica ou algébrica."
-                      ],
-                      "explanation": "M=(2; 1,5), onde 1,5 é a coordenada vertical. MA=MC=2,5; MB também é raiz de 2²+1,5²=2,5. É o ponto médio da hipotenusa de um triângulo retângulo."
+                      "answerId": "opcao-dc4307c0856536f8d790253f",
+                      "explanation": "A metade de 4 é 2 e a metade de 6 é 3. O ponto do meio é (2, 3).",
+                      "feedbackByChoiceId": {
+                        "opcao-d9be5fa3adc725a6919a36c4": "O x também se divide ao meio: a metade de 4.",
+                        "opcao-f64870f1c33a5090b84693cf": "O y também se divide ao meio: a metade de 6."
+                      }
                     },
                     "representationTools": "math-board"
                   }
@@ -5709,24 +5964,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Forme códigos de duas letras distintas usando 6 letras. Trocar a ordem muda o código. Depois explique como a resposta muda se a ordem deixar de importar.",
+                    "prompt": "Com 6 letras, forme códigos de duas letras diferentes. AB e BA são códigos diferentes. Quantos são?",
                     "hints": [
-                      "Defina o que distingue dois resultados e organize os casos sem repetição.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Escolha a primeira letra. Quantas letras sobram para a segunda?",
+                      "São 6 escolhas para a primeira. Sobram 5 para a segunda: 6 × 5 = ?"
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "Com ordem: 30. Sem ordem: 15. Cada par não ordenado aparece em duas ordens, e as letras são distintas.",
-                      "rubric": [
-                        "Distingue com e sem ordem.",
-                        "Conta sem repetição.",
-                        "Justifica a divisão por dois."
+                      "value": 30,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 15,
+                          "feedback": "15 conta AB e BA como um código só. Aqui eles são diferentes."
+                        },
+                        {
+                          "value": 36,
+                          "feedback": "36 inclui AA, BB e os outros com a letra repetida."
+                        },
+                        {
+                          "value": 11,
+                          "feedback": "11 é 6 + 5. Cada primeira letra combina com 5 segundas."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "12 é 6 × 2. Para cada primeira letra sobram 5."
+                        }
                       ],
-                      "explanation": "Com ordem: 30. Sem ordem: 15. Cada par não ordenado aparece em duas ordens, e as letras são distintas."
+                      "explanation": "São 6 escolhas para a primeira letra e 5 para a segunda: 6 × 5 = 30 códigos."
                     },
                     "representationTools": "math-board"
                   }

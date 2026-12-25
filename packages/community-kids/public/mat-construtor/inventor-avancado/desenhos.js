@@ -48,8 +48,6 @@ function matches(cells, target) {
   return false
 }
 function workshop(j) {
-  tip =
-    'Observe as duas camadas. Confira o encaixe da peça de seis cubos e dos dois pares antes de preencher os dois espaços unitários.'
   if (!j)
     return panel(
       'Previsão · cinco peças',
@@ -81,7 +79,13 @@ function workshop(j) {
     if (!matches(cells, p.celulas)) {
       ready =
         cells.length !== p.celulas.length
-          ? 'Confira a quantidade de cubos da peça ' + (k + 1) + '.'
+          ? 'Ponha todos os cubos da peça ' +
+            (k + 1) +
+            ': ' +
+            cells.length +
+            ' de ' +
+            p.celulas.length +
+            '.'
           : 'A forma da peça ' + (k + 1) + ' mudou. Veja o modelo e tente girá-lo.'
       break
     }
@@ -126,14 +130,13 @@ function workshop(j) {
   )
 }
 function compareBlocks() {
-  tip = 'Mude a profundidade e observe de frente. Depois, confira de cima.'
   const v = S.face || 0,
     u = S.u || 1
   return panel(
-    'Mesmo perfil, volumes diferentes?',
+    'Ponha outra fileira atrás',
     v === 0 ? blocks(3, u, 2) : grid(3, v === 1 ? 2 : u, () => '<span class="sq fill"></span>'),
     flex(
-      ['Perspectiva', 'Frente', 'Topo']
+      ['Inteira', 'De frente', 'De cima']
         .map((x, k) => btn(x, 'edit({face:' + k + '})', v === k))
         .join(''),
     ) + step('u', 'Fileiras', u, 1, 3),
@@ -159,7 +162,7 @@ function judge(j) {
   book.notes[game] ??= {}
   book.notes[game].tried = j
   save()
-  t.textContent = ok ? 'Isso! ' + bridges[game][3] : 'Reveja sua hipótese. ' + prompts[game]
+  t.textContent = ok ? 'Isso! ' + bridges[game][3] : 'Ainda não. ' + bridges[game][4]
   t.className = ok ? 'yes' : 'revise'
   document.querySelectorAll('.bridge button').forEach((b, i) => {
     b.setAttribute('aria-pressed', i === j)
@@ -192,7 +195,7 @@ function enhance() {
         .join('') +
       '</div>',
   )
-  if (openQ() && !win && !review)
+  if (openQ() && !asking() && !win && !review)
     get('answer').insertAdjacentHTML(
       'beforeend',
       '<button class="oral" onclick="oralExplain()">Expliquei em voz alta</button>',
@@ -200,20 +203,6 @@ function enhance() {
   const input = get('num')
   if (input) {
     const frac = /fração|chance|probabilidade|litro|metros|razão/i.test(D.q) || !!D.lab
-    input.placeholder = frac ? 'Número ou fração' : 'Digite sua resposta'
-    if (D.lab)
-      input.placeholder =
-        {
-          26: 'Valor em %',
-          27: 'Coordenada x',
-          28: 'Total de caminhos',
-          29: 'Expressão com n',
-          30: 'Valor de B',
-          31: 'Nº de saltos',
-          32: 'Nº de fichas',
-          33: 'Nº de fichas',
-          34: 'Fração ou decimal',
-        }[D.i] || 'Sua resposta'
     if (!frac && D.i < 24) input.inputMode = 'decimal'
   }
 }
@@ -259,46 +248,6 @@ function bar(value, max = 100, label = '', shade = 'var(--berry)') {
   )
 }
 const readout = (label, value) => '<div class="readout">' + label + ' <b>' + value + '</b></div>'
-const prompts = [
-  'Fixe uma entrada. Depois troque apenas a oficina e conte as possibilidades.',
-  'Compare AB e BA. A ordem muda o resultado que você quer contar?',
-  'Divida os caminhos pela primeira seta e veja quais passam pelo ponto marcado.',
-  'Tente tirar um de cada par, sem completar nenhum.',
-  'Distribua até o limite que ainda evita o grupo pedido. O que a próxima peça muda?',
-  'Uma regra para todos precisa funcionar até para o caso mais estranho.',
-  'Procure um caso com a conclusão verdadeira e a condição falsa.',
-  'Agrupe de dois em dois. Qual é a sobra?',
-  'Calcule antes e depois. O que muda em uma parte é compensado na outra?',
-  'Compare duas regras na posição seguinte às que já conhece.',
-  'Identifique o inteiro antes de comparar as partes.',
-  'Escreva o valor usado como base em cada operação.',
-  'Confira a sobra de cada divisão e a unidade pedida.',
-  'Teste o resultado na igualdade original. Há outro número que também funciona?',
-  'Escreva a unidade de cada grupo e veja o que foi contado duas vezes.',
-  'Percorra só as bordas expostas. Os lados compartilhados ficam por dentro.',
-  'Observe separadamente o número de linhas e o de colunas.',
-  'Marque a posição de um vértice após cada movimento.',
-  'Em uma reflexão, procure pares à mesma distância do eixo.',
-  'Compare as medidas em cada direção antes de multiplicar.',
-  'Desenhe os caminhos possíveis. O que fica na urna após a primeira retirada?',
-  'Separe o que o modelo prevê do que ocorreu nos testes.',
-  'Ordene os dados. Compare a posição central com a soma dividida pela quantidade.',
-  'Comece por quem está nos dois grupos. Só depois complete as regiões exclusivas.',
-  'Confira as duas camadas. Qual parte de uma montagem fica escondida atrás da outra?',
-]
-const clues = [
-  'Pinte metade do tamanho de cada faixa. Os números são tamanhos, não metros.',
-  'Divida A por A + B e multiplique por 100.',
-  'Na reflexão vertical, x troca de sinal. Um giro à esquerda leva (x, y) a (−y, x).',
-  'Agrupe os caminhos pela primeira seta.',
-  'Na posição 1 ainda não houve salto. Quantos saltos levam à posição n?',
-  'Calcule B somando o produto indicado ao valor de A.',
-  'Observe quando o total avançado vira um múltiplo do número de posições.',
-  'Tente deixar as caixas com no máximo uma ficha de diferença.',
-  'Coloque uma ficha em cada caixa. Onde entrará a próxima?',
-  'Multiplique as chances de cada caminho e some VA com AV.',
-  'Encontre duas filas válidas com o Panda em posições diferentes.',
-]
 const fmt = (x) => Number(x.toFixed(3)).toLocaleString('pt-BR'),
   letters = 'ABCDEFGHIJKLMNO',
   choice = (k, a, b) =>
@@ -311,84 +260,6 @@ const fmt = (x) => Number(x.toFixed(3)).toLocaleString('pt-BR'),
   pink = '#c3376d',
   gold = '#ffbc28',
   teal = '#138875'
-function stepCriteria() {
-  const { i, j, rubric } = D
-  if (i >= 7 && i <= 13)
-    return [
-      [
-        [
-          'Listei os turnos de cada oficina para as duas entradas.',
-          'Verifiquei se há códigos repetidos.',
-        ],
-        ['Expliquei o que fixei e o que fui trocando.', 'Mostrei por que a lista está completa.'],
-        [
-          'Previ o total antes de acrescentar uma opção.',
-          'Comparei minha previsão com a nova lista.',
-        ],
-      ],
-      [
-        ['Distribuí uma peça por caixa.', 'Identifiquei quando apareceu a primeira repetição.'],
-        ['Mostrei uma distribuição sem repetição.', 'Expliquei por que mais uma peça muda isso.'],
-        ['Testei outra quantidade de caixas.', 'Escrevi a regra para qualquer quantidade.'],
-      ],
-      [
-        ['Escrevi uma regra que dá para testar.', 'Mostrei três casos em que ela funciona.'],
-        ['Testei um caso que poderia contrariar a regra.', 'Expliquei o que observei.'],
-        ['Ajustei a regra.', 'Testei de novo o caso que a derrubava.'],
-      ],
-      [
-        ['Registrei as áreas e os contornos.', 'Comparei as duas figuras.'],
-        ['Identifiquei os lados compartilhados.', 'Expliquei por que eles saem do contorno.'],
-        ['Procurei uma exceção.', 'Conferi os dois resultados na malha.'],
-      ],
-      [
-        ['Parti do mesmo valor.', 'Comparei os resultados dos dois caminhos.'],
-        ['Identifiquei a base de cada desconto.', 'Expliquei por que somar as taxas falha.'],
-        ['Inverti os descontos.', 'Expliquei o resultado com os fatores.'],
-      ],
-      [
-        ['Registrei o que espero em dez lançamentos.', 'Separei previsão de certeza.'],
-        ['Comparei os dados com a previsão.', 'Usei a quantidade de caras e de lançamentos.'],
-        [
-          'Comparei as frequências, não só os totais.',
-          'Expliquei o que a moeda justa permite prever.',
-        ],
-      ],
-      [
-        ['Mostrei figuras com zero, um e dois eixos.', 'Conferi quais reflexos coincidem.'],
-        ['Expliquei como testei cada direção.', 'Verifiquei se sobrou alguma casa.'],
-        ['Experimentei uma figura com quatro eixos.', 'Expliquei o que a torna simétrica.'],
-      ],
-    ][i - 7][j]
-  return rubric?.length
-    ? rubric
-    : ['Mostrei um exemplo ou um cálculo.', 'Expliquei como ele sustenta a conclusão.']
-}
-function sample() {
-  const oral = ans === 'Expliquei em voz alta'
-  return (
-    '<div class="self"><b>O que já expliquei?</b>' +
-    stepCriteria()
-      .map(
-        (t, i) =>
-          '<label><input type="checkbox" ' +
-          (S.reviewed?.includes(i) ? 'checked' : '') +
-          ' onchange="S.reviewed=this.checked?[...(S.reviewed||[]),' +
-          i +
-          ']:(S.reviewed||[]).filter(n=>n!==' +
-          i +
-          ');save()"><span>' +
-          esc(t) +
-          '</span></label>',
-      )
-      .join('') +
-    '<div class="example"><b>Uma resposta possível</b><p>' +
-    esc(D.e) +
-    '</p></div>' +
-    flex(btn(oral ? 'Explicar de novo' : 'Editar minha ideia', 'backToIdea()')) +
-    '</div>'
-  )
-}
 function backToIdea() {
   review = false
   S.reviewed = []
@@ -581,80 +452,6 @@ function oralExplain() {
   save()
   verify()
 }
-function specificHint() {
-  const { i, j } = D,
-    pa = S.pa || []
-  if (i === 28 || (i >= 73 && i <= 75)) {
-    if (S.commands?.length)
-      return 'Chegue até B e salve o percurso. Se já foi salvo, desfaça uma seta e procure outra saída.'
-    return i === 28
-      ? 'Comece todos os percursos com →. Depois, procure os que começam com ↑.'
-      : 'Conte os caminhos até o ponto e depois as saídas até B. Combine as duas contagens.'
-  }
-  if (i === 32) {
-    const v = range(S.boxes).map((k) => S.positions.filter((x) => x === k).length)
-    return Math.max(...v) - Math.min(...v) > 1
-      ? 'Mova uma ficha da caixa mais cheia para a mais vazia. Continue até a diferença ser, no máximo, uma.'
-      : 'Observe a maior ocupação e veja por que uma a menos em cada caixa não seria suficiente.'
-  }
-  if (i === 33)
-    return 'Reduza o total até ter uma ficha por caixa. Depois experimente colocar mais uma.'
-  if (i === 35 && S.order.indexOf('Gato') > S.order.indexOf('Raposa'))
-    return 'Esta fila ainda contraria a pista. Troque dois animais até que o Gato venha antes da Raposa.'
-  if (i === 29)
-    return 'Na primeira posição houve zero saltos. Escreva o valor inicial mais (n − 1) vezes o salto. Use × ou * para multiplicar.'
-  if (i === 31 && S.v > 0 && (S.step * S.v) % S.modulus === 0)
-    return 'Você voltou ao início. Confira se chegou ao zero em algum salto anterior.'
-  if (i === 34)
-    return 'VA e AV são dois caminhos diferentes. Multiplique ao longo de cada caminho e some os dois resultados.'
-  if (i === 0 || i === 1) {
-    if (j === 2)
-      return 'AB e BA são a mesma conversa. Os dois botões se acendem juntos, mas o contador registra uma só dupla.'
-    if (j === 1)
-      return 'Escolha o primeiro algarismo na linha e o segundo na coluna. A diagonal fica bloqueada para evitar repetição.'
-    if (!j && pa.length)
-      return 'A linha inteira representa todas as oficinas de uma entrada. Quantas linhas iguais você pode completar?'
-  }
-  if (i === 10 || (i === 17 && [0, 1, 2, 5].includes(j)))
-    return 'Cada casa contribui com uma unidade de área. Só o lado exposto entra no contorno, inclusive se estiver ao redor de um buraco.'
-  if (i === 13)
-    return 'Procure o meio da figura. Teste os eixos pelos meios dos lados e as duas diagonais. As casas sem par ficam marcadas.'
-  if (i === 12)
-    return 'Divida o número de caras pelo número de lançamentos. Os resultados variam mesmo com uma moeda equilibrada.'
-  if ((i === 19 && j === 9) || (i === 20 && j === 9))
-    return 'Agrupe os ímpares dois a dois. Em cada par de ímpares, as duas sobras formam um novo par.'
-  if (i === 21 && j === 9)
-    return 'Anote os últimos algarismos até que o primeiro se repita. Como usar o tamanho desse ciclo?'
-  if (i === 22 && j === 9)
-    return 'Compare duas cores com quantidades diferentes. Sortear nomes de cores é o mesmo que sortear fichas?'
-  if (i >= 69 && i <= 72)
-    return 'Fixe a primeira letra. Para cada código AB, procure BA. Os dois formam quantas duplas?'
-  if (i === 24 && j === 9)
-    return 'Acompanhe dois vértices. O deslocamento de cada um é o mesmo? O que acontece com a distância entre eles?'
-  if (i === 47)
-    return 'Mantenha ao menos uma torre de altura 2 em cada linha e cada coluna. Experimente diminuir outra torre.'
-  if (i >= 58 && i <= 61)
-    return 'Teste o oposto do valor encontrado. O que acontece com o sinal ao multiplicar um negativo por ele mesmo?'
-  if (i >= 62 && i <= 65)
-    return 'Eleve a resposta proposta ao quadrado e compare com o número que está dentro da raiz.'
-  if (i === 66)
-    return 'O ângulo interno junto ao externo completa 180°. Que outra soma também vale 180°?'
-  if (i === 68)
-    return 'Procure a metade da distância horizontal e a metade da distância vertical de A até C.'
-  if (i === 76)
-    return 'Cada célula representa um par de faces. Toque em 2 e em 7. Cada soma ocupa a mesma quantidade de casas?'
-  if (i === 87)
-    return 'Some as quatro linhas que atravessam o centro, incluindo as diagonais. Quantas vezes o número central foi contado?'
-  if (i >= 93 && i <= 96)
-    return 'A quantidade transferida sai de uma coleção e entra na outra. Por quanto diminui a diferença?'
-  if (i === 114)
-    return [
-      'Selecione cada peça e conte os cubos. Some os volumes e depois confira a capacidade das duas camadas.',
-      'Comece pela peça 4. Escolha uma posição na base e teste um encaixe antes de colocar os pares.',
-      'Mude a profundidade. Observe de frente e depois de cima.',
-    ][j]
-  return ''
-}
 function axesModel(ar, n = 6) {
   const xs = ar.map((k) => k % n),
     ys = ar.map((k) => Math.floor(k / n)),
@@ -753,7 +550,12 @@ function reflectGrid() {
           !ar.length ? 'disabled' : '',
         ) + btn('Limpar', 'edit({pa:[],seen:[],reflect:false})'),
       ) +
-      readout(seen.length === 4 ? 'Eixos · ' + valid.filter(Boolean).length : '', info),
+      readout(
+        seen.length === 4
+          ? 'Eixos · ' + (D.kind === 'numeric' && !win ? '?' : valid.filter(Boolean).length)
+          : '',
+        info,
+      ),
   )
 }
 function statistics(a, b, c, d) {
@@ -763,7 +565,7 @@ function statistics(a, b, c, d) {
     after = (a + b + c + z) / 4,
     med = (b + c) / 2,
     show = S.showStats,
-    hide = n === d && D.kind === 'numeric' && !win
+    hide = n === d && (D.kind === 'numeric' || asking()) && !win
   // A média pedida fica por conta de quem joga; com outro valor no controle, a tabela responde.
   const row = (t, x, y, secret) =>
     '<div class="statLine"><b>' +
@@ -776,7 +578,7 @@ function statistics(a, b, c, d) {
     (!n ? '—' : secret ? '?' : fmt(y - x)) +
     '</strong></div>'
   return panel(
-    'O que muda com um valor extremo?',
+    'O que muda quando chega um valor bem maior?',
     flex(
       [a, b, c, ...(n ? [n] : [])]
         .map((v, k) => '<span class="numberTile ' + (k === 3 ? 'hot' : '') + '">' + v + '</span>')
@@ -813,7 +615,8 @@ function statistics(a, b, c, d) {
 function cardSets(n, a, b, c) {
   const x = S.v ?? Math.max(0, a + b - n),
     out = n - a - b + x,
-    asks = D.kind === 'numeric' && !win
+    asks = (D.kind === 'numeric' || asking()) && !win,
+    [A, B] = D.sets ?? ['A', 'B']
   const h = svg(
     '<rect x="10" y="5" width="380" height="180" rx="20" stroke="#bacbe1" fill="#fff" stroke-width="2"/>' +
       [blue, pink]
@@ -828,18 +631,20 @@ function cardSets(n, a, b, c) {
             '" stroke-width="3"/>',
         )
         .join('') +
-      txt(121, 82, 'Só A') +
-      txt(275, 82, 'Só B') +
-      txt(121, 109, a - x) +
-      txt(275, 109, b - x) +
+      txt(121, 72, 'Só') +
+      txt(121, 90, A.toLowerCase()) +
+      txt(275, 72, 'Só') +
+      txt(275, 90, B.toLowerCase()) +
+      txt(121, 114, a - x) +
+      txt(275, 114, b - x) +
       txt(197, 99, x) +
       txt(351, 140, 'Fora') +
       txt(351, 165, S.showOut && !(asks && x === c) ? out : '?'),
   )
   return panel(
-    'A · ' + a + '     B · ' + b + '     Total · ' + n,
-    h + readout('Interseção pedida', c),
-    step('v', 'Em ambos', x, Math.max(0, a + b - n), Math.min(a, b)) +
+    A + ' ' + a + ' · ' + B + ' ' + b + ' · Turma ' + n,
+    h + readout('Nos dois', c),
+    step('v', 'No meio', x, Math.max(0, a + b - n), Math.min(a, b)) +
       flex(
         btn(
           S.showOut ? 'Ocultar soma' : 'Conferir regiões',
@@ -855,7 +660,7 @@ function cardSets(n, a, b, c) {
             ? asks
               ? 'Que número falta para chegar ao total?'
               : 'Cada pessoa foi contada uma vez.'
-            : 'A soma fecha, mas confira a interseção pedida.')
+            : 'A soma fecha, mas no meio devem ficar ' + c + '.')
         : ''),
   )
 }
@@ -904,7 +709,7 @@ function movingBoxes() {
       readout(
         'Total · ' + pos.length,
         pick == null
-          ? 'Escolha uma ficha.'
+          ? 'Toque em uma ficha para mover.'
           : 'Ficha ' + (pick + 1) + ' · toque em ↓ na outra caixa.',
       ),
     flex(
@@ -931,8 +736,8 @@ function recipe() {
         group(b, () => '<span class="ball">A</span>'),
     ) +
       flex(
-        btn('Com reposição', 'edit({replacement:true})', rep) +
-          btn('Sem reposição', 'edit({replacement:false})', !rep),
+        btn('A ficha volta (com reposição)', 'edit({replacement:true})', rep) +
+          btn('A ficha não volta (sem reposição)', 'edit({replacement:false})', !rep),
       ) +
       '<div class="tree">' +
       ['VV', 'VA', 'AV', 'AA']
@@ -1079,46 +884,6 @@ function normalizedAnswer() {
       .replace(/n\s*\(/g, 'n*(')
   return text
 }
-function labMistake() {
-  if (D.i === 29 && !normalizedAnswer().includes('n'))
-    return 'A regra precisa servir para qualquer posição. Inclua n na expressão.'
-  if (D.i === 26 && number(ans) < 1 && number(ans) > 0)
-    return 'Você encontrou uma parte do todo. Como escrevê-la em porcentagem?'
-  if (D.i === 28 && S.recorded.length === number(ans))
-    return 'Procure caminhos que faltam. Tente mudar a posição da primeira subida.'
-  if (D.i === 30 && number(ans) === S.start + (S.position - 1) * S.step)
-    return 'Esse valor é da regra A. Qual parcela a regra B acrescenta nessa posição?'
-  if (D.i === 34 && number(ans) > 1)
-    return 'Use uma fração ou um decimal entre 0 e 1. Por exemplo, metade pode ser escrita como 1/2.'
-  return clue()
-}
-function wrongIdea() {
-  const i = D.i,
-    j = D.j,
-    a = number(ans),
-    nums = (D.q.match(/\d+/g) || []).map(Number)
-  if ((i === 0 || i === 1) && !j && a === sum(nums))
-    return 'Você somou as opções. Com uma entrada fixa, cada oficina forma uma combinação. Experimente marcar uma linha inteira.'
-  if ((i === 0 || i === 1) && j === 2 && a === nums[0] * (nums[0] - 1))
-    return 'Confira se você contou cada conversa duas vezes, uma para cada ordem.'
-  if (i === 2 && j === 3 && ans === '12/32')
-    return 'As cores mudam, mas não há uma nova faixa. Em quantas partes ela estava dividida?'
-  if (i === 17 && j === 1 && a === 14)
-    return 'Você tirou duas bordas. Quantos lados ficam expostos depois de tirar o canto?'
-  if (i === 24 && j === 6 && a === 5)
-    return 'O ponto atravessou o eixo vertical. Qual é o sinal de x do outro lado?'
-  if (i === 24 && j === 7 && a === 990)
-    return 'Esse é o giro total. Desconte voltas de 360° até sobrar menos de uma volta.'
-  if (i === 114 && j === 0)
-    return 'Confira as unidades da peça 4 nas duas camadas. Algum cubo ficou escondido?'
-  if (i >= 4 && i <= 6 && [0, 4, 7].includes(j) && a === Math.floor(nums[0] / nums[1]))
-    return 'Confira a sobra da divisão. Onde vão as fichas que ficam fora das camadas completas?'
-  if (i === 22 || i === 23) {
-    if (j === 0 && ans === nums[0] + '/' + nums[1])
-      return 'O denominador inclui todas as fichas, até as azuis.'
-  }
-  return clue()
-}
 function halfStep(k, l, v, max) {
   return step(k, l + ' =', v, 0, max).replace('= ' + v + '</b>', '= ' + fmt(v / 2) + '</b>')
 }
@@ -1238,20 +1003,15 @@ function rateChoice(a, b) {
       : 'Veja em que barra a divisão fica no mesmo lugar que na original.',
   )
 }
-function testRoot(a, b, c) {
-  const x = S.v ?? c
+function testRoot(a, b, c = 1) {
+  const x = S.v ?? c,
+    left = a + b - x * x
   return panel(
-    'Teste a raiz proposta',
+    'Junte os quadradinhos',
     big(a + ' + ' + b + ' = ' + (a + b)) +
-      big(x + '² = ' + x * x) +
-      readout('Diferença', Math.abs(a + b - x * x)),
-    step('v', 'Raiz em teste', x, 0, 15) +
-      promptAction(
-        'A raiz proposta funciona?',
-        ['Sim', 'Não'],
-        c * c === a + b ? 0 : 1,
-        'Compare o quadrado de ' + c + ' com a soma original.',
-      ),
+      big('lado ' + x + ': ' + x + ' × ' + x + ' = ' + x * x) +
+      readout(left < 0 ? 'Faltam' : 'Sobram', Math.abs(left)),
+    step('v', 'Lado do quadrado novo', x, 1, 15),
   )
 }
 function answerKeys() {
@@ -1288,7 +1048,16 @@ function addReadouts() {
     num.insertAdjacentHTML('afterend', answerKeys())
     num.maxLength = D.i === 29 ? 110 : 32
   }
-  if (openQ() && !review && !win && D.i >= 7 && D.i <= 13 && D.j && book.draft[id - 1]) {
+  if (
+    openQ() &&
+    !asking() &&
+    !review &&
+    !win &&
+    D.i >= 7 &&
+    D.i <= 13 &&
+    D.j &&
+    book.draft[id - 1]
+  ) {
     const before = book.draft[id - 1].ans
     if (before && before !== 'Expliquei em voz alta')
       get('answer').insertAdjacentHTML(
@@ -1485,12 +1254,12 @@ function boxes(n, limit, count) {
             total >= limit,
           ),
       ) +
-      readout('Caixa mais cheia', Math.max(...v)),
+      readout('Caixa mais cheia', win ? Math.max(...v) : '?'),
   )
 }
 function swap(k) {
   if (S.pick == null) return edit({ pick: k })
-  const ar = (S.order || ['Sol', 'Lia', 'Rui']).slice()
+  const ar = (S.order || D.sets || ['Zappy', 'Debinha', 'Dedé']).slice()
   ;[ar[S.pick], ar[k]] = [ar[k], ar[S.pick]]
   edit({ order: ar, pick: null })
 }
@@ -1563,7 +1332,7 @@ function paths(w, h, px, py) {
 function moveStep(x) {
   edit({ commands: [...(S.commands || []), x ? 'E' : 'N'] })
 }
-function plane(pts) {
+function plane(pts, hide = false) {
   let z = 76 / Math.max(4, ...pts.flat().map(Math.abs)),
     X = (x) => 200 + x * z,
     Y = (y) => 95 - y * z,
@@ -1587,13 +1356,399 @@ function plane(pts) {
   return (
     svg(p) +
     flex(
-      pts.map(([x, y], j) => '<b>' + letters[j] + ' (' + fmt(x) + ', ' + fmt(y) + ')</b>').join(''),
+      pts
+        .map(
+          ([x, y], j) =>
+            '<b>' +
+            letters[j] +
+            (hide && j === pts.length - 1 ? ' (?, ?)' : ' (' + minus(x) + ', ' + minus(y) + ')') +
+            '</b>',
+        )
+        .join(''),
     )
   )
+}
+// O que o laboratório diz sai da montagem que está na tela: o próximo passo, os enganos previstos e o
+// que aconteceu na conta depois do acerto.
+let talk = {}
+const labTalk = () => ({ hint: tip, ...talk })
+const gcf = (a, b) => (b ? gcf(b, a % b) : a)
+const minus = (v) => fmt(v).replace('-', '−')
+const part = (p, n) => (p % n ? p / gcf(p, n) + '/' + n / gcf(p, n) : String(p / n))
+// Quanto dá a regra escrita (n, números e + − × / com parênteses) numa posição; NaN se não der para ler.
+function ruleAt(rule, n) {
+  const t = rule.replace(/\s+/g, '').replaceAll('−', '-').replaceAll(',', '.')
+  let k = 0
+  const atom = () => {
+    if (t[k] === '-') {
+      k++
+      return -atom()
+    }
+    if (t[k] === '(') {
+      k++
+      const v = plus()
+      return t[k++] === ')' ? v : NaN
+    }
+    if (t[k] === 'n') {
+      k++
+      return n
+    }
+    const [x = ''] = t.slice(k).match(/^\d+(\.\d+)?/) || []
+    k += x.length
+    return x ? Number(x) : NaN
+  }
+  const times = () => {
+    let v = atom()
+    while (t[k] === '*' || t[k] === '/') v = t[k++] === '*' ? v * atom() : v / atom()
+    return v
+  }
+  const plus = () => {
+    let v = times()
+    while (t[k] === '+' || t[k] === '-') v = t[k++] === '+' ? v + times() : v - times()
+    return v
+  }
+  const v = plus()
+  return k === t.length ? v : NaN
+}
+function ruleSlip(s) {
+  const rule = normalizedAnswer(),
+    [a, b] = [1, 2].map((n) => ruleAt(rule, n))
+  if (!rule.includes('n')) return 'A regra precisa servir para qualquer posição. Use o n.'
+  if (Number.isNaN(a)) return 'Não entendi essa regra. Use n, números, sinais e parênteses.'
+  return a === s.start
+    ? 'A posição 1 deu certo. Na posição 2, a sua regra dá ' +
+        minus(b) +
+        ', e o valor é ' +
+        (s.start + s.step) +
+        '.'
+    : 'Na posição 1, a sua regra dá ' + minus(a) + '. O valor certo é ' + s.start + '.'
+}
+function labWords(i, s, v) {
+  if (i === 25) {
+    const [a, b] = ['first', 'second'].map((k) => s[k]),
+      half = [a, b].every((t) => 2 * sum(t.pieces.filter((_, k) => t.painted[k])) === sum(t.pieces))
+    return half
+      ? {
+          hint: 'As duas partes pintadas são metades. Elas medem a mesma quantidade de metros?',
+          step:
+            'A faixa A tem ' +
+            a.whole +
+            ' m e a faixa B tem ' +
+            b.whole +
+            ' m. Quanto é a metade de cada uma?',
+        }
+      : {
+          hint: 'Some os números dos trechos da faixa A. Quanto é a metade?',
+          step:
+            'Pinte trechos que somem ' +
+            sum(a.pieces) / 2 +
+            ' na faixa A e ' +
+            sum(b.pieces) / 2 +
+            ' na faixa B.',
+        }
+  }
+  if (i === 26) {
+    const { partA: a, partB: b } = s,
+      n = a + b
+    return {
+      hint: 'Junte o suco e a água. Quantas partes a mistura tem ao todo?',
+      step:
+        'São ' + a + ' partes de suco em ' + n + '. Quanto é ' + a + ' ÷ ' + n + ' em cada 100?',
+      slips: [
+        [(100 * a) / b, 'Você comparou o suco com a água. O total é suco mais água.'],
+        [(100 * b) / n, 'Essa é a parte de água. A pergunta quer a de suco.'],
+        [a / n, 'Essa é a parte do todo em decimal. Em porcentagem, multiplique por 100.'],
+        [a, a + ' é quantas partes são de suco. Falta comparar com o total.'],
+        [n, n + ' é quantas partes há ao todo. Falta ver quantas são de suco.'],
+      ].filter(([x]) => x !== (100 * a) / n),
+      done:
+        'São ' +
+        a +
+        ' partes de suco em ' +
+        n +
+        ': ' +
+        a +
+        ' ÷ ' +
+        n +
+        ' = ' +
+        fmt(a / n) +
+        ', ou ' +
+        (100 * a) / n +
+        '%.',
+    }
+  }
+  if (i === 27) {
+    let { x, y } = s
+    const stop = [x]
+    if (!s.secondReflection) {
+      if (s.axis === 'vertical') x = -x
+      else y = -y
+    }
+    stop.push(x)
+    for (let k = 0; k < s.turns; k++) [x, y] = [-y, x]
+    stop.push(x)
+    const end = x + s.tx,
+      side = s.tx < 0 ? 'esquerda' : 'direita',
+      go = Math.abs(s.tx)
+    return {
+      hint: 'Faça um passo de cada vez. Toque em Refletir, em Girar e em Mover.',
+      step:
+        'Depois do giro, o x é ' +
+        minus(x) +
+        '. Agora ande ' +
+        go +
+        ' casas para a ' +
+        side +
+        '. Onde o x para?',
+      slips: [
+        [x, minus(x) + ' é o x depois do giro. Falta andar ' + go + ' casas para a ' + side + '.'],
+        [x - s.tx, 'Você andou para o outro lado. O deslocamento é para a ' + side + '.'],
+        [y + s.ty, 'Esse é o y final. A pergunta quer o x.'],
+        [stop[1] + s.tx, 'Você pulou o giro. Gire antes de mover.'],
+      ].filter(([t]) => t !== end),
+      done:
+        'O x começou em ' +
+        minus(stop[0]) +
+        '. ' +
+        (s.secondReflection ? 'Duas reflexões iguais o deixam em ' : 'A reflexão o leva a ') +
+        minus(stop[1]) +
+        ', o giro a ' +
+        minus(x) +
+        ' e o deslocamento a ' +
+        minus(end) +
+        '.',
+    }
+  }
+  if (i === 28) {
+    const { x: w, y: h } = s.target,
+      ways = (a, b) => (a && b ? ways(a - 1, b) + ways(a, b - 1) : 1),
+      a = ways(w - 1, h),
+      b = ways(w, h - 1),
+      n = S.recorded?.length ?? 0
+    return {
+      hint: 'Ache primeiro todos os caminhos que começam com →.',
+      step: 'Começando com → são ' + a + ' caminhos. Quantos começam com ↑? Junte os dois.',
+      slips: [
+        [w + h, w + h + ' é a quantidade de passos de um caminho.'],
+        [a, a + ' são só os que começam com →. Faltam os que começam com ↑.'],
+        [n, 'Você guardou ' + n + '. Mude a ordem das setas: ainda dá para achar outro.'],
+        [(w + 1) * (h + 1), 'Esse número conta as esquinas da malha, não os caminhos.'],
+      ].filter(([t]) => t && t !== a + b),
+      done:
+        'Começando com → são ' +
+        a +
+        '. Começando com ↑ são ' +
+        b +
+        '. Ao todo: ' +
+        a +
+        ' + ' +
+        b +
+        ' = ' +
+        (a + b) +
+        '.',
+    }
+  }
+  if (i === 29)
+    return {
+      hint:
+        'Na posição 1 ainda não houve salto. Quantos saltos de ' + s.step + ' levam à posição n?',
+      step:
+        'Até a posição n são n − 1 saltos de ' +
+        s.step +
+        '. Some isso ao ' +
+        s.start +
+        ' do começo.',
+      slips: ans.trim() ? [[ans, ruleSlip(s)]] : [],
+      done:
+        'Da posição 1 até a n são n − 1 saltos de ' +
+        s.step +
+        '. A regra é ' +
+        s.start +
+        ' + (n − 1) × ' +
+        s.step +
+        ', ou outra que dê os mesmos valores.',
+    }
+  if (i === 30) {
+    const n = s.position,
+      a = s.start + (n - 1) * s.step,
+      more = (n - 1) * (n - 2) * (n - 3),
+      product = n - 1 + ' × ' + (n - 2) + ' × ' + (n - 3)
+    return {
+      hint: 'Ache primeiro o valor da regra A na posição ' + n + '.',
+      step: 'A regra A dá ' + a + '. Agora some ' + product + '.',
+      slips: [
+        [a, a + ' é o valor da regra A. Falta a parte que só a B tem.'],
+        [more, more + ' é só a parte a mais da B. Some com o valor da A.'],
+        [a + s.step, 'Você deu um salto a mais. Da posição 1 até a ' + n + ' são ' + (n - 1) + '.'],
+      ],
+      done:
+        'A regra A dá ' +
+        a +
+        '. A parte a mais é ' +
+        product +
+        ' = ' +
+        more +
+        '. B = ' +
+        (a + more) +
+        '.',
+    }
+  }
+  if (i === 31) {
+    const m = s.modulus,
+      k = s.step,
+      n = m / gcf(k, m),
+      turns = (n * k) / m
+    return {
+      hint: 'Dê um salto por vez. Quando o ponteiro para de novo no 0?',
+      step:
+        'Os saltos somam ' +
+        [1, 2, 3].map((t) => t * k).join(', ') +
+        '... Qual é a primeira soma que está na tabuada do ' +
+        m +
+        '?',
+      slips: [
+        [n * k, n * k + ' são as casas andadas. Conte os saltos.'],
+        [k, k + ' é o tamanho do salto. Conte quantos saltos ele deu.'],
+        [m, 'Com ' + m + ' saltos ele também para no 0, mas não é a primeira vez.'],
+        [2 * n, 'Com ' + 2 * n + ' saltos ele para no 0 pela segunda vez.'],
+      ].filter(([t]) => t !== n),
+      done:
+        n +
+        (n === 1 ? ' salto de ' : ' saltos de ') +
+        k +
+        ' somam ' +
+        n * k +
+        ' casas: ' +
+        turns +
+        (turns === 1 ? ' volta completa' : ' voltas completas') +
+        ' de ' +
+        m +
+        '.',
+    }
+  }
+  if (i === 32) {
+    const n = s.positions.length,
+      b = s.boxes,
+      q = Math.floor(n / b),
+      r = n - q * b,
+      top = Math.max(...range(b).map((k) => s.positions.filter((x) => x === k).length))
+    return {
+      hint: 'Tire uma ficha da caixa mais cheia e ponha na mais vazia. Ainda dá para melhorar?',
+      step:
+        q +
+        ' em cada caixa usam ' +
+        q * b +
+        ' fichas. ' +
+        (r === 1 ? 'Sobra 1. Para onde ela vai?' : 'Sobram ' + r + '. Para onde elas vão?'),
+      slips: [
+        [q, 'Com ' + q + ' em cada caixa cabem ' + q * b + ' fichas. São ' + n + '.'],
+        [top, 'Na sua montagem a mais cheia tem ' + top + '. Espalhe mais: dá para diminuir.'],
+        [r, r + ' é o que sobra depois de repartir por igual.'],
+        [n, 'Todas numa caixa só é o máximo. A pergunta quer o mínimo.'],
+      ].filter(([t]) => t !== q + 1),
+      done:
+        'Com ' +
+        q +
+        ' em cada caixa cabem ' +
+        q * b +
+        ' fichas. ' +
+        (r === 1 ? 'A que sobra' : 'As que sobram') +
+        (r === 1 ? ' deixa' : ' deixam') +
+        ' alguma caixa com ' +
+        (q + 1) +
+        '.',
+    }
+  }
+  if (i === 33) {
+    const b = s.boxes,
+      n = s.positions.length
+    return {
+      hint: 'Ponha uma ficha em cada caixa. Alguma já tem duas?',
+      step: 'Com ' + b + ' fichas, dá para pôr uma em cada caixa. E se vier mais uma?',
+      slips: [
+        [b, 'Com ' + b + ' fichas, cada uma pode ir para uma caixa.'],
+        [2, 'As 2 fichas podem ir para caixas diferentes.'],
+        [2 * b, 'Com ' + 2 * b + ' acontece, mas dá para garantir com menos.'],
+        [n, 'Com ' + n + ' acontece, mas dá para garantir com menos.'],
+      ].filter(([t], k) => t !== b + 1 && (k < 3 || t > b)),
+      done:
+        'Uma em cada caixa são ' +
+        b +
+        ' fichas. A próxima entra numa caixa que já tem uma: ' +
+        (b + 1) +
+        '.',
+    }
+  }
+  if (i === 34) {
+    const { red: r, blue: b, replacement: back } = s,
+      t = r + b,
+      u = back ? t : t - 1,
+      all = t * u,
+      one = r * b
+    return {
+      hint: 'Uma vermelha e uma azul podem sair em duas ordens. Quais?',
+      step:
+        'Cada caminho vale ' +
+        part(r, t) +
+        ' × ' +
+        part(b, u) +
+        ' = ' +
+        one +
+        '/' +
+        all +
+        '. São dois.',
+      slips: [
+        ...(number(ans) > 1 ? [[ans, 'Uma chance nunca passa de 1.']] : []),
+        [one / all, 'Esse é um caminho só. A outra ordem também vale.'],
+        [r / t, 'Essa é a chance de vermelha em uma retirada só. Aqui são duas.'],
+        [(r * (back ? r : r - 1)) / all, 'Essa é a chance de saírem duas vermelhas.'],
+        [
+          (2 * one) / (t * (back ? t - 1 : t)),
+          back
+            ? 'Aqui a primeira ficha volta para a urna. O total continua ' + t + '.'
+            : 'Aqui a primeira ficha não volta. Na segunda vez há ' + u + ' fichas.',
+        ],
+      ].filter(([x]) => x !== (2 * one) / all),
+      done:
+        'Cada ordem vale ' +
+        one +
+        '/' +
+        all +
+        '. As duas juntas: ' +
+        2 * one +
+        '/' +
+        all +
+        (part(2 * one, all) === 2 * one + '/' + all ? '' : ' = ' + part(2 * one, all)) +
+        '.',
+    }
+  }
+  if (D.transfer)
+    return {
+      hint: 'Monte uma fila que siga as duas pistas. Dá para montar outra?',
+      step: 'O Panda vem antes do Gato, e o Gato antes da Raposa. Quem fica no meio?',
+      slips: [
+        ['Necessário', 'Monte Panda, Gato, Raposa. As pistas valem, e o Panda não está no meio.'],
+        [
+          'Possível, mas não necessário',
+          'Ponha o Panda no meio. Ele ainda está antes do Gato, e o Gato antes da Raposa?',
+        ],
+      ],
+      done: 'Só Panda, Gato, Raposa segue as duas pistas. O Panda é sempre o primeiro, então nunca fica no meio.',
+    }
+  return {
+    hint: 'Monte uma fila que siga a pista e tenha o Panda no meio. Depois monte outra.',
+    step: 'Gato, Panda, Raposa segue a pista. E Panda, Gato, Raposa? O Panda ficou no meio?',
+    slips: [
+      ['Necessário', 'Monte Panda, Gato, Raposa. A pista vale, e o Panda não está no meio.'],
+      ['Impossível', 'Monte Gato, Panda, Raposa. A pista vale, e o Panda está no meio.'],
+    ],
+    done: 'Gato, Panda, Raposa e Panda, Gato, Raposa seguem a pista. O Panda pode ficar no meio, mas não precisa.',
+  }
 }
 function lab(i) {
   const s = S,
     v = s.v || 0
+  talk = labWords(i, s, v)
   if (i === 25) {
     const bands = ['first', 'second']
       .map((k, j) => {
@@ -1601,7 +1756,7 @@ function lab(i) {
           n = sum(t.pieces),
           x = sum(t.pieces.filter((_, i) => t.painted[i]))
         if (2 * x !== n)
-          ready = 'Pinte metade das duas faixas. Some os números dos trechos escolhidos.'
+          ready = 'Pinte a metade da faixa ' + letters[j] + ': trechos que somem ' + n / 2 + '.'
         return (
           '<div class="measure"><b>' +
           letters[j] +
@@ -1687,11 +1842,11 @@ function lab(i) {
         ' · giro de ' +
         turns * 90 +
         '° à esquerda · deslocamento (' +
-        tx +
+        minus(tx) +
         ', ' +
-        ty +
+        minus(ty) +
         ')',
-      plane(p),
+      plane(p, n > 2 && !win),
       toggleRow('n', ['Início', 'Refletir', 'Girar', 'Mover'], n) +
         flex(
           btn('Eixo vertical', "edit({axis:'vertical'})", axis === 'vertical') +
@@ -1755,12 +1910,18 @@ function lab(i) {
   }
   if (i === 32 || i === 33) return movingBoxes()
   if (i === 34) return recipe()
-  const ok = s.order.indexOf('Gato') < s.order.indexOf('Raposa')
+  const place = (animal) => s.order.indexOf(animal)
+  const slip =
+    place('Gato') > place('Raposa')
+      ? 'O Gato precisa vir antes da Raposa'
+      : D.transfer && place('Panda') > place('Gato')
+        ? 'O Panda precisa vir antes do Gato'
+        : ''
   return panel(
     'Troque dois animais de posição',
     series(s.order, (x, k) => btn(x, 'swap(' + k + ')', s.pick === k)),
-    big(ok ? 'Pista respeitada' : 'Confira a pista') +
-      archive(s.order.map((x) => x[0]).join(''), ok),
+    big(slip || (D.transfer ? 'As duas pistas valem' : 'A pista vale')) +
+      archive(s.order.map((x) => x[0]).join(''), !slip),
   )
 }
 function stepCount(n) {
@@ -1947,7 +2108,7 @@ function logic(i, j, a, b) {
       i === 78
         ? 'Marque os triângulos com listras'
         : i === 15
-          ? 'Marque os times que pontuaram'
+          ? 'Marque os times que fizeram ponto'
           : 'Marque os vasos com etiqueta',
       i === 78 ? '▧' : i === 15 ? 'ponto' : 'etiqueta',
     )
@@ -1992,7 +2153,9 @@ function logic(i, j, a, b) {
   if (j === 6)
     return panel(
       'Toque em dois nomes para trocar',
-      series(S.order || ['Sol', 'Lia', 'Rui'], (x, k) => btn(x, 'swap(' + k + ')', S.pick === k)),
+      series(S.order || D.sets || ['Zappy', 'Debinha', 'Dedé'], (x, k) =>
+        btn(x, 'swap(' + k + ')', S.pick === k),
+      ),
       'Teste a ordem dentro do bloco de três.',
     )
   if (j === 7) return countTest(a, 'Marque as afirmações falsas', 'F')
@@ -2046,9 +2209,9 @@ function probability(j, a, b) {
       'Observe a proporção de fichas verdes.',
     )
   if (j === 3) {
-    const s = range(a).map((k) => (S.pa?.includes(k) ? 'K' : 'C'))
+    const s = range(a).map((k) => (S.pa?.includes(k) ? 'O' : 'C'))
     return panel(
-      'C · cara   K · coroa',
+      'C · cara   O · coroa',
       series(s, (x, k) => select('pa', k, x)),
       archive(s.join('')),
     )
@@ -2069,7 +2232,7 @@ function probability(j, a, b) {
     )
   if (j === 6) return boxes(6, a, 0)
   if (j === 7)
-    return codes(2, a, '', letters, ['C', 'K'])
+    return codes(2, a, '', letters, ['C', 'O'])
       .replace('Entrada × oficina', 'Setor × face')
       .replace('combinações', 'resultados')
   return coins()
