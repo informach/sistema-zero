@@ -1264,6 +1264,10 @@ main:after {
 #speech:has(#feedback:not(.good):not([hidden])) {
   border-color: #ffc02e;
 }
+/* A resposta do Zappy não muda o arranjo do balão: quem ocupa o lugar é a frase de dentro. */
+#reply {
+  display: contents;
+}
 #readagain {
   background: #ffc02e;
   box-shadow: 0 3px #b98100;

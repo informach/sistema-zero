@@ -66,7 +66,7 @@ export async function gameDocument(signal: AbortSignal, level: keyof typeof leve
   const common = drawingLevel === level ? prefix : drawingLevel + '/'
   // Os três mapas do Realizador compartilham a tela base. Cada oficina tem seu próprio desenho.
   const sharedStyle = band === 'Realizador' ? 'realizador-basico/' : common
-  const [html, css, inventorCss, sharedCss, panelsCss, extra, map, draw, play, images] =
+  const [html, css, inventorCss, sharedCss, panelsCss, extra, map, draw, play, comum, images] =
     await Promise.all([
       asset('tela.html'),
       asset('tela.css'),
@@ -77,21 +77,10 @@ export async function gameDocument(signal: AbortSignal, level: keyof typeof leve
       asset(prefix + 'mapa.js'),
       asset(common + 'desenhos.js'),
       asset(prefix + 'jogos.js'),
+      asset('comum.js'),
       band === 'Realizador' ? [] : Promise.all(['thinking', 'speaking', 'celebrating'].map(mascot)),
     ])
-  // O jogo pedido no endereço, em todos os níveis. Os Básicos já abrem sozinhos no `jogos.js`; aqui
-  // só entra quem ainda está no mapa depois da primeira mensagem.
-  const pedido = `window.addEventListener('message', ({ source, data }) => {
-  const n = data?.jogo
-  if (source === parent && Number.isInteger(n) && n >= 1 && n <= games.length && !get('trail').hidden)
-    resumeGame(n - 1)
-})
-// A página de fora só mostra a saída da trilha com o mapa na tela: no jogo, a seta volta ao mapa.
-new MutationObserver(() => port?.postMessage({ type: 'tela', jogo: !get('play').hidden })).observe(get('play'), {
-  attributes: true,
-  attributeFilter: ['hidden'],
-})`
-  const code = [`const pics=${JSON.stringify(images)};`, map, draw, play, pedido].join('\n;\n')
+  const code = [`const pics=${JSON.stringify(images)};`, map, draw, play, comum].join('\n;\n')
   return html
     .replaceAll('Construtor', band)
     .replaceAll('Para o adulto', band === 'Visionário' ? 'Revisar o plano' : 'Para o adulto')

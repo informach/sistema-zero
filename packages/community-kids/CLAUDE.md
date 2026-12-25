@@ -241,8 +241,12 @@ o caso Faísca de `tests/focus-mode.test.tsx` e o de `bandTabletBar` em `tests/f
 - **`?jogo=NN` nos mapas de Matemática do Construtor em diante, em todos os níveis**: a página da
   biblioteca lê o parâmetro (`jogoPedido`, de `construtor/matematica/tela.ts`: 1–35, o resto é nada)
   e passa por `LibraryActivities` ao `ConstructorMap`, que manda `jogo` na mensagem inicial ao iframe.
-  Nos Básicos o `jogos.js` chama `resumeGame(jogo - 1)`; nos outros quem abre é o trecho comum que o
-  `gameDocument` põe no fim do documento. Número que o nível não tem deixa a criança no mapa.
+  Nos Básicos o `jogos.js` chama `resumeGame(jogo - 1)`; nos outros quem abre é o
+  `public/mat-construtor/comum.js`, que o `gameDocument` põe no fim dos 15 mapas. Número que o nível
+  não tem deixa a criança no mapa.
+- **A pergunta não sai do balão**: em `tela.html` ela mora no `#normal`; a dica e o retorno moram no
+  `#reply` (`role="status"`), e o `comum.js` marca nele `data-resposta` = `dica`, `certa` ou `quase`
+  (nunca "errada"). O visual lê esse atributo; não crie outra marca por nível.
 - Prévia: `bun tests/visual/serve-activity-interactive-preview.ts` e `/?simulado=mirim-1-fase-1`
   (`&entregue=1`, `&tela=ficha`, `&pular=1`; aceita `mirim-1-fase-2` e `adaptado-canguru-p` quando o
   `.v2.json` existir). Construtor: `/?simulado=construtor/mirim-2-fase-1` (e
