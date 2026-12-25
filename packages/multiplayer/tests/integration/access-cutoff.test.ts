@@ -5,7 +5,7 @@ import type { HostingDecision, HostingPolicy } from '../../src/domain/ports/host
 import { ROOM_CLOSE_CODES } from '../../src/infrastructure/colyseus/authoritative-room'
 import { ConstructionTeamPolicy } from '../../src/infrastructure/policy/construction-team.policy'
 import { dbTest } from '../helpers/db-test'
-import { key, publicationRequest, teamActor } from '../helpers/room-service'
+import { key, publicationRequest } from '../helpers/room-service'
 import {
   manifestFor,
   Player,
@@ -161,28 +161,38 @@ dbTest(
     // reconferência do lugar dela, como a chave dos pais: `daily_limit` vira `ACCESS_ENDED`).
     const limited = new Set<string>()
     const team = new ConstructionTeamPolicy()
+    // Quem entra pelo convite é uma pessoa comum (a equipe é dispensada da reconferência do lugar);
+    // a regra dela é a do Members: participar permitido, reconferido de pouco em pouco.
+    const participating = (): HostingDecision => ({
+      allowed: true,
+      policyVersion: 2,
+      rightsEpoch: 0,
+      accessEnd: null,
+      recheckAt: new Date(Date.now() + 500),
+    })
     const harness = await startRooms({
       policy: {
         authorizeRoom: (input) => team.authorizeRoom(input),
         authorizeContinuation: () => team.authorizeContinuation(),
-        authorizeSeat: (input) => team.authorizeSeat(input),
-        authorizeParticipation: (input) => team.authorizeParticipation(input),
+        authorizeSeat: async (input) =>
+          input.admitted ? participating() : team.authorizeSeat(input),
+        authorizeParticipation: async () => participating(),
         authorizeParticipationContinuation: async (input) =>
           limited.has(input.participant.profileId)
             ? { allowed: false, reason: 'ACCESS_ENDED' }
-            : {
-                allowed: true,
-                policyVersion: 2,
-                rightsEpoch: 0,
-                accessEnd: null,
-                recheckAt: new Date(Date.now() + 500),
-              },
+            : participating(),
       },
     })
     harnesses.push(harness)
     const manifest = manifestFor(race2d, harness.kernelHash)
     harness.artifacts.register(manifest.rulesHash, race2d)
-    const invited = new Player(harness, teamActor())
+    const invitedId = crypto.randomUUID()
+    const invited = new Player(harness, {
+      subjectId: invitedId,
+      accountId: invitedId,
+      role: 'customer',
+      delegatedSession: false,
+    })
     // A sala é da família de quem é convidado (o pedido não espera outro responsável).
     const binding = harness.publications.register(manifest, { accountId: invited.actor.subjectId })
     const host = new Player(harness)
