@@ -6819,8 +6819,8 @@ SAÍRAM (o `tokens.test.ts` trava que nenhuma regra volte). Detalhes que custara
   Com o selo em `warn` ou `danger` ("Sem internet agora", "Não consegui guardar") também
   "neste aparelho": a cópia local sempre existe, e o cartão logo abaixo do selo não pode dizer o
   contrário dele (full review de 11/09/2026).
-- **Seta de voltar** (`components/layout/HostBackLink.tsx`): o quadrado `.sz-tool-back` com
-  `IconArrowLeft` ao lado do menu, `<a href>` com o nome no `aria-label`; clique simples chama
+- **Seta de voltar** (`VoltarDaPlataforma`, da galeria única em `ui/src/kids/galeria`): `<a href>` com o
+  nome no `aria-label`; clique simples chama
   `back.onNavigate()` (sem recarregar), com Ctrl/Cmd/Shift/Alt ou botão do meio o navegador cuida.
 - **Cartão do projeto**: `.sz-tool-card` (branco, 20px, sem borda aparente), título
   `.sz-tool-card-title` (Baloo 800 de 15px, a receita comum das galerias), "⋯" com `-mt-2.5 -mr-2.5`
