@@ -4015,6 +4015,10 @@
   .kz-barra:has(> .kz-editor__meio) > .kz-editor__fim {
     gap: calc(var(--fx-vao) * 0.25);
   }
+  /* Faltou lugar: quem encolhe é o nome do projeto, nunca os botões. */
+  .kz-barra:has(> .kz-editor__meio) > :is(.kz-editor__meio, .kz-editor__fim) {
+    flex-shrink: 0;
+  }
   .kz-barra:has(> .kz-editor__meio) .kz-botao {
     padding-inline: 0.8em;
   }
