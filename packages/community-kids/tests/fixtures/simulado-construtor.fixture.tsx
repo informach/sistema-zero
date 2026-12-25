@@ -82,11 +82,11 @@ const certa = (i: number) => {
 }
 const errada = (i: number) => ['a', 'b', 'c', 'd', 'e'].find((id) => id !== certa(i)) as string
 
-// A biblioteca do Básico do Construtor que a criança alcança (os 120 títulos do mapa).
+// A biblioteca do Básico do Construtor que a criança alcança: as 120 partidas do mapa, pela identidade
+// (o nome da partida é da criança e pode mudar).
 const BASICO = '7d000000-0000-4000-8000-000000000001'
-const titulos = [...new Set(casos.map((c) => c.atividade))]
+const partidas = [...new Map(casos.map((c) => [c.id, c.atividade]))]
 const pagina = <T,>(items: T[]) => ({ items, nextCursor: null, hasMore: false })
-const atividade = (n: number) => `7b000000-0000-4000-8000-${String(n).padStart(12, '0')}`
 
 // A segunda prova: outra forma da mesma atividade.
 const PRIMEIRA = publicacao.variants[0]?.id as string
@@ -171,11 +171,13 @@ function bffDa(
     if (url.startsWith(`/api/bibliotecas/acervo/${BASICO}`)) {
       // De 20 em 20, como o BFF; o cursor aponta a última atividade da página.
       const depois = new URL(url, 'http://kids').searchParams.get('after')
-      const inicio = depois ? Number((JSON.parse(depois) as { id: string }).id.slice(-12)) : 0
-      const fim = inicio + 20 >= titulos.length
+      const inicio = depois
+        ? partidas.findIndex(([id]) => id === (JSON.parse(depois) as { id: string }).id) + 1
+        : 0
+      const fim = inicio + 20 >= partidas.length
       return Response.json({
-        items: titulos.slice(inicio, inicio + 20).map((title, k) => ({
-          activityId: atividade(inicio + k + 1),
+        items: partidas.slice(inicio, inicio + 20).map(([activityId, title], k) => ({
+          activityId,
           revisionId: '7e000000-0000-4000-8000-000000000001',
           number: inicio + k + 1,
           title,
@@ -189,7 +191,7 @@ function bffDa(
               kind: 'activities',
               libraryId: BASICO,
               createdAt: '2026-12-15T00:00:00.000000Z',
-              id: atividade(inicio + 20),
+              id: partidas[inicio + 19]?.[0],
             },
         hasMore: !fim,
       })
