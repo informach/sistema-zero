@@ -257,11 +257,17 @@ export function JanelaNaoGuardou({
   onTentar: () => void
   onFechar: () => void
 }) {
-  const chamarAdulto = useChamarAdulto()
-  const frase = motivo ?? 'Ele continua assim nesta tela. Tente de novo antes de sair.'
+  const chamar = useChamarAdulto()
+  // Na Faísca o segundo botão chama um adulto; quem quer continuar fecha a janela no X.
+  const chamarAdulto = faixa === 'faisca' ? chamar : undefined
+  const frase =
+    motivo ??
+    (faixa === 'faisca'
+      ? 'Ele continua aqui na tela.'
+      : 'Ele continua assim nesta tela. Tente de novo antes de sair.')
   return (
     <Janela
-      semX
+      semX={!chamarAdulto}
       pose="thinking"
       titulo={titulo}
       frase={frase}
@@ -272,7 +278,7 @@ export function JanelaNaoGuardou({
           <Botao papel="denovo" onClick={onTentar}>
             Tentar de novo
           </Botao>
-          {faixa === 'faisca' && chamarAdulto ? (
+          {chamarAdulto ? (
             chamarAdulto({})
           ) : (
             <Botao papel="outro" onClick={fechar}>

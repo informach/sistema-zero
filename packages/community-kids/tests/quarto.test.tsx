@@ -2,6 +2,7 @@ import { afterEach, describe, expect, mock, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { AGE_BANDS, type AgeBand } from '@sistemazero/core/age-bands'
+import { PecasDoKids } from '@sistemazero/ui/kids'
 import { cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react'
 import type {
   MoradaRoomControls,
@@ -352,6 +353,21 @@ describe('Meu quarto: as janelas', () => {
     const janela = within(screen.getByRole('dialog'))
     expect(janela.getByText('Ainda não guardei o quarto')).toBeTruthy()
     expect(janela.getByText('Uma peça não cabe onde está. Mude o lugar dela.')).toBeTruthy()
+  })
+
+  test('não guardou, na Faísca: a frase curta, um adulto por perto e o X para continuar', () => {
+    const naTela = (extra: Partial<MoradaRoomControls>) => (
+      <PecasDoKids chamarAdulto={() => <button type="button">Chamar um adulto</button>}>
+        {quarto(extra)('faisca')}
+      </PecasDoKids>
+    )
+    const { rerender } = renderNaFaixa('faisca')(naTela({ porGravar: true, guardar: 'saving' }))
+    rerender(naTela({ porGravar: true, guardar: 'error' }))
+    const janela = within(screen.getByRole('dialog'))
+    expect(janela.getByText('Ele continua aqui na tela.')).toBeTruthy()
+    expect(janela.getAllByRole('button', { name: 'Chamar um adulto' })).toHaveLength(1)
+    expect(janela.getAllByRole('button', { name: 'Fechar' })).toHaveLength(1)
+    expect(janela.queryAllByRole('button', { name: 'Continuar aqui' })).toHaveLength(0)
   })
 })
 

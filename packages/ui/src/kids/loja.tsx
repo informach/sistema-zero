@@ -4,6 +4,7 @@ import type { ComponentPropsWithoutRef, CSSProperties, ReactNode } from 'react'
 import { Desenho } from './icone'
 import { Ladrilho } from './ladrilho'
 import { BotaoDeDesenho } from './quadrado'
+import type { CorDeFuncao } from './regua'
 import type { Icone } from './tipos'
 
 /** As peças de quem escolhe roupa e móvel: `Meu personagem` e `Meu quarto`. */
@@ -43,26 +44,30 @@ export function Familias<T extends string>({
   aberta,
   onAbrir,
   colunas,
+  grandes = false,
   className,
 }: {
   rotulo: string
   /** `figura` no lugar do desenho: a miniatura de uma peça da família. */
-  itens: readonly ({ id: T; nome: string } & (
+  itens: readonly ({ id: T; nome: string; cor?: CorDeFuncao } & (
     | { icone: Icone; figura?: undefined }
     | { icone?: undefined; figura: ReactNode }
   ))[]
   aberta: T | null
   onAbrir: (id: T) => void
   colunas: 2 | 3 | 4 | 5
+  /** Quando cada família abre uma tela: o desenho grande, na `cor` dela. */
+  grandes?: boolean
   className?: string
 }) {
   return (
     <fieldset
       aria-label={rotulo}
+      data-grandes={grandes || undefined}
       className={clsx('kz-familias', className)}
       style={naGrade(colunas)}
     >
-      {itens.map(({ id, nome, icone, figura }) => (
+      {itens.map(({ id, nome, cor, icone, figura }) => (
         <button
           key={id}
           type="button"
@@ -71,7 +76,7 @@ export function Familias<T extends string>({
           className="kz-carta kz-escolha kz-em-pe"
         >
           {icone ? (
-            <Ladrilho icone={icone} cor={id === aberta ? 'azul' : 'cinza'} />
+            <Ladrilho icone={icone} cor={grandes && cor ? cor : id === aberta ? 'azul' : 'cinza'} />
           ) : (
             <span className="kz-familias__figura" aria-hidden>
               {figura}

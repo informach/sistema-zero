@@ -28,6 +28,7 @@ import { QuemEuSou, QuemEuSouNaFaisca } from '../../src/components/kids/espaco/q
 import { type Placar, RankingELiga } from '../../src/components/kids/espaco/ranking'
 import { KidsBand } from '../../src/components/kids/kids-band'
 import { AltoDaPagina } from '../../src/components/kids/moldura/alto-da-pagina'
+import { ChamarAdulto } from '../../src/components/kids/moldura/chamar-adulto'
 import { EstadosDaFaixaKids } from '../../src/components/kids/moldura/estados-da-faixa-kids'
 import { voltarPara } from '../../src/components/kids/nav'
 import { PlatformSupports } from '../../src/components/kids/platform-supports'
@@ -138,6 +139,7 @@ window.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
   if (quarto) return quarto
   if (url.pathname === '/api/members/avatar' && cena === 'nao-guardou')
     return Response.json({}, { status: 503 })
+  if (url.pathname === '/api/members/preferences') return Response.json({ palette: 'blue' })
   // Os modelos 3D quem responde é a prova (`pecas-3d.mjs`). O que a pessoa muda não vai a lugar nenhum.
   if (/^\/api\/(?!avatar3d|morada3d)/.test(url.pathname)) return Response.json({ ok: true })
   return fetchDaPagina(input, init)
@@ -410,7 +412,7 @@ if (!raiz) throw Error('Falta a raiz da prova do Meu espaço.')
 document.documentElement.dataset.szFaixaPlataforma = faixa
 
 createRoot(raiz).render(
-  <PecasDoKids>
+  <PecasDoKids chamarAdulto={({ cheio }) => <ChamarAdulto cheio={cheio} />}>
     <AppRouterContext.Provider value={router}>
       <PlatformSupports band={faixa} viewerId={EU} readOnly={false}>
         {/* O lugar do menu lateral no computador; no personagem e no quarto ele nasce recolhido. */}

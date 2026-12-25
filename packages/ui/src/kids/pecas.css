@@ -4412,6 +4412,15 @@
   .kz-familias {
     gap: calc(var(--fx-vao) * 0.5) calc(var(--fx-vao) * 0.35);
   }
+  /* Cada família abre uma tela: o desenho cresce e vem na cor dela. */
+  .kz-familias[data-grandes] > .kz-escolha {
+    gap: calc(var(--fx-vao) * 0.35);
+    padding-block: calc(var(--fx-vao) * 0.6);
+    font-size: var(--fx-letra);
+  }
+  .kz-familias[data-grandes] .kz-ladrilho {
+    --kz-lado: calc(var(--fx-ladrilho) * 1.5);
+  }
   .kz-familias__figura {
     display: grid;
     place-items: center;
@@ -4656,6 +4665,19 @@
   .kz-montar__painel > .kz-item {
     height: auto;
     padding: 0;
+  }
+  /* A parte do painel que rola: as escolhas, uma embaixo da outra. */
+  .kz-rola {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--fx-vao) * 0.45);
+  }
+  .kz-rola > * {
+    flex: none;
+    min-width: 0;
+  }
+  .kz-rola > .kz-botao:not(.kz-botao--cheio) {
+    align-self: flex-start;
   }
   .kz-montar__pe {
     position: sticky;

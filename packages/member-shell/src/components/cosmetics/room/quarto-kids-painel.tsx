@@ -38,6 +38,7 @@ import { LIGHTING_PRESETS, ROOM_THEME_INFO, ROOM_WALL_PALETTE } from '../../../l
 import {
   Botao,
   BotaoDeDesenho,
+  type CorDeFuncao,
   desde,
   Familias,
   Filtro,
@@ -59,20 +60,25 @@ import { RoomShopThumbnail } from './room-shop-thumbnail'
 type Familia = Exclude<RoomBuilderTab, 'piso' | 'parede'>
 export type LugarDoPainel = 'decorar' | 'construir' | 'quarto'
 
-const FAMILIAS: readonly { id: Familia; nome: string; icone: LucideIcon }[] = [
-  { id: 'moveis', nome: 'Móveis', icone: BedDouble },
-  { id: 'enfeites', nome: 'Enfeites', icone: ImageIcon },
-  { id: 'trofeus', nome: 'Troféus', icone: Trophy },
-  { id: 'plantas', nome: 'Plantas', icone: Heart },
-  { id: 'luzes', nome: 'Luzes', icone: Lightbulb },
-  { id: 'clima', nome: 'Clima', icone: Sun },
-  { id: 'bichinho', nome: 'Bichinho', icone: Footprints },
-  { id: 'tema', nome: 'Tema', icone: Palette },
+const FAMILIAS: readonly { id: Familia; nome: string; icone: LucideIcon; cor: CorDeFuncao }[] = [
+  { id: 'moveis', nome: 'Móveis', icone: BedDouble, cor: 'azul' },
+  { id: 'enfeites', nome: 'Enfeites', icone: ImageIcon, cor: 'roxo' },
+  { id: 'trofeus', nome: 'Troféus', icone: Trophy, cor: 'amarelo' },
+  { id: 'plantas', nome: 'Plantas', icone: Heart, cor: 'verde' },
+  { id: 'luzes', nome: 'Luzes', icone: Lightbulb, cor: 'laranja' },
+  { id: 'clima', nome: 'Clima', icone: Sun, cor: 'azul' },
+  { id: 'bichinho', nome: 'Bichinho', icone: Footprints, cor: 'rosa' },
+  { id: 'tema', nome: 'Tema', icone: Palette, cor: 'roxo' },
 ]
-const LUGARES: readonly { id: LugarDoPainel; nome: string; icone: LucideIcon }[] = [
-  { id: 'decorar', nome: 'Decorar', icone: Sparkles },
-  { id: 'construir', nome: 'Construir', icone: Layers },
-  { id: 'quarto', nome: 'No quarto', icone: List },
+const LUGARES: readonly {
+  id: LugarDoPainel
+  nome: string
+  icone: LucideIcon
+  cor: CorDeFuncao
+}[] = [
+  { id: 'decorar', nome: 'Decorar', icone: Sparkles, cor: 'azul' },
+  { id: 'construir', nome: 'Construir', icone: Layers, cor: 'laranja' },
+  { id: 'quarto', nome: 'No quarto', icone: List, cor: 'cinza' },
 ]
 const FILTROS: readonly { id: MoradaShopFilter; nome: string }[] = [
   { id: 'todos', nome: 'Tudo' },
@@ -144,6 +150,7 @@ function PainelDaFaisca(props: PropsDoPainel) {
           aberta={null}
           onAbrir={abrir}
           colunas={2}
+          grandes
         />
         <Botao
           papel="outro"
@@ -161,6 +168,7 @@ function PainelDaFaisca(props: PropsDoPainel) {
             aberta={null}
             onAbrir={abrir}
             colunas={2}
+            grandes
           />
         ) : null}
       </>

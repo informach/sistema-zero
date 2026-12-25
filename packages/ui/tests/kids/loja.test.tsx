@@ -53,6 +53,24 @@ describe('Famílias e prateleira', () => {
       expect(familias).toContain(`<span>${nome}</span>`)
   })
 
+  test('a família que abre uma tela vem com o desenho grande, na cor dela', () => {
+    const itens = [{ id: 'luzes', nome: 'Luzes', icone: Smile, cor: 'laranja' }] as const
+    const familias = (grandes: boolean) =>
+      html(
+        <Familias
+          rotulo="Peças"
+          colunas={2}
+          aberta={null}
+          onAbrir={nada}
+          itens={itens}
+          grandes={grandes}
+        />,
+      )
+    expect(familias(true)).toContain('data-grandes="true"')
+    expect(familias(true)).toContain('--kz-laranja')
+    expect(familias(false)).not.toContain('--kz-laranja')
+  })
+
   test('a peça diz o nome e o que falta para tê-la, mesmo sem o nome à vista', () => {
     const paga = html(
       <PecaDaLoja nome="Chapéu" semNome figura={<i />} estado="É seu" preco={30} onClick={nada} />,
