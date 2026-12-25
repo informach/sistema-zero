@@ -23,7 +23,6 @@
 
 import type { InventorCheckId } from '@sistemazero/core/creations/inventor-work'
 import { RodapeDaFerramenta } from '@sistemazero/ui/kids/galeria'
-import { Accessibility, BookOpen, Folder, History, ListChecks } from 'lucide-react'
 import { type JSX, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { COPY } from '../../../core/copy'
 import { usePintaApp, usePintaGallery } from '../../appContext'
@@ -43,7 +42,6 @@ import { camadasDoDesenho, type DesenhoComCamadas, temCamadas } from './camadas'
 import { ExploradorTocador } from './ExploradorQuadros'
 import {
   CONSTRUTOR_THICKNESS,
-  FAISCA_COLORS,
   FAISCA_START_COLOR,
   instrumentoLiberado,
   paintShape,
@@ -107,12 +105,7 @@ const TAREFAS: ReadonlyArray<{ id: Tarefa; d: string }> = [
   },
 ]
 
-const BOTOES_DA_BARRA = [
-  { id: 'plano', icone: ListChecks },
-  { id: 'versoes', icone: History },
-  { id: 'registro', icone: BookOpen },
-  { id: 'arquivo', icone: Folder },
-] as const
+const PAINEIS = ['plano', 'versoes', 'registro', 'arquivo', 'apoios'] as const
 
 const MAO =
   'M8 13V5.5a1.5 1.5 0 0 1 3 0V12 M11 11V4.5a1.5 1.5 0 0 1 3 0V12 M14 11.5V6a1.5 1.5 0 0 1 3 0v8a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-2.7L3.6 14a1.6 1.6 0 0 1 2.6-1.8L8 14'
@@ -600,19 +593,7 @@ function InventorTela({
           onBack={onBack}
           closing={closing}
           miniatura={<Miniatura />}
-          paineis={BOTOES_DA_BARRA.map((botao) => ({
-            ...botao,
-            nome: C[botao.id],
-            aberto: painel === botao.id,
-            onClick: () => trocarPainel(botao.id),
-          }))}
-          apoios={{
-            id: 'apoios',
-            nome: C.apoios,
-            icone: Accessibility,
-            aberto: painel === 'apoios',
-            onClick: () => trocarPainel('apoios'),
-          }}
+          paineis={{ ids: PAINEIS, aberto: painel, trocar: trocarPainel }}
           pronto={pronto}
         />
       }

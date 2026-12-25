@@ -17,12 +17,12 @@ import {
   inventorCheckState,
   nextInventorPartState,
 } from '@sistemazero/core/creations/inventor-work'
+import { PainelDaFerramenta } from '@sistemazero/ui/kids'
 import { type JSX, useEffect, useState } from 'react'
 import { COPY } from '../../../../core/copy'
 import type { PintaBitmap, PixelLayeredAsset } from '../../../../core/project'
 import { usePintaApp } from '../../../appContext'
 import { useEditorStores } from '../../editorContext'
-import { Painel } from '../ConstrutorPaineis'
 import {
   ALTURA_DO_HEROI,
   CEU,
@@ -97,7 +97,7 @@ export function PainelPlanoDoPixel({
   }
 
   return (
-    <Painel titulo={P.plano} onFechar={onFechar}>
+    <PainelDaFerramenta titulo={P.plano} onFechar={onFechar}>
       <p className="pin-construtor-dica">{P.planoIntro}</p>
       {plano.length === 0 ? <p className="pin-construtor-dica">{P.planoVazio}</p> : null}
       <ul className="pin-pixel-lista">
@@ -139,7 +139,7 @@ export function PainelPlanoDoPixel({
           {P.planoPor}
         </button>
       </div>
-    </Painel>
+    </PainelDaFerramenta>
   )
 }
 
@@ -219,7 +219,7 @@ export function PainelConferirDoPixel({
   }
 
   return (
-    <Painel titulo={P.conferir} onFechar={onFechar}>
+    <PainelDaFerramenta titulo={P.conferir} onFechar={onFechar}>
       <p className="pin-construtor-dica">{C.conferirIntro}</p>
       <fieldset className="pin-pixel-segmentos" aria-label={P.fundoDaFase}>
         {(['dia', 'noite'] as const).map((item) => (
@@ -284,6 +284,6 @@ export function PainelConferirDoPixel({
           </button>
         </>
       ) : null}
-    </Painel>
+    </PainelDaFerramenta>
   )
 }

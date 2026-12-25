@@ -15,15 +15,18 @@ import {
   ARQUITETO_WORK_LIMITS,
   type ArquitetoContexto,
 } from '@sistemazero/core/creations/arquiteto-work'
+import {
+  type ApoioDaFerramenta,
+  ApoiosDaFerramenta,
+} from '@sistemazero/ui/creator-presentation-controls'
+import { PainelDaFerramenta } from '@sistemazero/ui/kids'
 import { type JSX, useEffect, useMemo, useState } from 'react'
 import { colorNameFor } from '../../../../core/colorName'
 import type { PintaBitmap, PixelLayeredAsset } from '../../../../core/project'
-import { type ApoioDoPinta, ApoiosDoPinta } from '../../ApoiosDoPinta'
 import { useEditorStores } from '../../editorContext'
 import { estadoDoCriterio, marcarCriterio, novoCriterio, trabalhoDe } from '../arquiteto'
 import { CONTEXTO_CENARIO, corNoContexto } from '../arquitetoContextos'
 import { ARQUITETO_COPY as C } from '../arquitetoCopy'
-import { Painel } from '../ConstrutorPaineis'
 import { novoCriterioNaProposta } from '../visionario'
 import { VISIONARIO_COPY as V } from '../visionarioCopy'
 import {
@@ -77,9 +80,9 @@ export function PainelContextos({
   ...corpo
 }: CorpoDosContextosProps & { onFechar: () => void }): JSX.Element {
   return (
-    <Painel titulo={P.contextos} onFechar={onFechar}>
+    <PainelDaFerramenta titulo={P.contextos} onFechar={onFechar}>
       <CorpoDosContextos {...corpo} />
-    </Painel>
+    </PainelDaFerramenta>
   )
 }
 
@@ -423,7 +426,7 @@ export function PainelDecisoes({
   )
 
   return (
-    <Painel titulo={P.decisoes} onFechar={onFechar}>
+    <PainelDaFerramenta titulo={P.decisoes} onFechar={onFechar}>
       <p className="pin-construtor-dica">{P.decisoesIntro}</p>
       {decisoes.length === 0 ? <p className="pin-construtor-dica">{P.decisoesVazio}</p> : null}
       <ul className="pin-pixel-lista">
@@ -449,7 +452,7 @@ export function PainelDecisoes({
       <button type="button" className="pin-construtor-botao" onClick={guardar}>
         {P.guardarDecisao}
       </button>
-    </Painel>
+    </PainelDaFerramenta>
   )
 }
 
@@ -524,13 +527,13 @@ export function PainelApoiosDoArquiteto({
 }: {
   tritanopia: boolean
   /** O papel de seda (só no personagem). */
-  seda: ApoioDoPinta | null
+  seda: ApoioDaFerramenta | null
   onTritanopia: () => void
   onFechar: () => void
 }): JSX.Element {
   return (
-    <Painel titulo={P.apoios} onFechar={onFechar}>
-      <ApoiosDoPinta
+    <PainelDaFerramenta titulo={P.apoios} onFechar={onFechar}>
+      <ApoiosDaFerramenta
         apoios={[
           {
             id: 'tritanopia',
@@ -542,6 +545,6 @@ export function PainelApoiosDoArquiteto({
           ...(seda ? [seda] : []),
         ]}
       />
-    </Painel>
+    </PainelDaFerramenta>
   )
 }

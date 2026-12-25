@@ -24,6 +24,7 @@ import {
 import type { VisionarioWork } from '@sistemazero/core/creations/visionario-work'
 import { creatorPedagogicalPresentation } from '@sistemazero/core/creator-tools'
 import { PINTA_PIXEL_TOOL_NAMES } from '@sistemazero/core/creator-tools/tool-names'
+import { PAINEIS_DA_FERRAMENTA } from '@sistemazero/ui/kids'
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { COPY } from '../../../../core/copy'
 import { savePixelVersion } from '../../../../core/pixelVersions'
@@ -744,14 +745,14 @@ describe('o Visionário no pixel (18/12/2026)', () => {
       ),
     )
     for (const nome of [
-      V.paineis.proposta,
+      PAINEIS_DA_FERRAMENTA.proposta.nome,
       P.plano,
       P.conferir,
       P.testar,
       P.comparar,
       P.decisoes,
-      V.paineis.versoes,
-      V.paineis.entrega,
+      PAINEIS_DA_FERRAMENTA.versoes.nome,
+      PAINEIS_DA_FERRAMENTA.entrega.nome,
       P.apoios,
     ])
       expect(screen.queryByRole('button', { name: nome }) !== null).toBe(true)
@@ -787,7 +788,7 @@ describe('o Visionário no pixel (18/12/2026)', () => {
     if (!salvo) throw new Error('não guardou')
     abrirVisionario({ ...pintado, versions: salvo.versions })
     await esperarCasca()
-    fireEvent.click(botao(V.paineis.versoes))
+    fireEvent.click(botao(PAINEIS_DA_FERRAMENTA.versoes.nome))
     const painel = within(screen.getByRole('complementary', { name: COPY.inventor.versoes }))
     expect(painel.getAllByRole('img', { name: P.miniaturaDaVersao }).length).toBe(1)
     escrever(COPY.construtor.nomeDaVersao, 'Com o pedaço')
@@ -809,7 +810,7 @@ describe('o Visionário no pixel (18/12/2026)', () => {
     abrirVisionario(comPedaco())
     await esperarCasca()
     const nome = V.estudos[0]?.nome ?? ''
-    fireEvent.click(botao(V.paineis.apoios))
+    fireEvent.click(botao(PAINEIS_DA_FERRAMENTA.apoios.nome))
     const apoios = within(screen.getByRole('complementary', { name: V.apoiosTitulo }))
     fireEvent.click(apoios.getByRole('button', { name: new RegExp(`^${nome}`) }))
     await waitFor(() => expect(versoes()).toEqual([C.antesDoEstudo(nome)]))
@@ -824,7 +825,7 @@ describe('o Visionário no pixel (18/12/2026)', () => {
   test('Entrega: "Trazer de volta" usa o caminho da galeria, sem trocar o desenho aberto', async () => {
     abrirVisionario(comPedaco())
     await esperarCasca()
-    fireEvent.click(botao(V.paineis.entrega))
+    fireEvent.click(botao(PAINEIS_DA_FERRAMENTA.entrega.nome))
     const painel = within(screen.getByRole('complementary', { name: V.entregaTitulo }))
     const input = painel.getByText(COPY.inventor.trazerDeVolta).querySelector('input')
     if (!input) throw new Error('sem o campo do arquivo')
@@ -838,7 +839,7 @@ describe('o Visionário no pixel (18/12/2026)', () => {
   test('Proposta: objetivo e público; o critério entra no Arquiteto com o mesmo id, num Desfazer', async () => {
     abrirVisionario(sprite())
     await esperarCasca()
-    fireEvent.click(botao(V.paineis.proposta))
+    fireEvent.click(botao(PAINEIS_DA_FERRAMENTA.proposta.nome))
     const painel = within(screen.getByRole('complementary', { name: V.propostaTitulo }))
     escrever(V.objetivo, 'Jogo do intervalo')
     escrever(V.publico, 'a turma do 7º ano')
@@ -939,7 +940,7 @@ describe('o Visionário no pixel (18/12/2026)', () => {
   test('Entrega: a ficha, o crédito num Desfazer e os arquivos', async () => {
     abrirVisionario(comPedaco())
     await esperarCasca()
-    fireEvent.click(botao(V.paineis.entrega))
+    fireEvent.click(botao(PAINEIS_DA_FERRAMENTA.entrega.nome))
     const painel = within(screen.getByRole('complementary', { name: V.entregaTitulo }))
     expect(painel.queryByText(V.semPublico) !== null).toBe(true)
     escrever(V.nomeDoCredito, 'um livro de pixel art')
@@ -1000,7 +1001,7 @@ describe('o Visionário no pixel (18/12/2026)', () => {
     expect(screen.queryByRole('button', { name: COPY.faisca.back }) === null).toBe(true)
     fireEvent.click(botao(P.testar))
     expect(subs().queryByRole('button', { name: V.subs.pessoas }) === null).toBe(true)
-    fireEvent.click(botao(V.paineis.proposta))
+    fireEvent.click(botao(PAINEIS_DA_FERRAMENTA.proposta.nome))
     const painel = within(screen.getByRole('complementary', { name: V.propostaTitulo }))
     expect(painel.queryByText(V.daParte) !== null).toBe(true)
     expect(painel.queryByText('Jogo do intervalo') !== null).toBe(true)
@@ -1017,7 +1018,7 @@ describe('o Visionário no pixel (18/12/2026)', () => {
       ]),
     )
     expect(doArquiteto()?.criterios?.map((item) => item.id)[0]).toBe('parte-0')
-    fireEvent.click(botao(V.paineis.entrega))
+    fireEvent.click(botao(PAINEIS_DA_FERRAMENTA.entrega.nome))
     const entrega = within(screen.getByRole('complementary', { name: V.entregaTitulo }))
     expect(entrega.queryByText('a turma do 7º ano') !== null).toBe(true)
     expect(entrega.queryByRole('button', { name: C.usarNoJogo }) === null).toBe(true)
@@ -1026,7 +1027,7 @@ describe('o Visionário no pixel (18/12/2026)', () => {
     ).toBe(true)
     // Na aula: sem "Trazer de volta" e sem os estudos do "Começar por aqui".
     expect(entrega.queryByText(COPY.inventor.trazerDeVolta) === null).toBe(true)
-    fireEvent.click(botao(V.paineis.apoios))
+    fireEvent.click(botao(PAINEIS_DA_FERRAMENTA.apoios.nome))
     const apoios = within(screen.getByRole('complementary', { name: V.apoiosTitulo }))
     expect(apoios.queryByText(V.comecar) === null).toBe(true)
     fireEvent.click(botao(COPY.faisca.done))

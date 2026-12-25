@@ -43,7 +43,6 @@ import { CENA_VIVA_PALCO_2D } from '@sistemazero/core/cena-art/defaults'
 import { CREATION_VERSION_LIMITS } from '@sistemazero/core/creations/named-versions'
 import { Botao } from '@sistemazero/ui/kids'
 import { ZappyDaFerramenta } from '@sistemazero/ui/kids/galeria'
-import { Accessibility, ClipboardCheck, History, ListChecks } from 'lucide-react'
 import {
   type JSX,
   type PointerEvent,
@@ -77,7 +76,7 @@ import {
 } from '../../../vector/geometry'
 import { clipPathId, resolveMaskScene } from '../../../vector/mask'
 import type { VectorShape } from '../../../vector/model'
-import { SceneDefs, ShapeElement, VectorFrameSvg } from '../../../vector/VectorFrameSvg'
+import { SceneDefs, ShapeElement } from '../../../vector/VectorFrameSvg'
 import { usePintaApp, usePintaGallery } from '../../appContext'
 import { useToast } from '../../ui/Toast'
 import { BarraDoPinta } from '../BarraDoPinta'
@@ -133,7 +132,6 @@ import {
   CONSTRUTOR_THICKNESS,
   EXPLORADOR_FORMAS,
   EXPLORADOR_THICKNESS,
-  FAISCA_COLORS,
   FAISCA_START_COLOR,
   FAISCA_START_WIDTH,
   FAISCA_THICKNESS,
@@ -172,11 +170,7 @@ import { VisionarioEditor } from './VisionarioEditor'
 /** Os painéis da barra do Construtor (um aberto por vez). */
 type PainelDoConstrutor = 'plano' | 'versoes' | 'apoios' | 'conferir' | 'vista'
 
-const PAINEIS_DO_CONSTRUTOR = [
-  { id: 'plano', icone: ListChecks },
-  { id: 'versoes', icone: History },
-  { id: 'conferir', icone: ClipboardCheck },
-] as const
+const PAINEIS_DO_CONSTRUTOR = ['plano', 'versoes', 'conferir', 'apoios'] as const
 
 function Trilho({
   ferramentas,
@@ -1634,23 +1628,7 @@ function EditorDasFaixas({
           miniatura={<Miniatura />}
           paineis={
             construtor
-              ? PAINEIS_DO_CONSTRUTOR.map((botao) => ({
-                  ...botao,
-                  nome: COPY.construtor[botao.id],
-                  aberto: painel === botao.id,
-                  onClick: () => trocarPainel(botao.id),
-                }))
-              : undefined
-          }
-          apoios={
-            construtor
-              ? {
-                  id: 'apoios',
-                  nome: COPY.construtor.apoios,
-                  icone: Accessibility,
-                  aberto: painel === 'apoios',
-                  onClick: () => trocarPainel('apoios'),
-                }
+              ? { ids: PAINEIS_DO_CONSTRUTOR, aberto: painel, trocar: trocarPainel }
               : undefined
           }
           extra={

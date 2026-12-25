@@ -15,10 +15,11 @@ import {
   type ArquitetoReferenciaTipo,
   type ArquitetoWork,
 } from '@sistemazero/core/creations/arquiteto-work'
+import { ApoiosDaFerramenta } from '@sistemazero/ui/creator-presentation-controls'
+import { PAINEIS_DA_FERRAMENTA, PainelDaFerramenta } from '@sistemazero/ui/kids'
 import { type JSX, useState } from 'react'
 import { COPY } from '../../../core/copy'
 import type { PintaHostAdapter } from '../../../core/types'
-import { ApoiosDoPinta } from '../ApoiosDoPinta'
 import {
   type ArquitetoToolInfo,
   comArquiteto,
@@ -32,7 +33,6 @@ import {
   trocarLado,
 } from './arquiteto'
 import { ARQUITETO_COPY as C } from './arquitetoCopy'
-import { Painel } from './ConstrutorPaineis'
 import type { DesenhoComCamadas } from './camadas'
 import type { ApoiosDoInventor } from './InventorDesenhar'
 
@@ -164,7 +164,7 @@ export function PainelDecisoes({
   }
 
   return (
-    <Painel titulo={C.decisoesTitulo} onFechar={onFechar}>
+    <PainelDaFerramenta titulo={C.decisoesTitulo} onFechar={onFechar}>
       <div className="pin-construtor-linha">
         <p className="pin-faisca-rotulo">{C.diario}</p>
         <span className="pin-faisca-espaco" />
@@ -321,7 +321,7 @@ export function PainelDecisoes({
           {C.trazerDoPlano}
         </button>
       ) : null}
-    </Painel>
+    </PainelDaFerramenta>
   )
 }
 
@@ -377,7 +377,7 @@ export function PainelArquivoDoArquiteto({
   }
 
   return (
-    <Painel titulo={C.arquivoTitulo} onFechar={onFechar}>
+    <PainelDaFerramenta titulo={C.arquivoTitulo} onFechar={onFechar}>
       <p className="pin-faisca-rotulo">{C.referencias}</p>
       {referencias.length === 0 ? (
         <p className="pin-construtor-dica">{C.semReferencias}</p>
@@ -482,7 +482,7 @@ export function PainelArquivoDoArquiteto({
           <p className="pin-construtor-dica">{I.trazerNota}</p>
         </>
       ) : null}
-    </Painel>
+    </PainelDaFerramenta>
   )
 }
 
@@ -507,8 +507,8 @@ export function PainelApoiosDoArquiteto({
     { id: 'tritanopia', ...C.apoioTritanopia },
   ]
   return (
-    <Painel titulo={C.paineis.apoios} onFechar={onFechar}>
-      <ApoiosDoPinta
+    <PainelDaFerramenta titulo={PAINEIS_DA_FERRAMENTA.apoios.nome} onFechar={onFechar}>
+      <ApoiosDaFerramenta
         apoios={lista.map(({ id, nome, nota }) => ({
           id,
           nome,
@@ -517,7 +517,7 @@ export function PainelApoiosDoArquiteto({
           trocar: () => onTrocar(id),
         }))}
       />
-    </Painel>
+    </PainelDaFerramenta>
   )
 }
 
@@ -535,7 +535,7 @@ export function PainelAtalhosDoArquiteto({
     ...I.atalhosExtras,
   ]
   return (
-    <Painel titulo={I.atalhosTitulo} onFechar={onFechar}>
+    <PainelDaFerramenta titulo={I.atalhosTitulo} onFechar={onFechar}>
       <dl className="pin-inventor-ficha">
         {linhas.map((item) => (
           <div key={`${item.tecla}-${item.nome}`} className="pin-inventor-ficha__linha">
@@ -546,6 +546,6 @@ export function PainelAtalhosDoArquiteto({
           </div>
         ))}
       </dl>
-    </Painel>
+    </PainelDaFerramenta>
   )
 }

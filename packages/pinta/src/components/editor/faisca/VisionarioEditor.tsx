@@ -25,7 +25,6 @@
 import type { ArquitetoContexto, ArquitetoNota } from '@sistemazero/core/creations/arquiteto-work'
 import { resumoDosTestes } from '@sistemazero/core/creations/visionario-work'
 import { RodapeDaFerramenta } from '@sistemazero/ui/kids/galeria'
-import { Accessibility, ClipboardList, Flag, History, Send } from 'lucide-react'
 import { type JSX, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { COPY } from '../../../core/copy'
 import { newId } from '../../../core/id'
@@ -151,12 +150,7 @@ const TAREFAS: ReadonlyArray<{ id: Tarefa; d: string }> = [
   { id: 'estados', d: 'M4 7h6v6H4zM14 11h6v6h-6zM10 10h4' },
 ]
 
-const BOTOES_DA_BARRA = [
-  { id: 'proposta', icone: Flag },
-  { id: 'decisoes', icone: ClipboardList },
-  { id: 'versoes', icone: History },
-  { id: 'entrega', icone: Send },
-] as const
+const PAINEIS = ['proposta', 'decisoes', 'versoes', 'entrega', 'apoios'] as const
 
 const MISTURAS: readonly PathfinderOp[] = ['unir', 'menos-frente', 'intersecao', 'excluir']
 
@@ -1037,19 +1031,7 @@ function VisionarioTela({
           onBack={onBack}
           closing={closing}
           miniatura={<Miniatura />}
-          paineis={BOTOES_DA_BARRA.map((botao) => ({
-            ...botao,
-            nome: V.paineis[botao.id],
-            aberto: painel === botao.id,
-            onClick: () => trocarPainel(botao.id),
-          }))}
-          apoios={{
-            id: 'apoios',
-            nome: V.paineis.apoios,
-            icone: Accessibility,
-            aberto: painel === 'apoios',
-            onClick: () => trocarPainel('apoios'),
-          }}
+          paineis={{ ids: PAINEIS, aberto: painel, trocar: trocarPainel }}
           pronto={pronto}
         />
       }

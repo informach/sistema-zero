@@ -8,11 +8,11 @@
  * Nomes e porquês são texto da pessoa: a fala que os leva vai com `fixa: false`.
  */
 import { CREATION_VERSION_LIMITS } from '@sistemazero/core/creations/named-versions'
+import { PainelDaFerramenta } from '@sistemazero/ui/kids'
 import { type JSX, type ReactNode, useMemo, useState } from 'react'
 import { COPY } from '../../../../core/copy'
 import { quadroDoRetratoDoPixel } from '../../../../core/pixelVersions'
 import { PINTA_VERSION_WHY_MAX, type PintaPixelVersion } from '../../../../core/project'
-import { Painel } from '../ConstrutorPaineis'
 import { quando } from '../construtor'
 import { PixelImagem } from './PixelImagem'
 import { PIXEL_FAIXA_COPY as P } from './pixelFaixaCopy'
@@ -54,7 +54,7 @@ export function PainelVersoesDoPixel({
   }
 
   return (
-    <Painel
+    <PainelDaFerramenta
       titulo={I.versoes}
       onFechar={onFechar}
       selo={
@@ -118,6 +118,6 @@ export function PainelVersoesDoPixel({
           {COPY.construtor.guardarVersao}
         </button>
       </div>
-    </Painel>
+    </PainelDaFerramenta>
   )
 }

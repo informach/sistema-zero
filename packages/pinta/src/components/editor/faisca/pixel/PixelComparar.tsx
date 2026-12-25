@@ -10,6 +10,7 @@
  * ⚠️ Os nomes dos critérios são da criança: as falas que os levam nunca vão à voz da plataforma.
  */
 import type { ArquitetoNota } from '@sistemazero/core/creations/arquiteto-work'
+import { PainelDaFerramenta } from '@sistemazero/ui/kids'
 import type { JSX } from 'react'
 import type { ActiveFrameRef } from '../../../../core/assetEdit'
 import { COPY } from '../../../../core/copy'
@@ -21,7 +22,6 @@ import {
 import { useEditorStores } from '../../editorContext'
 import { placarDaComparacao, trabalhoDe, votar } from '../arquiteto'
 import { ARQUITETO_COPY as C } from '../arquitetoCopy'
-import { Painel } from '../ConstrutorPaineis'
 import {
   abrirComparacao,
   ficarComNoPixel,
@@ -116,7 +116,7 @@ export function PainelComparar({
   const podeA = vencedora !== 'A' || versaoA !== null
 
   return (
-    <Painel titulo={P.comparar} onFechar={onFechar}>
+    <PainelDaFerramenta titulo={P.comparar} onFechar={onFechar}>
       {!comparacao ? (
         <p className="pin-construtor-dica">{C.semAlternativa}</p>
       ) : (
@@ -202,7 +202,7 @@ export function PainelComparar({
       <button type="button" className="pin-construtor-mini" onClick={alternativa}>
         {C.fazerAlternativa}
       </button>
-    </Painel>
+    </PainelDaFerramenta>
   )
 }
 
@@ -226,7 +226,7 @@ export function PainelArquivoDoPixel({
 }): JSX.Element {
   const I = COPY.inventor
   return (
-    <Painel titulo={P.arquivo} onFechar={onFechar}>
+    <PainelDaFerramenta titulo={P.arquivo} onFechar={onFechar}>
       <p className="pin-construtor-dica">{P.arquivoIntro}</p>
       <button
         type="button"
@@ -245,6 +245,6 @@ export function PainelArquivoDoPixel({
         {I.exportarImagem} <span>PNG · {dimensao}</span>
       </button>
       <p className="pin-construtor-dica">{I.imagemNota}</p>
-    </Painel>
+    </PainelDaFerramenta>
   )
 }

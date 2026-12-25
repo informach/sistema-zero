@@ -6,7 +6,7 @@ import {
   LugarDoPainel,
 } from '@sistemazero/ui/kids'
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
-import { ListChecks, SmilePlus } from 'lucide-react'
+import { SmilePlus } from 'lucide-react'
 import type { ComponentProps } from 'react'
 
 type Props = ComponentProps<typeof BarraDaFerramenta>
@@ -55,7 +55,7 @@ const abrir = (props: Partial<Props> = {}, comLugarDoFim = false) =>
         comandos={[
           { id: 'carinhas', nome: 'Carinhas', icone: SmilePlus, cor: 'amarelo', onClick: carinhas },
         ]}
-        paineis={[{ id: 'plano', nome: 'Plano', icone: ListChecks, aberto: false, onClick: plano }]}
+        paineis={{ ids: ['plano'], aberto: null, trocar: plano }}
         ajuda={{ label: 'Como fazer', href: '/como-fazer' }}
         desfazer={{ pode: true, onClick: () => {} }}
         refazer={{ pode: false, onClick: () => {} }}
@@ -136,7 +136,7 @@ describe('BarraDaFerramenta', () => {
   })
 
   test('na Faísca o Desfazer tem a palavra à vista e não há Refazer', () => {
-    abrir({ faixa: 'faisca', paineis: [], refazer: undefined })
+    abrir({ faixa: 'faisca', paineis: undefined, refazer: undefined })
     expect(screen.getByRole('button', { name: 'Desfazer' }).textContent).toContain('Desfazer')
     expect(nomes()).not.toContain('Refazer')
   })

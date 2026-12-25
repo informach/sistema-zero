@@ -1,6 +1,6 @@
 import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
 import { CreatorPresentationControls } from '@sistemazero/ui/creator-presentation-controls'
-import { BarraDaFerramenta, type PainelDaBarra } from '@sistemazero/ui/kids'
+import { BarraDaFerramenta, type PaineisDaBarra } from '@sistemazero/ui/kids'
 import { Dizer } from '@sistemazero/ui/kids/galeria'
 import { Smile } from 'lucide-react'
 import { type JSX, lazy, type ReactNode, Suspense, useState } from 'react'
@@ -25,7 +25,6 @@ export function BarraDoPinta({
   closing,
   miniatura,
   paineis,
-  apoios,
   pronto,
   extra,
   parada = false,
@@ -34,9 +33,8 @@ export function BarraDoPinta({
   onBack: (() => void) | null
   closing: boolean
   miniatura: ReactNode
-  paineis?: readonly PainelDaBarra[]
-  /** O painel em que o editor junta os apoios dele (as guias, o papel de seda) aos da plataforma. */
-  apoios?: PainelDaBarra
+  /** Com `apoios`, o editor junta os dele (as guias, o papel de seda) aos da plataforma. */
+  paineis?: PaineisDaBarra
   pronto: Pick<ProntoDaFaixa, 'pronto' | 'finishing'>
   extra?: ReactNode
   /** O desenho está indo para o plano. */
@@ -75,7 +73,7 @@ export function BarraDoPinta({
             : []
         }
         paineis={paineis}
-        apoios={apoios ?? <CreatorPresentationControls so="apoios" />}
+        apoios={<CreatorPresentationControls so="apoios" />}
         ajuda={chrome?.askHelp}
         desfazer={{ pode: canUndo, onClick: () => editor.getState().undo() }}
         refazer={

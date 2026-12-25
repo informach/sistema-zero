@@ -1,3 +1,4 @@
+import type { IdDoPainel } from '@sistemazero/ui/kids'
 /**
  * O desenho em PIXEL de cada faixa (`FAIXA_NO_PIXEL`, 17/12/2026, plano §3): a casca da Faísca ao
  * Arquiteto para o personagem (`pixel-sprite`) e o cenário (`pixel-background`) de pixel. Mapas e
@@ -37,19 +38,6 @@ import { INVENTOR_CHECK_IDS, inventorCheckState } from '@sistemazero/core/creati
 import { resumoDosTestes } from '@sistemazero/core/creations/visionario-work'
 import { PINTA_PIXEL_TOOL_NAMES } from '@sistemazero/core/creator-tools/tool-names'
 import { RodapeDaFerramenta, ZappyDaFerramenta } from '@sistemazero/ui/kids/galeria'
-import {
-  Accessibility,
-  ClipboardCheck,
-  ClipboardList,
-  Flag,
-  FlaskConical,
-  Folder,
-  History,
-  Images,
-  Layers,
-  ListChecks,
-  Send,
-} from 'lucide-react'
 import { type JSX, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { activeBitmapOf, withActiveCels } from '../../../../core/assetEdit'
 import { colorNameFor } from '../../../../core/colorName'
@@ -91,7 +79,7 @@ import { useToast } from '../../../ui/Toast'
 import { BarraDoPinta } from '../../BarraDoPinta'
 import { useEditor, useEditorStores, useSession } from '../../editorContext'
 import { PixelCanvas, type PixelSelectionControl, type PixelSelectionKind } from '../../PixelCanvas'
-import { TECLAS_DO_PINTA, TelaDoPinta } from '../../TelaDoPinta'
+import { TelaDoPinta } from '../../TelaDoPinta'
 import { useStudioResync } from '../../useStudioResync'
 import { toolShortcutMap, useToolShortcuts } from '../../useToolShortcuts'
 import { ARQUITETO_COPY as A } from '../arquitetoCopy'
@@ -179,7 +167,7 @@ const COM_GROSSURA: ReadonlySet<string> = new Set(['pencil', 'eraser', 'line', '
 /** As classes da raiz: a régua de cada faixa é a das cascas de vetor (`.pin-faisca--*`). */
 type PainelDoPixel =
   | 'plano'
-  | 'conferir'
+  | 'no-jogo'
   | 'contextos'
   | 'comparar'
   | 'decisoes'
@@ -775,19 +763,19 @@ function CascaDoPixel({
         trocar: () => session.getState().toggleOnion(),
       }
     : null
-  const possiveis: readonly (false | { id: PainelDoPixel; nome: string; icone: LucideIcon })[] = [
-    visionario && { id: 'proposta', nome: V.paineis.proposta, icone: Flag },
-    faixaChega(band, 'construtor') && { id: 'plano', nome: P.plano, icone: ListChecks },
-    faixaChega(band, 'inventor') && { id: 'conferir', nome: P.conferir, icone: ClipboardCheck },
-    arquiteto && !visionario && { id: 'contextos', nome: P.contextos, icone: Images },
-    visionario && { id: 'testar', nome: P.testar, icone: FlaskConical },
-    arquiteto && { id: 'comparar', nome: P.comparar, icone: Layers },
-    arquiteto && { id: 'decisoes', nome: P.decisoes, icone: ClipboardList },
-    visionario && { id: 'versoes', nome: V.paineis.versoes, icone: History },
-    podeBaixar && !visionario && { id: 'arquivo', nome: P.arquivo, icone: Folder },
-    visionario && { id: 'entrega', nome: V.paineis.entrega, icone: Send },
-  ]
-  const paineis = possiveis.flatMap((botao) => (botao ? [botao] : []))
+  const paineis = [
+    visionario && 'proposta',
+    faixaChega(band, 'construtor') && 'plano',
+    faixaChega(band, 'inventor') && 'no-jogo',
+    arquiteto && !visionario && 'contextos',
+    visionario && 'testar',
+    arquiteto && 'comparar',
+    arquiteto && 'decisoes',
+    visionario && 'versoes',
+    podeBaixar && !visionario && 'arquivo',
+    visionario && 'entrega',
+    arquiteto && 'apoios',
+  ].filter((id): id is IdDoPainel => Boolean(id))
 
   const carta = (() => {
     const partes: JSX.Element[] = []
@@ -903,22 +891,7 @@ function CascaDoPixel({
               colors={colors}
             />
           }
-          paineis={paineis.map((botao) => ({
-            ...botao,
-            aberto: painel === botao.id,
-            onClick: () => trocarPainel(botao.id),
-          }))}
-          apoios={
-            arquiteto
-              ? {
-                  id: 'apoios',
-                  nome: P.apoios,
-                  icone: Accessibility,
-                  aberto: painel === 'apoios',
-                  onClick: () => trocarPainel('apoios'),
-                }
-              : undefined
-          }
+          paineis={{ ids: paineis, aberto: painel, trocar: trocarPainel }}
           pronto={pronto}
         />
       }
@@ -1070,7 +1043,7 @@ function CascaDoPixel({
       {painel === 'plano' ? (
         <PainelPlanoDoPixel asset={asset} onFala={setRecado} onFechar={() => setPainel(null)} />
       ) : null}
-      {painel === 'conferir' ? (
+      {painel === 'no-jogo' ? (
         <PainelConferirDoPixel
           asset={asset}
           bitmap={desenho}

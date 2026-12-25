@@ -29,6 +29,7 @@ import {
 } from '@sistemazero/core/creations/named-versions'
 import type { VisionarioWork } from '@sistemazero/core/creations/visionario-work'
 import { creatorPedagogicalPresentation } from '@sistemazero/core/creator-tools'
+import { PAINEIS_DA_FERRAMENTA } from '@sistemazero/ui/kids'
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { COPY } from '../../../core/copy'
 import {
@@ -481,7 +482,7 @@ describe('Estados', () => {
 describe('os painéis do topo', () => {
   test('Proposta: objetivo, critério, item fora da versão, marcos com a nota e renegociar', async () => {
     await abrir(cenario([retangulo('a', AMARELO)]))
-    fireEvent.click(botao(V.paineis.proposta))
+    fireEvent.click(botao(PAINEIS_DA_FERRAMENTA.proposta.nome))
     const painel = within(screen.getByRole('complementary', { name: V.propostaTitulo }))
     escrever(V.objetivo, 'Um jogo curto para o intervalo')
     escrever(V.publico, 'a turma do 7º ano')
@@ -541,7 +542,7 @@ describe('os painéis do topo', () => {
       ],
     }
     await abrir(guardia({ arquiteto: arquitetoWork, visionario: comProposta([]).visionario }))
-    fireEvent.click(botao(V.paineis.entrega))
+    fireEvent.click(botao(PAINEIS_DA_FERRAMENTA.entrega.nome))
     const painel = within(screen.getByRole('complementary', { name: V.entregaTitulo }))
     expect(painel.getByText('turma do 7º ano') !== null).toBe(true)
     expect(painel.getByText(V.comoUsarTexto('64 × 64', 'Parado', 8)) !== null).toBe(true)
@@ -573,7 +574,7 @@ describe('os painéis do topo', () => {
       askGuidance: { href: '/recados', label: 'Pedir orientação à equipe' },
     }
     await abrir(cenario([retangulo('a', AMARELO)]), {}, chrome)
-    fireEvent.click(botao(V.paineis.apoios))
+    fireEvent.click(botao(PAINEIS_DA_FERRAMENTA.apoios.nome))
     let painel = within(screen.getByRole('complementary', { name: V.apoiosTitulo }))
     expect(
       painel.getByRole('link', { name: 'Pedir orientação à equipe' }).getAttribute('href'),
@@ -600,7 +601,7 @@ describe('os painéis do topo', () => {
     expect(dica()).toBe(V.dicas.desenhar)
     expect(rodape()?.querySelector('img') !== null).toBe(true)
     fireEvent.click(botao('Fechar a dica'))
-    fireEvent.click(botao(V.paineis.apoios))
+    fireEvent.click(botao(PAINEIS_DA_FERRAMENTA.apoios.nome))
     fireEvent.click(
       screen.getByRole('switch', { name: new RegExp(V.apoio.zappySoQuandoPedir.nome) }),
     )
@@ -662,7 +663,7 @@ describe('na aula', () => {
     fireEvent.click(subs().getByRole('button', { name: V.subs.custo }))
     expect(screen.queryByRole('button', { name: V.simplificar }) === null).toBe(true)
     // A Proposta da parte: só para ler; a pessoa acrescenta os critérios dela.
-    fireEvent.click(botao(V.paineis.proposta))
+    fireEvent.click(botao(PAINEIS_DA_FERRAMENTA.proposta.nome))
     const painel = within(screen.getByRole('complementary', { name: V.propostaTitulo }))
     expect(painel.getByText(V.daParte) !== null).toBe(true)
     expect(painel.getByText('Jogo do intervalo') !== null).toBe(true)
@@ -702,10 +703,10 @@ describe('na aula', () => {
       expect(screen.queryByRole('group', { name: 'Reconhece em 5 segundos' }) !== null).toBe(true),
     )
     // Na Entrega: sem "Usar no jogo", sem "Trazer de volta"; Apoios sem "Começar por aqui".
-    fireEvent.click(botao(V.paineis.entrega))
+    fireEvent.click(botao(PAINEIS_DA_FERRAMENTA.entrega.nome))
     expect(screen.queryByRole('button', { name: A.usarNoJogo }) === null).toBe(true)
     expect(screen.queryByText(COPY.inventor.trazerDeVolta) === null).toBe(true)
-    fireEvent.click(botao(V.paineis.apoios))
+    fireEvent.click(botao(PAINEIS_DA_FERRAMENTA.apoios.nome))
     expect(screen.queryByText(V.comecar) === null).toBe(true)
     fireEvent.click(botao(COPY.faisca.done))
     await esperar(() => expect(onFinish).toHaveBeenCalledTimes(1))

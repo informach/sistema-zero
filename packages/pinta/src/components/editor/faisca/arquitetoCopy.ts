@@ -33,12 +33,6 @@ export const ARQUITETO_COPY = {
     conferir: 'Conferir em contextos',
     estados: 'Estados e ritmo',
   },
-  paineis: {
-    decisoes: 'Decisões',
-    versoes: 'Versões',
-    arquivo: 'Arquivo',
-    apoios: 'Apoios',
-  },
   painelFala: {
     decisoes: 'Decidi, por qual critério, o que vi e o que ainda não sei.',
     versoes: 'Cada versão guarda o porquê. Uma alternativa é uma versão que você compara.',

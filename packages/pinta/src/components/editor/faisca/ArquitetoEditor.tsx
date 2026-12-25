@@ -29,7 +29,6 @@ import type {
   ArquitetoSeta,
 } from '@sistemazero/core/creations/arquiteto-work'
 import { RodapeDaFerramenta } from '@sistemazero/ui/kids/galeria'
-import { Accessibility, ClipboardList, Folder, History } from 'lucide-react'
 import { type JSX, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { COPY } from '../../../core/copy'
 import { newId } from '../../../core/id'
@@ -92,7 +91,7 @@ import { Traco } from './ConstrutorEscolher'
 import { ConstrutorQuadros } from './ConstrutorQuadros'
 import { camadasDoDesenho, type DesenhoComCamadas, temCamadas } from './camadas'
 import { ExploradorTocador } from './ExploradorQuadros'
-import { CONSTRUTOR_THICKNESS, FAISCA_COLORS, FAISCA_START_COLOR, paintShape } from './faiscaEditor'
+import { CONSTRUTOR_THICKNESS, FAISCA_START_COLOR, paintShape } from './faiscaEditor'
 import { useFaixaNaAula } from './faixaNaAula'
 import type { AlvoDoInventor } from './InventorCamadas'
 import { PainelDesenhar, useDesenharDoInventor } from './InventorDesenhar'
@@ -118,11 +117,7 @@ const TAREFAS: ReadonlyArray<{ id: Tarefa; d: string }> = [
   { id: 'estados', d: 'M4 7h6v6H4zM14 11h6v6h-6zM10 10h4' },
 ]
 
-const BOTOES_DA_BARRA = [
-  { id: 'decisoes', icone: ClipboardList },
-  { id: 'versoes', icone: History },
-  { id: 'arquivo', icone: Folder },
-] as const
+const PAINEIS = ['decisoes', 'versoes', 'arquivo', 'apoios'] as const
 
 const MISTURAS: readonly PathfinderOp[] = ['unir', 'menos-frente', 'intersecao', 'excluir']
 
@@ -882,19 +877,7 @@ function ArquitetoTela({
           onBack={onBack}
           closing={closing}
           miniatura={<Miniatura />}
-          paineis={BOTOES_DA_BARRA.map((botao) => ({
-            ...botao,
-            nome: A.paineis[botao.id],
-            aberto: painel === botao.id,
-            onClick: () => trocarPainel(botao.id),
-          }))}
-          apoios={{
-            id: 'apoios',
-            nome: A.paineis.apoios,
-            icone: Accessibility,
-            aberto: painel === 'apoios',
-            onClick: () => trocarPainel('apoios'),
-          }}
+          paineis={{ ids: PAINEIS, aberto: painel, trocar: trocarPainel }}
           pronto={pronto}
         />
       }

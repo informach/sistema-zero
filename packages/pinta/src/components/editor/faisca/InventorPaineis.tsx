@@ -18,6 +18,8 @@ import {
   inventorPartWaitsFor,
 } from '@sistemazero/core/creations/inventor-work'
 import { CREATION_VERSION_LIMITS } from '@sistemazero/core/creations/named-versions'
+import { ApoiosDaFerramenta } from '@sistemazero/ui/creator-presentation-controls'
+import { PainelDaFerramenta } from '@sistemazero/ui/kids'
 import { type JSX, type ReactNode, useEffect, useRef, useState } from 'react'
 import type { PintaWorkshopAsset } from '../../../core/assetMemory'
 import { COPY } from '../../../core/copy'
@@ -29,8 +31,7 @@ import {
 import type { PintaHostAdapter } from '../../../core/types'
 import { VectorFrameSvg } from '../../../vector/VectorFrameSvg'
 import { AssetThumb } from '../../gallery/miniatura'
-import { ApoiosDoPinta } from '../ApoiosDoPinta'
-import { Painel, quadroDoRetrato } from './ConstrutorPaineis'
+import { quadroDoRetrato } from './ConstrutorPaineis'
 import type { DesenhoComCamadas } from './camadas'
 import { quando } from './construtor'
 import type { ApoiosDoInventor } from './InventorDesenhar'
@@ -116,7 +117,7 @@ export function PainelPlano({
   }
 
   return (
-    <Painel
+    <PainelDaFerramenta
       titulo={C.plano}
       onFechar={onFechar}
       selo={<span className="pin-construtor-selo">{C.planoResumo(feitas, plano.length)}</span>}
@@ -226,7 +227,7 @@ export function PainelPlano({
           {C.porNoPlano}
         </button>
       </div>
-    </Painel>
+    </PainelDaFerramenta>
   )
 }
 
@@ -314,7 +315,7 @@ export function PainelVersoes({
     .filter((linha): linha is (typeof linhas)[number] => linha !== undefined)
 
   return (
-    <Painel
+    <PainelDaFerramenta
       titulo={C.versoes}
       onFechar={onFechar}
       selo={
@@ -421,7 +422,7 @@ export function PainelVersoes({
         </button>
       </div>
       {acoes}
-    </Painel>
+    </PainelDaFerramenta>
   )
 }
 
@@ -479,7 +480,7 @@ export function PainelRegistro({
   }
 
   return (
-    <Painel titulo={C.registroTitulo} onFechar={onFechar}>
+    <PainelDaFerramenta titulo={C.registroTitulo} onFechar={onFechar}>
       <p className="pin-construtor-dica">{C.registroIntro}</p>
       <ul className="pin-inventor-lista">
         {registro.map((teste) => (
@@ -577,7 +578,7 @@ export function PainelRegistro({
           {C.guardar}
         </button>
       </div>
-    </Painel>
+    </PainelDaFerramenta>
   )
 }
 
@@ -643,7 +644,7 @@ export function PainelArquivo({
   }
 
   return (
-    <Painel titulo={C.arquivoTitulo} onFechar={onFechar}>
+    <PainelDaFerramenta titulo={C.arquivoTitulo} onFechar={onFechar}>
       <dl className="pin-inventor-ficha">
         {ficha.map(([chave, valor]) => (
           <div key={chave} className="pin-inventor-ficha__linha">
@@ -739,7 +740,7 @@ export function PainelArquivo({
           {C.guardar}
         </button>
       </div>
-    </Painel>
+    </PainelDaFerramenta>
   )
 }
 
@@ -767,8 +768,8 @@ export function PainelApoios({
 }): JSX.Element {
   const C = COPY.inventor
   return (
-    <Painel titulo={C.apoios} onFechar={onFechar}>
-      <ApoiosDoPinta
+    <PainelDaFerramenta titulo={C.apoios} onFechar={onFechar}>
+      <ApoiosDaFerramenta
         apoios={APOIOS.map(({ id, texto }) => ({
           id,
           nome: C.apoio[texto].nome,
@@ -777,7 +778,7 @@ export function PainelApoios({
           trocar: () => onTrocar(id),
         }))}
       />
-    </Painel>
+    </PainelDaFerramenta>
   )
 }
 
@@ -791,7 +792,7 @@ export function PainelAtalhos({
 }): JSX.Element {
   const C = COPY.inventor
   return (
-    <Painel titulo={C.atalhosTitulo} onFechar={onFechar}>
+    <PainelDaFerramenta titulo={C.atalhosTitulo} onFechar={onFechar}>
       <dl className="pin-inventor-ficha">
         {[
           ...ferramentas.map((tool) => ({ tecla: tool.tecla, nome: tool.label })),
@@ -805,7 +806,7 @@ export function PainelAtalhos({
           </div>
         ))}
       </dl>
-    </Painel>
+    </PainelDaFerramenta>
   )
 }
 
@@ -820,7 +821,7 @@ export function EscolherReferencia({
 }): JSX.Element {
   const C = COPY.inventor
   return (
-    <Painel titulo={C.escolherReferencia} onFechar={onFechar}>
+    <PainelDaFerramenta titulo={C.escolherReferencia} onFechar={onFechar}>
       {opcoes.length === 0 ? (
         <p className="pin-construtor-dica">{C.semReferencia}</p>
       ) : (
@@ -839,7 +840,7 @@ export function EscolherReferencia({
           ))}
         </div>
       )}
-    </Painel>
+    </PainelDaFerramenta>
   )
 }
 

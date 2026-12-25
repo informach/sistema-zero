@@ -3,38 +3,15 @@
  * Versões e Conferir, e a escolha do "Ver no cenário". São cartões por cima da tela (um de cada
  * vez), com "Fechar"; quem guarda o estado é o `FaiscaVectorEditor`.
  */
-import { PainelDaPlataforma, PainelDoEditor } from '@sistemazero/ui/kids'
+
+import { ApoiosDaFerramenta } from '@sistemazero/ui/creator-presentation-controls'
+import { PainelDaFerramenta } from '@sistemazero/ui/kids'
 import { type JSX, type ReactNode, useState } from 'react'
 import { COPY } from '../../../core/copy'
 import type { PintaVectorVersion, VectorFrame } from '../../../core/project'
 import { VectorFrameSvg } from '../../../vector/VectorFrameSvg'
-import { ApoiosDoPinta } from '../ApoiosDoPinta'
 import type { ItemDoPlano } from './construtor'
 import { quando } from './construtor'
-
-/** O painel aberto por um botão da barra, no lugar da coluna da direita. Um de cada vez. */
-export function Painel({
-  titulo,
-  largo,
-  onFechar,
-  selo,
-  children,
-}: {
-  titulo: string
-  largo?: boolean
-  onFechar: () => void
-  selo?: ReactNode
-  children: ReactNode
-}): JSX.Element {
-  return (
-    <PainelDaPlataforma aoCeder={onFechar}>
-      <PainelDoEditor titulo={titulo} largo={largo} onFechar={onFechar} className="pin-painel">
-        {selo}
-        {children}
-      </PainelDoEditor>
-    </PainelDaPlataforma>
-  )
-}
 
 export interface Apoio {
   id: 'prever' | 'cenario' | 'seda'
@@ -51,8 +28,8 @@ export function PainelApoios({
   onFechar: () => void
 }): JSX.Element {
   return (
-    <Painel titulo={COPY.construtor.apoios} onFechar={onFechar}>
-      <ApoiosDoPinta
+    <PainelDaFerramenta titulo={COPY.construtor.apoios} onFechar={onFechar}>
+      <ApoiosDaFerramenta
         apoios={apoios.map(({ id, ligado }) => ({
           id,
           nome: COPY.construtor.apoio[id].nome,
@@ -61,7 +38,7 @@ export function PainelApoios({
           trocar: () => onTrocar(id),
         }))}
       />
-    </Painel>
+    </PainelDaFerramenta>
   )
 }
 
@@ -93,7 +70,7 @@ export function PainelPlano({
     setRascunho('')
   }
   return (
-    <Painel
+    <PainelDaFerramenta
       titulo={COPY.construtor.planoTitulo}
       largo
       onFechar={onFechar}
@@ -148,7 +125,7 @@ export function PainelPlano({
         </div>
       )}
       <span className="pin-construtor-dica">{COPY.construtor.planoDica}</span>
-    </Painel>
+    </PainelDaFerramenta>
   )
 }
 
@@ -198,7 +175,7 @@ export function PainelVersoes({
     if (onGuardar(nome)) setNome('')
   }
   return (
-    <Painel
+    <PainelDaFerramenta
       titulo={COPY.construtor.versoes}
       onFechar={onFechar}
       selo={
@@ -284,7 +261,7 @@ export function PainelVersoes({
           <span className="pin-construtor-dica">{COPY.construtor.arquivoNota}</span>
         </div>
       ) : null}
-    </Painel>
+    </PainelDaFerramenta>
   )
 }
 
@@ -348,7 +325,7 @@ export function PainelConferir({
   const feitos = itens.filter((item) => item.feito).length
   const pronto = feitos === itens.length
   return (
-    <Painel titulo={COPY.construtor.conferirTitulo} onFechar={onFechar}>
+    <PainelDaFerramenta titulo={COPY.construtor.conferirTitulo} onFechar={onFechar}>
       {itens.map((item) => (
         // biome-ignore lint/a11y/useSemanticElements: o item inteiro (caixa, frase e nota) é o alvo de 52 px do canvas
         <button
@@ -401,7 +378,7 @@ export function PainelConferir({
         ) : null}
       </div>
       {semJogo ? <span className="pin-construtor-dica">{COPY.construtor.semJogo}</span> : null}
-    </Painel>
+    </PainelDaFerramenta>
   )
 }
 
@@ -426,7 +403,7 @@ export function EscolherVista({
   onFechar: () => void
 }): JSX.Element {
   return (
-    <Painel titulo={titulo} onFechar={onFechar}>
+    <PainelDaFerramenta titulo={titulo} onFechar={onFechar}>
       {opcoes.length === 0 ? (
         <span className="pin-construtor-dica">{vazio}</span>
       ) : (
@@ -449,6 +426,6 @@ export function EscolherVista({
           ))}
         </div>
       )}
-    </Painel>
+    </PainelDaFerramenta>
   )
 }

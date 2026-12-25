@@ -22,15 +22,18 @@ import {
   VISIONARIO_WORK_LIMITS,
 } from '@sistemazero/core/creations/visionario-work'
 import type { LessonBriefView } from '@sistemazero/core/learning/lesson-brief'
+import {
+  type ApoioDaFerramenta,
+  ApoiosDaFerramenta,
+} from '@sistemazero/ui/creator-presentation-controls'
+import { PainelDaFerramenta } from '@sistemazero/ui/kids'
 import { type JSX, useState } from 'react'
 import { COPY } from '../../../core/copy'
 import type { PintaHostChromeAskHelp } from '../../../core/types'
 import { isPlainClick } from '../../hostChrome'
-import { type ApoioDoPinta, ApoiosDoPinta } from '../ApoiosDoPinta'
 import type { ApoiosDoArquiteto } from './ArquitetoPaineis'
 import { comArquiteto, limpar, novaReferencia, trabalhoDe } from './arquiteto'
 import { ARQUITETO_COPY as A } from './arquitetoCopy'
-import { Painel } from './ConstrutorPaineis'
 import {
   ajustarReal,
   avancarMarco,
@@ -188,7 +191,7 @@ export function PainelProposta<A extends DocumentoDaFaixa>({
   }
 
   return (
-    <Painel titulo={V.propostaTitulo} onFechar={onFechar}>
+    <PainelDaFerramenta titulo={V.propostaTitulo} onFechar={onFechar}>
       {daAula ? (
         <div className="pin-visionario-da-aula">
           <p className="pin-faisca-rotulo">{V.daParte}</p>
@@ -472,7 +475,7 @@ export function PainelProposta<A extends DocumentoDaFaixa>({
           {V.guardarMarco}
         </button>
       </div>
-    </Painel>
+    </PainelDaFerramenta>
   )
 }
 
@@ -566,7 +569,7 @@ export function PainelEntrega<A extends DocumentoDaFaixa>({
   }
 
   return (
-    <Painel titulo={V.entregaTitulo} onFechar={onFechar}>
+    <PainelDaFerramenta titulo={V.entregaTitulo} onFechar={onFechar}>
       <p className="pin-construtor-dica">{V.fichaNota}</p>
       <dl className="pin-inventor-ficha">
         <div className="pin-inventor-ficha__linha">
@@ -785,7 +788,7 @@ export function PainelEntrega<A extends DocumentoDaFaixa>({
         ) : null}
       </div>
       <p className="pin-construtor-dica pin-visionario-mural">{V.muralNota}</p>
-    </Painel>
+    </PainelDaFerramenta>
   )
 }
 
@@ -823,7 +826,7 @@ export function PainelApoiosDoVisionario<A extends DocumentoDaFaixa>({
   /** Só estas chaves (o pixel não tem números, graus nem original). Ausente = todas. */
   chaves?: readonly (keyof ApoiosDoVisionario)[]
   /** Chaves a mais da tela, depois das de sempre (o papel de seda do pixel). */
-  maisUm?: ApoioDoPinta
+  maisUm?: ApoioDaFerramenta
 }): JSX.Element {
   const I = COPY.inventor
   const aprender = trabalhoDoVisionario(asset).aprender ?? []
@@ -853,7 +856,7 @@ export function PainelApoiosDoVisionario<A extends DocumentoDaFaixa>({
   }
 
   return (
-    <Painel titulo={V.apoiosTitulo} onFechar={onFechar}>
+    <PainelDaFerramenta titulo={V.apoiosTitulo} onFechar={onFechar}>
       {onEstudo ? (
         <>
           <p className="pin-faisca-rotulo">{V.comecar}</p>
@@ -930,7 +933,7 @@ export function PainelApoiosDoVisionario<A extends DocumentoDaFaixa>({
         </div>
       ) : null}
       <p className="pin-faisca-rotulo">{V.comoATelaTrabalha}</p>
-      <ApoiosDoPinta
+      <ApoiosDaFerramenta
         apoios={[
           ...chaves.map(({ id, nome, nota }) => ({
             id,
@@ -942,6 +945,6 @@ export function PainelApoiosDoVisionario<A extends DocumentoDaFaixa>({
           ...(maisUm ? [maisUm] : []),
         ]}
       />
-    </Painel>
+    </PainelDaFerramenta>
   )
 }
