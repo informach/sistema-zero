@@ -148,7 +148,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Monte o plano. Primeiro a pilha, depois o botão.",
+                    "prompt": "O farol está sem pilha. Monte o plano para a luz acender.",
                     "hints": ["O que precisa estar no farol antes de apertar?"],
                     "kind": "ordering",
                     "config": {
@@ -1423,7 +1423,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Só o desenho, por favor! Um adulto vai ajudar. O que a turma combinou mostrar?",
+                    "prompt": "Não mostrem o nosso rosto, por favor! Um adulto vai ajudar. O que a turma combinou mostrar?",
                     "hints": ["Toque em Ouvir. O que o recado da turma pede?"],
                     "kind": "choice",
                     "config": {

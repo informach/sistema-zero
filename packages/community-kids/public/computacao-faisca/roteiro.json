@@ -19,7 +19,7 @@
         ],
         [
           "plan",
-          "Monte o plano. Primeiro a pilha, depois o botão.",
+          "O farol está sem pilha. Monte o plano para a luz acender.",
           "O que precisa estar no farol antes de apertar?",
           "A pilha entrou antes do toque. O barco viu a luz!",
           ["press", "battery"],
@@ -228,7 +228,7 @@
           "O desenho enfeitou a festa e a foto ficou guardada!",
           ["selfie", "draw"],
           "draw",
-          "Só o desenho, por favor!",
+          "Não mostrem o nosso rosto, por favor!",
           "A foto tem pessoas que não querem aparecer. Tente outra lembrança."
         ]
       ]

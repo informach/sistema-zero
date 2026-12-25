@@ -1,4 +1,7 @@
-import { label } from '../../../../../packages/community-kids/public/computacao-faisca/avancado/roteiro.json'
+import {
+  cues,
+  label,
+} from '../../../../../packages/community-kids/public/computacao-faisca/avancado/roteiro.json'
 
 const nomes: Record<string, string> = {
   ...label,
@@ -25,7 +28,12 @@ function option(id: string) {
 export function atividadeAvancada(row: readonly string[]) {
   const [kind, prompt, hint, explanation, feedback] = row
   const common = { version: 1, hints: [hint], prompt }
-  function choice(answerId: string, ids: string[], question = prompt) {
+  function choice(
+    answerId: string,
+    ids: string[],
+    question = prompt,
+    proprios: Record<string, string> = {},
+  ) {
     return {
       ...common,
       kind: 'choice',
@@ -35,7 +43,7 @@ export function atividadeAvancada(row: readonly string[]) {
         answerId,
         explanation,
         feedbackByChoiceId: Object.fromEntries(
-          ids.filter((id) => id !== answerId).map((id) => [id, feedback]),
+          ids.filter((id) => id !== answerId).map((id) => [id, proprios[id] ?? feedback]),
         ),
       },
     }
@@ -72,6 +80,7 @@ export function atividadeAvancada(row: readonly string[]) {
         'umbrella-flower',
         ['umbrella-sun', 'umbrella-flower', 'hat-flower'],
         'Chove e há uma poça no portão do sol. Como chegar sem se molhar?',
+        { 'umbrella-sun': cues.checkSun },
       )
     case 'gates':
       return dupla('flower', 'sun', 'bia')
@@ -104,13 +113,16 @@ export function atividadeAvancada(row: readonly string[]) {
         'match-exit',
         ['stay', 'match-exit', 'match-stay'],
         'O que fazer ao ver o sinal combinado?',
+        { stay: cues.leave, 'match-stay': cues.leave },
       )
     case 'stamp':
       return choice('kite', ['ball', 'kite'])
     case 'voice':
       return choice('ball', ['kite', 'ball'])
     case 'choose':
-      return choice('stamp-kite', ['voice-kite', 'stamp-kite', 'stamp-ball'])
+      return choice('stamp-kite', ['voice-kite', 'stamp-kite', 'stamp-ball'], prompt, {
+        'stamp-ball': 'Essa é a bola. Procure a pipa.',
+      })
     case 'safe':
       return choice('picture', ['name', 'picture'])
     case 'lock':

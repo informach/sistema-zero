@@ -130,9 +130,9 @@
         [
           "decode",
           "Debinha fez o gesto! Mostre o desenho de sair.",
-          "Olhe a placa. Qual desenho fica junto do gesto?",
+          "Olhe a faixa verde. Que desenho está do lado do gesto?",
           "Dois sinais diferentes, um só recado!",
-          "Olhe o desenho da placa outra vez."
+          "Esse não. Na faixa verde, o gesto fica junto de outro desenho."
         ]
       ]
     },
@@ -302,7 +302,7 @@
     "stampTip": "Toque no espaço pontilhado para carimbar.",
     "gestureTip": "Toque em Mostrar à Debinha para testar o seu sinal.",
     "voiceTip": "Toque na figura para ouvir o convite de novo.",
-    "legHint": "Procure no quadro a figura que acompanha o gesto.",
+    "legHint": "Procure na faixa verde a figura que acompanha o gesto.",
     "playPlan": "Toque em Testar e acompanhe cada figura.",
     "openFirst": "Primeiro, teste o plano para ver onde ele para.",
     "silentVoice": "É dia de bola. Escolha a figura do convite.",

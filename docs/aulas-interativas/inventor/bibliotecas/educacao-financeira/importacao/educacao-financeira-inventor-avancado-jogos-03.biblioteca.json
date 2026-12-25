@@ -420,7 +420,7 @@
                       "tier": "avancado",
                       "accepted": [[1, 0, 1]],
                       "reason": 0,
-                      "explanation": "Você usou evidências para justificar sua decisão.",
+                      "explanation": "Os dados do caso provam a sua escolha.",
                       "lesson": "O banco decide a própria oferta. A meta só muda quando o Copom decide."
                     }
                   }
@@ -2970,7 +2970,7 @@
                       "tier": "avancado",
                       "accepted": [[0, 1, 1]],
                       "reason": 1,
-                      "explanation": "Você usou evidências para justificar sua decisão.",
+                      "explanation": "Os dados do caso provam a sua escolha.",
                       "lesson": "O banco também conta o risco e os custos do empréstimo."
                     }
                   }
@@ -3662,7 +3662,7 @@
                       "tier": "avancado",
                       "accepted": [[1, 0, 1]],
                       "reason": 1,
-                      "explanation": "Você usou evidências para justificar sua decisão.",
+                      "explanation": "Os dados do caso provam a sua escolha.",
                       "lesson": "Nem todo título tem cobertura, e ela tem um limite."
                     }
                   }
@@ -4364,7 +4364,7 @@
                       "tier": "avancado",
                       "accepted": [[1, 1, 0]],
                       "reason": 1,
-                      "explanation": "Você usou evidências para justificar sua decisão.",
+                      "explanation": "Os dados do caso provam a sua escolha.",
                       "lesson": "8% não passa de 8,5%. Nesse caso, a regra não é a de 0,5%."
                     }
                   }
@@ -4596,7 +4596,7 @@
                       "tier": "avancado",
                       "accepted": [[1, 0, 1]],
                       "reason": 0,
-                      "explanation": "Você usou evidências para justificar sua decisão.",
+                      "explanation": "Os dados do caso provam a sua escolha.",
                       "lesson": "A renda precisa chegar nos anos de estudo. Só o nome do título não mostra isso."
                     }
                   }
@@ -5758,7 +5758,7 @@
                       "tier": "avancado",
                       "accepted": [[1, 0, 1]],
                       "reason": 1,
-                      "explanation": "Você usou evidências para justificar sua decisão.",
+                      "explanation": "Os dados do caso provam a sua escolha.",
                       "lesson": "Foto se copia. O código abre a conta, e por isso ninguém deve pedir."
                     }
                   }
@@ -7372,7 +7372,7 @@
                       "tier": "avancado",
                       "accepted": [[1, 1, 0]],
                       "reason": 0,
-                      "explanation": "Você usou evidências para justificar sua decisão.",
+                      "explanation": "Os dados do caso provam a sua escolha.",
                       "lesson": "Render bem não basta: o dinheiro precisa chegar no dia do uso."
                     }
                   }
@@ -7836,7 +7836,7 @@
                       "tier": "avancado",
                       "accepted": [[1, 0, 1]],
                       "reason": 1,
-                      "explanation": "Você usou evidências para justificar sua decisão.",
+                      "explanation": "Os dados do caso provam a sua escolha.",
                       "lesson": "Quem tem ação é sócio. Se o preço cai, ninguém repõe a perda."
                     }
                   }
@@ -8762,7 +8762,7 @@
                       "tier": "avancado",
                       "accepted": [[1, 0, 1]],
                       "reason": 0,
-                      "explanation": "Você usou evidências para justificar sua decisão.",
+                      "explanation": "Os dados do caso provam a sua escolha.",
                       "lesson": "R$ 52 − R$ 50 = R$ 2. Os R$ 3 são de março."
                     }
                   }
@@ -9226,7 +9226,7 @@
                       "tier": "avancado",
                       "accepted": [[0, 1, 1]],
                       "reason": 1,
-                      "explanation": "Você usou evidências para justificar sua decisão.",
+                      "explanation": "Os dados do caso provam a sua escolha.",
                       "lesson": "R$ 80 mil cabem nos R$ 100 mil que restam e no teto do grupo."
                     }
                   }
@@ -9456,7 +9456,7 @@
                       "tier": "avancado",
                       "accepted": [[1, 1, 0]],
                       "reason": 0,
-                      "explanation": "Você usou evidências para justificar sua decisão.",
+                      "explanation": "Os dados do caso provam a sua escolha.",
                       "lesson": "R$ 80 + R$ 20 = R$ 100 por mês. Em três meses, R$ 300."
                     }
                   }
@@ -9924,7 +9924,7 @@
                       "tier": "avancado",
                       "accepted": [[1, 0, 1]],
                       "reason": 1,
-                      "explanation": "Você usou evidências para justificar sua decisão.",
+                      "explanation": "Os dados do caso provam a sua escolha.",
                       "lesson": "10% de R$ 20 são R$ 2. A cesta vai de R$ 100 a R$ 102."
                     }
                   }
@@ -10152,7 +10152,7 @@
                       "tier": "avancado",
                       "accepted": [[0, 1, 1]],
                       "reason": 0,
-                      "explanation": "Você usou evidências para justificar sua decisão.",
+                      "explanation": "Os dados do caso provam a sua escolha.",
                       "lesson": "Em quatro dias, os dois já pagaram. B paga R$ 8 a mais."
                     }
                   }
@@ -10384,7 +10384,7 @@
                       "tier": "avancado",
                       "accepted": [[0, 1, 1]],
                       "reason": 2,
-                      "explanation": "Você usou evidências para justificar sua decisão.",
+                      "explanation": "Os dados do caso provam a sua escolha.",
                       "lesson": "São 3 pacotes: 3 × R$ 12 + R$ 6 = R$ 42."
                     }
                   }
@@ -10614,7 +10614,7 @@
                       "tier": "avancado",
                       "accepted": [[1, 1, 0]],
                       "reason": 1,
-                      "explanation": "Você usou evidências para justificar sua decisão.",
+                      "explanation": "Os dados do caso provam a sua escolha.",
                       "lesson": "Faltam R$ 20. Em R$ 80, o 20 cabe quatro vezes: é um quarto."
                     }
                   }

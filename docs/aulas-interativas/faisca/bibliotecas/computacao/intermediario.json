@@ -911,8 +911,8 @@
                     "solution": {
                       "answerId": "keys-tablet",
                       "feedbackByChoiceId": {
-                        "tablet": "O sino tocou. Tente o desenho do tambor.",
-                        "keys": "O sino tocou. Tente o desenho do tambor."
+                        "tablet": "Agora faça o som no outro aparelho.",
+                        "keys": "Agora faça o som no outro aparelho."
                       },
                       "explanation": "Dois jeitos de fazer o mesmo som!"
                     }

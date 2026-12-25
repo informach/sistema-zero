@@ -396,7 +396,7 @@
                     "solution": {
                       "answerId": "umbrella-flower",
                       "feedbackByChoiceId": {
-                        "umbrella-sun": "O boné deixa os ombros na chuva.",
+                        "umbrella-sun": "O portão do sol tem uma poça. Onde o chão está seco?",
                         "hat-flower": "O boné deixa os ombros na chuva."
                       },
                       "explanation": "Você se protegeu e passou longe da poça!"
@@ -875,7 +875,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "O que fazer ao ver o sinal combinado?",
-                    "hints": ["Olhe a placa. Qual desenho fica junto do gesto?"],
+                    "hints": ["Olhe a faixa verde. Que desenho está do lado do gesto?"],
                     "kind": "choice",
                     "config": {
                       "choices": [
@@ -896,8 +896,8 @@
                     "solution": {
                       "answerId": "match-exit",
                       "feedbackByChoiceId": {
-                        "stay": "Olhe o desenho da placa outra vez.",
-                        "match-stay": "Olhe o desenho da placa outra vez."
+                        "stay": "Os dois sinais pedem para sair.",
+                        "match-stay": "Os dois sinais pedem para sair."
                       },
                       "explanation": "Dois sinais diferentes, um só recado!"
                     }
@@ -1126,7 +1126,7 @@
                       "answerId": "stamp-kite",
                       "feedbackByChoiceId": {
                         "voice-kite": "Sem som, a turma não ouve o recado.",
-                        "stamp-ball": "Sem som, a turma não ouve o recado."
+                        "stamp-ball": "Essa é a bola. Procure a pipa."
                       },
                       "explanation": "Com o desenho, todos viram o convite!"
                     }
