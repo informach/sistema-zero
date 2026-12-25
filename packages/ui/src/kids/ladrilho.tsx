@@ -10,11 +10,12 @@ export function Ladrilho({
   className,
 }: {
   icone: Icone
-  cor: CorDeFuncao
+  /** Sem cor, o tom neutro do lugar: a cor da ação ou, no menu, o azul apagado. */
+  cor?: CorDeFuncao
   className?: string
 }) {
   return (
-    <span className={clsx('kz-ladrilho', className)} style={tinta(cor)} aria-hidden>
+    <span className={clsx('kz-ladrilho', className)} style={cor && tinta(cor)} aria-hidden>
       <Desenho icone={icone} />
     </span>
   )

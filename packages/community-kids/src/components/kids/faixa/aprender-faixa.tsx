@@ -236,8 +236,7 @@ export function areaIcone(slug: string | null): LucideIcon {
 
 /**
  * As peças do Aprender em cada família de desenho (Marco C, C1): `fx-*` da Faísca ao Inventor,
- * `aq-*` no Arquiteto e as peças comuns do Kids (que o `visionario.css`/`realizador.css` vestem)
- * no Visionário e no Realizador. A mesma régua do "Para fazer".
+ * `aq-*` no Arquiteto e as peças comuns do Kids no Visionário e no Realizador. A mesma régua do "Para fazer".
  */
 function pecas(look: ParaFazerLook) {
   if (look.kind === 'faixa') {

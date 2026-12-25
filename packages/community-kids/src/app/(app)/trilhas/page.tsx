@@ -5,10 +5,10 @@ import { redirect } from 'next/navigation'
 import { ArqFaixa, ArqStats } from '@/components/kids/arquiteto/arquiteto-parts'
 import { ConstrutorTopo, ExploradorNumeros } from '@/components/kids/explorador/explorador-parts'
 import { ExploradorTopo } from '@/components/kids/explorador/pagina'
-import { FaiscaApoios } from '@/components/kids/faisca/faisca-apoios'
 import { FaiscaCabecalho } from '@/components/kids/faisca/faisca-parts'
 import { AprenderLista, ComoAprender } from '@/components/kids/faixa/aprender-faixa'
 import { KidsBand } from '@/components/kids/kids-band'
+import { ApoiosDaPagina } from '@/components/kids/moldura/apoios-da-pagina'
 import { ParaFazerDestaque, type ParaFazerLook } from '@/components/kids/para-fazer/para-fazer'
 import { bandName } from '@/lib/band-tracks'
 import { bandTheme, bandVisual, jeitoDeProjeto } from '@/lib/band-visual'
@@ -91,7 +91,7 @@ export default async function TrilhasPage() {
           fala={['Aprender', 'Escolha uma trilha ou o que a escola e a família pediram.']}
           compactoNoCelular
           // No celular, só o ícone (o nome "Apoios" fica para o leitor de tela).
-          extra={<FaiscaApoios compactoNoCelular />}
+          extra={<ApoiosDaPagina />}
         />
       ) : jeitoDeProjeto(visual) ? (
         <ConstrutorTopo titulo="Aprender" frase={guia.title} extra={numeros} />

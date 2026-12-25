@@ -59,7 +59,7 @@ describe('a imagem de cada ferramenta', () => {
     expect(html).toContain('data-tool-art="molda"')
   })
 
-  test('o Início e o Criar das outras faixas usam a imagem; o menu não', () => {
+  test('o Início e o Criar das outras faixas usam a imagem; o menu do lado não', () => {
     for (const arquivo of [
       'components/kids/home/faisca-home.tsx',
       'components/kids/explorador/explorador-home.tsx',
@@ -67,7 +67,7 @@ describe('a imagem de cada ferramenta', () => {
       'components/kids/arquiteto/arquiteto-criacoes.tsx',
     ])
       expect([arquivo, ler(arquivo).includes('<ToolArt')]).toEqual([arquivo, true])
-    for (const arquivo of ['components/kids/app-sidebar.tsx', 'components/kids/mobile-nav.tsx'])
-      expect([arquivo, ler(arquivo).includes('ToolArt')]).toEqual([arquivo, false])
+    const menu = 'components/kids/moldura/menu-lateral.tsx'
+    expect([menu, ler(menu).includes('ToolArt')]).toEqual([menu, false])
   })
 })

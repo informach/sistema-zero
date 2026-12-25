@@ -9,11 +9,11 @@ import { KidsBackButton } from '@/components/kids/back-button'
 import { TrackExplorer } from '@/components/kids/band-tracks/track-explorer'
 import { BandChip, TrackProgressBar } from '@/components/kids/band-tracks/track-parts'
 import { ExploradorRecado, ExploradorTopo } from '@/components/kids/explorador/pagina'
-import { FaiscaApoios } from '@/components/kids/faisca/faisca-apoios'
 import { corDa, FaiscaBotao } from '@/components/kids/faisca/faisca-parts'
 import { FaiscaTrilha } from '@/components/kids/faisca/faisca-trilha'
 import { KidsBand } from '@/components/kids/kids-band'
 import { LearningOrientation } from '@/components/kids/learning-orientation'
+import { ApoiosDaPagina } from '@/components/kids/moldura/apoios-da-pagina'
 import { backToSection } from '@/components/kids/nav'
 import { areaName, bandName, challengeGroups, nomeCurtoDaTrilha } from '@/lib/band-tracks'
 import { bandTheme, bandVisual, jeitoDeProjeto, jeitoPequeno } from '@/lib/band-visual'
@@ -197,7 +197,7 @@ export default async function TrilhaPage({ params }: { params: Promise<{ id: str
         {/* O nome da trilha mora só no cartão de baixo (o título da página); aqui, voltar e Apoios. */}
         <div className="flex flex-wrap items-center justify-between gap-1.5 sm:gap-4">
           {voltar}
-          {jeitoPequeno(visual) ? <FaiscaApoios compactoNoCelular /> : null}
+          {jeitoPequeno(visual) ? <ApoiosDaPagina /> : null}
         </div>
         <FaiscaTrilha
           key={`${session.id}:${track.id}`}

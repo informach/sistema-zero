@@ -46,16 +46,12 @@ export function tamanhoFx(visual: BandVisual | null): 'ex' | 'co' | 'in' | null 
 }
 
 /**
- * As faixas mais velhas com apresentação PRÓPRIA sobre as telas comuns: o Arquiteto (13–14 anos,
- * proposta de 11/12/2026), o Visionário (15–17) e o Realizador (18+), da proposta "Atividades,
- * perfil, apoios e ferramentas nas 7 faixas" (12/12/2026). Não é layout simplificado: as
- * ferramentas continuam completas, por isso NÃO entram em `bandVisual`/`creatorBandLayout` (que
- * ligam as versões das crianças pequenas no Pinta, no Molda e no menu de ladrilhos grandes). O
- * estilo vem de `[data-band="…"]` (`app/arquiteto.css`, `app/visionario.css`, `app/realizador.css`)
- * e dos componentes de `components/kids/arquiteto/`.
+ * Do Arquiteto em diante (13 anos ou mais): as três faixas têm a mesma identidade, um passo mais
+ * densa, e só o tamanho muda (decisão de 24/12/2026). As ferramentas continuam completas, por isso
+ * elas NÃO entram em `bandVisual`/`creatorBandLayout`, que ligam as versões das crianças pequenas.
  *
- * ⚠️ As telas próprias do Arquiteto comparam `bandTheme(band) === 'arquiteto'`: o Visionário e o
- * Realizador ganham o desenho (menu, superfície, tipografia e as peças comuns), não as telas dele.
+ * ⚠️ As telas próprias do Arquiteto ainda comparam `bandTheme(band) === 'arquiteto'`; cada uma passa
+ * a valer para as três quando for refeita com as peças do design system.
  */
 export type BandTheme = 'arquiteto' | 'visionario' | 'realizador'
 

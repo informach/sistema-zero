@@ -1,10 +1,9 @@
-import { AgeBandSchema } from '@sistemazero/core/age-bands'
+import { AGE_BAND_DEFINITIONS, AgeBandSchema } from '@sistemazero/core/age-bands'
 import { kidsPageCopy } from '@sistemazero/core/kids-platform'
 import { PecasDoKids } from '@sistemazero/ui/kids'
 import { AppRouterContext } from 'next/dist/shared/lib/app-router-context.shared-runtime'
 import { PathnameContext } from 'next/dist/shared/lib/hooks-client-context.shared-runtime'
 import { createRoot } from 'react-dom/client'
-import { AppSidebar } from '../../src/components/kids/app-sidebar'
 import { ArquitetoCriacoes } from '../../src/components/kids/arquiteto/arquiteto-criacoes'
 import {
   ArquitetoAulaTrancada,
@@ -19,7 +18,6 @@ import { ArquitetoTrilha } from '../../src/components/kids/arquiteto/arquiteto-t
 import { TrackExplorer } from '../../src/components/kids/band-tracks/track-explorer'
 import { ExploradorHome } from '../../src/components/kids/explorador/explorador-home'
 import { ExploradorInicio } from '../../src/components/kids/explorador/explorador-inicio'
-import { FaiscaApoios } from '../../src/components/kids/faisca/faisca-apoios'
 import {
   FaiscaAulaConcluida,
   FaiscaAulaTopo,
@@ -40,8 +38,11 @@ import { FamilyWatchNotice } from '../../src/components/kids/family-watch-notice
 import { FocusModeProvider } from '../../src/components/kids/focus-mode'
 import { FaiscaHome } from '../../src/components/kids/home/faisca-home'
 import { HomeEntry } from '../../src/components/kids/home/home-entry'
-import { MobileTabbar, MobileTopbar } from '../../src/components/kids/mobile-nav'
+import { ApoiosDaPagina } from '../../src/components/kids/moldura/apoios-da-pagina'
 import { ChamarAdulto } from '../../src/components/kids/moldura/chamar-adulto'
+import type { ContaDoMenu } from '../../src/components/kids/moldura/menu-da-conta'
+import { BarraDoCelular, TopoDoCelular } from '../../src/components/kids/moldura/menu-do-celular'
+import { MenuLateral } from '../../src/components/kids/moldura/menu-lateral'
 import { PlatformPreferences } from '../../src/components/kids/platform-preferences'
 import { PlatformSupports } from '../../src/components/kids/platform-supports'
 import { KidsTeacherUnreadProvider } from '../../src/components/kids/teacher-unread-provider'
@@ -113,6 +114,13 @@ const user: SessionUserWithAvatar = {
   activeProfile: { accountId: '22222222-2222-4222-8222-222222222222', name: 'Lia' },
   avatarUrl: null,
 }
+const conta: ContaDoMenu = {
+  user,
+  gamification: arqGamification,
+  familiaHref: 'https://familia.example/minha-familia',
+  faixaNome: AGE_BAND_DEFINITIONS[band].defaultName,
+  faixa: band,
+}
 function navigate(href: string) {
   const next = new URL(href, location.origin)
   next.searchParams.set('band', band)
@@ -145,20 +153,10 @@ function Fixture() {
         <PlatformSupports viewerId={viewerId} band={band} readOnly={false}>
           <KidsTeacherUnreadProvider viewerId={viewerId}>
             <FocusModeProvider viewerId={viewerId}>
-              <div className="flex min-h-screen">
-                <AppSidebar
-                  user={band === 'arquiteto' ? { ...user, firstName: 'Bia' } : user}
-                  gamification={band === 'arquiteto' ? arqGamification : null}
-                  presentationBand={band}
-                />
+              <div className="kids-shell-row flex min-h-screen">
+                <MenuLateral conta={conta} arquipelagoLiberado={params.has('game')} />
                 <div className="min-w-0 flex-1">
-                  <MobileTopbar
-                    user={user}
-                    gamification={
-                      location.pathname === '/perfil' && band === 'faisca' ? arqGamification : null
-                    }
-                    presentationBand={band}
-                  />
+                  <TopoDoCelular conta={conta} />
                   <main
                     className={`mx-auto space-y-6 px-4 pt-6 pb-28 md:px-8 ${band === 'arquiteto' ? 'max-w-[73.25rem] lg:px-10' : 'max-w-5xl'}`}
                     data-ready="true"
@@ -192,7 +190,7 @@ function Fixture() {
                               : criarCriacoes
                         }
                         completo={params.get('state') !== 'erro'}
-                        apoios={<FaiscaApoios />}
+                        apoios={<ApoiosDaPagina />}
                       />
                     ) : location.pathname === '/espaco' ? (
                       <FaiscaEspacoTopo
@@ -600,7 +598,7 @@ function Fixture() {
                       </>
                     )}
                   </main>
-                  <MobileTabbar presentationBand={band} arquipelagoLiberado={params.has('game')} />
+                  <BarraDoCelular faixa={band} arquipelagoLiberado={params.has('game')} />
                 </div>
               </div>
             </FocusModeProvider>

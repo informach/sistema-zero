@@ -55,10 +55,11 @@ describe('host kids', () => {
   })
 
   test('sidebar desktop rola os links sem esconder o rodapé', () => {
-    const sidebar = read('packages/community-kids/src/components/kids/app-sidebar.tsx')
-    expect(sidebar).toContain('min-h-0 flex-1 flex-col')
-    expect(sidebar).toContain('overflow-y-auto overscroll-contain')
-    expect(sidebar).toContain("'shrink-0'")
+    const css = read('packages/community-kids/src/app/moldura.css')
+    const lista = css.slice(css.indexOf('.kz-lateral__lista {')).split('}')[0]
+    expect(lista).toContain('flex: 1;')
+    expect(lista).toContain('min-height: 0;')
+    expect(lista).toContain('overflow-y: auto;')
   })
 
   test('rota, proxy e prefixo embarcado', () => {

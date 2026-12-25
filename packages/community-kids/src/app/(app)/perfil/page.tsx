@@ -14,7 +14,6 @@ import { Suspense } from 'react'
 import { BadgeShowcase } from '@/components/kids/badge-showcase'
 import { BandChip } from '@/components/kids/band-tracks/track-parts'
 import { ConstrutorTopo, NumeroGrande } from '@/components/kids/explorador/explorador-parts'
-import { FaiscaApoios } from '@/components/kids/faisca/faisca-apoios'
 import { FaiscaEspacoTopo } from '@/components/kids/faisca/faisca-espaco'
 import { FaiscaCabecalho } from '@/components/kids/faisca/faisca-parts'
 import { FaixaCartao } from '@/components/kids/faixa/aprender-faixa'
@@ -22,6 +21,7 @@ import { FocusRefresh } from '@/components/kids/focus-refresh'
 import { ComoPrefiroAjuda, MeuDiario } from '@/components/kids/inventor/inventor-espaco'
 import { KidsBand } from '@/components/kids/kids-band'
 import { KidsPageHeader } from '@/components/kids/kids-page-header'
+import { ApoiosDaPagina } from '@/components/kids/moldura/apoios-da-pagina'
 import { MyBands } from '@/components/kids/my-bands'
 import { MyTools } from '@/components/kids/my-tools'
 import { OwnContinuationNotice } from '@/components/kids/platform-frame'
@@ -151,7 +151,7 @@ export default async function ProfilePage() {
             <FaiscaCabecalho
               titulo="Meu espaço"
               fala={['Meu espaço', copy.space]}
-              extra={<FaiscaApoios />}
+              extra={<ApoiosDaPagina />}
             />
             {/* Marco C (C6): o nome, o avatar, a faixa, o ranking e o "Editar perfil" num lugar só. */}
             <FaiscaEspacoTopo

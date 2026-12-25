@@ -17,8 +17,8 @@ import Link from 'next/link'
 import { cn } from '@/lib/cn'
 import type { StudyCourseDetailView } from '@/lib/types'
 import { cenaComposta } from '../faisca/cena-art'
-import { FaiscaApoios } from '../faisca/faisca-apoios'
 import { FaiscaBotao } from '../faisca/faisca-parts'
+import { ApoiosDaPagina } from '../moldura/apoios-da-pagina'
 import { aulasDoCurso, type EstadoDaAula, premiosDoCurso } from './explorador-curso'
 import { PartesNumeradas } from './explorador-inicio'
 import type { ParteDaAula } from './explorador-parts'
@@ -103,7 +103,7 @@ export function CursoDoExplorador({
         <VoltarPara href={voltar.href} rotulo={voltar.label} />
         {posicao ? <p className="m-0 font-black text-lg">{posicao}</p> : null}
         <span className="ml-auto">
-          <FaiscaApoios compactoNoCelular />
+          <ApoiosDaPagina />
         </span>
       </div>
       <ExploradorHeroi

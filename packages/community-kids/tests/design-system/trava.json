@@ -25,7 +25,7 @@
       "classe": 1
     },
     "packages/community-kids/src/app/(app)/cursos/[slug]/not-found.tsx": {
-      "classe": 4
+      "classe": 2
     },
     "packages/community-kids/src/app/(app)/cursos/[slug]/page.tsx": {
       "classe": 3,
@@ -96,12 +96,6 @@
     "packages/community-kids/src/components/kids/age-continuation-notice.tsx": {
       "classe": 1
     },
-    "packages/community-kids/src/components/kids/apoios-da-pagina.tsx": {
-      "classe": 2
-    },
-    "packages/community-kids/src/components/kids/app-sidebar.tsx": {
-      "classe": 8
-    },
     "packages/community-kids/src/components/kids/arquiteto/arquiteto-aula.tsx": {
       "classe": 18,
       "janela": 1,
@@ -127,7 +121,7 @@
       "cor": 8
     },
     "packages/community-kids/src/components/kids/arquiteto/arquiteto-parts.tsx": {
-      "classe": 11
+      "classe": 9
     },
     "packages/community-kids/src/components/kids/arquiteto/arquiteto-trilha.tsx": {
       "classe": 15,
@@ -206,7 +200,7 @@
       "cor": 2
     },
     "packages/community-kids/src/components/kids/explorador/ajuda-da-aula.tsx": {
-      "classe": 6,
+      "classe": 5,
       "cor": 1
     },
     "packages/community-kids/src/components/kids/explorador/convivio-avisos.tsx": {
@@ -229,9 +223,9 @@
       "cor": 4
     },
     "packages/community-kids/src/components/kids/explorador/convivio-pecas.tsx": {
-      "classe": 10,
-      "janela": 2,
-      "cor": 9
+      "classe": 2,
+      "janela": 1,
+      "cor": 7
     },
     "packages/community-kids/src/components/kids/explorador/convivio-recados.tsx": {
       "classe": 46,
@@ -293,7 +287,7 @@
       "cor": 4
     },
     "packages/community-kids/src/components/kids/explorador/esqueleto.tsx": {
-      "classe": 7,
+      "classe": 5,
       "cor": 2
     },
     "packages/community-kids/src/components/kids/explorador/estados.tsx": {
@@ -334,7 +328,7 @@
       "cor": 9
     },
     "packages/community-kids/src/components/kids/explorador/ferramenta-fechada.tsx": {
-      "classe": 16
+      "classe": 12
     },
     "packages/community-kids/src/components/kids/explorador/ja-montou-blocos.tsx": {
       "classe": 6
@@ -359,10 +353,6 @@
     "packages/community-kids/src/components/kids/explorador/tempo.tsx": {
       "classe": 6,
       "cor": 3
-    },
-    "packages/community-kids/src/components/kids/faisca/chame-um-adulto.tsx": {
-      "classe": 7,
-      "janela": 1
     },
     "packages/community-kids/src/components/kids/faisca/demonstracao-do-jogo.tsx": {
       "cor": 3
@@ -438,9 +428,6 @@
     "packages/community-kids/src/components/kids/guide-ui.tsx": {
       "classe": 1
     },
-    "packages/community-kids/src/components/kids/help-shortcut.tsx": {
-      "classe": 6
-    },
     "packages/community-kids/src/components/kids/help/help-unavailable.tsx": {
       "classe": 1
     },
@@ -502,9 +489,6 @@
     "packages/community-kids/src/components/kids/kids-locked-lesson.tsx": {
       "classe": 2
     },
-    "packages/community-kids/src/components/kids/kids-locked-product.tsx": {
-      "classe": 1
-    },
     "packages/community-kids/src/components/kids/kids-pensa-unavailable.tsx": {
       "classe": 1
     },
@@ -521,10 +505,6 @@
     },
     "packages/community-kids/src/components/kids/kids-studio-without-tools.tsx": {
       "classe": 1
-    },
-    "packages/community-kids/src/components/kids/mobile-nav.tsx": {
-      "classe": 1,
-      "janela": 1
     },
     "packages/community-kids/src/components/kids/multiplayer/sala-de-jogo.tsx": {
       "cor": 2
@@ -556,15 +536,12 @@
     "packages/community-kids/src/components/kids/public-portfolio.tsx": {
       "classe": 2
     },
-    "packages/community-kids/src/components/kids/recados-bell.tsx": {
-      "classe": 8
-    },
     "packages/community-kids/src/components/kids/streak-protection.tsx": {
       "classe": 7,
       "cor": 2
     },
     "packages/community-kids/src/components/kids/student-entry.tsx": {
-      "classe": 15,
+      "classe": 12,
       "cor": 1
     },
     "packages/community-kids/src/components/kids/texto-da-crianca.tsx": {
@@ -581,10 +558,6 @@
     },
     "packages/community-kids/src/components/kids/usage-guard.tsx": {
       "janela": 2,
-      "cor": 1
-    },
-    "packages/community-kids/src/components/kids/user-menu.tsx": {
-      "classe": 10,
       "cor": 1
     },
     "packages/community-kids/src/components/kids/ver-meu-jogo.tsx": {
@@ -903,15 +876,13 @@
     }
   },
   "folhas": {
-    "packages/community-kids/src/app/arquiteto.css": 341,
+    "packages/community-kids/src/app/arquiteto.css": 268,
     "packages/community-kids/src/app/explorador-aula.css": 97,
     "packages/community-kids/src/app/explorador-bibliotecas.css": 2,
     "packages/community-kids/src/app/explorador-convivio.css": 194,
     "packages/community-kids/src/app/explorador-criar.css": 1710,
     "packages/community-kids/src/app/explorador-espaco.css": 2,
-    "packages/community-kids/src/app/faisca.css": 315,
-    "packages/community-kids/src/app/realizador.css": 155,
-    "packages/community-kids/src/app/visionario.css": 150,
+    "packages/community-kids/src/app/faisca.css": 264,
     "packages/member-shell/src/styles/construtor-aula-financas.css": 703,
     "packages/member-shell/src/styles/explorador-aula-financas.css": 242,
     "packages/member-shell/src/styles/faisca-aula-aq-computacao.css": 566,
@@ -992,10 +963,8 @@
     "packages/community-kids/src/components/kids/explorador/simulado-tela.tsx": 1,
     "packages/community-kids/src/components/kids/explorador/tempo.tsx": 1,
     "packages/community-kids/src/components/kids/explorador/vila.tsx": 1,
-    "packages/community-kids/src/components/kids/faisca/chame-um-adulto.tsx": 1,
     "packages/community-kids/src/components/kids/faisca/demonstracao-do-jogo.tsx": 1,
     "packages/community-kids/src/components/kids/faisca/encaixe.tsx": 1,
-    "packages/community-kids/src/components/kids/faisca/faisca-apoios.tsx": 1,
     "packages/community-kids/src/components/kids/faisca/faisca-aprender.tsx": 1,
     "packages/community-kids/src/components/kids/faisca/faisca-aula.tsx": 1,
     "packages/community-kids/src/components/kids/faisca/faisca-criar.tsx": 1,

@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 import { AGE_BANDS } from '@sistemazero/core/age-bands'
-import { platformNavItems, visibleNavItems } from '../src/components/kids/nav'
+import { platformNavItems } from '../src/components/kids/nav'
 
 describe('menu da plataforma por idade pessoal', () => {
   test('Faísca tem quatro entradas diretas', () => {
@@ -35,10 +35,6 @@ describe('menu da plataforma por idade pessoal', () => {
 })
 
 test('Mural direto do Explorador conserva a restrição comercial', () => {
-  const items = visibleNavItems(platformNavItems('explorador'), {
-    arquipelagoLiberado: false,
-    rankingShown: false,
-    walls: { hideCreators: true },
-  })
+  const items = platformNavItems('explorador', { hideCreators: true })
   expect(items.some((item) => item.href === '/mural-dos-criadores')).toBe(false)
 })

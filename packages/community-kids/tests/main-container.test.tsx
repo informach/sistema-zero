@@ -60,6 +60,7 @@ function mainFor(path: string): HTMLElement {
 
 // `/meu-avatar` entrou em 19/09/2026: o configurador saiu do `fixed inset-0` e passou a ocupar
 // a área útil como as ferramentas.
+const GALERIAS = ['/pinta', '/estudio', '/pensa', '/molda']
 const EMBEDDED = ['/pinta', '/estudio', '/estudio/pro/abc', '/pensa', '/molda', '/meu-avatar']
 
 describe('MainContainer: regime de altura + borda a borda dos apps embarcados', () => {
@@ -69,16 +70,15 @@ describe('MainContainer: regime de altura + borda a borda dos apps embarcados', 
       const cls = main.className.split(' ')
       for (const token of [
         'flex',
-        'h-[calc(100dvh-3.5rem)]',
+        'h-[calc(100dvh-var(--kids-topo))]',
         'min-h-0',
         'w-full',
         'flex-col',
         'overflow-hidden',
-        'pb-24',
-        'md:h-dvh',
+        'pb-(--kids-barra)',
         'md:min-h-[34rem]',
-        'md:flex-none',
-        'md:pb-0',
+        // A galeria segue com o menu: no tablet em pé ficam o alto e a barra do celular.
+        ...(GALERIAS.includes(path) ? ['lg:h-dvh', 'lg:flex-none'] : ['md:h-dvh', 'md:flex-none']),
       ]) {
         expect(cls).toContain(token)
       }
@@ -101,16 +101,8 @@ describe('MainContainer: regime de altura + borda a borda dos apps embarcados', 
     }
   })
 
-  it.each([
-    '/pinta',
-    '/molda',
-    '/estudio',
-    '/pensa',
-  ])('Faísca em %s restaura a galeria ao fechar o editor de borda a borda', (path) => {
+  it.each(GALERIAS)('%s restaura a galeria ao fechar o editor de borda a borda', (path) => {
     pathname = path
-    const raiz = document.documentElement
-    const faixaAnterior = raiz.dataset.szFaixaPlataforma
-    raiz.dataset.szFaixaPlataforma = 'faisca'
     function Ferramenta() {
       const { galleryNav, setWorkspaceActive } = useFocusMode()
       return (
@@ -119,29 +111,23 @@ describe('MainContainer: regime de altura + borda a borda dos apps embarcados', 
         </button>
       )
     }
-    try {
-      const view = render(
-        <FocusModeProvider viewerId="perfil-teste">
-          <MainContainer>
-            <Ferramenta />
-          </MainContainer>
-        </FocusModeProvider>,
-      )
-      const main = view.getByRole('main')
-      expect(main.classList.contains('lg:pb-0')).toBe(true)
-      fireEvent.click(view.getByRole('button', { name: 'Abrir editor' }))
-      expect(main.classList.contains('md:h-dvh')).toBe(true)
-      expect(main.classList.contains('md:pb-0')).toBe(true)
-      expect(main.classList.contains('w-full')).toBe(true)
-      expect(main.className).not.toContain('max-w-')
-      expect(main.className).not.toContain('px-')
-      fireEvent.click(view.getByRole('button', { name: 'Voltar à galeria' }))
-      expect(main.classList.contains('lg:pb-0')).toBe(true)
-    } finally {
-      cleanup()
-      if (faixaAnterior === undefined) delete raiz.dataset.szFaixaPlataforma
-      else raiz.dataset.szFaixaPlataforma = faixaAnterior
-    }
+    const view = render(
+      <FocusModeProvider viewerId="perfil-teste">
+        <MainContainer>
+          <Ferramenta />
+        </MainContainer>
+      </FocusModeProvider>,
+    )
+    const main = view.getByRole('main')
+    expect(main.classList.contains('lg:h-dvh')).toBe(true)
+    fireEvent.click(view.getByRole('button', { name: 'Abrir editor' }))
+    expect(main.classList.contains('md:h-dvh')).toBe(true)
+    expect(main.classList.contains('md:pb-0')).toBe(true)
+    expect(main.classList.contains('w-full')).toBe(true)
+    expect(main.className).not.toContain('max-w-')
+    expect(main.className).not.toContain('px-')
+    fireEvent.click(view.getByRole('button', { name: 'Voltar à galeria' }))
+    expect(main.classList.contains('lg:h-dvh')).toBe(true)
   })
 
   it('⚠️ o QUARTO recolhe o menu mas fica FORA do regime: as bandejas rolam', () => {

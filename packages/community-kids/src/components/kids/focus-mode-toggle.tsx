@@ -41,7 +41,7 @@ export function FocusModeToggle({ target }: { target: 'nav' | 'outline' }) {
       onToggle={toggle}
       className={
         target === 'nav'
-          ? 'border-(--menu-2) bg-(--menu) text-(--menu-texto)'
+          ? 'h-14 rounded-r-2xl border-(--menu-2) bg-(--menu) text-(--menu-texto)'
           : 'z-[62] border-border bg-card text-foreground lg:z-[42]'
       }
     />

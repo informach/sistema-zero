@@ -60,8 +60,6 @@ describe('o menu de cada sessão (K2)', () => {
     expect(hrefs(items)).toContain('/criar')
     expect(hrefs(items)).toContain('/arquipelago')
     expect(hrefs(footer)).toEqual(['/como-fazer'])
-    // No celular, Atividades fica fora da barra de baixo (a barra continua com as mesmas partes).
-    expect(hrefs(nav.MOBILE_NAV_ITEMS)).not.toContain('/atividades')
     expect(nav.backToSection('/atividades')).toEqual({
       href: '/trilhas',
       label: 'Voltar para Aprender',

@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, test } from 'bun:test'
-import { cleanup, render, screen } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { KidsLockedClube } from '../src/components/kids/kids-locked-clube'
 import { KidsLockedMolda } from '../src/components/kids/kids-locked-molda'
 import { KidsLockedMural } from '../src/components/kids/kids-locked-mural'
@@ -110,6 +110,32 @@ describe('a copy aprovada das seis telas', () => {
     expect(link.getAttribute('href')).toContain('utm_content=ferramenta-')
     expect(link.getAttribute('target')).toBe('_blank')
     expect(container.textContent).not.toMatch(PROMESSA)
+  })
+
+  test('até o Inventor a página da assinatura só abre depois de "Um adulto está aqui"', () => {
+    const raiz = document.documentElement
+    try {
+      for (const faixa of ['faisca', 'explorador', 'construtor', 'inventor']) {
+        raiz.dataset.band = faixa
+        render(<KidsLockedClube />)
+        expect([faixa, screen.queryAllByRole('link', { name: /responsável/ }).length]).toEqual([
+          faixa,
+          0,
+        ])
+        fireEvent.click(screen.getByRole('button', { name: 'Ver com o meu responsável' }))
+        const link = screen.getByRole('link', { name: 'Um adulto está aqui' })
+        expect(link.getAttribute('href')).toContain('utm_content=ferramenta-clube')
+        expect(link.getAttribute('target')).toBe('_blank')
+        cleanup()
+      }
+      raiz.dataset.band = 'realizador'
+      render(<KidsLockedClube />)
+      expect(
+        screen.getByRole('link', { name: 'Conhecer a Comunidade' }).getAttribute('href'),
+      ).toContain('utm_content=ferramenta-clube')
+    } finally {
+      delete raiz.dataset.band
+    }
   })
 
   test('as ferramentas citam a faixa pelo nome', () => {

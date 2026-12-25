@@ -4,7 +4,7 @@ import Link from 'next/link'
 import type { CSSProperties, ReactNode } from 'react'
 import type { HomeCreation } from '@/lib/home-model'
 import { CriacaoLadrilho, FAISCA_FERRAMENTA } from '../home/faisca-home'
-import { ChamarAdulto } from '../moldura/chamar-adulto'
+import { BlocoDoAdulto } from '../moldura/bloco-do-adulto'
 import { ToolArt } from '../tool-art'
 import { FaiscaPedacoNaoVeio } from './faisca-estados'
 import { FAISCA_COR, FaiscaBloco, FaiscaBotao, FaiscaCabecalho, ZappyFala } from './faisca-parts'
@@ -74,42 +74,28 @@ export function FaiscaEscolhas({ escolhas }: { escolhas: readonly FaiscaEscolha[
               className="h-full min-h-48 md:min-h-56"
             />
           )
-        if (escolha.estado.tipo === 'adulto')
-          return (
-            <ChamarAdulto
-              key={escolha.id}
-              gatilho={(abrir) => (
-                <button
-                  type="button"
-                  onClick={abrir}
-                  className="fx-bloco h-full min-h-48 cursor-pointer text-left md:min-h-56 lg:min-h-72"
-                  style={CINZA}
-                >
-                  <span className="grid flex-1 place-items-center self-stretch px-4 pt-5 [zoom:0.72] lg:px-5 lg:pt-6 lg:[zoom:1]">
-                    <Trancado>{desenho(escolha.id, true)}</Trancado>
-                  </span>
-                  <span className="self-stretch px-5 pt-3 pb-5 lg:px-6 lg:pt-4 lg:pb-6">
-                    <span className="sz-display block text-2xl lg:text-3xl">{titulo}</span>
-                    <span className="mt-1 block font-extrabold text-lg">Chamar um adulto</span>
-                  </span>
-                </button>
-              )}
-            />
-          )
+        const chamaAdulto = escolha.estado.tipo === 'adulto'
+        const Bloco = chamaAdulto ? BlocoDoAdulto : 'div'
         return (
-          <div
+          <Bloco
             key={escolha.id}
-            className="fx-bloco h-full min-h-48 md:min-h-56 lg:min-h-72"
+            className="fx-bloco h-full min-h-48 text-left md:min-h-56 lg:min-h-72"
             style={CINZA}
           >
-            <span className="grid flex-1 place-items-center px-4 pt-5 [zoom:0.72] lg:[zoom:1]">
-              {desenho(escolha.id, true)}
+            <span className="grid flex-1 place-items-center self-stretch px-4 pt-5 [zoom:0.72] lg:px-5 lg:pt-6 lg:[zoom:1]">
+              {chamaAdulto ? (
+                <Trancado>{desenho(escolha.id, true)}</Trancado>
+              ) : (
+                desenho(escolha.id, true)
+              )}
             </span>
-            <span className="px-5 pt-3 pb-5 lg:px-6 lg:pb-6">
+            <span className="self-stretch px-5 pt-3 pb-5 lg:px-6 lg:pt-4 lg:pb-6">
               <span className="sz-display block text-2xl lg:text-3xl">{titulo}</span>
-              <span className="mt-1 block font-extrabold text-lg">Agora não abre</span>
+              <span className="mt-1 block font-extrabold text-lg">
+                {chamaAdulto ? 'Chamar um adulto' : 'Agora não abre'}
+              </span>
             </span>
-          </div>
+          </Bloco>
         )
       })}
     </nav>

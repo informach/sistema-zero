@@ -5,6 +5,7 @@ import { comLugar, comunidadeContinuarUrl } from '@/lib/links'
 import { KidsClosingCard } from './kids-closing-card'
 import { KidsRecado } from './kids-recado'
 import { KidsMascot } from './mascot'
+import { VerComAdulto } from './moldura/ver-com-adulto'
 
 type PreviewItem = { emoji: string; text: string }
 
@@ -101,17 +102,12 @@ export function KidsLockedProduct({
           title={`O ${info.name} faz parte da Comunidade dos Criadores`}
           description={lockedProductText(product, opensAt, earned)}
           action={
-            <a
+            <VerComAdulto
               href={comLugar(
                 comunidadeContinuarUrl(`ferramenta-${info.slug}`),
                 'crianca-produto-fechado',
               )}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="sz-btn-gradient h-12 px-6 text-base"
-            >
-              Ver com o meu responsável
-            </a>
+            />
           }
         />
       }

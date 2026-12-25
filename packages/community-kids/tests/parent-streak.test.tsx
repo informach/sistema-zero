@@ -15,7 +15,6 @@ mock.module('next/navigation', () => ({
   useRouter: () => ({ refresh: () => {}, push: () => {} }),
 }))
 const { StreakProtection } = await import('../src/components/kids/streak-protection')
-const { StreakWidget } = await import('../src/components/kids/streak-widget')
 const { LessonCelebration } = await import('../src/components/kids/lesson-celebration')
 const { FamilyWatchNotice } = await import('../src/components/kids/family-watch-notice')
 const { BadgeShowcase } = await import('../src/components/kids/badge-showcase')
@@ -38,30 +37,6 @@ function gamification(streakOn?: boolean): GamificationMeView {
 }
 
 describe('a sequência escondida pelos pais', () => {
-  test('o menu tira o fogo e fica com o XP e as moedas', () => {
-    const { container } = render(<StreakWidget gamification={gamification(false)} />)
-    const group = screen.getByRole('group')
-    expect(group.getAttribute('aria-label')).not.toContain('Sequência')
-    expect(group.getAttribute('aria-label')).toContain('120 pontos de experiência')
-    expect(container.textContent).toContain('120 XP')
-    expect(container.textContent?.includes('4')).toBe(false)
-  })
-
-  test('sem a chave (members antigo) ou com ela ligada, o fogo continua', () => {
-    for (const streakOn of [undefined, true]) {
-      render(<StreakWidget gamification={gamification(streakOn)} />)
-      expect(screen.getByRole('group').getAttribute('aria-label')).toContain('Sequência de 4 dias')
-      cleanup()
-    }
-  })
-
-  test('o menu do celular também tira o fogo, e o XP fica no lugar dele em qualquer largura', () => {
-    const { container } = render(<StreakWidget gamification={gamification(false)} compact />)
-    expect(screen.getByRole('group').getAttribute('aria-label')).not.toContain('Sequência')
-    const xp = Array.from(container.querySelectorAll('span')).find((s) => s.textContent === '120')
-    expect(xp?.className.includes('hidden')).toBe(false)
-  })
-
   test('a comemoração da aula não mostra os dias seguidos', () => {
     const delta: GamificationDelta = {
       xpAwarded: 10,

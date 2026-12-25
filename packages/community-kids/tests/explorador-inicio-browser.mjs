@@ -172,23 +172,6 @@ await runKidsComponentBrowser(
     await page.getByRole('button', { name: 'Enviar' }).click()
     await page.getByText('Valeu por ajudar a gente!').waitFor()
     await foto('avaliar-valeu')
-
-    // O menu do perfil, o "Esquecer este aparelho?" e o "não deu para sair".
-    await page.setViewportSize({ width: 1440, height: 900 })
-    await page.goto(`${origin}/?tela=menu`)
-    const abrirMenu = () => page.getByRole('button', { name: /Menu da conta/ }).click()
-    await abrirMenu()
-    await page.getByRole('link', { name: /Área da família/ }).waitFor()
-    await foto('menu', false)
-    await page.getByRole('button', { name: 'Esquecer este aparelho' }).click()
-    await janela.waitFor()
-    await foto('janela-esquecer', false)
-    await page.getByRole('button', { name: 'Continuar aqui' }).click()
-    await janela.waitFor({ state: 'detached' })
-    await abrirMenu()
-    await page.getByRole('button', { name: 'Sair', exact: true }).click()
-    await page.getByText('Não deu para sair agora.').waitFor()
-    await foto('janela-sair-nao', false)
   },
 )
 console.log('Início, Aprender, trilha, curso e desafios do Explorador conferidos no navegador.')

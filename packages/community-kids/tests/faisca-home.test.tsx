@@ -2,7 +2,6 @@ import { afterEach, expect, mock, test } from 'bun:test'
 import { cleanup, render } from '@testing-library/react'
 import { act, type ReactNode, use } from 'react'
 import { FaiscaEspacoTopo } from '../src/components/kids/faisca/faisca-espaco'
-import { bandTabletBar } from '../src/components/kids/faisca/faisca-nav'
 import { FamilyWatchNotice } from '../src/components/kids/family-watch-notice'
 import { KidsAvatar } from '../src/components/kids/kids-avatar'
 import { PlatformSupports } from '../src/components/kids/platform-supports'
@@ -158,20 +157,4 @@ test('canvas do Início: curso com as 3 estrelas acesas vira "Rever"', () => {
   })
   expect(view.getByRole('img', { name: '3 de 3 estrelas acesas' })).toBeTruthy()
   expect(view.getByRole('link', { name: 'Rever' })).toBeTruthy()
-})
-
-test('o tablet em pé usa a barra de baixo nas páginas das faixas da proposta visual', () => {
-  expect(bandTabletBar('faisca', '/')).toBe(true)
-  expect(bandTabletBar('faisca', '/trilhas')).toBe(true)
-  expect(bandTabletBar('explorador', '/')).toBe(true)
-  expect(bandTabletBar('construtor', '/')).toBe(true)
-  // O Inventor e o Arquiteto também usam a barra de baixo no tablet em pé (as pranchas T1).
-  expect(bandTabletBar('inventor', '/')).toBe(true)
-  expect(bandTabletBar('arquiteto', '/')).toBe(true)
-  expect(bandTabletBar(null, '/')).toBe(false)
-  expect(bandTabletBar('faisca', '/cursos/oi-gato/aulas/a1')).toBe(false)
-  expect(bandTabletBar('faisca', '/estudio')).toBe(false)
-  // A galeria da ferramenta na Faísca segue com a barra de baixo; o jogo aberto, não.
-  expect(bandTabletBar('faisca', '/estudio', true)).toBe(true)
-  expect(bandTabletBar('faisca', '/quarto')).toBe(false)
 })

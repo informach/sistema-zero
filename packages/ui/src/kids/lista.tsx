@@ -1,6 +1,6 @@
 import { clsx } from 'clsx'
 import { ChevronRight } from 'lucide-react'
-import type { ComponentPropsWithoutRef, ElementType, ReactNode } from 'react'
+import { type ComponentPropsWithoutRef, type ElementType, type ReactNode, useId } from 'react'
 import { Desenho } from './icone'
 import { Ladrilho } from './ladrilho'
 import type { CorDeFuncao } from './regua'
@@ -16,13 +16,19 @@ type TextoDaLinha = {
   frase?: ReactNode
 }
 
-function Texto({ icone, cor = 'azul', figura, nome, frase }: TextoDaLinha) {
+function Texto({ icone, cor = 'azul', figura, nome, frase, id }: TextoDaLinha & { id?: string }) {
   return (
     <>
       {figura ?? (icone ? <Ladrilho icone={icone} cor={cor} /> : null)}
       <span className="kz-item__texto">
-        <b className="kz-nome">{nome}</b>
-        {frase ? <span className="kz-apoio">{frase}</span> : null}
+        <b className="kz-nome" id={id}>
+          {nome}
+        </b>
+        {frase ? (
+          <span className="kz-apoio" id={id && `${id}-frase`}>
+            {frase}
+          </span>
+        ) : null}
       </span>
     </>
   )
@@ -85,17 +91,21 @@ export function Interruptor({
   onMudar: (ligado: boolean) => void
   desligado?: boolean
 }) {
+  // O leitor de tela diz o nome e, à parte, a frase.
+  const id = useId()
   return (
     <li>
       <button
         type="button"
         role="switch"
+        aria-labelledby={id}
+        aria-describedby={texto.frase ? `${id}-frase` : undefined}
         aria-checked={ligado}
         disabled={desligado}
         onClick={() => onMudar(!ligado)}
         className="kz-carta kz-item"
       >
-        <Texto {...texto} />
+        <Texto {...texto} id={id} />
         <span className="kz-chave" aria-hidden />
       </button>
     </li>

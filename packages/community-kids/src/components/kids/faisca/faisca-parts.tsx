@@ -27,17 +27,6 @@ export const FAISCA_COR = {
 } as const
 export type FaiscaParte = keyof typeof FAISCA_COR
 
-/** A parte de cada destino do menu da Faísca e do Explorador (a cor do ladrilho e do herói da página). */
-export const FAISCA_PARTE_DO_MENU: Readonly<Record<string, FaiscaParte>> = {
-  '/': 'inicio',
-  '/trilhas': 'aprender',
-  '/criar': 'criar',
-  '/mural-dos-criadores': 'rosa',
-  '/comunidade': 'rosa',
-  '/perfil': 'espaco',
-  '/arquipelago': 'molda',
-}
-
 export function corDa(parte: FaiscaParte): CSSProperties {
   const { cor, degrau } = FAISCA_COR[parte]
   return { '--fx-cor': cor, '--fx-degrau': degrau } as CSSProperties

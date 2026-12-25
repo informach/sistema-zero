@@ -11,6 +11,28 @@ saem conforme cada tela passa para as peças (`docs/implantacao/padrao-plataform
 `tests/design-system/trava.test.ts` não deixa aparecer mais nenhuma. O Ouvir do Arquiteto em diante só
 aparece com "Botão para ouvir" ligado; nos jogos das bibliotecas (`data-ouvir="sempre"`) fica sempre.
 
+## O menu, o alto do celular e a conta: `components/kids/moldura/` (25/12/2026)
+
+Um menu só nas sete faixas: mudam os lugares (`platformNavItems` do `nav.ts`) e o tamanho (a régua).
+- `menu-lateral.tsx` (computador), `menu-do-celular.tsx` (`TopoDoCelular` e `BarraDoCelular`), `menu-da-conta.tsx`
+  + `janelas-da-conta.tsx`, `atalhos.tsx` (ajuda e Recados), `numeros.tsx` (dias, XP e moedas) e `logo-do-menu.tsx`. O
+  desenho das linhas é das peças (`ItemDoMenu`, `QuadradoDoMenu`, `MenuAberto`, `Contagem`); `app/moldura.css` só diz
+  onde elas ficam. Seção nova no menu = item no `NAV_ITEMS` com `cor`, nunca marcação à parte.
+- **Largura:** nas páginas e nas galerias das ferramentas o menu do lado começa em 1024px (no tablet em pé valem o
+  alto e a barra); na aula, na criação aberta, no personagem e no quarto, em 768px, recolhido. Quem decide é
+  `menuDoLadoDesde`. `--kids-topo` e `--kids-barra` (medida pela própria barra, 0 sem ela) são as únicas alturas que o
+  resto do app lê: nunca `3.5rem` nem `pb-24` à mão.
+- **Hidratação:** o menu chega por `<Suspense>` depois da página, e uma criação pode já ter aberto. `useMenuDaPagina`
+  repete na primeira leitura o que está no HTML (`noHtml` do `useFocusMode`) e só depois acompanha.
+- **A conta** abre no `<body>` (dentro do menu ela sumiria quando o tablet gira). Na Faísca é uma janela com três
+  escolhas, e o que é do adulto fica atrás de "Só para adultos". Até o Construtor, Sair pergunta antes. O suporte
+  encerra a própria sessão e nunca mexe no aparelho da família.
+- Os números ficam no pé do menu do Arquiteto em diante; no alto do celular, os dias seguidos (o XP, se a família
+  escondeu os dias; nada na Faísca).
+- `VozDaAplicacao` envolve o menu no `(app)/layout.tsx`: as janelas da conta também têm Ouvir.
+- Testes: `tests/moldura/*.test.tsx`; no navegador, `node tests/moldura-browser.mjs` (`FAIXA=inventor` para uma só), com
+  fotos em `.cache/fase1-familias/moldura`.
+
 ## A abertura dos jogos das bibliotecas: "Veja como joga" (24/12/2026)
 
 Pedido dela: a demonstração parecia o próprio jogo, e a criança tentava jogar ali.
@@ -134,15 +156,6 @@ Atalhos `api/criacoes/desenhos-do-pinta` (GET), `.../tirados` (POST) e `.../[mar
 (POST), sobre `createStudioGameMarksRoutes({..., tool: 'pinta'})` do member-shell. O Pinta da
 criança recebe o adaptador pelo `pinta-client` (CLAUDE.md do pinta e do member-shell).
 
-## O Arquipélago no rodapé do menu (19/12/2026)
-
-Pedido dela: o link era um `<Link>` sem ícone nem estilo (e fazia navegação interna, quando o jogo
-pede a página inteira por causa do COEP). Agora o `app-sidebar.tsx` desenha o item `/arquipelago`
-do `NAV_ITEMS` com as mesmas peças dos outros destinos: `FaiscaNavLink` nas faixas com ladrilho,
-`NavLink` nas outras (tile do Arquiteto, traço do Visionário e do Realizador), sempre pelo
-`ArquipelagoNavLink`. Cor da parte: o azul-petróleo (`molda` na Faísca, `#0e7c86` no Arquiteto).
-Teste: `tests/sidebar-arquipelago.test.tsx`.
-
 ## Os jogos tirados somem do Início, do Criar e do acervo (19/12/2026)
 
 O "Tirar daqui" da galeria do Estúdio da Faísca grava uma marca (`studio_game_marks`), mas o Início,
@@ -154,16 +167,13 @@ Pinta (`/members/pinta-drawing-marks`); falha = nada escondido), pede a mais o n
 (`withoutHiddenCreations`, `lib/own-creation-index.ts`). A página não é cortada de volta ao
 `limit` (cortar perderia itens antes do cursor). Teste: `tests/own-creation-index-hidden.test.ts`.
 
-## O menu na galeria das ferramentas da Faísca (18/12/2026)
+## O menu na galeria das ferramentas (18/12/2026; as sete faixas desde 25/12)
 
-Decisão dela (canvas "Galeria do Estúdio da Faísca"): na Faísca, a galeria do Estúdio, do Pinta, do
-Molda e do Pensa fica com o menu da faixa (e o tablet em pé com a barra de baixo), como o Criar; só o
-jogo aberto recolhe. Quem diz é o `galleryNav` do `useFocusMode` (member-shell): faixa `faisca` na
-raiz (`data-sz-faixa-plataforma`), rota de ferramenta e nenhum jogo aberto (`workspaceActive`).
-`bandTabletBar(band, pathname, galleryNav)`, `app-sidebar.tsx`, `mobile-nav.tsx` e o
-`MainContainer` (altura e reserva até o `lg` na galeria) leem o mesmo. As primitivas `fx-*` moram
-agora em `@sistemazero/ui/faixa-faisca.css` (o `globals.css` importa antes do `faisca.css`). Testes:
-o caso Faísca de `tests/focus-mode.test.tsx` e o de `bandTabletBar` em `tests/faisca-home.test.tsx`.
+A galeria do Estúdio, do Pinta, do Molda e do Pensa fica com o menu (e o tablet em pé com a barra de
+baixo), como o Criar; só a criação aberta recolhe. Quem diz é o `galleryNav` do `useFocusMode`
+(member-shell): rota de ferramenta e nenhuma criação aberta (`workspaceActive`). A moldura e o
+`MainContainer` (altura até o `lg` na galeria) leem o mesmo. Testes: `tests/focus-mode.test.tsx` e
+`tests/moldura/menu.test.tsx`.
 
 ## O Simulado do Visionário no Kids (18/12/2026)
 
@@ -484,7 +494,6 @@ recusa segue igual (o recado ou `RECADO_PADRAO_DA_RECUSA`). Teste: `tests/mural-
   ferramentas, `creatorBandLayout` do core. ⚠️ Nenhuma tela compara `band === 'faisca'` sozinha: as
   duas faixas dividem as peças `fx-*` (`app/faisca.css`) e `components/kids/faisca/*`, e o Explorador
   usa os modificadores `--ex` e os componentes de `components/kids/explorador/*`.
-- O tablet em pé usa a barra de baixo nas duas (`bandTabletBar`).
 - Na aula a faixa vem de `creatorBand` (a das ferramentas); nas páginas, de `presentationBand`.
 - O que já entrou e o que falta: `docs/implantacao/explorador-visual/README.md`.
 - O Inventor (11–12, 11/12/2026) usa as telas do Construtor um passo mais densas: pergunte
@@ -780,7 +789,7 @@ Detalhes, provas e limites em `docs/implantacao/escola/README.md`, seção K.
   `tests/escola-entrar-headers.test.ts`). A política vale por documento: quem chega ao crachá sem
   carregar herda a da página anterior, e o `BadgeCamera` carrega a página uma vez (`?camera=1`
   impede a segunda).
-- Em casa, item novo **Atividades** (`/atividades`, `desktopOnly`): Para fazer, Minhas bibliotecas e
+- Em casa, item novo **Atividades** (`/atividades`): Para fazer, Minhas bibliotecas e
   Continuar. O "Da escola" e o "De casa" em casa esperam a frente Família.
 - Provas de navegador: `tests/escola-<tela>-browser.mjs` (fixture único
   `tests/fixtures/school-tablet-browser.tsx`).
@@ -1047,8 +1056,8 @@ e as telas do mural de cada instituição saíram em 03/12/2026 (seção do alto
   qualquer falha = `null` e as telas de sempre). Réguas puras das telas em `lib/kids-walls-screens.ts`
   (`creatorsNotInPlan`, `courseMuralHref`, `showChallengeCard`).
 - **Menu** (`nav.ts`): `navWallsOf(view)` → `NavWalls {hideCreators}`; `visibleChildren(item, tools,
-  walls)` tira o Mural dos Criadores da Comunidade SÓ com `creators === 'not-in-plan'`. O layout lê
-  os murais uma vez e passa ao `AppSidebar` e ao `MobileTabbar` (`walls`); leitura falha = o menu de
+  walls)` (e `platformNavItems(band, walls)`, onde o Mural é direto) o tira SÓ com `creators === 'not-in-plan'`. O layout lê
+  os murais uma vez e passa ao menu do lado e à barra (`walls`); leitura falha = o menu de
   sempre. Um mural de instituição que o hub ainda devolva não vira item.
 - **Comunidade:** `CommunityHeroBlock` (`components/kids/community-hero.tsx`) é o herói do Mural dos
   Criadores; a página não o monta com `not-in-plan`. **Início:** o `ChallengeCard` some com
@@ -1219,7 +1228,7 @@ Famílias e Escolas, lote 3 (ECA Digital):
   mais um dia".
 - **Chave "Dias seguidos"** na aba Limites (`child-limits.tsx`: "Mostrar a sequência de dias para
   <nome>"). Desligada (`parentShowsStreak` do core), somem o fogo do menu e da barra do celular
-  (`StreakWidget`), a frase e a pílula do cartão da Jornada, o recorde em Minhas conquistas, o
+  (`moldura/numeros.tsx`), a frase e a pílula do cartão da Jornada, o recorde em Minhas conquistas, o
   cartão do protetor e a frase dele no subtítulo de Meu cantinho, e os dias da comemoração da
   aula (a página da aula lê a gamificação, mesma chave do `React.cache` do layout, e passa
   `streakHidden`). As conquistas de dias seguidos (`isStreakBadge`) também saem da vitrine, da
@@ -1600,8 +1609,7 @@ members.
 
 ## Início: "Seu encontro é hoje" (23/10/2026)
 
-No celular "Oficinas" é `desktopOnly` na barra de abas, e a criança com encontro não tinha caminho até
-a sala. A Início lê no servidor o encontro de hoje (`loadLiveTodayReadonly` do member-shell, no mesmo
+No celular as Oficinas ficam dentro da gaveta da Comunidade, e a criança com encontro não achava a sala. A Início lê no servidor o encontro de hoje (`loadLiveTodayReadonly` do member-shell, no mesmo
 `Promise.all`) e mostra o `LiveTodayCard` (`components/kids/live-today-card.tsx`) logo depois da
 saudação, SÓ para quem tem encontro hoje (sem ele, a Início fica como era). Entrada por `<a>`
 (navegação completa: a sala libera a câmera pelos cabeçalhos dela); no celular o cartão avisa que
@@ -1706,7 +1714,7 @@ Proposta aprovada no Canvas (artifact `KaXaNyGugcbxPLy1GUVZdi`, v2). ⚠️ Part
 página própria.
 
 - **Moldura:** `_components/parent-shell.tsx` virou MENU LATERAL escuro (`aside.kids-menu` dentro
-  de `.kids-shell-row`, o visual do `AppSidebar`): Início (`/pais`), Família (`/pais/familia`, com
+  de `.kids-shell-row`, o visual do menu da criança): Início (`/pais`), Família (`/pais/familia`, com
   os filhos lidos de `/api/profiles`), Cursos para pais (`/pais/cursos`), Oficinas ao vivo, Conta e
   Ajuda; no pé, "Ir para a área da criança", Trocar senha e Sair. No celular, barra no alto e barra
   embaixo (Início, Família, Cursos, Oficinas, Mais). `variant="lesson"` é o regime de aula.
@@ -1885,7 +1893,7 @@ member-shell consomem os nomes; idem `--primary`, `.brand-gradient-text`, `.sz-p
 fontes **Baloo 2** (display) + **Nunito** (corpo) + Geist Mono (código), microinterações
 `kid-pop`/`kid-wiggle`/`kid-float` com
 `prefers-reduced-motion` global. **Layout próprio (≠ community)**: sidebar fixa no desktop + top
-bar/tab bar no mobile (`app-sidebar.tsx`/`mobile-nav.tsx`).
+bar/tab bar no mobile (hoje `components/kids/moldura/`, seção própria no alto).
 
 ⭐⭐ **Nav: cinco seções, e as três com destinos por dentro ABREM em vez de navegar (09/2026).**
 ⭐ **O item da Jornada chama "Cursos" desde a unificação de 21/10/2026**, o mesmo nome da comunidade
@@ -1895,11 +1903,11 @@ Jornada do Criador" e todo o "sua jornada" de dentro fica. Histórico: "Aprender
 (a lista exata dos rótulos do menu e o título da página). Os tutoriais do "Como
 fazer" e os prints acompanham (a lista de 06/10 está em `docs/como-fazer/PRINTS-A-REFAZER-2026-10-06.md`,
 a de 20/10 em `docs/como-fazer/PRINTS-2026-10-20.md`).
-`NAV_ITEMS` tem Início, Cursos, Oficinas (só no computador, `desktopOnly`), Criar, Comunidade e Meu
-espaço; `MOBILE_NAV_ITEMS` é a mesma lista sem as Oficinas. Criar, Comunidade e Meu espaço têm
+`platformNavItems(band, walls)` escolhe os itens do `NAV_ITEMS` que a faixa vê, e `barraNavItems` guarda
+as Oficinas dentro da Comunidade no celular. Criar, Comunidade e Meu espaço têm
 **`children`**, e é isso que o menu desenha: no computador um `<details>` controlado
 (o padrão nativo do "Minhas ferramentas"), no celular uma **gaveta** sobre a barra de abas
-(`useModalA11y`, o mesmo das celebrações). O agrupamento de 07/09 tinha deixado as ferramentas a
+(`MenuAberto`, um `<dialog>` nativo). O agrupamento de 07/09 tinha deixado as ferramentas a
 dois cliques e uma página no meio, e as crianças reclamaram do caminho no vaivém Estúdio↔Pinta.
 - ⚠️ **Só UM grupo aberto, e por padrão o da PÁGINA ATUAL** (`openGroupFor`): entrar no Estúdio já
   deixa o Criar aberto, então o Pinta fica a UM clique. A escolha da criança vale até a próxima
@@ -1914,7 +1922,7 @@ dois cliques e uma página no meio, e as crianças reclamaram do caminho no vaiv
 - ⚠️⚠️ O `<details>` é CONTROLADO, e o navegador dispara `toggle` **também** quando quem mudou o
   atributo foi o React (o grupo que fecha porque outro abriu). Sem descartar esse eco, abrir o
   segundo grupo zerava a escolha na mesma volta e o clique não abria nada. O happy-dom não
-  reproduz isso sozinho: `tests/nav-group.test.tsx` dispara o evento à mão, senão o caso passaria
+  reproduz isso sozinho: `tests/moldura/menu.test.tsx` dispara o evento à mão, senão o caso passaria
   com e sem o conserto.
 - **Ferramenta que a criança não pode abrir NÃO entra no menu** (o motivo fica na página `/criar`,
   que já a apresenta). A régua é a MESMA da página de destino, `creativeToolAvailability` do core;
@@ -2035,8 +2043,8 @@ documento e não em iframe.
   borda transparente e `background-clip: padding-box` (afina o traço sem estreitar a ÁREA de
   arrasto, que continua com os 10px que a mão pequena pega).
 - **`.kids-menu`** redeclara os dois tokens a partir do `--menu-texto`: o menu é a âncora
-  ESCURA e a barra do chão claro sumiria dentro dele. A classe está na raiz do `app-sidebar`,
-  na top bar e na gaveta do `mobile-nav`.
+  ESCURA e a barra do chão claro sumiria dentro dele. A classe está no menu do lado, no
+  alto e na barra do celular (`components/kids/moldura/`).
 - ⚠️ `color-mix` em **`oklab`**, nunca `oklch`: no espaço cilíndrico a interpolação passeia pelo
   matiz e um cinza vira ROSA (foi assim que os embarcados já quebraram uma vez).
 - A `.scrollbar-subtle` continua existindo com a MESMA paleta, só mais quieta (some em repouso):
@@ -2108,14 +2116,8 @@ escuro e logo) e `52de024f` (3D).
   passado ao componente, não uma cor na tela. Os `--band-*` viraram tons de APOIO (chips,
   ladrilhos): `creme` = superfície 2, `ceu` = chão alternativo, `menta` e `lilas` do Pen. ⚠️ Texto
   na cor de ação sobre esses tons reprova (4,27:1 no céu): rótulo em tinta, ação só em ação.
-- **Menu escuro** (`app-sidebar.tsx`, `mobile-nav.tsx`, `SidebarFallback`, o fallback da top
-  bar no `(app)/layout.tsx`): `--menu` (navy no Padrão, ameixa no Pink), rótulo `--menu-texto`,
-  ícone `--menu-icone`, ativo na pílula da cor de ação (`.kids-marca`). O rodapé (Recados, fogo e
-  XP, moedas, cartão do perfil) é branco a 8% (`--menu-vidro`) com números em branco e ícones no
-  amarelo da moeda; o fogo apagado fica no cinza do menu e o aceso, amarelo cheio. Barra de abas:
-  rótulo ativo na ação clara (`--pen-acao-clara`; a ação crua dava 3,2:1 no navy). As iniciais do
-  responsável (sessão da conta) ganham o par da ação por `[&>span]` (as classes do `UserAvatar`
-  vêm depois do `className`). Viewport: `colorScheme: 'light'`, `themeColor` na cor do menu.
+- **Menu escuro:** a cor vem de `--menu` e dos tons dela; as peças e os lugares, da seção "O menu, o
+  alto do celular e a conta", no alto. Viewport: `colorScheme: 'light'`, `themeColor` na cor do menu.
 - **Logo e favicons (HISTÓRICO desde 03/12/2026, ver "Marca do Sistema Zero Kids" no alto):**
   `kids-logo.tsx` era SVG EMBUTIDO gerado de
   `public/logo_kids_dark.svg` (fundo escuro) e `logo_kids_white.svg` (fundo claro), com
@@ -2352,7 +2354,7 @@ DOIS apps). Este app define apenas:
   ui/member-shell "vestem" o tema sozinhos) + `@source` do ui E do member-shell (obrigatório) +
   redefinições das classes consumidas pelos compartilhados (`lesson-prose` MAIOR, `.sz-progress`
   mais alta, `.sz-display` em Baloo 2, `sz-overlay/modal`, `scrollbar-subtle`).
-- `src/components/kids/*` → identidade (sidebar/tab bar, user-menu, logo, mascote, cards,
+- `src/components/kids/*` → identidade (`moldura/`, logo, mascote, cards,
   trilha, celebração, catálogo, auth-shell).
 - Route handlers = 1-3 linhas sobre `shell.routes.*` (idênticos ao community, MENOS payments).
 
@@ -2487,8 +2489,8 @@ funil. Os toasts perderam o "!" e o nome do curso saiu do cartão. Testes:
 A Área dos Pais também tem o **Atendimento**, hoje em `/pais/ajuda/atendimento` (era `/responsavel/ajuda`, que
 virou redirecionamento em 11/10/2026; FORA do layout e da navegação infantil). Essa página exige sessão da CONTA no RSC;
 os três BFFs `/api/helpdesk/portal/*` repetem a proteção com
-`requireParentGateAccountOnly`. Nunca adicione esse destino ao `NAV_ITEMS`, aos
-`MOBILE_NAV_ITEMS` ou aos `protectedPrefixes`: estes últimos exigem perfil selecionado e são a área
+`requireParentGateAccountOnly`. Nunca adicione esse destino ao `NAV_ITEMS` nem aos
+`protectedPrefixes`: estes últimos exigem perfil selecionado e são a área
 da criança. Um perfil que adivinhar a URL é redirecionado pela página e recebe 403 do BFF antes de
 qualquer chamada ao gateway.
 A página **"Meu perfil"** (`app/(app)/perfil`, sempre em sessão de perfil) edita o PRÓPRIO perfil
@@ -3552,8 +3554,7 @@ Essas rotas travam a altura na janela e cortam o que passa (o regime dos apps em
 `MainContainer`), e o recado não rola por dentro: sem a caixa, medido na conferência, 440px do
 produto bloqueado ficavam cortados sem rolagem num celular de 390×700, e 370px numa janela desktop
 de 560px de altura (full review de 11/09/2026). No celular a caixa desce por baixo da barra de abas
-e reserva o espaço dela (`-mb-24 pb-24`), que a última faixa devolve e pinta
-(`last:-mb-24 last:pb-24`): o mesmo par do `<main>` das páginas comuns, sem rolagem à toa numa
+e reserva o espaço dela (`--kids-barra`), que a última faixa devolve e pinta: o mesmo par do `<main>` das páginas comuns, sem rolagem à toa numa
 janela alta. `tests/tool-route-recado.test.tsx` trava o par e varre as cinco páginas: nenhuma
 devolve um `Kids*` solto.
 
@@ -3693,10 +3694,10 @@ resolveu / dá o motivo de esconder um jogo no Mural, e o aluno LÊ e RESPONDE. 
 (`Mail`) na sidebar (`nav.ts`) → rota **`/recados`** (`protectedPrefixes`): página lista as
 conversas (`listTeacherThreadsReadonly` no server, "NOVO" no não-lido) e `/recados/[threadId]`
 abre a conversa (`recado-thread-client.tsx`: carrega + marca lida + bolhas professor/"Você" +
-caixa de resposta, tudo client via `apiGet`/`apiSend`). **Sino `recados-bell.tsx`** na
-`MobileTopbar` (a tab bar de 5 não cabe mais um item): busca `/api/members/teacher-threads/
+caixa de resposta, tudo client via `apiGet`/`apiSend`). O atalho (`moldura/atalhos.tsx`) fica no pé do
+menu e no alto do celular: o `KidsTeacherUnreadProvider` busca `/api/members/teacher-threads/
 unread-count` (**server-backed por watermark**, NÃO baseline localStorage como o do Clube) e mostra
-o pontinho + atalho p/ `/recados`. Shims em `app/api/members/teacher-threads/*` (1 linha sobre
+quantos são novos. Shims em `app/api/members/teacher-threads/*` (1 linha sobre
 `shell.routes.teacherThreads*`). Texto do aluno é PLAIN (React escapa). Toda a LÓGICA/segurança é do
 member-shell (ver o CLAUDE.md de lá) + members (portão/posse); aqui é só apresentação.
 
@@ -3705,9 +3706,9 @@ member-shell (ver o CLAUDE.md de lá) + members (portão/posse); aqui é só apr
 ⭐⭐ **07/09/2026 — as ferramentas ficaram de BORDA A BORDA e o botão do menu entrou na barra
 delas.** Pedido dela: "estamos perdendo muito espaço com espaçamento, com o selo lá em cima e com
 a alça na lateral". O ramo embarcado do `MainContainer` perdeu `px-2 pt-4 md:py-4 md:pr-4 md:pl-9`,
-a calha e o `<FocusModeToggle variant="edge">`; virou `flex h-[calc(100dvh-3.5rem)] min-h-0 w-full
-flex-col overflow-hidden pb-24 md:h-dvh md:min-h-[34rem] md:flex-none md:pb-0` (o `pb-24` do
-mobile fica: a tab bar é `fixed`). Ganho no desktop: +52px de largura e +32px de altura (+32px da
+a calha e o `<FocusModeToggle variant="edge">`; virou `flex h-[calc(100dvh-var(--kids-topo))] min-h-0 w-full
+flex-col overflow-hidden pb-(--kids-barra) md:h-dvh md:min-h-[34rem] md:flex-none md:pb-0` (a reserva da barra
+no celular fica: ela é `fixed`). Ganho no desktop: +52px de largura e +32px de altura (+32px da
 linha do selo no Pinta); em 1280px o Estúdio volta a caber em SPLIT com o menu aberto (root 988 →
 1040 ≥ 1024). O botão (`PanelLeftClose`/`PanelLeftOpen`, `aria-pressed`, sem `title`) chega às
 ferramentas pelo contrato `hostChrome.menu` (`useHostChrome` → `menu: {hidden, label, onToggle}`,
@@ -3785,7 +3786,7 @@ bandejas sem nenhum caminho de rolagem — o mesmo defeito que obrigou a existir
 
 `focus-mode.tsx` (`FocusModeProvider`/`useFocusMode`/`SidebarFallback`) guarda DUAS escolhas
 independentes — esconder o MENU esquerdo e esconder a LISTA DE AULAS à direita —; a sidebar
-(`app-sidebar.tsx`) e o esqueleto do Suspense reagem a `navCollapsed` (`w-0` + `opacity-0`,
+(`moldura/menu-lateral.tsx`) e o esqueleto do Suspense reagem a `navCollapsed` (`w-0` + `opacity-0`,
 transição de 300ms com `motion-reduce`). O provider mora no layout `(app)`, que NÃO remonta entre
 navegações.
 
@@ -4260,8 +4261,7 @@ comportamento antigo) + `GET /members/gamification/me` p/ widgets. Server Compon
   aparece depois da transição. Economia de dados, movimento reduzido ou falha do player
   preservam a reserva e a conclusão. A integração Rive de setembro foi retirada, incluindo
   sua variável de build; não configurar URL de arquivo `.riv` neste aplicativo.
-- `streak-widget.tsx` — sidebar (cheio) + `MobileTopbar` (compact): fogo aceso (vermelho
-  `--sz-hot`) quando `activeToday` + XP total. O layout busca via `Promise.all` com o avatar.
+- `moldura/numeros.tsx`: dias seguidos, XP e moedas no menu. O layout busca via `Promise.all` com o avatar.
   **Equipe (passe livre):** quando `coins.unlimited` (members marca p/ superadmin/admin/staff), o
   HUD de moedas mostra **∞** no lugar do número — aqui, no `configurator.tsx` (avatar) e no
   `room-builder.tsx` (quarto), que também leem `balanceUnlimited`. Compras da equipe voltam grátis
@@ -4272,7 +4272,7 @@ comportamento antigo) + `GET /members/gamification/me` p/ widgets. Server Compon
   `components/kids/avatar-with-aura.tsx` (`AvatarWithAura` — anel/brilho na cor do nível ao redor do
   `KidsAvatar`, estático p/ reduced-motion) e `level-badge.tsx` (`LevelBadge` — insígnia ícone+nome).
   Usados no **perfil** (`profile-client.tsx`: aura no avatar + insígnia + linha "faltam X projetos…"
-  via `nextLevelHint`), no **menu** (`user-menu.tsx`: aura no avatar do header + insígnia no dropdown)
+  via `nextLevelHint`), no **menu** (`moldura/menu-da-conta.tsx`: aura no avatar)
   e no **perfil público** (`public-profile-view.tsx`: aura + insígnia). O nível vem de
   `gamification.level` / `PublicProfileDTO.level` (members deriva).
   ⚠️ O antigo `CourseLevelChip` (rótulo do DEGRAU do curso sobre a capa) e o filtro por degrau do
@@ -4770,8 +4770,6 @@ corrigidos; verde no `typecheck:kids` + `test:kids` (20) + `check` + `build:kids
 - **Rollback de reação POR ITEM (hub):** `kids-space-view-client.tsx` desfazia o array inteiro de
   comentários ao falhar uma reação — toques sobrepostos num 2º comentário sumiam junto. Agora o
   rollback restaura SÓ o item pelo `id`.
-- **a11y do menu do usuário:** `user-menu.tsx` ganhou **Escape p/ fechar** + `aria-haspopup="menu"`
-  (e os listeners só ligam com o menu aberto).
 
 ## Full review (correções) — 23/06/2026
 
@@ -5090,8 +5088,8 @@ atualiza quando a interface muda sem obrigar ninguém a refazer aula. Rotas em
   `HelpToolNotice` diz, de forma FACTUAL, "ainda não está liberado neste perfil" ou "abre mais
   adiante na sua jornada" e oferece o atalho só quando `getCreativeTools()` responde `available`.
   ⚠️ NUNCA o `KidsLockedProduct` aqui (ele tem pitch); a ajuda é neutra por decisão de produto.
-- **A entrada é um ATALHO, não uma sexta seção** (decisão dela): `HelpShortcut` em pílula no
-  rodapé do menu (acima dos Recados) e como ícone na barra de cima do celular. `HELP_NAV` mora
+- **A entrada é um ATALHO, não uma sexta seção** (decisão dela): `AtalhoDaAjuda` no
+  pé do menu (acima dos Recados) e como quadrado no alto do celular. `HELP_NAV` mora
   em `nav.ts` FORA de `NAV_ITEMS` (que segue com 5), e `backToSection` o conhece.
 - **A busca roda no navegador** (`components/kids/help/help-search.tsx`, régua do core
   `searchHelpTutorials`: sem acento, prefixo, título > palavras alternativas > resumo > passos)

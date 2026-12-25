@@ -14,13 +14,13 @@ import { ConstrutorAcervo } from '@/components/kids/construtor/construtor-acervo
 import { CreatorWorks } from '@/components/kids/creator-works'
 import { CriarDoExplorador, type EscolhaDoCriar } from '@/components/kids/explorador/criar'
 import { ConstrutorTopo } from '@/components/kids/explorador/explorador-parts'
-import { FaiscaApoios } from '@/components/kids/faisca/faisca-apoios'
 import { FaiscaCriar, type FaiscaEscolha } from '@/components/kids/faisca/faisca-criar'
 import { corDa, FAISCA_COR } from '@/components/kids/faisca/faisca-parts'
 import { FAISCA_FERRAMENTA } from '@/components/kids/home/faisca-home'
 import { KidsBand } from '@/components/kids/kids-band'
 import { KidsPageHeader } from '@/components/kids/kids-page-header'
 import { LearningOrientation } from '@/components/kids/learning-orientation'
+import { ApoiosDaPagina } from '@/components/kids/moldura/apoios-da-pagina'
 import { ToolArt } from '@/components/kids/tool-art'
 import { bandName } from '@/lib/band-tracks'
 import { bandTheme, bandVisual, jeitoDeProjeto, jeitoPequeno } from '@/lib/band-visual'
@@ -238,7 +238,7 @@ export default async function CriarPage() {
           escolhas={escolhas}
           criacoes={grade?.items ?? null}
           completo={grade?.complete ?? false}
-          apoios={<FaiscaApoios />}
+          apoios={<ApoiosDaPagina />}
         />
       </KidsBand>
     )

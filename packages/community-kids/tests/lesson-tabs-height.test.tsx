@@ -10,7 +10,7 @@ import { readStylesheet } from '../../ui/scripts/read-stylesheet.mjs'
 // dos outros mocks de `next/navigation` do pacote (o módulo real espalhado, só a rota trocada).
 const nav = await import('next/navigation')
 mock.module('next/navigation', () => ({ ...nav, usePathname: () => '/cursos/x/aulas/y' }))
-const { MobileTabbar } = await import('../src/components/kids/mobile-nav')
+const { BarraDoCelular } = await import('../src/components/kids/moldura/menu-do-celular')
 
 /**
  * O rodapé fixo da aula (`.sz-lesson-nav-immersive`) fica com o `bottom` na altura da barra de abas
@@ -112,7 +112,7 @@ describe('a barra de abas do Kids', () => {
       } as DOMRect
     }
     try {
-      render(<MobileTabbar />)
+      render(<BarraDoCelular />)
       expect(document.documentElement.style.getPropertyValue(PROP)).toBe('66px')
     } finally {
       HTMLElement.prototype.getBoundingClientRect = original

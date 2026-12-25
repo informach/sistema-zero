@@ -4,12 +4,11 @@ import { join } from 'node:path'
 import { cleanup, render, screen } from '@testing-library/react'
 import * as navigation from 'next/navigation'
 import { HelpToolNotice } from '../src/components/kids/help/help-tool-notice'
-import { HelpShortcut } from '../src/components/kids/help-shortcut'
 import { backToSection, HELP_NAV, NAV_ITEMS } from '../src/components/kids/nav'
 
 afterEach(cleanup)
 
-let pathname = '/'
+const pathname = '/'
 mock.module('next/navigation', () => ({
   ...navigation,
   usePathname: () => pathname,
@@ -84,20 +83,7 @@ describe('HelpToolNotice: aviso factual, sem oferta', () => {
   })
 })
 
-describe('HelpShortcut e a volta', () => {
-  it('as duas roupas apontam para /como-fazer, com nome acessível e aria-current', () => {
-    pathname = '/como-fazer/pinta-camada'
-    render(<HelpShortcut variant="pill" />)
-    const pill = screen.getByRole('link', { name: 'Como fazer' })
-    expect(pill.getAttribute('href')).toBe('/como-fazer')
-    expect(pill.getAttribute('aria-current')).toBe('page')
-    cleanup()
-    pathname = '/perfil'
-    render(<HelpShortcut variant="icon" />)
-    const icon = screen.getByRole('link', { name: 'Como fazer' })
-    expect(icon.getAttribute('aria-current')).toBeNull()
-  })
-
+describe('a ajuda e a volta', () => {
   it('fica FORA das cinco seções e ganha a setinha pelo mapa', () => {
     expect(NAV_ITEMS.some((item) => item.href === HELP_NAV.href)).toBe(false)
     expect(backToSection('/como-fazer')).toBeNull()

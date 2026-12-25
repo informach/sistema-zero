@@ -4,9 +4,9 @@ import { ArrowLeft, ChevronRight, type LucideIcon } from 'lucide-react'
 import Link from 'next/link'
 import type { CSSProperties, ReactNode, Ref } from 'react'
 import { cn } from '@/lib/cn'
-import { FaiscaApoios } from '../faisca/faisca-apoios'
 import { corDa, type FaiscaParte } from '../faisca/faisca-parts'
 import { KidsMascot, type MascotExpression } from '../mascot'
+import { ApoiosDaPagina } from '../moldura/apoios-da-pagina'
 
 /**
  * As peças das páginas do Explorador (7–8 anos, proposta de 24/12/2026): o topo com o Ouvir e os
@@ -140,7 +140,7 @@ export function LinhaDoTopo({
               {direita}
             </div>
           ) : null}
-          {semApoios ? null : <FaiscaApoios compactoNoCelular />}
+          {semApoios ? null : <ApoiosDaPagina />}
         </div>
       </div>
     </header>

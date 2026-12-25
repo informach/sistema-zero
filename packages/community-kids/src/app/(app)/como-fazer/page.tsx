@@ -5,7 +5,6 @@ import Link from 'next/link'
 import { Ajuda } from '@/components/kids/explorador/espaco/ajuda'
 import { ParteNaoVeio } from '@/components/kids/explorador/espaco/parte-nao-veio'
 import { ConstrutorTopo } from '@/components/kids/explorador/explorador-parts'
-import { FaiscaApoios } from '@/components/kids/faisca/faisca-apoios'
 import { corDa, FaiscaCabecalho } from '@/components/kids/faisca/faisca-parts'
 import { HelpCollectionCard } from '@/components/kids/help/help-collection-card'
 import { HelpSearch } from '@/components/kids/help/help-search'
@@ -16,6 +15,7 @@ import { KidsEmptyState } from '@/components/kids/kids-empty-state'
 import { KidsPageHeader } from '@/components/kids/kids-page-header'
 import { KidsSectionHeader } from '@/components/kids/kids-section-header'
 import { KidsMascot } from '@/components/kids/mascot'
+import { ApoiosDaPagina } from '@/components/kids/moldura/apoios-da-pagina'
 import { ChamarAdulto } from '@/components/kids/moldura/chamar-adulto'
 import { bandVisual, jeitoDeProjeto } from '@/lib/band-visual'
 import { listHelpCollectionsReadonly, listHelpTutorialsReadonly } from '@/server/members'
@@ -72,7 +72,7 @@ export default async function ComoFazerPage() {
       <>
         {/* A ajuda da Faísca (proposta visual de 11/12/2026, prancha P9): chamar um adulto primeiro. */}
         <KidsBand tone="creme" innerClassName="flex flex-col gap-8">
-          <FaiscaCabecalho titulo={title} fala={[title, copy.help]} extra={<FaiscaApoios />} />
+          <FaiscaCabecalho titulo={title} fala={[title, copy.help]} extra={<ApoiosDaPagina />} />
           <section
             aria-label="Precisa de alguém?"
             className="fx-hero flex flex-wrap items-center gap-6 px-7 py-7 text-(--sz-ink) md:px-9"

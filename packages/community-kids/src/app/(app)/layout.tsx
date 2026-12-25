@@ -7,7 +7,6 @@ import { AcessoSchema } from '@sistemazero/member-shell/lib/arquipelago-contract
 import { isPrivilegedRole } from '@sistemazero/member-shell/lib/studio-tier'
 import { redirect } from 'next/navigation'
 import { cache, Suspense } from 'react'
-import { AppSidebar } from '@/components/kids/app-sidebar'
 import { CelebrationWatcher } from '@/components/kids/celebration-watcher'
 import { EstadosDaFaixaKids } from '@/components/kids/faixa/estados-da-faixa-kids'
 import { FaixaNaRaiz } from '@/components/kids/faixa/faixa-na-raiz'
@@ -16,7 +15,9 @@ import { FocusModeToggle } from '@/components/kids/focus-mode-toggle'
 import { KidsLessonCopy } from '@/components/kids/kids-lesson-copy'
 import { LessonCompletionRefreshProvider } from '@/components/kids/lesson-completion-refresh'
 import { MainContainer } from '@/components/kids/main-container'
-import { MobileTabbar, MobileTopbar } from '@/components/kids/mobile-nav'
+import type { ContaDoMenu } from '@/components/kids/moldura/menu-da-conta'
+import { BarraDoCelular, TopoDoCelular } from '@/components/kids/moldura/menu-do-celular'
+import { MenuLateral } from '@/components/kids/moldura/menu-lateral'
 import { navWallsOf } from '@/components/kids/nav'
 import { PlatformFrame } from '@/components/kids/platform-frame'
 import { PlatformRenovationNotice } from '@/components/kids/platform-renovation-notice'
@@ -52,11 +53,11 @@ type Session = NonNullable<Awaited<ReturnType<typeof getSession>>>
  * Carrega avatar (fora das claims) + gamificação — best-effort e SOMENTE-LEITURA
  * (Server Component: refresh/escrita de cookie aqui LANÇA; 401 → cai no fallback).
  * Ambas são deduplicadas por request (React cache no member-shell), então chamar
- * daqui na sidebar E na topbar custa UMA ida ao gateway cada. `withRanking` traz a
- * colocação p/ o menu/rodapé do avatar (substitui o e-mail do responsável). Em
+ * daqui no menu E no alto do celular custa UMA ida ao gateway cada. `withRanking` traz a
+ * colocação p/ o menu da conta (substitui o e-mail do responsável). Em
  * sessão de PERFIL a CRIANÇA se vê em toda a navegação (nome/foto do perfil).
  */
-async function loadChrome(session: Session) {
+async function contaDoMenu(session: Session): Promise<ContaDoMenu> {
   const profileName = session.activeProfile?.name
   const isProfile = Boolean(profileName)
   // A FOTO do avatar 3D só vale em sessão de PERFIL (a criança); na sessão da CONTA
@@ -71,17 +72,22 @@ async function loadChrome(session: Session) {
   ])
   const avatarUrl = me.status === 200 ? (me.body?.user?.avatarUrl ?? null) : null
   const gamification = gam.status === 200 ? (gam.body ?? null) : null
-  const avatarPhotoUrl =
-    avatar && avatar.status === 200 && avatar.body ? (avatar.body.photoUrl ?? null) : null
+  const foto = avatar?.status === 200 ? (avatar.body?.photoUrl ?? null) : null
   const user = {
     ...session,
     firstName: profileName ?? session.firstName,
     lastName: profileName ? '' : session.lastName,
     avatarUrl: profileName ? null : avatarUrl,
   }
-  const band = platform.presentationBand
-  const bandLabel = isProfile && band ? bandName(band, catalog) : null
-  return { user, gamification, avatarPhotoUrl, bandLabel, presentationBand: band }
+  const faixa = platform.presentationBand
+  return {
+    user,
+    gamification,
+    foto,
+    familiaHref: familiaHref('/minha-familia') ?? '/login/responsavel',
+    faixaNome: isProfile && faixa ? bandName(faixa, catalog) : null,
+    faixa,
+  }
 }
 
 /**
@@ -114,72 +120,44 @@ const jogoLiberado = cache(async (): Promise<boolean> => {
 })
 
 async function SidebarChrome({ session }: { session: Session }) {
-  const [
-    { user, gamification, avatarPhotoUrl, bandLabel, presentationBand },
-    tools,
-    arquipelagoLiberado,
-    walls,
-  ] = await Promise.all([loadChrome(session), menuTools(), jogoLiberado(), getMyWallsReadonly()])
+  const [conta, tools, arquipelagoLiberado, walls] = await Promise.all([
+    contaDoMenu(session),
+    menuTools(),
+    jogoLiberado(),
+    getMyWallsReadonly(),
+  ])
   return (
     <>
-      <FaixaNaRaiz visual={bandVisual(presentationBand)} />
-      <AppSidebar
-        user={user}
-        presentationBand={presentationBand}
-        gamification={gamification}
-        avatarPhotoUrl={avatarPhotoUrl}
+      <FaixaNaRaiz visual={bandVisual(conta.faixa)} />
+      <MenuLateral
+        conta={conta}
         tools={tools}
         arquipelagoLiberado={arquipelagoLiberado}
         walls={navWallsOf(walls)}
-        parentAreaHref={parentAreaHref()}
-        bandLabel={bandLabel}
       />
     </>
   )
 }
 
-/**
- * A "Área dos pais" do menu do avatar: a Minha família do Sistema Zero Família, em aba nova (sem
- * login, o Família pede antes e volta para lá).
- */
-function parentAreaHref(): string {
-  return familiaHref('/minha-familia') ?? '/login/responsavel'
-}
-
 async function TabbarChrome() {
-  const [tools, arquipelagoLiberado, walls, gam, platform] = await Promise.all([
+  const [tools, arquipelagoLiberado, walls, platform] = await Promise.all([
     menuTools(),
     jogoLiberado(),
     getMyWallsReadonly(),
-    // A mesma leitura da chrome (deduplicada por request): decide a aba do Ranking.
-    getGamificationReadonly({ withRanking: true }),
     getKidsPlatformContext(),
   ])
-  const gamification = gam.status === 200 ? (gam.body ?? null) : null
   return (
-    <MobileTabbar
+    <BarraDoCelular
+      faixa={platform.presentationBand}
       tools={tools}
       arquipelagoLiberado={arquipelagoLiberado}
-      rankingShown={rankingShownFor(gamification)}
-      presentationBand={platform.presentationBand}
       walls={navWallsOf(walls)}
     />
   )
 }
 
 async function TopbarChrome({ session }: { session: Session }) {
-  const { user, gamification, avatarPhotoUrl, bandLabel, presentationBand } =
-    await loadChrome(session)
-  return (
-    <MobileTopbar
-      user={user}
-      presentationBand={presentationBand}
-      gamification={gamification}
-      avatarPhotoUrl={avatarPhotoUrl}
-      parentAreaHref={parentAreaHref()}
-      bandLabel={bandLabel}
-    />
-  )
+  return <TopoDoCelular conta={await contaDoMenu(session)} />
 }
 
 /**
@@ -245,8 +223,8 @@ async function CelebrationChrome({ session }: { session: Session }) {
 
 /**
  * Shell autenticado do aluno: sessão obrigatória (qualquer conta ativa).
- * Navegação estilo Duolingo — sidebar fixa no desktop, top bar + tab bar
- * inferior no mobile (o pb-24 do main respira acima da tab bar).
+ * O menu do lado no computador; o alto e a barra de baixo no celular e no tablet em pé (o
+ * `--kids-barra` do main respira acima da barra).
  *
  * A sidebar/topbar dependem de avatar+gamificação (rede) e ficam atrás de
  * `<Suspense>`: o layout retorna o frame na hora (só com a sessão, que é local), o
@@ -302,50 +280,51 @@ export default async function AppLayout({ children }: { children: React.ReactNod
           key={`${session.id}:${session.kids?.sessionId ?? 'account'}`}
           viewerId={session.id}
         >
-          <FocusModeProvider viewerId={session.id}>
-            <div className="kids-shell-row flex flex-1">
-              <Suspense fallback={<SidebarFallback />}>
-                <SidebarChrome session={session} />
-              </Suspense>
-              <FocusModeToggle target="nav" />
-              <FocusModeToggle target="outline" />
-              <div className="flex min-w-0 flex-1 flex-col">
-                <Suspense
-                  fallback={
-                    <div className="sticky top-0 z-40 h-14 border-(--menu-2) border-b bg-(--menu) md:hidden" />
-                  }
-                >
-                  <TopbarChrome session={session} />
+          {/* Por fora do menu: as janelas da conta também têm Ouvir. */}
+          <VozDaAplicacao
+            fallbackNavegador={process.env.RAILWAY_ENVIRONMENT_NAME === 'staging'}
+            ativa={vozDoZappy}
+          >
+            <FocusModeProvider viewerId={session.id}>
+              <div className="kids-shell-row flex flex-1">
+                <Suspense fallback={<SidebarFallback />}>
+                  <SidebarChrome session={session} />
                 </Suspense>
-                <MainContainer>
-                  {/* O vocabulário da criança (fase, parte, equipe) nas telas de aula do member-shell. */}
-                  <LessonCompletionRefreshProvider key={session.id}>
-                    <PlatformFrame>
-                      <KidsLessonCopy>
-                        <PintaAccountSession audience="kids" session={session}>
-                          <VozDaAplicacao
-                            fallbackNavegador={process.env.RAILWAY_ENVIRONMENT_NAME === 'staging'}
-                            ativa={vozDoZappy}
-                          >
+                <FocusModeToggle target="nav" />
+                <FocusModeToggle target="outline" />
+                <div className="flex min-w-0 flex-1 flex-col">
+                  <Suspense
+                    fallback={
+                      <div className="sticky top-0 z-40 h-(--kids-topo) bg-(--menu) lg:hidden" />
+                    }
+                  >
+                    <TopbarChrome session={session} />
+                  </Suspense>
+                  <MainContainer>
+                    {/* O vocabulário da criança (fase, parte, equipe) nas telas de aula do member-shell. */}
+                    <LessonCompletionRefreshProvider key={session.id}>
+                      <PlatformFrame>
+                        <KidsLessonCopy>
+                          <PintaAccountSession audience="kids" session={session}>
                             {/* Os estados de espera e de falha no jeito da faixa (16/12/2026). */}
                             <EstadosDaFaixaKids>{children}</EstadosDaFaixaKids>
-                          </VozDaAplicacao>
-                        </PintaAccountSession>
-                      </KidsLessonCopy>
-                    </PlatformFrame>
-                  </LessonCompletionRefreshProvider>
-                </MainContainer>
-                {/* ⚠️ Com `<Suspense>`: a barra de abas virou Server Component (espera a posse
+                          </PintaAccountSession>
+                        </KidsLessonCopy>
+                      </PlatformFrame>
+                    </LessonCompletionRefreshProvider>
+                  </MainContainer>
+                  {/* ⚠️ Com `<Suspense>`: a barra de abas virou Server Component (espera a posse
                 das ferramentas para não oferecer porta trancada), e sem o boundary o
                 celular esperaria a ida ao gateway para ver QUALQUER menu — o oposto do
                 que o comentário acima promete. O fallback é a MESMA barra sem o dado:
                 as cinco abas aparecem na hora e só a gaveta chega depois. */}
-                <Suspense fallback={<MobileTabbar />}>
-                  <TabbarChrome />
-                </Suspense>
+                  <Suspense fallback={<BarraDoCelular />}>
+                    <TabbarChrome />
+                  </Suspense>
+                </div>
               </div>
-            </div>
-          </FocusModeProvider>
+            </FocusModeProvider>
+          </VozDaAplicacao>
         </KidsTeacherUnreadProvider>
         {/* As festas da faixa nova, das trilhas e das ferramentas — fora da chrome, sem fallback. */}
         <Suspense fallback={null}>

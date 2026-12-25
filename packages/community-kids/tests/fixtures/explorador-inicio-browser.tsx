@@ -35,7 +35,6 @@ import { AulaTrancadaDoExplorador } from '../../src/components/kids/kids-locked-
 import { ParaFazerDestaque } from '../../src/components/kids/para-fazer/para-fazer'
 import { PlatformRenovationNotice } from '../../src/components/kids/platform-renovation-notice'
 import { PlatformSupports } from '../../src/components/kids/platform-supports'
-import { UserMenu } from '../../src/components/kids/user-menu'
 import { homeModel } from '../../src/lib/home-model'
 import type { MissionView, MyCourseView, StudyCourseDetailView } from '../../src/lib/types'
 
@@ -426,24 +425,6 @@ const TELAS: Record<string, () => ReactNode> = {
     <PlatformRenovationNotice enabled profileId={VIEWER}>
       {null}
     </PlatformRenovationNotice>
-  ),
-  menu: () => (
-    <div className="mt-[34rem] w-60 bg-[#0f1a33] p-2">
-      <UserMenu
-        variant="card"
-        bandLabel="Explorador"
-        user={
-          {
-            id: VIEWER,
-            firstName: 'Lia',
-            lastName: null,
-            email: 'crianca@exemplo.test',
-            avatarUrl: null,
-            activeProfile: { id: VIEWER, name: 'Lia' },
-          } as never
-        }
-      />
-    </div>
   ),
   inicio: () => <ExploradorInicio {...inicio} />,
   primeira: () => (

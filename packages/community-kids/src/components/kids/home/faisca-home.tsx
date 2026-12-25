@@ -20,7 +20,6 @@ import { estrelasDoCurso } from '@/lib/faisca-stars'
 import type { HomeAction, HomeCreation, homeModel } from '@/lib/home-model'
 import type { MyCourseView } from '@/lib/types'
 import { brilho, casas, cenaComposta } from '../faisca/cena-art'
-import { FaiscaApoios } from '../faisca/faisca-apoios'
 import { FaiscaPedacoNaoVeio } from '../faisca/faisca-estados'
 import {
   corDa,
@@ -33,6 +32,7 @@ import {
 } from '../faisca/faisca-parts'
 import { KidsAvatar } from '../kids-avatar'
 import { KidsMascot } from '../mascot'
+import { ApoiosDaPagina } from '../moldura/apoios-da-pagina'
 import { ToolArt } from '../tool-art'
 import { FaiscaPorta } from './faisca-porta'
 
@@ -90,7 +90,7 @@ export function FaiscaHome({
           'Aprender. Criar. Meu espaço.',
           ...(model.hasReadFailure ? [UMA_PARTE_NAO_VEIO] : []),
         ]}
-        extra={<FaiscaApoios />}
+        extra={<ApoiosDaPagina />}
       />
       {liveSlot}
       {model.hasReadFailure ? <FaiscaPedacoNaoVeio titulo={UMA_PARTE_NAO_VEIO} /> : null}

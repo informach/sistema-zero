@@ -40,11 +40,10 @@
 /* As primitivas da Faísca (bloco, peça, balão, botão, Ouvir, carta, espera) moram no ui, para o
    Estúdio desenhar as mesmas peças; o faisca.css vem depois (os modificadores por faixa). */
 @import "@sistemazero/ui/faixa-faisca.css";
+@import "./moldura.css";
 @import "./faisca.css";
 @import "./faixa-aula.css";
 @import "./arquiteto.css";
-@import "./visionario.css";
-@import "./realizador.css";
 @import "./trilha.css";
 @import "./explorador-aula.css";
 @import "./explorador-bibliotecas.css";
@@ -164,16 +163,6 @@
     margin-inline-start: auto;
     flex-wrap: wrap;
     justify-content: center;
-  }
-
-  /* O menu: o ladrilho e o item seguem o ladrilho da faixa (um degrau acima). */
-  [data-sz-large-controls="true"] .kids-menu :is(.fx-ladrilho, .aq-tile) {
-    width: max(var(--fx-ladrilho, 2.75rem), 2rem);
-    height: max(var(--fx-ladrilho, 2.75rem), 2rem);
-  }
-  [data-sz-large-controls="true"] .kids-menu .fx-menu-item {
-    min-height: calc(var(--fx-ladrilho, 2.75rem) + 1rem);
-    font-size: calc(1em + 2px);
   }
 }
 
