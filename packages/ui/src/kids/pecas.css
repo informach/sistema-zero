@@ -276,14 +276,14 @@
   .kz-ouvir--apoios {
     color: var(--sz-ink);
   }
-  /* Em tela estreita os botões do alto ficam só com o desenho: primeiro o Ouvir, depois os Apoios.
+  /* Em tela estreita os botões do alto ficam só com o desenho: o Ouvir do título, depois os Apoios.
      Na faixa da resposta, o Ouvir fica ao lado da frase em vez de descer sozinho. */
   @media (width < 50rem) {
-    .kz-cabecalho__titulo > .kz-ouvir {
+    h1.kz-titulo + .kz-ouvir {
       width: var(--fx-ouvir);
       padding: 0;
     }
-    .kz-cabecalho__titulo > .kz-ouvir > .kz-ouvir__palavra {
+    h1.kz-titulo + .kz-ouvir > .kz-ouvir__palavra {
       position: absolute;
       width: 1px;
       height: 1px;
@@ -1318,6 +1318,25 @@
     .kz-destaque__arte {
       order: 0;
       height: auto;
+    }
+    .kz-destaque__arte:has(> img) {
+      container: kz-arte / size;
+    }
+  }
+  @media (40rem <= width < 64rem) {
+    .kz-destaque[data-com-arte]:has(> .kz-destaque__arte > img) {
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    }
+  }
+  /* Onde a coluna fica mais alta que larga, a capa aparece inteira, como um quadro. */
+  @container kz-arte (aspect-ratio < 1.2) {
+    .kz-destaque .kz-destaque__arte > img {
+      right: calc(var(--fx-vao) * 1.2);
+      width: calc(100% - var(--fx-vao) * 1.2);
+      height: auto;
+      margin-block: auto;
+      border-radius: var(--fx-raio);
+      aspect-ratio: 16 / 9;
     }
   }
   [data-band="faisca"] .kz-destaque__texto {

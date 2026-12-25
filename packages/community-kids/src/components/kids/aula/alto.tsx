@@ -127,15 +127,16 @@ export function AltoDaAula({
       {faisca ? (
         <Estrelas acesas={estrelas} lado="min(calc(var(--fx-ladrilho) * 0.8), 7.5vw)" />
       ) : null}
+      {/* Na tela estreita os números cedem o lugar às ações, como no alto das páginas. */}
       {moedas !== null && !faisca && !jovem ? (
-        <span className="kz-numero max-sm:hidden" data-de="moedas">
+        <span className="kz-numero max-lg:hidden" data-de="moedas">
           <Coins strokeWidth={2.6} aria-hidden />
           {moedas}
           <span className="sr-only"> moedas</span>
         </span>
       ) : null}
       {faixa === 'arquiteto' ? (
-        <b className="flex-none text-(--sz-action) max-sm:hidden">
+        <b className="flex-none text-(--sz-action) max-lg:hidden">
           +{XP_SOURCE_VALUES.aula} XP<span className="sr-only"> ao concluir esta aula</span>
         </b>
       ) : null}
