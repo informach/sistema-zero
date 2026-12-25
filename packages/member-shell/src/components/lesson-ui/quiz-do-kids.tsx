@@ -1,6 +1,6 @@
 'use client'
 
-import { falaDaExplicacaoDoQuiz } from '@sistemazero/core/learning/scene'
+import { falaDaExplicacaoDoQuiz, letraDaAlternativa } from '@sistemazero/core/learning/scene'
 import {
   Botao,
   Cartao,
@@ -13,7 +13,7 @@ import {
   ZappyDaCasa,
 } from '@sistemazero/ui/kids'
 import { Check, Clock, List, Play, RotateCcw, Target, Zap } from 'lucide-react'
-import type { ReactNode } from 'react'
+import { type KeyboardEvent, type ReactNode, useRef } from 'react'
 import { badgeInfo, isStreakBadge } from '../../lib/badge-info'
 import { renderInline, renderMarkdown } from '../../lib/markdown'
 import { acertosDaMeta, acertosDaNota, contaPorAcertos } from '../../lib/meta-do-quiz'
@@ -118,7 +118,16 @@ export function AberturaDoQuiz({
 }
 
 /** Um pedaço por pergunta, com a de agora em azul. */
-export function ContagemDoQuiz({ passo, total }: { passo: number; total: number }) {
+export function ContagemDoQuiz({
+  passo,
+  total,
+  jeito,
+}: {
+  passo: number
+  total: number
+  /** Como responder, em poucas palavras. Não cabe no celular. */
+  jeito?: string
+}) {
   return (
     <div className="kz-quiz-contagem">
       <ol aria-hidden>
@@ -132,7 +141,118 @@ export function ContagemDoQuiz({ passo, total }: { passo: number; total: number 
       </ol>
       <span className="kz-apoio">
         Pergunta {passo + 1} de {total}
+        {jeito ? <span className="max-sm:hidden"> · {jeito}</span> : null}
       </span>
+    </div>
+  )
+}
+
+export interface AlternativaDoQuiz {
+  id: string
+  texto: ReactNode
+  figura?: { src: string; alt: string } | null
+  /** Depois de conferir: a certa ganha contorno verde e a que a pessoa marcou, laranja. */
+  resposta?: 'certa' | 'quase'
+}
+
+/** Uma embaixo da outra ou, quando têm figura, em cartões grandes. As setas do teclado escolhem. */
+export function AlternativasDoQuiz({
+  rotulo,
+  rotuloEm,
+  opcoes,
+  escolhida,
+  desligadas,
+  onEscolher,
+}: {
+  rotulo?: string
+  /** O `id` da pergunta, quando ela está escrita na tela. */
+  rotuloEm?: string
+  opcoes: readonly AlternativaDoQuiz[]
+  escolhida: string | null | undefined
+  desligadas: boolean
+  onEscolher: (id: string) => void
+}) {
+  const grupo = useRef<HTMLDivElement>(null)
+  const marcada = Math.max(
+    opcoes.findIndex(({ id }) => id === escolhida),
+    0,
+  )
+  const comFigura = opcoes.some(({ figura }) => figura)
+  function aoTeclar(evento: KeyboardEvent) {
+    const total = opcoes.length
+    const vai: Record<string, number> = {
+      ArrowDown: (marcada + 1) % total,
+      ArrowRight: (marcada + 1) % total,
+      ArrowUp: (marcada + total - 1) % total,
+      ArrowLeft: (marcada + total - 1) % total,
+      Home: 0,
+      End: total - 1,
+    }
+    const proxima = vai[evento.key]
+    const opcao = proxima === undefined ? undefined : opcoes[proxima]
+    if (desligadas || proxima === undefined || !opcao) return
+    evento.preventDefault()
+    onEscolher(opcao.id)
+    grupo.current?.querySelectorAll<HTMLButtonElement>('[role="radio"]')[proxima]?.focus()
+  }
+  return (
+    <div
+      ref={grupo}
+      role="radiogroup"
+      aria-label={rotulo}
+      aria-labelledby={rotuloEm}
+      aria-disabled={desligadas}
+      data-colunas={comFigura ? opcoes.length : undefined}
+      className={comFigura ? 'kz-escolhas kz-escolhas--foto' : 'kz-escolhas'}
+      onKeyDown={aoTeclar}
+    >
+      {opcoes.map(({ id, texto, figura, resposta }, i) => {
+        const sinal = resposta ? (
+          <Ladrilho
+            icone={resposta === 'certa' ? Check : RotateCcw}
+            cor={resposta === 'certa' ? 'verde' : 'laranja'}
+          />
+        ) : (
+          <span className="kz-letra">{letraDaAlternativa(i)}</span>
+        )
+        return (
+          <button
+            key={id}
+            type="button"
+            role="radio"
+            aria-checked={id === escolhida}
+            aria-disabled={desligadas}
+            tabIndex={i === marcada ? 0 : -1}
+            data-resposta={resposta}
+            data-figura={figura ? true : undefined}
+            className="kz-carta kz-escolha kz-escolha--resposta"
+            onClick={() => {
+              if (!desligadas) onEscolher(id)
+            }}
+          >
+            {comFigura ? (
+              <>
+                {figura ? (
+                  <Foto src={figura.src} alt={figura.alt} className="aspect-video" />
+                ) : null}
+                <span className="kz-escolha__pe">
+                  {sinal}
+                  <span>{texto}</span>
+                </span>
+              </>
+            ) : (
+              <>
+                {sinal}
+                {/* `plainLinks` em quem escreve o texto: um link não cabe dentro do botão. */}
+                <span className="flex-1 [&_img]:my-1 [&_img]:max-h-40 [&_img]:rounded-lg [&_img]:align-middle">
+                  {texto}
+                </span>
+                {!resposta && id === escolhida ? <Desenho icone={Check} traco={3} /> : null}
+              </>
+            )}
+          </button>
+        )
+      })}
     </div>
   )
 }

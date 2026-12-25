@@ -538,6 +538,57 @@
   .kz-quiz-contagem li[data-estado="agora"] {
     background: var(--kz-azul);
   }
+  /* A previsão: a cena de um lado e a pergunta do outro. */
+  .kz-quiz-previsao {
+    display: grid;
+    gap: calc(var(--fx-vao) * 0.8);
+    font-size: var(--fx-texto);
+  }
+  .kz-quiz-previsao__lados {
+    display: grid;
+    align-items: center;
+    gap: calc(var(--fx-vao) * 0.8);
+  }
+  .kz-quiz-previsao__lados > * {
+    min-width: 0;
+  }
+  .kz-quiz-previsao__cena {
+    display: grid;
+    gap: 0.5em;
+    padding: calc(var(--fx-vao) * 0.5);
+  }
+  .kz-quiz-previsao__pergunta {
+    display: grid;
+    gap: calc(var(--fx-vao) * 0.6);
+  }
+  @media (width >= 64rem) {
+    .kz-quiz-previsao__lados {
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
+    }
+  }
+  /* "Você achou" ao lado de "Aconteceu". */
+  .kz-quiz-par {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.6em;
+    margin: 0;
+  }
+  .kz-quiz-par > div {
+    padding: 0.6em 0.8em;
+    border-radius: var(--fx-raio);
+    background: var(--kz-quase-suave);
+    color: var(--kz-quase-texto);
+  }
+  .kz-quiz-par > [data-certa] {
+    background: var(--kz-certo-suave);
+    color: var(--kz-certo-texto);
+  }
+  .kz-quiz-par dt {
+    color: inherit;
+  }
+  .kz-quiz-par dd {
+    margin: 0;
+  }
   .kz-quiz-alto {
     display: flex;
     flex-wrap: wrap;
@@ -869,7 +920,21 @@
     background: var(--kz-quase-suave);
     color: var(--kz-quase-texto);
   }
-  .kz-escolha:disabled {
+  /* No quiz a resposta fica no contorno: verde na certa, laranja na que a pessoa marcou. */
+  .kz-escolha--resposta[data-resposta] {
+    --kz-cor: var(--kz-laranja);
+    --kz-degrau: var(--kz-laranja-degrau);
+    background: var(--sz-card);
+    box-shadow:
+      0 0 0 calc(var(--fx-contorno) + 2px) var(--kz-cor),
+      0 var(--fx-relevo) 0 calc(var(--fx-contorno) + 2px) var(--kz-degrau);
+    color: var(--sz-ink);
+  }
+  .kz-escolha--resposta[data-resposta="certa"] {
+    --kz-cor: var(--kz-verde);
+    --kz-degrau: var(--kz-verde-degrau);
+  }
+  .kz-escolha:is(:disabled, [aria-disabled="true"]) {
     cursor: default;
   }
   /* Cartões grandes, com a figura em cima, até o Explorador. */
@@ -964,6 +1029,36 @@
   @media (width >= 60rem) {
     .kz-escolhas--foto[data-colunas="5"] {
       grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+  }
+
+  /* As respostas do quiz com figura: a letra e a palavra embaixo ou, no celular, ao lado. */
+  .kz-escolhas--foto .kz-escolha--resposta {
+    font-weight: 900;
+    font-size: var(--fx-letra);
+  }
+  .kz-escolhas--foto .kz-escolha--resposta .kz-ladrilho {
+    position: static;
+  }
+  .kz-escolha__pe {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    gap: calc(var(--fx-icone) * 0.6);
+    min-width: 0;
+  }
+  @media (width < 40rem) {
+    .kz-escolhas--foto .kz-escolha--resposta {
+      flex-direction: row;
+      align-items: center;
+    }
+    .kz-escolhas--foto .kz-escolha--resposta > .kz-foto {
+      flex: none;
+      width: 42%;
+    }
+    .kz-escolha__pe {
+      justify-content: start;
     }
   }
 
@@ -3767,6 +3862,12 @@
   }
   :is([data-band="faisca"], [data-band="explorador"]) .kz-resposta__porque {
     display: none;
+  }
+  @media (width < 40rem) {
+    .kz-resposta > :is(.kz-botao, .kz-acoes),
+    .kz-resposta > .kz-acoes > .kz-botao {
+      flex: 1 1 100%;
+    }
   }
 
   /* ── Barra do mapa e do jogo ── */

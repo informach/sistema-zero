@@ -1208,7 +1208,7 @@ Desenho completo: `docs/voz-do-zappy.md`, "A voz do Zappy na plataforma".
 - Provas: `tests/lesson-visuals.test.tsx`, `tests/prediction-quiz-explorador.test.tsx` e, no navegador,
   `community-kids/e2e-scenes/quiz-explorador.spec.ts`.
 
-## A previsão da aula no jeito do Explorador e a Cena Viva no quiz (11/12/2026)
+## A previsão da aula e a Cena Viva no quiz (11/12/2026)
 
 - **Cena `cena-viva`** no `PredictionQuiz`: `quiz-cena-viva-scene.tsx` (`CenaVivaQuizScene`) desenha o
   palco PARADO que o autor montou (`question.predictionStage`, régua no core
@@ -1216,13 +1216,13 @@ Desenho completo: `docs/voz-do-zappy.md`, "A voz do Zappy na plataforma".
   medidas do palco 2D (`palcoDaPrevisaoDataUrl`, `descricaoDoPalco` para o `alt`). Não anima: o
   palco é o mesmo antes e depois da correção ("Antes de rodar"). Palco torto cai num texto, sem
   derrubar a aula. O admin usa as mesmas funções na prévia do editor.
-- **Jeito do Explorador** (`creatorBandVisual(player.creatorBand) === 'explorador'`, só aqui): a
-  pergunta com o `ZappyOuvirButton` (MP3 do dicionário → rota da plataforma → voz do aparelho) no
-  lugar do balão, as alternativas em grade de cartões (`lib/figura-da-alternativa.ts`: a primeira
-  imagem `![alt](url)` da alternativa vira a figura do cartão) e o retorno "Você achou… /
-  Aconteceu…" em faixa verde/amarela (`data-sz-previsao-retorno`). A correção, o rascunho e o que
-  vai ao servidor são os mesmos; as outras faixas não mudam. CSS do tamanho em
-  `community-kids/src/app/faixa-aula.css` (`[data-sz-previsao]`).
+- **No Kids** (`usePecasDoKids()`, nas sete faixas, 25/12/2026) a tela é a `lesson-ui/previsao-do-kids.tsx`,
+  com as peças do design system: a cena ao lado da pergunta no balão, as alternativas (`AlternativasDoQuiz`,
+  a mesma do quiz da aula: lista com a letra ou, com figura, cartões grandes; `lib/figura-da-alternativa.ts`
+  tira a primeira imagem da alternativa), "Você achou / Aconteceu" e a resposta no pé da aula
+  (`atividade/resposta-no-pe.tsx`, a mesma faixa da verificação do projeto). A correção, o rascunho e o que
+  vai ao servidor ficam no `prediction-quiz.tsx`, que também guarda a tela de fora do Kids (Família e prévia
+  do admin). A cena de cada pergunta e os textos em volta dela moram em `quiz-cena-da-pergunta.tsx`.
 - Teste: `tests/prediction-quiz-explorador.test.tsx`.
 
 ## A Cena Viva na faixa: Faísca e Explorador (C7b-a, 07/12/2026)
