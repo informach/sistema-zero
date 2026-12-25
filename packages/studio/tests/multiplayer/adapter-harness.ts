@@ -24,6 +24,11 @@ import { createGame3dAdapter } from '../../src/official-extensions/multiplayer/a
 import { createGame3dAdvancedAdapter } from '../../src/official-extensions/multiplayer/adapters/game3dAdvanced'
 import { GAME_3D_ADVANCED_PRESENTATION } from '../../src/official-extensions/multiplayer/adapters/game3dAdvancedPresentation'
 import { GAME_3D_PRESENTATION } from '../../src/official-extensions/multiplayer/adapters/game3dPresentation'
+import { createPythonPgzeroAdapter } from '../../src/official-extensions/multiplayer/adapters/pythonPgzero'
+import { createPythonPygameAdapter } from '../../src/official-extensions/multiplayer/adapters/pythonPygame'
+import { createPythonRaylib2dAdapter } from '../../src/official-extensions/multiplayer/adapters/pythonRaylib2d'
+import { createPythonRaylib3dAdapter } from '../../src/official-extensions/multiplayer/adapters/pythonRaylib3d'
+import { createPythonTurtleAdapter } from '../../src/official-extensions/multiplayer/adapters/pythonTurtle'
 import { createWorld3dAdapter } from '../../src/official-extensions/multiplayer/adapters/world3d'
 import { WORLD_3D_PRESENTATION } from '../../src/official-extensions/multiplayer/adapters/world3dPresentation'
 import { qualifiedKernel } from '../../src/official-extensions/multiplayer/simulator/__tests__/kernel'
@@ -43,6 +48,7 @@ import {
   runAdapterVerification,
 } from './harness-core'
 import { prepareProTarget } from './proTarget'
+import { isPythonFamilyEngine, pythonEnvironment } from './pythonHarness'
 import { verifyWebExport } from './webExportTarget'
 import { createWorldPresentation } from './world3dPresentation'
 
@@ -58,6 +64,14 @@ export const OFFICIAL_ADAPTERS: Partial<Record<EngineId, AdapterUnderTest['creat
   'game-3d-advanced': (bridge) =>
     createGame3dAdvancedAdapter(bridgeForEngine(bridge, 'game-3d-advanced')),
   'world-3d': (bridge) => createWorld3dAdapter(bridgeForEngine(bridge, 'world-3d')),
+  // Os cinco motores Python (MP-39 a MP-43): a mesma base de réplicas, cada um com a sua ponte.
+  'python-turtle': (bridge) => createPythonTurtleAdapter(bridgeForEngine(bridge, 'python-turtle')),
+  'python-pgzero': (bridge) => createPythonPgzeroAdapter(bridgeForEngine(bridge, 'python-pgzero')),
+  'python-pygame': (bridge) => createPythonPygameAdapter(bridgeForEngine(bridge, 'python-pygame')),
+  'python-raylib-2d': (bridge) =>
+    createPythonRaylib2dAdapter(bridgeForEngine(bridge, 'python-raylib-2d')),
+  'python-raylib-3d': (bridge) =>
+    createPythonRaylib3dAdapter(bridgeForEngine(bridge, 'python-raylib-3d')),
 }
 
 const studio = resolve(import.meta.dir, '../..')
@@ -196,10 +210,12 @@ export async function verifyAdapter(
     mode,
     target,
     adapter: create ? { name: 'official', create } : null,
-    environment: await bunEnvironment(
-      engineId in RUNTIMES ? (engineId as FamilyEngine) : 'game-2d',
-      target === 'pro' && engineId in RUNTIMES ? 'pro' : 'browser',
-    ),
+    environment: isPythonFamilyEngine(engineId)
+      ? await pythonEnvironment(engineId)
+      : await bunEnvironment(
+          engineId in RUNTIMES ? (engineId as FamilyEngine) : 'game-2d',
+          target === 'pro' && engineId in RUNTIMES ? 'pro' : 'browser',
+        ),
     scenarios: options.scenarios,
   })
 }

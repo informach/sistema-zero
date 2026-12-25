@@ -218,6 +218,13 @@
       "when": 1798159749099,
       "tag": "0030_autor_tipado_e_convidado",
       "breakpoints": true
+    },
+    {
+      "idx": 31,
+      "version": "7",
+      "when": 1798173830827,
+      "tag": "0031_diario_cauda_no_banco",
+      "breakpoints": true
     }
   ]
 }

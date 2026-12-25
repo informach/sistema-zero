@@ -1,3 +1,4 @@
+import type { RoomRuntimeStore } from '../../src/application/rooms/room-runtime.store'
 import type { CheckpointBlobStore } from '../../src/domain/ports/checkpoint-blob-store.port'
 
 /**
@@ -29,5 +30,25 @@ export class FlakyBlobs implements CheckpointBlobStore {
   async delete(key: string): Promise<void> {
     if (this.down) this.#refuse()
     await this.inner.delete(key)
+  }
+
+  /**
+   * MP-58: a cauda do diário mora no banco (`appendJournal`), não no armazenamento. Para o teste
+   * derrubar "o diário" como antes, a gravação da cauda também falha enquanto `down`: é a mesma
+   * falha de durabilidade (o checkpoint no armazenamento e a cauda no banco fora juntos).
+   */
+  journal(store: RoomRuntimeStore): RoomRuntimeStore {
+    return new Proxy(store, {
+      get: (target, property, receiver) => {
+        const value = Reflect.get(target, property, receiver)
+        if (typeof value !== 'function') return value
+        // Sempre no objeto de verdade: os campos privados do store não existem no Proxy.
+        if (property !== 'appendJournal') return value.bind(target)
+        return async (...args: unknown[]) => {
+          if (this.down) this.#refuse()
+          return value.apply(target, args)
+        }
+      },
+    })
   }
 }

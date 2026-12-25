@@ -18,6 +18,8 @@ Aplicam-se todas as restrições do plano principal. Cada motor depende de MP-08
 
 Todos produzem Adapter do contrato comum mais um bridge tipado com seu módulo fornecido. `verifyAdapter` é o harness do MP-33, não um teste substituído por import bem-sucedido. O alvo browser é concluído aqui; os mesmos cenários nativos são obrigatórios no MP-49 para os cinco motores.
 
+**Passo 3 (25/12/2026):** os cinco adaptadores Python passam no harness comum (`verifyAdapter` nos três modos, alvo `browser`, com a ponte e a camada reais) e estão no `adapter-support.json`; os ensaios de navegador entraram no CI (job `multiplayer-python-browser`). Falta a reconexão online: o ensaio de queda da borda achou um defeito no Turtle. Recibo: [PASSO3-PYTHON-20261224](../../../qa/multiplayer/PASSO3-PYTHON-20261224.md).
+
 ## MP-39 · Turtle
 
 **Estado:** componente local incorporado na frente principal em `46fb84d3f`, após a [revisão de integração de 04/12/2026](../../../qa/multiplayer/MP-39-revisao-integracao-20261204.md). Além das sete correções da entrega, a revisão corrigiu reentrada no descarte, tuplas de pontos mutáveis na inspeção e sobreposição dos nomes. A rodada isolada passou 180 testes em 19 arquivos (104 do Turtle/canal/ciclos, 76 do simulador), tipos completos do Estúdio e do cliente, seis conferências de geração e quatro casos do Chromium com Pyodide real, incluindo cem ciclos. O limite de 32 pontos pertence à fixture de regras. **A MP-39 continua aberta:** faltam MP-22, registro no runner comum, SDK, servidor, prévias reais, Firefox/WebKit, gate permanente, nova distribuição do runtime e aceite integrado; execução nativa na MP-49.

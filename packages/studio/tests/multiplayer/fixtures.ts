@@ -33,6 +33,34 @@ const PASS_ACTION = {
   effects: [{ kind: 'turn', player: { kind: 'literal', value: { kind: 'player-ref', slot: 2 } } }],
 }
 
+/**
+ * Valores `choice` pelo canal de ações (MP-33): a pessoa escolhe uma das quatro cores do herói dela.
+ * O campo é público, então todas as telas veem a escolha confirmada.
+ */
+const CHOICE_OPTIONS = [0, 1, 2, 3].map((id) => ({ id, label: `Cor ${id + 1}` }))
+const CHOOSE_ACTION = {
+  id: 'escolher',
+  trigger: 'input',
+  allowedRoles: ['player'],
+  phaseIds: [],
+  arguments: [{ id: 'cor', valueType: { kind: 'choice', options: CHOICE_OPTIONS } }],
+  condition: { kind: 'literal', value: true },
+  effects: [
+    {
+      kind: 'set-entity',
+      target: { kind: 'actor', definitionId: 'hero' },
+      fieldId: 'escolha',
+      value: { kind: 'argument', argumentId: 'cor' },
+    },
+  ],
+}
+const CHOICE_FIELD = {
+  id: 'escolha',
+  scope: 'public',
+  valueType: { kind: 'choice', options: CHOICE_OPTIONS },
+  initialValue: { kind: 'choice', id: 0 },
+}
+
 const phase = (id: string, mode: string, next: string | null, untilTick: number | null) => ({
   id,
   mode,
@@ -61,7 +89,12 @@ export type FamilyEngine =
 
 export function familyRules(variant: RulesVariant, engine: FamilyEngine = 'game-2d'): Json {
   const base = structuredClone(race2d) as Json
-  const actions = [...(base.actions as Json[])]
+  const actions = [...(base.actions as Json[]), CHOOSE_ACTION]
+  base.entities = (base.entities as Json[]).map((entity) =>
+    entity.id === 'hero'
+      ? { ...entity, fields: [...(entity.fields as Json[]), CHOICE_FIELD] }
+      : entity,
+  )
   if (variant === 'hybrid') {
     base.mode = 'competitive-action'
     base.enabledModes = ['cooperative', 'turn-based', 'competitive-action']

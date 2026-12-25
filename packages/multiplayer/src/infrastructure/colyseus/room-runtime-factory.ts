@@ -29,6 +29,8 @@ export interface RoomRuntime {
   durability: RoomDurability
   /** A sala voltou por retomada (6.5): os jogadores reconectam com admissão nova. */
   recovered: boolean
+  /** MP-58: a dimensão do jogo (o orçamento de CPU por tick é 2 ms no 2D e 5 ms no 3D). */
+  dimension: '2d' | '3d'
   /**
    * O processo do kernel desta sala caiu. `culprit`: a rodada desta sala era a que estava em voo
    * (travou ou derrubou o processo); senão, a sala é vizinha e pode retomar (`restoreKernel`).
@@ -209,6 +211,7 @@ export class RoomRuntimeFactory {
       authority: authorityFor(),
       durability,
       recovered,
+      dimension: (rules as { dimension?: unknown }).dimension === '3d' ? '3d' : '2d',
       onKernelLost: (listener) => kernels.onLost(listener),
       async restoreKernel() {
         if (!recovery || !durability.durable) throw new RoomRefusal('RECOVERY_FAILED')

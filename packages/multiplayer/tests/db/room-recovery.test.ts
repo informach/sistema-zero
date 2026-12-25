@@ -356,3 +356,94 @@ dbTest(
   },
   60_000,
 )
+
+dbTest(
+  'MP-58: a cauda do diário mora no banco, volta na leitura e a compactação não procura objeto dela',
+  async () => {
+    const { rig, a, roomId } = await setup({ isolatedDatabase: true })
+    const dir = await mkdtemp(join(tmpdir(), 'mp-cauda-'))
+    const objects = new FileCheckpointStore(dir)
+    const deleted: string[] = []
+    const blobs = {
+      put: (key: string, bytes: Uint8Array) => objects.put(key, bytes),
+      get: (key: string) => objects.get(key),
+      list: (prefix: string, limit: number) => objects.list(prefix, limit),
+      delete: async (key: string) => {
+        deleted.push(key)
+        await objects.delete(key)
+      },
+    }
+    try {
+      const retention = new JournalRetentionService({ db: rig.db.orm, blobs, clock: rig.clock.now })
+      const prefix = `rooms/${roomId}/g1`
+      // Cada lote da cauda leva os bytes cifrados na linha (o tamanho guardado tem de bater).
+      const tail = (first: number, last: number) => {
+        const inline = new Uint8Array(randomBytes(24))
+        return {
+          ...blob(),
+          blobRef: `${prefix}/journal/${first}-${last}`,
+          storedBytes: inline.byteLength,
+          inline,
+        }
+      }
+      // O tamanho da cauda é conferido no banco: bytes a menos não entram.
+      const wrong = { ...tail(1, 2), storedBytes: 99 }
+      expect(
+        await sqlRejection(
+          a.appendJournal({
+            roomId,
+            generation: 1,
+            firstSeq: 1,
+            lastSeq: 2,
+            blob: wrong,
+            commands: [],
+          }),
+        ),
+      ).toEqual({ code: '23514', constraint: 'room_input_inline_size' })
+      const written = new Map<string, Uint8Array>()
+      for (const [first, last] of [
+        [1, 2],
+        [3, 4],
+        [5, 6],
+        [7, 8],
+      ] as const) {
+        const row = tail(first, last)
+        written.set(row.blobRef, row.inline)
+        await a.appendJournal({
+          roomId,
+          generation: 1,
+          firstSeq: first,
+          lastSeq: last,
+          blob: row,
+          commands: [],
+        })
+        if (last < 8) {
+          // Só o checkpoint vira objeto no armazenamento.
+          const key = `${prefix}/checkpoint/${last}`
+          await blobs.put(key, new Uint8Array([last]))
+          await a.recordCheckpoint({
+            roomId,
+            generation: 1,
+            seq: last,
+            blob: { ...blob(), blobRef: key },
+          })
+        }
+      }
+      // A retomada lê a cauda da própria linha, byte a byte.
+      const rows = await a.journalRows(roomId)
+      expect(rows.batches.map((batch) => [batch.lastSeq, batch.inline])).toEqual([
+        [8, written.get(`${prefix}/journal/7-8`)!],
+      ])
+      // Compactar: saem o checkpoint 2 e os lotes até o 4; só o objeto do checkpoint é apagado.
+      expect(await retention.compactRoom(roomId)).toBe(true)
+      expect(deleted).toEqual([`${prefix}/checkpoint/2`])
+      const left = await rig.db.sql<{ last: number }[]>`
+        select last_tick::integer as last from multiplayer.room_input_batches
+        where room_id=${roomId} order by last_tick`
+      expect(left.map((row) => row.last)).toEqual([6, 8])
+    } finally {
+      await rm(dir, { recursive: true, force: true })
+    }
+  },
+  30_000,
+)
