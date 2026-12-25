@@ -1,6 +1,6 @@
-import { usePecasDoKids } from '@sistemazero/ui/kids'
 import type { JSX, ReactNode } from 'react'
 import { Button } from './Button'
+import { BotaoDeDesistir, PeDaJanela } from './formulario'
 import { Modal } from './Modal'
 
 export interface ConfirmDialogProps {
@@ -8,7 +8,8 @@ export interface ConfirmDialogProps {
   title: string
   children: ReactNode
   confirmLabel: string
-  cancelLabel: string
+  /** Sem ele: "Agora não" no Kids e "Cancelar" nos outros apps. */
+  cancelLabel?: string
   onConfirm: () => void | Promise<void>
   onCancel: () => void
   danger?: boolean
@@ -26,10 +27,8 @@ export function ConfirmDialog({
   danger,
   busy,
 }: ConfirmDialogProps): JSX.Element | null {
-  const kids = usePecasDoKids()
   const principal = (
     <Button
-      key="principal"
       variant={danger ? 'danger' : 'primary'}
       size="sm"
       onClick={() => void onConfirm()}
@@ -39,9 +38,9 @@ export function ConfirmDialog({
     </Button>
   )
   const outra = (
-    <Button key="outra" variant="ghost" size="sm" onClick={onCancel} disabled={busy}>
+    <BotaoDeDesistir onClick={onCancel} disabled={busy}>
       {cancelLabel}
-    </Button>
+    </BotaoDeDesistir>
   )
   return (
     <Modal
@@ -49,7 +48,7 @@ export function ConfirmDialog({
       onClose={busy ? () => undefined : onCancel}
       title={title}
       kids={{ largura: 'comum', presa: busy }}
-      footer={kids ? [principal, outra] : [outra, principal]}
+      footer={<PeDaJanela principal={principal} outra={outra} />}
     >
       {children}
     </Modal>

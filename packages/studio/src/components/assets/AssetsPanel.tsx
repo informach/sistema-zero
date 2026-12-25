@@ -1307,7 +1307,6 @@ export function AssetsPanel({
             : 'Excluir do projeto?'
         }
         confirmLabel="Excluir"
-        cancelLabel="Cancelar"
         danger
         busy={deleting}
         onCancel={() => setPendingDeletion(null)}

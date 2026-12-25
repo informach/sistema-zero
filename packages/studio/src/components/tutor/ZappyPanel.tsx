@@ -4,7 +4,7 @@ import { Send, ThumbsDown, ThumbsUp } from 'lucide-react'
 import type { FormEvent, JSX } from 'react'
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { cn } from '#ui'
+import { Abrindo, cn } from '#ui'
 import { isPythonProject } from '../../core/editableProject'
 import { ProAssistanceSummaryTooLarge } from '../../core/proAssistance'
 import { useDiagnosticsStore } from '../../state/diagnosticsStore'
@@ -853,11 +853,7 @@ export function ZappyPanel({
             />
           </>
         )}
-        {loading ? (
-          <p className={kids ? cara('espera') : 'text-center text-sz-fg-mute text-sm'}>
-            Carregando conversa…
-          </p>
-        ) : null}
+        {loading ? <Abrindo>Carregando conversa…</Abrindo> : null}
         {!loading && messages.length === 0 ? (
           <div className={cara('ola')}>
             <p>Oi! {studioTutorContextHint(project.kind === 'pro' ? 'pro' : 'classic')}</p>

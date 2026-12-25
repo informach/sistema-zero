@@ -1,7 +1,8 @@
+import { Download } from 'lucide-react'
 import type { JSX } from 'react'
 import { useEffect, useRef, useState } from 'react'
 import type { Translator } from '#core'
-import { Button, Modal } from '#ui'
+import { BotaoDeDesistir, Button, CaixinhaDaJanela, Modal, NotaDaJanela, PeDaJanela } from '#ui'
 import type { ExportStep } from '../../export'
 import { triggerDownload } from '../../export/download'
 import { prepareWebDownload } from '../../export/webDownload'
@@ -101,38 +102,39 @@ export function ExportDialog({
   }
 
   const footer = (
-    <>
-      <Button
-        variant="ghost"
-        size="sm"
-        onClick={() => {
-          operation.current?.abort()
-          onClose()
-        }}
-      >
-        {t('export.cancel')}
-      </Button>
-      <Button
-        variant="primary"
-        size="sm"
-        onClick={() => void handleExport()}
-        disabled={
-          working ||
-          !project ||
-          pythonMultiplayer ||
-          (isPython && !environment?.resolvePythonWebExport)
-        }
-      >
-        {working ? (
-          <span className="flex items-center gap-1.5">
-            <Spinner className="h-3.5 w-3.5" />
-            {label}
-          </span>
-        ) : (
-          t('export.action')
-        )}
-      </Button>
-    </>
+    <PeDaJanela
+      outra={
+        <BotaoDeDesistir
+          onClick={() => {
+            operation.current?.abort()
+            onClose()
+          }}
+        />
+      }
+      principal={
+        <Button
+          variant="primary"
+          size="sm"
+          icone={Download}
+          onClick={() => void handleExport()}
+          disabled={
+            working ||
+            !project ||
+            pythonMultiplayer ||
+            (isPython && !environment?.resolvePythonWebExport)
+          }
+        >
+          {working ? (
+            <span className="flex items-center gap-1.5">
+              <Spinner className="h-3.5 w-3.5" />
+              {label}
+            </span>
+          ) : (
+            t('export.action')
+          )}
+        </Button>
+      }
+    />
   )
 
   return (
@@ -141,6 +143,7 @@ export function ExportDialog({
       // Trava o fechamento (Escape/clique fora) enquanto exporta.
       onClose={working ? () => {} : onClose}
       title={t(isPython ? 'export.pythonTitle' : 'export.title')}
+      kids={{ largura: 'comum', presa: working }}
       footer={footer}
     >
       <p className="mb-3">{isPython ? t('export.pythonDescription') : t('export.description')}</p>
@@ -153,27 +156,21 @@ export function ExportDialog({
       ) : isPro ? (
         <p className="text-sz-fg-soft">{t('export.proNote')}</p>
       ) : (
-        <label className="flex items-center gap-2 text-sz-fg">
-          <input
-            type="checkbox"
-            name="minify-export"
-            checked={minify}
-            onChange={(e) => setMinify(e.target.checked)}
-            disabled={working}
-          />
+        <CaixinhaDaJanela
+          name="minify-export"
+          checked={minify}
+          onChange={(e) => setMinify(e.target.checked)}
+          disabled={working}
+        >
           {t('export.minify')}
-        </label>
+        </CaixinhaDaJanela>
       )}
       {hasMultiplayer && (
         <p className="mt-3 text-sz-fg-soft" data-sz-export-multiplayer="">
           {t(pythonMultiplayer ? 'export.pythonMultiplayer' : 'export.multiplayerNote')}
         </p>
       )}
-      {error && (
-        <p className="mt-3 text-sz-error" role="alert">
-          {t('export.error', { reason: error })}
-        </p>
-      )}
+      {error && <NotaDaJanela tom="falha">{t('export.error', { reason: error })}</NotaDaJanela>}
       {warnings.length > 0 && (
         <div className="mt-3" role="status">
           <p className="mb-1 font-medium text-sz-fg">O arquivo foi baixado, mas fique atento:</p>

@@ -853,15 +853,7 @@ export function Topbar({
         open={Boolean(downloadNotice)}
         title={downloadNotice?.error ? t('topbar.downloadFailed') : t('topbar.downloadWarnings')}
         onClose={() => setDownloadNotice(null)}
-        footer={
-          <button
-            type="button"
-            className="min-h-10 rounded border border-sz-border px-3"
-            onClick={() => setDownloadNotice(null)}
-          >
-            {t('topbar.closeDownloadNotice')}
-          </button>
-        }
+        closeLabel={t('topbar.closeDownloadNotice')}
       >
         <ul className="list-disc space-y-2 pl-4" role={downloadNotice?.error ? 'alert' : 'status'}>
           {downloadNotice?.messages.map((message) => (
@@ -895,7 +887,6 @@ export function Topbar({
         open={showConvert}
         title={t('convert.title')}
         confirmLabel={converting ? t('convert.working') : t('convert.confirm')}
-        cancelLabel={t('convert.cancel')}
         busy={converting}
         onCancel={() => setShowConvert(false)}
         onConfirm={handleConvert}

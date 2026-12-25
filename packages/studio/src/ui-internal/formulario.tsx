@@ -1,5 +1,6 @@
 import { AvisoDeFalha, Caixinha, Campo, usePecasDoKids } from '@sistemazero/ui/kids'
 import { type ComponentPropsWithRef, type JSX, type ReactNode, useId } from 'react'
+import { Button, type ButtonProps } from './Button'
 import { cn } from './cn'
 
 /**
@@ -57,6 +58,29 @@ export function CampoDaJanela({ rotulo, nota, conta, ...resto }: PropsDoCampo): 
         />
       )}
       {conta ? <span className="text-sz-fg-mute text-xs">{conta}</span> : null}
+    </div>
+  )
+}
+
+/** Escolher um nome numa lista comprida: a pasta, o arquivo. É a lista do aparelho. */
+export function ListaDaJanela({
+  rotulo,
+  children,
+  ...resto
+}: { rotulo: string; children: ReactNode } & Omit<
+  ComponentPropsWithRef<'select'>,
+  'id' | 'children' | 'className'
+>): JSX.Element {
+  const id = useId()
+  const kids = usePecasDoKids()
+  return (
+    <div className={kids ? 'kz-campo' : undefined}>
+      <label htmlFor={id} className={kids ? undefined : cn('mb-1', ROTULO)}>
+        {rotulo}
+      </label>
+      <select id={id} {...resto} className={kids ? 'kz-campo__caixa' : CAIXA}>
+        {children}
+      </select>
     </div>
   )
 }
@@ -119,5 +143,39 @@ export function NotaDaJanela({
     >
       {children}
     </p>
+  )
+}
+
+/** Os dois botões do pé: no Kids o principal vem primeiro; nos outros apps, por último. */
+export function PeDaJanela({
+  principal,
+  outra,
+}: {
+  principal: ReactNode
+  outra?: ReactNode
+}): JSX.Element {
+  return usePecasDoKids() ? (
+    <>
+      {principal}
+      {outra}
+    </>
+  ) : (
+    <>
+      {outra}
+      {principal}
+    </>
+  )
+}
+
+/** O botão que fecha sem fazer nada: "Agora não" no Kids e "Cancelar" nos outros apps. */
+export function BotaoDeDesistir({
+  children,
+  ...resto
+}: { children?: ReactNode } & Omit<ButtonProps, 'variant' | 'size' | 'children'>): JSX.Element {
+  const kids = usePecasDoKids()
+  return (
+    <Button variant="ghost" size="sm" {...resto}>
+      {children ?? (kids ? 'Agora não' : 'Cancelar')}
+    </Button>
   )
 }

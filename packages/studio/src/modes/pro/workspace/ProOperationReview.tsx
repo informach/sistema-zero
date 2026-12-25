@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
-import { Button, ConfirmDialog, Modal } from '#ui'
+import { Abrindo, Button, ConfirmDialog, ListaDaJanela, Modal, NotaDaJanela } from '#ui'
 import type { ProjectTree } from '../../../core/proProject'
 import { useProjectStoreApi } from '../../../state/projectStore'
 import type { ProHistoryVersion } from '../../../state/proProjectHistory'
@@ -211,30 +211,23 @@ export function ProOperationReview({
                 {warning}
               </p>
             ))}
-            <label className="block">
-              Arquivo para conferir
-              <select
-                className="mt-1 block w-full rounded border border-sz-border bg-sz-bg p-2"
-                value={path}
-                onChange={(event) => setPath(event.target.value)}
-              >
-                {pending.affected.map((file) => (
-                  <option key={file} value={file}>
-                    {file}
-                  </option>
-                ))}
-              </select>
-            </label>
+            <ListaDaJanela
+              rotulo="Arquivo para conferir"
+              value={path}
+              onChange={(event) => setPath(event.target.value)}
+            >
+              {pending.affected.map((file) => (
+                <option key={file} value={file}>
+                  {file}
+                </option>
+              ))}
+            </ListaDaJanela>
             {patch && (
-              <Suspense fallback={<p>Carregando diferenças…</p>}>
+              <Suspense fallback={<Abrindo>Carregando diferenças…</Abrindo>}>
                 <Diff path={path} before={pending.before[path] ?? ''} after={patch.content ?? ''} />
               </Suspense>
             )}
-            {operations.error && (
-              <p role="alert" className="text-sz-error">
-                {operations.error}
-              </p>
-            )}
+            {operations.error && <NotaDaJanela tom="falha">{operations.error}</NotaDaJanela>}
           </div>
         )}
       </ConfirmDialog>
@@ -242,11 +235,7 @@ export function ProOperationReview({
         open={operations.historyOpen}
         onClose={() => operations.setHistoryOpen(false)}
         title="Histórico do projeto"
-        footer={
-          <Button size="sm" onClick={() => operations.setHistoryOpen(false)}>
-            Fechar histórico
-          </Button>
-        }
+        closeLabel="Fechar histórico"
       >
         <p className="mb-3 text-sm">
           {versioned
@@ -265,21 +254,18 @@ export function ProOperationReview({
                 <p className="text-sm text-sz-fg-soft">
                   À esquerda, esta versão; à direita, o projeto agora.
                 </p>
-                <label className="block">
-                  Arquivo para comparar
-                  <select
-                    className="mt-1 block w-full rounded border border-sz-border bg-sz-bg p-2"
-                    value={comparing.path}
-                    onChange={(event) => setComparing({ ...comparing, path: event.target.value })}
-                  >
-                    {comparing.paths.map((file) => (
-                      <option key={file} value={file}>
-                        {file}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-                <Suspense fallback={<p>Carregando diferenças…</p>}>
+                <ListaDaJanela
+                  rotulo="Arquivo para comparar"
+                  value={comparing.path}
+                  onChange={(event) => setComparing({ ...comparing, path: event.target.value })}
+                >
+                  {comparing.paths.map((file) => (
+                    <option key={file} value={file}>
+                      {file}
+                    </option>
+                  ))}
+                </ListaDaJanela>
+                <Suspense fallback={<Abrindo>Carregando diferenças…</Abrindo>}>
                   <Diff
                     path={comparing.path}
                     before={textOf(comparing.then, comparing.path)}
@@ -349,9 +335,7 @@ export function ProOperationReview({
           </>
         )}
         {(historyError || operations.error) && (
-          <p role="alert" className="mt-3 text-sz-error">
-            {historyError ?? operations.error}
-          </p>
+          <NotaDaJanela tom="falha">{historyError ?? operations.error}</NotaDaJanela>
         )}
         {historyNotice && !historyError && !operations.error && (
           <p role="status" className="mt-3 text-sm">

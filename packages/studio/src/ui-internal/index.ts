@@ -1,3 +1,4 @@
+export * from './avisos'
 export * from './Badge'
 export * from './BrandLogo'
 export * from './Button'

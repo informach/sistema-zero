@@ -2,7 +2,7 @@ import type { WebContainer, WebContainerProcess } from '@webcontainer/api'
 import type { JSX } from 'react'
 import { type ReactNode, useCallback, useEffect, useRef, useState } from 'react'
 import type { ExtraFile } from '#core'
-import { Button } from '#ui'
+import { Abrindo, Button } from '#ui'
 import { javaScriptProject } from '../../core/editableProject'
 import '@xterm/xterm/css/xterm.css'
 import type { FitAddon } from '@xterm/addon-fit'
@@ -446,7 +446,7 @@ export function Terminal(): JSX.Element {
 
       {status === 'loading' && (
         <TerminalOverlay>
-          <p className="text-sz-fg-soft">Carregando WebContainers...</p>
+          <Abrindo>Abrindo o terminal…</Abrindo>
         </TerminalOverlay>
       )}
 

@@ -1,0 +1,309 @@
+/*
+ * O miolo das janelas do Estúdio no Kids, com a cara das peças do design system: "Trazer do Pinta e
+ * do Molda", "Trazer materiais" e "Mais blocos". A janela em volta é a `Janela` de
+ * `@sistemazero/ui/kids` (por `ui-internal/Modal.tsx`).
+ *
+ * Fora de `@layer`: as mesmas janelas existem nos outros apps e lá usam as utilitárias, que
+ * venceriam.
+ */
+
+/* ── Trazer do Pinta e do Molda ── */
+[data-sz-kids] :is(.sz-trazer, .sz-trazer-m) {
+  gap: calc(var(--fx-vao) * 0.7);
+  color: var(--sz-ink);
+}
+[data-sz-kids] .sz-trazer__titulo {
+  font-family: var(--font-display);
+  font-size: var(--fx-cartao);
+}
+[data-sz-kids]
+  :is(
+    .sz-trazer__contagem,
+    .sz-trazer__tipo,
+    .sz-trazer__tamanho,
+    .sz-trazer__data,
+    .sz-trazer__fatos dt,
+    .sz-trazer-m__tamanho,
+    .sz-trazer-m__nota,
+    .sz-trazer-m__atalhos
+  ) {
+  color: var(--sz-ink-muted);
+  font-weight: 800;
+  font-size: var(--fx-apoio);
+}
+[data-sz-kids] .sz-trazer__barra {
+  gap: calc(var(--fx-vao) * 0.6);
+}
+[data-sz-kids] .sz-trazer__barra > .kz-procurar {
+  flex: 1 1 14rem;
+}
+[data-sz-kids] :is(.sz-trazer__ficha, .sz-trazer-m__filtro) {
+  min-height: 2.75rem;
+  padding: 0 0.9em;
+  border: 0;
+  border-radius: var(--fx-raio);
+  background: var(--sz-ground);
+  color: var(--sz-ink);
+  font-weight: 900;
+  font-size: calc(var(--fx-letra) * 0.88);
+}
+[data-sz-kids] :is(.sz-trazer__ficha, .sz-trazer-m__filtro)[aria-pressed="true"] {
+  background: var(--sz-action);
+  color: #fff;
+}
+[data-sz-kids] .sz-trazer__numero {
+  color: var(--sz-ink-muted);
+}
+[data-sz-kids] [aria-pressed="true"] > .sz-trazer__numero {
+  color: inherit;
+}
+[data-sz-kids] :is(.sz-trazer__grade, .sz-trazer__lista) {
+  gap: calc(var(--fx-vao) * 0.6);
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+}
+[data-sz-kids] .sz-trazer__cartao {
+  gap: 0.35rem;
+  height: 100%;
+  padding: 0.6rem;
+  border: 0;
+  border-radius: var(--fx-raio);
+  background: var(--sz-ground);
+  box-shadow: none;
+  color: var(--sz-ink);
+}
+[data-sz-kids] .sz-trazer__cartao:hover {
+  background: var(--kz-acao-suave);
+}
+[data-sz-kids] .sz-trazer__cartao[aria-pressed="true"] {
+  background: var(--kz-acao-suave);
+  box-shadow: 0 0 0 3px var(--sz-action);
+}
+[data-sz-kids] .sz-trazer__cartao[aria-disabled="true"] {
+  background: var(--sz-ground-alt);
+  color: var(--sz-ink-muted);
+}
+[data-sz-kids] .sz-trazer__figura {
+  border-radius: calc(var(--fx-raio) * 0.7);
+  background: var(--sz-card);
+}
+[data-sz-kids] .sz-trazer__figura--emoji {
+  color: var(--kz-roxo);
+}
+[data-sz-kids] .sz-trazer__figura--emoji > svg {
+  width: 40%;
+  height: 40%;
+}
+[data-sz-kids] .sz-trazer__nome {
+  font-weight: 900;
+  font-size: calc(var(--fx-letra) * 0.92);
+}
+/* O nome comprido ocupa duas linhas em vez de perder o fim. */
+[data-sz-kids] .sz-trazer__grade .sz-trazer__nome {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow-wrap: anywhere;
+  line-height: 1.2;
+  white-space: normal;
+}
+[data-sz-kids] .sz-trazer__cartao > .kz-selo {
+  align-self: flex-start;
+  margin-top: auto;
+  padding-inline: 0.7em;
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+[data-sz-kids] .sz-trazer__lista .sz-trazer__cartao > .kz-selo {
+  align-self: center;
+  justify-self: end;
+  margin: 0;
+}
+[data-sz-kids] .sz-trazer__previa {
+  border: 0;
+  border-radius: var(--fx-raio-carta);
+  background: var(--sz-ground);
+}
+[data-sz-kids] :is(.sz-trazer__previa-rotulo, .sz-trazer-m__filtro-titulo) {
+  color: var(--sz-ink);
+  font-family: var(--font-display);
+  font-size: var(--fx-texto);
+  letter-spacing: 0;
+  text-transform: none;
+}
+[data-sz-kids] .sz-trazer__previa-nome {
+  font-family: var(--font-display);
+  font-size: var(--fx-cartao);
+}
+[data-sz-kids] :is(.sz-trazer__fatos, .sz-trazer__dica) {
+  font-weight: 800;
+  font-size: var(--fx-apoio);
+}
+[data-sz-kids] .sz-trazer__dica {
+  background: var(--sz-card);
+  color: var(--sz-ink);
+}
+/* A prévia inteira cabe na janela, com o botão à vista. */
+[data-sz-kids] .sz-trazer__figura--grande {
+  max-height: 26dvh;
+}
+[data-sz-kids] .sz-trazer__previa-corpo > .kz-botao {
+  width: 100%;
+}
+.sz-galeria-falhou {
+  display: grid;
+  gap: calc(var(--fx-vao) * 0.6);
+  justify-items: start;
+}
+
+/* ── Trazer vários de uma vez (do Arquiteto em diante) ── */
+[data-sz-kids] .sz-trazer-m__caixa {
+  top: 0.9rem;
+  left: 0.9rem;
+  width: 1.625rem;
+  height: 1.625rem;
+  border-color: var(--sz-field);
+  background: var(--sz-card);
+}
+[data-sz-kids] .sz-trazer-m__caixa > svg {
+  width: 1rem;
+  height: 1rem;
+}
+[data-sz-kids] .sz-trazer-m__cartao[aria-pressed="true"] .sz-trazer-m__caixa {
+  border-color: var(--sz-action);
+  background: var(--sz-action);
+  color: #fff;
+}
+[data-sz-kids] .sz-trazer-m__atalhos kbd {
+  border-color: var(--sz-field);
+  background: var(--sz-card);
+  color: var(--sz-ink);
+  font-weight: 800;
+  font-size: 0.75rem;
+}
+[data-sz-kids] .sz-trazer-m__detalhe {
+  border: 0;
+  border-radius: var(--fx-raio);
+  background: var(--sz-ground);
+  font-size: var(--fx-apoio);
+}
+[data-sz-kids] .sz-trazer-m__barra {
+  gap: calc(var(--fx-vao) * 0.6);
+}
+[data-sz-kids] :is(.sz-trazer-m__marcados, .sz-trazer-m__pausa) {
+  color: var(--sz-ink);
+  font-weight: 800;
+  font-size: var(--fx-texto);
+  text-align: start;
+}
+
+/* ── Mais blocos ── */
+.sz-conjuntos {
+  display: grid;
+  gap: calc(var(--fx-vao) * 0.6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sz-conjunto {
+  display: grid;
+  gap: 0.5rem;
+  padding: calc(var(--fx-vao) * 0.8);
+  border-radius: var(--fx-raio-carta);
+  background: var(--sz-ground);
+  color: var(--sz-ink);
+}
+.sz-conjunto__alto {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+.sz-conjunto__acao {
+  margin-inline-start: auto;
+}
+.sz-conjunto__manual {
+  display: grid;
+  gap: 0.6rem;
+  max-height: 40vh;
+  overflow-y: auto;
+  padding: calc(var(--fx-vao) * 0.7);
+  border-radius: var(--fx-raio);
+  background: var(--sz-card);
+  font-weight: 700;
+  font-size: var(--fx-apoio);
+  line-height: 1.45;
+}
+
+/* ── As versões do link publicado ── */
+.sz-versoes-do-link {
+  display: grid;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+  padding: 0.9rem;
+  border: 1px solid var(--color-sz-border);
+  border-radius: 0.75rem;
+  font-size: 0.875rem;
+}
+.sz-versoes-do-link :is(h3, p, ol) {
+  margin: 0;
+}
+.sz-versoes-do-link h3 {
+  font-weight: 700;
+}
+.sz-versoes-do-link ol {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0;
+  list-style: none;
+}
+.sz-versoes-do-link li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+[data-sz-kids] .sz-versoes-do-link {
+  border: 0;
+  border-radius: var(--fx-raio-carta);
+  background: var(--sz-ground);
+  color: var(--sz-ink);
+  font-weight: 700;
+  font-size: var(--fx-apoio);
+}
+[data-sz-kids] .sz-versoes-do-link h3 {
+  font-family: var(--font-display);
+  font-size: var(--fx-cartao);
+}
+
+/* ── Os comandos e o mapa do arquivo ── */
+[data-sz-kids] .sz-pro-cmd {
+  min-height: 2.75rem;
+  padding: 0.35rem 0.9rem;
+  border: 0;
+  border-radius: var(--fx-raio);
+  background: transparent;
+  color: var(--sz-ink);
+  font-weight: 800;
+  font-size: var(--fx-apoio);
+}
+[data-sz-kids] .sz-pro-cmd:hover:not(:disabled) {
+  background: var(--kz-acao-suave);
+}
+[data-sz-kids] .sz-pro-cmd:disabled {
+  color: var(--sz-ink-muted);
+}
+
+[data-sz-kids]
+  :is(
+    .sz-pro-cmd,
+    .sz-trazer__cartao,
+    .sz-trazer__ficha,
+    .sz-trazer-m__filtro,
+    .sz-conjunto__manual
+  ):focus-visible {
+  outline: 3px solid var(--sz-ink);
+  outline-offset: 2px;
+}

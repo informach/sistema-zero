@@ -2,6 +2,7 @@
 
 import { clsx } from 'clsx'
 import { ChevronDown, Search, X } from 'lucide-react'
+import type { Ref } from 'react'
 import { Botao } from './botao'
 import { Abas } from './escolha'
 import { Desenho } from './icone'
@@ -55,6 +56,7 @@ export function Procurar({
   valor,
   onMudar,
   onDescer,
+  caixa,
   className,
 }: {
   /** "Procurar jogo". */
@@ -63,6 +65,8 @@ export function Procurar({
   onMudar: (valor: string) => void
   /** A seta para baixo no teclado: levar ao primeiro resultado. */
   onDescer?: () => void
+  /** Para uma tecla levar à caixa. */
+  caixa?: Ref<HTMLInputElement>
   className?: string
 }) {
   return (
@@ -70,6 +74,7 @@ export function Procurar({
       <span className="kz-procurar__caixa">
         <Desenho icone={Search} />
         <input
+          ref={caixa}
           type="search"
           aria-label={rotulo}
           placeholder={rotulo}

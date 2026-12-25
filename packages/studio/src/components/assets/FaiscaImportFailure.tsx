@@ -1,3 +1,5 @@
+import { Botao, Recado, ZappyDaCasa } from '@sistemazero/ui/kids'
+import { ArrowLeft, RotateCw } from 'lucide-react'
 import type { JSX } from 'react'
 
 /**
@@ -26,35 +28,31 @@ export function FaiscaImportFailure({
   onBack: () => void
 }): JSX.Element {
   return (
-    <div
-      role="alert"
-      data-faisca-import="falhou"
-      className="flex flex-col items-center gap-3 rounded-3xl bg-[#fff4e5] p-5 text-center text-[#0f1a33] shadow-[0_0_0_2px_#f3c98b]"
-    >
-      <p className="m-0 font-extrabold text-[1.75rem] leading-tight">{titulo}</p>
-      <p className="m-0 font-bold text-[#2c3752] text-lg">{FAISCA_JOGO_CONTINUA}</p>
-      <div className="flex flex-wrap justify-center gap-3">
-        {onRetry ? (
-          <button
-            type="button"
-            onClick={onRetry}
-            className="inline-flex min-h-14 items-center rounded-2xl bg-[#1b5cf3] px-6 font-extrabold text-white text-xl shadow-[0_5px_0_#1343b8] active:translate-y-1 active:shadow-none"
-          >
-            Tentar de novo
-          </button>
-        ) : null}
-        <button
-          type="button"
-          onClick={onBack}
-          className="inline-flex min-h-14 items-center rounded-2xl bg-white px-6 font-extrabold text-[#0f1a33] text-xl shadow-[0_0_0_2px_#d6deea,0_5px_0_2px_#b9c6d9] active:translate-y-1"
-        >
-          {FAISCA_VOLTAR_AO_JOGO}
-        </button>
-      </div>
+    <div data-faisca-import="falhou">
+      <Recado
+        falha
+        titulo={titulo}
+        figura={<ZappyDaCasa jeito="thinking" />}
+        nivel="h3"
+        acoes={
+          <>
+            {onRetry ? (
+              <Botao papel="denovo" icone={RotateCw} onClick={onRetry}>
+                Tentar de novo
+              </Botao>
+            ) : null}
+            <Botao papel="outro" icone={ArrowLeft} onClick={onBack}>
+              {FAISCA_VOLTAR_AO_JOGO}
+            </Botao>
+          </>
+        }
+      >
+        {FAISCA_JOGO_CONTINUA}
+      </Recado>
       {tecnico ? (
-        <details className="text-left text-[#2c3752] text-sm">
-          <summary className="cursor-pointer font-bold">Para um adulto</summary>
-          <p className="m-0 mt-1">{tecnico}</p>
+        <details className="sz-problema__disse">
+          <summary>Para um adulto</summary>
+          <p>{tecnico}</p>
         </details>
       ) : null}
     </div>
