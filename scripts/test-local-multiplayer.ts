@@ -108,13 +108,28 @@ interface Processo {
   filho: ChildProcess
   saida: string
   encerrado: boolean
+  /** Como terminou: o código de saída, ou o sinal que o matou (fora do Windows). */
+  codigo: number | null
+  sinal: NodeJS.Signals | null
   fim: Promise<number | null>
+}
+
+/** Como o processo terminou, para a mensagem de erro (código, sinal, falha nativa do Windows). */
+function comoTerminou(processo: Processo): string {
+  if (processo.sinal) return `morto pelo sinal ${processo.sinal}`
+  const codigo = processo.codigo
+  if (codigo === null) return 'sem código de saída'
+  // Exceção nativa do Windows (ex.: 0xC0000005, acesso inválido à memória).
+  if (codigo >= 0xc0000000) return `código ${codigo} (0x${codigo.toString(16).toUpperCase()})`
+  return `código ${codigo}`
 }
 
 function iniciar(py: string, args: string[], cwd: string, env: Record<string, string>): Processo {
   const filho = spawn(py, ['-X', 'utf8', ...args], {
     cwd,
-    env: { ...process.env, ...env, PYTHONUNBUFFERED: '1' },
+    // PYTHONFAULTHANDLER: uma falha nativa (biblioteca gráfica, wasmtime) escreve a pilha de cada
+    // thread antes de o processo morrer, em vez de sumir sem nenhuma linha.
+    env: { ...process.env, ...env, PYTHONUNBUFFERED: '1', PYTHONFAULTHANDLER: '1' },
     stdio: ['pipe', 'pipe', 'pipe'],
     // Um grupo próprio: encerrar leva junto o jogo que o jogar_em_rede.py abriu.
     detached: !windows,
@@ -123,9 +138,13 @@ function iniciar(py: string, args: string[], cwd: string, env: Record<string, st
     filho,
     saida: '',
     encerrado: false,
+    codigo: null,
+    sinal: null,
     // O relatório pode estar no último trecho de stdout quando o processo termina.
     fim: new Promise((ok) => {
-      filho.once('close', (codigo) => {
+      filho.once('close', (codigo, sinal) => {
+        processo.codigo = codigo
+        processo.sinal = sinal
         processo.encerrado = true
         ok(codigo)
       })
@@ -266,9 +285,12 @@ for (const motor of motores) {
       // entrada, confira os quatro recibos desta partida, além do anúncio do servidor.
       await esperar(
         () => {
-          const vagas = clientes.map((cliente) => {
+          const vagas = clientes.map((cliente, indice) => {
             if (cliente.encerrado)
-              throw new Error('Um dos quatro computadores saiu antes do teste de lotação.')
+              throw new Error(
+                `O computador ${indice + 1} saiu antes do teste de lotação (${comoTerminou(cliente)}).\n` +
+                  `Saída dele:\n${cliente.saida}\nServidor:\n${servidor.saida}`,
+              )
             return /entrou na sala como jogador ([1-4])\./.exec(cliente.saida)?.[1]
           })
           return (
