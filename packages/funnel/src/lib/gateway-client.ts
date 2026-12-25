@@ -171,6 +171,15 @@ export interface GrantMembersInput {
   stackOnActiveSameOffer?: boolean
 }
 
+/** Corpo de `POST /members/webhooks/refund` (decisão 5): estorno total do fluxo antigo. */
+export interface RefundMembersInput {
+  paymentId: string
+  /** A assinatura do ciclo estornado (ou do lead), quando há. */
+  subscriptionId: string | null
+  /** O período do ciclo conferido pelo Payments; sem ele, a assinatura vai para conferência. */
+  period: BillingPeriod | null
+}
+
 /** Corpo de `POST /subscriptions` (gateway → payments): assinatura de cartão. */
 export interface CreateSubscriptionInput {
   planChangeCredit?: PlanChangeCreditInput
@@ -527,6 +536,27 @@ export function createGatewayClient(opts: GatewayClientOptions) {
       const rawBody = JSON.stringify(input)
       const path = '/members/webhooks/grant'
       const deliveryId = `grant:${input.paymentId}`
+      return requestJson(
+        `${opts.baseUrl}${path}`,
+        {
+          method: 'POST',
+          headers: buildHeaders('POST', path, rawBody, undefined, deliveryId),
+          body: rawBody,
+        },
+        timeoutMs,
+      )
+    },
+
+    /**
+     * POST /members/webhooks/refund (gateway → @sistemazero/members), decisão 5: estorno TOTAL de
+     * um pagamento do fluxo antigo. O Members revoga só o que o pagamento concedeu e grava a marca
+     * (idempotente pelo pagamento); cada chamada tem um id de entrega próprio para a resposta
+     * sempre trazer o desfecho (uma repetição deduplicada não diria o que aconteceu).
+     */
+    async refundMembersPayment(input: RefundMembersInput): Promise<GatewayResult> {
+      const rawBody = JSON.stringify(input)
+      const path = '/members/webhooks/refund'
+      const deliveryId = `refund:${input.paymentId}:${crypto.randomUUID()}`
       return requestJson(
         `${opts.baseUrl}${path}`,
         {

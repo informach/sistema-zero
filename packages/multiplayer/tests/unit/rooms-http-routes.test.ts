@@ -1,5 +1,6 @@
 import { expect, test } from 'bun:test'
 import { PROFILE_REVOCATION_PATH } from '@sistemazero/core/multiplayer/profile-revocation'
+import { PUBLICATION_WITHDRAWAL_PATH } from '@sistemazero/core/multiplayer/publication-withdrawal'
 import { SUBJECT_PURGE_PATH } from '@sistemazero/core/multiplayer/subject-purge'
 import { ROOMS_HTTP_ROUTES } from '../../src/infrastructure/colyseus/server'
 
@@ -44,6 +45,9 @@ const SERVED: readonly (readonly ['GET' | 'POST', string])[] = [
   // 5.5c: o aviso imediato ficou fora da tabela e respondia 404 no servidor de verdade.
   ['POST', PROFILE_REVOCATION_PATH],
   ['POST', `/internal/v1/rooms/${ID}/recheck`],
+  // MP-25: a publicação retirada, do Hub, e o repasse ao nó dono da sala.
+  ['POST', PUBLICATION_WITHDRAWAL_PATH],
+  ['POST', `/internal/v1/rooms/${ID}/publication-check`],
   // MP-55: a exclusão pedida pelo Members.
   ['POST', SUBJECT_PURGE_PATH],
 ]

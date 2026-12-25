@@ -675,6 +675,31 @@ export const SubscriptionWebhookBody = t.Object({
 })
 
 /**
+ * Corpo de `POST /members/webhooks/refund` (decisão 5): estorno TOTAL de um pagamento do fluxo
+ * antigo. `subscriptionId` + `period`: o ciclo da assinatura estornado (o período conferido pelo
+ * Payments; sem ele, a assinatura vai para conferência).
+ */
+export const RefundWebhookBody = t.Object(
+  {
+    paymentId: t.String({ minLength: 1, maxLength: 100 }),
+    subscriptionId: t.Optional(t.Union([t.String({ minLength: 1, maxLength: 100 }), t.Null()])),
+    period: t.Optional(
+      t.Union([
+        t.Object(
+          {
+            startsAt: t.String({ format: 'date-time', maxLength: 40 }),
+            endsAt: t.String({ format: 'date-time', maxLength: 40 }),
+          },
+          { additionalProperties: false },
+        ),
+        t.Null(),
+      ]),
+    ),
+  },
+  { additionalProperties: false },
+)
+
+/**
  * Corpo de `POST /members/webhooks/showcase` — o HUB avisa que o aluno PUBLICOU o
  * projeto de um curso no Mural dos Criadores. Grava o marco `course_showcased`
  * (sourceId = courseId) no ledger — combinado com `course_complete` define o curso

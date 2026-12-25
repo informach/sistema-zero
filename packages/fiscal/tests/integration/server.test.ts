@@ -58,7 +58,8 @@ function delivery(
   const ts = Math.floor(Date.now() / 1000)
   const headers: Record<string, string> = {
     'content-type': 'application/json',
-    'x-delivery-id': opts.deliveryId ?? 'del-1',
+    // O Payments manda no cabeçalho o MESMO id do corpo assinado.
+    'x-delivery-id': opts.deliveryId ?? (typeof body.id === 'string' ? body.id : 'del-1'),
   }
   if (opts.secret) headers['x-signature'] = `t=${ts},v1=${signHmac(opts.secret, raw, ts)}`
   return new Request('http://localhost/webhooks/payments', { method: 'POST', headers, body: raw })
@@ -121,16 +122,37 @@ describe('POST /webhooks/payments', () => {
     expect(malformed.status).toBe(401)
   })
 
-  test('dedupe pelo id ASSINADO do corpo: replay trocando só o x-delivery-id NÃO reprocessa', async () => {
-    const { app, invoices, payments, catalog } = build({ secret: SECRET })
+  test('cabeçalho x-delivery-id diferente do id ASSINADO do corpo → 400 e nada processado', async () => {
+    const { app, invoices, payments, catalog, processedWebhooks } = build({ secret: SECRET })
     payments.set(paidSnapshot())
     catalog.set({ id: 'offer-1', name: 'O', productName: 'C', guaranteeDays: 7 })
 
-    await app.handle(delivery(PAID_BODY, { secret: SECRET, deliveryId: 'header-A' }))
-    // Mesmo corpo (id 'evt-1' assinado), header DIFERENTE → ainda dedupado.
-    const replay = await app.handle(delivery(PAID_BODY, { secret: SECRET, deliveryId: 'header-B' }))
+    // A mesma notícia assinada (id 'evt-1' no corpo) com outro id no cabeçalho, que não é
+    // assinado: é outra entrega se passando por esta.
+    const forged = await app.handle(delivery(PAID_BODY, { secret: SECRET, deliveryId: 'header-B' }))
+    expect(forged.status).toBe(400)
+    expect((await forged.json()) as Record<string, unknown>).toMatchObject({
+      code: 'DELIVERY_ID_MISMATCH',
+    })
+    expect(invoices.invoices.size).toBe(0)
+    expect(await processedWebhooks.isProcessed('evt-1')).toBe(false)
+    expect(await processedWebhooks.isProcessed('header-B')).toBe(false)
+
+    // A entrega verdadeira passa e a repetição dela é dedupada pelo id do corpo.
+    expect((await app.handle(delivery(PAID_BODY, { secret: SECRET }))).status).toBe(200)
+    const replay = await app.handle(delivery(PAID_BODY, { secret: SECRET }))
     expect((await replay.json()) as Record<string, unknown>).toMatchObject({ deduped: true })
     expect(invoices.invoices.size).toBe(1)
+  })
+
+  test('id do corpo longo demais → 400 (cortar o id juntaria entregas diferentes)', async () => {
+    const { app, invoices, payments, catalog } = build({ secret: SECRET })
+    payments.set(paidSnapshot())
+    catalog.set({ id: 'offer-1', name: 'O', productName: 'C', guaranteeDays: 7 })
+    const long = { ...PAID_BODY, id: `evt-${'x'.repeat(300)}` }
+    const res = await app.handle(delivery(long, { secret: SECRET }))
+    expect(res.status).toBe(400)
+    expect(invoices.invoices.size).toBe(0)
   })
 
   test('mesma x-delivery-id duas vezes → segunda é dedupada (sem reprocessar)', async () => {

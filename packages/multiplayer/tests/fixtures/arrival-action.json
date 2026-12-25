@@ -1,0 +1,72 @@
+{
+  "id": "arrive",
+  "trigger": "tick",
+  "allowedRoles": [],
+  "phaseIds": [],
+  "arguments": [],
+  "condition": {
+    "kind": "binary",
+    "op": "eq",
+    "left": {
+      "kind": "entity-field",
+      "target": { "kind": "fixed", "entityId": 13, "generation": 1 },
+      "fieldId": "taken"
+    },
+    "right": { "kind": "literal", "value": false }
+  },
+  "effects": [
+    {
+      "kind": "for-players",
+      "iteratorId": "arriving",
+      "maxIterations": 4,
+      "body": [
+        {
+          "kind": "if",
+          "condition": {
+            "kind": "binary",
+            "op": "and",
+            "left": {
+              "kind": "binary",
+              "op": "lte",
+              "left": {
+                "kind": "distance",
+                "a": {
+                  "kind": "player",
+                  "definitionId": "hero",
+                  "player": { "kind": "player", "source": "iterator", "iteratorId": "arriving" }
+                },
+                "b": { "kind": "fixed", "entityId": 13, "generation": 1 }
+              },
+              "right": { "kind": "literal", "value": 1 }
+            },
+            "right": {
+              "kind": "binary",
+              "op": "eq",
+              "left": {
+                "kind": "entity-field",
+                "target": { "kind": "fixed", "entityId": 13, "generation": 1 },
+                "fieldId": "taken"
+              },
+              "right": { "kind": "literal", "value": false }
+            }
+          },
+          "onTrue": [
+            {
+              "kind": "set-entity",
+              "target": { "kind": "fixed", "entityId": 13, "generation": 1 },
+              "fieldId": "taken",
+              "value": { "kind": "literal", "value": true }
+            },
+            {
+              "kind": "objective",
+              "objectiveId": "coins",
+              "value": { "kind": "literal", "value": 1 }
+            },
+            { "kind": "score", "teamId": "family", "value": { "kind": "literal", "value": 1 } }
+          ],
+          "onFalse": []
+        }
+      ]
+    }
+  ]
+}

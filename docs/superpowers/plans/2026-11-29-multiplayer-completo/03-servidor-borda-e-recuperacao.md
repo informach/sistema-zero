@@ -18,6 +18,8 @@ Três salas por autor e quatro pessoas por sala são invariantes de servidor e b
 
 ## MP-17 · Reserva atômica de sala e vaga
 
+**Estado em 24/12/2026 (resto do Passo 1, [recibo](../../../qa/multiplayer/PASSO1-RESTO-20261224.md)):** duas réplicas reais com o nó morto depois de cada etapa da reserva e os vinte concorrentes por duas bordas provados.
+
 **Depende de:** MP-09 a MP-15. **Consome:** HostingPolicyService e PublicationBinding; **produz:** RoomService.create e `reserveSeat({roomId,actor,generation}):Promise<SeatGrant>`; `SeatGrant={playerSlot:number,reservationId:string,expiresAt:string}`.
 
 **Arquivos:** criar `packages/multiplayer/src/application/rooms/{create-room,reserve-seat,close-room}.service.ts`, `domain/ports/{room,slot,idempotency}.port.ts`, rotas HTTPS e `tests/db/room-concurrency.test.ts`; modificar repositórios MP-09.
@@ -39,6 +41,8 @@ Helpers do teste usam o rig MP-09, hosts distintos e publicação com direito vi
 - [ ] Repetir integração com duas réplicas e Postgres real; matar processo entre cada etapa de reserva. Exigir ausência de quinto jogador, quarto slot e vazamento de reserva após lease/compensação. Registrar MP-17 e comitar.
 
 ## MP-18 · Sala Colyseus ligada ao kernel autoritativo
+
+**Estado em 24/12/2026 (resto do Passo 1, [recibo](../../../qa/multiplayer/PASSO1-RESTO-20261224.md)):** kernel travado mata o processo e a sala vizinha retoma num processo novo (mesma geração, conexões mantidas); cliente lento num socket real e cem ciclos sem sala no Colyseus provados.
 
 **Depende de:** MP-05 a MP-08, MP-17. **Produz:** `AuthoritativeRoom` e `RoomRuntimeFactory.create(binding):Promise<RoomRuntime>`; `RoomRuntime` encapsula SimulationSession, relógio, comandos, snapshot e descarte.
 
@@ -62,6 +66,8 @@ Fixture abre duas conexões SDK reais e lê estado confirmado; score não é ger
 - [ ] Rodar coop, turnos privados e ação em duas salas simultâneas; testar cliente lento, payload grande e regras incompatíveis. Exigir descarte completo após cem ciclos de abrir/fechar. Registrar MP-18 e comitar.
 
 ## MP-19 · Convites, consentimentos, admissão e proteção de convivência
+
+**Estado em 24/12/2026 (resto do Passo 1, [recibo](../../../qa/multiplayer/PASSO1-RESTO-20261224.md)):** prazos da sala vazia (120 s) e do lobby parado (300 s) provados.
 
 **Depende de:** MP-14, MP-15, MP-17, MP-18. **Produz:** `InvitationService.issue/resolve/request/approve/revoke`, JoinDecision e ações de expulsão/denúncia.
 
@@ -107,6 +113,8 @@ Helpers sobem gateway e processo dono em portas diferentes e usam API pública d
 
 ## MP-21 · Host browser e ponte de capacidades
 
+**Estado em 24/12/2026 (resto do Passo 1, [recibo](../../../qa/multiplayer/PASSO1-RESTO-20261224.md)):** suspensão e volta de aba no host; ponte online nos três navegadores (iframe hostil, seq antigo, mensagem grande, vinte voltas e rodadas sem socket nem timer sobrando, CSP do quadro online).
+
 **Estado em 04/12/2026:** ponte limitada por execução e retransmissão pela casca canônica qualificadas nos três navegadores, com 36 casos e isolamento real do Firefox. Foram aceitos os lotes de [construção compartilhada das regras](../../../qa/multiplayer/MP-21-construtores-de-regra-20261204.md) e [consultas/eventos confirmados](../../../qa/multiplayer/MP-21-vista-autoral-confirmada-20261204.md). A [fachada autoral sobre a ponte real](../../../qa/multiplayer/MP-21-fachada-autoral-20261204.md) também foi construída e qualificada. A [preparação síncrona e a fonte própria do Worker](../../../qa/multiplayer/MP-21-preparacao-sincrona-20261204.md) foram qualificadas com a casca real nos três navegadores, sem ativar a prévia do produto. Isso não conclui a etapa: os vínculos autorais dos motores, o bootstrap efetivo da prévia, `createHostSession` e o transporte com admissão/reconexão reais continuam pendentes. Não há autorização temporária nem ativação de catálogo.
 
 **Estado em 08/12/2026 (Etapa 6.4):** `createHostSession` com admissão e volta reais pela borda, a execução online com a mesma interface da sala local e a sala do laboratório da equipe a partir do projeto salvo na conta (cópia selada conferida e compilada no servidor; decisão de 08/12). Ver o [recibo da 6.4](../../../qa/multiplayer/ETAPA-6-4-host-online-20261208.md). Continuam abertos: suspensão e retorno de aba, o `e2e:security` com a ponte online, a publicação (MP-26/27) e os direitos de verdade.
@@ -134,6 +142,8 @@ Fixture usa browser real e contagem no servidor de teste.
 
 ## MP-22 · Ponte Python browser e módulo pedagógico
 
+**Estado em 24/12/2026 (resto do Passo 1, [recibo](../../../qa/multiplayer/PASSO1-RESTO-20261224.md)):** executor antigo provado no servidor (Turtle online); segue com a dona a release Python.
+
 **Depende de:** MP-21, MP-08. **Produz:** namespace `sz` fornecido no módulo principal, com API equivalente à autoral e eventos enfileirados no ciclo do interpretador. A MP-30 definiu esse nome e o compilador recusa imports e aliases; não criar um módulo importável paralelo.
 
 **Arquivos:** `packages/studio/src/runtime/python/multiplayer/{authoring.py,backend.ts,protocol.ts,moduleSources.ts}`, controladores de referências nativas e provas de integração; modificar `runtime/python/{controller,frame,frameProtocol,frameMessages,protocol,interpreter}.ts` e `interpreter.py`. A admissão é uma capacidade transitória separada do snapshot persistido. `snapshot.ts`/`wireSnapshot.ts` conservam a recusa de dados de sala; não passam a armazenar porta, convite ou credencial.
@@ -157,6 +167,8 @@ Fixture executa Python real, reinicia frame e observa o estado no servidor.
 - [ ] Rodar teste com Turtle/Pgzero inicial, lint Python e `gen:python-text-sources` seguido de `check:python-text-sources`; teste de módulo indisponível quando complemento não instalado. Registrar MP-22 e comitar.
 
 ## MP-23 · Journal, checkpoint, retomada e fencing de processo
+
+**Estado em 24/12/2026 (resto do Passo 1, [recibo](../../../qa/multiplayer/PASSO1-RESTO-20261224.md)):** vitória sem comando, prefixo de 5 s, `durability-lost` em 60 s, 10 s de falha com queda e a vez em tempo real na retomada; o checkpoint no R2 real fica para depois da MP-58.
 
 **Depende de:** MP-18, MP-20. **Produz:** `recoverRoom(roomId,expectedGeneration):Promise<RecoveryResult>`; `RecoveryResult={status:'restored'|'closed',generation:number,cursor:number}`.
 
@@ -206,6 +218,8 @@ Fixture usa dois nós e dois gateways reais; a resposta externa não expõe host
 - [ ] Testar rollout N/N-1, nó reiniciando, Redis indisponível e desligamento forçado Railway. Exigir gateway sem rota fantasma após fence, capacidade livre reconstruída e nenhum vazamento de slot. Registrar MP-24 e comitar.
 
 ## MP-25 · Vencimento, revogação e encerramento distribuído
+
+**Estado em 24/12/2026 (resto do Passo 1, [recibo](../../../qa/multiplayer/PASSO1-RESTO-20261224.md)):** publicação retirada fecha as salas (aviso novo do Hub, contrato no Core) e o aviso fecha o socket em menos de 15 s, com a medida `mp_notice_close_ms`.
 
 **Depende de:** MP-13, MP-14, MP-18, MP-23, MP-24. **Produz:** `applyRightsEvent(event):Promise<void>`, `applyVisibilityEvent(event):Promise<void>` e scheduler de T/leases.
 

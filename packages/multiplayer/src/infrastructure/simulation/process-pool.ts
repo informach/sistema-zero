@@ -68,6 +68,13 @@ export function kernelProcessEnvironment(
   return env
 }
 
+/**
+ * Quem perdeu o processo: `culprit` é a rodada cujo pedido estava em voo quando o processo travou,
+ * saiu ou respondeu fora do protocolo (ela acaba). As outras rodadas do mesmo processo são vizinhas:
+ * não fizeram nada de errado e podem ser retomadas pela sala (MP-18).
+ */
+export type KernelLostListener = (code: MultiplayerErrorCode, culprit: boolean) => void
+
 interface Pending {
   request: KernelRequest
   resolve: (reply: KernelReply) => void
@@ -88,7 +95,8 @@ class KernelProcess {
   #lost = false
   #stderr = ''
   readonly #child: ReturnType<typeof Bun.spawn>
-  readonly #lostListeners = new Set<(code: MultiplayerErrorCode) => void>()
+  /** Cada ouvinte com a rodada dele (`sala:rodada`), para dizer quem estava em voo. */
+  readonly #lostListeners = new Map<KernelLostListener, string>()
 
   constructor(
     readonly id: number,
@@ -126,8 +134,8 @@ class KernelProcess {
     return (this.#active ? 1 : 0) + this.#queue.length
   }
 
-  onRoomLost(listener: (code: MultiplayerErrorCode) => void): () => void {
-    this.#lostListeners.add(listener)
+  onRoomLost(room: string, listener: KernelLostListener): () => void {
+    this.#lostListeners.set(listener, room)
     return () => this.#lostListeners.delete(listener)
   }
 
@@ -216,6 +224,11 @@ class KernelProcess {
     }
     const active = this.#active
     this.#active = null
+    // A rodada em voo é a culpada (travou, saiu ou respondeu fora do trilho); sem pedido em voo,
+    // ninguém é culpado e todas as rodadas do processo são vizinhas.
+    const culprit = active?.request.room ?? null
+    const culpritCode: MultiplayerErrorCode =
+      reason === 'hung' ? 'RUNTIME_BUDGET_EXCEEDED' : 'SERVICE_UNAVAILABLE'
     if (active) {
       clearTimeout(active.timer)
       // Só a chamada travada leva o código do orçamento; as outras perdem o processo.
@@ -225,7 +238,9 @@ class KernelProcess {
     }
     for (const pending of this.#queue.splice(0))
       pending.reject(new RoomKernelError('SERVICE_UNAVAILABLE'))
-    for (const listener of [...this.#lostListeners]) listener('SERVICE_UNAVAILABLE')
+    for (const [listener, room] of [...this.#lostListeners])
+      if (room === culprit) listener(culpritCode, true)
+      else listener('SERVICE_UNAVAILABLE', false)
     this.#lostListeners.clear()
     this.onLost(reason)
   }
@@ -406,7 +421,8 @@ class PooledKernel implements RoomKernel {
  * processos antes de dividir a fila (MP-58), afinidade (a sala fica no processo onde abriu) e uma
  * chamada em voo por sala. A thread do Colyseus nunca roda WASM.
  * Processo travado é morto: a sala travada acaba por orçamento, as outras do mesmo processo
- * perdem o processo, e resposta tardia não existe (o processo não volta).
+ * perdem o processo (o aviso diz que são vizinhas, e a sala retoma a rodada num processo novo pelo
+ * diário), e resposta tardia não existe (o processo não volta).
  */
 export class KernelProcessPool {
   readonly kernelHash: string
@@ -458,10 +474,10 @@ export class KernelProcessPool {
 
   /** A fábrica de rodadas de uma sala, presa à geração dela. */
   forRoom(input: { roomId: string; generation: number }): RoomKernelFactory & {
-    onLost(listener: (code: MultiplayerErrorCode) => void): () => void
+    onLost(listener: KernelLostListener): () => void
   } {
     let round = 0
-    const lostListeners = new Set<(code: MultiplayerErrorCode) => void>()
+    const lostListeners = new Set<KernelLostListener>()
     const pool = this
     return {
       kernelHash: this.kernelHash,
@@ -484,8 +500,8 @@ export class KernelProcessPool {
       const room = `${input.roomId.toLowerCase()}:${round}`
       const owner = pool.#pick()
       owner.rooms.add(room)
-      const stopListening = owner.onRoomLost((code) => {
-        for (const listener of [...lostListeners]) listener(code)
+      const stopListening = owner.onRoomLost(room, (code, culprit) => {
+        for (const listener of [...lostListeners]) listener(code, culprit)
       })
       const release = () => {
         owner.rooms.delete(room)

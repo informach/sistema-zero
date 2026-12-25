@@ -50,6 +50,7 @@ import { createHubModerationTargetHttpGateway } from './infrastructure/gateways/
 import { createLearnerRemovalPurposeHttpGateway } from './infrastructure/gateways/learner-removal-purpose-http.gateway'
 import { createMembersHttpGateway } from './infrastructure/gateways/members-http.gateway'
 import { createModerationDeliveryHttpGateway } from './infrastructure/gateways/moderation-delivery-http.gateway'
+import { createMultiplayerPublicationWithdrawalNotifier } from './infrastructure/gateways/multiplayer-publication-withdrawal.gateway'
 import { createProfileMergePurposeHttpGateway } from './infrastructure/gateways/profile-merge-purpose-http.gateway'
 import { createPublicationConsentHttpGateway } from './infrastructure/gateways/publication-consent-http.gateway'
 import { createStudioArtifactHttpGateway } from './infrastructure/gateways/studio-artifact-http.gateway'
@@ -268,6 +269,12 @@ export async function createApplication(env: Env): Promise<Application> {
     logger.warn('hub.publication_consent_disabled', {
       hint: 'AUTH_BASE_URL/AUTH_INTERNAL_TOKEN ausentes: envios de crianças ao Mural ficam indisponíveis',
     })
+  // MP-25: o post de vitrine que sai do ar avisa as salas da publicação no Multiplayer.
+  const publicationWithdrawals = createMultiplayerPublicationWithdrawalNotifier({
+    url: env.MULTIPLAYER_REVOCATION_URL,
+    token: env.MULTIPLAYER_REVOCATION_TOKEN,
+    logger,
+  })
   const showcaseService = new ShowcaseService(
     communityRead,
     publicationThreadRepo,
@@ -282,6 +289,7 @@ export async function createApplication(env: Env): Promise<Application> {
       // A licença da Mostra adulta só se resolve com a identidade atual da sessão.
       qualifyActor: (actor) => actors.resolve(actor),
       adultNames,
+      publications: publicationWithdrawals,
     },
   )
   const deliverStudioCleanups = new DeliverStudioCleanupsService(
@@ -313,6 +321,7 @@ export async function createApplication(env: Env): Promise<Application> {
         () => new Date(),
       ),
     clock: () => new Date(),
+    publications: publicationWithdrawals,
   })
 
   // Readiness (`/readyz`, healthcheck do Railway): só promove a réplica quando o

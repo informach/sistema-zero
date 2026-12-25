@@ -527,6 +527,7 @@ describe('a reconferência da sala da turma', () => {
     })
     expect(await rights.recheck(opened({ institutionId: SCHOOL, classId: CLASS_A }))).toEqual({
       kind: 'denied',
+      reason: 'access-ended',
     })
     expect(asked).toEqual([{ institutionId: SCHOOL, profileId: BRUNO, sessionId: SESSION }])
   })
@@ -543,6 +544,7 @@ describe('a reconferência da sala da turma', () => {
     })
     expect(await rights.recheck(opened({ institutionId: SCHOOL, classId: CLASS_A }))).toEqual({
       kind: 'denied',
+      reason: 'access-ended',
     })
   })
 

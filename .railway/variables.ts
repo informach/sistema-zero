@@ -672,7 +672,15 @@ const extra: Record<string, Record<string, string[]>> = {
     ],
     'live-recorder': [],
     // A6: criadas apenas no staging, sem deploy. Não declarar preserve em produção.
-    hub: ['AUTH_BASE_URL', 'AUTH_INTERNAL_TOKEN'],
+    hub: [
+      'AUTH_BASE_URL',
+      'AUTH_INTERNAL_TOKEN',
+      // Multiplayer, MP-25 (24/12/2026): o aviso de publicação retirada (endereço privado e o
+      // token igual ao `MP_REVOCATION_TOKEN` do multiplayer, o mesmo par do Members e do Auth).
+      // Só no staging, como o serviço.
+      'MULTIPLAYER_REVOCATION_TOKEN',
+      'MULTIPLAYER_REVOCATION_URL',
+    ],
     // Catálogo aberto: criadas em staging sem deploy; não preservar em produção.
     catalog: ['MEMBERS_BASE_URL', 'MEMBERS_INTERNAL_TOKEN'],
     referrals: [],

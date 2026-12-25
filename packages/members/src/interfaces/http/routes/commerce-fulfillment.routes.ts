@@ -2,6 +2,7 @@ import {
   AuthorizedLicenseEarlyEndV2Schema,
   AuthorizedProfileSelectionSchema,
   ComponentFulfillmentCommandSchema,
+  PurchaseRefundCommandSchema,
   SubscriptionEndCommandSchema,
 } from '@sistemazero/core/commerce/family-order'
 import {
@@ -144,6 +145,9 @@ export function commerceFulfillmentRoutes(deps: {
       })
       .post('/subscription-ends', ({ body }) => deps.service.endSubscription(body), {
         body: SubscriptionEndCommandSchema,
+      })
+      .post('/purchase-refunds', ({ body }) => deps.service.refundPurchase(body), {
+        body: PurchaseRefundCommandSchema,
       })
       .post('/license-early-ends', ({ body }) => deps.service.endLicenseEarly(body), {
         body: AuthorizedLicenseEarlyEndV2Schema,

@@ -60,6 +60,10 @@ import {
 } from '../../src/domain/entitlement/entitlement.aggregate'
 import { familyTierOfEntitlements } from '../../src/domain/entitlement/family-tier'
 import type { AccessType } from '../../src/domain/entitlement/fulfillment'
+import {
+  type PaymentRefundInput,
+  paymentRefundPlan,
+} from '../../src/domain/entitlement/payment-refund'
 import type { BadgeSlug } from '../../src/domain/gamification/badges'
 import {
   applyDailyCap,
@@ -149,6 +153,7 @@ import {
 } from '../../src/domain/ports/gamification-repository.port'
 import type { LearningOwner } from '../../src/domain/ports/learning-repository.port'
 import type { ParentReportRepository } from '../../src/domain/ports/parent-report-repository.port'
+import type { PaymentRefundRepository } from '../../src/domain/ports/payment-refund.port'
 import type { ProcessedWebhookRepository } from '../../src/domain/ports/processed-webhook-repository.port'
 import type {
   ProgressRepository,
@@ -486,6 +491,48 @@ export class InMemoryEntitlementRepository implements EntitlementRepository {
   seed(e: EntitlementAggregate): void {
     const s = e.toSnapshot()
     this.byId.set(s.id, cloneState(s))
+  }
+}
+
+/** Decisão 5: o estorno do fluxo antigo sobre o falso das matrículas (mesma conta pura do SQL). */
+export class InMemoryPaymentRefundRepository implements PaymentRefundRepository {
+  readonly marks = new Map<string, PaymentRefundInput>()
+  constructor(private readonly entitlements: InMemoryEntitlementRepository) {}
+
+  async refund(input: PaymentRefundInput, now: Date, graceDays: number) {
+    if (!this.marks.has(input.paymentId)) this.marks.set(input.paymentId, input)
+    const rows = [...this.entitlements.byId.values()].filter(
+      (row) =>
+        (row.sourceKind === 'payment' && row.sourceId === input.paymentId) ||
+        (input.subscriptionId !== null && row.subscriptionId === input.subscriptionId),
+    )
+    const plan = paymentRefundPlan(rows, input, now, graceDays)
+    for (const id of plan.revoke) {
+      const row = this.entitlements.byId.get(id)
+      if (row)
+        this.entitlements.byId.set(id, {
+          ...row,
+          status: 'revoked',
+          revokedAt: now,
+          updatedAt: now,
+          version: row.version + 1,
+        })
+    }
+    for (const cut of plan.cutTo) {
+      const row = this.entitlements.byId.get(cut.id)
+      if (row)
+        this.entitlements.byId.set(cut.id, {
+          ...row,
+          expiresAt: cut.expiresAt,
+          updatedAt: now,
+          version: row.version + 1,
+        })
+    }
+    return plan
+  }
+
+  async findRefund(paymentId: string) {
+    return this.marks.get(paymentId) ?? null
   }
 }
 

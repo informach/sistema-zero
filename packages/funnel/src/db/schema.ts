@@ -237,6 +237,43 @@ export const processedWebhooks = funil.table('processed_webhooks', {
   processedAt: timestamp('processed_at', { withTimezone: true }).notNull().defaultNow(),
 })
 
+/**
+ * Decisão 5 (24/12/2026): o estorno de um pagamento que chegou do Payments, um por notícia (o
+ * total: `id` = pagamento; a devolução parcial: `pagamento:partial:devolução`). A linha do total é
+ * gravada ANTES de revogar e é a marca que impede a confirmação atrasada do mesmo pagamento de
+ * conceder. `state`: `pending` (revogando), `applied` (revogado), `review` (a equipe confere: a
+ * devolução parcial, ou o que não dá para revogar só por este pagamento) e `not_found` (pagamento
+ * que o funil não conhece). Consulta da equipe: `select * from funil.payment_refunds where
+ * state = 'review' order by recorded_at`.
+ */
+export const paymentRefunds = funil.table(
+  'payment_refunds',
+  {
+    id: text('id').primaryKey(),
+    paymentId: text('payment_id').notNull(),
+    kind: text('kind').$type<'full' | 'partial'>().notNull(),
+    flow: text('flow').$type<'family_order' | 'lead' | 'unknown'>(),
+    state: text('state').$type<'pending' | 'applied' | 'review' | 'not_found'>().notNull(),
+    reason: text('reason'),
+    details: jsonb('details').$type<Record<string, unknown>>(),
+    recordedAt: timestamp('recorded_at', { withTimezone: true }).notNull(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    index('payment_refunds_payment_idx').on(t.paymentId),
+    index('payment_refunds_review_idx').on(t.state, t.recordedAt),
+    check('payment_refunds_kind_check', sql`${t.kind} in ('full', 'partial')`),
+    check(
+      'payment_refunds_flow_check',
+      sql`${t.flow} is null or ${t.flow} in ('family_order', 'lead', 'unknown')`,
+    ),
+    check(
+      'payment_refunds_state_check',
+      sql`${t.state} in ('pending', 'applied', 'review', 'not_found')`,
+    ),
+  ],
+)
+
 export const analyticsQuizDefinitions = funil.table(
   'analytics_quiz_definitions',
   {
@@ -1110,6 +1147,7 @@ export const schema = {
   leads,
   funnelEvents,
   processedWebhooks,
+  paymentRefunds,
   leadPayments,
   analyticsQuizDefinitions,
   analyticsVisitors,

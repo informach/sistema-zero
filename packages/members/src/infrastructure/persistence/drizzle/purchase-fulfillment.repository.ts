@@ -11,6 +11,10 @@ import {
   type ProfileSelectionCommand,
   ProfileSelectionCommandSchema,
   ProfileSelectionReceiptSchema,
+  type PurchaseRefundCommand,
+  PurchaseRefundCommandSchema,
+  type PurchaseRefundReceipt,
+  PurchaseRefundReceiptSchema,
   SUBSCRIPTION_END_MAX_SOURCES,
   type SubscriptionEndCommand,
   SubscriptionEndCommandSchema,
@@ -38,6 +42,7 @@ import {
   renewalReview,
   stoppedSubscriptionGrants,
 } from '../../../domain/commerce/purchase-delivery'
+import { purchaseRefundRevision } from '../../../domain/commerce/purchase-refund'
 import { EntitlementConflictError } from '../../../domain/entitlement/entitlement.errors'
 import type { PurchaseFulfillment } from '../../../domain/ports/purchase-fulfillment.port'
 import { applyAccessSourceInTransaction } from './access-rights.repository'
@@ -57,6 +62,7 @@ import {
   accessGrants,
   accessRightsOperations,
   profileAllocations,
+  purchaseRefunds,
   purchaseSourcePeriods,
   purchaseSubscriptionEnds,
 } from './schema'
@@ -653,6 +659,19 @@ export class DrizzlePurchaseFulfillmentRepository implements PurchaseFulfillment
         ComponentFulfillmentReceiptSchema,
       )
       if (prior) return prior
+      // Decisão 5: o pagamento desta entrega já foi estornado (o estorno chegou antes dela). Nada
+      // é concedido; o recibo de revisão não entra no ledger, e a marca não é apagada nunca.
+      const [refunded] = await tx
+        .select({ effect: purchaseRefunds.effect })
+        .from(purchaseRefunds)
+        .where(eq(purchaseRefunds.fulfillmentOperationId, command.operationId))
+        .limit(1)
+      if (refunded)
+        return ComponentFulfillmentReceiptSchema.parse({
+          status: 'needs_review',
+          operationId: command.operationId,
+          reason: 'O pagamento desta entrega foi estornado; nada foi concedido.',
+        })
       const renewal = renewalReview(command, await readRenewedFamilyBase(tx, command))
       if (renewal) return renewal
       const plan = purchaseDeliveryPlan(command, await readExistingFamilyBase(tx, command))
@@ -835,6 +854,165 @@ export class DrizzlePurchaseFulfillmentRepository implements PurchaseFulfillment
         sources.find((item) => item.id === baseId)?.version ?? base?.version ?? 0
       await recordReceipt(tx, command.operationId, hash, resultVersion, receipt, now)
       return receipt
+    })
+  }
+
+  /**
+   * Estorno TOTAL do pagamento que financiou uma entrega (decisão 5, 24/12/2026). Trava a entrega
+   * estornada (a mesma trava da entrega: as duas nunca correm juntas) e depois a fonte; grava a
+   * marca do estorno (a entrega que vier depois não concede nada) e, se a entrega já aconteceu,
+   * revoga só o que ela concedeu (`purchaseRefundRevision`): corta na hora, mantém os ciclos
+   * anteriores e manda para a conferência quando há acesso pago depois dele. Idempotente pela
+   * operação; outra operação sobre a mesma entrega repete a conta e não muda mais nada.
+   */
+  async refundPurchase(input: PurchaseRefundCommand, now: Date): Promise<PurchaseRefundReceipt> {
+    const command = PurchaseRefundCommandSchema.parse(input)
+    validClock(now)
+    const hash = sha256Hex(JSON.stringify({ kind: 'purchase-refund-v1', command }))
+    const sourceId = purchaseSourceId(command.orderId, command.componentId)
+    const key = { kind: 'purchase' as const, id: sourceId }
+    return this.db.transaction(async (tx) => {
+      await lockAccessOperations(tx, [command.operationId, command.fulfillmentOperationId])
+      const prior = await commercialReplay(
+        tx,
+        command.operationId,
+        hash,
+        PurchaseRefundReceiptSchema,
+      )
+      if (prior) return prior
+      await lockSource(tx, key)
+      const finish = async (receipt: PurchaseRefundReceipt, version: number) => {
+        await tx
+          .insert(purchaseRefunds)
+          .values({
+            fulfillmentOperationId: command.fulfillmentOperationId,
+            sourceId,
+            orderId: command.orderId,
+            componentId: command.componentId,
+            operationId: command.operationId,
+            periodStartsAt: new Date(command.period.startsAt),
+            periodEndsAt: command.period.endsAt === null ? null : new Date(command.period.endsAt),
+            effect: receipt.status === 'completed' ? receipt.effect : receipt.status,
+            recordedAt: now,
+          })
+          .onConflictDoNothing()
+        await recordReceipt(tx, command.operationId, hash, version, receipt, now)
+        return receipt
+      }
+      const delivered = await readAccessOperation(tx, command.fulfillmentOperationId)
+      if (!delivered)
+        return finish({ status: 'not_delivered', operationId: command.operationId }, 0)
+      const fulfilled = ComponentFulfillmentReceiptSchema.safeParse(delivered.result)
+      if (
+        !fulfilled.success ||
+        fulfilled.data.status !== 'completed' ||
+        fulfilled.data.source.id !== sourceId
+      )
+        throw new EntitlementConflictError(
+          'Recibo da entrega estornada indisponível; revisão necessária.',
+        )
+      const [source] = await tx.select().from(accessGrantSources).where(sourceKey(key))
+      if (!source) throw new EntitlementConflictError('Fonte da entrega estornada ausente.')
+      const unchanged = () =>
+        finish(
+          {
+            status: 'completed',
+            operationId: command.operationId,
+            effect: 'unchanged',
+            source: { kind: 'purchase', id: sourceId, version: source.version },
+          },
+          source.version,
+        )
+      // Já revogada (outro estorno do mesmo pedido, ou a equipe): não há o que cortar.
+      if (source.state !== 'confirmed') return unchanged()
+      const beneficiary =
+        source.beneficiaryKind === 'family'
+          ? { kind: 'family' as const, familyId: source.beneficiaryId }
+          : source.beneficiaryKind === 'profile'
+            ? { kind: 'profile' as const, profileId: source.beneficiaryId }
+            : { kind: 'institution' as const, institutionId: source.beneficiaryId }
+      const rows = await tx
+        .select()
+        .from(accessGrants)
+        .where(
+          and(
+            eq(accessGrants.sourceKind, 'purchase'),
+            eq(accessGrants.sourceId, sourceId),
+            eq(accessGrants.sourceVersion, source.version),
+            eq(accessGrants.status, 'active'),
+          ),
+        )
+        .limit(1_001)
+      if (rows.length > 1_000)
+        throw new EntitlementConflictError(
+          'Cobertura adquirida excede o limite; revisão necessária.',
+        )
+      const revision = purchaseRefundRevision(
+        { id: sourceId, version: source.version },
+        rows.map((row) =>
+          AccessGrantSchema.parse({
+            id: row.id,
+            source: { kind: row.sourceKind, id: row.sourceId, version: row.sourceVersion },
+            beneficiary,
+            resource: row.resource,
+            actions: row.actions,
+            startsAt: row.startsAt.toISOString(),
+            endsAt: row.endsAt?.toISOString() ?? null,
+            policyVersion: row.policyVersion,
+            status: row.status,
+          }),
+        ),
+        command.period,
+        now,
+      )
+      if (revision.kind === 'review')
+        return finish(
+          { status: 'needs_review', operationId: command.operationId, reason: revision.reason },
+          source.version,
+        )
+      if (revision.kind === 'unchanged') return unchanged()
+      const version = source.version + 1
+      await applyAccessSourceInTransaction(
+        tx,
+        {
+          operationId: stableAccessId('purchase-refund-source', command.operationId, sourceId),
+          expectedVersion: source.version,
+          source: { ...key, version },
+          beneficiary,
+          profileCapacity: source.profileCapacity,
+          ...(revision.kind === 'revoke'
+            ? { state: 'revoked' as const, endCause: 'commercial_end' as const, grants: [] }
+            : { state: 'confirmed' as const, grants: revision.grants }),
+        },
+        now,
+      )
+      // O período pago estornado sai das contas seguintes (cotação de extras e renovação): termina
+      // no corte, ou some quando o corte é no começo dele. A marca guarda o período original.
+      const periodKey = and(
+        eq(purchaseSourcePeriods.sourceKind, 'purchase'),
+        eq(purchaseSourcePeriods.sourceId, sourceId),
+        eq(purchaseSourcePeriods.periodStartsAt, new Date(command.period.startsAt)),
+      )
+      const cutAt =
+        revision.kind === 'cut'
+          ? new Date(revision.cutAt)
+          : new Date(Math.max(now.getTime(), Date.parse(command.period.startsAt)))
+      if (cutAt.getTime() <= Date.parse(command.period.startsAt))
+        await tx.delete(purchaseSourcePeriods).where(periodKey)
+      else
+        await tx
+          .update(purchaseSourcePeriods)
+          .set({ periodEndsAt: cutAt })
+          .where(and(periodKey, gt(purchaseSourcePeriods.periodEndsAt, cutAt)))
+      return finish(
+        {
+          status: 'completed',
+          operationId: command.operationId,
+          effect: revision.kind === 'revoke' ? 'revoked' : 'cut',
+          source: { kind: 'purchase', id: sourceId, version },
+        },
+        version,
+      )
     })
   }
 

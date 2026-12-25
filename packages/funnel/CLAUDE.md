@@ -1,5 +1,27 @@
 # CLAUDE.md — `@sistemazero/funnel`
 
+## Estorno no webhook do dinheiro (decisão 5, 24/12/2026, migration 0043_jazzy_mongoose)
+
+`handlePaymentWebhook` com `refunds` (composto em `pages/api/webhooks/payments.ts`):
+- `payment.refunded` (estorno TOTAL): grava `funil.payment_refunds` (id = pagamento, `pending`)
+  ANTES de revogar; pedido familiar → `FamilyOrderService.handleRefund` (`store.refundTargets`:
+  operações com `cycle_payment_id` = pagamento, inclusive as extras na mensalidade de outros
+  pedidos, e as avulsas da cobrança paga por ele) → um `PurchaseRefundCommand` por entrega no
+  Members (`stableUuid(pagamento, operação, 'purchase-refund')`, período da operação, a conta do
+  pedido para o aviso ao Multiplayer); lead → `makeRevokeLeadRefund` (`/members/webhooks/refund`,
+  com a assinatura e o período do ciclo que o Payments mandou em `cycleAccess`). Desfecho em
+  `state`: `applied`, `review` (motivo do Members) ou `not_found` (pagamento que o funil não conhece,
+  como uma compra do Membros). Members fora → 502 (reentrega; tudo idempotente).
+- A marca segura a confirmação atrasada: `payment.paid`/`subscription_period_confirmed` de pagamento
+  estornado responde `{ok, refunded:true}` sem confirmar nem conceder; o pedido que confirmou junto
+  com o estorno roda o estorno de novo depois da confirmação (o estorno pode ter lido as entregas
+  antes de elas existirem).
+- `payment.partially_refunded`: não revoga; uma linha por devolução (`pagamento:partial:id`) em
+  `review`, com os valores. Consulta da equipe:
+  `select * from funil.payment_refunds where state = 'review' order by recorded_at`.
+- Testes: `tests/integration/api-webhook-refund.test.ts` (fluxo antigo, parcial, marca) e os casos
+  "decisão 5" de `tests/integration/family-order-postgres.test.ts` (`FAMILY_ORDERS_TEST_DATABASE_URL`).
+
 ## Oferta familiar única (24/12/2026)
 
 Com o comércio familiar ligado, os links de venda do Kids levam à assinatura em `/kids/familia`. O checkout antigo recusa nova cobrança. A Escola de Pais mantém seus links e o prazo de seis meses. A venda separada de bibliotecas está encerrada. Ver [regra e roteiro de promoção](../../docs/cursos-avulsos.md).

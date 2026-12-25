@@ -57,6 +57,11 @@ export interface GrantEntitlementDeps {
   graceDays: number
   newId: () => string
   logger?: Logger
+  /**
+   * Decisão 5: a marca do estorno do pagamento. Conferida ANTES (pagamento já estornado não
+   * concede) e DEPOIS de gravar (o estorno que correu junto desfaz o que acabou de entrar).
+   */
+  refunds?: { reapplyIfRefunded(paymentId: string): Promise<boolean> }
 }
 
 export interface GrantResult {
@@ -66,6 +71,8 @@ export interface GrantResult {
   offerFound: boolean
   granted: number
   itemsResolved: number
+  /** O pagamento foi estornado (decisão 5): nada desta concessão vale. */
+  refunded?: boolean
 }
 
 /**
@@ -81,6 +88,10 @@ export class GrantEntitlementService {
     // nunca é reinterpretada por campos legados divergentes.
     const accessPolicy = resolvePurchasedAccessPolicy(cmd)
     const billingPeriod = cmd.subscription ? confirmedBillingPeriod(cmd.subscription) : null
+    if (await this.deps.refunds?.reapplyIfRefunded(cmd.paymentId)) {
+      this.deps.logger?.warn('grant.payment_refunded', { paymentId: cmd.paymentId })
+      return { offerFound: true, granted: 0, itemsResolved: 0, refunded: true }
+    }
     const offer = await this.deps.catalog.resolveOfferEntitlements(cmd.offerRef)
     if (!offer) {
       this.deps.logger?.warn('grant.offer_not_found', {
@@ -149,6 +160,11 @@ export class GrantEntitlementService {
     const visitor = permanentMuralVisitorGrant(offer, cmd, accessPolicy)
     if (visitor && (await this.grantPermanentMuralVisitor(cmd, offer, visitor))) granted += 1
 
+    // O estorno que correu junto com esta concessão já gravou a marca: o que entrou sai.
+    if (await this.deps.refunds?.reapplyIfRefunded(cmd.paymentId)) {
+      this.deps.logger?.warn('grant.payment_refunded_after', { paymentId: cmd.paymentId })
+      return { offerFound: true, granted: 0, itemsResolved: offer.items.length, refunded: true }
+    }
     this.deps.logger?.info('grant.done', {
       userId: cmd.userId,
       offerId: offer.offerId,

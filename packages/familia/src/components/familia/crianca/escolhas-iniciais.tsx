@@ -108,15 +108,13 @@ export function EscolhasIniciais({
   function opcao(k: Chave) {
     const ia = k === 'conversational_ai'
     const r = k === 'recordedVoices' ? undefined : revisoes[k]
-    const termo = !!r?.policy
+    // Mesmo numa conta antiga, a chave sozinha não comprova o aceite da versão atual.
+    const autorizada = !!r?.policy && r.effective.state === 'allowed'
     const ativa =
       k === 'recordedVoices'
         ? !!dados?.controls.recordedVoices
-        : ia
-          ? !!dados?.controls.aiChat && (!termo || r?.effective.state === 'allowed')
-          : r?.effective.state === 'allowed'
-    const precisaTermo =
-      k !== 'recordedVoices' && (!ia || termo) && r?.effective.state !== 'allowed'
+        : autorizada && (!ia || !!dados?.controls.aiChat)
+    const precisaTermo = k !== 'recordedVoices' && !autorizada
     const lendo = (k !== 'recordedVoices' && r === undefined) || chaves.leitura.state === 'lendo'
     const restrita =
       ia &&

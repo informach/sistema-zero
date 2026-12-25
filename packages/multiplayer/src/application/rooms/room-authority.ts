@@ -768,6 +768,38 @@ export class RoomAuthority {
     })
   }
 
+  /**
+   * MP-23: a vez em tempo real não para durante a queda. Logo depois da retomada, antes de alguém
+   * voltar, a rodada de turnos anda sozinha (quadros vazios, que a sala anota no diário) o tempo que
+   * passou fora do ar, no máximo até o fim da vez: se a vez venceu durante a queda, o fim dela vale
+   * aqui, antes de qualquer entrada nova. Sem vez correndo (ação, lobby, pausa, rodada acabada),
+   * nada anda. Devolve os quadros andados, na ordem.
+   */
+  async catchUpTurn(elapsedMs: number): Promise<TickReport[]> {
+    this.#alive()
+    const state = this.#state
+    if (
+      this.#status !== 'running' ||
+      !state ||
+      state.finished ||
+      state.turnDeadlineTick === null ||
+      state.currentPlayer === null
+    )
+      return []
+    const steps = turnCatchUpSteps({
+      elapsedMs,
+      tick: state.tick,
+      turnDeadlineTick: state.turnDeadlineTick,
+    })
+    const reports: TickReport[] = []
+    for (let index = 0; index < steps; index++) {
+      const report = await this.step()
+      if (!report) break
+      reports.push(report)
+    }
+    return reports
+  }
+
   /** Recomeço: a rodada acaba e a sala volta ao lobby com quem estava (e quem esperava entrar). */
   restart(): Promise<void> {
     this.#alive()
@@ -965,3 +997,17 @@ export class RoomAuthority {
 
 const decoder = new TextDecoder()
 const readState = (bytes: Uint8Array): PublicState => JSON.parse(decoder.decode(bytes))
+
+/**
+ * Quantos quadros a vez anda depois de uma queda (MP-23): o tempo fora do ar em ticks inteiros, no
+ * máximo até o tick do fim da vez (o quadro desse tick leva o fim da vez). Tempo negativo (relógio
+ * de outro processo atrasado) não anda nada.
+ */
+export function turnCatchUpSteps(input: {
+  elapsedMs: number
+  tick: number
+  turnDeadlineTick: number
+}): number {
+  const elapsed = Math.floor((Math.max(0, input.elapsedMs) * limits.authoritativeHz) / 1000)
+  return Math.max(0, Math.min(elapsed, input.turnDeadlineTick - input.tick))
+}

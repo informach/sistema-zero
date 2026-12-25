@@ -734,6 +734,70 @@ export function createFamilyOrderStore(db: Database) {
       })
     },
 
+    /**
+     * Decisão 5: o que o pagamento estornado financiou. Os ciclos de assinatura (e as extras que
+     * acompanham a mensalidade da base, em outros pedidos) apontam o pagamento na operação; a
+     * cobrança avulsa financia as operações dos componentes dela que não são de ciclo. O pedido
+     * entra mesmo sem operação ainda (estorno antes da confirmação).
+     */
+    async refundTargets(paymentId: string) {
+      const byCycle = await db
+        .select()
+        .from(fulfillmentOperations)
+        .where(eq(fulfillmentOperations.cyclePaymentId, paymentId))
+      const charges = await db
+        .select()
+        .from(orderCharges)
+        .where(eq(orderCharges.paymentId, paymentId))
+      const cycles = await db
+        .select({ orderId: orderCycles.orderId })
+        .from(orderCycles)
+        .where(eq(orderCycles.paymentId, paymentId))
+      const oneTime = charges.filter((charge) => charge.kind === 'one_time')
+      const byCharge = oneTime.length
+        ? (
+            await db
+              .select()
+              .from(fulfillmentOperations)
+              .where(
+                and(
+                  inArray(
+                    fulfillmentOperations.orderId,
+                    oneTime.map((charge) => charge.orderId),
+                  ),
+                  isNull(fulfillmentOperations.cyclePaymentId),
+                ),
+              )
+          ).filter((operation) =>
+            oneTime.some(
+              (charge) =>
+                charge.orderId === operation.orderId &&
+                charge.componentIds.includes(operation.componentId),
+            ),
+          )
+        : []
+      const operations = [...byCycle, ...byCharge].sort(
+        (a, b) =>
+          a.orderId.localeCompare(b.orderId) ||
+          a.componentId.localeCompare(b.componentId) ||
+          a.generation - b.generation,
+      )
+      const orderIds = [
+        ...new Set([
+          ...charges.map((charge) => charge.orderId),
+          ...cycles.map((cycle) => cycle.orderId),
+          ...operations.map((operation) => operation.orderId),
+        ]),
+      ]
+      const orders = orderIds.length
+        ? await db
+            .select({ id: familyOrders.id, accountId: familyOrders.accountId })
+            .from(familyOrders)
+            .where(inArray(familyOrders.id, orderIds))
+        : []
+      return { orders, operations }
+    },
+
     async chargeForPayment(paymentId: string | null, subscriptionId: string | null) {
       if (paymentId) {
         const [byPayment] = await db

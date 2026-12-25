@@ -1,5 +1,36 @@
 # CLAUDE.md — @sistemazero/members
 
+## Estorno total revoga só o que o pagamento concedeu (decisão 5, 24/12/2026, migration 0350_silky_beast)
+
+- **Pedido familiar V2:** `POST /members/internal/commerce/purchase-refunds` (só o funil, a mesma
+  guarda da entrega; `PurchaseRefundCommandSchema` do Core) → `refundPurchase` no
+  `DrizzlePurchaseFulfillmentRepository`. Um comando por entrega que o pagamento financiou
+  (`fulfillmentOperationId` + o período pago dela). Trava a operação da entrega (a mesma trava do
+  `fulfill`: os dois nunca correm juntos) e a fonte; grava `purchase_refunds` (nunca apagada) e
+  aplica `purchaseRefundRevision` (`domain/commerce/purchase-refund.ts`, puro): corta em
+  `max(agora, começo do período estornado)`; nada sobra → fonte `revoked` (`commercial_end`, vale
+  até a revogação); sobra o de antes → revisão nova cortada; acesso pago DEPOIS do período mais a
+  carência (outro ciclo) → `needs_review`, nada muda. O período estornado em
+  `purchase_source_periods` termina no corte (ou sai, se o corte é o começo dele). A entrega que
+  chega depois da marca responde `needs_review` ("O pagamento desta entrega foi estornado") e não
+  entra no ledger. Recibo pela operação; outra operação sobre a mesma entrega dá `unchanged`.
+- **Fluxo antigo (lead):** `POST /members/webhooks/refund` (HMAC do gateway, só o funil;
+  `RefundWebhookBody`) → `RefundPaymentService` → `DrizzlePaymentRefundRepository`: grava
+  `payment_refunds` e, na mesma transação com as matrículas travadas, aplica `paymentRefundPlan`
+  (`domain/entitlement/payment-refund.ts`): compra única revoga as matrículas `source_id =
+  pagamento` ativas e vigentes (o bônus do Mural da mesma compra também); assinatura, só com o
+  período conferido do ciclo e só se ele é o último (matrícula até o fim dele + carência): começo
+  já passou → revogada; senão o prazo volta ao começo dele. Sem período ou com ciclo pago depois →
+  `review`, nada muda. `GrantEntitlementService` confere a marca ANTES (não concede) e DEPOIS de
+  gravar (`refunds.reapplyIfRefunded`: o estorno que correu junto desfaz o que entrou).
+- **Aviso ao Multiplayer:** quando muda algo, `invalidateToolOwnership` das contas (V2: as do
+  pedido, que o funil manda em `notifyAccountIds`; antigo: as das matrículas) → o ouvinte do
+  composition-root manda `access_ended` e as salas reconferem na hora (o caminho de sempre).
+- Testes: `tests/unit/purchase-refund.test.ts`, `tests/unit/payment-refund-plan.test.ts`,
+  `tests/unit/purchase-refund-notice.test.ts`, `tests/integration/payment-refund-webhook.test.ts`,
+  a rota em `tests/commerce-fulfillment-routes.test.ts` e o SQL em `tests/db/purchase-refund.test.ts`
+  (`ACCESS_RIGHTS_TEST_DATABASE_URL`, `ci-banco`).
+
 ## Assinatura familiar e espaços dos Criadores (24/12/2026)
 
 A assinatura completa inclui as duas áreas da plataforma durante a vigência. No Família, o

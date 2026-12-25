@@ -302,6 +302,13 @@
       "when": 1796630412259,
       "tag": "0042_keen_radioactive_man",
       "breakpoints": true
+    },
+    {
+      "idx": 43,
+      "version": "7",
+      "when": 1798147810002,
+      "tag": "0043_jazzy_mongoose",
+      "breakpoints": true
     }
   ]
 }

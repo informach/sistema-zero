@@ -14,6 +14,7 @@ test('rota não aceita comando raw V1 nem prova inventada no body; dependência 
       fulfill: unexpected,
       selectProfiles: unexpected,
       endSubscription: unexpected,
+      refundPurchase: unexpected,
       endLicenseEarly: unexpected,
     },
     service = new FulfillPurchasedComponentsService({ purchases, clock: () => new Date() }),

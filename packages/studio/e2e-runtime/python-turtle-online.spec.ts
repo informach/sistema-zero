@@ -4,6 +4,8 @@ import { basename, dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { type Browser, expect, type Frame, type Page, test } from '@playwright/test'
 import { build, type PreviewServer, preview } from 'vite'
+import { bridgeProbe } from '../e2e/fixtures/multiplayer-online-probe/bridgeProbe'
+import { probe as bridge, liveChannel } from '../e2e/fixtures/multiplayer-online-probe/probeClient'
 
 /**
  * A sala ONLINE do Turtle (MP-22) com o Python REAL (`playwright.python-turtle-online.config.ts`):
@@ -13,6 +15,10 @@ import { build, type PreviewServer, preview } from 'vite'
  * tela de cada pessoa roda o projeto que o servidor conferiu, na execução Python protegida. A prova
  * é de PIXELS: a tartaruga de cada jogador tem uma cor que só existe no objeto da criança
  * (`multiplayer-python-authoring/program.ts`), e o teclado de uma janela move a tartaruga na outra.
+ *
+ * O executor antigo (MP-22): com a sonda da ponte online (`e2e/fixtures/multiplayer-online-probe`),
+ * a porta e a função da execução de uma rodada ficam guardadas; o Recomeçar troca a execução, e o
+ * que sai por elas depois não muda a partida nova no servidor (a tela da outra pessoa é a prova).
  */
 const probe = `http://127.0.0.1:${process.env.PYTHON_PROBE_PORT ?? '5298'}`
 const stack = `http://127.0.0.1:${process.env.MP_ONLINE_STACK_PORT ?? '5411'}`
@@ -83,13 +89,27 @@ test.afterAll(async () => {
 interface Person {
   readonly page: Page
   readonly errors: string[]
+  /** As mensagens de movimento (`mp.input`) que a janela mandou pela rede. */
+  readonly sent: { inputs: number }
 }
 
-async function openBench(browser: Browser, person: string): Promise<Person> {
+/**
+ * A janela de uma pessoa da equipe com a bancada. Com `probed`, a sonda da ponte online
+ * (`e2e/fixtures/multiplayer-online-probe`) entra antes da página e guarda a porta e a função de
+ * cada execução do lado do host.
+ */
+async function openBench(browser: Browser, person: string, probed = false): Promise<Person> {
   const context = await browser.newContext()
+  if (probed) await context.addInitScript(bridgeProbe, { silence: false })
   const page = await context.newPage()
   const errors: string[] = []
   page.on('pageerror', (error) => errors.push(`[${person}] ${String(error)}`))
+  const sent = { inputs: 0 }
+  page.on('websocket', (socket) =>
+    socket.on('framesent', ({ payload }) => {
+      if (Buffer.from(payload).includes('mp.input')) sent.inputs++
+    }),
+  )
   const json = (body: string) => ({ status: 200, contentType: 'application/json', body })
   await page.route('**/configuration', (route) => route.fulfill(json(configuration)))
   await page.route('**/distribution', (route) => route.fulfill(json(distribution)))
@@ -99,7 +119,7 @@ async function openBench(browser: Browser, person: string): Promise<Person> {
   )
   await expect(page.getByLabel('Estado da bancada')).toContainText('"ready"')
   await expect(online(page)).toBeVisible()
-  return { page, errors }
+  return { page, errors, sent }
 }
 
 const online = (page: Page) => page.getByRole('region', { name: 'Sala online da equipe' })
@@ -227,4 +247,153 @@ test('duas pessoas da equipe jogam a sala online do Turtle salvo, com o Python d
   await expectPhase(b, 'failed', 30_000)
   await expect(status(b.page)).toHaveText('A sala foi encerrada.')
   expect([...a.errors, ...b.errors]).toEqual([])
+})
+
+/**
+ * MP-22, o executor antigo: as pessoas próprias deste caso (nenhuma letra do caso de cima, que roda
+ * na mesma sala do ensaio).
+ */
+const RESTART_PAIRS: Record<string, readonly [string, string]> = {
+  chromium: ['ga', 'gb'],
+  firefox: ['gc', 'gd'],
+  webkit: ['ge', 'gf'],
+}
+
+/** A posição da tartaruga quando ela parou (duas leituras seguidas no mesmo lugar). */
+async function restingCentroid(frame: Frame, slot: number): Promise<{ x: number; y: number }> {
+  const seen: { last: { x: number; y: number } | null; rest: { x: number; y: number } | null } = {
+    last: null,
+    rest: null,
+  }
+  await expect
+    .poll(
+      async () => {
+        const now = await centroid(frame, slot)
+        seen.rest = now && seen.last && Math.abs(now.x - seen.last.x) < 0.01 ? now : null
+        seen.last = now
+        return seen.rest !== null
+      },
+      { intervals: [300], timeout: 60_000 },
+    )
+    .toBe(true)
+  if (!seen.rest) throw new Error('A tartaruga não parou.')
+  return seen.rest
+}
+
+/** As duas tartarugas aparecem nas duas telas da rodada (a partida é a mesma). */
+async function roundScreens(a: Person, b: Person): Promise<[Frame, Frame]> {
+  const screens: [Frame, Frame] = [await screenOf(a), await screenOf(b)]
+  for (const frame of screens)
+    await expect
+      .poll(async () => [Boolean(await centroid(frame, 1)), Boolean(await centroid(frame, 2))], {
+        timeout: 120_000,
+      })
+      .toEqual([true, true])
+  return screens
+}
+
+async function startRound(a: Person, b: Person) {
+  for (const person of [a, b])
+    await online(person.page).getByRole('button', { name: 'Estou pronto' }).click()
+  await expect(status(a.page)).toContainText('Prontos: 2', { timeout: 30_000 })
+  await online(a.page).getByRole('button', { name: 'Começar a partida' }).click()
+  for (const person of [a, b]) await expectPhase(person, 'playing', 240_000)
+}
+
+/**
+ * A forja da sonda pela execução atual de `a` (`hold`) move a tartaruga 1 na tela de `b`: o caminho
+ * vale até o servidor. É o controle de que a mesma forja, pela execução antiga, só não anda porque
+ * a capacidade foi revogada.
+ */
+async function walkThroughServer(a: Person, channel: number, other: Frame) {
+  const start = await restingCentroid(other, 1)
+  const inputs = a.sent.inputs
+  expect(await bridge.hold(a.page, channel, 1)).toBe(true)
+  try {
+    await expect
+      .poll(async () => (await centroid(other, 1))?.x ?? 0, { timeout: 30_000 })
+      .toBeGreaterThan(start.x + 5)
+  } finally {
+    await bridge.hold(a.page, channel, null)
+  }
+  expect(a.sent.inputs).toBeGreaterThan(inputs)
+}
+
+test('o executor da rodada antiga do Turtle não muda a partida nova no servidor', async ({
+  browser,
+}, info) => {
+  test.setTimeout(900_000)
+  const pair = RESTART_PAIRS[info.project.name]
+  if (!pair) throw new Error(`Sem dupla para ${info.project.name}`)
+  const [host, guest] = pair
+  const a = await openBench(browser, host, true)
+  const b = await openBench(browser, guest, true)
+  const project = await a.page.evaluate(() =>
+    (globalThis as unknown as { labBench: { project(): unknown } }).labBench.project(),
+  )
+  const saved = await fetch(`${stack}/ensaio/guardar`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ pessoa: host, project }),
+  })
+  expect(saved.status).toBe(200)
+  await online(a.page).getByRole('button', { name: 'Abrir a sala online' }).click()
+  await expectPhase(a, 'lobby', 120_000)
+  const code = (await online(a.page).locator('[data-online-code]').textContent())?.trim() ?? ''
+  await online(b.page).locator('[data-online-code-input]').fill(code)
+  await online(b.page).getByRole('button', { name: 'Entrar na sala' }).click()
+  await expectPhase(b, 'lobby')
+
+  // Rodada 1: a execução de `a` (o executor antigo, daqui a pouco) chega ao servidor.
+  await startRound(a, b)
+  const [, firstB] = await roundScreens(a, b)
+  const old = await liveChannel(a.page)
+  await walkThroughServer(a, old, firstB)
+
+  // O programa recomeça: a sala volta ao lobby, as telas da rodada 1 saem e a execução dela é
+  // revogada (o host tirou a escuta da porta). A rodada 2 roda uma execução nova.
+  await online(a.page).getByRole('button', { name: 'Recomeçar' }).click()
+  for (const person of [a, b]) {
+    await expectPhase(person, 'lobby', 60_000)
+    await expect(person.page.locator('iframe[data-online-screen]')).toHaveCount(0)
+  }
+  await expect
+    .poll(async () => (await bridge.channels(a.page))[old]?.removed, { timeout: 30_000 })
+    .toBe(true)
+  await startRound(a, b)
+  const [, secondB] = await roundScreens(a, b)
+  const current = await liveChannel(a.page, old)
+
+  // O executor antigo (a função e a porta da rodada 1, guardadas antes do recomeço) tenta andar:
+  // nada sai pela rede e a tartaruga 1 fica parada na tela de `b`, que mostra o que o servidor
+  // confirmou.
+  const resting = await restingCentroid(secondB, 1)
+  let inputs = a.sent.inputs
+  await bridge.inject(a.page, old, 'listener')
+  expect(await bridge.inject(a.page, old, 'port')).toBe(0)
+  for (let sample = 0; sample < 10; sample++) {
+    await b.page.waitForTimeout(300)
+    expect(Math.abs(((await centroid(secondB, 1))?.x ?? Number.NaN) - resting.x)).toBeLessThan(1)
+  }
+  expect(a.sent.inputs).toBe(inputs)
+  // A mesma forja pela execução nova chega ao servidor e a tartaruga anda na tela de `b`.
+  await walkThroughServer(a, current, secondB)
+
+  // Um pacote do executor antigo (o nonce da rodada 1) entregue à execução nova: a ponte de `a`
+  // recusa e fecha, e nenhuma mensagem de movimento sai.
+  const after = await restingCentroid(secondB, 1)
+  inputs = a.sent.inputs
+  await bridge.inject(a.page, old, 'listener', current)
+  await expectPhase(a, 'failed', 30_000)
+  await expect(online(a.page).locator('details pre')).toHaveText('protocol')
+  expect(a.sent.inputs).toBe(inputs)
+  // Na tela de `b`, a tartaruga 1 não andou para a direita (ou já saiu com a saída de `a`).
+  for (let sample = 0; sample < 5; sample++) {
+    const seen = await centroid(secondB, 1)
+    if (seen) expect(seen.x).toBeLessThan(after.x + 1)
+    await b.page.waitForTimeout(300)
+  }
+  await expectPhase(b, 'playing', 1_000)
+  await online(b.page).getByRole('button', { name: 'Sair da sala' }).click()
+  await expectPhase(b, 'closed')
 })

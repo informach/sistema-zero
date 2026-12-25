@@ -1318,10 +1318,10 @@ jobs:
   community-kids-e2e:
     name: community-kids-e2e
     runs-on: ubuntu-24.04
-    # As cenas ampliadas rodam em community-kids-scenes, em paralelo. No CI48874944226
-    # o job agregado atingiu45min depois das telas e do Pinta, antes de terminar Molda.
-    # Os dois jobs continuam obrigatórios; nenhum teste ou prazo de teste foi retirado.
-    timeout-minutes: 45
+    # No CI 51684691682, só a matriz visual e o smoke do Kids levaram 33 min.
+    # O limite de 45 min interrompeu o Família antes da Escola, do checkout e das aulas.
+    # A margem é da bateria completa. Cada teste mantém seu prazo e as cenas rodam em paralelo.
+    timeout-minutes: 75
     env:
       # O `next build` do Kids, com a integração do Pinta, passou de 4 GiB na verificação de
       # tipos (CI 45145521551, "heap out of memory"). Mesmo teto do Dockerfile do app (8 GiB),

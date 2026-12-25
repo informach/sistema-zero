@@ -1,5 +1,11 @@
 import { describe, expect, test } from 'bun:test'
-import { createHostSession, HostAdmissionError, type HostSessionConfig } from '../src/host'
+import {
+  browserPageLifecycle,
+  createHostSession,
+  HostAdmissionError,
+  type HostPageEvent,
+  type HostSessionConfig,
+} from '../src/host'
 import {
   ROOM_CLIENT_MESSAGES,
   ROOM_CLOSE_CODES,
@@ -364,5 +370,149 @@ describe('host do navegador (MP-21): a sala online pela borda', () => {
     expect(session.latest).toBeNull()
     expect(session.info).toBeNull()
     await session.close()
+  })
+})
+
+/** A página de mentira: o teste diz quando ela vai para o cache, congela ou volta. */
+function page() {
+  let listener: ((event: HostPageEvent) => void) | null = null
+  let stopped = 0
+  return {
+    lifecycle: {
+      subscribe(next: (event: HostPageEvent) => void) {
+        listener = next
+        return () => {
+          listener = null
+          stopped++
+        }
+      },
+    },
+    emit(event: HostPageEvent) {
+      listener?.(event)
+    },
+    get listening() {
+      return listener !== null
+    },
+    get stopped() {
+      return stopped
+    },
+  }
+}
+
+describe('host do navegador (MP-21): suspensão e volta da aba', () => {
+  test('página no cache ou congelada: o socket fecha já, sem saída consentida, e nenhuma volta sai até ela voltar', async () => {
+    const p = page()
+    const r = rig({ lifecycle: p.lifecycle })
+    const session = await createHostSession(r.config)
+    r.connections[0]!.emit(
+      ROOM_SERVER_MESSAGES.snapshot,
+      confirmedSnapshot({ tick: 5, lastInputSeq: 12 }),
+    )
+    p.emit('suspend')
+    await settle()
+    // Para a sala é uma queda: o lugar fica guardado; nada de "saí da sala".
+    expect(r.connections[0]!.terminated).toBe(1)
+    expect(r.connections[0]!.leftConsented).toBeNull()
+    expect(session.status).toBe('reconnecting')
+    expect(session.bridge.sendInput({ action: 'move', values: [1, 0] })).toBe(false)
+    await settle()
+    expect(r.admissions).toEqual([1])
+    // De volta: admissão NOVA na hora, e a sequência continua acima da confirmada.
+    p.emit('resume')
+    await settle()
+    await settle()
+    expect(r.admissions).toEqual([1, 2])
+    expect(session.status).toBe('connected')
+    r.connections[1]!.emit(
+      ROOM_SERVER_MESSAGES.snapshot,
+      confirmedSnapshot({ tick: 9, lastInputSeq: 12 }),
+    )
+    expect(session.bridge.sendInput({ action: 'move', values: [0, 1] })).toBe(true)
+    expect(r.connections[1]!.ofType(ROOM_CLIENT_MESSAGES.input)).toEqual([
+      { seq: 13, tick: 9, action: 'move', values: [0, 1] },
+    ])
+    await session.close()
+  })
+
+  test('a aba de volta acorda a volta que esperava a próxima tentativa', async () => {
+    const p = page()
+    // A espera só acaba quando a sessão acaba: sem o acordar, a volta não sairia.
+    const r = rig({
+      lifecycle: p.lifecycle,
+      sleep: (_ms, signal) =>
+        new Promise<void>((resolve) => signal.addEventListener('abort', () => resolve())),
+    })
+    const session = await createHostSession(r.config)
+    r.connections[0]!.drop(1006)
+    await settle()
+    expect(session.status).toBe('reconnecting')
+    expect(r.admissions).toEqual([1])
+    p.emit('resume')
+    await settle()
+    await settle()
+    expect(r.admissions).toEqual([1, 2])
+    expect(session.status).toBe('connected')
+    await session.close()
+  })
+
+  test('suspensa durante a volta, nada sai; ao voltar, sai uma admissão só', async () => {
+    const p = page()
+    const r = rig({ lifecycle: p.lifecycle })
+    const session = await createHostSession(r.config)
+    p.emit('suspend')
+    p.emit('suspend')
+    await settle()
+    await settle()
+    expect(r.admissions).toEqual([1])
+    p.emit('resume')
+    p.emit('resume')
+    await settle()
+    await settle()
+    expect(r.admissions).toEqual([1, 2])
+    expect(r.connections).toHaveLength(2)
+    await session.close()
+  })
+
+  test('a sessão que acaba desliga a escuta da página; evento depois disso não abre nada', async () => {
+    const p = page()
+    const r = rig({ lifecycle: p.lifecycle })
+    const session = await createHostSession(r.config)
+    expect(p.listening).toBe(true)
+    await session.close()
+    expect(p.listening).toBe(false)
+    expect(p.stopped).toBe(1)
+    p.emit('resume')
+    await settle()
+    expect(r.admissions).toEqual([1])
+  })
+
+  test('a página do navegador: cache e congelamento suspendem; cache, retomada e aba visível voltam', () => {
+    const listeners = new Map<string, (event: { persisted?: boolean }) => void>()
+    const target = (prefix: string) => ({
+      addEventListener(type: string, listener: (event: { persisted?: boolean }) => void) {
+        listeners.set(`${prefix}:${type}`, listener)
+      },
+      removeEventListener(type: string) {
+        listeners.delete(`${prefix}:${type}`)
+      },
+    })
+    const doc = { ...target('document'), visibilityState: 'hidden' }
+    const win = { ...target('window'), document: doc }
+    const events: HostPageEvent[] = []
+    const stop = browserPageLifecycle(win).subscribe((event) => events.push(event))
+    listeners.get('window:pagehide')?.({ persisted: false })
+    listeners.get('window:pagehide')?.({ persisted: true })
+    listeners.get('document:freeze')?.({})
+    listeners.get('window:pageshow')?.({ persisted: false })
+    listeners.get('window:pageshow')?.({ persisted: true })
+    listeners.get('document:resume')?.({})
+    listeners.get('document:visibilitychange')?.({})
+    doc.visibilityState = 'visible'
+    listeners.get('document:visibilitychange')?.({})
+    expect(events).toEqual(['suspend', 'suspend', 'resume', 'resume', 'resume'])
+    stop()
+    expect(listeners.size).toBe(0)
+    // Fora do navegador (sem `window`), nada a escutar.
+    expect(() => browserPageLifecycle(null).subscribe(() => {})()).not.toThrow()
   })
 })
