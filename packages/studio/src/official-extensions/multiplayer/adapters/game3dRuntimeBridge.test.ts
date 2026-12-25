@@ -483,9 +483,11 @@ describe('ponte do Jogo 3D · cena e transformações (sem renderização)', () 
     expect(sent()).toEqual([['move', [1, 0, 0]]])
     window.key('ArrowRight', 'keyup')
     expect(sent()).toEqual([['move', [0, 0, 0]]])
+    const first = controls.buttons[0]
+    if (!first) throw new Error('As regras não têm botão de ação.')
     touch.press('button', 0)
     touch.release('button', 0)
-    expect(sent()).toEqual([[controls.buttons[0], []]])
+    expect(sent()).toEqual([[first, []]])
     // Na pausa o toque não anda; a perda de foco solta o dedo.
     window.api.pause()
     touch.press('left')

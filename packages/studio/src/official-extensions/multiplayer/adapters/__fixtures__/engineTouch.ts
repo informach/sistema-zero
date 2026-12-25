@@ -2,11 +2,7 @@
  * A superfície de toque de quem hospeda, sem DOM (MP-36 a MP-38): guarda o desenho que a ponte
  * pediu e deixa o teste apertar e soltar cada controle, como a superfície real faz.
  */
-import type {
-  EngineTouchControl,
-  EngineTouchEvent,
-  EngineTouchLayout,
-} from '../../engineTouchInput'
+import type { EngineTouchControl, EngineTouchEvent, EngineTouchLayout } from '../engineTouchInput'
 
 interface KeyboardEvents<Listener> {
   addEventListener(type: string, listener: Listener): void
