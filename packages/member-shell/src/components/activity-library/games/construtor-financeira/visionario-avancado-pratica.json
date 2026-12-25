@@ -190,11 +190,11 @@
       "Código e urgência não devem substituir verificação; o estudo não exige transação real."
     ],
     [
-      "Depois de acertar um exemplo conhecido, como conferir compreensão?",
-      "Resolver uma situação nova e explicar o critério usado.",
-      "Medir apenas a velocidade do clique.",
-      "Repetir a letra da mesma questão.",
-      "Aplicar em outra situação ajuda a distinguir compreensão e memorização."
+      "Uma planilha rende 1% ao mês e fecha o mês 1 com R$ 2.000. De quanto são os juros do mês 2?",
+      "R$ 20.",
+      "R$ 2.020.",
+      "R$ 200.",
+      "1% de R$ 2.000 são R$ 20. A conta usa o saldo do mês anterior. O mês 2 fecha com R$ 2.020."
     ],
     [
       "Uma instituição é supervisora, e outra oferece um produto financeiro. Exercem necessariamente a mesma função?",
@@ -389,9 +389,9 @@
       "Nome, foto e marca podem ser copiados. Evite links enviados na mensagem."
     ],
     "28": [
-      "Mesma conta já resolvida",
-      "Problema com outra incógnita",
-      "Repetir uma conta pronta pode esconder uma dúvida sobre a base do percentual."
+      "Saldo do último mês",
+      "Fórmula de cada coluna",
+      "O saldo mostra só o resultado. O erro está na conta que levou até ele."
     ],
     "29": [
       "Faixa de lucro anunciada",

@@ -101,8 +101,8 @@
       "R$ 120 soma R$ 10 em cada mês. No segundo, os juros foram de R$ 11."
     ],
     "11.2": [
-      "R$ 350 é a prestação inteira. Uma parte dela são juros.",
-      "R$ 433 soma os juros à prestação. Eles já estão dentro dela.",
+      "Os R$ 250 já foram pagos. Eles saem da conta.",
+      "Essa é a parte que ela pagou. O rotativo é o que faltou.",
       ""
     ],
     "11.3": [
@@ -341,9 +341,9 @@
       "A Selic muda o rendimento. Ela não muda o horário."
     ],
     "35.2": [
-      "A LCA libera no dia 190. Veja se 190 vem antes de 300.",
-      "A LCI libera no dia 270. Veja se 270 vem antes de 300.",
-      ""
+      "Antes de 30 dias, entra outro imposto na conta.",
+      "",
+      "O imposto sai só do ganho. O valor aplicado não entra na conta."
     ],
     "35.3": [
       "",
@@ -472,9 +472,9 @@
     ],
     "47.3": ["", "Dois pacotes rendem 1,6 kg. Faltam 200 g.", "Um pacote rende só 0,8 kg."],
     "48.2": [
-      "As taxas são iguais. Elas não dizem quando o dinheiro sai.",
+      "Essa é a perda de uma empresa só. Agora caíram as quatro.",
       "",
-      "O preço de ontem não diz quando o dinheiro chega."
+      "Esse é o valor de uma das quatro partes, não a perda."
     ],
     "48.3": [
       "A taxa mostra quanto o CDB promete. Ela não mostra a cobertura.",
@@ -554,8 +554,8 @@
       "25% de 90 são 22,5. Ainda não chega a 30."
     ],
     "8.2": [
-      "O desconto é de 10% do preço cheio. O aumento é de 10% de um preço menor.",
-      "O aumento de 10% é menor que o desconto, porque o preço já caiu.",
+      "25% menos 20% daria 5% de alta. Mas cada porcentagem vale sobre um preço diferente.",
+      "O aumento de 25% vem por último e soma mais do que falta nessa conta. Refaça a segunda etapa.",
       ""
     ],
     "8.3": [
@@ -564,9 +564,9 @@
       "Para voltar ao inicial, seria preciso tirar R$ 80."
     ],
     "9.2": [
-      "R$ 200 são os juros de um mês só. São dois meses.",
+      "Em 4 meses entram R$ 800. Ainda faltam R$ 200.",
       "",
-      "R$ 2.400 é o saldo inteiro, com o capital dentro."
+      "10 é a taxa em porcentagem. A conta pede quantas vezes R$ 200 cabem em R$ 1.000."
     ],
     "9.3": [
       "R$ 20 usa a base antiga, de R$ 500.",
@@ -590,9 +590,9 @@
       "R$ 45 é a parte dos juros. Ela não diminui a dívida."
     ],
     "12.2": [
-      "R$ 120 é quanto o saldo cresceu. A cesta também ficou mais cara.",
+      "R$ 113 é quanto a reserva rendeu. Falta pagar a alta da cesta.",
       "",
-      "R$ 180 soma os dois aumentos. Compare o saldo com o preço novo."
+      "R$ 60 é quanto a cesta subiu. Compare a cesta com o saldo final."
     ],
     "12.3": [
       "O saldo cresceu, mas a cesta subiu na mesma medida.",
@@ -610,8 +610,8 @@
       "A meta da Selic é uma taxa de juros. Ela não mede os preços."
     ],
     "14.2": [
-      "O PIB mostra quanto se produziu. Ele não mostra quem recebeu.",
-      "O número de empresas não mostra como a renda foi dividida.",
+      "O caso não diz quanto cada grupo recebeu. Olhe os números que ele traz.",
+      "A dívida cresceu mais que o PIB. Ela pesa mais do que antes.",
       ""
     ],
     "14.3": [
@@ -769,7 +769,11 @@
       "A Previc cuida dos fundos de pensão fechados.",
       "A Susep cuida dos seguros privados."
     ],
-    "30.2": ["Só o IPCA mede preços.", "", "O número foi igual só neste período."],
+    "30.2": [
+      "Ele subiu menos no ano passado. Neste ano, o número dele é maior.",
+      "",
+      "Os números são diferentes: 1% e 5%."
+    ],
     "30.3": [
       "A TR não aparece nesta regra.",
       "O CDI não aparece nesta regra. Ela usa outro índice.",
@@ -878,12 +882,12 @@
       "8% é a meta inteira, e ela vale para um ano."
     ],
     "42.2": [
-      "A soma dos depósitos passa dos dois limites.",
-      "",
-      "R$ 20 mil compara com o teto do grupo. O limite global aperta mais."
+      "A soma de R$ 270 mil ainda passa do teto do grupo.",
+      "R$ 70 mil é o que fica fora com só R$ 200 mil no limite global. Agora ele está livre.",
+      ""
     ],
     "42.3": [
-      "R$ 40 mil passavam do teto quando era um grupo só. Agora quem aperta é o limite global.",
+      "R$ 30 mil passavam do teto quando era um grupo só. Agora quem aperta é o limite global.",
       "Cada depósito cabe no seu teto, mas a soma passa do limite global.",
       ""
     ],
@@ -897,7 +901,7 @@
       "",
       "Onze depósitos desse valor somam R$ 1.799,93."
     ],
-    "44.2": ["A taxa é de 1,5% em todos os meses.", "O caso diz que não há depósitos.", ""],
+    "44.2": ["A taxa é de 2% em todos os meses.", "O caso diz que não há depósitos.", ""],
     "44.3": [
       "",
       "R$ 120 é todo o ganho nos juros simples, não a diferença.",
@@ -946,9 +950,9 @@
   },
   "avancado": {
     "1.2": [
-      "",
-      "A quantidade de notas não mostra o valor. Some os reais.",
-      "A nota maior vale mais que uma pequena, mas entrou no lugar de duas."
+      "3 conta só as formas de um tipo de nota. Dá para misturar.",
+      "Falta uma. Procure de novo as formas que usam notas de R$ 50 e de R$ 20 juntas.",
+      ""
     ],
     "1.3": [
       "A carteira entregou mais do que recebeu.",
@@ -968,9 +972,9 @@
     ],
     "3.3": ["R$ 30 é quanto o kit cobra a mais que o fone.", "R$ 45 é o preço da capa avulsa.", ""],
     "4.2": [
+      "8% não são 8 centavos. É uma parte dos R$ 20.",
       "",
-      "R$ 106 é o desconto. Uma parte dele cobre o que faltava.",
-      "R$ 20 faltavam sem o desconto."
+      "Você somou R$ 8. São 8% de R$ 20, e não R$ 8."
     ],
     "4.3": [
       "O extra é maior do que o valor que faltava.",
@@ -993,7 +997,11 @@
       "R$ 112,50 divide a meta inteira. Já há R$ 60 guardados.",
       ""
     ],
-    "7.2": ["", "50% de 240 são 120, não 60.", "25% de 120 são 30, não 60."],
+    "7.2": [
+      "",
+      "A quantidade é a mesma, mas o total de B é o dobro do total de A.",
+      "90% de 240 são 216 peças. O total maior pede uma porcentagem menor."
+    ],
     "7.3": ["60% de 300 são 180 pessoas.", "", "30% de 300 são 90 pessoas."],
     "8.2": [
       "A alta partiu de R$ 2.000. O desconto partiu de R$ 2.400.",
@@ -1036,9 +1044,9 @@
       "R$ 100 faltavam antes do dinheiro novo."
     ],
     "12.2": [
-      "O saldo final é R$ 112. R$ 106 é o preço da cesta.",
       "",
-      "A inflação foi de 6%. O que muda é a base da comparação."
+      "A inflação conta uma vez só, na alta da cesta.",
+      "O rendimento pedido já está sem o imposto."
     ],
     "12.3": [
       "Quando os preços sobem mais, o ganho real diminui.",
@@ -1047,8 +1055,8 @@
     ],
     "13.2": [
       "",
-      "A Selic orienta os juros. Ela não fixa o preço de cada contrato.",
-      "O Copom decide só a meta da Selic."
+      "A parcela igual facilita o plano do mês. Mas some todas antes de escolher.",
+      "A diferença é pequena, mas existe. Faça a soma até os centavos."
     ],
     "13.3": [
       "As tarifas não dependem da Selic.",
@@ -1056,9 +1064,9 @@
       "Ser igual à Selic não tira as outras cobranças."
     ],
     "14.2": [
-      "As vendas caíram de 100 para 90 peças.",
-      "8% é a alta da receita. A quantidade caiu.",
-      ""
+      "É o preço que mais vende, mas a receita é R$ 5.000. Calcule as outras duas.",
+      "",
+      "É o maior preço, mas as vendas caem muito. A receita fica em R$ 4.500."
     ],
     "14.3": [
       "",
@@ -1096,9 +1104,9 @@
       "R$ 180 é a distância até o valor do vencimento. Compare com o que foi pago."
     ],
     "18.2": [
-      "R$ 176 saem de um CDI suposto de 8%.",
+      "110% é antes do imposto. A LCI não paga imposto.",
       "",
-      "110% é a parte do CDI que o contrato paga. Não é o ganho sobre o dinheiro."
+      "Para empatar, a LCI pagaria 88% do CDI."
     ],
     "18.3": [
       "10% é o CDI inteiro. O contrato paga um pouco mais.",
@@ -1166,9 +1174,9 @@
       ""
     ],
     "25.2": [
+      "8% é 12% menos 4%. Essas taxas contam sobre valores diferentes.",
       "",
-      "Essa conta dá R$ 60. Falta comparar com o preço novo da cesta.",
-      "A conta está ao contrário. Ela mostra que parte do saldo paga uma cesta."
+      "12% é quanto o saldo cresceu. A cesta subiu menos."
     ],
     "25.3": ["3,85% era o ganho antes da tarifa.", "", "4% é a alta do preço da cesta."],
     "26.2": [
@@ -1193,13 +1201,13 @@
     ],
     "28.2": [
       "",
-      "A pressa mostra treino. Ela não mostra o porquê.",
-      "Na mesma questão, dá para acertar só de memória."
+      "Esse é o saldo com os juros sempre iguais. Na B, eles crescem todo mês.",
+      "São R$ 10 já no primeiro mês. Em um ano, entra bem mais do que R$ 12."
     ],
     "28.3": [
-      "R$ 391 soma 15% do valor novo. O desconto saiu do valor antigo.",
+      "São 36 meses mais a metade. O saldo ainda não dobrou de novo.",
       "",
-      "R$ 355 soma 15 reais. O desconto era em porcentagem."
+      "Esse é o tempo de dobrar duas vezes a 1% ao mês."
     ],
     "29.2": [
       "Só a corretora está oferecendo algo ao cliente.",
@@ -1212,9 +1220,9 @@
       "O vendedor mostra o produto. A meta não é dele."
     ],
     "30.2": [
-      "Na taxa anual, a conta é a mesma. Veja de que número saem os 110%.",
+      "O prazo não muda a regra. A porcentagem conta sobre o CDI, e não sobre o dinheiro.",
       "",
-      "Para dobrar, o ganho seria de R$ 2.000. Na conta, foi de R$ 176."
+      "Aqui, R$ 2.000 renderam R$ 288. Ficou longe de dobrar."
     ],
     "30.3": [
       "R$ 160 usa 8% inteiros. O contrato paga 105% disso.",
@@ -1222,9 +1230,9 @@
       ""
     ],
     "31.2": [
+      "60% conta o depósito como se fosse rendimento.",
       "",
-      "Dinheiro que vem de fora também faz o saldo subir.",
-      "Ninguém sacou, mas entrou dinheiro de fora."
+      "6,25% compara o rendimento com o saldo final. Compare com o saldo do começo."
     ],
     "31.3": [
       "R$ 180 é toda a alta do saldo. Falta tirar o aporte.",
@@ -1242,20 +1250,16 @@
       "A perda era com a cotação em R$ 1.940. Ela subiu."
     ],
     "33.2": [
-      "O contrato acaba porque, a cada mês, uma parte do dinheiro volta.",
+      "Os depósitos foram sempre iguais, do começo ao fim.",
       "",
-      "Cair todo mês não transforma a devolução em ganho."
+      "O governo não entra nesta conta. Só há depósitos e rendimento."
     ],
     "33.3": [
       "R$ 268 é o capital que volta.",
       "R$ 300 é a parcela inteira. Falta tirar o capital.",
       ""
     ],
-    "34.2": [
-      "",
-      "A taxa diz quanto rende. Ela não mostra os horários.",
-      "Títulos parecidos podem ter horários e custos diferentes."
-    ],
+    "34.2": ["", "R$ 3.500 paga só cinco meses.", "R$ 700 é o gasto de um mês só."],
     "34.3": ["À 0h15, o resgate está parado.", "", "À 1h, a inscrição já fechou."],
     "35.2": ["Duas LCIs podem ter prazos diferentes.", "Vários bancos emitem LCI.", ""],
     "35.3": [
@@ -1275,8 +1279,8 @@
     ],
     "37.2": [
       "",
-      "R$ 300 mil é a soma toda. Ela passa do teto de um grupo.",
-      "R$ 150 mil é um saldo só. Falta o outro."
+      "R$ 400 mil é com dois grupos, um teto para cada.",
+      "R$ 450 mil é o total. O teto deixa uma parte de fora."
     ],
     "37.3": [
       "R$ 150 mil é o saldo de um banco só.",
@@ -1350,7 +1354,7 @@
     ],
     "44.3": [
       "",
-      "No primeiro mês, as duas contas somam R$ 40.",
+      "No primeiro mês, as duas contas somam R$ 80.",
       "A diferença começa antes e vai crescendo até o fim do prazo."
     ],
     "45.2": [
@@ -1384,9 +1388,9 @@
       "Some os três sacos de B com o frete novo."
     ],
     "48.2": [
-      "A queda tiraria menos reais, mas a alta também somaria menos.",
+      "50% de R$ 1.500 são R$ 750. Ainda faltaria a outra metade.",
       "",
-      "A alta somaria menos reais, mas a queda também tiraria menos."
+      "Com 150% de alta, R$ 1.500 iriam a R$ 3.750. Passa do começo."
     ],
     "48.3": [
       "A alta partiu de R$ 2.000. A queda partiu de R$ 2.400.",

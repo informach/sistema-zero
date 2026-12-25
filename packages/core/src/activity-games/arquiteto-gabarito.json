@@ -37,14 +37,14 @@
         "accepted": [[0, 1, 2]],
         "reason": -1,
         "explanation": "As três pistas têm explicação.",
-        "lesson": "Saldo · Valor disponível. Pix · Meio de pagamento. Instituição · Oferece a conta."
+        "lesson": "Moeda de metal · Dura muitos anos. Cédula · Papel leve de carregar. Pix · Pagamento à distância."
       },
       {
         "mechanic": "fin_arquiteto",
         "accepted": [[0, 1]],
         "reason": 2,
         "explanation": "Você diferenciou os dois casos.",
-        "lesson": "Jo: R$ 72 mais R$ 8 dá R$ 80. Iara: R$ 38 menos R$ 8 dá R$ 30. O total dos dois continua R$ 110.",
+        "lesson": "Dedé: R$ 72 mais R$ 8 dá R$ 80. Debinha: R$ 38 menos R$ 8 dá R$ 30. O total dos dois continua R$ 110.",
         "prediction": "R$ 110",
         "detail": "A saída de uma conta é a entrada da outra. Não há tarifa neste caso."
       },
@@ -401,7 +401,7 @@
         "accepted": [[1, 1, 0]],
         "reason": 0,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "Não. Falta saber quem recebeu a renda. Os R$ 80 medem o que a padaria vendeu. Para conhecer a distribuição, é preciso ver quanto ficou com cada família. O PIB também não mostra isso."
+        "lesson": "Não. Ele só soma o valor produzido. Crescer com responsabilidade pede olhar outros números junto: a água, as contas do governo e a vida das pessoas."
       }
     ]
   },
@@ -538,8 +538,8 @@
         "reason": 0,
         "explanation": "Você diferenciou os dois casos.",
         "lesson": "Os R$ 30 já estavam poupados. O dinheiro trocou de lugar, então o total guardado continua igual.",
-        "prediction": "As duas",
-        "detail": "As duas deixaram dinheiro para depois. Só Bia usou a caderneta."
+        "prediction": "Os dois",
+        "detail": "Os dois deixaram dinheiro para depois. Só Dedé usou a caderneta."
       },
       {
         "mechanic": "fin_arquiteto",
@@ -675,7 +675,7 @@
         "accepted": [[0, 1, 2]],
         "reason": -1,
         "explanation": "As três pistas têm explicação.",
-        "lesson": "B3 · Infraestrutura. Ibovespa · Índice. ETF · Fundo."
+        "lesson": "1851 · Começo no Brasil. 2008 · Duas viram uma. 2017 · Bolsa de hoje."
       },
       {
         "mechanic": "fin_arquiteto",
@@ -1007,10 +1007,10 @@
       },
       {
         "mechanic": "fin_arquiteto",
-        "accepted": [[0, 1, 1]],
-        "reason": 0,
+        "accepted": [[1, 0, 1]],
+        "reason": 2,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "Carência e prazo para receber. Carência é o tempo em que o dinheiro fica preso. Com a viagem mais cedo, ela precisa terminar antes da nova data."
+        "lesson": "R$ 62,50. 20% de R$ 62,50 são R$ 12,50. Tirando o imposto, sobram R$ 50, o mesmo que a LCI."
       }
     ]
   },
@@ -1023,7 +1023,7 @@
         "accepted": [[0, 1, 2]],
         "reason": -1,
         "explanation": "As três pistas têm explicação.",
-        "lesson": "RDB · Depósito bancário. RDC · Depósito cooperativo. Ação · Participação."
+        "lesson": "Cooperativa · Clientes são donos. Financeira · Empréstimo sem ser banco. Consórcio · Grupo que espera a vez."
       },
       {
         "mechanic": "fin_arquiteto",
@@ -1378,9 +1378,9 @@
         "accepted": [[1, 0]],
         "reason": 1,
         "explanation": "Você diferenciou os dois casos.",
-        "lesson": "Estar dentro do limite não adianta o resgate. Se o dinheiro sair depois da data, a garantia não resolve.",
-        "prediction": "A projeção",
-        "detail": "Para avaliar a segurança, investigue o emissor, a cobertura, os limites e o prazo."
+        "lesson": "40% de R$ 250 são R$ 100. Quatro partes perdem R$ 400. Diversificar só ajuda quando as empresas não caem pelo mesmo motivo.",
+        "prediction": "Não acaba",
+        "detail": "A perda fica menor quando só uma empresa vai mal. Mas o preço das outras também pode cair."
       },
       {
         "mechanic": "fin_arquiteto",

@@ -235,8 +235,8 @@ const PROPRIOS = {
     9,
     num,
     'Compostos menos simples',
-    (x) => M(2000 * (1.02 ** x - 1 - 0.02 * x)),
-    'Compare R$ 2.000 nos dois regimes à taxa de 2% ao mês.',
+    (x) => M(4000 * (1.02 ** x - 1 - 0.02 * x)),
+    'Compare R$ 4.000 nos dois regimes à taxa de 2% ao mês.',
   ],
   45: [
     'Peso do transporte',

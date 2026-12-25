@@ -849,27 +849,27 @@
   ],
   [
     {
-      "q": "Uma ação e um CDB aparecem no mesmo aplicativo. Isso demonstra que os dois recebem a mesma garantia ordinária?",
+      "q": "Uma dívida tem 10 parcelas de R$ 260. Outro banco oferece 12 parcelas de R$ 230, sem tarifa. A troca deixa a dívida mais barata?",
       "a": 1,
       "opts": [
-        "Um logotipo elimina qualquer limite de cobertura.",
-        "Não. A cobertura depende do produto, da instituição e das regras.",
-        "Tudo que aparece no aplicativo de banco tem FGC."
+        "Sim. A parcela cai R$ 30.",
+        "Não. O total sobe de R$ 2.600 para R$ 2.760.",
+        "Sim. O total cai R$ 160."
       ],
-      "why": "O canal de venda não transforma toda aplicação em produto coberto pelo FGC.",
+      "why": "10 vezes R$ 260 dá R$ 2.600. 12 vezes R$ 230 dá R$ 2.760. A parcela menor veio com mais meses.",
       "unit": "",
       "rubric": []
     },
     {
-      "q": "Uma ação e um CDB aparecem no mesmo aplicativo. Isso demonstra que os dois recebem a mesma garantia ordinária? Explique qual dado ou função sustenta a resposta desta situação.",
-      "a": "O canal de venda não transforma toda aplicação em produto coberto pelo FGC.",
+      "q": "Um consignado costuma ter juros menores que os do cartão. Explique por que isso acontece e diga um cuidado antes de assinar.",
+      "a": "A parcela sai direto do salário, e o banco corre menos risco de não receber. Por isso, sobra menos salário no mês até o fim do contrato.",
       "opts": [],
-      "why": "Uma ação e um CDB aparecem no mesmo aplicativo. Isso demonstra que os dois recebem a mesma garantia ordinária? Não. A cobertura depende do produto, da instituição e das regras.",
+      "why": "O juro menor tem um preço: o desconto vem todo mês, mesmo quando aparece um imprevisto.",
       "unit": "",
       "rubric": [
-        "Conservar a diferença de função ou condição ensinada.",
-        "Usar os dados do caso, com quadro disponível no estudo.",
-        "Aceitar demonstração ou fala sem exigir memorização de siglas."
+        "Ligar o juro menor ao desconto direto no salário.",
+        "Dizer que o salário fica menor durante todo o contrato.",
+        "Citar um cuidado, como comparar o custo total ou guardar uma reserva."
       ]
     }
   ],

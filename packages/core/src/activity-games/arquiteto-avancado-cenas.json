@@ -169,15 +169,15 @@
     "rounds": [
       {
         "kind": "link",
-        "q": "Ligue cada bilhete à ficha que explica seu papel neste caso.",
+        "q": "Debinha leu no jornal da escola sobre um CDB, uma reunião e um contrato. Quem fez o quê?",
         "goal": "Arraste ou toque na ficha e depois no bilhete.",
-        "h": "Leia um bilhete de cada vez e pergunte do que ele fala. Depois procure a ficha com essa descrição.",
+        "h": "Pergunte de cada bilhete: ele oferece, decide ou só anota o combinado?",
         "init": [-1, -1, -1],
         "bounds": [[-1, 2], [-1, 2], [-1, 2]],
         "visual": {},
         "example": [["pick", 1], ["place", 0], ["place", 0]],
         "lines": [
-          "Leia o primeiro bilhete. Oferece um depósito a prazo.",
+          "Leia o primeiro bilhete. Quer o dinheiro dos clientes por um ano e paga juros.",
           "Para mostrar o gesto, escolhi a ficha Copom. Ainda não é uma resposta.",
           "A ficha entrou no bilhete. Para tirar, toque no bilhete de novo.",
           "A ficha voltou ao lugar. Agora leia cada bilhete e decida você."
@@ -188,15 +188,15 @@
           ["paper", "Contrato", "Registra a regra"]
         ],
         "facts": [
-          "Oferece um depósito a prazo.",
-          "Decidiu a meta na reunião.",
-          "Especifica 110% do CDI."
+          "Quer o dinheiro dos clientes por um ano e paga juros.",
+          "Escolheu, na reunião, a taxa de referência do país.",
+          "Diz, por escrito, que o rendimento será de 110% do CDI."
         ],
         "ids": [1, 2, 0],
         "speech": [
-          "Oferece um depósito a prazo.",
-          "Decidiu a meta na reunião.",
-          "Especifica 110% do CDI.",
+          "Quer o dinheiro dos clientes por um ano e paga juros.",
+          "Escolheu, na reunião, a taxa de referência do país.",
+          "Diz, por escrito, que o rendimento será de 110% do CDI.",
           "Copom. Define a meta Selic",
           "Contrato. Registra a regra",
           "Banco. Emite o CDB"
@@ -449,9 +449,9 @@
     "rounds": [
       {
         "kind": "lab",
-        "q": "Há R$ 520, com R$ 260 já comprometidos. A nova compra custa R$ 265.",
-        "goal": "Registre o compromisso e a compra. Veja se o dinheiro basta.",
-        "h": "Desconte os compromissos antes da compra.",
+        "q": "Uma conta tem R$ 520, e uma parte já está comprometida. Uma compra de R$ 265 deixaria o saldo R$ 5 negativo. Quanto já estava comprometido?",
+        "goal": "Ponha a compra e ache o valor comprometido que leva a esse saldo.",
+        "h": "Tire a compra do saldo da conta. Veja quanto mais precisa sair para o saldo ficar negativo assim.",
         "init": [0, 0],
         "bounds": [[0, 6], [0, 6]],
         "visual": {
@@ -490,9 +490,9 @@
       },
       {
         "kind": "lab",
-        "q": "Há R$ 540, com R$ 270 já comprometidos. A nova compra custa R$ 280.",
-        "goal": "Registre o compromisso e a compra. Veja se o dinheiro basta.",
-        "h": "Desconte os compromissos antes da compra.",
+        "q": "Outra conta tem R$ 540, com R$ 270 já comprometidos. Uma compra nova deixaria a conta R$ 10 negativa. Quanto custa a compra?",
+        "goal": "Ponha o valor comprometido e ache o preço que leva a esse saldo.",
+        "h": "Ache primeiro o dinheiro livre. O preço passa dele no tanto que falta.",
         "init": [0, 0],
         "bounds": [[0, 6], [0, 6]],
         "visual": {
@@ -522,7 +522,7 @@
         "proof": ["Sobrariam R$ 18.", "Sobrariam R$ 28.", "Faltariam R$ 10."],
         "evidence": "Saldo final · -R$ 10. Livre antes da compra · R$ 270.",
         "cue": "Tire 10% de R$ 280. Compare com os R$ 270 livres.",
-        "forecast": ["Depois de pagar os dois valores o saldo será…", "Positivo", "Negativo"],
+        "forecast": ["A compra custa mais que o dinheiro livre?", "Não", "Sim"],
         "training": {
           "q": "Exemplo de treino. Desconte os compromissos antes da compra.",
           "init": [1, 1]
@@ -586,9 +586,9 @@
     "rounds": [
       {
         "kind": "lab",
-        "q": "Uma peça custa R$ 35 e o pacote com duas custa R$ 69. Só uma tem uso.",
-        "goal": "Monte os preços e compare o desembolso com o preço por peça.",
-        "h": "Compare o preço por peça e o valor que sai do caixa.",
+        "q": "Uma peça custa R$ 35. No pacote com duas, cada uma sai por R$ 34,50. Só uma tem uso. Quanto custa o pacote?",
+        "goal": "Ponha o preço de uma e ache o preço do pacote.",
+        "h": "O preço por peça vale duas vezes no pacote.",
         "init": [0, 0],
         "bounds": [[0, 5], [0, 6]],
         "visual": {
@@ -627,9 +627,9 @@
       },
       {
         "kind": "lab",
-        "q": "Uma peça custa R$ 40 e o pacote com duas custa R$ 79. Só uma tem uso.",
-        "goal": "Monte os preços e compare o desembolso com o preço por peça.",
-        "h": "Compare o preço por peça e o valor que sai do caixa.",
+        "q": "Um pacote com duas peças custa R$ 79. São R$ 39 a mais do que levar uma só, e só uma tem uso. Quanto custa uma peça?",
+        "goal": "Ponha o preço do pacote e ache o preço de uma.",
+        "h": "Tire do pacote o que ele custa a mais.",
         "init": [0, 0],
         "bounds": [[0, 5], [0, 6]],
         "visual": {
@@ -872,9 +872,9 @@
     "rounds": [
       {
         "kind": "lab",
-        "q": "As coleções têm 80 e 160 peças. Separe metade de cada uma.",
-        "goal": "Ajuste os percentuais e compare as partes.",
-        "h": "Metade é 50% nas duas coleções. Uma metade sai de 80 peças e a outra, de 160.",
+        "q": "As coleções têm 80 e 160 peças. Saíram 40 peças de A e 80 de B. Que porcentagem saiu de cada uma?",
+        "goal": "Ache a porcentagem que saiu de cada coleção.",
+        "h": "Compare 40 com 80. Depois compare 80 com 160.",
         "init": [0, 0],
         "bounds": [[0, 4], [0, 4]],
         "visual": {
@@ -913,9 +913,9 @@
       },
       {
         "kind": "lab",
-        "q": "As coleções têm 120 e 240 peças. Separe metade de cada uma.",
-        "goal": "Ajuste os percentuais e compare as partes.",
-        "h": "Metade é 50% nas duas coleções. Uma metade sai de 120 peças e a outra, de 240.",
+        "q": "As coleções têm agora 120 e 240 peças. Separe metade de A e o mesmo número de peças de B. Que porcentagem é cada parte?",
+        "goal": "Ponha metade em A e ache a porcentagem de B que dá o mesmo número de peças.",
+        "h": "Ache quantas peças são metade de A. Depois veja que parte de 240 elas são.",
         "init": [0, 0],
         "bounds": [[0, 4], [0, 4]],
         "visual": {
@@ -934,18 +934,18 @@
             }
           ]
         },
-        "example": [["inc", 1, 1], ["inc", 1, -1], ["inc", 0, 1]],
+        "example": [["inc", 1, 1], ["inc", 0, 1], ["inc", 0, -1]],
         "lines": [
           "Veja a montagem inicial. Peças separadas · 90.",
           "Coleção B · 50%. Peças separadas · 150.",
-          "Voltei um passo. Coleção B · 25%. Peças separadas · 90.",
-          "Coleção A · 50%. Peças separadas · 120. Agora é a sua vez."
+          "Coleção A · 50%. Peças separadas · 180.",
+          "Voltei um passo. Coleção A · 25%. Peças separadas · 150. Agora é a sua vez."
         ],
-        "ask": "Como obter 60 peças de cada coleção?",
-        "proof": ["50% de A e 25% de B.", "50% das duas.", "25% das duas."],
-        "evidence": "Peças separadas · 180. A tem 120 peças · B tem 240.",
-        "cue": "Veja que parte de 120 são 60 peças. Depois, que parte de 240.",
-        "forecast": ["As duas metades têm o mesmo tamanho?", "Não", "Sim"],
+        "ask": "E se saíssem 90 peças de cada coleção?",
+        "proof": ["75% de A e 37,5% de B.", "75% das duas.", "75% de A e 25% de B."],
+        "evidence": "Peças separadas · 120. A tem 120 peças · B tem 240.",
+        "cue": "Divida 90 por 120. Depois divida 90 por 240.",
+        "forecast": ["As duas porcentagens serão iguais?", "Não", "Sim"],
         "training": {
           "q": "Exemplo de treino. Metade é 50% do total de cada coleção.",
           "init": [1, 1]
@@ -1013,9 +1013,9 @@
     "rounds": [
       {
         "kind": "lab",
-        "q": "Um produto de R$ 100 sobe 20% e depois cai 20%. Sem outros movimentos.",
-        "goal": "Aplique as duas mudanças na ordem. Compare as bases.",
-        "h": "Ponha a alta de 20%. A queda conta sobre os R$ 120 de depois da alta, não sobre os R$ 100.",
+        "q": "Um produto de R$ 100 sobe 20%. Depois cai e termina em R$ 96. De quanto por cento foi a queda?",
+        "goal": "Ponha a alta e ache a queda que chega ao preço final.",
+        "h": "Ache o preço depois da alta. A queda se compara com ele.",
         "init": [0, 0],
         "bounds": [[0, 7], [0, 7]],
         "visual": {
@@ -1054,9 +1054,9 @@
       },
       {
         "kind": "lab",
-        "q": "Um produto de R$ 200 sobe 20% e depois cai 20%. Sem outros movimentos.",
-        "goal": "Aplique as duas mudanças na ordem. Compare as bases.",
-        "h": "Ponha a alta de 20%. A queda conta sobre os R$ 240 de depois da alta, não sobre os R$ 200.",
+        "q": "Um produto foi de R$ 200 a R$ 240 e depois caiu para R$ 192. De quanto por cento foram a alta e a queda?",
+        "goal": "Ache a alta e a queda que levam a esses preços.",
+        "h": "Compare cada mudança com o preço de onde ela partiu.",
         "init": [0, 0],
         "bounds": [[0, 7], [0, 7]],
         "visual": {
@@ -1090,7 +1090,7 @@
         ],
         "evidence": "Preço final · R$ 192. Alta de R$ 40 · Queda de R$ 48.",
         "cue": "Veja sobre qual preço cada 20% foi calculado.",
-        "forecast": ["O preço volta a R$ 200?", "Não", "Sim"],
+        "forecast": ["A alta e a queda foram da mesma porcentagem?", "Não", "Sim"],
         "training": {
           "q": "Exemplo de treino. A queda atua sobre o valor depois da alta.",
           "init": [1, 1]
@@ -1104,7 +1104,7 @@
       },
       {
         "kind": "review",
-        "q": "Um produto de R$ 200 sobe 20% e depois cai 20%.",
+        "q": "Um produto de R$ 400 sobe 25% e depois cai 25%.",
         "goal": "Marque as duas conclusões que os dados sustentam.",
         "h": "O desconto usa o preço após o aumento.",
         "init": [0, 0, 0],
@@ -1113,8 +1113,8 @@
           "img": "tag",
           "items": [
             "As duas mudanças se anularam.",
-            "O acréscimo foi de R$ 40.",
-            "O desconto foi de R$ 48."
+            "O acréscimo foi de R$ 100.",
+            "O desconto foi de R$ 125."
           ]
         },
         "example": [["flip", 0], ["flip", 1], ["flip", 1]],
@@ -1124,8 +1124,8 @@
           "Vamos verificar esta outra frase. A queda é de R$ 5.",
           "Tirei a frase B. A frase C também tem apoio nos dados. Agora é a sua vez, com o seu caso."
         ],
-        "ask": "Depois da alta, se o desconto fosse de 25%, qual seria o preço?",
-        "proof": ["R$ 180.", "R$ 190.", "R$ 200."],
+        "ask": "Depois da alta, se o desconto fosse de 20%, qual seria o preço?",
+        "proof": ["R$ 400.", "R$ 420.", "R$ 375."],
         "training": {
           "q": "Treino. R$ 50 sobem 10% e depois caem 10%.",
           "items": ["A alta é de R$ 5.", "A queda é de R$ 5.", "A queda usa a base de R$ 55."],
@@ -1133,10 +1133,10 @@
         },
         "speech": [
           "As duas mudanças se anularam.",
-          "O acréscimo foi de R$ 40.",
-          "O desconto foi de R$ 48."
+          "O acréscimo foi de R$ 100.",
+          "O desconto foi de R$ 125."
         ],
-        "cue": "Com a alta, o preço foi a R$ 240. Tire 25% dele."
+        "cue": "Com a alta, o preço foi a R$ 500. Tire 20% dele."
       }
     ]
   },
@@ -1265,7 +1265,7 @@
       },
       {
         "kind": "review",
-        "q": "Em juros simples de 10% ao mês, R$ 200 viraram R$ 260 em três meses.",
+        "q": "Em juros simples de 10% ao mês, R$ 200 viraram R$ 260 em três meses. Taxa inventada para facilitar a conta.",
         "goal": "Marque as duas conclusões que os dados sustentam.",
         "h": "A referência para os juros simples permanece fixa.",
         "init": [0, 0, 0],
@@ -1430,7 +1430,7 @@
       },
       {
         "kind": "review",
-        "q": "A 10% compostos por mês, R$ 200 chegaram a R$ 266,20 em três meses.",
+        "q": "A 10% compostos por mês, R$ 200 chegaram a R$ 266,20 em três meses. Taxa inventada para facilitar a conta.",
         "goal": "Marque as duas conclusões que os dados sustentam.",
         "h": "Para voltar um mês, divida o saldo por 1,10.",
         "init": [0, 0, 0],
@@ -1629,9 +1629,9 @@
     "rounds": [
       {
         "kind": "lab",
-        "q": "O saldo líquido cresceu 10% e os preços subiram 5% no mesmo período.",
-        "goal": "Ajuste as taxas. Compare o ganho real com a diferença em pontos percentuais.",
-        "h": "Divida o saldo final pelo preço da cesta. Subtraia 1 e multiplique por 100.",
+        "q": "Os preços subiram 5% no período. O ganho real, o que o dinheiro compra a mais, ficou em cerca de 4,76%. Quanto por cento o saldo líquido cresceu, já sem o imposto?",
+        "goal": "Ponha a inflação e ache o ganho líquido que dá esse ganho real.",
+        "h": "Uma cesta de R$ 100 foi a R$ 105. Teste saldos e compare com ela.",
         "init": [0, 0],
         "bounds": [[0, 7], [0, 7]],
         "visual": {
@@ -1670,9 +1670,9 @@
       },
       {
         "kind": "lab",
-        "q": "O saldo líquido cresceu 12% e os preços subiram 6% no mesmo período.",
-        "goal": "Ajuste as taxas. Compare o ganho real com a diferença em pontos percentuais.",
-        "h": "Divida o saldo final pelo preço da cesta. Subtraia 1 e multiplique por 100.",
+        "q": "O saldo líquido cresceu 12%, e o ganho real ficou em cerca de 5,66%. Quanto por cento os preços subiram?",
+        "goal": "Ponha o ganho líquido e ache a inflação que dá esse ganho real.",
+        "h": "Uma cesta de R$ 100 mudou de preço. Teste valores e compare com o saldo de R$ 112.",
         "init": [0, 0],
         "bounds": [[0, 7], [0, 7]],
         "visual": {
@@ -1706,7 +1706,7 @@
         ],
         "evidence": "Ganho real · 5,66%. Diferença · 6 pontos percentuais.",
         "cue": "Divida os R$ 6 que sobram pelo preço novo da cesta.",
-        "forecast": ["O ganho real é exatamente 6%?", "Sim", "Não"],
+        "forecast": ["Basta tirar 5,66 de 12 para achar a inflação?", "Sim", "Não"],
         "training": {
           "q": "Exemplo de treino. Divida o saldo final pelo preço da cesta. Subtraia 1 e multiplique por 100.",
           "init": [1, 1]
@@ -1778,22 +1778,22 @@
     "skill": "Distinguir Selic, inflação e CDI e explicar a influência dos juros sem relações automáticas.",
     "words": [
       "A taxa de referência e o Copom",
-      "A referência de juros não é a taxa obrigatória de todo empréstimo.",
+      "O banco paga uma taxa a quem deposita e cobra outra, maior, de quem pega emprestado. A Selic é só a referência do país: cada empréstimo tem a própria taxa.",
       "Meta Selic · Referência nacional. Taxa do empréstimo · Preço do crédito. Custo total · Considera encargos",
       "Taxa e custo total têm o mesmo significado?"
     ],
     "rounds": [
       {
         "kind": "link",
-        "q": "Ligue cada bilhete à ficha que explica seu papel neste caso.",
+        "q": "A mãe de Dedé pediu um orçamento de empréstimo e anotou três informações. O que é cada uma?",
         "goal": "Arraste ou toque na ficha e depois no bilhete.",
-        "h": "Leia um bilhete de cada vez e pergunte do que ele fala. Depois procure a ficha com essa descrição.",
+        "h": "Uma vale para o país, uma vale para o empréstimo e uma junta tudo.",
         "init": [-1, -1, -1],
         "bounds": [[-1, 2], [-1, 2], [-1, 2]],
         "visual": {},
         "example": [["pick", 1], ["place", 0], ["place", 0]],
         "lines": [
-          "Leia o primeiro bilhete. O comitê fixou a meta em 9% ao ano.",
+          "Leia o primeiro bilhete. O jornal disse que o comitê manteve 9% ao ano.",
           "Para mostrar o gesto, escolhi a ficha Taxa do empréstimo. Ainda não é uma resposta.",
           "A ficha entrou no bilhete. Para tirar, toque no bilhete de novo.",
           "A ficha voltou ao lugar. Agora leia cada bilhete e decida você."
@@ -1804,15 +1804,15 @@
           ["wallet", "Custo total", "Considera encargos"]
         ],
         "facts": [
-          "O comitê fixou a meta em 9% ao ano.",
-          "O contrato prevê 18% ao ano.",
-          "Inclui juros e tarifas obrigatórias."
+          "O jornal disse que o comitê manteve 9% ao ano.",
+          "O banco vai cobrar dela 18% ao ano.",
+          "Somando seguro, tarifa e juros, ela pagará R$ 640 a mais."
         ],
         "ids": [1, 0, 2],
         "speech": [
-          "O comitê fixou a meta em 9% ao ano.",
-          "O contrato prevê 18% ao ano.",
-          "Inclui juros e tarifas obrigatórias.",
+          "O jornal disse que o comitê manteve 9% ao ano.",
+          "O banco vai cobrar dela 18% ao ano.",
+          "Somando seguro, tarifa e juros, ela pagará R$ 640 a mais.",
           "Taxa do empréstimo. Preço do crédito",
           "Meta Selic. Referência nacional",
           "Custo total. Considera encargos"
@@ -1820,51 +1820,44 @@
       },
       {
         "kind": "pair",
-        "q": "A taxa de referência e o custo de um empréstimo precisam andar juntos?",
+        "q": "Uma pessoa deposita R$ 1.000 no banco. Outra pega R$ 1.000 emprestados. As duas contas duram um ano.",
         "goal": "Compare as fichas e decida em cada linha.",
-        "h": "Leia a pergunta de cada linha e confira qual ficha responde a ela.",
+        "h": "Calcule os juros de cada lado em um ano.",
         "init": [-1, -1],
         "bounds": [[-1, 1], [-1, 1]],
         "visual": {
           "cards": [
-            ["paper", "Taxa do empréstimo", "Preço do crédito"],
-            ["dial", "Meta Selic", "Referência nacional"]
+            ["jar", "Quem deposita", "Recebe 8% ao ano"],
+            ["wallet", "Quem pega emprestado", "Paga 20% ao ano"]
           ],
-          "rows": [
-            "Permaneceu em 9% na reunião do Copom.",
-            "Mudou para 16% após o banco rever o risco."
-          ]
+          "rows": ["Os juros do ano somam R$ 200.", "Os juros do ano somam R$ 80."]
         },
         "example": [["set", 0, 0], ["set", 0, 1], ["set", 0, 0]],
         "lines": [
           "Vou testar uma ficha no primeiro caso.",
-          "Coloquei a ficha Taxa do empréstimo na primeira linha. Agora vou trocar pela outra.",
-          "Agora está a ficha Meta Selic. Para trocar, toque na outra ficha.",
-          "Voltei à ficha Taxa do empréstimo só para mostrar o gesto. Agora decida você as duas linhas."
+          "Coloquei a ficha Quem deposita na primeira linha. Agora vou trocar pela outra.",
+          "Agora está a ficha Quem pega emprestado. Para trocar, toque na outra ficha.",
+          "Voltei à ficha Quem deposita só para mostrar o gesto. Agora decida você as duas linhas."
         ],
-        "ask": "A taxa de um empréstimo pode ser diferente da Selic?",
-        "proof": [
-          "Sim. O banco soma risco e custos.",
-          "Não. A Selic vale para todo contrato.",
-          "Não. O Copom aprova cada taxa."
-        ],
-        "evidence": "Permaneceu em 9% na reunião do Copom. → Meta Selic. Mudou para 16% após o banco rever o risco. → Taxa do empréstimo.",
-        "cue": "A Selic é uma referência. Veja o que mais entra no preço do crédito.",
+        "ask": "Quanto fica no banco, antes de pagar os custos?",
+        "proof": ["R$ 120.", "R$ 280.", "R$ 200."],
+        "evidence": "Os juros do ano somam R$ 200. → Quem pega emprestado. Os juros do ano somam R$ 80. → Quem deposita.",
+        "cue": "O banco recebe os juros de um lado e paga os juros do outro.",
         "forecast": [
-          "Se a Selic fica parada, a taxa de um empréstimo também fica?",
-          "Fica",
-          "Pode mudar"
+          "A diferença entre as duas taxas é toda lucro do banco?",
+          "Sim, toda",
+          "Não, só uma parte"
         ],
         "training": {
           "q": "Exemplo de treino. Compare as duas situações.",
           "init": [-1, -1],
-          "rows": ["O comitê fixou a meta em 9% ao ano.", "O contrato prevê 18% ao ano."]
+          "rows": ["Os juros do ano somam R$ 200.", "Os juros do ano somam R$ 80."]
         },
         "speech": [
-          "Taxa do empréstimo. Preço do crédito",
-          "Meta Selic. Referência nacional",
-          "Permaneceu em 9% na reunião do Copom.",
-          "Mudou para 16% após o banco rever o risco."
+          "Quem deposita. Recebe 8% ao ano",
+          "Quem pega emprestado. Paga 20% ao ano",
+          "Os juros do ano somam R$ 200.",
+          "Os juros do ano somam R$ 80."
         ]
       },
       {
@@ -1927,9 +1920,9 @@
     "rounds": [
       {
         "kind": "lab",
-        "q": "Uma oficina vendia 100 peças a R$ 10. Agora vende 100 peças a R$ 12.",
-        "goal": "Ajuste preço e quantidade atuais. Compare faturamento e volume.",
-        "h": "Receita é preço vezes quantidade. Observe qual fator mudou.",
+        "q": "Uma oficina vendia 100 peças a R$ 10. Agora vende as mesmas 100 e recebe R$ 1.200. Qual é o preço novo de cada peça?",
+        "goal": "Ponha a quantidade e ache o preço que dá essa receita.",
+        "h": "Receita é o preço vezes a quantidade. Desfaça essa conta.",
         "init": [0, 0],
         "bounds": [[0, 6], [0, 5]],
         "visual": {
@@ -1968,9 +1961,9 @@
       },
       {
         "kind": "lab",
-        "q": "Uma oficina vendia 100 peças a R$ 10. Agora vende 90 peças a R$ 12.",
-        "goal": "Ajuste preço e quantidade atuais. Compare faturamento e volume.",
-        "h": "Receita é preço vezes quantidade. Observe qual fator mudou.",
+        "q": "A oficina mudou o preço de R$ 10 para R$ 12 e passou a receber R$ 1.080. Antes, vendia 100 peças. Quantas vende agora?",
+        "goal": "Ponha o preço novo e ache a quantidade que dá essa receita.",
+        "h": "Receita é o preço vezes a quantidade. Desfaça essa conta com o preço novo.",
         "init": [0, 0],
         "bounds": [[0, 6], [0, 5]],
         "visual": {
@@ -2079,15 +2072,15 @@
     "rounds": [
       {
         "kind": "link",
-        "q": "Qual critério combina com cada bilhete?",
+        "q": "Dedé precisa separar três planos pelo tempo de espera. Ligue cada plano à ficha.",
         "goal": "Arraste ou toque na ficha e depois no bilhete.",
-        "h": "Leia um bilhete de cada vez e pergunte do que ele fala. Depois procure a ficha com essa descrição.",
+        "h": "Pergunte se a data existe e se ela está perto.",
         "init": [-1, -1, -1],
         "bounds": [[-1, 2], [-1, 2], [-1, 2]],
         "visual": {},
         "example": [["pick", 1], ["place", 0], ["place", 0]],
         "lines": [
-          "Leia o primeiro bilhete. O conserto precisa ser pago amanhã.",
+          "Leia o primeiro bilhete. O conserto do celular precisa ser pago amanhã.",
           "Para mostrar o gesto, escolhi a ficha Longo prazo. Ainda não é uma resposta.",
           "A ficha entrou no bilhete. Para tirar, toque no bilhete de novo.",
           "A ficha voltou ao lugar. Agora leia cada bilhete e decida você."
@@ -2098,15 +2091,15 @@
           ["shield", "Incerteza", "Data imprevisível"]
         ],
         "facts": [
-          "O conserto precisa ser pago amanhã.",
-          "A formatura será em três anos.",
-          "Uma emergência pode surgir a qualquer hora."
+          "O conserto do celular precisa ser pago amanhã.",
+          "A viagem de formatura será daqui a três anos.",
+          "Ninguém sabe quando a geladeira vai quebrar."
         ],
         "ids": [2, 0, 1],
         "speech": [
-          "O conserto precisa ser pago amanhã.",
-          "A formatura será em três anos.",
-          "Uma emergência pode surgir a qualquer hora.",
+          "O conserto do celular precisa ser pago amanhã.",
+          "A viagem de formatura será daqui a três anos.",
+          "Ninguém sabe quando a geladeira vai quebrar.",
           "Incerteza. Data imprevisível",
           "Curto prazo. Acesso próximo",
           "Longo prazo. Uso distante"
@@ -2224,15 +2217,15 @@
     "rounds": [
       {
         "kind": "link",
-        "q": "Ligue cada bilhete à ficha que explica seu papel neste caso.",
+        "q": "Três pessoas tiveram problemas com os investimentos. Que risco apareceu em cada caso?",
         "goal": "Arraste ou toque na ficha e depois no bilhete.",
-        "h": "Leia um bilhete de cada vez e pergunte do que ele fala. Depois procure a ficha com essa descrição.",
+        "h": "Pergunte o que falhou: o pagamento, o preço ou a hora de vender.",
         "init": [-1, -1, -1],
         "bounds": [[-1, 2], [-1, 2], [-1, 2]],
         "visual": {},
         "example": [["pick", 1], ["place", 0], ["place", 0]],
         "lines": [
-          "Leia o primeiro bilhete. O emissor deixou de honrar a dívida.",
+          "Leia o primeiro bilhete. A empresa pegou o dinheiro e não devolveu na data.",
           "Para mostrar o gesto, escolhi a ficha Mercado. Ainda não é uma resposta.",
           "A ficha entrou no bilhete. Para tirar, toque no bilhete de novo.",
           "A ficha voltou ao lugar. Agora leia cada bilhete e decida você."
@@ -2243,15 +2236,15 @@
           ["clock", "Liquidez", "Dificuldade de acesso"]
         ],
         "facts": [
-          "O emissor deixou de honrar a dívida.",
-          "A cotação caiu durante o mês.",
-          "Faltam compradores no dia do resgate."
+          "A empresa pegou o dinheiro e não devolveu na data.",
+          "O título vale menos hoje do que no mês passado.",
+          "Ele quer vender hoje, mas não aparece comprador."
         ],
         "ids": [1, 0, 2],
         "speech": [
-          "O emissor deixou de honrar a dívida.",
-          "A cotação caiu durante o mês.",
-          "Faltam compradores no dia do resgate.",
+          "A empresa pegou o dinheiro e não devolveu na data.",
+          "O título vale menos hoje do que no mês passado.",
+          "Ele quer vender hoje, mas não aparece comprador.",
           "Mercado. Preço de venda",
           "Crédito. Falha no pagamento",
           "Liquidez. Dificuldade de acesso"
@@ -2366,15 +2359,15 @@
     "rounds": [
       {
         "kind": "link",
-        "q": "Qual critério combina com cada bilhete?",
+        "q": "Um título passa por três momentos com o mesmo dono. Que momento é cada bilhete?",
         "goal": "Arraste ou toque na ficha e depois no bilhete.",
-        "h": "Leia um bilhete de cada vez e pergunte do que ele fala. Depois procure a ficha com essa descrição.",
+        "h": "Coloque os bilhetes em ordem: o que acontece primeiro e o que acontece por último?",
         "init": [-1, -1, -1],
         "bounds": [[-1, 2], [-1, 2], [-1, 2]],
         "visual": {},
         "example": [["pick", 1], ["place", 0], ["place", 0]],
         "lines": [
-          "Leia o primeiro bilhete. Recebe o valor previsto se o emissor pagar.",
+          "Leia o primeiro bilhete. Chegou o dia do contrato. O valor prometido entra na conta.",
           "Para mostrar o gesto, escolhi a ficha Venda antecipada. Ainda não é uma resposta.",
           "A ficha entrou no bilhete. Para tirar, toque no bilhete de novo.",
           "A ficha voltou ao lugar. Agora leia cada bilhete e decida você."
@@ -2385,15 +2378,15 @@
           ["paper", "Compra", "Início da operação"]
         ],
         "facts": [
-          "Recebe o valor previsto se o emissor pagar.",
-          "Negocia antes do fim do contrato.",
-          "Adquire o título por R$ 900."
+          "Chegou o dia do contrato. O valor prometido entra na conta.",
+          "Falta um ano para o fim. Ele aceita o que pagam agora.",
+          "Ele entrega R$ 900 e passa a ser o dono."
         ],
         "ids": [1, 2, 0],
         "speech": [
-          "Recebe o valor previsto se o emissor pagar.",
-          "Negocia antes do fim do contrato.",
-          "Adquire o título por R$ 900.",
+          "Chegou o dia do contrato. O valor prometido entra na conta.",
+          "Falta um ano para o fim. Ele aceita o que pagam agora.",
+          "Ele entrega R$ 900 e passa a ser o dono.",
           "Venda antecipada. Preço do dia",
           "Compra. Início da operação",
           "Vencimento. Data combinada"
@@ -2453,7 +2446,7 @@
       },
       {
         "kind": "review",
-        "q": "Por R$ 900, Caio comprou um título que paga R$ 1.000 no vencimento. Hoje oferece-se R$ 880.",
+        "q": "Por R$ 900, Dedé comprou um título que paga R$ 1.000 no vencimento. Hoje oferece-se R$ 880.",
         "goal": "Marque as duas conclusões que os dados sustentam.",
         "h": "Compare a oferta de hoje ao que foi pago.",
         "init": [0, 0, 0],
@@ -2507,9 +2500,9 @@
     "rounds": [
       {
         "kind": "lab",
-        "q": "Simule 100% do CDI com CDI de 10% no período. Capital de R$ 1.000, sem custos.",
-        "goal": "Teste referências diferentes. Para concluir, reproduza o cenário indicado.",
-        "h": "100% do CDI é o próprio CDI. Calcule 10% de R$ 1.000.",
+        "q": "Uma aplicação de R$ 1.000 paga 100% do CDI. No período, rendeu R$ 100, sem custos. De quanto foi o CDI?",
+        "goal": "Ponha a regra do contrato e ache o CDI que dá esse ganho.",
+        "h": "Veja que parte de R$ 1.000 são R$ 100.",
         "init": [0, 0],
         "bounds": [[0, 4], [0, 7]],
         "visual": {
@@ -2548,9 +2541,9 @@
       },
       {
         "kind": "lab",
-        "q": "Simule 110% do CDI com CDI de 8% no período. Capital de R$ 1.000, sem custos.",
-        "goal": "Teste referências diferentes. Para concluir, reproduza o cenário indicado.",
-        "h": "Multiplique 8% por 1,10. Depois aplique o resultado aos R$ 1.000.",
+        "q": "Outra aplicação de R$ 1.000 rendeu R$ 88 no período, sem custos. O CDI do período foi de 8%. Quantos por cento do CDI o contrato paga?",
+        "goal": "Ponha o CDI e ache a regra do contrato que dá esse rendimento.",
+        "h": "Ache que parte de R$ 1.000 são R$ 88. Depois compare essa taxa com 8%.",
         "init": [0, 0],
         "bounds": [[0, 4], [0, 7]],
         "visual": {
@@ -2580,7 +2573,7 @@
         "proof": ["O ganho exato, de R$ 88.", "A regra, de 110% do CDI.", "O retorno, de 110%."],
         "evidence": "Taxa simulada · 8,8%. Ganho bruto · R$ 88.",
         "cue": "Veja o que está escrito no contrato e o que foi só uma suposição.",
-        "forecast": ["A taxa simulada supera os 8% do CDI?", "Sim", "Não"],
+        "forecast": ["O contrato paga mais que 100% do CDI?", "Sim", "Não"],
         "training": {
           "q": "Exemplo de treino. Multiplique a taxa suposta pela fração contratada. É um cenário simplificado.",
           "init": [1, 2]
@@ -2594,7 +2587,7 @@
       },
       {
         "kind": "review",
-        "q": "O contrato usa 110% de uma referência. Para simular, a equipe supôs referência de 10% no período.",
+        "q": "O contrato paga 120% do CDI. Para simular, a equipe supôs CDI de 10% no período.",
         "goal": "Marque as duas conclusões que os dados sustentam.",
         "h": "O percentual do contrato vale sobre a referência, não sobre o capital.",
         "init": [0, 0, 0],
@@ -2602,9 +2595,9 @@
         "visual": {
           "img": "graph",
           "items": [
-            "O retorno certo é 110% do capital.",
-            "O cenário produz taxa de 11%.",
-            "O valor futuro da referência ainda é incerto."
+            "O retorno certo é 120% do capital.",
+            "O cenário produz taxa de 12%.",
+            "O valor futuro do CDI ainda é incerto."
           ]
         },
         "example": [["flip", 0], ["flip", 1], ["flip", 1]],
@@ -2614,8 +2607,8 @@
           "Vamos verificar esta outra frase. O ganho em reais já é certo.",
           "Tirei a frase B. A frase C também tem apoio nos dados. Agora é a sua vez, com o seu caso."
         ],
-        "ask": "E se a referência fosse de 8%? Qual taxa o contrato pagaria?",
-        "proof": ["8%.", "18%.", "8,8%."],
+        "ask": "E se o CDI fosse de 8%? Qual taxa o contrato pagaria?",
+        "proof": ["8%.", "28%.", "9,6%."],
         "training": {
           "q": "Treino. A regra é 100% de uma taxa futura desconhecida.",
           "items": [
@@ -2626,11 +2619,11 @@
           "img": "graph"
         },
         "speech": [
-          "O retorno certo é 110% do capital.",
-          "O cenário produz taxa de 11%.",
-          "O valor futuro da referência ainda é incerto."
+          "O retorno certo é 120% do capital.",
+          "O cenário produz taxa de 12%.",
+          "O valor futuro do CDI ainda é incerto."
         ],
-        "cue": "Calcule 110% de 8%."
+        "cue": "Calcule 120% de 8%."
       }
     ]
   },
@@ -2659,15 +2652,15 @@
     "rounds": [
       {
         "kind": "link",
-        "q": "Ligue cada bilhete à ficha que explica seu papel neste caso.",
+        "q": "O avô de Dedé tem duas contas antigas na poupança. O que cada bilhete ajuda a descobrir?",
         "goal": "Arraste ou toque na ficha e depois no bilhete.",
-        "h": "Leia um bilhete de cada vez e pergunte do que ele fala. Depois procure a ficha com essa descrição.",
+        "h": "Compare a data do depósito com maio de 2012. Um dos bilhetes não fala de depósito.",
         "init": [-1, -1, -1],
         "bounds": [[-1, 2], [-1, 2], [-1, 2]],
         "visual": {},
         "example": [["pick", 1], ["place", 0], ["place", 0]],
         "lines": [
-          "Leia o primeiro bilhete. Dinheiro aplicado em abril de 2012.",
+          "Leia o primeiro bilhete. O avô guardou esse dinheiro em abril de 2012.",
           "Para mostrar o gesto, escolhi a ficha Depósito novo. Ainda não é uma resposta.",
           "A ficha entrou no bilhete. Para tirar, toque no bilhete de novo.",
           "A ficha voltou ao lugar. Agora leia cada bilhete e decida você."
@@ -2678,15 +2671,15 @@
           ["dial", "Meta Selic", "Define o cenário"]
         ],
         "facts": [
-          "Dinheiro aplicado em abril de 2012.",
-          "Dinheiro aplicado em junho de 2012.",
-          "A referência está em 8% ao ano."
+          "O avô guardou esse dinheiro em abril de 2012.",
+          "A tia guardou esse dinheiro em junho de 2012.",
+          "Ela está em 8% ao ano, abaixo de 8,5%."
         ],
         "ids": [1, 0, 2],
         "speech": [
-          "Dinheiro aplicado em abril de 2012.",
-          "Dinheiro aplicado em junho de 2012.",
-          "A referência está em 8% ao ano.",
+          "O avô guardou esse dinheiro em abril de 2012.",
+          "A tia guardou esse dinheiro em junho de 2012.",
+          "Ela está em 8% ao ano, abaixo de 8,5%.",
           "Depósito novo. Desde 04/05/2012",
           "Depósito antigo. Até 03/05/2012",
           "Meta Selic. Define o cenário"
@@ -2812,15 +2805,15 @@
     "rounds": [
       {
         "kind": "link",
-        "q": "Ligue cada bilhete à ficha que explica seu papel neste caso.",
+        "q": "Debinha abriu a ficha de um título do Tesouro e marcou três trechos. O que cada trecho responde?",
         "goal": "Arraste ou toque na ficha e depois no bilhete.",
-        "h": "Leia um bilhete de cada vez e pergunte do que ele fala. Depois procure a ficha com essa descrição.",
+        "h": "Um trecho fala de ganho, um fala do último dia e um fala do dia em que dá para usar.",
         "init": [-1, -1, -1],
         "bounds": [[-1, 2], [-1, 2], [-1, 2]],
         "visual": {},
         "example": [["pick", 1], ["place", 0], ["place", 0]],
         "lines": [
-          "Leia o primeiro bilhete. Informa quando o dinheiro cai na conta.",
+          "Leia o primeiro bilhete. Pedido feito hoje, dinheiro na conta amanhã.",
           "Para mostrar o gesto, escolhi a ficha Remuneração. Ainda não é uma resposta.",
           "A ficha entrou no bilhete. Para tirar, toque no bilhete de novo.",
           "A ficha voltou ao lugar. Agora leia cada bilhete e decida você."
@@ -2831,15 +2824,15 @@
           ["calendar", "Vencimento", "Data do contrato"]
         ],
         "facts": [
-          "Informa quando o dinheiro cai na conta.",
-          "Explica qual taxa atualiza o valor.",
-          "Indica o dia final do título."
+          "Pedido feito hoje, dinheiro na conta amanhã.",
+          "O valor acompanha a Selic, dia após dia.",
+          "O título acaba em 1º de março de 2031."
         ],
         "ids": [1, 2, 0],
         "speech": [
-          "Informa quando o dinheiro cai na conta.",
-          "Explica qual taxa atualiza o valor.",
-          "Indica o dia final do título.",
+          "Pedido feito hoje, dinheiro na conta amanhã.",
+          "O valor acompanha a Selic, dia após dia.",
+          "O título acaba em 1º de março de 2031.",
           "Remuneração. Como rende",
           "Vencimento. Data do contrato",
           "Disponibilidade. Quando usar"
@@ -2961,15 +2954,15 @@
     "rounds": [
       {
         "kind": "link",
-        "q": "Ligue cada bilhete à ficha que explica seu papel neste caso.",
+        "q": "Você abriu três papéis guardados numa gaveta. Que papel é cada um?",
         "goal": "Arraste ou toque na ficha e depois no bilhete.",
-        "h": "Leia um bilhete de cada vez e pergunte do que ele fala. Depois procure a ficha com essa descrição.",
+        "h": "Pergunte se a pessoa emprestou dinheiro ou virou dona de uma parte.",
         "init": [-1, -1, -1],
         "bounds": [[-1, 2], [-1, 2], [-1, 2]],
         "visual": {},
         "example": [["pick", 1], ["place", 0], ["place", 0]],
         "lines": [
-          "Leia o primeiro bilhete. O associado aplica na própria cooperativa.",
+          "Leia o primeiro bilhete. Um depósito num lugar em que cada cliente também é dono.",
           "Para mostrar o gesto, escolhi a ficha CDB. Ainda não é uma resposta.",
           "A ficha entrou no bilhete. Para tirar, toque no bilhete de novo.",
           "A ficha voltou ao lugar. Agora leia cada bilhete e decida você."
@@ -2980,15 +2973,15 @@
           ["people", "Ação", "Participação"]
         ],
         "facts": [
-          "O associado aplica na própria cooperativa.",
-          "Um banco capta recursos a prazo.",
-          "O comprador se torna sócio."
+          "Um depósito num lugar em que cada cliente também é dono.",
+          "O banco devolve o dinheiro com juros daqui a dois anos.",
+          "Se a empresa der lucro, uma parte pode vir para o dono do papel."
         ],
         "ids": [2, 0, 1],
         "speech": [
-          "O associado aplica na própria cooperativa.",
-          "Um banco capta recursos a prazo.",
-          "O comprador se torna sócio.",
+          "Um depósito num lugar em que cada cliente também é dono.",
+          "O banco devolve o dinheiro com juros daqui a dois anos.",
+          "Se a empresa der lucro, uma parte pode vir para o dono do papel.",
           "Ação. Participação",
           "RDC. Depósito cooperativo",
           "CDB. Depósito bancário"
@@ -3004,8 +2997,8 @@
         "visual": {
           "cards": [["coop", "RDC", "Depósito cooperativo"], ["bank", "CDB", "Depósito bancário"]],
           "rows": [
-            "Uma cooperativa emite recibo de depósito cooperativo.",
-            "Um banco emite certificado de depósito bancário."
+            "Quem tem este papel é associado e vota na assembleia.",
+            "Quem tem este papel é só cliente. A garantia vem do FGC."
           ]
         },
         "example": [["set", 0, 0], ["set", 0, 1], ["set", 0, 0]],
@@ -3021,24 +3014,27 @@
           "O RDC é da cooperativa e o CDB, do banco.",
           "O RDC é um CDB com outro nome."
         ],
-        "evidence": "Uma cooperativa emite recibo de depósito cooperativo. → RDC. Um banco emite certificado de depósito bancário. → CDB.",
+        "evidence": "Quem tem este papel é associado e vota na assembleia. → RDC. Quem tem este papel é só cliente. A garantia vem do FGC. → CDB.",
         "cue": "Veja quem recebe o depósito e deve devolver o dinheiro em cada caso.",
         "forecast": ["O nome CDB serve para o depósito da cooperativa?", "Serve", "Não serve"],
         "training": {
           "q": "Exemplo de treino. Compare as duas situações.",
           "init": [-1, -1],
-          "rows": ["Um banco capta recursos a prazo.", "O associado aplica na própria cooperativa."]
+          "rows": [
+            "Quem tem este papel é associado e vota na assembleia.",
+            "Quem tem este papel é só cliente. A garantia vem do FGC."
+          ]
         },
         "speech": [
           "RDC. Depósito cooperativo",
           "CDB. Depósito bancário",
-          "Uma cooperativa emite recibo de depósito cooperativo.",
-          "Um banco emite certificado de depósito bancário."
+          "Quem tem este papel é associado e vota na assembleia.",
+          "Quem tem este papel é só cliente. A garantia vem do FGC."
         ]
       },
       {
         "kind": "review",
-        "q": "Ana tem RDC de uma cooperativa e CDB de um banco, oferecidos no mesmo aplicativo.",
+        "q": "Debinha tem RDC de uma cooperativa e CDB de um banco, oferecidos no mesmo aplicativo.",
         "goal": "Marque as duas conclusões que os dados sustentam.",
         "h": "Localize a instituição que assumiu a dívida.",
         "init": [0, 0, 0],
@@ -3092,9 +3088,9 @@
     "rounds": [
       {
         "kind": "lab",
-        "q": "Um titular tem R$ 180 mil e R$ 120 mil elegíveis no mesmo grupo de bancos. Teto de R$ 250 mil por grupo e folga no global.",
-        "goal": "Monte os saldos. Compare o limite com a soma elegível.",
-        "h": "Some os créditos de um mesmo grupo. Só então aplique o limite por titular.",
+        "q": "Uma pessoa tem R$ 180 mil no produto A e outro valor no B, no mesmo grupo de bancos. O FGC garante até R$ 250 mil por grupo, e R$ 50 mil ficam de fora. Quanto há em B?",
+        "goal": "Ponha o saldo de A e ache o de B.",
+        "h": "Some o teto com o que ficou de fora. Depois tire o saldo de A.",
         "init": [0, 0],
         "bounds": [[0, 7], [0, 7]],
         "visual": {
@@ -3151,9 +3147,9 @@
       },
       {
         "kind": "lab",
-        "q": "Um titular tem R$ 150 mil e R$ 150 mil elegíveis no mesmo grupo de bancos. Teto de R$ 250 mil por grupo e folga no global.",
-        "goal": "Monte os saldos. Compare o limite com a soma elegível.",
-        "h": "Some os créditos de um mesmo grupo. Só então aplique o limite por titular.",
+        "q": "Outra pessoa tem dois produtos com o mesmo saldo, no mesmo grupo de bancos. Juntos, eles passam R$ 50 mil do teto de R$ 250 mil do FGC. Quanto há em cada um?",
+        "goal": "Ache os dois saldos iguais que passam R$ 50 mil do teto.",
+        "h": "Some o teto com o que passou. Depois divida em duas partes iguais.",
         "init": [0, 0],
         "bounds": [[0, 7], [0, 7]],
         "visual": {
@@ -3273,9 +3269,9 @@
     "rounds": [
       {
         "kind": "lab",
-        "q": "Uma participação distribuiu R$ 6. Simule compra por R$ 100 e venda por R$ 100, sem custos.",
-        "goal": "Ajuste a compra e a venda aos preços indicados. Confira o efeito do repasse.",
-        "h": "Some venda e distribuição. Subtraia o valor da compra.",
+        "q": "Uma participação custou R$ 100 e distribuiu R$ 6. Depois da venda, o ganho total foi de R$ 6, sem custos. Por quanto ela foi vendida?",
+        "goal": "Ponha a compra e ache a venda que dá esse ganho.",
+        "h": "Tire o repasse do ganho. O que sobra vem da diferença entre a venda e a compra.",
         "init": [0, 0],
         "bounds": [[0, 4], [0, 7]],
         "visual": {
@@ -3314,9 +3310,9 @@
       },
       {
         "kind": "lab",
-        "q": "Uma participação distribuiu R$ 8. Simule compra por R$ 100 e venda por R$ 89, sem custos.",
-        "goal": "Ajuste a compra e a venda aos preços indicados. Confira o efeito do repasse.",
-        "h": "Some venda e distribuição. Subtraia o valor da compra.",
+        "q": "Outra participação distribuiu R$ 8 e foi vendida por R$ 89. No total, houve perda de R$ 3, sem custos. Por quanto ela foi comprada?",
+        "goal": "Ponha a venda e ache a compra que dá essa perda.",
+        "h": "Some tudo o que entrou. A compra passou disso no tanto da perda.",
         "init": [0, 0],
         "bounds": [[0, 4], [0, 7]],
         "visual": {
@@ -3401,27 +3397,27 @@
     "img": "graph",
     "original": "Bolsa, índices e diferentes fundos",
     "sources": [
-      "Por dentro dos fundos",
-      "Caso inicial",
-      "Nova condição",
-      "Os ativos são dívidas de empresas do agronegócio.",
-      "A nova composição mostra terras agrícolas no lugar das dívidas.",
-      "Critério",
-      "O que verificar",
-      "O nome do fundo basta para descrever a carteira?",
-      "Os nomes se relacionam ao tipo de ativos e à estrutura dos produtos."
+      "Onde o eixo começa",
+      "Em R$ 97",
+      "Em R$ 0",
+      "A barra de R$ 101 fica com o dobro da altura da barra de R$ 99.",
+      "As barras de R$ 99 e de R$ 101 ficam quase da mesma altura.",
+      "Altura das barras",
+      "Números das barras",
+      "O olho compara alturas. Com o eixo cortado, a altura exagera a alta.",
+      "A diferença entre R$ 99 e R$ 101 é de cerca de 2%."
     ],
-    "skill": "Distinguir bolsa e índice e reconhecer FII, Fiagro, ETF e BDR por suas características.",
+    "skill": "Reconhecer um fundo pelo que ele tem na carteira e perceber quando um gráfico exagera uma alta.",
     "words": [
       "Bolsa, índices e diferentes fundos",
       "Os nomes se relacionam ao tipo de ativos e à estrutura dos produtos.",
       "FII · Setor imobiliário. Fiagro · Cadeia agroindustrial. ETF de ações · Segue um índice",
-      "O nome do fundo basta para descrever a carteira?"
+      "Compare os números escritos embaixo das barras, e não só a altura delas."
     ],
     "rounds": [
       {
         "kind": "link",
-        "q": "Ligue cada bilhete à ficha que explica seu papel neste caso.",
+        "q": "Três fundos mostram só o que compraram, sem dizer de que tipo são. Ligue cada carteira à ficha.",
         "goal": "Arraste ou toque na ficha e depois no bilhete.",
         "h": "Leia um bilhete de cada vez e pergunte do que ele fala. Depois procure a ficha com essa descrição.",
         "init": [-1, -1, -1],
@@ -3429,7 +3425,7 @@
         "visual": {},
         "example": [["pick", 1], ["place", 0], ["place", 0]],
         "lines": [
-          "Leia o primeiro bilhete. Fundo imobiliário que investe em galpões.",
+          "Leia o primeiro bilhete. Recebe todo mês o aluguel de galpões e escritórios.",
           "Para mostrar o gesto, escolhi a ficha Fiagro. Ainda não é uma resposta.",
           "A ficha entrou no bilhete. Para tirar, toque no bilhete de novo.",
           "A ficha voltou ao lugar. Agora leia cada bilhete e decida você."
@@ -3440,15 +3436,15 @@
           ["graph", "ETF de ações", "Segue um índice"]
         ],
         "facts": [
-          "Fundo imobiliário que investe em galpões.",
-          "Fundo do agro com recebíveis rurais.",
-          "Busca acompanhar uma cesta de ações."
+          "Recebe todo mês o aluguel de galpões e escritórios.",
+          "Empresta dinheiro a quem planta soja e cria gado.",
+          "Compra as mesmas ações de uma lista pronta, nas mesmas partes."
         ],
         "ids": [2, 0, 1],
         "speech": [
-          "Fundo imobiliário que investe em galpões.",
-          "Fundo do agro com recebíveis rurais.",
-          "Busca acompanhar uma cesta de ações.",
+          "Recebe todo mês o aluguel de galpões e escritórios.",
+          "Empresta dinheiro a quem planta soja e cria gado.",
+          "Compra as mesmas ações de uma lista pronta, nas mesmas partes.",
           "ETF de ações. Segue um índice",
           "FII. Setor imobiliário",
           "Fiagro. Cadeia agroindustrial"
@@ -3456,7 +3452,7 @@
       },
       {
         "kind": "pair",
-        "q": "Que tipo de fundo aparece em cada descrição?",
+        "q": "O nome do fundo foi apagado do relatório. Descubra o tipo pelo dinheiro que entrou.",
         "goal": "Compare as fichas e decida em cada linha.",
         "h": "Leia a pergunta de cada linha e confira qual ficha responde a ela.",
         "init": [-1, -1],
@@ -3467,8 +3463,8 @@
             ["plant", "Fiagro", "Cadeia agroindustrial"]
           ],
           "rows": [
-            "Fundo imobiliário de escritórios para locação.",
-            "Fundo de investimento nas cadeias do agronegócio."
+            "Um shopping pagou ao fundo o valor combinado pelas lojas.",
+            "Uma cooperativa de leite pagou ao fundo o que devia."
           ]
         },
         "example": [["set", 0, 0], ["set", 0, 1], ["set", 0, 0]],
@@ -3480,204 +3476,204 @@
         ],
         "ask": "Um fundo tem 70% em prédios alugados e 30% em créditos ligados a imóveis. Que tipo é?",
         "proof": ["Os dois ao mesmo tempo.", "FII, o fundo de imóveis.", "Fiagro, pelos créditos."],
-        "evidence": "Fundo imobiliário de escritórios para locação. → FII. Fundo de investimento nas cadeias do agronegócio. → Fiagro.",
+        "evidence": "Um shopping pagou ao fundo o valor combinado pelas lojas. → FII. Uma cooperativa de leite pagou ao fundo o que devia. → Fiagro.",
         "cue": "Veja a que setor os aluguéis e os créditos estão ligados.",
         "forecast": ["Um fundo pode mudar de tipo só trocando o nome?", "Não", "Sim"],
         "training": {
           "q": "Exemplo de treino. Compare as duas situações.",
           "init": [-1, -1],
           "rows": [
-            "Fundo imobiliário que investe em galpões.",
-            "Fundo do agro com recebíveis rurais."
+            "Um shopping pagou ao fundo o valor combinado pelas lojas.",
+            "Uma cooperativa de leite pagou ao fundo o que devia."
           ]
         },
         "speech": [
           "FII. Setor imobiliário",
           "Fiagro. Cadeia agroindustrial",
-          "Fundo imobiliário de escritórios para locação.",
-          "Fundo de investimento nas cadeias do agronegócio."
+          "Um shopping pagou ao fundo o valor combinado pelas lojas.",
+          "Uma cooperativa de leite pagou ao fundo o que devia."
         ]
       },
       {
         "kind": "review",
-        "q": "Um FII investe em galpões. Um Fiagro investe em dívidas do agronegócio.",
+        "q": "Um anúncio mostra o preço de um fundo em duas barras: R$ 99 em janeiro e R$ 101 em fevereiro. O eixo do gráfico começa em R$ 97.",
         "goal": "Marque as duas conclusões que os dados sustentam.",
-        "h": "O nome do fundo basta para descrever a carteira?",
+        "h": "Compare os números escritos embaixo das barras, e não só a altura delas.",
         "init": [0, 0, 0],
         "bounds": [[0, 1], [0, 1], [0, 1]],
         "visual": {
           "img": "graph",
           "items": [
-            "As carteiras têm exposições distintas.",
-            "É preciso examinar os ativos.",
-            "Os dois fundos prometem retorno fixo."
+            "No desenho, a segunda barra tem o dobro da altura.",
+            "A alta foi de cerca de 2%.",
+            "O preço dobrou em um mês."
           ]
         },
         "example": [["flip", 0], ["flip", 1], ["flip", 1]],
         "lines": [
-          "Treino. Um fundo tem imóveis alugados.",
-          "A primeira frase tem apoio nos dados. O aluguel pode gerar receita.",
-          "Vamos verificar esta outra frase. Todo imóvel terá inquilino sempre.",
-          "Tirei a frase B. A frase C também tem apoio nos dados. Agora é a sua vez, com o seu caso."
+          "Treino. Uma barra vai de 50 a 52 pontos, e o eixo começa em 48.",
+          "A frase A tem apoio nos dados do exemplo. De 48 a 50 são 2, e de 48 a 52 são 4.",
+          "Marquei a B para conferir. O dobro de 50 seria 100.",
+          "Tirei a B. A frase C também tem apoio nos dados. 2 pontos em 50 são 4%. Agora é a sua vez, com o seu caso."
         ],
-        "ask": "O Fiagro passa a investir em terras agrícolas. O que rever?",
+        "ask": "Que mudança deixa esse gráfico honesto?",
         "proof": [
-          "A garantia de renda fixa.",
-          "A cobertura do FGC.",
-          "Os riscos da nova carteira."
+          "Pintar as barras com a mesma cor.",
+          "Começar o eixo em R$ 98.",
+          "Começar o eixo em R$ 0."
         ],
         "training": {
-          "q": "Treino. Um fundo tem imóveis alugados.",
+          "q": "Treino. Uma barra vai de 50 a 52 pontos, e o eixo começa em 48.",
           "items": [
-            "O aluguel pode gerar receita.",
-            "Todo imóvel terá inquilino sempre.",
-            "Existe risco de vacância."
+            "No desenho, a barra dobra de altura.",
+            "Os pontos dobraram.",
+            "A alta foi de 4%."
           ],
           "img": "graph"
         },
         "speech": [
-          "As carteiras têm exposições distintas.",
-          "É preciso examinar os ativos.",
-          "Os dois fundos prometem retorno fixo."
+          "No desenho, a segunda barra tem o dobro da altura.",
+          "A alta foi de cerca de 2%.",
+          "O preço dobrou em um mês."
         ],
-        "cue": "A carteira mudou. Veja o que muda junto com ela."
+        "cue": "A altura da barra precisa acompanhar o preço inteiro."
       }
     ]
   },
   {
-    "title": "Quantas cestas?",
-    "img": "basket",
-    "original": "Ganhar reais e ganhar poder de compra",
-    "skill": "Calcular resultado bruto, líquido e real em um modelo explícito e reconhecer suas hipóteses.",
+    "title": "Com ou sem imposto?",
+    "img": "bank",
+    "original": "Comparar o ganho depois do imposto",
+    "skill": "Comparar aplicações com e sem imposto pelo ganho que sobra para a pessoa.",
     "words": [
-      "Ganhar reais e ganhar poder de compra",
-      "Divida o fator do retorno pelo fator da inflação e subtraia 1. A diferença simples é uma aproximação.",
-      "Divida o saldo final pelo preço da cesta. Subtraia 1 e multiplique por 100.",
-      "Divida o saldo disponível pelo preço da cesta."
+      "Comparar o ganho depois do imposto",
+      "Numa aplicação isenta, o ganho não paga imposto. A LCI é isenta para as pessoas. O CDB não é: o governo fica com uma parte do ganho.",
+      "Tire do ganho do CDB a parte do imposto. Só depois compare com a LCI.",
+      "Compare o que sobra de cada ganho, e não a taxa do anúncio."
     ],
     "rounds": [
       {
         "kind": "lab",
-        "q": "O saldo líquido foi de R$ 100 a R$ 110. A cesta de R$ 100 passou a R$ 105.",
-        "goal": "Reconstrua o saldo e o preço da cesta. Compare o poder de compra.",
-        "h": "Reconstrua os dois valores do enunciado e veja quantas cestas o saldo compra.",
+        "q": "Um CDB rende 10% no período e paga 20% de imposto sobre o ganho. Uma LCI é isenta: não paga imposto. Que taxa da LCI deixa os dois iguais?",
+        "goal": "Ponha a taxa do CDB e ache a taxa da LCI que deixa o mesmo ganho.",
+        "h": "O imposto leva 20% do ganho do CDB. Ache quanto sobra de R$ 1.000 aplicados.",
         "init": [0, 0],
-        "bounds": [[0, 5], [0, 5]],
+        "bounds": [[0, 7], [0, 7]],
         "visual": {
           "controls": [
             {
-              "label": "Saldo final",
-              "values": [95, 100, 105, 110, 112, 115],
-              "img": "wallet",
-              "labels": ["R$ 95", "R$ 100", "R$ 105", "R$ 110", "R$ 112", "R$ 115"]
+              "label": "Taxa do CDB",
+              "values": [0, 8, 10, 11, 12, 12.5, 14, 15],
+              "img": "bank",
+              "labels": ["0%", "8%", "10%", "11%", "12%", "12,5%", "14%", "15%"]
             },
             {
-              "label": "Cesta",
-              "values": [95, 100, 105, 106, 110, 115],
-              "img": "basket",
-              "labels": ["R$ 95", "R$ 100", "R$ 105", "R$ 106", "R$ 110", "R$ 115"]
+              "label": "Taxa da LCI",
+              "values": [0, 6, 7, 8, 8.5, 10, 11, 12],
+              "img": "house",
+              "labels": ["0%", "6%", "7%", "8%", "8,5%", "10%", "11%", "12%"]
             }
           ]
         },
         "example": [["inc", 0, 1], ["inc", 1, 1], ["inc", 1, -1]],
         "lines": [
-          "Veja a montagem inicial. Ganho real · 0%.",
-          "Saldo final · R$ 105. Ganho real · 5%.",
-          "Cesta · R$ 105. Ganho real · 0%.",
-          "Voltei um passo. Cesta · R$ 100. Ganho real · 5%. Agora é a sua vez."
+          "Veja a montagem inicial. CDB depois do imposto · R$ 64.",
+          "Taxa do CDB · 10%. CDB depois do imposto · R$ 80.",
+          "Taxa da LCI · 7%. CDB depois do imposto · R$ 80.",
+          "Voltei um passo. Taxa da LCI · 6%. CDB depois do imposto · R$ 80. Agora é a sua vez."
         ],
         "training": {
-          "q": "Exemplo de treino. Veja quantas cestas o saldo compra em cada montagem.",
+          "q": "Exemplo de treino. Tire do ganho do CDB a parte do imposto. Só depois compare com a LCI.",
           "init": [1, 1]
         },
         "speech": [
-          "Saldo final. R$ 95.",
-          "Cesta. R$ 95.",
-          "Ganho real · 0%",
-          "Cestas compráveis · 1,0000"
+          "Taxa do CDB. 0%.",
+          "Taxa da LCI. 0%.",
+          "CDB depois do imposto · R$ 0",
+          "LCI isenta · R$ 0"
         ]
       },
       {
         "kind": "lab",
-        "q": "O saldo líquido foi de R$ 100 a R$ 112. A cesta de R$ 100 passou a R$ 106.",
-        "goal": "Reconstrua o saldo e o preço da cesta. Compare o poder de compra.",
-        "h": "Reconstrua os dois valores do enunciado e veja quantas cestas o saldo compra.",
+        "q": "Outra LCI rende 10% no período, sem imposto. Que taxa um CDB precisa pagar, com 20% de imposto sobre o ganho, para deixar o mesmo?",
+        "goal": "Ponha a taxa da LCI e ache a taxa do CDB que deixa o mesmo ganho.",
+        "h": "Depois do imposto, sobram 80% do ganho do CDB. Esses 80% precisam ser R$ 100.",
         "init": [0, 0],
-        "bounds": [[0, 5], [0, 5]],
+        "bounds": [[0, 7], [0, 7]],
         "visual": {
           "controls": [
             {
-              "label": "Saldo final",
-              "values": [95, 100, 105, 110, 112, 115],
-              "img": "wallet",
-              "labels": ["R$ 95", "R$ 100", "R$ 105", "R$ 110", "R$ 112", "R$ 115"]
+              "label": "Taxa do CDB",
+              "values": [0, 8, 10, 11, 12, 12.5, 14, 15],
+              "img": "bank",
+              "labels": ["0%", "8%", "10%", "11%", "12%", "12,5%", "14%", "15%"]
             },
             {
-              "label": "Cesta",
-              "values": [95, 100, 105, 106, 110, 115],
-              "img": "basket",
-              "labels": ["R$ 95", "R$ 100", "R$ 105", "R$ 106", "R$ 110", "R$ 115"]
+              "label": "Taxa da LCI",
+              "values": [0, 6, 7, 8, 8.5, 10, 11, 12],
+              "img": "house",
+              "labels": ["0%", "6%", "7%", "8%", "8,5%", "10%", "11%", "12%"]
             }
           ]
         },
         "example": [["inc", 0, 1], ["inc", 1, 1], ["inc", 1, -1]],
         "lines": [
-          "Veja a montagem inicial. Ganho real · 0%.",
-          "Saldo final · R$ 105. Ganho real · 5%.",
-          "Cesta · R$ 105. Ganho real · 0%.",
-          "Voltei um passo. Cesta · R$ 100. Ganho real · 5%. Agora é a sua vez."
+          "Veja a montagem inicial. CDB depois do imposto · R$ 64.",
+          "Taxa do CDB · 10%. CDB depois do imposto · R$ 80.",
+          "Taxa da LCI · 7%. CDB depois do imposto · R$ 80.",
+          "Voltei um passo. Taxa da LCI · 6%. CDB depois do imposto · R$ 80. Agora é a sua vez."
         ],
-        "ask": "O saldo é R$ 112, e a cesta custa R$ 106. Que conta mostra o ganho real?",
-        "proof": ["112 ÷ 106 − 1.", "112 − 106.", "106 ÷ 112."],
-        "evidence": "Ganho real · 5,66%. Cestas compráveis · 1,0566.",
-        "cue": "Veja quantas cestas novas o saldo compra. O que passar de uma é o ganho.",
-        "forecast": ["O ganho real é exatamente 6%?", "Sim", "Não"],
+        "ask": "Um CDB paga 10%, com esse imposto. Uma LCI paga 8,5%, sem imposto. Qual deixa mais dinheiro?",
+        "proof": ["O CDB, com 10%.", "A LCI, com 8,5%.", "Os dois deixam o mesmo."],
+        "evidence": "CDB depois do imposto · R$ 100. LCI isenta · R$ 100.",
+        "cue": "Ache quanto o imposto tira dos 10% do CDB. Compare o resto com a LCI.",
+        "forecast": ["Um CDB de 12% já deixa o mesmo que essa LCI?", "Não", "Sim"],
         "training": {
-          "q": "Exemplo de treino. Veja quantas cestas o saldo compra em cada montagem.",
+          "q": "Exemplo de treino. Tire do ganho do CDB a parte do imposto. Só depois compare com a LCI.",
           "init": [1, 1]
         },
         "speech": [
-          "Saldo final. R$ 95.",
-          "Cesta. R$ 95.",
-          "Ganho real · 0%",
-          "Cestas compráveis · 1,0000"
+          "Taxa do CDB. 0%.",
+          "Taxa da LCI. 0%.",
+          "CDB depois do imposto · R$ 0",
+          "LCI isenta · R$ 0"
         ]
       },
       {
         "kind": "review",
-        "q": "R$ 100 viraram R$ 112 líquidos. A cesta de R$ 100 passou a R$ 106.",
+        "q": "R$ 1.000 ficam um ano numa aplicação. O CDB rende 12% no ano, com 17,5% de imposto sobre o ganho. A LCI rende 10% no ano, sem imposto.",
         "goal": "Marque as duas conclusões que os dados sustentam.",
-        "h": "Divida o saldo disponível pelo preço da cesta.",
+        "h": "Compare o que sobra de cada ganho, e não a taxa do anúncio.",
         "init": [0, 0, 0],
         "bounds": [[0, 1], [0, 1], [0, 1]],
         "visual": {
           "img": "basket",
           "items": [
-            "O saldo compra mais de uma cesta.",
-            "O ganho real é exatamente 6%.",
-            "O ganho real é de cerca de 5,66%."
+            "O CDB deixa R$ 99 de ganho.",
+            "O CDB deixa mais, porque 12% é maior que 10%.",
+            "A LCI deixa R$ 100 de ganho."
           ]
         },
         "example": [["flip", 0], ["flip", 1], ["flip", 1]],
         "lines": [
-          "Treino. Há R$ 60 para cestas de R$ 30.",
-          "A primeira frase tem apoio nos dados. Dá para comprar duas.",
-          "Vamos verificar esta outra frase. Dá para comprar três.",
-          "Tirei a frase B. A frase C também tem apoio nos dados. Agora é a sua vez, com o seu caso."
+          "Treino. Um CDB rende R$ 50 e paga R$ 10 de imposto. Uma LCI rende R$ 45, sem imposto.",
+          "A frase A tem apoio nos dados do exemplo. R$ 50 menos R$ 10 dá R$ 40.",
+          "Marquei a B para conferir. Ele deixa R$ 40, menos que os R$ 45 da LCI.",
+          "Tirei a B. A frase C também tem apoio nos dados. O ganho dela não paga imposto. Agora é a sua vez, com o seu caso."
         ],
-        "ask": "Uma tarifa de R$ 6 reduz o saldo a R$ 106. Qual é o novo ganho real?",
-        "proof": ["5,66%.", "0%.", "6%."],
+        "ask": "Que taxa o CDB precisaria pagar para deixar o mesmo que a LCI?",
+        "proof": ["11,75%.", "Cerca de 12,12%.", "12,5%."],
         "training": {
-          "q": "Treino. Há R$ 60 para cestas de R$ 30.",
-          "items": ["Dá para comprar duas.", "Dá para comprar três.", "Três custariam R$ 90."],
-          "img": "basket"
+          "q": "Treino. Um CDB rende R$ 50 e paga R$ 10 de imposto. Uma LCI rende R$ 45, sem imposto.",
+          "items": ["O CDB deixa R$ 40.", "O CDB deixa mais dinheiro.", "A LCI deixa R$ 45."],
+          "img": "bank"
         },
         "speech": [
-          "O saldo compra mais de uma cesta.",
-          "O ganho real é exatamente 6%.",
-          "O ganho real é de cerca de 5,66%."
+          "O CDB deixa R$ 99 de ganho.",
+          "O CDB deixa mais, porque 12% é maior que 10%.",
+          "A LCI deixa R$ 100 de ganho."
         ],
-        "cue": "Veja quantas cestas de R$ 106 o saldo compra agora."
+        "cue": "Do ganho do CDB sobram 82,5%. Ache o ganho que, depois do imposto, dá R$ 100."
       }
     ]
   },
@@ -3695,9 +3691,9 @@
     "rounds": [
       {
         "kind": "lab",
-        "q": "A paga R$ 100 hoje. B paga R$ 100 daqui a 1 mês. Taxa de comparação de 10% ao mês. Taxa inventada para facilitar a conta.",
-        "goal": "Leve A à data de B. Fixe a taxa e o prazo.",
-        "h": "Multiplique por 1 mais a taxa em cada mês.",
+        "q": "A paga R$ 100 hoje. B paga R$ 110 daqui a 1 mês. Que taxa mensal faz os dois valerem o mesmo? Números inventados para facilitar a conta.",
+        "goal": "Ponha o prazo e ache a taxa que leva A até o valor de B.",
+        "h": "Ache quantos reais B paga a mais. Compare com o valor de A.",
         "init": [0, 0],
         "bounds": [[0, 5], [0, 5]],
         "visual": {
@@ -3731,14 +3727,14 @@
           "Taxa mensal. 0%.",
           "Meses. 0.",
           "A na data de B · R$ 100",
-          "B na mesma data · R$ 100"
+          "B na mesma data · R$ 110"
         ]
       },
       {
         "kind": "lab",
-        "q": "A paga R$ 100 hoje. B paga R$ 100 daqui a 2 meses. Taxa de comparação de 10% ao mês. Taxa inventada para facilitar a conta.",
-        "goal": "Leve A à data de B. Fixe a taxa e o prazo.",
-        "h": "Multiplique por 1 mais a taxa em cada mês.",
+        "q": "A paga R$ 100 hoje. B paga R$ 121 mais tarde. Com juros compostos de 10% ao mês, os dois valem o mesmo. Daqui a quantos meses B paga? Números inventados para facilitar a conta.",
+        "goal": "Ponha a taxa e ache o prazo que leva A até o valor de B.",
+        "h": "Avance um mês por vez. No segundo mês, a taxa vale sobre o saldo já maior.",
         "init": [0, 0],
         "bounds": [[0, 5], [0, 5]],
         "visual": {
@@ -3766,9 +3762,9 @@
         ],
         "ask": "E se a taxa fosse de 20% ao mês? Quanto B deveria pagar em dois meses?",
         "proof": ["R$ 121.", "R$ 140.", "R$ 144."],
-        "evidence": "A na data de B · R$ 121. B na mesma data · R$ 100.",
+        "evidence": "A na data de B · R$ 121. B na mesma data · R$ 121.",
         "cue": "Some 20% a R$ 100. Depois some 20% ao novo valor.",
-        "forecast": ["Os mesmos R$ 100 em datas distintas são equivalentes a 10%?", "Não", "Sim"],
+        "forecast": ["B paga daqui a mais de um mês?", "Não", "Sim"],
         "training": {
           "q": "Exemplo de treino. Multiplique por 1 mais a taxa em cada mês.",
           "init": [1, 1]
@@ -3777,12 +3773,12 @@
           "Taxa mensal. 0%.",
           "Meses. 0.",
           "A na data de B · R$ 100",
-          "B na mesma data · R$ 100"
+          "B na mesma data · R$ 121"
         ]
       },
       {
         "kind": "review",
-        "q": "Debinha pode receber R$ 100 hoje ou R$ 100 em um mês. A taxa de comparação é 10% ao mês, sem risco nem custos.",
+        "q": "Debinha pode receber R$ 100 hoje ou R$ 100 em um mês. A taxa de comparação é 10% ao mês, sem risco nem custos. Taxa inventada para facilitar a conta.",
         "goal": "Marque as duas conclusões que os dados sustentam.",
         "h": "Escolha a mesma data para as duas propostas.",
         "init": [0, 0, 0],
@@ -3847,15 +3843,15 @@
     "rounds": [
       {
         "kind": "link",
-        "q": "Qual critério combina com cada bilhete?",
+        "q": "Chegou uma mensagem estranha no celular de Dedé. Que passo cada bilhete mostra?",
         "goal": "Arraste ou toque na ficha e depois no bilhete.",
-        "h": "Leia um bilhete de cada vez e pergunte do que ele fala. Depois procure a ficha com essa descrição.",
+        "h": "Pense na ordem: primeiro parar, depois conferir e guardar a prova.",
         "init": [-1, -1, -1],
         "bounds": [[-1, 2], [-1, 2], [-1, 2]],
         "visual": {},
         "example": [["pick", 1], ["place", 0], ["place", 0]],
         "lines": [
-          "Leia o primeiro bilhete. O remetente pede a senha do aplicativo.",
+          "Leia o primeiro bilhete. Pediram a senha. Dedé não responde nem toca no link.",
           "Para mostrar o gesto, escolhi a ficha Verificar. Ainda não é uma resposta.",
           "A ficha entrou no bilhete. Para tirar, toque no bilhete de novo.",
           "A ficha voltou ao lugar. Agora leia cada bilhete e decida você."
@@ -3866,15 +3862,15 @@
           ["paper", "Registrar", "Guardar evidências"]
         ],
         "facts": [
-          "O remetente pede a senha do aplicativo.",
-          "Abra o app oficial por conta própria.",
-          "Salve o texto da tentativa sem expor dados."
+          "Pediram a senha. Dedé não responde nem toca no link.",
+          "Dedé abre o aplicativo do banco e procura a cobrança.",
+          "Dedé guarda uma foto da conversa, com os números dele cobertos."
         ],
         "ids": [2, 0, 1],
         "speech": [
-          "O remetente pede a senha do aplicativo.",
-          "Abra o app oficial por conta própria.",
-          "Salve o texto da tentativa sem expor dados.",
+          "Pediram a senha. Dedé não responde nem toca no link.",
+          "Dedé abre o aplicativo do banco e procura a cobrança.",
+          "Dedé guarda uma foto da conversa, com os números dele cobertos.",
           "Registrar. Guardar evidências",
           "Interromper. Não enviar dados",
           "Verificar. Canal independente"
@@ -3979,151 +3975,150 @@
     ]
   },
   {
-    "title": "Acertar e explicar",
-    "img": "pencil",
-    "original": "Como pensar e conferir suas respostas",
+    "title": "Seis meses de fôlego",
+    "img": "shield",
+    "original": "Reserva para o imprevisto",
     "sources": [
-      "Acertar e explicar",
-      "Caso inicial",
-      "Nova condição",
-      "É a mesma base, a mesma taxa e a mesma pergunta.",
-      "O preço já veio com 10% de desconto e ficou em R$ 180. É preciso achar o valor antigo.",
-      "Critério",
-      "O que verificar",
-      "Procure uma mudança que obrigue a escolher o procedimento.",
-      "Aplicar em outra situação ajuda a distinguir compreensão e memorização."
+      "Quanto guardar por mês",
+      "R$ 300 por mês",
+      "R$ 200 por mês",
+      "R$ 1.800 dividido por R$ 300 dá 6 meses.",
+      "R$ 1.800 dividido por R$ 200 dá 9 meses.",
+      "Valor do conserto",
+      "Gasto do mês",
+      "Os R$ 1.800 do conserto são o que falta repor.",
+      "Os R$ 900 de gasto dizem quantos meses a reserva cobre, não quanto falta repor."
     ],
-    "skill": "Identificar o que se pede, selecionar dados, verificar alternativas e planejar a revisão da prova.",
+    "skill": "Calcular por quantos meses uma reserva paga os gastos e escolher onde deixar esse dinheiro.",
     "words": [
-      "Como pensar e conferir suas respostas",
-      "Aplicar em outra situação ajuda a distinguir compreensão e memorização.",
-      "Repetir · Mesmo procedimento. Outro caso · Mesma ideia, outros números. Conferir · Testar o resultado",
-      "Procure uma mudança que obrigue a escolher o procedimento."
+      "Reserva para o imprevisto",
+      "Reserva de emergência é o dinheiro guardado para o imprevisto: um conserto, uma doença ou a falta de trabalho. Ela fica onde não perde valor e dá para sacar logo.",
+      "Reserva · Para o imprevisto. Meta · Com data marcada. Longo prazo · Para daqui a décadas",
+      "Tire o conserto da reserva. Depois veja quantos meses de gasto cabem no que sobrou."
     ],
     "rounds": [
       {
         "kind": "link",
-        "q": "Qual critério combina com cada bilhete?",
+        "q": "A família de Debinha dividiu o dinheiro guardado em três partes. Ligue cada parte à ficha.",
         "goal": "Arraste ou toque na ficha e depois no bilhete.",
-        "h": "Leia um bilhete de cada vez e pergunte do que ele fala. Depois procure a ficha com essa descrição.",
+        "h": "Pergunte se a família sabe a data em que vai usar o dinheiro.",
         "init": [-1, -1, -1],
         "bounds": [[-1, 2], [-1, 2], [-1, 2]],
         "visual": {},
         "example": [["pick", 1], ["place", 0], ["place", 0]],
         "lines": [
-          "Leia o primeiro bilhete. Copia as etapas do exemplo resolvido.",
-          "Para mostrar o gesto, escolhi a ficha Outro caso. Ainda não é uma resposta.",
+          "Leia o primeiro bilhete. Serve para um conserto ou uma doença, sem aviso.",
+          "Para mostrar o gesto, escolhi a ficha Meta. Ainda não é uma resposta.",
           "A ficha entrou no bilhete. Para tirar, toque no bilhete de novo.",
           "A ficha voltou ao lugar. Agora leia cada bilhete e decida você."
         ],
         "rows": [
-          ["pencil", "Repetir", "Mesmo procedimento"],
-          ["graph", "Outro caso", "Mesma ideia, outros números"],
-          ["paper", "Conferir", "Testar o resultado"]
+          ["shield", "Reserva", "Para o imprevisto"],
+          ["bike", "Meta", "Com data marcada"],
+          ["clock", "Longo prazo", "Para daqui a décadas"]
         ],
         "facts": [
-          "Copia as etapas do exemplo resolvido.",
-          "Adapta a regra à nova tabela.",
-          "Refaz a conta pela operação inversa."
+          "Serve para um conserto ou uma doença, sem aviso.",
+          "Vai pagar a bicicleta de Debinha em dezembro.",
+          "Vai completar a aposentadoria da mãe."
         ],
         "ids": [1, 0, 2],
         "speech": [
-          "Copia as etapas do exemplo resolvido.",
-          "Adapta a regra à nova tabela.",
-          "Refaz a conta pela operação inversa.",
-          "Outro caso. Mesma ideia, outros números",
-          "Repetir. Mesmo procedimento",
-          "Conferir. Testar o resultado"
+          "Serve para um conserto ou uma doença, sem aviso.",
+          "Vai pagar a bicicleta de Debinha em dezembro.",
+          "Vai completar a aposentadoria da mãe.",
+          "Meta. Com data marcada",
+          "Reserva. Para o imprevisto",
+          "Longo prazo. Para daqui a décadas"
         ]
       },
       {
         "kind": "pair",
-        "q": "Como distinguir quem repetiu uma conta de quem entendeu a relação?",
+        "q": "A família de Debinha gasta R$ 900 por mês e tem R$ 5.400 de reserva de emergência. Compare dois lugares para deixar esse dinheiro.",
         "goal": "Compare as fichas e decida em cada linha.",
-        "h": "Leia a pergunta de cada linha e confira qual ficha responde a ela.",
+        "h": "Imagine que o imprevisto aconteceu hoje. O dinheiro está inteiro e ao alcance?",
         "init": [-1, -1],
         "bounds": [[-1, 1], [-1, 1]],
         "visual": {
           "cards": [
-            ["graph", "Outro caso", "Mesma ideia, outros números"],
-            ["pencil", "Repetir", "Mesmo procedimento"]
+            ["treasury", "Tesouro Reserva", "Resgate todos os dias"],
+            ["graph", "Ações", "Preço muda todo dia"]
           ],
           "rows": [
-            "Usa os mesmos números e imita a conta.",
-            "Reconhece a mesma relação em outro problema."
+            "Numa semana ruim, a reserva pode cair para R$ 4.000.",
+            "A geladeira quebrou no sábado, e dá para pedir o dinheiro no mesmo dia."
           ]
         },
         "example": [["set", 0, 0], ["set", 0, 1], ["set", 0, 0]],
         "lines": [
           "Vou testar uma ficha no primeiro caso.",
-          "Coloquei a ficha Outro caso na primeira linha. Agora vou trocar pela outra.",
-          "Agora está a ficha Repetir. Para trocar, toque na outra ficha.",
-          "Voltei à ficha Outro caso só para mostrar o gesto. Agora decida você as duas linhas."
+          "Coloquei a ficha Tesouro Reserva na primeira linha. Agora vou trocar pela outra.",
+          "Agora está a ficha Ações. Para trocar, toque na outra ficha.",
+          "Voltei à ficha Tesouro Reserva só para mostrar o gesto. Agora decida você as duas linhas."
         ],
-        "ask": "A pessoa acertou um exemplo conhecido. Como conferir se ela entendeu?",
-        "proof": [
-          "Dar um caso novo e pedir o porquê.",
-          "Medir o tempo da resposta.",
-          "Repetir a mesma questão."
-        ],
-        "evidence": "Usa os mesmos números e imita a conta. → Repetir. Reconhece a mesma relação em outro problema. → Outro caso.",
-        "cue": "Acertar de novo os mesmos números pode ser memória. Veja que tarefa obriga a escolher a conta.",
+        "ask": "Sem nenhuma renda, por quantos meses a reserva paga os gastos?",
+        "proof": ["6 meses.", "5 meses.", "9 meses."],
+        "evidence": "Numa semana ruim, a reserva pode cair para R$ 4.000. → Ações. A geladeira quebrou no sábado, e dá para pedir o dinheiro no mesmo dia. → Tesouro Reserva.",
+        "cue": "Cada mês gasta R$ 900. Veja quantas vezes isso cabe em R$ 5.400.",
         "forecast": [
-          "Quem acerta a mesma questão três vezes vai acertar uma diferente?",
-          "Nem sempre",
-          "Sempre"
+          "A reserva deve ir para onde pode render mais, mesmo que o preço caia?",
+          "Deve",
+          "Não deve"
         ],
         "training": {
           "q": "Exemplo de treino. Compare as duas situações.",
           "init": [-1, -1],
-          "rows": ["Adapta a regra à nova tabela.", "Copia as etapas do exemplo resolvido."]
+          "rows": [
+            "Numa semana ruim, a reserva pode cair para R$ 4.000.",
+            "A geladeira quebrou no sábado, e dá para pedir o dinheiro no mesmo dia."
+          ]
         },
         "speech": [
-          "Outro caso. Mesma ideia, outros números",
-          "Repetir. Mesmo procedimento",
-          "Usa os mesmos números e imita a conta.",
-          "Reconhece a mesma relação em outro problema."
+          "Tesouro Reserva. Resgate todos os dias",
+          "Ações. Preço muda todo dia",
+          "Numa semana ruim, a reserva pode cair para R$ 4.000.",
+          "A geladeira quebrou no sábado, e dá para pedir o dinheiro no mesmo dia."
         ]
       },
       {
         "kind": "review",
-        "q": "Uma equipe aplicou 10% sobre R$ 80 e encontrou R$ 8. Repetiu a mesma conta sem erro.",
+        "q": "A reserva era de R$ 5.400, e o gasto é de R$ 900 por mês. O conserto da moto de trabalho custou R$ 1.800 e saiu da reserva.",
         "goal": "Marque as duas conclusões que os dados sustentam.",
-        "h": "Procure uma mudança que obrigue a escolher o procedimento.",
+        "h": "Tire o conserto da reserva. Depois veja quantos meses de gasto cabem no que sobrou.",
         "init": [0, 0, 0],
         "bounds": [[0, 1], [0, 1], [0, 1]],
         "visual": {
           "img": "pencil",
           "items": [
-            "O cálculo está correto.",
-            "A equipe repetiu um exemplo conhecido.",
-            "Isso prova domínio de qualquer porcentagem."
+            "Restaram R$ 3.600.",
+            "A reserva agora cobre quatro meses.",
+            "A reserva acabou com um só conserto."
           ]
         },
         "example": [["flip", 0], ["flip", 1], ["flip", 1]],
         "lines": [
-          "Treino. Uma equipe decorou o resultado de uma conta.",
-          "A primeira frase tem apoio nos dados. Ela lembra a resposta.",
-          "Vamos verificar esta outra frase. Já provou que sabe usar a regra em outro caso.",
-          "Tirei a frase B. A frase C também tem apoio nos dados. Agora é a sua vez, com o seu caso."
+          "Treino. Outra família gasta R$ 500 por mês e tem R$ 2.000 guardados.",
+          "A frase A tem apoio nos dados do exemplo. R$ 2.000 dividido por R$ 500 dá 4.",
+          "Marquei a B para conferir. Um ano gastaria R$ 6.000.",
+          "Tirei a B. A frase C também tem apoio nos dados. R$ 2.000 menos R$ 500 dá R$ 1.500. Agora é a sua vez, com o seu caso."
         ],
-        "ask": "Um caso novo: com 10% de desconto, um preço ficou em R$ 180. Quanto era antes?",
-        "proof": ["R$ 198,00.", "R$ 200,00.", "R$ 190,00."],
+        "ask": "Guardando R$ 200 por mês, em quanto tempo a família repõe o que gastou?",
+        "proof": ["6 meses.", "9 meses.", "18 meses."],
         "training": {
-          "q": "Treino. Uma equipe decorou o resultado de uma conta.",
+          "q": "Treino. Outra família gasta R$ 500 por mês e tem R$ 2.000 guardados.",
           "items": [
-            "Ela lembra a resposta.",
-            "Já provou que sabe usar a regra em outro caso.",
-            "Ainda falta testar um caso novo."
+            "A reserva cobre quatro meses.",
+            "A reserva cobre um ano.",
+            "Depois de um mês sem renda, restam R$ 1.500."
           ],
-          "img": "pencil"
+          "img": "shield"
         },
         "speech": [
-          "O cálculo está correto.",
-          "A equipe repetiu um exemplo conhecido.",
-          "Isso prova domínio de qualquer porcentagem."
+          "Restaram R$ 3.600.",
+          "A reserva agora cobre quatro meses.",
+          "A reserva acabou com um só conserto."
         ],
-        "cue": "R$ 180 são 90% do valor antigo. Divida por 0,90."
+        "cue": "Falta repor só o valor do conserto."
       }
     ]
   },
@@ -4152,15 +4147,15 @@
     "rounds": [
       {
         "kind": "link",
-        "q": "Ligue cada bilhete à ficha que explica seu papel neste caso.",
+        "q": "Um banco vendeu um investimento a uma cliente. Quem faz cada coisa nessa história?",
         "goal": "Arraste ou toque na ficha e depois no bilhete.",
-        "h": "Leia um bilhete de cada vez e pergunte do que ele fala. Depois procure a ficha com essa descrição.",
+        "h": "Um vende, um compra e um confere se as regras foram seguidas.",
         "init": [-1, -1, -1],
         "bounds": [[-1, 2], [-1, 2], [-1, 2]],
         "visual": {},
         "example": [["pick", 1], ["place", 0], ["place", 0]],
         "lines": [
-          "Leia o primeiro bilhete. Verifica o cumprimento das normas.",
+          "Leia o primeiro bilhete. Pode multar o banco que esconder uma informação.",
           "Para mostrar o gesto, escolhi a ficha Oferta. Ainda não é uma resposta.",
           "A ficha entrou no bilhete. Para tirar, toque no bilhete de novo.",
           "A ficha voltou ao lugar. Agora leia cada bilhete e decida você."
@@ -4171,15 +4166,15 @@
           ["people", "Contratação", "Decisão do cliente"]
         ],
         "facts": [
-          "Verifica o cumprimento das normas.",
-          "Oferece um produto de sua carteira.",
-          "Lê as condições e aceita a proposta."
+          "Pode multar o banco que esconder uma informação.",
+          "Mostra três aplicações e explica as taxas.",
+          "Lê o contrato, pensa por um dia e assina."
         ],
         "ids": [1, 2, 0],
         "speech": [
-          "Verifica o cumprimento das normas.",
-          "Oferece um produto de sua carteira.",
-          "Lê as condições e aceita a proposta.",
+          "Pode multar o banco que esconder uma informação.",
+          "Mostra três aplicações e explica as taxas.",
+          "Lê o contrato, pensa por um dia e assina.",
           "Oferta. Atende o cliente",
           "Contratação. Decisão do cliente",
           "Supervisão. Fiscaliza o setor"
@@ -4281,147 +4276,143 @@
     ]
   },
   {
-    "title": "110% de quê?",
-    "img": "dial",
-    "original": "A referência de uma regra",
-    "skill": "Distinguir funções e condições: A referência de uma regra",
+    "title": "IPCA mais uma taxa",
+    "img": "graph",
+    "original": "Rendimento que acompanha os preços",
+    "skill": "Calcular o rendimento de um título que paga a inflação mais uma taxa fixa.",
     "words": [
-      "A referência de uma regra",
-      "CDI é a taxa dos empréstimos de um dia entre bancos. IPCA mede a alta dos preços. TR é uma taxa do Banco Central, usada na poupança.",
-      "Multiplique a taxa suposta pela fração contratada. É um cenário simplificado.",
-      "A referência vira taxa. A taxa atua sobre o capital."
+      "Rendimento que acompanha os preços",
+      "O IPCA mede a alta dos preços no Brasil. Um título “IPCA mais 4%” corrige o dinheiro pelo IPCA e ainda paga 4% sobre o valor já corrigido.",
+      "Corrija o dinheiro pelo IPCA. Depois aplique a taxa fixa sobre o valor corrigido.",
+      "Primeiro o IPCA corrige o dinheiro. Depois entra a taxa fixa."
     ],
     "rounds": [
       {
         "kind": "lab",
-        "q": "Simule 110% do CDI com CDI de 10% no período. Capital de R$ 1.000, sem custos.",
-        "goal": "Ajuste contrato e referência. Compare ganho em reais e taxa.",
-        "h": "Multiplique 10% por 1,10. Depois aplique o resultado aos R$ 1.000.",
+        "q": "Um título paga o IPCA, a inflação do ano, mais uma taxa fixa de 4%. Em um ano, R$ 1.000 viraram R$ 1.092, antes do imposto. De quanto foi o IPCA?",
+        "goal": "Ponha a taxa fixa e ache o IPCA que leva a R$ 1.092.",
+        "h": "Teste um IPCA. Corrija os R$ 1.000 e depois some 4% do valor corrigido.",
         "init": [0, 0],
-        "bounds": [[0, 4], [0, 7]],
+        "bounds": [[0, 7], [0, 7]],
         "visual": {
           "controls": [
             {
-              "label": "Regra do contrato",
-              "values": [80, 90, 100, 110, 120],
-              "img": "dial",
-              "labels": ["80%", "90%", "100%", "110%", "120%"]
+              "label": "IPCA do ano",
+              "values": [0, 3, 4, 5, 6, 8, 10, 12],
+              "img": "basket",
+              "labels": ["0%", "3%", "4%", "5%", "6%", "8%", "10%", "12%"]
             },
             {
-              "label": "CDI suposto",
-              "values": [0, 4, 5, 6, 8, 10, 12, 15],
+              "label": "Taxa fixa",
+              "values": [0, 2, 3, 4, 5, 6, 7, 8],
               "img": "dial",
-              "labels": ["0%", "4%", "5%", "6%", "8%", "10%", "12%", "15%"]
+              "labels": ["0%", "2%", "3%", "4%", "5%", "6%", "7%", "8%"]
             }
           ]
         },
         "example": [["inc", 0, 1], ["inc", 1, 1], ["inc", 1, -1]],
         "lines": [
-          "Veja a montagem inicial. Ganho bruto · R$ 54.",
-          "Regra do contrato · 100%. Ganho bruto · R$ 60.",
-          "CDI suposto · 8%. Ganho bruto · R$ 80.",
-          "Voltei um passo. CDI suposto · 6%. Ganho bruto · R$ 60. Agora é a sua vez."
+          "Veja a montagem inicial. Rendimento total · 5,06%.",
+          "IPCA do ano · 4%. Rendimento total · 6,08%.",
+          "Taxa fixa · 3%. Rendimento total · 7,12%.",
+          "Voltei um passo. Taxa fixa · 2%. Rendimento total · 6,08%. Agora é a sua vez."
         ],
         "training": {
-          "q": "Exemplo de treino. Multiplique a taxa suposta pela fração contratada. É um cenário simplificado.",
-          "init": [1, 3]
+          "q": "Exemplo de treino. Corrija o dinheiro pelo IPCA. Depois aplique a taxa fixa sobre o valor corrigido.",
+          "init": [1, 1]
         },
         "speech": [
-          "Regra do contrato. 80%.",
-          "CDI suposto. 0%.",
-          "Ganho bruto · R$ 0",
-          "Taxa simulada · 0%"
+          "IPCA do ano. 0%.",
+          "Taxa fixa. 0%.",
+          "Rendimento total · 0%",
+          "R$ 1.000 viram R$ 1.000"
         ]
       },
       {
         "kind": "lab",
-        "q": "Simule 110% do CDI com CDI de 8% no período. Capital de R$ 1.000, sem custos.",
-        "goal": "Ajuste contrato e referência. Compare ganho em reais e taxa.",
-        "h": "Multiplique 8% por 1,10. Depois aplique o resultado aos R$ 1.000.",
+        "q": "Outro título também paga o IPCA mais uma taxa fixa. Num ano com IPCA de 10%, R$ 1.000 viraram R$ 1.166, antes do imposto. De quanto era a taxa fixa?",
+        "goal": "Ponha o IPCA e ache a taxa fixa que leva a R$ 1.166.",
+        "h": "Corrija os R$ 1.000 pelo IPCA. O que passou desse valor veio da taxa fixa.",
         "init": [0, 0],
-        "bounds": [[0, 4], [0, 7]],
+        "bounds": [[0, 7], [0, 7]],
         "visual": {
           "controls": [
             {
-              "label": "Regra do contrato",
-              "values": [80, 90, 100, 110, 120],
-              "img": "dial",
-              "labels": ["80%", "90%", "100%", "110%", "120%"]
+              "label": "IPCA do ano",
+              "values": [0, 3, 4, 5, 6, 8, 10, 12],
+              "img": "basket",
+              "labels": ["0%", "3%", "4%", "5%", "6%", "8%", "10%", "12%"]
             },
             {
-              "label": "CDI suposto",
-              "values": [0, 4, 5, 6, 8, 10, 12, 15],
+              "label": "Taxa fixa",
+              "values": [0, 2, 3, 4, 5, 6, 7, 8],
               "img": "dial",
-              "labels": ["0%", "4%", "5%", "6%", "8%", "10%", "12%", "15%"]
+              "labels": ["0%", "2%", "3%", "4%", "5%", "6%", "7%", "8%"]
             }
           ]
         },
         "example": [["inc", 0, 1], ["inc", 1, 1], ["inc", 1, -1]],
         "lines": [
-          "Veja a montagem inicial. Ganho bruto · R$ 54.",
-          "Regra do contrato · 100%. Ganho bruto · R$ 60.",
-          "CDI suposto · 8%. Ganho bruto · R$ 80.",
-          "Voltei um passo. CDI suposto · 6%. Ganho bruto · R$ 60. Agora é a sua vez."
+          "Veja a montagem inicial. Rendimento total · 5,06%.",
+          "IPCA do ano · 4%. Rendimento total · 6,08%.",
+          "Taxa fixa · 3%. Rendimento total · 7,12%.",
+          "Voltei um passo. Taxa fixa · 2%. Rendimento total · 6,08%. Agora é a sua vez."
         ],
-        "ask": "O anúncio diz 110% do CDI. O dinheiro vai render 110%?",
-        "proof": [
-          "Sim, se a taxa for anual.",
-          "Não. São 110% da taxa do CDI.",
-          "Sim. O dinheiro mais que dobra."
-        ],
-        "evidence": "Ganho bruto · R$ 88. Taxa simulada · 8,8%.",
-        "cue": "Com CDI de 8%, calcule 110% de 8%.",
-        "forecast": ["A taxa simulada supera os 8% do CDI?", "Não", "Sim"],
+        "ask": "E se o IPCA fosse de 12%? Quanto o dinheiro desse título compraria a mais, antes do imposto?",
+        "proof": ["6% a mais.", "12% a mais.", "4% a mais."],
+        "evidence": "Rendimento total · 16,6%. R$ 1.000 viram R$ 1.166.",
+        "cue": "Veja que parte do título só acompanha os preços.",
+        "forecast": ["Basta tirar 10% de 16,6% para achar a taxa fixa?", "Sim", "Não"],
         "training": {
-          "q": "Exemplo de treino. Multiplique a taxa suposta pela fração contratada. É um cenário simplificado.",
-          "init": [1, 3]
+          "q": "Exemplo de treino. Corrija o dinheiro pelo IPCA. Depois aplique a taxa fixa sobre o valor corrigido.",
+          "init": [1, 1]
         },
         "speech": [
-          "Regra do contrato. 80%.",
-          "CDI suposto. 0%.",
-          "Ganho bruto · R$ 0",
-          "Taxa simulada · 0%"
+          "IPCA do ano. 0%.",
+          "Taxa fixa. 0%.",
+          "Rendimento total · 0%",
+          "R$ 1.000 viram R$ 1.000"
         ]
       },
       {
         "kind": "review",
-        "q": "Um anúncio usa 110% do CDI. Uma projeção didática supõe CDI de 10% no período e capital de R$ 1.000.",
+        "q": "R$ 1.000 ficam um ano num título que paga o IPCA mais 5%. O IPCA do ano foi de 8%. A conta é antes do imposto.",
         "goal": "Marque as duas conclusões que os dados sustentam.",
-        "h": "A referência vira taxa. A taxa atua sobre o capital.",
+        "h": "Primeiro o IPCA corrige o dinheiro. Depois entra a taxa fixa.",
         "init": [0, 0, 0],
         "bounds": [[0, 1], [0, 1], [0, 1]],
         "visual": {
           "img": "dial",
           "items": [
-            "A taxa simulada é de 11%.",
-            "O anúncio garante ganho de R$ 1.100.",
-            "O ganho bruto simulado é R$ 110."
+            "O título rendeu 13,4%.",
+            "O título rendeu exatamente 13%.",
+            "O dinheiro compra 5% a mais do que antes."
           ]
         },
         "example": [["flip", 0], ["flip", 1], ["flip", 1]],
         "lines": [
-          "Treino. O modelo usa 50% de um CDI de 8%.",
-          "A primeira frase tem apoio nos dados. A taxa simulada é 4%.",
-          "Vamos verificar esta outra frase. O ganho é 50% do capital.",
-          "Tirei a frase B. A frase C também tem apoio nos dados. Agora é a sua vez, com o seu caso."
+          "Treino. Um título paga o IPCA mais 3%. O IPCA do ano foi de 0%, e foram aplicados R$ 200.",
+          "A frase A tem apoio nos dados do exemplo. 3% de R$ 200 são R$ 6.",
+          "Marquei a B para conferir. A taxa fixa de 3% continua valendo.",
+          "Tirei a B. A frase C também tem apoio nos dados. R$ 200 mais R$ 6 dá R$ 206. Agora é a sua vez, com o seu caso."
         ],
-        "ask": "Se a referência for de 5%, qual será o ganho na simulação?",
-        "proof": ["R$ 50.", "R$ 550.", "R$ 55."],
+        "ask": "E se o IPCA fosse de 2%? Quanto o título renderia?",
+        "proof": ["7%.", "3%.", "7,1%."],
         "training": {
-          "q": "Treino. O modelo usa 50% de um CDI de 8%.",
+          "q": "Treino. Um título paga o IPCA mais 3%. O IPCA do ano foi de 0%, e foram aplicados R$ 200.",
           "items": [
-            "A taxa simulada é 4%.",
-            "O ganho é 50% do capital.",
-            "A porcentagem incide sobre a referência."
+            "O título rendeu R$ 6.",
+            "Sem inflação, ele não rende nada.",
+            "O dinheiro foi a R$ 206."
           ],
-          "img": "dial"
+          "img": "graph"
         },
         "speech": [
-          "A taxa simulada é de 11%.",
-          "O anúncio garante ganho de R$ 1.100.",
-          "O ganho bruto simulado é R$ 110."
+          "O título rendeu 13,4%.",
+          "O título rendeu exatamente 13%.",
+          "O dinheiro compra 5% a mais do que antes."
         ],
-        "cue": "Ache 110% de 5%. Depois aplique essa taxa em R$ 1.000."
+        "cue": "Corrija R$ 1.000 por 2%. Depois calcule 5% do valor corrigido."
       }
     ]
   },
@@ -4439,9 +4430,9 @@
     "rounds": [
       {
         "kind": "lab",
-        "q": "Saldo de R$ 100, depósito de R$ 30 e saldo final de R$ 135. Sem saídas.",
-        "goal": "Registre o depósito e o fechamento. Isole o rendimento.",
-        "h": "Retire o dinheiro novo da diferença entre o fechamento e a abertura.",
+        "q": "Uma conta tinha R$ 100, recebeu um depósito de R$ 30 e rendeu R$ 5, sem saídas. Com quanto terminou o ano?",
+        "goal": "Ponha o depósito e ache o saldo final que dá esse rendimento.",
+        "h": "O saldo final junta o começo, o depósito e o rendimento.",
         "init": [0, 0],
         "bounds": [[0, 6], [0, 7]],
         "visual": {
@@ -4489,9 +4480,9 @@
       },
       {
         "kind": "lab",
-        "q": "Saldo de R$ 100, depósito de R$ 50 e saldo final de R$ 150. Sem saídas.",
-        "goal": "Registre o depósito e o fechamento. Isole o rendimento.",
-        "h": "Retire o dinheiro novo da diferença entre o fechamento e a abertura.",
+        "q": "Outra conta foi de R$ 100 a R$ 160 e rendeu R$ 10, sem saídas. Um depósito entrou no último dia. De quanto ele foi?",
+        "goal": "Ponha o saldo final e ache o depósito que dá esse rendimento.",
+        "h": "Tire o rendimento do que a conta cresceu. O que sobra é o depósito.",
         "init": [0, 0],
         "bounds": [[0, 6], [0, 7]],
         "visual": {
@@ -4526,15 +4517,11 @@
           "Saldo final · R$ 130. Rendimento · R$ 10.",
           "Voltei um passo. Saldo final · R$ 120. Rendimento · R$ 0. Agora é a sua vez."
         ],
-        "ask": "O saldo aumentou R$ 50. Isso prova que a conta rendeu?",
-        "proof": [
-          "Não. Falta tirar o depósito.",
-          "Sim. Todo aumento é rendimento.",
-          "Sim, porque ninguém sacou."
-        ],
-        "evidence": "Rendimento · R$ 0. Variação do saldo · R$ 50.",
-        "cue": "Entraram R$ 50 de depósito. Tire esse valor do aumento.",
-        "forecast": ["O saldo pode aumentar sem rendimento?", "Sim", "Não"],
+        "ask": "Quanto por cento os R$ 100 do começo renderam?",
+        "proof": ["60%.", "10%.", "6,25%."],
+        "evidence": "Rendimento · R$ 10. Variação do saldo · R$ 60.",
+        "cue": "Compare só o rendimento com o dinheiro que já estava na conta.",
+        "forecast": ["A maior parte do aumento veio do rendimento?", "Não", "Sim"],
         "training": {
           "q": "Exemplo de treino. Retire o dinheiro novo da diferença entre o fechamento e a abertura.",
           "init": [1, 2]
@@ -4613,15 +4600,15 @@
     "rounds": [
       {
         "kind": "link",
-        "q": "Ligue cada bilhete à ficha que explica seu papel neste caso.",
+        "q": "A tia de Debinha quer vender um título IPCA+ antes da data final. O que cada anotação informa?",
         "goal": "Arraste ou toque na ficha e depois no bilhete.",
-        "h": "Leia um bilhete de cada vez e pergunte do que ele fala. Depois procure a ficha com essa descrição.",
+        "h": "Uma anotação é do contrato, uma é de hoje e uma conta os anos.",
         "init": [-1, -1, -1],
         "bounds": [[-1, 2], [-1, 2], [-1, 2]],
         "visual": {},
         "example": [["pick", 1], ["place", 0], ["place", 0]],
         "lines": [
-          "Leia o primeiro bilhete. Prevê correção pelo IPCA mais juros reais.",
+          "Leia o primeiro bilhete. O papel paga a alta dos preços mais 6% ao ano.",
           "Para mostrar o gesto, escolhi a ficha Cotação. Ainda não é uma resposta.",
           "A ficha entrou no bilhete. Para tirar, toque no bilhete de novo.",
           "A ficha voltou ao lugar. Agora leia cada bilhete e decida você."
@@ -4632,15 +4619,15 @@
           ["calendar", "Prazo", "Tempo restante"]
         ],
         "facts": [
-          "Prevê correção pelo IPCA mais juros reais.",
-          "Indica quanto pagariam pelo papel hoje.",
-          "Faltam cinco anos para o vencimento."
+          "O papel paga a alta dos preços mais 6% ao ano.",
+          "Se ela vender agora, recebe R$ 2.300.",
+          "A data final é só daqui a cinco anos."
         ],
         "ids": [1, 2, 0],
         "speech": [
-          "Prevê correção pelo IPCA mais juros reais.",
-          "Indica quanto pagariam pelo papel hoje.",
-          "Faltam cinco anos para o vencimento.",
+          "O papel paga a alta dos preços mais 6% ao ano.",
+          "Se ela vender agora, recebe R$ 2.300.",
+          "A data final é só daqui a cinco anos.",
           "Cotação. Preço para vender",
           "Prazo. Tempo restante",
           "Regra contratada. Inflação e taxa real"
@@ -4751,22 +4738,22 @@
     "skill": "Distinguir funções e condições: Educa+ e RendA+",
     "words": [
       "Educa+ e RendA+",
-      "Educa+ organiza pagamentos por cinco anos. RendA+, por vinte anos, a partir de uma data.",
+      "Educa+ paga uma renda por cinco anos, para os estudos. RendA+ paga por vinte anos, para completar a aposentadoria. Quem começa cedo guarda por mais tempo, e os juros também rendem.",
       "Amortização · Devolve o capital. Rendimento · Ganho da aplicação. Duração · Limite dos pagamentos",
       "Desconte o capital devolvido do pagamento."
     ],
     "rounds": [
       {
         "kind": "link",
-        "q": "Ligue cada bilhete à ficha que explica seu papel neste caso.",
+        "q": "O pai de Debinha recebe R$ 700 por mês de um título. O que cada linha do extrato mostra?",
         "goal": "Arraste ou toque na ficha e depois no bilhete.",
-        "h": "Leia um bilhete de cada vez e pergunte do que ele fala. Depois procure a ficha com essa descrição.",
+        "h": "Uma linha é dinheiro que já era dele, uma é ganho e uma marca o fim.",
         "init": [-1, -1, -1],
         "bounds": [[-1, 2], [-1, 2], [-1, 2]],
         "visual": {},
         "example": [["pick", 1], ["place", 0], ["place", 0]],
         "lines": [
-          "Leia o primeiro bilhete. Parte da quantia investida retorna.",
+          "Leia o primeiro bilhete. R$ 500 são do dinheiro que ele aplicou no começo.",
           "Para mostrar o gesto, escolhi a ficha Rendimento. Ainda não é uma resposta.",
           "A ficha entrou no bilhete. Para tirar, toque no bilhete de novo.",
           "A ficha voltou ao lugar. Agora leia cada bilhete e decida você."
@@ -4777,15 +4764,15 @@
           ["calendar", "Duração", "Limite dos pagamentos"]
         ],
         "facts": [
-          "Parte da quantia investida retorna.",
-          "Aparece o ganho além do capital devolvido.",
-          "O contrato define a última parcela."
+          "R$ 500 são do dinheiro que ele aplicou no começo.",
+          "R$ 200 vieram dos juros deste mês.",
+          "O último pagamento cai em dezembro de 2045."
         ],
         "ids": [2, 0, 1],
         "speech": [
-          "Parte da quantia investida retorna.",
-          "Aparece o ganho além do capital devolvido.",
-          "O contrato define a última parcela.",
+          "R$ 500 são do dinheiro que ele aplicou no começo.",
+          "R$ 200 vieram dos juros deste mês.",
+          "O último pagamento cai em dezembro de 2045.",
           "Duração. Limite dos pagamentos",
           "Amortização. Devolve o capital",
           "Rendimento. Ganho da aplicação"
@@ -4793,51 +4780,44 @@
       },
       {
         "kind": "pair",
-        "q": "Quanto da parcela devolve o dinheiro aplicado e quanto é rendimento?",
+        "q": "Duas pessoas guardam R$ 100 por mês até os 60 anos. O dinheiro rende 0,5% ao mês acima da inflação.",
         "goal": "Compare as fichas e decida em cada linha.",
-        "h": "Leia a pergunta de cada linha e confira qual ficha responde a ela.",
+        "h": "Conte os anos de cada plano. O dinheiro do começo rende por mais tempo.",
         "init": [-1, -1],
         "bounds": [[-1, 1], [-1, 1]],
         "visual": {
           "cards": [
-            ["wallet", "Amortização", "Devolve o capital"],
-            ["coin", "Rendimento", "Ganho da aplicação"]
+            ["calendar", "Começo aos 20", "40 anos guardando"],
+            ["clock", "Começo aos 40", "20 anos guardando"]
           ],
-          "rows": ["R$ 75 da parcela reduzem o principal.", "R$ 25 da parcela são juros."]
+          "rows": ["Junta cerca de R$ 46 mil.", "Junta cerca de R$ 199 mil."]
         },
         "example": [["set", 0, 0], ["set", 0, 1], ["set", 0, 0]],
         "lines": [
           "Vou testar uma ficha no primeiro caso.",
-          "Coloquei a ficha Amortização na primeira linha. Agora vou trocar pela outra.",
-          "Agora está a ficha Rendimento. Para trocar, toque na outra ficha.",
-          "Voltei à ficha Amortização só para mostrar o gesto. Agora decida você as duas linhas."
+          "Coloquei a ficha Começo aos 20 na primeira linha. Agora vou trocar pela outra.",
+          "Agora está a ficha Começo aos 40. Para trocar, toque na outra ficha.",
+          "Voltei à ficha Começo aos 20 só para mostrar o gesto. Agora decida você as duas linhas."
         ],
-        "ask": "A parcela de R$ 100 é toda rendimento?",
+        "ask": "Quem começou aos 20 depositou R$ 48 mil. De onde veio a maior parte dos R$ 199 mil?",
         "proof": [
-          "Sim, até o fim do contrato.",
-          "Não. Uma parte é o capital voltando.",
-          "Sim, porque cai todo mês."
+          "De depósitos maiores no fim.",
+          "Dos juros sobre juros.",
+          "De um dinheiro do governo."
         ],
-        "evidence": "R$ 75 da parcela reduzem o principal. → Amortização. R$ 25 da parcela são juros. → Rendimento.",
-        "cue": "Separe da parcela os R$ 75 que devolvem o dinheiro aplicado.",
-        "forecast": [
-          "Quem recebe as parcelas continua com o mesmo dinheiro aplicado?",
-          "Sim",
-          "Não"
-        ],
+        "evidence": "Junta cerca de R$ 46 mil. → Começo aos 40. Junta cerca de R$ 199 mil. → Começo aos 20.",
+        "cue": "O valor de cada depósito não mudou. O que cresceu com o tempo?",
+        "forecast": ["Guardando pelo dobro do tempo, a pessoa junta só o dobro?", "Sim", "Não"],
         "training": {
           "q": "Exemplo de treino. Compare as duas situações.",
           "init": [-1, -1],
-          "rows": [
-            "Aparece o ganho além do capital devolvido.",
-            "Parte da quantia investida retorna."
-          ]
+          "rows": ["Junta cerca de R$ 46 mil.", "Junta cerca de R$ 199 mil."]
         },
         "speech": [
-          "Amortização. Devolve o capital",
-          "Rendimento. Ganho da aplicação",
-          "R$ 75 da parcela reduzem o principal.",
-          "R$ 25 da parcela são juros."
+          "Começo aos 20. 40 anos guardando",
+          "Começo aos 40. 20 anos guardando",
+          "Junta cerca de R$ 46 mil.",
+          "Junta cerca de R$ 199 mil."
         ]
       },
       {
@@ -4903,15 +4883,15 @@
     "rounds": [
       {
         "kind": "link",
-        "q": "Qual critério combina com cada bilhete?",
+        "q": "Um anúncio grita “rende muito”. Debinha abriu o documento e marcou três trechos. O que cada um responde?",
         "goal": "Arraste ou toque na ficha e depois no bilhete.",
-        "h": "Leia um bilhete de cada vez e pergunte do que ele fala. Depois procure a ficha com essa descrição.",
+        "h": "Pergunte se o trecho fala de ganho, de saque ou de gasto.",
         "init": [-1, -1, -1],
         "bounds": [[-1, 2], [-1, 2], [-1, 2]],
         "visual": {},
         "example": [["pick", 1], ["place", 0], ["place", 0]],
         "lines": [
-          "Leia o primeiro bilhete. O anúncio menciona 100% da Selic.",
+          "Leia o primeiro bilhete. O dinheiro acompanha a taxa Selic inteira.",
           "Para mostrar o gesto, escolhi a ficha Acesso. Ainda não é uma resposta.",
           "A ficha entrou no bilhete. Para tirar, toque no bilhete de novo.",
           "A ficha voltou ao lugar. Agora leia cada bilhete e decida você."
@@ -4922,15 +4902,15 @@
           ["paper", "Custos", "Despesas incidentes"]
         ],
         "facts": [
-          "O anúncio menciona 100% da Selic.",
-          "O regulamento descreve as janelas de uso.",
-          "A ficha lista as tarifas previstas."
+          "O dinheiro acompanha a taxa Selic inteira.",
+          "Dá para sacar só uma vez a cada três meses.",
+          "A empresa cobra R$ 5 por mês para guardar o título."
         ],
         "ids": [1, 0, 2],
         "speech": [
-          "O anúncio menciona 100% da Selic.",
-          "O regulamento descreve as janelas de uso.",
-          "A ficha lista as tarifas previstas.",
+          "O dinheiro acompanha a taxa Selic inteira.",
+          "Dá para sacar só uma vez a cada três meses.",
+          "A empresa cobra R$ 5 por mês para guardar o título.",
           "Acesso. Condições de resgate",
           "Rentabilidade. Regra de atualização",
           "Custos. Despesas incidentes"
@@ -5052,15 +5032,15 @@
     "rounds": [
       {
         "kind": "link",
-        "q": "Ligue cada bilhete à ficha que explica seu papel neste caso.",
+        "q": "Três papéis falam de letras de crédito. O que cada um revela?",
         "goal": "Arraste ou toque na ficha e depois no bilhete.",
-        "h": "Leia um bilhete de cada vez e pergunte do que ele fala. Depois procure a ficha com essa descrição.",
+        "h": "Pergunte se o papel fala do uso do dinheiro ou de quem deve pagar.",
         "init": [-1, -1, -1],
         "bounds": [[-1, 2], [-1, 2], [-1, 2]],
         "visual": {},
         "example": [["pick", 1], ["place", 0], ["place", 0]],
         "lines": [
-          "Leia o primeiro bilhete. A letra é ligada ao setor imobiliário.",
+          "Leia o primeiro bilhete. O dinheiro ajudou famílias a financiar apartamentos.",
           "Para mostrar o gesto, escolhi a ficha LCA. Ainda não é uma resposta.",
           "A ficha entrou no bilhete. Para tirar, toque no bilhete de novo.",
           "A ficha voltou ao lugar. Agora leia cada bilhete e decida você."
@@ -5071,15 +5051,15 @@
           ["bank", "Emissor", "Responde pela dívida"]
         ],
         "facts": [
-          "A letra é ligada ao setor imobiliário.",
-          "A letra é ligada ao agronegócio.",
-          "A instituição capta recursos e assume o pagamento."
+          "O dinheiro ajudou famílias a financiar apartamentos.",
+          "O dinheiro ajudou produtores a comprar tratores.",
+          "É quem precisa devolver o valor na data combinada."
         ],
         "ids": [1, 2, 0],
         "speech": [
-          "A letra é ligada ao setor imobiliário.",
-          "A letra é ligada ao agronegócio.",
-          "A instituição capta recursos e assume o pagamento.",
+          "O dinheiro ajudou famílias a financiar apartamentos.",
+          "O dinheiro ajudou produtores a comprar tratores.",
+          "É quem precisa devolver o valor na data combinada.",
           "LCA. Crédito do agro",
           "Emissor. Responde pela dívida",
           "LCI. Crédito imobiliário"
@@ -5095,8 +5075,8 @@
         "visual": {
           "cards": [["house", "LCI", "Crédito imobiliário"], ["plant", "LCA", "Crédito do agro"]],
           "rows": [
-            "O documento identifica uma letra de crédito imobiliário.",
-            "A nova letra está ligada a créditos do agronegócio."
+            "O dinheiro captado financiou a compra de um prédio.",
+            "O dinheiro captado financiou a safra de soja."
           ]
         },
         "example": [["set", 0, 0], ["set", 0, 1], ["set", 0, 0]],
@@ -5112,19 +5092,22 @@
           "Sim. Toda LCI é do mesmo banco.",
           "Não. Isso muda em cada título."
         ],
-        "evidence": "O documento identifica uma letra de crédito imobiliário. → LCI. A nova letra está ligada a créditos do agronegócio. → LCA.",
+        "evidence": "O dinheiro captado financiou a compra de um prédio. → LCI. O dinheiro captado financiou a safra de soja. → LCA.",
         "cue": "Pense em duas LCIs de bancos diferentes. Veja o que pode mudar entre elas.",
         "forecast": ["Quem compra uma LCI vira dono de um imóvel?", "Vira", "Não vira"],
         "training": {
           "q": "Exemplo de treino. Compare as duas situações.",
           "init": [-1, -1],
-          "rows": ["A letra é ligada ao agronegócio.", "A letra é ligada ao setor imobiliário."]
+          "rows": [
+            "O dinheiro captado financiou a compra de um prédio.",
+            "O dinheiro captado financiou a safra de soja."
+          ]
         },
         "speech": [
           "LCI. Crédito imobiliário",
           "LCA. Crédito do agro",
-          "O documento identifica uma letra de crédito imobiliário.",
-          "A nova letra está ligada a créditos do agronegócio."
+          "O dinheiro captado financiou a compra de um prédio.",
+          "O dinheiro captado financiou a safra de soja."
         ]
       },
       {
@@ -5194,15 +5177,15 @@
     "rounds": [
       {
         "kind": "link",
-        "q": "Ligue cada bilhete à ficha que explica seu papel neste caso.",
+        "q": "Três pessoas perguntam quem devolve o dinheiro se a instituição quebrar. Qual é a resposta de cada uma?",
         "goal": "Arraste ou toque na ficha e depois no bilhete.",
-        "h": "Leia um bilhete de cada vez e pergunte do que ele fala. Depois procure a ficha com essa descrição.",
+        "h": "Veja onde o dinheiro foi parar: num banco, numa cooperativa ou nas mãos de sócios.",
         "init": [-1, -1, -1],
         "bounds": [[-1, 2], [-1, 2], [-1, 2]],
         "visual": {},
         "example": [["pick", 1], ["place", 0], ["place", 0]],
         "lines": [
-          "Leia o primeiro bilhete. Um CDB elegível de banco associado ao FGC.",
+          "Leia o primeiro bilhete. Debinha tem um CDB de um banco pequeno.",
           "Para mostrar o gesto, escolhi a ficha FGCoop. Ainda não é uma resposta.",
           "A ficha entrou no bilhete. Para tirar, toque no bilhete de novo.",
           "A ficha voltou ao lugar. Agora leia cada bilhete e decida você."
@@ -5213,15 +5196,15 @@
           ["graph", "Sem os dois", "Não é depósito coberto"]
         ],
         "facts": [
-          "Um CDB elegível de banco associado ao FGC.",
-          "Um RDC elegível de cooperativa associada ao FGCoop.",
-          "Participação em um fundo de ações."
+          "Debinha tem um CDB de um banco pequeno.",
+          "Dedé é associado e tem um RDC.",
+          "A tia comprou cotas de um fundo de ações."
         ],
         "ids": [2, 0, 1],
         "speech": [
-          "Um CDB elegível de banco associado ao FGC.",
-          "Um RDC elegível de cooperativa associada ao FGCoop.",
-          "Participação em um fundo de ações.",
+          "Debinha tem um CDB de um banco pequeno.",
+          "Dedé é associado e tem um RDC.",
+          "A tia comprou cotas de um fundo de ações.",
           "Sem os dois. Não é depósito coberto",
           "FGC. Instituições associadas",
           "FGCoop. Sistema cooperativo"
@@ -5240,8 +5223,8 @@
             ["coop", "FGCoop", "Sistema cooperativo"]
           ],
           "rows": [
-            "Depósito elegível no banco associado ao fundo garantidor de créditos.",
-            "Depósito elegível em cooperativa associada ao fundo cooperativo."
+            "O banco fechou, e a cliente tinha um CDB. Quem procurar?",
+            "O associado tinha um RDC, e a instituição fechou. Quem procurar?"
           ]
         },
         "example": [["set", 0, 0], ["set", 0, 1], ["set", 0, 0]],
@@ -5257,22 +5240,22 @@
           "São dois fundos garantidores.",
           "O FGCoop cobre os bancos."
         ],
-        "evidence": "Depósito elegível no banco associado ao fundo garantidor de créditos. → FGC. Depósito elegível em cooperativa associada ao fundo cooperativo. → FGCoop.",
+        "evidence": "O banco fechou, e a cliente tinha um CDB. Quem procurar? → FGC. O associado tinha um RDC, e a instituição fechou. Quem procurar? → FGCoop.",
         "cue": "Veja que instituição aparece em cada ficha.",
         "forecast": ["O FGC cobre um depósito feito na cooperativa?", "Não", "Sim"],
         "training": {
           "q": "Exemplo de treino. Compare as duas situações.",
           "init": [-1, -1],
           "rows": [
-            "Um CDB elegível de banco associado ao FGC.",
-            "Um RDC elegível de cooperativa associada ao FGCoop."
+            "O banco fechou, e a cliente tinha um CDB. Quem procurar?",
+            "O associado tinha um RDC, e a instituição fechou. Quem procurar?"
           ]
         },
         "speech": [
           "FGC. Instituições associadas",
           "FGCoop. Sistema cooperativo",
-          "Depósito elegível no banco associado ao fundo garantidor de créditos.",
-          "Depósito elegível em cooperativa associada ao fundo cooperativo."
+          "O banco fechou, e a cliente tinha um CDB. Quem procurar?",
+          "O associado tinha um RDC, e a instituição fechou. Quem procurar?"
         ]
       },
       {
@@ -5318,179 +5301,139 @@
     ]
   },
   {
-    "title": "Dois bancos, um grupo?",
-    "img": "shield",
-    "original": "Cobertura por produto e instituição",
-    "skill": "Distinguir funções e condições: Cobertura por produto e instituição",
+    "title": "Um ovo em cada cesta",
+    "img": "basket",
+    "original": "Dividir para não depender de uma empresa só",
+    "skill": "Calcular a perda de uma carteira dividida e reconhecer quando dividir não ajuda.",
     "words": [
-      "Cobertura por produto e instituição",
-      "Elegível quer dizer que o FGC cobre a aplicação. Comprar no aplicativo do banco não basta: ação e cota de fundo ficam de fora.",
-      "Some os créditos de um mesmo grupo. Só então aplique o limite por titular.",
-      "Consulte o grupo de cada emissor."
+      "Dividir para não depender de uma empresa só",
+      "Diversificar é dividir o dinheiro entre aplicações diferentes. Assim, a queda de uma não derruba tudo.",
+      "Divida o dinheiro pelo número de empresas. Aplique a queda só na parte que caiu.",
+      "Ache quanto dinheiro estava na empresa que caiu."
     ],
     "rounds": [
       {
         "kind": "lab",
-        "q": "Um titular tem R$ 180 mil e R$ 180 mil elegíveis no mesmo grupo de bancos. Teto de R$ 250 mil por grupo e folga no global.",
-        "goal": "Monte os saldos. Compare o limite com a soma elegível.",
-        "h": "Some os créditos de um mesmo grupo. Só então aplique o limite por titular.",
+        "q": "Uma carteira de R$ 1.000 está dividida por igual entre algumas empresas. Uma delas caiu 40%, e as outras não mudaram. A carteira perdeu R$ 100. Quantas empresas há nela?",
+        "goal": "Ponha a queda e ache o número de empresas que dá essa perda.",
+        "h": "Ache quanto dinheiro estava na empresa que caiu. Depois veja quantas partes iguais cabem em R$ 1.000.",
         "init": [0, 0],
-        "bounds": [[0, 7], [0, 7]],
+        "bounds": [[0, 6], [0, 7]],
         "visual": {
           "controls": [
             {
-              "label": "Saldo A",
-              "values": [0, 100, 120, 150, 180, 220, 250, 300],
-              "img": "bank",
-              "labels": [
-                "R$ 0",
-                "R$ 100 mil",
-                "R$ 120 mil",
-                "R$ 150 mil",
-                "R$ 180 mil",
-                "R$ 220 mil",
-                "R$ 250 mil",
-                "R$ 300 mil"
-              ]
+              "label": "Empresas na carteira",
+              "values": [1, 2, 4, 5, 8, 10, 20],
+              "img": "factory",
+              "labels": ["1", "2", "4", "5", "8", "10", "20"]
             },
             {
-              "label": "Saldo B",
-              "values": [0, 100, 120, 150, 180, 220, 250, 300],
-              "img": "bank",
-              "labels": [
-                "R$ 0",
-                "R$ 100 mil",
-                "R$ 120 mil",
-                "R$ 150 mil",
-                "R$ 180 mil",
-                "R$ 220 mil",
-                "R$ 250 mil",
-                "R$ 300 mil"
-              ]
+              "label": "Queda de uma delas",
+              "values": [0, 10, 20, 30, 40, 50, 60, 80],
+              "img": "graph",
+              "labels": ["0%", "10%", "20%", "30%", "40%", "50%", "60%", "80%"]
             }
           ]
         },
         "example": [["inc", 0, 1], ["inc", 1, 1], ["inc", 1, -1]],
         "lines": [
-          "Veja a montagem inicial. Dentro dos limites · R$ 200 mil.",
-          "Saldo A · R$ 120 mil. Dentro dos limites · R$ 220 mil.",
-          "Saldo B · R$ 120 mil. Dentro dos limites · R$ 240 mil.",
-          "Voltei um passo. Saldo B · R$ 100 mil. Dentro dos limites · R$ 220 mil. Agora é a sua vez."
+          "Veja a montagem inicial. Perda da carteira · R$ 50.",
+          "Empresas na carteira · 4. Perda da carteira · R$ 25.",
+          "Queda de uma delas · 20%. Perda da carteira · R$ 50.",
+          "Voltei um passo. Queda de uma delas · 10%. Perda da carteira · R$ 25. Agora é a sua vez."
         ],
         "training": {
-          "q": "Exemplo de treino. Some os créditos de um mesmo grupo. Só então aplique o limite por titular.",
+          "q": "Exemplo de treino. Divida o dinheiro pelo número de empresas. Aplique a queda só na parte que caiu.",
           "init": [1, 1]
         },
         "speech": [
-          "Saldo A. R$ 0.",
-          "Saldo B. R$ 0.",
-          "Dentro dos limites · R$ 0",
-          "Excedente · R$ 0"
+          "Empresas na carteira. 1.",
+          "Queda de uma delas. 0%.",
+          "Perda da carteira · R$ 0",
+          "Em cada empresa · R$ 1.000"
         ]
       },
       {
         "kind": "lab",
-        "q": "Um titular tem R$ 150 mil e R$ 150 mil elegíveis em grupos independentes. Teto de R$ 250 mil por grupo e folga no global.",
-        "goal": "Monte os saldos. Aplique o limite separadamente a cada grupo.",
-        "h": "Compare o saldo de cada grupo com seu próprio limite. Depois some os valores cobertos.",
+        "q": "Outra carteira tem R$ 1.000 divididos por igual entre 5 empresas. Uma delas caiu, e as outras não mudaram. A carteira perdeu R$ 60. De quanto por cento foi a queda dessa empresa?",
+        "goal": "Ponha as 5 empresas e ache a queda que dá essa perda.",
+        "h": "Ache quanto havia em cada empresa. Veja que parte disso são R$ 60.",
         "init": [0, 0],
-        "bounds": [[0, 7], [0, 7]],
+        "bounds": [[0, 6], [0, 7]],
         "visual": {
           "controls": [
             {
-              "label": "Saldo A",
-              "values": [0, 100, 120, 150, 180, 220, 250, 300],
-              "img": "bank",
-              "labels": [
-                "R$ 0",
-                "R$ 100 mil",
-                "R$ 120 mil",
-                "R$ 150 mil",
-                "R$ 180 mil",
-                "R$ 220 mil",
-                "R$ 250 mil",
-                "R$ 300 mil"
-              ]
+              "label": "Empresas na carteira",
+              "values": [1, 2, 4, 5, 8, 10, 20],
+              "img": "factory",
+              "labels": ["1", "2", "4", "5", "8", "10", "20"]
             },
             {
-              "label": "Saldo B",
-              "values": [0, 100, 120, 150, 180, 220, 250, 300],
-              "img": "bank",
-              "labels": [
-                "R$ 0",
-                "R$ 100 mil",
-                "R$ 120 mil",
-                "R$ 150 mil",
-                "R$ 180 mil",
-                "R$ 220 mil",
-                "R$ 250 mil",
-                "R$ 300 mil"
-              ]
+              "label": "Queda de uma delas",
+              "values": [0, 10, 20, 30, 40, 50, 60, 80],
+              "img": "graph",
+              "labels": ["0%", "10%", "20%", "30%", "40%", "50%", "60%", "80%"]
             }
           ]
         },
         "example": [["inc", 0, 1], ["inc", 1, 1], ["inc", 1, -1]],
         "lines": [
-          "Veja a montagem inicial. Dentro dos limites · R$ 200 mil.",
-          "Saldo A · R$ 120 mil. Dentro dos limites · R$ 220 mil.",
-          "Saldo B · R$ 120 mil. Dentro dos limites · R$ 240 mil.",
-          "Voltei um passo. Saldo B · R$ 100 mil. Dentro dos limites · R$ 220 mil. Agora é a sua vez."
+          "Veja a montagem inicial. Perda da carteira · R$ 50.",
+          "Empresas na carteira · 4. Perda da carteira · R$ 25.",
+          "Queda de uma delas · 20%. Perda da carteira · R$ 50.",
+          "Voltei um passo. Queda de uma delas · 10%. Perda da carteira · R$ 25. Agora é a sua vez."
         ],
-        "ask": "E se os dois bancos fossem do mesmo grupo? Quanto ficaria garantido?",
-        "proof": ["R$ 250 mil.", "R$ 300 mil.", "R$ 150 mil."],
-        "evidence": "Dentro dos limites · R$ 300 mil. Excedente · R$ 0.",
-        "cue": "Some R$ 150 mil e R$ 150 mil. Compare com o teto de um grupo só.",
-        "forecast": ["Nos dois grupos, os R$ 300 mil cabem nos limites?", "Sim", "Não"],
+        "ask": "E se as 5 empresas caíssem 30% juntas? Quanto a carteira perderia?",
+        "proof": ["R$ 60.", "R$ 300.", "R$ 1.500."],
+        "evidence": "Perda da carteira · R$ 60. Em cada empresa · R$ 200.",
+        "cue": "Cada empresa tem R$ 200. Ache a perda de uma e junte as cinco.",
+        "forecast": ["A carteira toda caiu tantos por cento quanto essa empresa?", "Não", "Sim"],
         "training": {
-          "q": "Exemplo de treino. Compare o saldo de cada grupo com seu próprio limite. Depois some os valores cobertos.",
+          "q": "Exemplo de treino. Divida o dinheiro pelo número de empresas. Aplique a queda só na parte que caiu.",
           "init": [1, 1]
         },
         "speech": [
-          "Saldo A. R$ 0.",
-          "Saldo B. R$ 0.",
-          "Dentro dos limites · R$ 0",
-          "Excedente · R$ 0"
+          "Empresas na carteira. 1.",
+          "Queda de uma delas. 0%.",
+          "Perda da carteira · R$ 0",
+          "Em cada empresa · R$ 1.000"
         ]
       },
       {
         "kind": "review",
-        "q": "Um titular possui R$ 180 mil elegíveis em cada um de dois bancos. Eles pertencem ao mesmo grupo. Há folga global.",
+        "q": "A carteira A tem R$ 1.000 numa empresa só. A carteira B tem R$ 1.000 divididos por igual entre 10 empresas, e uma delas é a de A. Essa empresa caiu 50%, e as outras não mudaram.",
         "goal": "Marque as duas conclusões que os dados sustentam.",
-        "h": "Consulte o grupo de cada emissor.",
+        "h": "Ache quanto dinheiro estava na empresa que caiu.",
         "init": [0, 0, 0],
         "bounds": [[0, 1], [0, 1], [0, 1]],
         "visual": {
           "img": "shield",
           "items": [
-            "A soma é R$ 360 mil.",
-            "R$ 110 mil ficam acima do teto ordinário do grupo.",
-            "Cada marca bancária cria um limite novo."
+            "A carteira A perdeu R$ 500.",
+            "A carteira B perdeu R$ 50.",
+            "B nunca pode perder mais que R$ 50."
           ]
         },
         "example": [["flip", 0], ["flip", 1], ["flip", 1]],
         "lines": [
-          "Treino. Duas marcas de banco pertencem ao mesmo grupo.",
-          "A primeira frase tem apoio nos dados. É preciso somar os créditos elegíveis do titular.",
-          "Vamos verificar esta outra frase. Cada marca cria um novo teto.",
-          "Tirei a frase B. A frase C também tem apoio nos dados. Agora é a sua vez, com o seu caso."
+          "Treino. R$ 300 estão divididos por igual entre 3 empresas. Uma fechou, e a parte dela virou zero.",
+          "A frase A tem apoio nos dados do exemplo. R$ 300 divididos por 3 dão R$ 100 em cada empresa.",
+          "Marquei a B para conferir. As outras duas partes continuam lá.",
+          "Tirei a B. A frase C também tem apoio nos dados. R$ 300 menos R$ 100 dá R$ 200. Agora é a sua vez, com o seu caso."
         ],
-        "ask": "E se fossem dois grupos independentes? Quanto ficaria dentro dos tetos?",
-        "proof": ["R$ 180 mil.", "R$ 360 mil.", "R$ 250 mil."],
+        "ask": "E se as 10 empresas de B fossem do mesmo setor e caíssem 20% juntas? Quanto B perderia?",
+        "proof": ["R$ 20.", "R$ 200.", "R$ 50."],
         "training": {
-          "q": "Treino. Duas marcas de banco pertencem ao mesmo grupo.",
-          "items": [
-            "É preciso somar os créditos elegíveis do titular.",
-            "Cada marca cria um novo teto.",
-            "O limite considera o grupo de bancos."
-          ],
-          "img": "shield"
+          "q": "Treino. R$ 300 estão divididos por igual entre 3 empresas. Uma fechou, e a parte dela virou zero.",
+          "items": ["A carteira perdeu R$ 100.", "A carteira perdeu tudo.", "Sobraram R$ 200."],
+          "img": "basket"
         },
         "speech": [
-          "A soma é R$ 360 mil.",
-          "R$ 110 mil ficam acima do teto ordinário do grupo.",
-          "Cada marca bancária cria um limite novo."
+          "A carteira A perdeu R$ 500.",
+          "A carteira B perdeu R$ 50.",
+          "B nunca pode perder mais que R$ 50."
         ],
-        "cue": "Compare cada saldo de R$ 180 mil com um teto de R$ 250 mil."
+        "cue": "Cada empresa de B tem R$ 100. Ache a perda de uma e junte as dez."
       }
     ]
   },
@@ -5519,15 +5462,15 @@
     "rounds": [
       {
         "kind": "link",
-        "q": "Qual critério combina com cada bilhete?",
+        "q": "Debinha registra um investimento numa tabela. Em que coluna entra cada número?",
         "goal": "Arraste ou toque na ficha e depois no bilhete.",
-        "h": "Leia um bilhete de cada vez e pergunte do que ele fala. Depois procure a ficha com essa descrição.",
+        "h": "Pergunte se o número já aconteceu, se ainda é um palpite ou se saiu do bolso.",
         "init": [-1, -1, -1],
         "bounds": [[-1, 2], [-1, 2], [-1, 2]],
         "visual": {},
         "example": [["pick", 1], ["place", 0], ["place", 0]],
         "lines": [
-          "Leia o primeiro bilhete. O extrato mostra R$ 8 no mês passado.",
+          "Leia o primeiro bilhete. R$ 8 caíram na conta no mês passado.",
           "Para mostrar o gesto, escolhi a ficha Projeção. Ainda não é uma resposta.",
           "A ficha entrou no bilhete. Para tirar, toque no bilhete de novo.",
           "A ficha voltou ao lugar. Agora leia cada bilhete e decida você."
@@ -5538,15 +5481,15 @@
           ["wallet", "Custo", "Valor desembolsado"]
         ],
         "facts": [
-          "O extrato mostra R$ 8 no mês passado.",
-          "O relatório estima R$ 9 para o próximo mês.",
-          "A compra custou R$ 120."
+          "R$ 8 caíram na conta no mês passado.",
+          "R$ 9 podem cair na conta no mês que vem.",
+          "R$ 120 saíram da conta no dia da compra."
         ],
         "ids": [1, 2, 0],
         "speech": [
-          "O extrato mostra R$ 8 no mês passado.",
-          "O relatório estima R$ 9 para o próximo mês.",
-          "A compra custou R$ 120.",
+          "R$ 8 caíram na conta no mês passado.",
+          "R$ 9 podem cair na conta no mês que vem.",
+          "R$ 120 saíram da conta no dia da compra.",
           "Projeção. Valor estimado",
           "Custo. Valor desembolsado",
           "Histórico. Valor observado"
@@ -5663,15 +5606,15 @@
     "rounds": [
       {
         "kind": "link",
-        "q": "Ligue cada bilhete à ficha que explica seu papel neste caso.",
+        "q": "O pai de Dedé quer uma parte de uma empresa de jogos do Japão sem abrir conta lá. O que cada bilhete mostra?",
         "goal": "Arraste ou toque na ficha e depois no bilhete.",
-        "h": "Leia um bilhete de cada vez e pergunte do que ele fala. Depois procure a ficha com essa descrição.",
+        "h": "Um bilhete acontece aqui, um acontece lá fora e um fala do valor das moedas.",
         "init": [-1, -1, -1],
         "bounds": [[-1, 2], [-1, 2], [-1, 2]],
         "visual": {},
         "example": [["pick", 1], ["place", 0], ["place", 0]],
         "lines": [
-          "Leia o primeiro bilhete. O investidor negocia o BDR no Brasil.",
+          "Leia o primeiro bilhete. É o papel que ele compra na bolsa brasileira.",
           "Para mostrar o gesto, escolhi a ficha Ativo representado. Ainda não é uma resposta.",
           "A ficha entrou no bilhete. Para tirar, toque no bilhete de novo.",
           "A ficha voltou ao lugar. Agora leia cada bilhete e decida você."
@@ -5682,15 +5625,15 @@
           ["dial", "Câmbio", "Relação entre moedas"]
         ],
         "facts": [
-          "O investidor negocia o BDR no Brasil.",
-          "A ação da empresa estrangeira está no exterior.",
-          "O dólar mudou de valor em reais."
+          "É o papel que ele compra na bolsa brasileira.",
+          "É a ação que fica guardada no Japão.",
+          "O iene ficou mais caro, e o preço em reais subiu."
         ],
         "ids": [2, 0, 1],
         "speech": [
-          "O investidor negocia o BDR no Brasil.",
-          "A ação da empresa estrangeira está no exterior.",
-          "O dólar mudou de valor em reais.",
+          "É o papel que ele compra na bolsa brasileira.",
+          "É a ação que fica guardada no Japão.",
+          "O iene ficou mais caro, e o preço em reais subiu.",
           "Câmbio. Relação entre moedas",
           "Certificado. Negociado aqui",
           "Ativo representado. Origem da exposição"
@@ -5819,15 +5762,15 @@
     "rounds": [
       {
         "kind": "link",
-        "q": "Ligue cada bilhete à ficha que explica seu papel neste caso.",
+        "q": "Três notícias saíram sobre a mesma empresa. Do que cada uma fala?",
         "goal": "Arraste ou toque na ficha e depois no bilhete.",
-        "h": "Leia um bilhete de cada vez e pergunte do que ele fala. Depois procure a ficha com essa descrição.",
+        "h": "Uma notícia fala da empresa, uma do dinheiro dos sócios e uma do preço.",
         "init": [-1, -1, -1],
         "bounds": [[-1, 2], [-1, 2], [-1, 2]],
         "visual": {},
         "example": [["pick", 1], ["place", 0], ["place", 0]],
         "lines": [
-          "Leia o primeiro bilhete. O balanço mostrou lucro no trimestre.",
+          "Leia o primeiro bilhete. As vendas pagaram todos os gastos, e sobrou dinheiro.",
           "Para mostrar o gesto, escolhi a ficha Distribuição. Ainda não é uma resposta.",
           "A ficha entrou no bilhete. Para tirar, toque no bilhete de novo.",
           "A ficha voltou ao lugar. Agora leia cada bilhete e decida você."
@@ -5838,15 +5781,15 @@
           ["tag", "Cotação", "Preço de negociação"]
         ],
         "facts": [
-          "O balanço mostrou lucro no trimestre.",
-          "Acionistas receberam R$ 2 por ação.",
-          "Uma ação foi vendida a R$ 32."
+          "As vendas pagaram todos os gastos, e sobrou dinheiro.",
+          "Cada sócio recebeu R$ 2 por ação que tem.",
+          "Alguém pagou R$ 32 para comprar uma ação hoje."
         ],
         "ids": [1, 0, 2],
         "speech": [
-          "O balanço mostrou lucro no trimestre.",
-          "Acionistas receberam R$ 2 por ação.",
-          "Uma ação foi vendida a R$ 32.",
+          "As vendas pagaram todos os gastos, e sobrou dinheiro.",
+          "Cada sócio recebeu R$ 2 por ação que tem.",
+          "Alguém pagou R$ 32 para comprar uma ação hoje.",
           "Distribuição. Repasse aos sócios",
           "Resultado. Desempenho da empresa",
           "Cotação. Preço de negociação"
@@ -5957,9 +5900,9 @@
     "rounds": [
       {
         "kind": "lab",
-        "q": "A poupança rende 0,5% ao mês numa regra e 5,6% ao ano em outra, antes da TR. Compare as duas com capitalização composta.",
-        "goal": "Reproduza seis meses a 0,5% ao mês.",
-        "h": "Repita o fator 1,005 a cada mês. A TR ficou fora deste teste.",
+        "q": "Uma regra da poupança paga 0,5% ao mês, com juros compostos, antes da TR. Em quantos meses ela acumula cerca de 3,04%?",
+        "goal": "Ponha a taxa e ache quantos meses levam a esse acumulado.",
+        "h": "Se fosse só somar, seis vezes 0,5% daria 3%. Veja onde os juros sobre juros chegam a mais.",
         "init": [0, 0],
         "bounds": [[0, 7], [0, 12]],
         "visual": {
@@ -5998,9 +5941,9 @@
       },
       {
         "kind": "lab",
-        "q": "Duas regras da poupança: 0,5% ao mês ou 5,6% ao ano, antes da TR. Compare com capitalização composta.",
-        "goal": "Converta a taxa mensal para doze meses. Compare o resultado com a taxa anual.",
-        "h": "Repita o fator 1,005 a cada mês. A TR ficou fora deste teste.",
+        "q": "Outra pessoa quer acumular cerca de 6,17% em 12 meses, com juros compostos, antes da TR. Que taxa mensal faz isso?",
+        "goal": "Ponha os doze meses e ache a taxa mensal que chega a esse acumulado.",
+        "h": "Divida 6,17 por 12 para ter uma ideia. Com juros sobre juros, basta um pouco menos.",
         "init": [0, 0],
         "bounds": [[0, 7], [0, 12]],
         "visual": {
@@ -6026,11 +5969,11 @@
           "Meses · 5. Acumulado · 2,02%.",
           "Voltei um passo. Meses · 4. Acumulado · 1,61%. Agora é a sua vez."
         ],
-        "ask": "E se a parcela mensal fosse de 0,4%? Qual seria a maior em um ano, antes da TR?",
+        "ask": "Outra regra da poupança paga 5,6% ao ano. E se a mensal fosse de 0,4%? Qual acumularia mais em um ano?",
         "proof": ["A de 0,4% ao mês.", "As duas seriam iguais.", "A de 5,6% ao ano."],
         "evidence": "Acumulado · 6,17%. Compare com 5,6% somente ao completar 12 meses.",
         "cue": "Leve 0,4% para doze meses, um mês de cada vez. Compare com 5,6%.",
-        "forecast": ["Em doze meses o acumulado supera 5,6%?", "Não", "Sim"],
+        "forecast": ["A taxa é exatamente 6,17% dividido por 12?", "Sim", "Não"],
         "training": {
           "q": "Exemplo de treino. Repita o fator 1,005 a cada mês. A TR ficou fora deste teste.",
           "init": [1, 4]
@@ -6098,9 +6041,9 @@
     "rounds": [
       {
         "kind": "lab",
-        "q": "No mesmo período de quatro anos, o FGC já pagou R$ 900 mil à mesma pessoa. Novo crédito elegível de R$ 250 mil. Teto global de R$ 1 milhão.",
-        "goal": "Ajuste o histórico e o crédito. Descubra qual teto limita o pagamento.",
-        "h": "Tire R$ 900 mil do teto global de R$ 1 milhão. Compare o que sobra com o novo crédito de R$ 250 mil.",
+        "q": "O FGC paga até R$ 1 milhão à mesma pessoa em quatro anos. De um novo crédito de R$ 250 mil, só R$ 100 mil ainda cabem nesse teto. Quanto ele já tinha pago?",
+        "goal": "Ponha o crédito novo e ache quanto já foi pago.",
+        "h": "Tire do teto de R$ 1 milhão a parte que ainda cabe.",
         "init": [0, 0],
         "bounds": [[0, 7], [0, 6]],
         "visual": {
@@ -6156,9 +6099,9 @@
       },
       {
         "kind": "lab",
-        "q": "No mesmo período de quatro anos, o FGC já pagou R$ 700 mil à mesma pessoa. Novo crédito elegível de R$ 250 mil. Teto global de R$ 1 milhão.",
-        "goal": "Ajuste o histórico e o crédito. Descubra qual teto limita o pagamento.",
-        "h": "Tire R$ 700 mil do teto global de R$ 1 milhão. Compare o que sobra com o novo crédito de R$ 250 mil.",
+        "q": "Em outro caso, o FGC já tinha pago R$ 700 mil à mesma pessoa nos quatro anos. Um novo crédito foi pago inteiro, e ainda sobraram R$ 50 mil do teto de R$ 1 milhão. De quanto era o crédito?",
+        "goal": "Ponha o que já foi pago e ache o crédito que deixa essa sobra.",
+        "h": "Veja quanto cabia no teto. Depois tire o que sobrou.",
         "init": [0, 0],
         "bounds": [[0, 7], [0, 6]],
         "visual": {
@@ -6209,7 +6152,7 @@
         ],
         "evidence": "Pagamento possível · R$ 250 mil. Margem global · R$ 300 mil.",
         "cue": "Compare o valor do novo crédito com o espaço que resta.",
-        "forecast": ["A margem global permite pagar os R$ 250 mil?", "Sim", "Não"],
+        "forecast": ["O novo crédito usou todo o espaço que restava?", "Não", "Sim"],
         "training": {
           "q": "Exemplo de treino. Use o menor valor entre a margem global e o crédito dentro do limite ordinário.",
           "init": [2, 2]
@@ -6454,11 +6397,11 @@
     "rounds": [
       {
         "kind": "lab",
-        "q": "Projete R$ 1.000 a 1% ao mês por 6 meses, sem aportes.",
-        "goal": "Ajuste taxa e prazo. Compare as curvas simples e composta.",
-        "h": "No regime simples só o capital inicial rende. Compare os meses 1 e 2.",
+        "q": "R$ 1.000 rendem 2% ao mês, com juros compostos, sem novos depósitos. Em que mês o saldo passa de R$ 1.250 pela primeira vez?",
+        "goal": "Ponha a taxa e ache o primeiro mês que passa desse valor.",
+        "h": "Com juros simples, seriam R$ 20 por mês. Avance os meses e veja onde os compostos passam antes.",
         "init": [0, 0],
-        "bounds": [[0, 5], [0, 10]],
+        "bounds": [[0, 5], [0, 12]],
         "visual": {
           "controls": [
             {
@@ -6469,9 +6412,9 @@
             },
             {
               "label": "Meses",
-              "values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+              "values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
               "img": "calendar",
-              "labels": ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10"]
+              "labels": ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"]
             }
           ],
           "series": true,
@@ -6497,9 +6440,9 @@
       },
       {
         "kind": "lab",
-        "q": "Projete R$ 1.500 a 1,5% ao mês por 9 meses, sem aportes.",
-        "goal": "Ajuste taxa e prazo. Compare as curvas simples e composta.",
-        "h": "No regime simples só o capital inicial rende. Compare os meses 1 e 2.",
+        "q": "R$ 1.500 ficam 9 meses rendendo juros compostos, sem novos depósitos. Entre as taxas da régua, qual é a menor que passa de R$ 1.700?",
+        "goal": "Ponha os meses e ache a menor taxa que passa desse valor.",
+        "h": "Teste uma taxa e olhe o saldo do mês 9. Se já passou, veja se uma menor também passa.",
         "init": [0, 0],
         "bounds": [[0, 5], [0, 10]],
         "visual": {
@@ -6599,9 +6542,9 @@
     "rounds": [
       {
         "kind": "lab",
-        "q": "A cesta fixa tem 60% em alimentos, com alta de 10%. O restante é transporte, com queda de 5%.",
-        "goal": "Ajuste o peso dos alimentos e a alta. Observe as contribuições dos dois grupos.",
-        "h": "Multiplique cada variação pelo peso inicial do grupo. Use sinal negativo para a queda.",
+        "q": "A cesta fixa tem 60% em alimentos e o resto em transporte. O transporte caiu 5%, e a cesta ficou 4% mais cara. Quanto por cento os alimentos subiram?",
+        "goal": "Ponha o peso dos alimentos e ache a alta que dá esse índice.",
+        "h": "Ache quantos pontos o transporte tirou. Os alimentos cobriram isso e ainda subiram a cesta.",
         "init": [0, 0],
         "bounds": [[0, 10], [0, 7]],
         "visual": {
@@ -6652,9 +6595,9 @@
       },
       {
         "kind": "lab",
-        "q": "A cesta fixa tem 40% em alimentos, com alta de 15%. O restante é transporte, com queda de 10%.",
-        "goal": "Ajuste o peso dos alimentos e a alta. Observe as contribuições dos dois grupos.",
-        "h": "Multiplique cada variação pelo peso inicial do grupo. Use sinal negativo para a queda.",
+        "q": "Em outra cesta, os alimentos subiram 15%, o transporte caiu 10% e a cesta ficou no mesmo preço. Que parte da cesta é de alimentos?",
+        "goal": "Ponha a alta dos alimentos e ache o peso que deixa a cesta igual.",
+        "h": "Cada parte puxa a cesta com o próprio peso. Ache o peso em que as duas se anulam.",
         "init": [0, 0],
         "bounds": [[0, 10], [0, 7]],
         "visual": {
@@ -6696,7 +6639,7 @@
         "proof": ["5%.", "2%.", "8%."],
         "evidence": "Índice da cesta · 0%. Alimentos +6 p.p. · Transporte −6 p.p.",
         "cue": "Calcule 40% de 20%. Depois tire os 6 pontos do transporte.",
-        "forecast": ["A cesta pode ficar estável com preços diferentes?", "Sim", "Não"],
+        "forecast": ["Os alimentos são metade dessa cesta?", "Não", "Sim"],
         "training": {
           "q": "Exemplo de treino. Multiplique cada variação pelo peso inicial do grupo. Use sinal negativo para a queda.",
           "init": [2, 2]
@@ -6764,9 +6707,9 @@
     "rounds": [
       {
         "kind": "lab",
-        "q": "Projeto de R$ 1.030 no mês 4. Aplicação de R$ 1.000 a 1% ao mês por 6 meses. Bloqueio até o mês 6.",
-        "goal": "Marque o mês em que o dinheiro é liberado e o mês do uso. A tela já desconta R$ 5 de tarifa e 20% de imposto sobre o ganho (de 181 a 360 dias).",
-        "h": "Verifique a data antes do saldo. O líquido projetado vale no fim da aplicação, sem novos aportes.",
+        "q": "Um projeto usa R$ 1.030 no mês 4. A aplicação de R$ 1.000 rende 1% ao mês por 6 meses, mas o bloqueio só acaba 2 meses depois do uso. Em que mês o dinheiro é liberado?",
+        "goal": "Ponha o mês do uso e ache o da liberação. A tela já desconta R$ 5 de tarifa e 20% de imposto sobre o ganho (de 181 a 360 dias).",
+        "h": "A data vem antes do saldo. Conte os meses a partir do uso.",
         "init": [0, 0],
         "bounds": [[0, 10], [0, 10]],
         "visual": {
@@ -6805,9 +6748,9 @@
       },
       {
         "kind": "lab",
-        "q": "Projeto de R$ 1.600 no mês 9. Aplicação de R$ 1.500 a 1,5% ao mês por 9 meses. Bloqueio até o mês 8.",
-        "goal": "Marque o mês em que o dinheiro é liberado e o mês do uso. A tela já desconta R$ 5 de tarifa e 20% de imposto sobre o ganho (de 181 a 360 dias).",
-        "h": "Verifique a data antes do saldo. O líquido projetado vale no fim da aplicação, sem novos aportes.",
+        "q": "Outro projeto usa R$ 1.600. A aplicação de R$ 1.500 rende 1,5% ao mês por 9 meses. O bloqueio acaba no mês 8, um mês antes do uso. Em que mês é o uso?",
+        "goal": "Ponha o mês da liberação e ache o do uso. A tela já desconta R$ 5 de tarifa e 20% de imposto sobre o ganho (de 181 a 360 dias).",
+        "h": "A data vem antes do saldo. Conte os meses a partir da liberação.",
         "init": [0, 0],
         "bounds": [[0, 10], [0, 10]],
         "visual": {
@@ -6909,7 +6852,7 @@
     "rounds": [
       {
         "kind": "lab",
-        "q": "Meta de 1.600 g úteis. A tem 750 g por R$ 12, perda de 10% e frete de R$ 4. B tem 1 kg por R$ 15, perda de 20% e frete de R$ 8.",
+        "q": "Meta de 1.600 g úteis. A tem 750 g por R$ 12, perda de 10% e frete de R$ 4. B tem 1 kg por R$ 15, perda de 20% e frete de R$ 8. A compra é em uma loja só.",
         "goal": "Simule dois pedidos separados. Use o mínimo de pacotes inteiros em cada oferta.",
         "h": "Calcule o peso útil de cada pacote. Arredonde o número de pacotes para cima e some o frete uma vez.",
         "init": [0, 0],
@@ -6950,7 +6893,7 @@
       },
       {
         "kind": "lab",
-        "q": "Meta de 2.200 g úteis. A tem 750 g por R$ 15, perda de 10% e frete de R$ 4. B tem 1 kg por R$ 16, perda de 20% e frete de R$ 8.",
+        "q": "Meta de 2.200 g úteis. A tem 750 g por R$ 15, perda de 10% e frete de R$ 4. B tem 1 kg por R$ 16, perda de 20% e frete de R$ 8. A compra é em uma loja só.",
         "goal": "Simule dois pedidos separados. Use o mínimo de pacotes inteiros em cada oferta.",
         "h": "Calcule o peso útil de cada pacote. Arredonde o número de pacotes para cima e some o frete uma vez.",
         "init": [0, 0],
@@ -6996,7 +6939,7 @@
       },
       {
         "kind": "review",
-        "q": "São necessários 2.200 g úteis. A rende 675 g por pacote de R$ 15, com frete de R$ 4. B rende 800 g por R$ 16, com frete de R$ 8.",
+        "q": "São necessários 2.200 g úteis. A rende 675 g por pacote de R$ 15, com frete de R$ 4. B rende 800 g por R$ 16, com frete de R$ 8. A compra é em uma loja só.",
         "goal": "Marque as duas conclusões que os dados sustentam.",
         "h": "Compare os pedidos completos, com um frete por oferta.",
         "init": [0, 0, 0],
@@ -7050,9 +6993,9 @@
     "rounds": [
       {
         "kind": "lab",
-        "q": "Uma carteira de R$ 1.000 sobe 10% e depois cai 5%. Sem outros movimentos.",
-        "goal": "Aplique as duas mudanças na ordem. Compare as bases.",
-        "h": "Ponha a alta de 10%. A queda conta sobre os R$ 1.100 de depois da alta, não sobre os R$ 1.000.",
+        "q": "Uma carteira, de R$ 1.000, sobe 10%. Depois cai e termina em R$ 1.045. De quanto por cento foi a queda?",
+        "goal": "Ponha a alta e ache a queda que chega ao valor final.",
+        "h": "Ache o valor depois da alta. A queda se compara com ele.",
         "init": [0, 0],
         "bounds": [[0, 7], [0, 7]],
         "visual": {
@@ -7086,21 +7029,21 @@
       },
       {
         "kind": "lab",
-        "q": "Uma carteira de R$ 1.500 sobe 15% e depois cai 10%. Sem outros movimentos.",
-        "goal": "Aplique as duas mudanças na ordem. Compare as bases.",
-        "h": "Ponha a alta de 15%. A queda conta sobre os R$ 1.725 de depois da alta, não sobre os R$ 1.500.",
+        "q": "Uma carteira, de R$ 1.500, cai 20%. Depois disso, que alta traz o valor de volta a R$ 1.500?",
+        "goal": "Ponha a queda e ache a alta que devolve o valor do começo.",
+        "h": "Ache quantos reais a queda tirou. Compare com o valor que ficou.",
         "init": [0, 0],
         "bounds": [[0, 7], [0, 7]],
         "visual": {
           "controls": [
             {
-              "label": "Alta",
+              "label": "Queda",
               "values": [0, 5, 10, 12, 15, 20, 25, 30],
               "img": "dial",
               "labels": ["0%", "5%", "10%", "12%", "15%", "20%", "25%", "30%"]
             },
             {
-              "label": "Queda",
+              "label": "Alta",
               "values": [0, 5, 10, 12, 15, 20, 25, 30],
               "img": "dial",
               "labels": ["0%", "5%", "10%", "12%", "15%", "20%", "25%", "30%"]
@@ -7110,20 +7053,20 @@
         "example": [["inc", 0, 1], ["inc", 1, 1], ["inc", 1, -1]],
         "lines": [
           "Veja a montagem inicial. Retorno · -0,25%.",
-          "Alta · 10%. Retorno · 4,5%.",
-          "Queda · 10%. Retorno · -1%.",
-          "Voltei um passo. Queda · 5%. Retorno · 4,5%. Agora é a sua vez."
+          "Queda · 10%. Retorno · -5,5%.",
+          "Alta · 10%. Retorno · -1%.",
+          "Voltei um passo. Alta · 5%. Retorno · -5,5%. Agora é a sua vez."
         ],
-        "ask": "Se a queda de 10% viesse antes da alta de 15%, como ficaria o saldo final?",
-        "proof": ["Maior.", "Igual.", "Menor."],
-        "evidence": "Retorno · 3,5%. Alta de R$ 225 · Queda de R$ 172,50.",
-        "cue": "Tire 10% de R$ 1.500. Depois some 15% ao que ficou.",
-        "forecast": ["O retorno é igual à diferença entre 15% e 10%?", "Não", "Sim"],
+        "ask": "E se a queda fosse de 50%? Que alta traria o valor de volta?",
+        "proof": ["50%.", "100%.", "150%."],
+        "evidence": "Retorno · 0%. Queda de R$ 300 · Alta de R$ 300.",
+        "cue": "Ache quanto fica depois da queda. Veja o que esse valor precisa fazer para voltar ao começo.",
+        "forecast": ["Uma alta de 20% traz o valor de volta?", "Não", "Sim"],
         "training": {
           "q": "Exemplo de treino. A queda atua sobre o valor depois da alta.",
           "init": [1, 1]
         },
-        "speech": ["Alta. 0%.", "Queda. 0%.", "Retorno · 0%", "Alta de R$ 0 · Queda de R$ 0"]
+        "speech": ["Queda. 0%.", "Alta. 0%.", "Retorno · 0%", "Queda de R$ 0 · Alta de R$ 0"]
       },
       {
         "kind": "review",

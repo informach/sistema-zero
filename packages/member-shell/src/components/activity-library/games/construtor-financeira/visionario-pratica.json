@@ -179,7 +179,7 @@
     "h": "Além da duração, compare quando a renda começa com quando a necessidade começa."
   },
   {
-    "ask": "Que documento mudaria a relação de Theo para participação na empresa?",
+    "ask": "Que documento mudaria a relação de Dedé para participação na empresa?",
     "opts": [
       "Um novo calendário de juros da debênture.",
       "O comprovante de compra de ações da empresa.",
@@ -189,14 +189,14 @@
     "h": "Uma obrigação de pagamento é diferente de uma parte do capital."
   },
   {
-    "ask": "Se o fundo comprar só CDBs, a cota ganha FGC direto para Nina?",
+    "ask": "Se o fundo comprar só CDBs, a cota ganha FGC direto para Debinha?",
     "opts": [
-      "Não. Nina continua com uma cota do fundo.",
+      "Não. Debinha continua com uma cota do fundo.",
       "Sim, a carteira passa a garantia adiante.",
       "Sim, em qualquer valor."
     ],
-    "explain": "Não. Nina continua com uma cota do fundo.",
-    "h": "Identifique o que Nina tem nas mãos e quem o emitiu."
+    "explain": "Não. Debinha continua com uma cota do fundo.",
+    "h": "Identifique o que Debinha tem nas mãos e quem o emitiu."
   },
   {
     "ask": "Que dividendo teria compensado exatamente a perda na venda?",
@@ -291,7 +291,7 @@
     "h": "O fim da pausa libera o pedido. Ele diz a hora em que o dinheiro cai?"
   },
   {
-    "ask": "Se Pedro quer depender menos desse banco, trocar só uma letra pela outra resolve?",
+    "ask": "Se Dedé quer depender menos desse banco, trocar só uma letra pela outra resolve?",
     "opts": [
       "Sim. A sigla elimina o risco comum.",
       "Sim. Ele vira dono de uma fazenda.",
@@ -361,8 +361,8 @@
   },
   {
     "ask": "Se fossem de grupos independentes, nas mesmas condições, quanto ficaria coberto?",
-    "opts": ["R$ 160 mil.", "R$ 290 mil.", "R$ 250 mil."],
-    "explain": "R$ 290 mil.",
+    "opts": ["R$ 170 mil.", "R$ 280 mil.", "R$ 250 mil."],
+    "explain": "R$ 280 mil.",
     "h": "Agrupe por pessoa e por grupo de bancos. O limite global é conferido à parte."
   },
   {

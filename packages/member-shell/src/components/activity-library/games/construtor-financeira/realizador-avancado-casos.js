@@ -313,3 +313,13 @@ export const METAS_RA = {
   47: 28,
   48: 25,
 }
+
+/** As fontes do "Investigar o caso" que só o Realizador tem: [documento que não responde, documento que
+ *  responde, explicação do primeiro]. As outras são as do Visionário (visionario-avancado-pratica.json). */
+export const FONTES_RA = {
+  28: [
+    'Foto de quem já recebeu',
+    'Conta de quem entra e de quem sai',
+    'Quem entrou cedo pode ter recebido. A foto não mostra quem perdeu nem de onde veio o dinheiro.',
+  ],
+}

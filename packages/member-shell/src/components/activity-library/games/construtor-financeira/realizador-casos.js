@@ -38,7 +38,7 @@ export const TESTES_R = {
     50,
     300,
     M,
-    'Duas mesas e duas cadeiras de R$ 150. Marcos tem R$ 900.',
+    'Duas mesas e duas cadeiras de R$ 150. Júlio tem R$ 900.',
     (x) => ['Custo da compra', M(2 * x + 300), `2 × ${M(x)} + R$ 300`, saldo(600 - 2 * x)],
   ],
   2: [
@@ -48,7 +48,7 @@ export const TESTES_R = {
     100,
     0,
     M,
-    'Renata pagou R$ 1.200 por Pix à oficina, sem tarifa.',
+    'Helena pagou R$ 1.200 por Pix à oficina, sem tarifa.',
     (x) => [
       'Saída líquida',
       M(1200 - x),
@@ -206,7 +206,7 @@ export const TESTES_R = {
     40,
     800,
     M,
-    'Marina tem R$ 800 para as compras do mês.',
+    'Helena tem R$ 800 para as compras do mês.',
     (x) => ['Saldo após as compras', M(800 - x), `R$ 800 − ${M(x)}`, saldo(800 - x)],
   ],
   14: [
@@ -246,7 +246,7 @@ export const TESTES_R = {
     1,
     4,
     num,
-    'A matrícula de Tânia vence no fim do mês 5.',
+    'A matrícula de Helena vence no fim do mês 5.',
     (x) => [
       'Liberação',
       `Mês ${x}`,
@@ -262,7 +262,7 @@ export const TESTES_R = {
     100,
     400,
     M,
-    'Kelly separou R$ 1.200 para a reserva. O que não vai para a poupança fica numa conta sem rendimento.',
+    'Helena separou R$ 1.200 para a reserva. O que não vai para a poupança fica numa conta sem rendimento.',
     (x) => [
       'Na conta sem rendimento',
       M(1200 - x),
@@ -278,7 +278,7 @@ export const TESTES_R = {
     30,
     90,
     M,
-    'Eduardo comprou as ações por R$ 1.800 e vendeu por R$ 1.650, sem custos.',
+    'Júlio comprou as ações por R$ 1.800 e vendeu por R$ 1.650, sem custos.',
     (x) => [
       'Resultado total',
       M(x - 150),
@@ -391,7 +391,7 @@ export const TESTES_R = {
     5,
     12,
     M,
-    'Luana comprou 10 cotas por R$ 850, vendeu por R$ 810 e recebeu R$ 72 de rendimentos.',
+    'Helena comprou 10 cotas por R$ 850, vendeu por R$ 810 e recebeu R$ 72 de rendimentos.',
     (x) => [
       'Resultado líquido',
       M(32 - x),
@@ -406,7 +406,7 @@ export const TESTES_R = {
     10,
     330,
     mil,
-    'Heloísa tem R$ 300 mil elegíveis no mesmo grupo de bancos. Teto ordinário de R$ 250 mil.',
+    'Helena tem R$ 300 mil elegíveis no mesmo grupo de bancos. Teto ordinário de R$ 250 mil.',
     (x) => [
       'Cobertura máxima',
       mil(Math.min(250, x)),
@@ -421,7 +421,7 @@ export const TESTES_R = {
     20,
     0,
     M,
-    'Ricardo tem R$ 3.100, com R$ 2.200 de fixos, R$ 400 da reserva e R$ 300 do curso já separados.',
+    'Júlio tem R$ 3.100, com R$ 2.200 de fixos, R$ 400 da reserva e R$ 300 do curso já separados.',
     (x) => ['Saldo livre', M(200 - x), `R$ 200 − ${M(x)}`, saldo(200 - x)],
   ],
   44: [
@@ -477,7 +477,7 @@ export const TESTES_R = {
     5,
     20,
     pct,
-    'Rodrigo precisa de 2,4 kg limpos. A peça de 1,5 kg custa R$ 75. Entrega de R$ 10 por pedido.',
+    'Júlio precisa de 2,4 kg limpos. A peça de 1,5 kg custa R$ 75. Entrega de R$ 10 por pedido.',
     (x) => {
       const a = 1500 - 15 * x,
         b = Math.ceil(2400 / a)
@@ -494,11 +494,11 @@ export const TESTES_R = {
 /** @type {Record<number, [number, string]>} */
 export const PRATICA_R = {
   1: [350, 'Teste a compra com cada mesa a R$ 350.'],
-  2: [300, 'Simule uma devolução de R$ 300 e confira o que saiu da conta de Renata.'],
-  3: [36, 'Confira quanto Ítalo economiza comprando só a câmara de R$ 36.'],
+  2: [300, 'Simule uma devolução de R$ 300 e confira o que saiu da conta de Helena.'],
+  3: [36, 'Confira quanto Júlio economiza comprando só a câmara de R$ 36.'],
   4: [500, 'Teste uma fatura de R$ 500 sem contar com a restituição.'],
   5: [20, 'Compare os dois pedidos para uma equipe de 20 pessoas.'],
-  6: [2, 'Encurte o prazo para dois meses. Quanto Bruno precisa guardar por mês?'],
+  6: [2, 'Encurte o prazo para dois meses. Quanto Júlio precisa guardar por mês?'],
   7: [50, 'Mande metade para o cartão. Confira quanto vai para a reserva.'],
   8: [25, 'Encontre a alta que devolve a mensalidade a R$ 150.'],
   9: [5, 'Leve a simulação de Júlio até o fim do mês 5.'],
@@ -520,7 +520,7 @@ export const PRATICA_R = {
   42: [220, 'Reduza o limite global livre para R$ 220 mil e confira a cobertura.'],
   43: [340, 'Confira o saldo livre com um conserto de R$ 340.'],
   44: [2, 'Compare os dois regimes no fim do mês 2.'],
-  45: [3, 'Simule um reajuste de 3% na verba de Otávio.'],
+  45: [3, 'Simule um reajuste de 3% na verba de Júlio.'],
   46: [1, 'Procure o maior tempo de liberação que ainda cabe antes do mês 6.'],
   47: [40, 'Simule uma perda de 40% na limpeza.'],
 }
@@ -551,15 +551,15 @@ export const FONTES_R = {
     'Os números mostram a diferença. O que cada índice mede ajuda a explicar por quê.',
   ],
   20: [
-    'Quem paga o Prefixado de Rogério no vencimento?',
+    'Quem paga o Prefixado de Júlio no vencimento?',
     'Ficha do título',
     'Título público federal emitido pelo Tesouro Nacional, com vencimento em 2031.',
     'Nota de negociação',
-    'Compra registrada pelo aplicativo do banco digital, que guarda o título em nome de Rogério.',
+    'Compra registrada pelo aplicativo do banco digital, que guarda o título em nome de Júlio.',
     'Quem emite o título assume a dívida. O banco só executou a compra.',
   ],
   21: [
-    'O CDB torna Tatiane sócia do banco?',
+    'O CDB torna Helena sócia do banco?',
     'Termo do CDB',
     'Certificado de Depósito Bancário emitido pelo Banco Ipê, com vencimento em dois anos.',
     'Página da corretora',
@@ -591,7 +591,7 @@ export const FONTES_R = {
     'Procure a atividade fiscalizada. A palavra banco não decide uma questão sobre ações.',
   ],
   30: [
-    'Qual índice corrige o financiamento de Silvana?',
+    'Qual índice corrige o financiamento de Helena?',
     'Cláusula de correção',
     'O saldo devedor é corrigido pela Taxa Referencial, mais juros de 8% ao ano.',
     'Notícia de inflação',
@@ -599,7 +599,7 @@ export const FONTES_R = {
     'O nome do índice está escrito no contrato.',
   ],
   32: [
-    'Por quanto o Prefixado de Débora pode ser vendido hoje?',
+    'Por quanto o Prefixado de Helena pode ser vendido hoje?',
     'Preço de resgate do dia',
     'Valor de venda disponível agora · R$ 1.164 por título.',
     'Nota da compra',
@@ -623,7 +623,7 @@ export const FONTES_R = {
     'O destino do dinheiro não muda quem emitiu a letra.',
   ],
   36: [
-    'Onde ver a garantia do RDC de Vânia?',
+    'Onde ver a garantia do RDC de Helena?',
     'Termo de adesão do RDC',
     'Depósito na Cooperativa Vale Forte, associada ao FGCoop, nas condições de cobertura do fundo.',
     'Mensagem do banco',
@@ -631,15 +631,15 @@ export const FONTES_R = {
     'A mensagem do banco trata de outro produto, em outra instituição.',
   ],
   37: [
-    'Júlio já tem outros depósitos que usam o mesmo limite?',
-    'Extrato consolidado do CPF',
-    'Júlio já tem R$ 120 mil em depósitos elegíveis em outro banco do mesmo grupo de bancos.',
-    'Vitrine da corretora',
-    'A tela mostra CDB, fundo multimercado e Tesouro.',
-    'A vitrine mostra o que está à venda, não o que Júlio já tem no grupo.',
+    'Quanto o empréstimo novo custa no total?',
+    'Proposta do banco',
+    'Custo efetivo total de 3,4% ao mês, com juros, imposto e tarifa.',
+    'Anúncio no aplicativo',
+    'Dinheiro na hora, com parcela que cabe no bolso.',
+    'O custo efetivo total junta tudo o que se paga. O anúncio não diz esse número.',
   ],
   38: [
-    'De onde vem a receita do Fiagro de Kelly?',
+    'De onde vem a receita do Fiagro de Helena?',
     'Relatório gerencial',
     'Neste exemplo, a carteira reúne créditos de cooperativas e produtores de grãos.',
     'Tabela de rendimentos',
@@ -663,7 +663,7 @@ export const FONTES_R = {
     'O saldo serve para calcular reais. A faixa depende da meta anual.',
   ],
   48: [
-    'Se o banco quebrar, Mariana recebe o dinheiro no dia seguinte?',
+    'Se o banco quebrar, Helena recebe o dinheiro no dia seguinte?',
     'Regras da garantia',
     'O pagamento depende da conferência dos créditos e não tem prazo de um dia.',
     'Projeção do emissor',

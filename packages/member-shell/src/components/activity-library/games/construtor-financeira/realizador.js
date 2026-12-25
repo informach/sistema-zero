@@ -243,9 +243,7 @@ export function mountRealizador({
     const macro = (i) =>
       [23, 24, 38, 39, 40].includes(i)
         ? 3
-        : [15, 16, 17, 18, 19, 20, 21, 22, 30, 31, 32, 33, 34, 35, 36, 37, 41, 42, 46, 48].includes(
-              i,
-            )
+        : [15, 16, 17, 18, 19, 20, 21, 22, 30, 31, 32, 33, 34, 35, 36, 41, 42, 46, 48].includes(i)
           ? 2
           : 1
     vOpen(
@@ -579,7 +577,7 @@ export function mountRealizador({
     }
   }
 
-  const setVA = [1, 3, 4, 5, 8, 9, 10, 11, 12, 27, 15, 16, 17, 19, 21, 32, 37, 42, 23, 39]
+  const setVA = [1, 3, 4, 5, 8, 9, 10, 11, 12, 27, 15, 16, 17, 19, 21, 32, 36, 42, 23, 39]
   function reviewVA() {
     const state = reviewState(),
       seen = setVA.filter((j) => state[j]).length
@@ -637,7 +635,7 @@ export function mountRealizador({
       'phone',
       'Usar serviços com segurança',
       'Confira um Pix, examine uma oferta e identifique quem responde por ela.',
-      [2, 27, 29, 37],
+      [2, 27, 29, 36],
     ],
     [
       'graph',
@@ -1177,7 +1175,7 @@ export function mountRealizador({
     let main = ''
     if (step === 0) {
       main =
-        '<p class="vPrompt">Use os dados fictícios de Dani. Evite saldo negativo em qualquer dia e termine o mês com pelo menos <b>R$ 200</b> de reserva.</p><div class="planGrid"><section class="vControls">' +
+        '<p class="vPrompt">Use os dados fictícios de Júlio. Evite saldo negativo em qualquer dia e termine o mês com pelo menos <b>R$ 200</b> de reserva.</p><div class="planGrid"><section class="vControls">' +
         opts(0, 'Curso a partir do dia 12', ['À vista<br>R$ 450', '3 vezes<br>R$ 160', 'Adiar']) +
         '<small>' +
         (t[0] === 1

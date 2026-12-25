@@ -22,6 +22,51 @@ export function calculateAdvanced(n, r, x, y, vision = false, opening = undefine
     t = two(6, 9),
     capital = two(1000, 1500),
     i = two(1, 1.5)
+  // Três jogos do Arquiteto tratam de outro assunto que os de mesmo número nas faixas maiores: 25, o
+  // imposto e a aplicação isenta; 30, o título que paga o IPCA mais uma taxa; 37, a carteira dividida.
+  if (!vision && n === 25) {
+    const cdb = 10 * x * 0.8,
+      lci = 10 * y
+    return data(
+      'CDB depois do imposto · ' + M(cdb),
+      'LCI isenta · ' + M(lci),
+      'CDB',
+      cdb,
+      'LCI',
+      lci,
+      M,
+      [
+        ['Aplicado em cada um', M(1000)],
+        ['Imposto do CDB', M(10 * x * 0.2)],
+      ],
+    )
+  }
+  if (!vision && n === 30) {
+    const corrigido = 1000 * (1 + x / 100),
+      final = corrigido * (1 + y / 100)
+    return data(
+      'Rendimento total · ' + pct(final / 10 - 100),
+      M(1000) + ' viram ' + M(final),
+      'Só com o IPCA',
+      corrigido,
+      'Com a taxa fixa',
+      final,
+    )
+  }
+  if (!vision && n === 37) {
+    const parte = 1000 / x,
+      perda = (parte * y) / 100
+    return data(
+      'Perda da carteira · ' + M(perda),
+      'Em cada empresa · ' + M(parte),
+      'Antes',
+      1000,
+      'Depois',
+      1000 - perda,
+      M,
+      [['Queda da carteira', pct(perda / 10)]],
+    )
+  }
   switch (n) {
     case 1: {
       const amount = two(50, 60)
@@ -99,6 +144,21 @@ export function calculateAdvanced(n, r, x, y, vision = false, opening = undefine
     case 48: {
       const stock = n === 48
       const base = stock ? capital : p
+      // Na 2ª rodada do jogo 48, a queda vem antes: x é a queda e y é a alta que devolve o valor.
+      if (stock && r) {
+        const low = base * (1 - x / 100),
+          end = low * (1 + y / 100)
+        return data(
+          'Retorno · ' + pct(100 * (end / base - 1)),
+          'Queda de ' + M(base - low) + ' · Alta de ' + M(end - low),
+          'Início',
+          base,
+          'Após a queda',
+          low,
+          M,
+          [['Final', M(end)]],
+        )
+      }
       const a = base * (1 + x / 100),
         b = a * (1 - y / 100)
       return data(
@@ -218,13 +278,14 @@ export function calculateAdvanced(n, r, x, y, vision = false, opening = undefine
       )
     }
     case 26: {
+      const b = two(110, 121)
       return data(
         'A na data de B · ' + M(100 * (1 + x / 100) ** y),
-        'B na mesma data · ' + M(100),
+        'B na mesma data · ' + M(b),
         'A equivalente',
         100 * (1 + x / 100) ** y,
         'B',
-        100,
+        b,
       )
     }
     case 31: {
@@ -488,13 +549,13 @@ export const experiments = {
     'Some o repasse de R$ 8 ao preço de venda e retire o custo de R$ 100.',
   ],
   25: [
-    'Tarifa adicional',
-    [0, 2, 4, 6, 8, 10],
-    0,
-    M,
-    'Ganho real',
-    (x) => pct(((112 - x) / 106 - 1) * 100),
-    'A tarifa reduz o saldo de R$ 112. A cesta custa R$ 106.',
+    'Taxa da LCI',
+    [8, 9, 9.9, 10, 11, 12],
+    3,
+    pct,
+    'LCI menos CDB',
+    (x) => M(10 * x - 99),
+    'R$ 1.000 no CDB de 12% deixam R$ 99 depois do imposto. Valor negativo quer dizer que o CDB deixa mais.',
   ],
   26: [
     'Pagamento em um mês',
@@ -506,13 +567,13 @@ export const experiments = {
     'Hoje são R$ 100. Em um mês a 10%, equivalem a R$ 110. Compare na mesma data.',
   ],
   30: [
-    'CDI suposto',
-    [0, 2, 5, 8, 10, 15],
+    'IPCA do ano',
+    [0, 2, 4, 6, 8, 10],
     4,
     pct,
-    'Ganho bruto simulado',
-    (x) => M((1000 * x * 1.1) / 100),
-    'Capital de R$ 1.000 vezes 110% da taxa do cenário.',
+    'Rendimento do título',
+    (x) => pct((1 + x / 100) * 105 - 100),
+    'Corrija R$ 1.000 pelo IPCA. Depois some 5% do valor corrigido.',
   ],
   31: [
     'Aporte',
@@ -524,13 +585,13 @@ export const experiments = {
     'Diferença entre os saldos de R$ 135 e R$ 100 menos o dinheiro novo.',
   ],
   37: [
-    'Agrupamento',
-    [1, 2],
-    0,
-    (x) => (x === 1 ? 'Um grupo' : 'Dois grupos'),
-    'Dentro dos limites',
-    (x) => mil(x === 1 ? 250 : 360),
-    'Dois saldos de R$ 180 mil. Cada grupo independente admite até R$ 250 mil nas condições informadas.',
+    'Empresas na carteira',
+    [1, 2, 4, 5, 10, 20],
+    4,
+    num,
+    'Perda da carteira',
+    (x) => M(500 / x),
+    'R$ 1.000 divididos por igual. Uma das empresas caiu 50%, e as outras não mudaram.',
   ],
   41: [
     'Meses',

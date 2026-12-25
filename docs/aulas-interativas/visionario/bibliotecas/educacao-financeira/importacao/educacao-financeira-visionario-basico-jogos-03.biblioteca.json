@@ -272,7 +272,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "A bolsa do estágio de Dedé caiu, e ele mandou R$ 150 por Pix para a irmã. Localize os três elementos no extrato.",
+        "startingInstructions": "Dedé ouve um podcast sobre a história do dinheiro, da troca direta e do sal até hoje. Ligue cada problema à forma que o resolveu.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -318,9 +318,9 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A bolsa do estágio de Dedé caiu, e ele mandou R$ 150 por Pix para a irmã. Localize os três elementos no extrato.",
+                    "prompt": "Dedé ouve um podcast sobre a história do dinheiro, da troca direta e do sal até hoje. Ligue cada problema à forma que o resolveu.",
                     "hints": [
-                      "Leia um bilhete de cada vez e pergunte do que ele fala. Depois procure a ficha com essa descrição."
+                      "Veja o que atrapalhava em cada época. A forma nova precisa resolver esse problema."
                     ],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_visionario", "game": 2, "round": 1 },
@@ -329,7 +329,7 @@
                       "accepted": [[0, 1, 2]],
                       "reason": -1,
                       "explanation": "As três pistas têm explicação.",
-                      "lesson": "Saldo · Valor disponível. Pix · Meio de pagamento. Instituição · Oferece a conta."
+                      "lesson": "Moeda de metal · Dura muitos anos. Cédula · Papel leve de carregar. Pix · Pagamento à distância."
                     }
                   }
                 },
@@ -2321,7 +2321,7 @@
                       "accepted": [[6]],
                       "reason": 2,
                       "explanation": "Montagem conferida.",
-                      "lesson": "R$ 350 menos R$ 83 dá R$ 267. Os juros pagam pelo uso do dinheiro. A parte que diminui a dívida se chama amortização."
+                      "lesson": "R$ 900 menos R$ 250 dá R$ 650. Os juros do rotativo estão entre os mais altos do país. Por isso, vale pagar a fatura inteira."
                     }
                   }
                 },
@@ -2746,7 +2746,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O financiamento da moto de entrega de Caio cobra 21% ao ano. No exemplo, a meta Selic está em 12,5% ao ano.",
+                    "prompt": "O financiamento da moto de entrega de Dedé cobra 21% ao ano. No exemplo, a meta Selic está em 12,5% ao ano.",
                     "hints": ["Leia a pergunta de cada linha e confira qual ficha responde a ela."],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_visionario", "game": 13, "round": 2 },
@@ -3973,7 +3973,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Lara separa parte do salário de jovem aprendiz para tirar a carteira de motorista. Distinga a ação, o produto e a data.",
+        "startingInstructions": "Debinha separa parte do salário de jovem aprendiz para tirar a carteira de motorista. Distinga a ação, o produto e a data.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -4019,7 +4019,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Lara separa parte do salário de jovem aprendiz para tirar a carteira de motorista. Distinga a ação, o produto e a data.",
+                    "prompt": "Debinha separa parte do salário de jovem aprendiz para tirar a carteira de motorista. Distinga a ação, o produto e a data.",
                     "hints": [
                       "Leia um bilhete de cada vez e pergunte do que ele fala. Depois procure a ficha com essa descrição."
                     ],
@@ -4052,13 +4052,13 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Lara guarda R$ 80 numa gaveta. O primo dela, Igor, deposita R$ 80 na poupança.",
+                    "prompt": "Debinha guarda R$ 80 numa gaveta. O primo dela, Dedé, deposita R$ 80 na poupança.",
                     "hints": ["Leia a pergunta de cada linha e confira qual ficha responde a ela."],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_visionario", "game": 19, "round": 2 },
                     "solution": {
                       "mechanic": "fin_visionario",
-                      "detail": "Os dois deixaram dinheiro para depois. Só Igor usou a caderneta.",
+                      "detail": "Os dois deixaram dinheiro para depois. Só Dedé usou a caderneta.",
                       "prediction": "Os dois",
                       "accepted": [[1, 0]],
                       "reason": 0,
@@ -4269,7 +4269,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Júlia, de 16 anos, e o avô dela leem sobre dois títulos do Tesouro. Compare a finalidade e o tempo de renda.",
+                    "prompt": "Debinha, de 16 anos, e o avô dela leem sobre dois títulos do Tesouro. Compare a finalidade e o tempo de renda.",
                     "hints": ["Leia a pergunta de cada linha e confira qual ficha responde a ela."],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_visionario", "game": 20, "round": 2 },
@@ -4407,7 +4407,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Davi abriu a primeira conta de investimentos e anotou quem recebe o dinheiro em cada aplicação.",
+        "startingInstructions": "Dedé abriu a primeira conta de investimentos e anotou quem recebe o dinheiro em cada aplicação.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -4453,7 +4453,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Davi abriu a primeira conta de investimentos e anotou quem recebe o dinheiro em cada aplicação.",
+                    "prompt": "Dedé abriu a primeira conta de investimentos e anotou quem recebe o dinheiro em cada aplicação.",
                     "hints": [
                       "Leia um bilhete de cada vez e pergunte do que ele fala. Depois procure a ficha com essa descrição."
                     ],
@@ -4486,7 +4486,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A corretora de Davi exibe duas aplicações lado a lado. Confira o emissor de cada uma.",
+                    "prompt": "A corretora de Dedé exibe duas aplicações lado a lado. Confira o emissor de cada uma.",
                     "hints": ["Leia a pergunta de cada linha e confira qual ficha responde a ela."],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_visionario", "game": 21, "round": 2 },
@@ -4624,7 +4624,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Antes de contar com o FGC, Nina faz três perguntas sobre o CDB que comprou.",
+        "startingInstructions": "Antes de contar com o FGC, Debinha faz três perguntas sobre o CDB que comprou.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -4670,7 +4670,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Antes de contar com o FGC, Nina faz três perguntas sobre o CDB que comprou.",
+                    "prompt": "Antes de contar com o FGC, Debinha faz três perguntas sobre o CDB que comprou.",
                     "hints": [
                       "Leia um bilhete de cada vez e pergunte do que ele fala. Depois procure a ficha com essa descrição."
                     ],
@@ -4703,7 +4703,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Nina pôs R$ 2.000 num CDB de banco associado, dentro dos limites, e R$ 2.000 em ações.",
+                    "prompt": "Debinha pôs R$ 2.000 num CDB de banco associado, dentro dos limites, e R$ 2.000 em ações.",
                     "hints": ["Leia a pergunta de cada linha e confira qual ficha responde a ela."],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_visionario", "game": 22, "round": 2 },
@@ -5054,7 +5054,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Um canal de finanças para jovens explicou uma notícia. Identifique o papel de cada item.",
+        "startingInstructions": "Dedé ouviu que a bolsa de hoje nasceu da união de outras. A primeira de São Paulo é de 1890. Ligue cada acontecimento ao ano.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -5100,9 +5100,9 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um canal de finanças para jovens explicou uma notícia. Identifique o papel de cada item.",
+                    "prompt": "Dedé ouviu que a bolsa de hoje nasceu da união de outras. A primeira de São Paulo é de 1890. Ligue cada acontecimento ao ano.",
                     "hints": [
-                      "Leia um bilhete de cada vez e pergunte do que ele fala. Depois procure a ficha com essa descrição."
+                      "Procure a pista de tempo: um imperador, a junção de duas ou o nome que se usa agora."
                     ],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_visionario", "game": 24, "round": 1 },
@@ -5111,7 +5111,7 @@
                       "accepted": [[0, 1, 2]],
                       "reason": -1,
                       "explanation": "As três pistas têm explicação.",
-                      "lesson": "B3 · Infraestrutura. Ibovespa · Índice. ETF · Fundo."
+                      "lesson": "1851 · Começo no Brasil. 2008 · Duas viram uma. 2017 · Bolsa de hoje."
                     }
                   }
                 },
@@ -6218,7 +6218,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "No primeiro emprego com carteira assinada, Pedro recebeu dois folhetos de previdência complementar.",
+                    "prompt": "No primeiro emprego com carteira assinada, Dedé recebeu dois folhetos de previdência complementar.",
                     "hints": ["Leia a pergunta de cada linha e confira qual ficha responde a ela."],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_visionario", "game": 29, "round": 2 },
@@ -6569,7 +6569,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Lara fez um único depósito na poupança em 20 de março e o deixou um mês na conta.",
+        "startingInstructions": "Debinha fez um único depósito na poupança em 20 de março e o deixou um mês na conta.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -6615,7 +6615,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Lara fez um único depósito na poupança em 20 de março e o deixou um mês na conta.",
+                    "prompt": "Debinha fez um único depósito na poupança em 20 de março e o deixou um mês na conta.",
                     "hints": [
                       "Leia um bilhete de cada vez e pergunte do que ele fala. Depois procure a ficha com essa descrição."
                     ],
@@ -6784,7 +6784,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Três títulos do Tesouro seguem regras diferentes até o vencimento. Relacione as pistas da planilha de Igor.",
+        "startingInstructions": "Três títulos do Tesouro seguem regras diferentes até o vencimento. Relacione as pistas da planilha de Dedé.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -6830,7 +6830,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Três títulos do Tesouro seguem regras diferentes até o vencimento. Relacione as pistas da planilha de Igor.",
+                    "prompt": "Três títulos do Tesouro seguem regras diferentes até o vencimento. Relacione as pistas da planilha de Dedé.",
                     "hints": [
                       "Leia um bilhete de cada vez e pergunte do que ele fala. Depois procure a ficha com essa descrição."
                     ],
@@ -6863,7 +6863,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Igor comprou um Tesouro IPCA+ por R$ 500. Uma ficha mostra a regra; a outra, o preço de saída antecipada.",
+                    "prompt": "Dedé comprou um Tesouro IPCA+ por R$ 500. Uma ficha mostra a regra; a outra, o preço de saída antecipada.",
                     "hints": ["Leia a pergunta de cada linha e confira qual ficha responde a ela."],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_visionario", "game": 32, "round": 2 },
@@ -7393,7 +7393,7 @@
       "contentVersion": 3,
       "content": {
         "title": "LCI ou LCA? · Finanças do Visionário · Básico",
-        "description": "Distinguir funções e condições: LCI e LCA",
+        "description": "Distinguir LCI e LCA e saber como o imposto do CDB cai com o prazo.",
         "objectives": [
           {
             "key": "objetivo",
@@ -7429,7 +7429,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Dedé monta um resumo das letras de crédito para a aula de finanças.",
+        "startingInstructions": "O CDB paga imposto de renda sobre o ganho. De 361 a 720 dias, a taxa é de 17,5%. Nos outros prazos ela muda. Ligue cada resgate à taxa.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -7438,7 +7438,7 @@
           "Que dado sustenta a decisão? Em que condições a recomendação mudaria?"
         ],
         "professionalGuidance": [
-          "Distinguir funções e condições: LCI e LCA",
+          "Distinguir LCI e LCA e saber como o imposto do CDB cai com o prazo.",
           "Observe como o estudante testa, compara e explica a mudança. Ele pode apontar, falar ou mostrar na tela."
         ],
         "variants": [
@@ -7475,10 +7475,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dedé monta um resumo das letras de crédito para a aula de finanças.",
-                    "hints": [
-                      "Leia um bilhete de cada vez e pergunte do que ele fala. Depois procure a ficha com essa descrição."
-                    ],
+                    "prompt": "O CDB paga imposto de renda sobre o ganho. De 361 a 720 dias, a taxa é de 17,5%. Nos outros prazos ela muda. Ligue cada resgate à taxa.",
+                    "hints": ["Passe o prazo para dias. Quanto mais tempo, menor o imposto."],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_visionario", "game": 35, "round": 1 },
                     "solution": {
@@ -7486,12 +7484,12 @@
                       "accepted": [[0, 1, 2]],
                       "reason": -1,
                       "explanation": "As três pistas têm explicação.",
-                      "lesson": "LCI · Imobiliário. LCA · Agronegócio. Carência · Espera mínima."
+                      "lesson": "22,5% · Até 180 dias. 20% · De 181 a 360 dias. 15% · Mais de 720 dias."
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "Distinguir funções e condições: LCI e LCA",
+                  "skillKey": "Distinguir LCI e LCA e saber como o imposto do CDB cai com o prazo.",
                   "problemFamilyKey": "olitef-visionario-basico-autoral-distincao-07",
                   "purpose": "guided-practice",
                   "domain": "olitef",
@@ -7508,23 +7506,23 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dedé vai pagar a viagem de formatura no dia 200. Considere só as datas indicadas.",
-                    "hints": ["Leia a pergunta de cada linha e confira qual ficha responde a ela."],
+                    "prompt": "Dedé deixou o mesmo valor em duas aplicações por 300 dias. O CDB paga 20% de imposto sobre o ganho. A LCI é isenta: não paga esse imposto.",
+                    "hints": ["Tire o imposto só de quem paga. Depois compare o que sobrou."],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_visionario", "game": 35, "round": 2 },
                     "solution": {
                       "mechanic": "fin_visionario",
-                      "detail": "Só a LCA libera antes do dia 200.",
-                      "prediction": "Uma",
+                      "detail": "20% de R$ 200 são R$ 40. Do ganho do CDB, sobram R$ 160.",
+                      "prediction": "Nem sempre",
                       "accepted": [[0, 1]],
-                      "reason": 2,
+                      "reason": 1,
                       "explanation": "Você diferenciou os dois casos.",
-                      "lesson": "O dia 190 e o dia 270 vêm antes do dia 300. Com a nova data, o prazo deixa de ser um problema."
+                      "lesson": "O IOF é um imposto sobre o ganho de quem resgata antes de 30 dias. Ele começa alto e diminui a cada dia, até sumir no dia 30."
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "Distinguir funções e condições: LCI e LCA",
+                  "skillKey": "Distinguir LCI e LCA e saber como o imposto do CDB cai com o prazo.",
                   "problemFamilyKey": "olitef-visionario-basico-autoral-distincao-07",
                   "purpose": "independent-practice",
                   "domain": "olitef",
@@ -7555,7 +7553,7 @@
                   }
                 },
                 "learning": {
-                  "skillKey": "Distinguir funções e condições: LCI e LCA",
+                  "skillKey": "Distinguir LCI e LCA e saber como o imposto do CDB cai com o prazo.",
                   "problemFamilyKey": "olitef-visionario-basico-autoral-distincao-07",
                   "purpose": "independent-practice",
                   "domain": "olitef",
@@ -7644,7 +7642,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Um painel na feira de profissões explica três aplicações. Monte as legendas.",
+        "startingInstructions": "Debinha quer comprar uma moto e encontra três caminhos para o crédito. Ligue cada descrição à ficha.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -7690,10 +7688,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um painel na feira de profissões explica três aplicações. Monte as legendas.",
-                    "hints": [
-                      "Leia um bilhete de cada vez e pergunte do que ele fala. Depois procure a ficha com essa descrição."
-                    ],
+                    "prompt": "Debinha quer comprar uma moto e encontra três caminhos para o crédito. Ligue cada descrição à ficha.",
+                    "hints": ["Pergunte quem empresta, quem é dono e quando o dinheiro sai."],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_visionario", "game": 36, "round": 1 },
                     "solution": {
@@ -7701,7 +7697,7 @@
                       "accepted": [[0, 1, 2]],
                       "reason": -1,
                       "explanation": "As três pistas têm explicação.",
-                      "lesson": "RDB · Depósito bancário. RDC · Depósito cooperativo. Ação · Participação."
+                      "lesson": "Cooperativa · Clientes são donos. Financeira · Empréstimo sem ser banco. Consórcio · Grupo que espera a vez."
                     }
                   }
                 },
@@ -7723,7 +7719,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Igor tem depósitos elegíveis em duas instituições associadas. Qual mecanismo consultar em cada uma?",
+                    "prompt": "Dedé tem depósitos elegíveis em duas instituições associadas. Qual mecanismo consultar em cada uma?",
                     "hints": ["Leia a pergunta de cada linha e confira qual ficha responde a ela."],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_visionario", "game": 36, "round": 2 },
@@ -8721,7 +8717,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Lara lê a regra da poupança para depósitos novos de pessoa física. Separe as partes do rendimento.",
+        "startingInstructions": "Debinha lê a regra da poupança para depósitos novos de pessoa física. Separe as partes do rendimento.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -8767,7 +8763,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Lara lê a regra da poupança para depósitos novos de pessoa física. Separe as partes do rendimento.",
+                    "prompt": "Debinha lê a regra da poupança para depósitos novos de pessoa física. Separe as partes do rendimento.",
                     "hints": [
                       "Leia um bilhete de cada vez e pergunte do que ele fala. Depois procure a ficha com essa descrição."
                     ],
@@ -10208,7 +10204,7 @@
       "contentVersion": 3,
       "content": {
         "title": "Projeção e risco · Finanças do Visionário · Básico",
-        "description": "Uma dívida e uma participação criam relações diferentes; resultado não é promessa.",
+        "description": "Distinguir dívida e participação e dividir o dinheiro para reduzir a perda quando uma empresa vai mal.",
         "objectives": [
           {
             "key": "objetivo",
@@ -10253,7 +10249,7 @@
           "Que dado sustenta a decisão? Em que condições a recomendação mudaria?"
         ],
         "professionalGuidance": [
-          "Uma dívida e uma participação criam relações diferentes; resultado não é promessa.",
+          "Distinguir dívida e participação e dividir o dinheiro para reduzir a perda quando uma empresa vai mal.",
           "Observe como o estudante testa, compara e explica a mudança. Ele pode apontar, falar ou mostrar na tela."
         ],
         "variants": [
@@ -10306,7 +10302,7 @@
                   }
                 },
                 "learning": {
-                  "skillKey": "Uma dívida e uma participação criam relações diferentes; resultado não é promessa.",
+                  "skillKey": "Distinguir dívida e participação e dividir o dinheiro para reduzir a perda quando uma empresa vai mal.",
                   "problemFamilyKey": "olitef-visionario-basico-experiencia-contratos",
                   "purpose": "guided-practice",
                   "domain": "olitef",
@@ -10323,23 +10319,23 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um banco associado oferece um CDB elegível e uma empresa de energia, uma debênture comum. Os dois projetam 12% ao ano.",
-                    "hints": ["Leia a pergunta de cada linha e confira qual ficha responde a ela."],
+                    "prompt": "Dedé põe R$ 3.000 em ações de uma empresa só. Debinha divide os R$ 3.000 dela em quatro empresas, em partes iguais. Uma empresa que os dois têm cai 40%.",
+                    "hints": ["Calcule 40% só da parte que está na empresa que caiu."],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_visionario", "game": 48, "round": 2 },
                     "solution": {
                       "mechanic": "fin_visionario",
-                      "detail": "Para avaliar a segurança, investigue o emissor, a cobertura, os limites e o prazo.",
-                      "prediction": "A projeção",
+                      "detail": "A perda fica menor quando só uma empresa vai mal. Mas o preço das outras também pode cair.",
+                      "prediction": "Não acaba",
                       "accepted": [[1, 0]],
                       "reason": 1,
                       "explanation": "Você diferenciou os dois casos.",
-                      "lesson": "Estar dentro do limite não adianta o resgate. Se o dinheiro sair depois da data, a garantia não resolve."
+                      "lesson": "40% de R$ 750 são R$ 300. Quatro partes perdem R$ 1.200. Diversificar só ajuda quando as empresas não caem pelo mesmo motivo."
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "Uma dívida e uma participação criam relações diferentes; resultado não é promessa.",
+                  "skillKey": "Distinguir dívida e participação e dividir o dinheiro para reduzir a perda quando uma empresa vai mal.",
                   "problemFamilyKey": "olitef-visionario-basico-experiencia-contratos",
                   "purpose": "independent-practice",
                   "domain": "olitef",
@@ -10370,7 +10366,7 @@
                   }
                 },
                 "learning": {
-                  "skillKey": "Uma dívida e uma participação criam relações diferentes; resultado não é promessa.",
+                  "skillKey": "Distinguir dívida e participação e dividir o dinheiro para reduzir a perda quando uma empresa vai mal.",
                   "problemFamilyKey": "olitef-visionario-basico-experiencia-contratos",
                   "purpose": "independent-practice",
                   "domain": "olitef",

@@ -613,9 +613,11 @@ export function mountNotebook({
     const macro = (i) =>
       [23, 24, 38, 39, 40].includes(i) || (adult && i === 48)
         ? 3
-        : [15, 16, 17, 18, 19, 20, 21, 22, 30, 31, 32, 33, 34, 35, 36, 37, 41, 42, 46, 48].includes(
+        : // no Realizador, o jogo 37 compara dívidas: é finança básica
+          [15, 16, 17, 18, 19, 20, 21, 22, 30, 31, 32, 33, 34, 35, 36, 41, 42, 46, 48].includes(
               i,
-            )
+            ) ||
+            (!adult && i === 37)
           ? 2
           : 1
     vOpen(

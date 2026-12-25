@@ -94,7 +94,8 @@ export function montarFala(agora) {
   }
   const recado = () => {
     const { m, phase, msg } = agora()
-    return phase === 'win' ? (segunda() ? m.why : m.success) : msg
+    // No acerto sem segunda pergunta, o balão traz o porquê da rodada, e não um elogio genérico.
+    return phase === 'win' ? (segunda() ? m.why : m.conclusion || m.success) : msg
   }
   const marca = () => {
     const { phase, tone } = agora()
@@ -162,7 +163,13 @@ export function montarFala(agora) {
 }
 
 // Na tela do acerto, a lição começa repetindo a resposta que já está no balão. Fica só o que ela soma.
-export function semRepetir(licao, resposta) {
+function semRepetir(licao, resposta) {
   if (!licao || !resposta || !licao.startsWith(resposta)) return licao
   return licao.slice(resposta.length).trim() || licao
+}
+
+// O texto do painel no acerto. Quando a lição já está inteira no balão, o painel mostra a ideia do tema.
+export function painelDoAcerto(m, segunda, tema) {
+  if (!segunda || m.conclusion === m.success || m.conclusion === m.why) return tema
+  return semRepetir(m.conclusion, m.why) || m.why
 }

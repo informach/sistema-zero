@@ -1,9 +1,11 @@
 import { escalaDoDinheiro } from './escala-do-dinheiro'
 
 const percent = (x, y) => num(100 * (x / y - 1)) + '%'
+// O "+ 0" tira o sinal do zero: sem ele, a tela mostrava "-0%".
 const roundedVI = (x) =>
   (Math.sign(x) * Math.round((Math.abs(x) + Number.EPSILON * Math.max(1, Math.abs(x)) * 4) * 100)) /
-  100
+    100 +
+  0
 export const M = (x) =>
   roundedVI(x * escalaDoDinheiro())
     .toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })

@@ -27,6 +27,8 @@ type ArquitetoActivity = {
     bounds: number[][]
     visual: Record<string, unknown> & {
       controls?: { label: string; values: number[]; labels: string[] }[]
+      // Saldo inicial da conta, nas rodadas que definem o próprio valor.
+      opening?: number
     }
     speech: string[]
     example?: (string | number)[][]

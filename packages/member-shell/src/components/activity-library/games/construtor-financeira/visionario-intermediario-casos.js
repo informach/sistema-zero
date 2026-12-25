@@ -198,12 +198,12 @@ export const EXPERIMENTOS_VI = {
   ],
   42: [
     'Limite global restante',
-    [160, 190, 220, 250, 270, 290, 320],
+    [160, 190, 220, 250, 270, 280, 320],
     2,
     (v) => M(v) + ' mil',
     'Fora da cobertura',
-    (v) => (v >= 290 ? 'R$ 0' : M(290 - v) + ' mil'),
-    'Em grupos independentes, cada depósito respeita o seu teto. Compare os R$ 290 mil somados com o limite global ainda livre.',
+    (v) => (v >= 280 ? 'R$ 0' : M(280 - v) + ' mil'),
+    'Em grupos independentes, cada depósito respeita o seu teto. Compare os R$ 280 mil somados com o limite global ainda livre.',
   ],
   43: [
     'Prazo em meses',
@@ -396,8 +396,8 @@ export const GRAFICOS_VI = {
   }),
   42: (v) => ({
     rows: [
-      ['Total', 290],
-      ['Coberto', typeof v === 'number' ? Math.min(v, 290) : v === 'Mesmo grupo' ? 250 : 290],
+      ['Total', 280],
+      ['Coberto', typeof v === 'number' ? Math.min(v, 280) : v === 'Mesmo grupo' ? 250 : 280],
     ],
     fmt: mil,
   }),

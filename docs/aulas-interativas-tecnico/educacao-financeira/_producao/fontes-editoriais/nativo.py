@@ -10,7 +10,7 @@ TIERS={'basico':'basic','intermediario':'intermediate','avancado':'advanced'}
 AGES={'faisca':(5,6,0,1),'explorador':(7,8,2,3),'construtor':(9,10,4,5),'inventor':(11,12,6,7),'arquiteto':(13,14,8,9),'visionario':(15,17,10,12),'realizador':(18,24,0,12)}
 
 def read(path):return json.loads(path.read_text(encoding='utf-8'))
-def save(path,value):path.parent.mkdir(parents=True,exist_ok=True);path.write_text(json.dumps(value,ensure_ascii=False,indent=2),encoding='utf-8')
+def save(path,value):path.parent.mkdir(parents=True,exist_ok=True);path.write_text(json.dumps(value,ensure_ascii=False,indent=2),encoding='utf-8',newline='\n')
 
 def prerequisite_text(key):
     if not key:return []
@@ -205,27 +205,29 @@ def final_activity(data):
                  if young else 'Resolver situações novas de orçamento, escolhas de investimento e participação no mercado.')
     steps = []
     for question in data['questions']:
+        if 'jogo' in question:
+            # O desafio da Faísca abre na tela dos jogos: a pergunta, o desenho e as três cartas.
+            steps.append((question['key'], dict(version=1, kind='faisca_game', prompt=question['prompt'], **question['jogo'])))
+            continue
         definition = interaction(question, 'avaliacao', band)
         definition.pop('figure', None)
+        # Campos opcionais da questão: estimativa, partes do enunciado, outro caminho, "E se…?" e figura.
+        definition['config'].update(question.get('config', {}))
+        extras = dict(question.get('solution', {}))
+        if 'errorKindByChoice' in extras:
+            tipos = extras.pop('errorKindByChoice')
+            extras['errorKindByChoiceId'] = {choice['id']: tipos[choice['label']]
+                                             for choice in definition['config']['choices'] if choice['label'] in tipos}
+        definition['solution'].update(extras)
+        if 'figure' in question:
+            definition['figure'] = question['figure']
         if not young:
             definition['config']['choices'].append(dict(id='blank', label='Deixar esta questão em branco'))
             definition['solution']['feedbackByChoiceId']['blank'] = 'Ficou em branco.'
-        if band == 'realizador':
+        if band == 'realizador' and 'readingParts' not in definition['config']:
             given, separator, asks = question['prompt'].rpartition('. ')
             if separator and asks.endswith('?'):
                 definition['config']['readingParts'] = dict(know=[given+'.'], asks=asks)
-        if young:
-            elements = []
-            for i, (label, value) in enumerate(question['visualCards']):
-                y = 10 + 85*i
-                elements.extend([
-                    dict(shape='rect', origin=[10, y], width=580, height=75, color='teal', outline=True),
-                    dict(shape='text', origin=[24, y+27], text=label, size=21, color='ink'),
-                    dict(shape='text', origin=[24, y+58], text=value, size=25, color='ink'),
-                ])
-            definition['figure'] = dict(kind='illustration', title='Veja as informações',
-                                        description=question['prompt'], width=600, height=180,
-                                        elements=elements)
         steps.append((question['key'], definition))
     activity = entry(slug, data['publicName'], objective, band, 'avancado', steps, assessment=not young)
     activity['contentVersion'] = data['version'] + 1
@@ -234,14 +236,27 @@ def final_activity(data):
         content['startingInstructions'] = (
             'Escolha uma alternativa por questão. Você pode deixar uma em branco e voltar antes da entrega. '
             'Depois de entregar, confira a correção comentada.')
+    else:
+        content['startingInstructions'] = (
+            'São seis histórias, uma de cada vez. Ouça, olhe o desenho e toque numa carta. '
+            'Pode tentar quantas vezes quiser.')
+        content['homeGuidance'] = ['A criança faz sozinha: o Zappy lê a pergunta, as cartas e a dica.',
+                                   'Pode parar e voltar depois. Não tem nota nem tempo.']
     for variant in content['variants']:
         variant['title'] = data['publicName']
         variant['estimatedMinutes'] = data.get('durationMinutes', 15)
+        if young:
+            # A estrela da rodada vem quando a criança acerta.
+            variant['interactionPolicy'] = dict(mode='mastery')
         for i, (step, question) in enumerate(zip(variant['steps'], data['questions'], strict=True), 1):
             step['title'] = f'{"Situação" if young else "Questão"} {i}'
             if not young:
                 step['learning']['skillKey'] = 'educacao-financeira-' + question['macro'].lower()
                 step['learning']['problemFamilyKey'] = f'simulado-{band}:educacao-financeira:{question["family"]}:peso-{question["points"]}'
+                if question.get('missao'):
+                    step['learning']['problemFamilyKey'] += f':missao-{question["missao"]:02d}'
+    for criterion, question in zip(content['criteria'], data['questions'], strict=True):
+        criterion['statement'] = question.get('tema', criterion['statement'])
     if not young:
         content['learning']['skillKeys'] = list(dict.fromkeys(
             'educacao-financeira-' + question['macro'].lower() for question in data['questions']))
@@ -289,10 +304,10 @@ def courses(catalog):
                 raise ValueError(f'Simulado de outra formação: {final}')
             native.append(final.relative_to(REPO).as_posix())
             md += [f"### Aula {len(lessons) + 1}. {avaliacao['title']}", '']
-        (folder/'nativo/modulos.md').write_text('\n'.join(md),encoding='utf-8');save(folder/'nativo/blocos.json',[])
+        (folder/'nativo/modulos.md').write_text('\n'.join(md),encoding='utf-8',newline='\n');save(folder/'nativo/blocos.json',[])
         save(folder/'nativo/curso.json',dict(schemaVersion=1,courseSlug=slug,learner='parents' if band=='realizador-responsaveis' else 'child',lessonFiles=[Path(p).name for p in native]))
         source=Path(os.path.relpath(COMMON/'orientacoes/01-Estudo-das-fontes.md',folder)).as_posix()
-        (folder/'fontes.md').write_text('# Fontes internas de produção\n\n[Estudo e limites das fontes]('+source+'). A correspondência por parte de vídeo está no JSON canônico de roteiro. Este arquivo é da equipe.\n',encoding='utf-8')
+        (folder/'fontes.md').write_text('# Fontes internas de produção\n\n[Estudo e limites das fontes]('+source+'). A correspondência por parte de vídeo está no JSON canônico de roteiro. Este arquivo é da equipe.\n',encoding='utf-8',newline='\n')
         catalog['courses'].append(dict(profile=band,slug=slug,title=c['name'],folder=(folder/'nativo').relative_to(REPO).as_posix(),audience='adult' if band=='realizador-educadores' else 'kids',learner='parents' if band=='realizador-responsaveis' else 'child',ageBand=band if band in AGES else None,lessons=native,videoParts=video_parts,videoState='planned-not-recorded'))
 
 def generate():

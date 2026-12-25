@@ -37,7 +37,7 @@
         "accepted": [[0, 1, 2]],
         "reason": -1,
         "explanation": "As três pistas têm explicação.",
-        "lesson": "Saldo · Valor disponível. Pix · Meio de pagamento. Instituição · Oferece a conta."
+        "lesson": "Moeda de metal · Dura muitos anos. Cédula · Papel leve de carregar. Pix · Pagamento à distância."
       },
       {
         "mechanic": "fin_visionario",
@@ -305,7 +305,7 @@
         "accepted": [[6]],
         "reason": 2,
         "explanation": "Montagem conferida.",
-        "lesson": "R$ 350 menos R$ 83 dá R$ 267. Os juros pagam pelo uso do dinheiro. A parte que diminui a dívida se chama amortização.",
+        "lesson": "R$ 900 menos R$ 250 dá R$ 650. Os juros do rotativo estão entre os mais altos do país. Por isso, vale pagar a fatura inteira.",
         "prediction": "Sim",
         "detail": "Seis prestações de R$ 350 somam R$ 2.100, R$ 300 acima do preço à vista."
       },
@@ -539,7 +539,7 @@
         "explanation": "Você diferenciou os dois casos.",
         "lesson": "Os R$ 80 já estavam poupados. O dinheiro trocou de lugar, então o total guardado continua igual.",
         "prediction": "Os dois",
-        "detail": "Os dois deixaram dinheiro para depois. Só Igor usou a caderneta."
+        "detail": "Os dois deixaram dinheiro para depois. Só Dedé usou a caderneta."
       },
       {
         "mechanic": "fin_visionario",
@@ -675,7 +675,7 @@
         "accepted": [[0, 1, 2]],
         "reason": -1,
         "explanation": "As três pistas têm explicação.",
-        "lesson": "B3 · Infraestrutura. Ibovespa · Índice. ETF · Fundo."
+        "lesson": "1851 · Começo no Brasil. 2008 · Duas viram uma. 2017 · Bolsa de hoje."
       },
       {
         "mechanic": "fin_visionario",
@@ -994,16 +994,16 @@
         "accepted": [[0, 1, 2]],
         "reason": -1,
         "explanation": "As três pistas têm explicação.",
-        "lesson": "LCI · Imobiliário. LCA · Agronegócio. Carência · Espera mínima."
+        "lesson": "22,5% · Até 180 dias. 20% · De 181 a 360 dias. 15% · Mais de 720 dias."
       },
       {
         "mechanic": "fin_visionario",
         "accepted": [[0, 1]],
-        "reason": 2,
+        "reason": 1,
         "explanation": "Você diferenciou os dois casos.",
-        "lesson": "O dia 190 e o dia 270 vêm antes do dia 300. Com a nova data, o prazo deixa de ser um problema.",
-        "prediction": "Uma",
-        "detail": "Só a LCA libera antes do dia 200."
+        "lesson": "O IOF é um imposto sobre o ganho de quem resgata antes de 30 dias. Ele começa alto e diminui a cada dia, até sumir no dia 30.",
+        "prediction": "Nem sempre",
+        "detail": "20% de R$ 200 são R$ 40. Do ganho do CDB, sobram R$ 160."
       },
       {
         "mechanic": "fin_visionario",
@@ -1023,7 +1023,7 @@
         "accepted": [[0, 1, 2]],
         "reason": -1,
         "explanation": "As três pistas têm explicação.",
-        "lesson": "RDB · Depósito bancário. RDC · Depósito cooperativo. Ação · Participação."
+        "lesson": "Cooperativa · Clientes são donos. Financeira · Empréstimo sem ser banco. Consórcio · Grupo que espera a vez."
       },
       {
         "mechanic": "fin_visionario",
@@ -1378,9 +1378,9 @@
         "accepted": [[1, 0]],
         "reason": 1,
         "explanation": "Você diferenciou os dois casos.",
-        "lesson": "Estar dentro do limite não adianta o resgate. Se o dinheiro sair depois da data, a garantia não resolve.",
-        "prediction": "A projeção",
-        "detail": "Para avaliar a segurança, investigue o emissor, a cobertura, os limites e o prazo."
+        "lesson": "40% de R$ 750 são R$ 300. Quatro partes perdem R$ 1.200. Diversificar só ajuda quando as empresas não caem pelo mesmo motivo.",
+        "prediction": "Não acaba",
+        "detail": "A perda fica menor quando só uma empresa vai mal. Mas o preço das outras também pode cair."
       },
       {
         "mechanic": "fin_visionario",

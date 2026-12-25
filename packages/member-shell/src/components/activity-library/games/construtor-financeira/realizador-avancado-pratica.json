@@ -244,12 +244,12 @@
       ""
     ],
     [
-      "Um relatório afirma que o preço caiu 10% porque passou de R$ 90 a R$ 80. Como verificar?",
-      "Dividir R$ 10 pelo preço inicial de R$ 90.",
-      "Dividir R$ 10 pelo preço final de R$ 80.",
-      "Usar a diferença de R$ 10 como se fosse 10%.",
-      "A redução foi de cerca de 11,11%. O valor em reais e o percentual medem coisas diferentes.",
-      "Qual era a base antes da queda?",
+      "Um aplicativo promete R$ 50 por dia para quem curtir vídeos. Para sacar, é preciso depositar R$ 100 antes. O que esse pedido mostra?",
+      "Sinal de golpe: quem paga não cobra antes.",
+      "Garantia de que o saque será liberado.",
+      "Taxa normal de um trabalho pela internet.",
+      "Quem vai pagar por um trabalho não pede depósito antes. O dinheiro costuma sumir junto com o aplicativo.",
+      "Quem está pagando a quem, antes de qualquer trabalho?",
       ""
     ],
     [
@@ -1094,27 +1094,27 @@
     ],
     [
       {
-        "q": "Depois de acertar um exemplo conhecido, como conferir compreensão?",
+        "q": "Uma casa de apostas do exemplo devolve, em média, R$ 95 de cada R$ 100 apostados. O que acontece com quem aposta por muito tempo?",
         "a": 1,
         "opts": [
-          "Repetir a letra da mesma questão.",
-          "Resolver uma situação nova e explicar o critério usado.",
-          "Medir apenas a velocidade do clique."
+          "Recupera tudo, porque a sorte se equilibra.",
+          "Perde, em média, 5% de tudo o que apostou.",
+          "Ganha, em média, 5% de tudo o que apostou."
         ],
-        "why": "Aplicar em outra situação ajuda a distinguir compreensão e memorização.",
+        "why": "De cada R$ 100, R$ 5 ficam com a casa. Apostar mais vezes não muda essa conta.",
         "unit": "",
         "rubric": []
       },
       {
-        "q": "Depois de acertar um exemplo conhecido, como conferir compreensão? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
-        "a": "Resolver uma situação nova e explicar o critério usado.",
+        "q": "Um conhecido chama você para um grupo que paga 10% ao mês e pede que traga duas pessoas. Explique por que o pagamento para em algum momento e diga que informação faria você rever essa conclusão.",
+        "a": "O pagamento sai do dinheiro de quem entra. Quando faltam pessoas novas, não há de onde tirar.",
         "opts": [],
-        "why": "Aplicar em outra situação ajuda a distinguir compreensão e memorização.",
+        "why": "Um investimento de verdade ganha dinheiro com uma atividade, como emprestar ou vender. A pirâmide só passa o dinheiro de um para outro.",
         "unit": "",
         "rubric": [
-          "Relacionar a resposta aos dados ou às funções explicadas.",
-          "Apontar uma condição pertinente que alteraria a análise; não basta trocar nomes.",
-          "Distinguir o que a situação informa daquilo que não permite concluir."
+          "Dizer de onde sai o dinheiro que paga cada pessoa.",
+          "Explicar por que o grupo não consegue crescer para sempre.",
+          "Citar uma informação que mudaria a conclusão, como a atividade que gera o ganho e o registro da empresa."
         ]
       }
     ],

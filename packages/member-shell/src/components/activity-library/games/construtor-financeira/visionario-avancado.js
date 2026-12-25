@@ -1,9 +1,9 @@
 import { M, mil, num } from './arquiteto-intermediario-calculos'
-import { EXPERIMENTOS_RA, METAS_RA } from './realizador-avancado-casos'
+import { EXPERIMENTOS_RA, FONTES_RA, METAS_RA } from './realizador-avancado-casos'
 import { EXPERIMENTOS_VA, METAS_VA } from './visionario-avancado-casos'
 import practice from './visionario-avancado-pratica.json'
 
-const { filmLines, quizVA, fontesVA } = practice
+const { filmLines, quizVA } = practice
 const roundVA = (x) => Math.round(x * 100) / 100
 export const stylesVA = `
 @media(max-width:740px){#library .trialKeys [data-do=readTestVI][aria-pressed=true]::after{content:"Parar"}}
@@ -440,6 +440,7 @@ export function mountAdvanced({
   const goalsVA = mountAdultAdvanced
     ? { ...goalsArquiteto, ...METAS_RA }
     : { ...goalsArquiteto, ...METAS_VA }
+  const fontesVA = mountAdultAdvanced ? { ...practice.fontesVA, ...FONTES_RA } : practice.fontesVA
   const forecasts = games.map((g) => g.rounds[1].forecast)
   const vocab = [null, ...games.map((g) => g.words)]
   const evidenceSets = [null, ...games.map((g) => g.sources)]

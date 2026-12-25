@@ -119,10 +119,10 @@
         },
         "example": [["flip", 0], ["flip", 1], ["flip", 1]],
         "lines": [
-          "Veja um exemplo separado. A cantina vende suco a R$ 5. Léo tem R$ 12.",
-          "Toquei na frase A para analisar. Ainda não é uma decisão.",
-          "Marquei também a frase B. Para tirar uma marca, toque de novo na frase.",
-          "Desmarquei a B. Agora é a sua vez: leia as frases do seu caso e marque duas."
+          "Um exemplo separado, que não é o seu caso. Dedé quer trocar um jogo por um skate. Quem tem o skate não quer o jogo.",
+          "A frase A tem apoio nos dados do exemplo. Os dois precisam querer ao mesmo tempo.",
+          "Marquei a B para conferir. Outra pessoa pode querer o jogo.",
+          "Tirei a B. A frase C também tem apoio nos dados. O dono do skate aceita dinheiro. Agora é a sua vez, com o seu caso."
         ],
         "ask": "E se Debinha aceitar o jogo pelo livro, sem dinheiro?",
         "proof": [
@@ -131,13 +131,13 @@
           "O dinheiro continua obrigatório."
         ],
         "training": {
-          "q": "Exemplo de treino · A cantina vende suco a R$ 5. Léo tem R$ 12.",
+          "q": "Exemplo de treino · Dedé quer trocar um jogo por um skate. Quem tem o skate não quer o jogo.",
           "items": [
-            "Dá para comprar dois sucos.",
-            "Sobram R$ 7 depois de um suco.",
-            "Três sucos custam R$ 12."
+            "A troca direta não acontece.",
+            "O jogo dele não vale nada.",
+            "Vender o jogo e pagar em dinheiro resolve."
           ],
-          "img": "phone"
+          "img": "people"
         },
         "speech": [
           "Dedé pode vender o jogo e pagar pelo livro.",
@@ -173,7 +173,7 @@
     "rounds": [
       {
         "kind": "link",
-        "q": "Lia vai pagar o conserto do celular e contratar proteção contra roubo. Quem faz o quê?",
+        "q": "Debinha vai pagar o conserto do celular e contratar proteção contra roubo. Quem faz o quê?",
         "goal": "Arraste ou toque na ficha e depois no bilhete.",
         "h": "Leia um bilhete de cada vez e pergunte do que ele fala. Depois procure a ficha com essa descrição.",
         "init": [-1, -1, -1],
@@ -181,7 +181,7 @@
         "visual": {},
         "example": [["pick", 1], ["place", 0], ["place", 0]],
         "lines": [
-          "Leia o primeiro bilhete. Enviou o Pix autorizado por Lia.",
+          "Leia o primeiro bilhete. Enviou o Pix autorizado por Debinha.",
           "Para mostrar o gesto, escolhi a ficha Seguradora. Ainda não é uma resposta.",
           "A ficha entrou no bilhete. Para tirar, toque no bilhete de novo.",
           "A ficha voltou ao lugar. Agora leia cada bilhete e decida você."
@@ -192,13 +192,13 @@
           ["wallet", "Saldo", "Recurso disponível"]
         ],
         "facts": [
-          "Enviou o Pix autorizado por Lia.",
+          "Enviou o Pix autorizado por Debinha.",
           "Analisa o roubo conforme a apólice.",
           "Caiu de R$ 100 para R$ 72."
         ],
         "ids": [1, 2, 0],
         "speech": [
-          "Enviou o Pix autorizado por Lia.",
+          "Enviou o Pix autorizado por Debinha.",
           "Analisa o roubo conforme a apólice.",
           "Caiu de R$ 100 para R$ 72.",
           "Seguradora. Assume riscos previstos",
@@ -238,7 +238,7 @@
         "training": {
           "q": "Exemplo de treino. Compare as duas situações.",
           "init": [-1, -1],
-          "rows": ["Enviou o Pix autorizado por Lia.", "Analisa o roubo conforme a apólice."]
+          "rows": ["Enviou o Pix autorizado por Debinha.", "Analisa o roubo conforme a apólice."]
         },
         "speech": [
           "Instituição da conta. Executa o pagamento",
@@ -264,10 +264,10 @@
         },
         "example": [["flip", 0], ["flip", 1], ["flip", 1]],
         "lines": [
-          "Veja um exemplo separado. Uma playlist tem 12 músicas. Nina já ouviu 4.",
-          "Toquei na frase A para analisar. Ainda não é uma decisão.",
-          "Marquei também a frase B. Para tirar uma marca, toque de novo na frase.",
-          "Desmarquei a B. Agora é a sua vez: leia as frases do seu caso e marque duas."
+          "Um exemplo separado, que não é o seu caso. Debinha viu uma cobrança repetida na fatura do cartão.",
+          "A frase A tem apoio nos dados do exemplo. É ele que registra a contestação.",
+          "Marquei a B para conferir. O resto da fatura viraria atraso, com juros.",
+          "Tirei a B. A frase C também tem apoio nos dados. Ele prova que ela avisou. Agora é a sua vez, com o seu caso."
         ],
         "ask": "O segundo lançamento só aparece numa imagem enviada por mensagem. Qual é o próximo passo?",
         "proof": [
@@ -276,13 +276,13 @@
           "Mandar o código para quem enviou."
         ],
         "training": {
-          "q": "Exemplo de treino · Uma playlist tem 12 músicas. Nina já ouviu 4.",
+          "q": "Exemplo de treino · Debinha viu uma cobrança repetida na fatura do cartão.",
           "items": [
-            "Faltam 8 músicas.",
-            "Ela ouviu um terço da playlist.",
-            "Ela ouviu metade da playlist."
+            "O primeiro contato é com o banco do cartão.",
+            "Basta não pagar nada da fatura.",
+            "Vale anotar o número do atendimento."
           ],
-          "img": "book"
+          "img": "card"
         },
         "speech": [
           "A instituição da conta pode rastrear as saídas.",
@@ -326,7 +326,7 @@
         "visual": {},
         "example": [["pick", 1], ["place", 0], ["place", 0]],
         "lines": [
-          "Leia o primeiro bilhete. Ivo só consegue chegar ao curso pedalando.",
+          "Leia o primeiro bilhete. Dedé só consegue chegar ao curso pedalando.",
           "Para mostrar o gesto, escolhi a ficha Preferência. Ainda não é uma resposta.",
           "A ficha entrou no bilhete. Para tirar, toque no bilhete de novo.",
           "A ficha voltou ao lugar. Agora leia cada bilhete e decida você."
@@ -337,14 +337,14 @@
           ["clock", "Pressão", "Prazo do anúncio"]
         ],
         "facts": [
-          "Ivo só consegue chegar ao curso pedalando.",
-          "Lu quer outra cor e já tem uma bicicleta em bom estado.",
+          "Dedé só consegue chegar ao curso pedalando.",
+          "Debinha quer outra cor e já tem uma bicicleta em bom estado.",
           "O desconto termina em dez minutos."
         ],
         "ids": [2, 0, 1],
         "speech": [
-          "Ivo só consegue chegar ao curso pedalando.",
-          "Lu quer outra cor e já tem uma bicicleta em bom estado.",
+          "Dedé só consegue chegar ao curso pedalando.",
+          "Debinha quer outra cor e já tem uma bicicleta em bom estado.",
           "O desconto termina em dez minutos.",
           "Pressão. Prazo do anúncio",
           "Necessidade. Sem alternativa viável",
@@ -388,8 +388,8 @@
           "q": "Exemplo de treino. Compare as duas situações.",
           "init": [-1, -1],
           "rows": [
-            "Ivo só consegue chegar ao curso pedalando.",
-            "Lu quer outra cor e já tem uma bicicleta em bom estado."
+            "Dedé só consegue chegar ao curso pedalando.",
+            "Debinha quer outra cor e já tem uma bicicleta em bom estado."
           ]
         },
         "speech": [
@@ -401,9 +401,9 @@
       },
       {
         "kind": "review",
-        "q": "Rafa precisa ir ao treino. Há ônibus gratuito no horário e uma bicicleta em promoção. A loja anuncia “última chance”.",
+        "q": "Dedé precisa ir ao treino. Há ônibus gratuito no horário e uma bicicleta em promoção. A loja anuncia “última chance”.",
         "goal": "Marque as duas conclusões que os dados sustentam.",
-        "h": "Quais alternativas levam Rafa ao treino? Separe a informação sobre o trajeto da pressão da loja.",
+        "h": "Quais alternativas levam Dedé ao treino? Separe a informação sobre o trajeto da pressão da loja.",
         "init": [0, 0, 0],
         "bounds": [[0, 1], [0, 1], [0, 1]],
         "visual": {
@@ -416,10 +416,10 @@
         },
         "example": [["flip", 0], ["flip", 1], ["flip", 1]],
         "lines": [
-          "Veja um exemplo separado. O ônibus da excursão sai às 7h. A viagem dura 2 horas.",
-          "Toquei na frase A para analisar. Ainda não é uma decisão.",
-          "Marquei também a frase B. Para tirar uma marca, toque de novo na frase.",
-          "Desmarquei a B. Agora é a sua vez: leia as frases do seu caso e marque duas."
+          "Um exemplo separado, que não é o seu caso. Dedé quer trocar um celular que funciona. A loja diz que a oferta acaba hoje.",
+          "A frase A tem apoio nos dados do exemplo. O celular dele continua funcionando.",
+          "Marquei a B para conferir. O preço não muda a necessidade.",
+          "Tirei a B. A frase C também tem apoio nos dados. Com calma, ele vê se ainda quer. Agora é a sua vez, com o seu caso."
         ],
         "ask": "Que mudança tornaria a bicicleta mais necessária?",
         "proof": [
@@ -428,8 +428,12 @@
           "O ônibus parou de circular."
         ],
         "training": {
-          "q": "Exemplo de treino · O ônibus da excursão sai às 7h. A viagem dura 2 horas.",
-          "items": ["A chegada é às 9h.", "A viagem dura 120 minutos.", "A chegada é às 8h."],
+          "q": "Exemplo de treino · Dedé quer trocar um celular que funciona. A loja diz que a oferta acaba hoje.",
+          "items": [
+            "A pressa é da loja.",
+            "A oferta prova que ele precisa trocar.",
+            "Esperar uma semana ajuda a decidir."
+          ],
           "img": "phone"
         },
         "speech": [
@@ -437,7 +441,7 @@
           "O desconto prova que a bicicleta é indispensável.",
           "O anúncio pode criar pressa."
         ],
-        "cue": "Rafa quer chegar ao treino. Veja o que muda esse caminho."
+        "cue": "Dedé quer chegar ao treino. Veja o que muda esse caminho."
       }
     ]
   },
@@ -455,9 +459,9 @@
     "rounds": [
       {
         "kind": "lab",
-        "q": "Entraram R$ 520 e saíram R$ 260. Depois entrou mais R$ 5. O mês começou zerado.",
-        "goal": "Registre a saída e a entrada extra para fechar o saldo.",
-        "h": "Ponha a saída de R$ 260 e a entrada extra de R$ 5. A saída diminui o saldo e a entrada aumenta.",
+        "q": "O mês começou zerado. Entraram R$ 520 e saíram R$ 260. Depois entrou um extra, e o mês fechou com R$ 265. De quanto foi o extra?",
+        "goal": "Ponha a saída e ache a entrada extra que fecha o saldo.",
+        "h": "Tire a saída do que entrou primeiro. Veja quanto falta para chegar ao saldo final.",
         "init": [0, 0],
         "bounds": [[0, 5], [0, 4]],
         "visual": {
@@ -491,9 +495,9 @@
       },
       {
         "kind": "lab",
-        "q": "Entraram R$ 540 e saíram R$ 270. Depois entrou mais R$ 10. O mês começou zerado.",
-        "goal": "Registre a saída e a entrada extra para fechar o saldo.",
-        "h": "Ponha a saída de R$ 270 e a entrada extra de R$ 10. A saída diminui o saldo e a entrada aumenta.",
+        "q": "No mês seguinte, entraram R$ 540 e, no último dia, mais R$ 10 de um extra. O mês começou zerado e fechou com R$ 280. Quanto saiu?",
+        "goal": "Ponha a entrada extra e ache a saída que fecha o saldo.",
+        "h": "Some tudo o que entrou. A diferença até o saldo final é o que saiu.",
         "init": [0, 0],
         "bounds": [[0, 5], [0, 4]],
         "visual": {
@@ -523,7 +527,7 @@
         "proof": ["R$ 270.", "R$ 280.", "R$ 260."],
         "evidence": "Depois de R$ 540 de entrada, R$ 270 de saída e R$ 10 extras, ficam R$ 280.",
         "cue": "Os R$ 10 já estão dentro dos R$ 540. Conte cada entrada uma vez só.",
-        "forecast": ["O saldo final vai passar de R$ 275?", "Não", "Sim"],
+        "forecast": ["Saiu mais da metade de tudo o que entrou?", "Não", "Sim"],
         "training": {
           "q": "Exemplo de treino. Observe como cada saída ou entrada muda o saldo.",
           "init": [1, 0]
@@ -547,17 +551,21 @@
         },
         "example": [["flip", 0], ["flip", 1], ["flip", 1]],
         "lines": [
-          "Veja um exemplo separado. Um pacote de figurinhas custa R$ 4. Davi comprou 3 pacotes.",
-          "Toquei na frase A para analisar. Ainda não é uma decisão.",
-          "Marquei também a frase B. Para tirar uma marca, toque de novo na frase.",
-          "Desmarquei a B. Agora é a sua vez: leia as frases do seu caso e marque duas."
+          "Um exemplo separado, que não é o seu caso. Debinha tem R$ 100 e uma conta de R$ 120 para pagar hoje. Amanhã, recebe R$ 50.",
+          "A frase A tem apoio nos dados do exemplo. R$ 120 menos R$ 100 dá R$ 20.",
+          "Marquei a B para conferir. Ele chega depois do prazo.",
+          "Tirei a B. A frase C também tem apoio nos dados. R$ 150 menos R$ 120 dá R$ 30. Agora é a sua vez, com o seu caso."
         ],
         "ask": "E se os R$ 10 forem uma conta que a equipe vai pagar amanhã? Como fica o saldo?",
         "proof": ["R$ 250.", "R$ 260.", "R$ 280."],
         "training": {
-          "q": "Exemplo de treino · Um pacote de figurinhas custa R$ 4. Davi comprou 3 pacotes.",
-          "items": ["Ele gastou R$ 12.", "Cada pacote custou R$ 3.", "Com R$ 20, sobrariam R$ 8."],
-          "img": "bike"
+          "q": "Exemplo de treino · Debinha tem R$ 100 e uma conta de R$ 120 para pagar hoje. Amanhã, recebe R$ 50.",
+          "items": [
+            "Hoje faltam R$ 20.",
+            "O dinheiro de amanhã já paga a conta.",
+            "Contando os R$ 50, sobrariam R$ 30."
+          ],
+          "img": "wallet"
         },
         "speech": [
           "Os R$ 10 já estão disponíveis hoje.",
@@ -623,9 +631,9 @@
       },
       {
         "kind": "lab",
-        "q": "O fone custa R$ 40 em A, mais R$ 10 de entrega. Em B, custa R$ 52 com entrega incluída.",
-        "goal": "Ajuste o frete de A. Reduza o preço de B até empatar.",
-        "h": "Inclua a entrega de A uma só vez. O desconto em B deve compensar a diferença.",
+        "q": "O fone custa R$ 40 na loja A, mais a entrega. Na loja B, custa R$ 52 com entrega incluída. Com R$ 2 de desconto em B, as duas empatam. De quanto é a entrega de A?",
+        "goal": "Ponha o desconto de B e ache a entrega de A que iguala as lojas.",
+        "h": "Tire o desconto do preço de B. A entrega de A completa até esse valor.",
         "init": [0, 0],
         "bounds": [[0, 6], [0, 6]],
         "visual": {
@@ -655,7 +663,7 @@
         "proof": ["A, por R$ 2 de diferença.", "As duas empatam.", "B, por R$ 1 de diferença."],
         "evidence": "Sem desconto, A custa R$ 50 e B custa R$ 52.",
         "cue": "Some os R$ 3 ao total de A. Depois compare com os R$ 52 de B.",
-        "forecast": ["Para empatar com A, o desconto em B precisa passar de R$ 5?", "Não", "Sim"],
+        "forecast": ["A entrega de A custa mais que o desconto de B?", "Não", "Sim"],
         "training": {
           "q": "Exemplo de treino. Compare o gasto completo. Veja o efeito do frete e do desconto.",
           "init": [1, 0]
@@ -684,21 +692,21 @@
         },
         "example": [["flip", 0], ["flip", 1], ["flip", 1]],
         "lines": [
-          "Veja um exemplo separado. A cantina vende suco a R$ 5. Léo tem R$ 12.",
-          "Toquei na frase A para analisar. Ainda não é uma decisão.",
-          "Marquei também a frase B. Para tirar uma marca, toque de novo na frase.",
-          "Desmarquei a B. Agora é a sua vez: leia as frases do seu caso e marque duas."
+          "Um exemplo separado, que não é o seu caso. Dedé compara: R$ 70 com entrega grátis ou R$ 58 com frete de R$ 15.",
+          "A frase A tem apoio nos dados do exemplo. R$ 58 mais R$ 15 dá R$ 73.",
+          "Marquei a B para conferir. Com o frete, ela passa da outra.",
+          "Tirei a B. A frase C também tem apoio nos dados. R$ 73 menos R$ 70 dá R$ 3. Agora é a sua vez, com o seu caso."
         ],
         "ask": "Qual frete de A faria B custar R$ 1 a menos?",
         "proof": ["R$ 13.", "R$ 12.", "R$ 11."],
         "training": {
-          "q": "Exemplo de treino · A cantina vende suco a R$ 5. Léo tem R$ 12.",
+          "q": "Exemplo de treino · Dedé compara: R$ 70 com entrega grátis ou R$ 58 com frete de R$ 15.",
           "items": [
-            "Dá para comprar dois sucos.",
-            "Sobram R$ 7 depois de um suco.",
-            "Três sucos custam R$ 12."
+            "A segunda opção custa R$ 73.",
+            "A etiqueta menor sai mais barata.",
+            "A primeira economiza R$ 3."
           ],
-          "img": "wallet"
+          "img": "pencil"
         },
         "speech": [
           "A custa R$ 50 no total.",
@@ -815,21 +823,21 @@
         },
         "example": [["flip", 0], ["flip", 1], ["flip", 1]],
         "lines": [
-          "Veja um exemplo separado. Uma playlist tem 12 músicas. Nina já ouviu 4.",
-          "Toquei na frase A para analisar. Ainda não é uma decisão.",
-          "Marquei também a frase B. Para tirar uma marca, toque de novo na frase.",
-          "Desmarquei a B. Agora é a sua vez: leia as frases do seu caso e marque duas."
+          "Um exemplo separado, que não é o seu caso. Debinha tem R$ 40 e junta R$ 15 por semana. A meta é R$ 100.",
+          "A frase A tem apoio nos dados do exemplo. R$ 100 menos R$ 40 dá R$ 60.",
+          "Marquei a B para conferir. 3 vezes R$ 15 dá só R$ 45.",
+          "Tirei a B. A frase C também tem apoio nos dados. 4 vezes R$ 15 dá R$ 60. Agora é a sua vez, com o seu caso."
         ],
         "ask": "Se a última contribuição puder ser menor, quanto basta na quarta rodada?",
         "proof": ["R$ 20.", "R$ 25.", "R$ 15."],
         "training": {
-          "q": "Exemplo de treino · Uma playlist tem 12 músicas. Nina já ouviu 4.",
+          "q": "Exemplo de treino · Debinha tem R$ 40 e junta R$ 15 por semana. A meta é R$ 100.",
           "items": [
-            "Faltam 8 músicas.",
-            "Ela ouviu um terço da playlist.",
-            "Ela ouviu metade da playlist."
+            "Faltam R$ 60.",
+            "Em três semanas, ela chega lá.",
+            "São precisas quatro semanas."
           ],
-          "img": "share"
+          "img": "jar"
         },
         "speech": [
           "Depois de três rodadas haverá R$ 95.",
@@ -854,9 +862,9 @@
     "rounds": [
       {
         "kind": "lab",
-        "q": "O clube recebeu 80 figurinhas. Metade vai para a oficina e o restante para o mural.",
-        "goal": "Ajuste a coleção e divida as peças em duas partes iguais.",
-        "h": "Ponha o total de 80 figurinhas. Metade é o mesmo que 50%, ou 0,5 do total.",
+        "q": "O clube recebeu 80 figurinhas e mandou 40 para a oficina. O resto foi para o mural. Que porcentagem foi para a oficina?",
+        "goal": "Ponha o total e ache a porcentagem que foi para a oficina.",
+        "h": "Compare 40 com o total de 80. Que parte é essa?",
         "init": [0, 0],
         "bounds": [[0, 5], [0, 7]],
         "visual": {
@@ -890,9 +898,9 @@
       },
       {
         "kind": "lab",
-        "q": "O clube recebeu 120 figurinhas. Metade vai para a oficina e o restante para o mural.",
-        "goal": "Ajuste a coleção e divida as peças em duas partes iguais.",
-        "h": "Ponha o total de 120 figurinhas. Metade é o mesmo que 50%, ou 0,5 do total.",
+        "q": "O clube mandou 60 figurinhas para a oficina. Isso é metade da coleção. Quantas figurinhas a coleção tem?",
+        "goal": "Ponha a metade na oficina e ache o total.",
+        "h": "Se 60 é uma metade, o total junta duas partes iguais a essa.",
         "init": [0, 0],
         "bounds": [[0, 5], [0, 7]],
         "visual": {
@@ -926,11 +934,7 @@
         ],
         "evidence": "Metade de 120 e 75% de 80 dão 60 peças.",
         "cue": "Veja de quanto cada porcentagem foi tirada: de 120 e de 80.",
-        "forecast": [
-          "Como a metade de 120 se compara a 75% de 80?",
-          "São iguais",
-          "A metade é maior"
-        ],
+        "forecast": ["O total passa de 100 peças?", "Não", "Sim"],
         "training": {
           "q": "Exemplo de treino. Veja como muda a quantidade de peças quando a base aumenta.",
           "init": [0, 1]
@@ -954,17 +958,17 @@
         },
         "example": [["flip", 0], ["flip", 1], ["flip", 1]],
         "lines": [
-          "Veja um exemplo separado. O ônibus da excursão sai às 7h. A viagem dura 2 horas.",
-          "Toquei na frase A para analisar. Ainda não é uma decisão.",
-          "Marquei também a frase B. Para tirar uma marca, toque de novo na frase.",
-          "Desmarquei a B. Agora é a sua vez: leia as frases do seu caso e marque duas."
+          "Um exemplo separado, que não é o seu caso. Dedé tem 60 fotos. Imprime um terço e dá metade das impressas.",
+          "A frase A tem apoio nos dados do exemplo. 60 dividido por 3 dá 20.",
+          "Marquei a B para conferir. A metade é das 20 impressas.",
+          "Tirei a B. A frase C também tem apoio nos dados. Metade de 20 é 10. Agora é a sua vez, com o seu caso."
         ],
         "ask": "E se a equipe vendesse 25% das 120 peças? Quantas seriam?",
         "proof": ["60.", "30.", "15."],
         "training": {
-          "q": "Exemplo de treino · O ônibus da excursão sai às 7h. A viagem dura 2 horas.",
-          "items": ["A chegada é às 9h.", "A viagem dura 120 minutos.", "A chegada é às 8h."],
-          "img": "jar"
+          "q": "Exemplo de treino · Dedé tem 60 fotos. Imprime um terço e dá metade das impressas.",
+          "items": ["Ele imprime 20 fotos.", "Ele dá 30 fotos.", "Ele dá 10 fotos."],
+          "img": "share"
         },
         "speech": [
           "Foram separadas 60 peças.",
@@ -989,9 +993,9 @@
     "rounds": [
       {
         "kind": "lab",
-        "q": "O preço de R$ 100 sobe 10%. A loja dá 10% de desconto sobre o valor reajustado.",
-        "goal": "Reproduza as duas mudanças na ordem anunciada.",
-        "h": "Aplique o desconto ao valor que aparece depois do aumento.",
+        "q": "Um produto custa R$ 100 e sobe 10%. Depois, a loja dá um desconto sobre o preço novo e cobra R$ 99. De quanto por cento foi o desconto?",
+        "goal": "Ponha o aumento e ache o desconto que chega ao preço cobrado.",
+        "h": "Ache o preço depois do aumento. A queda se compara com ele.",
         "init": [0, 0],
         "bounds": [[0, 6], [0, 6]],
         "visual": {
@@ -1030,9 +1034,9 @@
       },
       {
         "kind": "lab",
-        "q": "O preço de R$ 200 sobe 10%. A loja dá 10% de desconto sobre o valor reajustado.",
-        "goal": "Reproduza as duas mudanças na ordem anunciada.",
-        "h": "Aplique o desconto ao valor que aparece depois do aumento.",
+        "q": "Um produto de R$ 200 sobe 25%. Que desconto, sobre o preço novo, traz o preço de volta a R$ 200?",
+        "goal": "Ponha o aumento e ache o desconto que desfaz a alta.",
+        "h": "Ache quantos reais a alta somou. Compare essa quantia com o preço novo.",
         "init": [0, 0],
         "bounds": [[0, 6], [0, 6]],
         "visual": {
@@ -1058,11 +1062,11 @@
           "Desconto · 5%. Preço final · R$ 199,50.",
           "Desconto · 0%. Preço final · R$ 210. Agora é a sua vez."
         ],
-        "ask": "E na ordem contrária: primeiro 10% de desconto, depois 10% de aumento? Como termina o preço de R$ 200?",
-        "proof": ["Em R$ 200.", "Em R$ 202.", "Em R$ 198."],
-        "evidence": "O preço passou de R$ 200 para R$ 220 e depois para R$ 198.",
-        "cue": "Tire 10% de R$ 200. Depois aumente 10% do novo valor.",
-        "forecast": ["Como termina o preço em relação aos R$ 200?", "Ficará abaixo", "Voltará"],
+        "ask": "E na ordem contrária: primeiro 20% de desconto, depois 25% de aumento? Como termina o preço de R$ 200?",
+        "proof": ["Em R$ 210.", "Em R$ 190.", "Em R$ 200."],
+        "evidence": "O preço foi de R$ 200 a R$ 250 e voltou ao começo.",
+        "cue": "Ache o preço depois do desconto. O aumento vale sobre esse valor.",
+        "forecast": ["O desconto que desfaz a alta também é de 25%?", "Não", "Sim"],
         "training": {
           "q": "Exemplo de treino. Acompanhe o preço de cada etapa. Retirar o desconto preserva o aumento.",
           "init": [0, 0]
@@ -1091,17 +1095,21 @@
         },
         "example": [["flip", 0], ["flip", 1], ["flip", 1]],
         "lines": [
-          "Veja um exemplo separado. Um pacote de figurinhas custa R$ 4. Davi comprou 3 pacotes.",
-          "Toquei na frase A para analisar. Ainda não é uma decisão.",
-          "Marquei também a frase B. Para tirar uma marca, toque de novo na frase.",
-          "Desmarquei a B. Agora é a sua vez: leia as frases do seu caso e marque duas."
+          "Um exemplo separado, que não é o seu caso. O fone que Debinha quer custava R$ 50. Subiu 20% e depois caiu 20%.",
+          "A frase A tem apoio nos dados do exemplo. 20% de R$ 50 são R$ 10.",
+          "Marquei a B para conferir. A queda foi de 20% de R$ 60, ou R$ 12.",
+          "Tirei a B. A frase C também tem apoio nos dados. R$ 60 menos R$ 12 dá R$ 48. Agora é a sua vez, com o seu caso."
         ],
         "ask": "Partindo de R$ 220, que desconto em reais devolve o preço de R$ 200?",
         "proof": ["R$ 20.", "R$ 22.", "R$ 18."],
         "training": {
-          "q": "Exemplo de treino · Um pacote de figurinhas custa R$ 4. Davi comprou 3 pacotes.",
-          "items": ["Ele gastou R$ 12.", "Cada pacote custou R$ 3.", "Com R$ 20, sobrariam R$ 8."],
-          "img": "share"
+          "q": "Exemplo de treino · O fone que Debinha quer custava R$ 50. Subiu 20% e depois caiu 20%.",
+          "items": [
+            "Com a alta, foi para R$ 60.",
+            "O preço voltou para R$ 50.",
+            "O fone terminou em R$ 48."
+          ],
+          "img": "tag"
         },
         "speech": [
           "O valor retornou a R$ 200.",
@@ -1126,9 +1134,9 @@
     "rounds": [
       {
         "kind": "lab",
-        "q": "Simule R$ 100 a 10% ao mês por 2 meses, com juros simples. Sem novos depósitos. Taxa inventada para facilitar a conta.",
-        "goal": "Ajuste a taxa e o prazo para descobrir o montante.",
-        "h": "Cada mês usa o capital inicial. Confira a taxa mensal e quantas vezes ela atua.",
+        "q": "Um valor de R$ 100 virou R$ 120 em 2 meses, com juros simples. Sem novos depósitos. Que taxa mensal faz isso? Números inventados para facilitar a conta.",
+        "goal": "Ponha os meses e ache a taxa que leva ao valor final.",
+        "h": "Ache os juros dos 2 meses e veja quanto coube a cada mês. Depois compare com o valor inicial.",
         "init": [0, 0],
         "bounds": [[0, 4], [0, 5]],
         "visual": {
@@ -1169,9 +1177,9 @@
       },
       {
         "kind": "lab",
-        "q": "Simule R$ 200 a 10% ao mês por 2 meses, com juros simples. Sem novos depósitos. Taxa inventada para facilitar a conta.",
-        "goal": "Ajuste a taxa e o prazo para descobrir o montante.",
-        "h": "Cada mês usa o capital inicial. Confira a taxa mensal e quantas vezes ela atua.",
+        "q": "R$ 200 rendem 10% ao mês, com juros simples, e viraram R$ 240. Quantos meses passaram? Taxa inventada: na vida real, quem promete ganho de 10% ao mês costuma ser golpe.",
+        "goal": "Ponha a taxa e ache quantos meses levam ao valor final.",
+        "h": "Nos juros simples, todo mês soma a mesma quantia. Veja quantas vezes ela cabe nos juros.",
         "init": [0, 0],
         "bounds": [[0, 4], [0, 5]],
         "visual": {
@@ -1199,10 +1207,10 @@
           "Meses · 1. Montante · R$ 210.",
           "Taxa mensal · 10%. Montante · R$ 220. Agora é a sua vez."
         ],
-        "ask": "O valor foi de R$ 200 a R$ 240. Quanto disso são só os juros?",
-        "proof": ["R$ 20.", "R$ 40.", "R$ 240."],
+        "ask": "Nesse ritmo, em quantos meses o saldo chega a R$ 300?",
+        "proof": ["Em 4 meses.", "Em 5 meses.", "Em 10 meses."],
         "evidence": "O capital era R$ 200 e o saldo chegou a R$ 240.",
-        "cue": "Tire do saldo final o valor que já existia no começo.",
+        "cue": "Cada mês soma R$ 20. Veja quanto falta de R$ 200 até R$ 300.",
         "forecast": [
           "A segunda parcela de juros será maior que a primeira?",
           "Será maior",
@@ -1221,7 +1229,7 @@
       },
       {
         "kind": "review",
-        "q": "Uma simulação usa R$ 200 a juros simples de 10% por mês durante dois meses.",
+        "q": "Uma simulação usa R$ 200 a juros simples de 10% por mês durante dois meses. Taxa inventada para facilitar a conta.",
         "goal": "Marque as duas conclusões que os dados sustentam.",
         "h": "Confira qual valor permanece como base em todos os meses do regime simples.",
         "init": [0, 0, 0],
@@ -1236,10 +1244,10 @@
         },
         "example": [["flip", 0], ["flip", 1], ["flip", 1]],
         "lines": [
-          "Veja um exemplo separado. A cantina vende suco a R$ 5. Léo tem R$ 12.",
-          "Toquei na frase A para analisar. Ainda não é uma decisão.",
-          "Marquei também a frase B. Para tirar uma marca, toque de novo na frase.",
-          "Desmarquei a B. Agora é a sua vez: leia as frases do seu caso e marque duas."
+          "Um exemplo separado, que não é o seu caso. Dedé pegou R$ 300 emprestados a juros simples de 2% ao mês, por 5 meses.",
+          "A frase A tem apoio nos dados do exemplo. 2% de R$ 300 são R$ 6.",
+          "Marquei a B para conferir. Esse é o valor de um mês só.",
+          "Tirei a B. A frase C também tem apoio nos dados. 5 vezes R$ 6 dá R$ 30. Mais R$ 300, são R$ 330. Agora é a sua vez, com o seu caso."
         ],
         "ask": "O que faria o segundo mês render R$ 22, sem novo depósito?",
         "proof": [
@@ -1248,13 +1256,13 @@
           "Calcular 10% sobre R$ 220."
         ],
         "training": {
-          "q": "Exemplo de treino · A cantina vende suco a R$ 5. Léo tem R$ 12.",
+          "q": "Exemplo de treino · Dedé pegou R$ 300 emprestados a juros simples de 2% ao mês, por 5 meses.",
           "items": [
-            "Dá para comprar dois sucos.",
-            "Sobram R$ 7 depois de um suco.",
-            "Três sucos custam R$ 12."
+            "Cada mês cobra R$ 6.",
+            "Os juros do contrato inteiro são de R$ 6.",
+            "No fim, ele paga R$ 330."
           ],
-          "img": "tag"
+          "img": "coin"
         },
         "speech": [
           "O segundo mês rende R$ 22.",
@@ -1279,9 +1287,9 @@
     "rounds": [
       {
         "kind": "lab",
-        "q": "Simule R$ 100 a 10% ao mês por 2 meses, com juros compostos. Sem novos depósitos. Taxa inventada para facilitar a conta.",
-        "goal": "Ajuste a taxa e o prazo para descobrir o montante.",
-        "h": "Avance um mês por vez. A cada virada, o saldo anterior passa a ser a base.",
+        "q": "Um valor de R$ 100 virou R$ 121 em 2 meses, com juros compostos. Sem novos depósitos. Que taxa mensal faz isso? Números inventados para facilitar a conta.",
+        "goal": "Ponha os meses e ache a taxa que leva ao valor final.",
+        "h": "Teste uma taxa e avance um mês por vez. No segundo mês, ela vale sobre o saldo já maior.",
         "init": [0, 0],
         "bounds": [[0, 4], [0, 5]],
         "visual": {
@@ -1322,8 +1330,8 @@
       },
       {
         "kind": "lab",
-        "q": "Simule R$ 200 a 10% ao mês por 2 meses, com juros compostos. Sem novos depósitos. Taxa inventada para facilitar a conta.",
-        "goal": "Ajuste a taxa e o prazo para descobrir o montante.",
+        "q": "R$ 200 rendem 10% ao mês, com juros compostos, e viraram R$ 242. Quantos meses passaram? Taxa inventada: na vida real, quem promete ganho de 10% ao mês costuma ser golpe.",
+        "goal": "Ponha a taxa e ache quantos meses levam ao valor final.",
         "h": "Avance um mês por vez. A cada virada, o saldo anterior passa a ser a base.",
         "init": [0, 0],
         "bounds": [[0, 4], [0, 5]],
@@ -1374,7 +1382,7 @@
       },
       {
         "kind": "review",
-        "q": "Em dois meses, R$ 200 a 10% compostos ao mês viram R$ 242. Não há depósitos.",
+        "q": "Em dois meses, R$ 200 a 10% compostos ao mês viram R$ 242. Não há depósitos. Taxa inventada para facilitar a conta.",
         "goal": "Marque as duas conclusões que os dados sustentam.",
         "h": "Calcule o primeiro saldo. Use esse saldo como base e separe o ganho do montante.",
         "init": [0, 0, 0],
@@ -1389,21 +1397,21 @@
         },
         "example": [["flip", 0], ["flip", 1], ["flip", 1]],
         "lines": [
-          "Veja um exemplo separado. Uma playlist tem 12 músicas. Nina já ouviu 4.",
-          "Toquei na frase A para analisar. Ainda não é uma decisão.",
-          "Marquei também a frase B. Para tirar uma marca, toque de novo na frase.",
-          "Desmarquei a B. Agora é a sua vez: leia as frases do seu caso e marque duas."
+          "Um exemplo separado, que não é o seu caso. Debinha tem R$ 500 a juros compostos de 2% ao mês.",
+          "A frase A tem apoio nos dados do exemplo. 2% de R$ 500 são R$ 10.",
+          "Marquei a B para conferir. São 2% de R$ 510, e não de R$ 500.",
+          "Tirei a B. A frase C também tem apoio nos dados. 2% de R$ 510 são R$ 10,20. Agora é a sua vez, com o seu caso."
         ],
         "ask": "E se os R$ 20 do primeiro mês fossem retirados na hora? Quanto renderia o segundo mês?",
         "proof": ["Nada.", "R$ 20.", "R$ 22."],
         "training": {
-          "q": "Exemplo de treino · Uma playlist tem 12 músicas. Nina já ouviu 4.",
+          "q": "Exemplo de treino · Debinha tem R$ 500 a juros compostos de 2% ao mês.",
           "items": [
-            "Faltam 8 músicas.",
-            "Ela ouviu um terço da playlist.",
-            "Ela ouviu metade da playlist."
+            "O primeiro mês fecha em R$ 510.",
+            "O segundo mês fecha em R$ 520.",
+            "O segundo mês fecha em R$ 520,20."
           ],
-          "img": "coin"
+          "img": "plant"
         },
         "speech": [
           "O segundo mês começa com R$ 220.",
@@ -1428,9 +1436,9 @@
     "rounds": [
       {
         "kind": "lab",
-        "q": "Um celular usado custa R$ 180 à vista ou quatro parcelas de R$ 50 sem entrada ou taxas extras.",
-        "goal": "Monte o parcelamento e compare o total com o preço à vista.",
-        "h": "Multiplique a parcela pela quantidade antes de comparar com o preço à vista.",
+        "q": "Um celular usado custa R$ 180 à vista. Em quatro parcelas iguais, sai por R$ 20 a mais. Sem entrada ou taxas extras. De quanto é cada parcela?",
+        "goal": "Ponha as quatro parcelas e ache o valor de cada uma.",
+        "h": "Some o acréscimo ao preço à vista. Depois divida o total pelas parcelas.",
         "init": [0, 0],
         "bounds": [[0, 6], [0, 8]],
         "visual": {
@@ -1479,9 +1487,9 @@
       },
       {
         "kind": "lab",
-        "q": "Um celular usado custa R$ 200 à vista ou quatro parcelas de R$ 60 sem entrada ou taxas extras.",
-        "goal": "Monte o parcelamento e compare o total com o preço à vista.",
-        "h": "Multiplique a parcela pela quantidade antes de comparar com o preço à vista.",
+        "q": "Outro celular usado custa R$ 200 à vista. Parcelado, sai 20% mais caro, com parcelas de R$ 60. Sem entrada ou taxas extras. Quantas são as parcelas?",
+        "goal": "Ponha o valor da parcela e ache quantas são.",
+        "h": "Ache o total com os 20% a mais. Veja quantas parcelas cabem nele.",
         "init": [0, 0],
         "bounds": [[0, 6], [0, 8]],
         "visual": {
@@ -1554,17 +1562,21 @@
         },
         "example": [["flip", 0], ["flip", 1], ["flip", 1]],
         "lines": [
-          "Veja um exemplo separado. O ônibus da excursão sai às 7h. A viagem dura 2 horas.",
-          "Toquei na frase A para analisar. Ainda não é uma decisão.",
-          "Marquei também a frase B. Para tirar uma marca, toque de novo na frase.",
-          "Desmarquei a B. Agora é a sua vez: leia as frases do seu caso e marque duas."
+          "Um exemplo separado, que não é o seu caso. A TV que Dedé quer custa R$ 900 à vista ou 10 vezes de R$ 99.",
+          "A frase A tem apoio nos dados do exemplo. 10 vezes R$ 99 dá R$ 990.",
+          "Marquei a B para conferir. O total das parcelas é maior.",
+          "Tirei a B. A frase C também tem apoio nos dados. R$ 990 menos R$ 900 dá R$ 90. Agora é a sua vez, com o seu caso."
         ],
         "ask": "A primeira parcela de R$ 60 tem R$ 8 de juros. Sem outras cobranças, quanto ela diminui a dívida?",
         "proof": ["R$ 52.", "R$ 60.", "R$ 68."],
         "training": {
-          "q": "Exemplo de treino · O ônibus da excursão sai às 7h. A viagem dura 2 horas.",
-          "items": ["A chegada é às 9h.", "A viagem dura 120 minutos.", "A chegada é às 8h."],
-          "img": "basket"
+          "q": "Exemplo de treino · A TV que Dedé quer custa R$ 900 à vista ou 10 vezes de R$ 99.",
+          "items": [
+            "As parcelas somam R$ 990.",
+            "Parcelar não muda o preço.",
+            "O prazo custa R$ 90."
+          ],
+          "img": "calendar"
         },
         "speech": [
           "O compromisso nominal soma R$ 240.",
@@ -1589,9 +1601,9 @@
     "rounds": [
       {
         "kind": "lab",
-        "q": "Saldo e cesta começam em R$ 100 cada. O saldo cresce 10% e a cesta, 5%. Sem custos.",
-        "goal": "Ajuste as altas e compare o saldo disponível com a cesta.",
-        "h": "Divida o saldo final pelo preço atualizado da cesta.",
+        "q": "Saldo e cesta começam em R$ 100 cada. O saldo sobe para R$ 110. Depois de comprar uma cesta, sobram R$ 5. Quanto por cento a cesta subiu?",
+        "goal": "Ponha a alta do saldo e ache a alta da cesta.",
+        "h": "O saldo final menos a sobra é o preço novo da cesta.",
         "init": [0, 0],
         "bounds": [[0, 6], [0, 7]],
         "visual": {
@@ -1630,9 +1642,9 @@
       },
       {
         "kind": "lab",
-        "q": "Saldo e cesta começam em R$ 100 cada. O saldo cresce 12% e a cesta, 6%. Sem custos.",
-        "goal": "Ajuste as altas e compare o saldo disponível com a cesta.",
-        "h": "Divida o saldo final pelo preço atualizado da cesta.",
+        "q": "Saldo e cesta começam em R$ 100 cada. A cesta sobe 10%. Depois de comprar uma cesta, sobram R$ 5. Quanto por cento o saldo cresceu?",
+        "goal": "Ponha a alta da cesta e ache a alta do saldo.",
+        "h": "O preço novo da cesta mais a sobra é o saldo final.",
         "init": [0, 0],
         "bounds": [[0, 6], [0, 7]],
         "visual": {
@@ -1658,11 +1670,15 @@
           "Cesta · 3%. Poder de compra · maior.",
           "Cesta · 0%. Poder de compra · maior. Agora é a sua vez."
         ],
-        "ask": "O saldo é de R$ 112 e a cesta custa R$ 106. Quanto sobra depois de comprar uma cesta?",
-        "proof": ["R$ 12.", "R$ 6.", "R$ 18."],
-        "evidence": "O saldo é R$ 112 e a cesta custa R$ 106.",
-        "cue": "Tire o preço novo da cesta do saldo de R$ 112.",
-        "forecast": ["O saldo final, de R$ 112, compra mais de uma cesta de R$ 106?", "Não", "Sim"],
+        "ask": "Se a cesta também subisse 15%, quanto sobraria depois da compra?",
+        "proof": ["R$ 5.", "Nada.", "R$ 15."],
+        "evidence": "O saldo é R$ 115 e a cesta custa R$ 110.",
+        "cue": "Ache o novo preço da cesta com 15% de alta. Compare com o saldo.",
+        "forecast": [
+          "O saldo precisa crescer mais que a cesta para sobrar dinheiro?",
+          "Não",
+          "Sim"
+        ],
         "training": {
           "q": "Exemplo de treino. Compare o saldo com o valor da cesta no mesmo período.",
           "init": [1, 0]
@@ -1676,7 +1692,7 @@
       },
       {
         "kind": "review",
-        "q": "O saldo cresceu 12% e o preço da cesta subiu 6% no mesmo ano. Ambos começaram em R$ 100.",
+        "q": "O saldo cresceu 10% e o preço da cesta subiu 4% no mesmo ano. Os dois começaram em R$ 100.",
         "goal": "Marque as duas conclusões que os dados sustentam.",
         "h": "Compare as duas altas. A média da cesta permite afirmar o que ocorreu com cada produto?",
         "init": [0, 0, 0],
@@ -1685,34 +1701,38 @@
           "img": "basket",
           "items": [
             "O saldo final basta para mais de uma cesta.",
-            "Cada produto da cesta subiu 6%.",
+            "Cada produto da cesta subiu 4%.",
             "O preço de um só item pode ter caído."
           ]
         },
         "example": [["flip", 0], ["flip", 1], ["flip", 1]],
         "lines": [
-          "Veja um exemplo separado. Um pacote de figurinhas custa R$ 4. Davi comprou 3 pacotes.",
-          "Toquei na frase A para analisar. Ainda não é uma decisão.",
-          "Marquei também a frase B. Para tirar uma marca, toque de novo na frase.",
-          "Desmarquei a B. Agora é a sua vez: leia as frases do seu caso e marque duas."
+          "Um exemplo separado, que não é o seu caso. A mesada de Debinha subiu 5%. A cesta de compras subiu 8%.",
+          "A frase A tem apoio nos dados do exemplo. 8% é mais que 5%.",
+          "Marquei a B para conferir. A alta dos preços comeu esse aumento.",
+          "Tirei a B. A frase C também tem apoio nos dados. O dinheiro cresceu menos que a cesta. Agora é a sua vez, com o seu caso."
         ],
-        "ask": "Se a cesta subisse 15%, o que o mesmo saldo de R$ 112 compraria?",
+        "ask": "Se a cesta subisse 15%, o que o mesmo saldo de R$ 110 compraria?",
         "proof": [
           "Uma cesta, sem sobrar nada.",
           "Uma cesta, com dinheiro de sobra.",
           "Menos de uma cesta."
         ],
         "training": {
-          "q": "Exemplo de treino · Um pacote de figurinhas custa R$ 4. Davi comprou 3 pacotes.",
-          "items": ["Ele gastou R$ 12.", "Cada pacote custou R$ 3.", "Com R$ 20, sobrariam R$ 8."],
-          "img": "calendar"
+          "q": "Exemplo de treino · A mesada de Debinha subiu 5%. A cesta de compras subiu 8%.",
+          "items": [
+            "Os preços subiram mais que o dinheiro.",
+            "Ela compra 5% a mais.",
+            "Ela compra menos do que antes."
+          ],
+          "img": "basket"
         },
         "speech": [
           "O saldo final basta para mais de uma cesta.",
-          "Cada produto da cesta subiu 6%.",
+          "Cada produto da cesta subiu 4%.",
           "O preço de um só item pode ter caído."
         ],
-        "cue": "Calcule a cesta com 15% a mais. Depois compare com R$ 112."
+        "cue": "Ache o preço da cesta depois da alta de 15%. Compare com o saldo."
       }
     ]
   },
@@ -1836,10 +1856,10 @@
         },
         "example": [["flip", 0], ["flip", 1], ["flip", 1]],
         "lines": [
-          "Veja um exemplo separado. A cantina vende suco a R$ 5. Léo tem R$ 12.",
-          "Toquei na frase A para analisar. Ainda não é uma decisão.",
-          "Marquei também a frase B. Para tirar uma marca, toque de novo na frase.",
-          "Desmarquei a B. Agora é a sua vez: leia as frases do seu caso e marque duas."
+          "Um exemplo separado, que não é o seu caso. Dedé leu: “A Selic caiu, então os preços caíram hoje.”",
+          "A frase A tem apoio nos dados do exemplo. Ela é a referência do país.",
+          "Marquei a B para conferir. O efeito leva meses e pode ser pequeno.",
+          "Tirei a B. A frase C também tem apoio nos dados. Selic e IPCA são coisas diferentes. Agora é a sua vez, com o seu caso."
         ],
         "ask": "O IPCA do mês veio menor. Isso prova que a notícia sobre a Selic estava errada?",
         "proof": [
@@ -1848,13 +1868,13 @@
           "Sim. Os dois sobem juntos."
         ],
         "training": {
-          "q": "Exemplo de treino · A cantina vende suco a R$ 5. Léo tem R$ 12.",
+          "q": "Exemplo de treino · Dedé leu: “A Selic caiu, então os preços caíram hoje.”",
           "items": [
-            "Dá para comprar dois sucos.",
-            "Sobram R$ 7 depois de um suco.",
-            "Três sucos custam R$ 12."
+            "A Selic é uma taxa de juros.",
+            "Os preços caem no mesmo dia.",
+            "Quem mede a alta dos preços é o IPCA."
           ],
-          "img": "basket"
+          "img": "paper"
         },
         "speech": [
           "A decisão confirma a inflação mensal.",
@@ -1883,7 +1903,7 @@
     "skill": "Explicar o que o PIB mede e reconhecer limites de interpretações sobre bem-estar e distribuição.",
     "words": [
       "Produção não conta toda a história",
-      "O PIB mede o valor dos bens e serviços finais produzidos em uma região durante um período. O PIB real desconta o efeito da variação de preços.",
+      "O PIB mede o valor dos bens e serviços finais produzidos em uma região. O PIB real desconta a alta dos preços. Crescer com responsabilidade é produzir mais sem esgotar a água nem as contas do governo.",
       "PIB · Produção final. Distribuição · Quem recebeu quanto. Bem-estar · Condições de vida",
       "Compare a parte e o total. O PIB e a renda dos moradores são medidas diferentes."
     ],
@@ -1947,14 +1967,14 @@
           "Agora está a ficha Distribuição. Para trocar, toque na outra ficha.",
           "Voltei à ficha PIB só para mostrar o gesto. Agora decida você as duas linhas."
         ],
-        "ask": "Que comparação mostra se a renda ficou mais bem dividida?",
+        "ask": "O PIB da região cresceu 2%. A dívida do governo e o gasto de água cresceram 8%. O que isso mostra?",
         "proof": [
-          "O PIB dos dois últimos anos.",
-          "O número de empresas nos dois anos.",
-          "A parte de cada grupo nos dois anos."
+          "A renda ficou mais bem dividida.",
+          "A dívida some com o PIB maior.",
+          "Esse ritmo não se sustenta."
         ],
         "evidence": "O volume produzido aumentou em relação ao ano passado. → PIB. A parte da renda recebida pelos 10% mais ricos aumentou. → Distribuição.",
-        "cue": "Pense em quem recebeu a renda em cada ano.",
+        "cue": "Compare o que cresceu mais rápido.",
         "forecast": ["Um PIB maior já prova que a renda ficou mais bem dividida?", "Não", "Sim"],
         "training": {
           "q": "Exemplo de treino. Compare as duas situações.",
@@ -1988,10 +2008,10 @@
         },
         "example": [["flip", 0], ["flip", 1], ["flip", 1]],
         "lines": [
-          "Veja um exemplo separado. Uma playlist tem 12 músicas. Nina já ouviu 4.",
-          "Toquei na frase A para analisar. Ainda não é uma decisão.",
-          "Marquei também a frase B. Para tirar uma marca, toque de novo na frase.",
-          "Desmarquei a B. Agora é a sua vez: leia as frases do seu caso e marque duas."
+          "Um exemplo separado, que não é o seu caso. A cidade de Debinha produziu R$ 100 milhões e tem 10 mil moradores.",
+          "A frase A tem apoio nos dados do exemplo. R$ 100 milhões divididos por 10 mil dão R$ 10 mil.",
+          "Marquei a B para conferir. A média não mostra quem ficou com quanto.",
+          "Tirei a B. A frase C também tem apoio nos dados. A média junta todos em um número só. Agora é a sua vez, com o seu caso."
         ],
         "ask": "Dá para concluir que o valor em reais recebido pelo grupo caiu?",
         "proof": [
@@ -2000,13 +2020,13 @@
           "Sim. O PIB cresceu 4%."
         ],
         "training": {
-          "q": "Exemplo de treino · Uma playlist tem 12 músicas. Nina já ouviu 4.",
+          "q": "Exemplo de treino · A cidade de Debinha produziu R$ 100 milhões e tem 10 mil moradores.",
           "items": [
-            "Faltam 8 músicas.",
-            "Ela ouviu um terço da playlist.",
-            "Ela ouviu metade da playlist."
+            "A média é de R$ 10 mil por morador.",
+            "Cada morador recebeu R$ 10 mil.",
+            "Uns podem ganhar bem mais que outros."
           ],
-          "img": "paper"
+          "img": "factory"
         },
         "speech": [
           "A produção aumentou.",
@@ -2121,17 +2141,21 @@
         },
         "example": [["flip", 0], ["flip", 1], ["flip", 1]],
         "lines": [
-          "Veja um exemplo separado. O ônibus da excursão sai às 7h. A viagem dura 2 horas.",
-          "Toquei na frase A para analisar. Ainda não é uma decisão.",
-          "Marquei também a frase B. Para tirar uma marca, toque de novo na frase.",
-          "Desmarquei a B. Agora é a sua vez: leia as frases do seu caso e marque duas."
+          "Um exemplo separado, que não é o seu caso. A conta de Dedé foi de R$ 80 para R$ 130. Ele depositou R$ 45.",
+          "A frase A tem apoio nos dados do exemplo. R$ 130 menos R$ 80 dá R$ 50.",
+          "Marquei a B para conferir. R$ 45 vieram do depósito.",
+          "Tirei a B. A frase C também tem apoio nos dados. R$ 50 menos R$ 45 dá R$ 5. Agora é a sua vez, com o seu caso."
         ],
         "ask": "Se os R$ 5 viessem só de juros, qual seria a taxa sobre os R$ 10 do começo?",
         "proof": ["5%.", "0%.", "50%."],
         "training": {
-          "q": "Exemplo de treino · O ônibus da excursão sai às 7h. A viagem dura 2 horas.",
-          "items": ["A chegada é às 9h.", "A viagem dura 120 minutos.", "A chegada é às 8h."],
-          "img": "clock"
+          "q": "Exemplo de treino · A conta de Dedé foi de R$ 80 para R$ 130. Ele depositou R$ 45.",
+          "items": [
+            "A conta subiu R$ 50.",
+            "O rendimento foi de R$ 50.",
+            "O rendimento foi de R$ 5."
+          ],
+          "img": "pig"
         },
         "speech": ["O saldo subiu 50%.", "O rendimento foi zero.", "A aplicação rendeu 50%."],
         "cue": "Compare os R$ 5 de juros com os R$ 10 do começo."
@@ -2262,10 +2286,10 @@
         },
         "example": [["flip", 0], ["flip", 1], ["flip", 1]],
         "lines": [
-          "Veja um exemplo separado. Um pacote de figurinhas custa R$ 4. Davi comprou 3 pacotes.",
-          "Toquei na frase A para analisar. Ainda não é uma decisão.",
-          "Marquei também a frase B. Para tirar uma marca, toque de novo na frase.",
-          "Desmarquei a B. Agora é a sua vez: leia as frases do seu caso e marque duas."
+          "Um exemplo separado, que não é o seu caso. Debinha precisa do dinheiro em 10 dias. Um CDB só libera em 30.",
+          "A frase A tem apoio nos dados do exemplo. São 20 dias depois do gasto.",
+          "Marquei a B para conferir. O ganho não traz o dinheiro antes.",
+          "Tirei a B. A frase C também tem apoio nos dados. O dinheiro sai quando ela precisa. Agora é a sua vez, com o seu caso."
         ],
         "ask": "A viagem passou para o dia 95. Que dado ainda pode impedir o pagamento?",
         "proof": [
@@ -2274,9 +2298,13 @@
           "O rendimento do mês passado."
         ],
         "training": {
-          "q": "Exemplo de treino · Um pacote de figurinhas custa R$ 4. Davi comprou 3 pacotes.",
-          "items": ["Ele gastou R$ 12.", "Cada pacote custou R$ 3.", "Com R$ 20, sobrariam R$ 8."],
-          "img": "pig"
+          "q": "Exemplo de treino · Debinha precisa do dinheiro em 10 dias. Um CDB só libera em 30.",
+          "items": [
+            "Esse CDB libera tarde demais.",
+            "Render mais resolve o atraso.",
+            "Uma aplicação com saque no dia serve melhor."
+          ],
+          "img": "clock"
         },
         "speech": [
           "O título não atende ao prazo de amanhã.",
@@ -2408,21 +2436,21 @@
         },
         "example": [["flip", 0], ["flip", 1], ["flip", 1]],
         "lines": [
-          "Veja um exemplo separado. A cantina vende suco a R$ 5. Léo tem R$ 12.",
-          "Toquei na frase A para analisar. Ainda não é uma decisão.",
-          "Marquei também a frase B. Para tirar uma marca, toque de novo na frase.",
-          "Desmarquei a B. Agora é a sua vez: leia as frases do seu caso e marque duas."
+          "Um exemplo separado, que não é o seu caso. Dedé leu: “Este fundo rendeu 12% no ano passado.”",
+          "A frase A tem apoio nos dados do exemplo. O texto fala do ano que terminou.",
+          "Marquei a B para conferir. O passado não garante o futuro.",
+          "Tirei a B. A frase C também tem apoio nos dados. Ninguém prometeu um ganho. Agora é a sua vez, com o seu caso."
         ],
         "ask": "Que cláusula deixaria a taxa conhecida até o vencimento?",
         "proof": ["8% ao ano, prefixados.", "100% do CDI, como antes.", "IPCA mais 4% ao ano."],
         "training": {
-          "q": "Exemplo de treino · A cantina vende suco a R$ 5. Léo tem R$ 12.",
+          "q": "Exemplo de treino · Dedé leu: “Este fundo rendeu 12% no ano passado.”",
           "items": [
-            "Dá para comprar dois sucos.",
-            "Sobram R$ 7 depois de um suco.",
-            "Três sucos custam R$ 12."
+            "É um resultado que já passou.",
+            "O fundo vai render 12% neste ano.",
+            "O fundo pode até perder valor."
           ],
-          "img": "clock"
+          "img": "paper"
         },
         "speech": [
           "Há garantia de repetir os 8%.",
@@ -2447,9 +2475,9 @@
     "rounds": [
       {
         "kind": "lab",
-        "q": "Neste modelo de um período, o CDI ficou em 8%. O contrato paga 100% dessa referência.",
-        "goal": "Ajuste o CDI e o percentual contratado. Use a regra proporcional.",
-        "h": "Ponha o CDI em 8% e o contrato em 100%. Nesse caso, o rendimento é o próprio CDI.",
+        "q": "Neste modelo de um período, o CDI ficou em 8% e o contrato também rendeu 8%. Que porcentagem do CDI ele paga?",
+        "goal": "Ponha o CDI e ache a porcentagem do contrato.",
+        "h": "Compare o que o contrato rendeu com o CDI do período.",
         "init": [0, 0],
         "bounds": [[0, 5], [0, 5]],
         "visual": {
@@ -2483,9 +2511,9 @@
       },
       {
         "kind": "lab",
-        "q": "Neste modelo de um período, o CDI ficou em 10%. O contrato paga 110% dessa referência.",
-        "goal": "Ajuste o CDI e o percentual contratado. Use a regra proporcional.",
-        "h": "Ponha o CDI em 10% e o contrato em 110%. 110% do CDI é 1,1 vez essa taxa.",
+        "q": "O contrato paga 110% do CDI e rendeu 11% neste modelo de um período. De quanto foi o CDI?",
+        "goal": "Ponha a porcentagem do contrato e ache o CDI.",
+        "h": "O CDI é a base dos 110%. Teste um valor e veja o rendimento.",
         "init": [0, 0],
         "bounds": [[0, 5], [0, 5]],
         "visual": {
@@ -2515,7 +2543,7 @@
         "proof": ["Sim. O CDI nunca muda.", "Não. O CDI pode mudar.", "Sim. Os 110% são fixos."],
         "evidence": "No modelo, 110% de 10% equivalem a 11%.",
         "cue": "Veja o que está no contrato e o que muda a cada período.",
-        "forecast": ["O contrato rende mais de 10% no modelo?", "Sim", "Não"],
+        "forecast": ["O CDI foi maior que 11%?", "Sim", "Não"],
         "training": {
           "q": "Exemplo de treino. Acompanhe o efeito de uma nova referência na taxa do contrato.",
           "init": [1, 1]
@@ -2539,21 +2567,21 @@
         },
         "example": [["flip", 0], ["flip", 1], ["flip", 1]],
         "lines": [
-          "Veja um exemplo separado. Uma playlist tem 12 músicas. Nina já ouviu 4.",
-          "Toquei na frase A para analisar. Ainda não é uma decisão.",
-          "Marquei também a frase B. Para tirar uma marca, toque de novo na frase.",
-          "Desmarquei a B. Agora é a sua vez: leia as frases do seu caso e marque duas."
+          "Um exemplo separado, que não é o seu caso. O CDI foi de 8%. O CDB que Debinha tem pagou 125% do CDI.",
+          "A frase A tem apoio nos dados do exemplo. 125% de 8% são 10%.",
+          "Marquei a B para conferir. 125% é a parte do CDI, e não o ganho.",
+          "Tirei a B. A frase C também tem apoio nos dados. 10% de R$ 500 são R$ 50. Agora é a sua vez, com o seu caso."
         ],
         "ask": "Se a referência cair para 5%, qual será o ganho no mesmo modelo?",
         "proof": ["11%.", "15%.", "5,5%."],
         "training": {
-          "q": "Exemplo de treino · Uma playlist tem 12 músicas. Nina já ouviu 4.",
+          "q": "Exemplo de treino · O CDI foi de 8%. O CDB que Debinha tem pagou 125% do CDI.",
           "items": [
-            "Faltam 8 músicas.",
-            "Ela ouviu um terço da playlist.",
-            "Ela ouviu metade da playlist."
+            "O CDB rendeu 10%.",
+            "O CDB rendeu 125%.",
+            "R$ 500 renderam R$ 50, antes do imposto."
           ],
-          "img": "paper"
+          "img": "graph"
         },
         "speech": [
           "O ganho é de 110% do capital.",
@@ -2676,10 +2704,10 @@
         },
         "example": [["flip", 0], ["flip", 1], ["flip", 1]],
         "lines": [
-          "Veja um exemplo separado. O ônibus da excursão sai às 7h. A viagem dura 2 horas.",
-          "Toquei na frase A para analisar. Ainda não é uma decisão.",
-          "Marquei também a frase B. Para tirar uma marca, toque de novo na frase.",
-          "Desmarquei a B. Agora é a sua vez: leia as frases do seu caso e marque duas."
+          "Um exemplo separado, que não é o seu caso. Dedé tem R$ 400 na poupança, com aniversário no dia 20. No dia 19, sacou R$ 100.",
+          "A frase A tem apoio nos dados do exemplo. Foi o que ficou na conta.",
+          "Marquei a B para conferir. Eles saíram um dia antes.",
+          "Tirei a B. A frase C também tem apoio nos dados. No dia 20, o ciclo termina. Agora é a sua vez, com o seu caso."
         ],
         "ask": "E se os R$ 100 só saíssem depois do crédito?",
         "proof": [
@@ -2688,9 +2716,13 @@
           "Os juros já pagos sumiriam."
         ],
         "training": {
-          "q": "Exemplo de treino · O ônibus da excursão sai às 7h. A viagem dura 2 horas.",
-          "items": ["A chegada é às 9h.", "A viagem dura 120 minutos.", "A chegada é às 8h."],
-          "img": "graph"
+          "q": "Exemplo de treino · Dedé tem R$ 400 na poupança, com aniversário no dia 20. No dia 19, sacou R$ 100.",
+          "items": [
+            "R$ 300 completam o ciclo.",
+            "Os R$ 100 renderam o mês inteiro.",
+            "Um dia a mais daria ganho sobre os R$ 400."
+          ],
+          "img": "pig"
         },
         "speech": [
           "Havia acesso antes do aniversário.",
@@ -2824,10 +2856,10 @@
         },
         "example": [["flip", 0], ["flip", 1], ["flip", 1]],
         "lines": [
-          "Veja um exemplo separado. Um pacote de figurinhas custa R$ 4. Davi comprou 3 pacotes.",
-          "Toquei na frase A para analisar. Ainda não é uma decisão.",
-          "Marquei também a frase B. Para tirar uma marca, toque de novo na frase.",
-          "Desmarquei a B. Agora é a sua vez: leia as frases do seu caso e marque duas."
+          "Um exemplo separado, que não é o seu caso. Debinha vai receber R$ 500 por mês, durante 5 anos, para a faculdade.",
+          "A frase A tem apoio nos dados do exemplo. 5 vezes 12 dá 60.",
+          "Marquei a B para conferir. O valor vem um pouco a cada mês.",
+          "Tirei a B. A frase C também tem apoio nos dados. 60 vezes R$ 500 dá R$ 30.000. Agora é a sua vez, com o seu caso."
         ],
         "ask": "Que informação falta para saber se a renda atenderá ao início do curso?",
         "proof": [
@@ -2836,9 +2868,13 @@
           "A taxa do título no mês passado."
         ],
         "training": {
-          "q": "Exemplo de treino · Um pacote de figurinhas custa R$ 4. Davi comprou 3 pacotes.",
-          "items": ["Ele gastou R$ 12.", "Cada pacote custou R$ 3.", "Com R$ 20, sobrariam R$ 8."],
-          "img": "people"
+          "q": "Exemplo de treino · Debinha vai receber R$ 500 por mês, durante 5 anos, para a faculdade.",
+          "items": [
+            "São 60 pagamentos.",
+            "Ela recebe tudo no primeiro mês.",
+            "Sem contar a correção, são R$ 30 mil."
+          ],
+          "img": "school"
         },
         "speech": [
           "O desenho corresponde ao Educa+.",
@@ -2969,10 +3005,10 @@
         },
         "example": [["flip", 0], ["flip", 1], ["flip", 1]],
         "lines": [
-          "Veja um exemplo separado. A cantina vende suco a R$ 5. Léo tem R$ 12.",
-          "Toquei na frase A para analisar. Ainda não é uma decisão.",
-          "Marquei também a frase B. Para tirar uma marca, toque de novo na frase.",
-          "Desmarquei a B. Agora é a sua vez: leia as frases do seu caso e marque duas."
+          "Um exemplo separado, que não é o seu caso. O tio de Dedé comprou uma ação e uma debênture da mesma empresa.",
+          "A frase A tem apoio nos dados do exemplo. A ação é uma parte da empresa.",
+          "Marquei a B para conferir. Só a dívida tem essa data.",
+          "Tirei a B. A frase C também tem apoio nos dados. Debênture é uma dívida da empresa. Agora é a sua vez, com o seu caso."
         ],
         "ask": "O que faria esse investidor virar sócio da empresa?",
         "proof": [
@@ -2981,13 +3017,13 @@
           "Comprar ações da empresa."
         ],
         "training": {
-          "q": "Exemplo de treino · A cantina vende suco a R$ 5. Léo tem R$ 12.",
+          "q": "Exemplo de treino · O tio de Dedé comprou uma ação e uma debênture da mesma empresa.",
           "items": [
-            "Dá para comprar dois sucos.",
-            "Sobram R$ 7 depois de um suco.",
-            "Três sucos custam R$ 12."
+            "Pela ação, ele é sócio.",
+            "Os dois papéis têm data para devolver o dinheiro.",
+            "Pela debênture, a empresa deve a ele."
           ],
-          "img": "school"
+          "img": "people"
         },
         "speech": [
           "O investidor é credor.",
@@ -3122,10 +3158,10 @@
         },
         "example": [["flip", 0], ["flip", 1], ["flip", 1]],
         "lines": [
-          "Veja um exemplo separado. Uma playlist tem 12 músicas. Nina já ouviu 4.",
-          "Toquei na frase A para analisar. Ainda não é uma decisão.",
-          "Marquei também a frase B. Para tirar uma marca, toque de novo na frase.",
-          "Desmarquei a B. Agora é a sua vez: leia as frases do seu caso e marque duas."
+          "Um exemplo separado, que não é o seu caso. A corretora de Debinha vende um CDB e uma ação no mesmo aplicativo.",
+          "A frase A tem apoio nos dados do exemplo. Ele é um depósito em um banco.",
+          "Marquei a B para conferir. Ele só vende os papéis.",
+          "Tirei a B. A frase C também tem apoio nos dados. Quem compra ação vira sócio e corre o risco. Agora é a sua vez, com o seu caso."
         ],
         "ask": "Se o fundo comprar só CDBs, a cota passa a ter FGC?",
         "proof": [
@@ -3134,13 +3170,13 @@
           "Sim. O CDB passa a garantia."
         ],
         "training": {
-          "q": "Exemplo de treino · Uma playlist tem 12 músicas. Nina já ouviu 4.",
+          "q": "Exemplo de treino · A corretora de Debinha vende um CDB e uma ação no mesmo aplicativo.",
           "items": [
-            "Faltam 8 músicas.",
-            "Ela ouviu um terço da playlist.",
-            "Ela ouviu metade da playlist."
+            "O CDB pode ter a cobertura do FGC.",
+            "O aplicativo garante os dois.",
+            "A ação fica sem essa cobertura."
           ],
-          "img": "people"
+          "img": "shield"
         },
         "speech": [
           "Toda a vitrine recebe garantia ordinária.",
@@ -3165,9 +3201,9 @@
     "rounds": [
       {
         "kind": "lab",
-        "q": "Compra por R$ 50, venda por R$ 46 e distribuição de R$ 6. Sem custos.",
-        "goal": "Reconstitua os dois recebimentos e confira o resultado bruto.",
-        "h": "Some a venda e a distribuição. Depois desconte o que foi pago na compra.",
+        "q": "Uma ação foi comprada por R$ 50 e vendida por R$ 46. Com a distribuição, o ganho foi de R$ 2. Sem custos. De quanto foi a distribuição?",
+        "goal": "Ponha a venda e ache a distribuição que dá esse ganho.",
+        "h": "A compra mais o ganho é tudo o que entrou. Tire dele a venda.",
         "init": [0, 0],
         "bounds": [[0, 6], [0, 10]],
         "visual": {
@@ -3218,9 +3254,9 @@
       },
       {
         "kind": "lab",
-        "q": "Compra por R$ 60, venda por R$ 56 e distribuição de R$ 8. Sem custos.",
-        "goal": "Reconstitua os dois recebimentos e confira o resultado bruto.",
-        "h": "Some a venda e a distribuição. Depois desconte o que foi pago na compra.",
+        "q": "Uma ação comprada por R$ 60 pagou R$ 8 de distribuição. No fim, o ganho foi de R$ 4. Sem custos. Por quanto ela foi vendida?",
+        "goal": "Ponha a distribuição e ache a venda que dá esse ganho.",
+        "h": "A compra mais o ganho é tudo o que entrou. Tire dele a distribuição.",
         "init": [0, 0],
         "bounds": [[0, 6], [0, 10]],
         "visual": {
@@ -3291,17 +3327,21 @@
         },
         "example": [["flip", 0], ["flip", 1], ["flip", 1]],
         "lines": [
-          "Veja um exemplo separado. O ônibus da excursão sai às 7h. A viagem dura 2 horas.",
-          "Toquei na frase A para analisar. Ainda não é uma decisão.",
-          "Marquei também a frase B. Para tirar uma marca, toque de novo na frase.",
-          "Desmarquei a B. Agora é a sua vez: leia as frases do seu caso e marque duas."
+          "Um exemplo separado, que não é o seu caso. A tia de Debinha comprou uma ação por R$ 80, recebeu R$ 10 e vendeu por R$ 75.",
+          "A frase A tem apoio nos dados do exemplo. R$ 80 menos R$ 75 dá R$ 5.",
+          "Marquei a B para conferir. Falta juntar os R$ 10 que ela recebeu.",
+          "Tirei a B. A frase C também tem apoio nos dados. R$ 75 mais R$ 10 dá R$ 85. São R$ 5 a mais que R$ 80. Agora é a sua vez, com o seu caso."
         ],
         "ask": "Quanto a ação teria de distribuir só para cobrir a perda na venda?",
         "proof": ["R$ 4.", "R$ 8.", "R$ 12."],
         "training": {
-          "q": "Exemplo de treino · O ônibus da excursão sai às 7h. A viagem dura 2 horas.",
-          "items": ["A chegada é às 9h.", "A viagem dura 120 minutos.", "A chegada é às 8h."],
-          "img": "shield"
+          "q": "Exemplo de treino · A tia de Debinha comprou uma ação por R$ 80, recebeu R$ 10 e vendeu por R$ 75.",
+          "items": [
+            "Na venda, ela perdeu R$ 5.",
+            "Somando tudo, ela perdeu R$ 5.",
+            "Somando tudo, ela ganhou R$ 5."
+          ],
+          "img": "graph"
         },
         "speech": [
           "A perda na venda foi de R$ 4.",
@@ -3435,10 +3475,10 @@
         },
         "example": [["flip", 0], ["flip", 1], ["flip", 1]],
         "lines": [
-          "Veja um exemplo separado. Um pacote de figurinhas custa R$ 4. Davi comprou 3 pacotes.",
-          "Toquei na frase A para analisar. Ainda não é uma decisão.",
-          "Marquei também a frase B. Para tirar uma marca, toque de novo na frase.",
-          "Desmarquei a B. Agora é a sua vez: leia as frases do seu caso e marque duas."
+          "Um exemplo separado, que não é o seu caso. O índice subiu 10%. O fundo que Dedé acompanha copia o índice e subiu 9,7%.",
+          "A frase A tem apoio nos dados do exemplo. A diferença foi de 0,3 ponto.",
+          "Marquei a B para conferir. Ele foi feito para copiar.",
+          "Tirei a B. A frase C também tem apoio nos dados. Elas saem do dinheiro do fundo. Agora é a sua vez, com o seu caso."
         ],
         "ask": "Que informação ajuda a investigar a diferença?",
         "proof": [
@@ -3447,8 +3487,12 @@
           "As taxas e a carteira do fundo."
         ],
         "training": {
-          "q": "Exemplo de treino · Um pacote de figurinhas custa R$ 4. Davi comprou 3 pacotes.",
-          "items": ["Ele gastou R$ 12.", "Cada pacote custou R$ 3.", "Com R$ 20, sobrariam R$ 8."],
+          "q": "Exemplo de treino · O índice subiu 10%. O fundo que Dedé acompanha copia o índice e subiu 9,7%.",
+          "items": [
+            "O fundo ficou perto do índice.",
+            "O fundo devia ganhar do índice.",
+            "As taxas explicam parte da diferença."
+          ],
           "img": "graph"
         },
         "speech": [
@@ -3474,9 +3518,9 @@
     "rounds": [
       {
         "kind": "lab",
-        "q": "Saldo e cesta começam em R$ 100 cada. O saldo cresce 10% e a cesta, 5%. Sem custos.",
-        "goal": "Ajuste as altas e compare o saldo disponível com a cesta.",
-        "h": "Divida o saldo depois dos custos pelo preço atualizado da cesta.",
+        "q": "Saldo e cesta começam em R$ 100 cada. A cesta sobe 8%. No fim, o saldo compra exatamente uma cesta. Quanto ele cresceu? Sem custos.",
+        "goal": "Ponha a alta da cesta e ache a alta do saldo.",
+        "h": "Comprar exatamente uma cesta quer dizer que os dois terminam com o mesmo valor.",
         "init": [0, 0],
         "bounds": [[0, 6], [0, 7]],
         "visual": {
@@ -3515,9 +3559,9 @@
       },
       {
         "kind": "lab",
-        "q": "Saldo e cesta começam em R$ 100 cada. O saldo cresce 12% e a cesta, 6%. Depois, desconte R$ 6 de tarifa.",
-        "goal": "Ajuste as altas e compare o saldo disponível com a cesta.",
-        "h": "Divida o saldo depois dos custos pelo preço atualizado da cesta.",
+        "q": "Saldo e cesta começam em R$ 100 cada. A cesta sobe 6%. Pagos R$ 6 de tarifa, o saldo só empata com a cesta. Quanto ele cresceu antes da tarifa?",
+        "goal": "Ponha a alta da cesta e ache a alta do saldo antes da tarifa.",
+        "h": "O preço novo da cesta mais a tarifa é o saldo antes do desconto.",
         "init": [0, 0],
         "bounds": [[0, 6], [0, 7]],
         "visual": {
@@ -3547,7 +3591,7 @@
         "proof": ["A tarifa levou toda a sobra.", "A cesta subiu 12%.", "O saldo não rendeu nada."],
         "evidence": "Antes da tarifa, R$ 112 cobrem uma cesta de R$ 106. Depois, restam R$ 106.",
         "cue": "Faça R$ 112 do saldo menos R$ 106 da cesta. Depois compare com a tarifa.",
-        "forecast": ["Quanto o saldo compra depois da tarifa?", "Mais de uma", "Exatamente uma"],
+        "forecast": ["Bastava crescer 6% para empatar com a cesta?", "Sim", "Não"],
         "training": {
           "q": "Exemplo de treino. Observe o efeito dos preços sobre o que o saldo líquido compra.",
           "init": [1, 0]
@@ -3576,21 +3620,21 @@
         },
         "example": [["flip", 0], ["flip", 1], ["flip", 1]],
         "lines": [
-          "Veja um exemplo separado. A cantina vende suco a R$ 5. Léo tem R$ 12.",
-          "Toquei na frase A para analisar. Ainda não é uma decisão.",
-          "Marquei também a frase B. Para tirar uma marca, toque de novo na frase.",
-          "Desmarquei a B. Agora é a sua vez: leia as frases do seu caso e marque duas."
+          "Um exemplo separado, que não é o seu caso. Debinha ganhou R$ 40 em uma aplicação e pagou R$ 8 de imposto.",
+          "A frase A tem apoio nos dados do exemplo. R$ 40 menos R$ 8 dá R$ 32.",
+          "Marquei a B para conferir. O imposto sai do ganho, não entra.",
+          "Tirei a B. A frase C também tem apoio nos dados. R$ 8 são 20% de R$ 40. Agora é a sua vez, com o seu caso."
         ],
         "ask": "Se a tarifa caísse para R$ 3, qual seria o novo ganho real?",
         "proof": ["9%.", "2,83%.", "3%."],
         "training": {
-          "q": "Exemplo de treino · A cantina vende suco a R$ 5. Léo tem R$ 12.",
+          "q": "Exemplo de treino · Debinha ganhou R$ 40 em uma aplicação e pagou R$ 8 de imposto.",
           "items": [
-            "Dá para comprar dois sucos.",
-            "Sobram R$ 7 depois de um suco.",
-            "Três sucos custam R$ 12."
+            "Do ganho, sobraram R$ 32.",
+            "O ganho final foi de R$ 48.",
+            "O imposto levou 20% do ganho."
           ],
-          "img": "calendar"
+          "img": "graph"
         },
         "speech": [
           "O ganho bruto foi R$ 12.",
@@ -3718,43 +3762,43 @@
       },
       {
         "kind": "review",
-        "q": "R$ 200 hoje equivalem a R$ 242 em dois períodos a 10% compostos por período.",
+        "q": "R$ 200 hoje equivalem a R$ 288 em dois meses, a juros compostos de 20% ao mês. Taxa inventada para facilitar a conta.",
         "goal": "Marque as duas conclusões que os dados sustentam.",
-        "h": "Aplique o fator 1,10 duas vezes. Para voltar, desfaça cada multiplicação.",
+        "h": "Aplique o fator 1,20 duas vezes. Para voltar, desfaça cada multiplicação.",
         "init": [0, 0, 0],
         "bounds": [[0, 1], [0, 1], [0, 1]],
         "visual": {
           "img": "calendar",
           "items": [
-            "Basta subtrair 20% de R$ 242 para voltar a hoje.",
-            "Depois de um período o saldo é R$ 220.",
-            "Voltar duas datas exige dividir por 1,21."
+            "Basta subtrair 40% de R$ 288 para voltar a hoje.",
+            "Depois de um mês, o saldo é R$ 240.",
+            "Voltar dois meses exige dividir por 1,44."
           ]
         },
         "example": [["flip", 0], ["flip", 1], ["flip", 1]],
         "lines": [
-          "Veja um exemplo separado. Uma playlist tem 12 músicas. Nina já ouviu 4.",
-          "Toquei na frase A para analisar. Ainda não é uma decisão.",
-          "Marquei também a frase B. Para tirar uma marca, toque de novo na frase.",
-          "Desmarquei a B. Agora é a sua vez: leia as frases do seu caso e marque duas."
+          "Um exemplo separado, que não é o seu caso. Dedé vai receber R$ 102 em um mês. A taxa de comparação é de 2% ao mês.",
+          "A frase A tem apoio nos dados do exemplo. R$ 100 com 2% viram R$ 102.",
+          "Marquei a B para conferir. Falta tirar os juros de um mês.",
+          "Tirei a B. A frase C também tem apoio nos dados. R$ 101 é mais que R$ 100. Agora é a sua vez, com o seu caso."
         ],
-        "ask": "Que conta leva os R$ 200 de hoje até os R$ 242?",
-        "proof": ["200 vezes 1,10, duas vezes.", "200 mais 20, duas vezes.", "200 vezes 1,20."],
+        "ask": "Que conta leva os R$ 200 de hoje até os R$ 288?",
+        "proof": ["200 vezes 1,20, duas vezes.", "200 mais 40, duas vezes.", "200 vezes 1,40."],
         "training": {
-          "q": "Exemplo de treino · Uma playlist tem 12 músicas. Nina já ouviu 4.",
+          "q": "Exemplo de treino · Dedé vai receber R$ 102 em um mês. A taxa de comparação é de 2% ao mês.",
           "items": [
-            "Faltam 8 músicas.",
-            "Ela ouviu um terço da playlist.",
-            "Ela ouviu metade da playlist."
+            "Hoje, isso vale R$ 100.",
+            "Hoje, isso vale os mesmos R$ 102.",
+            "Receber R$ 101 hoje seria melhor."
           ],
-          "img": "basket"
+          "img": "calendar"
         },
         "speech": [
-          "Basta subtrair 20% de R$ 242 para voltar a hoje.",
-          "Depois de um período o saldo é R$ 220.",
-          "Voltar duas datas exige dividir por 1,21."
+          "Basta subtrair 40% de R$ 288 para voltar a hoje.",
+          "Depois de um mês, o saldo é R$ 240.",
+          "Voltar dois meses exige dividir por 1,44."
         ],
-        "cue": "Cada período multiplica o saldo por 1,10. São dois períodos."
+        "cue": "Cada mês multiplica o saldo por 1,20. São dois meses."
       }
     ]
   },
@@ -3863,17 +3907,21 @@
         },
         "example": [["flip", 0], ["flip", 1], ["flip", 1]],
         "lines": [
-          "Veja um exemplo separado. O ônibus da excursão sai às 7h. A viagem dura 2 horas.",
-          "Toquei na frase A para analisar. Ainda não é uma decisão.",
-          "Marquei também a frase B. Para tirar uma marca, toque de novo na frase.",
-          "Desmarquei a B. Agora é a sua vez: leia as frases do seu caso e marque duas."
+          "Um exemplo separado, que não é o seu caso. Debinha vê um aplicativo grátis por 7 dias. Depois, custa R$ 20 por mês.",
+          "A frase A tem apoio nos dados do exemplo. 11 vezes R$ 20 dá R$ 220.",
+          "Marquei a B para conferir. Só a primeira semana é.",
+          "Tirei a B. A frase C também tem apoio nos dados. A cobrança começa sozinha. Agora é a sua vez, com o seu caso."
         ],
         "ask": "Se a mensalidade de A fosse cobrada só uma vez, como A ficaria em relação a B?",
         "proof": ["R$ 4 mais cara.", "R$ 8 mais cara.", "R$ 8 mais barata."],
         "training": {
-          "q": "Exemplo de treino · O ônibus da excursão sai às 7h. A viagem dura 2 horas.",
-          "items": ["A chegada é às 9h.", "A viagem dura 120 minutos.", "A chegada é às 8h."],
-          "img": "calendar"
+          "q": "Exemplo de treino · Debinha vê um aplicativo grátis por 7 dias. Depois, custa R$ 20 por mês.",
+          "items": [
+            "Onze meses pagos custam R$ 220.",
+            "O aplicativo é de graça.",
+            "Anotar o dia de cancelar evita a cobrança."
+          ],
+          "img": "phone"
         },
         "speech": [
           "A é mais barata por ter etiqueta menor.",
@@ -3946,9 +3994,9 @@
       },
       {
         "kind": "lab",
-        "q": "O enunciado pede os juros. A resposta anotada foi R$ 336, que é o montante. O capital era R$ 300.",
-        "goal": "Reconstrua o saldo separando capital e juros. Sem outros movimentos.",
-        "h": "O saldo final inclui o dinheiro que já existia. Subtraia o capital.",
+        "q": "O enunciado dá os juros, R$ 36, e o montante, R$ 336. Pede o capital. A resposta anotada foi R$ 336. Qual é o capital certo?",
+        "goal": "Ponha os juros e ache o capital que fecha o montante.",
+        "h": "O montante junta o capital e os juros. Separe os dois.",
         "init": [0, 0],
         "bounds": [[0, 6], [0, 10]],
         "visual": {
@@ -3994,7 +4042,7 @@
         ],
         "evidence": "R$ 300 mais R$ 36 resultam em R$ 336.",
         "cue": "R$ 336 já traz dentro os R$ 300 do começo.",
-        "forecast": ["Os juros são maiores que R$ 30?", "Não", "Sim"],
+        "forecast": ["O capital pode ser igual ao montante?", "Pode", "Não pode"],
         "training": {
           "q": "Exemplo de treino. O ganho é só uma parte do saldo. Separe o capital dos juros.",
           "init": [2, 1]
@@ -4018,17 +4066,21 @@
         },
         "example": [["flip", 0], ["flip", 1], ["flip", 1]],
         "lines": [
-          "Veja um exemplo separado. Um pacote de figurinhas custa R$ 4. Davi comprou 3 pacotes.",
-          "Toquei na frase A para analisar. Ainda não é uma decisão.",
-          "Marquei também a frase B. Para tirar uma marca, toque de novo na frase.",
-          "Desmarquei a B. Agora é a sua vez: leia as frases do seu caso e marque duas."
+          "Um exemplo separado, que não é o seu caso. Dedé anotou: capital de R$ 200, saldo de R$ 230 e juros de R$ 230.",
+          "A frase A tem apoio nos dados do exemplo. Ele junta o capital e os juros.",
+          "Marquei a B para conferir. Ele repetiu o saldo no lugar dos juros.",
+          "Tirei a B. A frase C também tem apoio nos dados. R$ 230 menos R$ 200 dá R$ 30. Agora é a sua vez, com o seu caso."
         ],
         "ask": "Se a questão pedisse a taxa de ganho, qual seria a resposta?",
         "proof": ["112%.", "12%.", "36%."],
         "training": {
-          "q": "Exemplo de treino · Um pacote de figurinhas custa R$ 4. Davi comprou 3 pacotes.",
-          "items": ["Ele gastou R$ 12.", "Cada pacote custou R$ 3.", "Com R$ 20, sobrariam R$ 8."],
-          "img": "phone"
+          "q": "Exemplo de treino · Dedé anotou: capital de R$ 200, saldo de R$ 230 e juros de R$ 230.",
+          "items": [
+            "R$ 230 é o saldo inteiro.",
+            "A anotação está certa.",
+            "Os juros são de R$ 30."
+          ],
+          "img": "pencil"
         },
         "speech": [
           "A resposta deve ser em reais.",
@@ -4155,21 +4207,21 @@
         },
         "example": [["flip", 0], ["flip", 1], ["flip", 1]],
         "lines": [
-          "Veja um exemplo separado. A cantina vende suco a R$ 5. Léo tem R$ 12.",
-          "Toquei na frase A para analisar. Ainda não é uma decisão.",
-          "Marquei também a frase B. Para tirar uma marca, toque de novo na frase.",
-          "Desmarquei a B. Agora é a sua vez: leia as frases do seu caso e marque duas."
+          "Um exemplo separado, que não é o seu caso. Debinha leu que o Banco Central fiscaliza tudo o que envolve dinheiro.",
+          "A frase A tem apoio nos dados do exemplo. Esse é o trabalho dele.",
+          "Marquei a B para conferir. Isso é com a Susep.",
+          "Tirei a B. A frase C também tem apoio nos dados. Ela cuida desse mercado. Agora é a sua vez, com o seu caso."
         ],
         "ask": "Quem deve substituir a CVM na linha da fiscalização bancária?",
         "proof": ["Banco Central.", "Copom.", "FGC."],
         "training": {
-          "q": "Exemplo de treino · A cantina vende suco a R$ 5. Léo tem R$ 12.",
+          "q": "Exemplo de treino · Debinha leu que o Banco Central fiscaliza tudo o que envolve dinheiro.",
           "items": [
-            "Dá para comprar dois sucos.",
-            "Sobram R$ 7 depois de um suco.",
-            "Três sucos custam R$ 12."
+            "Ele fiscaliza os bancos.",
+            "Ele fiscaliza também os seguros.",
+            "Ações e fundos são com a CVM."
           ],
-          "img": "dial"
+          "img": "shield"
         },
         "speech": [
           "A indicação da Susep está adequada.",
@@ -4198,7 +4250,7 @@
     "skill": "Distinguir funções e condições: A referência de uma regra",
     "words": [
       "A referência de uma regra",
-      "CDI é a taxa dos empréstimos de um dia entre bancos. IPCA mede a alta dos preços. TR é uma taxa do Banco Central, usada na poupança.",
+      "CDI é a taxa dos empréstimos de um dia entre bancos. IPCA e IGP-M medem a alta dos preços. TR é uma taxa do Banco Central, usada na poupança.",
       "CDI · Juros de referência. IPCA · Inflação ao consumidor. TR · Taxa Referencial",
       "Identifique a referência exata e as datas da regra."
     ],
@@ -4240,50 +4292,50 @@
       },
       {
         "kind": "pair",
-        "q": "Dois informes trazem 6% no ano. Qual referência cada um descreve?",
+        "q": "Um aluguel de R$ 1.000 sobe uma vez por ano. Neste ano, o IPCA foi de 4% e o IGP-M, de 7%. O contrato diz qual índice vale.",
         "goal": "Compare as fichas e decida em cada linha.",
-        "h": "Leia a pergunta de cada linha e confira qual ficha responde a ela.",
+        "h": "Calcule quanto cada índice soma ao aluguel.",
         "init": [-1, -1],
         "bounds": [[-1, 1], [-1, 1]],
         "visual": {
           "cards": [
-            ["bank", "CDI", "Juros de referência"],
-            ["basket", "IPCA", "Inflação ao consumidor"]
+            ["basket", "IPCA", "Alta de 4% no ano"],
+            ["factory", "IGP-M", "Alta de 7% no ano"]
           ],
           "rows": [
-            "Taxa DI acumulada usada na remuneração do depósito.",
-            "Variação do índice de preços ao consumidor calculado pelo IBGE."
+            "O aluguel foi para R$ 1.070. Que índice está no contrato?",
+            "O aluguel foi para R$ 1.040. Que índice está no contrato?"
           ]
         },
         "example": [["set", 0, 0], ["set", 0, 1], ["set", 0, 0]],
         "lines": [
           "Vou testar uma ficha no primeiro caso.",
-          "Coloquei a ficha CDI na primeira linha. Agora vou trocar pela outra.",
-          "Agora está a ficha IPCA. Para trocar, toque na outra ficha.",
-          "Voltei à ficha CDI só para mostrar o gesto. Agora decida você as duas linhas."
+          "Coloquei a ficha IPCA na primeira linha. Agora vou trocar pela outra.",
+          "Agora está a ficha IGP-M. Para trocar, toque na outra ficha.",
+          "Voltei à ficha IPCA só para mostrar o gesto. Agora decida você as duas linhas."
         ],
-        "ask": "Os dois informes trazem 6%. Os indicadores medem a mesma coisa?",
-        "proof": [
-          "Sim. Os dois medem preços.",
-          "Não. Um mede juros e o outro, preços.",
-          "Sim. O número é o mesmo."
+        "ask": "No ano seguinte, o IGP-M fica em 1% e o IPCA, em 5%. Qual contrato sobe menos?",
+        "proof": ["O que usa o IPCA.", "O que usa o IGP-M.", "Os dois sobem igual."],
+        "evidence": "O aluguel foi para R$ 1.070. Que índice está no contrato? → IGP-M. O aluguel foi para R$ 1.040. Que índice está no contrato? → IPCA.",
+        "cue": "Compare os números do ano novo, e não os do ano passado.",
+        "forecast": [
+          "Quem mora de aluguel pode trocar o índice sozinho, todo ano?",
+          "Pode",
+          "Não pode"
         ],
-        "evidence": "Taxa DI acumulada usada na remuneração do depósito. → CDI. Variação do índice de preços ao consumidor calculado pelo IBGE. → IPCA.",
-        "cue": "Veja o que cada um acompanha: os empréstimos entre bancos ou as compras das famílias.",
-        "forecast": ["Qual dos dois sobe quando a comida fica mais cara?", "CDI", "IPCA"],
         "training": {
           "q": "Exemplo de treino. Compare as duas situações.",
           "init": [-1, -1],
           "rows": [
-            "Percentual da taxa DI entre instituições.",
-            "Índice de variação dos preços medidos pelo IBGE."
+            "O aluguel foi para R$ 1.070. Que índice está no contrato?",
+            "O aluguel foi para R$ 1.040. Que índice está no contrato?"
           ]
         },
         "speech": [
-          "CDI. Juros de referência",
-          "IPCA. Inflação ao consumidor",
-          "Taxa DI acumulada usada na remuneração do depósito.",
-          "Variação do índice de preços ao consumidor calculado pelo IBGE."
+          "IPCA. Alta de 4% no ano",
+          "IGP-M. Alta de 7% no ano",
+          "O aluguel foi para R$ 1.070. Que índice está no contrato?",
+          "O aluguel foi para R$ 1.040. Que índice está no contrato?"
         ]
       },
       {
@@ -4303,21 +4355,21 @@
         },
         "example": [["flip", 0], ["flip", 1], ["flip", 1]],
         "lines": [
-          "Veja um exemplo separado. Uma playlist tem 12 músicas. Nina já ouviu 4.",
-          "Toquei na frase A para analisar. Ainda não é uma decisão.",
-          "Marquei também a frase B. Para tirar uma marca, toque de novo na frase.",
-          "Desmarquei a B. Agora é a sua vez: leia as frases do seu caso e marque duas."
+          "Um exemplo separado, que não é o seu caso. Dedé encontrou três siglas em uma ficha: CDI, IPCA e TR.",
+          "A frase A tem apoio nos dados do exemplo. Ele acompanha uma cesta de compras.",
+          "Marquei a B para conferir. Cada uma tem um uso.",
+          "Tirei a B. A frase C também tem apoio nos dados. Ela se soma ao rendimento. Agora é a sua vez, com o seu caso."
         ],
         "ask": "Qual dado procurar para calcular 100% do CDI de um período?",
         "proof": ["O IPCA do período.", "A TR do período.", "A taxa DI do período."],
         "training": {
-          "q": "Exemplo de treino · Uma playlist tem 12 músicas. Nina já ouviu 4.",
+          "q": "Exemplo de treino · Dedé encontrou três siglas em uma ficha: CDI, IPCA e TR.",
           "items": [
-            "Faltam 8 músicas.",
-            "Ela ouviu um terço da playlist.",
-            "Ela ouviu metade da playlist."
+            "O IPCA mede a alta dos preços.",
+            "As três são a mesma taxa.",
+            "A TR aparece na conta da poupança."
           ],
-          "img": "shield"
+          "img": "dial"
         },
         "speech": [
           "A descrição do IPCA faz sentido.",
@@ -4448,17 +4500,21 @@
         },
         "example": [["flip", 0], ["flip", 1], ["flip", 1]],
         "lines": [
-          "Veja um exemplo separado. O ônibus da excursão sai às 7h. A viagem dura 2 horas.",
-          "Toquei na frase A para analisar. Ainda não é uma decisão.",
-          "Marquei também a frase B. Para tirar uma marca, toque de novo na frase.",
-          "Desmarquei a B. Agora é a sua vez: leia as frases do seu caso e marque duas."
+          "Um exemplo separado, que não é o seu caso. Debinha tinha R$ 1.500 na poupança e sacou R$ 500 um dia depois do aniversário.",
+          "A frase A tem apoio nos dados do exemplo. O aniversário foi antes do saque.",
+          "Marquei a B para conferir. O rendimento já tinha entrado.",
+          "Tirei a B. A frase C também tem apoio nos dados. Eles estavam na conta no dia certo. Agora é a sua vez, com o seu caso."
         ],
         "ask": "O que mostra se o saldo que ficou na poupança rendeu?",
         "proof": ["O extrato do dia 9.", "O extrato do dia 10.", "O limite de Pix da conta."],
         "training": {
-          "q": "Exemplo de treino · O ônibus da excursão sai às 7h. A viagem dura 2 horas.",
-          "items": ["A chegada é às 9h.", "A viagem dura 120 minutos.", "A chegada é às 8h."],
-          "img": "dial"
+          "q": "Exemplo de treino · Debinha tinha R$ 1.500 na poupança e sacou R$ 500 um dia depois do aniversário.",
+          "items": [
+            "O dinheiro completou o ciclo.",
+            "O saque cancelou o rendimento.",
+            "Os R$ 500 também renderam."
+          ],
+          "img": "account"
         },
         "speech": [
           "A ausência de crédito no dia 9 prova um erro.",
@@ -4589,17 +4645,21 @@
         },
         "example": [["flip", 0], ["flip", 1], ["flip", 1]],
         "lines": [
-          "Veja um exemplo separado. Um pacote de figurinhas custa R$ 4. Davi comprou 3 pacotes.",
-          "Toquei na frase A para analisar. Ainda não é uma decisão.",
-          "Marquei também a frase B. Para tirar uma marca, toque de novo na frase.",
-          "Desmarquei a B. Agora é a sua vez: leia as frases do seu caso e marque duas."
+          "Um exemplo separado, que não é o seu caso. Dedé quer proteger o dinheiro da alta dos preços por 10 anos.",
+          "A frase A tem apoio nos dados do exemplo. O IPCA mede essa alta.",
+          "Marquei a B para conferir. Ela fica igual, mesmo com preços altos.",
+          "Tirei a B. A frase C também tem apoio nos dados. Nesse caso, vale o preço do dia. Agora é a sua vez, com o seu caso."
         ],
         "ask": "Se a inflação vier maior, com a mesma parte fixa, o que acontece com o valor final de Z em reais?",
         "proof": ["Aumenta.", "Diminui.", "Fica igual."],
         "training": {
-          "q": "Exemplo de treino · Um pacote de figurinhas custa R$ 4. Davi comprou 3 pacotes.",
-          "items": ["Ele gastou R$ 12.", "Cada pacote custou R$ 3.", "Com R$ 20, sobrariam R$ 8."],
-          "img": "account"
+          "q": "Exemplo de treino · Dedé quer proteger o dinheiro da alta dos preços por 10 anos.",
+          "items": [
+            "O título ligado ao IPCA segue os preços.",
+            "A taxa fixa também segue os preços.",
+            "Vender antes do fim pode mudar o resultado."
+          ],
+          "img": "treasury"
         },
         "speech": [
           "X tem taxa nominal prefixada.",
@@ -4712,21 +4772,17 @@
         },
         "example": [["flip", 0], ["flip", 1], ["flip", 1]],
         "lines": [
-          "Veja um exemplo separado. A cantina vende suco a R$ 5. Léo tem R$ 12.",
-          "Toquei na frase A para analisar. Ainda não é uma decisão.",
-          "Marquei também a frase B. Para tirar uma marca, toque de novo na frase.",
-          "Desmarquei a B. Agora é a sua vez: leia as frases do seu caso e marque duas."
+          "Um exemplo separado, que não é o seu caso. Debinha vai receber uma renda todo mês, por 20 anos. Já se passaram 5.",
+          "A frase A tem apoio nos dados do exemplo. 20 menos 5 dá 15.",
+          "Marquei a B para conferir. Essas são as que ela já recebeu.",
+          "Tirei a B. A frase C também tem apoio nos dados. 15 vezes 12 dá 180. Agora é a sua vez, com o seu caso."
         ],
         "ask": "Depois de mais 12 pagamentos em cada série, quantos faltam ao todo?",
         "proof": ["192.", "240.", "180."],
         "training": {
-          "q": "Exemplo de treino · A cantina vende suco a R$ 5. Léo tem R$ 12.",
-          "items": [
-            "Dá para comprar dois sucos.",
-            "Sobram R$ 7 depois de um suco.",
-            "Três sucos custam R$ 12."
-          ],
-          "img": "treasury"
+          "q": "Exemplo de treino · Debinha vai receber uma renda todo mês, por 20 anos. Já se passaram 5.",
+          "items": ["Faltam 15 anos.", "Faltam 60 parcelas.", "Faltam 180 parcelas."],
+          "img": "calendar"
         },
         "speech": ["Restam 12 no Educa+.", "Restam 192 no RendA+.", "As séries terminam juntas."],
         "cue": "O Educa+ chega a 60 pagamentos e acaba. Conte só o que falta no outro."
@@ -4850,10 +4906,10 @@
         },
         "example": [["flip", 0], ["flip", 1], ["flip", 1]],
         "lines": [
-          "Veja um exemplo separado. Uma playlist tem 12 músicas. Nina já ouviu 4.",
-          "Toquei na frase A para analisar. Ainda não é uma decisão.",
-          "Marquei também a frase B. Para tirar uma marca, toque de novo na frase.",
-          "Desmarquei a B. Agora é a sua vez: leia as frases do seu caso e marque duas."
+          "Um exemplo separado, que não é o seu caso. O banco de Dedé não faz transferências das 23h às 6h. Ele precisa pagar às 23h30.",
+          "A frase A tem apoio nos dados do exemplo. Depois disso, o serviço para.",
+          "Marquei a B para conferir. O horário também conta.",
+          "Tirei a B. A frase C também tem apoio nos dados. A pausa termina nessa hora. Agora é a sua vez, com o seu caso."
         ],
         "ask": "Debinha vai pedir o resgate à 1h e pagar à 1h30. O que ainda falta confirmar?",
         "proof": [
@@ -4862,13 +4918,13 @@
           "Se o valor cabe no FGC."
         ],
         "training": {
-          "q": "Exemplo de treino · Uma playlist tem 12 músicas. Nina já ouviu 4.",
+          "q": "Exemplo de treino · O banco de Dedé não faz transferências das 23h às 6h. Ele precisa pagar às 23h30.",
           "items": [
-            "Faltam 8 músicas.",
-            "Ela ouviu um terço da playlist.",
-            "Ela ouviu metade da playlist."
+            "O pagamento precisa sair antes das 23h.",
+            "Ter saldo basta para pagar às 23h30.",
+            "Às 6h, o serviço volta."
           ],
-          "img": "plant"
+          "img": "clock"
         },
         "speech": [
           "O horário cai dentro da pausa.",
@@ -4999,17 +5055,21 @@
         },
         "example": [["flip", 0], ["flip", 1], ["flip", 1]],
         "lines": [
-          "Veja um exemplo separado. O ônibus da excursão sai às 7h. A viagem dura 2 horas.",
-          "Toquei na frase A para analisar. Ainda não é uma decisão.",
-          "Marquei também a frase B. Para tirar uma marca, toque de novo na frase.",
-          "Desmarquei a B. Agora é a sua vez: leia as frases do seu caso e marque duas."
+          "Um exemplo separado, que não é o seu caso. Debinha tem uma LCI. O dinheiro dela ajuda a financiar apartamentos.",
+          "A frase A tem apoio nos dados do exemplo. Ela emprestou dinheiro ao banco.",
+          "Marquei a B para conferir. Uma LCI paga juros, não aluguel.",
+          "Tirei a B. A frase C também tem apoio nos dados. O nome dele está no papel. Agora é a sua vez, com o seu caso."
         ],
         "ask": "Se a meta for depender menos desse banco, basta trocar uma letra pela outra?",
         "proof": ["Não. O banco é o mesmo.", "Sim. O setor é outro.", "Sim. A LCA não tem risco."],
         "training": {
-          "q": "Exemplo de treino · O ônibus da excursão sai às 7h. A viagem dura 2 horas.",
-          "items": ["A chegada é às 9h.", "A viagem dura 120 minutos.", "A chegada é às 8h."],
-          "img": "clock"
+          "q": "Exemplo de treino · Debinha tem uma LCI. O dinheiro dela ajuda a financiar apartamentos.",
+          "items": [
+            "Ela não é dona de nenhum apartamento.",
+            "Ela recebe aluguel todo mês.",
+            "Quem deve a ela é o banco emissor."
+          ],
+          "img": "plant"
         },
         "speech": [
           "O titular da LCI é dono do imóvel.",
@@ -5139,10 +5199,10 @@
         },
         "example": [["flip", 0], ["flip", 1], ["flip", 1]],
         "lines": [
-          "Veja um exemplo separado. Um pacote de figurinhas custa R$ 4. Davi comprou 3 pacotes.",
-          "Toquei na frase A para analisar. Ainda não é uma decisão.",
-          "Marquei também a frase B. Para tirar uma marca, toque de novo na frase.",
-          "Desmarquei a B. Agora é a sua vez: leia as frases do seu caso e marque duas."
+          "Um exemplo separado, que não é o seu caso. Dedé compara um RDB de um banco e um RDC de uma cooperativa.",
+          "A frase A tem apoio nos dados do exemplo. A data de devolver está no papel.",
+          "Marquei a B para conferir. Banco usa o FGC. Cooperativa usa o FGCoop.",
+          "Tirei a B. A frase C também tem apoio nos dados. É o fundo das cooperativas. Agora é a sua vez, com o seu caso."
         ],
         "ask": "O que conferir primeiro para saber a proteção do RDC?",
         "proof": [
@@ -5151,9 +5211,13 @@
           "Se ela participa do FGCoop."
         ],
         "training": {
-          "q": "Exemplo de treino · Um pacote de figurinhas custa R$ 4. Davi comprou 3 pacotes.",
-          "items": ["Ele gastou R$ 12.", "Cada pacote custou R$ 3.", "Com R$ 20, sobrariam R$ 8."],
-          "img": "plant"
+          "q": "Exemplo de treino · Dedé compara um RDB de um banco e um RDC de uma cooperativa.",
+          "items": [
+            "Os dois são depósitos com prazo.",
+            "O mesmo fundo garante os dois.",
+            "Para o RDC, ele consulta o FGCoop."
+          ],
+          "img": "bank"
         },
         "speech": [
           "A taxa igual garante cobertura idêntica.",
@@ -5284,21 +5348,21 @@
         },
         "example": [["flip", 0], ["flip", 1], ["flip", 1]],
         "lines": [
-          "Veja um exemplo separado. A cantina vende suco a R$ 5. Léo tem R$ 12.",
-          "Toquei na frase A para analisar. Ainda não é uma decisão.",
-          "Marquei também a frase B. Para tirar uma marca, toque de novo na frase.",
-          "Desmarquei a B. Agora é a sua vez: leia as frases do seu caso e marque duas."
+          "Um exemplo separado, que não é o seu caso. O avô de Debinha tem R$ 60 mil em um CDB e R$ 30 mil em ações, no mesmo banco.",
+          "A frase A tem apoio nos dados do exemplo. Ele é um depósito.",
+          "Marquei a B para conferir. As ações ficam fora.",
+          "Tirei a B. A frase C também tem apoio nos dados. Quem tem ação corre esse risco. Agora é a sua vez, com o seu caso."
         ],
         "ask": "Se a ação for trocada por outro CDB elegível do mesmo banco, quanto entra na conta da garantia?",
         "proof": ["R$ 20 mil.", "R$ 50 mil.", "R$ 30 mil."],
         "training": {
-          "q": "Exemplo de treino · A cantina vende suco a R$ 5. Léo tem R$ 12.",
+          "q": "Exemplo de treino · O avô de Debinha tem R$ 60 mil em um CDB e R$ 30 mil em ações, no mesmo banco.",
           "items": [
-            "Dá para comprar dois sucos.",
-            "Sobram R$ 7 depois de um suco.",
-            "Três sucos custam R$ 12."
+            "Só o CDB entra na conta do FGC.",
+            "O FGC cobre os R$ 90 mil.",
+            "As ações podem cair sem cobertura."
           ],
-          "img": "bank"
+          "img": "shield"
         },
         "speech": [
           "Apenas R$ 30 mil entram no cálculo da garantia ordinária.",
@@ -5429,10 +5493,10 @@
         },
         "example": [["flip", 0], ["flip", 1], ["flip", 1]],
         "lines": [
-          "Veja um exemplo separado. Uma playlist tem 12 músicas. Nina já ouviu 4.",
-          "Toquei na frase A para analisar. Ainda não é uma decisão.",
-          "Marquei também a frase B. Para tirar uma marca, toque de novo na frase.",
-          "Desmarquei a B. Agora é a sua vez: leia as frases do seu caso e marque duas."
+          "Um exemplo separado, que não é o seu caso. O fundo de Dedé aluga cinco lojas, com o mesmo aluguel, a cinco empresas. Uma saiu.",
+          "A frase A tem apoio nos dados do exemplo. Uma de cinco partes são 20%.",
+          "Marquei a B para conferir. As outras quatro continuam pagando.",
+          "Tirei a B. A frase C também tem apoio nos dados. Com uma só, a renda iria a zero. Agora é a sua vez, com o seu caso."
         ],
         "ask": "O que reduz a dependência dessa empresa?",
         "proof": [
@@ -5441,13 +5505,13 @@
           "Alugar mais galpões a ela."
         ],
         "training": {
-          "q": "Exemplo de treino · Uma playlist tem 12 músicas. Nina já ouviu 4.",
+          "q": "Exemplo de treino · O fundo de Dedé aluga cinco lojas, com o mesmo aluguel, a cinco empresas. Uma saiu.",
           "items": [
-            "Faltam 8 músicas.",
-            "Ela ouviu um terço da playlist.",
-            "Ela ouviu metade da playlist."
+            "O aluguel do fundo caiu 20%.",
+            "O fundo ficou sem renda.",
+            "Ter várias empresas diminuiu o susto."
           ],
-          "img": "globe"
+          "img": "house"
         },
         "speech": [
           "Os galpões compartilham o risco do mesmo locatário.",
@@ -5582,10 +5646,10 @@
         },
         "example": [["flip", 0], ["flip", 1], ["flip", 1]],
         "lines": [
-          "Veja um exemplo separado. O ônibus da excursão sai às 7h. A viagem dura 2 horas.",
-          "Toquei na frase A para analisar. Ainda não é uma decisão.",
-          "Marquei também a frase B. Para tirar uma marca, toque de novo na frase.",
-          "Desmarquei a B. Agora é a sua vez: leia as frases do seu caso e marque duas."
+          "Um exemplo separado, que não é o seu caso. Debinha encontrou um ETF de renda fixa.",
+          "A frase A tem apoio nos dados do exemplo. Quem compra a cota tem um pouco de cada.",
+          "Marquei a B para conferir. Este é feito de títulos de dívida.",
+          "Tirei a B. A frase C também tem apoio nos dados. A sigla não conta tudo. Agora é a sua vez, com o seu caso."
         ],
         "ask": "Como saber se o ETF de ações também tem a empresa do BDR?",
         "proof": [
@@ -5594,9 +5658,13 @@
           "Olhar a carteira do ETF."
         ],
         "training": {
-          "q": "Exemplo de treino · O ônibus da excursão sai às 7h. A viagem dura 2 horas.",
-          "items": ["A chegada é às 9h.", "A viagem dura 120 minutos.", "A chegada é às 8h."],
-          "img": "house"
+          "q": "Exemplo de treino · Debinha encontrou um ETF de renda fixa.",
+          "items": [
+            "Ele reúne vários títulos em uma cota.",
+            "Todo ETF é feito de ações.",
+            "É preciso ler o que há dentro dele."
+          ],
+          "img": "globe"
         },
         "speech": [
           "Os dois ETFs podem reagir de forma diferente.",
@@ -5621,9 +5689,9 @@
     "rounds": [
       {
         "kind": "lab",
-        "q": "Compra por R$ 40, venda por R$ 34 e distribuição de R$ 4. Sem custos.",
-        "goal": "Reconstitua os dois recebimentos e confira o resultado bruto.",
-        "h": "Some a venda e a distribuição. Depois desconte o que foi pago na compra.",
+        "q": "Uma cota foi comprada por R$ 40 e vendida por R$ 34. Mesmo com a distribuição, houve perda de R$ 2. Sem custos. De quanto foi a distribuição?",
+        "goal": "Ponha a venda e ache a distribuição que deixa essa perda.",
+        "h": "A compra menos a perda é tudo o que entrou. Tire dele a venda.",
         "init": [0, 0],
         "bounds": [[0, 6], [0, 10]],
         "visual": {
@@ -5674,9 +5742,9 @@
       },
       {
         "kind": "lab",
-        "q": "Compra por R$ 80, venda por R$ 74 e distribuição de R$ 9. Sem custos.",
-        "goal": "Reconstitua os dois recebimentos e confira o resultado bruto.",
-        "h": "Some a venda e a distribuição. Depois desconte o que foi pago na compra.",
+        "q": "Outra cota, comprada por R$ 80, pagou R$ 9 de distribuição. No fim, o ganho foi de R$ 3. Sem custos. Por quanto ela foi vendida?",
+        "goal": "Ponha a distribuição e ache a venda que dá esse ganho.",
+        "h": "A compra mais o ganho é tudo o que entrou. Tire dele a distribuição.",
         "init": [0, 0],
         "bounds": [[0, 6], [0, 10]],
         "visual": {
@@ -5747,17 +5815,21 @@
         },
         "example": [["flip", 0], ["flip", 1], ["flip", 1]],
         "lines": [
-          "Veja um exemplo separado. Um pacote de figurinhas custa R$ 4. Davi comprou 3 pacotes.",
-          "Toquei na frase A para analisar. Ainda não é uma decisão.",
-          "Marquei também a frase B. Para tirar uma marca, toque de novo na frase.",
-          "Desmarquei a B. Agora é a sua vez: leia as frases do seu caso e marque duas."
+          "Um exemplo separado, que não é o seu caso. A cota que Dedé tem caiu de R$ 60 para R$ 57. No período, ele recebeu R$ 4.",
+          "A frase A tem apoio nos dados do exemplo. R$ 60 menos R$ 57 dá R$ 3.",
+          "Marquei a B para conferir. Falta juntar os R$ 4 recebidos.",
+          "Tirei a B. A frase C também tem apoio nos dados. R$ 57 mais R$ 4 dá R$ 61. Agora é a sua vez, com o seu caso."
         ],
         "ask": "Se a distribuição fosse de R$ 4, qual seria o resultado?",
         "proof": ["Perda de R$ 6.", "Perda de R$ 2.", "Ganho de R$ 2."],
         "training": {
-          "q": "Exemplo de treino · Um pacote de figurinhas custa R$ 4. Davi comprou 3 pacotes.",
-          "items": ["Ele gastou R$ 12.", "Cada pacote custou R$ 3.", "Com R$ 20, sobrariam R$ 8."],
-          "img": "globe"
+          "q": "Exemplo de treino · A cota que Dedé tem caiu de R$ 60 para R$ 57. No período, ele recebeu R$ 4.",
+          "items": [
+            "O preço caiu R$ 3.",
+            "Somando tudo, ele perdeu R$ 3.",
+            "Somando tudo, ele está R$ 1 na frente."
+          ],
+          "img": "graph"
         },
         "speech": [
           "O prejuízo total foi R$ 6.",
@@ -5782,9 +5854,9 @@
     "rounds": [
       {
         "kind": "lab",
-        "q": "Depósito novo, meta Selic fictícia de 8% ao ano. Até 8,5%, use 70% da meta antes de passar para o mês e somar a TR.",
-        "goal": "Ajuste a meta e a fração para descobrir a referência anual.",
-        "h": "Use 0,70 vezes a taxa anual. Essa operação ainda não muda o período.",
+        "q": "Um depósito novo na poupança paga 5,6% ao ano mais a TR, antes de passar para o mês. A meta Selic fictícia é de 8% ao ano. Que porcentagem da meta é essa?",
+        "goal": "Ponha a meta e ache a porcentagem dela que vai para a poupança.",
+        "h": "Divida o que a poupança paga pela meta. O resultado é uma parte de 100.",
         "init": [0, 0],
         "bounds": [[0, 4], [0, 5]],
         "visual": {
@@ -5823,9 +5895,9 @@
       },
       {
         "kind": "lab",
-        "q": "Depósito novo, meta Selic fictícia de 8,5% ao ano. Até 8,5%, use 70% da meta antes de passar para o mês e somar a TR.",
-        "goal": "Ajuste a meta e a fração para descobrir a referência anual.",
-        "h": "Use 0,70 vezes a taxa anual. Essa operação ainda não muda o período.",
+        "q": "Outro depósito novo paga 5,25% ao ano mais a TR, pela regra de 70% da meta. De quanto é a meta Selic fictícia?",
+        "goal": "Ponha a regra de 70% e ache a meta anual.",
+        "h": "O que a poupança paga é só uma parte da meta. Teste metas maiores.",
         "init": [0, 0],
         "bounds": [[0, 4], [0, 5]],
         "visual": {
@@ -5853,9 +5925,9 @@
         ],
         "ask": "E com meta de 8,6% ao ano? Quanto paga a poupança?",
         "proof": ["5,95% ao mês mais TR.", "70% da meta mais TR.", "0,5% ao mês mais TR."],
-        "evidence": "70% de 8,5% dão 5,95% ao ano. Para depósitos novos, a regra muda quando a meta passa de 8,5% ao ano.",
+        "evidence": "70% de 7,5% dão 5,25% ao ano. Para depósitos novos, a regra muda quando a meta passa de 8,5% ao ano.",
         "cue": "8,6% passa de 8,5%. Veja a regra para metas acima do limite.",
-        "forecast": ["Com meta de 8,5%, a regra de 70% ainda vale?", "Não", "Sim"],
+        "forecast": ["A meta é maior que 5,25%?", "Não", "Sim"],
         "training": {
           "q": "Exemplo de treino. Acompanhe a taxa anual antes da conversão para o mês.",
           "init": [0, 2]
@@ -5884,21 +5956,21 @@
         },
         "example": [["flip", 0], ["flip", 1], ["flip", 1]],
         "lines": [
-          "Veja um exemplo separado. A cantina vende suco a R$ 5. Léo tem R$ 12.",
-          "Toquei na frase A para analisar. Ainda não é uma decisão.",
-          "Marquei também a frase B. Para tirar uma marca, toque de novo na frase.",
-          "Desmarquei a B. Agora é a sua vez: leia as frases do seu caso e marque duas."
+          "Um exemplo separado, que não é o seu caso. A meta Selic do exemplo é 10% ao ano. Debinha tem um depósito novo na poupança.",
+          "A frase A tem apoio nos dados do exemplo. É esse limite que muda a regra.",
+          "Marquei a B para conferir. Isso vale com a Selic em 8,5% ou menos.",
+          "Tirei a B. A frase C também tem apoio nos dados. É a regra acima do limite. Agora é a sua vez, com o seu caso."
         ],
         "ask": "Se a meta fosse 9% ao ano, qual adicional se aplicaria no modelo?",
         "proof": ["0,5% ao mês, além da TR.", "6,3% ao mês, além da TR.", "9% ao mês, sem TR."],
         "training": {
-          "q": "Exemplo de treino · A cantina vende suco a R$ 5. Léo tem R$ 12.",
+          "q": "Exemplo de treino · A meta Selic do exemplo é 10% ao ano. Debinha tem um depósito novo na poupança.",
           "items": [
-            "Dá para comprar dois sucos.",
-            "Sobram R$ 7 depois de um suco.",
-            "Três sucos custam R$ 12."
+            "10% está acima de 8,5%.",
+            "O depósito usa 70% da Selic.",
+            "O ganho é de 0,5% ao mês, mais a TR."
           ],
-          "img": "graph"
+          "img": "jar"
         },
         "speech": [
           "A referência adicional anual é 5,6%.",
@@ -5923,9 +5995,9 @@
     "rounds": [
       {
         "kind": "lab",
-        "q": "CDB de R$ 180 mil e RDB de R$ 90 mil elegíveis no mesmo grupo. Teto por pessoa e grupo de R$ 250 mil. Limite global livre.",
-        "goal": "Inclua os dois saldos e confira a parte dentro dos limites.",
-        "h": "Some os créditos de uma pessoa no mesmo grupo de bancos. Aplique o menor dos limites disponíveis.",
+        "q": "Um CDB de R$ 180 mil e um RDB no mesmo grupo de bancos, os dois elegíveis. O teto é de R$ 250 mil por pessoa e grupo, e o limite global está livre. Ficaram R$ 20 mil sem garantia. De quanto é o RDB?",
+        "goal": "Ponha o CDB e ache o RDB que deixa R$ 20 mil de fora.",
+        "h": "O teto do grupo mais a parte sem garantia é a soma dos dois créditos.",
         "init": [0, 0],
         "bounds": [[0, 4], [0, 4]],
         "visual": {
@@ -5959,9 +6031,9 @@
       },
       {
         "kind": "lab",
-        "q": "CDB de R$ 180 mil e RDB de R$ 90 mil elegíveis no mesmo grupo. Teto por pessoa e grupo de R$ 250 mil. Restam R$ 200 mil no limite global.",
-        "goal": "Inclua os dois saldos e confira a parte dentro dos limites.",
-        "h": "Some os créditos de uma pessoa no mesmo grupo de bancos. Aplique o menor dos limites disponíveis.",
+        "q": "Outra pessoa tem um RDB de R$ 120 mil e um CDB no mesmo grupo de bancos, os dois elegíveis. O teto é de R$ 250 mil por grupo, mas só restam R$ 200 mil no limite global. Ficaram R$ 70 mil sem garantia. De quanto é o CDB?",
+        "goal": "Ponha o RDB e ache o CDB que deixa R$ 70 mil de fora.",
+        "h": "Vale o menor dos dois limites. Some a ele a parte sem garantia.",
         "init": [0, 0],
         "bounds": [[0, 4], [0, 4]],
         "visual": {
@@ -5987,10 +6059,10 @@
           "CDB · R$ 150 mil. Dentro dos limites · R$ 200 mil.",
           "RDB · R$ 90 mil. Dentro dos limites · R$ 200 mil. Agora é a sua vez."
         ],
-        "ask": "Os créditos somam R$ 270 mil. O teto do grupo é R$ 250 mil e restam R$ 200 mil no limite global. Quanto fica fora?",
+        "ask": "Se o limite global estivesse livre, quanto dos R$ 270 mil ficaria fora?",
         "proof": ["Nada.", "R$ 70 mil.", "R$ 20 mil."],
         "evidence": "Neste modelo, o limite global do FGC é R$ 1 milhão em quatro anos. R$ 800 mil já foram usados.",
-        "cue": "Vale o menor dos dois limites, R$ 200 mil. Compare com os R$ 270 mil.",
+        "cue": "Sem a trava do limite global, vale só o teto do grupo, de R$ 250 mil.",
         "forecast": ["O limite global restante reduz a cobertura neste caso?", "Sim", "Não"],
         "training": {
           "q": "Exemplo de treino. Veja o que ocorre quando dois créditos do grupo ultrapassam o limite.",
@@ -6015,21 +6087,21 @@
         },
         "example": [["flip", 0], ["flip", 1], ["flip", 1]],
         "lines": [
-          "Veja um exemplo separado. Uma playlist tem 12 músicas. Nina já ouviu 4.",
-          "Toquei na frase A para analisar. Ainda não é uma decisão.",
-          "Marquei também a frase B. Para tirar uma marca, toque de novo na frase.",
-          "Desmarquei a B. Agora é a sua vez: leia as frases do seu caso e marque duas."
+          "Um exemplo separado, que não é o seu caso. A tia de Dedé tem R$ 240 mil em cada um de dois bancos de grupos diferentes. O teto é de R$ 250 mil.",
+          "A frase A tem apoio nos dados do exemplo. R$ 240 mil é menos que R$ 250 mil.",
+          "Marquei a B para conferir. Só se somam depósitos do mesmo grupo.",
+          "Tirei a B. A frase C também tem apoio nos dados. Cada grupo tem o seu teto. Agora é a sua vez, com o seu caso."
         ],
         "ask": "E se os dois bancos fossem de grupos diferentes? Quanto ficaria coberto?",
         "proof": ["R$ 250 mil.", "R$ 180 mil.", "R$ 270 mil."],
         "training": {
-          "q": "Exemplo de treino · Uma playlist tem 12 músicas. Nina já ouviu 4.",
+          "q": "Exemplo de treino · A tia de Dedé tem R$ 240 mil em cada um de dois bancos de grupos diferentes. O teto é de R$ 250 mil.",
           "items": [
-            "Faltam 8 músicas.",
-            "Ela ouviu um terço da playlist.",
-            "Ela ouviu metade da playlist."
+            "Cada valor cabe no teto.",
+            "Os dois valores juntos passam do teto.",
+            "O nome do grupo importa nessa conta."
           ],
-          "img": "jar"
+          "img": "shield"
         },
         "speech": [
           "Os créditos somam R$ 270 mil.",
@@ -6176,17 +6248,21 @@
         },
         "example": [["flip", 0], ["flip", 1], ["flip", 1]],
         "lines": [
-          "Veja um exemplo separado. O ônibus da excursão sai às 7h. A viagem dura 2 horas.",
-          "Toquei na frase A para analisar. Ainda não é uma decisão.",
-          "Marquei também a frase B. Para tirar uma marca, toque de novo na frase.",
-          "Desmarquei a B. Agora é a sua vez: leia as frases do seu caso e marque duas."
+          "Um exemplo separado, que não é o seu caso. Debinha tem R$ 100 e quer R$ 400 em 6 meses.",
+          "A frase A tem apoio nos dados do exemplo. R$ 400 menos R$ 100 dá R$ 300.",
+          "Marquei a B para conferir. 6 vezes R$ 40 dá só R$ 240.",
+          "Tirei a B. A frase C também tem apoio nos dados. 6 vezes R$ 50 dá R$ 300. Agora é a sua vez, com o seu caso."
         ],
         "ask": "Se o prazo cair para seis meses, qual é o menor depósito mensal igual que chega à meta?",
         "proof": ["R$ 165.", "R$ 166,67.", "R$ 166,66."],
         "training": {
-          "q": "Exemplo de treino · O ônibus da excursão sai às 7h. A viagem dura 2 horas.",
-          "items": ["A chegada é às 9h.", "A viagem dura 120 minutos.", "A chegada é às 8h."],
-          "img": "graph"
+          "q": "Exemplo de treino · Debinha tem R$ 100 e quer R$ 400 em 6 meses.",
+          "items": [
+            "Faltam R$ 300.",
+            "Guardar R$ 40 por mês basta.",
+            "Guardar R$ 50 por mês basta."
+          ],
+          "img": "jar"
         },
         "speech": [
           "Faltam R$ 1.000.",
@@ -6211,8 +6287,8 @@
     "rounds": [
       {
         "kind": "lab",
-        "q": "Simule R$ 1.000 a 1% ao mês por 6 meses, com juros compostos. Sem novos depósitos.",
-        "goal": "Ajuste a taxa e o prazo. Compare as bases de dois meses seguidos.",
+        "q": "R$ 1.000 rendem 1% ao mês, com juros compostos. Sem novos depósitos. Em quantos meses os juros passam de R$ 60 pela primeira vez?",
+        "goal": "Ponha a taxa e avance os meses até os juros passarem do valor pedido.",
         "h": "Avance um mês por vez. A cada virada, o saldo anterior passa a ser a base.",
         "init": [0, 0],
         "bounds": [[0, 5], [0, 10]],
@@ -6237,9 +6313,9 @@
         "example": [["inc", 1, 1], ["inc", 0, 1], ["inc", 0, -1]],
         "lines": [
           "Veja os valores deste teste. Montante · R$ 1.005.",
-          "Meses · 2. Montante · R$ 1.010,02.",
+          "Meses · 2. Montante · R$ 1.010,03.",
           "Taxa mensal · 1%. Montante · R$ 1.020,10.",
-          "Taxa mensal · 0,5%. Montante · R$ 1.010,02. Agora é a sua vez."
+          "Taxa mensal · 0,5%. Montante · R$ 1.010,03. Agora é a sua vez."
         ],
         "training": {
           "q": "Exemplo de treino. Observe a base e o ganho a cada virada de mês.",
@@ -6254,9 +6330,9 @@
       },
       {
         "kind": "lab",
-        "q": "Simule R$ 1.500 a 1,5% ao mês por 9 meses, com juros compostos. Sem novos depósitos.",
-        "goal": "Ajuste a taxa e o prazo. Compare as bases de dois meses seguidos.",
-        "h": "Avance um mês por vez. A cada virada, o saldo anterior passa a ser a base.",
+        "q": "R$ 1.500 viraram R$ 1.757,49 em 8 meses, com juros compostos. Sem novos depósitos. Que taxa mensal faz isso?",
+        "goal": "Ponha os meses e ache a taxa que leva ao saldo final.",
+        "h": "Teste uma taxa e olhe o saldo do último mês. Suba ou desça a taxa até chegar nele.",
         "init": [0, 0],
         "bounds": [[0, 5], [0, 10]],
         "visual": {
@@ -6284,12 +6360,12 @@
           "Taxa mensal · 1%. Montante · R$ 1.530,15.",
           "Taxa mensal · 0,5%. Montante · R$ 1.515,04. Agora é a sua vez."
         ],
-        "ask": "A taxa é de 1,5% nos dois primeiros meses. Por que o segundo rende mais?",
+        "ask": "A taxa é de 2% nos dois primeiros meses. Por que o segundo rende mais?",
         "proof": ["A taxa aumentou.", "Houve um depósito.", "O saldo ficou maior."],
-        "evidence": "O primeiro mês rende R$ 22,50. O segundo começa com R$ 1.522,50.",
+        "evidence": "O primeiro mês rende R$ 30. O segundo começa com R$ 1.530.",
         "cue": "Veja sobre que valor a taxa é calculada em cada mês.",
         "forecast": [
-          "Com 1,5% sobre o saldo atualizado, o ganho mensal fica constante?",
+          "Com a mesma taxa todo mês, o ganho em reais fica constante?",
           "Fica constante",
           "Cresce"
         ],
@@ -6321,10 +6397,10 @@
         },
         "example": [["flip", 0], ["flip", 1], ["flip", 1]],
         "lines": [
-          "Veja um exemplo separado. Um pacote de figurinhas custa R$ 4. Davi comprou 3 pacotes.",
-          "Toquei na frase A para analisar. Ainda não é uma decisão.",
-          "Marquei também a frase B. Para tirar uma marca, toque de novo na frase.",
-          "Desmarquei a B. Agora é a sua vez: leia as frases do seu caso e marque duas."
+          "Um exemplo separado, que não é o seu caso. Dedé deve R$ 1.000 a 3% ao mês, em juros compostos, e não pagou nada.",
+          "A frase A tem apoio nos dados do exemplo. 3% de R$ 1.000 são R$ 30.",
+          "Marquei a B para conferir. São 3% de R$ 1.030, ou R$ 30,90.",
+          "Tirei a B. A frase C também tem apoio nos dados. O juro que ficou também cobra juro. Agora é a sua vez, com o seu caso."
         ],
         "ask": "O que faria o total ser R$ 1.060, com a mesma taxa e o mesmo prazo?",
         "proof": [
@@ -6333,9 +6409,13 @@
           "Depositar mais R$ 10 no começo."
         ],
         "training": {
-          "q": "Exemplo de treino · Um pacote de figurinhas custa R$ 4. Davi comprou 3 pacotes.",
-          "items": ["Ele gastou R$ 12.", "Cada pacote custou R$ 3.", "Com R$ 20, sobrariam R$ 8."],
-          "img": "jar"
+          "q": "Exemplo de treino · Dedé deve R$ 1.000 a 3% ao mês, em juros compostos, e não pagou nada.",
+          "items": [
+            "Em um mês, a dívida vai a R$ 1.030.",
+            "No segundo mês, os juros também são de R$ 30.",
+            "A dívida cresce mais a cada mês."
+          ],
+          "img": "graph"
         },
         "speech": [
           "O saldo final é exatamente R$ 1.060.",
@@ -6360,9 +6440,9 @@
     "rounds": [
       {
         "kind": "lab",
-        "q": "Por 6 meses, o saldo cresce 1% ao mês e os preços, 0,5% ao mês. Taxas compostas, sem custos.",
-        "goal": "Ajuste o prazo e a inflação mensal. Compare os dois fatores acumulados.",
-        "h": "Ajuste os dois dados do enunciado e observe os fatores acumulados na tela.",
+        "q": "O saldo cresce 1% ao mês por 6 meses e, no fim, compra cerca de 3% a mais que no começo. De quanto é a inflação mensal? Taxas compostas, sem custos.",
+        "goal": "Ponha os meses e ache a inflação que deixa cerca de 3% de ganho real.",
+        "h": "Quanto maior a inflação, menor o ganho real. Teste valores abaixo de 1%.",
         "init": [0, 0],
         "bounds": [[0, 10], [0, 7]],
         "visual": {
@@ -6402,9 +6482,9 @@
       },
       {
         "kind": "lab",
-        "q": "Por 9 meses, o saldo cresce 1,5% ao mês e os preços, 0,75% ao mês. Taxas compostas, sem custos.",
-        "goal": "Ajuste o prazo e a inflação mensal. Compare os dois fatores acumulados.",
-        "h": "Ajuste os dois dados do enunciado e observe os fatores acumulados na tela.",
+        "q": "O saldo cresce 1,5% ao mês e os preços, 0,75% ao mês. Em quantos meses o ganho real passa de 6,5% pela primeira vez? Taxas compostas, sem custos.",
+        "goal": "Ponha a inflação e avance os meses até o ganho real passar de 6,5%.",
+        "h": "Avance um mês por vez e olhe só o ganho real.",
         "init": [0, 0],
         "bounds": [[0, 10], [0, 7]],
         "visual": {
@@ -6472,21 +6552,21 @@
         },
         "example": [["flip", 0], ["flip", 1], ["flip", 1]],
         "lines": [
-          "Veja um exemplo separado. A cantina vende suco a R$ 5. Léo tem R$ 12.",
-          "Toquei na frase A para analisar. Ainda não é uma decisão.",
-          "Marquei também a frase B. Para tirar uma marca, toque de novo na frase.",
-          "Desmarquei a B. Agora é a sua vez: leia as frases do seu caso e marque duas."
+          "Um exemplo separado, que não é o seu caso. Debinha ganhou 6% em uma aplicação. Os preços também subiram 6%.",
+          "A frase A tem apoio nos dados do exemplo. Os dois subiram igual.",
+          "Marquei a B para conferir. A alta dos preços levou esse ganho.",
+          "Tirei a B. A frase C também tem apoio nos dados. Ganho real é o que passa da inflação. Agora é a sua vez, com o seu caso."
         ],
         "ask": "Se os dois subissem 10%, qual seria o ganho real?",
         "proof": ["10%.", "1%.", "0%."],
         "training": {
-          "q": "Exemplo de treino · A cantina vende suco a R$ 5. Léo tem R$ 12.",
+          "q": "Exemplo de treino · Debinha ganhou 6% em uma aplicação. Os preços também subiram 6%.",
           "items": [
-            "Dá para comprar dois sucos.",
-            "Sobram R$ 7 depois de um suco.",
-            "Três sucos custam R$ 12."
+            "O dinheiro dela compra o mesmo.",
+            "Ela compra 6% a mais.",
+            "O ganho real foi zero."
           ],
-          "img": "graph"
+          "img": "basket"
         },
         "speech": [
           "O ganho real é de exatamente 5%.",
@@ -6511,9 +6591,9 @@
     "rounds": [
       {
         "kind": "lab",
-        "q": "O dinheiro fica disponível no fim do mês 6. A conta vence no fim do mês 4. Considere crédito imediato após a carência.",
-        "goal": "Posicione a liberação e o vencimento na linha do tempo.",
-        "h": "O mês de liberação precisa ser anterior ou igual ao de uso. A data não elimina o risco de perda.",
+        "q": "A conta vence no fim do mês 4. O dinheiro aplicado só fica disponível 2 meses depois. Em que mês ele é liberado? Considere crédito imediato após a carência.",
+        "goal": "Ponha o vencimento e ache o mês da liberação.",
+        "h": "Conte 2 meses depois do vencimento.",
         "init": [0, 0],
         "bounds": [[0, 11], [0, 11]],
         "visual": {
@@ -6547,9 +6627,9 @@
       },
       {
         "kind": "lab",
-        "q": "O dinheiro fica disponível no fim do mês 8. A conta vence no fim do mês 9. Considere crédito imediato após a carência.",
-        "goal": "Posicione a liberação e o vencimento na linha do tempo.",
-        "h": "O mês de liberação precisa ser anterior ou igual ao de uso. A data não elimina o risco de perda.",
+        "q": "O dinheiro aplicado fica disponível no fim do mês 8, um mês antes do vencimento da conta. Em que mês ela vence? Considere crédito imediato após a carência.",
+        "goal": "Ponha a liberação e ache o mês do vencimento.",
+        "h": "Se a liberação vem antes, o vencimento fica mais à frente na linha do tempo.",
         "init": [0, 0],
         "bounds": [[0, 11], [0, 11]],
         "visual": {
@@ -6583,7 +6663,7 @@
         ],
         "evidence": "A liberação tem um mês de folga.",
         "cue": "A folga fala do calendário. Veja se ela diz algo sobre quem deve pagar.",
-        "forecast": ["A liberação do mês 8 atende ao fim do mês 9?", "Não", "Sim"],
+        "forecast": ["O dinheiro chega a tempo do pagamento?", "Não", "Sim"],
         "training": {
           "q": "Exemplo de treino. Compare a data de liberação e a data da conta.",
           "init": [2, 2]
@@ -6607,21 +6687,21 @@
         },
         "example": [["flip", 0], ["flip", 1], ["flip", 1]],
         "lines": [
-          "Veja um exemplo separado. Uma playlist tem 12 músicas. Nina já ouviu 4.",
-          "Toquei na frase A para analisar. Ainda não é uma decisão.",
-          "Marquei também a frase B. Para tirar uma marca, toque de novo na frase.",
-          "Desmarquei a B. Agora é a sua vez: leia as frases do seu caso e marque duas."
+          "Um exemplo separado, que não é o seu caso. O dinheiro de Dedé libera no dia 15. A matrícula vence no dia 12.",
+          "A frase A tem apoio nos dados do exemplo. 15 menos 12 dá 3.",
+          "Marquei a B para conferir. A data também precisa servir.",
+          "Tirei a B. A frase C também tem apoio nos dados. Assim o prazo fica depois do dia 15. Agora é a sua vez, com o seu caso."
         ],
         "ask": "Se a liberação atrasar dois meses, quando o dinheiro chega?",
         "proof": ["No dia da conta.", "Um mês depois da conta.", "Um mês antes da conta."],
         "training": {
-          "q": "Exemplo de treino · Uma playlist tem 12 músicas. Nina já ouviu 4.",
+          "q": "Exemplo de treino · O dinheiro de Dedé libera no dia 15. A matrícula vence no dia 12.",
           "items": [
-            "Faltam 8 músicas.",
-            "Ela ouviu um terço da playlist.",
-            "Ela ouviu metade da playlist."
+            "O dinheiro chega 3 dias depois.",
+            "O valor basta, então o plano funciona.",
+            "Vale pedir outra data para a matrícula."
           ],
-          "img": "basket"
+          "img": "clock"
         },
         "speech": [
           "A liberação atende à data no modelo.",
@@ -6748,17 +6828,17 @@
         },
         "example": [["flip", 0], ["flip", 1], ["flip", 1]],
         "lines": [
-          "Veja um exemplo separado. O ônibus da excursão sai às 7h. A viagem dura 2 horas.",
-          "Toquei na frase A para analisar. Ainda não é uma decisão.",
-          "Marquei também a frase B. Para tirar uma marca, toque de novo na frase.",
-          "Desmarquei a B. Agora é a sua vez: leia as frases do seu caso e marque duas."
+          "Um exemplo separado, que não é o seu caso. Debinha precisa de 900 g de farinha. O pacote tem 400 g e custa R$ 3.",
+          "A frase A tem apoio nos dados do exemplo. 3 vezes 400 dá 1.200 g.",
+          "Marquei a B para conferir. 2 vezes 400 dá só 800 g.",
+          "Tirei a B. A frase C também tem apoio nos dados. 1.200 menos 900 dá 300. Agora é a sua vez, com o seu caso."
         ],
         "ask": "Com perda de 10% em cada pacote, quantos seriam necessários?",
         "proof": ["Quatro pacotes.", "Três pacotes.", "Dois pacotes."],
         "training": {
-          "q": "Exemplo de treino · O ônibus da excursão sai às 7h. A viagem dura 2 horas.",
-          "items": ["A chegada é às 9h.", "A viagem dura 120 minutos.", "A chegada é às 8h."],
-          "img": "clock"
+          "q": "Exemplo de treino · Debinha precisa de 900 g de farinha. O pacote tem 400 g e custa R$ 3.",
+          "items": ["São precisos três pacotes.", "Dois pacotes bastam.", "Sobram 300 g."],
+          "img": "market"
         },
         "speech": [
           "Três pacotes entregam 2.250 g.",
@@ -6783,9 +6863,9 @@
     "rounds": [
       {
         "kind": "lab",
-        "q": "Uma ação passou de R$ 1.000 para R$ 1.100. Não houve dividendos, impostos ou tarifas.",
-        "goal": "Reproduza os preços e relacione o ganho ao valor inicial.",
-        "h": "Use a variação em reais dividida pelo preço de compra, depois multiplique por 100.",
+        "q": "Uma ação foi comprada por R$ 1.000 e rendeu 10%. Não houve dividendos, impostos ou tarifas. Por quanto foi vendida?",
+        "goal": "Ponha o preço de compra e ache o preço final.",
+        "h": "O ganho é uma parte do preço de compra. Some os dois.",
         "init": [0, 0],
         "bounds": [[0, 5], [0, 7]],
         "visual": {
@@ -6833,9 +6913,9 @@
       },
       {
         "kind": "lab",
-        "q": "Uma ação passou de R$ 1.500 para R$ 1.800. Não houve dividendos, impostos ou tarifas.",
-        "goal": "Reproduza os preços e relacione o ganho ao valor inicial.",
-        "h": "Use a variação em reais dividida pelo preço de compra, depois multiplique por 100.",
+        "q": "Outra ação foi vendida por R$ 1.800, com ganho de 20% sobre o preço de compra. Não houve dividendos, impostos ou tarifas. Quanto ela custou?",
+        "goal": "Ponha o preço final e ache o preço de compra.",
+        "h": "Teste um preço de compra e veja a taxa do ganho.",
         "init": [0, 0],
         "bounds": [[0, 5], [0, 7]],
         "visual": {
@@ -6874,7 +6954,7 @@
         "proof": ["15%.", "30%.", "20%."],
         "evidence": "O retorno foi 20% sobre R$ 1.500.",
         "cue": "Divida os R$ 300 de ganho por R$ 1.000.",
-        "forecast": ["Para ganhar R$ 300 sobre R$ 1.500, a alta deve passar de 15%?", "Sim", "Não"],
+        "forecast": ["O ganho é 20% do preço de venda?", "Sim", "Não"],
         "training": {
           "q": "Exemplo de treino. Mude o preço de compra e veja como a base afeta o retorno.",
           "init": [0, 1]
@@ -6903,17 +6983,21 @@
         },
         "example": [["flip", 0], ["flip", 1], ["flip", 1]],
         "lines": [
-          "Veja um exemplo separado. Um pacote de figurinhas custa R$ 4. Davi comprou 3 pacotes.",
-          "Toquei na frase A para analisar. Ainda não é uma decisão.",
-          "Marquei também a frase B. Para tirar uma marca, toque de novo na frase.",
-          "Desmarquei a B. Agora é a sua vez: leia as frases do seu caso e marque duas."
+          "Um exemplo separado, que não é o seu caso. A cota que Dedé acompanha caiu de R$ 100 para R$ 80.",
+          "A frase A tem apoio nos dados do exemplo. R$ 20 são 20% de R$ 100.",
+          "Marquei a B para conferir. 20% de R$ 80 são só R$ 16.",
+          "Tirei a B. A frase C também tem apoio nos dados. 25% de R$ 80 são R$ 20. Agora é a sua vez, com o seu caso."
         ],
         "ask": "Qual alta recuperaria os R$ 300 sobre a nova base?",
         "proof": ["20%.", "30%.", "25%."],
         "training": {
-          "q": "Exemplo de treino · Um pacote de figurinhas custa R$ 4. Davi comprou 3 pacotes.",
-          "items": ["Ele gastou R$ 12.", "Cada pacote custou R$ 3.", "Com R$ 20, sobrariam R$ 8."],
-          "img": "market"
+          "q": "Exemplo de treino · A cota que Dedé acompanha caiu de R$ 100 para R$ 80.",
+          "items": [
+            "A queda foi de 20%.",
+            "Uma alta de 20% traz os R$ 100 de volta.",
+            "Para voltar, precisa subir 25%."
+          ],
+          "img": "graph"
         },
         "speech": [
           "A perda é de R$ 300.",

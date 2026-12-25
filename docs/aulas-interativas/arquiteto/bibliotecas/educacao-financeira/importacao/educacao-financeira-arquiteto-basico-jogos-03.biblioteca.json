@@ -272,7 +272,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Um Pix de R$ 28 saiu da conta de Jo. Localize os três elementos no extrato.",
+        "startingInstructions": "Antes do dinheiro, as pessoas trocavam uma coisa pela outra. Depois, até o sal serviu para pagar. Ligue cada problema à forma que o resolveu.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -316,9 +316,9 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um Pix de R$ 28 saiu da conta de Jo. Localize os três elementos no extrato.",
+                    "prompt": "Antes do dinheiro, as pessoas trocavam uma coisa pela outra. Depois, até o sal serviu para pagar. Ligue cada problema à forma que o resolveu.",
                     "hints": [
-                      "Leia um bilhete de cada vez e pergunte do que ele fala. Depois procure a ficha com essa descrição."
+                      "Veja o que atrapalhava em cada época. A forma nova precisa resolver esse problema."
                     ],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_arquiteto", "game": 2, "round": 1 },
@@ -327,7 +327,7 @@
                       "accepted": [[0, 1, 2]],
                       "reason": -1,
                       "explanation": "As três pistas têm explicação.",
-                      "lesson": "Saldo · Valor disponível. Pix · Meio de pagamento. Instituição · Oferece a conta."
+                      "lesson": "Moeda de metal · Dura muitos anos. Cédula · Papel leve de carregar. Pix · Pagamento à distância."
                     }
                   }
                 },
@@ -349,7 +349,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Jo tinha R$ 100 e Iara, R$ 10. Jo transferiu R$ 28 para Iara, sem tarifa.",
+                    "prompt": "Dedé tinha R$ 100 e Debinha, R$ 10. Dedé transferiu R$ 28 para Debinha, sem tarifa.",
                     "hints": ["Leia a pergunta de cada linha e confira qual ficha responde a ela."],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_arquiteto", "game": 2, "round": 2 },
@@ -360,7 +360,7 @@
                       "accepted": [[0, 1]],
                       "reason": 2,
                       "explanation": "Você diferenciou os dois casos.",
-                      "lesson": "Jo: R$ 72 mais R$ 8 dá R$ 80. Iara: R$ 38 menos R$ 8 dá R$ 30. O total dos dois continua R$ 110."
+                      "lesson": "Dedé: R$ 72 mais R$ 8 dá R$ 80. Debinha: R$ 38 menos R$ 8 dá R$ 30. O total dos dois continua R$ 110."
                     }
                   }
                 },
@@ -2004,7 +2004,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "R$ 200 a juros compostos de 10% ao mês, sem depósitos nem custos. O saldo vira a nova base.",
+        "startingInstructions": "R$ 200 a juros compostos de 10% ao mês, sem depósitos nem custos. O saldo vira a nova base. Taxa inventada: na vida real, quem promete ganho de 10% ao mês costuma ser golpe.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -2048,7 +2048,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "R$ 200 a juros compostos de 10% ao mês, sem depósitos nem custos. O saldo vira a nova base.",
+                    "prompt": "R$ 200 a juros compostos de 10% ao mês, sem depósitos nem custos. O saldo vira a nova base. Taxa inventada: na vida real, quem promete ganho de 10% ao mês costuma ser golpe.",
                     "hints": [
                       "A cada mês, calcule 10% sobre o saldo mais recente. Compare o juro mensal, sem somar os meses."
                     ],
@@ -2081,7 +2081,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "R$ 200 a juros compostos de 10% ao mês, sem depósitos nem custos. O saldo vira a nova base.",
+                    "prompt": "R$ 200 a juros compostos de 10% ao mês, sem depósitos nem custos. O saldo vira a nova base. Taxa inventada para facilitar a conta.",
                     "hints": [
                       "A cada mês, calcule 10% sobre o saldo mais recente. Compare o juro mensal, sem somar os meses."
                     ],
@@ -2116,7 +2116,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma simulação parte de R$ 200 com juros compostos de 10% ao mês, sem custos.",
+                    "prompt": "Uma simulação parte de R$ 200 com juros compostos de 10% ao mês, sem custos. Taxa inventada para facilitar a conta.",
                     "hints": [
                       "A base é o saldo do período anterior, incluindo os juros acumulados."
                     ],
@@ -2999,7 +2999,7 @@
                       "accepted": [[1, 1, 0]],
                       "reason": 0,
                       "explanation": "Você usou evidências para justificar sua decisão.",
-                      "lesson": "Não. Falta saber quem recebeu a renda. Os R$ 80 medem o que a padaria vendeu. Para conhecer a distribuição, é preciso ver quanto ficou com cada família. O PIB também não mostra isso."
+                      "lesson": "Não. Ele só soma o valor produzido. Crescer com responsabilidade pede olhar outros números junto: a água, as contas do governo e a vida das pessoas."
                     }
                   }
                 },
@@ -3635,7 +3635,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O prefixado de Bia prevê R$ 250 no vencimento. Hoje a melhor oferta de compra é R$ 231.",
+                    "prompt": "O prefixado de Debinha prevê R$ 250 no vencimento. Hoje a melhor oferta de compra é R$ 231.",
                     "hints": [
                       "A taxa contratada até o vencimento não fixa o preço de saída antecipada."
                     ],
@@ -4038,14 +4038,14 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Ana guarda R$ 30 em um envelope. Bia deposita R$ 30 na poupança.",
+                    "prompt": "Debinha guarda R$ 30 em um envelope. Dedé deposita R$ 30 na poupança.",
                     "hints": ["Leia a pergunta de cada linha e confira qual ficha responde a ela."],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_arquiteto", "game": 19, "round": 2 },
                     "solution": {
                       "mechanic": "fin_arquiteto",
-                      "detail": "As duas deixaram dinheiro para depois. Só Bia usou a caderneta.",
-                      "prediction": "As duas",
+                      "detail": "Os dois deixaram dinheiro para depois. Só Dedé usou a caderneta.",
+                      "prediction": "Os dois",
                       "accepted": [[1, 0]],
                       "reason": 0,
                       "explanation": "Você diferenciou os dois casos.",
@@ -4718,7 +4718,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Rita tem R$ 170 mil e R$ 140 mil elegíveis no mesmo grupo de bancos. Teto ordinário de R$ 250 mil.",
+                    "prompt": "Debinha tem R$ 170 mil e R$ 140 mil elegíveis no mesmo grupo de bancos. Teto ordinário de R$ 250 mil.",
                     "hints": [
                       "Agrupe créditos por titular e grupo de bancos antes de aplicar os limites."
                     ],
@@ -5038,7 +5038,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "A turma acompanha o mercado. Identifique o papel de cada item da notícia.",
+        "startingInstructions": "A turma monta a linha do tempo da bolsa. Em 1890, São Paulo ganhou a sua primeira. Ligue cada acontecimento ao ano.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -5082,9 +5082,9 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A turma acompanha o mercado. Identifique o papel de cada item da notícia.",
+                    "prompt": "A turma monta a linha do tempo da bolsa. Em 1890, São Paulo ganhou a sua primeira. Ligue cada acontecimento ao ano.",
                     "hints": [
-                      "Leia um bilhete de cada vez e pergunte do que ele fala. Depois procure a ficha com essa descrição."
+                      "Procure a pista de tempo: um imperador, a junção de duas ou o nome que se usa agora."
                     ],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_arquiteto", "game": 24, "round": 1 },
@@ -5093,7 +5093,7 @@
                       "accepted": [[0, 1, 2]],
                       "reason": -1,
                       "explanation": "As três pistas têm explicação.",
-                      "lesson": "B3 · Infraestrutura. Ibovespa · Índice. ETF · Fundo."
+                      "lesson": "1851 · Começo no Brasil. 2008 · Duas viram uma. 2017 · Bolsa de hoje."
                     }
                   }
                 },
@@ -5474,7 +5474,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Compare R$ 200 hoje com uma proposta para daqui a um mês. Taxa composta de 5% ao mês, sem custos.",
+        "startingInstructions": "Compare R$ 200 hoje com uma proposta para daqui a um mês. Taxa composta de 5% ao mês, sem custos. Taxa inventada para facilitar a conta.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -5518,7 +5518,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Compare R$ 200 hoje com uma proposta para daqui a um mês. Taxa composta de 5% ao mês, sem custos.",
+                    "prompt": "Compare R$ 200 hoje com uma proposta para daqui a um mês. Taxa composta de 5% ao mês, sem custos. Taxa inventada para facilitar a conta.",
                     "hints": ["Atualize os R$ 200 multiplicando por 1,05 para cada mês."],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_arquiteto", "game": 26, "round": 1 },
@@ -5549,7 +5549,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Compare R$ 200 hoje com uma proposta para daqui a dois meses. Taxa composta de 5% ao mês, sem custos.",
+                    "prompt": "Compare R$ 200 hoje com uma proposta para daqui a dois meses. Taxa composta de 5% ao mês, sem custos. Taxa inventada para facilitar a conta.",
                     "hints": ["Atualize os R$ 200 multiplicando por 1,05 para cada mês."],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_arquiteto", "game": 26, "round": 2 },
@@ -5582,7 +5582,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um projeto compara R$ 200 hoje com R$ 220 em um mês. A referência é 10% ao mês, sem risco ou custos.",
+                    "prompt": "Um projeto compara R$ 200 hoje com R$ 220 em um mês. A referência é 10% ao mês, sem risco ou custos. Taxa inventada para facilitar a conta.",
                     "hints": [
                       "Leve os fluxos a uma data comum com a mesma regra antes de comparar."
                     ],
@@ -6843,7 +6843,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma ficha mostra a regra do IPCA+ de Davi. A outra, o preço para vender antes do fim.",
+                    "prompt": "Uma ficha mostra a regra do IPCA+ de Dedé. A outra, o preço para vender antes do fim.",
                     "hints": ["Leia a pergunta de cada linha e confira qual ficha responde a ela."],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_arquiteto", "game": 32, "round": 2 },
@@ -7416,7 +7416,7 @@
           "Pergunte o que mudou e confira a resposta na tela."
         ],
         "professionalGuidance": [
-          "Distinguir funções e condições: LCI e LCA",
+          "Distinguir LCI e LCA e comparar uma aplicação isenta com outra que paga imposto.",
           "Observe como o estudante testa, compara e explica a mudança. Ele pode apontar, falar ou mostrar na tela."
         ],
         "variants": [
@@ -7467,7 +7467,7 @@
                   }
                 },
                 "learning": {
-                  "skillKey": "Distinguir funções e condições: LCI e LCA",
+                  "skillKey": "Distinguir LCI e LCA e comparar uma aplicação isenta com outra que paga imposto.",
                   "problemFamilyKey": "olitef-arquiteto-basico-autoral-distincao-07",
                   "purpose": "guided-practice",
                   "domain": "olitef",
@@ -7500,7 +7500,7 @@
                   }
                 },
                 "learning": {
-                  "skillKey": "Distinguir funções e condições: LCI e LCA",
+                  "skillKey": "Distinguir LCI e LCA e comparar uma aplicação isenta com outra que paga imposto.",
                   "problemFamilyKey": "olitef-arquiteto-basico-autoral-distincao-07",
                   "purpose": "independent-practice",
                   "domain": "olitef",
@@ -7517,21 +7517,21 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma LCI fala do setor imobiliário. Uma LCA fala do agronegócio. As duas aparecem no aplicativo do banco.",
-                    "hints": ["Saiba a partir de quando pode pedir o dinheiro e quando ele chega."],
+                    "prompt": "Um CDB rendeu R$ 60 e paga 20% de imposto sobre o ganho. Uma LCI rendeu R$ 50 e é isenta: não paga esse imposto.",
+                    "hints": ["Primeiro tire o imposto do ganho do CDB. Depois compare com a LCI."],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_arquiteto", "game": 35, "round": 3 },
                     "solution": {
                       "mechanic": "fin_arquiteto",
-                      "accepted": [[0, 1, 1]],
-                      "reason": 0,
+                      "accepted": [[1, 0, 1]],
+                      "reason": 2,
                       "explanation": "Você usou evidências para justificar sua decisão.",
-                      "lesson": "Carência e prazo para receber. Carência é o tempo em que o dinheiro fica preso. Com a viagem mais cedo, ela precisa terminar antes da nova data."
+                      "lesson": "R$ 62,50. 20% de R$ 62,50 são R$ 12,50. Tirando o imposto, sobram R$ 50, o mesmo que a LCI."
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "Distinguir funções e condições: LCI e LCA",
+                  "skillKey": "Distinguir LCI e LCA e comparar uma aplicação isenta com outra que paga imposto.",
                   "problemFamilyKey": "olitef-arquiteto-basico-autoral-distincao-07",
                   "purpose": "independent-practice",
                   "domain": "olitef",
@@ -7620,7 +7620,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "A feira de ciências vai explicar o que cada instituição oferece. Monte as legendas.",
+        "startingInstructions": "A feira de ciências explica três instituições que não são bancos. Ligue cada descrição à ficha.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -7664,10 +7664,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A feira de ciências vai explicar o que cada instituição oferece. Monte as legendas.",
-                    "hints": [
-                      "Leia um bilhete de cada vez e pergunte do que ele fala. Depois procure a ficha com essa descrição."
-                    ],
+                    "prompt": "A feira de ciências explica três instituições que não são bancos. Ligue cada descrição à ficha.",
+                    "hints": ["Pergunte quem empresta, quem é dono e quando o dinheiro sai."],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_arquiteto", "game": 36, "round": 1 },
                     "solution": {
@@ -7675,7 +7673,7 @@
                       "accepted": [[0, 1, 2]],
                       "reason": -1,
                       "explanation": "As três pistas têm explicação.",
-                      "lesson": "RDB · Depósito bancário. RDC · Depósito cooperativo. Ação · Participação."
+                      "lesson": "Cooperativa · Clientes são donos. Financeira · Empréstimo sem ser banco. Consórcio · Grupo que espera a vez."
                     }
                   }
                 },
@@ -10213,7 +10211,7 @@
           "Pergunte o que mudou e confira a resposta na tela."
         ],
         "professionalGuidance": [
-          "Uma dívida e uma participação criam relações diferentes; resultado não é promessa.",
+          "Distinguir dívida e participação e dividir o dinheiro para reduzir a perda quando uma empresa vai mal.",
           "Observe como o estudante testa, compara e explica a mudança. Ele pode apontar, falar ou mostrar na tela."
         ],
         "variants": [
@@ -10264,7 +10262,7 @@
                   }
                 },
                 "learning": {
-                  "skillKey": "Uma dívida e uma participação criam relações diferentes; resultado não é promessa.",
+                  "skillKey": "Distinguir dívida e participação e dividir o dinheiro para reduzir a perda quando uma empresa vai mal.",
                   "problemFamilyKey": "olitef-arquiteto-basico-experiencia-contratos",
                   "purpose": "guided-practice",
                   "domain": "olitef",
@@ -10281,23 +10279,23 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um banco associado emite CDB elegível e uma empresa emite debênture comum. Ambos projetam 10%.",
-                    "hints": ["Leia a pergunta de cada linha e confira qual ficha responde a ela."],
+                    "prompt": "Dedé põe R$ 1.000 em ações de uma empresa só. Debinha põe R$ 250 em cada uma de quatro empresas. Uma empresa que os dois têm cai 40%.",
+                    "hints": ["Calcule 40% só da parte que está na empresa que caiu."],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_arquiteto", "game": 48, "round": 2 },
                     "solution": {
                       "mechanic": "fin_arquiteto",
-                      "detail": "Para avaliar a segurança, investigue o emissor, a cobertura, os limites e o prazo.",
-                      "prediction": "A projeção",
+                      "detail": "A perda fica menor quando só uma empresa vai mal. Mas o preço das outras também pode cair.",
+                      "prediction": "Não acaba",
                       "accepted": [[1, 0]],
                       "reason": 1,
                       "explanation": "Você diferenciou os dois casos.",
-                      "lesson": "Estar dentro do limite não adianta o resgate. Se o dinheiro sair depois da data, a garantia não resolve."
+                      "lesson": "40% de R$ 250 são R$ 100. Quatro partes perdem R$ 400. Diversificar só ajuda quando as empresas não caem pelo mesmo motivo."
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "Uma dívida e uma participação criam relações diferentes; resultado não é promessa.",
+                  "skillKey": "Distinguir dívida e participação e dividir o dinheiro para reduzir a perda quando uma empresa vai mal.",
                   "problemFamilyKey": "olitef-arquiteto-basico-experiencia-contratos",
                   "purpose": "independent-practice",
                   "domain": "olitef",
@@ -10330,7 +10328,7 @@
                   }
                 },
                 "learning": {
-                  "skillKey": "Uma dívida e uma participação criam relações diferentes; resultado não é promessa.",
+                  "skillKey": "Distinguir dívida e participação e dividir o dinheiro para reduzir a perda quando uma empresa vai mal.",
                   "problemFamilyKey": "olitef-arquiteto-basico-experiencia-contratos",
                   "purpose": "independent-practice",
                   "domain": "olitef",

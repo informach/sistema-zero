@@ -288,7 +288,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Juliana fez a primeira aplicação depois do emprego com carteira assinada. Ligue cada bilhete à ficha.",
+        "startingInstructions": "Helena fez a primeira aplicação depois do emprego com carteira assinada. Ligue cada bilhete à ficha.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -334,7 +334,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Juliana fez a primeira aplicação depois do emprego com carteira assinada. Ligue cada bilhete à ficha.",
+                    "prompt": "Helena fez a primeira aplicação depois do emprego com carteira assinada. Ligue cada bilhete à ficha.",
                     "hints": [
                       "Leia um bilhete de cada vez e pergunte do que ele fala. Depois procure a ficha com essa descrição."
                     ],
@@ -372,7 +372,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Quem pode mudar a taxa da aplicação de Juliana e quem pode mudar a meta de juros do país?",
+                    "prompt": "Quem pode mudar a taxa da aplicação de Helena e quem pode mudar a meta de juros do país?",
                     "hints": ["Leia a pergunta de cada linha e confira qual ficha responde a ela."],
                     "kind": "faisca_game",
                     "config": {
@@ -410,7 +410,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O banco de Juliana baixou a taxa do CDB para novos clientes. Na mesma semana, o Copom manteve a meta Selic.",
+                    "prompt": "O banco de Helena baixou a taxa do CDB para novos clientes. Na mesma semana, o Copom manteve a meta Selic.",
                     "hints": ["Veja quem publicou cada informação."],
                     "kind": "faisca_game",
                     "config": {
@@ -756,7 +756,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Na conta conjunta de Helena e Júlio há R$ 7.600, com R$ 3.800 já comprometidos com aluguel e condomínio. A geladeira nova custa R$ 3.825.",
+        "startingInstructions": "Na conta conjunta de Helena e Júlio há R$ 7.600, e uma parte já está comprometida com aluguel e condomínio. Uma geladeira de R$ 3.825 deixaria o saldo R$ 25 negativo. Quanto já estava comprometido?",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -802,8 +802,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na conta conjunta de Helena e Júlio há R$ 7.600, com R$ 3.800 já comprometidos com aluguel e condomínio. A geladeira nova custa R$ 3.825.",
-                    "hints": ["Desconte os compromissos antes da compra."],
+                    "prompt": "Na conta conjunta de Helena e Júlio há R$ 7.600, e uma parte já está comprometida com aluguel e condomínio. Uma geladeira de R$ 3.825 deixaria o saldo R$ 25 negativo. Quanto já estava comprometido?",
+                    "hints": [
+                      "Tire a compra do saldo da conta. Veja quanto mais precisa sair para o saldo ficar negativo assim."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_realizador",
@@ -816,7 +818,7 @@
                       "accepted": [[3, 3]],
                       "reason": -1,
                       "explanation": "Montagem conferida.",
-                      "lesson": "Só há R$ 3.800 livres. Para R$ 3.825, faltam R$ 25."
+                      "lesson": "R$ 7.600 menos R$ 3.825 dá R$ 3.775. Para ficar R$ 25 negativo, já havia R$ 3.800 comprometidos."
                     }
                   }
                 },
@@ -838,8 +840,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "No mês seguinte, a conta do casal tem R$ 7.700, com R$ 3.850 já comprometidos com aluguel e condomínio. O sofá novo custa R$ 3.900.",
-                    "hints": ["Desconte os compromissos antes da compra."],
+                    "prompt": "No mês seguinte, a conta do casal tem R$ 7.700, com R$ 3.850 já comprometidos. O sofá novo deixaria a conta R$ 50 negativa. Quanto custa o sofá?",
+                    "hints": [
+                      "Ache primeiro o dinheiro livre. O preço passa dele no tanto que falta."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_realizador",
@@ -849,12 +853,12 @@
                     },
                     "solution": {
                       "mechanic": "fin_realizador",
-                      "detail": "Sobram R$ 3.850 livres. Depois da compra de R$ 3.900, faltam R$ 50.",
-                      "prediction": "Negativo",
+                      "detail": "Há R$ 3.850 livres. O sofá passa disso em R$ 50.",
+                      "prediction": "Sim",
                       "accepted": [[4, 5]],
-                      "reason": 0,
+                      "reason": 1,
                       "explanation": "Montagem conferida.",
-                      "lesson": "R$ 3.900 menos R$ 390 dá R$ 3.510. R$ 3.850 menos R$ 3.510 dá R$ 340. Agora a compra cabe sem tocar no dinheiro reservado."
+                      "lesson": "8% de R$ 50 são R$ 4. R$ 50 mais R$ 4 dá R$ 54. O cheque especial entra sozinho quando o dinheiro acaba, e é um dos empréstimos mais caros."
                     }
                   }
                 },
@@ -987,7 +991,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Um pneu do carro de Júlio furou sem conserto. Um pneu custa R$ 280 e o par sai por R$ 552. Só um tem uso.",
+        "startingInstructions": "Um pneu do carro de Júlio furou sem conserto. Um pneu custa R$ 280. No par, cada um sai por R$ 276. Só um tem uso. Quanto custa o par?",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -1033,8 +1037,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um pneu do carro de Júlio furou sem conserto. Um pneu custa R$ 280 e o par sai por R$ 552. Só um tem uso.",
-                    "hints": ["Compare o preço por peça e o valor que sai do caixa."],
+                    "prompt": "Um pneu do carro de Júlio furou sem conserto. Um pneu custa R$ 280. No par, cada um sai por R$ 276. Só um tem uso. Quanto custa o par?",
+                    "hints": ["O preço por peça vale duas vezes no par."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_realizador",
@@ -1047,7 +1051,7 @@
                       "accepted": [[2, 2]],
                       "reason": -1,
                       "explanation": "Montagem conferida.",
-                      "lesson": "O pacote cobra R$ 276 por peça. Pagar R$ 280 por uma gasta menos."
+                      "lesson": "Duas vezes R$ 276 dá R$ 552. Quem só usa um gasta menos pagando R$ 280."
                     }
                   }
                 },
@@ -1069,8 +1073,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Em outra loja, o pneu custa R$ 320 e o par sai por R$ 632. Júlio continua precisando de um só.",
-                    "hints": ["Compare o preço por peça e o valor que sai do caixa."],
+                    "prompt": "Em outra loja, o par de pneus custa R$ 632. São R$ 312 a mais do que levar um só, e só um tem uso. Quanto custa um pneu?",
+                    "hints": ["Tire do par o que ele custa a mais."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_realizador",
@@ -1447,7 +1451,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "No almoxarifado da empresa, duas coleções de uniformes têm 80 e 160 peças. Separe metade de cada uma.",
+        "startingInstructions": "No almoxarifado da empresa, duas coleções de uniformes têm 80 e 160 peças. Saíram 40 peças de A e 80 de B. Que porcentagem saiu de cada uma?",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -1493,10 +1497,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "No almoxarifado da empresa, duas coleções de uniformes têm 80 e 160 peças. Separe metade de cada uma.",
-                    "hints": [
-                      "Metade é 50% nas duas coleções. Uma metade sai de 80 peças e a outra, de 160."
-                    ],
+                    "prompt": "No almoxarifado da empresa, duas coleções de uniformes têm 80 e 160 peças. Saíram 40 peças de A e 80 de B. Que porcentagem saiu de cada uma?",
+                    "hints": ["Compare 40 com 80. Depois compare 80 com 160."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_realizador",
@@ -1509,7 +1511,7 @@
                       "accepted": [[2, 2]],
                       "reason": -1,
                       "explanation": "Montagem conferida.",
-                      "lesson": "As metades são 40 e 80. A base de B é o dobro."
+                      "lesson": "40 é metade de 80, e 80 é metade de 160. A porcentagem é a mesma, mas B mandou o dobro de peças."
                     }
                   }
                 },
@@ -1531,9 +1533,9 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O almoxarifado recebeu mais uniformes: as coleções têm agora 120 e 240 peças. Separe metade de cada uma.",
+                    "prompt": "O almoxarifado recebeu mais uniformes: as coleções têm agora 120 e 240 peças. Separe metade de A e o mesmo número de peças de B. Que porcentagem é cada parte?",
                     "hints": [
-                      "Metade é 50% nas duas coleções. Uma metade sai de 120 peças e a outra, de 240."
+                      "Ache quantas peças são metade de A. Depois veja que parte de 240 elas são."
                     ],
                     "kind": "faisca_game",
                     "config": {
@@ -1544,12 +1546,12 @@
                     },
                     "solution": {
                       "mechanic": "fin_realizador",
-                      "detail": "Metade de 120 são 60. Metade de 240 são 120.",
+                      "detail": "Metade de 120 são 60. De 240, 60 peças são um quarto.",
                       "prediction": "Não",
-                      "accepted": [[2, 2]],
+                      "accepted": [[2, 1]],
                       "reason": 0,
                       "explanation": "Montagem conferida.",
-                      "lesson": "50% de 120 são 60. 25% de 240 são 60. Quando o total dobra, a porcentagem cai pela metade."
+                      "lesson": "90 de 120 são 75%. 90 de 240 são 37,5%. O total de B é o dobro, então a porcentagem é a metade."
                     }
                   }
                 },
@@ -1682,7 +1684,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "O preço de uma geladeira de R$ 2.500 sobe 20% e depois cai 20%. Sem outros movimentos.",
+        "startingInstructions": "O preço de uma geladeira de R$ 2.500 sobe 20%. Depois cai e termina em R$ 2.400. De quanto por cento foi a queda?",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -1728,10 +1730,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O preço de uma geladeira de R$ 2.500 sobe 20% e depois cai 20%. Sem outros movimentos.",
-                    "hints": [
-                      "Ponha a alta de 20%. A queda conta sobre os R$ 3.000 de depois da alta, não sobre os R$ 2.500."
-                    ],
+                    "prompt": "O preço de uma geladeira de R$ 2.500 sobe 20%. Depois cai e termina em R$ 2.400. De quanto por cento foi a queda?",
+                    "hints": ["Ache o preço depois da alta. A queda se compara com ele."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_realizador",
@@ -1744,7 +1744,7 @@
                       "accepted": [[5, 5]],
                       "reason": -1,
                       "explanation": "Montagem conferida.",
-                      "lesson": "O preço sobe a R$ 3.000 e cai R$ 600. Termina em R$ 2.400."
+                      "lesson": "O preço foi a R$ 3.000 e perdeu R$ 600. Isso é 20% de R$ 3.000."
                     }
                   }
                 },
@@ -1766,10 +1766,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O orçamento da reforma do banheiro de Helena, de R$ 5.000, sobe 20% e depois cai 20%. Sem outros movimentos.",
-                    "hints": [
-                      "Ponha a alta de 20%. A queda conta sobre os R$ 6.000 de depois da alta, não sobre os R$ 5.000."
-                    ],
+                    "prompt": "O orçamento da reforma do banheiro de Helena foi de R$ 5.000 a R$ 6.000 e depois caiu para R$ 4.800. De quanto por cento foram a alta e a queda?",
+                    "hints": ["Compare cada mudança com o preço de onde ela partiu."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_realizador",
@@ -1779,8 +1777,8 @@
                     },
                     "solution": {
                       "mechanic": "fin_realizador",
-                      "detail": "A queda de 20% incide sobre R$ 6.000 e tira R$ 1.200. A alta só somou R$ 1.000.",
-                      "prediction": "Não",
+                      "detail": "A alta foi de R$ 1.000 sobre R$ 5.000. A queda foi de R$ 1.200 sobre R$ 6.000. As duas são 20%.",
+                      "prediction": "Sim",
                       "accepted": [[5, 5]],
                       "reason": 2,
                       "explanation": "Montagem conferida.",
@@ -2622,7 +2620,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Depois do imposto, a aplicação de Helena rendeu 10% no ano, e os preços subiram 5% no mesmo período.",
+        "startingInstructions": "Os preços subiram 5% no ano. O ganho real da aplicação de Helena, o que ela compra a mais, ficou em cerca de 4,76%. Quanto por cento a aplicação cresceu, já sem o imposto?",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -2668,10 +2666,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Depois do imposto, a aplicação de Helena rendeu 10% no ano, e os preços subiram 5% no mesmo período.",
-                    "hints": [
-                      "Ajuste as duas taxas do enunciado e compare o ganho real com a diferença em pontos percentuais."
-                    ],
+                    "prompt": "Os preços subiram 5% no ano. O ganho real da aplicação de Helena, o que ela compra a mais, ficou em cerca de 4,76%. Quanto por cento a aplicação cresceu, já sem o imposto?",
+                    "hints": ["Uma cesta de R$ 100 foi a R$ 105. Teste saldos e compare com ela."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_realizador",
@@ -2684,7 +2680,7 @@
                       "accepted": [[2, 3]],
                       "reason": -1,
                       "explanation": "Montagem conferida.",
-                      "lesson": "O poder de compra cresceu cerca de 4,76%."
+                      "lesson": "R$ 110 dividido por R$ 105 dá cerca de 1,0476. O poder de compra cresceu 4,76%, e não 5%."
                     }
                   }
                 },
@@ -2706,9 +2702,9 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "No ano seguinte, a aplicação de Helena rendeu 12% líquidos e os preços subiram 6% no mesmo período.",
+                    "prompt": "No ano seguinte, os preços sobem 5%. Para a aplicação de Helena comprar 4% a mais, quanto por cento ela precisa render, já sem o imposto?",
                     "hints": [
-                      "Ajuste as duas taxas do enunciado e compare o ganho real com a diferença em pontos percentuais."
+                      "Uma cesta de R$ 100 vai a R$ 105. O dinheiro precisa comprar essa cesta e mais 4% dela."
                     ],
                     "kind": "faisca_game",
                     "config": {
@@ -2719,12 +2715,12 @@
                     },
                     "solution": {
                       "mechanic": "fin_realizador",
-                      "detail": "A diferença de 6 pontos compara com a cesta antiga, de R$ 100. A cesta agora custa R$ 106.",
-                      "prediction": "Não",
-                      "accepted": [[3, 4]],
-                      "reason": 1,
+                      "detail": "5 mais 4 dá 9. Mas os 4% contam sobre a cesta nova, que está mais cara.",
+                      "prediction": "Sim",
+                      "accepted": [[2, 3]],
+                      "reason": 0,
                       "explanation": "Montagem conferida.",
-                      "lesson": "R$ 6 dividido por R$ 106 dá cerca de 0,0566, ou seja, 5,66%. A cesta que o dinheiro compra agora não custa mais R$ 100."
+                      "lesson": "4% de R$ 105 são R$ 4,20. R$ 105 mais R$ 4,20 dá R$ 109,20, ou seja, 9,2% a mais que os R$ 100."
                     }
                   }
                 },
@@ -2941,8 +2937,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A taxa básica e o preço do empréstimo de Júlio precisam andar juntos?",
-                    "hints": ["Leia a pergunta de cada linha e confira qual ficha responde a ela."],
+                    "prompt": "Júlio vai pegar R$ 6.000 emprestados a 2% ao mês e pagar em 5 meses. O banco oferece dois planos.",
+                    "hints": ["No plano que abate sempre o mesmo valor, os juros caem todo mês."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_realizador",
@@ -2952,12 +2948,12 @@
                     },
                     "solution": {
                       "mechanic": "fin_realizador",
-                      "detail": "No caso, a Selic ficou em 11,25%, e a taxa do empréstimo subiu.",
-                      "prediction": "Pode mudar",
+                      "detail": "A dívida diminui a cada mês, e os juros diminuem junto. A parte que abate a dívida é que cresce.",
+                      "prediction": "Não",
                       "accepted": [[1, 0]],
                       "reason": 0,
                       "explanation": "Você diferenciou os dois casos.",
-                      "lesson": "O banco parte da taxa do país e inclui o risco de não receber, os custos e o lucro. Por isso cada cliente pode ter uma taxa."
+                      "lesson": "Plano A: R$ 6.000 mais R$ 360 dá R$ 6.360. Plano B: 5 vezes R$ 1.272,95 dá R$ 6.364,75. Quem abate a dívida mais cedo paga menos juros. No contrato, eles se chamam SAC e Price."
                     }
                   }
                 },
@@ -3090,7 +3086,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "A costureira Dalva vendia 100 peças a R$ 40. Agora vende 100 peças a R$ 48.",
+        "startingInstructions": "Helena costura para fora e vendia 100 peças a R$ 40. Agora vende as mesmas 100 e recebe R$ 4.800. Qual é o preço novo de cada peça?",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -3136,8 +3132,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A costureira Dalva vendia 100 peças a R$ 40. Agora vende 100 peças a R$ 48.",
-                    "hints": ["Receita é preço vezes quantidade. Observe qual fator mudou."],
+                    "prompt": "Helena costura para fora e vendia 100 peças a R$ 40. Agora vende as mesmas 100 e recebe R$ 4.800. Qual é o preço novo de cada peça?",
+                    "hints": ["Receita é o preço vezes a quantidade. Desfaça essa conta."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_realizador",
@@ -3150,7 +3146,7 @@
                       "accepted": [[4, 3]],
                       "reason": -1,
                       "explanation": "Montagem conferida.",
-                      "lesson": "Com o mesmo volume, subir o preço já aumenta a receita."
+                      "lesson": "R$ 4.800 dividido por 100 dá R$ 48. O preço subiu 20%. Com a mesma quantidade, a receita também subiu 20%."
                     }
                   }
                 },
@@ -3172,8 +3168,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Com o reajuste, Dalva passou de 100 peças a R$ 40 para 90 peças a R$ 48.",
-                    "hints": ["Receita é preço vezes quantidade. Observe qual fator mudou."],
+                    "prompt": "Helena mudou o preço de R$ 40 para R$ 48 e passou a receber R$ 4.320. Antes, vendia 100 peças. Quantas vende agora?",
+                    "hints": [
+                      "Receita é o preço vezes a quantidade. Desfaça essa conta com o preço novo."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_realizador",
@@ -3210,7 +3208,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Gilberto faz fretes como MEI. Subiu o preço do frete em 15% e fez o mesmo número de viagens. O faturamento era R$ 4.000 por mês.",
+                    "prompt": "Júlio faz fretes como MEI. Subiu o preço do frete em 15% e fez o mesmo número de viagens. O faturamento era R$ 4.000 por mês.",
                     "hints": [
                       "Leve as duas mudanças ao faturamento do começo, uma depois da outra."
                     ],
@@ -3556,7 +3554,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Cláudia revisa o que deu errado nas aplicações do ano. Ligue cada bilhete à ficha.",
+        "startingInstructions": "Helena revisa o que deu errado nas aplicações do ano. Ligue cada bilhete à ficha.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -3602,7 +3600,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Cláudia revisa o que deu errado nas aplicações do ano. Ligue cada bilhete à ficha.",
+                    "prompt": "Helena revisa o que deu errado nas aplicações do ano. Ligue cada bilhete à ficha.",
                     "hints": [
                       "Leia um bilhete de cada vez e pergunte do que ele fala. Depois procure a ficha com essa descrição."
                     ],
@@ -3640,7 +3638,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Que risco apareceu em cada aplicação de Cláudia?",
+                    "prompt": "Que risco apareceu em cada aplicação de Helena?",
                     "hints": ["Leia a pergunta de cada linha e confira qual ficha responde a ela."],
                     "kind": "faisca_game",
                     "config": {
@@ -3678,7 +3676,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A empresa paga os juros em dia. O título de Cláudia caiu de R$ 5.000 para R$ 4.650 na tela da corretora.",
+                    "prompt": "A empresa paga os juros em dia. O título de Helena caiu de R$ 5.000 para R$ 4.650 na tela da corretora.",
                     "hints": [
                       "Separe a parcela que deixou de ser paga do preço que aparece na tela."
                     ],
@@ -4024,7 +4022,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Júlio guardou R$ 5.000 de reserva num CDB. Simule 100% do CDI com CDI de 10% no período, sem custos.",
+        "startingInstructions": "Júlio guardou R$ 5.000 num CDB que paga 100% do CDI. No período, rendeu R$ 500, sem custos. De quanto foi o CDI?",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -4070,8 +4068,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Júlio guardou R$ 5.000 de reserva num CDB. Simule 100% do CDI com CDI de 10% no período, sem custos.",
-                    "hints": ["100% do CDI é o próprio CDI. Calcule 10% de R$ 5.000."],
+                    "prompt": "Júlio guardou R$ 5.000 num CDB que paga 100% do CDI. No período, rendeu R$ 500, sem custos. De quanto foi o CDI?",
+                    "hints": ["Veja que parte de R$ 5.000 são R$ 500."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_realizador",
@@ -4084,7 +4082,7 @@
                       "accepted": [[2, 5]],
                       "reason": -1,
                       "explanation": "Montagem conferida.",
-                      "lesson": "A regra permite simular. O CDI futuro ainda pode mudar."
+                      "lesson": "R$ 500 são 10% de R$ 5.000. Quem paga 100% do CDI rende a mesma taxa dele, 10%."
                     }
                   }
                 },
@@ -4106,8 +4104,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Júlio achou outro CDB para os R$ 5.000. Simule 110% do CDI com CDI de 8% no período, sem custos.",
-                    "hints": ["Multiplique 8% por 1,10. Depois aplique o resultado aos R$ 5.000."],
+                    "prompt": "Júlio pôs outros R$ 5.000 num CDB diferente, que rendeu R$ 440 no período, sem custos. O CDI do período foi de 8%. Quantos por cento do CDI o contrato paga?",
+                    "hints": [
+                      "Ache que parte de R$ 5.000 são R$ 440. Depois compare essa taxa com 8%."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_realizador",
@@ -4117,12 +4117,12 @@
                     },
                     "solution": {
                       "mechanic": "fin_realizador",
-                      "detail": "110% de 8% são 8,8%. É mais que 8%.",
+                      "detail": "8,8% passa dos 8% do CDI. O contrato paga 110% dele.",
                       "prediction": "Sim",
                       "accepted": [[3, 4]],
                       "reason": 1,
                       "explanation": "Montagem conferida.",
-                      "lesson": "110% de 8% são 8,8%. Esse ganho de R$ 440 só vale com CDI de 8%. A regra não muda, mas o CDI pode mudar."
+                      "lesson": "20% de 110 são 22. 110 menos 22 dá 88. O CDB deixa 88% do CDI, menos que os 90% da LCI."
                     }
                   }
                 },
@@ -4958,7 +4958,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Com a venda de um terreno, Júlio ficou com R$ 180 mil e R$ 120 mil elegíveis no mesmo grupo de bancos. Teto de R$ 250 mil por grupo e folga no global.",
+        "startingInstructions": "Com a venda de um terreno, Júlio pôs R$ 180 mil no produto A. Quanto, no máximo, ele ainda pode pôr no B, do mesmo grupo de bancos, com tudo garantido? O FGC garante até R$ 250 mil por grupo.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -5004,9 +5004,9 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Com a venda de um terreno, Júlio ficou com R$ 180 mil e R$ 120 mil elegíveis no mesmo grupo de bancos. Teto de R$ 250 mil por grupo e folga no global.",
+                    "prompt": "Com a venda de um terreno, Júlio pôs R$ 180 mil no produto A. Quanto, no máximo, ele ainda pode pôr no B, do mesmo grupo de bancos, com tudo garantido? O FGC garante até R$ 250 mil por grupo.",
                     "hints": [
-                      "Some os créditos de um mesmo grupo. Só então aplique o limite por titular."
+                      "O teto é um só para os dois produtos. Veja quanto falta para chegar a ele."
                     ],
                     "kind": "faisca_game",
                     "config": {
@@ -5017,10 +5017,10 @@
                     },
                     "solution": {
                       "mechanic": "fin_realizador",
-                      "accepted": [[4, 2]],
+                      "accepted": [[4, 1]],
                       "reason": -1,
                       "explanation": "Montagem conferida.",
-                      "lesson": "O nome dos produtos não cria limites separados."
+                      "lesson": "R$ 250 mil menos R$ 180 mil dá R$ 70 mil. Os dois produtos dividem um teto só."
                     }
                   }
                 },
@@ -5042,10 +5042,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Júlio reorganizou os depósitos: R$ 150 mil e R$ 150 mil elegíveis, ainda no mesmo grupo de bancos. Teto de R$ 250 mil por grupo e folga no global.",
-                    "hints": [
-                      "Some os créditos de um mesmo grupo. Só então aplique o limite por titular."
-                    ],
+                    "prompt": "Júlio reorganizou e ficou com dois produtos com o mesmo saldo, no mesmo grupo de bancos. Juntos, eles passam R$ 50 mil do teto de R$ 250 mil do FGC. Quanto há em cada um?",
+                    "hints": ["Some o teto com o que passou. Depois divida em duas partes iguais."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_realizador",
@@ -5191,7 +5189,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Uma cota de fundo imobiliário de Júlio distribuiu R$ 24. Simule compra por R$ 400 e venda por R$ 400, sem custos.",
+        "startingInstructions": "Uma cota de fundo imobiliário de Júlio custou R$ 400 e distribuiu R$ 24. Depois da venda, o ganho total foi de R$ 24, sem custos. Por quanto ela foi vendida?",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -5237,8 +5235,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma cota de fundo imobiliário de Júlio distribuiu R$ 24. Simule compra por R$ 400 e venda por R$ 400, sem custos.",
-                    "hints": ["Some venda e distribuição. Subtraia o valor da compra."],
+                    "prompt": "Uma cota de fundo imobiliário de Júlio custou R$ 400 e distribuiu R$ 24. Depois da venda, o ganho total foi de R$ 24, sem custos. Por quanto ela foi vendida?",
+                    "hints": [
+                      "Tire o repasse do ganho. O que sobra vem da diferença entre a venda e a compra."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_realizador",
@@ -5251,7 +5251,7 @@
                       "accepted": [[2, 5]],
                       "reason": -1,
                       "explanation": "Montagem conferida.",
-                      "lesson": "Com compra e venda pelo mesmo preço, o ganho nesta simulação vem dos R$ 24 distribuídos."
+                      "lesson": "O ganho de R$ 24 é igual ao repasse. A venda só devolveu os R$ 400 da compra."
                     }
                   }
                 },
@@ -5273,8 +5273,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Outra cota de Júlio distribuiu R$ 32. Simule compra por R$ 400 e venda por R$ 356, sem custos.",
-                    "hints": ["Some venda e distribuição. Subtraia o valor da compra."],
+                    "prompt": "Outra cota de Júlio distribuiu R$ 32 e foi vendida por R$ 356. No total, houve perda de R$ 12, sem custos. Por quanto ela foi comprada?",
+                    "hints": ["Some tudo o que entrou. A compra passou disso no tanto da perda."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_realizador",
@@ -5655,7 +5655,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "A reserva de Helena foi de R$ 4.000 a R$ 4.400 líquidos. A cesta de gastos do mês, de R$ 4.000, passou a R$ 4.200.",
+        "startingInstructions": "A cesta de gastos do mês de Helena foi de R$ 4.000 a R$ 4.200. A reserva dela, que era de R$ 4.000, passou a comprar cerca de 4,76% a mais. A quanto chegou a reserva, já sem o imposto?",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -5701,9 +5701,9 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A reserva de Helena foi de R$ 4.000 a R$ 4.400 líquidos. A cesta de gastos do mês, de R$ 4.000, passou a R$ 4.200.",
+                    "prompt": "A cesta de gastos do mês de Helena foi de R$ 4.000 a R$ 4.200. A reserva dela, que era de R$ 4.000, passou a comprar cerca de 4,76% a mais. A quanto chegou a reserva, já sem o imposto?",
                     "hints": [
-                      "Reconstrua os dois valores do enunciado e veja quantas cestas o saldo compra."
+                      "Teste saldos. Divida cada um pelo preço novo da cesta e compare com uma cesta."
                     ],
                     "kind": "faisca_game",
                     "config": {
@@ -5717,7 +5717,7 @@
                       "accepted": [[3, 2]],
                       "reason": -1,
                       "explanation": "Montagem conferida.",
-                      "lesson": "O poder de compra cresceu cerca de 4,76%."
+                      "lesson": "R$ 4.400 dividido por R$ 4.200 dá cerca de 1,0476. O dinheiro compra 4,76% a mais."
                     }
                   }
                 },
@@ -5739,9 +5739,9 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Helena refez a conta: a reserva foi de R$ 4.000 a R$ 4.480 líquidos e a cesta de R$ 4.000 passou a R$ 4.240.",
+                    "prompt": "Em outro ano, a cesta de Helena foi de R$ 4.000 a R$ 4.400, e a reserva de R$ 4.000 passou a comprar cerca de 4,55% a mais. A quanto chegou a reserva, já sem o imposto?",
                     "hints": [
-                      "Reconstrua os dois valores do enunciado e veja quantas cestas o saldo compra."
+                      "Teste saldos. Divida cada um pelo preço novo da cesta e compare com uma cesta."
                     ],
                     "kind": "faisca_game",
                     "config": {
@@ -5752,12 +5752,12 @@
                     },
                     "solution": {
                       "mechanic": "fin_realizador",
-                      "detail": "O saldo compra cerca de 1,0566 cesta. O ganho real é 5,66%.",
+                      "detail": "A soma dá 14,55%. A reserva cresceu 15%, porque os 4,55% contam sobre a cesta de R$ 4.400.",
                       "prediction": "Não",
-                      "accepted": [[4, 3]],
+                      "accepted": [[5, 4]],
                       "reason": 0,
                       "explanation": "Montagem conferida.",
-                      "lesson": "4.480 dividido por 4.240 dá cerca de 1,0566. Passou de uma cesta em 0,0566, ou seja, 5,66%."
+                      "lesson": "4.600 dividido por 4.400 dá cerca de 1,0455. Passou de uma cesta em 0,0455, ou seja, 4,55%."
                     }
                   }
                 },
@@ -5779,7 +5779,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Rosana aplicou R$ 4.000 da rescisão e saiu com R$ 4.400 líquidos. No período, a cesta de compras da casa foi de R$ 4.000 a R$ 4.200.",
+                    "prompt": "Helena aplicou R$ 4.000 da rescisão e saiu com R$ 4.400 líquidos. No período, a cesta de compras da casa foi de R$ 4.000 a R$ 4.200.",
                     "hints": ["Compare o saldo líquido com o preço novo da cesta."],
                     "kind": "faisca_game",
                     "config": {
@@ -5890,7 +5890,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Helena faz traduções. O cliente A paga R$ 2.500 hoje. O cliente B paga R$ 2.500 daqui a 1 mês. Taxa de comparação de 10% ao mês. Taxa inventada para facilitar a conta.",
+        "startingInstructions": "Helena faz traduções. O cliente A paga R$ 2.500 hoje. O cliente B paga R$ 2.750 daqui a 1 mês. Que taxa mensal faz os dois valerem o mesmo? Números inventados para facilitar a conta.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -5936,8 +5936,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Helena faz traduções. O cliente A paga R$ 2.500 hoje. O cliente B paga R$ 2.500 daqui a 1 mês. Taxa de comparação de 10% ao mês. Taxa inventada para facilitar a conta.",
-                    "hints": ["Multiplique por 1 mais a taxa em cada mês."],
+                    "prompt": "Helena faz traduções. O cliente A paga R$ 2.500 hoje. O cliente B paga R$ 2.750 daqui a 1 mês. Que taxa mensal faz os dois valerem o mesmo? Números inventados para facilitar a conta.",
+                    "hints": ["Ache quantos reais B paga a mais. Compare com o valor de A."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_realizador",
@@ -5950,7 +5950,7 @@
                       "accepted": [[4, 1]],
                       "reason": -1,
                       "explanation": "Montagem conferida.",
-                      "lesson": "R$ 2.500 hoje equivalem a R$ 2.750 em um mês, sob essa taxa."
+                      "lesson": "R$ 2.750 menos R$ 2.500 dá R$ 250. Isso é 10% de R$ 2.500. A essa taxa, as duas propostas valem o mesmo."
                     }
                   }
                 },
@@ -5972,8 +5972,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Num novo trabalho de Helena, A paga R$ 2.500 hoje e B paga R$ 2.500 daqui a 2 meses. Taxa de comparação de 10% ao mês. Taxa inventada para facilitar a conta.",
-                    "hints": ["Multiplique por 1 mais a taxa em cada mês."],
+                    "prompt": "Num novo trabalho de Helena, A paga R$ 2.500 hoje. B paga R$ 3.025 mais tarde. Com juros compostos de 10% ao mês, os dois valem o mesmo. Daqui a quantos meses B paga? Números inventados para facilitar a conta.",
+                    "hints": [
+                      "Avance um mês por vez. No segundo mês, a taxa vale sobre o saldo já maior."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_realizador",
@@ -5983,8 +5985,8 @@
                     },
                     "solution": {
                       "mechanic": "fin_realizador",
-                      "detail": "R$ 2.500 de hoje chegam a R$ 3.025 em dois meses. Valem mais que R$ 2.500 pagos lá.",
-                      "prediction": "Não",
+                      "detail": "Em um mês, R$ 2.500 viram R$ 2.750. Ainda faltam R$ 275 para o valor de B.",
+                      "prediction": "Sim",
                       "accepted": [[4, 2]],
                       "reason": 2,
                       "explanation": "Montagem conferida.",
@@ -6319,8 +6321,8 @@
       "key": "olitef-realizador-avancado-autoral-prova",
       "contentVersion": 3,
       "content": {
-        "title": "Acertar e explicar · Finanças do Realizador · Avançado",
-        "description": "Identificar o que se pede, selecionar dados, verificar alternativas e planejar a revisão da prova.",
+        "title": "Promessa de dinheiro fácil · Finanças do Realizador · Avançado",
+        "description": "Reconhecer promessas de dinheiro fácil e calcular a perda média de quem aposta.",
         "objectives": [
           {
             "key": "objetivo",
@@ -6331,7 +6333,7 @@
         "criteria": [
           {
             "key": "rodada-1",
-            "statement": "Resolver a rodada 1 de Acertar e explicar.",
+            "statement": "Resolver a rodada 1 de Promessa de dinheiro fácil.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -6339,7 +6341,7 @@
           },
           {
             "key": "rodada-2",
-            "statement": "Resolver a rodada 2 de Acertar e explicar.",
+            "statement": "Resolver a rodada 2 de Promessa de dinheiro fácil.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -6347,7 +6349,7 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Resolver a rodada 3 de Acertar e explicar.",
+            "statement": "Resolver a rodada 3 de Promessa de dinheiro fácil.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -6356,7 +6358,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Helena, Júlio e uma colega do supletivo estudam porcentagem para um concurso. Que critério combina com cada bilhete?",
+        "startingInstructions": "Helena recebeu três mensagens na mesma semana. Ligue cada uma à ficha que mostra o que ela esconde.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -6365,7 +6367,7 @@
           "Que dado sustenta a decisão? Em que condições a recomendação mudaria?"
         ],
         "professionalGuidance": [
-          "Identificar o que se pede, selecionar dados, verificar alternativas e planejar a revisão da prova.",
+          "Reconhecer promessas de dinheiro fácil e calcular a perda média de quem aposta.",
           "Observe como o estudante testa, compara e explica a mudança. Ele pode apontar, falar ou mostrar na tela."
         ],
         "variants": [
@@ -6402,10 +6404,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Helena, Júlio e uma colega do supletivo estudam porcentagem para um concurso. Que critério combina com cada bilhete?",
-                    "hints": [
-                      "Leia um bilhete de cada vez e pergunte do que ele fala. Depois procure a ficha com essa descrição."
-                    ],
+                    "prompt": "Helena recebeu três mensagens na mesma semana. Ligue cada uma à ficha que mostra o que ela esconde.",
+                    "hints": ["Pergunte quem ganha dinheiro com cada mensagem."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_realizador",
@@ -6418,12 +6418,12 @@
                       "accepted": [[0, 1, 2]],
                       "reason": -1,
                       "explanation": "As três pistas têm explicação.",
-                      "lesson": "Repetir · Mesmo procedimento. Outro caso · Mesma ideia, outros números. Conferir · Testar o resultado."
+                      "lesson": "Aposta · A casa fica com uma parte. Pirâmide · Vive de gente nova. Crédito fácil · Juros altos no contrato."
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "Identificar o que se pede, selecionar dados, verificar alternativas e planejar a revisão da prova.",
+                  "skillKey": "Reconhecer promessas de dinheiro fácil e calcular a perda média de quem aposta.",
                   "problemFamilyKey": "olitef-realizador-avancado-autoral-prova",
                   "purpose": "guided-practice",
                   "domain": "olitef",
@@ -6440,8 +6440,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Como saber se Júlio decorou a conta ou entendeu a porcentagem?",
-                    "hints": ["Leia a pergunta de cada linha e confira qual ficha responde a ela."],
+                    "prompt": "Numa casa de apostas do exemplo, de cada R$ 100 apostados, R$ 90 voltam em prêmios, em média. Um colega de Júlio aposta R$ 200 por mês. Helena guarda R$ 200 por mês.",
+                    "hints": ["Calcule quanto fica com a casa de apostas a cada R$ 200."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_realizador",
@@ -6451,17 +6451,17 @@
                     },
                     "solution": {
                       "mechanic": "fin_realizador",
-                      "detail": "Repetir pode ser só memória. O caso novo mostra se a ideia ficou.",
-                      "prediction": "Nem sempre",
+                      "detail": "Cada aposta começa do zero. A casa continua ficando com R$ 10 de cada R$ 100, em média.",
+                      "prediction": "Não tem",
                       "accepted": [[1, 0]],
                       "reason": 0,
                       "explanation": "Você diferenciou os dois casos.",
-                      "lesson": "Num caso novo, os números não estão decorados. É preciso saber por que aquela conta serve."
+                      "lesson": "10% de R$ 200 são R$ 20 por mês. Doze vezes R$ 20 dá R$ 240. Quem aposta mais vezes chega mais perto dessa média."
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "Identificar o que se pede, selecionar dados, verificar alternativas e planejar a revisão da prova.",
+                  "skillKey": "Reconhecer promessas de dinheiro fácil e calcular a perda média de quem aposta.",
                   "problemFamilyKey": "olitef-realizador-avancado-autoral-prova",
                   "purpose": "independent-practice",
                   "domain": "olitef",
@@ -6478,8 +6478,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Helena calculou 12% de R$ 1.500 e achou R$ 180. Depois refez a mesma conta da apostila, sem erro.",
-                    "hints": ["Que pergunta faria Helena decidir qual conta usar?"],
+                    "prompt": "Um grupo promete 10% ao mês, sem risco. Cada pessoa paga R$ 500 e precisa trazer três novas para receber.",
+                    "hints": ["Pergunte de onde sai o dinheiro que paga quem entrou antes."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_realizador",
@@ -6492,13 +6492,13 @@
                       "accepted": [[1, 1, 0]],
                       "reason": 1,
                       "explanation": "Você usou evidências para justificar sua decisão.",
-                      "lesson": "R$ 3.000,00. R$ 2.640 dividido por 0,88 dá R$ 3.000. A ideia é a mesma do exemplo, mas a conta muda. Repetir a de antes não resolvia.",
+                      "lesson": "243 pessoas. 3, 9, 27, 81, 243. O grupo teria de crescer sem parar, e isso é impossível. Por isso a pirâmide sempre quebra. Montar uma é crime.",
                       "investigation": 3
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "Identificar o que se pede, selecionar dados, verificar alternativas e planejar a revisão da prova.",
+                  "skillKey": "Reconhecer promessas de dinheiro fácil e calcular a perda média de quem aposta.",
                   "problemFamilyKey": "olitef-realizador-avancado-autoral-prova",
                   "purpose": "independent-practice",
                   "domain": "olitef",
@@ -6820,7 +6820,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "O banco ofereceu a Sílvia um CDB de 110% do CDI para o décimo terceiro. Quanto rendem R$ 4.000 se o CDI for de 10% no período? Desconsidere custos.",
+        "startingInstructions": "Helena aplicou R$ 4.000 do décimo terceiro num CDB. Com CDI de 10% no período, rendeu R$ 440, sem custos. Quantos por cento do CDI o contrato paga?",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -6866,8 +6866,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O banco ofereceu a Sílvia um CDB de 110% do CDI para o décimo terceiro. Quanto rendem R$ 4.000 se o CDI for de 10% no período? Desconsidere custos.",
-                    "hints": ["Multiplique 10% por 1,10. Depois aplique o resultado aos R$ 4.000."],
+                    "prompt": "Helena aplicou R$ 4.000 do décimo terceiro num CDB. Com CDI de 10% no período, rendeu R$ 440, sem custos. Quantos por cento do CDI o contrato paga?",
+                    "hints": ["Ache que parte de R$ 4.000 são R$ 440. Depois compare com o CDI."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_realizador",
@@ -6880,7 +6880,7 @@
                       "accepted": [[3, 5]],
                       "reason": -1,
                       "explanation": "Montagem conferida.",
-                      "lesson": "A regra permite simular. O CDI futuro ainda pode mudar."
+                      "lesson": "R$ 440 são 11% de R$ 4.000. 11% são 110% dos 10% do CDI."
                     }
                   }
                 },
@@ -6902,7 +6902,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Os R$ 4.000 do décimo terceiro de Sílvia renderam R$ 352 brutos a 110% do CDI. Que taxa do CDI explica esse ganho na simulação?",
+                    "prompt": "Os R$ 4.000 do décimo terceiro de Helena renderam R$ 352, antes do imposto, num CDB que paga 110% do CDI. De quanto foi o CDI?",
                     "hints": [
                       "Divida R$ 352 por R$ 4.000 para achar a taxa do contrato. Depois divida essa taxa por 1,10."
                     ],
@@ -6942,7 +6942,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O CDB da primeira aplicação de Juliana paga 95% do CDI. Ela supõe CDI de 12% no período e aplica R$ 3.000.",
+                    "prompt": "O CDB da primeira aplicação de Helena paga 95% do CDI. Ela supõe CDI de 12% no período e aplica R$ 3.000.",
                     "hints": ["95% de quê? Ache a taxa do cenário antes de olhar o capital."],
                     "kind": "faisca_game",
                     "config": {
@@ -7051,7 +7051,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "A aplicação de Júlio tinha R$ 2.000 em janeiro, recebeu um depósito de R$ 600 e fechou o ano com R$ 2.700. Sem saídas.",
+        "startingInstructions": "A aplicação de Júlio tinha R$ 2.000 em janeiro, recebeu um depósito de R$ 600 e rendeu R$ 100, sem saídas. Com quanto terminou o ano?",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -7097,10 +7097,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A aplicação de Júlio tinha R$ 2.000 em janeiro, recebeu um depósito de R$ 600 e fechou o ano com R$ 2.700. Sem saídas.",
-                    "hints": [
-                      "Retire o dinheiro novo da diferença entre o fechamento e a abertura."
-                    ],
+                    "prompt": "A aplicação de Júlio tinha R$ 2.000 em janeiro, recebeu um depósito de R$ 600 e rendeu R$ 100, sem saídas. Com quanto terminou o ano?",
+                    "hints": ["O saldo final junta o começo, o depósito e o rendimento."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_realizador",
@@ -7113,7 +7111,7 @@
                       "accepted": [[3, 4]],
                       "reason": -1,
                       "explanation": "Montagem conferida.",
-                      "lesson": "A conta cresceu R$ 700, dos quais R$ 600 vieram de depósito."
+                      "lesson": "R$ 2.000 mais R$ 600 dá R$ 2.600. Com R$ 100 de rendimento, chega a R$ 2.700. Só essa última parte é ganho."
                     }
                   }
                 },
@@ -7135,9 +7133,9 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A conta corrente de Júlio tinha R$ 2.000, recebeu R$ 1.000 do décimo terceiro e fechou o mês com R$ 3.000. Sem saídas.",
+                    "prompt": "A conta de Júlio foi de R$ 2.000 a R$ 3.200 e rendeu R$ 200, sem saídas. O décimo terceiro entrou no último dia. De quanto ele foi?",
                     "hints": [
-                      "Retire o dinheiro novo da diferença entre o fechamento e a abertura."
+                      "Tire o rendimento do que a conta cresceu. O que sobra é o depósito."
                     ],
                     "kind": "faisca_game",
                     "config": {
@@ -7148,12 +7146,12 @@
                     },
                     "solution": {
                       "mechanic": "fin_realizador",
-                      "detail": "O saldo subiu R$ 1.000 só por causa do décimo terceiro.",
-                      "prediction": "Sim",
-                      "accepted": [[5, 6]],
-                      "reason": 0,
+                      "detail": "O saldo subiu R$ 1.200, e só R$ 200 foram rendimento. O resto foi depósito.",
+                      "prediction": "Não",
+                      "accepted": [[5, 7]],
+                      "reason": 1,
                       "explanation": "Montagem conferida.",
-                      "lesson": "R$ 1.000 menos R$ 1.000 dá 0. O aumento veio todo do décimo terceiro, e a conta não rendeu nada."
+                      "lesson": "R$ 200 são 10% de R$ 2.000. O depósito aumenta o saldo, mas não é rendimento."
                     }
                   }
                 },
@@ -7601,8 +7599,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na parcela de Helena, quanto devolve o capital e quanto é ganho?",
-                    "hints": ["Leia a pergunta de cada linha e confira qual ficha responde a ela."],
+                    "prompt": "Júlio simula a aposentadoria aos 65 anos. Nos dois planos, guarda R$ 200 por mês, com 0,5% ao mês acima da inflação.",
+                    "hints": [
+                      "Conte os anos de cada plano. O dinheiro do começo rende por mais tempo."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_realizador",
@@ -7612,12 +7612,12 @@
                     },
                     "solution": {
                       "mechanic": "fin_realizador",
-                      "detail": "Cada parcela devolve uma parte do capital. O que fica aplicado diminui.",
+                      "detail": "Os primeiros depósitos rendem por mais anos. Os juros deles também rendem.",
                       "prediction": "Não",
-                      "accepted": [[0, 1]],
+                      "accepted": [[1, 0]],
                       "reason": 1,
                       "explanation": "Você diferenciou os dois casos.",
-                      "lesson": "R$ 500 menos R$ 410 dá R$ 90. Só essa parte é ganho. O resto já era de quem aplicou."
+                      "lesson": "R$ 201 mil menos R$ 72 mil dá R$ 129 mil. Essa parte veio do rendimento. Por isso, começar cedo pesa mais do que guardar muito depois."
                     }
                   }
                 },
@@ -8441,7 +8441,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Depois da fusão de dois bancos, Helena ficou com R$ 180 mil e R$ 180 mil elegíveis no mesmo grupo de bancos. Teto de R$ 250 mil por grupo e folga no global.",
+        "startingInstructions": "Depois da fusão de dois bancos, Helena ficou com duas contas de mesmo saldo, no mesmo grupo de bancos. Juntas, elas passam R$ 110 mil do teto de R$ 250 mil do FGC. Quanto há em cada uma?",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -8487,10 +8487,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Depois da fusão de dois bancos, Helena ficou com R$ 180 mil e R$ 180 mil elegíveis no mesmo grupo de bancos. Teto de R$ 250 mil por grupo e folga no global.",
-                    "hints": [
-                      "Some os créditos de um mesmo grupo. Só então aplique o limite por titular."
-                    ],
+                    "prompt": "Depois da fusão de dois bancos, Helena ficou com duas contas de mesmo saldo, no mesmo grupo de bancos. Juntas, elas passam R$ 110 mil do teto de R$ 250 mil do FGC. Quanto há em cada uma?",
+                    "hints": ["Some o teto com o que passou. Depois divida em duas partes iguais."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_realizador",
@@ -8503,7 +8501,7 @@
                       "accepted": [[4, 4]],
                       "reason": -1,
                       "explanation": "Montagem conferida.",
-                      "lesson": "Dois bancos do mesmo grupo dividem um limite só."
+                      "lesson": "R$ 250 mil mais R$ 110 mil dá R$ 360 mil. A metade é R$ 180 mil. Bancos do mesmo grupo dividem um teto só."
                     }
                   }
                 },
@@ -8525,9 +8523,9 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Helena mudou um dos depósitos de banco: R$ 150 mil e R$ 150 mil elegíveis em grupos independentes. Teto de R$ 250 mil por grupo e folga no global.",
+                    "prompt": "Helena mudou um depósito de banco e ficou com R$ 450 mil em dois bancos de grupos diferentes. O FGC garante até R$ 250 mil por grupo, e R$ 50 mil do banco A ficam de fora. Quanto há em cada banco?",
                     "hints": [
-                      "Compare o saldo de cada grupo com seu próprio limite. Depois some os valores cobertos."
+                      "O que ficou de fora mostra quanto A passa do teto. O resto está em B."
                     ],
                     "kind": "faisca_game",
                     "config": {
@@ -8538,12 +8536,12 @@
                     },
                     "solution": {
                       "mechanic": "fin_realizador",
-                      "detail": "São R$ 150 mil em cada grupo. Cada um cabe no teto de R$ 250 mil.",
+                      "detail": "O que fica de fora é só do banco A. B tem menos que o teto do grupo dele.",
                       "prediction": "Sim",
-                      "accepted": [[3, 3]],
+                      "accepted": [[7, 3]],
                       "reason": 0,
                       "explanation": "Montagem conferida.",
-                      "lesson": "150 mais 150 dá 300. O teto de um grupo é R$ 250 mil, então R$ 50 mil ficariam sem garantia."
+                      "lesson": "No mesmo grupo vale um teto só. R$ 450 mil menos R$ 250 mil dá R$ 200 mil de fora."
                     }
                   }
                 },
@@ -9367,7 +9365,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Antes de deixar a reserva na poupança, Júlio compara 0,5% ao mês com 5,6% ao ano, antes da TR. Use capitalização composta.",
+        "startingInstructions": "Antes de deixar a reserva na poupança, Júlio simula 0,5% ao mês, com juros compostos, antes da TR. Em quantos meses ela acumula cerca de 3,04%?",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -9413,8 +9411,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Antes de deixar a reserva na poupança, Júlio compara 0,5% ao mês com 5,6% ao ano, antes da TR. Use capitalização composta.",
-                    "hints": ["Repita o fator 1,005 a cada mês. A TR ficou fora deste teste."],
+                    "prompt": "Antes de deixar a reserva na poupança, Júlio simula 0,5% ao mês, com juros compostos, antes da TR. Em quantos meses ela acumula cerca de 3,04%?",
+                    "hints": [
+                      "Se fosse só somar, seis vezes 0,5% daria 3%. Veja onde os juros sobre juros chegam a mais."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_realizador",
@@ -9427,7 +9427,7 @@
                       "accepted": [[4, 6]],
                       "reason": -1,
                       "explanation": "Montagem conferida.",
-                      "lesson": "Em seis meses a taxa acumulada fica em torno de 3,04%."
+                      "lesson": "Em seis meses, 1,005 multiplicado seis vezes dá cerca de 1,0304, ou 3,04%. Só somar daria 3%."
                     }
                   }
                 },
@@ -9449,8 +9449,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Para guardar o dinheiro da mudança na poupança, Júlio compara 0,5% ao mês com 5,6% ao ano, antes da TR. Use capitalização composta.",
-                    "hints": ["Repita o fator 1,005 a cada mês. A TR ficou fora deste teste."],
+                    "prompt": "Para o dinheiro da mudança, Júlio quer acumular cerca de 6,17% em 12 meses, com juros compostos, antes da TR. Que taxa mensal faz isso?",
+                    "hints": [
+                      "Divida 6,17 por 12 para ter uma ideia. Com juros sobre juros, basta um pouco menos."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_realizador",
@@ -9460,8 +9462,8 @@
                     },
                     "solution": {
                       "mechanic": "fin_realizador",
-                      "detail": "0,5% ao mês, juntando os doze meses, dá 6,17%. É mais que 5,6%.",
-                      "prediction": "Sim",
+                      "detail": "A divisão dá cerca de 0,51%. Com juros sobre juros, 0,5% ao mês já chega lá.",
+                      "prediction": "Não",
                       "accepted": [[4, 12]],
                       "reason": 2,
                       "explanation": "Montagem conferida.",
@@ -9598,7 +9600,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "No mesmo período de quatro anos, o FGC já pagou R$ 900 mil a Helena. Novo crédito elegível de R$ 250 mil. Teto global de R$ 1 milhão.",
+        "startingInstructions": "O FGC paga até R$ 1 milhão a Helena em quatro anos. De um novo crédito de R$ 250 mil, só R$ 100 mil ainda cabem nesse teto. Quanto ele já tinha pago?",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -9644,10 +9646,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "No mesmo período de quatro anos, o FGC já pagou R$ 900 mil a Helena. Novo crédito elegível de R$ 250 mil. Teto global de R$ 1 milhão.",
-                    "hints": [
-                      "Tire R$ 900 mil do teto global de R$ 1 milhão. Compare o que sobra com o novo crédito de R$ 250 mil."
-                    ],
+                    "prompt": "O FGC paga até R$ 1 milhão a Helena em quatro anos. De um novo crédito de R$ 250 mil, só R$ 100 mil ainda cabem nesse teto. Quanto ele já tinha pago?",
+                    "hints": ["Tire do teto de R$ 1 milhão a parte que ainda cabe."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_realizador",
@@ -9660,7 +9660,7 @@
                       "accepted": [[5, 5]],
                       "reason": -1,
                       "explanation": "Montagem conferida.",
-                      "lesson": "Depois de R$ 900 mil, ainda cabem R$ 100 mil nesses quatro anos."
+                      "lesson": "R$ 1.000 mil menos R$ 100 mil dá R$ 900 mil. Só cabem R$ 100 mil até o fim dos quatro anos."
                     }
                   }
                 },
@@ -9682,10 +9682,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Em outra simulação, o FGC já pagou R$ 700 mil a Helena no mesmo período de quatro anos. Novo crédito elegível de R$ 250 mil. Teto global de R$ 1 milhão.",
-                    "hints": [
-                      "Tire R$ 700 mil do teto global de R$ 1 milhão. Compare o que sobra com o novo crédito de R$ 250 mil."
-                    ],
+                    "prompt": "Em outra simulação, o FGC já tinha pago R$ 700 mil a Helena nos quatro anos. Um novo crédito foi pago inteiro, e ainda sobraram R$ 50 mil do teto de R$ 1 milhão. De quanto era o crédito?",
+                    "hints": ["Veja quanto cabia no teto. Depois tire o que sobrou."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_realizador",
@@ -9695,8 +9693,8 @@
                     },
                     "solution": {
                       "mechanic": "fin_realizador",
-                      "detail": "Restam R$ 300 mil na margem global. O crédito de R$ 250 mil cabe nela.",
-                      "prediction": "Sim",
+                      "detail": "Restavam R$ 300 mil, e sobraram R$ 50 mil depois do pagamento.",
+                      "prediction": "Não",
                       "accepted": [[2, 5]],
                       "reason": 1,
                       "explanation": "Montagem conferida.",
@@ -10109,7 +10107,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Júlio projeta a rescisão de R$ 8.000 a 1% ao mês por 6 meses, sem aportes.",
+        "startingInstructions": "Júlio projeta R$ 8.000 da rescisão a 2% ao mês, com juros compostos, sem novos depósitos. Em que mês o saldo passa de R$ 10.000 pela primeira vez?",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -10155,9 +10153,9 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Júlio projeta a rescisão de R$ 8.000 a 1% ao mês por 6 meses, sem aportes.",
+                    "prompt": "Júlio projeta R$ 8.000 da rescisão a 2% ao mês, com juros compostos, sem novos depósitos. Em que mês o saldo passa de R$ 10.000 pela primeira vez?",
                     "hints": [
-                      "No regime simples só o capital inicial rende. Compare os meses 1 e 2."
+                      "Com juros simples, seriam R$ 160 por mês. Avance os meses e veja onde os compostos passam antes."
                     ],
                     "kind": "faisca_game",
                     "config": {
@@ -10168,10 +10166,10 @@
                     },
                     "solution": {
                       "mechanic": "fin_realizador",
-                      "accepted": [[2, 6]],
+                      "accepted": [[4, 12]],
                       "reason": -1,
                       "explanation": "Montagem conferida.",
-                      "lesson": "Em seis meses, R$ 8.480 no simples e R$ 8.492,16 no composto."
+                      "lesson": "No mês 11, o saldo é R$ 9.946,99. No mês 12, chega a R$ 10.145,93. Com juros simples, ainda seriam R$ 9.920."
                     }
                   }
                 },
@@ -10193,9 +10191,9 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Júlio projeta R$ 12.000 do FGTS sacado a 1,5% ao mês por 9 meses, sem aportes.",
+                    "prompt": "R$ 12.000 do FGTS de Júlio ficam 9 meses rendendo juros compostos, sem novos depósitos. Entre as taxas da régua, qual é a menor que passa de R$ 13.600?",
                     "hints": [
-                      "No regime simples só o capital inicial rende. Compare os meses 1 e 2."
+                      "Teste uma taxa e olhe o saldo do mês 9. Se já passou, veja se uma menor também passa."
                     ],
                     "kind": "faisca_game",
                     "config": {
@@ -10342,7 +10340,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "No orçamento de uma família, a cesta fixa tem 60% em alimentos, com alta de 10%. O restante é transporte, com queda de 5%.",
+        "startingInstructions": "No orçamento de uma família, a cesta fixa tem 60% em alimentos e o resto em transporte. O transporte caiu 5%, e a cesta ficou 4% mais cara. Quanto por cento os alimentos subiram?",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -10388,9 +10386,9 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "No orçamento de uma família, a cesta fixa tem 60% em alimentos, com alta de 10%. O restante é transporte, com queda de 5%.",
+                    "prompt": "No orçamento de uma família, a cesta fixa tem 60% em alimentos e o resto em transporte. O transporte caiu 5%, e a cesta ficou 4% mais cara. Quanto por cento os alimentos subiram?",
                     "hints": [
-                      "Multiplique cada variação pelo peso inicial do grupo. Use sinal negativo para a queda."
+                      "Ache quantos pontos o transporte tirou. Os alimentos cobriram isso e ainda subiram a cesta."
                     ],
                     "kind": "faisca_game",
                     "config": {
@@ -10404,7 +10402,7 @@
                       "accepted": [[6, 2]],
                       "reason": -1,
                       "explanation": "Montagem conferida.",
-                      "lesson": "A alta contribui com 6 pontos percentuais e a queda retira 2. A cesta sobe 4%."
+                      "lesson": "O transporte tirou 2 pontos, que são 40% de 5. Os alimentos somaram 6 pontos, que são 60% de 10. 6 menos 2 dá 4."
                     }
                   }
                 },
@@ -10426,9 +10424,9 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Em outra família, a cesta fixa tem 40% em alimentos, com alta de 15%. O restante é transporte, com queda de 10%.",
+                    "prompt": "Em outra família, os alimentos subiram 15%, o transporte caiu 10% e a cesta ficou no mesmo preço. Que parte da cesta é de alimentos?",
                     "hints": [
-                      "Multiplique cada variação pelo peso inicial do grupo. Use sinal negativo para a queda."
+                      "Cada parte puxa a cesta com o próprio peso. Ache o peso em que as duas se anulam."
                     ],
                     "kind": "faisca_game",
                     "config": {
@@ -10439,8 +10437,8 @@
                     },
                     "solution": {
                       "mechanic": "fin_realizador",
-                      "detail": "Os alimentos puxam 6 pontos para cima e o transporte, 6 para baixo.",
-                      "prediction": "Sim",
+                      "detail": "Com metade para cada um, a cesta subiria 2,5%. Para ficar igual, os alimentos pesam menos.",
+                      "prediction": "Não",
                       "accepted": [[4, 4]],
                       "reason": 1,
                       "explanation": "Montagem conferida.",
@@ -10575,7 +10573,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Helena precisa de R$ 8.240 de entrada do carro no mês 4. Ela aplicou R$ 8.000 a 1% ao mês por 6 meses, com bloqueio até o mês 6.",
+        "startingInstructions": "Helena usa R$ 8.240 de entrada do carro no mês 4. A aplicação de R$ 8.000 rende 1% ao mês por 6 meses, mas o bloqueio só acaba 2 meses depois do uso. Em que mês o dinheiro é liberado?",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -10621,10 +10619,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Helena precisa de R$ 8.240 de entrada do carro no mês 4. Ela aplicou R$ 8.000 a 1% ao mês por 6 meses, com bloqueio até o mês 6.",
-                    "hints": [
-                      "Verifique a data antes do saldo. O líquido projetado vale no fim da aplicação, sem novos aportes."
-                    ],
+                    "prompt": "Helena usa R$ 8.240 de entrada do carro no mês 4. A aplicação de R$ 8.000 rende 1% ao mês por 6 meses, mas o bloqueio só acaba 2 meses depois do uso. Em que mês o dinheiro é liberado?",
+                    "hints": ["A data vem antes do saldo. Conte os meses a partir do uso."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_realizador",
@@ -10637,7 +10633,7 @@
                       "accepted": [[6, 4]],
                       "reason": -1,
                       "explanation": "Montagem conferida.",
-                      "lesson": "No primeiro plano a liberação no mês 6 vem depois do uso no mês 4."
+                      "lesson": "O uso é no mês 4, e o dinheiro só sai no mês 6. O saldo chega, mas dois meses tarde."
                     }
                   }
                 },
@@ -10659,10 +10655,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A entrada passou para R$ 12.800 no mês 9. A aplicação de Helena, de R$ 12.000, rende 1,5% ao mês por 9 meses, com bloqueio até o mês 8.",
-                    "hints": [
-                      "Verifique a data antes do saldo. O líquido projetado vale no fim da aplicação, sem novos aportes."
-                    ],
+                    "prompt": "A entrada passou para R$ 12.800. A aplicação de R$ 12.000 rende 1,5% ao mês por 9 meses. O bloqueio acaba no mês 8, um mês antes do uso. Em que mês é o uso?",
+                    "hints": ["A data vem antes do saldo. Conte os meses a partir da liberação."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_realizador",
@@ -10808,7 +10802,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Para o casamento da irmã, Helena precisa de 1.600 g úteis de camarão limpo. A tem 750 g por R$ 48, perda de 10% e frete de R$ 16. B tem 1 kg por R$ 60, perda de 20% e frete de R$ 32.",
+        "startingInstructions": "Para o casamento da irmã, Helena precisa de 1.600 g úteis de camarão limpo. A tem 750 g por R$ 48, perda de 10% e frete de R$ 16. B tem 1 kg por R$ 60, perda de 20% e frete de R$ 32. A compra é em uma loja só.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -10854,7 +10848,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Para o casamento da irmã, Helena precisa de 1.600 g úteis de camarão limpo. A tem 750 g por R$ 48, perda de 10% e frete de R$ 16. B tem 1 kg por R$ 60, perda de 20% e frete de R$ 32.",
+                    "prompt": "Para o casamento da irmã, Helena precisa de 1.600 g úteis de camarão limpo. A tem 750 g por R$ 48, perda de 10% e frete de R$ 16. B tem 1 kg por R$ 60, perda de 20% e frete de R$ 32. A compra é em uma loja só.",
                     "hints": [
                       "Calcule o peso útil de cada pacote. Arredonde o número de pacotes para cima e some o frete uma vez."
                     ],
@@ -10892,7 +10886,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A lista de convidados cresceu: Helena precisa de 2.200 g úteis. A tem 750 g por R$ 60, perda de 10% e frete de R$ 16. B tem 1 kg por R$ 64, perda de 20% e frete de R$ 32.",
+                    "prompt": "A lista de convidados cresceu: Helena precisa de 2.200 g úteis. A tem 750 g por R$ 60, perda de 10% e frete de R$ 16. B tem 1 kg por R$ 64, perda de 20% e frete de R$ 32. A compra é em uma loja só.",
                     "hints": [
                       "Calcule o peso útil de cada pacote. Arredonde o número de pacotes para cima e some o frete uma vez."
                     ],
@@ -10932,7 +10926,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O escritório de Helena precisa de 4.000 g úteis de café. A rende 900 g por pacote de R$ 38, com frete de R$ 12. B rende 1.200 g por R$ 45, com frete de R$ 20.",
+                    "prompt": "O escritório de Helena precisa de 4.000 g úteis de café. A rende 900 g por pacote de R$ 38, com frete de R$ 12. B rende 1.200 g por R$ 45, com frete de R$ 20. A compra é em uma loja só.",
                     "hints": [
                       "Quantos pacotes inteiros cada pedido exige para chegar aos 4.000 g?"
                     ],
@@ -11045,7 +11039,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "A carteira de ações de Mauro, de R$ 6.000, sobe 10% e depois cai 5%. Sem outros movimentos.",
+        "startingInstructions": "A carteira de ações de Júlio, de R$ 6.000, sobe 10%. Depois cai e termina em R$ 6.270. De quanto por cento foi a queda?",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -11091,10 +11085,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A carteira de ações de Mauro, de R$ 6.000, sobe 10% e depois cai 5%. Sem outros movimentos.",
-                    "hints": [
-                      "Ponha a alta de 10%. A queda conta sobre os R$ 6.600 de depois da alta, não sobre os R$ 6.000."
-                    ],
+                    "prompt": "A carteira de ações de Júlio, de R$ 6.000, sobe 10%. Depois cai e termina em R$ 6.270. De quanto por cento foi a queda?",
+                    "hints": ["Ache o valor depois da alta. A queda se compara com ele."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_realizador",
@@ -11107,7 +11099,7 @@
                       "accepted": [[2, 1]],
                       "reason": -1,
                       "explanation": "Montagem conferida.",
-                      "lesson": "R$ 6.600 menos R$ 330 deixam R$ 6.270. Retorno de 4,5%."
+                      "lesson": "A carteira foi a R$ 6.600 e perdeu R$ 330. Isso é 5% de R$ 6.600. No total, sobrou um ganho de 4,5%."
                     }
                   }
                 },
@@ -11129,10 +11121,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O fundo de Mauro, de R$ 9.000, sobe 15% e depois cai 10%. Sem outros movimentos.",
-                    "hints": [
-                      "Ponha a alta de 15%. A queda conta sobre os R$ 10.350 de depois da alta, não sobre os R$ 9.000."
-                    ],
+                    "prompt": "O fundo de Júlio, de R$ 9.000, cai 10%. Depois disso, que alta traz o valor de volta a R$ 9.000?",
+                    "hints": ["Ache quantos reais a queda tirou. Compare com o valor que ficou."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_realizador",
@@ -11142,12 +11132,12 @@
                     },
                     "solution": {
                       "mechanic": "fin_realizador",
-                      "detail": "Multiplique 1,15 por 0,90. O resultado é 1,035.",
+                      "detail": "10% de R$ 9.000 são R$ 900. 10% de R$ 8.100 são só R$ 810.",
                       "prediction": "Não",
-                      "accepted": [[4, 2]],
-                      "reason": 1,
+                      "accepted": [[2, 3]],
+                      "reason": 0,
                       "explanation": "Montagem conferida.",
-                      "lesson": "15% de R$ 9.000 são R$ 1.350. 10% de R$ 10.350 são R$ 1.035. R$ 1.350 menos R$ 1.035 dá R$ 315, que são 3,5% de R$ 9.000."
+                      "lesson": "A queda tirou R$ 900 de R$ 9.000. Os mesmos R$ 900 são cerca de 11,11% de R$ 8.100, a base nova."
                     }
                   }
                 },
@@ -11169,7 +11159,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A carteira de ações de Renato, de R$ 8.000, sobe 25% e depois cai 10%.",
+                    "prompt": "A carteira de ações de Júlio, de R$ 8.000, sobe 25% e depois cai 10%.",
                     "hints": [
                       "A queda é calculada sobre os R$ 8.000 ou sobre o valor depois da alta?"
                     ],

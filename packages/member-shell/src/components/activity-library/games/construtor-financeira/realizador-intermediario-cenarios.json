@@ -10,7 +10,7 @@
     "h": "Na troca direta, quem precisa querer o quê? E na troca com dinheiro?"
   },
   {
-    "ask": "Um suposto atendente liga e promete devolver os R$ 1.200 se Patrícia fizer um Pix de teste. O que fazer?",
+    "ask": "Um suposto atendente liga e promete devolver os R$ 1.200 se Helena fizer um Pix de teste. O que fazer?",
     "opts": [
       "Fazer o Pix de teste para agilizar.",
       "Desligar e abrir a contestação no aplicativo ou no canal oficial.",
@@ -170,7 +170,7 @@
     "h": "Transforme 120% em fator e aplique sobre a taxa nova."
   },
   {
-    "ask": "Heloísa podia esperar o crédito de amanhã para sacar os R$ 400. O que mudaria?",
+    "ask": "Helena podia esperar o crédito de amanhã para sacar os R$ 400. O que mudaria?",
     "opts": [
       "Os R$ 1.200 inteiros completariam o ciclo.",
       "O banco devolveria os R$ 400 em dobro.",
@@ -180,7 +180,7 @@
     "h": "Mude só o dia da retirada e confira quanto estava na conta no aniversário."
   },
   {
-    "ask": "Se Rita escolhesse um título com a primeira parcela caindo em março, o que mudaria?",
+    "ask": "Se Helena escolhesse um título com a primeira parcela caindo em março, o que mudaria?",
     "opts": [
       "A renda passaria a durar 240 meses.",
       "As mensalidades do curso teriam a parcela desde o começo.",
@@ -190,7 +190,7 @@
     "h": "Compare o mês em que a renda começa com o mês da primeira mensalidade."
   },
   {
-    "ask": "Ivone quer receber juros com data marcada da rede, sem ser sócia. Que papel ela deveria comprar?",
+    "ask": "Helena quer receber juros com data marcada da rede, sem ser sócia. Que papel ela deveria comprar?",
     "opts": [
       "Mais ações da companhia.",
       "Uma debênture simples da rede.",
@@ -202,7 +202,7 @@
       "Papel comprado",
       "Ação",
       "Debênture simples",
-      "Ivone participa do capital. Os dividendos dependem do lucro e da decisão da empresa.",
+      "Helena participa do capital. Os dividendos dependem do lucro e da decisão da empresa.",
       "Quem compra é credor: juros e valor investido nas datas do contrato, se a rede pagar.",
       "Data de pagamento",
       "Prazo da dívida",
@@ -211,7 +211,7 @@
     ]
   },
   {
-    "ask": "Fernanda já tem R$ 240 mil em CDBs de um banco associado. Ela quer aplicar mais R$ 30 mil noutro CDB do mesmo banco. O que observar?",
+    "ask": "Helena já tem R$ 240 mil em CDBs de um banco associado. Ela quer aplicar mais R$ 30 mil noutro CDB do mesmo banco. O que observar?",
     "opts": [
       "Todo o novo valor fica coberto, por ser outro CDB.",
       "Só R$ 10 mil do novo CDB cabem no teto daquele banco.",
@@ -282,7 +282,7 @@
     ]
   },
   {
-    "ask": "O FGTS de Nelson é corrigido pela TR mais 3% ao ano. Que dado procurar para saber a correção de um ano?",
+    "ask": "O FGTS de Júlio é corrigido pela TR mais 3% ao ano. Que dado procurar para saber a correção de um ano?",
     "opts": ["A TR acumulada no ano.", "O IPCA de um mês.", "O CDI de um dia."],
     "explain": "A TR acumulada no ano.",
     "h": "A regra cita uma referência e uma parte fixa. Qual das duas muda e precisa ser consultada?"
@@ -327,7 +327,7 @@
     ]
   },
   {
-    "ask": "Márcia aplica R$ 120 mil na LCI e R$ 120 mil na LCA do mesmo banco. Neste caso, as duas são elegíveis ao FGC. Como olhar a garantia?",
+    "ask": "Helena aplica R$ 120 mil na LCI e R$ 120 mil na LCA do mesmo banco. Neste caso, as duas são elegíveis ao FGC. Como olhar a garantia?",
     "opts": [
       "Somar as duas no limite por pessoa e por instituição.",
       "Dar a cada letra um limite próprio.",
@@ -337,30 +337,19 @@
     "h": "O limite da garantia olha para a pessoa e para o grupo que emitiu. Quantos emissores há aqui?"
   },
   {
-    "ask": "Otávio tem R$ 280 mil em RDC elegível na mesma cooperativa. Neste caso, quanto o FGCoop cobre?",
+    "ask": "Júlio tem R$ 280 mil em RDC elegível na mesma cooperativa. Neste caso, quanto o FGCoop cobre?",
     "opts": ["R$ 280 mil.", "R$ 250 mil.", "Nada, porque cooperativa não tem proteção."],
     "explain": "R$ 250 mil.",
     "h": "O fundo das cooperativas também tem um limite por pessoa. Compare o depósito com esse teto."
   },
   {
-    "ask": "Se Cristiano mantiver as ações e aplicar mais R$ 10 mil num CDB elegível do mesmo banco, quanto entra na conta da garantia?",
-    "opts": ["R$ 35 mil.", "R$ 70 mil.", "R$ 10 mil."],
-    "explain": "R$ 35 mil.",
-    "h": "Separe primeiro o que é elegível. Depois junte os depósitos do mesmo banco.",
-    "sources": [
-      "Aporte novo em CDB",
-      "Sem o aporte",
-      "Com o aporte",
-      "Só o CDB de R$ 25 mil entra na conta. As ações seguem de fora.",
-      "O CDB novo de R$ 10 mil é do mesmo banco e também é elegível. O primeiro CDB continua na conta.",
-      "Emissor",
-      "Canal de venda",
-      "Confira quem emitiu cada papel. A mesma corretora mostra títulos de bancos diferentes.",
-      "A corretora só distribui. A garantia depende de quem emitiu o produto."
-    ]
+    "ask": "O banco novo aceita a dívida de Helena em 24 parcelas de R$ 370. Quanto ela paga ao todo?",
+    "opts": ["R$ 7.400.", "R$ 8.880.", "R$ 9.000."],
+    "explain": "R$ 8.880.",
+    "h": "Multiplique a parcela pelo número de meses. Depois compare com os R$ 9.000 de antes."
   },
   {
-    "ask": "Que informação Fábio deve procurar para saber se o Fiagro também concentra risco?",
+    "ask": "Que informação Júlio deve procurar para saber se o Fiagro também concentra risco?",
     "opts": [
       "O peso dos maiores devedores na carteira.",
       "A cor do logotipo do fundo.",
@@ -381,7 +370,7 @@
     ]
   },
   {
-    "ask": "Se Beatriz quiser diminuir a exposição repetida à montadora, que mudança ajuda?",
+    "ask": "Se Helena quiser diminuir a exposição repetida à montadora, que mudança ajuda?",
     "opts": [
       "Vender o BDR e manter o ETF.",
       "Comprar mais BDRs da montadora.",

@@ -202,7 +202,7 @@ export function mountStudy({
       'phone',
       'Conferir uma oferta',
       'Distinga uma cobrança real de uma mensagem e confira a proteção de cada produto.',
-      [2, 27, 29, 37],
+      [2, 27, 29, 36],
     ],
     [
       'graph',

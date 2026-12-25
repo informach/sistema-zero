@@ -28,10 +28,9 @@ export function orientarArquiteto(c: FinanceConfig, p: FinanceMove, s: FinanceAn
       : c.mechanic === 'fin_realizador'
         ? escalaDoLaboratorioDoRealizador(nivelDoRealizador(c.tier), c.game)
         : 1
-  return reaisNaEscala(retornoDoLaboratorio(c, p, s).join('\n'), escala).replace(
-    /\{(\d)\}/g,
-    (_, i: string) => mostrados[Number(i)] ?? '',
-  )
+  return reaisNaEscala(retornoDoLaboratorio(c, p, s).join('\n'), escala)
+    .replace(/R¤([^¤]+)¤/g, (_, x: string) => emReais(Number(x) * escala))
+    .replace(/\{(\d)\}/g, (_, i: string) => mostrados[Number(i)] ?? '')
 }
 
 // O recado de cada resposta errada da segunda pergunta. Vazio quando a resposta não tem recado próprio.
@@ -92,12 +91,18 @@ function retornoDasFichas(c: FinanceConfig, p: FinanceMove, s: FinanceAnswer): R
 
 const num = (x: number) =>
   (Math.abs(x) < 0.005 ? 0 : x).toLocaleString('pt-BR', { maximumFractionDigits: 2 })
-const R = (x: number) =>
-  'R$ ' +
-  Math.abs(x).toLocaleString('pt-BR', {
-    minimumFractionDigits: Number.isInteger(Math.round(x * 100) / 100) ? 0 : 2,
-    maximumFractionDigits: 2,
-  })
+// O valor sai marcado e só vira texto no fim, já na escala do jogo. Assim o centavo é o mesmo da mesa.
+const R = (x: number) => 'R¤' + Math.abs(x) + '¤'
+const emReais = (x: number) => {
+  const centavos = Math.round(x * 100)
+  return (
+    'R$ ' +
+    (centavos / 100).toLocaleString('pt-BR', {
+      minimumFractionDigits: centavos % 100 ? 2 : 0,
+      maximumFractionDigits: 2,
+    })
+  )
+}
 const saldo = (x: number) =>
   Math.abs(x) < 0.005 ? 'zero' : (x < 0 ? 'uma perda de ' : 'um ganho de ') + R(x)
 const quantos = (n: number, um: string, varios: string) =>
@@ -440,6 +445,14 @@ function retornoDoLaboratorio(c: FinanceConfig, p: FinanceMove, s: FinanceAnswer
     return copia(x !== a ? 0 : 1)
   }
 
+  // O caso dá um número e pede o outro (25/12/2026). Com o dado no lugar, o recado mostra o resultado
+  // da mesa ao lado do resultado do caso, sem dizer o número procurado.
+  const procura = (i: number, engano: string, passo = ''): Retorno => [
+    engano,
+    ((i ? y < b : x < a) ? 'Aumente ' : 'Diminua ') + rotulo(i) + '.' + passo,
+  ]
+  const vezes = (n: number) => quantos(n, 'mês', 'meses')
+
   if (c.tier === 'intermediario') {
     switch (c.game) {
       case 1: {
@@ -467,9 +480,27 @@ function retornoDoLaboratorio(c: FinanceConfig, p: FinanceMove, s: FinanceAnswer
               'O pedido é não sobrar nada. Um gibi vale R$ 6.',
             ]
       }
+      case 4: {
+        if (segunda ? y !== b : x !== a) return copia(dois(0, 1))
+        return procura(
+          dois(1, 0),
+          'O mês fecharia com ' +
+            R(dois(520, 540) - x + y) +
+            '. No caso, ele fecha com ' +
+            R(dois(265, 280)) +
+            '.',
+        )
+      }
       case 5: {
         const lojaA = dois(35, 40) + x,
           lojaB = dois(46, 52) - y
+        if (segunda) {
+          if (y !== b) return copia(1)
+          return procura(
+            0,
+            'A loja A custa ' + R(lojaA) + ' e a B custa ' + R(lojaB) + '. Ainda não empatam.',
+          )
+        }
         if (x !== a) return copia(0)
         return [
           'A loja A custa ' + R(lojaA) + ' e a B custa ' + R(lojaB) + '. Ainda não empatam.',
@@ -487,19 +518,113 @@ function retornoDoLaboratorio(c: FinanceConfig, p: FinanceMove, s: FinanceAnswer
         ]
       }
       case 7:
+        if (segunda)
+          return y !== b
+            ? [
+                '{1} não é metade.',
+                'Metade é uma de duas partes iguais. Quanto é isso em porcentagem?',
+              ]
+            : procura(
+                0,
+                'Metade de ' + x + ' são ' + num(x / 2) + ' peças. No caso, a metade são 60.',
+              )
         return x !== a
           ? copia(0)
-          : [
-              '{1} de ' + x + ' são ' + num((x * y) / 100) + '. O pedido é metade.',
-              'Metade é uma de duas partes iguais. Quanto é isso em porcentagem?',
-            ]
+          : procura(1, '{1} de ' + x + ' são ' + num((x * y) / 100) + ' peças. No caso, foram 40.')
+      case 8:
+        return x !== a
+          ? copia(0)
+          : procura(
+              1,
+              'O preço ficaria em ' +
+                R(dois(100, 200) * (1 + x / 100) * (1 - y / 100)) +
+                '. No caso, ele fica em ' +
+                R(dois(99, 200)) +
+                '.',
+              ' O desconto conta sobre o preço que já subiu.',
+            )
+      case 9:
+      case 10: {
+        if (segunda ? x !== a : y !== b) return copia(dois(1, 0))
+        const capital = dois(100, 200),
+          fim = c.game === 9 ? capital * (1 + (x * y) / 100) : capital * (1 + x / 100) ** y,
+          alvo = c.game === 9 ? dois(120, 240) : dois(121, 242)
+        return procura(
+          dois(0, 1),
+          'Em ' +
+            vezes(y) +
+            ', a {0} ao mês, chega a ' +
+            R(fim) +
+            '. No caso, chega a ' +
+            R(alvo) +
+            '.',
+        )
+      }
       case 11:
-        return x !== a
-          ? copia(0)
-          : [
-              'Quatro parcelas de {1} somam ' + R(x * y) + '. A parcela do caso é outra.',
-              (y < b ? 'Aumente' : 'Diminua') + ' o valor de cada parcela.',
-            ]
+        if (segunda ? y !== b : x !== a) return copia(dois(0, 1))
+        return procura(
+          dois(1, 0),
+          quantos(x, 'parcela', 'parcelas') +
+            ' de {1} dão ' +
+            R(x * y) +
+            '. No caso, o total é ' +
+            R(dois(200, 240)) +
+            '.',
+        )
+      case 12: {
+        const sobra = x - y,
+          real = ((100 + x) / (100 + y) - 1) * 100
+        if (segunda) {
+          if (y !== b) return copia(1)
+          if (c.mechanic === 'fin_visionario')
+            return procura(
+              0,
+              real < 0
+                ? 'Assim, a reserva compra menos cestas que no começo. O pedido é comprar 5% a mais.'
+                : 'Assim, a reserva compra ' + num(real) + '% a mais de cestas. O pedido são 5%.',
+            )
+        } else if (x !== a)
+          return procura(0, 'O saldo iria a ' + R(100 + x) + '. No caso, ele vai a ' + R(110) + '.')
+        return procura(
+          dois(1, 0),
+          (sobra < 0 ? 'Faltariam ' : 'Sobrariam ') +
+            R(sobra) +
+            ' depois da compra. No caso, sobram ' +
+            R(dois(5, 6)) +
+            '.',
+        )
+      }
+      case 18:
+        if (segunda ? y !== b : x !== a) return copia(dois(0, 1))
+        return procura(
+          dois(1, 0),
+          '{1} de {0} são ' +
+            num((x * y) / 100) +
+            '%. No caso, o rendimento foi de ' +
+            dois(8, 11) +
+            '%.',
+        )
+      case 23:
+      case 40: {
+        if (segunda ? y !== b : x !== a) return copia(dois(0, 1))
+        const compra = c.game === 23 ? dois(50, 60) : dois(40, 80),
+          alvo = c.game === 23 ? dois(2, 4) : dois(-2, 3)
+        return procura(
+          dois(1, 0),
+          'O resultado seria ' + saldo(x + y - compra) + '. No caso, foi ' + saldo(alvo) + '.',
+        )
+      }
+      case 25: {
+        if (y !== b) return copia(1)
+        return procura(
+          0,
+          (segunda ? 'Depois da tarifa, o saldo fica em ' : 'O saldo fica em ') +
+            R(100 + x - dois(0, 6)) +
+            ' e a cesta custa ' +
+            R(100 + y) +
+            '. No caso, os dois são iguais.',
+        )
+      }
       case 26: {
         const alvo = dois(121, 242)
         return y !== 2
@@ -509,13 +634,38 @@ function retornoDoLaboratorio(c: FinanceConfig, p: FinanceMove, s: FinanceAnswer
               'Volte dois meses: divida ' + R(alvo) + ' por 1,10 duas vezes.',
             ]
       }
-      case 28:
-        return x !== a
-          ? copia(0)
-          : [
-              'Capital e juros somam ' + R(x + y) + '. O montante é ' + R(dois(224, 336)) + '.',
-              'Tire o capital de ' + R(a) + ' do montante. O que sobra são os juros.',
-            ]
+      case 28: {
+        const pedeCapital = segunda && c.mechanic !== 'fin_visionario',
+          soma = 'Capital e juros somam ' + R(x + y) + '. O montante é ' + R(dois(224, 336)) + '.'
+        if (pedeCapital ? y !== b : x !== a) return copia(pedeCapital ? 1 : 0)
+        return [
+          soma,
+          pedeCapital
+            ? 'Tire os juros de ' + R(b) + ' do montante. O que sobra é o capital.'
+            : 'Tire o capital de ' + R(a) + ' do montante. O que sobra são os juros.',
+        ]
+      }
+      case 41:
+        if (segunda ? y !== b : x !== a) return copia(dois(0, 1))
+        return procura(
+          dois(1, 0),
+          '{1} de {0} são ' +
+            num((x * y) / 100) +
+            '%. No caso, a poupança paga ' +
+            num(dois(5.6, 5.25)) +
+            '% ao ano.',
+        )
+      case 42: {
+        if (segunda ? y !== b : x !== a) return copia(dois(0, 1))
+        const fora = Math.max(0, x + y - dois(250, 200))
+        return procura(
+          dois(1, 0),
+          (fora ? 'Ficariam R$ ' + fora + ' mil sem garantia.' : 'Nada ficaria sem garantia.') +
+            ' No caso, ficam R$ ' +
+            dois(20, 70) +
+            ' mil.',
+        )
+      }
       case 43: {
         const meta = dois(1200, 1800),
           total = 200 + x * y
@@ -527,16 +677,62 @@ function retornoDoLaboratorio(c: FinanceConfig, p: FinanceMove, s: FinanceAnswer
             : 'Já passa da meta. Será que um valor menor por mês também chega?',
         ]
       }
-      case 46:
-        return x !== a
-          ? [
-              'Você marcou a liberação no mês {0}. No caso, o dinheiro sai em outro mês.',
-              'Procure no caso o fim do mês em que o dinheiro fica disponível.',
-            ]
-          : [
-              'Você marcou o vencimento no mês {1}. No caso, a conta vence em outro mês.',
-              'Marque a data da conta, mesmo que o dinheiro ainda não tenha chegado.',
-            ]
+      case 44: {
+        if (segunda ? y !== b : x !== a) return copia(dois(0, 1))
+        const fim = dois(1000, 1500) * (1 + x / 100) ** y
+        return segunda
+          ? procura(
+              0,
+              'A {0} ao mês, o saldo chega a ' + R(fim) + '. No caso, chega a R$ 1.757,49.',
+            )
+          : procura(
+              1,
+              'Em ' +
+                vezes(y) +
+                ', os juros somam ' +
+                R(fim - 1000) +
+                '. O pedido é passar de R$ 60 pela primeira vez.',
+            )
+      }
+      case 45: {
+        if (segunda ? y !== b : x !== a) return copia(dois(0, 1))
+        const real = (((1 + dois(1, 1.5) / 100) / (1 + y / 100)) ** x - 1) * 100
+        return segunda
+          ? procura(
+              0,
+              'Em ' +
+                vezes(x) +
+                ', o ganho real é de ' +
+                num(real) +
+                '%. O pedido é passar de 6,5% pela primeira vez.',
+            )
+          : procura(
+              1,
+              'Com inflação de {1} ao mês, o ganho real é de ' +
+                num(real) +
+                '%. No caso, é de cerca de 3%.',
+            )
+      }
+      case 46: {
+        if (segunda ? x !== a : y !== b)
+          return [
+            segunda
+              ? 'Você marcou a liberação no mês {0}. No caso, o dinheiro sai em outro mês.'
+              : 'Você marcou o vencimento no mês {1}. No caso, a conta vence em outro mês.',
+            'Marque primeiro o mês que o caso já diz.',
+          ]
+        const depois = x - y
+        return procura(
+          dois(0, 1),
+          (depois === 0
+            ? 'O dinheiro sairia no mesmo mês do vencimento.'
+            : 'O dinheiro sairia ' +
+              vezes(Math.abs(depois)) +
+              (depois > 0 ? ' depois' : ' antes') +
+              ' do vencimento.') +
+            dois(' No caso, sai 2 meses depois.', ' No caso, sai um mês antes.'),
+        )
+      }
       case 47:
         return x !== a
           ? [
@@ -551,13 +747,30 @@ function retornoDoLaboratorio(c: FinanceConfig, p: FinanceMove, s: FinanceAnswer
                 : 'Dá para tirar um pacote e ainda chegar ao peso.',
             ]
           : copia(1, ' O frete é cobrado uma vez só.')
-      case 8:
-        return x !== a ? copia(0) : copia(1, ' O desconto conta sobre o preço que já subiu.')
-      case 42:
-        return copia(x !== a ? 0 : 1, ' O teto só entra depois da soma.')
+      case 48:
+        if (segunda ? y !== b : x !== a) return copia(dois(0, 1))
+        return procura(
+          dois(1, 0),
+          (y < x
+            ? 'De {0} para {1}, o preço caiu.'
+            : 'De {0} para {1}, o ganho é de ' + num((y / x - 1) * 100) + '%.') +
+            ' No caso, o ganho é de ' +
+            dois(10, 20) +
+            '%.',
+        )
     }
     return copia(x !== a ? 0 : 1)
   }
+
+  // Avançado. No Arquiteto, os jogos 25, 30 e 37 têm assunto próprio; no 12, no 22, no 25 e no 30, o número
+  // procurado muda com a faixa.
+  const doArquiteto = c.mechanic === 'fin_arquiteto',
+    doRealizador = c.mechanic === 'fin_realizador',
+    real = (saldoFinal: number, cesta: number) => (saldoFinal / cesta - 1) * 100,
+    ganhoReal = (v: number, alvo: string) =>
+      (v < 0
+        ? 'Assim, o dinheiro compraria menos do que antes.'
+        : 'Assim, o dinheiro compraria ' + num(v) + '% a mais.') + alvo
 
   switch (c.game) {
     case 1: {
@@ -620,15 +833,6 @@ function retornoDoLaboratorio(c: FinanceConfig, p: FinanceMove, s: FinanceAnswer
             'À vista saem R$ 200 hoje. Depois da reserva, só há R$ 170.',
             'Veja se a primeira parcela, de R$ 110, cabe no que sobrou.',
           ]
-    case 30:
-      if (c.mechanic === 'fin_realizador' && segunda)
-        return x !== 110
-          ? ['Você pôs {0} no contrato. Ele é de 110% do CDI.', 'Acerte o contrato primeiro.']
-          : [
-              'Com CDI de {1}, o ganho é ' + R(11 * y) + '. O caso fala em R$ 88.',
-              falta(11 * y - 88) + ' Cada 1% de CDI vale R$ 11 de ganho.',
-            ]
-      break
     case 43: {
       const livre = dois(400, 570),
         meses = dois(8, 10),
@@ -645,24 +849,287 @@ function retornoDoLaboratorio(c: FinanceConfig, p: FinanceMove, s: FinanceAnswer
         'Passaram ' + R(x + y - livre) + '. Diminua uma das partes.',
       ]
     }
-    case 46:
-      return x !== a
-        ? [
-            'Você marcou a liberação no mês {0}. No caso, o bloqueio termina em outro mês.',
-            'O dinheiro sai no fim do bloqueio. Procure esse mês no caso.',
-          ]
-        : [
-            'Você marcou o uso no mês {1}. No caso, o dinheiro é usado em outro mês.',
-            'Marque o mês do uso, mesmo que o dinheiro chegue depois.',
-          ]
     case 47:
       return pacotes([675, 800], dois(1600, 2200), ' g úteis')
+    case 4: {
+      if (segunda ? x !== a : y !== b) return copia(dois(1, 0))
+      const v = (scene.visual.opening ?? (doArquiteto ? dois(520, 540) : dois(1020, 1040))) - x - y
+      return procura(
+        dois(0, 1),
+        (v < 0
+          ? 'A conta ficaria devendo ' + R(v) + '.'
+          : v
+            ? 'Ainda sobrariam ' + R(v) + '.'
+            : 'A conta ficaria zerada.') +
+          ' No caso, ela fica devendo ' +
+          R(dois(5, 10)) +
+          '.',
+      )
+    }
+    case 5:
+      if (segunda ? y !== b : x !== a) return copia(dois(0, 1))
+      return segunda
+        ? procura(
+            0,
+            'Com {0}, a diferença para as duas seria de ' + R(y - x) + '. No caso, é de R$ 39.',
+          )
+        : procura(
+            1,
+            'Com {1} pelas duas, cada uma sairia por ' + R(y / 2) + '. No caso, sai por R$ 34,50.',
+          )
+    case 7: {
+      const total = dois(80, 120),
+        deA = (total * x) / 100,
+        deB = (2 * total * y) / 100
+      if (segunda) {
+        if (x !== a) return copia(0)
+        return procura(
+          1,
+          '{1} de 240 são ' +
+            num(deB) +
+            ' peças. De A saíram ' +
+            num(deA) +
+            '. O pedido é igualar.',
+        )
+      }
+      return x !== a
+        ? procura(0, '{0} de 80 são ' + num(deA) + ' peças. No caso, saíram 40 de A.')
+        : procura(1, '{1} de 160 são ' + num(deB) + ' peças. No caso, saíram 80 de B.')
+    }
+    case 8: {
+      const base = dois(100, 200),
+        alto = base * (1 + x / 100)
+      if (x !== a)
+        return segunda
+          ? procura(0, 'Com {0} de alta, o preço iria a ' + R(alto) + '. No caso, vai a R$ 240.')
+          : copia(0)
+      return procura(
+        1,
+        'O preço terminaria em ' +
+          R(alto * (1 - y / 100)) +
+          '. No caso, termina em ' +
+          R(dois(96, 192)) +
+          '.',
+        ' A queda conta sobre o preço que já subiu.',
+      )
+    }
+    case 12: {
+      const v = real(100 + x, 100 + y)
+      if (segunda && doArquiteto) {
+        if (x !== a) return copia(0)
+        return procura(1, ganhoReal(v, ' No caso, compra cerca de 5,66% a mais.'))
+      }
+      if (y !== b) return copia(1)
+      return procura(
+        0,
+        ganhoReal(
+          v,
+          segunda
+            ? ' O pedido são ' + (doRealizador ? 4 : 5) + '% a mais.'
+            : ' No caso, compra cerca de 4,76% a mais.',
+        ),
+      )
+    }
+    case 14:
+      if (segunda ? x !== a : y !== b) return copia(dois(1, 0))
+      return procura(
+        dois(0, 1),
+        'A receita seria ' + R(x * y) + '. No caso, é ' + R(dois(1200, 1080)) + '.',
+      )
+    case 18:
+      if (segunda ? y !== b : x !== a) return copia(dois(0, 1))
+      return procura(
+        dois(1, 0),
+        'O ganho seria de ' + R((x * y) / 10) + '. No caso, foi de ' + R(dois(100, 88)) + '.',
+      )
+    case 30: {
+      if (doArquiteto) {
+        if (segunda ? x !== a : y !== b) return copia(dois(1, 0))
+        return procura(
+          dois(0, 1),
+          'R$ 1.000 virariam ' +
+            R(1000 * (1 + x / 100) * (1 + y / 100)) +
+            '. No caso, viraram ' +
+            R(dois(1092, 1166)) +
+            '.',
+        )
+      }
+      if (segunda ? x !== a : y !== b) return copia(dois(1, 0))
+      return procura(
+        dois(0, 1),
+        'O ganho seria de ' +
+          R((x * y) / 10) +
+          '. No caso, foi de ' +
+          R(segunda ? (doRealizador ? 88 : 144) : 110) +
+          '.',
+      )
+    }
     case 22:
-    case 37:
-      return copia(x !== a ? 0 : 1, ' O teto só entra depois.')
-    case 8:
-    case 48:
-      return x !== a ? copia(0) : copia(1, ' A queda conta sobre o valor que já subiu.')
+    case 37: {
+      if (c.game === 37 && doArquiteto) {
+        if (segunda ? x !== a : y !== b) return copia(dois(1, 0))
+        return procura(
+          dois(0, 1),
+          'A carteira perderia ' + R((10 * y) / x) + '. No caso, perdeu ' + R(dois(100, 60)) + '.',
+        )
+      }
+      const soma = 'Os dois somam R$ ' + (x + y) + ' mil. '
+      if (c.game === 22 && !segunda) {
+        if (x !== a) return copia(0)
+        return procura(
+          1,
+          soma +
+            (doRealizador
+              ? 'O teto cobre R$ 250 mil.'
+              : 'No caso, passam R$ 50 mil do teto de R$ 250 mil.'),
+        )
+      }
+      if (c.game === 37 && segunda)
+        return x !== a
+          ? procura(0, 'Com {0} em A, nada ficaria de fora. No caso, ficam R$ 50 mil.')
+          : procura(1, soma + 'No caso, somam R$ 450 mil.')
+      if (x !== y)
+        return [
+          'Você pôs {0} num e {1} no outro. No caso, os dois saldos são iguais.',
+          'Ponha o mesmo valor nos dois. Depois compare a soma com o teto de R$ 250 mil.',
+        ]
+      return [
+        soma + 'No caso, passam R$ ' + (c.game === 22 ? 50 : 110) + ' mil do teto de R$ 250 mil.',
+        (x < a ? 'Aumente' : 'Diminua') + ' os dois saldos, sempre iguais.',
+      ]
+    }
+    case 23:
+      if (segunda ? y !== b : x !== a) return copia(dois(0, 1))
+      return procura(
+        dois(1, 0),
+        'O resultado seria ' +
+          saldo(y + dois(6, 8) - x) +
+          '. No caso, foi ' +
+          saldo(dois(6, -3)) +
+          '.',
+      )
+    case 25: {
+      if (doArquiteto) {
+        if (segunda ? y !== b : x !== a) return copia(dois(0, 1))
+        return procura(
+          dois(1, 0),
+          'O CDB deixaria ' + R(8 * x) + ' e a LCI, ' + R(10 * y) + '. O pedido é ficarem iguais.',
+        )
+      }
+      const alvo = segunda ? (doRealizador ? 'cerca de 4,55%' : '4%') : 'cerca de 4,76%'
+      if (doRealizador ? y !== b : x !== a) return copia(doRealizador ? 1 : 0)
+      return procura(
+        doRealizador ? 0 : 1,
+        ganhoReal(real(x, y), ' No caso, compra ' + alvo + ' a mais.'),
+      )
+    }
+    case 26:
+      if (segunda ? x !== a : y !== b) return copia(dois(1, 0))
+      return procura(
+        dois(0, 1),
+        'O valor de A chegaria a ' +
+          R(100 * (1 + x / 100) ** y) +
+          '. B paga ' +
+          R(dois(110, 121)) +
+          '.',
+      )
+    case 31:
+      if (segunda ? y !== b : x !== a) return copia(dois(0, 1))
+      return procura(
+        dois(1, 0),
+        'O rendimento seria ' +
+          saldo(y - 100 - x) +
+          '. No caso, foi um ganho de ' +
+          R(dois(5, 10)) +
+          '.',
+      )
+    case 41: {
+      if (segunda ? y !== b : x !== a) return copia(dois(0, 1))
+      return procura(
+        dois(1, 0),
+        'Em ' +
+          vezes(y) +
+          ', {0} ao mês acumula ' +
+          num(((1 + x / 100) ** y - 1) * 100) +
+          '%. No caso, acumula cerca de ' +
+          num(dois(3.04, 6.17)) +
+          '%.',
+      )
+    }
+    case 42:
+      if (segunda ? x !== a : y !== b) return copia(dois(1, 0))
+      return segunda
+        ? procura(
+            1,
+            (y < 300
+              ? 'Sobrariam R$ ' + (300 - y) + ' mil do teto.'
+              : 'Não sobraria nada do teto.') + ' No caso, sobraram R$ 50 mil.',
+            ' O teto é de R$ 1 milhão.',
+          )
+        : procura(
+            0,
+            (x < 1000
+              ? 'Ainda caberiam R$ ' + (x ? 1000 - x + ' mil' : '1 milhão') + ' no teto.'
+              : 'Nada mais caberia no teto.') + ' No caso, cabem R$ 100 mil.',
+          )
+    case 44: {
+      if (segunda ? y !== b : x !== a) return copia(dois(0, 1))
+      const v = dois(1000, 1500) * (1 + x / 100) ** y
+      return segunda
+        ? procura(
+            0,
+            'Com {0} ao mês, o saldo chega a ' +
+              R(v) +
+              '. O pedido é a menor taxa que passa de R$ 1.700.',
+          )
+        : procura(
+            1,
+            'No mês {1}, o saldo é ' + R(v) + '. O pedido é o primeiro mês que passa de R$ 1.250.',
+          )
+    }
+    case 45: {
+      if (segunda ? y !== b : x !== a) return copia(dois(0, 1))
+      const v = (x * y - (100 - x) * dois(5, 10)) / 100
+      return procura(
+        dois(1, 0),
+        (Math.abs(v) < 0.005
+          ? 'A cesta ficaria no mesmo preço.'
+          : 'A cesta ' + (v < 0 ? 'cairia ' : 'subiria ') + num(Math.abs(v)) + '%.') +
+          dois(' No caso, ela sobe 4%.', ' No caso, ela fica no mesmo preço.'),
+      )
+    }
+    case 46: {
+      if (segunda ? x !== a : y !== b)
+        return [
+          segunda
+            ? 'Você marcou a liberação no mês {0}. No caso, ela é em outro mês.'
+            : 'Você marcou o uso no mês {1}. No caso, ele é em outro mês.',
+          'Marque primeiro o mês que o caso já diz.',
+        ]
+      const depois = x - y
+      return procura(
+        dois(0, 1),
+        (depois === 0
+          ? 'O dinheiro sairia no mesmo mês do uso.'
+          : 'O dinheiro sairia ' +
+            vezes(Math.abs(depois)) +
+            (depois > 0 ? ' depois' : ' antes') +
+            ' do uso.') + dois(' No caso, sai 2 meses depois.', ' No caso, sai um mês antes.'),
+      )
+    }
+    case 48: {
+      const base = dois(1000, 1500),
+        meio = base * (1 + ((segunda ? -1 : 1) * x) / 100),
+        fim = meio * (1 + ((segunda ? 1 : -1) * y) / 100)
+      if (x !== a) return copia(0)
+      return procura(
+        1,
+        'O valor terminaria em ' + R(fim) + '. No caso, termina em ' + R(dois(1045, 1500)) + '.',
+        segunda
+          ? ' A alta conta sobre o valor que já caiu.'
+          : ' A queda conta sobre o valor que já subiu.',
+      )
+    }
   }
   return copia(x !== a ? 0 : 1)
 }

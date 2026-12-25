@@ -14,7 +14,7 @@ import {
 } from './arquiteto-avancado-calculos'
 import { M, model, num, pct, readData } from './arquiteto-intermediario-calculos'
 import { usarEscalaDoJogo } from './escala-do-dinheiro'
-import { faltaNaMesa, montarFala, pistaDaMesa, semRepetir } from './fala-das-maiores'
+import { faltaNaMesa, montarFala, painelDoAcerto, pistaDaMesa } from './fala-das-maiores'
 import { realizadorStyles } from './realizador'
 import { mountAdultAdvanced, stylesRA } from './realizador-avancado'
 import { EXPERIMENTOS_RA } from './realizador-avancado-casos'
@@ -196,6 +196,9 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
     ...Object.fromEntries(
       Object.entries({
         coop: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" stroke="#0f1a33" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-width="4"><path d="M15 28h90v75H15z" fill="#ffd15a"/><rect x="8" y="15" width="104" height="29" rx="7" fill="#25c38f"/><path d="M42 103V63h36v40M60 64v36M9 104h102" fill="#fff"/><text x="60" y="34" font-size="14" font-weight="bold" text-anchor="middle" textLength="94" lengthAdjust="spacingAndGlyphs" font-family="sans-serif" fill="#0f1a33" stroke="none">COOPERATIVA</text></svg>',
+        laptop:
+          '<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" stroke="#132647" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><rect fill="#2765eb" x="24" y="24" width="72" height="54" rx="7"/><rect fill="#eaf2ff" x="32" y="32" width="56" height="38" rx="3"/><path fill="none" d="M42 44h24M42 56h34"/><path fill="#ffd15a" d="M10 82h100l-8 16H18z"/><path fill="none" d="M50 90h20"/></svg>',
+        moto: '<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" stroke="#132647" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><circle fill="#8fa3c7" cx="28" cy="82" r="18"/><circle fill="#8fa3c7" cx="92" cy="82" r="18"/><circle fill="#fff" cx="28" cy="82" r="7"/><circle fill="#fff" cx="92" cy="82" r="7"/><path fill="none" d="M92 82 78 34h-12"/><path fill="#2765eb" d="M28 82l12-28h40l6 16-20 16H46z"/><path fill="#ffd15a" d="M22 46h34l6 12H34z"/><circle fill="#fff" cx="84" cy="44" r="6"/></svg>',
         cinemaRA:
           '<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" stroke="#132647" stroke-width="4" stroke-linejoin="round"><rect fill="#2765eb" x="12" y="40" width="96" height="62" rx="9"/><path fill="#fff" d="M12 40h96v16H12z"/><path fill="#193256" d="M22 40h16L25 56H12zM52 40h16L55 56H39zM82 40h16L85 56H69z"/><g transform="rotate(-14 12 40)"><rect fill="#fff" x="12" y="24" width="96" height="16" rx="3"/><path fill="#193256" d="M12 24h16l10 16H22zM42 24h16l10 16H52zM72 24h16l10 16H82z"/></g><path d="M50 65l24 13-24 14z" fill="#ffca2c" stroke="#102350"/></svg>',
         gamepad:
@@ -902,13 +905,20 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
     $('library').showModal()
     $('library').scrollTop = 0
   }
+  const [quemEnvia, quemRecebe] = realizador ? ['Júlio', 'Helena'] : ['Dedé', 'Debinha']
   function pixView() {
     const d = $('library')
     d.setAttribute('aria-label', 'Simular Pix')
     d.innerHTML =
       '<div class="wordTitle">' +
       pic('phone') +
-      '<div><small>Contas fictícias · sem tarifa</small><h2 autofocus tabindex="-1">Simular Pix</h2></div></div><p>Acompanhe a mesma transferência nas duas contas. Depois, experimente devolver uma parte.</p><div id="twoway"></div><div class="pixControl"><label for="credit">Pix de Lia para Iara <output id="sent"></output></label><input id="credit" type="range" min="0" max="28" value="0"><label for="backVal">Devolução para Lia <output id="ref"></output></label><input id="backVal" type="range" min="0" value="0" max="28"></div><div class="pixSteps">' +
+      '<div><small>Contas fictícias · sem tarifa</small><h2 autofocus tabindex="-1">Simular Pix</h2></div></div><p>Acompanhe a mesma transferência nas duas contas. Depois, experimente devolver uma parte.</p><div id="twoway"></div><div class="pixControl"><label for="credit">Pix de ' +
+      quemEnvia +
+      ' para ' +
+      quemRecebe +
+      ' <output id="sent"></output></label><input id="credit" type="range" min="0" max="28" value="0"><label for="backVal">Devolução para ' +
+      quemEnvia +
+      ' <output id="ref"></output></label><input id="backVal" type="range" min="0" value="0" max="28"></div><div class="pixSteps">' +
       btn('transfer', 'Enviar R$ 28', 'example') +
       btn('payback', 'Devolver R$ 8', 'example') +
       btn('startPix', 'Zerar', 'example') +
@@ -940,9 +950,13 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
     $('backVal').setAttribute('aria-valuetext', M(b))
     $('library').querySelector('[data-do=payback]').disabled = t < 8
     $('twoway').innerHTML =
-      '<div class="amounts"><b>Lia · ' +
+      '<div class="amounts"><b>' +
+      quemEnvia +
+      ' · ' +
       M(j) +
-      '</b><b>Iara · ' +
+      '</b><b>' +
+      quemRecebe +
+      ' · ' +
       M(i) +
       '</b></div><div class="bseg"><i style="width:' +
       j / 1.1 +
@@ -1725,6 +1739,7 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
         range,
         strip,
         exchange: adultAdvanced && demo ? stage : null,
+        carteira: !visionAdvanced,
       })
     if (n === 1) {
       const t = m.start + x * 18 + y * 6,
@@ -2306,7 +2321,7 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
              .map((v, i) => btn('why:' + i, v, bg(reason === i), pr(reason === i)))
              .join('')}</div>`
          : wonNow
-           ? `<h2>${Object.keys(book.done).length === 144 ? 'Mapa completo · 144 estrelas!' : count(n) === 3 ? 'Atividade completa!' : realizador ? 'Etapa concluída' : 'Você conseguiu!'}</h2><div>${[m.success, m.why].includes(m.conclusion) ? vocab[n][1] : semRepetir(m.conclusion, m.why) || m.why}</div>${prediction(true) || (['link', 'race', 'trade'].includes(m.kind) || m.turn || r === 2 ? '' : extra)}${btn('map', ico('Map') + ' Voltar ao mapa', 'example')}`
+           ? `<h2>${Object.keys(book.done).length === 144 ? 'Mapa completo · 144 estrelas!' : count(n) === 3 ? 'Atividade completa!' : realizador ? 'Etapa concluída' : 'Você conseguiu!'}</h2><div>${painelDoAcerto(m, fala.segunda(), vocab[n][1])}</div>${prediction(true) || (['link', 'race', 'trade'].includes(m.kind) || m.turn || r === 2 ? '' : extra)}${btn('map', ico('Map') + ' Voltar ao mapa', 'example')}`
            : `<h2>${m.goal}</h2>${extra}${r === 1 && !record && !msg ? btn('forecastPage', ico('BookOpen') + (logbook().guess ? ' Rever previsão' : ' Fazer previsão'), 'example predict') : ''}${record && record !== snapshot() && !['review', 'link', 'ledger', 'pair', 'inspect'].includes(m.kind) ? '<small class="previous">Última tentativa · ' + record + '</small>' : ''}`
 }</div></div></article>
  <div class="bottom">${demo ? btn('endDemo', 'Minha vez ' + ico('ArrowRight'), 'primary', 'id="check"') : btn('words', ico('BookOpen') + '<span class="labText">Caderno</span>', '', title('Caderno de investigação') + ' id="notebook"') + btn('hint', ico('Lightbulb'), '', title('Dica') + ' id="bulb"') + btn('restart', ico('RotateCcw'), '', title('Recomeçar') + ' id="retry"') + (!wonNow ? btn('undo', ico('Undo2'), '', title(isWhy ? 'Rever montagem' : 'Desfazer') + (historyList.length || isWhy ? '' : ' disabled')) : '') + btn(wonNow ? 'next' : 'check', wonNow ? nextLabel() + ' ' + ico('ArrowRight') : ico('Check') + ' Conferir', 'primary ' + (wonNow ? 'passed' : ''), 'id="check"')}</div>`
@@ -2542,7 +2557,8 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
       announceRead(
         phase === 'work'
           ? msg || $('work').querySelector('.sumline')?.innerText || m.q
-          : fala.anuncio() + (phase === 'win' ? ' ' + m.conclusion : ''),
+          : fala.anuncio() +
+              (phase === 'win' && m.conclusion !== fala.recado() ? ' ' + m.conclusion : ''),
       )
   }
   function nextLabel() {
@@ -3081,9 +3097,13 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
             M(t) +
             ' · devolução de ' +
             M(b) +
-            '. Lia ficou com ' +
+            '. ' +
+            quemEnvia +
+            ' ficou com ' +
             M(100 - t + b) +
-            ' e Iara com ' +
+            ' e ' +
+            quemRecebe +
+            ' com ' +
             M(10 + t - b) +
             '.'
         if (entry.savedCase !== line) {
@@ -3308,7 +3328,7 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
             ]
           : phase === 'win'
             ? [
-                ...new Set([...fala.partes(), semRepetir(m.conclusion, m.why)]),
+                ...new Set([...fala.partes(), painelDoAcerto(m, fala.segunda(), vocab[n][1])]),
                 ...(r === 1 && logbook().guess ? [m.forecast[0], m.prediction, m.detail] : []),
               ]
             : [m.q, m.goal, ...readData(m, S), msg],

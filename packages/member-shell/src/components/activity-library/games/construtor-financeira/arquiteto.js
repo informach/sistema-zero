@@ -6,7 +6,7 @@ import {
 import IC from '../vila/icons.json'
 import { M, mil, model, num, pct, readData } from './arquiteto-calculos'
 import { usarEscalaDoJogo } from './escala-do-dinheiro'
-import { faltaNaMesa, montarFala, pistaDaMesa, semRepetir } from './fala-das-maiores'
+import { faltaNaMesa, montarFala, painelDoAcerto, pistaDaMesa } from './fala-das-maiores'
 import { mountRealizador, realizadorStyles } from './realizador'
 import { mountVisionario, visionStyles } from './visionario'
 
@@ -435,13 +435,20 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
     $('library').showModal()
     $('library').scrollTop = 0
   }
+  const [quemEnvia, quemRecebe] = realizador ? ['Júlio', 'Helena'] : ['Dedé', 'Debinha']
   function pixView() {
     const d = $('library')
     d.setAttribute('aria-label', 'Simular Pix')
     d.innerHTML =
       '<div class="wordTitle">' +
       pic('phone') +
-      '<div><small>Contas fictícias · sem tarifa</small><h2 autofocus tabindex="-1">Simular Pix</h2></div></div><p>Acompanhe a mesma transferência nas duas contas. Depois, experimente devolver uma parte.</p><div id="twoway"></div><div class="pixControl"><label for="credit">Pix de Jo para Iara <output id="sent"></output></label><input id="credit" type="range" min="0" max="28" value="0"><label for="backVal">Devolução para Jo <output id="ref"></output></label><input id="backVal" type="range" min="0" value="0" max="28"></div><div class="pixSteps">' +
+      '<div><small>Contas fictícias · sem tarifa</small><h2 autofocus tabindex="-1">Simular Pix</h2></div></div><p>Acompanhe a mesma transferência nas duas contas. Depois, experimente devolver uma parte.</p><div id="twoway"></div><div class="pixControl"><label for="credit">Pix de ' +
+      quemEnvia +
+      ' para ' +
+      quemRecebe +
+      ' <output id="sent"></output></label><input id="credit" type="range" min="0" max="28" value="0"><label for="backVal">Devolução para ' +
+      quemEnvia +
+      ' <output id="ref"></output></label><input id="backVal" type="range" min="0" value="0" max="28"></div><div class="pixSteps">' +
       btn('transfer', 'Enviar R$ 28', 'example') +
       btn('payback', 'Devolver R$ 8', 'example') +
       btn('startPix', 'Zerar', 'example') +
@@ -466,9 +473,13 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
     $('backVal').setAttribute('aria-valuetext', M(b))
     $('library').querySelector('[data-do=payback]').disabled = t < 8
     $('twoway').innerHTML =
-      '<div class="amounts"><b>Jo · ' +
+      '<div class="amounts"><b>' +
+      quemEnvia +
+      ' · ' +
       M(j) +
-      '</b><b>Iara · ' +
+      '</b><b>' +
+      quemRecebe +
+      ' · ' +
       M(i) +
       '</b></div><div class="bseg"><i style="width:' +
       j / 1.1 +
@@ -1489,7 +1500,7 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
              .map((v, i) => btn('why:' + i, v, bg(reason === i), pr(reason === i)))
              .join('')}</div>`
          : wonNow
-           ? `<h2>${Object.keys(book.done).length === 144 ? 'Mapa completo · 144 estrelas!' : count(n) === 3 ? 'Atividade completa!' : realizador ? 'Etapa concluída' : 'Você conseguiu!'}</h2><div>${m.conclusion === m.success ? vocab[n][1] : semRepetir(m.conclusion, m.why) || m.why}</div>${prediction(true) || (['link', 'race', 'trade'].includes(m.kind) || m.turn || r === 2 ? '' : extra)}${btn('map', ico('Map') + ' Voltar ao mapa', 'example')}`
+           ? `<h2>${Object.keys(book.done).length === 144 ? 'Mapa completo · 144 estrelas!' : count(n) === 3 ? 'Atividade completa!' : realizador ? 'Etapa concluída' : 'Você conseguiu!'}</h2><div>${painelDoAcerto(m, fala.segunda(), vocab[n][1])}</div>${prediction(true) || (['link', 'race', 'trade'].includes(m.kind) || m.turn || r === 2 ? '' : extra)}${btn('map', ico('Map') + ' Voltar ao mapa', 'example')}`
            : `<h2>${m.goal}</h2>${extra}${r === 1 && !record && !msg ? btn('forecastPage', ico('BookOpen') + (logbook().guess ? ' Rever previsão' : ' Fazer previsão'), 'example predict') : ''}${record && record !== snapshot() && !['review', 'link', 'ledger', 'pair', 'inspect'].includes(m.kind) ? '<small class="previous">Última tentativa · ' + record + '</small>' : ''}`
 }</div></div></article>
  <div class="bottom">${demo ? btn('endDemo', 'Minha vez ' + ico('ArrowRight'), 'primary', 'id="check"') : btn('words', ico('BookOpen') + '<span class="labText">Caderno</span>', '', title('Caderno de investigação') + ' id="notebook"') + btn('hint', ico('Lightbulb'), '', title('Dica') + ' id="bulb"') + btn('restart', ico('RotateCcw'), '', title('Recomeçar') + ' id="retry"') + (!wonNow ? btn('undo', ico('Undo2'), '', title(isWhy ? 'Rever montagem' : 'Desfazer') + (historyList.length || isWhy ? '' : ' disabled')) : '') + btn(wonNow ? 'next' : 'check', wonNow ? nextLabel() + ' ' + ico('ArrowRight') : ico('Check') + ' Conferir', 'primary ' + (wonNow ? 'passed' : ''), 'id="check"')}</div>`
@@ -1675,7 +1686,8 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
           ? m.ask + ' ' + tools.taskR()
           : phase === 'work'
             ? msg || $('work').querySelector('.sumline')?.innerText || m.q
-            : fala.anuncio() + (phase === 'win' ? ' ' + m.conclusion : ''),
+            : fala.anuncio() +
+              (phase === 'win' && m.conclusion !== fala.recado() ? ' ' + m.conclusion : ''),
       )
   }
   function nextLabel() {
@@ -2277,7 +2289,7 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
             ]
           : phase === 'win'
             ? [
-                ...new Set([...fala.partes(), semRepetir(m.conclusion, m.why)]),
+                ...new Set([...fala.partes(), painelDoAcerto(m, fala.segunda(), vocab[n][1])]),
                 ...(r === 1 && logbook().guess ? [m.detail] : []),
               ]
             : [

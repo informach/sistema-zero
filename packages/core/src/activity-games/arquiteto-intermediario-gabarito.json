@@ -82,7 +82,7 @@
         "accepted": [[1, 0, 1]],
         "reason": 2,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "O ônibus parou de circular. Sem o ônibus, Rafa perde a outra opção que tinha. É a falta de alternativa que torna a bicicleta mais necessária."
+        "lesson": "O ônibus parou de circular. Sem o ônibus, Dedé perde a outra opção que tinha. É a falta de alternativa que torna a bicicleta mais necessária."
       }
     ]
   },
@@ -103,8 +103,8 @@
         "reason": 0,
         "explanation": "Montagem conferida.",
         "lesson": "R$ 540 menos R$ 270 dá R$ 270. Somar os R$ 10 de novo contaria o mesmo dinheiro duas vezes.",
-        "prediction": "Sim",
-        "detail": "R$ 540 menos R$ 270, mais R$ 10, dão R$ 280."
+        "prediction": "Não",
+        "detail": "Entraram R$ 550 e saíram R$ 270. A metade seria R$ 275."
       },
       {
         "mechanic": "fin_arquiteto",
@@ -132,8 +132,8 @@
         "reason": 2,
         "explanation": "Montagem conferida.",
         "lesson": "R$ 50 mais R$ 3 dá R$ 53. R$ 53 menos R$ 52 dá R$ 1.",
-        "prediction": "Não",
-        "detail": "A custa R$ 50 e B, R$ 52. Um desconto de R$ 2 já empata."
+        "prediction": "Sim",
+        "detail": "Com o desconto, B sai por R$ 50. Para A chegar lá, faltam R$ 10."
       },
       {
         "mechanic": "fin_arquiteto",
@@ -182,7 +182,7 @@
         "accepted": [[2, 4]],
         "reason": -1,
         "explanation": "Montagem conferida.",
-        "lesson": "Metade de 80 equivale a 40 figurinhas."
+        "lesson": "Das 80 figurinhas, 40 são a metade. Metade é 50%."
       },
       {
         "mechanic": "fin_arquiteto",
@@ -190,8 +190,8 @@
         "reason": 0,
         "explanation": "Montagem conferida.",
         "lesson": "50% de 120 são 60. 75% de 80 são 60. Uma parte maior de um grupo menor pode dar a mesma quantidade.",
-        "prediction": "São iguais",
-        "detail": "Metade de 120 são 60. E 75% de 80 também são 60."
+        "prediction": "Sim",
+        "detail": "Duas metades de 60 somam 120."
       },
       {
         "mechanic": "fin_arquiteto",
@@ -211,16 +211,16 @@
         "accepted": [[2, 2]],
         "reason": -1,
         "explanation": "Montagem conferida.",
-        "lesson": "A alta levou a R$ 110. Descontar R$ 11 resulta em R$ 99."
+        "lesson": "A alta levou a R$ 110. O desconto foi de R$ 11, que são 10% desse preço novo."
       },
       {
         "mechanic": "fin_arquiteto",
-        "accepted": [[2, 2]],
+        "accepted": [[5, 4]],
         "reason": 2,
         "explanation": "Montagem conferida.",
-        "lesson": "R$ 200 menos R$ 20 dá R$ 180. R$ 180 mais R$ 18 dá R$ 198. A ordem não muda o final.",
-        "prediction": "Ficará abaixo",
-        "detail": "A alta soma R$ 20. O desconto incide sobre R$ 220 e tira R$ 22."
+        "lesson": "20% de R$ 200 são R$ 40, e o preço cai a R$ 160. 25% de R$ 160 são R$ 40, e ele volta ao começo. A ordem não muda o resultado.",
+        "prediction": "Não",
+        "detail": "A alta foi de R$ 50. Isso é 20% do preço novo, de R$ 250."
       },
       {
         "mechanic": "fin_arquiteto",
@@ -240,14 +240,14 @@
         "accepted": [[2, 2]],
         "reason": -1,
         "explanation": "Montagem conferida.",
-        "lesson": "A base ficou em R$ 100. Dois ganhos de R$ 10 levam a R$ 120."
+        "lesson": "O valor cresceu R$ 20 em dois meses, ou R$ 10 por mês. R$ 10 são 10% de R$ 100."
       },
       {
         "mechanic": "fin_arquiteto",
         "accepted": [[2, 2]],
         "reason": 1,
         "explanation": "Montagem conferida.",
-        "lesson": "R$ 240 menos R$ 200 dá R$ 40. São dois meses com R$ 20 de juros em cada um.",
+        "lesson": "R$ 300 menos R$ 200 dá R$ 100. R$ 100 dividido por R$ 20 dá 5. Nos juros simples, cada mês soma a mesma quantia.",
         "prediction": "Serão iguais",
         "detail": "No regime simples, a conta é sempre 10% de R$ 200. Dá R$ 20 em cada mês."
       },
@@ -269,7 +269,7 @@
         "accepted": [[2, 2]],
         "reason": -1,
         "explanation": "Montagem conferida.",
-        "lesson": "O segundo mês começou com R$ 110. Mais R$ 11 levam a R$ 121."
+        "lesson": "Com 10%, o primeiro mês soma R$ 10 e fecha em R$ 110. O segundo soma R$ 11 e chega a R$ 121."
       },
       {
         "mechanic": "fin_arquiteto",
@@ -327,23 +327,23 @@
         "accepted": [[4, 2]],
         "reason": -1,
         "explanation": "Montagem conferida.",
-        "lesson": "Com R$ 110 para uma cesta de R$ 105, o poder de compra aumenta cerca de 4,76%."
+        "lesson": "R$ 110 menos R$ 5 dá R$ 105. A cesta custava R$ 100, então subiu 5%. O dinheiro agora compra cerca de 4,76% a mais."
       },
       {
         "mechanic": "fin_arquiteto",
-        "accepted": [[5, 3]],
+        "accepted": [[6, 5]],
         "reason": 1,
         "explanation": "Montagem conferida.",
-        "lesson": "R$ 112 menos R$ 106 dá R$ 6. No começo, o saldo pagava uma cesta e não sobrava nada. O poder de compra aumentou.",
+        "lesson": "15% de R$ 100 são R$ 15. A cesta iria a R$ 115, o mesmo valor do saldo. Se os dois sobem igual, o dinheiro compra a mesma cesta de antes.",
         "prediction": "Sim",
-        "detail": "R$ 112 pagam uma cesta de R$ 106 e sobram R$ 6."
+        "detail": "A cesta vai a R$ 110. Para sobrar R$ 5, o saldo tem de chegar a R$ 115."
       },
       {
         "mechanic": "fin_arquiteto",
         "accepted": [[1, 0, 1]],
         "reason": 2,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "Menos de uma cesta. R$ 100 mais R$ 15 dá R$ 115. O saldo de R$ 112 não paga esse preço. Ele cresceu, mas perdeu poder de compra."
+        "lesson": "Menos de uma cesta. R$ 100 mais R$ 15 dá R$ 115. O saldo de R$ 110 não paga esse preço. Ele cresceu, mas perdeu poder de compra."
       }
     ]
   },
@@ -392,7 +392,7 @@
         "accepted": [[0, 1]],
         "reason": 2,
         "explanation": "Você diferenciou os dois casos.",
-        "lesson": "Para ver essa mudança, é preciso acompanhar os mesmos grupos. O PIB pode crescer com a renda mais concentrada.",
+        "lesson": "A dívida e o gasto de água sobem mais que a produção. Se isso continua, faltam água e dinheiro nos anos seguintes.",
         "prediction": "Não",
         "detail": "O PIB mostra quanto foi produzido. A divisão da renda é outra medida."
       },
@@ -501,7 +501,7 @@
         "accepted": [[3, 3]],
         "reason": -1,
         "explanation": "Montagem conferida.",
-        "lesson": "100% de uma taxa de 8% equivalem a 8%."
+        "lesson": "O contrato rendeu 8%, a mesma taxa do CDI. Render igual é pagar 100% do CDI."
       },
       {
         "mechanic": "fin_arquiteto",
@@ -509,8 +509,8 @@
         "reason": 1,
         "explanation": "Montagem conferida.",
         "lesson": "Os 110% ficam combinados, mas o CDI varia. Se ele for para 8%, o ganho muda: 1,10 vezes 8% dá 8,8%.",
-        "prediction": "Sim",
-        "detail": "110% de 10% são 11%. É mais que 10%."
+        "prediction": "Não",
+        "detail": "110% é mais que o CDI inteiro. O CDI foi de 10%."
       },
       {
         "mechanic": "fin_arquiteto",
@@ -701,10 +701,10 @@
     "rounds": [
       {
         "mechanic": "fin_arquiteto",
-        "accepted": [[4, 2]],
+        "accepted": [[3, 4]],
         "reason": -1,
         "explanation": "Montagem conferida.",
-        "lesson": "Com R$ 110 para uma cesta de R$ 105, o poder de compra aumenta cerca de 4,76%."
+        "lesson": "A cesta foi a R$ 108. O saldo também precisa chegar a R$ 108. Crescer igual à cesta só mantém o que o dinheiro compra."
       },
       {
         "mechanic": "fin_arquiteto",
@@ -712,8 +712,8 @@
         "reason": 0,
         "explanation": "Montagem conferida.",
         "lesson": "R$ 112 menos R$ 106 dá R$ 6. A tarifa é desse mesmo valor. O saldo volta a comprar só uma cesta.",
-        "prediction": "Exatamente uma",
-        "detail": "Depois da tarifa restam R$ 106, o preço de uma cesta."
+        "prediction": "Não",
+        "detail": "Com 6%, o saldo iria a R$ 106. A tarifa deixaria R$ 100, menos que a cesta."
       },
       {
         "mechanic": "fin_arquiteto",
@@ -749,7 +749,7 @@
         "accepted": [[0, 1, 1]],
         "reason": 0,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "200 vezes 1,10, duas vezes. 200 vezes 1,10 dá 220. 220 vezes 1,10 dá 242. Para voltar a hoje, basta desfazer: dividir por 1,10 duas vezes."
+        "lesson": "200 vezes 1,20, duas vezes. 200 vezes 1,20 dá 240. 240 vezes 1,20 dá 288. Para voltar a hoje, basta desfazer: dividir por 1,20 duas vezes."
       }
     ]
   },
@@ -799,8 +799,8 @@
         "reason": 0,
         "explanation": "Montagem conferida.",
         "lesson": "Montante é o capital mais os juros. R$ 300 mais R$ 36 dá R$ 336.",
-        "prediction": "Sim",
-        "detail": "R$ 336 menos R$ 300 dão R$ 36 de juros."
+        "prediction": "Não pode",
+        "detail": "O montante já inclui R$ 36 de juros. Sem eles, sobra o capital, R$ 300."
       },
       {
         "mechanic": "fin_arquiteto",
@@ -853,12 +853,12 @@
       },
       {
         "mechanic": "fin_arquiteto",
-        "accepted": [[0, 1]],
+        "accepted": [[1, 0]],
         "reason": 1,
         "explanation": "Você diferenciou os dois casos.",
-        "lesson": "O CDI vem dos empréstimos entre bancos. O IPCA vem dos preços que as famílias pagam. Num ano eles coincidem e no outro se separam.",
-        "prediction": "IPCA",
-        "detail": "O IPCA mede os preços. O CDI mede os juros entre os bancos."
+        "lesson": "1% é menor que 5%. Nenhum dos dois é sempre o mais baixo. O IGP-M varia mais, porque também mede os preços entre empresas.",
+        "prediction": "Não pode",
+        "detail": "O índice está escrito no contrato. Para mudar, os dois lados precisam concordar."
       },
       {
         "mechanic": "fin_arquiteto",
@@ -1139,7 +1139,7 @@
         "accepted": [[2, 4]],
         "reason": -1,
         "explanation": "Montagem conferida.",
-        "lesson": "A distribuição de R$ 4 cobre apenas parte da queda de R$ 6."
+        "lesson": "A venda perdeu R$ 6. A perda final foi de R$ 2, então a distribuição cobriu R$ 4."
       },
       {
         "mechanic": "fin_arquiteto",
@@ -1168,16 +1168,16 @@
         "accepted": [[3, 3]],
         "reason": -1,
         "explanation": "Montagem conferida.",
-        "lesson": "O cálculo dá 5,6% ao ano, antes de passar para o mês e de somar a TR."
+        "lesson": "5,6 dividido por 8 dá 0,7, ou 70%. É a regra da poupança nova quando a Selic vai até 8,5% ao ano. A TR entra por fora."
       },
       {
         "mechanic": "fin_arquiteto",
-        "accepted": [[4, 3]],
+        "accepted": [[2, 3]],
         "reason": 2,
         "explanation": "Montagem conferida.",
         "lesson": "Acima de 8,5% ao ano, a parcela adicional é fixa e já vem por mês. A TR entra nas duas regras.",
         "prediction": "Sim",
-        "detail": "A regra de 70% vale até 8,5%, e o próprio 8,5% ainda entra."
+        "detail": "5,25% são só 70% da meta. A meta inteira é de 7,5%."
       },
       {
         "mechanic": "fin_arquiteto",
@@ -1197,14 +1197,14 @@
         "accepted": [[3, 2]],
         "reason": -1,
         "explanation": "Montagem conferida.",
-        "lesson": "De R$ 270 mil, o teto ordinário comporta R$ 250 mil. Sobram R$ 20 mil fora."
+        "lesson": "R$ 250 mil mais R$ 20 mil dá R$ 270 mil. Tirando os R$ 180 mil do CDB, o RDB tem R$ 90 mil."
       },
       {
         "mechanic": "fin_arquiteto",
-        "accepted": [[3, 2]],
-        "reason": 1,
+        "accepted": [[2, 3]],
+        "reason": 2,
         "explanation": "Montagem conferida.",
-        "lesson": "R$ 270 mil menos R$ 200 mil dá R$ 70 mil. O teto do grupo permitiria mais, mas o limite global só tem isso.",
+        "lesson": "R$ 270 mil menos R$ 250 mil dá R$ 20 mil. Vale sempre o menor dos dois limites.",
         "prediction": "Sim",
         "detail": "Restam R$ 200 mil no limite global. É menos que o teto de R$ 250 mil do grupo."
       },
@@ -1255,16 +1255,16 @@
         "accepted": [[2, 6]],
         "reason": -1,
         "explanation": "Montagem conferida.",
-        "lesson": "Após seis meses o saldo é R$ 1.061,52. O segundo mês começou com R$ 1.010."
+        "lesson": "No mês 5, os juros somam R$ 51,01. No mês 6, chegam a R$ 61,52 e passam de R$ 60."
       },
       {
         "mechanic": "fin_arquiteto",
-        "accepted": [[3, 9]],
+        "accepted": [[4, 8]],
         "reason": 2,
         "explanation": "Montagem conferida.",
-        "lesson": "1,5% de R$ 1.500 são R$ 22,50. No segundo mês, a taxa vale sobre R$ 1.522,50, com os juros já dentro.",
+        "lesson": "2% de R$ 1.500 são R$ 30. No segundo mês, a taxa vale sobre R$ 1.530, com os juros já dentro.",
         "prediction": "Cresce",
-        "detail": "O saldo aumenta todo mês. Então 1,5% dele também aumenta."
+        "detail": "O saldo aumenta todo mês. Então a mesma taxa rende mais a cada mês."
       },
       {
         "mechanic": "fin_arquiteto",
@@ -1284,7 +1284,7 @@
         "accepted": [[6, 2]],
         "reason": -1,
         "explanation": "Montagem conferida.",
-        "lesson": "O ganho real é cerca de 3,02% após seis meses. A diferença simples entre taxas é uma aproximação."
+        "lesson": "Em seis meses, um saldo de R$ 100 vai a R$ 106,15. Com 0,5% ao mês, os preços vão de R$ 100 a R$ 103,04. A diferença deixa cerca de 3% a mais de compra."
       },
       {
         "mechanic": "fin_arquiteto",
@@ -1313,7 +1313,7 @@
         "accepted": [[5, 3]],
         "reason": -1,
         "explanation": "Montagem conferida.",
-        "lesson": "O dinheiro chega dois meses depois da conta. Nem uma taxa maior resolve essa diferença."
+        "lesson": "O mês 4 mais 2 dá o mês 6. O dinheiro chega depois da conta, e nem uma taxa maior resolve isso."
       },
       {
         "mechanic": "fin_arquiteto",
@@ -1322,7 +1322,7 @@
         "explanation": "Montagem conferida.",
         "lesson": "A folga resolve só o prazo. Ainda falta ver quem emitiu, se existe garantia e quais são os custos.",
         "prediction": "Sim",
-        "detail": "O dinheiro chega um mês antes do pagamento."
+        "detail": "O dinheiro chega no mês 8 e a conta vence no mês 9."
       },
       {
         "mechanic": "fin_arquiteto",
@@ -1371,7 +1371,7 @@
         "accepted": [[2, 2]],
         "reason": -1,
         "explanation": "Montagem conferida.",
-        "lesson": "O ganho de R$ 100 equivale a 10% dos R$ 1.000 de partida."
+        "lesson": "10% de R$ 1.000 são R$ 100. R$ 1.000 mais R$ 100 dá R$ 1.100."
       },
       {
         "mechanic": "fin_arquiteto",
@@ -1379,8 +1379,8 @@
         "reason": 1,
         "explanation": "Montagem conferida.",
         "lesson": "R$ 300 dividido por R$ 1.000 dá 0,30, ou seja, 30%. O mesmo ganho pesa mais quando o preço de partida é menor.",
-        "prediction": "Sim",
-        "detail": "15% de R$ 1.500 são R$ 225. Para ganhar R$ 300, a alta é de 20%."
+        "prediction": "Não",
+        "detail": "Os 20% contam sobre a compra. R$ 1.800 dividido por 1,20 dá R$ 1.500."
       },
       {
         "mechanic": "fin_arquiteto",
