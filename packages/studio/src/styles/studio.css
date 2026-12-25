@@ -471,16 +471,6 @@
   .sz-bar :is(.sz-bar-back, .sz-bar-name, .sz-bar-mode, .sz-bar-icon-btn, .sz-bar-pill) {
     touch-action: manipulation;
   }
-  /* A barra da Faísca (proposta visual de 11/12/2026, prancha F1): alvos de 64px, para o dedo, e
-     barra mais alta. O resto do desenho é o mesmo da barra de todas as faixas. */
-  [data-sz-faisca] .sz-bar {
-    --sz-bar-hit: 4rem;
-    min-height: 5.75rem;
-  }
-  [data-sz-faisca] .sz-bar :is(.sz-bar-icon-btn, .sz-bar-pill) svg {
-    width: 1.75rem;
-    height: 1.75rem;
-  }
   .sz-bar
     :is(.sz-bar-back, .sz-bar-name, .sz-bar-mode, .sz-bar-icon-btn, .sz-bar-pill):focus-visible {
     outline: 2px solid var(--color-sz-focus);
@@ -848,115 +838,6 @@
   }
   .sz-bar-pill--joy:hover:not([aria-disabled="true"]) {
     background: color-mix(in oklab, var(--color-sz-joy) 86%, var(--color-sz-panel));
-  }
-
-  /* ── A barra da Faísca no desenho do canvas "Cena Viva: blocos e palco redesenhados"
-     (15/12/2026, prancha B0): quadrados brancos de cantos 16 com fio e degrau cinza-azulado,
-     marca grande, nome e Salvo em pílulas, e o Compartilhar amarelo com degrau. Os botões da
-     direita são um pouco mais largos que altos (62 × 54). ── */
-  [data-sz-faisca] .sz-bar {
-    --sz-faisca-ink: #0f1a33;
-    --sz-faisca-edge: #dfe5f0;
-    gap: 0.875rem;
-    min-height: 5.5rem;
-    padding-inline: 1.375rem;
-    border-bottom: 2px solid #e3e8f2;
-    background: #fff;
-  }
-  [data-sz-faisca] .sz-bar .sz-bar-back__circle,
-  [data-sz-faisca] .sz-bar .sz-bar-icon-btn,
-  [data-sz-faisca] .sz-bar .sz-bar-pill--soft.sz-bar-pill--icon,
-  [data-sz-faisca] .sz-bar .sz-tool-btn-menu {
-    width: 3.875rem;
-    height: 3.375rem;
-    min-height: 3.375rem;
-    border: 0;
-    border-radius: 1rem;
-    background: #fff;
-    color: var(--sz-faisca-ink);
-    box-shadow:
-      0 0 0 2px var(--sz-faisca-edge),
-      0 3px 0 var(--sz-faisca-edge);
-  }
-  [data-sz-faisca] .sz-bar .sz-bar-back__circle {
-    width: 3.375rem;
-  }
-  [data-sz-faisca] .sz-bar .sz-bar-back__circle > svg,
-  [data-sz-faisca] .sz-bar .sz-tool-btn-menu > svg {
-    width: 1.625rem;
-    height: 1.625rem;
-  }
-  [data-sz-faisca]
-    .sz-bar
-    :is(.sz-bar-icon-btn, .sz-bar-pill--soft.sz-bar-pill--icon, .sz-tool-btn-menu):hover:not(
-      :disabled
-    ),
-  [data-sz-faisca] .sz-bar .sz-bar-back:hover .sz-bar-back__circle {
-    background: #f1f5fc;
-  }
-  [data-sz-faisca] .sz-bar .sz-bar-icon-btn:disabled {
-    box-shadow: 0 0 0 2px var(--sz-faisca-edge);
-  }
-  [data-sz-faisca] .sz-bar .sz-bar-pill--soft.sz-bar-pill--icon[aria-pressed="true"] {
-    background: #fff4f4;
-    color: #b42b2b;
-  }
-  [data-sz-faisca] .sz-bar .sz-bar-brand {
-    margin-inline-start: 0.375rem;
-    font-family: var(--font-baloo, sz-none), "Baloo 2", Nunito, sans-serif;
-    font-size: 2rem;
-    color: var(--sz-faisca-ink);
-  }
-  [data-sz-faisca] .sz-bar .sz-bar-divider {
-    width: 2px;
-    height: 2.5rem;
-    margin-inline: 0.375rem;
-    background: #e3e8f2;
-  }
-  [data-sz-faisca] .sz-bar .sz-bar-name {
-    min-height: 3.125rem;
-    padding-inline: 1.125rem;
-    background: #e9eef8;
-    color: var(--sz-faisca-ink);
-    font-family: var(--font-baloo, sz-none), "Baloo 2", Nunito, sans-serif;
-    font-size: 1.3125rem;
-    font-weight: 800;
-  }
-  [data-sz-faisca] .sz-bar .sz-bar-name > svg {
-    width: 1.25rem;
-    height: 1.25rem;
-  }
-  [data-sz-faisca] .sz-bar .sz-bar-seal {
-    min-height: 2.75rem;
-    padding-inline: 1rem;
-    font-family: var(--font-baloo, sz-none), "Baloo 2", Nunito, sans-serif;
-    font-size: 1.25rem;
-  }
-  [data-sz-faisca] .sz-bar .sz-bar-seal > svg {
-    width: 1.25rem;
-    height: 1.25rem;
-  }
-  [data-sz-faisca] .sz-bar .sz-bar-seal--ok {
-    background: #dff5e6;
-    box-shadow: 0 0 0 2px #b8e6c8;
-    color: #1c7a42;
-  }
-  [data-sz-faisca] .sz-bar .sz-bar-pill--joy {
-    min-height: 3.625rem;
-    padding-inline: 1.375rem;
-    border-radius: 1.125rem;
-    background: #ffc02e;
-    color: var(--sz-faisca-ink);
-    box-shadow: 0 4px 0 #c98f00;
-    font-family: var(--font-baloo, sz-none), "Baloo 2", Nunito, sans-serif;
-    font-size: 1.375rem;
-  }
-  [data-sz-faisca] .sz-bar .sz-bar-pill--joy:hover:not([aria-disabled="true"]) {
-    background: #ffcb52;
-  }
-  [data-sz-faisca] .sz-bar .sz-tool-supports {
-    display: inline-flex;
-    gap: 0.875rem;
   }
 
   /*
@@ -3025,15 +2906,6 @@
       overflow: visible;
       text-overflow: clip;
     }
-  }
-  /* Faísca: o fio e o degrau do canvas de 15/12/2026 em todos os botões da barra (a regra das
-     faixas aí em cima os deixava planos, só o de Apoios com o degrau). */
-  [data-sz-faisca]
-    .sz-bar.sz-bar
-    :is(.sz-bar-back__circle, .sz-bar-icon-btn:not(:disabled), .sz-bar-pill--soft, .sz-bar-modes) {
-    box-shadow:
-      0 0 0 2px var(--sz-faisca-edge),
-      0 3px 0 var(--sz-faisca-edge);
   }
   /* Os botões dos painéis do editor: o mesmo secundário, plano e no toque da faixa. */
   [data-band] :is(.sz-pro-stage, .sz-pro-dock) .sz-pro-btn {

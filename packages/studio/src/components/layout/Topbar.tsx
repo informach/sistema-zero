@@ -64,7 +64,7 @@ import { useStudioRuntimeEnvironment } from '../../studio/runtime-environment'
 import { useStudioShare, useStudioShareDisabledReason } from '../../studio/share'
 import { useStudioTheme } from '../../studio/theme'
 import { useStudioTutor } from '../../studio/tutor'
-import { useTelaDoKids } from '../../studio/useTelaDoKids'
+import { useBarraDoKids } from '../../studio/useTelaDoKids'
 import { projectHas3DMaterials } from '../assets/has3DConsumer'
 import { useClassicDockTabs } from './classicDockTabs'
 import { frameSaveState, useStudioFrame } from './frame/useStudioFrame'
@@ -102,6 +102,9 @@ const ProShortcutsDialog = lazy(() =>
     default: module.ProShortcutsDialog,
   })),
 )
+
+/** A Faísca não tem o menu "⋯": tudo o que ela usa está à vista. */
+const SEM_SECOES: readonly MenuSection[] = []
 
 /** O que cada item do menu "⋯" FAZ. O nome, o grupo e a ordem vêm da árvore editorial. */
 interface MenuItemBehavior {
@@ -194,7 +197,7 @@ export function Topbar({
   const showTerminal = useUIStore((s) => s.showTerminal)
   const setShowTerminal = useUIStore((s) => s.setShowTerminal)
   const config = useStudioConfig()
-  const telaDoKids = useTelaDoKids()
+  const barraDoKids = useBarraDoKids()
   const execution = useStudioExecution()
   const runtimeEnvironment = useStudioRuntimeEnvironment()
   const showConsole = resolveConsoleVisibility(projectMode, consoleVisibilityOverride)
@@ -451,11 +454,9 @@ export function Topbar({
   const behaviors: Partial<Record<StudioMenuItemId, MenuItemBehavior>> = {}
 
   // Abaixo de `STUDIO_BAR_UNDO_MIN_PX` desfazer e refazer não cabem na barra: moram no "⋯".
-  // Faísca: o Desfazer fica sempre à vista (a faixa não tem o menu ⋯).
   // Na moldura do Família a barra branca quebra linha: desfazer e refazer ficam sempre no fim dela.
-  const daFaixa = telaDoKids && !frame
-  const undoInMenu =
-    width < (daFaixa ? STUDIO_PHONE_BAR_MAX_PX : STUDIO_BAR_UNDO_MIN_PX) && !config.faisca && !frame
+  const daFaixa = barraDoKids && !frame
+  const undoInMenu = width < (daFaixa ? STUDIO_PHONE_BAR_MAX_PX : STUDIO_BAR_UNDO_MIN_PX) && !frame
   if (undoRedo && undoInMenu) {
     for (const item of undoRedoMenuItems(undoRedo, t)) {
       behaviors[item.id] = {
@@ -638,23 +639,22 @@ export function Topbar({
   const showCloudSave = !saveError && !isDirty && hostStatus?.icon === 'upload'
 
   // As peças da direita, iguais na barra de sempre e na barra branca da moldura (mesmo DOM).
-  const zappyButton =
-    tutor.config && !config.faisca ? (
-      <button
-        type="button"
-        aria-label={tutor.open ? 'Fechar Zappy' : 'Abrir Zappy'}
-        aria-expanded={tutor.open}
-        aria-controls="sz-zappy-panel"
-        onClick={() => tutor.setOpen(!tutor.open)}
-        title={zappyIconOnly ? 'Zappy' : undefined}
-        className={cn('sz-bar-pill sz-bar-pill--soft', zappyIconOnly && 'sz-bar-pill--icon')}
-      >
-        <IconSparkles />
-        {!zappyIconOnly ? <span>Zappy</span> : null}
-      </button>
-    ) : null
+  const zappyButton = tutor.config ? (
+    <button
+      type="button"
+      aria-label={tutor.open ? 'Fechar Zappy' : 'Abrir Zappy'}
+      aria-expanded={tutor.open}
+      aria-controls="sz-zappy-panel"
+      onClick={() => tutor.setOpen(!tutor.open)}
+      title={zappyIconOnly ? 'Zappy' : undefined}
+      className={cn('sz-bar-pill sz-bar-pill--soft', zappyIconOnly && 'sz-bar-pill--icon')}
+    >
+      <IconSparkles />
+      {!zappyIconOnly ? <span>Zappy</span> : null}
+    </button>
+  ) : null
   const moreMenu =
-    sections.length > 0 && !config.faisca ? (
+    sections.length > 0 ? (
       <Menu
         trigger={<IconMore size={18} />}
         label={t('topbar.more')}
@@ -757,7 +757,9 @@ export function Topbar({
             tentar: () => void handleSave(),
           }}
           desfazer={undoRedo}
-          secoes={sections}
+          secoes={config.faisca ? SEM_SECOES : sections}
+          som={config.faisca && execution.soundControl}
+          porExtenso={config.faisca}
           compartilhar={
             share
               ? {
@@ -769,12 +771,14 @@ export function Topbar({
           }
           rodar={showRunControls ? <RodarEParar /> : null}
           modos={
-            projectKind !== 'pro' && availableModes.length > 1
+            projectKind !== 'pro' && availableModes.length > 1 && !config.faisca
               ? { todos: availableModes, atual: projectMode, trocar: setMode }
               : null
           }
           zappy={
-            tutor.config && !config.explorador ? { aberto: tutor.open, abrir: tutor.setOpen } : null
+            tutor.config && !config.explorador && !config.faisca
+              ? { aberto: tutor.open, abrir: tutor.setOpen }
+              : null
           }
           lugarDoPainel={lugarDoPainel}
         />
@@ -787,9 +791,7 @@ export function Topbar({
             {/* Esconder/mostrar o menu da comunidade (host): PRIMEIRO da barra, no canto mais
               perto do painel que ele controla, na receita compartilhada das ferramentas. */}
             {hostChrome?.menu ? <HostMenuButton menu={hostChrome.menu} /> : null}
-            {/* Na Faísca os apoios moram na direita, entre o som e o desfazer (canvas "Cena Viva:
-              blocos e palco redesenhados", 15/12/2026): a esquerda é só voltar, marca, nome e Salvo. */}
-            {config.faisca ? null : <CreatorPresentationControls />}
+            <CreatorPresentationControls />
             <BackBrand
               onExit={onExit ? () => void exitToProjects() : undefined}
               showName={showBrand}
@@ -827,8 +829,7 @@ export function Topbar({
           ) : null}
 
           <div className="sz-bar__end">
-            {/* Faísca: sem Ponte (só Blocos) e sem Zappy, que a faixa não tem; sem o menu ⋯. */}
-            {projectKind !== 'pro' && availableModes.length > 0 && !config.faisca ? (
+            {projectKind !== 'pro' && availableModes.length > 0 ? (
               <ModeSegment
                 modes={availableModes}
                 active={projectMode}
@@ -837,9 +838,6 @@ export function Topbar({
               />
             ) : null}
             {zappyButton}
-            {/* Faísca: o som do jogo liga e desliga daqui (F10), quando o host não o fixou. */}
-            {config.faisca && execution.soundControl ? <SoundToggle /> : null}
-            {config.faisca ? <CreatorPresentationControls lado="fim" /> : null}
             {undoRedo && !undoInMenu ? <UndoRedo state={undoRedo} /> : null}
             {/* As Versões do projeto (o componente confere a faixa). */}
             <BotaoDasVersoes iconOnly={iconOnly} />
@@ -899,43 +897,5 @@ export function Topbar({
         ) : null}
       </ConfirmDialog>
     </>
-  )
-}
-
-/** O botão de som da Faísca (F10 da proposta do canvas): figura do alto-falante, sem texto. */
-function SoundToggle(): JSX.Element {
-  const ui = useUIStoreApi()
-  const off = useUIStore((s) => s.soundOff)
-  const label = off ? 'Ligar o som do jogo' : 'Desligar o som do jogo'
-  return (
-    <button
-      type="button"
-      className="sz-bar-pill sz-bar-pill--soft sz-bar-pill--icon"
-      aria-label={label}
-      aria-pressed={off}
-      title={label}
-      onClick={() => ui.setState({ soundOff: !off })}
-    >
-      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
-        <path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor" />
-        {off ? (
-          <path
-            d="M16 9l5 6M21 9l-5 6"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2.4"
-            strokeLinecap="round"
-          />
-        ) : (
-          <path
-            d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2.2"
-            strokeLinecap="round"
-          />
-        )}
-      </svg>
-    </button>
   )
 }

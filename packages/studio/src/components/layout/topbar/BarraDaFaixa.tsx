@@ -21,6 +21,8 @@ import {
   Sparkles,
   TriangleAlert,
   Undo2,
+  Volume2,
+  VolumeX,
 } from 'lucide-react'
 import { type JSX, lazy, type MouseEvent, type ReactNode, Suspense, useId, useState } from 'react'
 import { createPortal } from 'react-dom'
@@ -64,6 +66,10 @@ export interface BarraDaFaixaProps {
   desfazer: UndoRedoState | null
   /** As seções do menu "⋯" (`menuLayout.ts`). */
   secoes: readonly MenuSection[]
+  /** O botão que liga e desliga o som do jogo (Faísca). */
+  som?: boolean
+  /** Desfazer com a palavra ao lado e sempre à vista (Faísca). */
+  porExtenso?: boolean
   compartilhar: { rotulo: string; porQueNao: string | null; abrir: () => void } | null
   /** Rodar e Parar, quando o palco não os tem. */
   rodar?: ReactNode
@@ -107,6 +113,17 @@ function EstadoDoJogo({
   return <Guardado naBarra estado={estaGuardado(pendente, conta)} />
 }
 
+/** O som do jogo liga e desliga pela barra quando quem hospeda o Estúdio não o fixou. */
+export function useSomDoJogo() {
+  const ui = useUIStoreApi()
+  const desligado = useUIStore((s) => s.soundOff)
+  return {
+    desligado,
+    rotulo: desligado ? 'Ligar o som do jogo' : 'Desligar o som do jogo',
+    alternar: () => ui.setState({ soundOff: !desligado }),
+  }
+}
+
 /** Ctrl, Cmd e o botão do meio ficam com o navegador: a ajuda abre em outra aba. */
 const cliqueSimples = (e: MouseEvent) =>
   e.button === 0 && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey
@@ -130,7 +147,7 @@ function MeAjuda({ ajuda, onAbrir }: { ajuda: StudioHostChromeHelp; onAbrir: () 
 }
 
 /**
- * A barra do alto do Estúdio no design system, do Explorador ao Realizador. A `Topbar` guarda o que
+ * A barra do alto do Estúdio no design system, nas sete faixas. A `Topbar` guarda o que
  * cada botão faz; aqui só está a ordem, que é a das quatro ferramentas. A ajuda é o "Me ajuda" até o
  * Explorador e o Zappy do Construtor em diante. Sem espaço, os botões entram no painel "Mais
  * opções": primeiro Versões, Apoios e a ajuda (tablet em pé), depois Desfazer e Refazer (celular).
@@ -143,6 +160,8 @@ export function BarraDaFaixa({
   guardar,
   desfazer,
   secoes,
+  som = false,
+  porExtenso = false,
   compartilhar,
   rodar,
   modos = null,
@@ -160,6 +179,7 @@ export function BarraDaFaixa({
   // Na aula não há Voltar nem nome comprido: o lugar só aperta no celular.
   const estreita = celular || (onSair !== undefined && width < STUDIO_TABLET_BAR_MAX_PX)
   const id = useId()
+  const somDoJogo = useSomDoJogo()
   // Onde há Zappy, a ajuda da barra é ele.
   const ajuda = zappy ? null : (host?.askHelp ?? null)
   const conta = host?.status ?? null
@@ -182,6 +202,10 @@ export function BarraDaFaixa({
     ui.setState({ maisOpcoes: !opcoes })
   }
   const porQueNao = compartilhar?.porQueNao ?? null
+  // Na Faísca o menu só existe quando algum botão não coube na barra.
+  const temOpcoes = secoes.length > 0 || celular || (estreita && onSair !== undefined)
+  // No celular, o Refazer das outras faixas já vem nas seções.
+  const refazer = celular && secoes.length === 0 ? desfazer : null
   return (
     <>
       <BarraDoEditor
@@ -280,31 +304,47 @@ export function BarraDaFaixa({
             {ajuda ? <MeAjuda ajuda={ajuda} onAbrir={abrirAjuda} /> : null}
           </>
         )}
-        {desfazer && !celular ? (
-          <>
-            <BotaoDeDesenho
-              rotulo="Desfazer"
-              icone={Undo2}
-              disabled={!desfazer.canUndo}
-              onClick={() => desfazer.adapter?.undo()}
-            />
-            <BotaoDeDesenho
-              rotulo="Refazer"
-              icone={Redo2}
-              disabled={!desfazer.canRedo}
-              onClick={() => desfazer.adapter?.redo()}
-            />
-          </>
+        {som && !celular ? (
+          <BotaoDeDesenho
+            rotulo={somDoJogo.rotulo}
+            icone={somDoJogo.desligado ? VolumeX : Volume2}
+            aria-pressed={somDoJogo.desligado}
+            onClick={somDoJogo.alternar}
+          />
         ) : null}
-        <BotaoDeDesenho
-          rotulo="Mais opções"
-          icone={Ellipsis}
-          aria-expanded={opcoes}
-          aria-controls={opcoes ? id : undefined}
-          onClick={abrirOpcoes}
-        />
+        {desfazer && porExtenso && !estreita ? (
+          <BotaoComFigura
+            acao="desfazer"
+            disabled={!desfazer.canUndo}
+            onClick={() => desfazer.adapter?.undo()}
+          />
+        ) : desfazer && (porExtenso || !celular) ? (
+          <BotaoDeDesenho
+            rotulo="Desfazer"
+            icone={Undo2}
+            disabled={!desfazer.canUndo}
+            onClick={() => desfazer.adapter?.undo()}
+          />
+        ) : null}
+        {desfazer && !celular ? (
+          <BotaoDeDesenho
+            rotulo="Refazer"
+            icone={Redo2}
+            disabled={!desfazer.canRedo}
+            onClick={() => desfazer.adapter?.redo()}
+          />
+        ) : null}
+        {temOpcoes ? (
+          <BotaoDeDesenho
+            rotulo="Mais opções"
+            icone={Ellipsis}
+            aria-expanded={opcoes}
+            aria-controls={opcoes ? id : undefined}
+            onClick={abrirOpcoes}
+          />
+        ) : null}
       </BarraDoEditor>
-      {opcoes && lugarDoPainel
+      {opcoes && temOpcoes && lugarDoPainel
         ? createPortal(
             <MaisOpcoes
               id={id}
@@ -326,6 +366,23 @@ export function BarraDaFaixa({
                           }}
                         />
                       ))}
+                    </Opcoes>
+                  ) : null}
+                  {refazer ? (
+                    <Opcoes nome="O meu jogo">
+                      <Opcao
+                        icone={Redo2}
+                        nome="Refazer"
+                        disabled={!refazer.canRedo}
+                        onClick={() => refazer.adapter?.redo()}
+                      />
+                      {som ? (
+                        <Opcao
+                          icone={somDoJogo.desligado ? VolumeX : Volume2}
+                          nome={somDoJogo.rotulo}
+                          onClick={somDoJogo.alternar}
+                        />
+                      ) : null}
                     </Opcoes>
                   ) : null}
                   {estreita && (onSair || zappy) ? (

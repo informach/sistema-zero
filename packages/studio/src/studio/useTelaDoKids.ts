@@ -16,3 +16,9 @@ export function telaDoKids(
 export function useTelaDoKids(): boolean {
   return telaDoKids(useStudioConfig(), usePecasDoKids())
 }
+
+/** A barra do alto é a do design system: na Faísca e no Explorador sempre, e nas outras no Kids. */
+export function useBarraDoKids(): boolean {
+  const { explorador, faisca } = useStudioConfig()
+  return usePecasDoKids() || explorador || faisca
+}
