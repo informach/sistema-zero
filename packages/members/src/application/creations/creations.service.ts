@@ -251,6 +251,8 @@ async function studioWindowOf(
   return studioWorkWindow({ intervals, now, workCreatedAt })
 }
 
+const STUDIO_CONSULT_ENDED = 'O prazo para abrir este projeto terminou.'
+
 export class ReserveCreationUploadService {
   /** MP-11 (Passo 2): sem a porta, nenhuma continuidade (a posse de agora decide sozinha). */
   private continuity?: StudioWorkContinuitySources
@@ -312,12 +314,12 @@ export class ReserveCreationUploadService {
         record.createdAt,
         now,
       )
-      if (window.state !== 'edit')
-        throw window.state === 'consult' || window.state === 'closed'
-          ? new AccessDeniedError(
-              'O prazo para editar este projeto terminou. Você ainda pode abrir e baixar uma cópia.',
-            )
-          : error
+      if (window.state === 'closed') throw new AccessDeniedError(STUDIO_CONSULT_ENDED)
+      if (window.state === 'consult')
+        throw new AccessDeniedError(
+          'O prazo para editar este projeto terminou. Você ainda pode abrir e baixar uma cópia.',
+        )
+      if (window.state !== 'edit') throw error
     }
   }
 
@@ -517,8 +519,7 @@ export class GetCreationDownloadService {
       workCreatedAt,
       now,
     )
-    if (window.state === 'closed')
-      throw new AccessDeniedError('O prazo para abrir este projeto terminou.')
+    if (window.state === 'closed') throw new AccessDeniedError(STUDIO_CONSULT_ENDED)
   }
 }
 

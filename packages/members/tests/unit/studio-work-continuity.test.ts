@@ -176,7 +176,7 @@ describe('MP-11 (Passo 2): o Estúdio aplica a janela ao salvar e ao abrir', () 
     owned = false
     s.setNow(T + 30 * DAY)
     await expect(s.reserve.execute(upload('jogo-1', 1))).rejects.toThrow(
-      'O prazo para editar este projeto terminou.',
+      'O prazo para editar este projeto terminou. Você ainda pode abrir e baixar uma cópia.',
     )
     const ticket = await s.download.execute(child, 'studio', 'jogo-1', undefined, {
       accountId: family,
@@ -184,6 +184,9 @@ describe('MP-11 (Passo 2): o Estúdio aplica a janela ao salvar e ao abrir', () 
     })
     expect(ticket).toBeTruthy()
     s.setNow(T + 90 * DAY)
+    await expect(s.reserve.execute(upload('jogo-1', 1))).rejects.toThrow(
+      'O prazo para abrir este projeto terminou.',
+    )
     await expect(
       s.download.execute(child, 'studio', 'jogo-1', undefined, {
         accountId: family,
