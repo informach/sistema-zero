@@ -46,7 +46,7 @@ function entitlement(userId: string, expiresAt: Date): { toSnapshot(): Entitleme
     productId: 'p',
     productKind: 'course',
     accessType: 'course',
-    courseRef: 'estudio-completo',
+    courseRef: 'adult-estudio-completo',
     offerId: null,
     snapshot: {
       offerId: 'o',
@@ -56,7 +56,7 @@ function entitlement(userId: string, expiresAt: Date): { toSnapshot(): Entitleme
       name: 'n',
       kind: 'course',
       accessType: 'course',
-      courseRef: 'estudio-completo',
+      courseRef: 'adult-estudio-completo',
       fulfillment: null,
       resolvedAt: grantedAt.toISOString(),
     },

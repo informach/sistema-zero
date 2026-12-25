@@ -3,8 +3,9 @@ import {
   SPONSORED_GUESTS_MAX,
   type SponsoredGuestNicknameParts,
 } from '@sistemazero/core/family-identity/sponsored-play'
-import { and, asc, eq, gt, isNull, notExists } from 'drizzle-orm'
+import { and, asc, eq, gt, inArray, isNotNull, isNull, notExists } from 'drizzle-orm'
 import type {
+  SponsoredGuestPurgeRepository,
   SponsoredGuestRecord,
   SponsoredGuestSessionRecord,
   SponsoredPlayRepository,
@@ -42,7 +43,9 @@ function partsOf(row: Pick<GuestRow, 'animal' | 'color' | 'number'>): SponsoredG
 }
 
 /** Convidados gratuitos do Multiplayer (5.4) no Postgres do Auth. */
-export class DrizzleSponsoredPlayRepository implements SponsoredPlayRepository {
+export class DrizzleSponsoredPlayRepository
+  implements SponsoredPlayRepository, SponsoredGuestPurgeRepository
+{
   constructor(private readonly db: Database) {}
 
   async create(input: {
@@ -297,5 +300,30 @@ export class DrizzleSponsoredPlayRepository implements SponsoredPlayRepository {
       parts: partsOf(row.guest),
       expiresAt: row.session.expiresAt,
     }
+  }
+
+  async deletedGuests(limit: number): Promise<{ id: string; deletedAt: Date }[]> {
+    const rows = await this.db
+      .select({ id: sponsoredPlayGuests.id, deletedAt: sponsoredPlayGuests.deletedAt })
+      .from(sponsoredPlayGuests)
+      .where(isNotNull(sponsoredPlayGuests.deletedAt))
+      .orderBy(asc(sponsoredPlayGuests.deletedAt), asc(sponsoredPlayGuests.id))
+      .limit(limit)
+    return rows.flatMap((row) => (row.deletedAt ? [{ id: row.id, deletedAt: row.deletedAt }] : []))
+  }
+
+  async erase(guestIds: readonly string[]): Promise<number> {
+    if (!guestIds.length) return 0
+    // Os códigos e as sessões saem em cascata; o convidado vivo nunca sai por aqui.
+    const removed = await this.db
+      .delete(sponsoredPlayGuests)
+      .where(
+        and(
+          inArray(sponsoredPlayGuests.id, [...guestIds]),
+          isNotNull(sponsoredPlayGuests.deletedAt),
+        ),
+      )
+      .returning({ id: sponsoredPlayGuests.id })
+    return removed.length
   }
 }

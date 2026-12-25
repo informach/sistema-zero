@@ -8,6 +8,7 @@ import {
   type ProfileRevocation,
   sendProfileRevocation,
 } from '@sistemazero/core/multiplayer/profile-revocation'
+import { sendSubjectPurge } from '@sistemazero/core/multiplayer/subject-purge'
 import { BatchGetProfilesService } from './application/admin/batch-get-profiles/batch-get-profiles.service'
 import { BatchGetUsersService } from './application/admin/batch-get-users/batch-get-users.service'
 import { CreateUserService } from './application/admin/create-user/create-user.service'
@@ -109,6 +110,7 @@ import { RefreshService } from './application/refresh/refresh.service'
 import { RegisterService } from './application/register/register.service'
 import { SchoolAccessService } from './application/school-access/school-access.service'
 import { SessionStepUpService } from './application/session/session-step-up.service'
+import { SponsoredGuestPurgeService } from './application/sponsored-play/guest-purge.service'
 import { SponsoredPlayService } from './application/sponsored-play/sponsored-play.service'
 import { StaffOperationsService } from './application/staff/staff-operations.service'
 import { StudyAccessService } from './application/study-access/study-access.service'
@@ -1048,6 +1050,18 @@ export async function createApplication(env: Env): Promise<Application> {
     },
   })
 
+  // MP-15 (Passo 2): a exclusão definitiva dos convidados gratuitos apagados, com o recibo do
+  // Multiplayer (o mesmo endereço e token do aviso imediato).
+  const guestPurge = new SponsoredGuestPurgeService({
+    repository: new DrizzleSponsoredPlayRepository(db),
+    purgeInMultiplayer: (command) =>
+      sendSubjectPurge(
+        { url: env.MULTIPLAYER_REVOCATION_URL, token: env.MULTIPLAYER_REVOCATION_TOKEN },
+        command,
+      ),
+    logger,
+  })
+
   // Purga periódica (fora do hot path): refresh tokens, tokens de reset e códigos
   // OTP expirados há mais que a folga — as três tabelas crescem a cada
   // login/rotação/pedido e nada mais as limpa. O advisory lock garante que SÓ UMA
@@ -1080,6 +1094,13 @@ export async function createApplication(env: Env): Promise<Application> {
         if (removed < 5000) break
       }
     })
+    // MP-15 (Passo 2): os convidados gratuitos apagados saem de vez (fora da transação do ciclo:
+    // a ida ao Multiplayer é por HTTP). Falha só adia: a linha apagada é a fila.
+    await guestPurge.run().catch((error) =>
+      logger.warn('sponsored_play.guest_purge_failed', {
+        error: error instanceof Error ? error.message : String(error),
+      }),
+    )
   }
 
   let purgeTimer: ReturnType<typeof setInterval> | null = null

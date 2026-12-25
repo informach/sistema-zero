@@ -28,6 +28,7 @@ import { moderationDecisions } from '../../infrastructure/persistence/drizzle/sc
 import {
   type MultiplayerDatabase,
   type RoomTransaction,
+  roomAuthorScope,
   withRoomTransaction,
 } from '../../infrastructure/persistence/drizzle/transaction'
 import { closeLockedRoom } from '../rooms/close-room'
@@ -537,6 +538,7 @@ export class AdminRoomsService {
   private async peek(roomId: string) {
     const [room] = await this.deps.db
       .select({
+        audience: rooms.audience,
         authorProfileId: rooms.authorProfileId,
         hostProfileId: rooms.hostProfileId,
         status: rooms.status,
@@ -548,14 +550,19 @@ export class AdminRoomsService {
 
   /** A sala travada na ordem do serviço; se a vez de anfitrião mudou no meio, lê de novo uma vez. */
   private async inRoom<T>(
-    known: { id: string; authorProfileId: string; hostProfileId: string },
+    known: {
+      id: string
+      audience: 'kids' | 'adult'
+      authorProfileId: string
+      hostProfileId: string
+    },
     work: (context: RoomTransaction, room: Room) => Promise<T>,
   ): Promise<T> {
     let scope = known
     for (let attempt = 0; attempt < 2; attempt++) {
       const result = await withRoomTransaction(
         this.deps.db,
-        { authorProfileId: scope.authorProfileId, hostProfileIds: [scope.hostProfileId] },
+        roomAuthorScope(scope, [scope.hostProfileId]),
         async (context) => {
           const room = await context.lockRoom(scope.id)
           return room ? { value: await work(context, room) } : null

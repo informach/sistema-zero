@@ -7,8 +7,22 @@ import { isSubjectPurgedError } from './subject-fence'
 export type MultiplayerDatabase = PostgresJsDatabase<Record<string, never>>
 type Transaction = Parameters<Parameters<MultiplayerDatabase['transaction']>[0]>[0]
 export interface RoomLockScope {
+  /**
+   * MP-09 (Passo 2): o tipo do autor, pelo público da sala (`adult` = `adult_account`, `kids` =
+   * `learner_profile`). A trava, os slots e a sala são do autor TIPADO: o mesmo UUID nos dois
+   * públicos são dois autores, cada um com as suas três salas.
+   */
+  authorAudience: 'kids' | 'adult'
   authorProfileId: string
   hostProfileIds: readonly string[]
+}
+
+/** O escopo do autor de uma sala gravada (o público dela diz o tipo do autor). */
+export function roomAuthorScope(
+  room: { audience: 'kids' | 'adult'; authorProfileId: string },
+  hostProfileIds: readonly string[],
+): RoomLockScope {
+  return { authorAudience: room.audience, authorProfileId: room.authorProfileId, hostProfileIds }
 }
 export function normalizedUuid(value: string): string {
   if (!/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(value))
@@ -71,13 +85,17 @@ export class RoomTransaction {
       .where(
         and(
           eq(rooms.id, roomId),
+          eq(rooms.audience, this.scope.authorAudience),
           eq(rooms.authorProfileId, this.scope.authorProfileId),
           inArray(rooms.hostProfileId, this.scope.hostProfileIds),
         ),
       )
       .for('update')
     if (!room) return null
-    if (room.authorProfileId !== this.scope.authorProfileId)
+    if (
+      room.authorProfileId !== this.scope.authorProfileId ||
+      room.audience !== this.scope.authorAudience
+    )
       throw new Error('Autor fora do escopo de locks.')
     this.assertHost(room.hostProfileId)
     this.lockedRooms.add(roomId)
@@ -101,7 +119,10 @@ export async function withRoomTransaction<T>(
   work: (context: RoomTransaction) => Promise<T>,
 ): Promise<T> {
   // Snapshot before awaiting. Hash collisions only serialize unrelated owners, never bypass locks.
+  if (input.authorAudience !== 'kids' && input.authorAudience !== 'adult')
+    throw new Error('Tipo de autor inválido.')
   const scope = Object.freeze({
+    authorAudience: input.authorAudience,
     authorProfileId: normalizedUuid(input.authorProfileId),
     hostProfileIds: Object.freeze([...new Set(input.hostProfileIds.map(normalizedUuid))].sort()),
   })
@@ -112,7 +133,7 @@ export async function withRoomTransaction<T>(
     await transaction.execute(sql`set local lock_timeout='1500ms'`)
     await transaction.execute(sql`set local statement_timeout='5000ms'`)
     await transaction.execute(
-      sql`select pg_advisory_xact_lock(hashtextextended(${`mp.author:${scope.authorProfileId}`},0))`,
+      sql`select pg_advisory_xact_lock(hashtextextended(${`mp.author:${scope.authorAudience}:${scope.authorProfileId}`},0))`,
     )
     for (const host of scope.hostProfileIds)
       await transaction.execute(
@@ -120,12 +141,23 @@ export async function withRoomTransaction<T>(
       )
     await transaction
       .insert(authorRoomSlots)
-      .values([1, 2, 3].map((slot) => ({ profileId: scope.authorProfileId, slot })))
+      .values(
+        [1, 2, 3].map((slot) => ({
+          authorAudience: scope.authorAudience,
+          profileId: scope.authorProfileId,
+          slot,
+        })),
+      )
       .onConflictDoNothing()
     const slots = await transaction
       .select()
       .from(authorRoomSlots)
-      .where(eq(authorRoomSlots.profileId, scope.authorProfileId))
+      .where(
+        and(
+          eq(authorRoomSlots.authorAudience, scope.authorAudience),
+          eq(authorRoomSlots.profileId, scope.authorProfileId),
+        ),
+      )
       .orderBy(asc(authorRoomSlots.slot))
       .for('update')
     if (slots.length !== 3) throw new Error('Registro de slots do autor incompleto.')

@@ -138,6 +138,12 @@ dona; **sd** superado por decisão.
 
 ## O que falta (passo 2)
 
+**Atualização de 24/12/2026:** o que esta tabela listava foi feito e provado no
+[resto do Passo 2](PASSO2-RESTO-20261224.md) (MP-09, MP-10, MP-11, MP-13 da criança extra, MP-14 e
+MP-15), com o T por escopo do 11 §4 no lugar da união de fontes da MP-26. Continuam: a compra
+sandbox do pacote familiar (MP-12, depende da dona) e o chargeback (MP-13, sem produtor no Payments).
+
+
 | MP | Item | Classe | Estimativa |
 | --- | --- | --- | --- |
 | MP-09 | Autor tipado nas cotas (`author_room_slots` por sujeito, sem colisão adulto/perfil), migration gerada | c | 4–6 h |

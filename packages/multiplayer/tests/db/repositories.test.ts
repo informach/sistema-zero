@@ -21,7 +21,11 @@ dbTest(
             host = randomUUID()
           return withRoomTransaction(
             rig.db.orm,
-            { authorProfileId: n % 2 ? author.toUpperCase() : author, hostProfileIds: [host] },
+            {
+              authorAudience: 'kids',
+              authorProfileId: n % 2 ? author.toUpperCase() : author,
+              hostProfileIds: [host],
+            },
             async (context) => {
               const slots = new SlotRepository(context),
                 slot = await slots.available()
@@ -69,7 +73,7 @@ dbTest(
     const reserve = (author: string) =>
       withRoomTransaction(
         rig.db.orm,
-        { authorProfileId: author, hostProfileIds: [host] },
+        { authorAudience: 'kids', authorProfileId: author, hostProfileIds: [host] },
         async (context) => {
           const slot = await new SlotRepository(context).available()
           if (!slot) throw new Error('A fixture precisa de slot livre.')
@@ -137,7 +141,7 @@ dbTest(
     try {
       const room = await withRoomTransaction(
         rig.db.orm,
-        { authorProfileId: author, hostProfileIds: [host] },
+        { authorAudience: 'kids', authorProfileId: author, hostProfileIds: [host] },
         async (context) => {
           const slot = await new SlotRepository(context).available()
           const room = await new RoomRepository(context).insert(
@@ -160,7 +164,7 @@ dbTest(
       )
       await withRoomTransaction(
         rig.db.orm,
-        { authorProfileId: author, hostProfileIds: [host] },
+        { authorAudience: 'kids', authorProfileId: author, hostProfileIds: [host] },
         async (context) => {
           const slots = new SlotRepository(context),
             repo = new RoomRepository(context)
