@@ -1,8 +1,12 @@
 // `.tsx` por causa do export `./components/*` do pacote (como o `activity-player-api.tsx`).
-import type { ActivityPlayerView } from '@sistemazero/core/activity-attempts'
+import {
+  ACTIVITY_SUBMISSION_ITEMS_MAX,
+  type ActivityPlayerView,
+} from '@sistemazero/core/activity-attempts'
 import {
   ACTIVITY_ACTIVE_SECONDS_MAX,
   ACTIVITY_CHECK_METHODS,
+  ACTIVITY_INTERACTION_REQUEST_MAX_BYTES,
   ACTIVITY_READ_ALOUD_MAX,
   ACTIVITY_SKIP_REASONS,
   type ActivityAlternatePath,
@@ -524,6 +528,38 @@ type EstadoDaProva = Extract<
   ActivityInteractionState,
   { kind: 'choice' | 'numeric' | 'justification' }
 >
+
+/** Uma frase comprida diminui a letra de todas: na mesma questão, as alternativas são iguais. */
+export const alternativasCompridas = (questao: Pick<Questao, 'alternativas'>) =>
+  questao.alternativas.some((alternativa) => alternativa.label.length > 22)
+
+/** Folga para o apoio (tempo, leituras, riscadas) e para o envelope do pedido. */
+const BYTES_DO_LOTE = ACTIVITY_INTERACTION_REQUEST_MAX_BYTES * 0.75
+const BYTES_DO_APOIO = 1024
+/**
+ * As questões que vão juntas na entrega. Uma prova cabe num lote; só respostas explicadas muito
+ * compridas passam do limite do pedido, e aí a entrega sai em mais de um.
+ */
+export function lotesDaEntrega(
+  indices: readonly number[],
+  resposta: (index: number) => unknown,
+): number[][] {
+  const lotes: number[][] = []
+  let bytes = 0
+  for (const index of indices) {
+    const tamanho =
+      new TextEncoder().encode(JSON.stringify(resposta(index))).byteLength + BYTES_DO_APOIO
+    const lote = lotes.at(-1)
+    if (lote && bytes + tamanho <= BYTES_DO_LOTE && lote.length < ACTIVITY_SUBMISSION_ITEMS_MAX) {
+      lote.push(index)
+      bytes += tamanho
+    } else {
+      lotes.push([index])
+      bytes = tamanho
+    }
+  }
+  return lotes
+}
 
 /**
  * O estado que vai ao servidor: a escolha, o número ou a explicação. Entregar sem resposta vai em

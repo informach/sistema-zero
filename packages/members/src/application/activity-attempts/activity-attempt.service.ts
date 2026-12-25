@@ -26,10 +26,13 @@ import {
   type LearnerLibraryPage,
   LearnerLibraryPageSchema,
   OPEN_ATTEMPT_STATES,
+  type RecordActivityInteractionCommand,
   RecordActivityInteractionCommandSchema,
   RecordParticipationCommandSchema,
   RestartAttemptCommandSchema,
   StartActivityAttemptCommandSchema,
+  type SubmitActivityInteractionsCommand,
+  SubmitActivityInteractionsCommandSchema,
   VariantSuccessorCommandSchema,
   VerifyAttemptCommandSchema,
 } from '@sistemazero/core/activity-attempts'
@@ -61,6 +64,7 @@ import {
 } from '../../domain/activity-attempts/attempt'
 import {
   ACTIVITY_INTERACTION_EVALUATOR_RELEASE,
+  type ActivityInteractionPayload,
   ActivityInteractionPayloadSchema,
   assertActivityInteractionPayloadSize,
 } from '../../domain/activity-attempts/interactive-response'
@@ -237,6 +241,13 @@ function deniedMessage(decision: Extract<AccessDecision, { status: 'denied' }>) 
 const CommitAttemptProjectWithPermitSchema = CommitAttemptProjectCommandSchema.unwrap()
   .extend({ permit: AttemptObjectPermitSchema.optional() })
   .readonly()
+
+/** Uma resposta conferida com a etapa da revisão fixada, pronta para gravar. */
+type PreparedInteraction = Readonly<{
+  answer: SubmitActivityInteractionsCommand['items'][number]
+  evaluation: ReturnType<typeof evaluateActivityInteraction> | null
+  payload: ActivityInteractionPayload
+}>
 
 export class ActivityAttemptService {
   constructor(
@@ -1368,24 +1379,67 @@ export class ActivityAttemptService {
    * fabrica contribuição, conclusão, prêmio nem interpretação pedagógica.
    */
   async recordInteraction(input: ActivityLearnerInput, attemptId: string, raw: unknown) {
+    // A entrega da prova chega pela mesma rota, com todas as respostas em `items`.
+    if (raw && typeof raw === 'object' && 'items' in raw)
+      return this.submitInteractions(input, attemptId, raw)
     const command = parse(RecordActivityInteractionCommandSchema, raw)
     const learner = await this.learner(input)
     const attempt = await this.own(learner, attemptId)
     await this.attemptAccess(learner, attempt, command.action === 'submit' ? 'execute' : 'edit')
     const pinned = await this.continuable(attempt.revisionId, attempt.variantId)
+    return this.writeInteractions(learner, attempt, command, [
+      {
+        ...this.preparedInteraction(learner, attempt, pinned, command.action, command),
+        evidencePart: 'interaction',
+      },
+    ])
+  }
+
+  /**
+   * A entrega da prova: as mesmas regras de cada resposta, todas conferidas antes de gravar, e uma
+   * gravação só (uma versão, uma operação, tudo ou nada). Só na prova: nos jogos, cada etapa é
+   * enviada quando a criança a termina.
+   */
+  private async submitInteractions(input: ActivityLearnerInput, attemptId: string, raw: unknown) {
+    const command = parse(SubmitActivityInteractionsCommandSchema, raw)
+    const learner = await this.learner(input)
+    const attempt = await this.own(learner, attemptId)
+    await this.attemptAccess(learner, attempt, 'execute')
+    if (attempt.policy.interactionMode !== 'assessment')
+      throw new ValidationError('Só a prova entrega várias respostas de uma vez.')
+    const pinned = await this.continuable(attempt.revisionId, attempt.variantId)
+    return this.writeInteractions(
+      learner,
+      attempt,
+      command,
+      command.items.map((item) => ({
+        ...this.preparedInteraction(learner, attempt, pinned, 'submit', item),
+        evidencePart: `interaction:${item.stepId}`,
+      })),
+    )
+  }
+
+  /** Confere uma resposta com a etapa da revisão fixada e a avalia, sem gravar nada. */
+  private preparedInteraction(
+    learner: ActivityLearner,
+    attempt: AttemptRecord,
+    pinned: PinnedActivityRevision,
+    action: RecordActivityInteractionCommand['action'],
+    answer: SubmitActivityInteractionsCommand['items'][number],
+  ): PreparedInteraction {
     const step = pinned.content.variants
       .find((variant) => variant.id === attempt.variantId)
-      ?.steps.find((item) => item.id === command.stepId)
+      ?.steps.find((item) => item.id === answer.stepId)
     if (
       step?.workspace.kind !== 'interactive' ||
       !attempt.policy.steps.some(
-        (item) => item.stepId === command.stepId && item.workspace === 'interactive',
+        (item) => item.stepId === answer.stepId && item.workspace === 'interactive',
       )
     )
       throw attemptErrors.stepInvalid()
     let state: ReturnType<typeof parseActivityInteractionState>
     try {
-      state = parseActivityInteractionState(step.workspace.interaction, command.state)
+      state = parseActivityInteractionState(step.workspace.interaction, answer.state)
     } catch {
       throw new ValidationError('Resposta inválida para esta atividade.')
     }
@@ -1393,13 +1447,13 @@ export class ActivityAttemptService {
     if (
       (state.kind === 'numeric' || state.kind === 'justification') &&
       state.blank &&
-      (attempt.policy.interactionMode !== 'assessment' || command.action !== 'submit')
+      (attempt.policy.interactionMode !== 'assessment' || action !== 'submit')
     )
       throw new ValidationError('Só é possível deixar uma questão em branco ao entregar a prova.')
     // O desenho e a fala da resposta explicada: só na prova e só a chave da própria criança,
     // desta tentativa e deste passo (o arquivo foi guardado pelo BFF na pasta do perfil).
     if (state.kind === 'justification' && (state.drawing || state.voice)) {
-      const owner = { profileId: learner.profileId, attemptId: attempt.id, stepId: command.stepId }
+      const owner = { profileId: learner.profileId, attemptId: attempt.id, stepId: answer.stepId }
       if (
         attempt.policy.interactionMode !== 'assessment' ||
         (state.drawing && !examAnswerKeyBelongsTo(state.drawing.key, 'drawing', owner)) ||
@@ -1408,29 +1462,36 @@ export class ActivityAttemptService {
         throw new ValidationError('O desenho ou a fala não pertencem a esta resposta.')
     }
     const answered = isActivityInteractionAnswered(step.workspace.interaction, state)
-    if ((command.support?.openedHints ?? 0) > step.workspace.interaction.hints.length)
+    if ((answer.support?.openedHints ?? 0) > step.workspace.interaction.hints.length)
       throw new ValidationError('A quantidade de pistas não corresponde a esta atividade.')
     if (
-      command.action === 'submit' &&
+      action === 'submit' &&
       attempt.policy.policyVersion === 'sz-activity-attempt-v3' &&
       !answered
     )
       throw new ValidationError('Preencha uma resposta válida antes de registrar esta etapa.')
     const evaluation =
-      command.action === 'submit'
-        ? evaluateActivityInteraction(step.workspace.interaction, state)
-        : null
+      action === 'submit' ? evaluateActivityInteraction(step.workspace.interaction, state) : null
     const payload = ActivityInteractionPayloadSchema.parse({
       version: 1,
       state,
       feedback: evaluation?.feedback ?? '',
       summary: evaluation?.summary ?? '',
       // A parte certa de um jogo em partes é guardada, mas ainda não é a resposta do jogo.
-      submitted:
-        command.action === 'submit' && answered && !evaluation?.marks?.includes('parte-certa'),
+      submitted: action === 'submit' && answered && !evaluation?.marks?.includes('parte-certa'),
       ...(evaluation?.review ? { review: evaluation.review } : {}),
       ...(evaluation?.marks ? { marks: evaluation.marks } : {}),
     })
+    return { answer, evaluation, payload }
+  }
+
+  /** Grava as respostas já conferidas numa transação: uma versão e um recibo para todas. */
+  private async writeInteractions(
+    learner: ActivityLearner,
+    attempt: AttemptRecord,
+    command: RecordActivityInteractionCommand | SubmitActivityInteractionsCommand,
+    prepared: readonly (PreparedInteraction & Readonly<{ evidencePart: string }>)[],
+  ) {
     const now = this.deps.clock()
     await this.deps.repository.inLearnerOperation(
       learner,
@@ -1440,7 +1501,7 @@ export class ActivityAttemptService {
         actorId: learner.profileId,
         operationId: command.operationId,
         kind: 'attempt.interaction',
-        requestHash: requestHashOf('attempt.interaction', attemptId, command),
+        requestHash: requestHashOf('attempt.interaction', attempt.id, command),
       },
       now,
       async (tx) => {
@@ -1454,55 +1515,56 @@ export class ActivityAttemptService {
           { state: 'in_progress' },
           now,
         )
-        const previousInteraction = (
-          await this.deps.repository.latestInteractions(attempt.id, tx)
-        ).find((item) => item.stepId === command.stepId)
-        const previousPayload = previousInteraction
-          ? ActivityInteractionPayloadSchema.parse(previousInteraction.interactionPayload)
-          : undefined
-        const support = mergeActivityInteractionSupport(
-          command,
-          previousInteraction
-            ? {
-                withSupport: previousInteraction.withSupport,
-                ...(previousPayload?.support ? { support: previousPayload.support } : {}),
-              }
-            : undefined,
+        const previous = new Map(
+          (await this.deps.repository.latestInteractions(attempt.id, tx)).map((item) => [
+            item.stepId,
+            item,
+          ]),
         )
-        const interactionPayload = {
-          ...payload,
-          ...(support.support ? { support: support.support } : {}),
-        }
-        // O envelope inclui a devolutiva privada e os apoios conservados da etapa. Se exceder
-        // o CHECK do banco, a transação desfaz também o CAS e não consome a operação.
-        assertActivityInteractionPayloadSize(interactionPayload)
-        await this.deps.repository.insertEvidence(
-          tx,
-          [
-            {
-              id: evidenceIdFor(attempt.id, command.operationId, 'interaction'),
-              attemptId: attempt.id,
-              kind: 'interactive_response',
-              stepId: command.stepId,
-              criterionId: null,
-              projectRevision: null,
-              projectSha256: null,
-              result: evaluation?.result ?? 'saved',
-              source: evaluation ? 'system' : 'learner',
-              actorId: learner.profileId,
-              withSupport: support.withSupport,
-              statement: null,
-              interactionPayload,
-              evaluatorRelease: evaluation ? ACTIVITY_INTERACTION_EVALUATOR_RELEASE : null,
-              operationId: command.operationId,
-            },
-          ],
-          now,
-        )
+        const evidence = prepared.map(({ answer, evaluation, payload, evidencePart }) => {
+          const previousInteraction = previous.get(answer.stepId)
+          const previousPayload = previousInteraction
+            ? ActivityInteractionPayloadSchema.parse(previousInteraction.interactionPayload)
+            : undefined
+          const support = mergeActivityInteractionSupport(
+            answer,
+            previousInteraction
+              ? {
+                  withSupport: previousInteraction.withSupport,
+                  ...(previousPayload?.support ? { support: previousPayload.support } : {}),
+                }
+              : undefined,
+          )
+          const interactionPayload = {
+            ...payload,
+            ...(support.support ? { support: support.support } : {}),
+          }
+          // O envelope inclui a devolutiva privada e os apoios conservados da etapa. Se exceder
+          // o CHECK do banco, a transação desfaz também o CAS e não consome a operação.
+          assertActivityInteractionPayloadSize(interactionPayload)
+          return {
+            id: evidenceIdFor(attempt.id, command.operationId, evidencePart),
+            attemptId: attempt.id,
+            kind: 'interactive_response' as const,
+            stepId: answer.stepId,
+            criterionId: null,
+            projectRevision: null,
+            projectSha256: null,
+            result: evaluation?.result ?? ('saved' as const),
+            source: evaluation ? ('system' as const) : ('learner' as const),
+            actorId: learner.profileId,
+            withSupport: support.withSupport,
+            statement: null,
+            interactionPayload,
+            evaluatorRelease: evaluation ? ACTIVITY_INTERACTION_EVALUATOR_RELEASE : null,
+            operationId: command.operationId,
+          }
+        })
+        await this.deps.repository.insertEvidence(tx, evidence, now)
         return { recorded: true }
       },
     )
-    return this.view(learner, await this.own(learner, attemptId))
+    return this.view(learner, await this.own(learner, attempt.id))
   }
 
   /**

@@ -92,7 +92,7 @@ export const nomeDoMetodo = (
 export const NOME_DO_ENGANO: Readonly<Record<ActivityErrorKind, string>> = {
   question: 'Respondeu outra pergunta',
   relation: 'Usou uma relação que não vale',
-  cases: 'Contou casos de menos ou de mais',
+  cases: 'Contou de menos ou de mais',
   test: 'Faltou testar no enunciado',
 }
 const ORDEM_DOS_ENGANOS: readonly ActivityErrorKind[] = ['question', 'relation', 'cases', 'test']

@@ -6,6 +6,7 @@ import {
   decideAttemptCompletion,
   deriveCompletionPolicy,
   RecordActivityInteractionCommandSchema,
+  SubmitActivityInteractionsCommandSchema,
 } from '../src/activity-attempts'
 import { toActivityMediationGuide } from '../src/activity-guidance'
 import {
@@ -155,6 +156,32 @@ describe('interactive attempt policy and commands', () => {
       expect(
         RecordActivityInteractionCommandSchema.safeParse({ ...command, ...extra }).success,
       ).toBe(false)
+  })
+
+  test('the exam delivery sends every answer once, never a result', () => {
+    const item = {
+      stepId: randomUUID(),
+      state: { kind: 'choice', choiceId: 'blank' },
+      withSupport: false,
+    }
+    const command = {
+      operationId: randomUUID(),
+      expectedVersion: 1,
+      action: 'submit',
+      items: [item, { ...item, stepId: randomUUID() }],
+    }
+    const aceita = (value: unknown) =>
+      SubmitActivityInteractionsCommandSchema.safeParse(value).success
+    expect(aceita(command)).toBe(true)
+    for (const extra of [
+      { action: 'save' },
+      { items: [] },
+      { items: [item, item] },
+      { items: [{ ...item, result: 'passed' }] },
+      { items: Array.from({ length: 61 }, () => ({ ...item, stepId: randomUUID() })) },
+      { profileId: randomUUID() },
+    ])
+      expect(aceita({ ...command, ...extra })).toBe(false)
   })
 
   test('a single-step v2 policy requires the server-evaluated latest response', () => {

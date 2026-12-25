@@ -97,6 +97,29 @@ describe('respostas interativas no BFF da Biblioteca', () => {
     ])
   })
 
+  test('a entrega da prova passa inteira pela mesma rota; questão repetida para antes da rede', async () => {
+    const { stepId, state, withSupport } = command
+    const entrega = {
+      operationId: randomUUID(),
+      expectedVersion: 2,
+      action: 'submit',
+      items: [
+        { stepId, state, withSupport },
+        { stepId: randomUUID(), state, withSupport },
+      ],
+    }
+    const h = harness()
+    expect((await h.post(entrega)).status).toBe(409)
+    expect(h.calls).toEqual([
+      { path: `/members/activity-attempts/${attemptId}/interactions`, body: entrega },
+    ])
+    const repetida = harness()
+    expect(
+      (await repetida.post({ ...entrega, items: [entrega.items[0], entrega.items[0]] })).status,
+    ).toBe(400)
+    expect(repetida.calls).toHaveLength(0)
+  })
+
   test('recusa resultado, gabarito, identidade e estado fora do contrato antes da rede', async () => {
     for (const body of [
       { ...command, result: 'passed' },

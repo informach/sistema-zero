@@ -19,6 +19,7 @@ import {
   RecordActivityInteractionCommandSchema,
   SharedLearningSessionListSchema,
   SharedLearningSessionViewSchema,
+  SubmitActivityInteractionsCommandSchema,
 } from '@sistemazero/core/activity-attempts'
 import { DemoPrivatePermitSchema } from '@sistemazero/core/activity-demo-private'
 import {
@@ -634,7 +635,11 @@ export function createActivityPlayerRoutes(deps: {
         )
         if (body instanceof Response) return body
         if (action === 'interactions') {
-          const command = RecordActivityInteractionCommandSchema.safeParse(body)
+          // A mesma rota recebe uma resposta ou a entrega da prova inteira (`items`).
+          const command =
+            body && typeof body === 'object' && 'items' in body
+              ? SubmitActivityInteractionsCommandSchema.safeParse(body)
+              : RecordActivityInteractionCommandSchema.safeParse(body)
           if (!command.success) return failure('INVALID_BODY', 'Resposta inválida.', 400)
           return guarded(
             request,

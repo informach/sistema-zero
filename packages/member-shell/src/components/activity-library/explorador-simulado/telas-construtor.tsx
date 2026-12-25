@@ -3,7 +3,7 @@
 import type { CSSProperties, ReactNode } from 'react'
 import { FONTE_BALOO } from '../games/explorador/m1-pecas'
 import type { Correcao, Questao } from './modelo'
-import { chaveDoTreino, rotuloDaMissao, textoDosPontos } from './modelo'
+import { alternativasCompridas, chaveDoTreino, rotuloDaMissao, textoDosPontos } from './modelo'
 import { rotuloDoTreino } from './modelo-construtor'
 import type { AcaoDaProva } from './outra-prova'
 import { DedeEDebinha } from './pecas'
@@ -188,14 +188,18 @@ function Letra({ letra, cor, tamanho }: Readonly<{ letra: string; cor: string; t
   )
 }
 
-function TextoDaAlternativa({ texto, fonte }: Readonly<{ texto: string; fonte: number }>) {
+function TextoDaAlternativa({
+  texto,
+  fonte,
+  compridas,
+}: Readonly<{ texto: string; fonte: number; compridas: boolean }>) {
   return (
     <span
       aria-hidden="true"
       style={{
         fontFamily: FONTE_BALOO,
         fontWeight: 800,
-        fontSize: texto.length > 22 ? Math.round(fonte * 0.78) : fonte,
+        fontSize: compridas ? Math.round(fonte * 0.78) : fonte,
         lineHeight: 1.1,
         color: C.tinta,
         overflowWrap: 'anywhere',
@@ -235,6 +239,7 @@ export function TelaQuestaoDoConstrutor({
       />
     </>
   )
+  const compridas = alternativasCompridas(questao)
   const figura = (
     <FiguraDaQuestao
       key={questao.stepId}
@@ -285,7 +290,11 @@ export function TelaQuestaoDoConstrutor({
               cor={sel ? C.acao : C.tinta}
               tamanho={retrato ? 32 : 42}
             />
-            <TextoDaAlternativa texto={alternativa.label} fonte={retrato ? 20 : 26} />
+            <TextoDaAlternativa
+              texto={alternativa.label}
+              fonte={retrato ? 20 : 26}
+              compridas={compridas}
+            />
           </button>
         )
       })}
@@ -642,6 +651,7 @@ export function AlternativasCorrigidas({
   correcao,
   retrato,
 }: Readonly<{ questao: Questao; correcao: Correcao; retrato: boolean }>) {
+  const compridas = alternativasCompridas(questao)
   return (
     <ul
       aria-label="Alternativas"
@@ -671,7 +681,11 @@ export function AlternativasCorrigidas({
             }}
           >
             <Letra letra={alternativa.letra} cor={C.tinta} tamanho={retrato ? 28 : 34} />
-            <TextoDaAlternativa texto={alternativa.label} fonte={retrato ? 18 : 22} />
+            <TextoDaAlternativa
+              texto={alternativa.label}
+              fonte={retrato ? 18 : 22}
+              compridas={compridas}
+            />
             <span className="flex-1" />
             <span
               aria-hidden="true"
