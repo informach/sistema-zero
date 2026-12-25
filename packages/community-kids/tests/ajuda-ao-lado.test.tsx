@@ -186,8 +186,8 @@ test('as quatro ferramentas têm três passos em todas as faixas com coluna', ()
     }
 })
 
-test('sem lugar marcado pela ferramenta, a coluna fica presa no lado da tela', () => {
+test('sem lugar marcado pela ferramenta, a coluna abre ao lado dela inteira', () => {
   abrir('estudio', 'explorador', false)
   const painel = screen.getByRole('complementary', { name: 'Me ajuda' })
-  expect(painel.parentElement?.className).toContain('kz-lugar-do-painel--preso')
+  expect(painel.closest('.kz-com-painel > .kz-lugar-do-painel') !== null).toBe(true)
 })

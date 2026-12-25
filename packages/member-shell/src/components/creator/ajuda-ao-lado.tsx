@@ -217,7 +217,7 @@ export function ComAjudaAoLado({
         faixa === 'faisca' ? (
           <AjudaDaFaisca ferramenta={ferramenta} onFechar={onFechar} />
         ) : (
-          <PainelDaPlataforma>
+          <PainelDaPlataforma aoCeder={onFechar}>
             <PainelDaAjuda
               ferramenta={ferramenta}
               faixa={faixa}

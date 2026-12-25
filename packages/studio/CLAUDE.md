@@ -704,12 +704,11 @@ palavra) e as palavras TAMBÉM na Faísca (antes a Faísca era só figura e voz)
   `pensaIdeaProjectsExisting(boardIds, {namespace, signal})` (15/12/2026) devolve os quadros que já
   têm o projeto `ideia-<quadro>` neste aparelho: o selo "No Estúdio" da galeria do Pensa. Só lê.
 - Prop `pensaIdea?: StudioPensaIdea {story, projectId, onBack?}`: com o projeto aberto igual a
-  `projectId`, o `StudioCore` mostra a faixa `studio/IdeaStrip.tsx` (carregada sob demanda, fora do
-  pacote de abertura): o palco e os três passos com o ícone da ação e "Feito", recolhível, com
-  "Voltar ao meu plano" (`onBack`). CSS `.sz-idea-*` em `styles/studio.css`.
-- Leitura que falhou (16/12/2026, Estados da Faísca parte 2): `story: null` com `retry` mostra a
-  faixa no estado `data-idea-state="failed"`, com "Sua ideia não veio agora" (`IDEIA_NAO_VEIO`,
-  `.sz-idea-failed`) e "Tentar de novo". Quadro que não é dela continua sem faixa (o host não passa
+  `projectId`, o `StudioCore` mostra "Minha ideia" (`studio/IdeaStrip.tsx`, sob demanda), a mesma peça
+  da missão (`PainelComResumo`): o palco, os três passos com "Feito" e "Voltar ao meu plano" (`onBack`,
+  que guarda antes de sair). "Mais opções" ocupa o mesmo lugar (`use-lugar-das-opcoes.ts`).
+- Leitura que falhou: `story: null` com `retry` mostra a linha do pé com "Sua ideia não veio agora"
+  (`IDEIA_NAO_VEIO`) e "Tentar de novo". Quadro que não é dela continua sem nada (o host não passa
   `pensaIdea`).
 - Testes: `cena-viva/__tests__/pensaStory.test.ts`, `projects/pensaCenaProject.test.ts` e
   `studio/IdeaStrip.test.tsx`.
@@ -1979,7 +1978,7 @@ Editor com 3 modos — Blocos (Blockly), Código (Monaco) e Ponte (sync bidireci
 
 A sessão não é latchada no `StudioCore`: uma atualização do progresso substitui o painel sem remontar o editor. O host abre `/estudio?missao=<id>` ou `/estudio/pro/<id>?missao=<id>`, sempre no jogo canônico `pensa-<32 hex>`. A entrada, saída ou troca de jogo Pro usa troca completa de documento; trocar apenas a missão no mesmo jogo mantém o editor montado. O Pro não instala extensões de blocos.
 
-CSS, estados, recolhimento e acessibilidade vêm de `@sistemazero/ui/pensa-mission-panel` e `tool-chrome.css`. Testes: `src/studio/TaskGuidePanel.test.tsx`; salvamento/navegação canônicos ficam em `community-kids/tests/pensa-mission-session.test.tsx`. Especificação: [reestruturação do Pensa](../../docs/plans/2026-10-16-pensa-reestruturacao-spec.md).
+O desenho, os estados e a acessibilidade vêm de `@sistemazero/ui/pensa-mission-panel`. "Mais opções" ocupa o mesmo lugar (`use-lugar-das-opcoes.ts`): enquanto ela está aberta, a missão é a linha do pé. Testes: `src/studio/TaskGuidePanel.test.tsx`; salvamento/navegação canônicos ficam em `community-kids/tests/pensa-mission-session.test.tsx`. Especificação: [reestruturação do Pensa](../../docs/plans/2026-10-16-pensa-reestruturacao-spec.md).
 
 **API pública** (`src/index.ts` — TUDO fora dela é interno; Fase 5 somou
 **`importProjectSnapshot(raw, {name?})`** — `src/projects/importSnapshot.ts`, importa um snapshot

@@ -38,7 +38,7 @@ test('a faixa mostra o palco e os passos, e o Feito chega com o bloco embaixo do
     <IdeaStrip save={async () => {}} idea={{ story, projectId: project.id, onBack }} />,
   )
 
-  expect(screen.getByRole('complementary', { name: 'Minha ideia do Pensa' })).toBeTruthy()
+  expect(screen.getByRole('complementary', { name: 'Minha ideia' })).toBeTruthy()
   expect(screen.getByText('sapo')).toBeTruthy()
   expect(screen.getByText('lagoa')).toBeTruthy()
   expect(screen.getByText('O sapo pula')).toBeTruthy()
@@ -90,12 +90,14 @@ test('a faixa mostra o palco e os passos, e o Feito chega com o bloco embaixo do
   })
   expect(onBack).toHaveBeenCalledTimes(1)
 
-  // Recolhida, a faixa vira uma linha com o nome da ideia.
-  fireEvent.click(screen.getByRole('button', { expanded: true }))
-  expect(screen.getByRole('button', { expanded: false }).textContent).toContain(
-    'Minha ideia · O sapo na lagoa',
+  // Fechada, vira a linha do pé com o nome da ideia.
+  fireEvent.click(screen.getByRole('button', { name: 'Fechar' }))
+  expect(screen.getByRole('region', { name: 'Minha ideia' }).textContent).toContain(
+    'O sapo na lagoa',
   )
-  expect(screen.queryByText('O sapo pula')).toBeNull()
+  expect(screen.queryByText('O sapo pula') === null).toBe(true)
+  fireEvent.click(screen.getByRole('button', { name: 'Ver a minha ideia' }))
+  expect(screen.getByText('O sapo pula')).toBeTruthy()
 })
 
 test('a ideia sem título usa o nome uma vez e distingue mudar de cena de andar', () => {
@@ -113,10 +115,8 @@ test('a ideia sem título usa o nome uma vez e distingue mudar de cena de andar'
     />,
   )
   expect(screen.getByText('O sapo muda de cena')).toBeTruthy()
-  fireEvent.click(screen.getByRole('button', { expanded: true }))
-  expect(screen.getByRole('button', { expanded: false }).textContent).not.toContain(
-    ' · Minha ideia',
-  )
+  // O nome do painel já diz: não se repete como título da história.
+  expect(screen.getAllByText('Minha ideia')).toHaveLength(1)
 })
 
 test('com o Quem desenhado, a faixa mostra o desenho e fala dele nos passos', () => {
@@ -186,7 +186,7 @@ test('a leitura do quadro falhou: a faixa não some, diz que a ideia não veio e
       idea={{ story: null, projectId: 'ideia-0a1b2c3d4e5f40718899aabbccddeeff', retry }}
     />,
   )
-  expect(screen.getByRole('complementary', { name: 'Minha ideia do Pensa' })).toBeTruthy()
+  expect(screen.getByRole('region', { name: 'Minha ideia' })).toBeTruthy()
   expect(screen.getByRole('alert').textContent).toContain('Sua ideia não veio agora')
   fireEvent.click(screen.getByRole('button', { name: 'Tentar de novo' }))
   expect(retry).toHaveBeenCalledTimes(1)

@@ -7,7 +7,6 @@ import {
  * galeria ⇄ editor. O host só passa o `adapter` (tema/capabilities) e chama
  * `setPintaStorageNamespace(viewerId)` ANTES de montar.
  */
-import { PensaMissionLayout } from '@sistemazero/ui/pensa-mission-panel'
 import type { JSX } from 'react'
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import type { PintaWorkshopAsset } from '../core/assetMemory'
@@ -581,22 +580,7 @@ export function PintaApp({
                   return contaQueSumiu
                 }}
               />
-              {/* A missão do Pensa é uma coluna PRÓPRIA à direita (ou uma faixa embaixo, na tela
-              estreita): nunca cobre a paleta, as camadas nem a linha de animações. */}
-              <PensaMissionLayout
-                panel={
-                  resolvedAdapter.taskSession ? (
-                    <TaskBriefPanel
-                      session={sessaoDoGuia ?? resolvedAdapter.taskSession}
-                      outputMissing={taskOutputMissing}
-                      currentCreationId={view.screen === 'editor' ? view.assetId : null}
-                      onRecreate={recreateTaskAsset}
-                      onRelink={closeEditor}
-                      onReturn={returnToPlan}
-                    />
-                  ) : null
-                }
-              >
+              <div className="flex min-h-0 min-w-0 flex-1 flex-col">
                 {view.screen === 'gallery' ? (
                   <GalleryScreen />
                 ) : view.focal ? (
@@ -609,7 +593,17 @@ export function PintaApp({
                   // key por asset: trocar de desenho recria o editor (stores novas).
                   <EditorScreen key={view.assetId} assetId={view.assetId} fit={view.fit === true} />
                 )}
-              </PensaMissionLayout>
+              </div>
+              {resolvedAdapter.taskSession ? (
+                <TaskBriefPanel
+                  session={sessaoDoGuia ?? resolvedAdapter.taskSession}
+                  outputMissing={taskOutputMissing}
+                  currentCreationId={view.screen === 'editor' ? view.assetId : null}
+                  onRecreate={recreateTaskAsset}
+                  onRelink={closeEditor}
+                  onReturn={returnToPlan}
+                />
+              ) : null}
             </ToastProvider>
           </PintaAppProvider>
         </CreatorPresentationActionsProvider>

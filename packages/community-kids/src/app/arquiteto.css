@@ -19,8 +19,7 @@
   /* ── Galerias e telas iniciais das ferramentas (pranchas G1, G5 a G9) ──
      Os cartões e as pílulas compartilhados das quatro ferramentas (`tool-chrome.css`) ganham o
      relevo dos cartões da faixa: contorno fino e o degrau por baixo. */
-  :is([data-band="arquiteto"], [data-band="visionario"], [data-band="realizador"]) .sz-tool-card,
-  :is([data-band="arquiteto"], [data-band="visionario"], [data-band="realizador"]) .sz-tool-guide {
+  :is([data-band="arquiteto"], [data-band="visionario"], [data-band="realizador"]) .sz-tool-card {
     border-color: transparent;
     border-radius: 1.375rem;
     box-shadow:
@@ -28,9 +27,7 @@
       0 4px 0 1.5px var(--pen-degrau-cartao);
   }
   :is([data-band="arquiteto"], [data-band="visionario"], [data-band="realizador"])
-    .sz-tool-card-title,
-  :is([data-band="arquiteto"], [data-band="visionario"], [data-band="realizador"])
-    .sz-tool-guide__title {
+    .sz-tool-card-title {
     font-size: 1rem;
   }
   :is([data-band="arquiteto"], [data-band="visionario"], [data-band="realizador"])

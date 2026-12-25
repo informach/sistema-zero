@@ -11,20 +11,65 @@ import {
   LugarDoPainel,
   Voltar,
 } from '@sistemazero/member-shell/components/kids'
-import { CircleHelp } from 'lucide-react'
+import { CreatorPresentationProvider } from '@sistemazero/ui/creator-presentation'
+import { ArteDaMissao, PensaMissionPanel } from '@sistemazero/ui/pensa-mission-panel'
+import { CircleHelp, Palette } from 'lucide-react'
 import { AppRouterContext } from 'next/dist/shared/lib/app-router-context.shared-runtime'
+import { useState } from 'react'
 import { createRoot } from 'react-dom/client'
+import { missionSessionFixture } from '../../../ui/tests/mission-fixture'
 import { PlatformSupports } from '../../src/components/kids/platform-supports'
 import { Providers } from '../../src/components/providers'
 
 /**
- * A ajuda ao lado do trabalho: `?faixa=<faixa>&ferramenta=<estudio|pinta|molda|pensa>&lugar=nao`. A
+ * A ajuda e a missão ao lado do trabalho:
+ * `?faixa=<faixa>&ferramenta=<estudio|pinta|molda|pensa>&lugar=nao&missao=<aberta|pronta|fechada>`. A
  * barra, o painel e as frases são os do app; a mesa de trabalho e a lista de assuntos são de mentira.
  */
 const params = new URLSearchParams(location.search)
 const pedida = params.get('faixa')
 const faixa: AgeBand = pedida && isAgeBand(pedida) ? pedida : 'explorador'
 const ferramenta = (params.get('ferramenta') ?? 'pinta') as FerramentaComAjuda
+
+const missao = params.get('missao')
+
+function Missao() {
+  const [collapsed, setCollapsed] = useState(missao === 'fechada')
+  const base = missionSessionFixture()
+  const pronta = missao === 'pronta'
+  return (
+    <PensaMissionPanel
+      session={{
+        ...base,
+        collapsed,
+        onCollapsedChange: setCollapsed,
+        order: { index: 2, total: 4 },
+        project: { ...base.project, name: 'O bosque do dragão' },
+        progress: { ...base.progress, status: pronta ? 'completed' : 'in_progress' },
+        nextMission: { title: 'Faça a nave voar', destination: 'studio' },
+        nextMissionLabel: 'Continuar no Estúdio',
+        references: [
+          { kind: 'lesson', id: 'a', title: 'Cores e formas', href: '/cursos/x/aulas/y' },
+        ],
+      }}
+    >
+      <ul className="kz-lista kz-lista--juntas">
+        <ArteDaMissao
+          icone={Palette}
+          nome="Nave"
+          frase={pronta ? 'Desenho escolhido' : 'Uma nave comprida.'}
+          escolhida={pronta}
+        >
+          {pronta ? null : (
+            <Botao papel="outro" icone={null} onClick={() => {}}>
+              Escolher o desenho aberto
+            </Botao>
+          )}
+        </ArteDaMissao>
+      </ul>
+    </PensaMissionPanel>
+  )
+}
 
 function Oficina() {
   const { askHelp, ajuda } = useAjudaAoLado(ferramenta, faixa, true, '00000000-qa')
@@ -50,6 +95,7 @@ function Oficina() {
         </div>
         {params.get('lugar') === 'nao' ? null : <LugarDoPainel />}
       </div>
+      {missao ? <Missao /> : null}
     </ComAjudaAoLado>
   )
 }
@@ -77,7 +123,9 @@ createRoot(root).render(
         readOnly={false}
       >
         <main data-tela={ferramenta} className="flex h-dvh flex-col overflow-hidden bg-background">
-          <Oficina />
+          <CreatorPresentationProvider value={{ band: faixa } as never}>
+            <Oficina />
+          </CreatorPresentationProvider>
         </main>
       </PlatformSupports>
     </AppRouterContext.Provider>

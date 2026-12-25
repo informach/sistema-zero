@@ -12,7 +12,6 @@ import type {
 } from '@sistemazero/molda'
 import { MOLDA_MAX_READ_VERSION } from '@sistemazero/molda/assets'
 import type { MoldaToolAccess } from '@sistemazero/molda/tools'
-import { PensaMissionLayout } from '@sistemazero/ui/pensa-mission-panel'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { concluirMolda } from '../../lib/arquipelago-molda'
@@ -529,40 +528,18 @@ export function MoldaClient({
         <>
           {/* A região viva do selo fica no HOST (sempre montada; só offline/erro falam). */}
           <HostChromeAnnouncer text={announcement} />
-          {/* A missão do Pensa é uma coluna PRÓPRIA à direita (ou uma faixa embaixo, na tela
-              estreita): nunca cobre as ferramentas, o palco nem Peças e propriedades, que
-              encolhem juntos no espaço que sobra. */}
-          <PensaMissionLayout
-            panel={
-              missionSession && persistence ? (
-                <MoldaMissionGuide
-                  session={missionSession}
-                  persistence={persistence}
-                  onOpenAsset={(assetId) =>
-                    setOpenRequest((current) => ({ assetId, revision: current.revision + 1 }))
-                  }
-                  hasOpenCreation={async () => {
-                    const gallery: MoldaGuidePersistence = persistence
-                    const all = gallery.listSummaries
-                      ? await gallery.listSummaries()
-                      : await gallery.loadAll()
-                    return all.some((asset) => mod.isMoldaAssetOpen(asset.id))
-                  }}
-                />
-              ) : null
-            }
-          >
-            {/* O wrapper dá ao `h-full` do Molda uma altura definida. ⚠️ O Provider vem do MESMO
-                módulo do `import()` que montou o app: dois módulos seriam dois contextos. */}
-            <div className="flex min-h-0 flex-1 flex-col">
-              <ExploradorHostDaFerramenta
-                viewerId={viewerId}
-                enabled={audience === 'kids'}
-                voice={voiceInputEnabled}
-                context="Molda: o nome do meu modelo"
-                pinta={pintaAvailable}
-              >
-                <ComAjudaAoLado ajuda={ajuda}>
+          {/* O wrapper dá ao `h-full` do Molda uma altura definida. ⚠️ O Provider vem do MESMO
+              módulo do `import()` que montou o app: dois módulos seriam dois contextos. */}
+          <div className="flex min-h-0 flex-1 flex-col">
+            <ExploradorHostDaFerramenta
+              viewerId={viewerId}
+              enabled={audience === 'kids'}
+              voice={voiceInputEnabled}
+              context="Molda: o nome do meu modelo"
+              pinta={pintaAvailable}
+            >
+              <ComAjudaAoLado ajuda={ajuda}>
+                <div className="flex min-h-0 flex-1 flex-col">
                   <mod.MoldaHostChromeProvider value={hostChrome}>
                     <mod.MoldaApp
                       onCompletionControlChange={registerControl}
@@ -572,10 +549,28 @@ export function MoldaClient({
                       {...(persistence ? { persistence } : {})}
                     />
                   </mod.MoldaHostChromeProvider>
-                </ComAjudaAoLado>
-              </ExploradorHostDaFerramenta>
-            </div>
-          </PensaMissionLayout>
+                </div>
+                {missionSession && persistence ? (
+                  <CreatorPresentationProvider value={presentation ?? null}>
+                    <MoldaMissionGuide
+                      session={missionSession}
+                      persistence={persistence}
+                      onOpenAsset={(assetId) =>
+                        setOpenRequest((current) => ({ assetId, revision: current.revision + 1 }))
+                      }
+                      hasOpenCreation={async () => {
+                        const gallery: MoldaGuidePersistence = persistence
+                        const all = gallery.listSummaries
+                          ? await gallery.listSummaries()
+                          : await gallery.loadAll()
+                        return all.some((asset) => mod.isMoldaAssetOpen(asset.id))
+                      }}
+                    />
+                  </CreatorPresentationProvider>
+                ) : null}
+              </ComAjudaAoLado>
+            </ExploradorHostDaFerramenta>
+          </div>
         </>
       )}
     </div>

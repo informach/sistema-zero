@@ -101,7 +101,7 @@ conta adulta do Família muda; o Kids e os editores das aulas continuam com o `P
 
 O host injeta `PensaHostAdapter`: `transport.request`, `viewerId`, tema, renderers de voz/narração e navegação `onOpenMission`/`onOpenGame`. Não busque capacidades no browser para decidir o plano ou recalcular a próxima missão. `nextAction` e `availability` são decisões do servidor; inclusive em equipe e no Estúdio Pro. As únicas rotas são `/api/pensa/projects`, `/missions`, `/operations` e seus recursos canônicos, além de `/credits`.
 
-O painel e a sessão de missão das oficinas são compartilhados: `@sistemazero/ui/pensa-mission-content`, `/pensa-mission-panel` e `/pensa-mission-session`. Dentro do planner a missão aparece no desenho do Canvas pelo `MissionBrief` (o mesmo contrato funcional: objetivo, preparação, regras e conferências). O host `community-kids` resolve a criação salva, confirma a gravação na conta e envia referências com `saveRevision` real. Não invente revisões, declare progresso após apenas salvar localmente nem use o navegador como autoridade de entregas.
+O painel e a sessão de missão das oficinas são compartilhados: `@sistemazero/ui/pensa-mission-panel` e `/pensa-mission-session`. Dentro do planner a missão aparece no desenho do Canvas pelo `MissionBrief` (o mesmo contrato funcional: objetivo, preparação, regras e conferências). O host `community-kids` resolve a criação salva, confirma a gravação na conta e envia referências com `saveRevision` real. Não invente revisões, declare progresso após apenas salvar localmente nem use o navegador como autoridade de entregas.
 
 ## Estado e concorrência
 

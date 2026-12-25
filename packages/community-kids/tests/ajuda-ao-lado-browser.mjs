@@ -2,7 +2,7 @@ import { conferirTelas } from './fixtures/conferir-telas.mjs'
 import { runKidsComponentBrowser } from './fixtures/kids-component-browser.mjs'
 
 /**
- * A ajuda ao lado do trabalho, nas sete faixas, no Chromium. `--fotos` guarda tudo em
+ * A ajuda e a missão ao lado do trabalho, nas sete faixas, no Chromium. `--fotos` guarda tudo em
  * `.cache/fase1-familias/ajuda-ao-lado/`; `--faixa=faisca` roda uma faixa.
  */
 const soFaixa = process.argv.find((a) => a.startsWith('--faixa='))?.split('=')[1]
@@ -23,6 +23,9 @@ const TELAS = [
   ['EdAjudaPensa', 'ferramenta=pensa', ['explorador', 'arquiteto'], abrir],
   ['EdAjudaAssunto', 'ferramenta=pinta', ['explorador', 'inventor'], assunto],
   ['EdAjudaPresa', 'ferramenta=pinta&lugar=nao', ['explorador'], abrir],
+  ['EdMissao', 'ferramenta=pinta&missao=aberta', COLUNA],
+  ['EdMissaoPronta', 'ferramenta=pinta&missao=pronta', ['explorador', 'inventor']],
+  ['EdMissaoFechada', 'ferramenta=pinta&missao=fechada', ['explorador', 'arquiteto']],
 ]
 
 const ASSUNTOS = [
@@ -80,4 +83,4 @@ await runKidsComponentBrowser(
       ),
     }),
 )
-console.log('A ajuda ao lado do trabalho conferida no navegador.')
+console.log('A ajuda e a missão ao lado do trabalho conferidas no navegador.')

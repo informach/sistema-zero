@@ -565,11 +565,13 @@ describe('as variações do Início', () => {
     const tela = html(
       <LugaresDoPainel>
         <LugarDoPainel />
-        <PainelDaPlataforma>Me ajuda</PainelDaPlataforma>
+        <PainelDaPlataforma aoCeder={() => {}}>Me ajuda</PainelDaPlataforma>
       </LugaresDoPainel>,
     )
     expect(tela).toContain('kz-lugar-do-painel--preso')
-    expect(html(<PainelDaPlataforma>Me ajuda</PainelDaPlataforma>)).toContain('--preso')
+    expect(html(<PainelDaPlataforma aoCeder={() => {}}>Me ajuda</PainelDaPlataforma>)).toContain(
+      '--preso',
+    )
   })
 })
 

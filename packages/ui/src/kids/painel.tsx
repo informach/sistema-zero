@@ -15,6 +15,7 @@ export function PainelDoEditor({
   titulo,
   ouvir,
   largo = false,
+  quieto = false,
   pe,
   onFechar,
   className,
@@ -25,16 +26,19 @@ export function PainelDoEditor({
   ouvir?: ReactNode
   /** Duas colunas de opções. */
   largo?: boolean
+  /** Já abriu junto com a tela, sem ninguém pedir: não puxa o foco. */
+  quieto?: boolean
   /** No fim do painel: "Chamar um adulto", "Ver tudo". */
   pe?: ReactNode
   onFechar: () => void
 } & Omit<ComponentPropsWithoutRef<'aside'>, 'title'>) {
   const painel = useRef<HTMLElement>(null)
   const id = useId()
+  const puxaOFoco = useRef(!quieto)
   useEffect(() => {
     const este = painel.current
     const antes = document.activeElement
-    este?.focus({ preventScroll: true })
+    if (puxaOFoco.current) este?.focus({ preventScroll: true })
     return () => {
       const agora = document.activeElement
       const saiuDaqui = !agora || agora === document.body || este?.contains(agora)

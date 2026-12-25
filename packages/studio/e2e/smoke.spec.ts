@@ -325,7 +325,7 @@ test.describe('Sistema Zero Studio — smoke', () => {
     const workspace = await page.getByLabel('Espaço de trabalho do Blockly').elementHandle()
     const monaco = await page.locator('.monaco-editor').first().elementHandle()
     if (!workspace || !monaco) throw new Error('Editores reais indisponíveis')
-    const mission = page.getByRole('complementary', { name: 'Missão do Pensa', exact: true })
+    const mission = page.getByRole('complementary', { name: 'Missão do plano', exact: true })
     await expect(mission).toHaveCount(0)
     const source = 'document.body.dataset.pensa = "preservado";\n// '
     const marker = 'controlepensa'
@@ -359,13 +359,12 @@ test.describe('Sistema Zero Studio — smoke', () => {
     await sameEditors()
     await expect(codigo).toContainText('preservado')
     await expect(codigo).toContainText(marker)
-    const toggle = mission.getByRole('button', { name: /Fazer o herói pular/ })
-    await toggle.click()
-    await expect(toggle).toHaveAttribute('aria-expanded', 'false')
+    await mission.getByRole('button', { name: 'Fechar', exact: true }).click()
+    await expect(mission).toHaveCount(0)
     await sameEditors()
     await expect(codigo).toContainText(marker)
-    await toggle.click()
-    await expect(toggle).toHaveAttribute('aria-expanded', 'true')
+    await page.getByRole('button', { name: 'Ver a missão', exact: true }).click()
+    await expect(mission).toBeVisible()
     await sameEditors()
 
     await page.getByRole('button', { name: 'Remover missão de demonstração', exact: true }).click()

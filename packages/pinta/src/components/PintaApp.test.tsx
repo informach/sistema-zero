@@ -809,21 +809,17 @@ describe('PintaApp — a missão chega sem remontar o editor', () => {
     })
     const canvas = container.querySelector('canvas')
     expect(canvas).toBeTruthy()
-    expect(container.querySelector('aside[aria-label="Missão do Pensa"]')).toBeNull()
+    expect(container.querySelector('aside.kz-painel')).toBeNull()
 
     rerender(
       <PintaApp adapter={{ taskSession: missionSessionFixture() }} persistence={persistence} />,
     )
-    const panel = container.querySelector('aside[aria-label="Missão do Pensa"]')
+    const panel = container.querySelector('aside.kz-painel')
     expect(panel).toBeTruthy()
     // Sem remontar: o desenho, o desfazer e o zoom continuam onde estavam.
     expect(container.querySelector('canvas') === canvas).toBe(true)
     expect(canvas?.isConnected).toBe(true)
-    // A oficina vem primeiro e o painel é irmão dela (nunca por cima).
-    const work = container.querySelector('.sz-tool-mission-layout__work')
-    expect(work?.contains(canvas ?? null)).toBe(true)
-    expect(work?.contains(panel)).toBe(false)
-    expect(work?.parentElement === panel?.parentElement).toBe(true)
+    expect(panel?.contains(canvas ?? null)).toBe(false)
   })
 })
 
