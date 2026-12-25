@@ -301,8 +301,10 @@ async function api(request: Request, url: URL, sessao: Map<string, Tentativa>) {
     const inicio = depois
       ? b.atividades.findIndex((a) => a.activityId === JSON.parse(depois).id) + 1
       : 0
-    const items = b.atividades.slice(inicio, inicio + 20).map((a, i) => item(b, a, inicio + i))
-    const hasMore = inicio + 20 < b.atividades.length
+    // Do tamanho pedido em `limit`, como o servidor.
+    const limite = Number(url.searchParams.get('limit') ?? 20)
+    const items = b.atividades.slice(inicio, inicio + limite).map((a, i) => item(b, a, inicio + i))
+    const hasMore = inicio + limite < b.atividades.length
     return json({
       items,
       hasMore,

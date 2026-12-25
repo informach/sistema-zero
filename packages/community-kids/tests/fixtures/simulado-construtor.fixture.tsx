@@ -172,14 +172,16 @@ function bffDa(
         attempts: [],
       })
     if (url.startsWith(`/api/bibliotecas/acervo/${BASICO}`)) {
-      // De 20 em 20, como o BFF; o cursor aponta a última atividade da página.
-      const depois = new URL(url, 'http://kids').searchParams.get('after')
+      // Do tamanho pedido em `limit`, como o BFF; o cursor aponta a última atividade da página.
+      const pedido = new URL(url, 'http://kids').searchParams
+      const depois = pedido.get('after')
+      const limite = Number(pedido.get('limit') ?? 20)
       const inicio = depois
         ? partidas.findIndex(([id]) => id === (JSON.parse(depois) as { id: string }).id) + 1
         : 0
-      const fim = inicio + 20 >= partidas.length
+      const fim = inicio + limite >= partidas.length
       return Response.json({
-        items: partidas.slice(inicio, inicio + 20).map(([activityId, title], k) => ({
+        items: partidas.slice(inicio, inicio + limite).map(([activityId, title], k) => ({
           activityId,
           revisionId: '7e000000-0000-4000-8000-000000000001',
           number: inicio + k + 1,
@@ -194,7 +196,7 @@ function bffDa(
               kind: 'activities',
               libraryId: BASICO,
               createdAt: '2026-12-15T00:00:00.000000Z',
-              id: partidas[inicio + 19]?.[0],
+              id: partidas[inicio + limite - 1]?.[0],
             },
         hasMore: !fim,
       })

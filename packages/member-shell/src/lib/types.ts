@@ -1860,12 +1860,10 @@ export interface LessonDetailView {
   completed: boolean
   /** Posição de reprodução salva (segundos) — `null` se nunca assistiu. */
   positionSeconds: number | null
-  /**
-   * O curso pede o vídeo ANTES da atividade: em cada seção com vídeo e atividade na direita,
-   * a atividade abre depois que o aluno vê o vídeo uma vez. O members manda `false` para a
-   * equipe. Opcional: members mais antigo que o app não manda o campo, e aí nada tranca.
-   */
+  /** Orientação do player. A prévia editorial recebe a opção desligada. */
   videoBeforeActivity?: boolean
+  /** Nos cursos do Faísca, a mesma espera de 90% se aplica aos editores da parte. */
+  videoBeforeEditors?: boolean
   /**
    * Revisão do C2 (Sistema Zero Escola): só na leitura da aula pela sessão do crachá. Se a aula
    * conclui no tablet, pela régua `schoolTabletCompletion` sobre a estrutura GUARDADA (a mesma do

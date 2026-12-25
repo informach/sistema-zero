@@ -10,7 +10,10 @@ import {
   JOGOS_DE_MATEMATICA,
   type NivelDeMatematica,
 } from '@sistemazero/core/activity-games/jogos-de-matematica'
-import { cataloguePageQuery } from '@sistemazero/member-shell/components/activity-library/catalogue-page'
+import {
+  cataloguePageQuery,
+  libraryItemsPageQuery,
+} from '@sistemazero/member-shell/components/activity-library/catalogue-page'
 import { chaveDoJogo } from '@sistemazero/member-shell/components/activity-library/explorador-simulado/treino-computacao'
 import { sessionFetch } from '@sistemazero/member-shell/lib/session-fetch'
 import { PROVAS_DO_REALIZADOR, type ProvaDoRealizador } from '@/components/kids/realizador/provas'
@@ -19,7 +22,7 @@ import { faiscaTrilha } from './faisca-biblioteca'
 type Buscar = (url: string, init?: RequestInit) => Promise<Response>
 /** Teto de leituras: a criança tem poucas bibliotecas; isto só evita um laço sem fim. */
 const PAGINAS_DE_BIBLIOTECAS = 5
-const PAGINAS_DO_ACERVO = 3
+const PAGINAS_DO_ACERVO = 2
 
 async function pagina<T>(buscar: Buscar, url: string, ler: (body: unknown) => T): Promise<T> {
   const response = await buscar(url, { cache: 'no-store' })
@@ -75,7 +78,7 @@ async function jogosDaTrilha(
     for (let n = 0; n < PAGINAS_DO_ACERVO && daTrilha; n++) {
       const body: ActivityCataloguePage | null = await pagina(
         buscar,
-        `/api/bibliotecas/acervo/${biblioteca.libraryId}?${cataloguePageQuery(acervo)}`,
+        `/api/bibliotecas/acervo/${biblioteca.libraryId}?${libraryItemsPageQuery(acervo)}`,
         (b) => ActivityCataloguePageSchema.parse(b),
       ).catch(() => null)
       if (!body?.items.length) {
@@ -129,8 +132,8 @@ type AcervoDoMapa = Readonly<{
 }>
 type Catalogo = readonly { id: string }[]
 
-/** O maior acervo de um nível tem 270 atividades (14 páginas de 20); folga para mudanças. */
-const PAGINAS_DE_MATEMATICA = 16
+/** O maior acervo de um nível tem 287 atividades (3 páginas de 100); folga para mudanças. */
+const PAGINAS_DE_MATEMATICA = 5
 
 /** O acervo que o mapa reconhece: todas as atividades do catálogo, pela identidade. */
 function acervoDoCatalogo(catalogo: Catalogo): AcervoDoMapa {
@@ -284,8 +287,8 @@ export async function jogosDeMatematica(
   return Object.fromEntries(achados.flat())
 }
 
-/** Educação financeira tem de 44 a 48 missões por nível (3 páginas de 20); folga para mudanças. */
-const PAGINAS_DE_FINANCAS = 5
+/** Educação financeira tem de 44 a 48 missões por nível (1 página de 100); folga para mudanças. */
+const PAGINAS_DE_FINANCAS = 2
 /** O nome da faixa na biblioteca e a edição do Básico que o mapa reconhece. */
 const FINANCAS = {
   explorador: { nome: /explorador/i, edicao: null },
@@ -355,7 +358,7 @@ export async function jogosDeComputacao(
     // Um nível tem no máximo 10 jogos: cabe na primeira página.
     const body = await pagina(
       buscar,
-      `/api/bibliotecas/acervo/${biblioteca.libraryId}?${cataloguePageQuery(null)}`,
+      `/api/bibliotecas/acervo/${biblioteca.libraryId}?${libraryItemsPageQuery(null)}`,
       (b) => ActivityCataloguePageSchema.parse(b),
     ).catch(() => null)
     const mapa = body && !body.nextCursor ? mapaDeComputacao(body.items) : null
@@ -383,7 +386,7 @@ export async function fichaDaProvaDoRealizador(
   if (!biblioteca) return null
   const body = await pagina(
     buscar,
-    `/api/bibliotecas/acervo/${biblioteca.libraryId}?${cataloguePageQuery(null)}`,
+    `/api/bibliotecas/acervo/${biblioteca.libraryId}?${libraryItemsPageQuery(null)}`,
     (b) => ActivityCataloguePageSchema.parse(b),
   ).catch(() => null)
   const atividade = body?.items[0]
@@ -431,7 +434,7 @@ async function bibliotecaDoMapa(
     for (let n = 0; n < mapa.paginas; n++) {
       const body: ActivityCataloguePage | null = await pagina(
         buscar,
-        `/api/bibliotecas/acervo/${libraryId}?${cataloguePageQuery(acervo)}`,
+        `/api/bibliotecas/acervo/${libraryId}?${libraryItemsPageQuery(acervo)}`,
         (b) => ActivityCataloguePageSchema.parse(b),
       ).catch(() => null)
       if (!body) break

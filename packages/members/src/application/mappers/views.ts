@@ -1041,12 +1041,10 @@ export interface LessonDetailView {
   structureRevision?: string | null
   sectionProgress?: SectionProgressView
   learningProgress?: LessonLearningProgress
-  /**
-   * O curso pede o vídeo antes da atividade (`courses.video_before_activity`). Já vem `false`
-   * para a equipe. É guia de interface: o player tranca a atividade da seção até o vídeo dela
-   * chegar a 90%; o servidor não confere.
-   */
+  /** Orientação do player. A prévia editorial recebe a opção desligada. */
   videoBeforeActivity?: boolean
+  /** Nos cursos do Faísca, a mesma espera de 90% se aplica aos editores da parte. */
+  videoBeforeEditors?: boolean
   id: string
   slug: string
   title: string

@@ -30,10 +30,27 @@ export const ActivityCatalogueQuerySchema = z.strictObject({
 })
 export type ActivityCatalogueQuery = z.infer<typeof ActivityCatalogueQuerySchema>
 
-export function activityCataloguePageSchema<T extends z.ZodType>(item: T) {
+/**
+ * As atividades de UMA biblioteca, na visão da criança: o mapa só abre com o acervo inteiro (até
+ * 287 atividades), e cada pedido custa uma ida ao servidor. De 20 em 20 eram 15 pedidos em fila.
+ */
+export const ACTIVITY_LIBRARY_ITEMS_PAGE_LIMIT = 100
+export const ActivityLibraryItemsQuerySchema = ActivityCatalogueQuerySchema.extend({
+  limit: z.coerce
+    .number()
+    .int()
+    .min(1)
+    .max(ACTIVITY_LIBRARY_ITEMS_PAGE_LIMIT)
+    .default(ACTIVITY_CATALOGUE_PAGE_LIMIT),
+})
+
+export function activityCataloguePageSchema<T extends z.ZodType>(
+  item: T,
+  limit = ACTIVITY_CATALOGUE_PAGE_LIMIT,
+) {
   return z
     .strictObject({
-      items: z.array(item).max(ACTIVITY_CATALOGUE_PAGE_LIMIT),
+      items: z.array(item).max(limit),
       nextCursor: ActivityCatalogueCursorSchema.nullable(),
       hasMore: z.boolean(),
     })
@@ -78,7 +95,10 @@ export const ActivityCatalogueItemSchema = z.strictObject({
   learningArea: LearningAreaSlugSchema.nullable().optional(),
   pedagogicalClassifications: LearnerPedagogicalClassificationsSchema.optional(),
 })
-export const ActivityCataloguePageSchema = activityCataloguePageSchema(ActivityCatalogueItemSchema)
+export const ActivityCataloguePageSchema = activityCataloguePageSchema(
+  ActivityCatalogueItemSchema,
+  ACTIVITY_LIBRARY_ITEMS_PAGE_LIMIT,
+)
 
 /**
  * Como a família tem a biblioteca (Mesa da família, lote 4): `included` = pela assinatura (alguma

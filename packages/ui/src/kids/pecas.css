@@ -5772,9 +5772,18 @@
   }
   /* No espaço da aula: o título e o botão na mesma linha; a barra embaixo, inteira. */
   @container kz-objetivos (34rem <= width < 58rem) {
-    .kz-objetivos__alto > .kz-objetivos__barra {
+    .kz-objetivos:not(.kz-objetivos--cheia) .kz-objetivos__barra {
       flex: 1 0 100%;
       order: 1;
+    }
+    /* Na tela toda é uma linha só: sai a conta escrita, que a barra já mostra. */
+    .kz-objetivos--cheia .kz-objetivos__alto .kz-apoio {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
     }
   }
   /* Estreito: as figuras e o estado em cima; a frase e o Ouvir embaixo. */

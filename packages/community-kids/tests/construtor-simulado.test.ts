@@ -99,7 +99,7 @@ const item = (n: number, title: string) => ({
   levels: null,
 })
 
-/** As bibliotecas da criança, com o acervo paginado de 20 em 20 como o BFF. */
+/** As bibliotecas da criança, com o acervo paginado pelo `limit` do pedido, como o BFF. */
 function rede(acervos: Record<string, string[]>) {
   const nomes = Object.keys(acervos)
   const urls: string[] = []
@@ -123,10 +123,12 @@ function rede(acervos: Record<string, string[]>) {
     const i = nomes.findIndex((_, k) => uuid('9d', k + 1) === match?.[1])
     const todos = (acervos[nomes[i] ?? ''] ?? []).map((t, k) => item(k + 1, t))
     // O cursor aponta a última atividade da página (o id diz onde continuar).
-    const depois = new URLSearchParams(match?.[2]).get('after')
+    const pedido = new URLSearchParams(match?.[2])
+    const depois = pedido.get('after')
+    const limite = Number(pedido.get('limit') ?? 20)
     const inicio = depois ? Number((JSON.parse(depois) as { id: string }).id.slice(-12)) : 0
-    const parte = todos.slice(inicio, inicio + 20)
-    const fim = inicio + 20 >= todos.length
+    const parte = todos.slice(inicio, inicio + limite)
+    const fim = inicio + limite >= todos.length
     return Response.json({
       items: parte,
       nextCursor: fim
@@ -135,7 +137,7 @@ function rede(acervos: Record<string, string[]>) {
             kind: 'activities',
             libraryId: match?.[1],
             createdAt: '2026-12-15T00:00:00.000000Z',
-            id: uuid('9b', inicio + 20),
+            id: uuid('9b', inicio + limite),
           },
       hasMore: !fim,
     })

@@ -3,6 +3,7 @@ import { randomUUID } from 'node:crypto'
 import {
   ActivityCatalogueCursorSchema,
   ActivityCatalogueQuerySchema,
+  ActivityLibraryItemsQuerySchema,
   activityBandFilterOf,
   GuardianCatalogueQuerySchema,
   LearnerLibraryPageSchema,
@@ -42,6 +43,13 @@ test('empty filtered page may have more candidates; navigation is bounded per pa
   expect(
     ActivityCatalogueQuerySchema.safeParse({ actor: { accountId: randomUUID() } }).success,
   ).toBe(false)
+})
+
+test('as atividades de uma biblioteca vêm até 100 por vez; sem pedir, continuam 20', () => {
+  expect(ActivityLibraryItemsQuerySchema.parse({}).limit).toBe(20)
+  expect(ActivityLibraryItemsQuerySchema.parse({ limit: '100' }).limit).toBe(100)
+  expect(ActivityLibraryItemsQuerySchema.safeParse({ limit: '101' }).success).toBe(false)
+  expect(ActivityLibraryItemsQuerySchema.safeParse({ limit: '5', actor: 'x' }).success).toBe(false)
 })
 
 test('o filtro pela faixa (U2): faixa e modo juntos, só dentro de uma biblioteca', () => {

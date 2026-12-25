@@ -66,7 +66,27 @@ describe('a tranca da atividade', () => {
     expect(gate).toEqual({ locked: true, videoBlockId: 'video', watchedFraction: 0 })
   })
 
-  test('o Estúdio e o Pinta não trancam: a criança monta junto com o vídeo (06/10/2026)', () => {
+  test('Faísca espera 90% do vídeo da parte para abrir cada editor', () => {
+    for (const kind of ['studio', 'pinta', 'molda', 'pensa']) {
+      const editor = { id: 'editor', kind, content: { kind } }
+      const input = { ...base, includeEditors: true, blocks: [video, editor] }
+      expect(videoGateFor(input).locked).toBe(true)
+      expect(videoGateFor({ ...input, learningProgress: assistido(0.89) }).locked).toBe(true)
+      expect(videoGateFor({ ...input, learningProgress: assistido(0.9) }).locked).toBe(false)
+      expect(videoGateFor({ ...input, learningProgress: assistido(1, 'outra') }).locked).toBe(true)
+      expect(videoGateFor({ ...input, sectionCompleted: true }).locked).toBe(false)
+      expect(videoGateFor({ ...input, enabled: false }).locked).toBe(false)
+      expect(videoGateFor({ ...input, blocks: [editor] }).locked).toBe(false)
+      expect(videoGateFor({ ...input, blocks: [video, { ...editor, gallery: true }] }).locked).toBe(
+        false,
+      )
+    }
+    expect(videoGateFor({ ...base, includeEditors: true, blocks: [video, livro] }).locked).toBe(
+      false,
+    )
+  })
+
+  test('sem a regra do Faísca, o Estúdio e o Pinta permitem montar junto', () => {
     expect(videoGateFor({ ...base, blocks: [texto, video, estudio] }).locked).toBe(false)
     const pinta: GateBlock = { id: 'pinta', kind: 'pinta', content: { kind: 'pinta' } }
     expect(videoGateFor({ ...base, blocks: [video, pinta] }).locked).toBe(false)

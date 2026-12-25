@@ -64,10 +64,12 @@ function rede(acervos: Record<string, [string, string][]>) {
       })
     const [, id, query] = /\/acervo\/([^?]+)\?(.*)$/.exec(url) ?? []
     const todos = acervos[nomes[nomes.findIndex((_, k) => uuid('9d', k + 1) === id)] ?? ''] ?? []
-    const depois = new URLSearchParams(query).get('after')
+    const pedido = new URLSearchParams(query)
+    const depois = pedido.get('after')
+    const limite = Number(pedido.get('limit') ?? 20)
     const de = depois ? todos.findIndex(([x]) => x === JSON.parse(depois).id) + 1 : 0
-    const parte = todos.slice(de, de + 20)
-    const fim = de + 20 >= todos.length
+    const parte = todos.slice(de, de + limite)
+    const fim = de + limite >= todos.length
     return Response.json({
       items: parte.map(([activityId, title], i) => ({
         activityId,
@@ -130,7 +132,7 @@ test('nível fora do alcance da pessoa: nenhum endereço dele, e nunca o de outr
   // Só lê os níveis que a correção usa.
   const antes = urls.length
   await jogosDeMatematica('realizador', ['basico'], buscar)
-  expect(urls.length - antes).toBe(1 + Math.ceil(acervoDe('realizador', 'basico').length / 20))
+  expect(urls.length - antes).toBe(1 + Math.ceil(acervoDe('realizador', 'basico').length / 100))
   const caiu = async () => new Response('{}', { status: 503 })
   await expect(jogosDeMatematica('realizador', ['avancado'], caiu)).rejects.toThrow()
 })

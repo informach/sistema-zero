@@ -1,4 +1,4 @@
-import { afterEach, expect, test } from 'bun:test'
+import { afterAll, afterEach, expect, test } from 'bun:test'
 import { GlobalRegistrator } from '@happy-dom/global-registrator'
 import { createFaiscaGameState } from '@sistemazero/core/activity-games'
 import {
@@ -28,6 +28,10 @@ let desmonta = () => {}
 afterEach(() => {
   desmonta()
   document.body.innerHTML = ''
+})
+// Ligado, o happy-dom troca o `Response` do processo, e as rotas dos testes seguintes respondem 200.
+afterAll(async () => {
+  if (!ligado) await GlobalRegistrator.unregister()
 })
 
 /** Uma rodada na tela, com o servidor de verdade respondendo à conferência. */

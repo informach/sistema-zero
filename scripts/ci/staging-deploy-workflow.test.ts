@@ -47,7 +47,7 @@ test('cenas completas rodam em paralelo e continuam obrigatórias nas duas promo
   expect(productionCiJobs).toContain('community-kids-scenes')
 })
 
-test('as telas do Kids cobrem as sete faixas em três partes obrigatórias', () => {
+test('as telas do Kids cobrem as sete faixas em cinco partes obrigatórias', () => {
   const telas = jobs['community-kids-telas']
   if (!telas) throw new Error('A bateria das telas precisa existir.')
   const provas = telas.steps.flatMap((step) => step.run?.match(/\S+-browser\.mjs.*/g) ?? [])
@@ -56,7 +56,7 @@ test('as telas do Kids cobrem as sete faixas em três partes obrigatórias', () 
   const arquivos = provas.map((prova) => prova.split(' ')[0]).filter((p) => !p?.includes('jornada'))
   expect(new Set(arquivos).size).toBe(arquivos.length)
   const partes = telas.strategy?.matrix?.parte ?? []
-  expect(partes).toEqual([1, 2, 3])
+  expect(partes).toEqual([1, 2, 3, 4, 5])
   for (const parte of partes) expect(productionCiJobs).toContain(`community-kids-telas-${parte}`)
   expect(telas.strategy?.['fail-fast']).toBe(false)
   expect(jobs['deploy-staging']?.needs).toContain('community-kids-telas')

@@ -5285,12 +5285,12 @@ Relato que originou os dois: uma criança testou o Cadê Todo Mundo?, deu play n
 fazer junto já na primeira vez; o vídeo mandou "ampliar a tela", a tela ampliada cobriu o vídeo e
 ela ficou sem saber o que fazer.
 
-**1. A tranca (opção do curso, `LessonDetailView.videoBeforeActivity`).** Ligada pelo admin nos
-cursos de quem está começando; o members manda `false` para a equipe.
-- A régua é PURA: `lib/video-gate.ts` (`videoGateFor`). Tranca só com a opção ligada E player
-  (prévia e ensaio do admin ficam abertos), com uma ATIVIDADE na direita (`ehAtividadeDeSecao`:
-  cena ou jogo pronto; desde 06/10/2026 Estúdio e Pinta NÃO trancam, a criança monta junto com o
-  vídeo; prévia de livro e entrega por galeria não contam) e um vídeo acompanhável (com `blockRevision`). Vale o PRIMEIRO vídeo da seção COM
+**1. A tranca (opção do curso, `LessonDetailView.videoBeforeActivity`).** A prévia editorial fica livre.
+- Em estudo, o servidor inclui `videoBeforeEditors` quando a opção está ligada em curso Kids
+  marcado como Faísca. Vale a faixa do curso, independentemente do perfil da criança.
+- A função `videoGateFor` exige opção ligada, player e uma atividade na direita
+  (cena ou jogo pronto). Com `includeEditors`, também aceita Estúdio, Pinta, Molda e Pensa
+  via `ehEditorDeSecao`. Leitura e galeria ficam livres. Vale o PRIMEIRO vídeo da seção COM
   player (`isPlayableVideo`, o mesmo critério do `LessonVideo`: sem link, ou com link do
   YouTube/Vimeo ilegível, o bloco vira "Vídeo indisponível" e trancaria para sempre), pela mesma
   conta do `BlockScope`: progresso do bloco com a MESMA revisão e
@@ -5302,7 +5302,7 @@ cursos de quem está começando; o members manda `false` para a equipe.
   e a régua usa o MAIOR entre isso e o progresso guardado (`localWatched`). Antes, a tranca só
   abria quando a gravação voltava do servidor: com a rede falhando, quem viu o vídeo inteiro
   ficava trancada (full review). É também o que faz a pílula "Você já viu N%" andar com o vídeo.
-- **O "Pronto! Agora é a sua vez 🎉"** (era "assista de novo e faça junto" até 06/10/2026, quando a tranca passou a valer só para o jogo pronto e a experiência) (`LessonVideoGateDone`, `role="status"`
+- **O "Pronto! Agora é a sua vez 🎉"** (`LessonVideoGateDone`, `role="status"`
   sempre montado) é um aviso FIXO acima do rodapé da aula (`--sz-lesson-nav-height`), fora do
   fluxo e FORA do painel da atividade, que deixa o toque passar e some em 8 s ou no primeiro
   toque em qualquer lugar. ⚠️⚠️ As duas coisas foram achados do full review: dentro do fluxo,
