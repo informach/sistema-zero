@@ -300,15 +300,15 @@ Falta ensinar:
 
 ## Consertos já feitos
 
-5 de 739 pontos fechados. O que mudou em cada um, com a prova, está em `consertos/`, um arquivo por frente.
+89 de 739 pontos fechados, 17 em parte. O que mudou em cada um, com a prova, está em `consertos/`, um arquivo por frente.
 
 | Grupo de pontos | Total | Fechados | Em parte |
 | --- | ---: | ---: | ---: |
 | arquiteto-financeira | 42 | 0 | 0 |
-| arquiteto-matematica-1 | 40 | 0 | 0 |
-| arquiteto-matematica-2 | 38 | 0 | 0 |
-| computacao-1 | 47 | 0 | 0 |
-| computacao-2 | 55 | 0 | 0 |
+| arquiteto-matematica-1 | 40 | 11 | 1 |
+| arquiteto-matematica-2 | 38 | 12 | 2 |
+| computacao-1 | 47 | 11 | 0 |
+| computacao-2 | 55 | 9 | 1 |
 | construtor-financeira | 32 | 0 | 0 |
 | construtor-matematica-1 | 40 | 0 | 0 |
 | construtor-matematica-2 | 48 | 0 | 0 |
@@ -317,11 +317,11 @@ Falta ensinar:
 | explorador-matematica | 31 | 0 | 0 |
 | faisca | 39 | 0 | 0 |
 | inventor-financeira | 33 | 0 | 0 |
-| inventor-matematica-1 | 33 | 0 | 0 |
-| inventor-matematica-2 | 33 | 0 | 0 |
+| inventor-matematica-1 | 33 | 5 | 6 |
+| inventor-matematica-2 | 33 | 9 | 3 |
 | missao-saber | 4 | 4 | 0 |
 | realizador-financeira | 34 | 0 | 0 |
-| realizador-matematica | 24 | 0 | 0 |
+| realizador-matematica | 24 | 7 | 1 |
 | visionario-financeira | 41 | 0 | 0 |
-| visionario-matematica-1 | 36 | 0 | 0 |
-| visionario-matematica-2 | 34 | 0 | 0 |
+| visionario-matematica-1 | 36 | 10 | 3 |
+| visionario-matematica-2 | 34 | 10 | 0 |
