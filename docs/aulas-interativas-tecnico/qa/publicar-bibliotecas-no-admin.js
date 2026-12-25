@@ -128,12 +128,36 @@ export async function importar(manifesto, chamar, novoId = () => crypto.randomUU
       ? [{ kind: 'library', sourceNamespace: b.sourceNamespace, key: b.key, action: 'replace' }]
       : [],
   })
-  return { biblioteca: feito.libraryId, itens: feito.items }
+  // O Members cria o rascunho na versão 1 e só incrementa ao substituir conteúdo.
+  // Guarde a versão da importação antes de a atividade esperar na fila de publicação.
+  const chave = (i) => JSON.stringify([i.sourceNamespace, i.key])
+  const antes = new Map(previa.items.map((i) => [chave(i), i]))
+  const itens = feito.items.map((item) => {
+    const origem = antes.get(chave(item))
+    if (
+      !origem ||
+      (origem.draftId !== null && item.draftId !== origem.draftId) ||
+      !['created', 'updated', 'unchanged'].includes(item.status)
+    )
+      throw Error(`Confira o rascunho importado de ${item.key}.`)
+    const versaoImportada =
+      item.status === 'unchanged' ? origem.draftVersion : (origem.draftVersion ?? 0) + 1
+    return { ...item, versaoImportada }
+  })
+  return { biblioteca: feito.libraryId, itens }
 }
 
 /** Fase 2: publica o rascunho de uma atividade. Devolve `publicada` ou `igual`. */
 export async function publicarAtividade(item, resumo, chamar, novoId = () => crypto.randomUUID()) {
   const rascunho = await chamar(`/drafts/${item.draftId}`)
+  if (
+    rascunho.id !== item.draftId ||
+    !Number.isSafeInteger(item.versaoImportada) ||
+    rascunho.version !== item.versaoImportada
+  )
+    throw Error(
+      `O rascunho de ${item.key} mudou depois da importação. Confira a edição antes de publicar.`,
+    )
   const previa = await chamar(`/drafts/${rascunho.id}/previews`, 'POST', {
     requestId: novoId(),
     draftId: rascunho.id,
