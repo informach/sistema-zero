@@ -2907,7 +2907,7 @@
   },
   {
     "topic": "combinatoria",
-    "prompt": "Você vai guardar 2 bolas iguais em três caixas: A, B e C. Uma caixa pode ficar vazia. De quantas maneiras dá para guardar?",
+    "prompt": "Você vai guardar 2 bolas iguais em três caixas: A, B e C. Pode haver caixas vazias. De quantas maneiras dá para guardar?",
     "answer": "6",
     "value": 6.0,
     "kind": "numeric",
@@ -2926,7 +2926,7 @@
   },
   {
     "topic": "combinatoria",
-    "prompt": "Você vai guardar 3 bolas iguais em três caixas: A, B e C. Uma caixa pode ficar vazia. De quantas maneiras dá para guardar?",
+    "prompt": "Você vai guardar 3 bolas iguais em três caixas: A, B e C. Pode haver caixas vazias. De quantas maneiras dá para guardar?",
     "answer": "10",
     "value": 10.0,
     "kind": "numeric",
@@ -11741,7 +11741,7 @@
   },
   {
     "topic": "cubos",
-    "prompt": "Uma construção tem 4 lugares, em 2 filas de 2. De frente, as alturas são 3 e 2. De lado, são 2 e 3. Um lugar pode ficar vazio. Qual é o menor número de cubos?",
+    "prompt": "Uma construção tem 4 lugares, em 2 filas de 2. De frente, as alturas são 3 e 2. De lado, são 2 e 3. Pode haver lugares vazios. Qual é o menor número de cubos?",
     "answer": "5",
     "kind": "numeric",
     "solution": "Uma pilha de 3 serve para a frente e para o lado. Uma pilha de 2 também. Os outros lugares ficam vazios: 3 + 2 = 5 cubos.",

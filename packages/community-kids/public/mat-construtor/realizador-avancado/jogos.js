@@ -1747,7 +1747,7 @@ function itens() {
             81: '81 conta a ordem das escolhas. Com peças iguais, só importa quantas ficam em cada caixa.',
             12: '12 é 3 × 4. Conte os arranjos: quantas peças ficam em cada caixa.',
           },
-          g: 'Só importa quantas peças ficam em cada caixa. Uma caixa pode ficar vazia.',
+          g: 'Só importa quantas peças ficam em cada caixa. Pode haver caixas vazias.',
           n: 'Com 4 na caixa A, há 1 jeito. Com 3, há 2 jeitos. Com 2, há 3. Siga até a caixa A ficar vazia e some.',
           c: '1 + 2 + 3 + 4 + 5 = 15. É bem menos que 81.',
         },

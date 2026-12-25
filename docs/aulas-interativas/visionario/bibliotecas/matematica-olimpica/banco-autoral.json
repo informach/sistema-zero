@@ -2277,7 +2277,7 @@
   },
   {
     "topic": "combinatoria",
-    "prompt": "3 objetos iguais vão para as caixas A, B e C. Uma caixa pode ficar vazia. De quantos jeitos dá para repartir?",
+    "prompt": "3 objetos iguais vão para as caixas A, B e C. Pode haver caixas vazias. De quantos jeitos dá para repartir?",
     "answer": "10",
     "value": 10.0,
     "kind": "numeric",
@@ -2331,7 +2331,7 @@
   },
   {
     "topic": "combinatoria",
-    "prompt": "4 objetos iguais vão para 4 caixas diferentes. Uma caixa pode ficar vazia. De quantos jeitos dá para repartir?",
+    "prompt": "4 objetos iguais vão para 4 caixas diferentes. Pode haver caixas vazias. De quantos jeitos dá para repartir?",
     "answer": "35",
     "value": 35,
     "kind": "numeric",

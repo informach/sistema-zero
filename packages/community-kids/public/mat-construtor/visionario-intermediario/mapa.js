@@ -5910,7 +5910,7 @@ const data = [
       j: 0,
       t: 'combinatoria',
       kind: 'numeric',
-      q: '3 objetos iguais vão para as caixas A, B e C. Uma caixa pode ficar vazia. De quantos jeitos dá para repartir?',
+      q: '3 objetos iguais vão para as caixas A, B e C. Pode haver caixas vazias. De quantos jeitos dá para repartir?',
       o: [],
     },
     {
@@ -5949,7 +5949,7 @@ const data = [
       j: 0,
       t: 'livre',
       kind: 'numeric',
-      q: '4 objetos iguais vão para 4 caixas diferentes. Uma caixa pode ficar vazia. De quantos jeitos dá para repartir?',
+      q: '4 objetos iguais vão para 4 caixas diferentes. Pode haver caixas vazias. De quantos jeitos dá para repartir?',
       o: [],
       quadro: 'quatroCaixas',
     },

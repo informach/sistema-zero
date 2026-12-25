@@ -1077,7 +1077,7 @@
       "contentVersion": 3,
       "content": {
         "title": "Distribuir objetos iguais",
-        "description": "Casos, combinações e gavetas. De quantos jeitos dá para dividir fichas iguais nas caixas? Uma caixa pode ficar vazia.",
+        "description": "Casos, combinações e gavetas. De quantos jeitos dá para dividir fichas iguais nas caixas? Pode haver caixas vazias.",
         "objectives": [
           {
             "key": "investigar",
@@ -1104,7 +1104,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "De quantos jeitos dá para dividir fichas iguais nas caixas? Uma caixa pode ficar vazia.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
+        "startingInstructions": "De quantos jeitos dá para dividir fichas iguais nas caixas? Pode haver caixas vazias.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -1155,7 +1155,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "De quantos jeitos dá para dividir fichas iguais nas caixas? Uma caixa pode ficar vazia.",
+                    "prompt": "De quantos jeitos dá para dividir fichas iguais nas caixas? Pode haver caixas vazias.",
                     "hints": [
                       "Ponha as 4 na caixa A. Quantos jeitos há? E com 3 na caixa A?",
                       "Com 4 em A há 1 jeito, e com 3 há 2. Continue até A ficar vazia e some."
@@ -1170,7 +1170,7 @@
                       },
                       "activity": {
                         "title": "Distribuir objetos iguais",
-                        "prompt": "De quantos jeitos dá para dividir fichas iguais nas caixas? Uma caixa pode ficar vazia.",
+                        "prompt": "De quantos jeitos dá para dividir fichas iguais nas caixas? Pode haver caixas vazias.",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Descreva como organizou a contagem e por que nenhum caso foi repetido ou esquecido.",
@@ -1277,7 +1277,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "De quantos jeitos dá para dividir fichas iguais nas caixas? Uma caixa pode ficar vazia.",
+                    "prompt": "De quantos jeitos dá para dividir fichas iguais nas caixas? Pode haver caixas vazias.",
                     "hints": [
                       "Ponha as 4 na caixa A. Quantos jeitos há? E com 3 na caixa A?",
                       "Com 4 em A há 1 jeito, e com 3 há 2. Continue até A ficar vazia e some."
@@ -1292,7 +1292,7 @@
                       },
                       "activity": {
                         "title": "Distribuir objetos iguais",
-                        "prompt": "De quantos jeitos dá para dividir fichas iguais nas caixas? Uma caixa pode ficar vazia.",
+                        "prompt": "De quantos jeitos dá para dividir fichas iguais nas caixas? Pode haver caixas vazias.",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Descreva como organizou a contagem e por que nenhum caso foi repetido ou esquecido.",
@@ -1388,7 +1388,7 @@
               },
               "status": "reviewed",
               "rationale": "Distingue quantidade por caixa de ordem de colocação e organiza uma enumeração sem duplicações.",
-              "objective": "Investigar a situação proposta: De quantos jeitos dá para dividir fichas iguais nas caixas? Uma caixa pode ficar vazia.",
+              "objective": "Investigar a situação proposta: De quantos jeitos dá para dividir fichas iguais nas caixas? Pode haver caixas vazias.",
               "prerequisites": [
                 "Distinguir um resultado da escolha de outro e registrar os casos já considerados."
               ],

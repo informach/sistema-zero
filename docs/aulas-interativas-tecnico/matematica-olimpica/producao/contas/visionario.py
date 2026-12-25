@@ -402,7 +402,7 @@ REFERENCIAS.update({
     'Numa festa, cada pessoa apertou a mão de todas as outras uma vez. Foram 36 apertos. Quantas pessoas havia?': lambda: next(n for n in range(2,99) if len(list(combinations(range(n),2)))==36),
     '6 objetos iguais vão para as caixas A, B e C. Nenhuma fica vazia. De quantos jeitos dá para repartir?': lambda: sum(1 for a,b,c in product(range(1,7),repeat=3) if a+b+c==6),
     'x + y + z = 7, com x, y e z inteiros maiores que zero. Quantas soluções existem?': lambda: sum(1 for t in product(range(1,8),repeat=3) if sum(t)==7),
-    '4 objetos iguais vão para 4 caixas diferentes. Uma caixa pode ficar vazia. De quantos jeitos dá para repartir?': lambda: sum(1 for t in product(range(5),repeat=4) if sum(t)==4),
+    '4 objetos iguais vão para 4 caixas diferentes. Pode haver caixas vazias. De quantos jeitos dá para repartir?': lambda: sum(1 for t in product(range(5),repeat=4) if sum(t)==4),
     'Um grupo tem 5 alunos e 4 professores. Quantas equipes de 4 pessoas têm pelo menos um professor?': lambda: sum(1 for c in combinations(range(9),4) if any(x>=5 for x in c)),
     '10 pessoas vão se dividir em duas equipes de 5. As equipes não têm nome. De quantos jeitos isso pode ser feito?': lambda: len({frozenset([frozenset(c),frozenset(range(10))-frozenset(c)]) for c in combinations(range(10),5)}),
     'Uma urna tem 3 peças A e 5 peças B, com a mesma chance de sair. Qual é a chance de sair uma peça A? Responda com uma fração.': lambda: Fraction(sum(p=='A' for p in 'AAABBBBB'),8),

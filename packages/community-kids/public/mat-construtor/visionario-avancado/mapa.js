@@ -3811,7 +3811,7 @@ const data = [
       j: 0,
       t: '38',
       kind: 'lab',
-      q: 'Você divide 4 fichas iguais em 3 caixas. Quantas divisões diferentes há? Uma caixa pode ficar vazia.',
+      q: 'Você divide 4 fichas iguais em 3 caixas. Quantas divisões diferentes há? Pode haver caixas vazias.',
       o: [],
       lab: { kind: 'distribution', balls: 4, boxes: 3, minimum: 0, selected: [] },
       label: 'Quantidade de casos ou fichas',

@@ -919,9 +919,9 @@ REFERENCIAS = {
         lambda: busca(lambda n: duplas(n) == 15, 2)
     ),
     'Quantos trios diferentes dá para formar com 5 pessoas?': lambda: len(set(combinations(range(5), 3))),
-    'Você vai guardar 2 bolas iguais em três caixas: A, B e C. Uma caixa pode ficar vazia. De quantas maneiras '
+    'Você vai guardar 2 bolas iguais em três caixas: A, B e C. Pode haver caixas vazias. De quantas maneiras '
     'dá para guardar?': lambda: sum(a + b + c == 2 for a, b, c in product(range(3), repeat=3)),
-    'Você vai guardar 3 bolas iguais em três caixas: A, B e C. Uma caixa pode ficar vazia. De quantas maneiras '
+    'Você vai guardar 3 bolas iguais em três caixas: A, B e C. Pode haver caixas vazias. De quantas maneiras '
     'dá para guardar?': lambda: sum(a + b + c == 3 for a, b, c in product(range(4), repeat=3)),
     'Você reparte 5 balas iguais entre 3 crianças. Cada uma ganha pelo menos 1. De quantos jeitos dá para '
     'repartir?': lambda: sum(a + b + c == 5 for a, b, c in product(range(1, 6), repeat=3)),
@@ -1142,8 +1142,8 @@ REFERENCIAS = {
     'Uma pirâmide de degraus tem 4 camadas, com 16, 9, 4 e 1 cubos. De frente, quantos quadrados aparecem?': (
         lambda: len({(x, z) for z in range(4) for x, _ in product(range(z, 8 - z, 2), repeat=2)})
     ),
-    'Uma construção tem 4 lugares, em 2 filas de 2. De frente, as alturas são 3 e 2. De lado, são 2 e 3. Um '
-    'lugar pode ficar vazio. Qual é o menor número de cubos?': (
+    'Uma construção tem 4 lugares, em 2 filas de 2. De frente, as alturas são 3 e 2. De lado, são 2 e 3. Pode '
+    'haver lugares vazios. Qual é o menor número de cubos?': (
         lambda: min(
             a + b + c + d
             for a, b, c, d in product(range(4), repeat=4)

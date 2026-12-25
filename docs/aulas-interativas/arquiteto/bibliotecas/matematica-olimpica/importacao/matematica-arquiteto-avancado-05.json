@@ -5277,7 +5277,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma construção tem 4 lugares, em 2 filas de 2. De frente, as alturas são 3 e 2. De lado, são 2 e 3. Um lugar pode ficar vazio. Qual é o menor número de cubos?",
+                    "prompt": "Uma construção tem 4 lugares, em 2 filas de 2. De frente, as alturas são 3 e 2. De lado, são 2 e 3. Pode haver lugares vazios. Qual é o menor número de cubos?",
                     "hints": [
                       "Uma pilha só pode servir para as duas vistas ao mesmo tempo?",
                       "Ponha a pilha de 3 no lugar em que as duas vistas mostram 3. Faça o mesmo com a de 2."

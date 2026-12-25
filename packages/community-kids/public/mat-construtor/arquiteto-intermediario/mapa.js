@@ -683,7 +683,7 @@ const data = [
       j: 0,
       t: 'combinatoria',
       kind: 'numeric',
-      q: 'Você vai guardar 2 bolas iguais em três caixas: A, B e C. Uma caixa pode ficar vazia. De quantas maneiras dá para guardar?',
+      q: 'Você vai guardar 2 bolas iguais em três caixas: A, B e C. Pode haver caixas vazias. De quantas maneiras dá para guardar?',
       o: [],
       d: [
         'Deixe a caixa A vazia. De quantos jeitos as 2 bolas ficam em B e C?',
@@ -697,7 +697,7 @@ const data = [
       j: 0,
       t: 'combinatoria',
       kind: 'numeric',
-      q: 'Você vai guardar 3 bolas iguais em três caixas: A, B e C. Uma caixa pode ficar vazia. De quantas maneiras dá para guardar?',
+      q: 'Você vai guardar 3 bolas iguais em três caixas: A, B e C. Pode haver caixas vazias. De quantas maneiras dá para guardar?',
       o: [],
       d: [
         'Deixe a caixa A vazia. De quantos jeitos as 3 bolas ficam em B e C?',

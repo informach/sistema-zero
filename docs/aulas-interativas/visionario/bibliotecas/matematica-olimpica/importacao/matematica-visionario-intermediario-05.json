@@ -913,7 +913,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "3 objetos iguais vão para as caixas A, B e C. Uma caixa pode ficar vazia. De quantos jeitos dá para repartir?",
+                    "prompt": "3 objetos iguais vão para as caixas A, B e C. Pode haver caixas vazias. De quantos jeitos dá para repartir?",
                     "hints": [
                       "Sem nada na caixa A, de quantos jeitos dá para repartir entre B e C?",
                       "Repita com 1, 2, até 3 na caixa A. Depois some."
@@ -1415,7 +1415,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "4 objetos iguais vão para 4 caixas diferentes. Uma caixa pode ficar vazia. De quantos jeitos dá para repartir?",
+                    "prompt": "4 objetos iguais vão para 4 caixas diferentes. Pode haver caixas vazias. De quantos jeitos dá para repartir?",
                     "hints": [
                       "Quatro caixas pedem quantas barras de separação?",
                       "São 4 objetos e 3 barras. Escolha os lugares das 3 barras entre 7."

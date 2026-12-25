@@ -6599,7 +6599,7 @@ const data = [
       j: 0,
       t: 'cubos',
       kind: 'numeric',
-      q: 'Uma construção tem 4 lugares, em 2 filas de 2. De frente, as alturas são 3 e 2. De lado, são 2 e 3. Um lugar pode ficar vazio. Qual é o menor número de cubos?',
+      q: 'Uma construção tem 4 lugares, em 2 filas de 2. De frente, as alturas são 3 e 2. De lado, são 2 e 3. Pode haver lugares vazios. Qual é o menor número de cubos?',
       vis: { t: 'views', front: [3, 2], side: [2, 3], top: 3 },
       o: [],
       d: [

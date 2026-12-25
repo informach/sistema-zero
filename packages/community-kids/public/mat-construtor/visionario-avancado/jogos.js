@@ -1122,7 +1122,7 @@ function labQuestion(s) {
         ' fichas iguais em ' +
         s.boxes +
         ' caixas. Quantas divisões diferentes há? ' +
-        (s.minimum ? 'Nenhuma caixa pode ficar vazia.' : 'Uma caixa pode ficar vazia.')
+        (s.minimum ? 'Nenhuma caixa pode ficar vazia.' : 'Pode haver caixas vazias.')
       )
     case 39:
       return (

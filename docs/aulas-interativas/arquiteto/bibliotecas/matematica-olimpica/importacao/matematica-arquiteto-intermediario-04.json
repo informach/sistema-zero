@@ -5892,7 +5892,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Você vai guardar 2 bolas iguais em três caixas: A, B e C. Uma caixa pode ficar vazia. De quantas maneiras dá para guardar?",
+                    "prompt": "Você vai guardar 2 bolas iguais em três caixas: A, B e C. Pode haver caixas vazias. De quantas maneiras dá para guardar?",
                     "hints": [
                       "Deixe a caixa A vazia. De quantos jeitos as 2 bolas ficam em B e C?",
                       "Com A = 0 são 3 jeitos. Com A = 1 são 2. Continue até A = 2 e some."
@@ -6061,7 +6061,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Você vai guardar 3 bolas iguais em três caixas: A, B e C. Uma caixa pode ficar vazia. De quantas maneiras dá para guardar?",
+                    "prompt": "Você vai guardar 3 bolas iguais em três caixas: A, B e C. Pode haver caixas vazias. De quantas maneiras dá para guardar?",
                     "hints": [
                       "Deixe a caixa A vazia. De quantos jeitos as 3 bolas ficam em B e C?",
                       "Com A = 0 são 4 jeitos. Com A = 1 são 3. Continue até A = 3 e some."
