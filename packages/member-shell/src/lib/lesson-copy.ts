@@ -19,8 +19,6 @@ export interface LessonCopy {
     enviarAjuda: string
     /** O rótulo do campo do pedido de ajuda ("Em que ponto desta seção…"). */
     duvida: string
-    /** O link de um recado de ajuda de volta à seção em que a dúvida nasceu. */
-    voltarParaSecao: string
     /** A mensagem de AUTORIA fora do ensaio: o aluno lê esta, nunca a do professor. */
     preparando: string
     /** A faixa do rodapé com a seção pronta; `prontaUltima` na última (ao lado de "Concluir"). */
@@ -397,7 +395,6 @@ export const COMMON_LESSON_COPY: LessonCopy = {
     semRequisitos: 'Explore o conteúdo e conclua a aula quando terminar.',
     enviarAjuda: 'Enviar para a equipe',
     duvida: 'Em que ponto desta parte você ficou com dúvida?',
-    voltarParaSecao: 'Voltar à parte',
     preparando: 'Esta parte ainda está sendo preparada',
     pronta: 'Tudo pronto nesta parte. Pode seguir!',
     prontaUltima: 'Tudo pronto nesta parte!',

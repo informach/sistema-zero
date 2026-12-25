@@ -1833,7 +1833,7 @@ Base vencida na subida (outro aparelho subiu antes) → o `onConflict` guarda a 
 
 Avisos individuais/coletivos chegam em conversas privadas no mesmo Recados. O sino usa
 `useTeacherUnread` compartilhado e atualiza após leitura/resposta, navegação e retorno à janela.
-Pedido de ajuda na aula oferece Ver conversa; a conversa usa `TeacherLessonLink` para voltar à seção
+Pedido de ajuda na aula oferece Ver conversa; a conversa (`recados/conversa.tsx`) volta à parte da aula
 acessível pelo hash. Objetivos práticos exibem resultados individuais vindos do servidor. Contratos
 e evidências de validação: [plano](../../docs/plans/2026-09-11-kids-recados-progresso-implementacao.md).
 
