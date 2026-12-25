@@ -1462,10 +1462,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um quadrado mágico tem soma 19. Uma linha contém 8 e 1. Qual é o terceiro número?",
+                    "prompt": "Neste quadrado mágico, toda linha, toda coluna e toda diagonal soma 15. Na primeira linha já estão 8 e 1. Que número falta?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Olhe só para a primeira linha.",
+                      "Some 8 e 1. Quanto falta para chegar a 15?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1473,10 +1473,19 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 10.0,
+                      "value": 6,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "19−8−1=10."
+                      "misreads": [
+                        {
+                          "value": 9,
+                          "feedback": "9 é a soma dos dois números que já estão na linha. Quanto falta para 15?"
+                        },
+                        {
+                          "value": 15,
+                          "feedback": "15 é a soma da linha inteira. 8 e 1 já estão lá."
+                        }
+                      ],
+                      "explanation": "8 + 1 = 9. De 9 até 15 faltam 6. Agora todas as linhas, colunas e diagonais somam 15."
                     },
                     "representationTools": "math-board"
                   }
@@ -1615,10 +1624,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um quadrado mágico tem soma 20. Uma linha contém 8 e 1. Qual é o terceiro número?",
+                    "prompt": "Neste quadrado mágico, toda linha, toda coluna e toda diagonal soma 18. Na primeira linha já estão 9 e 2. Que número falta?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Olhe só para a primeira linha.",
+                      "Some 9 e 2. Quanto falta para chegar a 18?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1626,10 +1635,19 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 11.0,
+                      "value": 7,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "20−8−1=11."
+                      "misreads": [
+                        {
+                          "value": 11,
+                          "feedback": "11 é a soma dos dois números que já estão na linha. Quanto falta para 18?"
+                        },
+                        {
+                          "value": 18,
+                          "feedback": "18 é a soma da linha inteira. 9 e 2 já estão lá."
+                        }
+                      ],
+                      "explanation": "9 + 2 = 11. De 11 até 18 faltam 7. Agora todas as linhas, colunas e diagonais somam 18."
                     },
                     "representationTools": "math-board"
                   }
@@ -1768,10 +1786,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um quadrado mágico tem soma 21. Uma linha contém 8 e 1. Qual é o terceiro número?",
+                    "prompt": "Neste quadrado mágico, toda linha, toda coluna e toda diagonal soma 21. Na primeira linha já estão 10 e 3. Que número falta?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Olhe só para a primeira linha.",
+                      "Some 10 e 3. Quanto falta para chegar a 21?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1779,10 +1797,19 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 12.0,
+                      "value": 8,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "21−8−1=12."
+                      "misreads": [
+                        {
+                          "value": 13,
+                          "feedback": "13 é a soma dos dois números que já estão na linha. Quanto falta para 21?"
+                        },
+                        {
+                          "value": 21,
+                          "feedback": "21 é a soma da linha inteira. 10 e 3 já estão lá."
+                        }
+                      ],
+                      "explanation": "10 + 3 = 13. De 13 até 21 faltam 8. Agora todas as linhas, colunas e diagonais somam 21."
                     },
                     "representationTools": "math-board"
                   }
@@ -1921,10 +1948,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um quadrado mágico tem soma 17. Uma linha contém 8 e 1. Qual é o terceiro número?",
+                    "prompt": "Neste quadrado mágico, toda linha, toda coluna e toda diagonal soma 24. Na primeira linha já estão 11 e 4. Que número falta?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Olhe só para a primeira linha.",
+                      "Some 11 e 4. Quanto falta para chegar a 24?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1932,10 +1959,19 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 8.0,
+                      "value": 9,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "17−8−1=8."
+                      "misreads": [
+                        {
+                          "value": 15,
+                          "feedback": "15 é a soma dos dois números que já estão na linha. Quanto falta para 24?"
+                        },
+                        {
+                          "value": 24,
+                          "feedback": "24 é a soma da linha inteira. 11 e 4 já estão lá."
+                        }
+                      ],
+                      "explanation": "11 + 4 = 15. De 15 até 24 faltam 9. Agora todas as linhas, colunas e diagonais somam 24."
                     },
                     "representationTools": "math-board"
                   }

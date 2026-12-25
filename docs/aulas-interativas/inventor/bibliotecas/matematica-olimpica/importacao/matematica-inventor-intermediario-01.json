@@ -2040,8 +2040,8 @@
                     "solution": {
                       "answerId": "opcao-6b51d431df5d7f141cbececc",
                       "feedbackByChoiceId": {
-                        "opcao-4fc82b26aecb47d2868c4efb": "Essa alternativa troca a relação pedida por outra. Para cada escolha da primeira etapa, todas as opções da segunda continuam possíveis.",
-                        "opcao-7902699be42c8a8e46fbbb45": "Essa alternativa usa apenas parte dos dados. Para cada escolha da primeira etapa, todas as opções da segunda continuam possíveis."
+                        "opcao-4fc82b26aecb47d2868c4efb": "Falta uma combinação. Confira se cada entrada ficou com 4 oficinas.",
+                        "opcao-7902699be42c8a8e46fbbb45": "7 é 3 + 4. Mas cada entrada forma par com as 4 oficinas."
                       },
                       "explanation": "Para cada escolha da primeira etapa, todas as opções da segunda continuam possíveis."
                     },
@@ -2099,8 +2099,8 @@
                     "solution": {
                       "answerId": "opcao-e7f6c011776e8db7cd330b54",
                       "feedbackByChoiceId": {
-                        "opcao-4e07408562bedb8b60ce05c1": "Essa alternativa troca a relação pedida por outra. Escolhemos o primeiro algarismo e depois um diferente; a ordem produz números distintos.",
-                        "opcao-19581e27de7ced00ff1ce50b": "Essa alternativa usa apenas parte dos dados. Escolhemos o primeiro algarismo e depois um diferente; a ordem produz números distintos."
+                        "opcao-4e07408562bedb8b60ce05c1": "3 conta só a escolha da dezena.",
+                        "opcao-19581e27de7ced00ff1ce50b": "9 inclui 11, 22 e 33, que repetem o algarismo."
                       },
                       "explanation": "Escolhemos o primeiro algarismo e depois um diferente; a ordem produz números distintos."
                     },
@@ -2158,8 +2158,8 @@
                     "solution": {
                       "answerId": "opcao-4a44dc15364204a80fe80e90",
                       "feedbackByChoiceId": {
-                        "opcao-2c624232cdd221771294dfbb": "Essa alternativa troca a relação pedida por outra. Contamos pares sem ordem: cada dupla não deve aparecer novamente com os nomes invertidos.",
-                        "opcao-f5ca38f748a1d6eaf726b8a4": "Essa alternativa usa apenas parte dos dados. Contamos pares sem ordem: cada dupla não deve aparecer novamente com os nomes invertidos."
+                        "opcao-2c624232cdd221771294dfbb": "Ainda faltam duplas. Ligue a primeira pessoa às outras 4, depois a segunda às 3 que faltam, e assim por diante.",
+                        "opcao-f5ca38f748a1d6eaf726b8a4": "20 conta cada dupla duas vezes."
                       },
                       "explanation": "Contamos pares sem ordem: cada dupla não deve aparecer novamente com os nomes invertidos."
                     },
@@ -2217,8 +2217,8 @@
                     "solution": {
                       "answerId": "opcao-785f3ec7eb32f30b90cd0fcf",
                       "feedbackByChoiceId": {
-                        "opcao-aea92132c4cbeb263e6ac2bf": "Essa alternativa usa apenas parte dos dados. O complemento é o total menos os casos que possuem a propriedade.",
-                        "opcao-2c624232cdd221771294dfbb": "Essa alternativa troca a relação pedida por outra. O complemento é o total menos os casos que possuem a propriedade."
+                        "opcao-aea92132c4cbeb263e6ac2bf": "38 é 30 + 8. Os cartões com estrela já estão dentro dos 30.",
+                        "opcao-2c624232cdd221771294dfbb": "8 é quantos têm estrela."
                       },
                       "explanation": "O complemento é o total menos os casos que possuem a propriedade."
                     },
@@ -2276,8 +2276,8 @@
                     "solution": {
                       "answerId": "opcao-f5ca38f748a1d6eaf726b8a4",
                       "feedbackByChoiceId": {
-                        "opcao-b7a56873cd771f2c446d369b": "Essa alternativa usa apenas parte dos dados. Somamos os dois grupos e subtraímos a interseção, que havia sido contada duas vezes.",
-                        "opcao-624b60c58c9d8bfb6ff1886c": "Essa alternativa troca a relação pedida por outra. Somamos os dois grupos e subtraímos a interseção, que havia sido contada duas vezes."
+                        "opcao-b7a56873cd771f2c446d369b": "25 conta duas vezes as 5 pessoas que gostam dos dois.",
+                        "opcao-624b60c58c9d8bfb6ff1886c": "30 soma os 5 mais uma vez, em vez de tirar a repetição."
                       },
                       "explanation": "Somamos os dois grupos e subtraímos a interseção, que havia sido contada duas vezes."
                     },
@@ -2335,8 +2335,8 @@
                     "solution": {
                       "answerId": "opcao-4fc82b26aecb47d2868c4efb",
                       "feedbackByChoiceId": {
-                        "opcao-e7f6c011776e8db7cd330b54": "Essa alternativa troca a relação pedida por outra. Contamos todas as combinações e retiramos exatamente o caso proibido.",
-                        "opcao-6b51d431df5d7f141cbececc": "Essa alternativa usa apenas parte dos dados. Contamos todas as combinações e retiramos exatamente o caso proibido."
+                        "opcao-e7f6c011776e8db7cd330b54": "6 é 3 + 4 − 1. Mas cada letra combina com os 4 algarismos.",
+                        "opcao-6b51d431df5d7f141cbececc": "12 ainda inclui a combinação proibida."
                       },
                       "explanation": "Contamos todas as combinações e retiramos exatamente o caso proibido."
                     },
@@ -2629,8 +2629,8 @@
                     "solution": {
                       "answerId": "opcao-6b51d431df5d7f141cbececc",
                       "feedbackByChoiceId": {
-                        "opcao-4fc82b26aecb47d2868c4efb": "Essa alternativa troca a relação pedida por outra. Para cada escolha da primeira etapa, todas as opções da segunda continuam possíveis.",
-                        "opcao-7902699be42c8a8e46fbbb45": "Essa alternativa usa apenas parte dos dados. Para cada escolha da primeira etapa, todas as opções da segunda continuam possíveis."
+                        "opcao-4fc82b26aecb47d2868c4efb": "Falta uma combinação. Confira se cada entrada ficou com 4 oficinas.",
+                        "opcao-7902699be42c8a8e46fbbb45": "7 é 3 + 4. Mas cada entrada forma par com as 4 oficinas."
                       },
                       "explanation": "Para cada escolha da primeira etapa, todas as opções da segunda continuam possíveis."
                     },
@@ -2688,8 +2688,8 @@
                     "solution": {
                       "answerId": "opcao-e7f6c011776e8db7cd330b54",
                       "feedbackByChoiceId": {
-                        "opcao-4e07408562bedb8b60ce05c1": "Essa alternativa troca a relação pedida por outra. Escolhemos o primeiro algarismo e depois um diferente; a ordem produz números distintos.",
-                        "opcao-19581e27de7ced00ff1ce50b": "Essa alternativa usa apenas parte dos dados. Escolhemos o primeiro algarismo e depois um diferente; a ordem produz números distintos."
+                        "opcao-4e07408562bedb8b60ce05c1": "3 conta só a escolha da dezena.",
+                        "opcao-19581e27de7ced00ff1ce50b": "9 inclui 11, 22 e 33, que repetem o algarismo."
                       },
                       "explanation": "Escolhemos o primeiro algarismo e depois um diferente; a ordem produz números distintos."
                     },
@@ -2747,8 +2747,8 @@
                     "solution": {
                       "answerId": "opcao-4a44dc15364204a80fe80e90",
                       "feedbackByChoiceId": {
-                        "opcao-2c624232cdd221771294dfbb": "Essa alternativa troca a relação pedida por outra. Contamos pares sem ordem: cada dupla não deve aparecer novamente com os nomes invertidos.",
-                        "opcao-f5ca38f748a1d6eaf726b8a4": "Essa alternativa usa apenas parte dos dados. Contamos pares sem ordem: cada dupla não deve aparecer novamente com os nomes invertidos."
+                        "opcao-2c624232cdd221771294dfbb": "Ainda faltam duplas. Ligue a primeira pessoa às outras 4, depois a segunda às 3 que faltam, e assim por diante.",
+                        "opcao-f5ca38f748a1d6eaf726b8a4": "20 conta cada dupla duas vezes."
                       },
                       "explanation": "Contamos pares sem ordem: cada dupla não deve aparecer novamente com os nomes invertidos."
                     },
@@ -2806,8 +2806,8 @@
                     "solution": {
                       "answerId": "opcao-785f3ec7eb32f30b90cd0fcf",
                       "feedbackByChoiceId": {
-                        "opcao-aea92132c4cbeb263e6ac2bf": "Essa alternativa usa apenas parte dos dados. O complemento é o total menos os casos que possuem a propriedade.",
-                        "opcao-2c624232cdd221771294dfbb": "Essa alternativa troca a relação pedida por outra. O complemento é o total menos os casos que possuem a propriedade."
+                        "opcao-aea92132c4cbeb263e6ac2bf": "38 é 30 + 8. Os cartões com estrela já estão dentro dos 30.",
+                        "opcao-2c624232cdd221771294dfbb": "8 é quantos têm estrela."
                       },
                       "explanation": "O complemento é o total menos os casos que possuem a propriedade."
                     },
@@ -2865,8 +2865,8 @@
                     "solution": {
                       "answerId": "opcao-f5ca38f748a1d6eaf726b8a4",
                       "feedbackByChoiceId": {
-                        "opcao-b7a56873cd771f2c446d369b": "Essa alternativa usa apenas parte dos dados. Somamos os dois grupos e subtraímos a interseção, que havia sido contada duas vezes.",
-                        "opcao-624b60c58c9d8bfb6ff1886c": "Essa alternativa troca a relação pedida por outra. Somamos os dois grupos e subtraímos a interseção, que havia sido contada duas vezes."
+                        "opcao-b7a56873cd771f2c446d369b": "25 conta duas vezes as 5 pessoas que gostam dos dois.",
+                        "opcao-624b60c58c9d8bfb6ff1886c": "30 soma os 5 mais uma vez, em vez de tirar a repetição."
                       },
                       "explanation": "Somamos os dois grupos e subtraímos a interseção, que havia sido contada duas vezes."
                     },
@@ -2924,8 +2924,8 @@
                     "solution": {
                       "answerId": "opcao-4fc82b26aecb47d2868c4efb",
                       "feedbackByChoiceId": {
-                        "opcao-e7f6c011776e8db7cd330b54": "Essa alternativa troca a relação pedida por outra. Contamos todas as combinações e retiramos exatamente o caso proibido.",
-                        "opcao-6b51d431df5d7f141cbececc": "Essa alternativa usa apenas parte dos dados. Contamos todas as combinações e retiramos exatamente o caso proibido."
+                        "opcao-e7f6c011776e8db7cd330b54": "6 é 3 + 4 − 1. Mas cada letra combina com os 4 algarismos.",
+                        "opcao-6b51d431df5d7f141cbececc": "12 ainda inclui a combinação proibida."
                       },
                       "explanation": "Contamos todas as combinações e retiramos exatamente o caso proibido."
                     },
@@ -5238,8 +5238,8 @@
                     "solution": {
                       "answerId": "opcao-19581e27de7ced00ff1ce50b",
                       "feedbackByChoiceId": {
-                        "opcao-e629fa6598d732768f7c726b": "Essa alternativa troca a relação pedida por outra. 24 ÷ 8 = 3; multiplicando por 3, obtemos 9.",
-                        "opcao-4e07408562bedb8b60ce05c1": "Essa alternativa usa apenas parte dos dados. 24 ÷ 8 = 3; multiplicando por 3, obtemos 9."
+                        "opcao-e629fa6598d732768f7c726b": "15 são as peças que não foram separadas.",
+                        "opcao-4e07408562bedb8b60ce05c1": "3 é só um oitavo. Você precisa de três oitavos."
                       },
                       "explanation": "24 ÷ 8 = 3; multiplicando por 3, obtemos 9."
                     },
@@ -5297,8 +5297,8 @@
                     "solution": {
                       "answerId": "opcao-fc5755dd88ccc67dae22b275",
                       "feedbackByChoiceId": {
-                        "opcao-5132a20379415fe98f3a0700": "Essa alternativa troca a relação pedida por outra. A fração mais próxima de 1 é a que deixa a menor parte faltando para completar o inteiro.",
-                        "opcao-723eb67036c816923ec8d1b7": "Essa alternativa usa apenas parte dos dados. A fração mais próxima de 1 é a que deixa a menor parte faltando para completar o inteiro."
+                        "opcao-5132a20379415fe98f3a0700": "Falta 1/4. Há uma opção em que falta menos.",
+                        "opcao-723eb67036c816923ec8d1b7": "Faltam 3/8, mais do que nas outras."
                       },
                       "explanation": "A fração mais próxima de 1 é a que deixa a menor parte faltando para completar o inteiro."
                     },
@@ -5356,8 +5356,8 @@
                     "solution": {
                       "answerId": "opcao-2c624232cdd221771294dfbb",
                       "feedbackByChoiceId": {
-                        "opcao-4a44dc15364204a80fe80e90": "Essa alternativa troca a relação pedida por outra. Numerador e denominador devem ser multiplicados pelo mesmo fator.",
-                        "opcao-e7f6c011776e8db7cd330b54": "Essa alternativa usa apenas parte dos dados. Numerador e denominador devem ser multiplicados pelo mesmo fator."
+                        "opcao-4a44dc15364204a80fe80e90": "Em 10/12 falta 1/6 para o inteiro. Em 2/3 falta 1/3. As duas não são iguais.",
+                        "opcao-e7f6c011776e8db7cd330b54": "Aqui o 2 foi multiplicado por 3. O 3 foi multiplicado por quanto para virar 12?"
                       },
                       "explanation": "Numerador e denominador devem ser multiplicados pelo mesmo fator."
                     },
@@ -5415,8 +5415,8 @@
                     "solution": {
                       "answerId": "opcao-b8f2c6f5430ece0e2c2e5541",
                       "feedbackByChoiceId": {
-                        "opcao-9d5d5c10c5dfaa296101bfab": "Essa alternativa troca a relação pedida por outra. Como as partes têm o mesmo tamanho, somamos os numeradores e mantemos o denominador.",
-                        "opcao-4fe17714b9f52abf3840a652": "Essa alternativa usa apenas parte dos dados. Como as partes têm o mesmo tamanho, somamos os numeradores e mantemos o denominador."
+                        "opcao-9d5d5c10c5dfaa296101bfab": "1/10 é a diferença entre as cores. A pergunta quer as duas juntas.",
+                        "opcao-4fe17714b9f52abf3840a652": "As partes continuam sendo décimos. Elas não viraram vigésimos."
                       },
                       "explanation": "Como as partes têm o mesmo tamanho, somamos os numeradores e mantemos o denominador."
                     },
@@ -5474,8 +5474,8 @@
                     "solution": {
                       "answerId": "opcao-e8692ca200b54ddada768e71",
                       "feedbackByChoiceId": {
-                        "opcao-fdfc31f701148d549f3f9896": "Essa alternativa troca a relação pedida por outra. A razão parte–todo usa a quantidade verde no numerador e o total no denominador, depois simplifica.",
-                        "opcao-0b9db2ecfb8de65fb248232d": "Essa alternativa usa apenas parte dos dados. A razão parte–todo usa a quantidade verde no numerador e o total no denominador, depois simplifica."
+                        "opcao-fdfc31f701148d549f3f9896": "5/3 é mais que um inteiro. Os verdes são só uma parte dos cartões.",
+                        "opcao-0b9db2ecfb8de65fb248232d": "2/5 é a parte dos cartões que não são verdes."
                       },
                       "explanation": "A razão parte–todo usa a quantidade verde no numerador e o total no denominador, depois simplifica."
                     },
@@ -5533,8 +5533,8 @@
                     "solution": {
                       "answerId": "opcao-723eb67036c816923ec8d1b7",
                       "feedbackByChoiceId": {
-                        "opcao-896af01783cc4ba66a114b2b": "Essa alternativa usa apenas parte dos dados. O percurso inteiro corresponde ao denominador; subtraímos do total as partes já percorridas.",
-                        "opcao-f331957a62292c73355411df": "Essa alternativa troca a relação pedida por outra. O percurso inteiro corresponde ao denominador; subtraímos do total as partes já percorridas."
+                        "opcao-896af01783cc4ba66a114b2b": "3/8 é a parte já percorrida.",
+                        "opcao-f331957a62292c73355411df": "A trilha tem 8 partes iguais, não 16."
                       },
                       "explanation": "O percurso inteiro corresponde ao denominador; subtraímos do total as partes já percorridas."
                     },
@@ -5831,8 +5831,8 @@
                     "solution": {
                       "answerId": "opcao-19581e27de7ced00ff1ce50b",
                       "feedbackByChoiceId": {
-                        "opcao-e629fa6598d732768f7c726b": "Essa alternativa troca a relação pedida por outra. 24 ÷ 8 = 3; multiplicando por 3, obtemos 9.",
-                        "opcao-4e07408562bedb8b60ce05c1": "Essa alternativa usa apenas parte dos dados. 24 ÷ 8 = 3; multiplicando por 3, obtemos 9."
+                        "opcao-e629fa6598d732768f7c726b": "15 são as peças que não foram separadas.",
+                        "opcao-4e07408562bedb8b60ce05c1": "3 é só um oitavo. Você precisa de três oitavos."
                       },
                       "explanation": "24 ÷ 8 = 3; multiplicando por 3, obtemos 9."
                     },
@@ -5890,8 +5890,8 @@
                     "solution": {
                       "answerId": "opcao-fc5755dd88ccc67dae22b275",
                       "feedbackByChoiceId": {
-                        "opcao-5132a20379415fe98f3a0700": "Essa alternativa troca a relação pedida por outra. A fração mais próxima de 1 é a que deixa a menor parte faltando para completar o inteiro.",
-                        "opcao-723eb67036c816923ec8d1b7": "Essa alternativa usa apenas parte dos dados. A fração mais próxima de 1 é a que deixa a menor parte faltando para completar o inteiro."
+                        "opcao-5132a20379415fe98f3a0700": "Falta 1/4. Há uma opção em que falta menos.",
+                        "opcao-723eb67036c816923ec8d1b7": "Faltam 3/8, mais do que nas outras."
                       },
                       "explanation": "A fração mais próxima de 1 é a que deixa a menor parte faltando para completar o inteiro."
                     },
@@ -5949,8 +5949,8 @@
                     "solution": {
                       "answerId": "opcao-2c624232cdd221771294dfbb",
                       "feedbackByChoiceId": {
-                        "opcao-4a44dc15364204a80fe80e90": "Essa alternativa troca a relação pedida por outra. Numerador e denominador devem ser multiplicados pelo mesmo fator.",
-                        "opcao-e7f6c011776e8db7cd330b54": "Essa alternativa usa apenas parte dos dados. Numerador e denominador devem ser multiplicados pelo mesmo fator."
+                        "opcao-4a44dc15364204a80fe80e90": "Em 10/12 falta 1/6 para o inteiro. Em 2/3 falta 1/3. As duas não são iguais.",
+                        "opcao-e7f6c011776e8db7cd330b54": "Aqui o 2 foi multiplicado por 3. O 3 foi multiplicado por quanto para virar 12?"
                       },
                       "explanation": "Numerador e denominador devem ser multiplicados pelo mesmo fator."
                     },
@@ -6008,8 +6008,8 @@
                     "solution": {
                       "answerId": "opcao-b8f2c6f5430ece0e2c2e5541",
                       "feedbackByChoiceId": {
-                        "opcao-9d5d5c10c5dfaa296101bfab": "Essa alternativa troca a relação pedida por outra. Como as partes têm o mesmo tamanho, somamos os numeradores e mantemos o denominador.",
-                        "opcao-4fe17714b9f52abf3840a652": "Essa alternativa usa apenas parte dos dados. Como as partes têm o mesmo tamanho, somamos os numeradores e mantemos o denominador."
+                        "opcao-9d5d5c10c5dfaa296101bfab": "1/10 é a diferença entre as cores. A pergunta quer as duas juntas.",
+                        "opcao-4fe17714b9f52abf3840a652": "As partes continuam sendo décimos. Elas não viraram vigésimos."
                       },
                       "explanation": "Como as partes têm o mesmo tamanho, somamos os numeradores e mantemos o denominador."
                     },
@@ -6067,8 +6067,8 @@
                     "solution": {
                       "answerId": "opcao-e8692ca200b54ddada768e71",
                       "feedbackByChoiceId": {
-                        "opcao-fdfc31f701148d549f3f9896": "Essa alternativa troca a relação pedida por outra. A razão parte–todo usa a quantidade verde no numerador e o total no denominador, depois simplifica.",
-                        "opcao-0b9db2ecfb8de65fb248232d": "Essa alternativa usa apenas parte dos dados. A razão parte–todo usa a quantidade verde no numerador e o total no denominador, depois simplifica."
+                        "opcao-fdfc31f701148d549f3f9896": "5/3 é mais que um inteiro. Os verdes são só uma parte dos cartões.",
+                        "opcao-0b9db2ecfb8de65fb248232d": "2/5 é a parte dos cartões que não são verdes."
                       },
                       "explanation": "A razão parte–todo usa a quantidade verde no numerador e o total no denominador, depois simplifica."
                     },
@@ -6126,8 +6126,8 @@
                     "solution": {
                       "answerId": "opcao-723eb67036c816923ec8d1b7",
                       "feedbackByChoiceId": {
-                        "opcao-896af01783cc4ba66a114b2b": "Essa alternativa usa apenas parte dos dados. O percurso inteiro corresponde ao denominador; subtraímos do total as partes já percorridas.",
-                        "opcao-f331957a62292c73355411df": "Essa alternativa troca a relação pedida por outra. O percurso inteiro corresponde ao denominador; subtraímos do total as partes já percorridas."
+                        "opcao-896af01783cc4ba66a114b2b": "3/8 é a parte já percorrida.",
+                        "opcao-f331957a62292c73355411df": "A trilha tem 8 partes iguais, não 16."
                       },
                       "explanation": "O percurso inteiro corresponde ao denominador; subtraímos do total as partes já percorridas."
                     },
@@ -6632,8 +6632,8 @@
                     "solution": {
                       "answerId": "opcao-f5ca38f748a1d6eaf726b8a4",
                       "feedbackByChoiceId": {
-                        "opcao-ef2d127de37b942baad06145": "Essa alternativa usa apenas parte dos dados. 35 ÷ 7 = 5; multiplicando por 4, obtemos 20.",
-                        "opcao-e629fa6598d732768f7c726b": "Essa alternativa troca a relação pedida por outra. 35 ÷ 7 = 5; multiplicando por 4, obtemos 20."
+                        "opcao-ef2d127de37b942baad06145": "5 é só um sétimo. Você precisa de quatro sétimos.",
+                        "opcao-e629fa6598d732768f7c726b": "15 são as peças que não foram separadas."
                       },
                       "explanation": "35 ÷ 7 = 5; multiplicando por 4, obtemos 20."
                     },
@@ -6691,8 +6691,8 @@
                     "solution": {
                       "answerId": "opcao-13f7b6ab32021dd4d233a698",
                       "feedbackByChoiceId": {
-                        "opcao-20e2bb9b84a965a33544f5e1": "Essa alternativa usa apenas parte dos dados. A fração mais próxima de 1 é a que deixa a menor parte faltando para completar o inteiro.",
-                        "opcao-723eb67036c816923ec8d1b7": "Essa alternativa troca a relação pedida por outra. A fração mais próxima de 1 é a que deixa a menor parte faltando para completar o inteiro."
+                        "opcao-20e2bb9b84a965a33544f5e1": "Faltam 2/6. Há uma opção em que falta menos.",
+                        "opcao-723eb67036c816923ec8d1b7": "Faltam 3/8, mais do que nas outras."
                       },
                       "explanation": "A fração mais próxima de 1 é a que deixa a menor parte faltando para completar o inteiro."
                     },
@@ -6750,8 +6750,8 @@
                     "solution": {
                       "answerId": "opcao-e629fa6598d732768f7c726b",
                       "feedbackByChoiceId": {
-                        "opcao-7902699be42c8a8e46fbbb45": "Essa alternativa usa apenas parte dos dados. Numerador e denominador devem ser multiplicados pelo mesmo fator.",
-                        "opcao-6b51d431df5d7f141cbececc": "Essa alternativa troca a relação pedida por outra. Numerador e denominador devem ser multiplicados pelo mesmo fator."
+                        "opcao-7902699be42c8a8e46fbbb45": "7/20 é menos que a metade. 3/4 é mais que a metade.",
+                        "opcao-6b51d431df5d7f141cbececc": "Aqui o 3 foi multiplicado por 4. O 4 foi multiplicado por quanto para virar 20?"
                       },
                       "explanation": "Numerador e denominador devem ser multiplicados pelo mesmo fator."
                     },
@@ -6809,8 +6809,8 @@
                     "solution": {
                       "answerId": "opcao-7a272c56afdc61dbb17c5616",
                       "feedbackByChoiceId": {
-                        "opcao-aaf23a1a08e137107d30646c": "Essa alternativa troca a relação pedida por outra. Como as partes têm o mesmo tamanho, somamos os numeradores e mantemos o denominador.",
-                        "opcao-5a13b88d67ae685446a63d28": "Essa alternativa usa apenas parte dos dados. Como as partes têm o mesmo tamanho, somamos os numeradores e mantemos o denominador."
+                        "opcao-aaf23a1a08e137107d30646c": "2/12 é a diferença entre as cores. A pergunta quer as duas juntas.",
+                        "opcao-5a13b88d67ae685446a63d28": "A faixa continua com 12 partes iguais. Ela não ficou com 24."
                       },
                       "explanation": "Como as partes têm o mesmo tamanho, somamos os numeradores e mantemos o denominador."
                     },
@@ -6868,8 +6868,8 @@
                     "solution": {
                       "answerId": "opcao-e8692ca200b54ddada768e71",
                       "feedbackByChoiceId": {
-                        "opcao-0b9db2ecfb8de65fb248232d": "Essa alternativa usa apenas parte dos dados. A razão parte–todo usa a quantidade verde no numerador e o total no denominador, depois simplifica.",
-                        "opcao-5bdb15b49f6ce00d8f14a9b6": "Essa alternativa troca a relação pedida por outra. A razão parte–todo usa a quantidade verde no numerador e o total no denominador, depois simplifica."
+                        "opcao-0b9db2ecfb8de65fb248232d": "2/5 é a parte dos cartões que não são verdes.",
+                        "opcao-5bdb15b49f6ce00d8f14a9b6": "8/3 é mais que um inteiro. Os verdes são só uma parte dos cartões."
                       },
                       "explanation": "A razão parte–todo usa a quantidade verde no numerador e o total no denominador, depois simplifica."
                     },
@@ -6927,8 +6927,8 @@
                     "solution": {
                       "answerId": "opcao-2d0ba250dbdb3e61c40f6500",
                       "feedbackByChoiceId": {
-                        "opcao-844f5767a56764778291ffe2": "Essa alternativa usa apenas parte dos dados. O percurso inteiro corresponde ao denominador; subtraímos do total as partes já percorridas.",
-                        "opcao-de90c0c4ad961ae7dd2a0ef4": "Essa alternativa troca a relação pedida por outra. O percurso inteiro corresponde ao denominador; subtraímos do total as partes já percorridas."
+                        "opcao-844f5767a56764778291ffe2": "5/12 é a parte já percorrida.",
+                        "opcao-de90c0c4ad961ae7dd2a0ef4": "A trilha tem 12 partes iguais, não 24."
                       },
                       "explanation": "O percurso inteiro corresponde ao denominador; subtraímos do total as partes já percorridas."
                     },
@@ -7064,37 +7064,36 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Organize uma verificação de resposta para esta ideia: organize um método para calcular uma fração de uma quantidade.",
+                    "prompt": "Zappy achou que 3/5 de 40 são 24. Ponha em ordem os passos para conferir a conta dele.",
                     "hints": [
-                      "Descubra qual passo define o objetivo antes da execução.",
-                      "Coloque a representação antes do cálculo e a conferência depois dele.",
-                      "A ordem completa é: Retomar a pergunta e a unidade esperada → Refazer a representação ou relação usada → Recalcular e testar um limite ou caso simples → Comparar com a resposta e corrigir a etapa divergente."
+                      "Pense no que cada passo precisa ter pronto antes de começar.",
+                      "Antes de juntar 3 partes, você precisa saber quanto vale uma. Como descobrir?"
                     ],
                     "kind": "ordering",
                     "config": {
                       "steps": [
                         {
                           "id": "solve",
-                          "label": "Recalcular e testar um limite ou caso simples"
+                          "label": "Juntar 3 partes: 3 × 8 = 24"
                         },
                         {
                           "id": "verify",
-                          "label": "Comparar com a resposta e corrigir a etapa divergente"
+                          "label": "Comparar com o 24 de Zappy"
                         },
                         {
                           "id": "understand",
-                          "label": "Retomar a pergunta e a unidade esperada"
+                          "label": "Dividir 40 em 5 partes iguais"
                         },
                         {
                           "id": "represent",
-                          "label": "Refazer a representação ou relação usada"
+                          "label": "Ver que cada parte vale 8"
                         }
                       ]
                     },
                     "solution": {
                       "mode": "exact",
                       "order": ["understand", "represent", "solve", "verify"],
-                      "explanation": "Verificar é repetir a relação com atenção à unidade e testar se a resposta respeita limites simples."
+                      "explanation": "40 ÷ 5 = 8. Três partes valem 3 × 8 = 24. A conta de Zappy está certa."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -7225,8 +7224,8 @@
                     "solution": {
                       "answerId": "opcao-f5ca38f748a1d6eaf726b8a4",
                       "feedbackByChoiceId": {
-                        "opcao-ef2d127de37b942baad06145": "Essa alternativa usa apenas parte dos dados. 35 ÷ 7 = 5; multiplicando por 4, obtemos 20.",
-                        "opcao-e629fa6598d732768f7c726b": "Essa alternativa troca a relação pedida por outra. 35 ÷ 7 = 5; multiplicando por 4, obtemos 20."
+                        "opcao-ef2d127de37b942baad06145": "5 é só um sétimo. Você precisa de quatro sétimos.",
+                        "opcao-e629fa6598d732768f7c726b": "15 são as peças que não foram separadas."
                       },
                       "explanation": "35 ÷ 7 = 5; multiplicando por 4, obtemos 20."
                     },
@@ -7284,8 +7283,8 @@
                     "solution": {
                       "answerId": "opcao-13f7b6ab32021dd4d233a698",
                       "feedbackByChoiceId": {
-                        "opcao-20e2bb9b84a965a33544f5e1": "Essa alternativa usa apenas parte dos dados. A fração mais próxima de 1 é a que deixa a menor parte faltando para completar o inteiro.",
-                        "opcao-723eb67036c816923ec8d1b7": "Essa alternativa troca a relação pedida por outra. A fração mais próxima de 1 é a que deixa a menor parte faltando para completar o inteiro."
+                        "opcao-20e2bb9b84a965a33544f5e1": "Faltam 2/6. Há uma opção em que falta menos.",
+                        "opcao-723eb67036c816923ec8d1b7": "Faltam 3/8, mais do que nas outras."
                       },
                       "explanation": "A fração mais próxima de 1 é a que deixa a menor parte faltando para completar o inteiro."
                     },
@@ -7343,8 +7342,8 @@
                     "solution": {
                       "answerId": "opcao-e629fa6598d732768f7c726b",
                       "feedbackByChoiceId": {
-                        "opcao-7902699be42c8a8e46fbbb45": "Essa alternativa usa apenas parte dos dados. Numerador e denominador devem ser multiplicados pelo mesmo fator.",
-                        "opcao-6b51d431df5d7f141cbececc": "Essa alternativa troca a relação pedida por outra. Numerador e denominador devem ser multiplicados pelo mesmo fator."
+                        "opcao-7902699be42c8a8e46fbbb45": "7/20 é menos que a metade. 3/4 é mais que a metade.",
+                        "opcao-6b51d431df5d7f141cbececc": "Aqui o 3 foi multiplicado por 4. O 4 foi multiplicado por quanto para virar 20?"
                       },
                       "explanation": "Numerador e denominador devem ser multiplicados pelo mesmo fator."
                     },
@@ -7402,8 +7401,8 @@
                     "solution": {
                       "answerId": "opcao-7a272c56afdc61dbb17c5616",
                       "feedbackByChoiceId": {
-                        "opcao-aaf23a1a08e137107d30646c": "Essa alternativa troca a relação pedida por outra. Como as partes têm o mesmo tamanho, somamos os numeradores e mantemos o denominador.",
-                        "opcao-5a13b88d67ae685446a63d28": "Essa alternativa usa apenas parte dos dados. Como as partes têm o mesmo tamanho, somamos os numeradores e mantemos o denominador."
+                        "opcao-aaf23a1a08e137107d30646c": "2/12 é a diferença entre as cores. A pergunta quer as duas juntas.",
+                        "opcao-5a13b88d67ae685446a63d28": "A faixa continua com 12 partes iguais. Ela não ficou com 24."
                       },
                       "explanation": "Como as partes têm o mesmo tamanho, somamos os numeradores e mantemos o denominador."
                     },
@@ -7461,8 +7460,8 @@
                     "solution": {
                       "answerId": "opcao-e8692ca200b54ddada768e71",
                       "feedbackByChoiceId": {
-                        "opcao-0b9db2ecfb8de65fb248232d": "Essa alternativa usa apenas parte dos dados. A razão parte–todo usa a quantidade verde no numerador e o total no denominador, depois simplifica.",
-                        "opcao-5bdb15b49f6ce00d8f14a9b6": "Essa alternativa troca a relação pedida por outra. A razão parte–todo usa a quantidade verde no numerador e o total no denominador, depois simplifica."
+                        "opcao-0b9db2ecfb8de65fb248232d": "2/5 é a parte dos cartões que não são verdes.",
+                        "opcao-5bdb15b49f6ce00d8f14a9b6": "8/3 é mais que um inteiro. Os verdes são só uma parte dos cartões."
                       },
                       "explanation": "A razão parte–todo usa a quantidade verde no numerador e o total no denominador, depois simplifica."
                     },
@@ -7520,8 +7519,8 @@
                     "solution": {
                       "answerId": "opcao-2d0ba250dbdb3e61c40f6500",
                       "feedbackByChoiceId": {
-                        "opcao-844f5767a56764778291ffe2": "Essa alternativa usa apenas parte dos dados. O percurso inteiro corresponde ao denominador; subtraímos do total as partes já percorridas.",
-                        "opcao-de90c0c4ad961ae7dd2a0ef4": "Essa alternativa troca a relação pedida por outra. O percurso inteiro corresponde ao denominador; subtraímos do total as partes já percorridas."
+                        "opcao-844f5767a56764778291ffe2": "5/12 é a parte já percorrida.",
+                        "opcao-de90c0c4ad961ae7dd2a0ef4": "A trilha tem 12 partes iguais, não 24."
                       },
                       "explanation": "O percurso inteiro corresponde ao denominador; subtraímos do total as partes já percorridas."
                     },
@@ -7657,37 +7656,36 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Organize uma verificação de resposta para esta ideia: organize um método para calcular uma fração de uma quantidade.",
+                    "prompt": "Zappy achou que 3/5 de 40 são 24. Ponha em ordem os passos para conferir a conta dele.",
                     "hints": [
-                      "Descubra qual passo define o objetivo antes da execução.",
-                      "Coloque a representação antes do cálculo e a conferência depois dele.",
-                      "A ordem completa é: Retomar a pergunta e a unidade esperada → Refazer a representação ou relação usada → Recalcular e testar um limite ou caso simples → Comparar com a resposta e corrigir a etapa divergente."
+                      "Pense no que cada passo precisa ter pronto antes de começar.",
+                      "Antes de juntar 3 partes, você precisa saber quanto vale uma. Como descobrir?"
                     ],
                     "kind": "ordering",
                     "config": {
                       "steps": [
                         {
                           "id": "solve",
-                          "label": "Recalcular e testar um limite ou caso simples"
+                          "label": "Juntar 3 partes: 3 × 8 = 24"
                         },
                         {
                           "id": "verify",
-                          "label": "Comparar com a resposta e corrigir a etapa divergente"
+                          "label": "Comparar com o 24 de Zappy"
                         },
                         {
                           "id": "understand",
-                          "label": "Retomar a pergunta e a unidade esperada"
+                          "label": "Dividir 40 em 5 partes iguais"
                         },
                         {
                           "id": "represent",
-                          "label": "Refazer a representação ou relação usada"
+                          "label": "Ver que cada parte vale 8"
                         }
                       ]
                     },
                     "solution": {
                       "mode": "exact",
                       "order": ["understand", "represent", "solve", "verify"],
-                      "explanation": "Verificar é repetir a relação com atenção à unidade e testar se a resposta respeita limites simples."
+                      "explanation": "40 ÷ 5 = 8. Três partes valem 3 × 8 = 24. A conta de Zappy está certa."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -11823,8 +11821,8 @@
                     "solution": {
                       "answerId": "opcao-271b6b23a732ec75fb957177",
                       "feedbackByChoiceId": {
-                        "opcao-85fcef5fa3161dedc491eca2": "Essa alternativa troca a relação pedida por outra. Para negar uma afirmação universal, basta afirmar a existência de pelo menos um contraexemplo.",
-                        "opcao-0eb4a5664e332fc3e81ceecd": "Essa alternativa usa apenas parte dos dados. Para negar uma afirmação universal, basta afirmar a existência de pelo menos um contraexemplo."
+                        "opcao-85fcef5fa3161dedc491eca2": "“Alguns acenderam” pode ser verdade mesmo com todos acesos.",
+                        "opcao-0eb4a5664e332fc3e81ceecd": "Para a frase ser falsa, basta um robô apagado. Não precisa ser nenhum aceso."
                       },
                       "explanation": "Para negar uma afirmação universal, basta afirmar a existência de pelo menos um contraexemplo."
                     },
@@ -11882,8 +11880,8 @@
                     "solution": {
                       "answerId": "opcao-63fd657ecdbcf9ef3914c8c5",
                       "feedbackByChoiceId": {
-                        "opcao-96f40616784dfeb3ee0e4f6d": "Essa alternativa troca a relação pedida por outra. A condição foi confirmada, portanto aplicamos a consequência declarada sem inverter a frase.",
-                        "opcao-e2eae856b6214282d576e7c2": "Essa alternativa usa apenas parte dos dados. A condição foi confirmada, portanto aplicamos a consequência declarada sem inverter a frase."
+                        "opcao-96f40616784dfeb3ee0e4f6d": "Isso vira a frase ao contrário. Uma chave de outra cor também pode abrir a porta 2.",
+                        "opcao-e2eae856b6214282d576e7c2": "Leia de novo o que vem depois do “então”."
                       },
                       "explanation": "A condição foi confirmada, portanto aplicamos a consequência declarada sem inverter a frase."
                     },
@@ -11941,8 +11939,8 @@
                     "solution": {
                       "answerId": "opcao-b37942a8804c7e6b467493ad",
                       "feedbackByChoiceId": {
-                        "opcao-d43bd87f18fc69c2a875b5c0": "Essa alternativa usa apenas parte dos dados. Confirmar a consequência não autoriza concluir a condição; precisamos considerar contraexemplos.",
-                        "opcao-c88080e093d7ecdd6931e721": "Essa alternativa troca a relação pedida por outra. Confirmar a consequência não autoriza concluir a condição; precisamos considerar contraexemplos."
+                        "opcao-d43bd87f18fc69c2a875b5c0": "Teste o 6: é par e não é múltiplo de 4.",
+                        "opcao-c88080e093d7ecdd6931e721": "Teste o 8: é par e é múltiplo de 4."
                       },
                       "explanation": "Confirmar a consequência não autoriza concluir a condição; precisamos considerar contraexemplos."
                     },
@@ -11974,7 +11972,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Ana escolheu uma caixa entre vermelha, azul e verde. Não escolheu a vermelha. Uma pista elimina também a verde. Qual caixa sobrou?",
+                    "prompt": "Debinha escolheu uma caixa entre vermelha, azul e verde. Não escolheu a vermelha. Uma pista elimina também a verde. Qual caixa sobrou?",
                     "hints": [
                       "Separe os dados da pergunta antes de calcular.",
                       "Procure a relação central desta família: eliminacao.",
@@ -12000,8 +11998,8 @@
                     "solution": {
                       "answerId": "opcao-a4bd1d3a69aa0ea6ffb1298c",
                       "feedbackByChoiceId": {
-                        "opcao-7aa74dfe688117908c7ddcd0": "Essa alternativa usa apenas parte dos dados. Listamos as possibilidades e riscamos somente as que contradizem cada pista.",
-                        "opcao-ec061fafb777f2943027f2de": "Essa alternativa troca a relação pedida por outra. Listamos as possibilidades e riscamos somente as que contradizem cada pista."
+                        "opcao-7aa74dfe688117908c7ddcd0": "Debinha não escolheu a vermelha.",
+                        "opcao-ec061fafb777f2943027f2de": "A pista elimina a verde."
                       },
                       "explanation": "Listamos as possibilidades e riscamos somente as que contradizem cada pista."
                     },
@@ -12033,11 +12031,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Duas placas dizem: A: “O prêmio está na caixa 1”. B: “O prêmio não está na caixa 1”. Quantas dessas frases podem ser verdadeiras ao mesmo tempo?",
+                    "prompt": "O prêmio está em uma das caixas. Placa A: “O prêmio está na caixa 1”. Placa B: “O prêmio não está na caixa 1”. Quantas dessas placas dizem a verdade?",
                     "hints": [
-                      "Separe os dados da pergunta antes de calcular.",
-                      "Procure a relação central desta família: contradicao.",
-                      "Confira cada etapa: As duas afirmações são negações exatas; uma é verdadeira e a outra é falsa."
+                      "Suponha que o prêmio está na caixa 1. Depois suponha que está em outra.",
+                      "Mude o prêmio de lugar no quadro. Em cada caso, quais placas dizem a verdade?"
                     ],
                     "kind": "choice",
                     "config": {
@@ -12058,11 +12055,11 @@
                     },
                     "solution": {
                       "answerId": "opcao-6b86b273ff34fce19d6b804e",
+                      "explanation": "Uma placa diz o contrário da outra. Se o prêmio está na caixa 1, só a placa A diz a verdade. Se não está, só a placa B diz a verdade.",
                       "feedbackByChoiceId": {
-                        "opcao-d4735e3a265e16eee03f5971": "Essa alternativa troca a relação pedida por outra. As duas afirmações são negações exatas; uma é verdadeira e a outra é falsa.",
-                        "opcao-5feceb66ffc86f38d952786c": "Essa alternativa usa apenas parte dos dados. As duas afirmações são negações exatas; uma é verdadeira e a outra é falsa."
-                      },
-                      "explanation": "As duas afirmações são negações exatas; uma é verdadeira e a outra é falsa."
+                        "opcao-d4735e3a265e16eee03f5971": "O prêmio não pode estar e não estar na caixa 1.",
+                        "opcao-5feceb66ffc86f38d952786c": "Se a placa A mente, o prêmio não está na caixa 1. Então a placa B diz o quê?"
+                      }
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -12118,8 +12115,8 @@
                     "solution": {
                       "answerId": "opcao-19581e27de7ced00ff1ce50b",
                       "feedbackByChoiceId": {
-                        "opcao-7902699be42c8a8e46fbbb45": "Essa alternativa usa apenas parte dos dados. Um contraexemplo precisa satisfazer a condição inicial e tornar falsa a conclusão: deve ser ímpar e composto.",
-                        "opcao-d4735e3a265e16eee03f5971": "Essa alternativa troca a relação pedida por outra. Um contraexemplo precisa satisfazer a condição inicial e tornar falsa a conclusão: deve ser ímpar e composto."
+                        "opcao-7902699be42c8a8e46fbbb45": "7 é ímpar e é primo: ele obedece à frase.",
+                        "opcao-d4735e3a265e16eee03f5971": "2 é par. A frase fala só dos ímpares."
                       },
                       "explanation": "Um contraexemplo precisa satisfazer a condição inicial e tornar falsa a conclusão: deve ser ímpar e composto."
                     },
@@ -12255,26 +12252,25 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Organize a resolução de um problema de pistas.",
+                    "prompt": "Um problema dá três pistas. Ponha em ordem os passos para resolver.",
                     "hints": [
-                      "Descubra qual passo define o objetivo antes da execução.",
-                      "Coloque a representação antes do cálculo e a conferência depois dele.",
-                      "A ordem completa é: Listar todas as possibilidades → Traduzir cada pista sem acrescentar suposições → Eliminar casos contraditórios → Conferir que a possibilidade restante atende a todas as pistas."
+                      "Dois passos podem trocar de lugar entre si. Os outros precisam deles prontos.",
+                      "Para riscar uma possibilidade, você precisa de duas coisas prontas. Quais?"
                     ],
                     "kind": "ordering",
                     "config": {
                       "steps": [
                         {
                           "id": "represent",
-                          "label": "Traduzir cada pista sem acrescentar suposições"
+                          "label": "Entender o que cada pista diz"
                         },
                         {
                           "id": "solve",
-                          "label": "Eliminar casos contraditórios"
+                          "label": "Riscar as que quebram uma pista"
                         },
                         {
                           "id": "verify",
-                          "label": "Conferir que a possibilidade restante atende a todas as pistas"
+                          "label": "Conferir a que sobrou com todas as pistas"
                         },
                         {
                           "id": "understand",
@@ -12283,9 +12279,13 @@
                       ]
                     },
                     "solution": {
-                      "mode": "exact",
-                      "order": ["understand", "represent", "solve", "verify"],
-                      "explanation": "Cada eliminação precisa ser justificada por uma pista e a solução deve satisfazer o conjunto inteiro."
+                      "mode": "precedence",
+                      "constraints": [
+                        ["understand", "solve"],
+                        ["represent", "solve"],
+                        ["solve", "verify"]
+                      ],
+                      "explanation": "Primeiro, entenda as pistas e liste as possibilidades. Esses dois passos podem trocar de lugar. Depois risque as que não servem e confira a que sobrou."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -12416,8 +12416,8 @@
                     "solution": {
                       "answerId": "opcao-271b6b23a732ec75fb957177",
                       "feedbackByChoiceId": {
-                        "opcao-85fcef5fa3161dedc491eca2": "Essa alternativa troca a relação pedida por outra. Para negar uma afirmação universal, basta afirmar a existência de pelo menos um contraexemplo.",
-                        "opcao-0eb4a5664e332fc3e81ceecd": "Essa alternativa usa apenas parte dos dados. Para negar uma afirmação universal, basta afirmar a existência de pelo menos um contraexemplo."
+                        "opcao-85fcef5fa3161dedc491eca2": "“Alguns acenderam” pode ser verdade mesmo com todos acesos.",
+                        "opcao-0eb4a5664e332fc3e81ceecd": "Para a frase ser falsa, basta um robô apagado. Não precisa ser nenhum aceso."
                       },
                       "explanation": "Para negar uma afirmação universal, basta afirmar a existência de pelo menos um contraexemplo."
                     },
@@ -12475,8 +12475,8 @@
                     "solution": {
                       "answerId": "opcao-63fd657ecdbcf9ef3914c8c5",
                       "feedbackByChoiceId": {
-                        "opcao-96f40616784dfeb3ee0e4f6d": "Essa alternativa troca a relação pedida por outra. A condição foi confirmada, portanto aplicamos a consequência declarada sem inverter a frase.",
-                        "opcao-e2eae856b6214282d576e7c2": "Essa alternativa usa apenas parte dos dados. A condição foi confirmada, portanto aplicamos a consequência declarada sem inverter a frase."
+                        "opcao-96f40616784dfeb3ee0e4f6d": "Isso vira a frase ao contrário. Uma chave de outra cor também pode abrir a porta 2.",
+                        "opcao-e2eae856b6214282d576e7c2": "Leia de novo o que vem depois do “então”."
                       },
                       "explanation": "A condição foi confirmada, portanto aplicamos a consequência declarada sem inverter a frase."
                     },
@@ -12534,8 +12534,8 @@
                     "solution": {
                       "answerId": "opcao-b37942a8804c7e6b467493ad",
                       "feedbackByChoiceId": {
-                        "opcao-d43bd87f18fc69c2a875b5c0": "Essa alternativa usa apenas parte dos dados. Confirmar a consequência não autoriza concluir a condição; precisamos considerar contraexemplos.",
-                        "opcao-c88080e093d7ecdd6931e721": "Essa alternativa troca a relação pedida por outra. Confirmar a consequência não autoriza concluir a condição; precisamos considerar contraexemplos."
+                        "opcao-d43bd87f18fc69c2a875b5c0": "Teste o 6: é par e não é múltiplo de 4.",
+                        "opcao-c88080e093d7ecdd6931e721": "Teste o 8: é par e é múltiplo de 4."
                       },
                       "explanation": "Confirmar a consequência não autoriza concluir a condição; precisamos considerar contraexemplos."
                     },
@@ -12567,7 +12567,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Ana escolheu uma caixa entre vermelha, azul e verde. Não escolheu a vermelha. Uma pista elimina também a verde. Qual caixa sobrou?",
+                    "prompt": "Debinha escolheu uma caixa entre vermelha, azul e verde. Não escolheu a vermelha. Uma pista elimina também a verde. Qual caixa sobrou?",
                     "hints": [
                       "Separe os dados da pergunta antes de calcular.",
                       "Procure a relação central desta família: eliminacao.",
@@ -12593,8 +12593,8 @@
                     "solution": {
                       "answerId": "opcao-a4bd1d3a69aa0ea6ffb1298c",
                       "feedbackByChoiceId": {
-                        "opcao-7aa74dfe688117908c7ddcd0": "Essa alternativa usa apenas parte dos dados. Listamos as possibilidades e riscamos somente as que contradizem cada pista.",
-                        "opcao-ec061fafb777f2943027f2de": "Essa alternativa troca a relação pedida por outra. Listamos as possibilidades e riscamos somente as que contradizem cada pista."
+                        "opcao-7aa74dfe688117908c7ddcd0": "Debinha não escolheu a vermelha.",
+                        "opcao-ec061fafb777f2943027f2de": "A pista elimina a verde."
                       },
                       "explanation": "Listamos as possibilidades e riscamos somente as que contradizem cada pista."
                     },
@@ -12626,11 +12626,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Duas placas dizem: A: “O prêmio está na caixa 1”. B: “O prêmio não está na caixa 1”. Quantas dessas frases podem ser verdadeiras ao mesmo tempo?",
+                    "prompt": "O prêmio está em uma das caixas. Placa A: “O prêmio está na caixa 1”. Placa B: “O prêmio não está na caixa 1”. Quantas dessas placas dizem a verdade?",
                     "hints": [
-                      "Separe os dados da pergunta antes de calcular.",
-                      "Procure a relação central desta família: contradicao.",
-                      "Confira cada etapa: As duas afirmações são negações exatas; uma é verdadeira e a outra é falsa."
+                      "Suponha que o prêmio está na caixa 1. Depois suponha que está em outra.",
+                      "Mude o prêmio de lugar no quadro. Em cada caso, quais placas dizem a verdade?"
                     ],
                     "kind": "choice",
                     "config": {
@@ -12651,11 +12650,11 @@
                     },
                     "solution": {
                       "answerId": "opcao-6b86b273ff34fce19d6b804e",
+                      "explanation": "Uma placa diz o contrário da outra. Se o prêmio está na caixa 1, só a placa A diz a verdade. Se não está, só a placa B diz a verdade.",
                       "feedbackByChoiceId": {
-                        "opcao-d4735e3a265e16eee03f5971": "Essa alternativa troca a relação pedida por outra. As duas afirmações são negações exatas; uma é verdadeira e a outra é falsa.",
-                        "opcao-5feceb66ffc86f38d952786c": "Essa alternativa usa apenas parte dos dados. As duas afirmações são negações exatas; uma é verdadeira e a outra é falsa."
-                      },
-                      "explanation": "As duas afirmações são negações exatas; uma é verdadeira e a outra é falsa."
+                        "opcao-d4735e3a265e16eee03f5971": "O prêmio não pode estar e não estar na caixa 1.",
+                        "opcao-5feceb66ffc86f38d952786c": "Se a placa A mente, o prêmio não está na caixa 1. Então a placa B diz o quê?"
+                      }
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -12711,8 +12710,8 @@
                     "solution": {
                       "answerId": "opcao-19581e27de7ced00ff1ce50b",
                       "feedbackByChoiceId": {
-                        "opcao-7902699be42c8a8e46fbbb45": "Essa alternativa usa apenas parte dos dados. Um contraexemplo precisa satisfazer a condição inicial e tornar falsa a conclusão: deve ser ímpar e composto.",
-                        "opcao-d4735e3a265e16eee03f5971": "Essa alternativa troca a relação pedida por outra. Um contraexemplo precisa satisfazer a condição inicial e tornar falsa a conclusão: deve ser ímpar e composto."
+                        "opcao-7902699be42c8a8e46fbbb45": "7 é ímpar e é primo: ele obedece à frase.",
+                        "opcao-d4735e3a265e16eee03f5971": "2 é par. A frase fala só dos ímpares."
                       },
                       "explanation": "Um contraexemplo precisa satisfazer a condição inicial e tornar falsa a conclusão: deve ser ímpar e composto."
                     },
@@ -12848,26 +12847,25 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Organize a resolução de um problema de pistas.",
+                    "prompt": "Um problema dá três pistas. Ponha em ordem os passos para resolver.",
                     "hints": [
-                      "Descubra qual passo define o objetivo antes da execução.",
-                      "Coloque a representação antes do cálculo e a conferência depois dele.",
-                      "A ordem completa é: Listar todas as possibilidades → Traduzir cada pista sem acrescentar suposições → Eliminar casos contraditórios → Conferir que a possibilidade restante atende a todas as pistas."
+                      "Dois passos podem trocar de lugar entre si. Os outros precisam deles prontos.",
+                      "Para riscar uma possibilidade, você precisa de duas coisas prontas. Quais?"
                     ],
                     "kind": "ordering",
                     "config": {
                       "steps": [
                         {
                           "id": "represent",
-                          "label": "Traduzir cada pista sem acrescentar suposições"
+                          "label": "Entender o que cada pista diz"
                         },
                         {
                           "id": "solve",
-                          "label": "Eliminar casos contraditórios"
+                          "label": "Riscar as que quebram uma pista"
                         },
                         {
                           "id": "verify",
-                          "label": "Conferir que a possibilidade restante atende a todas as pistas"
+                          "label": "Conferir a que sobrou com todas as pistas"
                         },
                         {
                           "id": "understand",
@@ -12876,9 +12874,13 @@
                       ]
                     },
                     "solution": {
-                      "mode": "exact",
-                      "order": ["understand", "represent", "solve", "verify"],
-                      "explanation": "Cada eliminação precisa ser justificada por uma pista e a solução deve satisfazer o conjunto inteiro."
+                      "mode": "precedence",
+                      "constraints": [
+                        ["understand", "solve"],
+                        ["represent", "solve"],
+                        ["solve", "verify"]
+                      ],
+                      "explanation": "Primeiro, entenda as pistas e liste as possibilidades. Esses dois passos podem trocar de lugar. Depois risque as que não servem e confira a que sobrou."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -13136,8 +13138,8 @@
                     "solution": {
                       "answerId": "opcao-dce389f6e698b8929244a9ab",
                       "feedbackByChoiceId": {
-                        "opcao-ee3c2dc94c9547fd1bac05ed": "Esta alternativa não corresponde às condições da pergunta. Lume satisfaz a condição da regra, então recebe sua conclusão.",
-                        "opcao-cf81b22a70de45d1115b50cc": "Confira esta alternativa usando a relação pedida. Lume satisfaz a condição da regra, então recebe sua conclusão."
+                        "opcao-ee3c2dc94c9547fd1bac05ed": "A regra diz que todo robô azul tem antena. Lume é de que cor?",
+                        "opcao-cf81b22a70de45d1115b50cc": "A regra vale para todos os robôs azuis. Lume entra nessa regra?"
                       },
                       "explanation": "Lume satisfaz a condição da regra, então recebe sua conclusão."
                     },
@@ -13195,8 +13197,8 @@
                     "solution": {
                       "answerId": "opcao-53c62695457887cb6292e976",
                       "feedbackByChoiceId": {
-                        "opcao-d77273a97cbb97a7406a4311": "Esta alternativa não corresponde às condições da pergunta. Basta existir uma caixa não vazia para a frase universal ser falsa.",
-                        "opcao-005ff05887f78037f5eb5fb3": "Confira esta alternativa usando a relação pedida. Basta existir uma caixa não vazia para a frase universal ser falsa."
+                        "opcao-d77273a97cbb97a7406a4311": "Para a frase ser falsa, basta uma caixa com algo dentro. Não precisam ser todas.",
+                        "opcao-005ff05887f78037f5eb5fb3": "Isso é verdade mesmo quando todas estão vazias. Procure a frase que não combina com a primeira."
                       },
                       "explanation": "Basta existir uma caixa não vazia para a frase universal ser falsa."
                     },
@@ -13254,8 +13256,8 @@
                     "solution": {
                       "answerId": "opcao-6b51d431df5d7f141cbececc",
                       "feedbackByChoiceId": {
-                        "opcao-19581e27de7ced00ff1ce50b": "Esta alternativa não corresponde às condições da pergunta. 12 é múltiplo de 3 e é par.",
-                        "opcao-e629fa6598d732768f7c726b": "Confira esta alternativa usando a relação pedida. 12 é múltiplo de 3 e é par."
+                        "opcao-19581e27de7ced00ff1ce50b": "9 é múltiplo de 3 e é ímpar. Ele obedece à frase.",
+                        "opcao-e629fa6598d732768f7c726b": "15 é múltiplo de 3 e é ímpar. Ele obedece à frase."
                       },
                       "explanation": "12 é múltiplo de 3 e é par."
                     },
@@ -13340,8 +13342,8 @@
                     "solution": {
                       "answerId": "opcao-dce389f6e698b8929244a9ab",
                       "feedbackByChoiceId": {
-                        "opcao-ee3c2dc94c9547fd1bac05ed": "Esta alternativa não corresponde às condições da pergunta. Lume satisfaz a condição da regra, então recebe sua conclusão.",
-                        "opcao-cf81b22a70de45d1115b50cc": "Confira esta alternativa usando a relação pedida. Lume satisfaz a condição da regra, então recebe sua conclusão."
+                        "opcao-ee3c2dc94c9547fd1bac05ed": "A regra diz que todo robô azul tem antena. Lume é de que cor?",
+                        "opcao-cf81b22a70de45d1115b50cc": "A regra vale para todos os robôs azuis. Lume entra nessa regra?"
                       },
                       "explanation": "Lume satisfaz a condição da regra, então recebe sua conclusão."
                     },
@@ -13399,8 +13401,8 @@
                     "solution": {
                       "answerId": "opcao-53c62695457887cb6292e976",
                       "feedbackByChoiceId": {
-                        "opcao-d77273a97cbb97a7406a4311": "Esta alternativa não corresponde às condições da pergunta. Basta existir uma caixa não vazia para a frase universal ser falsa.",
-                        "opcao-005ff05887f78037f5eb5fb3": "Confira esta alternativa usando a relação pedida. Basta existir uma caixa não vazia para a frase universal ser falsa."
+                        "opcao-d77273a97cbb97a7406a4311": "Para a frase ser falsa, basta uma caixa com algo dentro. Não precisam ser todas.",
+                        "opcao-005ff05887f78037f5eb5fb3": "Isso é verdade mesmo quando todas estão vazias. Procure a frase que não combina com a primeira."
                       },
                       "explanation": "Basta existir uma caixa não vazia para a frase universal ser falsa."
                     },
@@ -13458,8 +13460,8 @@
                     "solution": {
                       "answerId": "opcao-6b51d431df5d7f141cbececc",
                       "feedbackByChoiceId": {
-                        "opcao-19581e27de7ced00ff1ce50b": "Esta alternativa não corresponde às condições da pergunta. 12 é múltiplo de 3 e é par.",
-                        "opcao-e629fa6598d732768f7c726b": "Confira esta alternativa usando a relação pedida. 12 é múltiplo de 3 e é par."
+                        "opcao-19581e27de7ced00ff1ce50b": "9 é múltiplo de 3 e é ímpar. Ele obedece à frase.",
+                        "opcao-e629fa6598d732768f7c726b": "15 é múltiplo de 3 e é ímpar. Ele obedece à frase."
                       },
                       "explanation": "12 é múltiplo de 3 e é par."
                     },
@@ -13645,7 +13647,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Todo ingresso dourado dá acesso ao jardim. Lia entrou no jardim. Isso garante que seu ingresso era dourado?",
+                    "prompt": "Todo ingresso dourado dá acesso ao jardim. Debinha entrou no jardim. Isso garante que seu ingresso era dourado?",
                     "hints": [
                       "Uma regra de mão única não pode ser invertida sem justificativa.",
                       "Use apenas o sentido declarado pela regra.",
@@ -13671,8 +13673,8 @@
                     "solution": {
                       "answerId": "opcao-9bc947e58b62b2fef2954dc2",
                       "feedbackByChoiceId": {
-                        "opcao-6f6a05c5ca3ee5c85a2546eb": "Confira esta alternativa usando a relação pedida. A regra garante acesso para dourados, mas não exclui outros acessos.",
-                        "opcao-9313455e45aa22430a92fddb": "Esta alternativa não corresponde às condições da pergunta. A regra garante acesso para dourados, mas não exclui outros acessos."
+                        "opcao-6f6a05c5ca3ee5c85a2546eb": "As pistas não falam de ingresso prateado.",
+                        "opcao-9313455e45aa22430a92fddb": "A regra diz que o dourado abre o jardim. Ela não diz que só o dourado abre."
                       },
                       "explanation": "A regra garante acesso para dourados, mas não exclui outros acessos."
                     },
@@ -13730,8 +13732,8 @@
                     "solution": {
                       "answerId": "opcao-a9d0a63c3c980e52cd577e8e",
                       "feedbackByChoiceId": {
-                        "opcao-b458dbb79a238ab66cfe3f98": "Confira esta alternativa usando a relação pedida. A existência só é falsa se não houver porta aberta.",
-                        "opcao-d9cb32df9dd24f2d86cd96f4": "Esta alternativa não corresponde às condições da pergunta. A existência só é falsa se não houver porta aberta."
+                        "opcao-b458dbb79a238ab66cfe3f98": "Pode haver uma porta fechada e outra aberta. A primeira frase continuaria verdadeira.",
+                        "opcao-d9cb32df9dd24f2d86cd96f4": "Se todas estão abertas, existe porta aberta. A primeira frase continuaria verdadeira."
                       },
                       "explanation": "A existência só é falsa se não houver porta aberta."
                     },
@@ -13789,8 +13791,8 @@
                     "solution": {
                       "answerId": "opcao-a313235e440d1fd028568777",
                       "feedbackByChoiceId": {
-                        "opcao-097ba041cece796f91587f4e": "Esta alternativa não corresponde às condições da pergunta. 2 e 7 são primos e somam 9, que é ímpar.",
-                        "opcao-597f5dbffed8b4bd1c90d298": "Confira esta alternativa usando a relação pedida. 2 e 7 são primos e somam 9, que é ímpar."
+                        "opcao-097ba041cece796f91587f4e": "3 + 5 = 8, que é par. Esse par obedece à frase.",
+                        "opcao-597f5dbffed8b4bd1c90d298": "5 + 11 = 16, que é par. Esse par obedece à frase."
                       },
                       "explanation": "2 e 7 são primos e somam 9, que é ímpar."
                     },
@@ -13849,7 +13851,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Todo ingresso dourado dá acesso ao jardim. Lia entrou no jardim. Isso garante que seu ingresso era dourado?",
+                    "prompt": "Todo ingresso dourado dá acesso ao jardim. Debinha entrou no jardim. Isso garante que seu ingresso era dourado?",
                     "hints": [
                       "Uma regra de mão única não pode ser invertida sem justificativa.",
                       "Use apenas o sentido declarado pela regra.",
@@ -13875,8 +13877,8 @@
                     "solution": {
                       "answerId": "opcao-9bc947e58b62b2fef2954dc2",
                       "feedbackByChoiceId": {
-                        "opcao-6f6a05c5ca3ee5c85a2546eb": "Confira esta alternativa usando a relação pedida. A regra garante acesso para dourados, mas não exclui outros acessos.",
-                        "opcao-9313455e45aa22430a92fddb": "Esta alternativa não corresponde às condições da pergunta. A regra garante acesso para dourados, mas não exclui outros acessos."
+                        "opcao-6f6a05c5ca3ee5c85a2546eb": "As pistas não falam de ingresso prateado.",
+                        "opcao-9313455e45aa22430a92fddb": "A regra diz que o dourado abre o jardim. Ela não diz que só o dourado abre."
                       },
                       "explanation": "A regra garante acesso para dourados, mas não exclui outros acessos."
                     },
@@ -13934,8 +13936,8 @@
                     "solution": {
                       "answerId": "opcao-a9d0a63c3c980e52cd577e8e",
                       "feedbackByChoiceId": {
-                        "opcao-b458dbb79a238ab66cfe3f98": "Confira esta alternativa usando a relação pedida. A existência só é falsa se não houver porta aberta.",
-                        "opcao-d9cb32df9dd24f2d86cd96f4": "Esta alternativa não corresponde às condições da pergunta. A existência só é falsa se não houver porta aberta."
+                        "opcao-b458dbb79a238ab66cfe3f98": "Pode haver uma porta fechada e outra aberta. A primeira frase continuaria verdadeira.",
+                        "opcao-d9cb32df9dd24f2d86cd96f4": "Se todas estão abertas, existe porta aberta. A primeira frase continuaria verdadeira."
                       },
                       "explanation": "A existência só é falsa se não houver porta aberta."
                     },
@@ -13993,8 +13995,8 @@
                     "solution": {
                       "answerId": "opcao-a313235e440d1fd028568777",
                       "feedbackByChoiceId": {
-                        "opcao-097ba041cece796f91587f4e": "Esta alternativa não corresponde às condições da pergunta. 2 e 7 são primos e somam 9, que é ímpar.",
-                        "opcao-597f5dbffed8b4bd1c90d298": "Confira esta alternativa usando a relação pedida. 2 e 7 são primos e somam 9, que é ímpar."
+                        "opcao-097ba041cece796f91587f4e": "3 + 5 = 8, que é par. Esse par obedece à frase.",
+                        "opcao-597f5dbffed8b4bd1c90d298": "5 + 11 = 16, que é par. Esse par obedece à frase."
                       },
                       "explanation": "2 e 7 são primos e somam 9, que é ímpar."
                     },
@@ -15179,8 +15181,8 @@
                     "solution": {
                       "answerId": "opcao-f5ca38f748a1d6eaf726b8a4",
                       "feedbackByChoiceId": {
-                        "opcao-c2356069e9d1e79ca9243781": "Essa alternativa usa apenas parte dos dados. O perímetro soma os quatro lados: duas larguras e duas alturas.",
-                        "opcao-4a44dc15364204a80fe80e90": "Essa alternativa troca a relação pedida por outra. O perímetro soma os quatro lados: duas larguras e duas alturas."
+                        "opcao-c2356069e9d1e79ca9243781": "24 é a área (6 × 4). A cerca fica em volta.",
+                        "opcao-4a44dc15364204a80fe80e90": "10 soma só dois lados. Faltam os outros dois."
                       },
                       "explanation": "O perímetro soma os quatro lados: duas larguras e duas alturas."
                     },
@@ -15238,8 +15240,8 @@
                     "solution": {
                       "answerId": "opcao-d59eced1ded07f84c145592f",
                       "feedbackByChoiceId": {
-                        "opcao-3fdba35f04dc8c462986c992": "Essa alternativa troca a relação pedida por outra. A área conta todas as células: fileiras multiplicadas por colunas.",
-                        "opcao-5f9c4ab08cac7457e9111a30": "Essa alternativa usa apenas parte dos dados. A área conta todas as células: fileiras multiplicadas por colunas."
+                        "opcao-3fdba35f04dc8c462986c992": "13 é 8 + 5. Mas cada uma das 8 fileiras tem 5 quadrados.",
+                        "opcao-5f9c4ab08cac7457e9111a30": "26 é a volta do painel (8 + 5 + 8 + 5). Quantos quadrados há dentro?"
                       },
                       "explanation": "A área conta todas as células: fileiras multiplicadas por colunas."
                     },
@@ -15297,8 +15299,8 @@
                     "solution": {
                       "answerId": "opcao-71ee45a3c0db9a9865f7313d",
                       "feedbackByChoiceId": {
-                        "opcao-d59eced1ded07f84c145592f": "Essa alternativa troca a relação pedida por outra. Calculamos a área da placa inteira e retiramos apenas a área do recorte.",
-                        "opcao-98010bd9270f9b100b6214a2": "Essa alternativa usa apenas parte dos dados. Calculamos a área da placa inteira e retiramos apenas a área do recorte."
+                        "opcao-d59eced1ded07f84c145592f": "Confira o recorte: 2 por 2 são quantos quadrados?",
+                        "opcao-98010bd9270f9b100b6214a2": "48 é a placa inteira, ainda sem tirar o recorte."
                       },
                       "explanation": "Calculamos a área da placa inteira e retiramos apenas a área do recorte."
                     },
@@ -15356,8 +15358,8 @@
                     "solution": {
                       "answerId": "opcao-1b8724a79daa06efa115e411",
                       "feedbackByChoiceId": {
-                        "opcao-a2e837540e94123bd5e597a0": "Essa alternativa troca a relação pedida por outra. Para lados a e b, o perímetro é 2(a + b).",
-                        "opcao-963f6fde9bb67d7e68e63372": "Essa alternativa usa apenas parte dos dados. Para lados a e b, o perímetro é 2(a + b)."
+                        "opcao-a2e837540e94123bd5e597a0": "6 + 8 = 14, e o dobro é 28.",
+                        "opcao-963f6fde9bb67d7e68e63372": "4 + 7 = 11, e o dobro é 22."
                       },
                       "explanation": "Para lados a e b, o perímetro é 2(a + b)."
                     },
@@ -15415,8 +15417,8 @@
                     "solution": {
                       "answerId": "opcao-6af1f692e9496c6d0b668316",
                       "feedbackByChoiceId": {
-                        "opcao-8350242b2df439d296a664c7": "Essa alternativa troca a relação pedida por outra. Cada metro tem 100 centímetros, então multiplicamos por 100.",
-                        "opcao-c2356069e9d1e79ca9243781": "Essa alternativa usa apenas parte dos dados. Cada metro tem 100 centímetros, então multiplicamos por 100."
+                        "opcao-8350242b2df439d296a664c7": "Você multiplicou por 1.000. Um metro tem quantos centímetros?",
+                        "opcao-c2356069e9d1e79ca9243781": "Você multiplicou por 10. Um metro tem quantos centímetros?"
                       },
                       "explanation": "Cada metro tem 100 centímetros, então multiplicamos por 100."
                     },
@@ -15474,8 +15476,8 @@
                     "solution": {
                       "answerId": "opcao-8527a891e224136950ff32ca",
                       "feedbackByChoiceId": {
-                        "opcao-59e19706d51d39f66711c265": "Essa alternativa troca a relação pedida por outra. Multiplicamos a quantidade de segmentos pelo comprimento real de cada um.",
-                        "opcao-19581e27de7ced00ff1ce50b": "Essa alternativa usa apenas parte dos dados. Multiplicamos a quantidade de segmentos pelo comprimento real de cada um."
+                        "opcao-59e19706d51d39f66711c265": "28 usa 4 m em cada lado. Cada lado vale 2 m.",
+                        "opcao-19581e27de7ced00ff1ce50b": "9 é 7 + 2. Mas são 7 lados, e cada um vale 2 m."
                       },
                       "explanation": "Multiplicamos a quantidade de segmentos pelo comprimento real de cada um."
                     },
@@ -15780,8 +15782,8 @@
                     "solution": {
                       "answerId": "opcao-f5ca38f748a1d6eaf726b8a4",
                       "feedbackByChoiceId": {
-                        "opcao-c2356069e9d1e79ca9243781": "Essa alternativa usa apenas parte dos dados. O perímetro soma os quatro lados: duas larguras e duas alturas.",
-                        "opcao-4a44dc15364204a80fe80e90": "Essa alternativa troca a relação pedida por outra. O perímetro soma os quatro lados: duas larguras e duas alturas."
+                        "opcao-c2356069e9d1e79ca9243781": "24 é a área (6 × 4). A cerca fica em volta.",
+                        "opcao-4a44dc15364204a80fe80e90": "10 soma só dois lados. Faltam os outros dois."
                       },
                       "explanation": "O perímetro soma os quatro lados: duas larguras e duas alturas."
                     },
@@ -15839,8 +15841,8 @@
                     "solution": {
                       "answerId": "opcao-d59eced1ded07f84c145592f",
                       "feedbackByChoiceId": {
-                        "opcao-3fdba35f04dc8c462986c992": "Essa alternativa troca a relação pedida por outra. A área conta todas as células: fileiras multiplicadas por colunas.",
-                        "opcao-5f9c4ab08cac7457e9111a30": "Essa alternativa usa apenas parte dos dados. A área conta todas as células: fileiras multiplicadas por colunas."
+                        "opcao-3fdba35f04dc8c462986c992": "13 é 8 + 5. Mas cada uma das 8 fileiras tem 5 quadrados.",
+                        "opcao-5f9c4ab08cac7457e9111a30": "26 é a volta do painel (8 + 5 + 8 + 5). Quantos quadrados há dentro?"
                       },
                       "explanation": "A área conta todas as células: fileiras multiplicadas por colunas."
                     },
@@ -15898,8 +15900,8 @@
                     "solution": {
                       "answerId": "opcao-71ee45a3c0db9a9865f7313d",
                       "feedbackByChoiceId": {
-                        "opcao-d59eced1ded07f84c145592f": "Essa alternativa troca a relação pedida por outra. Calculamos a área da placa inteira e retiramos apenas a área do recorte.",
-                        "opcao-98010bd9270f9b100b6214a2": "Essa alternativa usa apenas parte dos dados. Calculamos a área da placa inteira e retiramos apenas a área do recorte."
+                        "opcao-d59eced1ded07f84c145592f": "Confira o recorte: 2 por 2 são quantos quadrados?",
+                        "opcao-98010bd9270f9b100b6214a2": "48 é a placa inteira, ainda sem tirar o recorte."
                       },
                       "explanation": "Calculamos a área da placa inteira e retiramos apenas a área do recorte."
                     },
@@ -15957,8 +15959,8 @@
                     "solution": {
                       "answerId": "opcao-1b8724a79daa06efa115e411",
                       "feedbackByChoiceId": {
-                        "opcao-a2e837540e94123bd5e597a0": "Essa alternativa troca a relação pedida por outra. Para lados a e b, o perímetro é 2(a + b).",
-                        "opcao-963f6fde9bb67d7e68e63372": "Essa alternativa usa apenas parte dos dados. Para lados a e b, o perímetro é 2(a + b)."
+                        "opcao-a2e837540e94123bd5e597a0": "6 + 8 = 14, e o dobro é 28.",
+                        "opcao-963f6fde9bb67d7e68e63372": "4 + 7 = 11, e o dobro é 22."
                       },
                       "explanation": "Para lados a e b, o perímetro é 2(a + b)."
                     },
@@ -16016,8 +16018,8 @@
                     "solution": {
                       "answerId": "opcao-6af1f692e9496c6d0b668316",
                       "feedbackByChoiceId": {
-                        "opcao-8350242b2df439d296a664c7": "Essa alternativa troca a relação pedida por outra. Cada metro tem 100 centímetros, então multiplicamos por 100.",
-                        "opcao-c2356069e9d1e79ca9243781": "Essa alternativa usa apenas parte dos dados. Cada metro tem 100 centímetros, então multiplicamos por 100."
+                        "opcao-8350242b2df439d296a664c7": "Você multiplicou por 1.000. Um metro tem quantos centímetros?",
+                        "opcao-c2356069e9d1e79ca9243781": "Você multiplicou por 10. Um metro tem quantos centímetros?"
                       },
                       "explanation": "Cada metro tem 100 centímetros, então multiplicamos por 100."
                     },
@@ -16075,8 +16077,8 @@
                     "solution": {
                       "answerId": "opcao-8527a891e224136950ff32ca",
                       "feedbackByChoiceId": {
-                        "opcao-59e19706d51d39f66711c265": "Essa alternativa troca a relação pedida por outra. Multiplicamos a quantidade de segmentos pelo comprimento real de cada um.",
-                        "opcao-19581e27de7ced00ff1ce50b": "Essa alternativa usa apenas parte dos dados. Multiplicamos a quantidade de segmentos pelo comprimento real de cada um."
+                        "opcao-59e19706d51d39f66711c265": "28 usa 4 m em cada lado. Cada lado vale 2 m.",
+                        "opcao-19581e27de7ced00ff1ce50b": "9 é 7 + 2. Mas são 7 lados, e cada um vale 2 m."
                       },
                       "explanation": "Multiplicamos a quantidade de segmentos pelo comprimento real de cada um."
                     },
@@ -16571,8 +16573,8 @@
                     "solution": {
                       "answerId": "opcao-e29c9c180c6279b0b02abd6a",
                       "feedbackByChoiceId": {
-                        "opcao-da4ea2a5506f2693eae190d9": "Essa alternativa usa apenas parte dos dados. O perímetro soma os quatro lados: duas larguras e duas alturas.",
-                        "opcao-b17ef6d19c7a5b1ee83b907c": "Essa alternativa troca a relação pedida por outra. O perímetro soma os quatro lados: duas larguras e duas alturas."
+                        "opcao-da4ea2a5506f2693eae190d9": "63 é a área (9 × 7). A cerca fica em volta.",
+                        "opcao-b17ef6d19c7a5b1ee83b907c": "16 soma só dois lados. Faltam os outros dois."
                       },
                       "explanation": "O perímetro soma os quatro lados: duas larguras e duas alturas."
                     },
@@ -16630,8 +16632,8 @@
                     "solution": {
                       "answerId": "opcao-8b940be7fb78aaa6b6567dd7",
                       "feedbackByChoiceId": {
-                        "opcao-9400f1b21cb527d7fa3d3eab": "Essa alternativa troca a relação pedida por outra. A área conta todas as células: fileiras multiplicadas por colunas.",
-                        "opcao-aea92132c4cbeb263e6ac2bf": "Essa alternativa usa apenas parte dos dados. A área conta todas as células: fileiras multiplicadas por colunas."
+                        "opcao-9400f1b21cb527d7fa3d3eab": "19 é 11 + 8. Mas cada uma das 11 fileiras tem 8 quadrados.",
+                        "opcao-aea92132c4cbeb263e6ac2bf": "38 é a volta do painel (11 + 8 + 11 + 8). Quantos quadrados há dentro?"
                       },
                       "explanation": "A área conta todas as células: fileiras multiplicadas por colunas."
                     },
@@ -16689,8 +16691,8 @@
                     "solution": {
                       "answerId": "opcao-37834f2f25762f23e1f74a53",
                       "feedbackByChoiceId": {
-                        "opcao-9537f32ec7599e1ae953af6c": "Essa alternativa usa apenas parte dos dados. Calculamos a área da placa inteira e retiramos apenas a área do recorte.",
-                        "opcao-7b1a278f5abe8e9da907fc9c": "Essa alternativa troca a relação pedida por outra. Calculamos a área da placa inteira e retiramos apenas a área do recorte."
+                        "opcao-9537f32ec7599e1ae953af6c": "108 é a placa inteira, ainda sem tirar o recorte.",
+                        "opcao-7b1a278f5abe8e9da907fc9c": "Confira o recorte: 3 por 2 são quantos quadrados?"
                       },
                       "explanation": "Calculamos a área da placa inteira e retiramos apenas a área do recorte."
                     },
@@ -16748,8 +16750,8 @@
                     "solution": {
                       "answerId": "opcao-10d4f655718acc9e113fa068",
                       "feedbackByChoiceId": {
-                        "opcao-92cebf1b7e3bc8098682d7f6": "Essa alternativa usa apenas parte dos dados. Para lados a e b, o perímetro é 2(a + b).",
-                        "opcao-77568e140e6dda901a631bdc": "Essa alternativa troca a relação pedida por outra. Para lados a e b, o perímetro é 2(a + b)."
+                        "opcao-92cebf1b7e3bc8098682d7f6": "6 + 10 = 16, e o dobro é 32.",
+                        "opcao-77568e140e6dda901a631bdc": "8 + 11 = 19, e o dobro é 38."
                       },
                       "explanation": "Para lados a e b, o perímetro é 2(a + b)."
                     },
@@ -16807,8 +16809,8 @@
                     "solution": {
                       "answerId": "opcao-de5872c6bb4494cebd250152",
                       "feedbackByChoiceId": {
-                        "opcao-c5d2467e828528e31affef9f": "Essa alternativa troca a relação pedida por outra. Cada metro tem 100 centímetros, então multiplicamos por 100.",
-                        "opcao-a17d96c0774054d9ce702f1e": "Essa alternativa usa apenas parte dos dados. Cada metro tem 100 centímetros, então multiplicamos por 100."
+                        "opcao-c5d2467e828528e31affef9f": "Você multiplicou por 1.000. Um metro tem quantos centímetros?",
+                        "opcao-a17d96c0774054d9ce702f1e": "Você multiplicou por 10. Um metro tem quantos centímetros?"
                       },
                       "explanation": "Cada metro tem 100 centímetros, então multiplicamos por 100."
                     },
@@ -16866,8 +16868,8 @@
                     "solution": {
                       "answerId": "opcao-670671cd97404156226e5079",
                       "feedbackByChoiceId": {
-                        "opcao-76a50887d8f1c2e930175542": "Essa alternativa troca a relação pedida por outra. Multiplicamos a quantidade de segmentos pelo comprimento real de cada um.",
-                        "opcao-6b51d431df5d7f141cbececc": "Essa alternativa usa apenas parte dos dados. Multiplicamos a quantidade de segmentos pelo comprimento real de cada um."
+                        "opcao-76a50887d8f1c2e930175542": "36 usa 4 m em cada lado. Cada lado vale 3 m.",
+                        "opcao-6b51d431df5d7f141cbececc": "12 é 9 + 3. Mas são 9 lados, e cada um vale 3 m."
                       },
                       "explanation": "Multiplicamos a quantidade de segmentos pelo comprimento real de cada um."
                     },
@@ -17007,37 +17009,40 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Organize uma verificação de resposta para esta ideia: organize a solução de uma área composta.",
+                    "prompt": "Zappy diz que uma placa de 8 por 6, com um recorte de 2 por 2, tem área 44. Ponha em ordem os passos para conferir.",
                     "hints": [
-                      "Descubra qual passo define o objetivo antes da execução.",
-                      "Coloque a representação antes do cálculo e a conferência depois dele.",
-                      "A ordem completa é: Retomar a pergunta e a unidade esperada → Refazer a representação ou relação usada → Recalcular e testar um limite ou caso simples → Comparar com a resposta e corrigir a etapa divergente."
+                      "Dois passos podem trocar de lugar entre si. Os outros precisam deles prontos.",
+                      "Para tirar uma área da outra, que duas contas precisam estar prontas?"
                     ],
                     "kind": "ordering",
                     "config": {
                       "steps": [
                         {
                           "id": "solve",
-                          "label": "Recalcular e testar um limite ou caso simples"
+                          "label": "Tirar uma área da outra: 48 − 4 = 44"
                         },
                         {
                           "id": "verify",
-                          "label": "Comparar com a resposta e corrigir a etapa divergente"
+                          "label": "Comparar com o 44 de Zappy"
                         },
                         {
                           "id": "understand",
-                          "label": "Retomar a pergunta e a unidade esperada"
+                          "label": "Achar a área da placa inteira: 8 × 6 = 48"
                         },
                         {
                           "id": "represent",
-                          "label": "Refazer a representação ou relação usada"
+                          "label": "Achar a área do recorte: 2 × 2 = 4"
                         }
                       ]
                     },
                     "solution": {
-                      "mode": "exact",
-                      "order": ["understand", "represent", "solve", "verify"],
-                      "explanation": "Verificar é repetir a relação com atenção à unidade e testar se a resposta respeita limites simples."
+                      "mode": "precedence",
+                      "constraints": [
+                        ["understand", "solve"],
+                        ["represent", "solve"],
+                        ["solve", "verify"]
+                      ],
+                      "explanation": "A placa inteira tem 48 e o recorte tem 4. Essas duas contas podem vir em qualquer ordem. Depois, 48 − 4 = 44. Zappy acertou."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -17168,8 +17173,8 @@
                     "solution": {
                       "answerId": "opcao-e29c9c180c6279b0b02abd6a",
                       "feedbackByChoiceId": {
-                        "opcao-da4ea2a5506f2693eae190d9": "Essa alternativa usa apenas parte dos dados. O perímetro soma os quatro lados: duas larguras e duas alturas.",
-                        "opcao-b17ef6d19c7a5b1ee83b907c": "Essa alternativa troca a relação pedida por outra. O perímetro soma os quatro lados: duas larguras e duas alturas."
+                        "opcao-da4ea2a5506f2693eae190d9": "63 é a área (9 × 7). A cerca fica em volta.",
+                        "opcao-b17ef6d19c7a5b1ee83b907c": "16 soma só dois lados. Faltam os outros dois."
                       },
                       "explanation": "O perímetro soma os quatro lados: duas larguras e duas alturas."
                     },
@@ -17227,8 +17232,8 @@
                     "solution": {
                       "answerId": "opcao-8b940be7fb78aaa6b6567dd7",
                       "feedbackByChoiceId": {
-                        "opcao-9400f1b21cb527d7fa3d3eab": "Essa alternativa troca a relação pedida por outra. A área conta todas as células: fileiras multiplicadas por colunas.",
-                        "opcao-aea92132c4cbeb263e6ac2bf": "Essa alternativa usa apenas parte dos dados. A área conta todas as células: fileiras multiplicadas por colunas."
+                        "opcao-9400f1b21cb527d7fa3d3eab": "19 é 11 + 8. Mas cada uma das 11 fileiras tem 8 quadrados.",
+                        "opcao-aea92132c4cbeb263e6ac2bf": "38 é a volta do painel (11 + 8 + 11 + 8). Quantos quadrados há dentro?"
                       },
                       "explanation": "A área conta todas as células: fileiras multiplicadas por colunas."
                     },
@@ -17286,8 +17291,8 @@
                     "solution": {
                       "answerId": "opcao-37834f2f25762f23e1f74a53",
                       "feedbackByChoiceId": {
-                        "opcao-9537f32ec7599e1ae953af6c": "Essa alternativa usa apenas parte dos dados. Calculamos a área da placa inteira e retiramos apenas a área do recorte.",
-                        "opcao-7b1a278f5abe8e9da907fc9c": "Essa alternativa troca a relação pedida por outra. Calculamos a área da placa inteira e retiramos apenas a área do recorte."
+                        "opcao-9537f32ec7599e1ae953af6c": "108 é a placa inteira, ainda sem tirar o recorte.",
+                        "opcao-7b1a278f5abe8e9da907fc9c": "Confira o recorte: 3 por 2 são quantos quadrados?"
                       },
                       "explanation": "Calculamos a área da placa inteira e retiramos apenas a área do recorte."
                     },
@@ -17345,8 +17350,8 @@
                     "solution": {
                       "answerId": "opcao-10d4f655718acc9e113fa068",
                       "feedbackByChoiceId": {
-                        "opcao-92cebf1b7e3bc8098682d7f6": "Essa alternativa usa apenas parte dos dados. Para lados a e b, o perímetro é 2(a + b).",
-                        "opcao-77568e140e6dda901a631bdc": "Essa alternativa troca a relação pedida por outra. Para lados a e b, o perímetro é 2(a + b)."
+                        "opcao-92cebf1b7e3bc8098682d7f6": "6 + 10 = 16, e o dobro é 32.",
+                        "opcao-77568e140e6dda901a631bdc": "8 + 11 = 19, e o dobro é 38."
                       },
                       "explanation": "Para lados a e b, o perímetro é 2(a + b)."
                     },
@@ -17404,8 +17409,8 @@
                     "solution": {
                       "answerId": "opcao-de5872c6bb4494cebd250152",
                       "feedbackByChoiceId": {
-                        "opcao-c5d2467e828528e31affef9f": "Essa alternativa troca a relação pedida por outra. Cada metro tem 100 centímetros, então multiplicamos por 100.",
-                        "opcao-a17d96c0774054d9ce702f1e": "Essa alternativa usa apenas parte dos dados. Cada metro tem 100 centímetros, então multiplicamos por 100."
+                        "opcao-c5d2467e828528e31affef9f": "Você multiplicou por 1.000. Um metro tem quantos centímetros?",
+                        "opcao-a17d96c0774054d9ce702f1e": "Você multiplicou por 10. Um metro tem quantos centímetros?"
                       },
                       "explanation": "Cada metro tem 100 centímetros, então multiplicamos por 100."
                     },
@@ -17463,8 +17468,8 @@
                     "solution": {
                       "answerId": "opcao-670671cd97404156226e5079",
                       "feedbackByChoiceId": {
-                        "opcao-76a50887d8f1c2e930175542": "Essa alternativa troca a relação pedida por outra. Multiplicamos a quantidade de segmentos pelo comprimento real de cada um.",
-                        "opcao-6b51d431df5d7f141cbececc": "Essa alternativa usa apenas parte dos dados. Multiplicamos a quantidade de segmentos pelo comprimento real de cada um."
+                        "opcao-76a50887d8f1c2e930175542": "36 usa 4 m em cada lado. Cada lado vale 3 m.",
+                        "opcao-6b51d431df5d7f141cbececc": "12 é 9 + 3. Mas são 9 lados, e cada um vale 3 m."
                       },
                       "explanation": "Multiplicamos a quantidade de segmentos pelo comprimento real de cada um."
                     },
@@ -17604,37 +17609,40 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Organize uma verificação de resposta para esta ideia: organize a solução de uma área composta.",
+                    "prompt": "Zappy diz que uma placa de 8 por 6, com um recorte de 2 por 2, tem área 44. Ponha em ordem os passos para conferir.",
                     "hints": [
-                      "Descubra qual passo define o objetivo antes da execução.",
-                      "Coloque a representação antes do cálculo e a conferência depois dele.",
-                      "A ordem completa é: Retomar a pergunta e a unidade esperada → Refazer a representação ou relação usada → Recalcular e testar um limite ou caso simples → Comparar com a resposta e corrigir a etapa divergente."
+                      "Dois passos podem trocar de lugar entre si. Os outros precisam deles prontos.",
+                      "Para tirar uma área da outra, que duas contas precisam estar prontas?"
                     ],
                     "kind": "ordering",
                     "config": {
                       "steps": [
                         {
                           "id": "solve",
-                          "label": "Recalcular e testar um limite ou caso simples"
+                          "label": "Tirar uma área da outra: 48 − 4 = 44"
                         },
                         {
                           "id": "verify",
-                          "label": "Comparar com a resposta e corrigir a etapa divergente"
+                          "label": "Comparar com o 44 de Zappy"
                         },
                         {
                           "id": "understand",
-                          "label": "Retomar a pergunta e a unidade esperada"
+                          "label": "Achar a área da placa inteira: 8 × 6 = 48"
                         },
                         {
                           "id": "represent",
-                          "label": "Refazer a representação ou relação usada"
+                          "label": "Achar a área do recorte: 2 × 2 = 4"
                         }
                       ]
                     },
                     "solution": {
-                      "mode": "exact",
-                      "order": ["understand", "represent", "solve", "verify"],
-                      "explanation": "Verificar é repetir a relação com atenção à unidade e testar se a resposta respeita limites simples."
+                      "mode": "precedence",
+                      "constraints": [
+                        ["understand", "solve"],
+                        ["represent", "solve"],
+                        ["solve", "verify"]
+                      ],
+                      "explanation": "A placa inteira tem 48 e o recorte tem 4. Essas duas contas podem vir em qualquer ordem. Depois, 48 − 4 = 44. Zappy acertou."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -21107,8 +21115,8 @@
                     "solution": {
                       "answerId": "opcao-aa3b5ce4f50986f274ff7a0d",
                       "feedbackByChoiceId": {
-                        "opcao-de993602f6e152e9c5e8a150": "Esta alternativa não corresponde às condições da pergunta. Os sete ímpares deixam um ímpar sem par; os pares não mudam a paridade.",
-                        "opcao-90a7387fe21a31277b9ac88b": "Confira esta alternativa usando a relação pedida. Os sete ímpares deixam um ímpar sem par; os pares não mudam a paridade."
+                        "opcao-de993602f6e152e9c5e8a150": "Junte os 7 ímpares de dois em dois. Sobra algum?",
+                        "opcao-90a7387fe21a31277b9ac88b": "Troque um ímpar por outro ímpar. A soma muda de 2 em 2. Ela passa de par para ímpar?"
                       },
                       "explanation": "Os sete ímpares deixam um ímpar sem par; os pares não mudam a paridade."
                     },
@@ -21211,8 +21219,8 @@
                     "solution": {
                       "answerId": "opcao-6b23c0d5f35d1b11f9b683f0",
                       "feedbackByChoiceId": {
-                        "opcao-3f39d5c348e5b79d06e842c1": "Confira esta alternativa usando a relação pedida. 23 = 5 × 4 + 3; a terceira letra é C.",
-                        "opcao-559aead08264d5795d390971": "Esta alternativa não corresponde às condições da pergunta. 23 = 5 × 4 + 3; a terceira letra é C."
+                        "opcao-3f39d5c348e5b79d06e842c1": "D fica nas posições 4, 8, 12… São os múltiplos de 4. 23 é múltiplo de 4?",
+                        "opcao-559aead08264d5795d390971": "A é a primeira de cada grupo de 4. Ao separar 23 em grupos de 4, sobra só 1?"
                       },
                       "explanation": "23 = 5 × 4 + 3; a terceira letra é C."
                     },
@@ -21297,8 +21305,8 @@
                     "solution": {
                       "answerId": "opcao-aa3b5ce4f50986f274ff7a0d",
                       "feedbackByChoiceId": {
-                        "opcao-de993602f6e152e9c5e8a150": "Esta alternativa não corresponde às condições da pergunta. Os sete ímpares deixam um ímpar sem par; os pares não mudam a paridade.",
-                        "opcao-90a7387fe21a31277b9ac88b": "Confira esta alternativa usando a relação pedida. Os sete ímpares deixam um ímpar sem par; os pares não mudam a paridade."
+                        "opcao-de993602f6e152e9c5e8a150": "Junte os 7 ímpares de dois em dois. Sobra algum?",
+                        "opcao-90a7387fe21a31277b9ac88b": "Troque um ímpar por outro ímpar. A soma muda de 2 em 2. Ela passa de par para ímpar?"
                       },
                       "explanation": "Os sete ímpares deixam um ímpar sem par; os pares não mudam a paridade."
                     },
@@ -21401,8 +21409,8 @@
                     "solution": {
                       "answerId": "opcao-6b23c0d5f35d1b11f9b683f0",
                       "feedbackByChoiceId": {
-                        "opcao-3f39d5c348e5b79d06e842c1": "Confira esta alternativa usando a relação pedida. 23 = 5 × 4 + 3; a terceira letra é C.",
-                        "opcao-559aead08264d5795d390971": "Esta alternativa não corresponde às condições da pergunta. 23 = 5 × 4 + 3; a terceira letra é C."
+                        "opcao-3f39d5c348e5b79d06e842c1": "D fica nas posições 4, 8, 12… São os múltiplos de 4. 23 é múltiplo de 4?",
+                        "opcao-559aead08264d5795d390971": "A é a primeira de cada grupo de 4. Ao separar 23 em grupos de 4, sobra só 1?"
                       },
                       "explanation": "23 = 5 × 4 + 3; a terceira letra é C."
                     },
@@ -21710,8 +21718,8 @@
                     "solution": {
                       "answerId": "opcao-40598e1cb1d239fd0cbfac98",
                       "feedbackByChoiceId": {
-                        "opcao-b0bf526b23af19619a579501": "Confira esta alternativa usando a relação pedida. 17 deixa resto 2 por 3: é a segunda cor.",
-                        "opcao-6741b8b5e1c22dad0b2bb859": "Esta alternativa não corresponde às condições da pergunta. 17 deixa resto 2 por 3: é a segunda cor."
+                        "opcao-b0bf526b23af19619a579501": "Azul fecha cada grupo de 3. Em 17 sinais, os grupos ficam completos?",
+                        "opcao-6741b8b5e1c22dad0b2bb859": "Vermelho é o primeiro de cada grupo de 3. Ao separar 17 em grupos de 3, sobra só 1?"
                       },
                       "explanation": "17 deixa resto 2 por 3: é a segunda cor."
                     },
@@ -21886,8 +21894,8 @@
                     "solution": {
                       "answerId": "opcao-40598e1cb1d239fd0cbfac98",
                       "feedbackByChoiceId": {
-                        "opcao-b0bf526b23af19619a579501": "Confira esta alternativa usando a relação pedida. 17 deixa resto 2 por 3: é a segunda cor.",
-                        "opcao-6741b8b5e1c22dad0b2bb859": "Esta alternativa não corresponde às condições da pergunta. 17 deixa resto 2 por 3: é a segunda cor."
+                        "opcao-b0bf526b23af19619a579501": "Azul fecha cada grupo de 3. Em 17 sinais, os grupos ficam completos?",
+                        "opcao-6741b8b5e1c22dad0b2bb859": "Vermelho é o primeiro de cada grupo de 3. Ao separar 17 em grupos de 3, sobra só 1?"
                       },
                       "explanation": "17 deixa resto 2 por 3: é a segunda cor."
                     },
@@ -24458,7 +24466,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma turma reduziu o desperdício de 45 para 36 folhas por dia. Qual foi a redução percentual?",
+                    "prompt": "Uma turma reduziu o desperdício de 45 para 36 folhas por dia. Qual foi a redução em porcentagem? Escreva só o número.",
                     "hints": [
                       "A taxa usa o valor inicial como referência.",
                       "Divida a mudança pelo valor inicial e multiplique por 100.",
@@ -24620,7 +24628,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma turma reduziu o desperdício de 45 para 36 folhas por dia. Qual foi a redução percentual?",
+                    "prompt": "Uma turma reduziu o desperdício de 45 para 36 folhas por dia. Qual foi a redução em porcentagem? Escreva só o número.",
                     "hints": [
                       "A taxa usa o valor inicial como referência.",
                       "Divida a mudança pelo valor inicial e multiplique por 100.",
@@ -25830,8 +25838,8 @@
                     "solution": {
                       "answerId": "opcao-844f5767a56764778291ffe2",
                       "feedbackByChoiceId": {
-                        "opcao-a524479da1a7b96f24eecaa8": "Essa alternativa usa apenas parte dos dados. Em casos equiprováveis, a probabilidade é favoráveis dividido pelo total.",
-                        "opcao-2d0ba250dbdb3e61c40f6500": "Essa alternativa troca a relação pedida por outra. Em casos equiprováveis, a probabilidade é favoráveis dividido pelo total."
+                        "opcao-a524479da1a7b96f24eecaa8": "5/7 compara azuis com amarelas. Embaixo vai o total de fichas.",
+                        "opcao-2d0ba250dbdb3e61c40f6500": "7/12 é a chance de tirar amarela."
                       },
                       "explanation": "Em casos equiprováveis, a probabilidade é favoráveis dividido pelo total."
                     },
@@ -25889,8 +25897,8 @@
                     "solution": {
                       "answerId": "opcao-70c533bae2747b11a1078ea5",
                       "feedbackByChoiceId": {
-                        "opcao-d7a826b6b46b6e70ce58787e": "Essa alternativa usa apenas parte dos dados. Um evento e seu complemento somam 100%.",
-                        "opcao-883caeb7ca1165a22441d848": "Essa alternativa troca a relação pedida por outra. Um evento e seu complemento somam 100%."
+                        "opcao-d7a826b6b46b6e70ce58787e": "45% é a chance de chover. A pergunta quer a de não chover.",
+                        "opcao-883caeb7ca1165a22441d848": "90% é o dobro de 45%. Chover e não chover, juntos, somam 100%."
                       },
                       "explanation": "Um evento e seu complemento somam 100%."
                     },
@@ -25948,8 +25956,8 @@
                     "solution": {
                       "answerId": "opcao-1497759d9e4a8d9fa7b26dc5",
                       "feedbackByChoiceId": {
-                        "opcao-53276510e31ce984e88251fd": "Essa alternativa troca a relação pedida por outra. Comparamos as razões na mesma escala, e não somente a quantidade de fichas verdes.",
-                        "opcao-d3eef68d49e71adebe897159": "Essa alternativa usa apenas parte dos dados. Comparamos as razões na mesma escala, e não somente a quantidade de fichas verdes."
+                        "opcao-53276510e31ce984e88251fd": "8 é o maior número de verdes, mas são 20 fichas. É o mesmo que 4 em 10.",
+                        "opcao-d3eef68d49e71adebe897159": "4 em 10 é o mesmo que 8 em 20. Nenhuma das duas ganha da outra."
                       },
                       "explanation": "Comparamos as razões na mesma escala, e não somente a quantidade de fichas verdes."
                     },
@@ -26007,8 +26015,8 @@
                     "solution": {
                       "answerId": "opcao-52e90ae24326591c8161e2e0",
                       "feedbackByChoiceId": {
-                        "opcao-896af01783cc4ba66a114b2b": "Essa alternativa troca a relação pedida por outra. Cada lançamento reduz pela metade a chance conjunta; multiplicamos as probabilidades independentes.",
-                        "opcao-0d7f0e336166042f8cc9e4c2": "Essa alternativa usa apenas parte dos dados. Cada lançamento reduz pela metade a chance conjunta; multiplicamos as probabilidades independentes."
+                        "opcao-896af01783cc4ba66a114b2b": "3/8 é a chance de sair cara exatamente duas vezes.",
+                        "opcao-0d7f0e336166042f8cc9e4c2": "Não são 3 resultados possíveis. Liste as sequências: CCC, CCO, COC…"
                       },
                       "explanation": "Cada lançamento reduz pela metade a chance conjunta; multiplicamos as probabilidades independentes."
                     },
@@ -26066,8 +26074,8 @@
                     "solution": {
                       "answerId": "opcao-f70b94aeb67de2a5eb4bd8c2",
                       "feedbackByChoiceId": {
-                        "opcao-bd82a28b1f088b3a18673771": "Essa alternativa usa apenas parte dos dados. Sem reposição, o total diminui, mas a única ficha marcada continua disponível.",
-                        "opcao-401133a5a31266432a69f7be": "Essa alternativa troca a relação pedida por outra. Sem reposição, o total diminui, mas a única ficha marcada continua disponível."
+                        "opcao-bd82a28b1f088b3a18673771": "1/5 era a chance antes da retirada. Quantas fichas sobraram na caixa?",
+                        "opcao-401133a5a31266432a69f7be": "2/4 conta duas fichas marcadas. Só existe uma."
                       },
                       "explanation": "Sem reposição, o total diminui, mas a única ficha marcada continua disponível."
                     },
@@ -26125,8 +26133,8 @@
                     "solution": {
                       "answerId": "opcao-f6cfad62b49bdf10a2d9d826",
                       "feedbackByChoiceId": {
-                        "opcao-18a90d31ffc3c5ddcec1c7bd": "Essa alternativa usa apenas parte dos dados. Frequência relativa é ocorrências divididas pelo total observado.",
-                        "opcao-a90607f3a36cb0665dfcd868": "Essa alternativa troca a relação pedida por outra. Frequência relativa é ocorrências divididas pelo total observado."
+                        "opcao-18a90d31ffc3c5ddcec1c7bd": "38 é a quantidade de vezes, não a porcentagem. Compare 38 com 80.",
+                        "opcao-a90607f3a36cb0665dfcd868": "52,5% é a parte dos testes em que o evento não aconteceu."
                       },
                       "explanation": "Frequência relativa é ocorrências divididas pelo total observado."
                     },
@@ -26258,37 +26266,40 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Organize uma verificação de resposta para esta ideia: organize o cálculo de uma probabilidade equiprovável.",
+                    "prompt": "Uma sacola tem 4 fichas azuis e 6 amarelas. Ponha em ordem os passos para achar a chance de tirar azul.",
                     "hints": [
-                      "Descubra qual passo define o objetivo antes da execução.",
-                      "Coloque a representação antes do cálculo e a conferência depois dele.",
-                      "A ordem completa é: Retomar a pergunta e a unidade esperada → Refazer a representação ou relação usada → Recalcular e testar um limite ou caso simples → Comparar com a resposta e corrigir a etapa divergente."
+                      "Dois passos podem trocar de lugar entre si. Os outros precisam deles prontos.",
+                      "Para escrever a fração, você precisa de dois números. Quais?"
                     ],
                     "kind": "ordering",
                     "config": {
                       "steps": [
                         {
                           "id": "solve",
-                          "label": "Recalcular e testar um limite ou caso simples"
+                          "label": "Escrever azuis sobre o total: 4/10"
                         },
                         {
                           "id": "verify",
-                          "label": "Comparar com a resposta e corrigir a etapa divergente"
+                          "label": "Ver se a chance ficou entre 0 e 1"
                         },
                         {
                           "id": "understand",
-                          "label": "Retomar a pergunta e a unidade esperada"
+                          "label": "Contar todas as fichas: 10"
                         },
                         {
                           "id": "represent",
-                          "label": "Refazer a representação ou relação usada"
+                          "label": "Contar as fichas azuis: 4"
                         }
                       ]
                     },
                     "solution": {
-                      "mode": "exact",
-                      "order": ["understand", "represent", "solve", "verify"],
-                      "explanation": "Verificar é repetir a relação com atenção à unidade e testar se a resposta respeita limites simples."
+                      "mode": "precedence",
+                      "constraints": [
+                        ["understand", "solve"],
+                        ["represent", "solve"],
+                        ["solve", "verify"]
+                      ],
+                      "explanation": "São 10 fichas e 4 são azuis. Essas duas contagens podem vir em qualquer ordem. A chance é 4/10, que fica entre 0 e 1."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -26419,8 +26430,8 @@
                     "solution": {
                       "answerId": "opcao-844f5767a56764778291ffe2",
                       "feedbackByChoiceId": {
-                        "opcao-a524479da1a7b96f24eecaa8": "Essa alternativa usa apenas parte dos dados. Em casos equiprováveis, a probabilidade é favoráveis dividido pelo total.",
-                        "opcao-2d0ba250dbdb3e61c40f6500": "Essa alternativa troca a relação pedida por outra. Em casos equiprováveis, a probabilidade é favoráveis dividido pelo total."
+                        "opcao-a524479da1a7b96f24eecaa8": "5/7 compara azuis com amarelas. Embaixo vai o total de fichas.",
+                        "opcao-2d0ba250dbdb3e61c40f6500": "7/12 é a chance de tirar amarela."
                       },
                       "explanation": "Em casos equiprováveis, a probabilidade é favoráveis dividido pelo total."
                     },
@@ -26478,8 +26489,8 @@
                     "solution": {
                       "answerId": "opcao-70c533bae2747b11a1078ea5",
                       "feedbackByChoiceId": {
-                        "opcao-d7a826b6b46b6e70ce58787e": "Essa alternativa usa apenas parte dos dados. Um evento e seu complemento somam 100%.",
-                        "opcao-883caeb7ca1165a22441d848": "Essa alternativa troca a relação pedida por outra. Um evento e seu complemento somam 100%."
+                        "opcao-d7a826b6b46b6e70ce58787e": "45% é a chance de chover. A pergunta quer a de não chover.",
+                        "opcao-883caeb7ca1165a22441d848": "90% é o dobro de 45%. Chover e não chover, juntos, somam 100%."
                       },
                       "explanation": "Um evento e seu complemento somam 100%."
                     },
@@ -26537,8 +26548,8 @@
                     "solution": {
                       "answerId": "opcao-1497759d9e4a8d9fa7b26dc5",
                       "feedbackByChoiceId": {
-                        "opcao-53276510e31ce984e88251fd": "Essa alternativa troca a relação pedida por outra. Comparamos as razões na mesma escala, e não somente a quantidade de fichas verdes.",
-                        "opcao-d3eef68d49e71adebe897159": "Essa alternativa usa apenas parte dos dados. Comparamos as razões na mesma escala, e não somente a quantidade de fichas verdes."
+                        "opcao-53276510e31ce984e88251fd": "8 é o maior número de verdes, mas são 20 fichas. É o mesmo que 4 em 10.",
+                        "opcao-d3eef68d49e71adebe897159": "4 em 10 é o mesmo que 8 em 20. Nenhuma das duas ganha da outra."
                       },
                       "explanation": "Comparamos as razões na mesma escala, e não somente a quantidade de fichas verdes."
                     },
@@ -26596,8 +26607,8 @@
                     "solution": {
                       "answerId": "opcao-52e90ae24326591c8161e2e0",
                       "feedbackByChoiceId": {
-                        "opcao-896af01783cc4ba66a114b2b": "Essa alternativa troca a relação pedida por outra. Cada lançamento reduz pela metade a chance conjunta; multiplicamos as probabilidades independentes.",
-                        "opcao-0d7f0e336166042f8cc9e4c2": "Essa alternativa usa apenas parte dos dados. Cada lançamento reduz pela metade a chance conjunta; multiplicamos as probabilidades independentes."
+                        "opcao-896af01783cc4ba66a114b2b": "3/8 é a chance de sair cara exatamente duas vezes.",
+                        "opcao-0d7f0e336166042f8cc9e4c2": "Não são 3 resultados possíveis. Liste as sequências: CCC, CCO, COC…"
                       },
                       "explanation": "Cada lançamento reduz pela metade a chance conjunta; multiplicamos as probabilidades independentes."
                     },
@@ -26655,8 +26666,8 @@
                     "solution": {
                       "answerId": "opcao-f70b94aeb67de2a5eb4bd8c2",
                       "feedbackByChoiceId": {
-                        "opcao-bd82a28b1f088b3a18673771": "Essa alternativa usa apenas parte dos dados. Sem reposição, o total diminui, mas a única ficha marcada continua disponível.",
-                        "opcao-401133a5a31266432a69f7be": "Essa alternativa troca a relação pedida por outra. Sem reposição, o total diminui, mas a única ficha marcada continua disponível."
+                        "opcao-bd82a28b1f088b3a18673771": "1/5 era a chance antes da retirada. Quantas fichas sobraram na caixa?",
+                        "opcao-401133a5a31266432a69f7be": "2/4 conta duas fichas marcadas. Só existe uma."
                       },
                       "explanation": "Sem reposição, o total diminui, mas a única ficha marcada continua disponível."
                     },
@@ -26714,8 +26725,8 @@
                     "solution": {
                       "answerId": "opcao-f6cfad62b49bdf10a2d9d826",
                       "feedbackByChoiceId": {
-                        "opcao-18a90d31ffc3c5ddcec1c7bd": "Essa alternativa usa apenas parte dos dados. Frequência relativa é ocorrências divididas pelo total observado.",
-                        "opcao-a90607f3a36cb0665dfcd868": "Essa alternativa troca a relação pedida por outra. Frequência relativa é ocorrências divididas pelo total observado."
+                        "opcao-18a90d31ffc3c5ddcec1c7bd": "38 é a quantidade de vezes, não a porcentagem. Compare 38 com 80.",
+                        "opcao-a90607f3a36cb0665dfcd868": "52,5% é a parte dos testes em que o evento não aconteceu."
                       },
                       "explanation": "Frequência relativa é ocorrências divididas pelo total observado."
                     },
@@ -26847,37 +26858,40 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Organize uma verificação de resposta para esta ideia: organize o cálculo de uma probabilidade equiprovável.",
+                    "prompt": "Uma sacola tem 4 fichas azuis e 6 amarelas. Ponha em ordem os passos para achar a chance de tirar azul.",
                     "hints": [
-                      "Descubra qual passo define o objetivo antes da execução.",
-                      "Coloque a representação antes do cálculo e a conferência depois dele.",
-                      "A ordem completa é: Retomar a pergunta e a unidade esperada → Refazer a representação ou relação usada → Recalcular e testar um limite ou caso simples → Comparar com a resposta e corrigir a etapa divergente."
+                      "Dois passos podem trocar de lugar entre si. Os outros precisam deles prontos.",
+                      "Para escrever a fração, você precisa de dois números. Quais?"
                     ],
                     "kind": "ordering",
                     "config": {
                       "steps": [
                         {
                           "id": "solve",
-                          "label": "Recalcular e testar um limite ou caso simples"
+                          "label": "Escrever azuis sobre o total: 4/10"
                         },
                         {
                           "id": "verify",
-                          "label": "Comparar com a resposta e corrigir a etapa divergente"
+                          "label": "Ver se a chance ficou entre 0 e 1"
                         },
                         {
                           "id": "understand",
-                          "label": "Retomar a pergunta e a unidade esperada"
+                          "label": "Contar todas as fichas: 10"
                         },
                         {
                           "id": "represent",
-                          "label": "Refazer a representação ou relação usada"
+                          "label": "Contar as fichas azuis: 4"
                         }
                       ]
                     },
                     "solution": {
-                      "mode": "exact",
-                      "order": ["understand", "represent", "solve", "verify"],
-                      "explanation": "Verificar é repetir a relação com atenção à unidade e testar se a resposta respeita limites simples."
+                      "mode": "precedence",
+                      "constraints": [
+                        ["understand", "solve"],
+                        ["represent", "solve"],
+                        ["solve", "verify"]
+                      ],
+                      "explanation": "São 10 fichas e 4 são azuis. Essas duas contagens podem vir em qualquer ordem. A chance é 4/10, que fica entre 0 e 1."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -27109,7 +27123,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um sorteio usa 16 cartões iguais, dos quais 6 têm uma estrela. Qual é a probabilidade de tirar uma estrela?",
+                    "prompt": "Um sorteio usa 16 cartões iguais, dos quais 6 têm uma estrela. Qual é a probabilidade de tirar uma estrela? Responda com fração ou decimal. Ex.: 1/4 ou 0,25.",
                     "hints": [
                       "Conte resultados favoráveis entre resultados igualmente prováveis.",
                       "A probabilidade é favoráveis divididos pelo total.",
@@ -27154,7 +27168,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A chance de uma peça sorteada ser defeituosa é 0,08. Qual é a chance de ela não ser defeituosa?",
+                    "prompt": "A chance de uma peça sorteada ser defeituosa é 0,08. Qual é a chance de ela não ser defeituosa? Responda com fração ou decimal. Ex.: 1/4 ou 0,25.",
                     "hints": [
                       "O evento e seu contrário cobrem todas as possibilidades.",
                       "Subtraia de 1 a probabilidade do evento contrário.",
@@ -27199,7 +27213,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma moeda justa e uma roleta de 5 setores iguais são acionadas independentemente. Qual é a chance de cara e do setor 1?",
+                    "prompt": "Uma moeda justa e uma roleta de 5 setores iguais são acionadas independentemente. Qual é a chance de cara e do setor 1? Responda com fração ou decimal. Ex.: 1/4 ou 0,25.",
                     "hints": [
                       "Em escolhas independentes, um resultado não muda as chances do outro.",
                       "Multiplique as probabilidades das duas condições.",
@@ -27271,7 +27285,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um sorteio usa 16 cartões iguais, dos quais 6 têm uma estrela. Qual é a probabilidade de tirar uma estrela?",
+                    "prompt": "Um sorteio usa 16 cartões iguais, dos quais 6 têm uma estrela. Qual é a probabilidade de tirar uma estrela? Responda com fração ou decimal. Ex.: 1/4 ou 0,25.",
                     "hints": [
                       "Conte resultados favoráveis entre resultados igualmente prováveis.",
                       "A probabilidade é favoráveis divididos pelo total.",
@@ -27316,7 +27330,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A chance de uma peça sorteada ser defeituosa é 0,08. Qual é a chance de ela não ser defeituosa?",
+                    "prompt": "A chance de uma peça sorteada ser defeituosa é 0,08. Qual é a chance de ela não ser defeituosa? Responda com fração ou decimal. Ex.: 1/4 ou 0,25.",
                     "hints": [
                       "O evento e seu contrário cobrem todas as possibilidades.",
                       "Subtraia de 1 a probabilidade do evento contrário.",
@@ -27361,7 +27375,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma moeda justa e uma roleta de 5 setores iguais são acionadas independentemente. Qual é a chance de cara e do setor 1?",
+                    "prompt": "Uma moeda justa e uma roleta de 5 setores iguais são acionadas independentemente. Qual é a chance de cara e do setor 1? Responda com fração ou decimal. Ex.: 1/4 ou 0,25.",
                     "hints": [
                       "Em escolhas independentes, um resultado não muda as chances do outro.",
                       "Multiplique as probabilidades das duas condições.",
@@ -27560,7 +27574,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma roleta tem 10 setores iguais numerados de 1 a 10. Qual é a probabilidade de sair um múltiplo de 3?",
+                    "prompt": "Uma roleta tem 10 setores iguais numerados de 1 a 10. Qual é a probabilidade de sair um múltiplo de 3? Responda com fração ou decimal. Ex.: 1/4 ou 0,25.",
                     "hints": [
                       "Conte resultados favoráveis entre resultados igualmente prováveis.",
                       "A probabilidade é favoráveis divididos pelo total.",
@@ -27605,7 +27619,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Em uma caixa há 7 bolas amarelas e 13 verdes, equiprováveis no sorteio. Qual é a chance de não tirar amarela?",
+                    "prompt": "Uma caixa tem 7 bolas amarelas e 13 verdes. Todas têm a mesma chance de sair. Qual é a chance de não tirar amarela? Responda com fração ou decimal. Ex.: 1/4 ou 0,25.",
                     "hints": [
                       "O evento e seu contrário cobrem todas as possibilidades.",
                       "Subtraia de 1 a probabilidade do evento contrário.",
@@ -27650,7 +27664,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma caixa tem 3 bolas azuis e 2 brancas. Em dois sorteios independentes, com reposição e chances iguais para cada bola, qual é a chance de duas brancas?",
+                    "prompt": "Uma caixa tem 3 bolas azuis e 2 brancas. Uma bola sai, volta para a caixa, e outra é sorteada. Qual é a chance de as duas serem brancas? Responda com fração ou decimal. Ex.: 1/4 ou 0,25.",
                     "hints": [
                       "Em escolhas independentes, um resultado não muda as chances do outro.",
                       "Multiplique as probabilidades das duas condições.",
@@ -27722,7 +27736,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma roleta tem 10 setores iguais numerados de 1 a 10. Qual é a probabilidade de sair um múltiplo de 3?",
+                    "prompt": "Uma roleta tem 10 setores iguais numerados de 1 a 10. Qual é a probabilidade de sair um múltiplo de 3? Responda com fração ou decimal. Ex.: 1/4 ou 0,25.",
                     "hints": [
                       "Conte resultados favoráveis entre resultados igualmente prováveis.",
                       "A probabilidade é favoráveis divididos pelo total.",
@@ -27767,7 +27781,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Em uma caixa há 7 bolas amarelas e 13 verdes, equiprováveis no sorteio. Qual é a chance de não tirar amarela?",
+                    "prompt": "Uma caixa tem 7 bolas amarelas e 13 verdes. Todas têm a mesma chance de sair. Qual é a chance de não tirar amarela? Responda com fração ou decimal. Ex.: 1/4 ou 0,25.",
                     "hints": [
                       "O evento e seu contrário cobrem todas as possibilidades.",
                       "Subtraia de 1 a probabilidade do evento contrário.",
@@ -27812,7 +27826,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma caixa tem 3 bolas azuis e 2 brancas. Em dois sorteios independentes, com reposição e chances iguais para cada bola, qual é a chance de duas brancas?",
+                    "prompt": "Uma caixa tem 3 bolas azuis e 2 brancas. Uma bola sai, volta para a caixa, e outra é sorteada. Qual é a chance de as duas serem brancas? Responda com fração ou decimal. Ex.: 1/4 ou 0,25.",
                     "hints": [
                       "Em escolhas independentes, um resultado não muda as chances do outro.",
                       "Multiplique as probabilidades das duas condições.",

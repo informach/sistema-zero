@@ -802,7 +802,8 @@ for (const [level, name, cases] of [
     }
     // Normalizar o sinal de menos em um rótulo impediria a identificação da alternativa.
     const labels = data.filter((task) => task.kind === 'choice').flatMap((task) => task.o)
-    if (band === 'Realizador') expect(labels).toHaveLength(0)
+    // No Realizador, só o básico tem escolhas: os quatro casos do dia do vencimento.
+    if (band === 'Realizador') expect(labels).toHaveLength(slug === 'basico' ? 20 : 0)
     else expect(labels.some((text) => text.includes('−'))).toBe(true)
     expect(sent).toEqual(labels)
     for (const [i, game] of games.entries()) {
@@ -1047,5 +1048,148 @@ test('Realizador Avançado verifica o painel da explicação e os encaixes da of
   for (const message of observations) {
     expect(message).toBeTruthy()
     expect(message).not.toMatch(/NaN|undefined|Infinity/)
+  }
+})
+
+for (const [slug, label, opened, total] of [
+  ['intermediario', 'Intermediário', 9, 11],
+  ['avancado', 'Avançado', 108, 231],
+] as const) {
+  test(`Realizador ${label} confere as respostas curtas das ${opened} perguntas abertas antes da explicação`, async () => {
+    const path = resolve(import.meta.dirname, `../public/mat-construtor/realizador-${slug}`)
+    const scripts = await Promise.all(
+      ['mapa.js', 'desenhos.js', 'jogos.js'].map((name) => readFile(resolve(path, name), 'utf8')),
+    )
+    type Item = {
+      p: string
+      r: string | number
+      o?: string[]
+      v?: Record<string, string>
+      g?: string
+      n: string
+      c: string
+      hints: [string, string]
+      read: number[]
+    }
+    const tasks: { q: string; items: Item[]; hints: [string, string] }[] = JSON.parse(
+      runInNewContext(
+        `${scripts.join('\n;\n')}
+      const tasks = []
+      for (game = 0; game < games.length; game++) {
+        for (id of games[game].slice(1, 4).flat()) {
+          D = data[id]
+          if (!openQ()) continue
+          S = {}
+          const list = itens()
+          const items = list.map((item, k) => {
+            S = { feitas: k, valores: list.slice(0, k).map((x) => String(x.r)) }
+            const forms = [String(item.r), String(item.r).replace('.', ','), ' ' + String(item.r).replace('-', '− ') + ' ']
+            return { ...item, hints: guidance(), read: item.o ? [] : forms.map(lerItem) }
+          })
+          S = { feitas: list.length, valores: list.map((x) => String(x.r)) }
+          tasks.push({ q: D.q, items, hints: guidance() })
+        }
+      }
+      JSON.stringify(tasks)`,
+        {
+          innerWidth: 1366,
+          structuredClone,
+          document: {
+            getElementById: () => ({ insertAdjacentHTML() {} }),
+            querySelector: () => ({ addEventListener() {} }),
+          },
+          window: { addEventListener() {} },
+        },
+      ),
+    )
+    expect(tasks).toHaveLength(opened)
+    expect(tasks.flatMap((task) => task.items)).toHaveLength(total)
+    for (const { q, items, hints } of tasks) {
+      expect(items.length).toBeGreaterThan(0)
+      expect(hints[0]).not.toBe(hints[1])
+      for (const item of items) {
+        expect(JSON.stringify(item)).not.toMatch(/NaN|undefined|null/)
+        expect(item.p).toContain('?')
+        // Os recados corrigem sem dizer que a pessoa errou e nunca ficam vazios.
+        const messages = [...Object.values(item.v ?? {}), item.n, ...(item.g ? [item.g] : [])]
+        for (const message of messages) expect(message.trim().length).toBeGreaterThan(8)
+        expect(Object.keys(item.v ?? {})).not.toContain(String(item.r))
+        expect(item.hints[0]).not.toBe(item.hints[1])
+        if (item.o) {
+          expect(item.o).toContain(item.r)
+          expect(new Set(item.o).size).toBe(item.o.length)
+          // Cada alternativa que não serve tem o recado do seu engano.
+          for (const option of item.o)
+            if (option !== item.r)
+              expect(item.v?.[option] || item.g, `${q} · ${option}`).toBeTruthy()
+        } else {
+          expect(item.g).toBeTruthy()
+          for (const value of item.read) expect(value).toBeCloseTo(Number(item.r), 9)
+        }
+      }
+    }
+  })
+}
+
+test('Realizador Básico pergunta o dia do vencimento e corrige cada engano da contagem das semanas', async () => {
+  const days = [
+    'segunda-feira',
+    'terça-feira',
+    'quarta-feira',
+    'quinta-feira',
+    'sexta-feira',
+    'sábado',
+    'domingo',
+  ]
+  const manifest = parseActivityManifestJson(
+    await read('realizador', 'importacao/matematica-realizador-basico-02.json'),
+  )
+  const interactions = manifest.activities
+    .flatMap((activity) => activity.content.variants)
+    .flatMap((variant) => variant.steps)
+    .flatMap((step) => (step.workspace.kind === 'interactive' ? [step.workspace.interaction] : []))
+    .flatMap((x) => (x.kind === 'choice' && x.prompt.includes('Uma conta vence') ? [x] : []))
+  expect(interactions.map((x) => Number(/daqui a (\d+) dias/.exec(x.prompt)?.[1]))).toEqual([
+    37, 45, 60, 40,
+  ])
+  for (const interaction of interactions) {
+    const total = Number(/daqui a (\d+) dias/.exec(interaction.prompt)?.[1])
+    for (const choice of interaction.config.choices) {
+      const { result } = evaluateActivityInteraction(interaction, {
+        kind: 'choice',
+        choiceId: choice.id,
+      })
+      expect(result === 'passed').toBe(choice.label === days[total % 7])
+      if (result !== 'passed')
+        expect(interaction.solution.feedbackByChoiceId?.[choice.id]).toBeTruthy()
+    }
+  }
+
+  const path = resolve(import.meta.dirname, '../public/mat-construtor/realizador-basico')
+  const scripts = await Promise.all(
+    ['mapa.js', 'desenhos.js', 'jogos.js'].map((name) => readFile(resolve(path, name), 'utf8')),
+  )
+  const tasks: { q: string; o: string[] }[] = JSON.parse(
+    runInNewContext(
+      `${scripts.join('\n;\n')}
+      JSON.stringify(data.filter((x) => x.t === 'calendario').map((x) => ({ q: x.q, o: x.o })))`,
+      {
+        document: {
+          getElementById: () => ({ insertAdjacentHTML() {} }),
+          querySelector: () => ({ addEventListener() {} }),
+        },
+        window: { addEventListener() {} },
+      },
+    ),
+  )
+  expect(tasks).toHaveLength(4)
+  for (const { q, o } of tasks) {
+    const total = Number(/daqui a (\d+) dias/.exec(q)?.[1])
+    expect(o).toHaveLength(5)
+    expect(o.map((day) => days.indexOf(day))).toEqual(
+      o.map((day) => days.indexOf(day)).sort((a, b) => a - b),
+    )
+    // A certa, quem contou só as semanas inteiras, um dia antes e um dia depois.
+    for (const shift of [0, -(total % 7), -1, 1]) expect(o).toContain(days[(total + shift) % 7]!)
   }
 })

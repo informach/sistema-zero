@@ -640,28 +640,28 @@
     "id": "d80e71dc-c860-5a08-af90-564cfa73ae3a",
     "atividade": "Básico · Desafio 134",
     "etapa": 0,
-    "tipo": "numeric",
+    "tipo": "choice",
     "transferencia": false
   },
   {
     "id": "dec33dd9-e056-579d-8ccd-2792cdd62838",
     "atividade": "Básico · Desafio 135",
     "etapa": 0,
-    "tipo": "numeric",
+    "tipo": "choice",
     "transferencia": false
   },
   {
     "id": "620d6b8d-b295-5be5-bc59-825d5d9d9f6e",
     "atividade": "Básico · Desafio 136",
     "etapa": 0,
-    "tipo": "numeric",
+    "tipo": "choice",
     "transferencia": false
   },
   {
     "id": "508b06bf-d8a7-5ef2-8c62-bf4dabe0094b",
     "atividade": "Básico · Desafio 137",
     "etapa": 0,
-    "tipo": "numeric",
+    "tipo": "choice",
     "transferencia": false
   },
   {

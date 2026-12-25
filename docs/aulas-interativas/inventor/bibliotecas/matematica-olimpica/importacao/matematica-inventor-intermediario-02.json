@@ -1124,8 +1124,8 @@
                     "solution": {
                       "answerId": "opcao-0c64fc4c38f85659d85ac197",
                       "feedbackByChoiceId": {
-                        "opcao-f5b89b72d29fff0ed54d0d74": "Essa alternativa usa apenas parte dos dados. Um eixo de simetria divide a figura em partes que se sobrepõem por reflexão.",
-                        "opcao-3f7609255539fdebaa6aa24b": "Essa alternativa troca a relação pedida por outra. Um eixo de simetria divide a figura em partes que se sobrepõem por reflexão."
+                        "opcao-f5b89b72d29fff0ed54d0d74": "O escaleno tem os três lados diferentes. Dobrando no meio, as partes não se encaixam.",
+                        "opcao-3f7609255539fdebaa6aa24b": "Dobrando essa seta no meio, a ponta cai em cima do cabo."
                       },
                       "explanation": "Um eixo de simetria divide a figura em partes que se sobrepõem por reflexão."
                     },
@@ -1183,8 +1183,8 @@
                     "solution": {
                       "answerId": "opcao-44b16ee323521f30321c13d5",
                       "feedbackByChoiceId": {
-                        "opcao-5dfa9f9fca55b4aab9687475": "Essa alternativa troca a relação pedida por outra. A reflexão preserva a distância perpendicular ao eixo e troca o lado.",
-                        "opcao-c6343c9585d7c7f03882f362": "Essa alternativa usa apenas parte dos dados. A reflexão preserva a distância perpendicular ao eixo e troca o lado."
+                        "opcao-5dfa9f9fca55b4aab9687475": "4 casas é a distância entre o ponto e a imagem. Conte a partir do eixo.",
+                        "opcao-c6343c9585d7c7f03882f362": "Só fica sobre o eixo o ponto que já estava nele."
                       },
                       "explanation": "A reflexão preserva a distância perpendicular ao eixo e troca o lado."
                     },
@@ -1242,8 +1242,8 @@
                     "solution": {
                       "answerId": "opcao-0406b677ef76aa66770415d8",
                       "feedbackByChoiceId": {
-                        "opcao-e548f812c0c51f1d2776c430": "Essa alternativa usa apenas parte dos dados. Acompanhar quartos de volta evita confundir o sentido e a amplitude da rotação.",
-                        "opcao-13f9a23f526e784148fcceb0": "Essa alternativa troca a relação pedida por outra. Acompanhar quartos de volta evita confundir o sentido e a amplitude da rotação."
+                        "opcao-e548f812c0c51f1d2776c430": "Esquerda é o giro no outro sentido. Os ponteiros do relógio vão para que lado?",
+                        "opcao-13f9a23f526e784148fcceb0": "Para baixo seria meia-volta, 180°. Aqui são 90°."
                       },
                       "explanation": "Acompanhar quartos de volta evita confundir o sentido e a amplitude da rotação."
                     },
@@ -1301,8 +1301,8 @@
                     "solution": {
                       "answerId": "opcao-f65ad1fa282bab53f2552b2c",
                       "feedbackByChoiceId": {
-                        "opcao-d1e1c70f59b299183e2b8291": "Essa alternativa usa apenas parte dos dados. Uma translação muda a posição e preserva forma, tamanho e orientação.",
-                        "opcao-195777a50a328859556c3599": "Essa alternativa troca a relação pedida por outra. Uma translação muda a posição e preserva forma, tamanho e orientação."
+                        "opcao-d1e1c70f59b299183e2b8291": "O desenho anda, mas não cresce nem encolhe.",
+                        "opcao-195777a50a328859556c3599": "O desenho anda sem girar. Ele continua virado para o mesmo lado."
                       },
                       "explanation": "Uma translação muda a posição e preserva forma, tamanho e orientação."
                     },
@@ -1360,8 +1360,8 @@
                     "solution": {
                       "answerId": "opcao-53aa1550e553cbd311fc88ce",
                       "feedbackByChoiceId": {
-                        "opcao-0a0343ea5c09a638ad4eb636": "Essa alternativa troca a relação pedida por outra. A segunda reflexão pelo mesmo eixo desfaz a primeira.",
-                        "opcao-c6343c9585d7c7f03882f362": "Essa alternativa usa apenas parte dos dados. A segunda reflexão pelo mesmo eixo desfaz a primeira."
+                        "opcao-0a0343ea5c09a638ad4eb636": "A segunda reflexão começa do outro lado e volta. Faça uma de cada vez.",
+                        "opcao-c6343c9585d7c7f03882f362": "Só fica sobre o eixo o ponto que já estava nele."
                       },
                       "explanation": "A segunda reflexão pelo mesmo eixo desfaz a primeira."
                     },
@@ -1419,8 +1419,8 @@
                     "solution": {
                       "answerId": "opcao-e8a0890525b9f5ac13acb418",
                       "feedbackByChoiceId": {
-                        "opcao-25f5760e459d17ef0a106dbb": "Essa alternativa troca a relação pedida por outra. A simetria rotacional exige que todos os pontos coincidam após o ângulo indicado.",
-                        "opcao-cf64337e22e670822f195fe9": "Essa alternativa usa apenas parte dos dados. A simetria rotacional exige que todos os pontos coincidam após o ângulo indicado."
+                        "opcao-25f5760e459d17ef0a106dbb": "Com 90°, o retângulo deitado fica em pé.",
+                        "opcao-cf64337e22e670822f195fe9": "O triângulo equilátero coincide com giro de 120°. Com 90°, ele fica torto."
                       },
                       "explanation": "A simetria rotacional exige que todos os pontos coincidam após o ângulo indicado."
                     },
@@ -1721,8 +1721,8 @@
                     "solution": {
                       "answerId": "opcao-0c64fc4c38f85659d85ac197",
                       "feedbackByChoiceId": {
-                        "opcao-f5b89b72d29fff0ed54d0d74": "Essa alternativa usa apenas parte dos dados. Um eixo de simetria divide a figura em partes que se sobrepõem por reflexão.",
-                        "opcao-3f7609255539fdebaa6aa24b": "Essa alternativa troca a relação pedida por outra. Um eixo de simetria divide a figura em partes que se sobrepõem por reflexão."
+                        "opcao-f5b89b72d29fff0ed54d0d74": "O escaleno tem os três lados diferentes. Dobrando no meio, as partes não se encaixam.",
+                        "opcao-3f7609255539fdebaa6aa24b": "Dobrando essa seta no meio, a ponta cai em cima do cabo."
                       },
                       "explanation": "Um eixo de simetria divide a figura em partes que se sobrepõem por reflexão."
                     },
@@ -1780,8 +1780,8 @@
                     "solution": {
                       "answerId": "opcao-44b16ee323521f30321c13d5",
                       "feedbackByChoiceId": {
-                        "opcao-5dfa9f9fca55b4aab9687475": "Essa alternativa troca a relação pedida por outra. A reflexão preserva a distância perpendicular ao eixo e troca o lado.",
-                        "opcao-c6343c9585d7c7f03882f362": "Essa alternativa usa apenas parte dos dados. A reflexão preserva a distância perpendicular ao eixo e troca o lado."
+                        "opcao-5dfa9f9fca55b4aab9687475": "4 casas é a distância entre o ponto e a imagem. Conte a partir do eixo.",
+                        "opcao-c6343c9585d7c7f03882f362": "Só fica sobre o eixo o ponto que já estava nele."
                       },
                       "explanation": "A reflexão preserva a distância perpendicular ao eixo e troca o lado."
                     },
@@ -1839,8 +1839,8 @@
                     "solution": {
                       "answerId": "opcao-0406b677ef76aa66770415d8",
                       "feedbackByChoiceId": {
-                        "opcao-e548f812c0c51f1d2776c430": "Essa alternativa usa apenas parte dos dados. Acompanhar quartos de volta evita confundir o sentido e a amplitude da rotação.",
-                        "opcao-13f9a23f526e784148fcceb0": "Essa alternativa troca a relação pedida por outra. Acompanhar quartos de volta evita confundir o sentido e a amplitude da rotação."
+                        "opcao-e548f812c0c51f1d2776c430": "Esquerda é o giro no outro sentido. Os ponteiros do relógio vão para que lado?",
+                        "opcao-13f9a23f526e784148fcceb0": "Para baixo seria meia-volta, 180°. Aqui são 90°."
                       },
                       "explanation": "Acompanhar quartos de volta evita confundir o sentido e a amplitude da rotação."
                     },
@@ -1898,8 +1898,8 @@
                     "solution": {
                       "answerId": "opcao-f65ad1fa282bab53f2552b2c",
                       "feedbackByChoiceId": {
-                        "opcao-d1e1c70f59b299183e2b8291": "Essa alternativa usa apenas parte dos dados. Uma translação muda a posição e preserva forma, tamanho e orientação.",
-                        "opcao-195777a50a328859556c3599": "Essa alternativa troca a relação pedida por outra. Uma translação muda a posição e preserva forma, tamanho e orientação."
+                        "opcao-d1e1c70f59b299183e2b8291": "O desenho anda, mas não cresce nem encolhe.",
+                        "opcao-195777a50a328859556c3599": "O desenho anda sem girar. Ele continua virado para o mesmo lado."
                       },
                       "explanation": "Uma translação muda a posição e preserva forma, tamanho e orientação."
                     },
@@ -1957,8 +1957,8 @@
                     "solution": {
                       "answerId": "opcao-53aa1550e553cbd311fc88ce",
                       "feedbackByChoiceId": {
-                        "opcao-0a0343ea5c09a638ad4eb636": "Essa alternativa troca a relação pedida por outra. A segunda reflexão pelo mesmo eixo desfaz a primeira.",
-                        "opcao-c6343c9585d7c7f03882f362": "Essa alternativa usa apenas parte dos dados. A segunda reflexão pelo mesmo eixo desfaz a primeira."
+                        "opcao-0a0343ea5c09a638ad4eb636": "A segunda reflexão começa do outro lado e volta. Faça uma de cada vez.",
+                        "opcao-c6343c9585d7c7f03882f362": "Só fica sobre o eixo o ponto que já estava nele."
                       },
                       "explanation": "A segunda reflexão pelo mesmo eixo desfaz a primeira."
                     },
@@ -2016,8 +2016,8 @@
                     "solution": {
                       "answerId": "opcao-e8a0890525b9f5ac13acb418",
                       "feedbackByChoiceId": {
-                        "opcao-25f5760e459d17ef0a106dbb": "Essa alternativa troca a relação pedida por outra. A simetria rotacional exige que todos os pontos coincidam após o ângulo indicado.",
-                        "opcao-cf64337e22e670822f195fe9": "Essa alternativa usa apenas parte dos dados. A simetria rotacional exige que todos os pontos coincidam após o ângulo indicado."
+                        "opcao-25f5760e459d17ef0a106dbb": "Com 90°, o retângulo deitado fica em pé.",
+                        "opcao-cf64337e22e670822f195fe9": "O triângulo equilátero coincide com giro de 120°. Com 90°, ele fica torto."
                       },
                       "explanation": "A simetria rotacional exige que todos os pontos coincidam após o ângulo indicado."
                     },
@@ -2506,7 +2506,7 @@
                     "prompt": "Um desenho move-se 8 unidades para a direita. Um ponto que tinha x = −5 passa a ter qual x?",
                     "hints": [
                       "Uma translação soma o mesmo deslocamento a cada ponto.",
-                      "Movimento para a esquerda subtrai da coordenada horizontal.",
+                      "Comece no −5 e ande 8 casas para a direita. Em que casa você passa pelo zero? Quantas ainda faltam?",
                       "−5 + 8 = 3."
                     ],
                     "kind": "numeric",
@@ -2668,7 +2668,7 @@
                     "prompt": "Um desenho move-se 8 unidades para a direita. Um ponto que tinha x = −5 passa a ter qual x?",
                     "hints": [
                       "Uma translação soma o mesmo deslocamento a cada ponto.",
-                      "Movimento para a esquerda subtrai da coordenada horizontal.",
+                      "Comece no −5 e ande 8 casas para a direita. Em que casa você passa pelo zero? Quantas ainda faltam?",
                       "−5 + 8 = 3."
                     ],
                     "kind": "numeric",
@@ -6317,7 +6317,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A barra mostra o valor depois da mudança percentual. Qual era o valor antes da mudança? Dividir pelo fator desfaz a multiplicação.",
+                    "prompt": "O quadro mostra o valor depois da mudança percentual. Qual era o valor antes da mudança? Dividir pelo fator desfaz a multiplicação.",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -6329,7 +6329,7 @@
                       },
                       "activity": {
                         "title": "Voltar ao valor inicial",
-                        "prompt": "A barra mostra o valor depois da mudança percentual. Qual era o valor antes da mudança? Dividir pelo fator desfaz a multiplicação.",
+                        "prompt": "O quadro mostra o valor depois da mudança percentual. Qual era o valor antes da mudança? Dividir pelo fator desfaz a multiplicação.",
                         "prediction": "Antes de mexer, o que você acha que vai acontecer? Pode escolher uma ideia ou fazer uma montagem.",
                         "observation": "Mude uma coisa de cada vez. O que mudou e o que ficou igual?",
                         "explanationPrompt": "Use sua montagem para explicar como você chegou à resposta.",
@@ -6338,7 +6338,7 @@
                         "inputSymbols": ["decimal", "fraction"]
                       },
                       "initialState": {
-                        "base": 200,
+                        "base": 240,
                         "percent": 25,
                         "otherPercent": 60,
                         "otherBase": 240,
@@ -6360,7 +6360,7 @@
                         },
                         "activity": {
                           "title": "Voltar ao valor inicial",
-                          "prompt": "A barra mostra o valor depois da mudança percentual. Qual era o valor antes da mudança? Dividir pelo fator desfaz a multiplicação.",
+                          "prompt": "O quadro mostra o valor depois da mudança percentual. Qual era o valor antes da mudança? Dividir pelo fator desfaz a multiplicação.",
                           "prediction": "Antes de mexer, o que você acha que vai acontecer? Pode escolher uma ideia ou fazer uma montagem.",
                           "observation": "Mude uma coisa de cada vez. O que mudou e o que ficou igual?",
                           "explanationPrompt": "Use sua montagem para explicar como você chegou à resposta.",
@@ -6369,7 +6369,7 @@
                           "inputSymbols": ["decimal", "fraction"]
                         },
                         "initialState": {
-                          "base": 300,
+                          "base": 390,
                           "percent": 25,
                           "otherPercent": 40,
                           "otherBase": 360,
@@ -6454,7 +6454,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A barra mostra o valor depois da mudança percentual. Qual era o valor antes da mudança? Dividir pelo fator desfaz a multiplicação.",
+                    "prompt": "O quadro mostra o valor depois da mudança percentual. Qual era o valor antes da mudança? Dividir pelo fator desfaz a multiplicação.",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -6466,7 +6466,7 @@
                       },
                       "activity": {
                         "title": "Voltar ao valor inicial",
-                        "prompt": "A barra mostra o valor depois da mudança percentual. Qual era o valor antes da mudança? Dividir pelo fator desfaz a multiplicação.",
+                        "prompt": "O quadro mostra o valor depois da mudança percentual. Qual era o valor antes da mudança? Dividir pelo fator desfaz a multiplicação.",
                         "prediction": "Antes de mexer, o que você acha que vai acontecer? Pode escolher uma ideia ou fazer uma montagem.",
                         "observation": "Mude uma coisa de cada vez. O que mudou e o que ficou igual?",
                         "explanationPrompt": "Use sua montagem para explicar como você chegou à resposta.",
@@ -6475,7 +6475,7 @@
                         "inputSymbols": ["decimal", "fraction"]
                       },
                       "initialState": {
-                        "base": 200,
+                        "base": 240,
                         "percent": 25,
                         "otherPercent": 60,
                         "otherBase": 240,
@@ -6497,7 +6497,7 @@
                         },
                         "activity": {
                           "title": "Voltar ao valor inicial",
-                          "prompt": "A barra mostra o valor depois da mudança percentual. Qual era o valor antes da mudança? Dividir pelo fator desfaz a multiplicação.",
+                          "prompt": "O quadro mostra o valor depois da mudança percentual. Qual era o valor antes da mudança? Dividir pelo fator desfaz a multiplicação.",
                           "prediction": "Antes de mexer, o que você acha que vai acontecer? Pode escolher uma ideia ou fazer uma montagem.",
                           "observation": "Mude uma coisa de cada vez. O que mudou e o que ficou igual?",
                           "explanationPrompt": "Use sua montagem para explicar como você chegou à resposta.",
@@ -6506,7 +6506,7 @@
                           "inputSymbols": ["decimal", "fraction"]
                         },
                         "initialState": {
-                          "base": 300,
+                          "base": 390,
                           "percent": 25,
                           "otherPercent": 40,
                           "otherBase": 360,

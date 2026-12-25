@@ -725,7 +725,7 @@ function learnHint() {
   let a = firstHint() || clue(),
     b = nextHint() || D.hint || prompts[game]
   if (b === a || b.startsWith('Teste um caso pequeno')) b = prompts[game]
-  msg(get('feedback').textContent === a ? b : a)
+  msg(get('feedback').textContent === a ? b : a, 3)
 }
 
 function finishStage() {

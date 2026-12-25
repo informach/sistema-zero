@@ -2796,37 +2796,36 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Depois de resolver uma atividade da missão “Escolher sem ordem”, coloque em ordem os passos para conferir a resposta.",
+                    "prompt": "Quantas duplas dá para formar com 7 pessoas? Ponha os passos em ordem.",
                     "hints": [
-                      "O que precisa vir primeiro, antes de fazer qualquer conta?",
-                      "A conferência termina olhando a resposta de novo.",
-                      "A ordem completa é: retomar a pergunta e a unidade esperada, depois refazer a relação usada na solução, depois recalcular e testar um caso simples, depois comparar com a primeira resposta e corrigir a etapa que diverge."
+                      "Comece pelo passo que só usa os números da pergunta.",
+                      "Cada passo usa o resultado do passo anterior."
                     ],
                     "kind": "ordering",
                     "config": {
                       "steps": [
                         {
                           "id": "solve",
-                          "label": "Recalcular e testar um caso simples"
-                        },
-                        {
-                          "id": "verify",
-                          "label": "Comparar com a primeira resposta e corrigir a etapa que diverge"
+                          "label": "No 42, cada dupla aparece duas vezes"
                         },
                         {
                           "id": "understand",
-                          "label": "Retomar a pergunta e a unidade esperada"
+                          "label": "Cada pessoa pode fazer dupla com 6 colegas"
+                        },
+                        {
+                          "id": "verify",
+                          "label": "42 ÷ 2 = 21 duplas"
                         },
                         {
                           "id": "represent",
-                          "label": "Refazer a relação usada na solução"
+                          "label": "São 7 pessoas: 7 × 6 = 42"
                         }
                       ]
                     },
                     "solution": {
                       "mode": "exact",
                       "order": ["understand", "represent", "solve", "verify"],
-                      "explanation": "Conferir é voltar à pergunta, refazer o caminho e ver se a resposta combina com o que foi pedido."
+                      "explanation": "7 × 6 = 42 conta cada dupla duas vezes. São 21 duplas."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -7469,37 +7468,36 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Depois de resolver uma atividade da missão “Simetria e reflexão por coordenadas”, coloque em ordem os passos para conferir a resposta.",
+                    "prompt": "O ponto (2, 3) é refletido no eixo y. Depois, a imagem é refletida no eixo x. Onde ela para? Ponha os passos em ordem.",
                     "hints": [
-                      "O que precisa vir primeiro, antes de fazer qualquer conta?",
-                      "A conferência termina olhando a resposta de novo.",
-                      "A ordem completa é: retomar a pergunta e a unidade esperada, depois refazer a relação usada na solução, depois recalcular e testar um caso simples, depois comparar com a primeira resposta e corrigir a etapa que diverge."
+                      "Comece pelo passo que só usa os números da pergunta.",
+                      "Cada passo usa o resultado do passo anterior."
                     ],
                     "kind": "ordering",
                     "config": {
                       "steps": [
                         {
-                          "id": "solve",
-                          "label": "Recalcular e testar um caso simples"
+                          "id": "verify",
+                          "label": "A imagem final é (−2, −3)"
                         },
                         {
-                          "id": "verify",
-                          "label": "Comparar com a primeira resposta e corrigir a etapa que diverge"
+                          "id": "solve",
+                          "label": "No eixo x, o y dessa imagem troca de sinal"
                         },
                         {
                           "id": "understand",
-                          "label": "Retomar a pergunta e a unidade esperada"
+                          "label": "No eixo y, o x troca de sinal"
                         },
                         {
                           "id": "represent",
-                          "label": "Refazer a relação usada na solução"
+                          "label": "A primeira imagem é (−2, 3)"
                         }
                       ]
                     },
                     "solution": {
                       "mode": "exact",
                       "order": ["understand", "represent", "solve", "verify"],
-                      "explanation": "Conferir é voltar à pergunta, refazer o caminho e ver se a resposta combina com o que foi pedido."
+                      "explanation": "Refletir no eixo y muda o x. Refletir no eixo x muda o y. A imagem para em (−2, −3)."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -10439,7 +10437,7 @@
                       "answerId": "opcao-5a8bb84c72fb6f0ebe5f60e2",
                       "feedbackByChoiceId": {
                         "opcao-526b7074f7b76b688deee7fc": "15 cm é o comprimento, não a largura. 2L + 2(L + 5) = 50, então 4L + 10 = 50 e L = 10 cm.",
-                        "opcao-52226faa6c60377e74351710": "20 cm ignora o dobro dos lados no perímetro. 2L + 2(L + 5) = 50, então 4L + 10 = 50 e L = 10 cm."
+                        "opcao-52226faa6c60377e74351710": "Metade do perímetro é 25 cm. Tirando os 5 cm a mais, sobram 20 cm para as duas larguras juntas. Quanto mede cada uma?"
                       },
                       "explanation": "2L + 2(L + 5) = 50, então 4L + 10 = 50 e L = 10 cm."
                     },
@@ -12139,37 +12137,36 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Depois de resolver uma atividade da missão “Duas incógnitas, duas condições”, coloque em ordem os passos para conferir a resposta.",
+                    "prompt": "Resolva x + y = 14 e x − y = 4. Ponha os passos em ordem.",
                     "hints": [
-                      "O que precisa vir primeiro, antes de fazer qualquer conta?",
-                      "A conferência termina olhando a resposta de novo.",
-                      "A ordem completa é: retomar a pergunta e a unidade esperada, depois refazer a relação usada na solução, depois recalcular e testar um caso simples, depois comparar com a primeira resposta e corrigir a etapa que diverge."
+                      "Comece pelo passo que só usa os números da pergunta.",
+                      "Cada passo usa o resultado do passo anterior."
                     ],
                     "kind": "ordering",
                     "config": {
                       "steps": [
                         {
                           "id": "solve",
-                          "label": "Recalcular e testar um caso simples"
-                        },
-                        {
-                          "id": "verify",
-                          "label": "Comparar com a primeira resposta e corrigir a etapa que diverge"
+                          "label": "Pôr 9 no lugar de x: 9 + y = 14"
                         },
                         {
                           "id": "understand",
-                          "label": "Retomar a pergunta e a unidade esperada"
+                          "label": "Somar as duas linhas: 2x = 18"
                         },
                         {
                           "id": "represent",
-                          "label": "Refazer a relação usada na solução"
+                          "label": "Dividir por 2: x = 9"
+                        },
+                        {
+                          "id": "verify",
+                          "label": "Tirar 9 dos dois lados: y = 5"
                         }
                       ]
                     },
                     "solution": {
                       "mode": "exact",
                       "order": ["understand", "represent", "solve", "verify"],
-                      "explanation": "Conferir é voltar à pergunta, refazer o caminho e ver se a resposta combina com o que foi pedido."
+                      "explanation": "x = 9 e y = 5. A soma dá 14 e a diferença dá 4."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -19679,7 +19676,23 @@
                       "misreads": [
                         {
                           "value": -4,
-                          "feedback": "−4 não aparece: 1 − 4 = −3."
+                          "feedback": "−4 não aparece na sequência. Quanto é 1 − 4?"
+                        },
+                        {
+                          "value": -7,
+                          "feedback": "−7 é negativo, mas veio depois de outros negativos. Qual apareceu primeiro?"
+                        },
+                        {
+                          "value": -11,
+                          "feedback": "−11 é negativo, mas veio depois de outros negativos. Qual apareceu primeiro?"
+                        },
+                        {
+                          "value": -15,
+                          "feedback": "−15 é negativo, mas veio depois de outros negativos. Qual apareceu primeiro?"
+                        },
+                        {
+                          "value": 1,
+                          "feedback": "1 ainda é maior que zero. Continue tirando 4."
                         }
                       ],
                       "explanation": "5, 1, −3: o terceiro termo é o primeiro negativo."
@@ -19880,37 +19893,36 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Depois de resolver uma atividade da missão “Interpretar procedimentos”, coloque em ordem os passos para conferir a resposta.",
+                    "prompt": "Comece com 4. Dobre e some 3. Depois faça tudo de novo com o resultado. Ponha as contas em ordem.",
                     "hints": [
-                      "O que precisa vir primeiro, antes de fazer qualquer conta?",
-                      "A conferência termina olhando a resposta de novo.",
-                      "A ordem completa é: retomar a pergunta e a unidade esperada, depois refazer a relação usada na solução, depois recalcular e testar um caso simples, depois comparar com a primeira resposta e corrigir a etapa que diverge."
+                      "Comece pelo passo que só usa os números da pergunta.",
+                      "Cada passo usa o resultado do passo anterior."
                     ],
                     "kind": "ordering",
                     "config": {
                       "steps": [
                         {
-                          "id": "solve",
-                          "label": "Recalcular e testar um caso simples"
-                        },
-                        {
                           "id": "verify",
-                          "label": "Comparar com a primeira resposta e corrigir a etapa que diverge"
-                        },
-                        {
-                          "id": "understand",
-                          "label": "Retomar a pergunta e a unidade esperada"
+                          "label": "22 + 3 = 25"
                         },
                         {
                           "id": "represent",
-                          "label": "Refazer a relação usada na solução"
+                          "label": "8 + 3 = 11"
+                        },
+                        {
+                          "id": "understand",
+                          "label": "4 × 2 = 8"
+                        },
+                        {
+                          "id": "solve",
+                          "label": "11 × 2 = 22"
                         }
                       ]
                     },
                     "solution": {
                       "mode": "exact",
                       "order": ["understand", "represent", "solve", "verify"],
-                      "explanation": "Conferir é voltar à pergunta, refazer o caminho e ver se a resposta combina com o que foi pedido."
+                      "explanation": "Cada conta começa com o resultado da anterior: 4, 8, 11, 22, 25."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -24700,37 +24712,36 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Depois de resolver uma atividade da missão “Áreas com Pitágoras”, coloque em ordem os passos para conferir a resposta.",
+                    "prompt": "Um triângulo tem base 12 e os outros dois lados medem 10. Qual é a área? Ponha os passos em ordem.",
                     "hints": [
-                      "O que precisa vir primeiro, antes de fazer qualquer conta?",
-                      "A conferência termina olhando a resposta de novo.",
-                      "A ordem completa é: retomar a pergunta e a unidade esperada, depois refazer a relação usada na solução, depois recalcular e testar um caso simples, depois comparar com a primeira resposta e corrigir a etapa que diverge."
+                      "Comece pelo passo que só usa os números da pergunta.",
+                      "Cada passo usa o resultado do passo anterior."
                     ],
                     "kind": "ordering",
                     "config": {
                       "steps": [
                         {
                           "id": "solve",
-                          "label": "Recalcular e testar um caso simples"
-                        },
-                        {
-                          "id": "verify",
-                          "label": "Comparar com a primeira resposta e corrigir a etapa que diverge"
-                        },
-                        {
-                          "id": "understand",
-                          "label": "Retomar a pergunta e a unidade esperada"
+                          "label": "Tirar a raiz de 64: a altura mede 8"
                         },
                         {
                           "id": "represent",
-                          "label": "Refazer a relação usada na solução"
+                          "label": "Achar o quadrado da altura: 10² − 6² = 64"
+                        },
+                        {
+                          "id": "verify",
+                          "label": "Calcular a área: 12 × 8 ÷ 2 = 48"
+                        },
+                        {
+                          "id": "understand",
+                          "label": "A altura divide a base ao meio: 12 ÷ 2 = 6"
                         }
                       ]
                     },
                     "solution": {
                       "mode": "exact",
                       "order": ["understand", "represent", "solve", "verify"],
-                      "explanation": "Conferir é voltar à pergunta, refazer o caminho e ver se a resposta combina com o que foi pedido."
+                      "explanation": "A altura mede 8, porque 10² − 6² = 64. A área é 12 × 8 ÷ 2 = 48."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -26047,37 +26058,36 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na missão “Pitágoras para argumentar”, coloque em ordem os passos para resolver uma atividade por dois caminhos e comparar.",
+                    "prompt": "Um triângulo tem lados 8, 15 e 17. Ele é retângulo? Ponha os passos em ordem.",
                     "hints": [
-                      "O que precisa vir primeiro, antes de fazer qualquer conta?",
-                      "A escolha vem só depois de comparar.",
-                      "A ordem completa é: descrever duas estratégias possíveis, depois executar as duas com os mesmos dados, depois comparar etapas e resultados, depois escolher uma conclusão e justificar a escolha."
+                      "Comece pelo passo que só usa os números da pergunta.",
+                      "Cada passo usa o resultado do passo anterior."
                     ],
                     "kind": "ordering",
                     "config": {
                       "steps": [
                         {
-                          "id": "verify",
-                          "label": "Escolher uma conclusão e justificar a escolha"
-                        },
-                        {
-                          "id": "understand",
-                          "label": "Descrever duas estratégias possíveis"
-                        },
-                        {
                           "id": "represent",
-                          "label": "Executar as duas com os mesmos dados"
+                          "label": "Fazer o quadrado dos outros dois: 64 e 225"
+                        },
+                        {
+                          "id": "verify",
+                          "label": "Comparar a soma com 17 × 17 = 289: é retângulo"
                         },
                         {
                           "id": "solve",
-                          "label": "Comparar etapas e resultados"
+                          "label": "Somar esses dois quadrados: 289"
+                        },
+                        {
+                          "id": "understand",
+                          "label": "Achar o maior lado, 17: só ele pode ser a hipotenusa"
                         }
                       ]
                     },
                     "solution": {
                       "mode": "exact",
                       "order": ["understand", "represent", "solve", "verify"],
-                      "explanation": "Comparar dois caminhos com os mesmos dados mostra se a conclusão é firme."
+                      "explanation": "64 + 225 = 289 e 17 × 17 = 289. As contas são iguais: o triângulo é retângulo."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -31859,37 +31869,36 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Depois de resolver uma atividade da missão “Comparar percentuais com bases diferentes”, coloque em ordem os passos para conferir a resposta.",
+                    "prompt": "De 80 pessoas, 25% foram ao cinema. Dessas, 40% compraram pipoca. Que porcentagem das 80 comprou pipoca? Ponha os passos em ordem.",
                     "hints": [
-                      "O que precisa vir primeiro, antes de fazer qualquer conta?",
-                      "A conferência termina olhando a resposta de novo.",
-                      "A ordem completa é: retomar a pergunta e a unidade esperada, depois refazer a relação usada na solução, depois recalcular e testar um caso simples, depois comparar com a primeira resposta e corrigir a etapa que diverge."
+                      "Comece pelo passo que só usa os números da pergunta.",
+                      "Cada passo usa o resultado do passo anterior."
                     ],
                     "kind": "ordering",
                     "config": {
                       "steps": [
                         {
                           "id": "solve",
-                          "label": "Recalcular e testar um caso simples"
+                          "label": "Comparar as 8 com o total de 80"
                         },
                         {
                           "id": "verify",
-                          "label": "Comparar com a primeira resposta e corrigir a etapa que diverge"
+                          "label": "Escrever 8 de 80 em porcentagem: 10%"
                         },
                         {
                           "id": "understand",
-                          "label": "Retomar a pergunta e a unidade esperada"
+                          "label": "Achar 25% de 80: 20 pessoas"
                         },
                         {
                           "id": "represent",
-                          "label": "Refazer a relação usada na solução"
+                          "label": "Achar 40% dessas 20: 8 pessoas"
                         }
                       ]
                     },
                     "solution": {
                       "mode": "exact",
                       "order": ["understand", "represent", "solve", "verify"],
-                      "explanation": "Conferir é voltar à pergunta, refazer o caminho e ver se a resposta combina com o que foi pedido."
+                      "explanation": "Os 40% valem só sobre as 20 pessoas do cinema. São 8 de 80, ou 10%."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -32941,7 +32950,7 @@
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["decimal", "fraction"]
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
                       "value": 2723.2,
@@ -32949,7 +32958,11 @@
                       "misreads": [
                         {
                           "value": 2704,
-                          "feedback": "Somou as taxas (15,5%) sobre o bruto; a segunda incide sobre o restante."
+                          "feedback": "Você somou 8% e 7,5%. O segundo desconto é só sobre os R$ 2.944 que sobraram."
+                        },
+                        {
+                          "value": 2944,
+                          "feedback": "2.944 é o valor depois do primeiro desconto. Falta tirar os 7,5%."
                         }
                       ],
                       "explanation": "3.200 × 0,92 = 2.944; 2.944 × 0,925 = 2.723,20."
@@ -33209,37 +33222,36 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na missão “Porcentagem para decidir”, coloque em ordem os passos para resolver uma atividade por dois caminhos e comparar.",
+                    "prompt": "Uma mochila de R$ 150 sobe 20%. Depois ganha 20% de desconto. Ela ficou mais barata que no começo? Ponha os passos em ordem.",
                     "hints": [
-                      "O que precisa vir primeiro, antes de fazer qualquer conta?",
-                      "A escolha vem só depois de comparar.",
-                      "A ordem completa é: descrever duas estratégias possíveis, depois executar as duas com os mesmos dados, depois comparar etapas e resultados, depois escolher uma conclusão e justificar a escolha."
+                      "Comece pelo passo que só usa os números da pergunta.",
+                      "Cada passo usa o resultado do passo anterior."
                     ],
                     "kind": "ordering",
                     "config": {
                       "steps": [
                         {
                           "id": "verify",
-                          "label": "Escolher uma conclusão e justificar a escolha"
+                          "label": "Tirar o desconto: 180 − 36 = 144, menos que 150"
                         },
                         {
                           "id": "understand",
-                          "label": "Descrever duas estratégias possíveis"
-                        },
-                        {
-                          "id": "represent",
-                          "label": "Executar as duas com os mesmos dados"
+                          "label": "Achar 20% de 150: R$ 30"
                         },
                         {
                           "id": "solve",
-                          "label": "Comparar etapas e resultados"
+                          "label": "Achar 20% de 180: R$ 36"
+                        },
+                        {
+                          "id": "represent",
+                          "label": "Somar o aumento: 150 + 30 = 180"
                         }
                       ]
                     },
                     "solution": {
                       "mode": "exact",
                       "order": ["understand", "represent", "solve", "verify"],
-                      "explanation": "Comparar dois caminhos com os mesmos dados mostra se a conclusão é firme."
+                      "explanation": "O desconto de 20% vale sobre 180, e não sobre 150. Ela termina em R$ 144."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",

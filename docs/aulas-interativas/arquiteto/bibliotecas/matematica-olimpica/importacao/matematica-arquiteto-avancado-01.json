@@ -1953,37 +1953,36 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na missão “Contagem para argumentar”, coloque em ordem os passos para resolver uma atividade por dois caminhos e comparar.",
+                    "prompt": "Quantos números de 1 a 28 são múltiplos de 2 ou de 7? Ponha os passos em ordem.",
                     "hints": [
-                      "O que precisa vir primeiro, antes de fazer qualquer conta?",
-                      "A escolha vem só depois de comparar.",
-                      "A ordem completa é: descrever duas estratégias possíveis, depois executar as duas com os mesmos dados, depois comparar etapas e resultados, depois escolher uma conclusão e justificar a escolha."
+                      "Comece pelo passo que só usa os números da pergunta.",
+                      "Cada passo usa o resultado do passo anterior."
                     ],
                     "kind": "ordering",
                     "config": {
                       "steps": [
                         {
-                          "id": "verify",
-                          "label": "Escolher uma conclusão e justificar a escolha"
+                          "id": "solve",
+                          "label": "Ver que, nesse 18, o 14 e o 28 entraram duas vezes"
                         },
                         {
                           "id": "understand",
-                          "label": "Descrever duas estratégias possíveis"
+                          "label": "Contar os múltiplos de 2 e os de 7: são 14 e 4"
+                        },
+                        {
+                          "id": "verify",
+                          "label": "Tirar a repetição: 18 − 2 = 16"
                         },
                         {
                           "id": "represent",
-                          "label": "Executar as duas com os mesmos dados"
-                        },
-                        {
-                          "id": "solve",
-                          "label": "Comparar etapas e resultados"
+                          "label": "Somar as duas contagens: 14 + 4 = 18"
                         }
                       ]
                     },
                     "solution": {
                       "mode": "exact",
                       "order": ["understand", "represent", "solve", "verify"],
-                      "explanation": "Comparar dois caminhos com os mesmos dados mostra se a conclusão é firme."
+                      "explanation": "São 14 + 4 − 2 = 16 números. O 14 e o 28 estavam nas duas listas."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -2027,9 +2026,9 @@
                     "solution": {
                       "sampleResponse": "De 1 a 30 há 10 múltiplos de 3 e 6 múltiplos de 5, mas 15 e 30 aparecem nas duas listas. Somando 10 + 6 = 16 contamos esses dois números duas vezes; o correto é 16 − 2 = 14.",
                       "rubric": [
-                        "Usa com correção a ideia central: a distinção entre escolhas com ordem e sem ordem.",
-                        "Conecta a relação ao caso ou afirmação da atividade.",
-                        "Chega a uma conclusão explícita sem depender de autoridade ou opinião."
+                        "Contei os múltiplos de 3 e os de 5: 10 e 6.",
+                        "Mostrei que 15 e 30 foram contados duas vezes.",
+                        "Terminei respondendo à pergunta."
                       ],
                       "explanation": "Uma boa justificativa declara a relação usada, mostra um caso ou cálculo que a sustenta e termina respondendo exatamente ao que foi perguntado."
                     },
@@ -3309,37 +3308,36 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na missão “Coordenadas para argumentar”, coloque em ordem os passos para resolver uma atividade por dois caminhos e comparar.",
+                    "prompt": "A(1, 2), B(4, 6) e C(8, 3) formam um triângulo retângulo? Ponha os passos em ordem.",
                     "hints": [
-                      "O que precisa vir primeiro, antes de fazer qualquer conta?",
-                      "A escolha vem só depois de comparar.",
-                      "A ordem completa é: descrever duas estratégias possíveis, depois executar as duas com os mesmos dados, depois comparar etapas e resultados, depois escolher uma conclusão e justificar a escolha."
+                      "Comece pelo passo que só usa os números da pergunta.",
+                      "Cada passo usa o resultado do passo anterior."
                     ],
                     "kind": "ordering",
                     "config": {
                       "steps": [
                         {
                           "id": "verify",
-                          "label": "Escolher uma conclusão e justificar a escolha"
+                          "label": "Comparar com AC, que também dá 50: o ângulo reto fica em B"
                         },
                         {
                           "id": "understand",
-                          "label": "Descrever duas estratégias possíveis"
-                        },
-                        {
-                          "id": "represent",
-                          "label": "Executar as duas com os mesmos dados"
+                          "label": "Achar, em cada lado, as diferenças em x e em y"
                         },
                         {
                           "id": "solve",
-                          "label": "Comparar etapas e resultados"
+                          "label": "Somar os dois resultados menores: 25 + 25 = 50"
+                        },
+                        {
+                          "id": "represent",
+                          "label": "Somar os quadrados dessas diferenças: AB dá 25, BC dá 25 e AC dá 50"
                         }
                       ]
                     },
                     "solution": {
                       "mode": "exact",
                       "order": ["understand", "represent", "solve", "verify"],
-                      "explanation": "Comparar dois caminhos com os mesmos dados mostra se a conclusão é firme."
+                      "explanation": "Os quadrados dos lados são 25, 25 e 50. Como 25 + 25 = 50, o ângulo reto fica em B."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -4650,37 +4648,36 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na missão “Equações que argumentam”, coloque em ordem os passos para resolver uma atividade por dois caminhos e comparar.",
+                    "prompt": "Resolva y = 2x − 1 e 3x + y = 14. Ponha os passos em ordem.",
                     "hints": [
-                      "O que precisa vir primeiro, antes de fazer qualquer conta?",
-                      "A escolha vem só depois de comparar.",
-                      "A ordem completa é: descrever duas estratégias possíveis, depois executar as duas com os mesmos dados, depois comparar etapas e resultados, depois escolher uma conclusão e justificar a escolha."
+                      "Comece pelo passo que só usa os números da pergunta.",
+                      "Cada passo usa o resultado do passo anterior."
                     ],
                     "kind": "ordering",
                     "config": {
                       "steps": [
                         {
+                          "id": "represent",
+                          "label": "Juntar os x e somar 1 aos dois lados: 5x = 15"
+                        },
+                        {
                           "id": "verify",
-                          "label": "Escolher uma conclusão e justificar a escolha"
+                          "label": "Usar esse x para achar y: 2 × 3 − 1 = 5"
                         },
                         {
                           "id": "understand",
-                          "label": "Descrever duas estratégias possíveis"
-                        },
-                        {
-                          "id": "represent",
-                          "label": "Executar as duas com os mesmos dados"
+                          "label": "Pôr 2x − 1 no lugar de y: 3x + 2x − 1 = 14"
                         },
                         {
                           "id": "solve",
-                          "label": "Comparar etapas e resultados"
+                          "label": "Dividir por 5: x = 3"
                         }
                       ]
                     },
                     "solution": {
                       "mode": "exact",
                       "order": ["understand", "represent", "solve", "verify"],
-                      "explanation": "Comparar dois caminhos com os mesmos dados mostra se a conclusão é firme."
+                      "explanation": "x = 3 e y = 5. Conferindo: 3 × 3 + 5 = 14."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -4724,9 +4721,9 @@
                     "solution": {
                       "sampleResponse": "Uma solução: x + y = 5 e x − y = 1 dão x = 3, y = 2. Nenhuma: x + y = 5 e x + y = 7 pedem que a mesma soma valha dois números diferentes. Infinitas: x + y = 5 e 2x + 2y = 10 são a mesma condição escrita duas vezes, então todo par que soma 5 serve.",
                       "rubric": [
-                        "Usa com correção a ideia central: a igualdade preservada pela mesma operação nos dois lados.",
-                        "Conecta a relação ao caso ou afirmação da atividade.",
-                        "Chega a uma conclusão explícita sem depender de autoridade ou opinião."
+                        "Dei um exemplo de sistema com uma solução.",
+                        "Dei um exemplo sem solução.",
+                        "Dei um exemplo com infinitas soluções."
                       ],
                       "explanation": "Uma boa justificativa declara a relação usada, mostra um caso ou cálculo que a sustenta e termina respondendo exatamente ao que foi perguntado."
                     },
@@ -5988,37 +5985,36 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Depois de resolver uma atividade da missão “Contar de dois jeitos”, coloque em ordem os passos para conferir a resposta.",
+                    "prompt": "Em um torneio com 8 times, cada time joga 3 partidas. Quantas partidas são? Ponha os passos em ordem.",
                     "hints": [
-                      "O que precisa vir primeiro, antes de fazer qualquer conta?",
-                      "A conferência termina olhando a resposta de novo.",
-                      "A ordem completa é: retomar a pergunta e a unidade esperada, depois refazer a relação usada na solução, depois recalcular e testar um caso simples, depois comparar com a primeira resposta e corrigir a etapa que diverge."
+                      "Comece pelo passo que só usa os números da pergunta.",
+                      "Cada passo usa o resultado do passo anterior."
                     ],
                     "kind": "ordering",
                     "config": {
                       "steps": [
                         {
-                          "id": "solve",
-                          "label": "Recalcular e testar um caso simples"
-                        },
-                        {
                           "id": "verify",
-                          "label": "Comparar com a primeira resposta e corrigir a etapa que diverge"
-                        },
-                        {
-                          "id": "understand",
-                          "label": "Retomar a pergunta e a unidade esperada"
+                          "label": "Conferir o 12: com 2 times em cada uma, 12 × 2 = 24"
                         },
                         {
                           "id": "represent",
-                          "label": "Refazer a relação usada na solução"
+                          "label": "Ver que, nesse 24, cada partida aparece duas vezes"
+                        },
+                        {
+                          "id": "understand",
+                          "label": "Contar as participações: 8 × 3 = 24"
+                        },
+                        {
+                          "id": "solve",
+                          "label": "Dividir por 2: 24 ÷ 2 = 12 partidas"
                         }
                       ]
                     },
                     "solution": {
                       "mode": "exact",
                       "order": ["understand", "represent", "solve", "verify"],
-                      "explanation": "Conferir é voltar à pergunta, refazer o caminho e ver se a resposta combina com o que foi pedido."
+                      "explanation": "Cada partida tem 2 times. Por isso, 24 participações são 12 partidas."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -6062,9 +6058,9 @@
                     "solution": {
                       "sampleResponse": "Contando os apertos por pessoa, a soma é 3 vezes o número de pessoas. Mas essa soma também é o dobro do número de apertos, porque cada aperto conta para duas pessoas. Então 3n é par, o que exige n par: com 5 pessoas, por exemplo, é impossível cada uma apertar a mão de exatamente 3.",
                       "rubric": [
-                        "Usa com correção a ideia central: a quantidade que se mantém em cada passo do processo.",
-                        "Conecta a relação ao caso ou afirmação da atividade.",
-                        "Chega a uma conclusão explícita sem depender de autoridade ou opinião."
+                        "Mostrei que cada aperto conta para duas pessoas.",
+                        "Concluí que 3 × pessoas tem de ser par.",
+                        "Dei um exemplo de grupo em que isso não dá certo."
                       ],
                       "explanation": "Uma boa justificativa declara a relação usada, mostra um caso ou cálculo que a sustenta e termina respondendo exatamente ao que foi perguntado."
                     },
@@ -7329,37 +7325,36 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na missão “Invariantes para provar”, coloque em ordem os passos para resolver uma atividade por dois caminhos e comparar.",
+                    "prompt": "No quadro estão 1, 2, 3, 4 e 5. Cada jogada troca dois números pela diferença deles. O último número pode ser 0? Ponha os passos em ordem.",
                     "hints": [
-                      "O que precisa vir primeiro, antes de fazer qualquer conta?",
-                      "A escolha vem só depois de comparar.",
-                      "A ordem completa é: descrever duas estratégias possíveis, depois executar as duas com os mesmos dados, depois comparar etapas e resultados, depois escolher uma conclusão e justificar a escolha."
+                      "Comece pelo que dá para calcular com os números do quadro.",
+                      "A resposta vem depois de saber o que não muda."
                     ],
                     "kind": "ordering",
                     "config": {
                       "steps": [
                         {
                           "id": "verify",
-                          "label": "Escolher uma conclusão e justificar a escolha"
-                        },
-                        {
-                          "id": "understand",
-                          "label": "Descrever duas estratégias possíveis"
+                          "label": "Responder: o último número é ímpar, então não pode ser 0"
                         },
                         {
                           "id": "represent",
-                          "label": "Executar as duas com os mesmos dados"
+                          "label": "Ver que cada jogada tira dessa soma uma quantidade par"
                         },
                         {
                           "id": "solve",
-                          "label": "Comparar etapas e resultados"
+                          "label": "Concluir que a soma continua ímpar até o fim"
+                        },
+                        {
+                          "id": "understand",
+                          "label": "Somar os números do quadro: 15, que é ímpar"
                         }
                       ]
                     },
                     "solution": {
                       "mode": "exact",
                       "order": ["understand", "represent", "solve", "verify"],
-                      "explanation": "Comparar dois caminhos com os mesmos dados mostra se a conclusão é firme."
+                      "explanation": "A soma começa ímpar e perde sempre uma quantidade par. O último número é ímpar."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -10384,7 +10379,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Escolha uma receita da sua casa e refaça as quantidades para o dobro de pessoas e para uma pessoa e meia. Depois investigue: o tempo de forno também dobra?\n\nRegistre a receita original e as duas versões, mostrando a razão usada em cada ingrediente.",
+                    "prompt": "Uma receita para 4 pessoas usa 200 g de farinha, 2 ovos e fica 30 minutos no forno. Quanto vai para 8 pessoas? E para 6?",
                     "hints": [],
                     "kind": "justification",
                     "config": {
@@ -10393,12 +10388,10 @@
                     },
                     "solution": {
                       "rubric": [
-                        "Quantidades recalculadas com a mesma razão em todos os ingredientes (0–3)",
-                        "Distinção clara entre o que é proporcional e o que não é (0–2)",
-                        "Exemplo de grandeza fora da proporção, com justificativa (0–2)",
-                        "Registro organizado, que outra pessoa consegue seguir (0–1)"
+                        "Mostrei a conta da farinha e a dos ovos.",
+                        "Usei a mesma multiplicação nos dois ingredientes."
                       ],
-                      "explanation": "Sua investigação foi registrada. Compare o que você produziu com os critérios e escolha o que deseja aprofundar. Esta atividade aberta não recebe acerto automático."
+                      "explanation": "Para 8 pessoas, tudo dobra: 400 g e 4 ovos. Para 6, multiplique por 1,5: 300 g e 3 ovos."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -10428,7 +10421,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Escolha uma receita da sua casa e refaça as quantidades para o dobro de pessoas e para uma pessoa e meia. Depois investigue: o tempo de forno também dobra?\n\nExplique quais quantidades são proporcionais ao número de pessoas e quais não são.",
+                    "prompt": "Uma receita para 4 pessoas usa 200 g de farinha, 2 ovos e fica 30 minutos no forno. Para 8 pessoas, quais dessas quantidades dobram? Quais não dobram? Explique.",
                     "hints": [],
                     "kind": "justification",
                     "config": {
@@ -10437,12 +10430,10 @@
                     },
                     "solution": {
                       "rubric": [
-                        "Quantidades recalculadas com a mesma razão em todos os ingredientes (0–3)",
-                        "Distinção clara entre o que é proporcional e o que não é (0–2)",
-                        "Exemplo de grandeza fora da proporção, com justificativa (0–2)",
-                        "Registro organizado, que outra pessoa consegue seguir (0–1)"
+                        "Disse o que acompanha o número de pessoas.",
+                        "Disse o que não acompanha e expliquei por quê."
                       ],
-                      "explanation": "Sua investigação foi registrada. Compare o que você produziu com os critérios e escolha o que deseja aprofundar. Esta atividade aberta não recebe acerto automático."
+                      "explanation": "A farinha e os ovos dobram: 400 g e 4 ovos. Eles acompanham o número de pessoas. O tempo de forno não acompanha."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -10472,7 +10463,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Escolha uma receita da sua casa e refaça as quantidades para o dobro de pessoas e para uma pessoa e meia. Depois investigue: o tempo de forno também dobra?\n\nProcure uma grandeza da receita que não segue a proporção, como o tempo de forno, e diga por quê.",
+                    "prompt": "Uma receita para 4 pessoas usa 200 g de farinha, 2 ovos e fica 30 minutos no forno. Para 8 pessoas, a massa vai em duas fôrmas iguais, assadas juntas. O tempo de forno dobra? Explique.",
                     "hints": [],
                     "kind": "justification",
                     "config": {
@@ -10481,12 +10472,10 @@
                     },
                     "solution": {
                       "rubric": [
-                        "Quantidades recalculadas com a mesma razão em todos os ingredientes (0–3)",
-                        "Distinção clara entre o que é proporcional e o que não é (0–2)",
-                        "Exemplo de grandeza fora da proporção, com justificativa (0–2)",
-                        "Registro organizado, que outra pessoa consegue seguir (0–1)"
+                        "Respondi se o tempo dobra ou não.",
+                        "Expliquei do que o tempo de forno depende."
                       ],
-                      "explanation": "Sua investigação foi registrada. Compare o que você produziu com os critérios e escolha o que deseja aprofundar. Esta atividade aberta não recebe acerto automático."
+                      "explanation": "Não dobra. Cada fôrma continua com a mesma massa e a mesma altura. As duas assam ao mesmo tempo, em perto de 30 minutos."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -11799,37 +11788,36 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na missão “Lógica para argumentar”, coloque em ordem os passos para resolver uma atividade por dois caminhos e comparar.",
+                    "prompt": "Rui diz: “Lia e eu mentimos.” Cada um sempre mente ou sempre fala a verdade. Ponha o raciocínio em ordem.",
                     "hints": [
-                      "O que precisa vir primeiro, antes de fazer qualquer conta?",
-                      "A escolha vem só depois de comparar.",
-                      "A ordem completa é: descrever duas estratégias possíveis, depois executar as duas com os mesmos dados, depois comparar etapas e resultados, depois escolher uma conclusão e justificar a escolha."
+                      "Comece pela hipótese que vai ser testada.",
+                      "A conclusão sobre Lia vem depois de saber quem é Rui."
                     ],
                     "kind": "ordering",
                     "config": {
                       "steps": [
                         {
+                          "id": "solve",
+                          "label": "Então Rui mente, e a frase dele é falsa"
+                        },
+                        {
                           "id": "verify",
-                          "label": "Escolher uma conclusão e justificar a escolha"
+                          "label": "Como a frase é falsa e Rui mente, Lia fala a verdade"
                         },
                         {
                           "id": "understand",
-                          "label": "Descrever duas estratégias possíveis"
+                          "label": "Supor que Rui fala a verdade"
                         },
                         {
                           "id": "represent",
-                          "label": "Executar as duas com os mesmos dados"
-                        },
-                        {
-                          "id": "solve",
-                          "label": "Comparar etapas e resultados"
+                          "label": "Nessa hipótese, a frase diz que Rui mente: não dá certo"
                         }
                       ]
                     },
                     "solution": {
                       "mode": "exact",
                       "order": ["understand", "represent", "solve", "verify"],
-                      "explanation": "Comparar dois caminhos com os mesmos dados mostra se a conclusão é firme."
+                      "explanation": "Se Rui falasse a verdade, a própria frase diria que ele mente. Então Rui mente e Lia fala a verdade."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -11873,9 +11861,9 @@
                     "solution": {
                       "sampleResponse": "Suponha que Ana diz a verdade: então Bia mente, logo Caio diz a verdade; mas Caio diz que Ana mente, contradição. Então Ana mente, ou seja, Bia diz a verdade; logo Caio mente, e de fato sua frase 'Ana e Bia mentem' é falsa porque Bia não mente. Resposta: só Bia diz a verdade.",
                       "rubric": [
-                        "Usa com correção a ideia central: a distinção entre uma implicação e a sua inversa.",
-                        "Conecta a relação ao caso ou afirmação da atividade.",
-                        "Chega a uma conclusão explícita sem depender de autoridade ou opinião."
+                        "Testei Ana dizendo a verdade e Ana mentindo.",
+                        "Mostrei que só uma hipótese deu certo.",
+                        "Terminei dizendo quem fala a verdade."
                       ],
                       "explanation": "Uma boa justificativa declara a relação usada, mostra um caso ou cálculo que a sustenta e termina respondendo exatamente ao que foi perguntado."
                     },
@@ -13158,37 +13146,36 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na missão “Proporções encadeadas”, coloque em ordem os passos para resolver uma atividade por dois caminhos e comparar.",
+                    "prompt": "3 máquinas iguais fazem 120 peças em 4 horas. Quantas peças 5 máquinas fazem em 6 horas? Ponha os passos em ordem.",
                     "hints": [
-                      "O que precisa vir primeiro, antes de fazer qualquer conta?",
-                      "A escolha vem só depois de comparar.",
-                      "A ordem completa é: descrever duas estratégias possíveis, depois executar as duas com os mesmos dados, depois comparar etapas e resultados, depois escolher uma conclusão e justificar a escolha."
+                      "Comece pelo passo que só usa os números da pergunta.",
+                      "Cada passo usa o resultado do passo anterior."
                     ],
                     "kind": "ordering",
                     "config": {
                       "steps": [
                         {
-                          "id": "verify",
-                          "label": "Escolher uma conclusão e justificar a escolha"
-                        },
-                        {
-                          "id": "understand",
-                          "label": "Descrever duas estratégias possíveis"
+                          "id": "solve",
+                          "label": "Multiplicar por 5 máquinas: 50 peças por hora"
                         },
                         {
                           "id": "represent",
-                          "label": "Executar as duas com os mesmos dados"
+                          "label": "Repartir essas 40 pelas 4 horas: 10 peças por hora"
                         },
                         {
-                          "id": "solve",
-                          "label": "Comparar etapas e resultados"
+                          "id": "verify",
+                          "label": "Multiplicar essas 50 por 6 horas: 300 peças"
+                        },
+                        {
+                          "id": "understand",
+                          "label": "Repartir 120 entre as 3 máquinas: 40 peças cada uma"
                         }
                       ]
                     },
                     "solution": {
                       "mode": "exact",
                       "order": ["understand", "represent", "solve", "verify"],
-                      "explanation": "Comparar dois caminhos com os mesmos dados mostra se a conclusão é firme."
+                      "explanation": "Uma máquina faz 10 peças por hora. 5 máquinas em 6 horas fazem 10 × 5 × 6 = 300 peças."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -14405,7 +14392,7 @@
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["decimal", "fraction"]
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
                       "value": 5.4,
@@ -14413,7 +14400,7 @@
                       "misreads": [
                         {
                           "value": 3.6,
-                          "feedback": "Usou só a distância até o poste, esquecendo a sombra na base do triângulo maior."
+                          "feedback": "Você usou só os 4 m até o poste. A base do triângulo maior também tem a sombra de 2 m."
                         }
                       ],
                       "explanation": "Os triângulos são semelhantes: 1,8 ÷ 2 = h ÷ (4 + 2), então h = 1,8 × 3 = 5,4 m."
@@ -15475,7 +15462,7 @@
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["decimal", "fraction"]
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
                       "value": 4.8,
@@ -15483,7 +15470,15 @@
                       "misreads": [
                         {
                           "value": 7,
-                          "feedback": "Fez a média dos catetos; a altura vem da área ou da semelhança dos triângulos formados."
+                          "feedback": "7 é a média dos dois catetos. A altura sai da área do triângulo."
+                        },
+                        {
+                          "value": 24,
+                          "feedback": "24 é a área do triângulo. A pergunta é sobre a altura."
+                        },
+                        {
+                          "value": 48,
+                          "feedback": "48 é 6 × 8. Falta dividir pelo lado de 10."
                         }
                       ],
                       "explanation": "A área é 6 × 8 ÷ 2 = 24, e também 10 × h ÷ 2; então h = 4,8."
@@ -15852,37 +15847,36 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na missão “Semelhança para argumentar”, coloque em ordem os passos para resolver uma atividade por dois caminhos e comparar.",
+                    "prompt": "No triângulo ABC, DE é paralela a BC. AD mede 4, AB mede 10 e DE mede 6. Quanto mede BC? Ponha os passos em ordem.",
                     "hints": [
-                      "O que precisa vir primeiro, antes de fazer qualquer conta?",
-                      "A escolha vem só depois de comparar.",
-                      "A ordem completa é: descrever duas estratégias possíveis, depois executar as duas com os mesmos dados, depois comparar etapas e resultados, depois escolher uma conclusão e justificar a escolha."
+                      "Comece pelo passo que só usa os números da pergunta.",
+                      "Cada passo usa o resultado do passo anterior."
                     ],
                     "kind": "ordering",
                     "config": {
                       "steps": [
                         {
-                          "id": "verify",
-                          "label": "Escolher uma conclusão e justificar a escolha"
+                          "id": "solve",
+                          "label": "Comparar os lados desses triângulos: 4 está para 10 como 6 está para BC"
                         },
                         {
                           "id": "understand",
-                          "label": "Descrever duas estratégias possíveis"
+                          "label": "Ver que a paralela repete os ângulos de B e de C"
+                        },
+                        {
+                          "id": "verify",
+                          "label": "Resolver: BC = 6 × 10 ÷ 4 = 15"
                         },
                         {
                           "id": "represent",
-                          "label": "Executar as duas com os mesmos dados"
-                        },
-                        {
-                          "id": "solve",
-                          "label": "Comparar etapas e resultados"
+                          "label": "Com esses ângulos iguais, ADE e ABC são semelhantes"
                         }
                       ]
                     },
                     "solution": {
                       "mode": "exact",
                       "order": ["understand", "represent", "solve", "verify"],
-                      "explanation": "Comparar dois caminhos com os mesmos dados mostra se a conclusão é firme."
+                      "explanation": "Os triângulos são semelhantes. De 4 para 10 multiplica por 2,5, e 6 × 2,5 = 15."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -21218,7 +21212,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Não pode haver dois passos C seguidos. Conte as rotas distintas; passos iguais são indistinguíveis. A rota deve usar exatamente 2 passos D e 2 passos C.",
+                    "prompt": "Não pode haver dois passos C seguidos. Conte as rotas distintas; passos iguais são indistinguíveis. Use exatamente 2 passos para a direita (D) e 2 para cima (C).",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -21230,7 +21224,7 @@
                       },
                       "activity": {
                         "title": "Caminhos com passos obrigatórios",
-                        "prompt": "Não pode haver dois passos C seguidos. Conte as rotas distintas; passos iguais são indistinguíveis. A rota deve usar exatamente 2 passos D e 2 passos C.",
+                        "prompt": "Não pode haver dois passos C seguidos. Conte as rotas distintas; passos iguais são indistinguíveis. Use exatamente 2 passos para a direita (D) e 2 para cima (C).",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Descreva como organizou a contagem e por que nenhum caso foi repetido ou esquecido.",
@@ -21253,7 +21247,7 @@
                         },
                         "activity": {
                           "title": "Caminhos com passos obrigatórios",
-                          "prompt": "Não pode haver dois passos C seguidos. Conte as rotas distintas; passos iguais são indistinguíveis. A rota deve usar exatamente 3 passos D e 1 passos C.",
+                          "prompt": "Não pode haver dois passos C seguidos. Conte as rotas distintas; passos iguais são indistinguíveis. Use exatamente 3 passos para a direita (D) e 1 para cima (C).",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Descreva como organizou a contagem e por que nenhum caso foi repetido ou esquecido.",

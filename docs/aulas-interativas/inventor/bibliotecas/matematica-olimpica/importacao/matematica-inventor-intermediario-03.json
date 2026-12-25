@@ -1767,7 +1767,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Mude as quantidades das duas cores e compare a razão R/total. Qual é a chance de uma R na urna atual?",
+                    "prompt": "Mude a quantidade de fichas de cada cor. Qual é a chance de tirar uma vermelha da urna que está na tela?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -1779,7 +1779,7 @@
                       },
                       "activity": {
                         "title": "Mais fichas não é a mesma coisa que mais chance",
-                        "prompt": "Mude as quantidades das duas cores e compare a razão R/total. Qual é a chance de uma R na urna atual?",
+                        "prompt": "Mude a quantidade de fichas de cada cor. Qual é a chance de tirar uma vermelha da urna que está na tela?",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -1805,7 +1805,7 @@
                         },
                         "activity": {
                           "title": "Mais fichas não é a mesma coisa que mais chance",
-                          "prompt": "Mude as quantidades das duas cores e compare a razão R/total. Qual é a chance de uma R na urna atual?",
+                          "prompt": "Mude a quantidade de fichas de cada cor. Qual é a chance de tirar uma vermelha da urna que está na tela?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -1894,7 +1894,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Mude as quantidades das duas cores e compare a razão R/total. Qual é a chance de uma R na urna atual?",
+                    "prompt": "Mude a quantidade de fichas de cada cor. Qual é a chance de tirar uma vermelha da urna que está na tela?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -1906,7 +1906,7 @@
                       },
                       "activity": {
                         "title": "Mais fichas não é a mesma coisa que mais chance",
-                        "prompt": "Mude as quantidades das duas cores e compare a razão R/total. Qual é a chance de uma R na urna atual?",
+                        "prompt": "Mude a quantidade de fichas de cada cor. Qual é a chance de tirar uma vermelha da urna que está na tela?",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -1932,7 +1932,7 @@
                         },
                         "activity": {
                           "title": "Mais fichas não é a mesma coisa que mais chance",
-                          "prompt": "Mude as quantidades das duas cores e compare a razão R/total. Qual é a chance de uma R na urna atual?",
+                          "prompt": "Mude a quantidade de fichas de cada cor. Qual é a chance de tirar uma vermelha da urna que está na tela?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -2477,7 +2477,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Simule várias retiradas e compare a frequência observada com o modelo. Informe a probabilidade teórica de R; a amostra não precisa coincidir com ela.",
+                    "prompt": "Faça vários sorteios e compare com a urna. Pelas fichas da urna, qual é a chance de tirar uma vermelha? O resultado dos sorteios não precisa ser igual.",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -2489,7 +2489,7 @@
                       },
                       "activity": {
                         "title": "Uma amostra não é uma promessa",
-                        "prompt": "Simule várias retiradas e compare a frequência observada com o modelo. Informe a probabilidade teórica de R; a amostra não precisa coincidir com ela.",
+                        "prompt": "Faça vários sorteios e compare com a urna. Pelas fichas da urna, qual é a chance de tirar uma vermelha? O resultado dos sorteios não precisa ser igual.",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -2515,7 +2515,7 @@
                         },
                         "activity": {
                           "title": "Uma amostra não é uma promessa",
-                          "prompt": "Simule várias retiradas e compare a frequência observada com o modelo. Informe a probabilidade teórica de R; a amostra não precisa coincidir com ela.",
+                          "prompt": "Faça vários sorteios e compare com a urna. Pelas fichas da urna, qual é a chance de tirar uma vermelha? O resultado dos sorteios não precisa ser igual.",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -2604,7 +2604,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Simule várias retiradas e compare a frequência observada com o modelo. Informe a probabilidade teórica de R; a amostra não precisa coincidir com ela.",
+                    "prompt": "Faça vários sorteios e compare com a urna. Pelas fichas da urna, qual é a chance de tirar uma vermelha? O resultado dos sorteios não precisa ser igual.",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -2616,7 +2616,7 @@
                       },
                       "activity": {
                         "title": "Uma amostra não é uma promessa",
-                        "prompt": "Simule várias retiradas e compare a frequência observada com o modelo. Informe a probabilidade teórica de R; a amostra não precisa coincidir com ela.",
+                        "prompt": "Faça vários sorteios e compare com a urna. Pelas fichas da urna, qual é a chance de tirar uma vermelha? O resultado dos sorteios não precisa ser igual.",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -2642,7 +2642,7 @@
                         },
                         "activity": {
                           "title": "Uma amostra não é uma promessa",
-                          "prompt": "Simule várias retiradas e compare a frequência observada com o modelo. Informe a probabilidade teórica de R; a amostra não precisa coincidir com ela.",
+                          "prompt": "Faça vários sorteios e compare com a urna. Pelas fichas da urna, qual é a chance de tirar uma vermelha? O resultado dos sorteios não precisa ser igual.",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -3181,7 +3181,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é a probabilidade de duas R seguidas? Compare retirar com reposição e sem reposição. As fichas são distinguidas por número.",
+                    "prompt": "Qual é a chance de tirar duas vermelhas seguidas? Compare com reposição (a primeira ficha volta) e sem reposição (ela não volta).",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -3193,7 +3193,7 @@
                       },
                       "activity": {
                         "title": "A segunda retirada depende da primeira?",
-                        "prompt": "Qual é a probabilidade de duas R seguidas? Compare retirar com reposição e sem reposição. As fichas são distinguidas por número.",
+                        "prompt": "Qual é a chance de tirar duas vermelhas seguidas? Compare com reposição (a primeira ficha volta) e sem reposição (ela não volta).",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -3219,7 +3219,7 @@
                         },
                         "activity": {
                           "title": "A segunda retirada depende da primeira?",
-                          "prompt": "Qual é a probabilidade de duas R seguidas? Compare retirar com reposição e sem reposição. As fichas são distinguidas por número.",
+                          "prompt": "Qual é a chance de tirar duas vermelhas seguidas? Compare com reposição (a primeira ficha volta) e sem reposição (ela não volta).",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -3308,7 +3308,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é a probabilidade de duas R seguidas? Compare retirar com reposição e sem reposição. As fichas são distinguidas por número.",
+                    "prompt": "Qual é a chance de tirar duas vermelhas seguidas? Compare com reposição (a primeira ficha volta) e sem reposição (ela não volta).",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -3320,7 +3320,7 @@
                       },
                       "activity": {
                         "title": "A segunda retirada depende da primeira?",
-                        "prompt": "Qual é a probabilidade de duas R seguidas? Compare retirar com reposição e sem reposição. As fichas são distinguidas por número.",
+                        "prompt": "Qual é a chance de tirar duas vermelhas seguidas? Compare com reposição (a primeira ficha volta) e sem reposição (ela não volta).",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -3346,7 +3346,7 @@
                         },
                         "activity": {
                           "title": "A segunda retirada depende da primeira?",
-                          "prompt": "Qual é a probabilidade de duas R seguidas? Compare retirar com reposição e sem reposição. As fichas são distinguidas por número.",
+                          "prompt": "Qual é a chance de tirar duas vermelhas seguidas? Compare com reposição (a primeira ficha volta) e sem reposição (ela não volta).",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",

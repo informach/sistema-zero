@@ -454,9 +454,14 @@ export async function connect(library: string, items: readonly Item[], signal: A
           (v, j) =>
             v === old[j] ||
             (((cases === intermediate && [58, 102].includes(input.id)) ||
-              (cases === inventorIntermediate && input.id === 296)) &&
+              (cases === inventorIntermediate && [254, 296, 306, 397].includes(input.id))) &&
               j < 2 &&
               old.slice(0, 2).includes(v)) ||
+            // As duas contas do meio não dependem uma da outra.
+            (cases === inventorAdvanced &&
+              input.id === 259 &&
+              (j === 1 || j === 2) &&
+              old.slice(1, 3).includes(v)) ||
             // No jogo Pares inevitáveis, verificação e resolução dependem
             // da representação, mas não uma da outra.
             (cases === inventorAdvanced && input.id === 50 && j >= 2 && old.slice(2).includes(v)),

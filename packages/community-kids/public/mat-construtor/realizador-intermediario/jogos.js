@@ -948,7 +948,7 @@ function addSupports() {
   if (!win && !review) {
     const label = walkR[D.t][0]
     const n = get('num')
-    if (n) {
+    if (n && !openQ()) {
       get('instruction').textContent = label
       n.setAttribute('aria-label', label)
       const fraction = ['condicional', 'probabilidade'].includes(D.t)
@@ -1072,7 +1072,358 @@ function workedData() {
     ]
   return walkR[D.t]
 }
+// Nas perguntas abertas, a tela confere respostas curtas (itens a, b…) antes de pedir a explicação.
+// p: pergunta · r: resposta · o: alternativas · v: recado de cada engano previsto
+// g: recado de qualquer outro engano · d: primeira dica (nas de escolha; nas de número é o g)
+// n: próximo passo, na segunda dica e a partir do segundo erro · c: frase do acerto
+const simNao = ['Sim', 'Não'],
+  letraItem = (k) => 'abcd'[k] + ') '
+function itemAtual() {
+  if (!openQ() || win) return null
+  const k = S.feitas || 0,
+    item = itens()[k]
+  return item ? { ...item, k } : null
+}
+function itensFeitos() {
+  return itens()
+    .slice(0, S.feitas || 0)
+    .map((x, k) => letraItem(k) + x.p + '\u00a0' + (S.valores?.[k] ?? ''))
+}
+function listaFeitos() {
+  return itensFeitos()
+    .map((t) => '<strong class="ok">✓ ' + esc(t) + '</strong>')
+    .join('')
+}
+function feitosAcima() {
+  return itensFeitos()
+    .map((t) => '<span class="good">✓ ' + esc(t) + '</span><br>')
+    .join('')
+}
+function campoItem(item) {
+  if (item.o)
+    return item.o
+      .map(
+        (x, j) =>
+          '<button type="button" class="' +
+          (S.item === x ? 'on' : '') +
+          '" aria-pressed="' +
+          (S.item === x) +
+          '" onclick="marcarItem(' +
+          j +
+          ')">' +
+          esc(x) +
+          '</button>',
+      )
+      .join('')
+  return (
+    '<input id="num" autocomplete="off" inputmode="text" maxlength="40" placeholder="Sua resposta" aria-label="' +
+    esc(item.p) +
+    '" value="' +
+    esc(S.item) +
+    '" oninput="S.item=this.value;save()" onkeydown="if(event.key===\'Enter\')verify()">'
+  )
+}
+function marcarItem(j) {
+  S.item = itemAtual().o[j]
+  repeatQ()
+  save()
+  draw()
+  get('answer').querySelectorAll('button')[j]?.focus({ preventScroll: true })
+}
+// A unidade escrita junto do número (90°, 36 segundos) não atrapalha a resposta.
+function lerItem(x) {
+  return number(
+    String(x)
+      .trim()
+      .replace(/^[-−–]\s*/, '-')
+      .replace(/\s*(?:°|graus?|cm[²2]?|segundos?|s|peças?|pessoas?|vezes)\.?$/i, ''),
+  )
+}
+function conferirItem(item) {
+  const dito = String(S.item ?? '').trim()
+  if (!dito) {
+    get('answer').scrollIntoView({ block: 'nearest' })
+    get('num')?.focus()
+    return msg(item.o ? 'Toque em uma das respostas.' : 'Escreva sua resposta no campo.')
+  }
+  const valor = item.o ? dito : lerItem(dito)
+  if (!item.o && !Number.isFinite(valor))
+    return msg('Escreva só o número. Pode usar vírgula ou fração, como 3/2.')
+  if (item.o ? valor !== item.r : Math.abs(valor - item.r) > 1e-9) {
+    S.erros = (S.erros || 0) + 1
+    save()
+    return msg(S.erros > 1 ? item.n : item.v?.[valor] || item.g)
+  }
+  S.valores = [...(S.valores || []), dito]
+  S.feitas = item.k + 1
+  S.item = ''
+  S.erros = 0
+  save()
+  draw()
+  msg('Certo! ' + item.c, 2)
+  get('answer').scrollIntoView({ block: 'nearest' })
+  mobileCheck()
+}
+function perguntaAtual() {
+  const item = itemAtual()
+  return item
+    ? letraItem(item.k) + item.p
+    : letraItem(itens().length) + 'Explique com as suas palavras, se quiser.'
+}
+// O registro leva as respostas curtas junto da explicação.
+function textoEnviado() {
+  return [...itensFeitos(), String(ans).trim()]
+    .filter(Boolean)
+    .join('\n')
+    .replaceAll('\u00a0', ' ')
+    .slice(0, D.limit ?? 4000)
+}
+function itens() {
+  const [a, b] = digitsI()
+  switch (D.t) {
+    case 'ciclo': {
+      const nomes = ['Estrela', 'Círculo', 'Quadrado'],
+        lugares = ['1, 4, 7…', '2, 5, 8…', '3, 6, 9…'],
+        certo = (a - 1) % 3
+      return [
+        {
+          p: `Qual símbolo ocupa a posição ${a}?`,
+          o: nomes,
+          r: nomes[certo],
+          v: Object.fromEntries(
+            nomes
+              .map((s, k) => [
+                s,
+                `${s} fica nas posições ${lugares[k]} A posição ${a} não está nessa lista.`,
+              ])
+              .filter(([s]) => s !== nomes[certo]),
+          ),
+          d: 'Os símbolos voltam sempre na mesma ordem: estrela, círculo, quadrado. De quantas em quantas posições o bloco recomeça?',
+          n: `Um bloco tem 3 símbolos. Divida ${a} por 3. Quantas posições sobram depois dos blocos completos?`,
+          c:
+            certo === 2
+              ? `${a} = 3 × ${a / 3}, sem sobra. É o último símbolo do bloco.`
+              : `${a} = 3 × ${Math.floor(a / 3)} + ${certo + 1}. É o ${certo + 1}º símbolo do bloco.`,
+        },
+      ]
+    }
+    case 'logica':
+      return [
+        {
+          p: 'Um cartão listrado precisa ser triangular?',
+          o: ['Sim, precisa', 'Não precisa'],
+          r: 'Não precisa',
+          v: {
+            'Sim, precisa':
+              'A regra diz que todo triangular tem listras. Ela não diz que só os triangulares têm listras.',
+          },
+          d: 'A regra fala dos cartões triangulares. Procure o que ela diz sobre os outros cartões listrados.',
+          n: 'Teste no painel um quadrado listrado. Ele quebra a regra?',
+          c: 'Um quadrado listrado também respeita a regra.',
+        },
+      ]
+    case 'paridade':
+      return [
+        {
+          p: 'A soma de três números ímpares pode ser par?',
+          o: simNao,
+          r: 'Não',
+          v: { Sim: 'Teste 1 + 3 + 5: dá 9, que é ímpar. Teste também 3 + 5 + 7: dá 15.' },
+          d: 'Teste com 1 + 3 + 5. Depois troque os três ímpares e some de novo.',
+          n: 'Cada ímpar tem uma unidade fora dos pares. Com três ímpares são três unidades soltas. Elas formam pares sem sobrar nenhuma?',
+          c: 'Sempre sobra uma unidade sem par.',
+        },
+      ]
+    case 'invariante':
+      return [
+        {
+          p: `Dá para chegar a ${b} peças?`,
+          o: simNao,
+          r: 'Não',
+          v: { Sim: `Comece em ${a} e some de 2 em 2: 7, 9, 11, 13. O ${b} foi pulado.` },
+          d: `Faça algumas jogadas a partir do ${a}. Observe se o número é par ou ímpar.`,
+          n: `${a} é ímpar. Somar ou tirar 2 muda isso? E ${b} é par ou ímpar?`,
+          c: `Partindo de ${a}, a quantidade é sempre ímpar. E ${b} é par.`,
+        },
+      ]
+    case 'inducao':
+      return [
+        {
+          p: 'Os quatro primeiros ímpares são 1, 3, 5 e 7. Qual é o próximo?',
+          r: 9,
+          v: { 8: '8 é par. Os ímpares andam de 2 em 2.', 16: '16 é a soma dos quatro primeiros.' },
+          g: 'Os ímpares andam de 2 em 2.',
+          n: 'Some 2 ao 7.',
+          c: 'O 5º ímpar é 9, que é 2 × 4 + 1. E 16 + 9 = 25, que é 5 × 5.',
+        },
+        {
+          p: 'Depois dos k primeiros ímpares, qual é o próximo?',
+          o: ['k + 1', '2k − 1', '2k + 1'],
+          r: '2k + 1',
+          v: {
+            'k + 1': 'Com k = 4, k + 1 dá 5. No item a, o próximo foi 9.',
+            '2k − 1': 'Com k = 4, 2k − 1 dá 7. Esse é o último que já entrou.',
+          },
+          d: 'No item a, com 4 ímpares, o próximo foi 9. Use esse caso para testar as opções.',
+          n: 'Troque k por 4 em cada opção. Qual delas dá 9?',
+          c: 'k² + 2k + 1 é o mesmo que (k + 1)².',
+        },
+      ]
+    default:
+      return [
+        {
+          p: 'Duas construções diferentes podem ter a mesma vista de frente?',
+          o: simNao,
+          r: 'Sim',
+          v: { Não: 'Acrescente uma fileira atrás. Olhando de frente, ela fica escondida.' },
+          d: 'De frente, você vê a largura e a altura. Você vê quantas fileiras existem atrás?',
+          n: 'Mude o número de fileiras no painel e olhe de frente. A vista mudou?',
+          c: 'As fileiras de trás ficam escondidas na vista de frente.',
+        },
+        {
+          p: 'Qual informação mostraria a diferença entre elas?',
+          o: ['Outra foto de frente', 'A vista de cima ou de lado', 'A cor dos cubos'],
+          r: 'A vista de cima ou de lado',
+          v: {
+            'Outra foto de frente': 'De frente as duas continuam iguais.',
+            'A cor dos cubos': 'A cor não diz quantas fileiras existem.',
+          },
+          d: 'As construções mudam no número de fileiras. Procure uma informação que mostre isso.',
+          n: 'De onde dá para ver quantas fileiras há, uma atrás da outra?',
+          c: 'De cima ou de lado dá para contar as fileiras.',
+        },
+      ]
+  }
+}
+// A segunda dica é o próximo passo da conta que está na tela, com os números dela.
+// O texto do exemplo resolvido (walkR) fala de outro problema e não serve de dica.
+function segundaDica() {
+  const [a, b, c, d] = digitsI()
+  switch (D.t) {
+    case 'decimal':
+      return `Qual é o maior entre ${a}, ${b} e ${c}? Ele vai na centena. Depois escolha entre os dois que sobraram.`
+    case 'fila':
+      return `À direita de B há ${c - 1} pessoas. Em que posição B fica, contando as ${a} da esquerda para a direita? Conte só quem está entre a posição ${b} e a de B.`
+    case 'igualdade':
+      return `Tire as ${a} unidades soltas dos ${b}. O que sobra é das duas peças. Quanto fica para cada uma?`
+    case 'trocas-posicionais':
+      return `Troque um milhar: ${a} é o mesmo que 3 milhares, 9 centenas, 9 dezenas e ${a - 3990} unidades. Agora tire ${b}, uma ordem de cada vez.`
+    case 'multiplicar-decompor': {
+      const [p, q, r, s] = [a - (a % 10), a % 10, b - (b % 10), b % 10]
+      return `Corte o ${a} em ${p} e ${q}. Corte o ${b} em ${r} e ${s}. São quatro contas: ${p} × ${r}, ${p} × ${s}, ${q} × ${r} e ${q} × ${s}. Some os resultados.`
+    }
+    case 'operacoes':
+      return `Quantas caixas de ${b} ficam cheias com ${a} peças? As peças que sobram também precisam de uma caixa.`
+    case 'divisao-euclidiana': {
+      const k = a < 1050 ? 140 : 150
+      return `${b} × ${k} dá ${b * k}. Tire ${b * k} de ${a}. Divida só o que ficou por ${b} e veja o que sobra.`
+    }
+    case 'divisibilidade':
+      return `Escolha um número que deixa resto ${a} na divisão por ${b}, como o 12. Faça o triplo dele e some 1. Divida por ${b}. O que sobra?`
+    case 'mdc':
+      return `Escreva os tempos do sinal de ${a} em ${a} segundos e os do sinal de ${b} em ${b}. Qual é o primeiro tempo que aparece nas duas listas?`
+    case 'relogio':
+      return `Das ${a}h${b} às ${a + 1}h são ${60 - b} minutos. Quantos minutos vão das ${a + 1}h às ${c}h? Some os três pedaços, com os ${d} minutos finais.`
+    case 'calendario':
+      return `Quantos minutos vão das ${a}h${b} às ${d}h? Tire esses minutos dos ${c} do evento. O que sobra passa das ${d}h.`
+    case 'ciclo':
+      return `Divida ${a} por 3 e veja o resto. Resto 1 é a estrela, resto 2 é o círculo. Sem resto, é o quadrado.`
+    case 'regua':
+      return `Cada metro tem 100 centímetros. Quantos centímetros há em ${a} metros? Compare com os ${b} da outra fita.`
+    case 'medidas-unidades':
+      return `Quantos gramas há em ${a} kg? Tire os ${b} g que já estão na caixa.`
+    case 'fracoes':
+      return `Metade das ${a} peças já foi usada. Quantas ficaram? Tire um terço dessas, e não das ${a}.`
+    case 'porcentagem':
+      return `Quanto é ${b}% de ${a}? Some ao ${a} para achar o novo valor. Os ${c}% são tirados desse valor novo.`
+    case 'proporcao':
+      return `No mapa, 1 cm vale ${b} cm de verdade. Quanto valem ${c} cm? Divida por 100 para passar a metros.`
+    case 'semelhanca':
+      return `A base dobra e a altura também dobra. Então a área ${b} dobra duas vezes. Quanto dá?`
+    case 'perimetro':
+      return `Cada quadrado tem 4 lados de ${a} cm. O lado colado some nos dois quadrados. Quantos lados de ${a} cm continuam por fora?`
+    case 'area':
+      return `Quanto é ${a} × ${b}? E ${c} × ${d}? Tire o pedaço recortado do retângulo inteiro.`
+    case 'extremos':
+      return `Os lados podem ser 1 e 12, 2 e 6 ou 3 e 4. Em qual par a soma é menor? O perímetro é o dobro dessa soma.`
+    case 'dados':
+      return `Ponha as medidas da menor para a maior: ${a}, ${b} e ${c}. Qual delas tem uma medida de cada lado?`
+    case 'conjuntos':
+      return `Some ${a} e ${b}. As ${c} pessoas que usam os dois entraram duas vezes nessa soma. Quantas vezes elas devem contar?`
+    case 'contagem':
+      return `Cada um dos ${a} símbolos combina com ${b} molduras. Quantos pares são? Tire o único par proibido.`
+    case 'combinatoria':
+      return `Comece pela caixa A. Com ${a} objetos nela, há 1 jeito. Com ${a - 1}, o outro objeto vai para B ou para C: são 2 jeitos. Siga até A ficar vazia e some.`
+    case 'repeticao-combinatoria':
+      return `Separe pelo que sobra fora da caixa A. Sobra 0: 1 jeito de dividir entre B e C. Sobra 1: 2 jeitos. Siga até sobrarem as ${a} peças e some tudo.`
+    case 'gavetas':
+      return `Ponha 3 peças em cada uma das ${a} caixas. Nenhuma chegou a quatro. Quantas peças são? O que acontece com mais uma?`
+    case 'probabilidade':
+      return `Na primeira retirada, ${a} das ${a + b} peças são A. Depois de sair uma peça A, quantas peças A ficam? E quantas peças ao todo?`
+    case 'condicional':
+      return 'Os resultados possíveis são: cara e cara, cara e coroa, coroa e cara, coroa e coroa. Em quantos dos quatro aparece alguma cara?'
+    case 'logica':
+      return 'A regra diz como são os cartões triangulares. Ela diz alguma coisa sobre um cartão quadrado? Um quadrado pode ter listras?'
+    case 'paridade':
+      return 'Teste 1 + 3 + 5. Cada ímpar é feito de pares e mais uma unidade solta. Junte as três unidades soltas. Dá para formar pares sem sobrar nenhuma?'
+    case 'invariante':
+      return `Faça algumas jogadas a partir do ${a}: ${a + 2}, ${a + 4}, ${a - 2}… Esses números são pares ou ímpares? E o ${b}?`
+    case 'caminhos':
+      return `São ${a} + ${b} = ${a + b} passos. Escolha em quais ${b} deles você sobe: no 1º e no 2º, no 1º e no 3º… Quantas escolhas há?`
+    case 'transformacoes':
+      return `Cada 4 passos dão uma volta inteira. Tire os grupos de 4 dos ${a} passos. Quantos passos sobram?`
+    case 'coordenadas':
+      return `Faça ${c} × ${c} e ${d} × ${d}. Some os dois. Que número, multiplicado por ele mesmo, dá essa soma?`
+    case 'algoritmos':
+      return `A máquina terminou em ${b}. Que número ela tinha antes de somar ${a}? Ele é o dobro da entrada.`
+    case 'funcao':
+      return `As saídas são iguais quando 2x + ${b} = x + ${c}. Tire um x dos dois lados. O que fica?`
+    case 'equacao':
+      return `Tire a diferença ${b} da soma ${a}. O que sobra é o dobro do menor. Ache o menor e some ${b} para chegar ao maior.`
+    case 'sistemas':
+      return `O primeiro pedido tem um ingresso inteiro a mais que o segundo. Quanto ${a} tem a mais que ${b}?`
+    case 'potencias': {
+      const r = Math.sqrt(a) - 2
+      return `Procure um número que, multiplicado por ele mesmo, dê ${a}. Comece por ${r} × ${r}. Se o resultado for menor que ${a}, aumente o número.`
+    }
+    case 'radicais': {
+      const r = Math.floor(Math.sqrt(a))
+      return `Calcule ${r - 1} × ${r - 1}, ${r} × ${r} e ${r + 1} × ${r + 1}. Entre quais dois resultados está o ${a}? Responda com o menor dos dois números que você multiplicou.`
+    }
+    case 'polinomio':
+      return `Troque x por ${c}. A conta fica ${c} × ${c} × ${c} + ${a} × ${c} + ${b}.`
+    case 'funcional':
+      return `f(2) = f(1) + f(1) = ${b} + ${b}. Continue somando ${b} até chegar a f(${c}). Quantas vezes o ${b} entra na soma?`
+    case 'quadrados-magicos':
+      return 'Some 1 + 2 + 3 + 4 + 5 + 6 + 7 + 8 + 9. As três linhas juntas usam esse total e são iguais. Quanto fica para cada uma?'
+    case 'recorrencia':
+      return `O terceiro termo é ${b} + ${d}. O quarto é ${d} mais o terceiro. Siga até o quinto.`
+    case 'inducao':
+      return 'O ímpar que vem depois de 2k − 1 é 2k + 1. Some 2k + 1 a k². Que número ao quadrado aparece?'
+    case 'poligonos':
+      return `Ligue um só vértice aos outros. O número de triângulos é 2 a menos que os ${a} lados. Cada triângulo vale 180°.`
+    case 'angulos':
+      return `Ter lados iguais não muda a soma. Tire 2 dos ${a} lados e multiplique o resultado por 180°.`
+    case 'circulo':
+      return `${b}° é um quarto da volta de 360°. Faça ${a} × ${a} e pegue um quarto. O π fica de fora, como a pergunta pede.`
+    case 'pitagoras':
+      return `Faça ${b} × ${b} e ${a} × ${a}. Tire o menor resultado do maior. Que número, multiplicado por ele mesmo, dá essa diferença?`
+    case 'trigonometria':
+      return `O seno de ${c}° é 0,5. Faça ${a} × ${b}. Pegue a metade por causa do seno e mais uma metade por ser triângulo.`
+    case 'cubos':
+      return `A coluna de altura ${a} tem ${a} cubinhos. Quantos há na de altura ${b}? E na de altura ${c}? Junte as três.`
+    case 'espacial':
+      return `Um bloco com a mesma base e a mesma altura tem ${a} × ${b} de volume. A pirâmide ocupa um terço dele.`
+    case 'analitica3d':
+      return `As três coordenadas são t, 2t e 3t. Juntas, dão 6t. Que valor de t faz 6t chegar a ${digitsI()[6]}?`
+    default:
+      if (D.j) return 'Mantenha a largura e a altura e mude apenas a quantidade de fileiras.'
+      return `Comece por ${a} + ${b}. Some depois a peça de ${c} e, por último, a de ${d}.`
+  }
+}
 function guidance() {
+  const item = !review && itemAtual()
+  if (item) return [item.d || item.g, item.n]
   if (D.t === 'oficina-pecas' && D.j)
     return [
       tip,
@@ -1080,7 +1431,7 @@ function guidance() {
         ? 'Experimente encaixar a peça 4 primeiro. Guarde a peça de um cubo para o espaço que sobrar.'
         : 'Mantenha a largura e a altura e mude apenas a quantidade de fileiras.',
     ]
-  return [walkR[D.t][4], walkR[D.t][3]]
+  return [walkR[D.t][4], segundaDica()]
 }
 function responseTip() {
   const contextual = simpleHelp()
@@ -2596,7 +2947,7 @@ function stageContinuation() {
     f.setAttribute('aria-describedby', 'normal')
   }
   const field = get('num')
-  if (!field) return
+  if (!field || openQ()) return
   field.setAttribute('aria-describedby', 'normal')
   if (D.t === 'probabilidade' || D.t === 'condicional') {
     field.inputMode = 'text'

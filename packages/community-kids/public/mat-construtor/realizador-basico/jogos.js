@@ -226,18 +226,26 @@ function revisedTool() {
     )
   }
   if (t === 'calendario') {
-    const z = s.z ?? 0
+    const w = s.w ?? 0
     return panel(
-      'Avance em ciclos de sete dias',
+      'Conte as semanas inteiras',
       matrix(7, 7, (k) =>
         btn(
           ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom'][k],
-          'edit({z:' + Math.min(49, z - (z % 7) + k) + '})',
-          k === z % 7,
-          z - (z % 7) + k > 49 ? 'disabled' : '',
+          'edit({dia:' + k + '})',
+          k === (s.dia ?? 0),
         ),
-      ) + noteV(z + ' dias · ' + Math.floor(z / 7) + ' semanas completas'),
-      row(step('z', 'Dias', z, 0, 49), btn('+ 7 dias', 'edit({z:' + Math.min(49, z + 7) + '})')),
+      ) +
+        noteV(
+          (w
+            ? (w === 1 ? '1 semana = 7' : w + ' semanas = ' + 7 * w) +
+              ' dias · Volta a ser segunda-feira'
+            : 'Hoje é segunda-feira') +
+            '<br>A conta vence daqui a ' +
+            a +
+            ' dias',
+        ),
+      row(step('w', 'Semanas', w, 0, 9), btn('Voltar para segunda', 'edit({dia:0})')),
     )
   }
   if (t === 'medidas-unidades' || t === 'fracoes') {
@@ -695,8 +703,8 @@ function guidance() {
       'Procure o maior inteiro que, multiplicado por 7, ainda cabe em ' + a + '.',
     ],
     calendario: [
-      'Avance de sete em sete. O que acontece com o dia da semana?',
-      'Depois de retirar todas as semanas inteiras, conte os dias restantes. Na própria segunda, o contador está em zero.',
+      'A cada 7 dias volta a ser segunda-feira. Quantas semanas inteiras cabem em ' + a + ' dias?',
+      'Conte só os dias que sobram depois das semanas inteiras. Hoje é segunda: daqui a 1 dia já é terça.',
     ],
     'medidas-unidades': [
       'Cada parte da fita representa um metro. Marque uma parte e leia o valor em centímetros.',
@@ -1539,8 +1547,8 @@ const walkR = {
     'A duração é a diferença entre o horário final e o inicial.',
   ],
   calendario: [
-    'Dias desde a última segunda',
-    'Uma feira ocorre toda segunda. Passados 17 dias desde uma feira, há quantos dias foi a última?',
+    'Dia do vencimento',
+    'Hoje é segunda-feira. Uma feira acontece daqui a 17 dias. Em que dia da semana ela cai?',
     '17 = 2 × 7 + 3',
     'Duas semanas completas levam a outra segunda. Três dias depois é quinta.',
   ],
@@ -2411,8 +2419,6 @@ function modelValue() {
       return S.probeX
     case 'relogio':
       return S.n
-    case 'calendario':
-      return S.z % 7
     case 'paridade':
       return a - 2 * S.n
     case 'porcentagem':
@@ -2598,7 +2604,7 @@ function demonstration() {
     case 'relogio':
       return { n: v }
     case 'calendario':
-      return { z: a }
+      return { w: Math.floor(a / 7), dia: a % 7 }
     case 'ciclo':
       return { pos: 3 }
     case 'recorrencia':
@@ -2773,7 +2779,7 @@ function seeDraft() {
 }
 function solutionLink() {
   const b = get('board')
-  if (win && D.kind === 'numeric' && demonstration()) {
+  if (win && (D.kind === 'numeric' || D.kind === 'choice') && demonstration()) {
     get('tray').insertAdjacentHTML(
       'afterbegin',
       '<button id="viewTest" onclick="seeDraft()">' +

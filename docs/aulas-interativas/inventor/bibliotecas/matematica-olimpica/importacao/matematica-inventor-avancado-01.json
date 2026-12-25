@@ -636,37 +636,36 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Organize uma verificação de resposta para esta ideia: organize uma contagem por casos.",
+                    "prompt": "Dedé diz: com 3 pontes, 4 trilhas e 2 saídas, há 9 caminhos. Ponha em ordem os passos para conferir.",
                     "hints": [
-                      "Descubra qual passo define o objetivo antes da execução.",
-                      "Coloque a representação antes do cálculo e a conferência depois dele.",
-                      "A ordem completa é: Retomar a pergunta e a unidade esperada → Refazer a representação ou relação usada → Recalcular e testar um limite ou caso simples → Comparar com a resposta e corrigir a etapa divergente."
+                      "Antes de comparar com o 9 de Dedé, você precisa do seu total.",
+                      "Quantos caminhos saem de uma ponte só? Esse passo vem antes das 3 pontes."
                     ],
                     "kind": "ordering",
                     "config": {
                       "steps": [
                         {
                           "id": "solve",
-                          "label": "Recalcular e testar um limite ou caso simples"
-                        },
-                        {
-                          "id": "verify",
-                          "label": "Comparar com a resposta e corrigir a etapa divergente"
+                          "label": "Faço o mesmo com as 3 pontes: 3 × 8 = 24"
                         },
                         {
                           "id": "understand",
-                          "label": "Retomar a pergunta e a unidade esperada"
+                          "label": "Leio de novo: é uma ponte, uma trilha e uma saída"
+                        },
+                        {
+                          "id": "verify",
+                          "label": "Comparo: 9 está errado. Dedé somou em vez de multiplicar"
                         },
                         {
                           "id": "represent",
-                          "label": "Refazer a representação ou relação usada"
+                          "label": "Conto só a ponte 1: 4 trilhas com 2 saídas dão 8"
                         }
                       ]
                     },
                     "solution": {
                       "mode": "exact",
                       "order": ["understand", "represent", "solve", "verify"],
-                      "explanation": "Verificar é repetir a relação com atenção à unidade e testar se a resposta respeita limites simples."
+                      "explanation": "Cada ponte abre 4 × 2 = 8 caminhos. Com 3 pontes, são 3 × 8 = 24. Dedé fez 3 + 4 + 2 = 9, que só soma as opções."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -1225,37 +1224,36 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Organize uma verificação de resposta para esta ideia: organize uma contagem por casos.",
+                    "prompt": "Dedé diz: com 3 pontes, 4 trilhas e 2 saídas, há 9 caminhos. Ponha em ordem os passos para conferir.",
                     "hints": [
-                      "Descubra qual passo define o objetivo antes da execução.",
-                      "Coloque a representação antes do cálculo e a conferência depois dele.",
-                      "A ordem completa é: Retomar a pergunta e a unidade esperada → Refazer a representação ou relação usada → Recalcular e testar um limite ou caso simples → Comparar com a resposta e corrigir a etapa divergente."
+                      "Antes de comparar com o 9 de Dedé, você precisa do seu total.",
+                      "Quantos caminhos saem de uma ponte só? Esse passo vem antes das 3 pontes."
                     ],
                     "kind": "ordering",
                     "config": {
                       "steps": [
                         {
                           "id": "solve",
-                          "label": "Recalcular e testar um limite ou caso simples"
-                        },
-                        {
-                          "id": "verify",
-                          "label": "Comparar com a resposta e corrigir a etapa divergente"
+                          "label": "Faço o mesmo com as 3 pontes: 3 × 8 = 24"
                         },
                         {
                           "id": "understand",
-                          "label": "Retomar a pergunta e a unidade esperada"
+                          "label": "Leio de novo: é uma ponte, uma trilha e uma saída"
+                        },
+                        {
+                          "id": "verify",
+                          "label": "Comparo: 9 está errado. Dedé somou em vez de multiplicar"
                         },
                         {
                           "id": "represent",
-                          "label": "Refazer a representação ou relação usada"
+                          "label": "Conto só a ponte 1: 4 trilhas com 2 saídas dão 8"
                         }
                       ]
                     },
                     "solution": {
                       "mode": "exact",
                       "order": ["understand", "represent", "solve", "verify"],
-                      "explanation": "Verificar é repetir a relação com atenção à unidade e testar se a resposta respeita limites simples."
+                      "explanation": "Cada ponte abre 4 × 2 = 8 caminhos. Com 3 pontes, são 3 × 8 = 24. Dedé fez 3 + 4 + 2 = 9, que só soma as opções."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -2004,37 +2002,35 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Organize a comparação de dois caminhos de solução para esta ideia: organize uma contagem por casos.",
+                    "prompt": "Um código tem 1 letra (A, B ou C) e 1 número (1, 2, 3 ou 4). Debinha fez 3 × 4 e achou 12. Dedé fez 3 + 4 e achou 7. Quantos códigos existem?",
                     "hints": [
-                      "Descubra qual passo define o objetivo antes da execução.",
-                      "Coloque a representação antes do cálculo e a conferência depois dele.",
-                      "A ordem completa é: Descrever duas estratégias possíveis → Executar ambas com os mesmos dados → Comparar hipóteses, etapas e resultados → Escolher uma conclusão e justificar o critério."
+                      "Fique só com a letra A. Quantos códigos começam com ela?",
+                      "Faça o mesmo com as letras B e C. Quantos grupos iguais você tem?"
                     ],
-                    "kind": "ordering",
+                    "kind": "choice",
                     "config": {
-                      "steps": [
+                      "choices": [
                         {
-                          "id": "verify",
-                          "label": "Escolher uma conclusão e justificar o critério"
+                          "id": "opcao-7902699be42c8a8e46fbbb45",
+                          "label": "7"
                         },
                         {
-                          "id": "understand",
-                          "label": "Descrever duas estratégias possíveis"
+                          "id": "opcao-6b51d431df5d7f141cbececc",
+                          "label": "12"
                         },
                         {
-                          "id": "represent",
-                          "label": "Executar ambas com os mesmos dados"
-                        },
-                        {
-                          "id": "solve",
-                          "label": "Comparar hipóteses, etapas e resultados"
+                          "id": "opcao-c2356069e9d1e79ca9243781",
+                          "label": "24"
                         }
                       ]
                     },
                     "solution": {
-                      "mode": "exact",
-                      "order": ["understand", "represent", "solve", "verify"],
-                      "explanation": "Comparar métodos exige aplicar os mesmos dados, explicitar hipóteses e conferir se chegam à mesma conclusão."
+                      "answerId": "opcao-6b51d431df5d7f141cbececc",
+                      "explanation": "Cada letra combina com os 4 números. São 3 grupos de 4: 3 × 4 = 12 códigos. Debinha acertou.",
+                      "feedbackByChoiceId": {
+                        "opcao-7902699be42c8a8e46fbbb45": "3 + 4 junta letras e números. Mas cada letra combina com os 4 números.",
+                        "opcao-c2356069e9d1e79ca9243781": "24 conta A1 e 1A como dois códigos. Aqui a letra vem sempre primeiro."
+                      }
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -2593,37 +2589,35 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Organize a comparação de dois caminhos de solução para esta ideia: organize uma contagem por casos.",
+                    "prompt": "Um código tem 1 letra (A, B ou C) e 1 número (1, 2, 3 ou 4). Debinha fez 3 × 4 e achou 12. Dedé fez 3 + 4 e achou 7. Quantos códigos existem?",
                     "hints": [
-                      "Descubra qual passo define o objetivo antes da execução.",
-                      "Coloque a representação antes do cálculo e a conferência depois dele.",
-                      "A ordem completa é: Descrever duas estratégias possíveis → Executar ambas com os mesmos dados → Comparar hipóteses, etapas e resultados → Escolher uma conclusão e justificar o critério."
+                      "Fique só com a letra A. Quantos códigos começam com ela?",
+                      "Faça o mesmo com as letras B e C. Quantos grupos iguais você tem?"
                     ],
-                    "kind": "ordering",
+                    "kind": "choice",
                     "config": {
-                      "steps": [
+                      "choices": [
                         {
-                          "id": "verify",
-                          "label": "Escolher uma conclusão e justificar o critério"
+                          "id": "opcao-7902699be42c8a8e46fbbb45",
+                          "label": "7"
                         },
                         {
-                          "id": "understand",
-                          "label": "Descrever duas estratégias possíveis"
+                          "id": "opcao-6b51d431df5d7f141cbececc",
+                          "label": "12"
                         },
                         {
-                          "id": "represent",
-                          "label": "Executar ambas com os mesmos dados"
-                        },
-                        {
-                          "id": "solve",
-                          "label": "Comparar hipóteses, etapas e resultados"
+                          "id": "opcao-c2356069e9d1e79ca9243781",
+                          "label": "24"
                         }
                       ]
                     },
                     "solution": {
-                      "mode": "exact",
-                      "order": ["understand", "represent", "solve", "verify"],
-                      "explanation": "Comparar métodos exige aplicar os mesmos dados, explicitar hipóteses e conferir se chegam à mesma conclusão."
+                      "answerId": "opcao-6b51d431df5d7f141cbececc",
+                      "explanation": "Cada letra combina com os 4 números. São 3 grupos de 4: 3 × 4 = 12 códigos. Debinha acertou.",
+                      "feedbackByChoiceId": {
+                        "opcao-7902699be42c8a8e46fbbb45": "3 + 4 junta letras e números. Mas cada letra combina com os 4 números.",
+                        "opcao-c2356069e9d1e79ca9243781": "24 conta A1 e 1A como dois códigos. Aqui a letra vem sempre primeiro."
+                      }
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -3394,37 +3388,40 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Organize a comparação de dois caminhos de solução para esta ideia: organize um método para calcular uma fração de uma quantidade.",
+                    "prompt": "Quanto é 3/4 de 20? Debinha fez 20 ÷ 4 e depois × 3. Dedé fez 20 × 3 e depois ÷ 4. Quem chegou à resposta certa?",
                     "hints": [
-                      "Descubra qual passo define o objetivo antes da execução.",
-                      "Coloque a representação antes do cálculo e a conferência depois dele.",
-                      "A ordem completa é: Descrever duas estratégias possíveis → Executar ambas com os mesmos dados → Comparar hipóteses, etapas e resultados → Escolher uma conclusão e justificar o critério."
+                      "Faça as duas contas até o fim.",
+                      "Pinte 3 das 4 partes. Quanto valem juntas?"
                     ],
-                    "kind": "ordering",
+                    "kind": "choice",
                     "config": {
-                      "steps": [
+                      "choices": [
                         {
-                          "id": "verify",
-                          "label": "Escolher uma conclusão e justificar o critério"
+                          "id": "opcao-bcb6f153012aa53273c9f115",
+                          "label": "Só Debinha"
                         },
                         {
-                          "id": "understand",
-                          "label": "Descrever duas estratégias possíveis"
+                          "id": "opcao-edd5cc6e6a648dd5a950b208",
+                          "label": "Só Dedé"
                         },
                         {
-                          "id": "represent",
-                          "label": "Executar ambas com os mesmos dados"
+                          "id": "opcao-f4cac1a45442b2e0a1c9430a",
+                          "label": "Os dois"
                         },
                         {
-                          "id": "solve",
-                          "label": "Comparar hipóteses, etapas e resultados"
+                          "id": "opcao-1d3354dd87d9a37ca8693450",
+                          "label": "Nenhum dos dois"
                         }
                       ]
                     },
                     "solution": {
-                      "mode": "exact",
-                      "order": ["understand", "represent", "solve", "verify"],
-                      "explanation": "Comparar métodos exige aplicar os mesmos dados, explicitar hipóteses e conferir se chegam à mesma conclusão."
+                      "answerId": "opcao-f4cac1a45442b2e0a1c9430a",
+                      "explanation": "Debinha: 20 ÷ 4 = 5 e 5 × 3 = 15. Dedé: 20 × 3 = 60 e 60 ÷ 4 = 15. Nos dois caminhos, 3/4 de 20 são 15.",
+                      "feedbackByChoiceId": {
+                        "opcao-bcb6f153012aa53273c9f115": "Faça também a conta de Dedé até o fim. Quanto dá?",
+                        "opcao-edd5cc6e6a648dd5a950b208": "Faça também a conta de Debinha até o fim. Quanto dá?",
+                        "opcao-1d3354dd87d9a37ca8693450": "Separe 20 em 4 partes iguais e junte 3 delas. Compare com as duas contas."
+                      }
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -3987,37 +3984,40 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Organize a comparação de dois caminhos de solução para esta ideia: organize um método para calcular uma fração de uma quantidade.",
+                    "prompt": "Quanto é 3/4 de 20? Debinha fez 20 ÷ 4 e depois × 3. Dedé fez 20 × 3 e depois ÷ 4. Quem chegou à resposta certa?",
                     "hints": [
-                      "Descubra qual passo define o objetivo antes da execução.",
-                      "Coloque a representação antes do cálculo e a conferência depois dele.",
-                      "A ordem completa é: Descrever duas estratégias possíveis → Executar ambas com os mesmos dados → Comparar hipóteses, etapas e resultados → Escolher uma conclusão e justificar o critério."
+                      "Faça as duas contas até o fim.",
+                      "Pinte 3 das 4 partes. Quanto valem juntas?"
                     ],
-                    "kind": "ordering",
+                    "kind": "choice",
                     "config": {
-                      "steps": [
+                      "choices": [
                         {
-                          "id": "verify",
-                          "label": "Escolher uma conclusão e justificar o critério"
+                          "id": "opcao-bcb6f153012aa53273c9f115",
+                          "label": "Só Debinha"
                         },
                         {
-                          "id": "understand",
-                          "label": "Descrever duas estratégias possíveis"
+                          "id": "opcao-edd5cc6e6a648dd5a950b208",
+                          "label": "Só Dedé"
                         },
                         {
-                          "id": "represent",
-                          "label": "Executar ambas com os mesmos dados"
+                          "id": "opcao-f4cac1a45442b2e0a1c9430a",
+                          "label": "Os dois"
                         },
                         {
-                          "id": "solve",
-                          "label": "Comparar hipóteses, etapas e resultados"
+                          "id": "opcao-1d3354dd87d9a37ca8693450",
+                          "label": "Nenhum dos dois"
                         }
                       ]
                     },
                     "solution": {
-                      "mode": "exact",
-                      "order": ["understand", "represent", "solve", "verify"],
-                      "explanation": "Comparar métodos exige aplicar os mesmos dados, explicitar hipóteses e conferir se chegam à mesma conclusão."
+                      "answerId": "opcao-f4cac1a45442b2e0a1c9430a",
+                      "explanation": "Debinha: 20 ÷ 4 = 5 e 5 × 3 = 15. Dedé: 20 × 3 = 60 e 60 ÷ 4 = 15. Nos dois caminhos, 3/4 de 20 são 15.",
+                      "feedbackByChoiceId": {
+                        "opcao-bcb6f153012aa53273c9f115": "Faça também a conta de Dedé até o fim. Quanto dá?",
+                        "opcao-edd5cc6e6a648dd5a950b208": "Faça também a conta de Debinha até o fim. Quanto dá?",
+                        "opcao-1d3354dd87d9a37ca8693450": "Separe 20 em 4 partes iguais e junte 3 delas. Compare com as duas contas."
+                      }
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -7058,37 +7058,36 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Organize uma verificação de resposta para esta ideia: organize uma prova de garantia pelo pior caso.",
+                    "prompt": "Uma gaveta tem meias de 4 cores. Debinha diz: preciso tirar 8 para garantir um par da mesma cor. Ponha em ordem os passos para conferir.",
                     "hints": [
-                      "Descubra qual passo define o objetivo antes da execução.",
-                      "Coloque a representação antes do cálculo e a conferência depois dele.",
-                      "A ordem completa é: Retomar a pergunta e a unidade esperada → Refazer a representação ou relação usada → Recalcular e testar um limite ou caso simples → Comparar com a resposta e corrigir a etapa divergente."
+                      "Antes de comparar com o 8 de Debinha, você precisa do seu número.",
+                      "A meia que repete uma cor vem depois de qual situação?"
                     ],
                     "kind": "ordering",
                     "config": {
                       "steps": [
                         {
-                          "id": "solve",
-                          "label": "Recalcular e testar um limite ou caso simples"
+                          "id": "verify",
+                          "label": "Comparo: 8 é mais do que precisa. Bastam 5"
                         },
                         {
-                          "id": "verify",
-                          "label": "Comparar com a resposta e corrigir a etapa divergente"
+                          "id": "solve",
+                          "label": "Tiro mais uma: 4 + 1 = 5. Ela repete alguma cor"
                         },
                         {
                           "id": "understand",
-                          "label": "Retomar a pergunta e a unidade esperada"
+                          "label": "Leio de novo: quero o menor número que garante um par"
                         },
                         {
                           "id": "represent",
-                          "label": "Refazer a representação ou relação usada"
+                          "label": "Penso no pior caso: saem 4 meias, uma de cada cor"
                         }
                       ]
                     },
                     "solution": {
                       "mode": "exact",
                       "order": ["understand", "represent", "solve", "verify"],
-                      "explanation": "Verificar é repetir a relação com atenção à unidade e testar se a resposta respeita limites simples."
+                      "explanation": "No pior caso, saem 4 meias de cores diferentes. A quinta repete uma cor. Por isso bastam 5, e não 8."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -7647,37 +7646,36 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Organize uma verificação de resposta para esta ideia: organize uma prova de garantia pelo pior caso.",
+                    "prompt": "Uma gaveta tem meias de 4 cores. Debinha diz: preciso tirar 8 para garantir um par da mesma cor. Ponha em ordem os passos para conferir.",
                     "hints": [
-                      "Descubra qual passo define o objetivo antes da execução.",
-                      "Coloque a representação antes do cálculo e a conferência depois dele.",
-                      "A ordem completa é: Retomar a pergunta e a unidade esperada → Refazer a representação ou relação usada → Recalcular e testar um limite ou caso simples → Comparar com a resposta e corrigir a etapa divergente."
+                      "Antes de comparar com o 8 de Debinha, você precisa do seu número.",
+                      "A meia que repete uma cor vem depois de qual situação?"
                     ],
                     "kind": "ordering",
                     "config": {
                       "steps": [
                         {
-                          "id": "solve",
-                          "label": "Recalcular e testar um limite ou caso simples"
+                          "id": "verify",
+                          "label": "Comparo: 8 é mais do que precisa. Bastam 5"
                         },
                         {
-                          "id": "verify",
-                          "label": "Comparar com a resposta e corrigir a etapa divergente"
+                          "id": "solve",
+                          "label": "Tiro mais uma: 4 + 1 = 5. Ela repete alguma cor"
                         },
                         {
                           "id": "understand",
-                          "label": "Retomar a pergunta e a unidade esperada"
+                          "label": "Leio de novo: quero o menor número que garante um par"
                         },
                         {
                           "id": "represent",
-                          "label": "Refazer a representação ou relação usada"
+                          "label": "Penso no pior caso: saem 4 meias, uma de cada cor"
                         }
                       ]
                     },
                     "solution": {
                       "mode": "exact",
                       "order": ["understand", "represent", "solve", "verify"],
-                      "explanation": "Verificar é repetir a relação com atenção à unidade e testar se a resposta respeita limites simples."
+                      "explanation": "No pior caso, saem 4 meias de cores diferentes. A quinta repete uma cor. Por isso bastam 5, e não 8."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -8426,37 +8424,40 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Organize a comparação de dois caminhos de solução para esta ideia: organize uma prova de garantia pelo pior caso.",
+                    "prompt": "Uma gaveta tem meias de 3 cores. Qual é o menor número de meias que garante um par da mesma cor?",
                     "hints": [
-                      "Descubra qual passo define o objetivo antes da execução.",
-                      "Coloque a representação antes do cálculo e a conferência depois dele.",
-                      "A ordem completa é: Descrever duas estratégias possíveis → Executar ambas com os mesmos dados → Comparar hipóteses, etapas e resultados → Escolher uma conclusão e justificar o critério."
+                      "Imagine a pior sorte: as cores demoram a se repetir.",
+                      "Quantas meias de cores diferentes podem sair antes de uma cor se repetir?"
                     ],
-                    "kind": "ordering",
+                    "kind": "choice",
                     "config": {
-                      "steps": [
+                      "choices": [
                         {
-                          "id": "verify",
-                          "label": "Escolher uma conclusão e justificar o critério"
+                          "id": "opcao-4e07408562bedb8b60ce05c1",
+                          "label": "3"
                         },
                         {
-                          "id": "understand",
-                          "label": "Descrever duas estratégias possíveis"
+                          "id": "opcao-4b227777d4dd1fc61c6f884f",
+                          "label": "4"
                         },
                         {
-                          "id": "represent",
-                          "label": "Executar ambas com os mesmos dados"
+                          "id": "opcao-e7f6c011776e8db7cd330b54",
+                          "label": "6"
                         },
                         {
-                          "id": "solve",
-                          "label": "Comparar hipóteses, etapas e resultados"
+                          "id": "opcao-d4735e3a265e16eee03f5971",
+                          "label": "2"
                         }
                       ]
                     },
                     "solution": {
-                      "mode": "exact",
-                      "order": ["understand", "represent", "solve", "verify"],
-                      "explanation": "Comparar métodos exige aplicar os mesmos dados, explicitar hipóteses e conferir se chegam à mesma conclusão."
+                      "answerId": "opcao-4b227777d4dd1fc61c6f884f",
+                      "explanation": "No pior caso, saem 3 meias, uma de cada cor. A quarta meia repete alguma cor. Por isso bastam 4.",
+                      "feedbackByChoiceId": {
+                        "opcao-4e07408562bedb8b60ce05c1": "Com 3 meias, pode sair uma de cada cor.",
+                        "opcao-e7f6c011776e8db7cd330b54": "6 meias garantem um par, mas não é o menor número. Com quantas uma cor já se repete?",
+                        "opcao-d4735e3a265e16eee03f5971": "As 2 meias podem ter cores diferentes."
+                      }
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -9015,37 +9016,40 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Organize a comparação de dois caminhos de solução para esta ideia: organize uma prova de garantia pelo pior caso.",
+                    "prompt": "Uma gaveta tem meias de 3 cores. Qual é o menor número de meias que garante um par da mesma cor?",
                     "hints": [
-                      "Descubra qual passo define o objetivo antes da execução.",
-                      "Coloque a representação antes do cálculo e a conferência depois dele.",
-                      "A ordem completa é: Descrever duas estratégias possíveis → Executar ambas com os mesmos dados → Comparar hipóteses, etapas e resultados → Escolher uma conclusão e justificar o critério."
+                      "Imagine a pior sorte: as cores demoram a se repetir.",
+                      "Quantas meias de cores diferentes podem sair antes de uma cor se repetir?"
                     ],
-                    "kind": "ordering",
+                    "kind": "choice",
                     "config": {
-                      "steps": [
+                      "choices": [
                         {
-                          "id": "verify",
-                          "label": "Escolher uma conclusão e justificar o critério"
+                          "id": "opcao-4e07408562bedb8b60ce05c1",
+                          "label": "3"
                         },
                         {
-                          "id": "understand",
-                          "label": "Descrever duas estratégias possíveis"
+                          "id": "opcao-4b227777d4dd1fc61c6f884f",
+                          "label": "4"
                         },
                         {
-                          "id": "represent",
-                          "label": "Executar ambas com os mesmos dados"
+                          "id": "opcao-e7f6c011776e8db7cd330b54",
+                          "label": "6"
                         },
                         {
-                          "id": "solve",
-                          "label": "Comparar hipóteses, etapas e resultados"
+                          "id": "opcao-d4735e3a265e16eee03f5971",
+                          "label": "2"
                         }
                       ]
                     },
                     "solution": {
-                      "mode": "exact",
-                      "order": ["understand", "represent", "solve", "verify"],
-                      "explanation": "Comparar métodos exige aplicar os mesmos dados, explicitar hipóteses e conferir se chegam à mesma conclusão."
+                      "answerId": "opcao-4b227777d4dd1fc61c6f884f",
+                      "explanation": "No pior caso, saem 3 meias, uma de cada cor. A quarta meia repete alguma cor. Por isso bastam 4.",
+                      "feedbackByChoiceId": {
+                        "opcao-4e07408562bedb8b60ce05c1": "Com 3 meias, pode sair uma de cada cor.",
+                        "opcao-e7f6c011776e8db7cd330b54": "6 meias garantem um par, mas não é o menor número. Com quantas uma cor já se repete?",
+                        "opcao-d4735e3a265e16eee03f5971": "As 2 meias podem ter cores diferentes."
+                      }
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -13764,37 +13768,36 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Organize uma verificação de resposta para esta ideia: organize a resolução de um problema de pistas.",
+                    "prompt": "Três caixas estão em fila: vermelha, azul e verde. A azul não está na ponta. A verde está logo depois da azul. Dedé diz: a vermelha está no meio. Ponha em ordem os passos para conferir.",
                     "hints": [
-                      "Descubra qual passo define o objetivo antes da execução.",
-                      "Coloque a representação antes do cálculo e a conferência depois dele.",
-                      "A ordem completa é: Retomar a pergunta e a unidade esperada → Refazer a representação ou relação usada → Recalcular e testar um limite ou caso simples → Comparar com a resposta e corrigir a etapa divergente."
+                      "Uma pista só já mostra o lugar de uma caixa. Qual?",
+                      "Para achar o lugar da verde, você precisa saber onde está a azul."
                     ],
                     "kind": "ordering",
                     "config": {
                       "steps": [
                         {
                           "id": "solve",
-                          "label": "Recalcular e testar um limite ou caso simples"
+                          "label": "Com a azul no meio, uso a segunda: a verde fica no lugar 3"
                         },
                         {
                           "id": "verify",
-                          "label": "Comparar com a resposta e corrigir a etapa divergente"
-                        },
-                        {
-                          "id": "understand",
-                          "label": "Retomar a pergunta e a unidade esperada"
+                          "label": "Sobra o lugar 1 para a vermelha. Dedé errou: ela não está no meio"
                         },
                         {
                           "id": "represent",
-                          "label": "Refazer a representação ou relação usada"
+                          "label": "Uso a primeira pista: a azul só pode ficar no meio"
+                        },
+                        {
+                          "id": "understand",
+                          "label": "Leio de novo as duas pistas e a resposta de Dedé"
                         }
                       ]
                     },
                     "solution": {
                       "mode": "exact",
                       "order": ["understand", "represent", "solve", "verify"],
-                      "explanation": "Verificar é repetir a relação com atenção à unidade e testar se a resposta respeita limites simples."
+                      "explanation": "A azul não está na ponta, então fica no meio. A verde vem logo depois, no lugar 3. Sobra o lugar 1 para a vermelha. Dedé errou."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -14357,37 +14360,36 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Organize uma verificação de resposta para esta ideia: organize a resolução de um problema de pistas.",
+                    "prompt": "Três caixas estão em fila: vermelha, azul e verde. A azul não está na ponta. A verde está logo depois da azul. Dedé diz: a vermelha está no meio. Ponha em ordem os passos para conferir.",
                     "hints": [
-                      "Descubra qual passo define o objetivo antes da execução.",
-                      "Coloque a representação antes do cálculo e a conferência depois dele.",
-                      "A ordem completa é: Retomar a pergunta e a unidade esperada → Refazer a representação ou relação usada → Recalcular e testar um limite ou caso simples → Comparar com a resposta e corrigir a etapa divergente."
+                      "Uma pista só já mostra o lugar de uma caixa. Qual?",
+                      "Para achar o lugar da verde, você precisa saber onde está a azul."
                     ],
                     "kind": "ordering",
                     "config": {
                       "steps": [
                         {
                           "id": "solve",
-                          "label": "Recalcular e testar um limite ou caso simples"
+                          "label": "Com a azul no meio, uso a segunda: a verde fica no lugar 3"
                         },
                         {
                           "id": "verify",
-                          "label": "Comparar com a resposta e corrigir a etapa divergente"
-                        },
-                        {
-                          "id": "understand",
-                          "label": "Retomar a pergunta e a unidade esperada"
+                          "label": "Sobra o lugar 1 para a vermelha. Dedé errou: ela não está no meio"
                         },
                         {
                           "id": "represent",
-                          "label": "Refazer a representação ou relação usada"
+                          "label": "Uso a primeira pista: a azul só pode ficar no meio"
+                        },
+                        {
+                          "id": "understand",
+                          "label": "Leio de novo as duas pistas e a resposta de Dedé"
                         }
                       ]
                     },
                     "solution": {
                       "mode": "exact",
                       "order": ["understand", "represent", "solve", "verify"],
-                      "explanation": "Verificar é repetir a relação com atenção à unidade e testar se a resposta respeita limites simples."
+                      "explanation": "A azul não está na ponta, então fica no meio. A verde vem logo depois, no lugar 3. Sobra o lugar 1 para a vermelha. Dedé errou."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -15140,37 +15142,35 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Organize a comparação de dois caminhos de solução para esta ideia: organize a resolução de um problema de pistas.",
+                    "prompt": "Debinha, Dedé e Zappy estão em fila, da esquerda para a direita. Zappy não está na ponta. Debinha está à esquerda de Zappy. Quem está no lugar 3?",
                     "hints": [
-                      "Descubra qual passo define o objetivo antes da execução.",
-                      "Coloque a representação antes do cálculo e a conferência depois dele.",
-                      "A ordem completa é: Descrever duas estratégias possíveis → Executar ambas com os mesmos dados → Comparar hipóteses, etapas e resultados → Escolher uma conclusão e justificar o critério."
+                      "Comece por Zappy. Que lugar não é ponta?",
+                      "Com Zappy no lugar certo, use a pista de Debinha."
                     ],
-                    "kind": "ordering",
+                    "kind": "choice",
                     "config": {
-                      "steps": [
+                      "choices": [
                         {
-                          "id": "verify",
-                          "label": "Escolher uma conclusão e justificar o critério"
+                          "id": "opcao-7c63e598b3f9e4ea7259ec88",
+                          "label": "Debinha"
                         },
                         {
-                          "id": "understand",
-                          "label": "Descrever duas estratégias possíveis"
+                          "id": "opcao-3978e7fbefdcadbc4c7d3f35",
+                          "label": "Dedé"
                         },
                         {
-                          "id": "represent",
-                          "label": "Executar ambas com os mesmos dados"
-                        },
-                        {
-                          "id": "solve",
-                          "label": "Comparar hipóteses, etapas e resultados"
+                          "id": "opcao-44638f93496392b10a8b46da",
+                          "label": "Zappy"
                         }
                       ]
                     },
                     "solution": {
-                      "mode": "exact",
-                      "order": ["understand", "represent", "solve", "verify"],
-                      "explanation": "Comparar métodos exige aplicar os mesmos dados, explicitar hipóteses e conferir se chegam à mesma conclusão."
+                      "answerId": "opcao-3978e7fbefdcadbc4c7d3f35",
+                      "explanation": "Zappy não está na ponta, então fica no lugar 2. Debinha está à esquerda dele, no lugar 1. Sobra o lugar 3 para Dedé.",
+                      "feedbackByChoiceId": {
+                        "opcao-7c63e598b3f9e4ea7259ec88": "No lugar 3, Debinha ficaria à direita de Zappy. A pista diz que ela está à esquerda.",
+                        "opcao-44638f93496392b10a8b46da": "O lugar 3 é uma ponta. Zappy não está na ponta."
+                      }
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -15733,37 +15733,35 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Organize a comparação de dois caminhos de solução para esta ideia: organize a resolução de um problema de pistas.",
+                    "prompt": "Debinha, Dedé e Zappy estão em fila, da esquerda para a direita. Zappy não está na ponta. Debinha está à esquerda de Zappy. Quem está no lugar 3?",
                     "hints": [
-                      "Descubra qual passo define o objetivo antes da execução.",
-                      "Coloque a representação antes do cálculo e a conferência depois dele.",
-                      "A ordem completa é: Descrever duas estratégias possíveis → Executar ambas com os mesmos dados → Comparar hipóteses, etapas e resultados → Escolher uma conclusão e justificar o critério."
+                      "Comece por Zappy. Que lugar não é ponta?",
+                      "Com Zappy no lugar certo, use a pista de Debinha."
                     ],
-                    "kind": "ordering",
+                    "kind": "choice",
                     "config": {
-                      "steps": [
+                      "choices": [
                         {
-                          "id": "verify",
-                          "label": "Escolher uma conclusão e justificar o critério"
+                          "id": "opcao-7c63e598b3f9e4ea7259ec88",
+                          "label": "Debinha"
                         },
                         {
-                          "id": "understand",
-                          "label": "Descrever duas estratégias possíveis"
+                          "id": "opcao-3978e7fbefdcadbc4c7d3f35",
+                          "label": "Dedé"
                         },
                         {
-                          "id": "represent",
-                          "label": "Executar ambas com os mesmos dados"
-                        },
-                        {
-                          "id": "solve",
-                          "label": "Comparar hipóteses, etapas e resultados"
+                          "id": "opcao-44638f93496392b10a8b46da",
+                          "label": "Zappy"
                         }
                       ]
                     },
                     "solution": {
-                      "mode": "exact",
-                      "order": ["understand", "represent", "solve", "verify"],
-                      "explanation": "Comparar métodos exige aplicar os mesmos dados, explicitar hipóteses e conferir se chegam à mesma conclusão."
+                      "answerId": "opcao-3978e7fbefdcadbc4c7d3f35",
+                      "explanation": "Zappy não está na ponta, então fica no lugar 2. Debinha está à esquerda dele, no lugar 1. Sobra o lugar 3 para Dedé.",
+                      "feedbackByChoiceId": {
+                        "opcao-7c63e598b3f9e4ea7259ec88": "No lugar 3, Debinha ficaria à direita de Zappy. A pista diz que ela está à esquerda.",
+                        "opcao-44638f93496392b10a8b46da": "O lugar 3 é uma ponta. Zappy não está na ponta."
+                      }
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -19724,37 +19722,36 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Organize uma verificação de resposta para esta ideia: organize uma análise de possibilidade usando paridade.",
+                    "prompt": "Debinha diz: somei 3 números ímpares e deu 14. Ponha em ordem os passos para conferir.",
                     "hints": [
-                      "Descubra qual passo define o objetivo antes da execução.",
-                      "Coloque a representação antes do cálculo e a conferência depois dele.",
-                      "A ordem completa é: Retomar a pergunta e a unidade esperada → Refazer a representação ou relação usada → Recalcular e testar um limite ou caso simples → Comparar com a resposta e corrigir a etapa divergente."
+                      "Comece por dois números. O terceiro entra depois.",
+                      "Para comparar com 14, você precisa saber se a soma dos três é par ou ímpar."
                     ],
                     "kind": "ordering",
                     "config": {
                       "steps": [
                         {
-                          "id": "solve",
-                          "label": "Recalcular e testar um limite ou caso simples"
+                          "id": "represent",
+                          "label": "Somo dois deles: ímpar mais ímpar dá par"
                         },
                         {
                           "id": "verify",
-                          "label": "Comparar com a resposta e corrigir a etapa divergente"
+                          "label": "Comparo: 14 é par. Debinha errou alguma conta"
                         },
                         {
                           "id": "understand",
-                          "label": "Retomar a pergunta e a unidade esperada"
+                          "label": "Leio de novo: são 3 números, todos ímpares"
                         },
                         {
-                          "id": "represent",
-                          "label": "Refazer a representação ou relação usada"
+                          "id": "solve",
+                          "label": "Junto o terceiro: par mais ímpar dá ímpar"
                         }
                       ]
                     },
                     "solution": {
                       "mode": "exact",
                       "order": ["understand", "represent", "solve", "verify"],
-                      "explanation": "Verificar é repetir a relação com atenção à unidade e testar se a resposta respeita limites simples."
+                      "explanation": "Dois ímpares somam um número par. Com mais um ímpar, a soma fica ímpar. 14 é par, então não pode ser a soma de 3 ímpares."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -20313,37 +20310,36 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Organize uma verificação de resposta para esta ideia: organize uma análise de possibilidade usando paridade.",
+                    "prompt": "Debinha diz: somei 3 números ímpares e deu 14. Ponha em ordem os passos para conferir.",
                     "hints": [
-                      "Descubra qual passo define o objetivo antes da execução.",
-                      "Coloque a representação antes do cálculo e a conferência depois dele.",
-                      "A ordem completa é: Retomar a pergunta e a unidade esperada → Refazer a representação ou relação usada → Recalcular e testar um limite ou caso simples → Comparar com a resposta e corrigir a etapa divergente."
+                      "Comece por dois números. O terceiro entra depois.",
+                      "Para comparar com 14, você precisa saber se a soma dos três é par ou ímpar."
                     ],
                     "kind": "ordering",
                     "config": {
                       "steps": [
                         {
-                          "id": "solve",
-                          "label": "Recalcular e testar um limite ou caso simples"
+                          "id": "represent",
+                          "label": "Somo dois deles: ímpar mais ímpar dá par"
                         },
                         {
                           "id": "verify",
-                          "label": "Comparar com a resposta e corrigir a etapa divergente"
+                          "label": "Comparo: 14 é par. Debinha errou alguma conta"
                         },
                         {
                           "id": "understand",
-                          "label": "Retomar a pergunta e a unidade esperada"
+                          "label": "Leio de novo: são 3 números, todos ímpares"
                         },
                         {
-                          "id": "represent",
-                          "label": "Refazer a representação ou relação usada"
+                          "id": "solve",
+                          "label": "Junto o terceiro: par mais ímpar dá ímpar"
                         }
                       ]
                     },
                     "solution": {
                       "mode": "exact",
                       "order": ["understand", "represent", "solve", "verify"],
-                      "explanation": "Verificar é repetir a relação com atenção à unidade e testar se a resposta respeita limites simples."
+                      "explanation": "Dois ímpares somam um número par. Com mais um ímpar, a soma fica ímpar. 14 é par, então não pode ser a soma de 3 ímpares."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -21098,37 +21094,35 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Organize a comparação de dois caminhos de solução para esta ideia: organize uma análise de possibilidade usando paridade.",
+                    "prompt": "Debinha quer somar 5 números ímpares e chegar a 20. Ela testou 1 + 3 + 5 + 7 + 9 e achou 25. Dedé juntou os ímpares em pares. O que é certo dizer?",
                     "hints": [
-                      "Descubra qual passo define o objetivo antes da execução.",
-                      "Coloque a representação antes do cálculo e a conferência depois dele.",
-                      "A ordem completa é: Descrever duas estratégias possíveis → Executar ambas com os mesmos dados → Comparar hipóteses, etapas e resultados → Escolher uma conclusão e justificar o critério."
+                      "Ímpar mais ímpar dá par ou ímpar?",
+                      "Com 5 ímpares, quantos pares você forma? Sobra algum?"
                     ],
-                    "kind": "ordering",
+                    "kind": "choice",
                     "config": {
-                      "steps": [
+                      "choices": [
                         {
-                          "id": "verify",
-                          "label": "Escolher uma conclusão e justificar o critério"
+                          "id": "opcao-3f43f0ca38258a5a4839963b",
+                          "label": "Dá para chegar a 20 trocando os números"
                         },
                         {
-                          "id": "understand",
-                          "label": "Descrever duas estratégias possíveis"
+                          "id": "opcao-36961e1823e723ed77f96256",
+                          "label": "Nunca dá 20, porque a soma é sempre ímpar"
                         },
                         {
-                          "id": "represent",
-                          "label": "Executar ambas com os mesmos dados"
-                        },
-                        {
-                          "id": "solve",
-                          "label": "Comparar hipóteses, etapas e resultados"
+                          "id": "opcao-ebc359335d08450a9e9170bd",
+                          "label": "Só os números de Debinha não chegam a 20"
                         }
                       ]
                     },
                     "solution": {
-                      "mode": "exact",
-                      "order": ["understand", "represent", "solve", "verify"],
-                      "explanation": "Comparar métodos exige aplicar os mesmos dados, explicitar hipóteses e conferir se chegam à mesma conclusão."
+                      "answerId": "opcao-36961e1823e723ed77f96256",
+                      "explanation": "Dois ímpares somam um número par. Com 5 ímpares, são dois pares de ímpares e sobra um. Par mais ímpar dá ímpar. 20 é par, então nunca dá.",
+                      "feedbackByChoiceId": {
+                        "opcao-3f43f0ca38258a5a4839963b": "Troque um ímpar por outro ímpar: a soma muda de 2 em 2. Saindo de 25, ela passa por 20?",
+                        "opcao-ebc359335d08450a9e9170bd": "Debinha testou uma soma só. Junte 5 ímpares em pares, como Dedé. O que sobra?"
+                      }
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -21687,37 +21681,35 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Organize a comparação de dois caminhos de solução para esta ideia: organize uma análise de possibilidade usando paridade.",
+                    "prompt": "Debinha quer somar 5 números ímpares e chegar a 20. Ela testou 1 + 3 + 5 + 7 + 9 e achou 25. Dedé juntou os ímpares em pares. O que é certo dizer?",
                     "hints": [
-                      "Descubra qual passo define o objetivo antes da execução.",
-                      "Coloque a representação antes do cálculo e a conferência depois dele.",
-                      "A ordem completa é: Descrever duas estratégias possíveis → Executar ambas com os mesmos dados → Comparar hipóteses, etapas e resultados → Escolher uma conclusão e justificar o critério."
+                      "Ímpar mais ímpar dá par ou ímpar?",
+                      "Com 5 ímpares, quantos pares você forma? Sobra algum?"
                     ],
-                    "kind": "ordering",
+                    "kind": "choice",
                     "config": {
-                      "steps": [
+                      "choices": [
                         {
-                          "id": "verify",
-                          "label": "Escolher uma conclusão e justificar o critério"
+                          "id": "opcao-3f43f0ca38258a5a4839963b",
+                          "label": "Dá para chegar a 20 trocando os números"
                         },
                         {
-                          "id": "understand",
-                          "label": "Descrever duas estratégias possíveis"
+                          "id": "opcao-36961e1823e723ed77f96256",
+                          "label": "Nunca dá 20, porque a soma é sempre ímpar"
                         },
                         {
-                          "id": "represent",
-                          "label": "Executar ambas com os mesmos dados"
-                        },
-                        {
-                          "id": "solve",
-                          "label": "Comparar hipóteses, etapas e resultados"
+                          "id": "opcao-ebc359335d08450a9e9170bd",
+                          "label": "Só os números de Debinha não chegam a 20"
                         }
                       ]
                     },
                     "solution": {
-                      "mode": "exact",
-                      "order": ["understand", "represent", "solve", "verify"],
-                      "explanation": "Comparar métodos exige aplicar os mesmos dados, explicitar hipóteses e conferir se chegam à mesma conclusão."
+                      "answerId": "opcao-36961e1823e723ed77f96256",
+                      "explanation": "Dois ímpares somam um número par. Com 5 ímpares, são dois pares de ímpares e sobra um. Par mais ímpar dá ímpar. 20 é par, então nunca dá.",
+                      "feedbackByChoiceId": {
+                        "opcao-3f43f0ca38258a5a4839963b": "Troque um ímpar por outro ímpar: a soma muda de 2 em 2. Saindo de 25, ela passa por 20?",
+                        "opcao-ebc359335d08450a9e9170bd": "Debinha testou uma soma só. Junte 5 ímpares em pares, como Dedé. O que sobra?"
+                      }
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -22472,37 +22464,41 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Organize o cálculo de uma probabilidade equiprovável.",
+                    "prompt": "Ponha em ordem os passos para calcular uma chance.",
                     "hints": [
-                      "Descubra qual passo define o objetivo antes da execução.",
-                      "Coloque a representação antes do cálculo e a conferência depois dele.",
-                      "A ordem completa é: Definir o experimento e os resultados possíveis → Verificar se os casos têm a mesma chance → Contar casos favoráveis e totais → Formar a razão e verificar se está entre zero e um."
+                      "A fração precisa de dois números prontos. Que passo conta esses números?",
+                      "Antes de contar, você precisa saber o que pode sair."
                     ],
                     "kind": "ordering",
                     "config": {
                       "steps": [
                         {
-                          "id": "represent",
-                          "label": "Verificar se os casos têm a mesma chance"
-                        },
-                        {
                           "id": "solve",
-                          "label": "Contar casos favoráveis e totais"
+                          "label": "Contar os resultados que queremos e o total"
                         },
                         {
                           "id": "verify",
-                          "label": "Formar a razão e verificar se está entre zero e um"
+                          "label": "Escrever a fração e ver se está entre 0 e 1"
+                        },
+                        {
+                          "id": "represent",
+                          "label": "Ver se todos os resultados têm a mesma chance"
                         },
                         {
                           "id": "understand",
-                          "label": "Definir o experimento e os resultados possíveis"
+                          "label": "Dizer o que é sorteado e o que pode sair"
                         }
                       ]
                     },
                     "solution": {
-                      "mode": "exact",
-                      "order": ["understand", "represent", "solve", "verify"],
-                      "explanation": "A razão favoráveis/total vale quando o espaço amostral está completo e equiprovável."
+                      "mode": "precedence",
+                      "constraints": [
+                        ["understand", "represent"],
+                        ["understand", "solve"],
+                        ["represent", "verify"],
+                        ["solve", "verify"]
+                      ],
+                      "explanation": "Primeiro, diga o que pode sair. Depois, veja se todos têm a mesma chance e conte os que você quer e o total, em qualquer ordem. A fração vem no fim."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -23061,37 +23057,41 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Organize o cálculo de uma probabilidade equiprovável.",
+                    "prompt": "Ponha em ordem os passos para calcular uma chance.",
                     "hints": [
-                      "Descubra qual passo define o objetivo antes da execução.",
-                      "Coloque a representação antes do cálculo e a conferência depois dele.",
-                      "A ordem completa é: Definir o experimento e os resultados possíveis → Verificar se os casos têm a mesma chance → Contar casos favoráveis e totais → Formar a razão e verificar se está entre zero e um."
+                      "A fração precisa de dois números prontos. Que passo conta esses números?",
+                      "Antes de contar, você precisa saber o que pode sair."
                     ],
                     "kind": "ordering",
                     "config": {
                       "steps": [
                         {
-                          "id": "represent",
-                          "label": "Verificar se os casos têm a mesma chance"
-                        },
-                        {
                           "id": "solve",
-                          "label": "Contar casos favoráveis e totais"
+                          "label": "Contar os resultados que queremos e o total"
                         },
                         {
                           "id": "verify",
-                          "label": "Formar a razão e verificar se está entre zero e um"
+                          "label": "Escrever a fração e ver se está entre 0 e 1"
+                        },
+                        {
+                          "id": "represent",
+                          "label": "Ver se todos os resultados têm a mesma chance"
                         },
                         {
                           "id": "understand",
-                          "label": "Definir o experimento e os resultados possíveis"
+                          "label": "Dizer o que é sorteado e o que pode sair"
                         }
                       ]
                     },
                     "solution": {
-                      "mode": "exact",
-                      "order": ["understand", "represent", "solve", "verify"],
-                      "explanation": "A razão favoráveis/total vale quando o espaço amostral está completo e equiprovável."
+                      "mode": "precedence",
+                      "constraints": [
+                        ["understand", "represent"],
+                        ["understand", "solve"],
+                        ["represent", "verify"],
+                        ["solve", "verify"]
+                      ],
+                      "explanation": "Primeiro, diga o que pode sair. Depois, veja se todos têm a mesma chance e conte os que você quer e o total, em qualquer ordem. A fração vem no fim."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -23846,37 +23846,35 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Organize a comparação de dois caminhos de solução para esta ideia: organize o cálculo de uma probabilidade equiprovável.",
+                    "prompt": "Uma sacola tem 3 fichas azuis e 2 verdes. Debinha diz: há duas cores, então a chance de tirar azul é a metade. Dedé conta ficha por ficha. Qual é a chance de tirar azul?",
                     "hints": [
-                      "Descubra qual passo define o objetivo antes da execução.",
-                      "Coloque a representação antes do cálculo e a conferência depois dele.",
-                      "A ordem completa é: Descrever duas estratégias possíveis → Executar ambas com os mesmos dados → Comparar hipóteses, etapas e resultados → Escolher uma conclusão e justificar o critério."
+                      "Quantas fichas há na sacola ao todo?",
+                      "Em cima vão as azuis. Embaixo vão todas as fichas."
                     ],
-                    "kind": "ordering",
+                    "kind": "choice",
                     "config": {
-                      "steps": [
+                      "choices": [
                         {
-                          "id": "verify",
-                          "label": "Escolher uma conclusão e justificar o critério"
+                          "id": "opcao-d939926f05444b0f4495fb96",
+                          "label": "1/2"
                         },
                         {
-                          "id": "understand",
-                          "label": "Descrever duas estratégias possíveis"
+                          "id": "opcao-6d27ca189b30af4f85eab024",
+                          "label": "3/2"
                         },
                         {
-                          "id": "represent",
-                          "label": "Executar ambas com os mesmos dados"
-                        },
-                        {
-                          "id": "solve",
-                          "label": "Comparar hipóteses, etapas e resultados"
+                          "id": "opcao-e8692ca200b54ddada768e71",
+                          "label": "3/5"
                         }
                       ]
                     },
                     "solution": {
-                      "mode": "exact",
-                      "order": ["understand", "represent", "solve", "verify"],
-                      "explanation": "Comparar métodos exige aplicar os mesmos dados, explicitar hipóteses e conferir se chegam à mesma conclusão."
+                      "answerId": "opcao-e8692ca200b54ddada768e71",
+                      "explanation": "São 5 fichas, e todas têm a mesma chance. Três são azuis: a chance é 3/5. Debinha contou cores, e não fichas.",
+                      "feedbackByChoiceId": {
+                        "opcao-d939926f05444b0f4495fb96": "Há duas cores, mas a chance é de cada ficha, não de cada cor. Há mais azuis do que verdes.",
+                        "opcao-6d27ca189b30af4f85eab024": "3/2 compara azuis com verdes. Embaixo vai o total de fichas."
+                      }
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -24435,37 +24433,35 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Organize a comparação de dois caminhos de solução para esta ideia: organize o cálculo de uma probabilidade equiprovável.",
+                    "prompt": "Uma sacola tem 3 fichas azuis e 2 verdes. Debinha diz: há duas cores, então a chance de tirar azul é a metade. Dedé conta ficha por ficha. Qual é a chance de tirar azul?",
                     "hints": [
-                      "Descubra qual passo define o objetivo antes da execução.",
-                      "Coloque a representação antes do cálculo e a conferência depois dele.",
-                      "A ordem completa é: Descrever duas estratégias possíveis → Executar ambas com os mesmos dados → Comparar hipóteses, etapas e resultados → Escolher uma conclusão e justificar o critério."
+                      "Quantas fichas há na sacola ao todo?",
+                      "Em cima vão as azuis. Embaixo vão todas as fichas."
                     ],
-                    "kind": "ordering",
+                    "kind": "choice",
                     "config": {
-                      "steps": [
+                      "choices": [
                         {
-                          "id": "verify",
-                          "label": "Escolher uma conclusão e justificar o critério"
+                          "id": "opcao-d939926f05444b0f4495fb96",
+                          "label": "1/2"
                         },
                         {
-                          "id": "understand",
-                          "label": "Descrever duas estratégias possíveis"
+                          "id": "opcao-6d27ca189b30af4f85eab024",
+                          "label": "3/2"
                         },
                         {
-                          "id": "represent",
-                          "label": "Executar ambas com os mesmos dados"
-                        },
-                        {
-                          "id": "solve",
-                          "label": "Comparar hipóteses, etapas e resultados"
+                          "id": "opcao-e8692ca200b54ddada768e71",
+                          "label": "3/5"
                         }
                       ]
                     },
                     "solution": {
-                      "mode": "exact",
-                      "order": ["understand", "represent", "solve", "verify"],
-                      "explanation": "Comparar métodos exige aplicar os mesmos dados, explicitar hipóteses e conferir se chegam à mesma conclusão."
+                      "answerId": "opcao-e8692ca200b54ddada768e71",
+                      "explanation": "São 5 fichas, e todas têm a mesma chance. Três são azuis: a chance é 3/5. Debinha contou cores, e não fichas.",
+                      "feedbackByChoiceId": {
+                        "opcao-d939926f05444b0f4495fb96": "Há duas cores, mas a chance é de cada ficha, não de cada cor. Há mais azuis do que verdes.",
+                        "opcao-6d27ca189b30af4f85eab024": "3/2 compara azuis com verdes. Embaixo vai o total de fichas."
+                      }
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -25228,37 +25224,36 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Organize uma verificação de resposta para esta ideia: organize a construção da imagem de um ponto por reflexão.",
+                    "prompt": "O ponto (3, 2) foi refletido no eixo vertical. Dedé diz que a imagem é (3, −2). Ponha em ordem os passos para conferir.",
                     "hints": [
-                      "Descubra qual passo define o objetivo antes da execução.",
-                      "Coloque a representação antes do cálculo e a conferência depois dele.",
-                      "A ordem completa é: Retomar a pergunta e a unidade esperada → Refazer a representação ou relação usada → Recalcular e testar um limite ou caso simples → Comparar com a resposta e corrigir a etapa divergente."
+                      "Para medir a distância, você precisa saber qual é o espelho.",
+                      "A imagem fica à mesma distância do espelho. Que passo mede essa distância?"
                     ],
                     "kind": "ordering",
                     "config": {
                       "steps": [
                         {
-                          "id": "solve",
-                          "label": "Recalcular e testar um limite ou caso simples"
-                        },
-                        {
                           "id": "verify",
-                          "label": "Comparar com a resposta e corrigir a etapa divergente"
-                        },
-                        {
-                          "id": "understand",
-                          "label": "Retomar a pergunta e a unidade esperada"
+                          "label": "Comparo: (3, −2) está errado. Dedé usou o outro eixo"
                         },
                         {
                           "id": "represent",
-                          "label": "Refazer a representação ou relação usada"
+                          "label": "Meço: o ponto (3, 2) está 3 casas à direita do espelho"
+                        },
+                        {
+                          "id": "understand",
+                          "label": "Leio de novo: o espelho é o eixo vertical"
+                        },
+                        {
+                          "id": "solve",
+                          "label": "Ando 3 casas para o outro lado, na mesma altura: (−3, 2)"
                         }
                       ]
                     },
                     "solution": {
                       "mode": "exact",
                       "order": ["understand", "represent", "solve", "verify"],
-                      "explanation": "Verificar é repetir a relação com atenção à unidade e testar se a resposta respeita limites simples."
+                      "explanation": "O eixo vertical é o espelho. O ponto está 3 casas à direita dele, e a imagem fica 3 casas à esquerda, na mesma altura: (−3, 2). Dedé refletiu no eixo horizontal."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -25825,37 +25820,36 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Organize uma verificação de resposta para esta ideia: organize a construção da imagem de um ponto por reflexão.",
+                    "prompt": "O ponto (3, 2) foi refletido no eixo vertical. Dedé diz que a imagem é (3, −2). Ponha em ordem os passos para conferir.",
                     "hints": [
-                      "Descubra qual passo define o objetivo antes da execução.",
-                      "Coloque a representação antes do cálculo e a conferência depois dele.",
-                      "A ordem completa é: Retomar a pergunta e a unidade esperada → Refazer a representação ou relação usada → Recalcular e testar um limite ou caso simples → Comparar com a resposta e corrigir a etapa divergente."
+                      "Para medir a distância, você precisa saber qual é o espelho.",
+                      "A imagem fica à mesma distância do espelho. Que passo mede essa distância?"
                     ],
                     "kind": "ordering",
                     "config": {
                       "steps": [
                         {
-                          "id": "solve",
-                          "label": "Recalcular e testar um limite ou caso simples"
-                        },
-                        {
                           "id": "verify",
-                          "label": "Comparar com a resposta e corrigir a etapa divergente"
-                        },
-                        {
-                          "id": "understand",
-                          "label": "Retomar a pergunta e a unidade esperada"
+                          "label": "Comparo: (3, −2) está errado. Dedé usou o outro eixo"
                         },
                         {
                           "id": "represent",
-                          "label": "Refazer a representação ou relação usada"
+                          "label": "Meço: o ponto (3, 2) está 3 casas à direita do espelho"
+                        },
+                        {
+                          "id": "understand",
+                          "label": "Leio de novo: o espelho é o eixo vertical"
+                        },
+                        {
+                          "id": "solve",
+                          "label": "Ando 3 casas para o outro lado, na mesma altura: (−3, 2)"
                         }
                       ]
                     },
                     "solution": {
                       "mode": "exact",
                       "order": ["understand", "represent", "solve", "verify"],
-                      "explanation": "Verificar é repetir a relação com atenção à unidade e testar se a resposta respeita limites simples."
+                      "explanation": "O eixo vertical é o espelho. O ponto está 3 casas à direita dele, e a imagem fica 3 casas à esquerda, na mesma altura: (−3, 2). Dedé refletiu no eixo horizontal."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -26441,7 +26435,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A e B formam uma mistura. Compare multiplicar ambas as quantidades pelo mesmo fator com somar a mesma quantidade a ambas. Qual ação preserva a razão? Qual é a porcentagem de A na mistura original? Compare A:B com A:(A+B).",
+                    "prompt": "Uma mistura tem suco (A) e água (B). Primeiro, toque no que mantém o mesmo sabor. Depois, escreva: que porcentagem da mistura original é suco?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -26453,7 +26447,7 @@
                       },
                       "activity": {
                         "title": "Uma receita na mesma proporção",
-                        "prompt": "A e B formam uma mistura. Compare multiplicar ambas as quantidades pelo mesmo fator com somar a mesma quantidade a ambas. Qual ação preserva a razão? Qual é a porcentagem de A na mistura original? Compare A:B com A:(A+B).",
+                        "prompt": "Uma mistura tem suco (A) e água (B). Primeiro, toque no que mantém o mesmo sabor. Depois, escreva: que porcentagem da mistura original é suco?",
                         "prediction": "Antes de mexer, o que você acha que vai acontecer? Pode escolher uma ideia ou fazer uma montagem.",
                         "observation": "Mude uma coisa de cada vez. O que mudou e o que ficou igual?",
                         "explanationPrompt": "Use sua montagem para explicar como você chegou à resposta.",
@@ -26484,7 +26478,7 @@
                         },
                         "activity": {
                           "title": "Uma receita na mesma proporção",
-                          "prompt": "A e B formam uma mistura. Compare multiplicar ambas as quantidades pelo mesmo fator com somar a mesma quantidade a ambas. Qual ação preserva a razão? Qual é a porcentagem de A na mistura original? Compare A:B com A:(A+B).",
+                          "prompt": "Uma mistura tem suco (A) e água (B). Primeiro, toque no que mantém o mesmo sabor. Depois, escreva: que porcentagem da mistura original é suco?",
                           "prediction": "Antes de mexer, o que você acha que vai acontecer? Pode escolher uma ideia ou fazer uma montagem.",
                           "observation": "Mude uma coisa de cada vez. O que mudou e o que ficou igual?",
                           "explanationPrompt": "Use sua montagem para explicar como você chegou à resposta.",
@@ -26578,7 +26572,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A e B formam uma mistura. Compare multiplicar ambas as quantidades pelo mesmo fator com somar a mesma quantidade a ambas. Qual ação preserva a razão? Qual é a porcentagem de A na mistura original? Compare A:B com A:(A+B).",
+                    "prompt": "Uma mistura tem suco (A) e água (B). Primeiro, toque no que mantém o mesmo sabor. Depois, escreva: que porcentagem da mistura original é suco?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -26590,7 +26584,7 @@
                       },
                       "activity": {
                         "title": "Uma receita na mesma proporção",
-                        "prompt": "A e B formam uma mistura. Compare multiplicar ambas as quantidades pelo mesmo fator com somar a mesma quantidade a ambas. Qual ação preserva a razão? Qual é a porcentagem de A na mistura original? Compare A:B com A:(A+B).",
+                        "prompt": "Uma mistura tem suco (A) e água (B). Primeiro, toque no que mantém o mesmo sabor. Depois, escreva: que porcentagem da mistura original é suco?",
                         "prediction": "Antes de mexer, o que você acha que vai acontecer? Pode escolher uma ideia ou fazer uma montagem.",
                         "observation": "Mude uma coisa de cada vez. O que mudou e o que ficou igual?",
                         "explanationPrompt": "Use sua montagem para explicar como você chegou à resposta.",
@@ -26621,7 +26615,7 @@
                         },
                         "activity": {
                           "title": "Uma receita na mesma proporção",
-                          "prompt": "A e B formam uma mistura. Compare multiplicar ambas as quantidades pelo mesmo fator com somar a mesma quantidade a ambas. Qual ação preserva a razão? Qual é a porcentagem de A na mistura original? Compare A:B com A:(A+B).",
+                          "prompt": "Uma mistura tem suco (A) e água (B). Primeiro, toque no que mantém o mesmo sabor. Depois, escreva: que porcentagem da mistura original é suco?",
                           "prediction": "Antes de mexer, o que você acha que vai acontecer? Pode escolher uma ideia ou fazer uma montagem.",
                           "observation": "Mude uma coisa de cada vez. O que mudou e o que ficou igual?",
                           "explanationPrompt": "Use sua montagem para explicar como você chegou à resposta.",

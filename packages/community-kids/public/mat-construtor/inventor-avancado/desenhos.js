@@ -287,7 +287,7 @@ const prompts = [
   'Confira as duas camadas. Qual parte de uma montagem fica escondida atrás da outra?',
 ]
 const clues = [
-  'Pinte metade do peso de cada faixa. Os números indicam pesos, não metros.',
+  'Pinte metade do tamanho de cada faixa. Os números são tamanhos, não metros.',
   'Divida A por A + B e multiplique por 100.',
   'Na reflexão vertical, x troca de sinal. Um giro à esquerda leva (x, y) a (−y, x).',
   'Agrupe os caminhos pela primeira seta.',
@@ -296,7 +296,7 @@ const clues = [
   'Observe quando o total avançado vira um múltiplo do número de posições.',
   'Tente deixar as caixas com no máximo uma ficha de diferença.',
   'Coloque uma ficha em cada caixa. Onde entrará a próxima?',
-  'Multiplique as chances de cada caminho e some RA com AR.',
+  'Multiplique as chances de cada caminho e some VA com AV.',
   'Encontre duas filas válidas com o Panda em posições diferentes.',
 ]
 const fmt = (x) => Number(x.toFixed(3)).toLocaleString('pt-BR'),
@@ -606,7 +606,7 @@ function specificHint() {
   if (i === 31 && S.v > 0 && (S.step * S.v) % S.modulus === 0)
     return 'Você voltou ao início. Confira se chegou ao zero em algum salto anterior.'
   if (i === 34)
-    return 'RA e AR são dois caminhos diferentes. Multiplique ao longo de cada caminho e some os dois resultados.'
+    return 'VA e AV são dois caminhos diferentes. Multiplique ao longo de cada caminho e some os dois resultados.'
   if (i === 0 || i === 1) {
     if (j === 2)
       return 'AB e BA são a mesma conversa. Os dois botões se acendem juntos, mas o contador registra uma só dupla.'
@@ -762,16 +762,18 @@ function statistics(a, b, c, d) {
     before = (a + b + c) / 3,
     after = (a + b + c + z) / 4,
     med = (b + c) / 2,
-    show = S.showStats
-  const row = (t, x, y) =>
+    show = S.showStats,
+    hide = n === d && D.kind === 'numeric' && !win
+  // A média pedida fica por conta de quem joga; com outro valor no controle, a tabela responde.
+  const row = (t, x, y, secret) =>
     '<div class="statLine"><b>' +
     t +
     '</b><span>' +
     fmt(x) +
     '</span><span>' +
-    (!n ? '—' : fmt(y)) +
+    (!n ? '—' : secret ? '?' : fmt(y)) +
     '</span><strong>' +
-    (!n ? '—' : fmt(y - x)) +
+    (!n ? '—' : secret ? '?' : fmt(y - x)) +
     '</strong></div>'
   return panel(
     'O que muda com um valor extremo?',
@@ -802,7 +804,7 @@ function statistics(a, b, c, d) {
     ) +
       (show
         ? '<div class="statTable"><div class="statLine"><b>Centro</b><b>Antes</b><b>Após</b><b>Mudou</b></div>' +
-          row('Média', before, after) +
+          row('Média', before, after, hide) +
           row('Mediana', b, med) +
           '</div>'
         : 'Faça uma previsão e confira a diferença.'),
@@ -810,7 +812,8 @@ function statistics(a, b, c, d) {
 }
 function cardSets(n, a, b, c) {
   const x = S.v ?? Math.max(0, a + b - n),
-    out = n - a - b + x
+    out = n - a - b + x,
+    asks = D.kind === 'numeric' && !win
   const h = svg(
     '<rect x="10" y="5" width="380" height="180" rx="20" stroke="#bacbe1" fill="#fff" stroke-width="2"/>' +
       [blue, pink]
@@ -831,7 +834,7 @@ function cardSets(n, a, b, c) {
       txt(275, 109, b - x) +
       txt(197, 99, x) +
       txt(351, 140, 'Fora') +
-      txt(351, 165, S.showOut ? out : '?'),
+      txt(351, 165, S.showOut && !(asks && x === c) ? out : '?'),
   )
   return panel(
     'A · ' + a + '     B · ' + b + '     Total · ' + n,
@@ -845,9 +848,13 @@ function cardSets(n, a, b, c) {
         ),
       ) +
       (S.showOut
-        ? big(a - x + ' + ' + x + ' + ' + (b - x) + ' + ' + out + ' = ' + n) +
+        ? big(
+            a - x + ' + ' + x + ' + ' + (b - x) + ' + ' + (asks && x === c ? '?' : out) + ' = ' + n,
+          ) +
           (x === c
-            ? 'Cada pessoa foi contada uma vez.'
+            ? asks
+              ? 'Que número falta para chegar ao total?'
+              : 'Cada pessoa foi contada uma vez.'
             : 'A soma fecha, mas confira a interseção pedida.')
         : ''),
   )
@@ -920,7 +927,7 @@ function recipe() {
   return panel(
     'Duas retiradas',
     flex(
-      group(r, () => '<span class="ball redBall">R</span>') +
+      group(r, () => '<span class="ball redBall">V</span>') +
         group(b, () => '<span class="ball">A</span>'),
     ) +
       flex(
@@ -928,7 +935,7 @@ function recipe() {
           btn('Sem reposição', 'edit({replacement:false})', !rep),
       ) +
       '<div class="tree">' +
-      ['RR', 'RA', 'AR', 'AA']
+      ['VV', 'VA', 'AV', 'AA']
         .map((l, k) => {
           const a = k < 2 ? r : b,
             c = (k % 2 ? b : r) - Number(!rep && (k === 0 || k === 3))
@@ -942,8 +949,8 @@ function recipe() {
       '</div>',
     readout(
       'Caminhos marcados',
-      p.length ? p.map((k) => ['RR', 'RA', 'AR', 'AA'][k]).join(' + ') : '—',
-    ) + 'Marque os caminhos com uma única R.',
+      p.length ? p.map((k) => ['VV', 'VA', 'AV', 'AA'][k]).join(' + ') : '—',
+    ) + 'Marque os caminhos com uma única vermelha.',
   )
 }
 function coins() {
@@ -1060,7 +1067,9 @@ function layerCell(m, ar, z, k) {
   )
 }
 function normalizedAnswer() {
-  let text = String(ans).trim().replaceAll('−', '-').replaceAll('÷', '/').replaceAll('×', '*')
+  let text = (options.length ? String(ans).trim() : plain(ans))
+    .replaceAll('÷', '/')
+    .replaceAll('×', '*')
   if (D.i === 26) text = text.replace(/%\s*$/, '').trim()
   if (D.i === 29)
     text = text
@@ -1117,7 +1126,7 @@ function unequalChance() {
   const v = S.v ?? 1
   return panel(
     'Cada ficha tem a mesma chance',
-    flex('<span class="ball redBall">R</span>' + group(v, () => '<span class="ball">A</span>')) +
+    flex('<span class="ball redBall">V</span>' + group(v, () => '<span class="ball">A</span>')) +
       readout('Cores diferentes', 2) +
       readout('Fichas', v + 1),
     step('v', 'Azuis', v, 1, 6) + 'Há duas cores. Em quais montagens elas têm a mesma chance?',
@@ -1196,6 +1205,14 @@ function traceDisplay(r) {
 }
 function promptAction(t, labels, result, explain) {
   const pick = S.guess
+  // Só a mistura pede as duas respostas: a escolha errada segura a conferência.
+  if (D.i === 26 && pick !== result)
+    ready =
+      pick == null
+        ? 'Antes, toque no que mantém o mesmo sabor.'
+        : result === 2
+          ? 'Teste também a outra ação. Compare as três barras.'
+          : 'Essa escolha não garante o mesmo sabor. Veja em que barra a divisão muda de lugar.'
   return (
     '<div class="forecast"><b>' +
     t +
@@ -1213,8 +1230,8 @@ function promptAction(t, labels, result, explain) {
 }
 function rateChoice(a, b) {
   return promptAction(
-    'Qual operação preserva a razão nesta mistura?',
-    ['Só multiplicar', 'Só somar', 'As duas'],
+    'O que mantém o mesmo sabor?',
+    ['Multiplicar os dois', 'Somar o mesmo aos dois', 'Tanto faz'],
     a === b ? 2 : 0,
     a === b
       ? 'As quantidades iniciais são iguais.'
@@ -1584,13 +1601,13 @@ function lab(i) {
           n = sum(t.pieces),
           x = sum(t.pieces.filter((_, i) => t.painted[i]))
         if (2 * x !== n)
-          ready = 'Pinte metade do peso nas duas faixas. Confira os trechos escolhidos.'
+          ready = 'Pinte metade das duas faixas. Some os números dos trechos escolhidos.'
         return (
           '<div class="measure"><b>' +
           letters[j] +
           ' · ' +
           t.whole +
-          ' m · peso pintado ' +
+          ' m · tamanho pintado ' +
           x +
           ' de ' +
           n +
@@ -1614,7 +1631,7 @@ function lab(i) {
                   letters[k === 'first' ? 0 : 1] +
                   ', trecho ' +
                   (j + 1) +
-                  ', peso ' +
+                  ', tamanho ' +
                   n +
                   '"',
               ),
@@ -1627,7 +1644,7 @@ function lab(i) {
     return panel(
       'Pinte metade de cada faixa',
       bands,
-      'Os botões mostram o peso de cada trecho. A faixa mostra a medida em metros.',
+      'O número de cada botão é o tamanho do trecho. A faixa mostra a medida em metros.',
     )
   }
   if (i === 26) {
@@ -1641,7 +1658,7 @@ function lab(i) {
       ]
         .map(
           ([x, y], k) =>
-            readout(['Original', '× ' + f, '+ ' + t][k], x + ' A e ' + y + ' B') +
+            readout(['Original', '× ' + f, '+ ' + t][k], x + ' de suco e ' + y + ' de água') +
             '<div class="mix"><i style="flex:' +
             x +
             '">A</i><i style="flex:' +

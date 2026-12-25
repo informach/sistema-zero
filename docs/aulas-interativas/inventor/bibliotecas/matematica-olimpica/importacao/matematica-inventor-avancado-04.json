@@ -85,24 +85,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Em um grupo de 21, 13 usam A, 9 usam B e 3 usam ambos. Quantas não usam nenhum? Mostre uma divisão em regiões que confira o total.",
+                    "prompt": "Em um grupo de 28 pessoas, 13 fazem a oficina A, 9 fazem a oficina B e 3 fazem as duas. Quantas não fazem nenhuma?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "As 3 pessoas que fazem as duas estão dentro das 13 e também das 9.",
+                      "Quantas fazem só A? Quantas fazem só B? Junte as que fazem as duas."
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "União: 19. Nenhum: 2. Só A=10; só B=6; ambos=3; nenhum=2.",
-                      "rubric": [
-                        "Conta a interseção uma vez.",
-                        "Determina o complemento.",
-                        "Confere regiões disjuntas e total."
+                      "value": 9,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 19,
+                          "feedback": "19 é quem faz pelo menos uma oficina. A pergunta quer quem não faz nenhuma."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "Você tirou duas vezes as 3 pessoas que fazem as duas."
+                        },
+                        {
+                          "value": 22,
+                          "feedback": "22 conta duas vezes as 3 pessoas que fazem as duas."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "3 é quem faz as duas oficinas."
+                        }
                       ],
-                      "explanation": "União: 19. Nenhum: 2. Só A=10; só B=6; ambos=3; nenhum=2."
+                      "explanation": "Só A: 13 − 3 = 10. Só B: 9 − 3 = 6. As duas: 3. Juntas, 10 + 6 + 3 = 19 pessoas. Sobram 28 − 19 = 9."
                     },
                     "representationTools": "math-board"
                   }

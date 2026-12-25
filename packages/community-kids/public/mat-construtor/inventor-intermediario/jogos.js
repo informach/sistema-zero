@@ -248,7 +248,7 @@ function baseTool() {
             .map((k) => '<span class="term">' + cycle[k % cycle.length] + '</span>')
             .join(''),
         ) + big(n + ' → ' + cycle[(n - 1) % cycle.length]),
-        field('pos', 'Posição', n, 1, 500),
+        field('pos', 'Posição', n, 1, t === 'ciclo' ? 12 : 500),
       )
     const f =
       i === 21
@@ -332,14 +332,58 @@ function baseTool() {
         ),
         big((S.pa || []).length + ' / 4'),
       )
-    const red = S.red ?? (i === 31 ? 2 : i === 32 ? (!j ? 5 : 1) : i === 33 ? 6 : a),
-      blue = S.blue ?? (i === 31 ? 1 : i === 32 ? (!j ? 7 : 4) : i === 33 ? 10 : b)
+    if (i === 32 && j === 2) {
+      const w = S.w ?? 0,
+        [green, all] = D.o[w].match(/\d+/g).map(Number)
+      return panel(
+        'Compare as três sacolas',
+        flex(chips(green, 'verde') + chips(all - green, 'outra')) +
+          big(green + ' verdes em ' + all + ' fichas'),
+        toggleRow('w', ['Sacola 1', 'Sacola 2', 'Sacola 3'], w),
+      )
+    }
+    const [one, two] =
+        t === 'probabilidade' || (i === 32 && !j)
+          ? ['azul', 'amarela']
+          : i === 31
+            ? ['azul', 'vermelha']
+            : i === 32
+              ? ['marcada', 'comum']
+              : i === 33
+                ? ['estrela', 'lisa']
+                : j === 1
+                  ? ['amarela', 'verde']
+                  : ['azul', 'branca'],
+      red = S.red ?? (i === 31 ? 2 : i === 32 ? (!j ? 5 : 1) : i === 33 ? 6 : a),
+      blue = S.blue ?? (i === 31 ? 1 : i === 32 ? (!j ? 7 : 4) : i === 33 ? 10 : b),
+      takes = t === 'probabilidade' || i === 31 || (i === 32 && j),
+      x = red - (takes && u === 1 ? 1 : 0),
+      y = blue - (takes && u === 2 ? 1 : 0),
+      say = (n, k) => n + ' ' + tones[k][n === 1 ? 3 : 4]
     return panel(
-      'Retire uma ficha e compare',
-      flex(dots(red - (u === 1), 0, 'A') + dots(blue - (u === 2), 1, 'B')) +
-        big('Total · ' + (red + blue - (u ? 1 : 0))),
-      toggleRow('u', ['Repor', 'Tirar A', 'Tirar B'], u) +
-        flex(field('red', 'A', red, 1, 16) + field('blue', 'B', blue, 1, 16)),
+      takes
+        ? 'Tire uma ficha e compare'
+        : i === 33
+          ? 'Os cartões do sorteio'
+          : i === 32
+            ? 'As fichas da sacola'
+            : 'As bolas da caixa',
+      flex(chips(x, one, two) + chips(y, two, one)) +
+        big(say(x, one) + ' · ' + say(y, two)) +
+        '<b>Total · ' +
+        (x + y) +
+        '</b>',
+      (takes
+        ? toggleRow(
+            'u',
+            ['Todas as fichas', 'Tirei uma ' + tones[one][3], 'Tirei uma ' + tones[two][3]],
+            u,
+          )
+        : '') +
+        flex(
+          field('red', cap(tones[one][4]), red, 1, 16) +
+            field('blue', cap(tones[two][4]), blue, 1, 16),
+        ),
     )
   }
   if (i >= 35 && i <= 38) {
@@ -501,12 +545,13 @@ function baseTool() {
     )
 
   if (t === 'caminhos') return pathTest(a, b)
-  if (t === 'dados' || t === 'decimal') {
+  if (t === 'dados') return towers()
+  if (t === 'decimal') {
     const l = S.list || [b, c, a]
     return panel(
       'Troque dois valores de posição',
       flex(l.map((x, k) => btn(x, 'sortList(' + k + ')', S.pick === k)).join('')),
-      big(t === 'dados' ? 'Centro · ' + l[1] : l.join('')),
+      big(l.join('')),
     )
   }
   if (t === 'quadrados-magicos')
@@ -1114,6 +1159,98 @@ function tool() {
   }
   return baseTool()
 }
+// Letra e cor iguais às do texto. Azul e amarela começam igual, por isso levam duas letras.
+const tones = {
+  azul: ['A', '#2563c9', '#fff', 'azul', 'azuis'],
+  vermelha: ['V', '#c9362e', '#fff', 'vermelha', 'vermelhas'],
+  amarela: ['A', '#ffd04d', '#182951', 'amarela', 'amarelas'],
+  verde: ['V', '#1f7f45', '#fff', 'verde', 'verdes'],
+  branca: ['B', '#fff;box-shadow:inset 0 0 0 2px #95b8cf', '#182951', 'branca', 'brancas'],
+  marcada: ['★', '#ffd04d', '#182951', 'marcada', 'marcadas'],
+  comum: ['', '#c9d7e4', '#182951', 'sem marca', 'sem marca'],
+  estrela: ['★', '#ffd04d', '#182951', 'com estrela', 'com estrela'],
+  lisa: ['', '#c9d7e4', '#182951', 'sem estrela', 'sem estrela'],
+  outra: ['', '#c9d7e4', '#182951', 'de outra cor', 'de outras cores'],
+}
+const cap = (s) => s[0].toUpperCase() + s.slice(1),
+  chip = (k, s = tones[k][0]) =>
+    '<span class="bead" style="background:' +
+    tones[k][1] +
+    ';color:' +
+    tones[k][2] +
+    '">' +
+    s +
+    '</span>',
+  chips = (n, k, other) =>
+    range(n)
+      .map(() => chip(k, other && tones[other][0] === tones[k][0] ? cap(k.slice(0, 2)) : undefined))
+      .join('')
+// Nivelar as torres mostra a média: o total não muda, só a repartição.
+const towerStart = { 153: [3, 5, 2, 6], 154: [5, 9, 4, 6], 155: [1, 7, 3, 7], 156: [4, 3, 0] }
+function towers() {
+  const t = S.towers || towerStart[D.i],
+    hand = S.hand || 0,
+    third = D.i === 156,
+    top = third ? 9 : Math.max(...towerStart[D.i])
+  return panel(
+    third ? 'Pontos em cada partida' : 'Deixe as torres da mesma altura',
+    '<div class="stacks">' +
+      t
+        .map(
+          (n, k) =>
+            '<div>' +
+            range(top)
+              .map((x) => top - x)
+              .map((h) =>
+                btn(
+                  '',
+                  'level(' + k + ',' + h + ')',
+                  false,
+                  'aria-label="Torre ' +
+                    (k + 1) +
+                    ', altura ' +
+                    h +
+                    '"' +
+                    (h <= n
+                      ? ''
+                      : ' style="background:' +
+                        (h - n < 1 ? 'linear-gradient(#eef4f8 50%,#189bae 50%)' : '#eef4f8') +
+                        '!important"'),
+                ),
+              )
+              .join('') +
+            '<b style="text-align:center">' +
+            (third && k === 2 && !n ? '?' : fmt(n)) +
+            '</b></div>',
+        )
+        .join('') +
+      '</div>',
+    third
+      ? big(t[2] ? 'Total · ' + sum(t) : 'Total · ?') + 'Toque para montar a terceira torre.'
+      : big('Na mão · ' + fmt(hand)) +
+          (D.i === 155
+            ? btn(
+                'Pôr meio bloco em cada torre',
+                'halves()',
+                false,
+                hand >= 2 && hand % 2 === 0 ? '' : 'disabled',
+              )
+            : '') +
+          'Toque numa torre para tirar ou pôr blocos.',
+  )
+}
+function level(k, h) {
+  const t = (S.towers || towerStart[D.i]).slice(),
+    hand = S.hand || 0,
+    was = t[k],
+    want = h === Math.ceil(was) ? h - 1 : h
+  if (D.i === 156 && k < 2) return msg('Essa partida já aconteceu. Monte a terceira torre.')
+  t[k] = D.i === 156 ? want : Math.min(want, Math.floor(was + hand))
+  edit({ towers: t, hand: D.i === 156 ? 0 : hand + was - t[k] })
+}
+function halves() {
+  edit({ towers: (S.towers || towerStart[D.i]).map((n) => n + 0.5), hand: S.hand - 2 })
+}
 function logicDesk(i, j) {
   const k = i * 10 + j,
     h = S.pa || [],
@@ -1246,10 +1383,10 @@ const clues = [
   'Compare os comprimentos pintados em metros. Calcule B menos A, nessa ordem.',
   'Marque a mesma fração em A e B. Compare os comprimentos dos inteiros antes de subtrair.',
   'Divida a medida pintada em A pela medida pintada em B. B precisa ter uma parte pintada.',
-  'Some os pesos que pintou e divida pela soma de todos os pesos da faixa A.',
-  'Multiplique o total de objetos pela fração pintada. O peso de cada trecho importa.',
+  'Some os tamanhos que pintou. Divida pela soma de todos os tamanhos da faixa A.',
+  'Multiplique o total de objetos pela fração pintada. O tamanho de cada trecho importa.',
   'Converta as partes pintadas em litros antes de somá-las.',
-  'Cada faixa deve ter metade do peso pintado. Compare pesos, mesmo que o número de trechos seja diferente.',
+  'Metade de cada faixa precisa estar pintada. Compare os tamanhos, mesmo que o número de trechos seja diferente.',
   'Comece pelo valor de uma parte. Se duas partes valem 8, cada uma vale 4.',
   'O valor final já inclui a mudança. Descubra o fator da taxa e divida o valor final por ele.',
   'Calcule a primeira mudança. Use o resultado como base para a segunda taxa.',
@@ -1279,11 +1416,11 @@ const clues = [
   'Marque os pares que começam com 1 e depois os que terminam em 1. Evite repetir o par comum.',
   'Cada escolha é individual. Junte as duas listas sem formar pares.',
   'Para cada adesivo, você tem duas decisões. Inclua também o conjunto vazio.',
-  'Coloque as fichas R no numerador e todas as fichas no denominador.',
+  'Em cima vão as fichas vermelhas. Embaixo vão todas as fichas.',
   'Marque as casas com a soma indicada. A pergunta pede a parte que ficou sem marcar.',
   'Compare os resultados do sorteio com a composição da urna. Use a urna para a chance teórica.',
   'Conte quantas das 36 casas têm a soma pedida e multiplique essa fração pelo número de rodadas.',
-  'Depois da primeira R, veja se ela volta à urna. Multiplique as chances das duas retiradas.',
+  'Depois da primeira vermelha, veja se ela volta à urna. Multiplique as chances das duas retiradas.',
   'Procure um número que satisfaça a primeira condição e falhe na conclusão. Confira os divisores.',
   'Uma implicação só falha quando a condição é verdadeira e a conclusão é falsa.',
   'Procure um número par que deixe resto diferente de zero na divisão por quatro.',
@@ -1320,7 +1457,7 @@ const prompts = [
 ]
 function clue() {
   if (D.lab) return clues[D.i - 39]
-  if (D.kind === 'ordering')
+  if (D.kind === 'ordering' && /representação antes|Passos independentes/.test(D.hint))
     return 'O que você precisa descobrir primeiro? Deixe a conferência do resultado para o fim.'
   const h = D.hint
   return h && !/Procure a relação que permanece|organize os casos|Releia o enunciado/i.test(h)
@@ -1338,7 +1475,7 @@ function evidenceNow() {
         const f = S[k]
         return (
           'AB'[j] +
-          ' · peso pintado ' +
+          ' · tamanho pintado ' +
           sum(f.pieces.filter((x, i) => f.painted[i])) +
           ' de ' +
           sum(f.pieces)

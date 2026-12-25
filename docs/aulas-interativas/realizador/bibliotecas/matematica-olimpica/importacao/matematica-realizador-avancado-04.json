@@ -98,9 +98,9 @@
                     "solution": {
                       "sampleResponse": "A sequência de escolhas distingue peças ou ordens que a distribuição final esquece. As distribuições correspondem a quatro estrelas e duas barras, C(6,2)=15; 3⁴ conta atribuições de quatro peças identificadas.",
                       "rubric": [
-                        "Identifica o que 3⁴ distingue.",
-                        "Evita sobrecontagem.",
-                        "Apresenta correspondência ou lista completa válida."
+                        "Disse que 3⁴ conta a ordem das escolhas.",
+                        "Expliquei por que ordens diferentes podem dar as mesmas caixas.",
+                        "Contei as distribuições, com uma lista ou com uma conta."
                       ],
                       "explanation": "A sequência de escolhas distingue peças ou ordens que a distribuição final esquece. As distribuições correspondem a quatro estrelas e duas barras, C(6,2)=15; 3⁴ conta atribuições de quatro peças identificadas."
                     },
@@ -251,9 +251,9 @@
                     "solution": {
                       "sampleResponse": "Não: com x=−3, raiz de 9=3. A forma correta é raiz de x²=|x|, porque a raiz principal é não negativa.",
                       "rubric": [
-                        "Apresenta contraexemplo negativo.",
-                        "Usa a raiz principal.",
-                        "Formula com módulo."
+                        "Dei um exemplo com número negativo.",
+                        "Disse que a raiz quadrada nunca dá número negativo.",
+                        "Escrevi a forma certa: a raiz de x² é |x|."
                       ],
                       "explanation": "Não: com x=−3, raiz de 9=3. A forma correta é raiz de x²=|x|, porque a raiz principal é não negativa."
                     },
@@ -840,9 +840,9 @@
                     "solution": {
                       "sampleResponse": "Sim. Uma fileira de dois cubos e duas fileiras idênticas colocadas uma atrás da outra têm a mesma vista frontal de altura um. Uma vista superior ou lateral pode revelar a profundidade.",
                       "rubric": [
-                        "Constrói ou descreve dois exemplos válidos.",
-                        "Confere a mesma projeção frontal.",
-                        "Aponta uma informação que distingue os exemplos."
+                        "Descrevi duas construções diferentes.",
+                        "Conferi que a vista de frente é a mesma.",
+                        "Disse qual outra informação mostra a diferença."
                       ],
                       "explanation": "Sim. Uma fileira de dois cubos e duas fileiras idênticas colocadas uma atrás da outra têm a mesma vista frontal de altura um. Uma vista superior ou lateral pode revelar a profundidade."
                     },

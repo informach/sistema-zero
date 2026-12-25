@@ -3908,10 +3908,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um quadrado mágico tem soma 21. Uma linha contém 8 e 1. Qual é o terceiro número?",
+                    "prompt": "Neste quadrado mágico, cada linha, coluna e diagonal soma 15. A primeira linha tem 8 e 1. Qual número falta nela?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Some os dois números que já estão na primeira linha.",
+                      "Veja quanto falta para chegar à soma do quadrado."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3919,10 +3919,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 12.0,
+                      "value": 6.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "21−8−1=12."
+                      "misreads": [
+                        {
+                          "value": 7,
+                          "feedback": "Você tirou só o 8. A linha também tem o 1."
+                        },
+                        {
+                          "value": 14,
+                          "feedback": "Você tirou só o 1. A linha também tem o 8."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "9 é a soma dos dois números que já estão na linha. Quanto falta para 15?"
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "5 é o número do meio do quadrado. A primeira linha ficaria com soma 14, e não 15."
+                        }
+                      ],
+                      "explanation": "8 + 1 = 9. Para chegar a 15, faltam 6."
                     },
                     "representationTools": "math-board"
                   }
@@ -4061,10 +4078,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um quadrado mágico tem soma 17. Uma linha contém 8 e 1. Qual é o terceiro número?",
+                    "prompt": "Neste quadrado mágico, cada linha, coluna e diagonal soma 18. A primeira linha tem 8 e 1. Qual número falta nela?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Some os dois números que já estão na primeira linha.",
+                      "Veja quanto falta para chegar à soma do quadrado."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4072,10 +4089,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 8.0,
+                      "value": 9.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "17−8−1=8."
+                      "misreads": [
+                        {
+                          "value": 10,
+                          "feedback": "Você tirou só o 8. A linha também tem o 1."
+                        },
+                        {
+                          "value": 17,
+                          "feedback": "Você tirou só o 1. A linha também tem o 8."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 é o número do meio do quadrado. A primeira linha ficaria com soma 15, e não 18."
+                        }
+                      ],
+                      "explanation": "8 + 1 = 9. Para chegar a 18, faltam 9."
                     },
                     "representationTools": "math-board"
                   }
@@ -4214,10 +4244,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um quadrado mágico tem soma 18. Uma linha contém 8 e 1. Qual é o terceiro número?",
+                    "prompt": "Neste quadrado mágico, cada linha, coluna e diagonal soma 21. A primeira linha tem 8 e 3. Qual número falta nela?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Some os dois números que já estão na primeira linha.",
+                      "Veja quanto falta para chegar à soma do quadrado."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4225,10 +4255,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 9.0,
+                      "value": 10.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "18−8−1=9."
+                      "misreads": [
+                        {
+                          "value": 13,
+                          "feedback": "Você tirou só o 8. A linha também tem o 3."
+                        },
+                        {
+                          "value": 18,
+                          "feedback": "Você tirou só o 3. A linha também tem o 8."
+                        },
+                        {
+                          "value": 11,
+                          "feedback": "11 é a soma dos dois números que já estão na linha. Quanto falta para 21?"
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "7 é o número do meio do quadrado. A primeira linha ficaria com soma 18, e não 21."
+                        }
+                      ],
+                      "explanation": "8 + 3 = 11. Para chegar a 21, faltam 10."
                     },
                     "representationTools": "math-board"
                   }
@@ -4367,10 +4414,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um quadrado mágico tem soma 19. Uma linha contém 8 e 1. Qual é o terceiro número?",
+                    "prompt": "Neste quadrado mágico, cada linha, coluna e diagonal soma 24. A primeira linha tem 9 e 4. Qual número falta nela?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Some os dois números que já estão na primeira linha.",
+                      "Veja quanto falta para chegar à soma do quadrado."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4378,10 +4425,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 10.0,
+                      "value": 11.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "19−8−1=10."
+                      "misreads": [
+                        {
+                          "value": 15,
+                          "feedback": "Você tirou só o 9. A linha também tem o 4."
+                        },
+                        {
+                          "value": 20,
+                          "feedback": "Você tirou só o 4. A linha também tem o 9."
+                        },
+                        {
+                          "value": 13,
+                          "feedback": "13 é a soma dos dois números que já estão na linha. Quanto falta para 24?"
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "8 é o número do meio do quadrado. A primeira linha ficaria com soma 21, e não 24."
+                        }
+                      ],
+                      "explanation": "9 + 4 = 13. Para chegar a 24, faltam 11."
                     },
                     "representationTools": "math-board"
                   }

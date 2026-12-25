@@ -449,7 +449,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Comece em n e avance o número de passos indicado no relógio. Qual é a posição final? Cada volta completa vale zero no relógio modular.",
+                    "prompt": "Este relógio tem as casas de 0 a 5. Depois do 5 vem o 0 de novo. Contando desde o 0, você já andou 23 casas. Agora dê 3 saltos de 2 casas. Em que casa você para?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -461,7 +461,7 @@
                       },
                       "activity": {
                         "title": "Grupos e relógio de restos",
-                        "prompt": "Comece em n e avance o número de passos indicado no relógio. Qual é a posição final? Cada volta completa vale zero no relógio modular.",
+                        "prompt": "Este relógio tem as casas de 0 a 5. Depois do 5 vem o 0 de novo. Contando desde o 0, você já andou 23 casas. Agora dê 3 saltos de 2 casas. Em que casa você para?",
                         "prediction": "O que você acha que vai acontecer? Faça uma previsão antes de mexer.",
                         "observation": "Mude uma coisa de cada vez. O que mudou? O que permaneceu igual?",
                         "explanationPrompt": "Que propriedade explica o resultado para qualquer quantidade permitida, além dos exemplos observados?",
@@ -491,7 +491,7 @@
                         },
                         "activity": {
                           "title": "Grupos e relógio de restos",
-                          "prompt": "Comece em n e avance o número de passos indicado no relógio. Qual é a posição final? Cada volta completa vale zero no relógio modular.",
+                          "prompt": "Este relógio tem as casas de 0 a 7. Depois do 7 vem o 0 de novo. Contando desde o 0, você já andou 35 casas. Agora dê 4 saltos de 3 casas. Em que casa você para?",
                           "prediction": "O que você acha que vai acontecer? Faça uma previsão antes de mexer.",
                           "observation": "Mude uma coisa de cada vez. O que mudou? O que permaneceu igual?",
                           "explanationPrompt": "Que propriedade explica o resultado para qualquer quantidade permitida, além dos exemplos observados?",
@@ -827,7 +827,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Agrupe a quantidade em grupos do tamanho indicado. Qual é o resto da divisão de n pelo divisor? O resto deve ser não negativo e menor que o divisor.",
+                    "prompt": "Monte grupos de 5 com 23 peças. Quantas peças sobram?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -839,7 +839,7 @@
                       },
                       "activity": {
                         "title": "Grupos e relógio de restos",
-                        "prompt": "Agrupe a quantidade em grupos do tamanho indicado. Qual é o resto da divisão de n pelo divisor? O resto deve ser não negativo e menor que o divisor.",
+                        "prompt": "Monte grupos de 5 com 23 peças. Quantas peças sobram?",
                         "prediction": "O que você acha que vai acontecer? Faça uma previsão antes de mexer.",
                         "observation": "Mude uma coisa de cada vez. O que mudou? O que permaneceu igual?",
                         "explanationPrompt": "Que propriedade explica o resultado para qualquer quantidade permitida, além dos exemplos observados?",
@@ -869,7 +869,7 @@
                         },
                         "activity": {
                           "title": "Grupos e relógio de restos",
-                          "prompt": "Agrupe a quantidade em grupos do tamanho indicado. Qual é o resto da divisão de n pelo divisor? O resto deve ser não negativo e menor que o divisor.",
+                          "prompt": "Monte grupos de 6 com 35 peças. Quantas peças sobram?",
                           "prediction": "O que você acha que vai acontecer? Faça uma previsão antes de mexer.",
                           "observation": "Mude uma coisa de cada vez. O que mudou? O que permaneceu igual?",
                           "explanationPrompt": "Que propriedade explica o resultado para qualquer quantidade permitida, além dos exemplos observados?",
@@ -1205,7 +1205,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Agrupe a quantidade em grupos do tamanho indicado. Qual é o resto da divisão de n pelo divisor? O resto deve ser não negativo e menor que o divisor.",
+                    "prompt": "Escreva 40 como grupos inteiros de 7 e mais uma sobra menor que 7. Quanto vale a sobra?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -1217,7 +1217,7 @@
                       },
                       "activity": {
                         "title": "Grupos e relógio de restos",
-                        "prompt": "Agrupe a quantidade em grupos do tamanho indicado. Qual é o resto da divisão de n pelo divisor? O resto deve ser não negativo e menor que o divisor.",
+                        "prompt": "Escreva 40 como grupos inteiros de 7 e mais uma sobra menor que 7. Quanto vale a sobra?",
                         "prediction": "O que você acha que vai acontecer? Faça uma previsão antes de mexer.",
                         "observation": "Mude uma coisa de cada vez. O que mudou? O que permaneceu igual?",
                         "explanationPrompt": "Que propriedade explica o resultado para qualquer quantidade permitida, além dos exemplos observados?",
@@ -1226,8 +1226,8 @@
                         "inputSymbols": ["decimal", "fraction"]
                       },
                       "initialState": {
-                        "n": 23,
-                        "divisor": 5,
+                        "n": 40,
+                        "divisor": 7,
                         "modulus": 6,
                         "exponent": 4,
                         "other": 18,
@@ -1247,7 +1247,7 @@
                         },
                         "activity": {
                           "title": "Grupos e relógio de restos",
-                          "prompt": "Agrupe a quantidade em grupos do tamanho indicado. Qual é o resto da divisão de n pelo divisor? O resto deve ser não negativo e menor que o divisor.",
+                          "prompt": "Escreva 50 como grupos inteiros de 8 e mais uma sobra menor que 8. Quanto vale a sobra?",
                           "prediction": "O que você acha que vai acontecer? Faça uma previsão antes de mexer.",
                           "observation": "Mude uma coisa de cada vez. O que mudou? O que permaneceu igual?",
                           "explanationPrompt": "Que propriedade explica o resultado para qualquer quantidade permitida, além dos exemplos observados?",
@@ -1256,8 +1256,8 @@
                           "inputSymbols": ["decimal", "fraction"]
                         },
                         "initialState": {
-                          "n": 35,
-                          "divisor": 6,
+                          "n": 50,
+                          "divisor": 8,
                           "modulus": 8,
                           "exponent": 5,
                           "other": 24,
@@ -2947,7 +2947,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Marque quais estudantes participam de quais clubes. Quantos vínculos estudante–clube existem? Conte por estudante e depois por clube; ambas as somas precisam contar os mesmos vínculos.",
+                    "prompt": "A tabela mostra quem participa de cada clube. Quantas inscrições há ao todo? Conte pelas linhas e confira pelas colunas.",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -2959,7 +2959,7 @@
                       },
                       "activity": {
                         "title": "Contar vínculos por linha ou coluna",
-                        "prompt": "Marque quais estudantes participam de quais clubes. Quantos vínculos estudante–clube existem? Conte por estudante e depois por clube; ambas as somas precisam contar os mesmos vínculos.",
+                        "prompt": "A tabela mostra quem participa de cada clube. Quantas inscrições há ao todo? Conte pelas linhas e confira pelas colunas.",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -2991,7 +2991,7 @@
                         },
                         "activity": {
                           "title": "Contar vínculos por linha ou coluna",
-                          "prompt": "Marque quais estudantes participam de quais clubes. Quantos vínculos estudante–clube existem? Conte por estudante e depois por clube; ambas as somas precisam contar os mesmos vínculos.",
+                          "prompt": "A tabela mostra quem participa de cada clube. Quantas inscrições há ao todo? Conte pelas linhas e confira pelas colunas.",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -3002,7 +3002,7 @@
                           "links": [
                             true,
                             true,
-                            false,
+                            true,
                             true,
                             true,
                             false,
@@ -5109,7 +5109,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Mova o pé da altura alterando p e q. Os três triângulos retângulos são semelhantes. Responda a medida selecionada: altura, cateto esquerdo, cateto direito ou hipotenusa. Relacione as projeções com h²=pq e cateto²=projeção·hipotenusa.",
+                    "prompt": "A altura dividiu a base em 9 e 16. Quanto mede a altura?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -5121,7 +5121,7 @@
                       },
                       "activity": {
                         "title": "A altura encontra a hipotenusa",
-                        "prompt": "Mova o pé da altura alterando p e q. Os três triângulos retângulos são semelhantes. Responda a medida selecionada: altura, cateto esquerdo, cateto direito ou hipotenusa. Relacione as projeções com h²=pq e cateto²=projeção·hipotenusa.",
+                        "prompt": "A altura dividiu a base em 9 e 16. Quanto mede a altura?",
                         "prediction": "O que você acha que vai acontecer? Faça uma previsão antes de mexer.",
                         "observation": "Mude uma coisa de cada vez. O que mudou? O que permaneceu igual?",
                         "explanationPrompt": "Como a representação ajuda a explicar sua resposta?",
@@ -5144,7 +5144,7 @@
                         },
                         "activity": {
                           "title": "A altura encontra a hipotenusa",
-                          "prompt": "Mova o pé da altura alterando p e q. Os três triângulos retângulos são semelhantes. Responda a medida selecionada: altura, cateto esquerdo, cateto direito ou hipotenusa. Relacione as projeções com h²=pq e cateto²=projeção·hipotenusa.",
+                          "prompt": "A altura dividiu a base em 4 e 9. Quanto mede o lado esquerdo? Use 3 casas decimais.",
                           "prediction": "O que você acha que vai acontecer? Faça uma previsão antes de mexer.",
                           "observation": "Mude uma coisa de cada vez. O que mudou? O que permaneceu igual?",
                           "explanationPrompt": "Como a representação ajuda a explicar sua resposta?",
@@ -6187,7 +6187,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Construa um triângulo com lados a, b e c. Ele é acutângulo, retângulo ou obtusângulo? Compare o quadrado do maior lado com a soma dos quadrados dos outros dois. Para resultados irracionais, use 3 casas decimais.",
+                    "prompt": "Um triângulo tem lados 3, 4 e 5. Ele é acutângulo, retângulo ou obtusângulo?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -6199,7 +6199,7 @@
                       },
                       "activity": {
                         "title": "Construir e medir triângulos",
-                        "prompt": "Construa um triângulo com lados a, b e c. Ele é acutângulo, retângulo ou obtusângulo? Compare o quadrado do maior lado com a soma dos quadrados dos outros dois. Para resultados irracionais, use 3 casas decimais.",
+                        "prompt": "Um triângulo tem lados 3, 4 e 5. Ele é acutângulo, retângulo ou obtusângulo?",
                         "prediction": "O que você acha que vai acontecer? Faça uma previsão antes de mexer.",
                         "observation": "Mude uma coisa de cada vez. O que mudou? O que permaneceu igual?",
                         "explanationPrompt": "Como a representação ajuda a explicar sua resposta?",
@@ -6227,7 +6227,7 @@
                         },
                         "activity": {
                           "title": "Construir e medir triângulos",
-                          "prompt": "Construa um triângulo com lados a, b e c. Ele é acutângulo, retângulo ou obtusângulo? Compare o quadrado do maior lado com a soma dos quadrados dos outros dois. Para resultados irracionais, use 3 casas decimais.",
+                          "prompt": "Um triângulo tem lados 5, 12 e 13. Ele é acutângulo, retângulo ou obtusângulo?",
                           "prediction": "O que você acha que vai acontecer? Faça uma previsão antes de mexer.",
                           "observation": "Mude uma coisa de cada vez. O que mudou? O que permaneceu igual?",
                           "explanationPrompt": "Como a representação ajuda a explicar sua resposta?",

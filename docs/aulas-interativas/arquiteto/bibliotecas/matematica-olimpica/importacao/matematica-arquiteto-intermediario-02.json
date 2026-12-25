@@ -3818,7 +3818,7 @@
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["decimal", "fraction"]
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
                       "value": 7.5,
@@ -3826,7 +3826,7 @@
                       "misreads": [
                         {
                           "value": 30,
-                          "feedback": "Dobrou as voltas, como se um raio maior exigisse mais voltas."
+                          "feedback": "Você dobrou as voltas. A roda maior anda mais em cada volta: precisa de mais ou de menos voltas?"
                         }
                       ],
                       "explanation": "O dobro do raio dá o dobro do perímetro; então bastam metade das voltas: 15 ÷ 2 = 7,5."
@@ -3977,37 +3977,36 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Depois de resolver uma atividade da missão “Quando uma cresce e a outra diminui”, coloque em ordem os passos para conferir a resposta.",
+                    "prompt": "4 torneiras enchem um tanque em 9 horas. Em quanto tempo 6 torneiras iguais enchem esse tanque? Ponha os passos em ordem.",
                     "hints": [
-                      "O que precisa vir primeiro, antes de fazer qualquer conta?",
-                      "A conferência termina olhando a resposta de novo.",
-                      "A ordem completa é: retomar a pergunta e a unidade esperada, depois refazer a relação usada na solução, depois recalcular e testar um caso simples, depois comparar com a primeira resposta e corrigir a etapa que diverge."
+                      "Comece pelo passo que só usa os números da pergunta.",
+                      "Cada passo usa o resultado do passo anterior."
                     ],
                     "kind": "ordering",
                     "config": {
                       "steps": [
                         {
+                          "id": "represent",
+                          "label": "Por isso, multiplicar para achar o valor que não muda: 4 × 9 = 36"
+                        },
+                        {
                           "id": "solve",
-                          "label": "Recalcular e testar um caso simples"
+                          "label": "Repartir esse 36 entre as 6 torneiras: 6 horas"
                         },
                         {
                           "id": "verify",
-                          "label": "Comparar com a primeira resposta e corrigir a etapa que diverge"
+                          "label": "Conferir o tempo achado: 6 × 6 também dá 36"
                         },
                         {
                           "id": "understand",
-                          "label": "Retomar a pergunta e a unidade esperada"
-                        },
-                        {
-                          "id": "represent",
-                          "label": "Refazer a relação usada na solução"
+                          "label": "Ver que, com mais torneiras, o tempo diminui"
                         }
                       ]
                     },
                     "solution": {
                       "mode": "exact",
                       "order": ["understand", "represent", "solve", "verify"],
-                      "explanation": "Conferir é voltar à pergunta, refazer o caminho e ver se a resposta combina com o que foi pedido."
+                      "explanation": "Torneiras × horas não muda: 4 × 9 = 36 e 6 × 6 = 36."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -4051,9 +4050,9 @@
                     "solution": {
                       "sampleResponse": "Mais pessoas trabalhando diminuem o tempo, então a relação é inversa: o produto pessoas × dias se mantém. 3 × 6 = 18; com 6 pessoas, 18 ÷ 6 = 3 dias, e não 12. O colega usou proporção direta.",
                       "rubric": [
-                        "Usa com correção a ideia central: a razão constante entre as grandezas.",
-                        "Conecta a relação ao caso ou afirmação da atividade.",
-                        "Chega a uma conclusão explícita sem depender de autoridade ou opinião."
+                        "Mostrei que pessoas × dias não muda (3 × 6 = 18).",
+                        "Calculei o tempo certo com 6 pessoas.",
+                        "Disse qual foi o erro do colega."
                       ],
                       "explanation": "Uma boa justificativa declara a relação usada, mostra um caso ou cálculo que a sustenta e termina respondendo exatamente ao que foi perguntado."
                     },
@@ -4873,12 +4872,21 @@
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["decimal", "fraction"]
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
                       "value": 9.333333333333334,
                       "tolerance": 0,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 21,
+                          "feedback": "Com mais bombas, o tanque esvazia mais depressa. 21 horas é mais que as 14 de antes."
+                        },
+                        {
+                          "value": 84,
+                          "feedback": "84 é o trabalho de uma bomba sozinha, em horas. Falta repartir entre as 9 bombas."
+                        }
+                      ],
                       "explanation": "O trabalho é 6 × 14 = 84 bomba-horas; 84 ÷ 9 = 28/3 horas."
                     },
                     "provenance": {
@@ -7336,37 +7344,36 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Depois de resolver uma atividade da missão “Problemas que só o resto resolve”, coloque em ordem os passos para conferir a resposta.",
+                    "prompt": "Hoje é terça-feira. Que dia da semana será daqui a 52 dias? Ponha os passos em ordem.",
                     "hints": [
-                      "O que precisa vir primeiro, antes de fazer qualquer conta?",
-                      "A conferência termina olhando a resposta de novo.",
-                      "A ordem completa é: retomar a pergunta e a unidade esperada, depois refazer a relação usada na solução, depois recalcular e testar um caso simples, depois comparar com a primeira resposta e corrigir a etapa que diverge."
+                      "Comece pelo passo que só usa os números da pergunta.",
+                      "Cada passo usa o resultado do passo anterior."
                     ],
                     "kind": "ordering",
                     "config": {
                       "steps": [
                         {
-                          "id": "solve",
-                          "label": "Recalcular e testar um caso simples"
+                          "id": "represent",
+                          "label": "As 7 semanas inteiras voltam para terça-feira"
                         },
                         {
                           "id": "verify",
-                          "label": "Comparar com a primeira resposta e corrigir a etapa que diverge"
+                          "label": "Responder: será sexta-feira"
                         },
                         {
                           "id": "understand",
-                          "label": "Retomar a pergunta e a unidade esperada"
+                          "label": "Dividir 52 por 7: dá 7, e sobram 3"
                         },
                         {
-                          "id": "represent",
-                          "label": "Refazer a relação usada na solução"
+                          "id": "solve",
+                          "label": "Andar os 3 dias que sobram: quarta, quinta, sexta"
                         }
                       ]
                     },
                     "solution": {
                       "mode": "exact",
                       "order": ["understand", "represent", "solve", "verify"],
-                      "explanation": "Conferir é voltar à pergunta, refazer o caminho e ver se a resposta combina com o que foi pedido."
+                      "explanation": "52 = 7 × 7 + 3. Três dias depois de terça-feira é sexta-feira."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -11366,12 +11373,17 @@
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["decimal", "fraction"]
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
                       "value": 10.5,
                       "tolerance": 0,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 7.6,
+                          "feedback": "Você somou a diferença de 0,6 m. O que se repete é quantas vezes a altura vale a sombra."
+                        }
+                      ],
                       "explanation": "Altura/sombra = 1,5; a árvore mede 1,5 × 7 = 10,5 m."
                     },
                     "provenance": {
@@ -11772,12 +11784,21 @@
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["decimal", "fraction"]
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
                       "value": 2.5,
                       "tolerance": 0,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 6.25,
+                          "feedback": "6,25 é a razão entre as áreas. A pergunta é sobre os lados."
+                        },
+                        {
+                          "value": 0.4,
+                          "feedback": "Você dividiu o lado menor pelo maior. A pergunta é o maior dividido pelo menor."
+                        }
+                      ],
                       "explanation": "Os lados são 6 e 15; 15/6 = 2,5."
                     },
                     "provenance": {
@@ -11817,12 +11838,17 @@
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["decimal", "fraction"]
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
                       "value": 1.3333333333333333,
                       "tolerance": 0,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 3,
+                          "feedback": "3 m é mais que a altura da haste. No poste, a sombra é menor que a altura."
+                        }
+                      ],
                       "explanation": "A sombra é 6/9 da altura: 2 × 2/3 = 4/3 m."
                     },
                     "provenance": {

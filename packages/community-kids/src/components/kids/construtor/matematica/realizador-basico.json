@@ -325,28 +325,28 @@
     "id": "f1ace87b-0d19-53d2-ac09-8b2bb3c57af7",
     "atividade": "Básico · Desafio 50",
     "etapa": 0,
-    "tipo": "numeric",
+    "tipo": "choice",
     "transferencia": false
   },
   {
     "id": "2b5a098d-a440-5c2f-a10c-3b28f275fafe",
     "atividade": "Básico · Desafio 51",
     "etapa": 0,
-    "tipo": "numeric",
+    "tipo": "choice",
     "transferencia": false
   },
   {
     "id": "b472258d-54fb-5ec2-9374-e6053c1b9b9d",
     "atividade": "Básico · Desafio 52",
     "etapa": 0,
-    "tipo": "numeric",
+    "tipo": "choice",
     "transferencia": false
   },
   {
     "id": "0a6f72c8-aea1-5947-a255-b4b12ef876c4",
     "atividade": "Básico · Desafio 53",
     "etapa": 0,
-    "tipo": "numeric",
+    "tipo": "choice",
     "transferencia": false
   },
   {

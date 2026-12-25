@@ -1111,7 +1111,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Escolha duas bolas: cores iguais voltam como uma branca; cores diferentes voltam como uma preta. Preveja a cor da última bola. Estado inicial: -1, -1, 1, 1, 1.",
+                    "prompt": "Escolha duas bolas: cores iguais voltam como uma branca; cores diferentes voltam como uma preta. Preveja a cor da última bola. Comece com 2 bolas pretas e 3 brancas.",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -1123,7 +1123,7 @@
                       },
                       "activity": {
                         "title": "Duas bolas entram, uma volta",
-                        "prompt": "Escolha duas bolas: cores iguais voltam como uma branca; cores diferentes voltam como uma preta. Preveja a cor da última bola. Estado inicial: -1, -1, 1, 1, 1.",
+                        "prompt": "Escolha duas bolas: cores iguais voltam como uma branca; cores diferentes voltam como uma preta. Preveja a cor da última bola. Comece com 2 bolas pretas e 3 brancas.",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -1142,7 +1142,7 @@
                         },
                         "activity": {
                           "title": "Duas bolas entram, uma volta",
-                          "prompt": "Escolha duas bolas: cores iguais voltam como uma branca; cores diferentes voltam como uma preta. Preveja a cor da última bola. Estado inicial: -1, -1, -1, 1, 1.",
+                          "prompt": "Escolha duas bolas: cores iguais voltam como uma branca; cores diferentes voltam como uma preta. Preveja a cor da última bola. Comece com 3 bolas pretas e 2 brancas.",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -1449,7 +1449,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Escolha duas cores diferentes que ainda tenham camaleões. Um de cada cor passa para a terceira cor. Investigue a possibilidade de terminar com uma só cor. Estado inicial: 2, 3, 4.",
+                    "prompt": "Escolha duas cores diferentes que ainda tenham camaleões. Um de cada cor passa para a terceira cor. Investigue a possibilidade de terminar com uma só cor. Há 2 camaleões vermelhos, 3 verdes e 4 azuis.",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -1461,7 +1461,7 @@
                       },
                       "activity": {
                         "title": "Encontros que trocam as duas cores",
-                        "prompt": "Escolha duas cores diferentes que ainda tenham camaleões. Um de cada cor passa para a terceira cor. Investigue a possibilidade de terminar com uma só cor. Estado inicial: 2, 3, 4.",
+                        "prompt": "Escolha duas cores diferentes que ainda tenham camaleões. Um de cada cor passa para a terceira cor. Investigue a possibilidade de terminar com uma só cor. Há 2 camaleões vermelhos, 3 verdes e 4 azuis.",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -1480,7 +1480,7 @@
                         },
                         "activity": {
                           "title": "Encontros que trocam as duas cores",
-                          "prompt": "Escolha duas cores diferentes que ainda tenham camaleões. Um de cada cor passa para a terceira cor. Investigue a possibilidade de terminar com uma só cor. Estado inicial: 2, 2, 5.",
+                          "prompt": "Escolha duas cores diferentes que ainda tenham camaleões. Um de cada cor passa para a terceira cor. Investigue a possibilidade de terminar com uma só cor. Há 2 camaleões vermelhos, 2 verdes e 5 azuis.",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -1787,7 +1787,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Escolha dois copos distintos e vire ambos. Investigue se é possível deixar todos para baixo. Compare a quantidade para cima e sua paridade. Estado inicial: 1, 1, 0, 0, 0, 0.",
+                    "prompt": "Escolha dois copos distintos e vire ambos. Investigue se é possível deixar todos para baixo. Compare a quantidade para cima e sua paridade. São 6 copos: 2 para cima e 4 para baixo.",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -1799,7 +1799,7 @@
                       },
                       "activity": {
                         "title": "Virar exatamente dois copos",
-                        "prompt": "Escolha dois copos distintos e vire ambos. Investigue se é possível deixar todos para baixo. Compare a quantidade para cima e sua paridade. Estado inicial: 1, 1, 0, 0, 0, 0.",
+                        "prompt": "Escolha dois copos distintos e vire ambos. Investigue se é possível deixar todos para baixo. Compare a quantidade para cima e sua paridade. São 6 copos: 2 para cima e 4 para baixo.",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -1818,7 +1818,7 @@
                         },
                         "activity": {
                           "title": "Virar exatamente dois copos",
-                          "prompt": "Escolha dois copos distintos e vire ambos. Investigue se é possível deixar todos para baixo. Compare a quantidade para cima e sua paridade. Estado inicial: 1, 1, 1, 0, 0, 0.",
+                          "prompt": "Escolha dois copos distintos e vire ambos. Investigue se é possível deixar todos para baixo. Compare a quantidade para cima e sua paridade. São 6 copos: 3 para cima e 3 para baixo.",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -2125,7 +2125,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Substitua dois números pelo valor absoluto de sua diferença. Investigue a paridade do número final, sem confundir isso com preservar a soma exata. Estado inicial: 1, 2, 3, 4.",
+                    "prompt": "Substitua dois números pelo valor absoluto de sua diferença. Investigue a paridade do número final, sem confundir isso com preservar a soma exata. Comece com 1, 2, 3 e 4.",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -2137,7 +2137,7 @@
                       },
                       "activity": {
                         "title": "Dois números viram sua diferença",
-                        "prompt": "Substitua dois números pelo valor absoluto de sua diferença. Investigue a paridade do número final, sem confundir isso com preservar a soma exata. Estado inicial: 1, 2, 3, 4.",
+                        "prompt": "Substitua dois números pelo valor absoluto de sua diferença. Investigue a paridade do número final, sem confundir isso com preservar a soma exata. Comece com 1, 2, 3 e 4.",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -2156,7 +2156,7 @@
                         },
                         "activity": {
                           "title": "Dois números viram sua diferença",
-                          "prompt": "Substitua dois números pelo valor absoluto de sua diferença. Investigue a paridade do número final, sem confundir isso com preservar a soma exata. Estado inicial: 2, 3, 4, 5.",
+                          "prompt": "Substitua dois números pelo valor absoluto de sua diferença. Investigue a paridade do número final, sem confundir isso com preservar a soma exata. Comece com 2, 3, 4 e 5.",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -2457,7 +2457,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Escolha dois sinais. Iguais viram + e diferentes viram −. Preveja o último sinal e explique por que a ordem das escolhas não o altera. Estado inicial: -1, -1, 1, 1, 1.",
+                    "prompt": "Escolha dois sinais. Iguais viram + e diferentes viram −. Preveja o último sinal e explique por que a ordem das escolhas não o altera. Comece com − − + + +.",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -2469,7 +2469,7 @@
                       },
                       "activity": {
                         "title": "Trocar dois sinais pelo seu produto",
-                        "prompt": "Escolha dois sinais. Iguais viram + e diferentes viram −. Preveja o último sinal e explique por que a ordem das escolhas não o altera. Estado inicial: -1, -1, 1, 1, 1.",
+                        "prompt": "Escolha dois sinais. Iguais viram + e diferentes viram −. Preveja o último sinal e explique por que a ordem das escolhas não o altera. Comece com − − + + +.",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -2488,7 +2488,7 @@
                         },
                         "activity": {
                           "title": "Trocar dois sinais pelo seu produto",
-                          "prompt": "Escolha dois sinais. Iguais viram + e diferentes viram −. Preveja o último sinal e explique por que a ordem das escolhas não o altera. Estado inicial: -1, -1, -1, 1, 1.",
+                          "prompt": "Escolha dois sinais. Iguais viram + e diferentes viram −. Preveja o último sinal e explique por que a ordem das escolhas não o altera. Comece com − − − + +.",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -2789,7 +2789,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Escolha dois números e substitua-os pela soma. Investigue o que não muda e preveja o último número. Estado inicial: 1, 2, 3, 4.",
+                    "prompt": "Escolha dois números e substitua-os pela soma. Investigue o que não muda e preveja o último número. Comece com 1, 2, 3 e 4.",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -2801,7 +2801,7 @@
                       },
                       "activity": {
                         "title": "Apagar dois e escrever a soma",
-                        "prompt": "Escolha dois números e substitua-os pela soma. Investigue o que não muda e preveja o último número. Estado inicial: 1, 2, 3, 4.",
+                        "prompt": "Escolha dois números e substitua-os pela soma. Investigue o que não muda e preveja o último número. Comece com 1, 2, 3 e 4.",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -2820,7 +2820,7 @@
                         },
                         "activity": {
                           "title": "Apagar dois e escrever a soma",
-                          "prompt": "Escolha dois números e substitua-os pela soma. Investigue o que não muda e preveja o último número. Estado inicial: 2, 3, 4, 5.",
+                          "prompt": "Escolha dois números e substitua-os pela soma. Investigue o que não muda e preveja o último número. Comece com 2, 3, 4 e 5.",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -6789,7 +6789,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma pessoa afirma que a raiz quadrada de (36+16) é sempre 10. Dê uma conta que teste a afirmação e explique o erro geral.",
+                    "prompt": "Uma pessoa calculou √(36 + 16) = 6 + 4 = 10. Mostre com uma conta que está errado e, no desenho, o que ela esqueceu.",
                     "hints": [
                       "Teste um caso pequeno e registre sua estratégia.",
                       "Explique por que a ideia funciona para todos os casos permitidos."
@@ -6800,13 +6800,13 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "(a+b)²=a²+2ab+b², e 2ab>0 para estes a,b positivos. Logo a raiz de a²+b² é menor que a+b.",
+                      "sampleResponse": "36 + 16 = 52, e 10 × 10 = 100. A raiz de 52 é perto de 7,2. No quadrado de lado 10 ainda há dois retângulos de 6 × 4, que ela esqueceu.",
                       "rubric": [
-                        "Compara quadrados ou dá contraexemplo correto.",
-                        "Explica a parcela 2ab.",
-                        "Não distribui raiz sobre soma."
+                        "Mostrei com uma conta que o resultado está errado.",
+                        "Achei no desenho os dois retângulos que faltavam.",
+                        "Disse que a raiz da soma não é a soma das raízes."
                       ],
-                      "explanation": "(a+b)²=a²+2ab+b², e 2ab>0 para estes a,b positivos. Logo a raiz de a²+b² é menor que a+b."
+                      "explanation": "36 + 16 = 52, e 10 × 10 = 100. A raiz de 52 é perto de 7,2. No quadrado de lado 10 ainda há dois retângulos de 6 × 4, que ela esqueceu."
                     },
                     "representationTools": "math-board"
                   }
@@ -6945,7 +6945,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma pessoa afirma que a raiz quadrada de (4+25) é sempre 7. Dê uma conta que teste a afirmação e explique o erro geral.",
+                    "prompt": "Uma pessoa calculou √(4 + 25) = 2 + 5 = 7. Mostre com uma conta que está errado e, no desenho, o que ela esqueceu.",
                     "hints": [
                       "Teste um caso pequeno e registre sua estratégia.",
                       "Explique por que a ideia funciona para todos os casos permitidos."
@@ -6956,13 +6956,13 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "(a+b)²=a²+2ab+b², e 2ab>0 para estes a,b positivos. Logo a raiz de a²+b² é menor que a+b.",
+                      "sampleResponse": "4 + 25 = 29, e 7 × 7 = 49. A raiz de 29 é perto de 5,4. No quadrado de lado 7 ainda há dois retângulos de 2 × 5, que ela esqueceu.",
                       "rubric": [
-                        "Compara quadrados ou dá contraexemplo correto.",
-                        "Explica a parcela 2ab.",
-                        "Não distribui raiz sobre soma."
+                        "Mostrei com uma conta que o resultado está errado.",
+                        "Achei no desenho os dois retângulos que faltavam.",
+                        "Disse que a raiz da soma não é a soma das raízes."
                       ],
-                      "explanation": "(a+b)²=a²+2ab+b², e 2ab>0 para estes a,b positivos. Logo a raiz de a²+b² é menor que a+b."
+                      "explanation": "4 + 25 = 29, e 7 × 7 = 49. A raiz de 29 é perto de 5,4. No quadrado de lado 7 ainda há dois retângulos de 2 × 5, que ela esqueceu."
                     },
                     "representationTools": "math-board"
                   }
@@ -7101,7 +7101,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma pessoa afirma que a raiz quadrada de (9+36) é sempre 9. Dê uma conta que teste a afirmação e explique o erro geral.",
+                    "prompt": "Uma pessoa calculou √(9 + 36) = 3 + 6 = 9. Mostre com uma conta que está errado e, no desenho, o que ela esqueceu.",
                     "hints": [
                       "Teste um caso pequeno e registre sua estratégia.",
                       "Explique por que a ideia funciona para todos os casos permitidos."
@@ -7112,13 +7112,13 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "(a+b)²=a²+2ab+b², e 2ab>0 para estes a,b positivos. Logo a raiz de a²+b² é menor que a+b.",
+                      "sampleResponse": "9 + 36 = 45, e 9 × 9 = 81. A raiz de 45 é perto de 6,7. No quadrado de lado 9 ainda há dois retângulos de 3 × 6, que ela esqueceu.",
                       "rubric": [
-                        "Compara quadrados ou dá contraexemplo correto.",
-                        "Explica a parcela 2ab.",
-                        "Não distribui raiz sobre soma."
+                        "Mostrei com uma conta que o resultado está errado.",
+                        "Achei no desenho os dois retângulos que faltavam.",
+                        "Disse que a raiz da soma não é a soma das raízes."
                       ],
-                      "explanation": "(a+b)²=a²+2ab+b², e 2ab>0 para estes a,b positivos. Logo a raiz de a²+b² é menor que a+b."
+                      "explanation": "9 + 36 = 45, e 9 × 9 = 81. A raiz de 45 é perto de 6,7. No quadrado de lado 9 ainda há dois retângulos de 3 × 6, que ela esqueceu."
                     },
                     "representationTools": "math-board"
                   }
@@ -7257,7 +7257,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma pessoa afirma que a raiz quadrada de (16+9) é sempre 7. Dê uma conta que teste a afirmação e explique o erro geral.",
+                    "prompt": "Uma pessoa calculou √(16 + 9) = 4 + 3 = 7. Mostre com uma conta que está errado e, no desenho, o que ela esqueceu.",
                     "hints": [
                       "Teste um caso pequeno e registre sua estratégia.",
                       "Explique por que a ideia funciona para todos os casos permitidos."
@@ -7268,13 +7268,13 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "(a+b)²=a²+2ab+b², e 2ab>0 para estes a,b positivos. Logo a raiz de a²+b² é menor que a+b.",
+                      "sampleResponse": "16 + 9 = 25, e 7 × 7 = 49. A raiz de 25 é 5. No quadrado de lado 7 ainda há dois retângulos de 4 × 3, que ela esqueceu.",
                       "rubric": [
-                        "Compara quadrados ou dá contraexemplo correto.",
-                        "Explica a parcela 2ab.",
-                        "Não distribui raiz sobre soma."
+                        "Mostrei com uma conta que o resultado está errado.",
+                        "Achei no desenho os dois retângulos que faltavam.",
+                        "Disse que a raiz da soma não é a soma das raízes."
                       ],
-                      "explanation": "(a+b)²=a²+2ab+b², e 2ab>0 para estes a,b positivos. Logo a raiz de a²+b² é menor que a+b."
+                      "explanation": "16 + 9 = 25, e 7 × 7 = 49. A raiz de 25 é 5. No quadrado de lado 7 ainda há dois retângulos de 4 × 3, que ela esqueceu."
                     },
                     "representationTools": "math-board"
                   }
@@ -7569,7 +7569,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um colega afirma que qualquer triângulo de lados 6, 8 e 10 é retângulo. Justifique a conclusão sem depender do desenho.",
+                    "prompt": "Quais destes trios de lados formam um triângulo retângulo: 5, 7 e 9; 6, 8 e 10; 9, 12 e 15? Como a conta mostra?",
                     "hints": [
                       "Teste um caso pequeno e registre sua estratégia.",
                       "Explique por que a ideia funciona para todos os casos permitidos."
@@ -7580,13 +7580,13 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "6²+8²=36+64=100=10². Pela recíproca de Pitágoras, o triângulo é retângulo, com hipotenusa 10.",
+                      "sampleResponse": "5² + 7² = 74 e 9² = 81: não forma. 6² + 8² = 100 e 10² = 100: forma. 9² + 12² = 225 e 15² = 225: forma. Se as duas contas são iguais, o maior lado fica em frente a um ângulo reto.",
                       "rubric": [
-                        "Identifica o maior lado.",
-                        "Confere a igualdade dos quadrados.",
-                        "Usa a recíproca e não uma aparência."
+                        "Achei o maior lado de cada trio.",
+                        "Comparei a soma dos dois quadrados menores com o quadrado maior.",
+                        "Usei a conta, e não a aparência do desenho."
                       ],
-                      "explanation": "6²+8²=36+64=100=10². Pela recíproca de Pitágoras, o triângulo é retângulo, com hipotenusa 10."
+                      "explanation": "5² + 7² = 74 e 9² = 81: não forma. 6² + 8² = 100 e 10² = 100: forma. 9² + 12² = 225 e 15² = 225: forma. Se as duas contas são iguais, o maior lado fica em frente a um ângulo reto."
                     },
                     "representationTools": "math-board"
                   }

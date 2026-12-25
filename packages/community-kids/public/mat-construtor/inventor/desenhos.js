@@ -75,7 +75,7 @@ function tool() {
   if (t === 'perimetro') return perimeter(a, b)
   if (i === 5 && j === 4) return wheel()
   if (i === 4 && j === 3) return sticks(u)
-  if (t === 'calendario') return calendar(a, v)
+  if (t === 'calendario') return calendar(v)
   if (t === 'trocas-posicionais') return addition(a, b, v)
   if (
     t === 'proporcao' ||
@@ -296,10 +296,11 @@ function tool() {
       step('u', 'Posição', u, 1, 7),
     )
   }
-  if (['equacao', 'igualdade', 'quadrados-magicos'].includes(t)) {
+  if (t === 'quadrados-magicos') return magicSquare(a, b, c, v)
+  if (['equacao', 'igualdade'].includes(t)) {
     const m = t === 'equacao' ? 3 : 1,
-      z = t === 'equacao' ? b : t === 'igualdade' ? a : 9,
-      target = t === 'equacao' ? c : t === 'igualdade' ? b : a,
+      z = t === 'equacao' ? b : a,
+      target = t === 'equacao' ? c : b,
       f = m * v + z,
       dy = Math.sign(f - target) * 24
     tip = 'Retire o valor fixo dos dois lados. Divida o que restar pelo número de incógnitas.'
@@ -322,11 +323,7 @@ function tool() {
             .join(''),
       ) +
         big(
-          (t === 'quadrados-magicos'
-            ? '8 + 1 + ' + v
-            : m === 1
-              ? z + ' + ' + v
-              : m + ' × ' + v + ' + ' + z) +
+          (m === 1 ? z + ' + ' + v : m + ' × ' + v + ' + ' + z) +
             ' ' +
             (f === target ? '=' : f > target ? '&gt;' : '&lt;') +
             ' ' +
@@ -369,6 +366,33 @@ function tool() {
   if (t === 'probabilidade' || i === 5 || t === 'dados') return chance(i, j, a, b, c)
   if (i === 162) return workshop(j)
   throw Error('Sem instrumento ' + i)
+}
+// O número do meio é um terço da soma. As outras casas saem dele e da primeira linha.
+function magicSquare(total, a, b, v) {
+  const m = total / 3,
+    c = total - a - b,
+    full = [a, b, c, m + c - a, m, m + a - c, 2 * m - c, 2 * m - b, 2 * m - a],
+    now = a + b + v
+  return panel(
+    'Toda linha, coluna e diagonal soma ' + total,
+    grid(
+      3,
+      3,
+      (k) => '<span class="sq">' + (win || k < 2 ? full[k] : k === 2 ? v || '?' : '') + '</span>',
+    ) +
+      big(
+        a +
+          ' + ' +
+          b +
+          ' + ' +
+          (win ? c : v || '?') +
+          (win || v
+            ? ' ' + (win || now === total ? '=' : now > total ? '&gt;' : '&lt;') + ' '
+            : ' = ') +
+          total,
+      ),
+    win ? '' : step('v', 'Número que falta', v, 0, total),
+  )
 }
 function plane(x, y, dx, dy) {
   const a = S.a ?? 0,
@@ -462,7 +486,7 @@ function shapes(i, j, t, a, b) {
     )
   }
   tip = 'Uma reflexão conserva as distâncias ao eixo e o tamanho. Girar meia-volta equivale a 180°.'
-  if (j < 2) return mirror(3, 1, 0, v)
+  if (j < 2) return mirror(-3, 1, 0, v)
   if (j === 4)
     return panel(
       'Gire em quartos de volta',

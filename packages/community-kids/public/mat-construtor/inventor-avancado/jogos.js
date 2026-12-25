@@ -25,6 +25,7 @@ function tool() {
     )
   }
   if (i === 114) return workshop(j)
+  if (j === 8) return twoWays(i)
   if (i === 0 || i === 1) {
     if (i === 1 && j === 0) return fairList(a, b)
     if (!j || j === 5 || j === 9) return codes(b || 3, a || 2, j === 5 ? 'ban' : '')
@@ -230,10 +231,12 @@ function tool() {
   if (i <= 39) {
     const x = v ? a / 2 : a,
       y = v ? (a * 2) / 3 : a
+    // Na última retirada a barra encolhe, mas o número pedido fica com quem joga.
+    const left = (name, n, c) => readout(name, v === 2 && !win ? '?' : n) + bar(n, a, name, c)
     return panel(
       'O que sobra em cada caminho?',
-      info('A · metade, depois um terço', v === 2 ? (x * 2) / 3 : x, a, blue) +
-        info('B · um terço, depois metade', v === 2 ? y / 2 : y, a),
+      left('Debinha · metade, depois um terço', v === 2 ? (x * 2) / 3 : x, blue) +
+        left('Dedé · um terço, depois metade', v === 2 ? y / 2 : y),
       toggleRow('v', ['Início', '1ª retirada', '2ª retirada'], v),
     )
   }
@@ -243,7 +246,9 @@ function tool() {
       rect(v ? 6 : 3, v ? 4 : 2),
       toggleRow('v', ['Original', 'Dobro'], v),
     )
-  if (i <= 45) return dimensions(a)
+  if (i <= 45) {
+    return dimensions(a).replace(/perímetro (\d+)/, win ? 'contorno $1' : 'contorno ?')
+  }
   if (i === 46)
     return panel(
       'Complete o retângulo',
@@ -614,6 +619,56 @@ function finalTools(i, ns, v, u, pa) {
     )
   return dimensions()
 }
+// Dois jeitos de resolver a mesma pergunta: o desenho deixa testar, sem dizer qual está certo.
+function twoWays(i) {
+  const v = S.v ?? 0,
+    pa = S.pa || [],
+    odds = S.odds || [1, 3, 5, 7, 9]
+  if (i === 1)
+    return codes(4, 3)
+      .replace('Entrada × oficina', 'Letra × número')
+      .replace('combinações', 'códigos')
+  if (i === 6)
+    return boxes(3, 9, 0)
+      .replace('Distribuição equilibrada · 3 caixas', 'Meias de cada cor')
+      .replaceAll('Fichas', 'Meias')
+      .replaceAll('uma camada', 'uma de cada cor')
+      .replace('Caixa mais cheia', 'Cor com mais meias')
+  if (i === 16)
+    return panel(
+      'Marque as filas que obedecem às duas pistas',
+      series(
+        [
+          'Debinha, Dedé, Zappy',
+          'Debinha, Zappy, Dedé',
+          'Dedé, Debinha, Zappy',
+          'Dedé, Zappy, Debinha',
+          'Zappy, Debinha, Dedé',
+          'Zappy, Dedé, Debinha',
+        ],
+        (x, k) => select('pa', k, x),
+      ),
+      readout('Filas marcadas', pa.length + ' de 6'),
+    )
+  if (i === 21)
+    return panel(
+      'Troque os ímpares',
+      series(odds, (n, k) =>
+        btn(
+          n,
+          'edit({odds:' + JSON.stringify(odds.map((x, m) => (m === k ? (x + 2) % 10 : x))) + '})',
+        ),
+      ) + big(odds.join(' + ') + ' = ' + sum(odds)),
+      'Toque num número para trocá-lo pelo próximo ímpar.',
+    )
+  if (i === 2)
+    return panel(
+      'Pinte partes iguais de 20',
+      strip(4) + readout('Cada parte', '20 ÷ 4'),
+      readout('Pintadas', pa.length + ' de 4'),
+    )
+  return probability(0, 3, 2).replaceAll('>Am<', '>Ve<')
+}
 function magic(k) {
   if (!S.order) S.order = [8, 1, 6, 3, 5, 7, 4, 9, 2]
   swap(k)
@@ -621,7 +676,9 @@ function magic(k) {
 
 function clue() {
   if (D.kind === 'ordering')
-    return 'Comece pelo que é preciso descobrir. Termine verificando se o resultado resolve o problema.'
+    return /^Coloque a representação|^Passos independentes/.test(D.hint)
+      ? 'Comece pelo que é preciso descobrir. Termine verificando se o resultado resolve o problema.'
+      : D.hint
   const h2 = specificHint()
   if (h2) return h2
   if (D.lab) return clues[D.i - 25]

@@ -453,37 +453,37 @@ const data = [
       i: 169,
       j: 0,
       t: 'calendario',
-      kind: 'numeric',
-      q: 'Hoje é segunda-feira. Daqui a 35 dias, quantos dias terão passado depois da última segunda-feira?',
-      o: [],
-      hint: 'Represente as quantidades e identifique a pergunta.',
+      kind: 'choice',
+      q: 'Hoje é segunda-feira. Uma conta vence daqui a 37 dias. Em que dia da semana ela vence?',
+      o: ['segunda-feira', 'terça-feira', 'quarta-feira', 'quinta-feira', 'sábado'],
+      hint: 'A cada 7 dias volta a ser segunda-feira. Quantas semanas inteiras cabem em 37 dias?',
     },
     {
       i: 169,
       j: 0,
       t: 'calendario',
-      kind: 'numeric',
-      q: 'Hoje é segunda-feira. Daqui a 42 dias, quantos dias terão passado depois da última segunda-feira?',
-      o: [],
-      hint: 'Represente as quantidades e identifique a pergunta.',
+      kind: 'choice',
+      q: 'Hoje é segunda-feira. Uma conta vence daqui a 45 dias. Em que dia da semana ela vence?',
+      o: ['segunda-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira', 'domingo'],
+      hint: 'A cada 7 dias volta a ser segunda-feira. Quantas semanas inteiras cabem em 45 dias?',
     },
     {
       i: 169,
       j: 0,
       t: 'calendario',
-      kind: 'numeric',
-      q: 'Hoje é segunda-feira. Daqui a 14 dias, quantos dias terão passado depois da última segunda-feira?',
-      o: [],
-      hint: 'Represente as quantidades e identifique a pergunta.',
+      kind: 'choice',
+      q: 'Hoje é segunda-feira. Uma conta vence daqui a 60 dias. Em que dia da semana ela vence?',
+      o: ['segunda-feira', 'terça-feira', 'quinta-feira', 'sexta-feira', 'sábado'],
+      hint: 'A cada 7 dias volta a ser segunda-feira. Quantas semanas inteiras cabem em 60 dias?',
     },
     {
       i: 169,
       j: 0,
       t: 'calendario',
-      kind: 'numeric',
-      q: 'Hoje é segunda-feira. Daqui a 21 dias, quantos dias terão passado depois da última segunda-feira?',
-      o: [],
-      hint: 'Represente as quantidades e identifique a pergunta.',
+      kind: 'choice',
+      q: 'Hoje é segunda-feira. Uma conta vence daqui a 40 dias. Em que dia da semana ela vence?',
+      o: ['segunda-feira', 'quarta-feira', 'sexta-feira', 'sábado', 'domingo'],
+      hint: 'A cada 7 dias volta a ser segunda-feira. Quantas semanas inteiras cabem em 40 dias?',
     },
     {
       i: 126,
@@ -2225,6 +2225,8 @@ function msg(s, p = 0) {
   f.hidden = s === D.q
   f.textContent = f.hidden ? '' : s
   f.className = p === 2 ? 'good' : ''
+  if (f.hidden) delete f.dataset.resposta
+  else f.dataset.resposta = p === 2 ? 'certa' : p === 3 ? 'dica' : 'quase'
   updateSpeech()
 }
 function repeatQ() {
@@ -2524,6 +2526,14 @@ function edit(o) {
   board.querySelectorAll('button')[idx]?.focus({ preventScroll: true })
   document.querySelector('article').scrollTop = pos
 }
+function choose(j) {
+  ans = options[j]
+  repeatQ()
+  save()
+  draw()
+  get('answer').children[j].focus({ preventScroll: true })
+  mobileCheck()
+}
 function showHint() {
   if (!win && !review) learnHint()
   else msg(win ? detail : 'Releia sua ideia e compare com o exemplo.')
@@ -2557,7 +2567,7 @@ function verify() {
       return
     }
     detail = S.labFeedback = 'Autoavaliação registrada. ' + D.e
-  } else if (D.kind === 'numeric') {
+  } else if (D.kind === 'numeric' || D.kind === 'choice') {
     if (!String(ans).trim()) {
       get('answer').scrollIntoView({ block: 'nearest' })
       return msg(

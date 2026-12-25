@@ -125,12 +125,17 @@ function tool() {
   if (i <= 86 || (i >= 142 && i <= 145)) return volume(a, b, c)
   if (i <= 90) return systems(a, b, v, u)
   if (i <= 98) {
-    tip = 'Retire da meta a soma dos dois valores conhecidos.'
+    // O número do meio é um terço da soma. Os outros saem dele, dois a dois.
+    const m = a / 3,
+      d = a - b - c,
+      casas = [b, c, d, 3 * m - b - (2 * m - d), m, 3 * m - d - (2 * m - b)]
+    casas.push(2 * m - d, 2 * m - c, 2 * m - b)
+    tip = 'Some os dois números que já estão na primeira linha.'
     return panel(
-      'Linha do quadrado mágico',
-      flex(chip(b) + ' + ' + chip(c) + ' + ' + chip(v, '#ffe69e')) +
-        info('Soma · meta ' + a, b + c + v, a),
-      step('v', 'Terceira casa', v, 0, a),
+      'Toda linha, coluna e diagonal soma ' + a,
+      grid(3, 3, (k) => (k === 2 ? chip(win ? d : (S.v ?? '?'), '#ffe69e') : chip(casas[k]))) +
+        info('Primeira linha · ' + b + ' + ' + c + ' + ' + (S.v ?? '?'), b + c + (S.v ?? 0), a),
+      step('v', 'Número que falta', S.v ?? 0, 0, a),
     )
   }
   if (i <= 102) return polygon(a)
@@ -537,25 +542,17 @@ function volume(w, h, c) {
 }
 function cycle(a) {
   const q = S.v ?? 0,
-    days = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom'],
-    t = Math.max(0, a - q * 7)
-  tip = 'Marque uma semana por vez. O início de cada linha é sempre segunda-feira.'
+    days = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom']
+  tip = 'A cada 7 dias volta a ser segunda-feira. Tire todas as semanas inteiras.'
+  // Só duas semanas aparecem: com a data final no desenho, bastaria ler a coluna.
   return panel(
-    'Calendário · o dia inicial é o dia 0',
+    'As duas primeiras semanas · hoje é o dia 0',
     '<div class="weeks">' +
       days.map((d) => '<b>' + d + '</b>').join('') +
-      group(
-        a + 1,
-        (n) =>
-          '<span class="' +
-          (n === a ? 'finish' : n === q * 7 ? 'here' : n < q * 7 ? 'done' : '') +
-          '">' +
-          n +
-          '</span>',
-      ) +
+      group(14, (n) => '<span class="' + (n % 7 ? '' : 'here') + '">' + n + '</span>') +
       '</div>' +
-      big(a + ' − ' + q + ' × 7 = ' + t),
-    step('v', 'Semanas', q, 0, a / 7),
+      big(a + ' − ' + q + ' × 7 = ' + (a - q * 7)),
+    step('v', 'Semanas inteiras', q, 0, Math.floor(a / 7)),
   )
 }
 function angles(a, b) {
@@ -612,57 +609,303 @@ function staircase(x, y) {
       txt(200, 141, x + ' à direita · ' + y + ' para cima'),
   )
 }
+let lastMistake = ''
+// O motor dá a mesma frase para vários laboratórios. Aqui a explicação usa os números da tela.
+function labExplanation() {
+  const i = D.i,
+    { base, percent, partA, sideA, sideB, scale } = S
+  if (i === 5 || i === 6) {
+    const whole = Math.floor(percent / 100),
+      rest = percent % 100,
+      part = (base * rest) / 100
+    if (percent <= 100)
+      return (
+        '1% de ' +
+        base +
+        ' é ' +
+        fmt(base / 100) +
+        '. Então ' +
+        percent +
+        '% são ' +
+        percent +
+        ' × ' +
+        fmt(base / 100) +
+        ' = ' +
+        fmt((base * percent) / 100) +
+        '.'
+      )
+    return (
+      whole * 100 +
+      '% valem ' +
+      fmt(whole * base) +
+      (rest ? ' e ' + rest + '% valem ' + fmt(part) : '') +
+      '. Juntos: ' +
+      fmt((base * percent) / 100) +
+      '.'
+    )
+  }
+  if (i === 7 || i === 8)
+    return (
+      base +
+      ' km ÷ ' +
+      partA +
+      (i === 7 ? (partA === 1 ? ' hora' : ' horas') : partA === 1 ? ' litro' : ' litros') +
+      ' = ' +
+      fmt(base / partA) +
+      ' km ' +
+      (i === 7 ? 'em cada hora.' : 'com cada litro.')
+    )
+  if (i === 9) return 'São ' + ans + ' casas pintadas. Mudar uma peça de lugar não muda a área.'
+  if (i === 10 || i === 11)
+    return (
+      'O lado horizontal passa de ' +
+      sideA +
+      ' para ' +
+      sideA +
+      ' × ' +
+      fmt(scale) +
+      ' = ' +
+      fmt(sideA * scale) +
+      '. O vertical usa o mesmo fator: ' +
+      sideB +
+      ' × ' +
+      fmt(scale) +
+      ' = ' +
+      fmt(sideB * scale) +
+      '.'
+    )
+  if (i === 12) {
+    const { x, y } = S.start
+    if (!x || !y) return 'Uma das coordenadas é zero. O ponto está em cima de um eixo.'
+    return (
+      'x é ' +
+      (x < 0 ? 'negativo' : 'positivo') +
+      ' e y é ' +
+      (y < 0 ? 'negativo' : 'positivo') +
+      ': o ponto fica à ' +
+      (x < 0 ? 'esquerda' : 'direita') +
+      ' e ' +
+      (y < 0 ? 'abaixo' : 'acima') +
+      '. É o quadrante ' +
+      ans +
+      '.'
+    )
+  }
+  if (i === 13 && S.rule === 'linear') {
+    const { start, step: jump, position } = S
+    return (
+      'Do 1º ao ' +
+      position +
+      'º termo há ' +
+      (position - 1) +
+      ' passos. ' +
+      start +
+      ' + ' +
+      (position - 1) +
+      ' × ' +
+      jump +
+      ' = ' +
+      (start + (position - 1) * jump) +
+      '.'
+    ).replaceAll('× -', '× −')
+  }
+  if (i === 15)
+    return (
+      'Para cada um dos ' +
+      S.first +
+      ' símbolos da primeira lista, há ' +
+      S.second +
+      ' da segunda: ' +
+      S.first +
+      ' × ' +
+      S.second +
+      ' = ' +
+      S.first * S.second +
+      '.'
+    )
+  if (i === 16)
+    return (
+      S.a +
+      '² + ' +
+      S.b +
+      '² = ' +
+      (S.a ** 2 + S.b ** 2) +
+      '. A diagonal é a raiz de ' +
+      (S.a ** 2 + S.b ** 2) +
+      ': ' +
+      fmt(Math.hypot(S.a, S.b)) +
+      '.'
+    )
+  return ''
+}
+function labFeedbackForTrial(i, n) {
+  if (!D.o.length && !Number.isFinite(n))
+    return 'Escreva só o número. Vale usar vírgula ou fração, como 1/2.'
+  const { base, percent, partA, sideA, sideB, scale } = S,
+    x = fmt(n),
+    percentual = () => {
+      if (percent > 100) {
+        if (n === (base * (percent - 100)) / 100)
+          return 'Esses são só os ' + (percent - 100) + '% a mais. Junte os primeiros 100%.'
+        if (n <= base)
+          return '100% já valem ' + base + '. Com ' + percent + '%, o resultado passa disso.'
+        return (
+          'Separe em duas partes. 100% valem ' +
+          base +
+          '. Quanto valem os outros ' +
+          (percent - 100) +
+          '%?'
+        )
+      }
+      if (percent === 100) return '100% é a base inteira. Compare as duas barras.'
+      if (n === percent)
+        return x + ' é a porcentagem. A pergunta é quanto são ' + percent + '% de ' + base + '.'
+      if (n === base - (base * percent) / 100)
+        return x + ' é o que sobra da base sem os ' + percent + '%. A pergunta é sobre eles.'
+      if (n >= base)
+        return percent + '% é só uma parte de ' + base + '. O resultado é menor que ' + base + '.'
+      return '1% de ' + base + ' vale ' + fmt(base / 100) + '. Quanto valem ' + percent + '%?'
+    },
+    ida = (cada, muitos) =>
+      'Com ' +
+      x +
+      ' km por ' +
+      cada +
+      ', ' +
+      partA +
+      ' ' +
+      (partA === 1 ? cada : muitos) +
+      (partA === 1 ? ' daria ' : ' dariam ') +
+      fmt(n * partA) +
+      ' km. O percurso tem ' +
+      base +
+      ' km.',
+    escala = () => {
+      if (scale !== 1 && n === sideA)
+        return x + ' é a medida de antes. Com fator ' + fmt(scale) + ', ela muda.'
+      if (n === sideA + scale)
+        return 'Você somou ' + fmt(scale) + ' ao lado de ' + sideA + '. O fator multiplica o lado.'
+      if (n === sideB * scale && sideA !== sideB)
+        return x + ' é o lado vertical da imagem. A pergunta é sobre o lado horizontal.'
+      if (n === sideA * scale * sideB * scale)
+        return x + ' é a área da imagem. A pergunta é só sobre o lado horizontal.'
+      return (
+        'O lado horizontal mede ' +
+        sideA +
+        '. Multiplique essa medida pelo fator ' +
+        fmt(scale) +
+        '.'
+      )
+    }
+  // Cada frase usa medidas do seu laboratório: só a do laboratório aberto é montada.
+  return {
+    5: percentual,
+    6: percentual,
+    7: () => ida('hora', 'horas'),
+    8: () => ida('litro', 'litros'),
+    9: () =>
+      n === S.cells.length
+        ? x + ' são todas as casas da malha. Conte só as pintadas.'
+        : 'Conte as casas pintadas de uma fileira por vez e some. Mudar uma de lugar não muda o total.',
+    10: escala,
+    11: escala,
+    12: () => {
+      const { x: h, y: k } = S.start,
+        lugar = ('Aqui, x é ' + h + ' e y é ' + k + '.').replaceAll('-', '−')
+      if (h === 0 || k === 0)
+        return 'Quando uma coordenada é zero, o ponto ainda está dentro de um quadrante? ' + lugar
+      const regra = {
+        I: 'No quadrante I, x e y são positivos. ',
+        II: 'No quadrante II, x é negativo e y é positivo. ',
+        III: 'No quadrante III, x e y são negativos. ',
+        IV: 'No quadrante IV, x é positivo e y é negativo. ',
+      }
+      return (regra[ans] || 'O ponto só fica no eixo quando x ou y é zero. ') + lugar
+    },
+    13: () => {
+      const { start, step: passo, position } = S
+      if (position === 1) return 'A posição 1 é o começo da sequência. Nada mudou ainda.'
+      if (n === start + position * passo)
+        return (
+          'Você somou o passo ' +
+          position +
+          ' vezes. A posição 1 já vale ' +
+          start +
+          ', sem nenhuma mudança.'
+        )
+      return (
+        'A posição 1 vale ' +
+        start +
+        '. Cada posição seguinte soma ' +
+        passo +
+        '. Quantas mudanças há até a posição ' +
+        position +
+        '?'
+      )
+    },
+    14: () =>
+      ans === 'par'
+        ? 'Num número par, todas as peças formam dupla. Veja as ' + S.n + ' peças: isso acontece?'
+        : 'Num número ímpar, sobra uma peça sem dupla. Veja as ' + S.n + ' peças: isso acontece?',
+    15: () =>
+      n === S.first + S.second
+        ? 'Você somou ' +
+          S.first +
+          ' + ' +
+          S.second +
+          '. Cada símbolo da primeira lista combina com quantos da segunda?'
+        : 'Fixe um símbolo da primeira lista. Ele combina com ' +
+          S.second +
+          ' da segunda. Repita com cada um dos ' +
+          S.first +
+          '.',
+    16: () => {
+      const { a: p, b: q } = S,
+        soma = p * p + q * q
+      if (n === p + q)
+        return (
+          'Você somou os lados: ' +
+          p +
+          ' + ' +
+          q +
+          ' = ' +
+          x +
+          '. A diagonal vai direto, então é menor que isso.'
+        )
+      if (n === soma)
+        return x + ' é a soma dos quadrados dos lados. Que número, vezes ele mesmo, dá ' + x + '?'
+      if (n > 0 && Math.abs(n - Math.sqrt(soma)) < 0.06)
+        return 'Está bem perto. Use 3 casas decimais.'
+      return (
+        x +
+        ' × ' +
+        x +
+        ' = ' +
+        fmt(n * n) +
+        '. Compare com ' +
+        p +
+        ' × ' +
+        p +
+        ' + ' +
+        q +
+        ' × ' +
+        q +
+        '.'
+      )
+    },
+  }[i]()
+}
 function feedbackForTrial() {
   const { i, j } = D,
     [a, b, c] = D.q.match(/\d+/g)?.map(Number) || [],
     n = number(ans)
   if (D.o.length && !D.lab) return clue()
   if (D.lab) {
-    // Cada frase usa medidas do seu laboratório: só a do laboratório aberto é montada.
-    return {
-      5: () =>
-        'Separe os primeiros 100% e a parte que falta ou sobra. A base atual é ' + S.base + '.',
-      6: () =>
-        'Nesta montagem, 1% vale ' +
-        fmt(S.base / 100) +
-        '. Use essa referência para chegar a ' +
-        S.percent +
-        '%.',
-      7: () =>
-        'Uma hora corresponde a uma de ' +
-        S.partA +
-        ' partes iguais do trajeto. Divida os quilômetros pelo tempo.',
-      8: () =>
-        'Use a distância de ' + S.base + ' km como total e ' + S.partA + ' litros como divisor.',
-      9: () => 'Conte as peças de cada linha uma única vez. Mudar a posição deixa o total igual.',
-      10: () =>
-        'O lado horizontal mede ' +
-        S.sideA +
-        '. Aplique o fator ' +
-        fmt(S.scale) +
-        ' só a esse lado.',
-      11: () =>
-        'O fator ' +
-        fmt(S.scale) +
-        (S.scale < 1 ? ' reduz' : S.scale > 1 ? ' amplia' : ' mantém') +
-        ' o comprimento de ' +
-        S.sideA +
-        ' unidades.',
-      12: () =>
-        S.start?.x === 0 || S.start?.y === 0
-          ? 'Quando uma coordenada é zero, o ponto ainda está dentro de um quadrante?'
-          : 'Confira os sinais de x e y. Comece no quadrante I e siga no sentido anti-horário.',
-      13: () =>
-        'A posição inicial é 1. Até a posição ' +
-        S.position +
-        ' há ' +
-        (S.position - 1) +
-        ' saltos.',
-      14: () => 'Retire os pares completos. Observe se alguma peça fica sozinha.',
-      15: () => 'Cada uma das ' + S.first + ' linhas pode usar todas as ' + S.second + ' colunas.',
-      16: () =>
-        'Some os quadrados e depois extraia a raiz. Arredonde apenas o resultado final para três casas.',
-    }[i]?.()
+    const frase = labFeedbackForTrial(i, n),
+      repetido = lastMistake === id + frase
+    lastMistake = id + frase
+    // O mesmo engano de novo pede o próximo passo, e não a mesma frase.
+    return repetido ? clue() : frase
   }
   if (!Number.isFinite(n) || Math.abs(n) > 1e6) return clue()
   if ((i >= 17 && i <= 20) || (i >= 25 && i <= 28)) {
@@ -1030,14 +1273,12 @@ function learnHint() {
   if (i >= 111 && i <= 114)
     second = 'Comece a fila pela esquerda. Desconte a própria posição da pessoa marcada.'
   if (i >= 158 && i <= 161)
-    second =
-      'Na linha em que o calendário termina, compare a casa final com a segunda-feira dessa linha.'
+    second = 'Veja quantos dias sobram. Ande só esses dias a partir da segunda-feira.'
   if (i === 9 || (i >= 138 && i <= 141))
     second =
       'Uma unidade de área é um quadradinho inteiro. Separe a figura em fileiras e some seus totais.'
   if (i >= 95 && i <= 98)
-    second =
-      'Verifique se o número escolhido, junto com os dois que já estavam na linha, recompõe a soma mágica.'
+    second = 'Veja quanto falta para a primeira linha chegar à soma do quadrado.'
   if (i >= 37 && i <= 40)
     second =
       'O expoente conta os fatores iguais. Partindo de 1, cada multiplicação por 2 dobra o resultado.'

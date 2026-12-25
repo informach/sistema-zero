@@ -876,13 +876,13 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "P(x)=(x−6)(x−4); raízes 6 e 4, com multiplicidade se forem iguais. Soma=10, produto=24.",
+                      "sampleResponse": "P(x) = (x − 6)(x − 4). As raízes são 6 e 4. Soma: 6 + 4 = 10. Produto: 6 × 4 = 24. São os números que aparecem em P(x).",
                       "rubric": [
                         "Apresenta produto equivalente.",
                         "Encontra as raízes.",
                         "Confere coeficientes por expansão ou soma e produto."
                       ],
-                      "explanation": "P(x)=(x−6)(x−4); raízes 6 e 4, com multiplicidade se forem iguais. Soma=10, produto=24."
+                      "explanation": "P(x) = (x − 6)(x − 4). As raízes são 6 e 4. Soma: 6 + 4 = 10. Produto: 6 × 4 = 24. São os números que aparecem em P(x)."
                     },
                     "representationTools": "math-board"
                   }
@@ -1032,13 +1032,13 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "P(x)=(x−2)(x−5); raízes 2 e 5, com multiplicidade se forem iguais. Soma=7, produto=10.",
+                      "sampleResponse": "P(x) = (x − 2)(x − 5). As raízes são 2 e 5. Soma: 2 + 5 = 7. Produto: 2 × 5 = 10. São os números que aparecem em P(x).",
                       "rubric": [
                         "Apresenta produto equivalente.",
                         "Encontra as raízes.",
                         "Confere coeficientes por expansão ou soma e produto."
                       ],
-                      "explanation": "P(x)=(x−2)(x−5); raízes 2 e 5, com multiplicidade se forem iguais. Soma=7, produto=10."
+                      "explanation": "P(x) = (x − 2)(x − 5). As raízes são 2 e 5. Soma: 2 + 5 = 7. Produto: 2 × 5 = 10. São os números que aparecem em P(x)."
                     },
                     "representationTools": "math-board"
                   }
@@ -1188,13 +1188,13 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "P(x)=(x−3)(x−6); raízes 3 e 6, com multiplicidade se forem iguais. Soma=9, produto=18.",
+                      "sampleResponse": "P(x) = (x − 3)(x − 6). As raízes são 3 e 6. Soma: 3 + 6 = 9. Produto: 3 × 6 = 18. São os números que aparecem em P(x).",
                       "rubric": [
                         "Apresenta produto equivalente.",
                         "Encontra as raízes.",
                         "Confere coeficientes por expansão ou soma e produto."
                       ],
-                      "explanation": "P(x)=(x−3)(x−6); raízes 3 e 6, com multiplicidade se forem iguais. Soma=9, produto=18."
+                      "explanation": "P(x) = (x − 3)(x − 6). As raízes são 3 e 6. Soma: 3 + 6 = 9. Produto: 3 × 6 = 18. São os números que aparecem em P(x)."
                     },
                     "representationTools": "math-board"
                   }
@@ -1344,13 +1344,13 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "P(x)=(x−4)(x−3); raízes 4 e 3, com multiplicidade se forem iguais. Soma=7, produto=12.",
+                      "sampleResponse": "P(x) = (x − 4)(x − 3). As raízes são 4 e 3. Soma: 4 + 3 = 7. Produto: 4 × 3 = 12. São os números que aparecem em P(x).",
                       "rubric": [
                         "Apresenta produto equivalente.",
                         "Encontra as raízes.",
                         "Confere coeficientes por expansão ou soma e produto."
                       ],
-                      "explanation": "P(x)=(x−4)(x−3); raízes 4 e 3, com multiplicidade se forem iguais. Soma=7, produto=12."
+                      "explanation": "P(x) = (x − 4)(x − 3). As raízes são 4 e 3. Soma: 4 + 3 = 7. Produto: 4 × 3 = 12. São os números que aparecem em P(x)."
                     },
                     "representationTools": "math-board"
                   }

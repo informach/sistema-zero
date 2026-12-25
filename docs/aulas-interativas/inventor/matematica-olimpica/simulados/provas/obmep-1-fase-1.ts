@@ -341,7 +341,7 @@ export const OBMEP_1_FASE_1: ProvaDoInventor = {
         desenho: 'in-cartas',
         titulo: 'As cartas na mesa',
         descricao:
-          'Fileira de cartas com a face para cima e algumas viradas; em cada jogada viram-se 2.',
+          'Fileira de cartas, todas com a face para cima, e reticências. O aviso diz: em cada jogada, virar 2 cartas.',
         valores: {},
       },
       alternativas: ['0', '10', '13', '24', '12'],

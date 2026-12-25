@@ -412,7 +412,7 @@ const data = [
       rubric: ['Identifica o bloco de três.', 'Relaciona resto e posição corretamente.'],
       q: 'Repete-se estrela, círculo, quadrado. Qual símbolo ocupa a posição 56? Explique.',
       o: [],
-      e: 'círculo; use o resto da posição na divisão por três, com resto zero indicando o terceiro símbolo.',
+      e: 'Círculo. 56 dividido por 3 deixa resto 2. O 2º símbolo do bloco é o círculo.',
       hint: 'Marque o bloco declarado e relacione a posição ao lugar dentro dele.',
       limit: 4000,
     },
@@ -424,7 +424,7 @@ const data = [
       rubric: ['Identifica o bloco de três.', 'Relaciona resto e posição corretamente.'],
       q: 'Repete-se estrela, círculo, quadrado. Qual símbolo ocupa a posição 57? Explique.',
       o: [],
-      e: 'quadrado; use o resto da posição na divisão por três, com resto zero indicando o terceiro símbolo.',
+      e: 'Quadrado. 57 dividido por 3 não deixa resto. Então é o último símbolo do bloco: o quadrado.',
       hint: 'Marque o bloco declarado e relacione a posição ao lugar dentro dele.',
       limit: 4000,
     },
@@ -436,7 +436,7 @@ const data = [
       rubric: ['Identifica o bloco de três.', 'Relaciona resto e posição corretamente.'],
       q: 'Repete-se estrela, círculo, quadrado. Qual símbolo ocupa a posição 58? Explique.',
       o: [],
-      e: 'estrela; use o resto da posição na divisão por três, com resto zero indicando o terceiro símbolo.',
+      e: 'Estrela. 58 dividido por 3 deixa resto 1. O 1º símbolo do bloco é a estrela.',
       hint: 'Marque o bloco declarado e relacione a posição ao lugar dentro dele.',
       limit: 4000,
     },
@@ -448,7 +448,7 @@ const data = [
       rubric: ['Identifica o bloco de três.', 'Relaciona resto e posição corretamente.'],
       q: 'Repete-se estrela, círculo, quadrado. Qual símbolo ocupa a posição 59? Explique.',
       o: [],
-      e: 'círculo; use o resto da posição na divisão por três, com resto zero indicando o terceiro símbolo.',
+      e: 'Círculo. 59 dividido por 3 deixa resto 2. O 2º símbolo do bloco é o círculo.',
       hint: 'Marque o bloco declarado e relacione a posição ao lugar dentro dele.',
       limit: 4000,
     },
@@ -2223,6 +2223,8 @@ function msg(s, p = 0) {
   f.hidden = s === D.q
   f.textContent = f.hidden ? '' : s
   f.className = p === 2 ? 'good' : ''
+  if (f.hidden) delete f.dataset.resposta
+  else f.dataset.resposta = p === 2 ? 'certa' : p === 3 ? 'dica' : 'quase'
   updateSpeech()
 }
 function repeatQ() {
@@ -2301,7 +2303,7 @@ function enter(k, reset = false) {
   if (!draft) delete S.reviewed
   ans = draft?.ans ?? ''
   win = false
-  review = !!draft?.review && openQ()
+  review = !!draft?.review && openQ() && !itemAtual()
   book.last[game] = { id }
   book.recent = [game]
   save()
@@ -2447,23 +2449,34 @@ function draw() {
   get('instruction').textContent = win
     ? detail
     : review
-      ? 'Revise sua explicação.'
+      ? ans === 'Expliquei em voz alta'
+        ? 'Compare com o que você falou'
+        : String(ans).trim()
+          ? 'Compare com a sua explicação'
+          : 'Veja uma resposta possível'
       : D.label ||
         {
           ordering: 'Toque nos passos em ordem. Toque de novo para retirar.',
           pieces: 'Use todas as peças. Confira as duas camadas.',
-          justification: 'Justifique sua conclusão.',
+          justification: openQ() ? perguntaAtual() : '',
         }[D.kind] ||
         (options.length ? 'Escolha sua resposta.' : 'Qual é sua resposta?')
+  const item = itemAtual()
+  if (!win && S.feitas && openQ())
+    get('instruction').innerHTML = feitosAcima() + esc(get('instruction').textContent)
   get('answer').innerHTML = win
-    ? '<strong class="ok">✓ ' +
-      esc(openQ() ? 'Revisão registrada' : ans || 'Montagem conferida') +
-      '</strong>'
+    ? (openQ() && listaFeitos()) ||
+      '<strong class="ok">✓ ' +
+        esc(openQ() ? 'Revisão registrada' : ans || 'Montagem conferida') +
+        '</strong>'
     : openQ()
-      ? '<textarea id="written" placeholder="Minha ideia…" aria-label="Minha explicação" oninput="ans=this.value;save()">' +
-        esc(ans) +
-        '</textarea>' +
-        (review ? sample() : '')
+      ? item
+        ? campoItem(item)
+        : (review && !String(ans).trim()
+            ? ''
+            : '<textarea id="written" placeholder="Minha ideia…" aria-label="Minha explicação" oninput="ans=this.value;save()">' +
+              esc(ans) +
+              '</textarea>') + (review ? sample() : '')
       : options.length
         ? options
             .map(
@@ -2485,7 +2498,10 @@ function draw() {
   get('play').classList.toggle('reviewMode', review && !win)
   get('play').classList.toggle('assembling', D.kind === 'pieces')
   get('tray').innerHTML = '<button class="purple" onclick="diary()">✎ Diário de testes</button>'
-  get('answer').classList.toggle('long', !win && options.some((x) => x.length > 17))
+  get('answer').classList.toggle(
+    'long',
+    !win && (item?.o || options).some((x) => x.length > (item?.o?.length === 3 ? 6 : 17)),
+  )
   enhance()
   enrich()
   addLiveTools()
@@ -2502,7 +2518,7 @@ function draw() {
       : 'Continuar →'
     : review
       ? 'Revisei'
-      : openQ()
+      : openQ() && !item
         ? 'Comparar'
         : 'Conferir'
   get('check').setAttribute('aria-label', get('check').textContent.replace(' →', ''))
@@ -2543,24 +2559,29 @@ function verify() {
   if (win) return proceed()
   if (ready) return msg(ready)
   if (openQ()) {
-    if (!String(ans).trim()) {
-      get('answer').scrollIntoView({ block: 'nearest' })
-      return msg('Escreva sua ideia ou escolha “Expliquei em voz alta”.')
-    }
-    if (review && !S.reviewed?.length) {
+    const item = !review && itemAtual()
+    if (item) return conferirItem(item)
+    // Aqui a explicação é opcional: a resposta curta já foi conferida.
+    const texto = String(ans).trim()
+    if (review && texto && !S.reviewed?.length) {
       get('answer').querySelector('.self input')?.focus()
       return msg('Marque o que sua explicação já inclui ou volte para completar sua ideia.')
     }
     if (!review) {
-      S.firstTry ??= String(ans)
+      if (texto) S.firstTry ??= texto
       review = true
       save()
       draw()
-      msg('Compare sua ideia com os critérios. Você pode ajustá-la.')
+      msg(
+        texto
+          ? 'Compare a sua explicação com a resposta possível.'
+          : 'Leia a resposta possível. Se quiser, escreva a sua.',
+        3,
+      )
       get('answer').scrollIntoView({ block: 'start' })
       return
     }
-    detail = S.labFeedback = 'Autoavaliação registrada. ' + D.e
+    detail = S.labFeedback = D.e
   } else if (D.kind === 'numeric') {
     if (!String(ans).trim()) {
       get('answer').scrollIntoView({ block: 'nearest' })
@@ -2588,7 +2609,8 @@ function verify() {
     D.kind === 'pieces'
       ? pieces.map((_, j) => S.ar.flatMap((v, i) => (v === j + 1 ? [i] : [])))
       : []
-  const answer = D.kind === 'numeric' ? normalizedAnswer() : String(ans).trim()
+  const answer =
+    D.kind === 'numeric' ? normalizedAnswer() : openQ() ? textoEnviado() : String(ans).trim()
   get('play').inert = true
   get('check').textContent = 'Conferindo…'
   send({ type: 'submit', id, answer, pieces: placement, helped: !!book.aid?.[id] })

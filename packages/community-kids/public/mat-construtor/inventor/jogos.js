@@ -47,14 +47,18 @@ function perimeter(a, b) {
     ),
   )
 }
-function calendar(a, v) {
-  tip = 'Cada semana completa termina no mesmo dia da semana em que começou, sete dias depois.'
-  const days = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom']
+// Só as duas primeiras semanas aparecem: com a data pedida no desenho, bastaria ler a coluna.
+function calendar(v) {
+  const days = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom'],
+    first = D.q.startsWith('Hoje é terça') ? 1 : 0,
+    last = 13 - first
+  v = Math.min(v, last)
   return panel(
-    'Partida na segunda · dia 0',
+    'As duas primeiras semanas · hoje é o dia 0',
     '<div class="cal">' +
       days.map((x) => '<b>' + x + '</b>').join('') +
-      range(a + 1)
+      '<span></span>'.repeat(first) +
+      range(last + 1)
         .map((k) =>
           btn(
             k,
@@ -67,8 +71,8 @@ function calendar(a, v) {
       '</div>',
     flex(
       btn('− 7 dias', 'edit({v:' + (v - 7) + '})', false, v < 7 ? 'disabled' : '') +
-        big(days[v % 7] + ' · ' + v) +
-        btn('+ 7 dias', 'edit({v:' + (v + 7) + '})', false, v + 7 > a ? 'disabled' : ''),
+        big(days[(first + v) % 7] + ' · dia ' + v) +
+        btn('+ 7 dias', 'edit({v:' + (v + 7) + '})', false, v + 7 > last ? 'disabled' : ''),
     ),
   )
 }
@@ -208,8 +212,7 @@ function judge(j) {
   }
 }
 function wrong() {
-  if (!options.length && !Number.isFinite(number(ans)))
-    return 'Use um número ou uma fração com denominador diferente de zero.'
+  if (!options.length && !Number.isFinite(number(ans))) return onlyNumber()
   const specific = D.fb?.[options.indexOf(ans)]
   if (specific) return specific
   const n = number(ans),
@@ -270,7 +273,7 @@ function enhance() {
   }
 }
 function equivalent(x, y) {
-  const raw = String(x).trim().replace(',', '.')
+  const raw = plain(x).replace(',', '.')
   if (!Number.isFinite(number(raw)) || raw.length > 40) return false
   if (raw.includes('/') && !raw.includes('.')) {
     const [a, b] = raw.split('/').map(BigInt)
@@ -291,7 +294,7 @@ function weighted(w, k = 'pa') {
           n,
           "mark('" + k + "'," + j + ')',
           S[k]?.includes(j),
-          'aria-label="Trecho ' + (j + 1) + ', peso ' + n + '" style="flex:' + n + '"',
+          'aria-label="Trecho ' + (j + 1) + ', tamanho ' + n + '" style="flex:' + n + '"',
         ),
       )
       .join('') +

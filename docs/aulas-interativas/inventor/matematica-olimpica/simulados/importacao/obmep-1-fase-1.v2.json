@@ -1268,7 +1268,7 @@
                     "figure": {
                       "kind": "explorador",
                       "title": "As cartas na mesa",
-                      "description": "Fileira de cartas com a face para cima e algumas viradas; em cada jogada viram-se 2.",
+                      "description": "Fileira de cartas, todas com a face para cima, e reticências. O aviso diz: em cada jogada, virar 2 cartas.",
                       "desenho": "in-cartas",
                       "valores": {}
                     }

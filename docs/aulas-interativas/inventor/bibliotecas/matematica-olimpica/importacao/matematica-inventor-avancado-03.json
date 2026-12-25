@@ -1489,24 +1489,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "As medidas são 4, 6 e 11. Acrescenta-se 104. Qual medida de centro, média ou mediana, muda mais? Mostre os cálculos e explique.",
+                    "prompt": "Os pontos de três partidas foram 4, 6 e 11. Na partida seguinte, foram 103. Quanto a média aumentou?",
                     "hints": [
-                      "Leia categorias, unidade e escala antes de comparar números.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Ache a média das três primeiras partidas: some e divida por 3.",
+                      "Agora some também o 103 e divida por 4. Quanto a média mudou?"
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "Média inicial=7.0; final=31.25. Mediana inicial=6; final=8.5. A média muda 24,25; a mediana muda 2,5. O valor extremo pesa mais na média.",
-                      "rubric": [
-                        "Calcula os centros antes e depois.",
-                        "Compara mudanças absolutas.",
-                        "Relaciona o efeito ao valor extremo."
+                      "value": 24,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 31,
+                          "feedback": "31 é a nova média. Quanto ela aumentou desde a primeira?"
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "7 é a média das três primeiras partidas."
+                        },
+                        {
+                          "value": 2.5,
+                          "feedback": "2,5 é quanto a mediana subiu. A pergunta é da média."
+                        },
+                        {
+                          "value": 96,
+                          "feedback": "96 é a distância do 103 até a primeira média. O 103 ainda se reparte entre as 4 partidas."
+                        }
                       ],
-                      "explanation": "Média inicial=7.0; final=31.25. Mediana inicial=6; final=8.5. A média muda 24,25; a mediana muda 2,5. O valor extremo pesa mais na média."
+                      "explanation": "Antes: 4 + 6 + 11 = 21 e 21 ÷ 3 = 7. Depois: 21 + 103 = 124 e 124 ÷ 4 = 31. A média aumentou 31 − 7 = 24. O valor do meio, a mediana, foi de 6 para 8,5: subiu só 2,5."
                     },
                     "representationTools": "math-board"
                   }
@@ -1645,24 +1659,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "As medidas são 5, 7 e 12. Acrescenta-se 105. Qual medida de centro, média ou mediana, muda mais? Mostre os cálculos e explique.",
+                    "prompt": "Os pontos de três partidas foram 5, 7 e 12. Na partida seguinte, foram 88. Quanto a média aumentou?",
                     "hints": [
-                      "Leia categorias, unidade e escala antes de comparar números.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Ache a média das três primeiras partidas: some e divida por 3.",
+                      "Agora some também o 88 e divida por 4. Quanto a média mudou?"
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "Média inicial=8.0; final=32.25. Mediana inicial=7; final=9.5. A média muda 24,25; a mediana muda 2,5. O valor extremo pesa mais na média.",
-                      "rubric": [
-                        "Calcula os centros antes e depois.",
-                        "Compara mudanças absolutas.",
-                        "Relaciona o efeito ao valor extremo."
+                      "value": 20,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 28,
+                          "feedback": "28 é a nova média. Quanto ela aumentou desde a primeira?"
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "8 é a média das três primeiras partidas."
+                        },
+                        {
+                          "value": 2.5,
+                          "feedback": "2,5 é quanto a mediana subiu. A pergunta é da média."
+                        },
+                        {
+                          "value": 80,
+                          "feedback": "80 é a distância do 88 até a primeira média. O 88 ainda se reparte entre as 4 partidas."
+                        }
                       ],
-                      "explanation": "Média inicial=8.0; final=32.25. Mediana inicial=7; final=9.5. A média muda 24,25; a mediana muda 2,5. O valor extremo pesa mais na média."
+                      "explanation": "Antes: 5 + 7 + 12 = 24 e 24 ÷ 3 = 8. Depois: 24 + 88 = 112 e 112 ÷ 4 = 28. A média aumentou 28 − 8 = 20. O valor do meio, a mediana, foi de 7 para 9,5: subiu só 2,5."
                     },
                     "representationTools": "math-board"
                   }
@@ -1801,24 +1829,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "As medidas são 6, 8 e 13. Acrescenta-se 106. Qual medida de centro, média ou mediana, muda mais? Mostre os cálculos e explique.",
+                    "prompt": "Os pontos de três partidas foram 6, 8 e 13. Na partida seguinte, foram 69. Quanto a média aumentou?",
                     "hints": [
-                      "Leia categorias, unidade e escala antes de comparar números.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Ache a média das três primeiras partidas: some e divida por 3.",
+                      "Agora some também o 69 e divida por 4. Quanto a média mudou?"
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "Média inicial=9.0; final=33.25. Mediana inicial=8; final=10.5. A média muda 24,25; a mediana muda 2,5. O valor extremo pesa mais na média.",
-                      "rubric": [
-                        "Calcula os centros antes e depois.",
-                        "Compara mudanças absolutas.",
-                        "Relaciona o efeito ao valor extremo."
+                      "value": 15,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 24,
+                          "feedback": "24 é a nova média. Quanto ela aumentou desde a primeira?"
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "9 é a média das três primeiras partidas."
+                        },
+                        {
+                          "value": 2.5,
+                          "feedback": "2,5 é quanto a mediana subiu. A pergunta é da média."
+                        },
+                        {
+                          "value": 60,
+                          "feedback": "60 é a distância do 69 até a primeira média. O 69 ainda se reparte entre as 4 partidas."
+                        }
                       ],
-                      "explanation": "Média inicial=9.0; final=33.25. Mediana inicial=8; final=10.5. A média muda 24,25; a mediana muda 2,5. O valor extremo pesa mais na média."
+                      "explanation": "Antes: 6 + 8 + 13 = 27 e 27 ÷ 3 = 9. Depois: 27 + 69 = 96 e 96 ÷ 4 = 24. A média aumentou 24 − 9 = 15. O valor do meio, a mediana, foi de 8 para 10,5: subiu só 2,5."
                     },
                     "representationTools": "math-board"
                   }
@@ -3673,24 +3715,34 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma coleção tem o triplo de outra. Ao transferir 4 peças da maior para a menor, elas ficam iguais. Quantas havia em cada uma? Justifique.",
+                    "prompt": "Uma coleção tem o triplo de peças da outra. Se 4 peças passam da maior para a menor, as duas ficam iguais. Quantas peças havia na coleção menor?",
                     "hints": [
-                      "Mostre o que os dois lados representam e preserve a equivalência.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "A maior tem 3 partes iguais e a menor tem 1. Quantas partes de diferença?",
+                      "Quando 4 peças mudam de lado, a diferença entre as coleções cai quanto?"
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "Na menor havia 4; na maior, 12. Se a menor é x, 3x−4=x+4, então x=4.",
-                      "rubric": [
-                        "Representa a razão inicial.",
-                        "Considera perda e ganho na transferência.",
-                        "Confere os dois totais finais."
+                      "value": 4,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 12,
+                          "feedback": "12 é a coleção maior. A pergunta quer a menor."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "8 é quanto cada uma tem depois da passagem. Quantas a menor tinha antes?"
+                        },
+                        {
+                          "value": 16,
+                          "feedback": "16 são as duas coleções juntas."
+                        }
                       ],
-                      "explanation": "Na menor havia 4; na maior, 12. Se a menor é x, 3x−4=x+4, então x=4."
+                      "explanation": "Passar 4 peças tira 4 da maior e põe 4 na menor: a diferença era de 8. A maior tem 3 partes e a menor tem 1. A diferença são 2 partes, então cada parte vale 4. Confira: 4 e 12 viram 8 e 8."
                     },
                     "representationTools": "math-board"
                   }
@@ -3829,24 +3881,34 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma coleção tem o triplo de outra. Ao transferir 5 peças da maior para a menor, elas ficam iguais. Quantas havia em cada uma? Justifique.",
+                    "prompt": "Uma coleção tem o triplo de peças da outra. Se 5 peças passam da maior para a menor, as duas ficam iguais. Quantas peças havia na coleção menor?",
                     "hints": [
-                      "Mostre o que os dois lados representam e preserve a equivalência.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "A maior tem 3 partes iguais e a menor tem 1. Quantas partes de diferença?",
+                      "Quando 5 peças mudam de lado, a diferença entre as coleções cai quanto?"
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "Na menor havia 5; na maior, 15. Se a menor é x, 3x−5=x+5, então x=5.",
-                      "rubric": [
-                        "Representa a razão inicial.",
-                        "Considera perda e ganho na transferência.",
-                        "Confere os dois totais finais."
+                      "value": 5,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 15,
+                          "feedback": "15 é a coleção maior. A pergunta quer a menor."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "10 é quanto cada uma tem depois da passagem. Quantas a menor tinha antes?"
+                        },
+                        {
+                          "value": 20,
+                          "feedback": "20 são as duas coleções juntas."
+                        }
                       ],
-                      "explanation": "Na menor havia 5; na maior, 15. Se a menor é x, 3x−5=x+5, então x=5."
+                      "explanation": "Passar 5 peças tira 5 da maior e põe 5 na menor: a diferença era de 10. A maior tem 3 partes e a menor tem 1. A diferença são 2 partes, então cada parte vale 5. Confira: 5 e 15 viram 10 e 10."
                     },
                     "representationTools": "math-board"
                   }
@@ -3985,24 +4047,34 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma coleção tem o triplo de outra. Ao transferir 6 peças da maior para a menor, elas ficam iguais. Quantas havia em cada uma? Justifique.",
+                    "prompt": "Uma coleção tem o triplo de peças da outra. Se 6 peças passam da maior para a menor, as duas ficam iguais. Quantas peças havia na coleção menor?",
                     "hints": [
-                      "Mostre o que os dois lados representam e preserve a equivalência.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "A maior tem 3 partes iguais e a menor tem 1. Quantas partes de diferença?",
+                      "Quando 6 peças mudam de lado, a diferença entre as coleções cai quanto?"
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "Na menor havia 6; na maior, 18. Se a menor é x, 3x−6=x+6, então x=6.",
-                      "rubric": [
-                        "Representa a razão inicial.",
-                        "Considera perda e ganho na transferência.",
-                        "Confere os dois totais finais."
+                      "value": 6,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 18,
+                          "feedback": "18 é a coleção maior. A pergunta quer a menor."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "12 é quanto cada uma tem depois da passagem. Quantas a menor tinha antes?"
+                        },
+                        {
+                          "value": 24,
+                          "feedback": "24 são as duas coleções juntas."
+                        }
                       ],
-                      "explanation": "Na menor havia 6; na maior, 18. Se a menor é x, 3x−6=x+6, então x=6."
+                      "explanation": "Passar 6 peças tira 6 da maior e põe 6 na menor: a diferença era de 12. A maior tem 3 partes e a menor tem 1. A diferença são 2 partes, então cada parte vale 6. Confira: 6 e 18 viram 12 e 12."
                     },
                     "representationTools": "math-board"
                   }
@@ -4141,24 +4213,34 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma coleção tem o triplo de outra. Ao transferir 2 peças da maior para a menor, elas ficam iguais. Quantas havia em cada uma? Justifique.",
+                    "prompt": "Uma coleção tem o triplo de peças da outra. Se 2 peças passam da maior para a menor, as duas ficam iguais. Quantas peças havia na coleção menor?",
                     "hints": [
-                      "Mostre o que os dois lados representam e preserve a equivalência.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "A maior tem 3 partes iguais e a menor tem 1. Quantas partes de diferença?",
+                      "Quando 2 peças mudam de lado, a diferença entre as coleções cai quanto?"
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "Na menor havia 2; na maior, 6. Se a menor é x, 3x−2=x+2, então x=2.",
-                      "rubric": [
-                        "Representa a razão inicial.",
-                        "Considera perda e ganho na transferência.",
-                        "Confere os dois totais finais."
+                      "value": 2,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "6 é a coleção maior. A pergunta quer a menor."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "4 é quanto cada uma tem depois da passagem. Quantas a menor tinha antes?"
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "8 são as duas coleções juntas."
+                        }
                       ],
-                      "explanation": "Na menor havia 2; na maior, 6. Se a menor é x, 3x−2=x+2, então x=2."
+                      "explanation": "Passar 2 peças tira 2 da maior e põe 2 na menor: a diferença era de 4. A maior tem 3 partes e a menor tem 1. A diferença são 2 partes, então cada parte vale 2. Confira: 2 e 6 viram 4 e 4."
                     },
                     "representationTools": "math-board"
                   }
@@ -4297,24 +4379,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma pessoa é a quinta da esquerda e a sétima da direita na mesma fila. Quantas pessoas há? Explique por que não se somam simplesmente as duas posições.",
+                    "prompt": "Na fila, Dedé é o quinto contando da esquerda e o sétimo contando da direita. Quantas pessoas há na fila?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Quantas pessoas estão antes de Dedé? E depois?",
+                      "Dedé entrou nas duas contagens. Quantas vezes deve entrar no total?"
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "Há 11: 5+7−1. A pessoa foi contada nas duas posições, então deve ser retirada uma contagem.",
-                      "rubric": [
-                        "Interpreta as duas posições.",
-                        "Retira a dupla contagem.",
-                        "Confere com uma representação."
+                      "value": 11,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 12,
+                          "feedback": "5 + 7 conta Dedé duas vezes: uma de cada lado."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "Dedé também está na fila. Você contou só as outras pessoas."
+                        }
                       ],
-                      "explanation": "Há 11: 5+7−1. A pessoa foi contada nas duas posições, então deve ser retirada uma contagem."
+                      "explanation": "À esquerda de Dedé há 4 pessoas. À direita há 6. Com Dedé, são 4 + 1 + 6 = 11. Somar 5 + 7 conta Dedé duas vezes."
                     },
                     "representationTools": "math-board"
                   }
@@ -5233,24 +5321,34 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Em um grupo de 21, 11 usam A, 11 usam B e 3 usam ambos. Quantas não usam nenhum? Mostre uma divisão em regiões que confira o total.",
+                    "prompt": "Em um grupo de 21 pessoas, 11 fazem a oficina A, 11 fazem a oficina B e 3 fazem as duas. Quantas não fazem nenhuma?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "As 3 pessoas que fazem as duas estão dentro das 11 e também das 11.",
+                      "Quantas fazem só A? Quantas fazem só B? Junte as que fazem as duas."
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "União: 19. Nenhum: 2. Só A=8; só B=8; ambos=3; nenhum=2.",
-                      "rubric": [
-                        "Conta a interseção uma vez.",
-                        "Determina o complemento.",
-                        "Confere regiões disjuntas e total."
+                      "value": 2,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 19,
+                          "feedback": "19 é quem faz pelo menos uma oficina. A pergunta quer quem não faz nenhuma."
+                        },
+                        {
+                          "value": 22,
+                          "feedback": "22 conta duas vezes as 3 pessoas que fazem as duas."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "3 é quem faz as duas oficinas."
+                        }
                       ],
-                      "explanation": "União: 19. Nenhum: 2. Só A=8; só B=8; ambos=3; nenhum=2."
+                      "explanation": "Só A: 11 − 3 = 8. Só B: 11 − 3 = 8. As duas: 3. Juntas, 8 + 8 + 3 = 19 pessoas. Sobram 21 − 19 = 2."
                     },
                     "representationTools": "math-board"
                   }
@@ -5389,24 +5487,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Em um grupo de 23, 12 usam A, 12 usam B e 3 usam ambos. Quantas não usam nenhum? Mostre uma divisão em regiões que confira o total.",
+                    "prompt": "Em um grupo de 26 pessoas, 12 fazem a oficina A, 12 fazem a oficina B e 3 fazem as duas. Quantas não fazem nenhuma?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "As 3 pessoas que fazem as duas estão dentro das 12 e também das 12.",
+                      "Quantas fazem só A? Quantas fazem só B? Junte as que fazem as duas."
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "União: 21. Nenhum: 2. Só A=9; só B=9; ambos=3; nenhum=2.",
-                      "rubric": [
-                        "Conta a interseção uma vez.",
-                        "Determina o complemento.",
-                        "Confere regiões disjuntas e total."
+                      "value": 5,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 21,
+                          "feedback": "21 é quem faz pelo menos uma oficina. A pergunta quer quem não faz nenhuma."
+                        },
+                        {
+                          "value": 2,
+                          "feedback": "Você tirou duas vezes as 3 pessoas que fazem as duas."
+                        },
+                        {
+                          "value": 24,
+                          "feedback": "24 conta duas vezes as 3 pessoas que fazem as duas."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "3 é quem faz as duas oficinas."
+                        }
                       ],
-                      "explanation": "União: 21. Nenhum: 2. Só A=9; só B=9; ambos=3; nenhum=2."
+                      "explanation": "Só A: 12 − 3 = 9. Só B: 12 − 3 = 9. As duas: 3. Juntas, 9 + 9 + 3 = 21 pessoas. Sobram 26 − 21 = 5."
                     },
                     "representationTools": "math-board"
                   }

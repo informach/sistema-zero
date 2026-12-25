@@ -4,7 +4,7 @@ function tool() {
   if (kind === 'ordering') {
     const r = S.seq || []
     return panel(
-      'Monte o método',
+      'Ponha os passos em ordem',
       '<div class="ord">' +
         D.order
           .map(({ label }, k) =>
@@ -53,7 +53,12 @@ function enumerate(list, title, lab = false) {
     initials = [...new Set(list.map((x) => x[0]))],
     subset = list.length > 20 ? list.filter((x) => x[0] === initials[S.prefix || 0]) : list
   if (lab && marked.length !== list.length)
-    ready = 'Marque todos os casos distintos. Confira também os outros grupos.'
+    ready = marked.length
+      ? 'Você marcou ' +
+        marked.length +
+        '. Ainda faltam casos no quadro.' +
+        (list.length > 20 ? ' Veja também os outros grupos.' : '')
+      : 'Antes de conferir, marque no quadro cada caso que você contou.'
   return panel(
     title,
     (list.length > 20
@@ -631,6 +636,9 @@ function logic(i, j) {
       [0, 6, 1, 9876, 5, 0, 0, 720][j],
       [0, 4, 5, 5, 5, 0, 0, 6][j],
       [0, 'collatz', 'affine', 'digit-sum', 'subtract', 0, 0, 'clock'][j],
+      2,
+      1,
+      { 3: 'Pare quando sobrar um algarismo.', 4: 'Pare no primeiro número menor que zero.' }[j],
     )
   }
   if ((i === 22 && j === 2) || (i === 23 && j === 2)) {
@@ -701,6 +709,32 @@ function logic(i, j) {
     )
   }
 
+  const negada = {
+    19.5: ['Todos entregaram', 'Aluno', 'entregou', 'não entregou', 'every'],
+    19.6: ['Algum número é par', 'Número', 'par', 'ímpar', 'some'],
+    22.1: ['Algum aluno resolveu os dois', 'Aluno', 'resolveu os dois', 'não resolveu', 'some'],
+    23.1: ['Todo livro tem capa azul', 'Livro', 'capa azul', 'outra cor', 'every'],
+  }[i + '.' + j]
+  if (negada) {
+    const [phrase, name, yes, no, how] = negada,
+      on = S.pa || (how === 'every' ? [0, 1, 2, 3] : [0])
+    return panel(
+      'Toque para mudar cada caso',
+      flex(
+        group(4, (k) =>
+          btn(
+            name + ' ' + (k + 1) + ' · ' + (on.includes(k) ? yes : no),
+            'edit({pa:' +
+              JSON.stringify(on.includes(k) ? on.filter((x) => x !== k) : [...on, k]) +
+              '})',
+            on.includes(k),
+          ),
+        ),
+      ) +
+        readout('“' + phrase + '”', range(4)[how]((k) => on.includes(k)) ? 'Verdadeira' : 'Falsa'),
+      'Quando essa frase fica falsa?',
+    )
+  }
   const labels =
     i === 19 && j === 1
       ? ['Ana', 'Bia']
@@ -740,7 +774,7 @@ function logic(i, j) {
     i === 81 ? '' : prompts[game],
   )
 }
-function machine(start, steps, rule, m = 2, b = 1) {
+function machine(start, steps, rule, m = 2, b = 1, goal = 'Dê ' + steps + ' passos') {
   const v = S.v || 0,
     a = [start]
   for (let k = 0; k < v; k++) {
@@ -771,7 +805,7 @@ function machine(start, steps, rule, m = 2, b = 1) {
         rule === 'clock' ? Math.floor(x / 60) + 'h' + String(x % 60).padStart(2, '0') : x,
       ),
     ),
-    step('v', 'Passo', v, 0, steps) + readout('Meta', steps + ' passos'),
+    step('v', 'Passo', v, 0, steps) + '<div class="readout">' + goal + '</div>',
   )
 }
 
@@ -807,25 +841,36 @@ function changeModel(base, r, t, reverse = false) {
   )
 }
 function ratePair(A, B, C, E, mode = 0) {
-  const [a, b, c, e] = [A, B, C, E].map((x, k) => S['p' + k] ?? x),
+  const single = C == null,
+    values = single ? [A, B] : [A, B, C, E],
+    [a, b, c = 0, e = 0] = values.map((x, k) => S['p' + k] ?? x),
     f = (x, y) => (mode ? (y ? (x / y) * (mode === 2 ? 100 : 1) : 0) : (x * y) / 100),
     u = f(a, b),
     v = f(c, e),
     m = Math.max(1, u, v)
   return panel(
-    mode === 1
-      ? 'Compare por unidade'
-      : mode === 2
-        ? 'Compare as porcentagens'
-        : 'Compare as partes',
-    maskedBar('A', u, m, teal, mode === 2 ? '%' : '', false) +
-      maskedBar('B', v, m, pink, mode === 2 ? '%' : ''),
+    single
+      ? 'Teste a porcentagem do valor'
+      : mode === 1
+        ? 'Compare por unidade'
+        : mode === 2
+          ? 'Compare as porcentagens'
+          : 'Compare as partes',
+    single
+      ? info('Valor inteiro', fmt(a), Math.max(a, u, 1), blue) +
+          maskedBar('Parte', u, Math.max(a, u, 1), teal)
+      : maskedBar('A', u, m, teal, mode === 2 ? '%' : '', false) +
+          maskedBar('B', v, m, pink, mode === 2 ? '%' : ''),
     flex(
-      [A, B, C, E]
+      values
         .map((v, k) =>
           num(
             'p' + k,
-            (mode ? ['A', 'Por', 'B', 'Por'] : ['Base A', '% A', 'Base B', '% B'])[k],
+            (single
+              ? ['Valor', 'Porcentagem']
+              : mode
+                ? ['A', 'Por', 'B', 'Por']
+                : ['Base A', '% A', 'Base B', '% B'])[k],
             S['p' + k] ?? v,
             mode && k % 2 ? 0.01 : 0,
             1000000,
@@ -861,11 +906,11 @@ function rates(i, j, n) {
   if (i === 30)
     return ratePair(
       ...[
-        [480, 35, 480, 10],
+        [480, 35],
         [10, 40, 8, 25, 2],
-        [20000, 150, 20000, 100],
+        [20000, 150],
         [100, 80, 100, 90],
-        [250, 18, 250, 100],
+        [250, 18],
         [2000, 5, 5000, 3],
         [40, 100, 100, 100],
         [100, 60, 60, 25],
@@ -1238,7 +1283,7 @@ function solid(w, d, h) {
     toggleRow('face', ['Bloco', 'Base', 'Espaço'], v),
   )
 }
-function projection(p, q) {
+function projection(p, q, left = false) {
   const d = Math.min(320 / (p + q), 137 / Math.sqrt(p * q)),
     a = 200 - (d * (p + q)) / 2,
     b = a + d * p,
@@ -1251,7 +1296,7 @@ function projection(p, q) {
       line(b, 160, b, y, pink) +
       txt((a + b) / 2, 181, p) +
       txt((b + c) / 2, 181, q) +
-      txt(b + 11, (160 + y) / 2, 'h'),
+      (left ? txt((a + b) / 2 - 15, (160 + y) / 2, '?') : txt(b + 11, (160 + y) / 2, 'h')),
   )
 }
 
@@ -1384,17 +1429,18 @@ function lab(i) {
   }
   if (i === 71) {
     const m = S.modulus,
-      t = S.v || 0
+      t = S.v || 0,
+      aqui = t === S.count && !win ? -1 : (S.n + S.step * t) % m
     return panel(
-      'Comece em ' + S.n + ' · dê ' + S.count + ' saltos de ' + S.step,
+      'Você já andou ' + S.n + ' casas · dê ' + S.count + ' saltos de ' + S.step,
       svg(
         group(m, (k) => {
           const a = (2 * Math.PI * k) / m,
             x = 200 + 74 * Math.sin(a),
             y = 95 - 74 * Math.cos(a)
-          return point(x, y, 18, k === (S.n + S.step * t) % m ? gold : '#e0e9f6') + txt(x, y + 5, k)
+          return point(x, y, 18, k === aqui ? gold : '#e0e9f6') + txt(x, y + 5, k)
         }),
-      ),
+      ) + readout('Casas andadas ao todo', S.n + S.step * t),
       step('v', 'Saltos', t, 0, S.count),
     )
   }
@@ -1423,19 +1469,33 @@ function lab(i) {
     )
   if (i === 78)
     return panel(
-      'Linhas · alunos / colunas · clubes',
-      grid(3, 4, (k) =>
-        btn(
-          letters[Math.floor(k / 3)] + ' · ' + ((k % 3) + 1),
-          'edit({links:S.links.map((x,j)=>j===' + k + '?!x:x)})',
-          S.links[k],
-        ),
-      ),
-      toggleRow('axis', ['Por estudante', 'Por clube'], S.axis || 0) +
-        chain(
-          range(S.axis ? 3 : 4).map(
-            (k) => S.links.filter((v, j) => v && (S.axis ? j % 3 : Math.floor(j / 3)) === k).length,
-          ),
+      'Quem participa dos clubes 1, 2 e 3',
+      grid(4, 5, (k) => {
+        const linha = Math.floor(k / 4) - 1,
+          coluna = (k % 4) - 1,
+          casa = linha * 3 + coluna
+        if (linha < 0) return coluna < 0 ? '<b></b>' : '<b>' + (coluna + 1) + '</b>'
+        if (coluna < 0) return '<b>' + ['Ana', 'Bia', 'Caio', 'Davi'][linha] + '</b>'
+        return btn(
+          S.links[casa] ? '✓' : '–',
+          'edit({links:S.links.map((x,j)=>j===' + casa + '?!x:x)})',
+          S.links[casa],
+          'aria-label="' +
+            ['Ana', 'Bia', 'Caio', 'Davi'][linha] +
+            ', clube ' +
+            (coluna + 1) +
+            (S.links[casa] ? ', participa' : ', não participa') +
+            '"',
+        )
+      }),
+      toggleRow('axis', ['Contar por pessoa', 'Contar por clube'], S.axis || 0) +
+        big(
+          range(S.axis ? 3 : 4)
+            .map(
+              (k) =>
+                S.links.filter((v, j) => v && (S.axis ? j % 3 : Math.floor(j / 3)) === k).length,
+            )
+            .join(' + '),
         ),
     )
   if (i <= 80)
@@ -1471,12 +1531,20 @@ function lab(i) {
       flex(btn('Traçar altura', 'edit({cut:!S.cut})', S.cut)) +
         readout('Altura²', S.cut ? S.c + '² − ' + S.a + '²' : '?'),
     )
-  if (i === 84)
+  if (i === 84) {
+    const { p, q } = S,
+      left = S.target === 'left',
+      whole = left ? p + q : q,
+      t = S.h ?? p,
+      name = left ? 'lado' : 'h'
     return panel(
-      'Encontre ' + (S.target === 'left' ? 'o cateto esquerdo' : 'a altura'),
-      projection(S.p, S.q),
-      step('p', 'p', S.p, 1, 20) + step('q', 'q', S.q, 1, 20),
+      left ? 'Encontre o lado esquerdo' : 'Encontre a altura',
+      projection(p, q, left) +
+        readout('No teste, ' + p + ' ÷ ' + name, t ? fmt(p / t) : '?') +
+        readout(name + ' ÷ ' + whole, fmt(t / whole)),
+      flex(num('h', left ? 'Lado do teste' : 'Altura do teste', t, 0.001, 60, 0.001)),
     )
+  }
   if (i === 85) return right(S.a, 0, S.c, 'b', 'Cateto ' + S.a + ' · hipotenusa ' + S.c)
   if (i === 86) return right(S.a, S.b, 0)
   if (i === 87) return classify(S.a, S.b, S.c)
@@ -2653,15 +2721,502 @@ function finishStage() {
       b.setAttribute('tabindex', '-1')
     })
 }
+// Valor pedido pelos laboratórios que podem dar número quebrado.
+function labValue() {
+  const { p, q } = S
+  if (!D.lab) return null
+  if (D.i === 52) return S.work / S.workers
+  if (D.i === 58) return S.base / (1 + S.change / 100)
+  if ((D.i === 65 || D.i === 67) && S.a !== S.c) return (S.d - S.b) / (S.a - S.c)
+  if (D.i === 84) return Math.sqrt(S.target === 'left' ? p * (p + q) : p * q)
+  if (D.i === 89) return Math.hypot(S.width, S.depth, S.height)
+  return null
+}
+// O motor dá a mesma frase para vários laboratórios. Aqui a explicação usa os números da tela.
+function labExplanation() {
+  const i = D.i,
+    { base, percent, otherPercent, partA, partB, change, secondChange, otherBase } = S,
+    times = (r) => 1 + r / 100,
+    move = (r) => (r < 0 ? 'Tirando ' + fmt(-r) : 'Somando ' + fmt(r)) + '%'
+  if (i === 50 || i === 51 || i === 56) {
+    const mid = base * times(change)
+    return (
+      move(change) +
+      ' de ' +
+      fmt(base) +
+      ', fica ' +
+      fmt(mid) +
+      '. ' +
+      move(secondChange) +
+      ' de ' +
+      fmt(mid) +
+      ', fica ' +
+      fmt(mid * times(secondChange)) +
+      '. A segunda taxa vale sobre o valor novo.'
+    )
+  }
+  if (i === 52)
+    return (
+      S.workers +
+      (S.workers === 1 ? ' pessoa × ' : ' pessoas × ') +
+      fmt(S.work / S.workers) +
+      ' horas = ' +
+      S.work +
+      '. Com mais gente, menos horas: o produto não muda.'
+    )
+  if (i === 53) {
+    const each = base / (partA + partB)
+    return (
+      'São ' +
+      (partA + partB) +
+      ' partes iguais, de ' +
+      fmt(each) +
+      ' cada uma. A fica com ' +
+      partA +
+      ': ' +
+      partA +
+      ' × ' +
+      fmt(each) +
+      ' = ' +
+      fmt(partA * each) +
+      '.'
+    )
+  }
+  if (i === 54)
+    return (
+      'De ' +
+      percent +
+      '% para ' +
+      otherPercent +
+      '%, a diferença é de ' +
+      Math.abs(otherPercent - percent) +
+      ' pontos percentuais.'
+    )
+  if (i === 55)
+    return (
+      'Em 100 pessoas, ' +
+      percent +
+      ' ficam no primeiro grupo. ' +
+      otherPercent +
+      '% de ' +
+      percent +
+      ' são ' +
+      fmt((percent * otherPercent) / 100) +
+      ', ou ' +
+      fmt((percent * otherPercent) / 100) +
+      '% do total.'
+    )
+  if (i === 57)
+    return (
+      'A tem ' +
+      partA +
+      ' das ' +
+      (partA + partB) +
+      ' partes. ' +
+      partA +
+      ' ÷ ' +
+      (partA + partB) +
+      ' = ' +
+      fmt(partA / (partA + partB)) +
+      ', ou ' +
+      fmt((100 * partA) / (partA + partB)) +
+      '%.'
+    )
+  if (i === 58)
+    return (
+      'O começo foi multiplicado por ' +
+      fmt(times(change)) +
+      ' e deu ' +
+      fmt(base) +
+      '. Desfazendo: ' +
+      fmt(base) +
+      ' ÷ ' +
+      fmt(times(change)) +
+      ' = ' +
+      fmt(base / times(change)) +
+      '.'
+    )
+  if (i === 59)
+    return (
+      'A diferença é ' +
+      fmt(Math.abs(otherBase - base)) +
+      '. Sobre os ' +
+      fmt(base) +
+      ' do começo, isso é ' +
+      fmt(Math.abs(otherBase - base)) +
+      ' ÷ ' +
+      fmt(base) +
+      ' = ' +
+      fmt((100 * Math.abs(otherBase - base)) / base) +
+      '%.'
+    )
+  if (i === 60) return 'A área do triângulo é base × altura ÷ 2: ' + ans + '.'
+  if (i === 61) {
+    const { sideA, sideB, scale } = S,
+      w = fmt(sideA * scale),
+      h = fmt(sideB * scale)
+    return (
+      'A imagem mede ' +
+      w +
+      ' × ' +
+      h +
+      ' = ' +
+      fmt(sideA * sideB * scale * scale) +
+      '. O fator ' +
+      fmt(scale) +
+      ' vale para os dois lados.'
+    )
+  }
+  if (i === 62 || i === 64)
+    return 'Só os passos para os lados mudam x. O ponto parou em x = ' + ans + '.'
+  if (i === 63) {
+    const w = Math.abs(S.target.x - S.start.x),
+      h = Math.abs(S.target.y - S.start.y)
+    return (
+      'A largura é ' + w + ' e a altura é ' + h + '. Área: ' + w + ' × ' + h + ' = ' + w * h + '.'
+    )
+  }
+  if (i === 69) {
+    const terms = range(S.position).map((k) => S.start + k * S.step),
+      pair = terms[0] + terms.at(-1),
+      half = Math.floor(terms.length / 2),
+      middle = terms.length % 2 ? terms[half] : null
+    if (!half) return 'Só há um termo: ' + terms[0] + '.'
+    return (
+      'Juntando as pontas, cada par soma ' +
+      pair +
+      '. São ' +
+      half +
+      (half === 1 ? ' par' : ' pares') +
+      (middle == null ? '' : ', e sobra ' + middle + ' no meio') +
+      ': ' +
+      half +
+      ' × ' +
+      pair +
+      (middle == null ? '' : ' + ' + middle) +
+      ' = ' +
+      sum(terms) +
+      '.'
+    )
+  }
+  if (i === 71) {
+    const all = S.n + S.step * S.count
+    return (
+      S.n +
+      ' + ' +
+      S.count +
+      ' × ' +
+      S.step +
+      ' = ' +
+      all +
+      ' casas. Tirando as voltas de ' +
+      S.modulus +
+      ', sobram ' +
+      (all % S.modulus) +
+      '.'
+    )
+  }
+  if (i === 72 || i === 73) {
+    const k = Math.floor(S.n / S.divisor)
+    return (
+      S.n +
+      ' = ' +
+      k +
+      ' × ' +
+      S.divisor +
+      ' + ' +
+      (S.n % S.divisor) +
+      '. A sobra é sempre menor que o grupo de ' +
+      S.divisor +
+      '.'
+    )
+  }
+  if (i === 78) {
+    const count = (f) => S.links.filter((v, k) => v && f(k)).length,
+      rows = range(4).map((r) => count((k) => Math.floor(k / 3) === r)),
+      cols = range(3).map((c) => count((k) => k % 3 === c))
+    return (
+      'Por pessoa: ' +
+      rows.join(' + ') +
+      ' = ' +
+      sum(rows) +
+      '. Por clube: ' +
+      cols.join(' + ') +
+      ' = ' +
+      sum(cols) +
+      '. Os dois jeitos contam as mesmas inscrições.'
+    )
+  }
+  if (i === 79) {
+    const x = S.values[2 * S.row],
+      all = x + S.values[2 * S.row + 1]
+    return 'São ' + x + ' de ' + all + ' livros da linha: ' + fmt((100 * x) / all) + '%.'
+  }
+  if (i === 80) {
+    const col = (c) => [0, 1, 2].map((r) => S.values[2 * r + c])
+    return (
+      'Coluna 1: ' +
+      col(0).join(' + ') +
+      ' = ' +
+      sum(col(0)) +
+      '. Coluna 2: ' +
+      col(1).join(' + ') +
+      ' = ' +
+      sum(col(1)) +
+      '. A diferença é ' +
+      ans +
+      '.'
+    )
+  }
+  if (i === 83) {
+    const h = Math.sqrt(S.c * S.c - S.a * S.a)
+    return (
+      'Metade da base é ' +
+      S.a +
+      '. A altura é ' +
+      fmt(h) +
+      ', porque ' +
+      S.c +
+      '² − ' +
+      S.a +
+      '² = ' +
+      fmt(h * h) +
+      '. Área: ' +
+      2 * S.a +
+      ' × ' +
+      fmt(h) +
+      ' ÷ 2 = ' +
+      fmt(S.a * h) +
+      '.'
+    )
+  }
+  if (i === 84) {
+    const left = S.target === 'left',
+      whole = left ? S.p + S.q : S.q,
+      name = left ? 'lado' : 'h'
+    return (
+      S.p +
+      ' ÷ ' +
+      name +
+      ' = ' +
+      name +
+      ' ÷ ' +
+      whole +
+      '. Então ' +
+      name +
+      ' × ' +
+      name +
+      ' = ' +
+      S.p +
+      ' × ' +
+      whole +
+      ' = ' +
+      S.p * whole +
+      ', e ' +
+      (left ? 'o lado mede ' : 'a altura mede ') +
+      fmt(Math.sqrt(S.p * whole)) +
+      '.'
+    )
+  }
+  if (i === 87) {
+    const [x, y, z] = [S.a, S.b, S.c].sort((a, b) => a - b),
+      two = x * x + y * y
+    return (
+      x +
+      '² + ' +
+      y +
+      '² = ' +
+      two +
+      ' e ' +
+      z +
+      '² = ' +
+      z * z +
+      (two === z * z
+        ? '. As contas são iguais: o triângulo é retângulo.'
+        : two > z * z
+          ? '. A soma é maior: o triângulo é acutângulo.'
+          : '. A soma é menor: o triângulo é obtusângulo.')
+    )
+  }
+  if (i === 88 && S.shape === 'rhombus' && S.target === 'side') {
+    const x = S.diagonal / 2,
+      y = S.otherDiagonal / 2
+    return (
+      'As metades das diagonais são ' +
+      fmt(x) +
+      ' e ' +
+      fmt(y) +
+      '. ' +
+      fmt(x) +
+      '² + ' +
+      fmt(y) +
+      '² = ' +
+      fmt(x * x + y * y) +
+      ', então o lado mede ' +
+      fmt(Math.hypot(x, y)) +
+      '.'
+    )
+  }
+  if (i === 88 && S.shape === 'right-trapezoid' && S.target === 'area') {
+    const p = Math.abs(S.base - S.top),
+      h = Math.sqrt(S.side * S.side - p * p)
+    return (
+      'A altura é ' +
+      fmt(h) +
+      ', porque ' +
+      S.side +
+      '² − ' +
+      p +
+      '² = ' +
+      fmt(h * h) +
+      '. Área: (' +
+      S.base +
+      ' + ' +
+      S.top +
+      ') × ' +
+      fmt(h) +
+      ' ÷ 2 = ' +
+      fmt(((S.base + S.top) * h) / 2) +
+      '.'
+    )
+  }
+  if (i === 81)
+    return 'Basta um aluno sem nenhum problema resolvido para “todos resolveram pelo menos um” ser falsa.'
+  if (i === 89) {
+    const all = S.width ** 2 + S.depth ** 2 + S.height ** 2
+    return (
+      S.width +
+      '² + ' +
+      S.depth +
+      '² + ' +
+      S.height +
+      '² = ' +
+      all +
+      '. A diagonal é a raiz de ' +
+      all +
+      ': ' +
+      ans +
+      '.'
+    )
+  }
+  if (i === 90) {
+    const [v, a, f] = S.shape === 'piramide' ? [5, 8, 5] : [8, 12, 6]
+    return (
+      'São ' +
+      v +
+      ' vértices, ' +
+      a +
+      ' arestas e ' +
+      f +
+      ' faces: ' +
+      v +
+      ' − ' +
+      a +
+      ' + ' +
+      f +
+      ' = ' +
+      (v - a + f) +
+      '.'
+    )
+  }
+  return ''
+}
 function responseTip() {
   const i = D.i,
     j = D.j,
     t = number(ans)
   if (D.o.length) return ''
-  if (!Number.isFinite(t))
-    return i === 66
-      ? 'Use ponto e vírgula entre as duas coordenadas. Confira as duas condições.'
-      : ''
+  if (i === 66) {
+    const [x, y, extra] = String(ans).split(';').map(number)
+    if (extra !== undefined || !Number.isFinite(x) || !Number.isFinite(y))
+      return 'Escreva os dois valores com ponto e vírgula entre eles: x; y.'
+    return (
+      'Com x = ' +
+      fmt(x) +
+      ' e y = ' +
+      fmt(y) +
+      ', a primeira linha dá ' +
+      fmt(S.a * x + S.b * y) +
+      ' e a segunda dá ' +
+      fmt(S.d * x + S.e * y) +
+      '. Elas precisam dar ' +
+      S.c +
+      ' e ' +
+      S.f +
+      '.'
+    ).replaceAll('-', '−')
+  }
+  if (!Number.isFinite(t)) return ''
+  // Perguntas de resposta quebrada: quem arredondou acertou a conta.
+  const exact =
+    i >= 141 && i <= 144
+      ? D.q
+          .match(/\d+/g)
+          .map(Number)
+          .reduce((a, b) => (a * (a - 1)) / ((a + b) * (a + b - 1)))
+      : i === 40 && j === 1
+        ? 28 / 3
+        : i === 49 && j === 2
+          ? 4 / 3
+          : null
+  if (exact != null && roundedFrom(exact))
+    return 'Sua conta está certa! Agora escreva o valor exato, em fração.'
+  if (i === 48 && j === 2 && Number.isInteger(t))
+    return 'O resultado aqui não é inteiro. A haste mede quantas vezes a própria sombra?'
+  const target = labValue()
+  if (target != null && decimals() < (i === 84 ? 3 : 4) && roundedFrom(target))
+    return (
+      'Está quase! Escreva com ' +
+      (i === 84 ? 3 : 4) +
+      ' casas decimais' +
+      (i === 65 || i === 67 ? ', ou em fração.' : '.')
+    )
+  if (i === 84) {
+    const { p, q } = S,
+      left = S.target === 'left',
+      near = (x) => Math.abs(t - x) < 0.006
+    if (left && near(Math.sqrt(p * q)))
+      return fmt(t) + ' é a altura. A pergunta é sobre o lado esquerdo do triângulo grande.'
+    if (!left && near(Math.sqrt(p * (p + q))))
+      return fmt(t) + ' é o lado esquerdo do triângulo grande. A pergunta é sobre a altura.'
+    if (near(Math.sqrt(q * (p + q))))
+      return (
+        fmt(t) +
+        ' é o lado direito do triângulo grande. A pergunta é sobre ' +
+        (left ? 'o lado esquerdo.' : 'a altura.')
+      )
+    if (t === p + q) return t + ' é a base inteira. Use essa medida para comparar os triângulos.'
+    if (t <= 0) return 'Uma medida é sempre maior que zero.'
+    const name = left ? 'lado ' : 'altura ',
+      whole = left ? p + q : q
+    return (
+      'Com ' +
+      name +
+      fmt(t) +
+      ', ' +
+      p +
+      ' ÷ ' +
+      fmt(t) +
+      ' = ' +
+      fmt(p / t) +
+      ' e ' +
+      fmt(t) +
+      ' ÷ ' +
+      whole +
+      ' = ' +
+      fmt(t / whole) +
+      '. Os dois resultados precisam ser iguais.'
+    )
+  }
+  if (i === 71) {
+    const all = S.n + S.step * S.count
+    if (t === all)
+      return all + ' é o total de casas andadas. O relógio só vai até ' + (S.modulus - 1) + '.'
+    if (t === S.n % S.modulus) return 'Essa é a casa de antes dos saltos. Agora ande os saltos.'
+    return (
+      'Ao todo são ' + S.n + ' + ' + S.count + ' × ' + S.step + ' casas. Tire as voltas inteiras.'
+    )
+  }
   if (i === 0 && j === 0 && t === 7)
     return 'Somar conta os ingredientes separados. Para cada pão, quantos recheios você consegue experimentar?'
   if (

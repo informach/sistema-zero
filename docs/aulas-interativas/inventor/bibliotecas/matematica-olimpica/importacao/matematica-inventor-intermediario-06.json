@@ -2380,23 +2380,35 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Repete-se estrela, círculo, quadrado. Qual símbolo ocupa a posição 35? Explique.",
+                    "prompt": "Estrela, círculo e quadrado se repetem nessa ordem. Que símbolo fica na posição 35?",
                     "hints": [
-                      "Marque o bloco declarado e relacione a posição ao lugar dentro dele.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Os símbolos formam grupos de 3.",
+                      "Quantos grupos de 3 cabem em 35? Sobra alguma posição?"
                     ],
-                    "kind": "justification",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "choices": [
+                        {
+                          "id": "opcao-2f6412b83fb63667d8c4b260",
+                          "label": "Estrela"
+                        },
+                        {
+                          "id": "opcao-b6802094bd531d172289cfea",
+                          "label": "Círculo"
+                        },
+                        {
+                          "id": "opcao-cb0a64bafea0d47775b7153d",
+                          "label": "Quadrado"
+                        }
+                      ]
                     },
                     "solution": {
-                      "sampleResponse": "círculo; use o resto da posição na divisão por três, com resto zero indicando o terceiro símbolo.",
-                      "rubric": [
-                        "Identifica o bloco de três.",
-                        "Relaciona resto e posição corretamente."
-                      ],
-                      "explanation": "círculo; use o resto da posição na divisão por três, com resto zero indicando o terceiro símbolo."
+                      "answerId": "opcao-b6802094bd531d172289cfea",
+                      "explanation": "35 = 11 × 3 + 2. Depois de 11 grupos, sobram 2 posições: é a segunda do grupo, círculo.",
+                      "feedbackByChoiceId": {
+                        "opcao-2f6412b83fb63667d8c4b260": "A estrela fica nas posições 1, 4, 7, 10… Ela chega na 34. E a seguinte?",
+                        "opcao-cb0a64bafea0d47775b7153d": "O quadrado fica nas posições 3, 6, 9… São os múltiplos de 3. 35 é múltiplo de 3?"
+                      }
                     },
                     "representationTools": "math-board"
                   }
@@ -2535,23 +2547,35 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Repete-se estrela, círculo, quadrado. Qual símbolo ocupa a posição 36? Explique.",
+                    "prompt": "Estrela, círculo e quadrado se repetem nessa ordem. Que símbolo fica na posição 36?",
                     "hints": [
-                      "Marque o bloco declarado e relacione a posição ao lugar dentro dele.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Os símbolos formam grupos de 3.",
+                      "Quantos grupos de 3 cabem em 36? Sobra alguma posição?"
                     ],
-                    "kind": "justification",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "choices": [
+                        {
+                          "id": "opcao-2f6412b83fb63667d8c4b260",
+                          "label": "Estrela"
+                        },
+                        {
+                          "id": "opcao-b6802094bd531d172289cfea",
+                          "label": "Círculo"
+                        },
+                        {
+                          "id": "opcao-cb0a64bafea0d47775b7153d",
+                          "label": "Quadrado"
+                        }
+                      ]
                     },
                     "solution": {
-                      "sampleResponse": "quadrado; use o resto da posição na divisão por três, com resto zero indicando o terceiro símbolo.",
-                      "rubric": [
-                        "Identifica o bloco de três.",
-                        "Relaciona resto e posição corretamente."
-                      ],
-                      "explanation": "quadrado; use o resto da posição na divisão por três, com resto zero indicando o terceiro símbolo."
+                      "answerId": "opcao-cb0a64bafea0d47775b7153d",
+                      "explanation": "36 ÷ 3 = 12, sem sobra. A posição 36 fecha o grupo 12, e o último do grupo é o quadrado.",
+                      "feedbackByChoiceId": {
+                        "opcao-2f6412b83fb63667d8c4b260": "A estrela é a primeira de cada grupo de 3. Ao dividir 36 por 3, sobra alguma posição?",
+                        "opcao-b6802094bd531d172289cfea": "O círculo é o segundo de cada grupo de 3. Ao dividir 36 por 3, sobram 2 posições?"
+                      }
                     },
                     "representationTools": "math-board"
                   }
@@ -2690,23 +2714,35 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Repete-se estrela, círculo, quadrado. Qual símbolo ocupa a posição 37? Explique.",
+                    "prompt": "Estrela, círculo e quadrado se repetem nessa ordem. Que símbolo fica na posição 37?",
                     "hints": [
-                      "Marque o bloco declarado e relacione a posição ao lugar dentro dele.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Os símbolos formam grupos de 3.",
+                      "Quantos grupos de 3 cabem em 37? Sobra alguma posição?"
                     ],
-                    "kind": "justification",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "choices": [
+                        {
+                          "id": "opcao-2f6412b83fb63667d8c4b260",
+                          "label": "Estrela"
+                        },
+                        {
+                          "id": "opcao-b6802094bd531d172289cfea",
+                          "label": "Círculo"
+                        },
+                        {
+                          "id": "opcao-cb0a64bafea0d47775b7153d",
+                          "label": "Quadrado"
+                        }
+                      ]
                     },
                     "solution": {
-                      "sampleResponse": "estrela; use o resto da posição na divisão por três, com resto zero indicando o terceiro símbolo.",
-                      "rubric": [
-                        "Identifica o bloco de três.",
-                        "Relaciona resto e posição corretamente."
-                      ],
-                      "explanation": "estrela; use o resto da posição na divisão por três, com resto zero indicando o terceiro símbolo."
+                      "answerId": "opcao-2f6412b83fb63667d8c4b260",
+                      "explanation": "37 = 12 × 3 + 1. Depois de 12 grupos, sobra 1 posição: é a primeira do grupo, estrela.",
+                      "feedbackByChoiceId": {
+                        "opcao-b6802094bd531d172289cfea": "O círculo aparece quando sobram 2 posições depois dos grupos de 3. Quantas sobram em 37?",
+                        "opcao-cb0a64bafea0d47775b7153d": "O quadrado fecha cada grupo de 3. Em 37 posições, os grupos ficam completos?"
+                      }
                     },
                     "representationTools": "math-board"
                   }

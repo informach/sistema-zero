@@ -918,11 +918,42 @@ function traceDisplay(r) {
   )
 }
 function normalizedAnswer() {
-  return String(ans).trim().replaceAll('−', '-')
+  const text = String(ans).trim().replaceAll('−', '-')
+  // O laboratório da equação só lê o valor exato: 4,3333 vira 13/3 antes de conferir.
+  if (D.lab && (D.i === 65 || D.i === 67) && S.a !== S.c) {
+    const p = S.d - S.b,
+      q = S.a - S.c
+    if (decimals() >= 4 && Math.round(number(text) * 1e4) === Math.round((p / q) * 1e4))
+      return p + '/' + q
+  }
+  return text
+}
+// Casas depois da vírgula no que foi escrito.
+function decimals() {
+  return (/^[-−]?\d*[.,](\d+)$/.exec(String(ans).trim())?.[1] ?? '').length
+}
+// A resposta é o valor v cortado ou arredondado, com duas casas ou mais?
+function roundedFrom(v) {
+  const k = 10 ** decimals(),
+    t = number(ans)
+  if (k < 100 || Math.abs(t - v) < 1e-9) return false
+  return [Math.round(v * k), Math.trunc(v * k)].includes(Math.round(t * k))
 }
 function clue() {
   if (tip) return tip
   if (D.kind === 'ordering') return D.hint
+  if (D.i === 84)
+    return S.target === 'left'
+      ? 'O triângulo da esquerda tem a mesma forma do grande. Por isso ' +
+          S.p +
+          ' está para o lado assim como o lado está para a base inteira, ' +
+          (S.p + S.q) +
+          '.'
+      : 'Os dois triângulos pequenos têm a mesma forma. Por isso ' +
+          S.p +
+          ' está para h assim como h está para ' +
+          S.q +
+          '.'
   if (D.lab) return labTips[D.i - 50] || prompts[game]
   return D.hint?.startsWith('Represente as quantidades') ? prompts[game] : D.hint || prompts[game]
 }
@@ -961,7 +992,7 @@ const labTips = [
   'Imagine que só um estudante ficou sem acertos. A afirmação ainda vale?',
   'Distribua o custo dos itens pagos por todos os itens levados.',
   'A altura divide a base em partes iguais. Use só uma metade para encontrar a altura.',
-  'A hipotenusa é p + q. Para o cateto esquerdo use p vezes a hipotenusa.',
+  'Compare os triângulos de mesma forma.',
   'Subtraia o quadrado do cateto conhecido do quadrado da hipotenusa.',
   'Some as áreas dos quadrados e encontre a raiz da soma.',
   'Compare o quadrado do maior lado com a soma dos outros dois quadrados.',
@@ -990,9 +1021,11 @@ function fractionInput() {
   return (D.i === 40 && D.j === 1) || (D.i === 49 && D.j > 0) || (D.i >= 141 && D.i <= 144)
 }
 function addReadouts() {
-  if (!win && D.lab && [52, 53, 57, 58, 59, 61, 65, 67, 79, 84, 89].includes(D.i))
+  if (!win && D.lab && [52, 53, 57, 58, 59, 61, 79, 84, 89].includes(D.i))
     get('instruction').textContent +=
       ' · ' + (D.i === 84 ? '3 casas se preciso' : '4 casas se preciso')
+  if (!win && (D.i === 65 || D.i === 67))
+    get('instruction').textContent = 'Sua resposta: fração (como 7/2) ou número com 4 casas.'
   if (!win && !review && fractionInput() && !D.o.length)
     get('instruction').textContent = 'Use uma fração para valores não exatos.'
 

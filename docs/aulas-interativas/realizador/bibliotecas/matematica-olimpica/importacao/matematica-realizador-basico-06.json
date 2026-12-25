@@ -1299,7 +1299,7 @@
                       "value": 0.6,
                       "tolerance": 1e-9,
                       "misreads": [],
-                      "explanation": "A hipotenusa é 5a. Seno=oposto/hipotenusa=3/5."
+                      "explanation": "A hipotenusa mede 25. Seno = 15 ÷ 25 = 0,6."
                     },
                     "representationTools": "math-board"
                   }
@@ -1449,7 +1449,7 @@
                       "value": 0.6,
                       "tolerance": 1e-9,
                       "misreads": [],
-                      "explanation": "A hipotenusa é 5a. Seno=oposto/hipotenusa=3/5."
+                      "explanation": "A hipotenusa mede 30. Seno = 18 ÷ 30 = 0,6."
                     },
                     "representationTools": "math-board"
                   }
@@ -1599,7 +1599,7 @@
                       "value": 0.6,
                       "tolerance": 1e-9,
                       "misreads": [],
-                      "explanation": "A hipotenusa é 5a. Seno=oposto/hipotenusa=3/5."
+                      "explanation": "A hipotenusa mede 10. Seno = 6 ÷ 10 = 0,6."
                     },
                     "representationTools": "math-board"
                   }
@@ -1749,7 +1749,7 @@
                       "value": 0.6,
                       "tolerance": 1e-9,
                       "misreads": [],
-                      "explanation": "A hipotenusa é 5a. Seno=oposto/hipotenusa=3/5."
+                      "explanation": "A hipotenusa mede 15. Seno = 9 ÷ 15 = 0,6."
                     },
                     "representationTools": "math-board"
                   }

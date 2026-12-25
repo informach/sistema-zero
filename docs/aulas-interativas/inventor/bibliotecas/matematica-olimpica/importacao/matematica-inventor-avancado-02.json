@@ -421,24 +421,34 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Duas pessoas usam uma coleção de 48 peças: A usa metade e depois um terço do restante. B usa um terço e depois metade do restante. Compare o que sobra e explique.",
+                    "prompt": "Debinha e Dedé têm 48 peças cada um. Debinha usa metade e depois um terço do que sobrou. Dedé usa um terço e depois metade do que sobrou. Com quantas peças cada um fica?",
                     "hints": [
-                      "Marque qual é o todo antes e depois de cada ação.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Depois da primeira vez, o todo muda. Quantas peças sobraram para Debinha?",
+                      "O um terço de Debinha é só do que sobrou, não das 48 peças."
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "Ambas deixam 16. Os fatores de sobra são 1/2 e 2/3; em qualquer ordem, sobra (1/2)×(2/3)=1/3 do total.",
-                      "rubric": [
-                        "Atualiza a base em cada etapa.",
-                        "Calcula ou representa as duas sobras.",
-                        "Explica por que os fatores produzem a mesma proporção."
+                      "value": 16,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 24,
+                          "feedback": "24 é o que Debinha tem depois da primeira vez. Ela ainda usa um terço dessas 24."
+                        },
+                        {
+                          "value": 32,
+                          "feedback": "32 é o que Dedé tem depois da primeira vez. Ele ainda usa metade dessas 32."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "O segundo pedaço é só do que sobrou, não das 48 peças."
+                        }
                       ],
-                      "explanation": "Ambas deixam 16. Os fatores de sobra são 1/2 e 2/3; em qualquer ordem, sobra (1/2)×(2/3)=1/3 do total."
+                      "explanation": "Debinha: metade de 48 são 24. Um terço de 24 são 8, e sobram 16. Dedé: um terço de 48 são 16, e sobram 32. Metade de 32 são 16, e sobram 16. Os dois ficam com 16."
                     },
                     "representationTools": "math-board"
                   }
@@ -577,24 +587,34 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Duas pessoas usam uma coleção de 60 peças: A usa metade e depois um terço do restante. B usa um terço e depois metade do restante. Compare o que sobra e explique.",
+                    "prompt": "Debinha e Dedé têm 60 peças cada um. Debinha usa metade e depois um terço do que sobrou. Dedé usa um terço e depois metade do que sobrou. Com quantas peças cada um fica?",
                     "hints": [
-                      "Marque qual é o todo antes e depois de cada ação.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Depois da primeira vez, o todo muda. Quantas peças sobraram para Debinha?",
+                      "O um terço de Debinha é só do que sobrou, não das 60 peças."
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "Ambas deixam 20. Os fatores de sobra são 1/2 e 2/3; em qualquer ordem, sobra (1/2)×(2/3)=1/3 do total.",
-                      "rubric": [
-                        "Atualiza a base em cada etapa.",
-                        "Calcula ou representa as duas sobras.",
-                        "Explica por que os fatores produzem a mesma proporção."
+                      "value": 20,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 30,
+                          "feedback": "30 é o que Debinha tem depois da primeira vez. Ela ainda usa um terço dessas 30."
+                        },
+                        {
+                          "value": 40,
+                          "feedback": "40 é o que Dedé tem depois da primeira vez. Ele ainda usa metade dessas 40."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "O segundo pedaço é só do que sobrou, não das 60 peças."
+                        }
                       ],
-                      "explanation": "Ambas deixam 20. Os fatores de sobra são 1/2 e 2/3; em qualquer ordem, sobra (1/2)×(2/3)=1/3 do total."
+                      "explanation": "Debinha: metade de 60 são 30. Um terço de 30 são 10, e sobram 20. Dedé: um terço de 60 são 20, e sobram 40. Metade de 40 são 20, e sobram 20. Os dois ficam com 20."
                     },
                     "representationTools": "math-board"
                   }
@@ -733,24 +753,34 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Duas pessoas usam uma coleção de 72 peças: A usa metade e depois um terço do restante. B usa um terço e depois metade do restante. Compare o que sobra e explique.",
+                    "prompt": "Debinha e Dedé têm 72 peças cada um. Debinha usa metade e depois um terço do que sobrou. Dedé usa um terço e depois metade do que sobrou. Com quantas peças cada um fica?",
                     "hints": [
-                      "Marque qual é o todo antes e depois de cada ação.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Depois da primeira vez, o todo muda. Quantas peças sobraram para Debinha?",
+                      "O um terço de Debinha é só do que sobrou, não das 72 peças."
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "Ambas deixam 24. Os fatores de sobra são 1/2 e 2/3; em qualquer ordem, sobra (1/2)×(2/3)=1/3 do total.",
-                      "rubric": [
-                        "Atualiza a base em cada etapa.",
-                        "Calcula ou representa as duas sobras.",
-                        "Explica por que os fatores produzem a mesma proporção."
+                      "value": 24,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 36,
+                          "feedback": "36 é o que Debinha tem depois da primeira vez. Ela ainda usa um terço dessas 36."
+                        },
+                        {
+                          "value": 48,
+                          "feedback": "48 é o que Dedé tem depois da primeira vez. Ele ainda usa metade dessas 48."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "O segundo pedaço é só do que sobrou, não das 72 peças."
+                        }
                       ],
-                      "explanation": "Ambas deixam 24. Os fatores de sobra são 1/2 e 2/3; em qualquer ordem, sobra (1/2)×(2/3)=1/3 do total."
+                      "explanation": "Debinha: metade de 72 são 36. Um terço de 36 são 12, e sobram 24. Dedé: um terço de 72 são 24, e sobram 48. Metade de 48 são 24, e sobram 24. Os dois ficam com 24."
                     },
                     "representationTools": "math-board"
                   }
@@ -889,24 +919,34 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Duas pessoas usam uma coleção de 24 peças: A usa metade e depois um terço do restante. B usa um terço e depois metade do restante. Compare o que sobra e explique.",
+                    "prompt": "Debinha e Dedé têm 24 peças cada um. Debinha usa metade e depois um terço do que sobrou. Dedé usa um terço e depois metade do que sobrou. Com quantas peças cada um fica?",
                     "hints": [
-                      "Marque qual é o todo antes e depois de cada ação.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Depois da primeira vez, o todo muda. Quantas peças sobraram para Debinha?",
+                      "O um terço de Debinha é só do que sobrou, não das 24 peças."
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "Ambas deixam 8. Os fatores de sobra são 1/2 e 2/3; em qualquer ordem, sobra (1/2)×(2/3)=1/3 do total.",
-                      "rubric": [
-                        "Atualiza a base em cada etapa.",
-                        "Calcula ou representa as duas sobras.",
-                        "Explica por que os fatores produzem a mesma proporção."
+                      "value": 8,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 12,
+                          "feedback": "12 é o que Debinha tem depois da primeira vez. Ela ainda usa um terço dessas 12."
+                        },
+                        {
+                          "value": 16,
+                          "feedback": "16 é o que Dedé tem depois da primeira vez. Ele ainda usa metade dessas 16."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "O segundo pedaço é só do que sobrou, não das 24 peças."
+                        }
                       ],
-                      "explanation": "Ambas deixam 8. Os fatores de sobra são 1/2 e 2/3; em qualquer ordem, sobra (1/2)×(2/3)=1/3 do total."
+                      "explanation": "Debinha: metade de 24 são 12. Um terço de 12 são 4, e sobram 8. Dedé: um terço de 24 são 8, e sobram 16. Metade de 16 são 8, e sobram 8. Os dois ficam com 8."
                     },
                     "representationTools": "math-board"
                   }
@@ -1357,24 +1397,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Usando 8 quadradinhos em um retângulo de duas linhas, compare seu perímetro com o de uma fila com os mesmos quadradinhos. Qual é maior e por quê?",
+                    "prompt": "Com 8 quadradinhos de lado 1 cm, dá para montar uma fila ou um retângulo de duas linhas. Quantos centímetros mede o contorno da fila?",
                     "hints": [
-                      "Acompanhe somente o contorno externo; observe bordas compartilhadas.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "O contorno é a volta por fora. Os lados encostados não contam.",
+                      "Conte os lados de cima, os de baixo e as duas pontas."
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "O retângulo 2×4 tem perímetro 12; a fila 1×8 tem perímetro 18. A fila tem mais bordas expostas.",
-                      "rubric": [
-                        "Mantém a área de 2a unidades.",
-                        "Compara dois retângulos válidos.",
-                        "Relaciona o perímetro às bordas externas."
+                      "value": 18,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 12,
+                          "feedback": "12 cm é o contorno do retângulo de duas linhas. A pergunta quer a fila."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "8 é a quantidade de quadradinhos. O contorno é a volta por fora."
+                        },
+                        {
+                          "value": 16,
+                          "feedback": "Você contou em cima e embaixo. Faltaram as duas pontas."
+                        },
+                        {
+                          "value": 32,
+                          "feedback": "Você contou também os lados encostados. Eles ficam por dentro."
+                        }
                       ],
-                      "explanation": "O retângulo 2×4 tem perímetro 12; a fila 1×8 tem perímetro 18. A fila tem mais bordas expostas."
+                      "explanation": "Na fila, são 8 cm em cima, 8 cm embaixo e 1 cm em cada ponta: 8 + 8 + 1 + 1 = 18 cm. No retângulo de duas linhas, o contorno mede 12 cm. A área é a mesma, mas ele esconde mais lados por dentro."
                     },
                     "representationTools": "math-board"
                   }
@@ -1513,24 +1567,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Usando 10 quadradinhos em um retângulo de duas linhas, compare seu perímetro com o de uma fila com os mesmos quadradinhos. Qual é maior e por quê?",
+                    "prompt": "Com 10 quadradinhos de lado 1 cm, dá para montar uma fila ou um retângulo de duas linhas. Quantos centímetros mede o contorno da fila?",
                     "hints": [
-                      "Acompanhe somente o contorno externo; observe bordas compartilhadas.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "O contorno é a volta por fora. Os lados encostados não contam.",
+                      "Conte os lados de cima, os de baixo e as duas pontas."
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "O retângulo 2×5 tem perímetro 14; a fila 1×10 tem perímetro 22. A fila tem mais bordas expostas.",
-                      "rubric": [
-                        "Mantém a área de 2a unidades.",
-                        "Compara dois retângulos válidos.",
-                        "Relaciona o perímetro às bordas externas."
+                      "value": 22,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 14,
+                          "feedback": "14 cm é o contorno do retângulo de duas linhas. A pergunta quer a fila."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "10 é a quantidade de quadradinhos. O contorno é a volta por fora."
+                        },
+                        {
+                          "value": 20,
+                          "feedback": "Você contou em cima e embaixo. Faltaram as duas pontas."
+                        },
+                        {
+                          "value": 40,
+                          "feedback": "Você contou também os lados encostados. Eles ficam por dentro."
+                        }
                       ],
-                      "explanation": "O retângulo 2×5 tem perímetro 14; a fila 1×10 tem perímetro 22. A fila tem mais bordas expostas."
+                      "explanation": "Na fila, são 10 cm em cima, 10 cm embaixo e 1 cm em cada ponta: 10 + 10 + 1 + 1 = 22 cm. No retângulo de duas linhas, o contorno mede 14 cm. A área é a mesma, mas ele esconde mais lados por dentro."
                     },
                     "representationTools": "math-board"
                   }
@@ -1669,24 +1737,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Usando 12 quadradinhos em um retângulo de duas linhas, compare seu perímetro com o de uma fila com os mesmos quadradinhos. Qual é maior e por quê?",
+                    "prompt": "Com 12 quadradinhos de lado 1 cm, dá para montar uma fila ou um retângulo de duas linhas. Quantos centímetros mede o contorno da fila?",
                     "hints": [
-                      "Acompanhe somente o contorno externo; observe bordas compartilhadas.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "O contorno é a volta por fora. Os lados encostados não contam.",
+                      "Conte os lados de cima, os de baixo e as duas pontas."
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "O retângulo 2×6 tem perímetro 16; a fila 1×12 tem perímetro 26. A fila tem mais bordas expostas.",
-                      "rubric": [
-                        "Mantém a área de 2a unidades.",
-                        "Compara dois retângulos válidos.",
-                        "Relaciona o perímetro às bordas externas."
+                      "value": 26,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 16,
+                          "feedback": "16 cm é o contorno do retângulo de duas linhas. A pergunta quer a fila."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "12 é a quantidade de quadradinhos. O contorno é a volta por fora."
+                        },
+                        {
+                          "value": 24,
+                          "feedback": "Você contou em cima e embaixo. Faltaram as duas pontas."
+                        },
+                        {
+                          "value": 48,
+                          "feedback": "Você contou também os lados encostados. Eles ficam por dentro."
+                        }
                       ],
-                      "explanation": "O retângulo 2×6 tem perímetro 16; a fila 1×12 tem perímetro 26. A fila tem mais bordas expostas."
+                      "explanation": "Na fila, são 12 cm em cima, 12 cm embaixo e 1 cm em cada ponta: 12 + 12 + 1 + 1 = 26 cm. No retângulo de duas linhas, o contorno mede 16 cm. A área é a mesma, mas ele esconde mais lados por dentro."
                     },
                     "representationTools": "math-board"
                   }
@@ -1825,24 +1907,34 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Usando 4 quadradinhos em um retângulo de duas linhas, compare seu perímetro com o de uma fila com os mesmos quadradinhos. Qual é maior e por quê?",
+                    "prompt": "Com 4 quadradinhos de lado 1 cm, dá para montar uma fila ou um retângulo de duas linhas. Quantos centímetros mede o contorno da fila?",
                     "hints": [
-                      "Acompanhe somente o contorno externo; observe bordas compartilhadas.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "O contorno é a volta por fora. Os lados encostados não contam.",
+                      "Conte os lados de cima, os de baixo e as duas pontas."
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "O retângulo 2×2 tem perímetro 8; a fila 1×4 tem perímetro 10. A fila tem mais bordas expostas.",
-                      "rubric": [
-                        "Mantém a área de 2a unidades.",
-                        "Compara dois retângulos válidos.",
-                        "Relaciona o perímetro às bordas externas."
+                      "value": 10,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 8,
+                          "feedback": "8 cm é o contorno do retângulo de duas linhas. A pergunta quer a fila."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "4 é a quantidade de quadradinhos. O contorno é a volta por fora."
+                        },
+                        {
+                          "value": 16,
+                          "feedback": "Você contou também os lados encostados. Eles ficam por dentro."
+                        }
                       ],
-                      "explanation": "O retângulo 2×2 tem perímetro 8; a fila 1×4 tem perímetro 10. A fila tem mais bordas expostas."
+                      "explanation": "Na fila, são 4 cm em cima, 4 cm embaixo e 1 cm em cada ponta: 4 + 4 + 1 + 1 = 10 cm. No retângulo de duas linhas, o contorno mede 8 cm. A área é a mesma, mas ele esconde mais lados por dentro."
                     },
                     "representationTools": "math-board"
                   }
@@ -2449,24 +2541,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Você tem tiras de 24 e 36 cm. Quer cortá-las em pedaços iguais do maior comprimento inteiro possível, sem sobra. Qual comprimento serve? Por que não pode ser maior?",
+                    "prompt": "Uma tira mede 24 cm e a outra mede 36 cm. Você vai cortar as duas em pedaços iguais, sem sobra. Quantos centímetros tem o maior pedaço que serve para as duas tiras?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Que números dividem 24 sem sobra? Quais deles também dividem 36?",
+                      "Teste um corte no quadro. Se der sem sobra nas duas tiras, tente um maior."
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "12 cm, o MDC. Um comprimento que serve deve dividir os dois; todo divisor comum é no máximo o MDC.",
-                      "rubric": [
-                        "Traduz ausência de sobra em divisibilidade.",
-                        "Calcula o MDC.",
-                        "Justifica maximalidade."
+                      "value": 12,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "Pedaços de 6 cm servem para as duas tiras. Mas existe um maior."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "Pedaços de 4 cm servem para as duas tiras. Mas existe um maior."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "Pedaços de 3 cm servem para as duas tiras. Mas existe um maior."
+                        },
+                        {
+                          "value": 24,
+                          "feedback": "24 cm cabe na primeira tira. Na de 36 cm, sobra um pedaço."
+                        }
                       ],
-                      "explanation": "12 cm, o MDC. Um comprimento que serve deve dividir os dois; todo divisor comum é no máximo o MDC."
+                      "explanation": "Os pedaços que servem para 24 e para 36 são 1, 2, 3, 4, 6 e 12. O maior é 12 cm: 24 ÷ 12 = 2 e 36 ÷ 12 = 3."
                     },
                     "representationTools": "math-board"
                   }
@@ -2605,24 +2711,34 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Você tem tiras de 30 e 45 cm. Quer cortá-las em pedaços iguais do maior comprimento inteiro possível, sem sobra. Qual comprimento serve? Por que não pode ser maior?",
+                    "prompt": "Uma tira mede 30 cm e a outra mede 45 cm. Você vai cortar as duas em pedaços iguais, sem sobra. Quantos centímetros tem o maior pedaço que serve para as duas tiras?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Que números dividem 30 sem sobra? Quais deles também dividem 45?",
+                      "Teste um corte no quadro. Se der sem sobra nas duas tiras, tente um maior."
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "15 cm, o MDC. Um comprimento que serve deve dividir os dois; todo divisor comum é no máximo o MDC.",
-                      "rubric": [
-                        "Traduz ausência de sobra em divisibilidade.",
-                        "Calcula o MDC.",
-                        "Justifica maximalidade."
+                      "value": 15,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 5,
+                          "feedback": "Pedaços de 5 cm servem para as duas tiras. Mas existe um maior."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "Pedaços de 3 cm servem para as duas tiras. Mas existe um maior."
+                        },
+                        {
+                          "value": 30,
+                          "feedback": "30 cm cabe na primeira tira. Na de 45 cm, sobra um pedaço."
+                        }
                       ],
-                      "explanation": "15 cm, o MDC. Um comprimento que serve deve dividir os dois; todo divisor comum é no máximo o MDC."
+                      "explanation": "Os pedaços que servem para 30 e para 45 são 1, 3, 5 e 15. O maior é 15 cm: 30 ÷ 15 = 2 e 45 ÷ 15 = 3."
                     },
                     "representationTools": "math-board"
                   }
@@ -2761,24 +2877,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Você tem tiras de 36 e 54 cm. Quer cortá-las em pedaços iguais do maior comprimento inteiro possível, sem sobra. Qual comprimento serve? Por que não pode ser maior?",
+                    "prompt": "Uma tira mede 36 cm e a outra mede 54 cm. Você vai cortar as duas em pedaços iguais, sem sobra. Quantos centímetros tem o maior pedaço que serve para as duas tiras?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Que números dividem 36 sem sobra? Quais deles também dividem 54?",
+                      "Teste um corte no quadro. Se der sem sobra nas duas tiras, tente um maior."
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "18 cm, o MDC. Um comprimento que serve deve dividir os dois; todo divisor comum é no máximo o MDC.",
-                      "rubric": [
-                        "Traduz ausência de sobra em divisibilidade.",
-                        "Calcula o MDC.",
-                        "Justifica maximalidade."
+                      "value": 18,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 9,
+                          "feedback": "Pedaços de 9 cm servem para as duas tiras. Mas existe um maior."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "Pedaços de 6 cm servem para as duas tiras. Mas existe um maior."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "Pedaços de 3 cm servem para as duas tiras. Mas existe um maior."
+                        },
+                        {
+                          "value": 36,
+                          "feedback": "36 cm cabe na primeira tira. Na de 54 cm, sobra um pedaço."
+                        }
                       ],
-                      "explanation": "18 cm, o MDC. Um comprimento que serve deve dividir os dois; todo divisor comum é no máximo o MDC."
+                      "explanation": "Os pedaços que servem para 36 e para 54 são 1, 2, 3, 6, 9 e 18. O maior é 18 cm: 36 ÷ 18 = 2 e 54 ÷ 18 = 3."
                     },
                     "representationTools": "math-board"
                   }
@@ -2917,24 +3047,34 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Você tem tiras de 12 e 18 cm. Quer cortá-las em pedaços iguais do maior comprimento inteiro possível, sem sobra. Qual comprimento serve? Por que não pode ser maior?",
+                    "prompt": "Uma tira mede 12 cm e a outra mede 18 cm. Você vai cortar as duas em pedaços iguais, sem sobra. Quantos centímetros tem o maior pedaço que serve para as duas tiras?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Que números dividem 12 sem sobra? Quais deles também dividem 18?",
+                      "Teste um corte no quadro. Se der sem sobra nas duas tiras, tente um maior."
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "6 cm, o MDC. Um comprimento que serve deve dividir os dois; todo divisor comum é no máximo o MDC.",
-                      "rubric": [
-                        "Traduz ausência de sobra em divisibilidade.",
-                        "Calcula o MDC.",
-                        "Justifica maximalidade."
+                      "value": 6,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 3,
+                          "feedback": "Pedaços de 3 cm servem para as duas tiras. Mas existe um maior."
+                        },
+                        {
+                          "value": 2,
+                          "feedback": "Pedaços de 2 cm servem para as duas tiras. Mas existe um maior."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "12 cm cabe na primeira tira. Na de 18 cm, sobra um pedaço."
+                        }
                       ],
-                      "explanation": "6 cm, o MDC. Um comprimento que serve deve dividir os dois; todo divisor comum é no máximo o MDC."
+                      "explanation": "Os pedaços que servem para 12 e para 18 são 1, 2, 3 e 6. O maior é 6 cm: 12 ÷ 6 = 2 e 18 ÷ 6 = 3."
                     },
                     "representationTools": "math-board"
                   }

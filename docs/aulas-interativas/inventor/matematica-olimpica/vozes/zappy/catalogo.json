@@ -1764,46 +1764,12 @@
     ]
   },
   {
-    "id": "a0906928a7ce7c6e95",
-    "personagem": "Zappy",
-    "texto": "Duas pessoas usam uma coleção de 48 peças: A usa metade e depois um terço do restante. B usa um terço e depois metade do restante. Compare o que sobra e explique.",
-    "roteiro": "[engaging, conversational voice] Duas pessoas usam uma coleção de 48 peças: A usa metade e depois um terço do restante. B usa um terço e depois metade do restante. Compare o que sobra e explique.",
-    "estado": "texto-pronto-audio-pendente",
-    "ocorrencias": [
-      {
-        "atividade": "mo.inventor.fracoes.advanced.1",
-        "etapa": "resolver",
-        "funcao": "pergunta"
-      }
-    ]
-  },
-  {
     "id": "2e75228792b6573e06",
     "personagem": "Zappy",
     "texto": "Marque qual é o todo antes e depois de cada ação.",
     "roteiro": "[engaging, conversational voice] Marque qual é o todo antes e depois de cada ação.",
     "estado": "texto-pronto-audio-pendente",
     "ocorrencias": [
-      {
-        "atividade": "mo.inventor.fracoes.advanced.1",
-        "etapa": "resolver",
-        "funcao": "pista"
-      },
-      {
-        "atividade": "mo.inventor.fracoes.advanced.2",
-        "etapa": "resolver",
-        "funcao": "pista"
-      },
-      {
-        "atividade": "mo.inventor.fracoes.advanced.3",
-        "etapa": "resolver",
-        "funcao": "pista"
-      },
-      {
-        "atividade": "mo.inventor.fracoes.advanced.4",
-        "etapa": "resolver",
-        "funcao": "pista"
-      },
       {
         "atividade": "mo.inventor.fracoes.basic.1",
         "etapa": "resolver",
@@ -1854,52 +1820,12 @@
     "estado": "texto-pronto-audio-pendente",
     "ocorrencias": [
       {
-        "atividade": "mo.inventor.fracoes.advanced.1",
-        "etapa": "resolver",
-        "funcao": "pista"
-      },
-      {
-        "atividade": "mo.inventor.fracoes.advanced.2",
-        "etapa": "resolver",
-        "funcao": "pista"
-      },
-      {
-        "atividade": "mo.inventor.fracoes.advanced.3",
-        "etapa": "resolver",
-        "funcao": "pista"
-      },
-      {
-        "atividade": "mo.inventor.fracoes.advanced.4",
-        "etapa": "resolver",
-        "funcao": "pista"
-      },
-      {
         "atividade": "mo.inventor.porcentagem.advanced.1",
         "etapa": "resolver",
         "funcao": "pista"
       },
       {
         "atividade": "mo.inventor.proporcao.advanced.1",
-        "etapa": "resolver",
-        "funcao": "pista"
-      },
-      {
-        "atividade": "mo.inventor.perimetro.advanced.1",
-        "etapa": "resolver",
-        "funcao": "pista"
-      },
-      {
-        "atividade": "mo.inventor.perimetro.advanced.2",
-        "etapa": "resolver",
-        "funcao": "pista"
-      },
-      {
-        "atividade": "mo.inventor.perimetro.advanced.3",
-        "etapa": "resolver",
-        "funcao": "pista"
-      },
-      {
-        "atividade": "mo.inventor.perimetro.advanced.4",
         "etapa": "resolver",
         "funcao": "pista"
       },
@@ -1915,26 +1841,6 @@
       },
       {
         "atividade": "mo.inventor.divisibilidade.advanced.1",
-        "etapa": "resolver",
-        "funcao": "pista"
-      },
-      {
-        "atividade": "mo.inventor.mdc.advanced.1",
-        "etapa": "resolver",
-        "funcao": "pista"
-      },
-      {
-        "atividade": "mo.inventor.mdc.advanced.2",
-        "etapa": "resolver",
-        "funcao": "pista"
-      },
-      {
-        "atividade": "mo.inventor.mdc.advanced.3",
-        "etapa": "resolver",
-        "funcao": "pista"
-      },
-      {
-        "atividade": "mo.inventor.mdc.advanced.4",
         "etapa": "resolver",
         "funcao": "pista"
       },
@@ -2069,21 +1975,6 @@
         "funcao": "pista"
       },
       {
-        "atividade": "mo.inventor.dados.advanced.1",
-        "etapa": "resolver",
-        "funcao": "pista"
-      },
-      {
-        "atividade": "mo.inventor.dados.advanced.2",
-        "etapa": "resolver",
-        "funcao": "pista"
-      },
-      {
-        "atividade": "mo.inventor.dados.advanced.3",
-        "etapa": "resolver",
-        "funcao": "pista"
-      },
-      {
         "atividade": "mo.inventor.dados.advanced.4",
         "etapa": "resolver",
         "funcao": "pista"
@@ -2139,31 +2030,6 @@
         "funcao": "pista"
       },
       {
-        "atividade": "mo.inventor.igualdade.advanced.1",
-        "etapa": "resolver",
-        "funcao": "pista"
-      },
-      {
-        "atividade": "mo.inventor.igualdade.advanced.2",
-        "etapa": "resolver",
-        "funcao": "pista"
-      },
-      {
-        "atividade": "mo.inventor.igualdade.advanced.3",
-        "etapa": "resolver",
-        "funcao": "pista"
-      },
-      {
-        "atividade": "mo.inventor.igualdade.advanced.4",
-        "etapa": "resolver",
-        "funcao": "pista"
-      },
-      {
-        "atividade": "mo.inventor.fila.advanced.1",
-        "etapa": "resolver",
-        "funcao": "pista"
-      },
-      {
         "atividade": "mo.inventor.ciclo.advanced.1",
         "etapa": "resolver",
         "funcao": "pista"
@@ -2185,21 +2051,6 @@
       },
       {
         "atividade": "mo.inventor.espacial.advanced.1",
-        "etapa": "resolver",
-        "funcao": "pista"
-      },
-      {
-        "atividade": "mo.inventor.conjuntos.advanced.1",
-        "etapa": "resolver",
-        "funcao": "pista"
-      },
-      {
-        "atividade": "mo.inventor.conjuntos.advanced.2",
-        "etapa": "resolver",
-        "funcao": "pista"
-      },
-      {
-        "atividade": "mo.inventor.conjuntos.advanced.3",
         "etapa": "resolver",
         "funcao": "pista"
       },
@@ -2279,21 +2130,6 @@
         "funcao": "pista"
       },
       {
-        "atividade": "mo.inventor.ciclo.intermediate.1",
-        "etapa": "resolver",
-        "funcao": "pista"
-      },
-      {
-        "atividade": "mo.inventor.ciclo.intermediate.2",
-        "etapa": "resolver",
-        "funcao": "pista"
-      },
-      {
-        "atividade": "mo.inventor.ciclo.intermediate.3",
-        "etapa": "resolver",
-        "funcao": "pista"
-      },
-      {
         "atividade": "mo.inventor.ciclo.intermediate.4",
         "etapa": "resolver",
         "funcao": "pista"
@@ -2302,104 +2138,6 @@
         "atividade": "mo.inventor.oficina-pecas.intermediate",
         "etapa": "novo-caso",
         "funcao": "pista"
-      }
-    ]
-  },
-  {
-    "id": "6aa188a55868761f82",
-    "personagem": "Zappy",
-    "texto": "Ambas deixam 16. Os fatores de sobra são 1 dividido por 2 e 2 dividido por 3; em qualquer ordem, sobra (1 dividido por 2) vezes (2 dividido por 3) é igual a 1 dividido por 3 do total.",
-    "roteiro": "[engaging, conversational voice] Ambas deixam 16. Os fatores de sobra são 1 dividido por 2 e 2 dividido por 3; em qualquer ordem, sobra (1 dividido por 2) vezes (2 dividido por 3) é igual a 1 dividido por 3 do total.",
-    "estado": "texto-pronto-audio-pendente",
-    "ocorrencias": [
-      {
-        "atividade": "mo.inventor.fracoes.advanced.1",
-        "etapa": "resolver",
-        "funcao": "correcao-depois-da-tentativa"
-      }
-    ]
-  },
-  {
-    "id": "f26b1e464e80131922",
-    "personagem": "Zappy",
-    "texto": "Duas pessoas usam uma coleção de 60 peças: A usa metade e depois um terço do restante. B usa um terço e depois metade do restante. Compare o que sobra e explique.",
-    "roteiro": "[engaging, conversational voice] Duas pessoas usam uma coleção de 60 peças: A usa metade e depois um terço do restante. B usa um terço e depois metade do restante. Compare o que sobra e explique.",
-    "estado": "texto-pronto-audio-pendente",
-    "ocorrencias": [
-      {
-        "atividade": "mo.inventor.fracoes.advanced.2",
-        "etapa": "resolver",
-        "funcao": "pergunta"
-      }
-    ]
-  },
-  {
-    "id": "c0b5442375a7bb62ec",
-    "personagem": "Zappy",
-    "texto": "Ambas deixam 20. Os fatores de sobra são 1 dividido por 2 e 2 dividido por 3; em qualquer ordem, sobra (1 dividido por 2) vezes (2 dividido por 3) é igual a 1 dividido por 3 do total.",
-    "roteiro": "[engaging, conversational voice] Ambas deixam 20. Os fatores de sobra são 1 dividido por 2 e 2 dividido por 3; em qualquer ordem, sobra (1 dividido por 2) vezes (2 dividido por 3) é igual a 1 dividido por 3 do total.",
-    "estado": "texto-pronto-audio-pendente",
-    "ocorrencias": [
-      {
-        "atividade": "mo.inventor.fracoes.advanced.2",
-        "etapa": "resolver",
-        "funcao": "correcao-depois-da-tentativa"
-      }
-    ]
-  },
-  {
-    "id": "bf89fc1b9f48fb20d5",
-    "personagem": "Zappy",
-    "texto": "Duas pessoas usam uma coleção de 72 peças: A usa metade e depois um terço do restante. B usa um terço e depois metade do restante. Compare o que sobra e explique.",
-    "roteiro": "[engaging, conversational voice] Duas pessoas usam uma coleção de 72 peças: A usa metade e depois um terço do restante. B usa um terço e depois metade do restante. Compare o que sobra e explique.",
-    "estado": "texto-pronto-audio-pendente",
-    "ocorrencias": [
-      {
-        "atividade": "mo.inventor.fracoes.advanced.3",
-        "etapa": "resolver",
-        "funcao": "pergunta"
-      }
-    ]
-  },
-  {
-    "id": "a56fe359cf530c0530",
-    "personagem": "Zappy",
-    "texto": "Ambas deixam 24. Os fatores de sobra são 1 dividido por 2 e 2 dividido por 3; em qualquer ordem, sobra (1 dividido por 2) vezes (2 dividido por 3) é igual a 1 dividido por 3 do total.",
-    "roteiro": "[engaging, conversational voice] Ambas deixam 24. Os fatores de sobra são 1 dividido por 2 e 2 dividido por 3; em qualquer ordem, sobra (1 dividido por 2) vezes (2 dividido por 3) é igual a 1 dividido por 3 do total.",
-    "estado": "texto-pronto-audio-pendente",
-    "ocorrencias": [
-      {
-        "atividade": "mo.inventor.fracoes.advanced.3",
-        "etapa": "resolver",
-        "funcao": "correcao-depois-da-tentativa"
-      }
-    ]
-  },
-  {
-    "id": "96ba25a37d9081f938",
-    "personagem": "Zappy",
-    "texto": "Duas pessoas usam uma coleção de 24 peças: A usa metade e depois um terço do restante. B usa um terço e depois metade do restante. Compare o que sobra e explique.",
-    "roteiro": "[engaging, conversational voice] Duas pessoas usam uma coleção de 24 peças: A usa metade e depois um terço do restante. B usa um terço e depois metade do restante. Compare o que sobra e explique.",
-    "estado": "texto-pronto-audio-pendente",
-    "ocorrencias": [
-      {
-        "atividade": "mo.inventor.fracoes.advanced.4",
-        "etapa": "resolver",
-        "funcao": "pergunta"
-      }
-    ]
-  },
-  {
-    "id": "f91301add1b98ce7ea",
-    "personagem": "Zappy",
-    "texto": "Ambas deixam 8. Os fatores de sobra são 1 dividido por 2 e 2 dividido por 3; em qualquer ordem, sobra (1 dividido por 2) vezes (2 dividido por 3) é igual a 1 dividido por 3 do total.",
-    "roteiro": "[engaging, conversational voice] Ambas deixam 8. Os fatores de sobra são 1 dividido por 2 e 2 dividido por 3; em qualquer ordem, sobra (1 dividido por 2) vezes (2 dividido por 3) é igual a 1 dividido por 3 do total.",
-    "estado": "texto-pronto-audio-pendente",
-    "ocorrencias": [
-      {
-        "atividade": "mo.inventor.fracoes.advanced.4",
-        "etapa": "resolver",
-        "funcao": "correcao-depois-da-tentativa"
       }
     ]
   },
@@ -2568,46 +2306,12 @@
     ]
   },
   {
-    "id": "038eca9a2b20879065",
-    "personagem": "Zappy",
-    "texto": "Usando 8 quadradinhos em um retângulo de duas linhas, compare seu perímetro com o de uma fila com os mesmos quadradinhos. Qual é maior e por quê?",
-    "roteiro": "[engaging, conversational voice] Usando 8 quadradinhos em um retângulo de duas linhas, compare seu perímetro com o de uma fila com os mesmos quadradinhos. Qual é maior e por quê?",
-    "estado": "texto-pronto-audio-pendente",
-    "ocorrencias": [
-      {
-        "atividade": "mo.inventor.perimetro.advanced.1",
-        "etapa": "resolver",
-        "funcao": "pergunta"
-      }
-    ]
-  },
-  {
     "id": "f505bc49a0dd5cf5cb",
     "personagem": "Zappy",
     "texto": "Acompanhe somente o contorno externo; observe bordas compartilhadas.",
     "roteiro": "[engaging, conversational voice] Acompanhe somente o contorno externo; observe bordas compartilhadas.",
     "estado": "texto-pronto-audio-pendente",
     "ocorrencias": [
-      {
-        "atividade": "mo.inventor.perimetro.advanced.1",
-        "etapa": "resolver",
-        "funcao": "pista"
-      },
-      {
-        "atividade": "mo.inventor.perimetro.advanced.2",
-        "etapa": "resolver",
-        "funcao": "pista"
-      },
-      {
-        "atividade": "mo.inventor.perimetro.advanced.3",
-        "etapa": "resolver",
-        "funcao": "pista"
-      },
-      {
-        "atividade": "mo.inventor.perimetro.advanced.4",
-        "etapa": "resolver",
-        "funcao": "pista"
-      },
       {
         "atividade": "mo.inventor.perimetro.basic.1",
         "etapa": "resolver",
@@ -2647,104 +2351,6 @@
         "atividade": "mo.inventor.perimetro.intermediate.4",
         "etapa": "resolver",
         "funcao": "pista"
-      }
-    ]
-  },
-  {
-    "id": "8d09699e44b9071f03",
-    "personagem": "Zappy",
-    "texto": "O retângulo 2 vezes 4 tem perímetro 12; a fila 1 vezes 8 tem perímetro 18. A fila tem mais bordas expostas.",
-    "roteiro": "[engaging, conversational voice] O retângulo 2 vezes 4 tem perímetro 12; a fila 1 vezes 8 tem perímetro 18. A fila tem mais bordas expostas.",
-    "estado": "texto-pronto-audio-pendente",
-    "ocorrencias": [
-      {
-        "atividade": "mo.inventor.perimetro.advanced.1",
-        "etapa": "resolver",
-        "funcao": "correcao-depois-da-tentativa"
-      }
-    ]
-  },
-  {
-    "id": "f71be0f4e545d23c2b",
-    "personagem": "Zappy",
-    "texto": "Usando 10 quadradinhos em um retângulo de duas linhas, compare seu perímetro com o de uma fila com os mesmos quadradinhos. Qual é maior e por quê?",
-    "roteiro": "[engaging, conversational voice] Usando 10 quadradinhos em um retângulo de duas linhas, compare seu perímetro com o de uma fila com os mesmos quadradinhos. Qual é maior e por quê?",
-    "estado": "texto-pronto-audio-pendente",
-    "ocorrencias": [
-      {
-        "atividade": "mo.inventor.perimetro.advanced.2",
-        "etapa": "resolver",
-        "funcao": "pergunta"
-      }
-    ]
-  },
-  {
-    "id": "49bb255181fcaee2cc",
-    "personagem": "Zappy",
-    "texto": "O retângulo 2 vezes 5 tem perímetro 14; a fila 1 vezes 10 tem perímetro 22. A fila tem mais bordas expostas.",
-    "roteiro": "[engaging, conversational voice] O retângulo 2 vezes 5 tem perímetro 14; a fila 1 vezes 10 tem perímetro 22. A fila tem mais bordas expostas.",
-    "estado": "texto-pronto-audio-pendente",
-    "ocorrencias": [
-      {
-        "atividade": "mo.inventor.perimetro.advanced.2",
-        "etapa": "resolver",
-        "funcao": "correcao-depois-da-tentativa"
-      }
-    ]
-  },
-  {
-    "id": "13816071057c9573e5",
-    "personagem": "Zappy",
-    "texto": "Usando 12 quadradinhos em um retângulo de duas linhas, compare seu perímetro com o de uma fila com os mesmos quadradinhos. Qual é maior e por quê?",
-    "roteiro": "[engaging, conversational voice] Usando 12 quadradinhos em um retângulo de duas linhas, compare seu perímetro com o de uma fila com os mesmos quadradinhos. Qual é maior e por quê?",
-    "estado": "texto-pronto-audio-pendente",
-    "ocorrencias": [
-      {
-        "atividade": "mo.inventor.perimetro.advanced.3",
-        "etapa": "resolver",
-        "funcao": "pergunta"
-      }
-    ]
-  },
-  {
-    "id": "ac34c7dcab59aaa79c",
-    "personagem": "Zappy",
-    "texto": "O retângulo 2 vezes 6 tem perímetro 16; a fila 1 vezes 12 tem perímetro 26. A fila tem mais bordas expostas.",
-    "roteiro": "[engaging, conversational voice] O retângulo 2 vezes 6 tem perímetro 16; a fila 1 vezes 12 tem perímetro 26. A fila tem mais bordas expostas.",
-    "estado": "texto-pronto-audio-pendente",
-    "ocorrencias": [
-      {
-        "atividade": "mo.inventor.perimetro.advanced.3",
-        "etapa": "resolver",
-        "funcao": "correcao-depois-da-tentativa"
-      }
-    ]
-  },
-  {
-    "id": "7dfa5f82e0b3f4a14e",
-    "personagem": "Zappy",
-    "texto": "Usando 4 quadradinhos em um retângulo de duas linhas, compare seu perímetro com o de uma fila com os mesmos quadradinhos. Qual é maior e por quê?",
-    "roteiro": "[engaging, conversational voice] Usando 4 quadradinhos em um retângulo de duas linhas, compare seu perímetro com o de uma fila com os mesmos quadradinhos. Qual é maior e por quê?",
-    "estado": "texto-pronto-audio-pendente",
-    "ocorrencias": [
-      {
-        "atividade": "mo.inventor.perimetro.advanced.4",
-        "etapa": "resolver",
-        "funcao": "pergunta"
-      }
-    ]
-  },
-  {
-    "id": "542a925583e4a66ed8",
-    "personagem": "Zappy",
-    "texto": "O retângulo 2 vezes 2 tem perímetro 8; a fila 1 vezes 4 tem perímetro 10. A fila tem mais bordas expostas.",
-    "roteiro": "[engaging, conversational voice] O retângulo 2 vezes 2 tem perímetro 8; a fila 1 vezes 4 tem perímetro 10. A fila tem mais bordas expostas.",
-    "estado": "texto-pronto-audio-pendente",
-    "ocorrencias": [
-      {
-        "atividade": "mo.inventor.perimetro.advanced.4",
-        "etapa": "resolver",
-        "funcao": "correcao-depois-da-tentativa"
       }
     ]
   },
@@ -2939,26 +2545,6 @@
         "funcao": "pista"
       },
       {
-        "atividade": "mo.inventor.mdc.advanced.1",
-        "etapa": "resolver",
-        "funcao": "pista"
-      },
-      {
-        "atividade": "mo.inventor.mdc.advanced.2",
-        "etapa": "resolver",
-        "funcao": "pista"
-      },
-      {
-        "atividade": "mo.inventor.mdc.advanced.3",
-        "etapa": "resolver",
-        "funcao": "pista"
-      },
-      {
-        "atividade": "mo.inventor.mdc.advanced.4",
-        "etapa": "resolver",
-        "funcao": "pista"
-      },
-      {
         "atividade": "mo.inventor.paridade.advanced.1",
         "etapa": "resolver",
         "funcao": "pista"
@@ -3044,26 +2630,6 @@
         "funcao": "pista"
       },
       {
-        "atividade": "mo.inventor.fila.advanced.1",
-        "etapa": "resolver",
-        "funcao": "pista"
-      },
-      {
-        "atividade": "mo.inventor.conjuntos.advanced.1",
-        "etapa": "resolver",
-        "funcao": "pista"
-      },
-      {
-        "atividade": "mo.inventor.conjuntos.advanced.2",
-        "etapa": "resolver",
-        "funcao": "pista"
-      },
-      {
-        "atividade": "mo.inventor.conjuntos.advanced.3",
-        "etapa": "resolver",
-        "funcao": "pista"
-      },
-      {
         "atividade": "mo.inventor.conjuntos.advanced.4",
         "etapa": "resolver",
         "funcao": "pista"
@@ -3134,118 +2700,6 @@
     "ocorrencias": [
       {
         "atividade": "mo.inventor.divisibilidade.advanced.1",
-        "etapa": "resolver",
-        "funcao": "correcao-depois-da-tentativa"
-      }
-    ]
-  },
-  {
-    "id": "9493eccb9604fca4bc",
-    "personagem": "Zappy",
-    "texto": "Você tem tiras de 24 e 36 cm. Quer cortá-las em pedaços iguais do maior comprimento inteiro possível, sem sobra. Qual comprimento serve? Por que não pode ser maior?",
-    "roteiro": "[engaging, conversational voice] Você tem tiras de 24 e 36 cm. Quer cortá-las em pedaços iguais do maior comprimento inteiro possível, sem sobra. Qual comprimento serve? Por que não pode ser maior?",
-    "estado": "texto-pronto-audio-pendente",
-    "ocorrencias": [
-      {
-        "atividade": "mo.inventor.mdc.advanced.1",
-        "etapa": "resolver",
-        "funcao": "pergunta"
-      }
-    ]
-  },
-  {
-    "id": "fd05b0fa78ffd4653a",
-    "personagem": "Zappy",
-    "texto": "12 cm, o MDC. Um comprimento que serve deve dividir os dois; todo divisor comum é no máximo o MDC.",
-    "roteiro": "[engaging, conversational voice] 12 cm, o MDC. Um comprimento que serve deve dividir os dois; todo divisor comum é no máximo o MDC.",
-    "estado": "texto-pronto-audio-pendente",
-    "ocorrencias": [
-      {
-        "atividade": "mo.inventor.mdc.advanced.1",
-        "etapa": "resolver",
-        "funcao": "correcao-depois-da-tentativa"
-      }
-    ]
-  },
-  {
-    "id": "de81c3ffd57cf4d7ec",
-    "personagem": "Zappy",
-    "texto": "Você tem tiras de 30 e 45 cm. Quer cortá-las em pedaços iguais do maior comprimento inteiro possível, sem sobra. Qual comprimento serve? Por que não pode ser maior?",
-    "roteiro": "[engaging, conversational voice] Você tem tiras de 30 e 45 cm. Quer cortá-las em pedaços iguais do maior comprimento inteiro possível, sem sobra. Qual comprimento serve? Por que não pode ser maior?",
-    "estado": "texto-pronto-audio-pendente",
-    "ocorrencias": [
-      {
-        "atividade": "mo.inventor.mdc.advanced.2",
-        "etapa": "resolver",
-        "funcao": "pergunta"
-      }
-    ]
-  },
-  {
-    "id": "e842019fdb9ad812e9",
-    "personagem": "Zappy",
-    "texto": "15 cm, o MDC. Um comprimento que serve deve dividir os dois; todo divisor comum é no máximo o MDC.",
-    "roteiro": "[engaging, conversational voice] 15 cm, o MDC. Um comprimento que serve deve dividir os dois; todo divisor comum é no máximo o MDC.",
-    "estado": "texto-pronto-audio-pendente",
-    "ocorrencias": [
-      {
-        "atividade": "mo.inventor.mdc.advanced.2",
-        "etapa": "resolver",
-        "funcao": "correcao-depois-da-tentativa"
-      }
-    ]
-  },
-  {
-    "id": "6a9ab1de918d3411e1",
-    "personagem": "Zappy",
-    "texto": "Você tem tiras de 36 e 54 cm. Quer cortá-las em pedaços iguais do maior comprimento inteiro possível, sem sobra. Qual comprimento serve? Por que não pode ser maior?",
-    "roteiro": "[engaging, conversational voice] Você tem tiras de 36 e 54 cm. Quer cortá-las em pedaços iguais do maior comprimento inteiro possível, sem sobra. Qual comprimento serve? Por que não pode ser maior?",
-    "estado": "texto-pronto-audio-pendente",
-    "ocorrencias": [
-      {
-        "atividade": "mo.inventor.mdc.advanced.3",
-        "etapa": "resolver",
-        "funcao": "pergunta"
-      }
-    ]
-  },
-  {
-    "id": "743c595e4e6cf96588",
-    "personagem": "Zappy",
-    "texto": "18 cm, o MDC. Um comprimento que serve deve dividir os dois; todo divisor comum é no máximo o MDC.",
-    "roteiro": "[engaging, conversational voice] 18 cm, o MDC. Um comprimento que serve deve dividir os dois; todo divisor comum é no máximo o MDC.",
-    "estado": "texto-pronto-audio-pendente",
-    "ocorrencias": [
-      {
-        "atividade": "mo.inventor.mdc.advanced.3",
-        "etapa": "resolver",
-        "funcao": "correcao-depois-da-tentativa"
-      }
-    ]
-  },
-  {
-    "id": "6e392bb0439f50cced",
-    "personagem": "Zappy",
-    "texto": "Você tem tiras de 12 e 18 cm. Quer cortá-las em pedaços iguais do maior comprimento inteiro possível, sem sobra. Qual comprimento serve? Por que não pode ser maior?",
-    "roteiro": "[engaging, conversational voice] Você tem tiras de 12 e 18 cm. Quer cortá-las em pedaços iguais do maior comprimento inteiro possível, sem sobra. Qual comprimento serve? Por que não pode ser maior?",
-    "estado": "texto-pronto-audio-pendente",
-    "ocorrencias": [
-      {
-        "atividade": "mo.inventor.mdc.advanced.4",
-        "etapa": "resolver",
-        "funcao": "pergunta"
-      }
-    ]
-  },
-  {
-    "id": "62b13fff3fd21a0768",
-    "personagem": "Zappy",
-    "texto": "6 cm, o MDC. Um comprimento que serve deve dividir os dois; todo divisor comum é no máximo o MDC.",
-    "roteiro": "[engaging, conversational voice] 6 cm, o MDC. Um comprimento que serve deve dividir os dois; todo divisor comum é no máximo o MDC.",
-    "estado": "texto-pronto-audio-pendente",
-    "ocorrencias": [
-      {
-        "atividade": "mo.inventor.mdc.advanced.4",
         "etapa": "resolver",
         "funcao": "correcao-depois-da-tentativa"
       }
@@ -4105,26 +3559,6 @@
         "atividade": "mo.inventor.probabilidade.basic.4",
         "etapa": "resolver",
         "funcao": "pista"
-      },
-      {
-        "atividade": "mo.inventor.probabilidade.intermediate.1",
-        "etapa": "resolver",
-        "funcao": "pista"
-      },
-      {
-        "atividade": "mo.inventor.probabilidade.intermediate.2",
-        "etapa": "resolver",
-        "funcao": "pista"
-      },
-      {
-        "atividade": "mo.inventor.probabilidade.intermediate.3",
-        "etapa": "resolver",
-        "funcao": "pista"
-      },
-      {
-        "atividade": "mo.inventor.probabilidade.intermediate.4",
-        "etapa": "resolver",
-        "funcao": "pista"
       }
     ]
   },
@@ -4247,41 +3681,12 @@
     ]
   },
   {
-    "id": "f7844bae44690f90df",
-    "personagem": "Zappy",
-    "texto": "As medidas são 4, 6 e 11. Acrescenta-se 104. Qual medida de centro, média ou mediana, muda mais? Mostre os cálculos e explique.",
-    "roteiro": "[engaging, conversational voice] As medidas são 4, 6 e 11. Acrescenta-se 104. Qual medida de centro, média ou mediana, muda mais? Mostre os cálculos e explique.",
-    "estado": "texto-pronto-audio-pendente",
-    "ocorrencias": [
-      {
-        "atividade": "mo.inventor.dados.advanced.1",
-        "etapa": "resolver",
-        "funcao": "pergunta"
-      }
-    ]
-  },
-  {
     "id": "2f3027ba08bf537517",
     "personagem": "Zappy",
     "texto": "Leia categorias, unidade e escala antes de comparar números.",
     "roteiro": "[engaging, conversational voice] Leia categorias, unidade e escala antes de comparar números.",
     "estado": "texto-pronto-audio-pendente",
     "ocorrencias": [
-      {
-        "atividade": "mo.inventor.dados.advanced.1",
-        "etapa": "resolver",
-        "funcao": "pista"
-      },
-      {
-        "atividade": "mo.inventor.dados.advanced.2",
-        "etapa": "resolver",
-        "funcao": "pista"
-      },
-      {
-        "atividade": "mo.inventor.dados.advanced.3",
-        "etapa": "resolver",
-        "funcao": "pista"
-      },
       {
         "atividade": "mo.inventor.dados.advanced.4",
         "etapa": "resolver",
@@ -4306,96 +3711,6 @@
         "atividade": "mo.inventor.dados.basic.4",
         "etapa": "resolver",
         "funcao": "pista"
-      },
-      {
-        "atividade": "mo.inventor.dados.intermediate.1",
-        "etapa": "resolver",
-        "funcao": "pista"
-      },
-      {
-        "atividade": "mo.inventor.dados.intermediate.2",
-        "etapa": "resolver",
-        "funcao": "pista"
-      },
-      {
-        "atividade": "mo.inventor.dados.intermediate.3",
-        "etapa": "resolver",
-        "funcao": "pista"
-      },
-      {
-        "atividade": "mo.inventor.dados.intermediate.4",
-        "etapa": "resolver",
-        "funcao": "pista"
-      }
-    ]
-  },
-  {
-    "id": "7c7c29ca70121611f8",
-    "personagem": "Zappy",
-    "texto": "Média inicial é igual a 7.0; final é igual a 31.25. Mediana inicial é igual a 6; final é igual a 8.5. A média muda 24,25; a mediana muda 2,5. O valor extremo pesa mais na média.",
-    "roteiro": "[engaging, conversational voice] Média inicial é igual a 7.0; final é igual a 31.25. Mediana inicial é igual a 6; final é igual a 8.5. A média muda 24,25; a mediana muda 2,5. O valor extremo pesa mais na média.",
-    "estado": "texto-pronto-audio-pendente",
-    "ocorrencias": [
-      {
-        "atividade": "mo.inventor.dados.advanced.1",
-        "etapa": "resolver",
-        "funcao": "correcao-depois-da-tentativa"
-      }
-    ]
-  },
-  {
-    "id": "93a040bcd642d538b9",
-    "personagem": "Zappy",
-    "texto": "As medidas são 5, 7 e 12. Acrescenta-se 105. Qual medida de centro, média ou mediana, muda mais? Mostre os cálculos e explique.",
-    "roteiro": "[engaging, conversational voice] As medidas são 5, 7 e 12. Acrescenta-se 105. Qual medida de centro, média ou mediana, muda mais? Mostre os cálculos e explique.",
-    "estado": "texto-pronto-audio-pendente",
-    "ocorrencias": [
-      {
-        "atividade": "mo.inventor.dados.advanced.2",
-        "etapa": "resolver",
-        "funcao": "pergunta"
-      }
-    ]
-  },
-  {
-    "id": "1d2202e4ef90941f48",
-    "personagem": "Zappy",
-    "texto": "Média inicial é igual a 8.0; final é igual a 32.25. Mediana inicial é igual a 7; final é igual a 9.5. A média muda 24,25; a mediana muda 2,5. O valor extremo pesa mais na média.",
-    "roteiro": "[engaging, conversational voice] Média inicial é igual a 8.0; final é igual a 32.25. Mediana inicial é igual a 7; final é igual a 9.5. A média muda 24,25; a mediana muda 2,5. O valor extremo pesa mais na média.",
-    "estado": "texto-pronto-audio-pendente",
-    "ocorrencias": [
-      {
-        "atividade": "mo.inventor.dados.advanced.2",
-        "etapa": "resolver",
-        "funcao": "correcao-depois-da-tentativa"
-      }
-    ]
-  },
-  {
-    "id": "8071a7956b30cfb7b9",
-    "personagem": "Zappy",
-    "texto": "As medidas são 6, 8 e 13. Acrescenta-se 106. Qual medida de centro, média ou mediana, muda mais? Mostre os cálculos e explique.",
-    "roteiro": "[engaging, conversational voice] As medidas são 6, 8 e 13. Acrescenta-se 106. Qual medida de centro, média ou mediana, muda mais? Mostre os cálculos e explique.",
-    "estado": "texto-pronto-audio-pendente",
-    "ocorrencias": [
-      {
-        "atividade": "mo.inventor.dados.advanced.3",
-        "etapa": "resolver",
-        "funcao": "pergunta"
-      }
-    ]
-  },
-  {
-    "id": "ec7875a27dc43a4e9b",
-    "personagem": "Zappy",
-    "texto": "Média inicial é igual a 9.0; final é igual a 33.25. Mediana inicial é igual a 8; final é igual a 10.5. A média muda 24,25; a mediana muda 2,5. O valor extremo pesa mais na média.",
-    "roteiro": "[engaging, conversational voice] Média inicial é igual a 9.0; final é igual a 33.25. Mediana inicial é igual a 8; final é igual a 10.5. A média muda 24,25; a mediana muda 2,5. O valor extremo pesa mais na média.",
-    "estado": "texto-pronto-audio-pendente",
-    "ocorrencias": [
-      {
-        "atividade": "mo.inventor.dados.advanced.3",
-        "etapa": "resolver",
-        "funcao": "correcao-depois-da-tentativa"
       }
     ]
   },
@@ -4804,46 +4119,12 @@
     ]
   },
   {
-    "id": "ac02a4504005cc6efc",
-    "personagem": "Zappy",
-    "texto": "Uma coleção tem o triplo de outra. Ao transferir 4 peças da maior para a menor, elas ficam iguais. Quantas havia em cada uma? Justifique.",
-    "roteiro": "[engaging, conversational voice] Uma coleção tem o triplo de outra. Ao transferir 4 peças da maior para a menor, elas ficam iguais. Quantas havia em cada uma? Justifique.",
-    "estado": "texto-pronto-audio-pendente",
-    "ocorrencias": [
-      {
-        "atividade": "mo.inventor.igualdade.advanced.1",
-        "etapa": "resolver",
-        "funcao": "pergunta"
-      }
-    ]
-  },
-  {
     "id": "6c109e6eee985a8625",
     "personagem": "Zappy",
     "texto": "Mostre o que os dois lados representam e preserve a equivalência.",
     "roteiro": "[engaging, conversational voice] Mostre o que os dois lados representam e preserve a equivalência.",
     "estado": "texto-pronto-audio-pendente",
     "ocorrencias": [
-      {
-        "atividade": "mo.inventor.igualdade.advanced.1",
-        "etapa": "resolver",
-        "funcao": "pista"
-      },
-      {
-        "atividade": "mo.inventor.igualdade.advanced.2",
-        "etapa": "resolver",
-        "funcao": "pista"
-      },
-      {
-        "atividade": "mo.inventor.igualdade.advanced.3",
-        "etapa": "resolver",
-        "funcao": "pista"
-      },
-      {
-        "atividade": "mo.inventor.igualdade.advanced.4",
-        "etapa": "resolver",
-        "funcao": "pista"
-      },
       {
         "atividade": "mo.inventor.igualdade.basic.1",
         "etapa": "resolver",
@@ -4883,132 +4164,6 @@
         "atividade": "mo.inventor.igualdade.intermediate.4",
         "etapa": "resolver",
         "funcao": "pista"
-      }
-    ]
-  },
-  {
-    "id": "b19795420010839768",
-    "personagem": "Zappy",
-    "texto": "Na menor havia 4; na maior, 12. Se a menor é x, 3x menos 4 é igual a x mais 4, então x é igual a 4.",
-    "roteiro": "[engaging, conversational voice] Na menor havia 4; na maior, 12. Se a menor é x, 3x menos 4 é igual a x mais 4, então x é igual a 4.",
-    "estado": "texto-pronto-audio-pendente",
-    "ocorrencias": [
-      {
-        "atividade": "mo.inventor.igualdade.advanced.1",
-        "etapa": "resolver",
-        "funcao": "correcao-depois-da-tentativa"
-      }
-    ]
-  },
-  {
-    "id": "2ed7b1418d45c0663d",
-    "personagem": "Zappy",
-    "texto": "Uma coleção tem o triplo de outra. Ao transferir 5 peças da maior para a menor, elas ficam iguais. Quantas havia em cada uma? Justifique.",
-    "roteiro": "[engaging, conversational voice] Uma coleção tem o triplo de outra. Ao transferir 5 peças da maior para a menor, elas ficam iguais. Quantas havia em cada uma? Justifique.",
-    "estado": "texto-pronto-audio-pendente",
-    "ocorrencias": [
-      {
-        "atividade": "mo.inventor.igualdade.advanced.2",
-        "etapa": "resolver",
-        "funcao": "pergunta"
-      }
-    ]
-  },
-  {
-    "id": "ea863bc1ccf3a6022d",
-    "personagem": "Zappy",
-    "texto": "Na menor havia 5; na maior, 15. Se a menor é x, 3x menos 5 é igual a x mais 5, então x é igual a 5.",
-    "roteiro": "[engaging, conversational voice] Na menor havia 5; na maior, 15. Se a menor é x, 3x menos 5 é igual a x mais 5, então x é igual a 5.",
-    "estado": "texto-pronto-audio-pendente",
-    "ocorrencias": [
-      {
-        "atividade": "mo.inventor.igualdade.advanced.2",
-        "etapa": "resolver",
-        "funcao": "correcao-depois-da-tentativa"
-      }
-    ]
-  },
-  {
-    "id": "9fe479f3a231130f09",
-    "personagem": "Zappy",
-    "texto": "Uma coleção tem o triplo de outra. Ao transferir 6 peças da maior para a menor, elas ficam iguais. Quantas havia em cada uma? Justifique.",
-    "roteiro": "[engaging, conversational voice] Uma coleção tem o triplo de outra. Ao transferir 6 peças da maior para a menor, elas ficam iguais. Quantas havia em cada uma? Justifique.",
-    "estado": "texto-pronto-audio-pendente",
-    "ocorrencias": [
-      {
-        "atividade": "mo.inventor.igualdade.advanced.3",
-        "etapa": "resolver",
-        "funcao": "pergunta"
-      }
-    ]
-  },
-  {
-    "id": "dd52c6a114093f0845",
-    "personagem": "Zappy",
-    "texto": "Na menor havia 6; na maior, 18. Se a menor é x, 3x menos 6 é igual a x mais 6, então x é igual a 6.",
-    "roteiro": "[engaging, conversational voice] Na menor havia 6; na maior, 18. Se a menor é x, 3x menos 6 é igual a x mais 6, então x é igual a 6.",
-    "estado": "texto-pronto-audio-pendente",
-    "ocorrencias": [
-      {
-        "atividade": "mo.inventor.igualdade.advanced.3",
-        "etapa": "resolver",
-        "funcao": "correcao-depois-da-tentativa"
-      }
-    ]
-  },
-  {
-    "id": "a9186533cc3b75fc51",
-    "personagem": "Zappy",
-    "texto": "Uma coleção tem o triplo de outra. Ao transferir 2 peças da maior para a menor, elas ficam iguais. Quantas havia em cada uma? Justifique.",
-    "roteiro": "[engaging, conversational voice] Uma coleção tem o triplo de outra. Ao transferir 2 peças da maior para a menor, elas ficam iguais. Quantas havia em cada uma? Justifique.",
-    "estado": "texto-pronto-audio-pendente",
-    "ocorrencias": [
-      {
-        "atividade": "mo.inventor.igualdade.advanced.4",
-        "etapa": "resolver",
-        "funcao": "pergunta"
-      }
-    ]
-  },
-  {
-    "id": "a3794d770db7d3abfe",
-    "personagem": "Zappy",
-    "texto": "Na menor havia 2; na maior, 6. Se a menor é x, 3x menos 2 é igual a x mais 2, então x é igual a 2.",
-    "roteiro": "[engaging, conversational voice] Na menor havia 2; na maior, 6. Se a menor é x, 3x menos 2 é igual a x mais 2, então x é igual a 2.",
-    "estado": "texto-pronto-audio-pendente",
-    "ocorrencias": [
-      {
-        "atividade": "mo.inventor.igualdade.advanced.4",
-        "etapa": "resolver",
-        "funcao": "correcao-depois-da-tentativa"
-      }
-    ]
-  },
-  {
-    "id": "a1db0318ecb2fabdc1",
-    "personagem": "Zappy",
-    "texto": "Uma pessoa é a quinta da esquerda e a sétima da direita na mesma fila. Quantas pessoas há? Explique por que não se somam simplesmente as duas posições.",
-    "roteiro": "[engaging, conversational voice] Uma pessoa é a quinta da esquerda e a sétima da direita na mesma fila. Quantas pessoas há? Explique por que não se somam simplesmente as duas posições.",
-    "estado": "texto-pronto-audio-pendente",
-    "ocorrencias": [
-      {
-        "atividade": "mo.inventor.fila.advanced.1",
-        "etapa": "resolver",
-        "funcao": "pergunta"
-      }
-    ]
-  },
-  {
-    "id": "37ab2a8b06ee2279e8",
-    "personagem": "Zappy",
-    "texto": "Há 11: 5 mais 7 menos 1. A pessoa foi contada nas duas posições, então deve ser retirada uma contagem.",
-    "roteiro": "[engaging, conversational voice] Há 11: 5 mais 7 menos 1. A pessoa foi contada nas duas posições, então deve ser retirada uma contagem.",
-    "estado": "texto-pronto-audio-pendente",
-    "ocorrencias": [
-      {
-        "atividade": "mo.inventor.fila.advanced.1",
-        "etapa": "resolver",
-        "funcao": "correcao-depois-da-tentativa"
       }
     ]
   },
@@ -5070,21 +4225,6 @@
       },
       {
         "atividade": "mo.inventor.ciclo.basic.4",
-        "etapa": "resolver",
-        "funcao": "pista"
-      },
-      {
-        "atividade": "mo.inventor.ciclo.intermediate.1",
-        "etapa": "resolver",
-        "funcao": "pista"
-      },
-      {
-        "atividade": "mo.inventor.ciclo.intermediate.2",
-        "etapa": "resolver",
-        "funcao": "pista"
-      },
-      {
-        "atividade": "mo.inventor.ciclo.intermediate.3",
         "etapa": "resolver",
         "funcao": "pista"
       },
@@ -5270,90 +4410,6 @@
     "ocorrencias": [
       {
         "atividade": "mo.inventor.espacial.advanced.1",
-        "etapa": "resolver",
-        "funcao": "correcao-depois-da-tentativa"
-      }
-    ]
-  },
-  {
-    "id": "b38659b781c45569f9",
-    "personagem": "Zappy",
-    "texto": "Em um grupo de 21, 11 usam A, 11 usam B e 3 usam ambos. Quantas não usam nenhum? Mostre uma divisão em regiões que confira o total.",
-    "roteiro": "[engaging, conversational voice] Em um grupo de 21, 11 usam A, 11 usam B e 3 usam ambos. Quantas não usam nenhum? Mostre uma divisão em regiões que confira o total.",
-    "estado": "texto-pronto-audio-pendente",
-    "ocorrencias": [
-      {
-        "atividade": "mo.inventor.conjuntos.advanced.1",
-        "etapa": "resolver",
-        "funcao": "pergunta"
-      }
-    ]
-  },
-  {
-    "id": "58699ce3547010ccd2",
-    "personagem": "Zappy",
-    "texto": "União: 19. Nenhum: 2. Só A é igual a 8; só B é igual a 8; ambos é igual a 3; nenhum é igual a 2.",
-    "roteiro": "[engaging, conversational voice] União: 19. Nenhum: 2. Só A é igual a 8; só B é igual a 8; ambos é igual a 3; nenhum é igual a 2.",
-    "estado": "texto-pronto-audio-pendente",
-    "ocorrencias": [
-      {
-        "atividade": "mo.inventor.conjuntos.advanced.1",
-        "etapa": "resolver",
-        "funcao": "correcao-depois-da-tentativa"
-      }
-    ]
-  },
-  {
-    "id": "9469ae03de95de51b5",
-    "personagem": "Zappy",
-    "texto": "Em um grupo de 23, 12 usam A, 12 usam B e 3 usam ambos. Quantas não usam nenhum? Mostre uma divisão em regiões que confira o total.",
-    "roteiro": "[engaging, conversational voice] Em um grupo de 23, 12 usam A, 12 usam B e 3 usam ambos. Quantas não usam nenhum? Mostre uma divisão em regiões que confira o total.",
-    "estado": "texto-pronto-audio-pendente",
-    "ocorrencias": [
-      {
-        "atividade": "mo.inventor.conjuntos.advanced.2",
-        "etapa": "resolver",
-        "funcao": "pergunta"
-      }
-    ]
-  },
-  {
-    "id": "5a5587fa95e3b0a83d",
-    "personagem": "Zappy",
-    "texto": "União: 21. Nenhum: 2. Só A é igual a 9; só B é igual a 9; ambos é igual a 3; nenhum é igual a 2.",
-    "roteiro": "[engaging, conversational voice] União: 21. Nenhum: 2. Só A é igual a 9; só B é igual a 9; ambos é igual a 3; nenhum é igual a 2.",
-    "estado": "texto-pronto-audio-pendente",
-    "ocorrencias": [
-      {
-        "atividade": "mo.inventor.conjuntos.advanced.2",
-        "etapa": "resolver",
-        "funcao": "correcao-depois-da-tentativa"
-      }
-    ]
-  },
-  {
-    "id": "5170107687eabf9575",
-    "personagem": "Zappy",
-    "texto": "Em um grupo de 21, 13 usam A, 9 usam B e 3 usam ambos. Quantas não usam nenhum? Mostre uma divisão em regiões que confira o total.",
-    "roteiro": "[engaging, conversational voice] Em um grupo de 21, 13 usam A, 9 usam B e 3 usam ambos. Quantas não usam nenhum? Mostre uma divisão em regiões que confira o total.",
-    "estado": "texto-pronto-audio-pendente",
-    "ocorrencias": [
-      {
-        "atividade": "mo.inventor.conjuntos.advanced.3",
-        "etapa": "resolver",
-        "funcao": "pergunta"
-      }
-    ]
-  },
-  {
-    "id": "9de523733147d8ce5d",
-    "personagem": "Zappy",
-    "texto": "União: 19. Nenhum: 2. Só A é igual a 10; só B é igual a 6; ambos é igual a 3; nenhum é igual a 2.",
-    "roteiro": "[engaging, conversational voice] União: 19. Nenhum: 2. Só A é igual a 10; só B é igual a 6; ambos é igual a 3; nenhum é igual a 2.",
-    "estado": "texto-pronto-audio-pendente",
-    "ocorrencias": [
-      {
-        "atividade": "mo.inventor.conjuntos.advanced.3",
         "etapa": "resolver",
         "funcao": "correcao-depois-da-tentativa"
       }
@@ -5823,26 +4879,6 @@
         "funcao": "pista"
       },
       {
-        "atividade": "mo.inventor.quadrados-magicos.basic.1",
-        "etapa": "resolver",
-        "funcao": "pista"
-      },
-      {
-        "atividade": "mo.inventor.quadrados-magicos.basic.2",
-        "etapa": "resolver",
-        "funcao": "pista"
-      },
-      {
-        "atividade": "mo.inventor.quadrados-magicos.basic.3",
-        "etapa": "resolver",
-        "funcao": "pista"
-      },
-      {
-        "atividade": "mo.inventor.quadrados-magicos.basic.4",
-        "etapa": "resolver",
-        "funcao": "pista"
-      },
-      {
         "atividade": "mo.inventor.fila.basic.1",
         "etapa": "resolver",
         "funcao": "pista"
@@ -5919,26 +4955,6 @@
       },
       {
         "atividade": "mo.inventor.medidas-unidades.basic.4",
-        "etapa": "resolver",
-        "funcao": "pista"
-      },
-      {
-        "atividade": "mo.inventor.calendario.basic.1",
-        "etapa": "resolver",
-        "funcao": "pista"
-      },
-      {
-        "atividade": "mo.inventor.calendario.basic.2",
-        "etapa": "resolver",
-        "funcao": "pista"
-      },
-      {
-        "atividade": "mo.inventor.calendario.basic.3",
-        "etapa": "resolver",
-        "funcao": "pista"
-      },
-      {
-        "atividade": "mo.inventor.calendario.basic.4",
         "etapa": "resolver",
         "funcao": "pista"
       },
@@ -6757,26 +5773,6 @@
         "funcao": "pista"
       },
       {
-        "atividade": "mo.inventor.quadrados-magicos.basic.1",
-        "etapa": "resolver",
-        "funcao": "pista"
-      },
-      {
-        "atividade": "mo.inventor.quadrados-magicos.basic.2",
-        "etapa": "resolver",
-        "funcao": "pista"
-      },
-      {
-        "atividade": "mo.inventor.quadrados-magicos.basic.3",
-        "etapa": "resolver",
-        "funcao": "pista"
-      },
-      {
-        "atividade": "mo.inventor.quadrados-magicos.basic.4",
-        "etapa": "resolver",
-        "funcao": "pista"
-      },
-      {
         "atividade": "mo.inventor.algoritmos.basic.1",
         "etapa": "resolver",
         "funcao": "pista"
@@ -6953,26 +5949,6 @@
       },
       {
         "atividade": "mo.inventor.medidas-unidades.basic.4",
-        "etapa": "resolver",
-        "funcao": "pista"
-      },
-      {
-        "atividade": "mo.inventor.calendario.basic.1",
-        "etapa": "resolver",
-        "funcao": "pista"
-      },
-      {
-        "atividade": "mo.inventor.calendario.basic.2",
-        "etapa": "resolver",
-        "funcao": "pista"
-      },
-      {
-        "atividade": "mo.inventor.calendario.basic.3",
-        "etapa": "resolver",
-        "funcao": "pista"
-      },
-      {
-        "atividade": "mo.inventor.calendario.basic.4",
         "etapa": "resolver",
         "funcao": "pista"
       },
@@ -7298,46 +6274,6 @@
       },
       {
         "atividade": "mo.inventor.caminhos.intermediate.3",
-        "etapa": "resolver",
-        "funcao": "pista"
-      },
-      {
-        "atividade": "mo.inventor.probabilidade.intermediate.1",
-        "etapa": "resolver",
-        "funcao": "pista"
-      },
-      {
-        "atividade": "mo.inventor.probabilidade.intermediate.2",
-        "etapa": "resolver",
-        "funcao": "pista"
-      },
-      {
-        "atividade": "mo.inventor.probabilidade.intermediate.3",
-        "etapa": "resolver",
-        "funcao": "pista"
-      },
-      {
-        "atividade": "mo.inventor.probabilidade.intermediate.4",
-        "etapa": "resolver",
-        "funcao": "pista"
-      },
-      {
-        "atividade": "mo.inventor.dados.intermediate.1",
-        "etapa": "resolver",
-        "funcao": "pista"
-      },
-      {
-        "atividade": "mo.inventor.dados.intermediate.2",
-        "etapa": "resolver",
-        "funcao": "pista"
-      },
-      {
-        "atividade": "mo.inventor.dados.intermediate.3",
-        "etapa": "resolver",
-        "funcao": "pista"
-      },
-      {
-        "atividade": "mo.inventor.dados.intermediate.4",
         "etapa": "resolver",
         "funcao": "pista"
       },
@@ -10316,118 +9252,6 @@
     ]
   },
   {
-    "id": "02c08653d145ee1a03",
-    "personagem": "Zappy",
-    "texto": "Um quadrado mágico tem soma 19. Uma linha contém 8 e 1. Qual é o terceiro número?",
-    "roteiro": "[engaging, conversational voice] Um quadrado mágico tem soma 19. Uma linha contém 8 e 1. Qual é o terceiro número?",
-    "estado": "texto-pronto-audio-pendente",
-    "ocorrencias": [
-      {
-        "atividade": "mo.inventor.quadrados-magicos.basic.1",
-        "etapa": "resolver",
-        "funcao": "pergunta"
-      }
-    ]
-  },
-  {
-    "id": "623d1eb4abd1ada17c",
-    "personagem": "Zappy",
-    "texto": "19 menos 8 menos 1 é igual a 10.",
-    "roteiro": "[engaging, conversational voice] 19 menos 8 menos 1 é igual a 10.",
-    "estado": "texto-pronto-audio-pendente",
-    "ocorrencias": [
-      {
-        "atividade": "mo.inventor.quadrados-magicos.basic.1",
-        "etapa": "resolver",
-        "funcao": "correcao-depois-da-tentativa"
-      }
-    ]
-  },
-  {
-    "id": "a72c317e3b0ec88150",
-    "personagem": "Zappy",
-    "texto": "Um quadrado mágico tem soma 20. Uma linha contém 8 e 1. Qual é o terceiro número?",
-    "roteiro": "[engaging, conversational voice] Um quadrado mágico tem soma 20. Uma linha contém 8 e 1. Qual é o terceiro número?",
-    "estado": "texto-pronto-audio-pendente",
-    "ocorrencias": [
-      {
-        "atividade": "mo.inventor.quadrados-magicos.basic.2",
-        "etapa": "resolver",
-        "funcao": "pergunta"
-      }
-    ]
-  },
-  {
-    "id": "a7b6011701e6ebfe26",
-    "personagem": "Zappy",
-    "texto": "20 menos 8 menos 1 é igual a 11.",
-    "roteiro": "[engaging, conversational voice] 20 menos 8 menos 1 é igual a 11.",
-    "estado": "texto-pronto-audio-pendente",
-    "ocorrencias": [
-      {
-        "atividade": "mo.inventor.quadrados-magicos.basic.2",
-        "etapa": "resolver",
-        "funcao": "correcao-depois-da-tentativa"
-      }
-    ]
-  },
-  {
-    "id": "f3a16f4e719d0aaeea",
-    "personagem": "Zappy",
-    "texto": "Um quadrado mágico tem soma 21. Uma linha contém 8 e 1. Qual é o terceiro número?",
-    "roteiro": "[engaging, conversational voice] Um quadrado mágico tem soma 21. Uma linha contém 8 e 1. Qual é o terceiro número?",
-    "estado": "texto-pronto-audio-pendente",
-    "ocorrencias": [
-      {
-        "atividade": "mo.inventor.quadrados-magicos.basic.3",
-        "etapa": "resolver",
-        "funcao": "pergunta"
-      }
-    ]
-  },
-  {
-    "id": "0f7ed7dd2a6aebbb9c",
-    "personagem": "Zappy",
-    "texto": "21 menos 8 menos 1 é igual a 12.",
-    "roteiro": "[engaging, conversational voice] 21 menos 8 menos 1 é igual a 12.",
-    "estado": "texto-pronto-audio-pendente",
-    "ocorrencias": [
-      {
-        "atividade": "mo.inventor.quadrados-magicos.basic.3",
-        "etapa": "resolver",
-        "funcao": "correcao-depois-da-tentativa"
-      }
-    ]
-  },
-  {
-    "id": "25146d75fe61c0c034",
-    "personagem": "Zappy",
-    "texto": "Um quadrado mágico tem soma 17. Uma linha contém 8 e 1. Qual é o terceiro número?",
-    "roteiro": "[engaging, conversational voice] Um quadrado mágico tem soma 17. Uma linha contém 8 e 1. Qual é o terceiro número?",
-    "estado": "texto-pronto-audio-pendente",
-    "ocorrencias": [
-      {
-        "atividade": "mo.inventor.quadrados-magicos.basic.4",
-        "etapa": "resolver",
-        "funcao": "pergunta"
-      }
-    ]
-  },
-  {
-    "id": "98eeb1286d488f3997",
-    "personagem": "Zappy",
-    "texto": "17 menos 8 menos 1 é igual a 8.",
-    "roteiro": "[engaging, conversational voice] 17 menos 8 menos 1 é igual a 8.",
-    "estado": "texto-pronto-audio-pendente",
-    "ocorrencias": [
-      {
-        "atividade": "mo.inventor.quadrados-magicos.basic.4",
-        "etapa": "resolver",
-        "funcao": "correcao-depois-da-tentativa"
-      }
-    ]
-  },
-  {
     "id": "1cf981a369767ee42a",
     "personagem": "Zappy",
     "texto": "Uma máquina dobra a entrada e soma 5. Qual saída produz a entrada 4?",
@@ -11367,118 +10191,6 @@
     "ocorrencias": [
       {
         "atividade": "mo.inventor.medidas-unidades.basic.4",
-        "etapa": "resolver",
-        "funcao": "correcao-depois-da-tentativa"
-      }
-    ]
-  },
-  {
-    "id": "f2100cbf47f9724b6f",
-    "personagem": "Zappy",
-    "texto": "Hoje é segunda-feira. Daqui a 28 dias, quantos dias terão passado depois da última segunda-feira?",
-    "roteiro": "[engaging, conversational voice] Hoje é segunda-feira. Daqui a 28 dias, quantos dias terão passado depois da última segunda-feira?",
-    "estado": "texto-pronto-audio-pendente",
-    "ocorrencias": [
-      {
-        "atividade": "mo.inventor.calendario.basic.1",
-        "etapa": "resolver",
-        "funcao": "pergunta"
-      }
-    ]
-  },
-  {
-    "id": "c1ab4c4316e13ecb79",
-    "personagem": "Zappy",
-    "texto": "28 dias são 4 semanas completas. O dia da semana é novamente segunda-feira.",
-    "roteiro": "[engaging, conversational voice] 28 dias são 4 semanas completas. O dia da semana é novamente segunda-feira.",
-    "estado": "texto-pronto-audio-pendente",
-    "ocorrencias": [
-      {
-        "atividade": "mo.inventor.calendario.basic.1",
-        "etapa": "resolver",
-        "funcao": "correcao-depois-da-tentativa"
-      }
-    ]
-  },
-  {
-    "id": "94954c00f22d31fd46",
-    "personagem": "Zappy",
-    "texto": "Hoje é segunda-feira. Daqui a 35 dias, quantos dias terão passado depois da última segunda-feira?",
-    "roteiro": "[engaging, conversational voice] Hoje é segunda-feira. Daqui a 35 dias, quantos dias terão passado depois da última segunda-feira?",
-    "estado": "texto-pronto-audio-pendente",
-    "ocorrencias": [
-      {
-        "atividade": "mo.inventor.calendario.basic.2",
-        "etapa": "resolver",
-        "funcao": "pergunta"
-      }
-    ]
-  },
-  {
-    "id": "d09e2cd40f28ea81a5",
-    "personagem": "Zappy",
-    "texto": "35 dias são 5 semanas completas. O dia da semana é novamente segunda-feira.",
-    "roteiro": "[engaging, conversational voice] 35 dias são 5 semanas completas. O dia da semana é novamente segunda-feira.",
-    "estado": "texto-pronto-audio-pendente",
-    "ocorrencias": [
-      {
-        "atividade": "mo.inventor.calendario.basic.2",
-        "etapa": "resolver",
-        "funcao": "correcao-depois-da-tentativa"
-      }
-    ]
-  },
-  {
-    "id": "edde318d2e3610fe14",
-    "personagem": "Zappy",
-    "texto": "Hoje é segunda-feira. Daqui a 42 dias, quantos dias terão passado depois da última segunda-feira?",
-    "roteiro": "[engaging, conversational voice] Hoje é segunda-feira. Daqui a 42 dias, quantos dias terão passado depois da última segunda-feira?",
-    "estado": "texto-pronto-audio-pendente",
-    "ocorrencias": [
-      {
-        "atividade": "mo.inventor.calendario.basic.3",
-        "etapa": "resolver",
-        "funcao": "pergunta"
-      }
-    ]
-  },
-  {
-    "id": "00709504e6036ee31a",
-    "personagem": "Zappy",
-    "texto": "42 dias são 6 semanas completas. O dia da semana é novamente segunda-feira.",
-    "roteiro": "[engaging, conversational voice] 42 dias são 6 semanas completas. O dia da semana é novamente segunda-feira.",
-    "estado": "texto-pronto-audio-pendente",
-    "ocorrencias": [
-      {
-        "atividade": "mo.inventor.calendario.basic.3",
-        "etapa": "resolver",
-        "funcao": "correcao-depois-da-tentativa"
-      }
-    ]
-  },
-  {
-    "id": "2bc8d1bc8365c40c64",
-    "personagem": "Zappy",
-    "texto": "Hoje é segunda-feira. Daqui a 14 dias, quantos dias terão passado depois da última segunda-feira?",
-    "roteiro": "[engaging, conversational voice] Hoje é segunda-feira. Daqui a 14 dias, quantos dias terão passado depois da última segunda-feira?",
-    "estado": "texto-pronto-audio-pendente",
-    "ocorrencias": [
-      {
-        "atividade": "mo.inventor.calendario.basic.4",
-        "etapa": "resolver",
-        "funcao": "pergunta"
-      }
-    ]
-  },
-  {
-    "id": "170b1166d8c438141a",
-    "personagem": "Zappy",
-    "texto": "14 dias são 2 semanas completas. O dia da semana é novamente segunda-feira.",
-    "roteiro": "[engaging, conversational voice] 14 dias são 2 semanas completas. O dia da semana é novamente segunda-feira.",
-    "estado": "texto-pronto-audio-pendente",
-    "ocorrencias": [
-      {
-        "atividade": "mo.inventor.calendario.basic.4",
         "etapa": "resolver",
         "funcao": "correcao-depois-da-tentativa"
       }
@@ -13310,118 +12022,6 @@
     ]
   },
   {
-    "id": "46276b1205e2807ae3",
-    "personagem": "Zappy",
-    "texto": "Uma urna tem 4 peças A e 5 peças B. Retiram-se duas sem reposição. Qual é a chance de ambas serem A?",
-    "roteiro": "[engaging, conversational voice] Uma urna tem 4 peças A e 5 peças B. Retiram-se duas sem reposição. Qual é a chance de ambas serem A?",
-    "estado": "texto-pronto-audio-pendente",
-    "ocorrencias": [
-      {
-        "atividade": "mo.inventor.probabilidade.intermediate.1",
-        "etapa": "resolver",
-        "funcao": "pergunta"
-      }
-    ]
-  },
-  {
-    "id": "8f0415aef0cb5d7166",
-    "personagem": "Zappy",
-    "texto": "Primeira A: 4 dividido por 9. Segunda A, após A: 3 dividido por 8. Multiplique.",
-    "roteiro": "[engaging, conversational voice] Primeira A: 4 dividido por 9. Segunda A, após A: 3 dividido por 8. Multiplique.",
-    "estado": "texto-pronto-audio-pendente",
-    "ocorrencias": [
-      {
-        "atividade": "mo.inventor.probabilidade.intermediate.1",
-        "etapa": "resolver",
-        "funcao": "correcao-depois-da-tentativa"
-      }
-    ]
-  },
-  {
-    "id": "b77dac84705a5b1fe5",
-    "personagem": "Zappy",
-    "texto": "Uma urna tem 5 peças A e 6 peças B. Retiram-se duas sem reposição. Qual é a chance de ambas serem A?",
-    "roteiro": "[engaging, conversational voice] Uma urna tem 5 peças A e 6 peças B. Retiram-se duas sem reposição. Qual é a chance de ambas serem A?",
-    "estado": "texto-pronto-audio-pendente",
-    "ocorrencias": [
-      {
-        "atividade": "mo.inventor.probabilidade.intermediate.2",
-        "etapa": "resolver",
-        "funcao": "pergunta"
-      }
-    ]
-  },
-  {
-    "id": "e657233def4f78df9f",
-    "personagem": "Zappy",
-    "texto": "Primeira A: 5 dividido por 11. Segunda A, após A: 4 dividido por 10. Multiplique.",
-    "roteiro": "[engaging, conversational voice] Primeira A: 5 dividido por 11. Segunda A, após A: 4 dividido por 10. Multiplique.",
-    "estado": "texto-pronto-audio-pendente",
-    "ocorrencias": [
-      {
-        "atividade": "mo.inventor.probabilidade.intermediate.2",
-        "etapa": "resolver",
-        "funcao": "correcao-depois-da-tentativa"
-      }
-    ]
-  },
-  {
-    "id": "892b42d7d31740b13e",
-    "personagem": "Zappy",
-    "texto": "Uma urna tem 6 peças A e 3 peças B. Retiram-se duas sem reposição. Qual é a chance de ambas serem A?",
-    "roteiro": "[engaging, conversational voice] Uma urna tem 6 peças A e 3 peças B. Retiram-se duas sem reposição. Qual é a chance de ambas serem A?",
-    "estado": "texto-pronto-audio-pendente",
-    "ocorrencias": [
-      {
-        "atividade": "mo.inventor.probabilidade.intermediate.3",
-        "etapa": "resolver",
-        "funcao": "pergunta"
-      }
-    ]
-  },
-  {
-    "id": "a0441c7d49237ea9c9",
-    "personagem": "Zappy",
-    "texto": "Primeira A: 6 dividido por 9. Segunda A, após A: 5 dividido por 8. Multiplique.",
-    "roteiro": "[engaging, conversational voice] Primeira A: 6 dividido por 9. Segunda A, após A: 5 dividido por 8. Multiplique.",
-    "estado": "texto-pronto-audio-pendente",
-    "ocorrencias": [
-      {
-        "atividade": "mo.inventor.probabilidade.intermediate.3",
-        "etapa": "resolver",
-        "funcao": "correcao-depois-da-tentativa"
-      }
-    ]
-  },
-  {
-    "id": "f9e2617a0e246bec97",
-    "personagem": "Zappy",
-    "texto": "Uma urna tem 2 peças A e 4 peças B. Retiram-se duas sem reposição. Qual é a chance de ambas serem A?",
-    "roteiro": "[engaging, conversational voice] Uma urna tem 2 peças A e 4 peças B. Retiram-se duas sem reposição. Qual é a chance de ambas serem A?",
-    "estado": "texto-pronto-audio-pendente",
-    "ocorrencias": [
-      {
-        "atividade": "mo.inventor.probabilidade.intermediate.4",
-        "etapa": "resolver",
-        "funcao": "pergunta"
-      }
-    ]
-  },
-  {
-    "id": "acb7d414f9c59a2c91",
-    "personagem": "Zappy",
-    "texto": "Primeira A: 2 dividido por 6. Segunda A, após A: 1 dividido por 5. Multiplique.",
-    "roteiro": "[engaging, conversational voice] Primeira A: 2 dividido por 6. Segunda A, após A: 1 dividido por 5. Multiplique.",
-    "estado": "texto-pronto-audio-pendente",
-    "ocorrencias": [
-      {
-        "atividade": "mo.inventor.probabilidade.intermediate.4",
-        "etapa": "resolver",
-        "funcao": "correcao-depois-da-tentativa"
-      }
-    ]
-  },
-  {
     "id": "94c67688d57baeb588",
     "personagem": "Zappy",
     "texto": "Você começa com 5 peças e cada jogada acrescenta ou retira duas. Pode chegar a 12? Justifique.",
@@ -13474,91 +12074,6 @@
         "atividade": "mo.inventor.logica.intermediate.1",
         "etapa": "resolver",
         "funcao": "correcao-depois-da-tentativa"
-      }
-    ]
-  },
-  {
-    "id": "2f5e0b579c82d29e5e",
-    "personagem": "Zappy",
-    "texto": "As medidas são 4, 6 e 11. Qual é a mediana?",
-    "roteiro": "[engaging, conversational voice] As medidas são 4, 6 e 11. Qual é a mediana?",
-    "estado": "texto-pronto-audio-pendente",
-    "ocorrencias": [
-      {
-        "atividade": "mo.inventor.dados.intermediate.1",
-        "etapa": "resolver",
-        "funcao": "pergunta"
-      }
-    ]
-  },
-  {
-    "id": "4e4ee949a5b5788a7e",
-    "personagem": "Zappy",
-    "texto": "Os valores estão em ordem; a mediana é o central.",
-    "roteiro": "[engaging, conversational voice] Os valores estão em ordem; a mediana é o central.",
-    "estado": "texto-pronto-audio-pendente",
-    "ocorrencias": [
-      {
-        "atividade": "mo.inventor.dados.intermediate.1",
-        "etapa": "resolver",
-        "funcao": "correcao-depois-da-tentativa"
-      },
-      {
-        "atividade": "mo.inventor.dados.intermediate.2",
-        "etapa": "resolver",
-        "funcao": "correcao-depois-da-tentativa"
-      },
-      {
-        "atividade": "mo.inventor.dados.intermediate.3",
-        "etapa": "resolver",
-        "funcao": "correcao-depois-da-tentativa"
-      },
-      {
-        "atividade": "mo.inventor.dados.intermediate.4",
-        "etapa": "resolver",
-        "funcao": "correcao-depois-da-tentativa"
-      }
-    ]
-  },
-  {
-    "id": "6a900a6fdb925f0911",
-    "personagem": "Zappy",
-    "texto": "As medidas são 5, 7 e 12. Qual é a mediana?",
-    "roteiro": "[engaging, conversational voice] As medidas são 5, 7 e 12. Qual é a mediana?",
-    "estado": "texto-pronto-audio-pendente",
-    "ocorrencias": [
-      {
-        "atividade": "mo.inventor.dados.intermediate.2",
-        "etapa": "resolver",
-        "funcao": "pergunta"
-      }
-    ]
-  },
-  {
-    "id": "8a2b8335fcab010b76",
-    "personagem": "Zappy",
-    "texto": "As medidas são 6, 8 e 13. Qual é a mediana?",
-    "roteiro": "[engaging, conversational voice] As medidas são 6, 8 e 13. Qual é a mediana?",
-    "estado": "texto-pronto-audio-pendente",
-    "ocorrencias": [
-      {
-        "atividade": "mo.inventor.dados.intermediate.3",
-        "etapa": "resolver",
-        "funcao": "pergunta"
-      }
-    ]
-  },
-  {
-    "id": "beedd3b2d753c567ca",
-    "personagem": "Zappy",
-    "texto": "As medidas são 2, 4 e 9. Qual é a mediana?",
-    "roteiro": "[engaging, conversational voice] As medidas são 2, 4 e 9. Qual é a mediana?",
-    "estado": "texto-pronto-audio-pendente",
-    "ocorrencias": [
-      {
-        "atividade": "mo.inventor.dados.intermediate.4",
-        "etapa": "resolver",
-        "funcao": "pergunta"
       }
     ]
   },
@@ -14487,20 +13002,6 @@
     ]
   },
   {
-    "id": "d90705c6ceb30a3c90",
-    "personagem": "Zappy",
-    "texto": "Repete-se estrela, círculo, quadrado. Qual símbolo ocupa a posição 35? Explique.",
-    "roteiro": "[engaging, conversational voice] Repete-se estrela, círculo, quadrado. Qual símbolo ocupa a posição 35? Explique.",
-    "estado": "texto-pronto-audio-pendente",
-    "ocorrencias": [
-      {
-        "atividade": "mo.inventor.ciclo.intermediate.1",
-        "etapa": "resolver",
-        "funcao": "pergunta"
-      }
-    ]
-  },
-  {
     "id": "b80a6f7e3ea28a7b17",
     "personagem": "Zappy",
     "texto": "círculo; use o resto da posição na divisão por três, com resto zero indicando o terceiro símbolo.",
@@ -14508,68 +13009,7 @@
     "estado": "texto-pronto-audio-pendente",
     "ocorrencias": [
       {
-        "atividade": "mo.inventor.ciclo.intermediate.1",
-        "etapa": "resolver",
-        "funcao": "correcao-depois-da-tentativa"
-      },
-      {
         "atividade": "mo.inventor.ciclo.intermediate.4",
-        "etapa": "resolver",
-        "funcao": "correcao-depois-da-tentativa"
-      }
-    ]
-  },
-  {
-    "id": "be77237102ea90c587",
-    "personagem": "Zappy",
-    "texto": "Repete-se estrela, círculo, quadrado. Qual símbolo ocupa a posição 36? Explique.",
-    "roteiro": "[engaging, conversational voice] Repete-se estrela, círculo, quadrado. Qual símbolo ocupa a posição 36? Explique.",
-    "estado": "texto-pronto-audio-pendente",
-    "ocorrencias": [
-      {
-        "atividade": "mo.inventor.ciclo.intermediate.2",
-        "etapa": "resolver",
-        "funcao": "pergunta"
-      }
-    ]
-  },
-  {
-    "id": "0e5dc37bc94ff09937",
-    "personagem": "Zappy",
-    "texto": "quadrado; use o resto da posição na divisão por três, com resto zero indicando o terceiro símbolo.",
-    "roteiro": "[engaging, conversational voice] quadrado; use o resto da posição na divisão por três, com resto zero indicando o terceiro símbolo.",
-    "estado": "texto-pronto-audio-pendente",
-    "ocorrencias": [
-      {
-        "atividade": "mo.inventor.ciclo.intermediate.2",
-        "etapa": "resolver",
-        "funcao": "correcao-depois-da-tentativa"
-      }
-    ]
-  },
-  {
-    "id": "22a3c5cc7e5a9cdd90",
-    "personagem": "Zappy",
-    "texto": "Repete-se estrela, círculo, quadrado. Qual símbolo ocupa a posição 37? Explique.",
-    "roteiro": "[engaging, conversational voice] Repete-se estrela, círculo, quadrado. Qual símbolo ocupa a posição 37? Explique.",
-    "estado": "texto-pronto-audio-pendente",
-    "ocorrencias": [
-      {
-        "atividade": "mo.inventor.ciclo.intermediate.3",
-        "etapa": "resolver",
-        "funcao": "pergunta"
-      }
-    ]
-  },
-  {
-    "id": "bba588b6cfc11b67f6",
-    "personagem": "Zappy",
-    "texto": "estrela; use o resto da posição na divisão por três, com resto zero indicando o terceiro símbolo.",
-    "roteiro": "[engaging, conversational voice] estrela; use o resto da posição na divisão por três, com resto zero indicando o terceiro símbolo.",
-    "estado": "texto-pronto-audio-pendente",
-    "ocorrencias": [
-      {
-        "atividade": "mo.inventor.ciclo.intermediate.3",
         "etapa": "resolver",
         "funcao": "correcao-depois-da-tentativa"
       }
@@ -15188,6 +13628,2052 @@
         "atividade": "mo.inventor.oficina-pecas.intermediate",
         "etapa": "resolver",
         "funcao": "pergunta"
+      }
+    ]
+  },
+  {
+    "id": "759648da833d622c8c",
+    "personagem": "Zappy",
+    "texto": "Hoje é segunda-feira. Que dia da semana será daqui a 30 dias?",
+    "roteiro": "[engaging, conversational voice] Hoje é segunda-feira. Que dia da semana será daqui a 30 dias?",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.calendario.basic.1",
+        "etapa": "resolver",
+        "funcao": "pergunta"
+      }
+    ]
+  },
+  {
+    "id": "430817699af41e5403",
+    "personagem": "Zappy",
+    "texto": "A cada 7 dias, o dia da semana se repete.",
+    "roteiro": "[engaging, conversational voice] A cada 7 dias, o dia da semana se repete.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.calendario.basic.1",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.inventor.calendario.basic.2",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.inventor.calendario.basic.3",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.inventor.calendario.basic.4",
+        "etapa": "resolver",
+        "funcao": "pista"
+      }
+    ]
+  },
+  {
+    "id": "8e4b3625c66069e32c",
+    "personagem": "Zappy",
+    "texto": "Quantas semanas inteiras cabem em 30 dias? Quantos dias sobram?",
+    "roteiro": "[engaging, conversational voice] Quantas semanas inteiras cabem em 30 dias? Quantos dias sobram?",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.calendario.basic.1",
+        "etapa": "resolver",
+        "funcao": "pista"
+      }
+    ]
+  },
+  {
+    "id": "822786298cdaa9bbb8",
+    "personagem": "Zappy",
+    "texto": "30 dias são 4 semanas inteiras e mais 2 dias. Depois das semanas inteiras é segunda-feira de novo. Com mais 2 dias, é quarta-feira.",
+    "roteiro": "[engaging, conversational voice] 30 dias são 4 semanas inteiras e mais 2 dias. Depois das semanas inteiras é segunda-feira de novo. Com mais 2 dias, é quarta-feira.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.calendario.basic.1",
+        "etapa": "resolver",
+        "funcao": "correcao-depois-da-tentativa"
+      }
+    ]
+  },
+  {
+    "id": "e4de8998baad335e5a",
+    "personagem": "Zappy",
+    "texto": "Hoje é segunda-feira. Que dia da semana será daqui a 40 dias?",
+    "roteiro": "[engaging, conversational voice] Hoje é segunda-feira. Que dia da semana será daqui a 40 dias?",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.calendario.basic.2",
+        "etapa": "resolver",
+        "funcao": "pergunta"
+      }
+    ]
+  },
+  {
+    "id": "24ef00305741ccc3e2",
+    "personagem": "Zappy",
+    "texto": "Quantas semanas inteiras cabem em 40 dias? Quantos dias sobram?",
+    "roteiro": "[engaging, conversational voice] Quantas semanas inteiras cabem em 40 dias? Quantos dias sobram?",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.calendario.basic.2",
+        "etapa": "resolver",
+        "funcao": "pista"
+      }
+    ]
+  },
+  {
+    "id": "ba74f4872f03d65c13",
+    "personagem": "Zappy",
+    "texto": "40 dias são 5 semanas inteiras e mais 5 dias. Depois das semanas inteiras é segunda-feira de novo. Com mais 5 dias, é sábado.",
+    "roteiro": "[engaging, conversational voice] 40 dias são 5 semanas inteiras e mais 5 dias. Depois das semanas inteiras é segunda-feira de novo. Com mais 5 dias, é sábado.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.calendario.basic.2",
+        "etapa": "resolver",
+        "funcao": "correcao-depois-da-tentativa"
+      }
+    ]
+  },
+  {
+    "id": "4914c862d22d5f2d88",
+    "personagem": "Zappy",
+    "texto": "Hoje é segunda-feira. Que dia da semana será daqui a 45 dias?",
+    "roteiro": "[engaging, conversational voice] Hoje é segunda-feira. Que dia da semana será daqui a 45 dias?",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.calendario.basic.3",
+        "etapa": "resolver",
+        "funcao": "pergunta"
+      }
+    ]
+  },
+  {
+    "id": "83304cf6ab8db8c59b",
+    "personagem": "Zappy",
+    "texto": "Quantas semanas inteiras cabem em 45 dias? Quantos dias sobram?",
+    "roteiro": "[engaging, conversational voice] Quantas semanas inteiras cabem em 45 dias? Quantos dias sobram?",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.calendario.basic.3",
+        "etapa": "resolver",
+        "funcao": "pista"
+      }
+    ]
+  },
+  {
+    "id": "e5b4f3b99c8a68fd0a",
+    "personagem": "Zappy",
+    "texto": "45 dias são 6 semanas inteiras e mais 3 dias. Depois das semanas inteiras é segunda-feira de novo. Com mais 3 dias, é quinta-feira.",
+    "roteiro": "[engaging, conversational voice] 45 dias são 6 semanas inteiras e mais 3 dias. Depois das semanas inteiras é segunda-feira de novo. Com mais 3 dias, é quinta-feira.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.calendario.basic.3",
+        "etapa": "resolver",
+        "funcao": "correcao-depois-da-tentativa"
+      }
+    ]
+  },
+  {
+    "id": "48ba8a082067a602ca",
+    "personagem": "Zappy",
+    "texto": "Hoje é terça-feira. Que dia da semana será daqui a 38 dias?",
+    "roteiro": "[engaging, conversational voice] Hoje é terça-feira. Que dia da semana será daqui a 38 dias?",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.calendario.basic.4",
+        "etapa": "resolver",
+        "funcao": "pergunta"
+      }
+    ]
+  },
+  {
+    "id": "688d58c7f378e43059",
+    "personagem": "Zappy",
+    "texto": "Quantas semanas inteiras cabem em 38 dias? Quantos dias sobram?",
+    "roteiro": "[engaging, conversational voice] Quantas semanas inteiras cabem em 38 dias? Quantos dias sobram?",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.calendario.basic.4",
+        "etapa": "resolver",
+        "funcao": "pista"
+      }
+    ]
+  },
+  {
+    "id": "b52113214c8782c487",
+    "personagem": "Zappy",
+    "texto": "38 dias são 5 semanas inteiras e mais 3 dias. Depois das semanas inteiras é terça-feira de novo. Com mais 3 dias, é sexta-feira.",
+    "roteiro": "[engaging, conversational voice] 38 dias são 5 semanas inteiras e mais 3 dias. Depois das semanas inteiras é terça-feira de novo. Com mais 3 dias, é sexta-feira.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.calendario.basic.4",
+        "etapa": "resolver",
+        "funcao": "correcao-depois-da-tentativa"
+      }
+    ]
+  },
+  {
+    "id": "0a4b33d1beb79e7eb7",
+    "personagem": "Zappy",
+    "texto": "Neste quadrado mágico, toda linha, toda coluna e toda diagonal soma 15. Na primeira linha já estão 8 e 1. Que número falta?",
+    "roteiro": "[engaging, conversational voice] Neste quadrado mágico, toda linha, toda coluna e toda diagonal soma 15. Na primeira linha já estão 8 e 1. Que número falta?",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.quadrados-magicos.basic.1",
+        "etapa": "resolver",
+        "funcao": "pergunta"
+      }
+    ]
+  },
+  {
+    "id": "bb05abdda2cfe371f8",
+    "personagem": "Zappy",
+    "texto": "Olhe só para a primeira linha.",
+    "roteiro": "[engaging, conversational voice] Olhe só para a primeira linha.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.quadrados-magicos.basic.1",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.inventor.quadrados-magicos.basic.2",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.inventor.quadrados-magicos.basic.3",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.inventor.quadrados-magicos.basic.4",
+        "etapa": "resolver",
+        "funcao": "pista"
+      }
+    ]
+  },
+  {
+    "id": "82ff5fe0d20ed9b8bc",
+    "personagem": "Zappy",
+    "texto": "Some 8 e 1. Quanto falta para chegar a 15?",
+    "roteiro": "[engaging, conversational voice] Some 8 e 1. Quanto falta para chegar a 15?",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.quadrados-magicos.basic.1",
+        "etapa": "resolver",
+        "funcao": "pista"
+      }
+    ]
+  },
+  {
+    "id": "12a8209465ebd34494",
+    "personagem": "Zappy",
+    "texto": "8 mais 1 é igual a 9. De 9 até 15 faltam 6. Agora todas as linhas, colunas e diagonais somam 15.",
+    "roteiro": "[engaging, conversational voice] 8 mais 1 é igual a 9. De 9 até 15 faltam 6. Agora todas as linhas, colunas e diagonais somam 15.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.quadrados-magicos.basic.1",
+        "etapa": "resolver",
+        "funcao": "correcao-depois-da-tentativa"
+      }
+    ]
+  },
+  {
+    "id": "1a3925d95973d63692",
+    "personagem": "Zappy",
+    "texto": "Neste quadrado mágico, toda linha, toda coluna e toda diagonal soma 18. Na primeira linha já estão 9 e 2. Que número falta?",
+    "roteiro": "[engaging, conversational voice] Neste quadrado mágico, toda linha, toda coluna e toda diagonal soma 18. Na primeira linha já estão 9 e 2. Que número falta?",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.quadrados-magicos.basic.2",
+        "etapa": "resolver",
+        "funcao": "pergunta"
+      }
+    ]
+  },
+  {
+    "id": "3d432ddc74d5e1f54e",
+    "personagem": "Zappy",
+    "texto": "Some 9 e 2. Quanto falta para chegar a 18?",
+    "roteiro": "[engaging, conversational voice] Some 9 e 2. Quanto falta para chegar a 18?",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.quadrados-magicos.basic.2",
+        "etapa": "resolver",
+        "funcao": "pista"
+      }
+    ]
+  },
+  {
+    "id": "fb5310caa9a1fb1e80",
+    "personagem": "Zappy",
+    "texto": "9 mais 2 é igual a 11. De 11 até 18 faltam 7. Agora todas as linhas, colunas e diagonais somam 18.",
+    "roteiro": "[engaging, conversational voice] 9 mais 2 é igual a 11. De 11 até 18 faltam 7. Agora todas as linhas, colunas e diagonais somam 18.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.quadrados-magicos.basic.2",
+        "etapa": "resolver",
+        "funcao": "correcao-depois-da-tentativa"
+      }
+    ]
+  },
+  {
+    "id": "f129a1286f9b8fc04b",
+    "personagem": "Zappy",
+    "texto": "Neste quadrado mágico, toda linha, toda coluna e toda diagonal soma 21. Na primeira linha já estão 10 e 3. Que número falta?",
+    "roteiro": "[engaging, conversational voice] Neste quadrado mágico, toda linha, toda coluna e toda diagonal soma 21. Na primeira linha já estão 10 e 3. Que número falta?",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.quadrados-magicos.basic.3",
+        "etapa": "resolver",
+        "funcao": "pergunta"
+      }
+    ]
+  },
+  {
+    "id": "8612194556444b43d4",
+    "personagem": "Zappy",
+    "texto": "Some 10 e 3. Quanto falta para chegar a 21?",
+    "roteiro": "[engaging, conversational voice] Some 10 e 3. Quanto falta para chegar a 21?",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.quadrados-magicos.basic.3",
+        "etapa": "resolver",
+        "funcao": "pista"
+      }
+    ]
+  },
+  {
+    "id": "07e014e83714da31f9",
+    "personagem": "Zappy",
+    "texto": "10 mais 3 é igual a 13. De 13 até 21 faltam 8. Agora todas as linhas, colunas e diagonais somam 21.",
+    "roteiro": "[engaging, conversational voice] 10 mais 3 é igual a 13. De 13 até 21 faltam 8. Agora todas as linhas, colunas e diagonais somam 21.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.quadrados-magicos.basic.3",
+        "etapa": "resolver",
+        "funcao": "correcao-depois-da-tentativa"
+      }
+    ]
+  },
+  {
+    "id": "bea693ae3426ad7023",
+    "personagem": "Zappy",
+    "texto": "Neste quadrado mágico, toda linha, toda coluna e toda diagonal soma 24. Na primeira linha já estão 11 e 4. Que número falta?",
+    "roteiro": "[engaging, conversational voice] Neste quadrado mágico, toda linha, toda coluna e toda diagonal soma 24. Na primeira linha já estão 11 e 4. Que número falta?",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.quadrados-magicos.basic.4",
+        "etapa": "resolver",
+        "funcao": "pergunta"
+      }
+    ]
+  },
+  {
+    "id": "dc303bb4e6f338cf9d",
+    "personagem": "Zappy",
+    "texto": "Some 11 e 4. Quanto falta para chegar a 24?",
+    "roteiro": "[engaging, conversational voice] Some 11 e 4. Quanto falta para chegar a 24?",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.quadrados-magicos.basic.4",
+        "etapa": "resolver",
+        "funcao": "pista"
+      }
+    ]
+  },
+  {
+    "id": "b6e5b52da27a9aacb6",
+    "personagem": "Zappy",
+    "texto": "11 mais 4 é igual a 15. De 15 até 24 faltam 9. Agora todas as linhas, colunas e diagonais somam 24.",
+    "roteiro": "[engaging, conversational voice] 11 mais 4 é igual a 15. De 15 até 24 faltam 9. Agora todas as linhas, colunas e diagonais somam 24.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.quadrados-magicos.basic.4",
+        "etapa": "resolver",
+        "funcao": "correcao-depois-da-tentativa"
+      }
+    ]
+  },
+  {
+    "id": "30a2afec56b9f48d50",
+    "personagem": "Zappy",
+    "texto": "Uma sacola tem 4 fichas azuis e 5 amarelas. Tiramos duas, sem devolver a primeira. Qual é a chance de as duas serem azuis? Responda com uma fração. Ex.: 2 dividido por 7.",
+    "roteiro": "[engaging, conversational voice] Uma sacola tem 4 fichas azuis e 5 amarelas. Tiramos duas, sem devolver a primeira. Qual é a chance de as duas serem azuis? Responda com uma fração. Ex.: 2 dividido por 7.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.probabilidade.intermediate.1",
+        "etapa": "resolver",
+        "funcao": "pergunta"
+      }
+    ]
+  },
+  {
+    "id": "f664537b4ed58eecd7",
+    "personagem": "Zappy",
+    "texto": "Pense nas duas retiradas, uma de cada vez.",
+    "roteiro": "[engaging, conversational voice] Pense nas duas retiradas, uma de cada vez.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.probabilidade.intermediate.1",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.inventor.probabilidade.intermediate.2",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.inventor.probabilidade.intermediate.3",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.inventor.probabilidade.intermediate.4",
+        "etapa": "resolver",
+        "funcao": "pista"
+      }
+    ]
+  },
+  {
+    "id": "48676c8367438372f6",
+    "personagem": "Zappy",
+    "texto": "Depois de tirar uma azul, quantas azuis ficam na sacola? E quantas fichas ao todo?",
+    "roteiro": "[engaging, conversational voice] Depois de tirar uma azul, quantas azuis ficam na sacola? E quantas fichas ao todo?",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.probabilidade.intermediate.1",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.inventor.probabilidade.intermediate.2",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.inventor.probabilidade.intermediate.3",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.inventor.probabilidade.intermediate.4",
+        "etapa": "resolver",
+        "funcao": "pista"
+      }
+    ]
+  },
+  {
+    "id": "2ce3b310de1ba4cd20",
+    "personagem": "Zappy",
+    "texto": "A primeira é azul em 4 de 9 fichas. Se saiu azul, sobram 3 azuis em 8 fichas. 4 dividido por 9 vezes 3 dividido por 8 é igual a 12 dividido por 72, que é o mesmo que 1 dividido por 6.",
+    "roteiro": "[engaging, conversational voice] A primeira é azul em 4 de 9 fichas. Se saiu azul, sobram 3 azuis em 8 fichas. 4 dividido por 9 vezes 3 dividido por 8 é igual a 12 dividido por 72, que é o mesmo que 1 dividido por 6.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.probabilidade.intermediate.1",
+        "etapa": "resolver",
+        "funcao": "correcao-depois-da-tentativa"
+      }
+    ]
+  },
+  {
+    "id": "e322a38095af09f423",
+    "personagem": "Zappy",
+    "texto": "Uma sacola tem 5 fichas azuis e 6 amarelas. Tiramos duas, sem devolver a primeira. Qual é a chance de as duas serem azuis? Responda com uma fração. Ex.: 2 dividido por 7.",
+    "roteiro": "[engaging, conversational voice] Uma sacola tem 5 fichas azuis e 6 amarelas. Tiramos duas, sem devolver a primeira. Qual é a chance de as duas serem azuis? Responda com uma fração. Ex.: 2 dividido por 7.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.probabilidade.intermediate.2",
+        "etapa": "resolver",
+        "funcao": "pergunta"
+      }
+    ]
+  },
+  {
+    "id": "a6d883c2258d9f4512",
+    "personagem": "Zappy",
+    "texto": "A primeira é azul em 5 de 11 fichas. Se saiu azul, sobram 4 azuis em 10 fichas. 5 dividido por 11 vezes 4 dividido por 10 é igual a 20 dividido por 110, que é o mesmo que 2 dividido por 11.",
+    "roteiro": "[engaging, conversational voice] A primeira é azul em 5 de 11 fichas. Se saiu azul, sobram 4 azuis em 10 fichas. 5 dividido por 11 vezes 4 dividido por 10 é igual a 20 dividido por 110, que é o mesmo que 2 dividido por 11.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.probabilidade.intermediate.2",
+        "etapa": "resolver",
+        "funcao": "correcao-depois-da-tentativa"
+      }
+    ]
+  },
+  {
+    "id": "ab0faffd909af66448",
+    "personagem": "Zappy",
+    "texto": "Uma sacola tem 6 fichas azuis e 3 amarelas. Tiramos duas, sem devolver a primeira. Qual é a chance de as duas serem azuis? Responda com uma fração. Ex.: 2 dividido por 7.",
+    "roteiro": "[engaging, conversational voice] Uma sacola tem 6 fichas azuis e 3 amarelas. Tiramos duas, sem devolver a primeira. Qual é a chance de as duas serem azuis? Responda com uma fração. Ex.: 2 dividido por 7.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.probabilidade.intermediate.3",
+        "etapa": "resolver",
+        "funcao": "pergunta"
+      }
+    ]
+  },
+  {
+    "id": "8b3d1835240900c9f3",
+    "personagem": "Zappy",
+    "texto": "A primeira é azul em 6 de 9 fichas. Se saiu azul, sobram 5 azuis em 8 fichas. 6 dividido por 9 vezes 5 dividido por 8 é igual a 30 dividido por 72, que é o mesmo que 5 dividido por 12.",
+    "roteiro": "[engaging, conversational voice] A primeira é azul em 6 de 9 fichas. Se saiu azul, sobram 5 azuis em 8 fichas. 6 dividido por 9 vezes 5 dividido por 8 é igual a 30 dividido por 72, que é o mesmo que 5 dividido por 12.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.probabilidade.intermediate.3",
+        "etapa": "resolver",
+        "funcao": "correcao-depois-da-tentativa"
+      }
+    ]
+  },
+  {
+    "id": "df8a776f2385988c82",
+    "personagem": "Zappy",
+    "texto": "Uma sacola tem 2 fichas azuis e 4 amarelas. Tiramos duas, sem devolver a primeira. Qual é a chance de as duas serem azuis? Responda com uma fração. Ex.: 2 dividido por 7.",
+    "roteiro": "[engaging, conversational voice] Uma sacola tem 2 fichas azuis e 4 amarelas. Tiramos duas, sem devolver a primeira. Qual é a chance de as duas serem azuis? Responda com uma fração. Ex.: 2 dividido por 7.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.probabilidade.intermediate.4",
+        "etapa": "resolver",
+        "funcao": "pergunta"
+      }
+    ]
+  },
+  {
+    "id": "950a3d959d57b5eade",
+    "personagem": "Zappy",
+    "texto": "Em 4 partidas, um time fez 3, 5, 2 e 6 pontos. Se fizesse sempre o mesmo tanto e somasse igual, quantos pontos faria em cada partida?",
+    "roteiro": "[engaging, conversational voice] Em 4 partidas, um time fez 3, 5, 2 e 6 pontos. Se fizesse sempre o mesmo tanto e somasse igual, quantos pontos faria em cada partida?",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.dados.intermediate.1",
+        "etapa": "resolver",
+        "funcao": "pergunta"
+      }
+    ]
+  },
+  {
+    "id": "33a8f51083ee2e722d",
+    "personagem": "Zappy",
+    "texto": "As torres precisam ficar todas da mesma altura, sem sobrar bloco.",
+    "roteiro": "[engaging, conversational voice] As torres precisam ficar todas da mesma altura, sem sobrar bloco.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.dados.intermediate.1",
+        "etapa": "resolver",
+        "funcao": "pista"
+      }
+    ]
+  },
+  {
+    "id": "46d56dec5bee2f2d78",
+    "personagem": "Zappy",
+    "texto": "Quantos pontos o time fez ao todo? Reparta por igual entre as 4 partidas.",
+    "roteiro": "[engaging, conversational voice] Quantos pontos o time fez ao todo? Reparta por igual entre as 4 partidas.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.dados.intermediate.1",
+        "etapa": "resolver",
+        "funcao": "pista"
+      }
+    ]
+  },
+  {
+    "id": "dc9180ae9bdb7c8b64",
+    "personagem": "Zappy",
+    "texto": "3 mais 5 mais 2 mais 6 é igual a 16 pontos. 16 dividido por 4 é igual a 4 pontos em cada partida. Esse número se chama média.",
+    "roteiro": "[engaging, conversational voice] 3 mais 5 mais 2 mais 6 é igual a 16 pontos. 16 dividido por 4 é igual a 4 pontos em cada partida. Esse número se chama média.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.dados.intermediate.1",
+        "etapa": "resolver",
+        "funcao": "correcao-depois-da-tentativa"
+      }
+    ]
+  },
+  {
+    "id": "cbd7eb8245df283fb0",
+    "personagem": "Zappy",
+    "texto": "Um time fez 5, 9, 4 e 6 pontos em 4 partidas. Repartindo o total por igual entre as partidas, achamos a média. Qual é a média?",
+    "roteiro": "[engaging, conversational voice] Um time fez 5, 9, 4 e 6 pontos em 4 partidas. Repartindo o total por igual entre as partidas, achamos a média. Qual é a média?",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.dados.intermediate.2",
+        "etapa": "resolver",
+        "funcao": "pergunta"
+      }
+    ]
+  },
+  {
+    "id": "f84195b532bb71315b",
+    "personagem": "Zappy",
+    "texto": "A média é o número que todas teriam se o total fosse repartido por igual.",
+    "roteiro": "[engaging, conversational voice] A média é o número que todas teriam se o total fosse repartido por igual.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.dados.intermediate.2",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.inventor.dados.intermediate.3",
+        "etapa": "resolver",
+        "funcao": "pista"
+      }
+    ]
+  },
+  {
+    "id": "3b8631a20a7c693673",
+    "personagem": "Zappy",
+    "texto": "Some os pontos das 4 partidas. Depois reparta por igual.",
+    "roteiro": "[engaging, conversational voice] Some os pontos das 4 partidas. Depois reparta por igual.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.dados.intermediate.2",
+        "etapa": "resolver",
+        "funcao": "pista"
+      }
+    ]
+  },
+  {
+    "id": "4f91f9d4d71aa730ec",
+    "personagem": "Zappy",
+    "texto": "5 mais 9 mais 4 mais 6 é igual a 24 pontos. 24 dividido por 4 é igual a 6. A média é 6 pontos por partida.",
+    "roteiro": "[engaging, conversational voice] 5 mais 9 mais 4 mais 6 é igual a 24 pontos. 24 dividido por 4 é igual a 6. A média é 6 pontos por partida.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.dados.intermediate.2",
+        "etapa": "resolver",
+        "funcao": "correcao-depois-da-tentativa"
+      }
+    ]
+  },
+  {
+    "id": "eb0671837dfcbb8d65",
+    "personagem": "Zappy",
+    "texto": "Em 4 dias, Dedé leu 1, 7, 3 e 7 páginas. Qual foi a média de páginas por dia? Ela pode não ser um número inteiro.",
+    "roteiro": "[engaging, conversational voice] Em 4 dias, Dedé leu 1, 7, 3 e 7 páginas. Qual foi a média de páginas por dia? Ela pode não ser um número inteiro.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.dados.intermediate.3",
+        "etapa": "resolver",
+        "funcao": "pergunta"
+      }
+    ]
+  },
+  {
+    "id": "93fbf7a787e961dd6f",
+    "personagem": "Zappy",
+    "texto": "Junte as páginas dos 4 dias. Ao repartir, corte ao meio os blocos que sobrarem.",
+    "roteiro": "[engaging, conversational voice] Junte as páginas dos 4 dias. Ao repartir, corte ao meio os blocos que sobrarem.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.dados.intermediate.3",
+        "etapa": "resolver",
+        "funcao": "pista"
+      }
+    ]
+  },
+  {
+    "id": "a7c5b7c3cedf2bf902",
+    "personagem": "Zappy",
+    "texto": "1 mais 7 mais 3 mais 7 é igual a 18 páginas. 18 dividido por 4 é igual a 4,5. A média é 4 páginas e meia por dia.",
+    "roteiro": "[engaging, conversational voice] 1 mais 7 mais 3 mais 7 é igual a 18 páginas. 18 dividido por 4 é igual a 4,5. A média é 4 páginas e meia por dia.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.dados.intermediate.3",
+        "etapa": "resolver",
+        "funcao": "correcao-depois-da-tentativa"
+      }
+    ]
+  },
+  {
+    "id": "e4ba74276974d4516f",
+    "personagem": "Zappy",
+    "texto": "Em 3 partidas, a média de um time foi de 5 pontos. Nas duas primeiras, ele fez 4 e 3 pontos. Quantos pontos fez na terceira?",
+    "roteiro": "[engaging, conversational voice] Em 3 partidas, a média de um time foi de 5 pontos. Nas duas primeiras, ele fez 4 e 3 pontos. Quantos pontos fez na terceira?",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.dados.intermediate.4",
+        "etapa": "resolver",
+        "funcao": "pergunta"
+      }
+    ]
+  },
+  {
+    "id": "61e99303395e9f9f14",
+    "personagem": "Zappy",
+    "texto": "Se todas as partidas tivessem 5 pontos, quanto seria o total?",
+    "roteiro": "[engaging, conversational voice] Se todas as partidas tivessem 5 pontos, quanto seria o total?",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.dados.intermediate.4",
+        "etapa": "resolver",
+        "funcao": "pista"
+      }
+    ]
+  },
+  {
+    "id": "a842bac295f2f2f1c1",
+    "personagem": "Zappy",
+    "texto": "A média é 5 em 3 partidas. Qual é o total de pontos? Quanto as duas primeiras já somaram?",
+    "roteiro": "[engaging, conversational voice] A média é 5 em 3 partidas. Qual é o total de pontos? Quanto as duas primeiras já somaram?",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.dados.intermediate.4",
+        "etapa": "resolver",
+        "funcao": "pista"
+      }
+    ]
+  },
+  {
+    "id": "024d940a59312f1137",
+    "personagem": "Zappy",
+    "texto": "Com média 5, as 3 partidas somam 3 vezes 5 é igual a 15 pontos. As duas primeiras somam 7. 15 menos 7 é igual a 8 pontos.",
+    "roteiro": "[engaging, conversational voice] Com média 5, as 3 partidas somam 3 vezes 5 é igual a 15 pontos. As duas primeiras somam 7. 15 menos 7 é igual a 8 pontos.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.dados.intermediate.4",
+        "etapa": "resolver",
+        "funcao": "correcao-depois-da-tentativa"
+      }
+    ]
+  },
+  {
+    "id": "ccfff52c64b7579b2f",
+    "personagem": "Zappy",
+    "texto": "Estrela, círculo e quadrado se repetem nessa ordem. Que símbolo fica na posição 35?",
+    "roteiro": "[engaging, conversational voice] Estrela, círculo e quadrado se repetem nessa ordem. Que símbolo fica na posição 35?",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.ciclo.intermediate.1",
+        "etapa": "resolver",
+        "funcao": "pergunta"
+      }
+    ]
+  },
+  {
+    "id": "e99696ada8b8eba26c",
+    "personagem": "Zappy",
+    "texto": "Os símbolos formam grupos de 3.",
+    "roteiro": "[engaging, conversational voice] Os símbolos formam grupos de 3.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.ciclo.intermediate.1",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.inventor.ciclo.intermediate.2",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.inventor.ciclo.intermediate.3",
+        "etapa": "resolver",
+        "funcao": "pista"
+      }
+    ]
+  },
+  {
+    "id": "2b1a6ee89b7f57a7fb",
+    "personagem": "Zappy",
+    "texto": "Quantos grupos de 3 cabem em 35? Sobra alguma posição?",
+    "roteiro": "[engaging, conversational voice] Quantos grupos de 3 cabem em 35? Sobra alguma posição?",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.ciclo.intermediate.1",
+        "etapa": "resolver",
+        "funcao": "pista"
+      }
+    ]
+  },
+  {
+    "id": "c5697591bf95a31644",
+    "personagem": "Zappy",
+    "texto": "35 é igual a 11 vezes 3 mais 2. Depois de 11 grupos, sobram 2 posições: é a segunda do grupo, círculo.",
+    "roteiro": "[engaging, conversational voice] 35 é igual a 11 vezes 3 mais 2. Depois de 11 grupos, sobram 2 posições: é a segunda do grupo, círculo.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.ciclo.intermediate.1",
+        "etapa": "resolver",
+        "funcao": "correcao-depois-da-tentativa"
+      }
+    ]
+  },
+  {
+    "id": "29ab27736055722750",
+    "personagem": "Zappy",
+    "texto": "Estrela, círculo e quadrado se repetem nessa ordem. Que símbolo fica na posição 36?",
+    "roteiro": "[engaging, conversational voice] Estrela, círculo e quadrado se repetem nessa ordem. Que símbolo fica na posição 36?",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.ciclo.intermediate.2",
+        "etapa": "resolver",
+        "funcao": "pergunta"
+      }
+    ]
+  },
+  {
+    "id": "a47f6eeb0c473e63f2",
+    "personagem": "Zappy",
+    "texto": "Quantos grupos de 3 cabem em 36? Sobra alguma posição?",
+    "roteiro": "[engaging, conversational voice] Quantos grupos de 3 cabem em 36? Sobra alguma posição?",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.ciclo.intermediate.2",
+        "etapa": "resolver",
+        "funcao": "pista"
+      }
+    ]
+  },
+  {
+    "id": "7aeb02c32ae7bceba5",
+    "personagem": "Zappy",
+    "texto": "36 dividido por 3 é igual a 12, sem sobra. A posição 36 fecha o grupo 12, e o último do grupo é o quadrado.",
+    "roteiro": "[engaging, conversational voice] 36 dividido por 3 é igual a 12, sem sobra. A posição 36 fecha o grupo 12, e o último do grupo é o quadrado.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.ciclo.intermediate.2",
+        "etapa": "resolver",
+        "funcao": "correcao-depois-da-tentativa"
+      }
+    ]
+  },
+  {
+    "id": "851e9059222383a9b0",
+    "personagem": "Zappy",
+    "texto": "Estrela, círculo e quadrado se repetem nessa ordem. Que símbolo fica na posição 37?",
+    "roteiro": "[engaging, conversational voice] Estrela, círculo e quadrado se repetem nessa ordem. Que símbolo fica na posição 37?",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.ciclo.intermediate.3",
+        "etapa": "resolver",
+        "funcao": "pergunta"
+      }
+    ]
+  },
+  {
+    "id": "b887059ea3c9d40fb2",
+    "personagem": "Zappy",
+    "texto": "Quantos grupos de 3 cabem em 37? Sobra alguma posição?",
+    "roteiro": "[engaging, conversational voice] Quantos grupos de 3 cabem em 37? Sobra alguma posição?",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.ciclo.intermediate.3",
+        "etapa": "resolver",
+        "funcao": "pista"
+      }
+    ]
+  },
+  {
+    "id": "849b0db2172c6071d0",
+    "personagem": "Zappy",
+    "texto": "37 é igual a 12 vezes 3 mais 1. Depois de 12 grupos, sobra 1 posição: é a primeira do grupo, estrela.",
+    "roteiro": "[engaging, conversational voice] 37 é igual a 12 vezes 3 mais 1. Depois de 12 grupos, sobra 1 posição: é a primeira do grupo, estrela.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.ciclo.intermediate.3",
+        "etapa": "resolver",
+        "funcao": "correcao-depois-da-tentativa"
+      }
+    ]
+  },
+  {
+    "id": "a8a9b95cbed5e4a23c",
+    "personagem": "Zappy",
+    "texto": "A primeira é azul em 2 de 6 fichas. Se saiu azul, sobra 1 azul em 5 fichas. 2 dividido por 6 vezes 1 dividido por 5 é igual a 2 dividido por 30, que é o mesmo que 1 dividido por 15.",
+    "roteiro": "[engaging, conversational voice] A primeira é azul em 2 de 6 fichas. Se saiu azul, sobra 1 azul em 5 fichas. 2 dividido por 6 vezes 1 dividido por 5 é igual a 2 dividido por 30, que é o mesmo que 1 dividido por 15.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.probabilidade.intermediate.4",
+        "etapa": "resolver",
+        "funcao": "correcao-depois-da-tentativa"
+      }
+    ]
+  },
+  {
+    "id": "371374b75df34a8de1",
+    "personagem": "Zappy",
+    "texto": "Uma tira mede 24 cm e a outra mede 36 cm. Você vai cortar as duas em pedaços iguais, sem sobra. Quantos centímetros tem o maior pedaço que serve para as duas tiras?",
+    "roteiro": "[engaging, conversational voice] Uma tira mede 24 cm e a outra mede 36 cm. Você vai cortar as duas em pedaços iguais, sem sobra. Quantos centímetros tem o maior pedaço que serve para as duas tiras?",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.mdc.advanced.1",
+        "etapa": "resolver",
+        "funcao": "pergunta"
+      }
+    ]
+  },
+  {
+    "id": "ddfe6ac461d9394eb7",
+    "personagem": "Zappy",
+    "texto": "Que números dividem 24 sem sobra? Quais deles também dividem 36?",
+    "roteiro": "[engaging, conversational voice] Que números dividem 24 sem sobra? Quais deles também dividem 36?",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.mdc.advanced.1",
+        "etapa": "resolver",
+        "funcao": "pista"
+      }
+    ]
+  },
+  {
+    "id": "267165376e4834476e",
+    "personagem": "Zappy",
+    "texto": "Teste um corte no quadro. Se der sem sobra nas duas tiras, tente um maior.",
+    "roteiro": "[engaging, conversational voice] Teste um corte no quadro. Se der sem sobra nas duas tiras, tente um maior.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.mdc.advanced.1",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.inventor.mdc.advanced.2",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.inventor.mdc.advanced.3",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.inventor.mdc.advanced.4",
+        "etapa": "resolver",
+        "funcao": "pista"
+      }
+    ]
+  },
+  {
+    "id": "c5e784272cb46b4d61",
+    "personagem": "Zappy",
+    "texto": "Os pedaços que servem para 24 e para 36 são 1, 2, 3, 4, 6 e 12. O maior é 12 cm: 24 dividido por 12 é igual a 2 e 36 dividido por 12 é igual a 3.",
+    "roteiro": "[engaging, conversational voice] Os pedaços que servem para 24 e para 36 são 1, 2, 3, 4, 6 e 12. O maior é 12 cm: 24 dividido por 12 é igual a 2 e 36 dividido por 12 é igual a 3.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.mdc.advanced.1",
+        "etapa": "resolver",
+        "funcao": "correcao-depois-da-tentativa"
+      }
+    ]
+  },
+  {
+    "id": "94c9b53f904b0d07c8",
+    "personagem": "Zappy",
+    "texto": "Uma tira mede 30 cm e a outra mede 45 cm. Você vai cortar as duas em pedaços iguais, sem sobra. Quantos centímetros tem o maior pedaço que serve para as duas tiras?",
+    "roteiro": "[engaging, conversational voice] Uma tira mede 30 cm e a outra mede 45 cm. Você vai cortar as duas em pedaços iguais, sem sobra. Quantos centímetros tem o maior pedaço que serve para as duas tiras?",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.mdc.advanced.2",
+        "etapa": "resolver",
+        "funcao": "pergunta"
+      }
+    ]
+  },
+  {
+    "id": "cbcc419547331bca34",
+    "personagem": "Zappy",
+    "texto": "Que números dividem 30 sem sobra? Quais deles também dividem 45?",
+    "roteiro": "[engaging, conversational voice] Que números dividem 30 sem sobra? Quais deles também dividem 45?",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.mdc.advanced.2",
+        "etapa": "resolver",
+        "funcao": "pista"
+      }
+    ]
+  },
+  {
+    "id": "40d0381f2ed34c463f",
+    "personagem": "Zappy",
+    "texto": "Os pedaços que servem para 30 e para 45 são 1, 3, 5 e 15. O maior é 15 cm: 30 dividido por 15 é igual a 2 e 45 dividido por 15 é igual a 3.",
+    "roteiro": "[engaging, conversational voice] Os pedaços que servem para 30 e para 45 são 1, 3, 5 e 15. O maior é 15 cm: 30 dividido por 15 é igual a 2 e 45 dividido por 15 é igual a 3.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.mdc.advanced.2",
+        "etapa": "resolver",
+        "funcao": "correcao-depois-da-tentativa"
+      }
+    ]
+  },
+  {
+    "id": "423e4046aae9fa8432",
+    "personagem": "Zappy",
+    "texto": "Uma tira mede 36 cm e a outra mede 54 cm. Você vai cortar as duas em pedaços iguais, sem sobra. Quantos centímetros tem o maior pedaço que serve para as duas tiras?",
+    "roteiro": "[engaging, conversational voice] Uma tira mede 36 cm e a outra mede 54 cm. Você vai cortar as duas em pedaços iguais, sem sobra. Quantos centímetros tem o maior pedaço que serve para as duas tiras?",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.mdc.advanced.3",
+        "etapa": "resolver",
+        "funcao": "pergunta"
+      }
+    ]
+  },
+  {
+    "id": "7886adc92160abb187",
+    "personagem": "Zappy",
+    "texto": "Que números dividem 36 sem sobra? Quais deles também dividem 54?",
+    "roteiro": "[engaging, conversational voice] Que números dividem 36 sem sobra? Quais deles também dividem 54?",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.mdc.advanced.3",
+        "etapa": "resolver",
+        "funcao": "pista"
+      }
+    ]
+  },
+  {
+    "id": "511ff853342968e2f6",
+    "personagem": "Zappy",
+    "texto": "Os pedaços que servem para 36 e para 54 são 1, 2, 3, 6, 9 e 18. O maior é 18 cm: 36 dividido por 18 é igual a 2 e 54 dividido por 18 é igual a 3.",
+    "roteiro": "[engaging, conversational voice] Os pedaços que servem para 36 e para 54 são 1, 2, 3, 6, 9 e 18. O maior é 18 cm: 36 dividido por 18 é igual a 2 e 54 dividido por 18 é igual a 3.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.mdc.advanced.3",
+        "etapa": "resolver",
+        "funcao": "correcao-depois-da-tentativa"
+      }
+    ]
+  },
+  {
+    "id": "09864cdb28da145ce2",
+    "personagem": "Zappy",
+    "texto": "Uma tira mede 12 cm e a outra mede 18 cm. Você vai cortar as duas em pedaços iguais, sem sobra. Quantos centímetros tem o maior pedaço que serve para as duas tiras?",
+    "roteiro": "[engaging, conversational voice] Uma tira mede 12 cm e a outra mede 18 cm. Você vai cortar as duas em pedaços iguais, sem sobra. Quantos centímetros tem o maior pedaço que serve para as duas tiras?",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.mdc.advanced.4",
+        "etapa": "resolver",
+        "funcao": "pergunta"
+      }
+    ]
+  },
+  {
+    "id": "000adb2e1b3ab09d67",
+    "personagem": "Zappy",
+    "texto": "Que números dividem 12 sem sobra? Quais deles também dividem 18?",
+    "roteiro": "[engaging, conversational voice] Que números dividem 12 sem sobra? Quais deles também dividem 18?",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.mdc.advanced.4",
+        "etapa": "resolver",
+        "funcao": "pista"
+      }
+    ]
+  },
+  {
+    "id": "f88a385dec270f91ef",
+    "personagem": "Zappy",
+    "texto": "Os pedaços que servem para 12 e para 18 são 1, 2, 3 e 6. O maior é 6 cm: 12 dividido por 6 é igual a 2 e 18 dividido por 6 é igual a 3.",
+    "roteiro": "[engaging, conversational voice] Os pedaços que servem para 12 e para 18 são 1, 2, 3 e 6. O maior é 6 cm: 12 dividido por 6 é igual a 2 e 18 dividido por 6 é igual a 3.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.mdc.advanced.4",
+        "etapa": "resolver",
+        "funcao": "correcao-depois-da-tentativa"
+      }
+    ]
+  },
+  {
+    "id": "c68ea1fb2b4010e027",
+    "personagem": "Zappy",
+    "texto": "Uma coleção tem o triplo de peças da outra. Se 4 peças passam da maior para a menor, as duas ficam iguais. Quantas peças havia na coleção menor?",
+    "roteiro": "[engaging, conversational voice] Uma coleção tem o triplo de peças da outra. Se 4 peças passam da maior para a menor, as duas ficam iguais. Quantas peças havia na coleção menor?",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.igualdade.advanced.1",
+        "etapa": "resolver",
+        "funcao": "pergunta"
+      }
+    ]
+  },
+  {
+    "id": "7e1223fbf6f0303e6d",
+    "personagem": "Zappy",
+    "texto": "A maior tem 3 partes iguais e a menor tem 1. Quantas partes de diferença?",
+    "roteiro": "[engaging, conversational voice] A maior tem 3 partes iguais e a menor tem 1. Quantas partes de diferença?",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.igualdade.advanced.1",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.inventor.igualdade.advanced.2",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.inventor.igualdade.advanced.3",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.inventor.igualdade.advanced.4",
+        "etapa": "resolver",
+        "funcao": "pista"
+      }
+    ]
+  },
+  {
+    "id": "a137303e79033a6697",
+    "personagem": "Zappy",
+    "texto": "Quando 4 peças mudam de lado, a diferença entre as coleções cai quanto?",
+    "roteiro": "[engaging, conversational voice] Quando 4 peças mudam de lado, a diferença entre as coleções cai quanto?",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.igualdade.advanced.1",
+        "etapa": "resolver",
+        "funcao": "pista"
+      }
+    ]
+  },
+  {
+    "id": "a65dcf33391752a6ad",
+    "personagem": "Zappy",
+    "texto": "Passar 4 peças tira 4 da maior e põe 4 na menor: a diferença era de 8. A maior tem 3 partes e a menor tem 1. A diferença são 2 partes, então cada parte vale 4. Confira: 4 e 12 viram 8 e 8.",
+    "roteiro": "[engaging, conversational voice] Passar 4 peças tira 4 da maior e põe 4 na menor: a diferença era de 8. A maior tem 3 partes e a menor tem 1. A diferença são 2 partes, então cada parte vale 4. Confira: 4 e 12 viram 8 e 8.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.igualdade.advanced.1",
+        "etapa": "resolver",
+        "funcao": "correcao-depois-da-tentativa"
+      }
+    ]
+  },
+  {
+    "id": "abd229206d5b39ff3a",
+    "personagem": "Zappy",
+    "texto": "Uma coleção tem o triplo de peças da outra. Se 5 peças passam da maior para a menor, as duas ficam iguais. Quantas peças havia na coleção menor?",
+    "roteiro": "[engaging, conversational voice] Uma coleção tem o triplo de peças da outra. Se 5 peças passam da maior para a menor, as duas ficam iguais. Quantas peças havia na coleção menor?",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.igualdade.advanced.2",
+        "etapa": "resolver",
+        "funcao": "pergunta"
+      }
+    ]
+  },
+  {
+    "id": "fdaf86036e328947f1",
+    "personagem": "Zappy",
+    "texto": "Quando 5 peças mudam de lado, a diferença entre as coleções cai quanto?",
+    "roteiro": "[engaging, conversational voice] Quando 5 peças mudam de lado, a diferença entre as coleções cai quanto?",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.igualdade.advanced.2",
+        "etapa": "resolver",
+        "funcao": "pista"
+      }
+    ]
+  },
+  {
+    "id": "b2482bed75e41eee5a",
+    "personagem": "Zappy",
+    "texto": "Passar 5 peças tira 5 da maior e põe 5 na menor: a diferença era de 10. A maior tem 3 partes e a menor tem 1. A diferença são 2 partes, então cada parte vale 5. Confira: 5 e 15 viram 10 e 10.",
+    "roteiro": "[engaging, conversational voice] Passar 5 peças tira 5 da maior e põe 5 na menor: a diferença era de 10. A maior tem 3 partes e a menor tem 1. A diferença são 2 partes, então cada parte vale 5. Confira: 5 e 15 viram 10 e 10.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.igualdade.advanced.2",
+        "etapa": "resolver",
+        "funcao": "correcao-depois-da-tentativa"
+      }
+    ]
+  },
+  {
+    "id": "b375568975468e1481",
+    "personagem": "Zappy",
+    "texto": "Uma coleção tem o triplo de peças da outra. Se 6 peças passam da maior para a menor, as duas ficam iguais. Quantas peças havia na coleção menor?",
+    "roteiro": "[engaging, conversational voice] Uma coleção tem o triplo de peças da outra. Se 6 peças passam da maior para a menor, as duas ficam iguais. Quantas peças havia na coleção menor?",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.igualdade.advanced.3",
+        "etapa": "resolver",
+        "funcao": "pergunta"
+      }
+    ]
+  },
+  {
+    "id": "68bdddef5ce3fbaf2e",
+    "personagem": "Zappy",
+    "texto": "Quando 6 peças mudam de lado, a diferença entre as coleções cai quanto?",
+    "roteiro": "[engaging, conversational voice] Quando 6 peças mudam de lado, a diferença entre as coleções cai quanto?",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.igualdade.advanced.3",
+        "etapa": "resolver",
+        "funcao": "pista"
+      }
+    ]
+  },
+  {
+    "id": "d402321989e95ccad2",
+    "personagem": "Zappy",
+    "texto": "Passar 6 peças tira 6 da maior e põe 6 na menor: a diferença era de 12. A maior tem 3 partes e a menor tem 1. A diferença são 2 partes, então cada parte vale 6. Confira: 6 e 18 viram 12 e 12.",
+    "roteiro": "[engaging, conversational voice] Passar 6 peças tira 6 da maior e põe 6 na menor: a diferença era de 12. A maior tem 3 partes e a menor tem 1. A diferença são 2 partes, então cada parte vale 6. Confira: 6 e 18 viram 12 e 12.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.igualdade.advanced.3",
+        "etapa": "resolver",
+        "funcao": "correcao-depois-da-tentativa"
+      }
+    ]
+  },
+  {
+    "id": "20fe7a05a966582043",
+    "personagem": "Zappy",
+    "texto": "Uma coleção tem o triplo de peças da outra. Se 2 peças passam da maior para a menor, as duas ficam iguais. Quantas peças havia na coleção menor?",
+    "roteiro": "[engaging, conversational voice] Uma coleção tem o triplo de peças da outra. Se 2 peças passam da maior para a menor, as duas ficam iguais. Quantas peças havia na coleção menor?",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.igualdade.advanced.4",
+        "etapa": "resolver",
+        "funcao": "pergunta"
+      }
+    ]
+  },
+  {
+    "id": "61635ae3c10ac530a7",
+    "personagem": "Zappy",
+    "texto": "Quando 2 peças mudam de lado, a diferença entre as coleções cai quanto?",
+    "roteiro": "[engaging, conversational voice] Quando 2 peças mudam de lado, a diferença entre as coleções cai quanto?",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.igualdade.advanced.4",
+        "etapa": "resolver",
+        "funcao": "pista"
+      }
+    ]
+  },
+  {
+    "id": "fd1cdf5e34ee5b1b5e",
+    "personagem": "Zappy",
+    "texto": "Passar 2 peças tira 2 da maior e põe 2 na menor: a diferença era de 4. A maior tem 3 partes e a menor tem 1. A diferença são 2 partes, então cada parte vale 2. Confira: 2 e 6 viram 4 e 4.",
+    "roteiro": "[engaging, conversational voice] Passar 2 peças tira 2 da maior e põe 2 na menor: a diferença era de 4. A maior tem 3 partes e a menor tem 1. A diferença são 2 partes, então cada parte vale 2. Confira: 2 e 6 viram 4 e 4.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.igualdade.advanced.4",
+        "etapa": "resolver",
+        "funcao": "correcao-depois-da-tentativa"
+      }
+    ]
+  },
+  {
+    "id": "49c1a01160ed204b2d",
+    "personagem": "Zappy",
+    "texto": "Com 8 quadradinhos de lado 1 cm, dá para montar uma fila ou um retângulo de duas linhas. Quantos centímetros mede o contorno da fila?",
+    "roteiro": "[engaging, conversational voice] Com 8 quadradinhos de lado 1 cm, dá para montar uma fila ou um retângulo de duas linhas. Quantos centímetros mede o contorno da fila?",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.perimetro.advanced.1",
+        "etapa": "resolver",
+        "funcao": "pergunta"
+      }
+    ]
+  },
+  {
+    "id": "fde95528eecd8fadfb",
+    "personagem": "Zappy",
+    "texto": "O contorno é a volta por fora. Os lados encostados não contam.",
+    "roteiro": "[engaging, conversational voice] O contorno é a volta por fora. Os lados encostados não contam.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.perimetro.advanced.1",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.inventor.perimetro.advanced.2",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.inventor.perimetro.advanced.3",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.inventor.perimetro.advanced.4",
+        "etapa": "resolver",
+        "funcao": "pista"
+      }
+    ]
+  },
+  {
+    "id": "b9d5a2128409ae6e0b",
+    "personagem": "Zappy",
+    "texto": "Conte os lados de cima, os de baixo e as duas pontas.",
+    "roteiro": "[engaging, conversational voice] Conte os lados de cima, os de baixo e as duas pontas.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.perimetro.advanced.1",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.inventor.perimetro.advanced.2",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.inventor.perimetro.advanced.3",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.inventor.perimetro.advanced.4",
+        "etapa": "resolver",
+        "funcao": "pista"
+      }
+    ]
+  },
+  {
+    "id": "5fdc51f610574f3eb4",
+    "personagem": "Zappy",
+    "texto": "Na fila, são 8 cm em cima, 8 cm embaixo e 1 cm em cada ponta: 8 mais 8 mais 1 mais 1 é igual a 18 cm. No retângulo de duas linhas, o contorno mede 12 cm. A área é a mesma, mas ele esconde mais lados por dentro.",
+    "roteiro": "[engaging, conversational voice] Na fila, são 8 cm em cima, 8 cm embaixo e 1 cm em cada ponta: 8 mais 8 mais 1 mais 1 é igual a 18 cm. No retângulo de duas linhas, o contorno mede 12 cm. A área é a mesma, mas ele esconde mais lados por dentro.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.perimetro.advanced.1",
+        "etapa": "resolver",
+        "funcao": "correcao-depois-da-tentativa"
+      }
+    ]
+  },
+  {
+    "id": "5d54d9b25e9ef5a1b0",
+    "personagem": "Zappy",
+    "texto": "Com 10 quadradinhos de lado 1 cm, dá para montar uma fila ou um retângulo de duas linhas. Quantos centímetros mede o contorno da fila?",
+    "roteiro": "[engaging, conversational voice] Com 10 quadradinhos de lado 1 cm, dá para montar uma fila ou um retângulo de duas linhas. Quantos centímetros mede o contorno da fila?",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.perimetro.advanced.2",
+        "etapa": "resolver",
+        "funcao": "pergunta"
+      }
+    ]
+  },
+  {
+    "id": "3fe75bc72bfcc874b7",
+    "personagem": "Zappy",
+    "texto": "Na fila, são 10 cm em cima, 10 cm embaixo e 1 cm em cada ponta: 10 mais 10 mais 1 mais 1 é igual a 22 cm. No retângulo de duas linhas, o contorno mede 14 cm. A área é a mesma, mas ele esconde mais lados por dentro.",
+    "roteiro": "[engaging, conversational voice] Na fila, são 10 cm em cima, 10 cm embaixo e 1 cm em cada ponta: 10 mais 10 mais 1 mais 1 é igual a 22 cm. No retângulo de duas linhas, o contorno mede 14 cm. A área é a mesma, mas ele esconde mais lados por dentro.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.perimetro.advanced.2",
+        "etapa": "resolver",
+        "funcao": "correcao-depois-da-tentativa"
+      }
+    ]
+  },
+  {
+    "id": "9dea6944742b8ae2b4",
+    "personagem": "Zappy",
+    "texto": "Com 12 quadradinhos de lado 1 cm, dá para montar uma fila ou um retângulo de duas linhas. Quantos centímetros mede o contorno da fila?",
+    "roteiro": "[engaging, conversational voice] Com 12 quadradinhos de lado 1 cm, dá para montar uma fila ou um retângulo de duas linhas. Quantos centímetros mede o contorno da fila?",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.perimetro.advanced.3",
+        "etapa": "resolver",
+        "funcao": "pergunta"
+      }
+    ]
+  },
+  {
+    "id": "4c904b2315ba17c85a",
+    "personagem": "Zappy",
+    "texto": "Na fila, são 12 cm em cima, 12 cm embaixo e 1 cm em cada ponta: 12 mais 12 mais 1 mais 1 é igual a 26 cm. No retângulo de duas linhas, o contorno mede 16 cm. A área é a mesma, mas ele esconde mais lados por dentro.",
+    "roteiro": "[engaging, conversational voice] Na fila, são 12 cm em cima, 12 cm embaixo e 1 cm em cada ponta: 12 mais 12 mais 1 mais 1 é igual a 26 cm. No retângulo de duas linhas, o contorno mede 16 cm. A área é a mesma, mas ele esconde mais lados por dentro.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.perimetro.advanced.3",
+        "etapa": "resolver",
+        "funcao": "correcao-depois-da-tentativa"
+      }
+    ]
+  },
+  {
+    "id": "27049fd04689c29282",
+    "personagem": "Zappy",
+    "texto": "Com 4 quadradinhos de lado 1 cm, dá para montar uma fila ou um retângulo de duas linhas. Quantos centímetros mede o contorno da fila?",
+    "roteiro": "[engaging, conversational voice] Com 4 quadradinhos de lado 1 cm, dá para montar uma fila ou um retângulo de duas linhas. Quantos centímetros mede o contorno da fila?",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.perimetro.advanced.4",
+        "etapa": "resolver",
+        "funcao": "pergunta"
+      }
+    ]
+  },
+  {
+    "id": "390bd68e9fa98b0349",
+    "personagem": "Zappy",
+    "texto": "Na fila, são 4 cm em cima, 4 cm embaixo e 1 cm em cada ponta: 4 mais 4 mais 1 mais 1 é igual a 10 cm. No retângulo de duas linhas, o contorno mede 8 cm. A área é a mesma, mas ele esconde mais lados por dentro.",
+    "roteiro": "[engaging, conversational voice] Na fila, são 4 cm em cima, 4 cm embaixo e 1 cm em cada ponta: 4 mais 4 mais 1 mais 1 é igual a 10 cm. No retângulo de duas linhas, o contorno mede 8 cm. A área é a mesma, mas ele esconde mais lados por dentro.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.perimetro.advanced.4",
+        "etapa": "resolver",
+        "funcao": "correcao-depois-da-tentativa"
+      }
+    ]
+  },
+  {
+    "id": "ecc29420b845aeb618",
+    "personagem": "Zappy",
+    "texto": "Os pontos de três partidas foram 4, 6 e 11. Na partida seguinte, foram 103. Quanto a média aumentou?",
+    "roteiro": "[engaging, conversational voice] Os pontos de três partidas foram 4, 6 e 11. Na partida seguinte, foram 103. Quanto a média aumentou?",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.dados.advanced.1",
+        "etapa": "resolver",
+        "funcao": "pergunta"
+      }
+    ]
+  },
+  {
+    "id": "6af443ded70af0ae5e",
+    "personagem": "Zappy",
+    "texto": "Ache a média das três primeiras partidas: some e divida por 3.",
+    "roteiro": "[engaging, conversational voice] Ache a média das três primeiras partidas: some e divida por 3.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.dados.advanced.1",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.inventor.dados.advanced.2",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.inventor.dados.advanced.3",
+        "etapa": "resolver",
+        "funcao": "pista"
+      }
+    ]
+  },
+  {
+    "id": "a7bfcfef8361ba0521",
+    "personagem": "Zappy",
+    "texto": "Agora some também o 103 e divida por 4. Quanto a média mudou?",
+    "roteiro": "[engaging, conversational voice] Agora some também o 103 e divida por 4. Quanto a média mudou?",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.dados.advanced.1",
+        "etapa": "resolver",
+        "funcao": "pista"
+      }
+    ]
+  },
+  {
+    "id": "1515f756cd9afb9f23",
+    "personagem": "Zappy",
+    "texto": "Antes: 4 mais 6 mais 11 é igual a 21 e 21 dividido por 3 é igual a 7. Depois: 21 mais 103 é igual a 124 e 124 dividido por 4 é igual a 31. A média aumentou 31 menos 7 é igual a 24. O valor do meio, a mediana, foi de 6 para 8,5: subiu só 2,5.",
+    "roteiro": "[engaging, conversational voice] Antes: 4 mais 6 mais 11 é igual a 21 e 21 dividido por 3 é igual a 7. Depois: 21 mais 103 é igual a 124 e 124 dividido por 4 é igual a 31. A média aumentou 31 menos 7 é igual a 24. O valor do meio, a mediana, foi de 6 para 8,5: subiu só 2,5.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.dados.advanced.1",
+        "etapa": "resolver",
+        "funcao": "correcao-depois-da-tentativa"
+      }
+    ]
+  },
+  {
+    "id": "674e91ae9b302b53f1",
+    "personagem": "Zappy",
+    "texto": "Os pontos de três partidas foram 5, 7 e 12. Na partida seguinte, foram 88. Quanto a média aumentou?",
+    "roteiro": "[engaging, conversational voice] Os pontos de três partidas foram 5, 7 e 12. Na partida seguinte, foram 88. Quanto a média aumentou?",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.dados.advanced.2",
+        "etapa": "resolver",
+        "funcao": "pergunta"
+      }
+    ]
+  },
+  {
+    "id": "7c85328b0bcc59cecf",
+    "personagem": "Zappy",
+    "texto": "Agora some também o 88 e divida por 4. Quanto a média mudou?",
+    "roteiro": "[engaging, conversational voice] Agora some também o 88 e divida por 4. Quanto a média mudou?",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.dados.advanced.2",
+        "etapa": "resolver",
+        "funcao": "pista"
+      }
+    ]
+  },
+  {
+    "id": "f3eb40a76b5cc2a71e",
+    "personagem": "Zappy",
+    "texto": "Antes: 5 mais 7 mais 12 é igual a 24 e 24 dividido por 3 é igual a 8. Depois: 24 mais 88 é igual a 112 e 112 dividido por 4 é igual a 28. A média aumentou 28 menos 8 é igual a 20. O valor do meio, a mediana, foi de 7 para 9,5: subiu só 2,5.",
+    "roteiro": "[engaging, conversational voice] Antes: 5 mais 7 mais 12 é igual a 24 e 24 dividido por 3 é igual a 8. Depois: 24 mais 88 é igual a 112 e 112 dividido por 4 é igual a 28. A média aumentou 28 menos 8 é igual a 20. O valor do meio, a mediana, foi de 7 para 9,5: subiu só 2,5.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.dados.advanced.2",
+        "etapa": "resolver",
+        "funcao": "correcao-depois-da-tentativa"
+      }
+    ]
+  },
+  {
+    "id": "bf83f34cca52112f69",
+    "personagem": "Zappy",
+    "texto": "Os pontos de três partidas foram 6, 8 e 13. Na partida seguinte, foram 69. Quanto a média aumentou?",
+    "roteiro": "[engaging, conversational voice] Os pontos de três partidas foram 6, 8 e 13. Na partida seguinte, foram 69. Quanto a média aumentou?",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.dados.advanced.3",
+        "etapa": "resolver",
+        "funcao": "pergunta"
+      }
+    ]
+  },
+  {
+    "id": "8f47b644b5414fd771",
+    "personagem": "Zappy",
+    "texto": "Agora some também o 69 e divida por 4. Quanto a média mudou?",
+    "roteiro": "[engaging, conversational voice] Agora some também o 69 e divida por 4. Quanto a média mudou?",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.dados.advanced.3",
+        "etapa": "resolver",
+        "funcao": "pista"
+      }
+    ]
+  },
+  {
+    "id": "095997f293be38b110",
+    "personagem": "Zappy",
+    "texto": "Antes: 6 mais 8 mais 13 é igual a 27 e 27 dividido por 3 é igual a 9. Depois: 27 mais 69 é igual a 96 e 96 dividido por 4 é igual a 24. A média aumentou 24 menos 9 é igual a 15. O valor do meio, a mediana, foi de 8 para 10,5: subiu só 2,5.",
+    "roteiro": "[engaging, conversational voice] Antes: 6 mais 8 mais 13 é igual a 27 e 27 dividido por 3 é igual a 9. Depois: 27 mais 69 é igual a 96 e 96 dividido por 4 é igual a 24. A média aumentou 24 menos 9 é igual a 15. O valor do meio, a mediana, foi de 8 para 10,5: subiu só 2,5.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.dados.advanced.3",
+        "etapa": "resolver",
+        "funcao": "correcao-depois-da-tentativa"
+      }
+    ]
+  },
+  {
+    "id": "ff8611e1058c876f2f",
+    "personagem": "Zappy",
+    "texto": "Em um grupo de 21 pessoas, 11 fazem a oficina A, 11 fazem a oficina B e 3 fazem as duas. Quantas não fazem nenhuma?",
+    "roteiro": "[engaging, conversational voice] Em um grupo de 21 pessoas, 11 fazem a oficina A, 11 fazem a oficina B e 3 fazem as duas. Quantas não fazem nenhuma?",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.conjuntos.advanced.1",
+        "etapa": "resolver",
+        "funcao": "pergunta"
+      }
+    ]
+  },
+  {
+    "id": "f25a6eff69908c96d0",
+    "personagem": "Zappy",
+    "texto": "As 3 pessoas que fazem as duas estão dentro das 11 e também das 11.",
+    "roteiro": "[engaging, conversational voice] As 3 pessoas que fazem as duas estão dentro das 11 e também das 11.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.conjuntos.advanced.1",
+        "etapa": "resolver",
+        "funcao": "pista"
+      }
+    ]
+  },
+  {
+    "id": "9f422e6f5e8854b54c",
+    "personagem": "Zappy",
+    "texto": "Quantas fazem só A? Quantas fazem só B? Junte as que fazem as duas.",
+    "roteiro": "[engaging, conversational voice] Quantas fazem só A? Quantas fazem só B? Junte as que fazem as duas.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.conjuntos.advanced.1",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.inventor.conjuntos.advanced.2",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.inventor.conjuntos.advanced.3",
+        "etapa": "resolver",
+        "funcao": "pista"
+      }
+    ]
+  },
+  {
+    "id": "cfa1c7d5cfdc3b9ff3",
+    "personagem": "Zappy",
+    "texto": "Só A: 11 menos 3 é igual a 8. Só B: 11 menos 3 é igual a 8. As duas: 3. Juntas, 8 mais 8 mais 3 é igual a 19 pessoas. Sobram 21 menos 19 é igual a 2.",
+    "roteiro": "[engaging, conversational voice] Só A: 11 menos 3 é igual a 8. Só B: 11 menos 3 é igual a 8. As duas: 3. Juntas, 8 mais 8 mais 3 é igual a 19 pessoas. Sobram 21 menos 19 é igual a 2.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.conjuntos.advanced.1",
+        "etapa": "resolver",
+        "funcao": "correcao-depois-da-tentativa"
+      }
+    ]
+  },
+  {
+    "id": "699b7e11d7e569d229",
+    "personagem": "Zappy",
+    "texto": "Em um grupo de 26 pessoas, 12 fazem a oficina A, 12 fazem a oficina B e 3 fazem as duas. Quantas não fazem nenhuma?",
+    "roteiro": "[engaging, conversational voice] Em um grupo de 26 pessoas, 12 fazem a oficina A, 12 fazem a oficina B e 3 fazem as duas. Quantas não fazem nenhuma?",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.conjuntos.advanced.2",
+        "etapa": "resolver",
+        "funcao": "pergunta"
+      }
+    ]
+  },
+  {
+    "id": "888cee44d608c7da18",
+    "personagem": "Zappy",
+    "texto": "As 3 pessoas que fazem as duas estão dentro das 12 e também das 12.",
+    "roteiro": "[engaging, conversational voice] As 3 pessoas que fazem as duas estão dentro das 12 e também das 12.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.conjuntos.advanced.2",
+        "etapa": "resolver",
+        "funcao": "pista"
+      }
+    ]
+  },
+  {
+    "id": "07cb2965a1473ca482",
+    "personagem": "Zappy",
+    "texto": "Só A: 12 menos 3 é igual a 9. Só B: 12 menos 3 é igual a 9. As duas: 3. Juntas, 9 mais 9 mais 3 é igual a 21 pessoas. Sobram 26 menos 21 é igual a 5.",
+    "roteiro": "[engaging, conversational voice] Só A: 12 menos 3 é igual a 9. Só B: 12 menos 3 é igual a 9. As duas: 3. Juntas, 9 mais 9 mais 3 é igual a 21 pessoas. Sobram 26 menos 21 é igual a 5.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.conjuntos.advanced.2",
+        "etapa": "resolver",
+        "funcao": "correcao-depois-da-tentativa"
+      }
+    ]
+  },
+  {
+    "id": "a216697030d09512c3",
+    "personagem": "Zappy",
+    "texto": "Em um grupo de 28 pessoas, 13 fazem a oficina A, 9 fazem a oficina B e 3 fazem as duas. Quantas não fazem nenhuma?",
+    "roteiro": "[engaging, conversational voice] Em um grupo de 28 pessoas, 13 fazem a oficina A, 9 fazem a oficina B e 3 fazem as duas. Quantas não fazem nenhuma?",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.conjuntos.advanced.3",
+        "etapa": "resolver",
+        "funcao": "pergunta"
+      }
+    ]
+  },
+  {
+    "id": "6851bd7f312fe9f847",
+    "personagem": "Zappy",
+    "texto": "As 3 pessoas que fazem as duas estão dentro das 13 e também das 9.",
+    "roteiro": "[engaging, conversational voice] As 3 pessoas que fazem as duas estão dentro das 13 e também das 9.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.conjuntos.advanced.3",
+        "etapa": "resolver",
+        "funcao": "pista"
+      }
+    ]
+  },
+  {
+    "id": "062d6ba0d04145b07c",
+    "personagem": "Zappy",
+    "texto": "Só A: 13 menos 3 é igual a 10. Só B: 9 menos 3 é igual a 6. As duas: 3. Juntas, 10 mais 6 mais 3 é igual a 19 pessoas. Sobram 28 menos 19 é igual a 9.",
+    "roteiro": "[engaging, conversational voice] Só A: 13 menos 3 é igual a 10. Só B: 9 menos 3 é igual a 6. As duas: 3. Juntas, 10 mais 6 mais 3 é igual a 19 pessoas. Sobram 28 menos 19 é igual a 9.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.conjuntos.advanced.3",
+        "etapa": "resolver",
+        "funcao": "correcao-depois-da-tentativa"
+      }
+    ]
+  },
+  {
+    "id": "cf151420fcb7627414",
+    "personagem": "Zappy",
+    "texto": "Debinha e Dedé têm 48 peças cada um. Debinha usa metade e depois um terço do que sobrou. Dedé usa um terço e depois metade do que sobrou. Com quantas peças cada um fica?",
+    "roteiro": "[engaging, conversational voice] Debinha e Dedé têm 48 peças cada um. Debinha usa metade e depois um terço do que sobrou. Dedé usa um terço e depois metade do que sobrou. Com quantas peças cada um fica?",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.fracoes.advanced.1",
+        "etapa": "resolver",
+        "funcao": "pergunta"
+      }
+    ]
+  },
+  {
+    "id": "e7cdfa03b5c611e258",
+    "personagem": "Zappy",
+    "texto": "Depois da primeira vez, o todo muda. Quantas peças sobraram para Debinha?",
+    "roteiro": "[engaging, conversational voice] Depois da primeira vez, o todo muda. Quantas peças sobraram para Debinha?",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.fracoes.advanced.1",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.inventor.fracoes.advanced.2",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.inventor.fracoes.advanced.3",
+        "etapa": "resolver",
+        "funcao": "pista"
+      },
+      {
+        "atividade": "mo.inventor.fracoes.advanced.4",
+        "etapa": "resolver",
+        "funcao": "pista"
+      }
+    ]
+  },
+  {
+    "id": "57b1d7e9feb66219be",
+    "personagem": "Zappy",
+    "texto": "O um terço de Debinha é só do que sobrou, não das 48 peças.",
+    "roteiro": "[engaging, conversational voice] O um terço de Debinha é só do que sobrou, não das 48 peças.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.fracoes.advanced.1",
+        "etapa": "resolver",
+        "funcao": "pista"
+      }
+    ]
+  },
+  {
+    "id": "e63787564dad18efb5",
+    "personagem": "Zappy",
+    "texto": "Debinha: metade de 48 são 24. Um terço de 24 são 8, e sobram 16. Dedé: um terço de 48 são 16, e sobram 32. Metade de 32 são 16, e sobram 16. Os dois ficam com 16.",
+    "roteiro": "[engaging, conversational voice] Debinha: metade de 48 são 24. Um terço de 24 são 8, e sobram 16. Dedé: um terço de 48 são 16, e sobram 32. Metade de 32 são 16, e sobram 16. Os dois ficam com 16.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.fracoes.advanced.1",
+        "etapa": "resolver",
+        "funcao": "correcao-depois-da-tentativa"
+      }
+    ]
+  },
+  {
+    "id": "ab69865b453b7aa755",
+    "personagem": "Zappy",
+    "texto": "Debinha e Dedé têm 60 peças cada um. Debinha usa metade e depois um terço do que sobrou. Dedé usa um terço e depois metade do que sobrou. Com quantas peças cada um fica?",
+    "roteiro": "[engaging, conversational voice] Debinha e Dedé têm 60 peças cada um. Debinha usa metade e depois um terço do que sobrou. Dedé usa um terço e depois metade do que sobrou. Com quantas peças cada um fica?",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.fracoes.advanced.2",
+        "etapa": "resolver",
+        "funcao": "pergunta"
+      }
+    ]
+  },
+  {
+    "id": "ad687e0d83002f7f07",
+    "personagem": "Zappy",
+    "texto": "O um terço de Debinha é só do que sobrou, não das 60 peças.",
+    "roteiro": "[engaging, conversational voice] O um terço de Debinha é só do que sobrou, não das 60 peças.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.fracoes.advanced.2",
+        "etapa": "resolver",
+        "funcao": "pista"
+      }
+    ]
+  },
+  {
+    "id": "b1a3b0208de1e4626b",
+    "personagem": "Zappy",
+    "texto": "Debinha: metade de 60 são 30. Um terço de 30 são 10, e sobram 20. Dedé: um terço de 60 são 20, e sobram 40. Metade de 40 são 20, e sobram 20. Os dois ficam com 20.",
+    "roteiro": "[engaging, conversational voice] Debinha: metade de 60 são 30. Um terço de 30 são 10, e sobram 20. Dedé: um terço de 60 são 20, e sobram 40. Metade de 40 são 20, e sobram 20. Os dois ficam com 20.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.fracoes.advanced.2",
+        "etapa": "resolver",
+        "funcao": "correcao-depois-da-tentativa"
+      }
+    ]
+  },
+  {
+    "id": "f620796d350cb54129",
+    "personagem": "Zappy",
+    "texto": "Debinha e Dedé têm 72 peças cada um. Debinha usa metade e depois um terço do que sobrou. Dedé usa um terço e depois metade do que sobrou. Com quantas peças cada um fica?",
+    "roteiro": "[engaging, conversational voice] Debinha e Dedé têm 72 peças cada um. Debinha usa metade e depois um terço do que sobrou. Dedé usa um terço e depois metade do que sobrou. Com quantas peças cada um fica?",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.fracoes.advanced.3",
+        "etapa": "resolver",
+        "funcao": "pergunta"
+      }
+    ]
+  },
+  {
+    "id": "56af3c985807de9472",
+    "personagem": "Zappy",
+    "texto": "O um terço de Debinha é só do que sobrou, não das 72 peças.",
+    "roteiro": "[engaging, conversational voice] O um terço de Debinha é só do que sobrou, não das 72 peças.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.fracoes.advanced.3",
+        "etapa": "resolver",
+        "funcao": "pista"
+      }
+    ]
+  },
+  {
+    "id": "c897f5ddeda1330b21",
+    "personagem": "Zappy",
+    "texto": "Debinha: metade de 72 são 36. Um terço de 36 são 12, e sobram 24. Dedé: um terço de 72 são 24, e sobram 48. Metade de 48 são 24, e sobram 24. Os dois ficam com 24.",
+    "roteiro": "[engaging, conversational voice] Debinha: metade de 72 são 36. Um terço de 36 são 12, e sobram 24. Dedé: um terço de 72 são 24, e sobram 48. Metade de 48 são 24, e sobram 24. Os dois ficam com 24.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.fracoes.advanced.3",
+        "etapa": "resolver",
+        "funcao": "correcao-depois-da-tentativa"
+      }
+    ]
+  },
+  {
+    "id": "a572e43a08b7de02f9",
+    "personagem": "Zappy",
+    "texto": "Debinha e Dedé têm 24 peças cada um. Debinha usa metade e depois um terço do que sobrou. Dedé usa um terço e depois metade do que sobrou. Com quantas peças cada um fica?",
+    "roteiro": "[engaging, conversational voice] Debinha e Dedé têm 24 peças cada um. Debinha usa metade e depois um terço do que sobrou. Dedé usa um terço e depois metade do que sobrou. Com quantas peças cada um fica?",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.fracoes.advanced.4",
+        "etapa": "resolver",
+        "funcao": "pergunta"
+      }
+    ]
+  },
+  {
+    "id": "b6bb08c0c2fca1a6d8",
+    "personagem": "Zappy",
+    "texto": "O um terço de Debinha é só do que sobrou, não das 24 peças.",
+    "roteiro": "[engaging, conversational voice] O um terço de Debinha é só do que sobrou, não das 24 peças.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.fracoes.advanced.4",
+        "etapa": "resolver",
+        "funcao": "pista"
+      }
+    ]
+  },
+  {
+    "id": "982737b0688f3667a0",
+    "personagem": "Zappy",
+    "texto": "Debinha: metade de 24 são 12. Um terço de 12 são 4, e sobram 8. Dedé: um terço de 24 são 8, e sobram 16. Metade de 16 são 8, e sobram 8. Os dois ficam com 8.",
+    "roteiro": "[engaging, conversational voice] Debinha: metade de 24 são 12. Um terço de 12 são 4, e sobram 8. Dedé: um terço de 24 são 8, e sobram 16. Metade de 16 são 8, e sobram 8. Os dois ficam com 8.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.fracoes.advanced.4",
+        "etapa": "resolver",
+        "funcao": "correcao-depois-da-tentativa"
+      }
+    ]
+  },
+  {
+    "id": "939ec86d1c134c7770",
+    "personagem": "Zappy",
+    "texto": "Na fila, Dedé é o quinto contando da esquerda e o sétimo contando da direita. Quantas pessoas há na fila?",
+    "roteiro": "[engaging, conversational voice] Na fila, Dedé é o quinto contando da esquerda e o sétimo contando da direita. Quantas pessoas há na fila?",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.fila.advanced.1",
+        "etapa": "resolver",
+        "funcao": "pergunta"
+      }
+    ]
+  },
+  {
+    "id": "146c3677bfdd91fdcb",
+    "personagem": "Zappy",
+    "texto": "Quantas pessoas estão antes de Dedé? E depois?",
+    "roteiro": "[engaging, conversational voice] Quantas pessoas estão antes de Dedé? E depois?",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.fila.advanced.1",
+        "etapa": "resolver",
+        "funcao": "pista"
+      }
+    ]
+  },
+  {
+    "id": "9d7ac2e728ed6296de",
+    "personagem": "Zappy",
+    "texto": "Dedé entrou nas duas contagens. Quantas vezes deve entrar no total?",
+    "roteiro": "[engaging, conversational voice] Dedé entrou nas duas contagens. Quantas vezes deve entrar no total?",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.fila.advanced.1",
+        "etapa": "resolver",
+        "funcao": "pista"
+      }
+    ]
+  },
+  {
+    "id": "17a9d19b45289f9860",
+    "personagem": "Zappy",
+    "texto": "À esquerda de Dedé há 4 pessoas. À direita há 6. Com Dedé, são 4 mais 1 mais 6 é igual a 11. Somar 5 mais 7 conta Dedé duas vezes.",
+    "roteiro": "[engaging, conversational voice] À esquerda de Dedé há 4 pessoas. À direita há 6. Com Dedé, são 4 mais 1 mais 6 é igual a 11. Somar 5 mais 7 conta Dedé duas vezes.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.fila.advanced.1",
+        "etapa": "resolver",
+        "funcao": "correcao-depois-da-tentativa"
       }
     ]
   }

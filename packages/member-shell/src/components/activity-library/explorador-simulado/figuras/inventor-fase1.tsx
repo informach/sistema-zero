@@ -2177,20 +2177,42 @@ function CartasViradas(_props: Readonly<{ v: Valores }>) {
         width="42"
         height="62"
         rx="8"
-        fill="#6d3bf5"
+        fill="#fff"
         stroke="#0f1a33"
         strokeWidth="3"
       ></rect>
+      <text
+        x="137"
+        y="120"
+        textAnchor="middle"
+        fontFamily="'Baloo 2', sans-serif"
+        fontWeight="800"
+        fontSize="24"
+        fill="#ffc02e"
+      >
+        ★
+      </text>
       <rect
         x="166"
         y="80"
         width="42"
         height="62"
         rx="8"
-        fill="#6d3bf5"
+        fill="#fff"
         stroke="#0f1a33"
         strokeWidth="3"
       ></rect>
+      <text
+        x="187"
+        y="120"
+        textAnchor="middle"
+        fontFamily="'Baloo 2', sans-serif"
+        fontWeight="800"
+        fontSize="24"
+        fill="#ffc02e"
+      >
+        ★
+      </text>
       <rect
         x="216"
         y="80"
@@ -2260,10 +2282,21 @@ function CartasViradas(_props: Readonly<{ v: Valores }>) {
         width="42"
         height="62"
         rx="8"
-        fill="#6d3bf5"
+        fill="#fff"
         stroke="#0f1a33"
         strokeWidth="3"
       ></rect>
+      <text
+        x="387"
+        y="120"
+        textAnchor="middle"
+        fontFamily="'Baloo 2', sans-serif"
+        fontWeight="800"
+        fontSize="24"
+        fill="#ffc02e"
+      >
+        ★
+      </text>
       <rect
         x="416"
         y="80"

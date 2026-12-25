@@ -773,28 +773,28 @@
     "id": "a0ea391a-ad39-5809-9b87-f2d0e7936e0e",
     "atividade": "Básico · Desafio 142",
     "etapa": 0,
-    "tipo": "numeric",
+    "tipo": "choice",
     "transferencia": false
   },
   {
     "id": "383c52cb-b255-580c-8d11-6899851b5bea",
     "atividade": "Básico · Desafio 143",
     "etapa": 0,
-    "tipo": "numeric",
+    "tipo": "choice",
     "transferencia": false
   },
   {
     "id": "5bca07f9-5f60-5967-8b64-c9cd1fe5e5cb",
     "atividade": "Básico · Desafio 144",
     "etapa": 0,
-    "tipo": "numeric",
+    "tipo": "choice",
     "transferencia": false
   },
   {
     "id": "565ff3c5-8234-569d-8c54-5a0dc5847632",
     "atividade": "Básico · Desafio 145",
     "etapa": 0,
-    "tipo": "numeric",
+    "tipo": "choice",
     "transferencia": false
   },
   {

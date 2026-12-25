@@ -1828,10 +1828,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma urna tem 4 peças A e 5 peças B. Retiram-se duas sem reposição. Qual é a chance de ambas serem A?",
+                    "prompt": "Uma sacola tem 4 fichas azuis e 5 amarelas. Tiramos duas, sem devolver a primeira. Qual é a chance de as duas serem azuis? Responda com uma fração. Ex.: 2/7.",
                     "hints": [
-                      "Defina os resultados possíveis e confira se têm a mesma chance.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Pense nas duas retiradas, uma de cada vez.",
+                      "Depois de tirar uma azul, quantas azuis ficam na sacola? E quantas fichas ao todo?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1841,8 +1841,21 @@
                     "solution": {
                       "value": 0.16666666666666666,
                       "tolerance": 1e-9,
-                      "misreads": [],
-                      "explanation": "Primeira A: 4/9. Segunda A, após A: 3/8. Multiplique."
+                      "misreads": [
+                        {
+                          "value": 0.19753086419753085,
+                          "feedback": "Você contou 9 fichas nas duas vezes. A primeira ficha não voltou para a sacola."
+                        },
+                        {
+                          "value": 0.4444444444444444,
+                          "feedback": "Essa é a chance de a primeira ser azul. As duas precisam ser azuis."
+                        },
+                        {
+                          "value": 0.2222222222222222,
+                          "feedback": "O total mudou para 8, certo. Mas uma ficha azul também saiu."
+                        }
+                      ],
+                      "explanation": "A primeira é azul em 4 de 9 fichas. Se saiu azul, sobram 3 azuis em 8 fichas. 4/9 × 3/8 = 12/72, que é o mesmo que 1/6."
                     },
                     "representationTools": "math-board"
                   }
@@ -1981,10 +1994,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma urna tem 5 peças A e 6 peças B. Retiram-se duas sem reposição. Qual é a chance de ambas serem A?",
+                    "prompt": "Uma sacola tem 5 fichas azuis e 6 amarelas. Tiramos duas, sem devolver a primeira. Qual é a chance de as duas serem azuis? Responda com uma fração. Ex.: 2/7.",
                     "hints": [
-                      "Defina os resultados possíveis e confira se têm a mesma chance.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Pense nas duas retiradas, uma de cada vez.",
+                      "Depois de tirar uma azul, quantas azuis ficam na sacola? E quantas fichas ao todo?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1994,8 +2007,21 @@
                     "solution": {
                       "value": 0.18181818181818182,
                       "tolerance": 1e-9,
-                      "misreads": [],
-                      "explanation": "Primeira A: 5/11. Segunda A, após A: 4/10. Multiplique."
+                      "misreads": [
+                        {
+                          "value": 0.2066115702479339,
+                          "feedback": "Você contou 11 fichas nas duas vezes. A primeira ficha não voltou para a sacola."
+                        },
+                        {
+                          "value": 0.45454545454545453,
+                          "feedback": "Essa é a chance de a primeira ser azul. As duas precisam ser azuis."
+                        },
+                        {
+                          "value": 0.22727272727272727,
+                          "feedback": "O total mudou para 10, certo. Mas uma ficha azul também saiu."
+                        }
+                      ],
+                      "explanation": "A primeira é azul em 5 de 11 fichas. Se saiu azul, sobram 4 azuis em 10 fichas. 5/11 × 4/10 = 20/110, que é o mesmo que 2/11."
                     },
                     "representationTools": "math-board"
                   }
@@ -2134,10 +2160,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma urna tem 6 peças A e 3 peças B. Retiram-se duas sem reposição. Qual é a chance de ambas serem A?",
+                    "prompt": "Uma sacola tem 6 fichas azuis e 3 amarelas. Tiramos duas, sem devolver a primeira. Qual é a chance de as duas serem azuis? Responda com uma fração. Ex.: 2/7.",
                     "hints": [
-                      "Defina os resultados possíveis e confira se têm a mesma chance.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Pense nas duas retiradas, uma de cada vez.",
+                      "Depois de tirar uma azul, quantas azuis ficam na sacola? E quantas fichas ao todo?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2147,8 +2173,21 @@
                     "solution": {
                       "value": 0.4166666666666667,
                       "tolerance": 1e-9,
-                      "misreads": [],
-                      "explanation": "Primeira A: 6/9. Segunda A, após A: 5/8. Multiplique."
+                      "misreads": [
+                        {
+                          "value": 0.4444444444444444,
+                          "feedback": "Você contou 9 fichas nas duas vezes. A primeira ficha não voltou para a sacola."
+                        },
+                        {
+                          "value": 0.6666666666666666,
+                          "feedback": "Essa é a chance de a primeira ser azul. As duas precisam ser azuis."
+                        },
+                        {
+                          "value": 0.5,
+                          "feedback": "O total mudou para 8, certo. Mas uma ficha azul também saiu."
+                        }
+                      ],
+                      "explanation": "A primeira é azul em 6 de 9 fichas. Se saiu azul, sobram 5 azuis em 8 fichas. 6/9 × 5/8 = 30/72, que é o mesmo que 5/12."
                     },
                     "representationTools": "math-board"
                   }
@@ -2287,10 +2326,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma urna tem 2 peças A e 4 peças B. Retiram-se duas sem reposição. Qual é a chance de ambas serem A?",
+                    "prompt": "Uma sacola tem 2 fichas azuis e 4 amarelas. Tiramos duas, sem devolver a primeira. Qual é a chance de as duas serem azuis? Responda com uma fração. Ex.: 2/7.",
                     "hints": [
-                      "Defina os resultados possíveis e confira se têm a mesma chance.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Pense nas duas retiradas, uma de cada vez.",
+                      "Depois de tirar uma azul, quantas azuis ficam na sacola? E quantas fichas ao todo?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2300,8 +2339,21 @@
                     "solution": {
                       "value": 0.06666666666666667,
                       "tolerance": 1e-9,
-                      "misreads": [],
-                      "explanation": "Primeira A: 2/6. Segunda A, após A: 1/5. Multiplique."
+                      "misreads": [
+                        {
+                          "value": 0.1111111111111111,
+                          "feedback": "Você contou 6 fichas nas duas vezes. A primeira ficha não voltou para a sacola."
+                        },
+                        {
+                          "value": 0.3333333333333333,
+                          "feedback": "Essa é a chance de a primeira ser azul. As duas precisam ser azuis."
+                        },
+                        {
+                          "value": 0.13333333333333333,
+                          "feedback": "O total mudou para 5, certo. Mas uma ficha azul também saiu."
+                        }
+                      ],
+                      "explanation": "A primeira é azul em 2 de 6 fichas. Se saiu azul, sobra 1 azul em 5 fichas. 2/6 × 1/5 = 2/30, que é o mesmo que 1/15."
                     },
                     "representationTools": "math-board"
                   }
@@ -2751,10 +2803,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "As medidas são 4, 6 e 11. Qual é a mediana?",
+                    "prompt": "Em 4 partidas, um time fez 3, 5, 2 e 6 pontos. Se fizesse sempre o mesmo tanto e somasse igual, quantos pontos faria em cada partida?",
                     "hints": [
-                      "Leia categorias, unidade e escala antes de comparar números.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "As torres precisam ficar todas da mesma altura, sem sobrar bloco.",
+                      "Quantos pontos o time fez ao todo? Reparta por igual entre as 4 partidas."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2762,10 +2814,15 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 6.0,
+                      "value": 4,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Os valores estão em ordem; a mediana é o central."
+                      "misreads": [
+                        {
+                          "value": 16,
+                          "feedback": "16 é a soma das quatro partidas. Falta repartir por igual entre elas."
+                        }
+                      ],
+                      "explanation": "3 + 5 + 2 + 6 = 16 pontos. 16 ÷ 4 = 4 pontos em cada partida. Esse número se chama média."
                     },
                     "representationTools": "math-board"
                   }
@@ -2904,10 +2961,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "As medidas são 5, 7 e 12. Qual é a mediana?",
+                    "prompt": "Um time fez 5, 9, 4 e 6 pontos em 4 partidas. Repartindo o total por igual entre as partidas, achamos a média. Qual é a média?",
                     "hints": [
-                      "Leia categorias, unidade e escala antes de comparar números.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "A média é o número que todas teriam se o total fosse repartido por igual.",
+                      "Some os pontos das 4 partidas. Depois reparta por igual."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2915,10 +2972,19 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 7.0,
+                      "value": 6,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Os valores estão em ordem; a mediana é o central."
+                      "misreads": [
+                        {
+                          "value": 24,
+                          "feedback": "24 é a soma das quatro partidas. Falta repartir por igual entre elas."
+                        },
+                        {
+                          "value": 5.5,
+                          "feedback": "5,5 é o meio da lista em ordem. A média reparte o total por igual."
+                        }
+                      ],
+                      "explanation": "5 + 9 + 4 + 6 = 24 pontos. 24 ÷ 4 = 6. A média é 6 pontos por partida."
                     },
                     "representationTools": "math-board"
                   }
@@ -3057,10 +3123,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "As medidas são 6, 8 e 13. Qual é a mediana?",
+                    "prompt": "Em 4 dias, Dedé leu 1, 7, 3 e 7 páginas. Qual foi a média de páginas por dia? Ela pode não ser um número inteiro.",
                     "hints": [
-                      "Leia categorias, unidade e escala antes de comparar números.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "A média é o número que todas teriam se o total fosse repartido por igual.",
+                      "Junte as páginas dos 4 dias. Ao repartir, corte ao meio os blocos que sobrarem."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3068,10 +3134,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 8.0,
+                      "value": 4.5,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Os valores estão em ordem; a mediana é o central."
+                      "misreads": [
+                        {
+                          "value": 18,
+                          "feedback": "18 é o total de páginas. Falta repartir por igual entre os 4 dias."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "4 páginas em 4 dias dão 16. Ainda sobram páginas para repartir."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "5 páginas em 4 dias dão 20. Dedé leu 18."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "7 é o número que mais aparece. A média reparte o total por igual."
+                        }
+                      ],
+                      "explanation": "1 + 7 + 3 + 7 = 18 páginas. 18 ÷ 4 = 4,5. A média é 4 páginas e meia por dia."
                     },
                     "representationTools": "math-board"
                   }
@@ -3210,10 +3293,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "As medidas são 2, 4 e 9. Qual é a mediana?",
+                    "prompt": "Em 3 partidas, a média de um time foi de 5 pontos. Nas duas primeiras, ele fez 4 e 3 pontos. Quantos pontos fez na terceira?",
                     "hints": [
-                      "Leia categorias, unidade e escala antes de comparar números.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Se todas as partidas tivessem 5 pontos, quanto seria o total?",
+                      "A média é 5 em 3 partidas. Qual é o total de pontos? Quanto as duas primeiras já somaram?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3221,10 +3304,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 4.0,
+                      "value": 8,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Os valores estão em ordem; a mediana é o central."
+                      "misreads": [
+                        {
+                          "value": 15,
+                          "feedback": "15 é o total das três partidas. A pergunta quer só a terceira."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "7 é o que o time já fez nas duas primeiras."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "5 é a média. As duas primeiras ficaram abaixo dela. A terceira também pode ser 5?"
+                        }
+                      ],
+                      "explanation": "Com média 5, as 3 partidas somam 3 × 5 = 15 pontos. As duas primeiras somam 7. 15 − 7 = 8 pontos."
                     },
                     "representationTools": "math-board"
                   }

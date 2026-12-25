@@ -41,9 +41,9 @@ const data = [
       t: 'decimal',
       kind: 'justification',
       rubric: [
-        'Exclui zero na centena.',
-        'Organiza as duas primeiras escolhas.',
-        'Justifica 2×2=4 e a ausência de repetição.',
+        'Disse por que o 0 não pode ser o primeiro algarismo.',
+        'Separei os números pelo primeiro algarismo.',
+        'Mostrei que cada começo dá dois números.',
       ],
       q: 'Com 0, 5 e 6, forme todos os números de três algarismos sem repetição. Quantos existem? Explique por que não falta nenhum.',
       o: [],
@@ -58,9 +58,9 @@ const data = [
       t: 'decimal',
       kind: 'justification',
       rubric: [
-        'Exclui zero na centena.',
-        'Organiza as duas primeiras escolhas.',
-        'Justifica 2×2=4 e a ausência de repetição.',
+        'Disse por que o 0 não pode ser o primeiro algarismo.',
+        'Separei os números pelo primeiro algarismo.',
+        'Mostrei que cada começo dá dois números.',
       ],
       q: 'Com 0, 6 e 7, forme todos os números de três algarismos sem repetição. Quantos existem? Explique por que não falta nenhum.',
       o: [],
@@ -75,9 +75,9 @@ const data = [
       t: 'decimal',
       kind: 'justification',
       rubric: [
-        'Exclui zero na centena.',
-        'Organiza as duas primeiras escolhas.',
-        'Justifica 2×2=4 e a ausência de repetição.',
+        'Disse por que o 0 não pode ser o primeiro algarismo.',
+        'Separei os números pelo primeiro algarismo.',
+        'Mostrei que cada começo dá dois números.',
       ],
       q: 'Com 0, 2 e 3, forme todos os números de três algarismos sem repetição. Quantos existem? Explique por que não falta nenhum.',
       o: [],
@@ -92,9 +92,9 @@ const data = [
       t: 'decimal',
       kind: 'justification',
       rubric: [
-        'Exclui zero na centena.',
-        'Organiza as duas primeiras escolhas.',
-        'Justifica 2×2=4 e a ausência de repetição.',
+        'Disse por que o 0 não pode ser o primeiro algarismo.',
+        'Separei os números pelo primeiro algarismo.',
+        'Mostrei que cada começo dá dois números.',
       ],
       q: 'Com 0, 3 e 4, forme todos os números de três algarismos sem repetição. Quantos existem? Explique por que não falta nenhum.',
       o: [],
@@ -109,9 +109,9 @@ const data = [
       t: 'igualdade',
       kind: 'justification',
       rubric: [
-        'Representa a razão inicial.',
-        'Considera perda e ganho na transferência.',
-        'Confere os dois totais finais.',
+        'Disse que a coleção maior começa com o triplo da menor.',
+        'Contei a troca nas duas coleções: uma perde e a outra ganha.',
+        'Conferi que as duas terminam iguais.',
       ],
       q: 'Uma coleção tem o triplo de outra. Ao transferir 5 peças da maior para a menor, elas ficam iguais. Quantas havia em cada uma? Justifique.',
       o: [],
@@ -126,9 +126,9 @@ const data = [
       t: 'igualdade',
       kind: 'justification',
       rubric: [
-        'Representa a razão inicial.',
-        'Considera perda e ganho na transferência.',
-        'Confere os dois totais finais.',
+        'Disse que a coleção maior começa com o triplo da menor.',
+        'Contei a troca nas duas coleções: uma perde e a outra ganha.',
+        'Conferi que as duas terminam iguais.',
       ],
       q: 'Uma coleção tem o triplo de outra. Ao transferir 6 peças da maior para a menor, elas ficam iguais. Quantas havia em cada uma? Justifique.',
       o: [],
@@ -143,9 +143,9 @@ const data = [
       t: 'igualdade',
       kind: 'justification',
       rubric: [
-        'Representa a razão inicial.',
-        'Considera perda e ganho na transferência.',
-        'Confere os dois totais finais.',
+        'Disse que a coleção maior começa com o triplo da menor.',
+        'Contei a troca nas duas coleções: uma perde e a outra ganha.',
+        'Conferi que as duas terminam iguais.',
       ],
       q: 'Uma coleção tem o triplo de outra. Ao transferir 2 peças da maior para a menor, elas ficam iguais. Quantas havia em cada uma? Justifique.',
       o: [],
@@ -160,9 +160,9 @@ const data = [
       t: 'igualdade',
       kind: 'justification',
       rubric: [
-        'Representa a razão inicial.',
-        'Considera perda e ganho na transferência.',
-        'Confere os dois totais finais.',
+        'Disse que a coleção maior começa com o triplo da menor.',
+        'Contei a troca nas duas coleções: uma perde e a outra ganha.',
+        'Conferi que as duas terminam iguais.',
       ],
       q: 'Uma coleção tem o triplo de outra. Ao transferir 3 peças da maior para a menor, elas ficam iguais. Quantas havia em cada uma? Justifique.',
       o: [],
@@ -177,9 +177,9 @@ const data = [
       t: 'invariante',
       kind: 'justification',
       rubric: [
-        'Demonstra conservação da soma.',
-        'Exclui o objetivo incompatível.',
-        'Apresenta e verifica um objetivo alcançável.',
+        'Mostrei que a troca não muda a soma dos dois números.',
+        'Expliquei por que o alvo (5, 8) é impossível.',
+        'Dei um alvo que dá para alcançar e conferi.',
       ],
       q: 'Numa operação, dois inteiros a e b são trocados por a+1 e b−1. Partindo de (3,9), é possível chegar a (5,8)? Justifique. Depois descreva um objetivo alcançável.',
       o: [],
@@ -194,9 +194,9 @@ const data = [
       t: 'trocas-posicionais',
       kind: 'justification',
       rubric: [
-        'Relaciona as unidades das duas ordens.',
-        'Mostra equivalência de cem unidades.',
-        'Distingue valor e forma de registrar.',
+        'Disse quantas unidades há em uma centena e em dez dezenas.',
+        'Mostrei que as duas valem o mesmo.',
+        'Expliquei que muda o jeito de escrever, e não o valor.',
       ],
       q: 'Ao trocar uma centena por dez dezenas durante uma subtração, o número muda de valor? Justifique.',
       o: [],
@@ -211,9 +211,9 @@ const data = [
       t: 'multiplicar-decompor',
       kind: 'justification',
       rubric: [
-        'Decompõe catorze em dez e quatro.',
-        'Evita repetição ou omissão.',
-        'Relaciona a representação à conta.',
+        'Separei os 14 grupos em 10 e 4.',
+        'Conferi que nenhum grupo ficou de fora nem entrou duas vezes.',
+        'Liguei o desenho, ou os grupos, à conta.',
       ],
       q: 'Explique por que 26×14 pode ser calculado como 26×10+26×4. Use grupos ou um desenho.',
       o: [],
@@ -227,7 +227,11 @@ const data = [
       j: 0,
       t: 'divisao-euclidiana',
       kind: 'justification',
-      rubric: ['Obtém quociente e resto.', 'Interpreta o resto.', 'Justifica o veículo adicional.'],
+      rubric: [
+        'Encontrei o quociente e o resto.',
+        'Disse o que o resto quer dizer: pessoas sem lugar.',
+        'Expliquei por que falta mais um veículo.',
+      ],
       q: 'Há 1234 passageiros e cada veículo tem sete lugares. Por que usar o quociente inteiro da divisão não basta para decidir a quantidade de veículos?',
       o: [],
       e: '1234=7×176+2. Cento e setenta e seis veículos deixam duas pessoas sem lugar; são necessários 177 para transportar todos.',
@@ -241,9 +245,9 @@ const data = [
       t: 'operacoes',
       kind: 'justification',
       rubric: [
-        'Relaciona resto e divisor.',
-        'Corrige o quociente.',
-        'Confere a identidade da divisão.',
+        'Disse que o resto precisa ser menor que o divisor.',
+        'Aumentei o quociente em 1 e refiz o resto.',
+        'Conferi que o total não mudou.',
       ],
       q: 'Uma divisão de um número natural por 6 deixou resto 6. Essa divisão terminou? Explique e corrija sem conhecer o dividendo.',
       o: [],
@@ -258,9 +262,9 @@ const data = [
       t: 'operacoes',
       kind: 'justification',
       rubric: [
-        'Relaciona resto e divisor.',
-        'Corrige o quociente.',
-        'Confere a identidade da divisão.',
+        'Disse que o resto precisa ser menor que o divisor.',
+        'Aumentei o quociente em 1 e refiz o resto.',
+        'Conferi que o total não mudou.',
       ],
       q: 'Uma divisão de um número natural por 3 deixou resto 3. Essa divisão terminou? Explique e corrija sem conhecer o dividendo.',
       o: [],
@@ -275,9 +279,9 @@ const data = [
       t: 'operacoes',
       kind: 'justification',
       rubric: [
-        'Relaciona resto e divisor.',
-        'Corrige o quociente.',
-        'Confere a identidade da divisão.',
+        'Disse que o resto precisa ser menor que o divisor.',
+        'Aumentei o quociente em 1 e refiz o resto.',
+        'Conferi que o total não mudou.',
       ],
       q: 'Uma divisão de um número natural por 4 deixou resto 4. Essa divisão terminou? Explique e corrija sem conhecer o dividendo.',
       o: [],
@@ -292,9 +296,9 @@ const data = [
       t: 'operacoes',
       kind: 'justification',
       rubric: [
-        'Relaciona resto e divisor.',
-        'Corrige o quociente.',
-        'Confere a identidade da divisão.',
+        'Disse que o resto precisa ser menor que o divisor.',
+        'Aumentei o quociente em 1 e refiz o resto.',
+        'Conferi que o total não mudou.',
       ],
       q: 'Uma divisão de um número natural por 5 deixou resto 5. Essa divisão terminou? Explique e corrija sem conhecer o dividendo.',
       o: [],
@@ -309,9 +313,9 @@ const data = [
       t: 'fila',
       kind: 'justification',
       rubric: [
-        'Interpreta as duas posições.',
-        'Retira a dupla contagem.',
-        'Confere com uma representação.',
+        'Disse o que cada posição conta.',
+        'Expliquei que a pessoa foi contada duas vezes e tirei uma contagem.',
+        'Conferi com quem está de cada lado dela.',
       ],
       q: 'Uma pessoa é a quinta da esquerda e a sétima da direita na mesma fila. Quantas pessoas há? Explique por que não se somam simplesmente as duas posições.',
       o: [],
@@ -326,9 +330,9 @@ const data = [
       t: 'relogio',
       kind: 'justification',
       rubric: [
-        'Distingue toques e intervalos.',
-        'Conta um intervalo a menos.',
-        'Multiplica e informa a unidade.',
+        'Disse que toques e intervalos são coisas diferentes.',
+        'Expliquei por que há um intervalo a menos que toques.',
+        'Multipliquei os intervalos pelos segundos de cada um.',
       ],
       q: 'Um sinal toca 7 vezes, com intervalos iguais de 6 segundos. Quanto tempo passa do primeiro ao último toque? Justifique.',
       o: [],
@@ -343,9 +347,9 @@ const data = [
       t: 'relogio',
       kind: 'justification',
       rubric: [
-        'Distingue toques e intervalos.',
-        'Conta um intervalo a menos.',
-        'Multiplica e informa a unidade.',
+        'Disse que toques e intervalos são coisas diferentes.',
+        'Expliquei por que há um intervalo a menos que toques.',
+        'Multipliquei os intervalos pelos segundos de cada um.',
       ],
       q: 'Um sinal toca 8 vezes, com intervalos iguais de 3 segundos. Quanto tempo passa do primeiro ao último toque? Justifique.',
       o: [],
@@ -360,9 +364,9 @@ const data = [
       t: 'relogio',
       kind: 'justification',
       rubric: [
-        'Distingue toques e intervalos.',
-        'Conta um intervalo a menos.',
-        'Multiplica e informa a unidade.',
+        'Disse que toques e intervalos são coisas diferentes.',
+        'Expliquei por que há um intervalo a menos que toques.',
+        'Multipliquei os intervalos pelos segundos de cada um.',
       ],
       q: 'Um sinal toca 4 vezes, com intervalos iguais de 4 segundos. Quanto tempo passa do primeiro ao último toque? Justifique.',
       o: [],
@@ -377,9 +381,9 @@ const data = [
       t: 'relogio',
       kind: 'justification',
       rubric: [
-        'Distingue toques e intervalos.',
-        'Conta um intervalo a menos.',
-        'Multiplica e informa a unidade.',
+        'Disse que toques e intervalos são coisas diferentes.',
+        'Expliquei por que há um intervalo a menos que toques.',
+        'Multipliquei os intervalos pelos segundos de cada um.',
       ],
       q: 'Um sinal toca 5 vezes, com intervalos iguais de 5 segundos. Quanto tempo passa do primeiro ao último toque? Justifique.',
       o: [],
@@ -394,9 +398,9 @@ const data = [
       t: 'calendario',
       kind: 'justification',
       rubric: [
-        'Lista ou representa as datas.',
-        'Distingue intervalos de pontos.',
-        'Responde à duração solicitada.',
+        'Listei as datas.',
+        'Expliquei a diferença entre datas e passagens de um dia para o outro.',
+        'Disse quantos dias passaram.',
       ],
       q: 'De 28 de abril a 3 de maio passaram cinco dias, mas alguém contou seis datas. Como as duas contagens podem ser explicadas?',
       o: [],
@@ -411,9 +415,9 @@ const data = [
       t: 'regua',
       kind: 'justification',
       rubric: [
-        'Converte ambas para a mesma unidade.',
-        'Confere os dois produtos.',
-        'Explica a diferença nas contagens.',
+        'Passei as duas medidas para centímetros.',
+        'Conferi as duas multiplicações.',
+        'Expliquei que a peça maior cabe menos vezes na mesma mesa.',
       ],
       q: 'Dois colegas medem a mesma mesa. Um usa uma peça de 10 cm e conta 12; outro usa uma de 15 cm e conta 8. Sem espaços nem sobreposição, as duas medidas podem estar corretas?',
       o: [],
@@ -428,9 +432,9 @@ const data = [
       t: 'medidas-unidades',
       kind: 'justification',
       rubric: [
-        'Mantém a mesma fita.',
-        'Relaciona as duas contagens.',
-        'Distingue grandeza e unidade.',
+        'Disse que a fita é a mesma nas duas medidas.',
+        'Comparei as duas contagens.',
+        'Expliquei que o bloco maior cabe menos vezes.',
       ],
       q: 'Uma fita medida em blocos pequenos tem medida 12. A mesma fita mede 6 blocos grandes. O que se pode concluir sobre as unidades, se não há espaços nem sobreposição?',
       o: [],
@@ -445,9 +449,9 @@ const data = [
       t: 'mdc',
       kind: 'justification',
       rubric: [
-        'Traduz ausência de sobra em divisibilidade.',
-        'Calcula o MDC.',
-        'Justifica maximalidade.',
+        'Disse que não sobrar quer dizer dividir os dois comprimentos.',
+        'Encontrei o maior comprimento que divide os dois.',
+        'Expliquei por que um corte maior deixaria sobra.',
       ],
       q: 'Você tem tiras de 30 e 45 cm. Quer cortá-las em pedaços iguais do maior comprimento inteiro possível, sem sobra. Qual comprimento serve? Por que não pode ser maior?',
       o: [],
@@ -462,9 +466,9 @@ const data = [
       t: 'mdc',
       kind: 'justification',
       rubric: [
-        'Traduz ausência de sobra em divisibilidade.',
-        'Calcula o MDC.',
-        'Justifica maximalidade.',
+        'Disse que não sobrar quer dizer dividir os dois comprimentos.',
+        'Encontrei o maior comprimento que divide os dois.',
+        'Expliquei por que um corte maior deixaria sobra.',
       ],
       q: 'Você tem tiras de 36 e 54 cm. Quer cortá-las em pedaços iguais do maior comprimento inteiro possível, sem sobra. Qual comprimento serve? Por que não pode ser maior?',
       o: [],
@@ -479,9 +483,9 @@ const data = [
       t: 'mdc',
       kind: 'justification',
       rubric: [
-        'Traduz ausência de sobra em divisibilidade.',
-        'Calcula o MDC.',
-        'Justifica maximalidade.',
+        'Disse que não sobrar quer dizer dividir os dois comprimentos.',
+        'Encontrei o maior comprimento que divide os dois.',
+        'Expliquei por que um corte maior deixaria sobra.',
       ],
       q: 'Você tem tiras de 12 e 18 cm. Quer cortá-las em pedaços iguais do maior comprimento inteiro possível, sem sobra. Qual comprimento serve? Por que não pode ser maior?',
       o: [],
@@ -496,9 +500,9 @@ const data = [
       t: 'mdc',
       kind: 'justification',
       rubric: [
-        'Traduz ausência de sobra em divisibilidade.',
-        'Calcula o MDC.',
-        'Justifica maximalidade.',
+        'Disse que não sobrar quer dizer dividir os dois comprimentos.',
+        'Encontrei o maior comprimento que divide os dois.',
+        'Expliquei por que um corte maior deixaria sobra.',
       ],
       q: 'Você tem tiras de 18 e 27 cm. Quer cortá-las em pedaços iguais do maior comprimento inteiro possível, sem sobra. Qual comprimento serve? Por que não pode ser maior?',
       o: [],
@@ -513,9 +517,9 @@ const data = [
       t: 'algoritmos',
       kind: 'justification',
       rubric: [
-        'Prova um sentido.',
-        'Prova a recíproca.',
-        'Conclui igualdade do maior divisor comum.',
+        'Mostrei que quem divide a e b também divide o resto r.',
+        'Mostrei que quem divide b e r também divide a.',
+        'Concluí que o maior divisor comum é o mesmo nos dois pares.',
       ],
       q: 'Por que o algoritmo de Euclides preserva o MDC ao trocar o par (a,b) por (b,r), com a=qb+r e b positivo?',
       o: [],
@@ -530,9 +534,9 @@ const data = [
       t: 'fracoes',
       kind: 'justification',
       rubric: [
-        'Atualiza a base em cada etapa.',
-        'Calcula ou representa as duas sobras.',
-        'Explica por que os fatores produzem a mesma proporção.',
+        'Tirei a segunda parte do que sobrou, e não do começo.',
+        'Calculei o que sobra para A e para B.',
+        'Expliquei por que a ordem não muda a sobra.',
       ],
       q: 'Duas pessoas usam uma coleção de 60 peças: A usa metade e depois um terço do restante. B usa um terço e depois metade do restante. Compare o que sobra e explique.',
       o: [],
@@ -547,9 +551,9 @@ const data = [
       t: 'fracoes',
       kind: 'justification',
       rubric: [
-        'Atualiza a base em cada etapa.',
-        'Calcula ou representa as duas sobras.',
-        'Explica por que os fatores produzem a mesma proporção.',
+        'Tirei a segunda parte do que sobrou, e não do começo.',
+        'Calculei o que sobra para A e para B.',
+        'Expliquei por que a ordem não muda a sobra.',
       ],
       q: 'Duas pessoas usam uma coleção de 72 peças: A usa metade e depois um terço do restante. B usa um terço e depois metade do restante. Compare o que sobra e explique.',
       o: [],
@@ -564,9 +568,9 @@ const data = [
       t: 'fracoes',
       kind: 'justification',
       rubric: [
-        'Atualiza a base em cada etapa.',
-        'Calcula ou representa as duas sobras.',
-        'Explica por que os fatores produzem a mesma proporção.',
+        'Tirei a segunda parte do que sobrou, e não do começo.',
+        'Calculei o que sobra para A e para B.',
+        'Expliquei por que a ordem não muda a sobra.',
       ],
       q: 'Duas pessoas usam uma coleção de 24 peças: A usa metade e depois um terço do restante. B usa um terço e depois metade do restante. Compare o que sobra e explique.',
       o: [],
@@ -581,9 +585,9 @@ const data = [
       t: 'fracoes',
       kind: 'justification',
       rubric: [
-        'Atualiza a base em cada etapa.',
-        'Calcula ou representa as duas sobras.',
-        'Explica por que os fatores produzem a mesma proporção.',
+        'Tirei a segunda parte do que sobrou, e não do começo.',
+        'Calculei o que sobra para A e para B.',
+        'Expliquei por que a ordem não muda a sobra.',
       ],
       q: 'Duas pessoas usam uma coleção de 36 peças: A usa metade e depois um terço do restante. B usa um terço e depois metade do restante. Compare o que sobra e explique.',
       o: [],
@@ -598,9 +602,9 @@ const data = [
       t: 'porcentagem',
       kind: 'justification',
       rubric: [
-        'Usa bases sucessivas.',
-        'Calcula o fator 0,96.',
-        'Interpreta a redução de 4% sobre a base inicial.',
+        'Disse que a queda é calculada sobre o valor já aumentado.',
+        'Fiz as duas contas, ou multipliquei 1,2 por 0,8.',
+        'Concluí que o final fica 4% abaixo do começo.',
       ],
       q: 'Uma quantidade aumenta 20% e depois diminui 20%. Ela volta ao início? Prove com fatores e explique a diferença entre as bases.',
       o: [],
@@ -615,9 +619,9 @@ const data = [
       t: 'perimetro',
       kind: 'justification',
       rubric: [
-        'Mantém a área de 2a unidades.',
-        'Compara dois retângulos válidos.',
-        'Relaciona o perímetro às bordas externas.',
+        'Disse que os dois desenhos usam o mesmo número de quadradinhos.',
+        'Somei os quatro lados dos dois retângulos.',
+        'Expliquei que na fila mais bordas ficam para fora.',
       ],
       q: 'Usando 10 quadradinhos em um retângulo de duas linhas, compare seu perímetro com o de uma fila com os mesmos quadradinhos. Qual é maior e por quê?',
       o: [],
@@ -632,9 +636,9 @@ const data = [
       t: 'perimetro',
       kind: 'justification',
       rubric: [
-        'Mantém a área de 2a unidades.',
-        'Compara dois retângulos válidos.',
-        'Relaciona o perímetro às bordas externas.',
+        'Disse que os dois desenhos usam o mesmo número de quadradinhos.',
+        'Somei os quatro lados dos dois retângulos.',
+        'Expliquei que na fila mais bordas ficam para fora.',
       ],
       q: 'Usando 12 quadradinhos em um retângulo de duas linhas, compare seu perímetro com o de uma fila com os mesmos quadradinhos. Qual é maior e por quê?',
       o: [],
@@ -649,9 +653,9 @@ const data = [
       t: 'perimetro',
       kind: 'justification',
       rubric: [
-        'Mantém a área de 2a unidades.',
-        'Compara dois retângulos válidos.',
-        'Relaciona o perímetro às bordas externas.',
+        'Disse que os dois desenhos usam o mesmo número de quadradinhos.',
+        'Somei os quatro lados dos dois retângulos.',
+        'Expliquei que na fila mais bordas ficam para fora.',
       ],
       q: 'Usando 4 quadradinhos em um retângulo de duas linhas, compare seu perímetro com o de uma fila com os mesmos quadradinhos. Qual é maior e por quê?',
       o: [],
@@ -666,9 +670,9 @@ const data = [
       t: 'perimetro',
       kind: 'justification',
       rubric: [
-        'Mantém a área de 2a unidades.',
-        'Compara dois retângulos válidos.',
-        'Relaciona o perímetro às bordas externas.',
+        'Disse que os dois desenhos usam o mesmo número de quadradinhos.',
+        'Somei os quatro lados dos dois retângulos.',
+        'Expliquei que na fila mais bordas ficam para fora.',
       ],
       q: 'Usando 6 quadradinhos em um retângulo de duas linhas, compare seu perímetro com o de uma fila com os mesmos quadradinhos. Qual é maior e por quê?',
       o: [],
@@ -683,9 +687,9 @@ const data = [
       t: 'extremos',
       kind: 'justification',
       rubric: [
-        'Distingue exemplo de prova do mínimo.',
-        'Esgota os pares ou prova limite.',
-        'Mantém o domínio de lados inteiros.',
+        'Disse que um exemplo não prova que ele é o menor.',
+        'Conferi todos os retângulos, sem faltar nenhum.',
+        'Usei só lados de número inteiro.',
       ],
       q: 'Encontrar uma montagem de perímetro 14 com doze quadradinhos prova que 14 é o menor perímetro de um retângulo de lados inteiros? O que falta conferir?',
       o: [],
@@ -700,13 +704,13 @@ const data = [
       t: 'dados',
       kind: 'justification',
       rubric: [
-        'Calcula os centros antes e depois.',
-        'Compara mudanças absolutas.',
-        'Relaciona o efeito ao valor extremo.',
+        'Calculei a média e a mediana antes e depois.',
+        'Comparei quanto cada uma mudou.',
+        'Expliquei que a medida muito grande puxa mais a média.',
       ],
       q: 'As medidas são 5, 7 e 12. Acrescenta-se 105. Qual medida de centro, média ou mediana, muda mais? Mostre os cálculos e explique.',
       o: [],
-      e: 'Média inicial=8.0; final=32.25. Mediana inicial=7; final=9.5. A média muda 24,25; a mediana muda 2,5. O valor extremo pesa mais na média.',
+      e: 'A média era 8 e passou a 32,25. A mediana era 7 e passou a 9,5. A média mudou 24,25, e a mediana mudou 2,5. A medida muito grande puxa mais a média.',
       hint: 'Leia categorias, unidade e escala antes de comparar números.',
       variant: 1,
       limit: 4000,
@@ -717,13 +721,13 @@ const data = [
       t: 'dados',
       kind: 'justification',
       rubric: [
-        'Calcula os centros antes e depois.',
-        'Compara mudanças absolutas.',
-        'Relaciona o efeito ao valor extremo.',
+        'Calculei a média e a mediana antes e depois.',
+        'Comparei quanto cada uma mudou.',
+        'Expliquei que a medida muito grande puxa mais a média.',
       ],
       q: 'As medidas são 6, 8 e 13. Acrescenta-se 106. Qual medida de centro, média ou mediana, muda mais? Mostre os cálculos e explique.',
       o: [],
-      e: 'Média inicial=9.0; final=33.25. Mediana inicial=8; final=10.5. A média muda 24,25; a mediana muda 2,5. O valor extremo pesa mais na média.',
+      e: 'A média era 9 e passou a 33,25. A mediana era 8 e passou a 10,5. A média mudou 24,25, e a mediana mudou 2,5. A medida muito grande puxa mais a média.',
       hint: 'Leia categorias, unidade e escala antes de comparar números.',
       variant: 2,
       limit: 4000,
@@ -734,13 +738,13 @@ const data = [
       t: 'dados',
       kind: 'justification',
       rubric: [
-        'Calcula os centros antes e depois.',
-        'Compara mudanças absolutas.',
-        'Relaciona o efeito ao valor extremo.',
+        'Calculei a média e a mediana antes e depois.',
+        'Comparei quanto cada uma mudou.',
+        'Expliquei que a medida muito grande puxa mais a média.',
       ],
       q: 'As medidas são 2, 4 e 9. Acrescenta-se 102. Qual medida de centro, média ou mediana, muda mais? Mostre os cálculos e explique.',
       o: [],
-      e: 'Média inicial=5.0; final=29.25. Mediana inicial=4; final=6.5. A média muda 24,25; a mediana muda 2,5. O valor extremo pesa mais na média.',
+      e: 'A média era 5 e passou a 29,25. A mediana era 4 e passou a 6,5. A média mudou 24,25, e a mediana mudou 2,5. A medida muito grande puxa mais a média.',
       hint: 'Leia categorias, unidade e escala antes de comparar números.',
       variant: 3,
       limit: 4000,
@@ -751,13 +755,13 @@ const data = [
       t: 'dados',
       kind: 'justification',
       rubric: [
-        'Calcula os centros antes e depois.',
-        'Compara mudanças absolutas.',
-        'Relaciona o efeito ao valor extremo.',
+        'Calculei a média e a mediana antes e depois.',
+        'Comparei quanto cada uma mudou.',
+        'Expliquei que a medida muito grande puxa mais a média.',
       ],
       q: 'As medidas são 3, 5 e 10. Acrescenta-se 103. Qual medida de centro, média ou mediana, muda mais? Mostre os cálculos e explique.',
       o: [],
-      e: 'Média inicial=6.0; final=30.25. Mediana inicial=5; final=7.5. A média muda 24,25; a mediana muda 2,5. O valor extremo pesa mais na média.',
+      e: 'A média era 6 e passou a 30,25. A mediana era 5 e passou a 7,5. A média mudou 24,25, e a mediana mudou 2,5. A medida muito grande puxa mais a média.',
       hint: 'Leia categorias, unidade e escala antes de comparar números.',
       variant: 4,
       limit: 4000,
@@ -768,9 +772,9 @@ const data = [
       t: 'conjuntos',
       kind: 'justification',
       rubric: [
-        'Conta a interseção uma vez.',
-        'Determina o complemento.',
-        'Confere regiões disjuntas e total.',
+        'Contei uma vez só quem usa os dois.',
+        'Tirei do grupo quem usa pelo menos um.',
+        'Conferi que as quatro regiões somam o total.',
       ],
       q: 'Em um grupo de 23, 12 usam A, 12 usam B e 3 usam ambos. Quantas não usam nenhum? Mostre uma divisão em regiões que confira o total.',
       o: [],
@@ -785,9 +789,9 @@ const data = [
       t: 'conjuntos',
       kind: 'justification',
       rubric: [
-        'Conta a interseção uma vez.',
-        'Determina o complemento.',
-        'Confere regiões disjuntas e total.',
+        'Contei uma vez só quem usa os dois.',
+        'Tirei do grupo quem usa pelo menos um.',
+        'Conferi que as quatro regiões somam o total.',
       ],
       q: 'Em um grupo de 21, 13 usam A, 9 usam B e 3 usam ambos. Quantas não usam nenhum? Mostre uma divisão em regiões que confira o total.',
       o: [],
@@ -802,9 +806,9 @@ const data = [
       t: 'conjuntos',
       kind: 'justification',
       rubric: [
-        'Conta a interseção uma vez.',
-        'Determina o complemento.',
-        'Confere regiões disjuntas e total.',
+        'Contei uma vez só quem usa os dois.',
+        'Tirei do grupo quem usa pelo menos um.',
+        'Conferi que as quatro regiões somam o total.',
       ],
       q: 'Em um grupo de 18, 9 usam A, 10 usam B e 3 usam ambos. Quantas não usam nenhum? Mostre uma divisão em regiões que confira o total.',
       o: [],
@@ -819,9 +823,9 @@ const data = [
       t: 'conjuntos',
       kind: 'justification',
       rubric: [
-        'Conta a interseção uma vez.',
-        'Determina o complemento.',
-        'Confere regiões disjuntas e total.',
+        'Contei uma vez só quem usa os dois.',
+        'Tirei do grupo quem usa pelo menos um.',
+        'Conferi que as quatro regiões somam o total.',
       ],
       q: 'Em um grupo de 20, 10 usam A, 11 usam B e 3 usam ambos. Quantas não usam nenhum? Mostre uma divisão em regiões que confira o total.',
       o: [],
@@ -836,11 +840,11 @@ const data = [
       t: 'contagem',
       kind: 'justification',
       rubric: [
-        'Distingue com e sem ordem.',
-        'Conta sem repetição.',
-        'Justifica a divisão por dois.',
+        'Disse que, com ordem, AB e BA são códigos diferentes.',
+        'Expliquei por que a segunda letra tem uma opção a menos.',
+        'Expliquei por que, sem ordem, divido por dois.',
       ],
-      q: 'Forme códigos de duas letras distintas usando 7 letras. Trocar a ordem muda o código. Depois explique como a resposta muda se a ordem deixar de importar.',
+      q: 'Forme códigos de duas letras distintas usando 7 letras. Trocar a ordem muda o código. Quantos códigos existem? Depois explique como a resposta muda se a ordem deixar de importar.',
       o: [],
       e: 'Com ordem: 42. Sem ordem: 21. Cada par não ordenado aparece em duas ordens, e as letras são distintas.',
       hint: 'Defina o que distingue dois resultados e organize os casos sem repetição.',
@@ -853,11 +857,11 @@ const data = [
       t: 'contagem',
       kind: 'justification',
       rubric: [
-        'Distingue com e sem ordem.',
-        'Conta sem repetição.',
-        'Justifica a divisão por dois.',
+        'Disse que, com ordem, AB e BA são códigos diferentes.',
+        'Expliquei por que a segunda letra tem uma opção a menos.',
+        'Expliquei por que, sem ordem, divido por dois.',
       ],
-      q: 'Forme códigos de duas letras distintas usando 8 letras. Trocar a ordem muda o código. Depois explique como a resposta muda se a ordem deixar de importar.',
+      q: 'Forme códigos de duas letras distintas usando 8 letras. Trocar a ordem muda o código. Quantos códigos existem? Depois explique como a resposta muda se a ordem deixar de importar.',
       o: [],
       e: 'Com ordem: 56. Sem ordem: 28. Cada par não ordenado aparece em duas ordens, e as letras são distintas.',
       hint: 'Defina o que distingue dois resultados e organize os casos sem repetição.',
@@ -870,11 +874,11 @@ const data = [
       t: 'contagem',
       kind: 'justification',
       rubric: [
-        'Distingue com e sem ordem.',
-        'Conta sem repetição.',
-        'Justifica a divisão por dois.',
+        'Disse que, com ordem, AB e BA são códigos diferentes.',
+        'Expliquei por que a segunda letra tem uma opção a menos.',
+        'Expliquei por que, sem ordem, divido por dois.',
       ],
-      q: 'Forme códigos de duas letras distintas usando 4 letras. Trocar a ordem muda o código. Depois explique como a resposta muda se a ordem deixar de importar.',
+      q: 'Forme códigos de duas letras distintas usando 4 letras. Trocar a ordem muda o código. Quantos códigos existem? Depois explique como a resposta muda se a ordem deixar de importar.',
       o: [],
       e: 'Com ordem: 12. Sem ordem: 6. Cada par não ordenado aparece em duas ordens, e as letras são distintas.',
       hint: 'Defina o que distingue dois resultados e organize os casos sem repetição.',
@@ -887,11 +891,11 @@ const data = [
       t: 'contagem',
       kind: 'justification',
       rubric: [
-        'Distingue com e sem ordem.',
-        'Conta sem repetição.',
-        'Justifica a divisão por dois.',
+        'Disse que, com ordem, AB e BA são códigos diferentes.',
+        'Expliquei por que a segunda letra tem uma opção a menos.',
+        'Expliquei por que, sem ordem, divido por dois.',
       ],
-      q: 'Forme códigos de duas letras distintas usando 5 letras. Trocar a ordem muda o código. Depois explique como a resposta muda se a ordem deixar de importar.',
+      q: 'Forme códigos de duas letras distintas usando 5 letras. Trocar a ordem muda o código. Quantos códigos existem? Depois explique como a resposta muda se a ordem deixar de importar.',
       o: [],
       e: 'Com ordem: 20. Sem ordem: 10. Cada par não ordenado aparece em duas ordens, e as letras são distintas.',
       hint: 'Defina o que distingue dois resultados e organize os casos sem repetição.',
@@ -904,9 +908,9 @@ const data = [
       t: 'repeticao-combinatoria',
       kind: 'justification',
       rubric: [
-        'Identifica o que 3⁴ distingue.',
-        'Evita sobrecontagem.',
-        'Apresenta correspondência ou lista completa válida.',
+        'Disse que 3⁴ conta a ordem das escolhas.',
+        'Expliquei por que ordens diferentes podem dar as mesmas caixas.',
+        'Contei as distribuições, com uma lista ou com uma conta.',
       ],
       q: 'Explique por que distribuir quatro peças idênticas em três caixas identificadas não equivale a escolher quatro vezes uma caixa e obter 3⁴ resultados.',
       o: [],
@@ -921,9 +925,9 @@ const data = [
       t: 'gavetas',
       kind: 'justification',
       rubric: [
-        'Calcula o limite do pior caso.',
-        'Prova a garantia.',
-        'Constrói distribuição que falha com uma peça a menos.',
+        'Enchi todas as caixas até o limite, sem chegar à quantidade pedida.',
+        'Expliquei por que mais uma peça força o resultado.',
+        'Mostrei uma distribuição que falha com uma peça a menos.',
       ],
       q: 'Qual é a menor quantidade de peças que garante pelo menos 6 numa das 5 caixas? Prove que sua quantidade garante e que uma a menos não garante.',
       o: [],
@@ -938,9 +942,9 @@ const data = [
       t: 'gavetas',
       kind: 'justification',
       rubric: [
-        'Calcula o limite do pior caso.',
-        'Prova a garantia.',
-        'Constrói distribuição que falha com uma peça a menos.',
+        'Enchi todas as caixas até o limite, sem chegar à quantidade pedida.',
+        'Expliquei por que mais uma peça força o resultado.',
+        'Mostrei uma distribuição que falha com uma peça a menos.',
       ],
       q: 'Qual é a menor quantidade de peças que garante pelo menos 3 numa das 6 caixas? Prove que sua quantidade garante e que uma a menos não garante.',
       o: [],
@@ -955,9 +959,9 @@ const data = [
       t: 'gavetas',
       kind: 'justification',
       rubric: [
-        'Calcula o limite do pior caso.',
-        'Prova a garantia.',
-        'Constrói distribuição que falha com uma peça a menos.',
+        'Enchi todas as caixas até o limite, sem chegar à quantidade pedida.',
+        'Expliquei por que mais uma peça força o resultado.',
+        'Mostrei uma distribuição que falha com uma peça a menos.',
       ],
       q: 'Qual é a menor quantidade de peças que garante pelo menos 4 numa das 2 caixas? Prove que sua quantidade garante e que uma a menos não garante.',
       o: [],
@@ -972,9 +976,9 @@ const data = [
       t: 'gavetas',
       kind: 'justification',
       rubric: [
-        'Calcula o limite do pior caso.',
-        'Prova a garantia.',
-        'Constrói distribuição que falha com uma peça a menos.',
+        'Enchi todas as caixas até o limite, sem chegar à quantidade pedida.',
+        'Expliquei por que mais uma peça força o resultado.',
+        'Mostrei uma distribuição que falha com uma peça a menos.',
       ],
       q: 'Qual é a menor quantidade de peças que garante pelo menos 5 numa das 3 caixas? Prove que sua quantidade garante e que uma a menos não garante.',
       o: [],
@@ -989,9 +993,9 @@ const data = [
       t: 'combinatoria',
       kind: 'justification',
       rubric: [
-        'Conta grupos sem ordem.',
-        'Identifica exatamente os proibidos.',
-        'Justifica ausência de dupla contagem.',
+        'Contei os grupos sem ligar para a ordem.',
+        'Contei os grupos em que as duas pessoas ficam juntas.',
+        'Tirei os proibidos do total e expliquei por quê.',
       ],
       q: 'Quantos grupos de três podem ser escolhidos entre 9 pessoas se duas pessoas específicas não podem ficar juntas? Justifique pelo complementar.',
       o: [],
@@ -1006,9 +1010,9 @@ const data = [
       t: 'combinatoria',
       kind: 'justification',
       rubric: [
-        'Conta grupos sem ordem.',
-        'Identifica exatamente os proibidos.',
-        'Justifica ausência de dupla contagem.',
+        'Contei os grupos sem ligar para a ordem.',
+        'Contei os grupos em que as duas pessoas ficam juntas.',
+        'Tirei os proibidos do total e expliquei por quê.',
       ],
       q: 'Quantos grupos de três podem ser escolhidos entre 10 pessoas se duas pessoas específicas não podem ficar juntas? Justifique pelo complementar.',
       o: [],
@@ -1023,9 +1027,9 @@ const data = [
       t: 'combinatoria',
       kind: 'justification',
       rubric: [
-        'Conta grupos sem ordem.',
-        'Identifica exatamente os proibidos.',
-        'Justifica ausência de dupla contagem.',
+        'Contei os grupos sem ligar para a ordem.',
+        'Contei os grupos em que as duas pessoas ficam juntas.',
+        'Tirei os proibidos do total e expliquei por quê.',
       ],
       q: 'Quantos grupos de três podem ser escolhidos entre 6 pessoas se duas pessoas específicas não podem ficar juntas? Justifique pelo complementar.',
       o: [],
@@ -1040,9 +1044,9 @@ const data = [
       t: 'combinatoria',
       kind: 'justification',
       rubric: [
-        'Conta grupos sem ordem.',
-        'Identifica exatamente os proibidos.',
-        'Justifica ausência de dupla contagem.',
+        'Contei os grupos sem ligar para a ordem.',
+        'Contei os grupos em que as duas pessoas ficam juntas.',
+        'Tirei os proibidos do total e expliquei por quê.',
       ],
       q: 'Quantos grupos de três podem ser escolhidos entre 7 pessoas se duas pessoas específicas não podem ficar juntas? Justifique pelo complementar.',
       o: [],
@@ -1057,9 +1061,9 @@ const data = [
       t: 'logica',
       kind: 'justification',
       rubric: [
-        'Troca todo por existe um contraexemplo.',
-        'Nega a propriedade corretamente.',
-        'Distingue um contraexemplo da exclusão de todos.',
+        'Neguei a frase dizendo que existe um triangular sem listras.',
+        'Não troquei “nem todo” por “nenhum”.',
+        'Expliquei que um só exemplo é bem menos do que excluir todos.',
       ],
       q: 'Neste conjunto há cartões triangulares. Negue corretamente: todo cartão triangular é listrado. Depois explique por que nenhum cartão triangular é listrado é uma afirmação mais forte que a negação.',
       o: [],
@@ -1074,9 +1078,9 @@ const data = [
       t: 'probabilidade',
       kind: 'justification',
       rubric: [
-        'Define pares ordenados.',
-        'Conta os dois eventos.',
-        'Distingue resultados elementares e somas.',
+        'Contei 36 pares, com a ordem dos dados.',
+        'Contei os pares da soma 2 e os da soma 7.',
+        'Expliquei que os pares têm a mesma chance, mas as somas não.',
       ],
       q: 'Dois dados justos são lançados. Um colega diz que as somas 2 a 12 têm a mesma chance. Refute calculando as chances de soma 2 e soma 7.',
       o: [],
@@ -1091,9 +1095,9 @@ const data = [
       t: 'condicional',
       kind: 'justification',
       rubric: [
-        'Calcula marginais e interseção.',
-        'Usa o critério de independência.',
-        'Distingue disjunção.',
+        'Encontrei as chances de A, de B e dos dois juntos.',
+        'Comparei a chance dos dois juntos com 1/2 × 1/3.',
+        'Expliquei que os dois podem acontecer juntos quando sai 6.',
       ],
       q: 'Num lançamento de dado justo, A é sair par e B é sair múltiplo de três. Eles são independentes? E são disjuntos? Justifique.',
       o: [],
@@ -1108,9 +1112,9 @@ const data = [
       t: 'caminhos',
       kind: 'justification',
       rubric: [
-        'Divide o caminho no ponto obrigatório.',
-        'Combina as duas partes sem repetição.',
-        'Usa o complementar para evitar o ponto.',
+        'Separei o caminho em dois trechos, antes e depois do ponto.',
+        'Expliquei por que multiplico os caminhos dos dois trechos.',
+        'Tirei do total os caminhos que passam pelo ponto.',
       ],
       q: 'Na malha sem obstáculos, parta de (0,0) e chegue a (3,2), só para a direita ou para cima. Quantos caminhos passam por (2,1)? Quantos evitam esse ponto? Justifique.',
       o: [],
@@ -1125,9 +1129,9 @@ const data = [
       t: 'caminhos',
       kind: 'justification',
       rubric: [
-        'Divide o caminho no ponto obrigatório.',
-        'Combina as duas partes sem repetição.',
-        'Usa o complementar para evitar o ponto.',
+        'Separei o caminho em dois trechos, antes e depois do ponto.',
+        'Expliquei por que multiplico os caminhos dos dois trechos.',
+        'Tirei do total os caminhos que passam pelo ponto.',
       ],
       q: 'Na malha sem obstáculos, parta de (0,0) e chegue a (4,2), só para a direita ou para cima. Quantos caminhos passam por (3,1)? Quantos evitam esse ponto? Justifique.',
       o: [],
@@ -1142,9 +1146,9 @@ const data = [
       t: 'caminhos',
       kind: 'justification',
       rubric: [
-        'Divide o caminho no ponto obrigatório.',
-        'Combina as duas partes sem repetição.',
-        'Usa o complementar para evitar o ponto.',
+        'Separei o caminho em dois trechos, antes e depois do ponto.',
+        'Expliquei por que multiplico os caminhos dos dois trechos.',
+        'Tirei do total os caminhos que passam pelo ponto.',
       ],
       q: 'Na malha sem obstáculos, parta de (0,0) e chegue a (2,2), só para a direita ou para cima. Quantos caminhos passam por (1,1)? Quantos evitam esse ponto? Justifique.',
       o: [],
@@ -1159,9 +1163,9 @@ const data = [
       t: 'ciclo',
       kind: 'justification',
       rubric: [
-        'Usa o período declarado.',
-        'Identifica as duas posições.',
-        'Justifica pela diferença ou pelos restos.',
+        'Disse que o bloco tem três símbolos.',
+        'Encontrei as duas posições com o mesmo símbolo.',
+        'Expliquei que o símbolo volta de 3 em 3 posições.',
       ],
       q: 'A posição 56 de um padrão está no símbolo círculo. O bloco declarado é estrela, círculo, quadrado. Em quais das posições 56, 57, 58, 59, 60, 61 aparece o mesmo símbolo? Justifique sem desenhar tudo.',
       o: [],
@@ -1176,9 +1180,9 @@ const data = [
       t: 'ciclo',
       kind: 'justification',
       rubric: [
-        'Usa o período declarado.',
-        'Identifica as duas posições.',
-        'Justifica pela diferença ou pelos restos.',
+        'Disse que o bloco tem três símbolos.',
+        'Encontrei as duas posições com o mesmo símbolo.',
+        'Expliquei que o símbolo volta de 3 em 3 posições.',
       ],
       q: 'A posição 57 de um padrão está no símbolo quadrado. O bloco declarado é estrela, círculo, quadrado. Em quais das posições 57, 58, 59, 60, 61, 62 aparece o mesmo símbolo? Justifique sem desenhar tudo.',
       o: [],
@@ -1193,9 +1197,9 @@ const data = [
       t: 'ciclo',
       kind: 'justification',
       rubric: [
-        'Usa o período declarado.',
-        'Identifica as duas posições.',
-        'Justifica pela diferença ou pelos restos.',
+        'Disse que o bloco tem três símbolos.',
+        'Encontrei as duas posições com o mesmo símbolo.',
+        'Expliquei que o símbolo volta de 3 em 3 posições.',
       ],
       q: 'A posição 58 de um padrão está no símbolo estrela. O bloco declarado é estrela, círculo, quadrado. Em quais das posições 58, 59, 60, 61, 62, 63 aparece o mesmo símbolo? Justifique sem desenhar tudo.',
       o: [],
@@ -1210,9 +1214,9 @@ const data = [
       t: 'ciclo',
       kind: 'justification',
       rubric: [
-        'Usa o período declarado.',
-        'Identifica as duas posições.',
-        'Justifica pela diferença ou pelos restos.',
+        'Disse que o bloco tem três símbolos.',
+        'Encontrei as duas posições com o mesmo símbolo.',
+        'Expliquei que o símbolo volta de 3 em 3 posições.',
       ],
       q: 'A posição 59 de um padrão está no símbolo círculo. O bloco declarado é estrela, círculo, quadrado. Em quais das posições 59, 60, 61, 62, 63, 64 aparece o mesmo símbolo? Justifique sem desenhar tudo.',
       o: [],
@@ -1227,9 +1231,9 @@ const data = [
       t: 'recorrencia',
       kind: 'justification',
       rubric: [
-        'Calcula restos em cada etapa.',
-        'Identifica repetição do par e não de um termo isolado.',
-        'Justifica determinação do futuro pela regra.',
+        'Calculei o resto em cada passo.',
+        'Procurei a volta de um par, e não de um número só.',
+        'Expliquei que cada termo depende só dos dois anteriores.',
       ],
       q: 'Uma sequência começa em 1 e 2. Cada novo termo é o resto da soma dos dois anteriores na divisão por 3. Encontre um ciclo e explique por que a repetição de um par determina o futuro.',
       o: [],
@@ -1244,9 +1248,9 @@ const data = [
       t: 'quadrados-magicos',
       kind: 'justification',
       rubric: [
-        'Obtém soma 15.',
-        'Controla a multiplicidade do centro.',
-        'Conclui pela equação ou argumento equivalente.',
+        'Encontrei a soma 15 de cada linha.',
+        'Contei quantas vezes o centro entra nas quatro linhas.',
+        'Concluí que o centro é 5 por uma conta, e não por tentativa.',
       ],
       q: 'No quadrado mágico 3×3 com 1 a 9, prove que o centro vale 5.',
       o: [],
@@ -1261,9 +1265,9 @@ const data = [
       t: 'equacao',
       kind: 'justification',
       rubric: [
-        'Encontra as duas raízes.',
-        'Confere ambas na equação.',
-        'Distingue solução algébrica e restrição contextual.',
+        'Encontrei a solução positiva e a negativa.',
+        'Conferi as duas na equação.',
+        'Expliquei por que um comprimento só pode ser o positivo.',
       ],
       q: 'Uma pessoa escreve x²=25 e conclui que x=5. A conclusão contém todas as soluções reais? Justifique e depois explique o que muda se x for uma medida de comprimento positiva.',
       o: [],
@@ -1278,9 +1282,9 @@ const data = [
       t: 'equacao',
       kind: 'justification',
       rubric: [
-        'Encontra as duas raízes.',
-        'Confere ambas na equação.',
-        'Distingue solução algébrica e restrição contextual.',
+        'Encontrei a solução positiva e a negativa.',
+        'Conferi as duas na equação.',
+        'Expliquei por que um comprimento só pode ser o positivo.',
       ],
       q: 'Uma pessoa escreve x²=36 e conclui que x=6. A conclusão contém todas as soluções reais? Justifique e depois explique o que muda se x for uma medida de comprimento positiva.',
       o: [],
@@ -1295,9 +1299,9 @@ const data = [
       t: 'equacao',
       kind: 'justification',
       rubric: [
-        'Encontra as duas raízes.',
-        'Confere ambas na equação.',
-        'Distingue solução algébrica e restrição contextual.',
+        'Encontrei a solução positiva e a negativa.',
+        'Conferi as duas na equação.',
+        'Expliquei por que um comprimento só pode ser o positivo.',
       ],
       q: 'Uma pessoa escreve x²=4 e conclui que x=2. A conclusão contém todas as soluções reais? Justifique e depois explique o que muda se x for uma medida de comprimento positiva.',
       o: [],
@@ -1312,9 +1316,9 @@ const data = [
       t: 'equacao',
       kind: 'justification',
       rubric: [
-        'Encontra as duas raízes.',
-        'Confere ambas na equação.',
-        'Distingue solução algébrica e restrição contextual.',
+        'Encontrei a solução positiva e a negativa.',
+        'Conferi as duas na equação.',
+        'Expliquei por que um comprimento só pode ser o positivo.',
       ],
       q: 'Uma pessoa escreve x²=9 e conclui que x=3. A conclusão contém todas as soluções reais? Justifique e depois explique o que muda se x for uma medida de comprimento positiva.',
       o: [],
@@ -1329,9 +1333,9 @@ const data = [
       t: 'sistemas',
       kind: 'justification',
       rubric: [
-        'Reconhece equações dependentes.',
-        'Justifica a contradição do segundo.',
-        'Especifica o domínio real.',
+        'Disse que a segunda equação do primeiro sistema repete a primeira.',
+        'Mostrei que o segundo sistema pede duas somas diferentes.',
+        'Disse quantas soluções cada sistema tem.',
       ],
       q: 'O sistema x+y=4 e 2x+2y=8 tem uma única solução real? E x+y=4 junto de 2x+2y=9? Justifique.',
       o: [],
@@ -1346,9 +1350,9 @@ const data = [
       t: 'potencias',
       kind: 'justification',
       rubric: [
-        'Compara quadrados ou dá contraexemplo correto.',
-        'Explica a parcela 2ab.',
-        'Não distribui raiz sobre soma.',
+        'Fiz as duas contas e comparei os resultados.',
+        'Expliquei o que falta quando somo só os dois quadrados.',
+        'Concluí que não posso tirar a raiz de cada parcela e somar.',
       ],
       q: 'Uma pessoa afirma que a raiz quadrada de (25+36) é sempre 11. Dê uma conta que teste a afirmação e explique o erro geral.',
       o: [],
@@ -1363,9 +1367,9 @@ const data = [
       t: 'potencias',
       kind: 'justification',
       rubric: [
-        'Compara quadrados ou dá contraexemplo correto.',
-        'Explica a parcela 2ab.',
-        'Não distribui raiz sobre soma.',
+        'Fiz as duas contas e comparei os resultados.',
+        'Expliquei o que falta quando somo só os dois quadrados.',
+        'Concluí que não posso tirar a raiz de cada parcela e somar.',
       ],
       q: 'Uma pessoa afirma que a raiz quadrada de (36+9) é sempre 9. Dê uma conta que teste a afirmação e explique o erro geral.',
       o: [],
@@ -1380,9 +1384,9 @@ const data = [
       t: 'potencias',
       kind: 'justification',
       rubric: [
-        'Compara quadrados ou dá contraexemplo correto.',
-        'Explica a parcela 2ab.',
-        'Não distribui raiz sobre soma.',
+        'Fiz as duas contas e comparei os resultados.',
+        'Expliquei o que falta quando somo só os dois quadrados.',
+        'Concluí que não posso tirar a raiz de cada parcela e somar.',
       ],
       q: 'Uma pessoa afirma que a raiz quadrada de (4+16) é sempre 6. Dê uma conta que teste a afirmação e explique o erro geral.',
       o: [],
@@ -1397,9 +1401,9 @@ const data = [
       t: 'potencias',
       kind: 'justification',
       rubric: [
-        'Compara quadrados ou dá contraexemplo correto.',
-        'Explica a parcela 2ab.',
-        'Não distribui raiz sobre soma.',
+        'Fiz as duas contas e comparei os resultados.',
+        'Expliquei o que falta quando somo só os dois quadrados.',
+        'Concluí que não posso tirar a raiz de cada parcela e somar.',
       ],
       q: 'Uma pessoa afirma que a raiz quadrada de (9+25) é sempre 8. Dê uma conta que teste a afirmação e explique o erro geral.',
       o: [],
@@ -1413,7 +1417,11 @@ const data = [
       j: 0,
       t: 'radicais',
       kind: 'justification',
-      rubric: ['Apresenta contraexemplo negativo.', 'Usa a raiz principal.', 'Formula com módulo.'],
+      rubric: [
+        'Dei um exemplo com número negativo.',
+        'Disse que a raiz quadrada nunca dá número negativo.',
+        'Escrevi a forma certa: a raiz de x² é |x|.',
+      ],
       q: 'A igualdade raiz de x²=x vale para todo número real x? Justifique e apresente a forma correta.',
       o: [],
       e: 'Não: com x=−3, raiz de 9=3. A forma correta é raiz de x²=|x|, porque a raiz principal é não negativa.',
@@ -1427,9 +1435,9 @@ const data = [
       t: 'funcao',
       kind: 'justification',
       rubric: [
-        'Usa não negatividade do quadrado.',
-        'Exibe o ponto que atinge o limite.',
-        'Informa valor mínimo e entrada.',
+        'Disse que um quadrado nunca é menor que zero.',
+        'Mostrei qual x deixa o quadrado igual a zero.',
+        'Informei o menor valor e o x em que ele acontece.',
       ],
       q: 'Para x real, qual é o menor valor de (x−5)²+6? Justifique e diga quando ocorre.',
       o: [],
@@ -1444,9 +1452,9 @@ const data = [
       t: 'funcao',
       kind: 'justification',
       rubric: [
-        'Usa não negatividade do quadrado.',
-        'Exibe o ponto que atinge o limite.',
-        'Informa valor mínimo e entrada.',
+        'Disse que um quadrado nunca é menor que zero.',
+        'Mostrei qual x deixa o quadrado igual a zero.',
+        'Informei o menor valor e o x em que ele acontece.',
       ],
       q: 'Para x real, qual é o menor valor de (x−6)²+3? Justifique e diga quando ocorre.',
       o: [],
@@ -1461,9 +1469,9 @@ const data = [
       t: 'funcao',
       kind: 'justification',
       rubric: [
-        'Usa não negatividade do quadrado.',
-        'Exibe o ponto que atinge o limite.',
-        'Informa valor mínimo e entrada.',
+        'Disse que um quadrado nunca é menor que zero.',
+        'Mostrei qual x deixa o quadrado igual a zero.',
+        'Informei o menor valor e o x em que ele acontece.',
       ],
       q: 'Para x real, qual é o menor valor de (x−2)²+4? Justifique e diga quando ocorre.',
       o: [],
@@ -1478,9 +1486,9 @@ const data = [
       t: 'funcao',
       kind: 'justification',
       rubric: [
-        'Usa não negatividade do quadrado.',
-        'Exibe o ponto que atinge o limite.',
-        'Informa valor mínimo e entrada.',
+        'Disse que um quadrado nunca é menor que zero.',
+        'Mostrei qual x deixa o quadrado igual a zero.',
+        'Informei o menor valor e o x em que ele acontece.',
       ],
       q: 'Para x real, qual é o menor valor de (x−3)²+5? Justifique e diga quando ocorre.',
       o: [],
@@ -1495,9 +1503,9 @@ const data = [
       t: 'funcional',
       kind: 'justification',
       rubric: [
-        'Usa aditividade e domínio.',
-        'Trata frações por soma q vezes.',
-        'Inclui zero e negativos ou explica sua extensão.',
+        'Usei a regra f(x + y) = f(x) + f(y).',
+        'Expliquei que q parcelas de f(1/q) formam f(1).',
+        'Falei também do zero e dos números negativos.',
       ],
       q: 'Nos racionais, f(x+y)=f(x)+f(y) e f(1)=3. Determine f(p/q), com p inteiro e q inteiro positivo, e justifique.',
       o: [],
@@ -1512,13 +1520,13 @@ const data = [
       t: 'polinomio',
       kind: 'justification',
       rubric: [
-        'Apresenta produto equivalente.',
-        'Encontra as raízes.',
-        'Confere coeficientes por expansão ou soma e produto.',
+        'Escrevi P(x) como uma multiplicação.',
+        'Encontrei as duas raízes.',
+        'Conferi pela soma e pelo produto das raízes.',
       ],
       q: 'P(x)=x²−11x+30. Fatore, encontre as raízes e explique como soma e produto confirmam a fatoração.',
       o: [],
-      e: 'P(x)=(x−5)(x−6); raízes 5 e 6, com multiplicidade se forem iguais. Soma=11, produto=30.',
+      e: 'P(x) = (x − 5)(x − 6). As raízes são 5 e 6. A soma é 11 e o produto é 30.',
       hint: 'Teste um caso pequeno e registre sua estratégia.',
       variant: 1,
       limit: 4000,
@@ -1529,13 +1537,13 @@ const data = [
       t: 'polinomio',
       kind: 'justification',
       rubric: [
-        'Apresenta produto equivalente.',
-        'Encontra as raízes.',
-        'Confere coeficientes por expansão ou soma e produto.',
+        'Escrevi P(x) como uma multiplicação.',
+        'Encontrei as duas raízes.',
+        'Conferi pela soma e pelo produto das raízes.',
       ],
       q: 'P(x)=x²−9x+18. Fatore, encontre as raízes e explique como soma e produto confirmam a fatoração.',
       o: [],
-      e: 'P(x)=(x−6)(x−3); raízes 6 e 3, com multiplicidade se forem iguais. Soma=9, produto=18.',
+      e: 'P(x) = (x − 3)(x − 6). As raízes são 3 e 6. A soma é 9 e o produto é 18.',
       hint: 'Teste um caso pequeno e registre sua estratégia.',
       variant: 2,
       limit: 4000,
@@ -1546,13 +1554,13 @@ const data = [
       t: 'polinomio',
       kind: 'justification',
       rubric: [
-        'Apresenta produto equivalente.',
-        'Encontra as raízes.',
-        'Confere coeficientes por expansão ou soma e produto.',
+        'Escrevi P(x) como uma multiplicação.',
+        'Encontrei as duas raízes.',
+        'Conferi pela soma e pelo produto das raízes.',
       ],
       q: 'P(x)=x²−6x+8. Fatore, encontre as raízes e explique como soma e produto confirmam a fatoração.',
       o: [],
-      e: 'P(x)=(x−2)(x−4); raízes 2 e 4, com multiplicidade se forem iguais. Soma=6, produto=8.',
+      e: 'P(x) = (x − 2)(x − 4). As raízes são 2 e 4. A soma é 6 e o produto é 8.',
       hint: 'Teste um caso pequeno e registre sua estratégia.',
       variant: 3,
       limit: 4000,
@@ -1563,13 +1571,13 @@ const data = [
       t: 'polinomio',
       kind: 'justification',
       rubric: [
-        'Apresenta produto equivalente.',
-        'Encontra as raízes.',
-        'Confere coeficientes por expansão ou soma e produto.',
+        'Escrevi P(x) como uma multiplicação.',
+        'Encontrei as duas raízes.',
+        'Conferi pela soma e pelo produto das raízes.',
       ],
       q: 'P(x)=x²−8x+15. Fatore, encontre as raízes e explique como soma e produto confirmam a fatoração.',
       o: [],
-      e: 'P(x)=(x−3)(x−5); raízes 3 e 5, com multiplicidade se forem iguais. Soma=8, produto=15.',
+      e: 'P(x) = (x − 3)(x − 5). As raízes são 3 e 5. A soma é 8 e o produto é 15.',
       hint: 'Teste um caso pequeno e registre sua estratégia.',
       variant: 4,
       limit: 4000,
@@ -1580,9 +1588,9 @@ const data = [
       t: 'paridade',
       kind: 'justification',
       rubric: [
-        'Apresenta uma obstrução geral.',
-        'Relaciona cada dominó a duas casas ou às cores.',
-        'Conclui impossibilidade sem depender de tentativas.',
+        'Dei uma razão que vale para qualquer tentativa.',
+        'Disse que cada dominó cobre duas casas, uma de cada cor.',
+        'Concluí que é impossível cobrir tudo.',
       ],
       q: 'Um tabuleiro 5×5 alterna duas cores e tem os quatro cantos da mesma cor. Pode ser coberto por dominós 1×2 sem cortar nem sobrepor? Apresente uma razão geral.',
       o: [],
@@ -1597,9 +1605,9 @@ const data = [
       t: 'divisibilidade',
       kind: 'justification',
       rubric: [
-        'Representa os três consecutivos.',
-        'Demonstra a soma.',
-        'Justifica a existência de um fator múltiplo de três.',
+        'Escrevi os três números seguidos, com exemplo ou com letra.',
+        'Mostrei que a soma é três vezes o número do meio.',
+        'Expliquei que um dos três é sempre múltiplo de três.',
       ],
       q: 'Prove que a soma de três inteiros consecutivos é divisível por três. Depois diga se o produto deles também é divisível por três e por quê.',
       o: [],
@@ -1613,7 +1621,11 @@ const data = [
       j: 0,
       t: 'inducao',
       kind: 'justification',
-      rubric: ['Verifica a base.', 'Declara e usa a hipótese.', 'Demonstra o passo e o domínio.'],
+      rubric: [
+        'Conferi a fórmula com n = 1.',
+        'Disse que supus a fórmula certa até k e usei isso na conta.',
+        'Mostrei que ela continua certa em k + 1.',
+      ],
       q: 'Prove por indução que 1+2+...+n=n(n+1)/2 para todo inteiro n≥1. Explicite base, hipótese e passo.',
       o: [],
       e: 'Base n=1: 1=1·2/2. Hipótese até k. Para k+1: k(k+1)/2+(k+1)=(k+1)(k+2)/2. A indução conclui para todo n≥1.',
@@ -1627,9 +1639,9 @@ const data = [
       t: 'area',
       kind: 'justification',
       rubric: [
-        'Usa altura perpendicular.',
-        'Apresenta composição ou decomposição válida.',
-        'Conclui a razão de metade.',
+        'Usei a altura que forma ângulo reto com a base.',
+        'Mostrei como duas cópias do triângulo se juntam.',
+        'Concluí que o triângulo tem metade da área.',
       ],
       q: 'Um triângulo e um retângulo têm a mesma base e a mesma altura perpendicular. Compare suas áreas e explique usando uma composição.',
       o: [],
@@ -1644,9 +1656,9 @@ const data = [
       t: 'proporcao',
       kind: 'justification',
       rubric: [
-        'Distingue comprimento e área.',
-        'Apresenta uma demonstração ou decomposição.',
-        'Explica o fator quadrático.',
+        'Disse que comprimento e área mudam de jeitos diferentes.',
+        'Mostrei com um desenho ou com uma conta.',
+        'Expliquei que 2 × 2 = 4 aparece porque os dois lados dobram.',
       ],
       q: 'Uma figura é ampliada com todos os comprimentos dobrados. Um colega diz que a área também dobra. Mostre se isso é correto e explique.',
       o: [],
@@ -1661,9 +1673,9 @@ const data = [
       t: 'semelhanca',
       kind: 'justification',
       rubric: [
-        'Justifica semelhança.',
-        'Identifica razão dos lados.',
-        'Aplica razão quadrática às áreas.',
+        'Expliquei por que os dois triângulos têm a mesma forma.',
+        'Disse que os lados do menor são a metade.',
+        'Expliquei por que a área fica com um quarto.',
       ],
       q: 'Em um triângulo, um segmento une os pontos médios de dois lados. Explique por que o triângulo menor tem um quarto da área do maior.',
       o: [],
@@ -1678,9 +1690,9 @@ const data = [
       t: 'poligonos',
       kind: 'justification',
       rubric: [
-        'Distingue soma e igualdade.',
-        'Indica a condição adicional.',
-        'Apresenta ou descreve um contraexemplo admissível.',
+        'Disse que a soma pode ficar igual com ângulos diferentes.',
+        'Expliquei que é preciso saber que os seis ângulos são iguais.',
+        'Dei um exemplo com ângulos diferentes.',
       ],
       q: 'Um hexágono tem soma dos ângulos internos igual a 720°. Isso garante que cada ângulo mede 120°? Explique.',
       o: [],
@@ -1695,9 +1707,9 @@ const data = [
       t: 'angulos',
       kind: 'justification',
       rubric: [
-        'Usa suplementares.',
-        'Usa a soma interna do triângulo.',
-        'Relaciona as duas igualdades.',
+        'Disse que o ângulo de fora e o vizinho de dentro somam 180°.',
+        'Disse que os três ângulos de dentro somam 180°.',
+        'Comparei as duas somas para chegar à conclusão.',
       ],
       q: 'Em um triângulo, o ângulo externo num vértice é igual à soma dos dois internos não adjacentes. Prove essa relação.',
       o: [],
@@ -1712,9 +1724,9 @@ const data = [
       t: 'trigonometria',
       kind: 'justification',
       rubric: [
-        'Usa o ângulo entre os lados.',
-        'Demonstra um limite superior.',
-        'Exibe a configuração que atinge o limite.',
+        'Pensei no ângulo entre os lados de 5 e de 7.',
+        'Mostrei que a altura não passa de 5.',
+        'Disse que a maior área acontece com 90°.',
       ],
       q: 'Dois lados de um triângulo medem 5 e 7. Qual é a maior área possível? Justifique e diga quando ocorre.',
       o: [],
@@ -1729,9 +1741,9 @@ const data = [
       t: 'coordenadas',
       kind: 'justification',
       rubric: [
-        'Calcula o ponto médio.',
-        'Compara as três distâncias.',
-        'Explica a relação geométrica ou algébrica.',
+        'Calculei o ponto do meio de AC.',
+        'Comparei as distâncias até A, B e C.',
+        'Expliquei a ligação com o ângulo reto, ou mostrei pelas contas.',
       ],
       q: 'Os pontos A=(0,0), B=(4,0), C=(4,3) formam um triângulo. Encontre o ponto médio de AC e explique por que ele equidista dos três vértices.',
       o: [],
@@ -1746,9 +1758,9 @@ const data = [
       t: 'pitagoras',
       kind: 'justification',
       rubric: [
-        'Identifica o maior lado.',
-        'Confere a igualdade dos quadrados.',
-        'Usa a recíproca e não uma aparência.',
+        'Disse que o maior lado é o 10.',
+        'Conferi que 36 + 64 é igual a 100.',
+        'Expliquei que essa igualdade garante o ângulo reto, sem olhar o desenho.',
       ],
       q: 'Um colega afirma que qualquer triângulo de lados 6, 8 e 10 é retângulo. Justifique a conclusão sem depender do desenho.',
       o: [],
@@ -1763,9 +1775,9 @@ const data = [
       t: 'analitica3d',
       kind: 'justification',
       rubric: [
-        'Substitui as coordenadas no plano.',
-        'Distingue ausência de interseção e inclusão.',
-        'Justifica para todo parâmetro.',
+        'Olhei o z dos pontos da reta e o z do plano.',
+        'Expliquei por que a reta não encontra z = 2.',
+        'Expliquei por que a reta inteira fica no plano z = 0.',
       ],
       q: 'Uma reta é (x,y,z)=(1,0,0)+t(1,1,0). Ela encontra o plano z=2? Justifique e explique o que aconteceria com o plano z=0.',
       o: [],
@@ -1780,9 +1792,9 @@ const data = [
       t: 'circulo',
       kind: 'justification',
       rubric: [
-        'Usa as duas relações corretas.',
-        'Identifica fator linear e quadrático.',
-        'Distingue as grandezas e unidades.',
+        'Usei a conta do comprimento e a da área.',
+        'Disse quantas vezes o raio aparece em cada conta.',
+        'Expliquei por que um dobra e a outra fica quatro vezes maior.',
       ],
       q: 'O raio de um círculo dobra. Compare o comprimento da circunferência e a área e explique por que os fatores são diferentes.',
       o: [],
@@ -1797,9 +1809,9 @@ const data = [
       t: 'espacial',
       kind: 'justification',
       rubric: [
-        'Aplica os dois fatores.',
-        'Distingue área da base e altura.',
-        'Explica a razão de volumes.',
+        'Contei a mudança do raio e a da altura.',
+        'Disse que o raio muda a área da base duas vezes.',
+        'Expliquei por que o volume dobra.',
       ],
       q: 'Um recipiente cilíndrico tem raio dobrado e altura reduzida à metade. Compare os volumes e explique.',
       o: [],
@@ -1814,9 +1826,9 @@ const data = [
       t: 'transformacoes',
       kind: 'justification',
       rubric: [
-        'Especifica giro e eixo.',
-        'Acompanha a mesma peça.',
-        'Mostra resultados diferentes.',
+        'Disse para que lado girei e qual espelho usei.',
+        'Acompanhei a mesma marca nas duas ordens.',
+        'Mostrei que os dois resultados são diferentes.',
       ],
       q: 'Girar uma peça e depois refleti-la no mesmo espelho sempre dá o mesmo resultado que refletir primeiro e depois girar? Mostre um contraexemplo com uma marca assimétrica.',
       o: [],
@@ -1831,9 +1843,9 @@ const data = [
       t: 'cubos',
       kind: 'justification',
       rubric: [
-        'Constrói duas montagens sem cubos suspensos.',
-        'Confere as duas projeções.',
-        'Distingue informação de vista e contagem total.',
+        'Descrevi duas montagens sem cubos suspensos.',
+        'Conferi a vista de frente e a de lado nas duas.',
+        'Expliquei que uma vista não conta todos os cubos.',
       ],
       q: 'Uma vista de frente mostra alturas 2 e 2; uma vista de lado também mostra 2 e 2. O alvo é uma base 2×2, sem cubos suspensos. As vistas obrigam a existência de oito cubos? Dê duas montagens e justifique.',
       o: [],
@@ -1866,9 +1878,9 @@ const data = [
       t: 'oficina-pecas',
       kind: 'justification',
       rubric: [
-        'Constrói ou descreve dois exemplos válidos.',
-        'Confere a mesma projeção frontal.',
-        'Aponta uma informação que distingue os exemplos.',
+        'Descrevi duas construções diferentes.',
+        'Conferi que a vista de frente é a mesma.',
+        'Disse qual outra informação mostra a diferença.',
       ],
       q: 'Duas construções diferentes podem ter a mesma vista de frente? Mostre um exemplo e diga qual outra informação ajudaria a distingui-las.',
       o: [],
@@ -2303,6 +2315,8 @@ function msg(s, p = 0) {
   f.hidden = s === D.q
   f.textContent = f.hidden ? '' : s
   f.className = p === 2 ? 'good' : ''
+  if (f.hidden) delete f.dataset.resposta
+  else f.dataset.resposta = p === 2 ? 'certa' : p === 3 ? 'dica' : 'quase'
   updateSpeech()
 }
 function repeatQ() {
@@ -2388,7 +2402,7 @@ function enter(k, reset = false) {
   if (!draft) delete S.reviewed
   ans = draft?.ans ?? ''
   win = false
-  review = !!draft?.review && openQ()
+  review = !!draft?.review && openQ() && !itemAtual()
   book.last[game] = { id }
   book.recent = [game]
   save()
@@ -2539,25 +2553,34 @@ function draw() {
     list.length +
     '</span>'
   get('instruction').textContent = win
-    ? localMathA(detail)
+    ? detail
     : review
-      ? 'Sua explicação'
+      ? ans === 'Expliquei em voz alta'
+        ? 'Compare com o que você falou'
+        : 'Compare com a sua explicação'
       : D.label ||
         {
           ordering: 'Toque nos passos em ordem. Toque de novo para retirar.',
           pieces: 'Use todas as peças. Confira as duas camadas.',
-          justification: openQ() ? reflectA() : '',
+          justification: openQ() ? perguntaAtual() : '',
         }[D.kind] ||
         (options.length ? 'Escolha sua resposta.' : 'Qual é sua resposta?')
+  const item = itemAtual()
+  if (!win && S.feitas && openQ())
+    get('instruction').innerHTML = feitosAcima() + esc(get('instruction').textContent)
   get('answer').innerHTML = win
-    ? '<strong class="ok">✓ ' +
-      esc(openQ() ? 'Revisão registrada' : ans || 'Montagem conferida') +
-      '</strong>'
+    ? (openQ() && listaFeitos()) ||
+      '<strong class="ok">✓ ' +
+        esc(openQ() ? 'Revisão registrada' : ans || 'Montagem conferida') +
+        '</strong>'
     : openQ()
-      ? '<textarea id="written" placeholder="Minha ideia…" aria-label="Minha explicação" oninput="ans=this.value;save()">' +
-        esc(ans) +
-        '</textarea>' +
-        (review ? sample() : '')
+      ? item
+        ? campoItem(item)
+        : (review && !String(ans).trim()
+            ? ''
+            : '<textarea id="written" placeholder="Minha ideia…" aria-label="Minha explicação" oninput="ans=this.value;save()">' +
+              esc(ans) +
+              '</textarea>') + (review ? sample() : '')
       : options.length
         ? options
             .map(
@@ -2579,7 +2602,10 @@ function draw() {
   get('play').classList.toggle('reviewMode', review && !win)
   get('play').classList.toggle('assembling', D.kind === 'pieces')
   get('tray').innerHTML = '<button class="purple" onclick="diary()">✎ Diário de testes</button>'
-  get('answer').classList.toggle('long', !win && options.some((x) => x.length > 17))
+  get('answer').classList.toggle(
+    'long',
+    !win && (item?.o || options).some((x) => x.length > (item?.o?.length === 3 ? 6 : 17)),
+  )
   enhance()
   enrich()
   addLiveTools()
@@ -2597,7 +2623,7 @@ function draw() {
       : 'Continuar →'
     : review
       ? 'Revisei'
-      : openQ()
+      : openQ() && !item
         ? 'Comparar'
         : 'Conferir'
   get('check').setAttribute('aria-label', get('check').textContent.replace(' →', ''))
@@ -2641,6 +2667,8 @@ function verify() {
       D.kind === 'pieces' && S.ar?.some(Boolean) && !canFinish(S.ar) ? fitAdviceA() : ready,
     )
   if (openQ()) {
+    const item = !review && itemAtual()
+    if (item) return conferirItem(item)
     if (!String(ans).trim()) {
       get('written')?.focus()
       get('answer').scrollIntoView({ block: 'nearest' })
@@ -2687,7 +2715,8 @@ function verify() {
     D.kind === 'pieces'
       ? pieces.map((_, j) => S.ar.flatMap((v, i) => (v === j + 1 ? [i] : [])))
       : []
-  const answer = D.kind === 'numeric' ? normalizedAnswer() : String(ans).trim()
+  const answer =
+    D.kind === 'numeric' ? normalizedAnswer() : openQ() ? textoEnviado() : String(ans).trim()
   get('play').inert = true
   get('check').textContent = 'Conferindo…'
   send({ type: 'submit', id, answer, pieces: placement, helped: !!book.aid?.[id] })

@@ -455,6 +455,58 @@ const fmt = (x) => Number(x.toFixed(3)).toLocaleString('pt-BR'),
   pink = '#c3376d',
   gold = '#ffbc28',
   teal = '#138875'
+// Perguntas abertas que pedem um número: ele é conferido antes de comparar o texto.
+function askedFields() {
+  if (!D.pede) return ''
+  if (review) return flex(D.pede.map(({ l }, k) => readout(l, esc(S.asked[k]))).join(''))
+  return flex(
+    D.pede
+      .map(
+        ({ l }, k) =>
+          '<label class="field">' +
+          l +
+          '<input inputmode="text" autocomplete="off" value="' +
+          esc(S.asked?.[k] ?? '') +
+          '"' +
+          ' oninput="keepAsked(' +
+          k +
+          ',this.value)"></label>',
+      )
+      .join(''),
+  )
+}
+function keepAsked(k, v) {
+  S.asked = D.pede.map((_, j) => (j === k ? v : (S.asked?.[j] ?? '')))
+  save()
+}
+function sameValue(text, target) {
+  const x = number(text),
+    v = number(target),
+    size = (/[.,](\d+)$/.exec(String(text).trim())?.[1] ?? '').length
+  if (Math.abs(x - v) < 1e-9) return true
+  const k = 10 ** size
+  return size >= 3 && Math.round(x * k) === Math.round(v * k)
+}
+function askedMistake() {
+  if (!D.pede || review) return ''
+  const typed = D.pede.map((_, k) => String(S.asked?.[k] ?? '').trim()),
+    empty = typed.findIndex((x) => !Number.isFinite(number(x)))
+  if (empty >= 0) return 'Antes de comparar, escreva um número em “' + D.pede[empty].l + '”.'
+  let wrong = D.pede.findIndex(({ v }, k) => !sameValue(typed[k], v))
+  if (wrong < 0) return ''
+  if (D.solto) {
+    const left = D.pede.map(({ v }) => v)
+    wrong = typed.findIndex((x) => {
+      const hit = left.findIndex((v) => sameValue(x, v))
+      if (hit >= 0) left.splice(hit, 1)
+      return hit < 0
+    })
+    if (wrong < 0) return ''
+  }
+  const field = D.pede[wrong],
+    known = field.e?.find(([v]) => sameValue(typed[wrong], v))
+  return known ? known[1] : field.l + ': ' + typed[wrong] + ' ainda não confere. ' + field.d
+}
 function sample() {
   const oral = ans === 'Expliquei em voz alta'
   return (

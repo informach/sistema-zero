@@ -98,9 +98,9 @@
                     "solution": {
                       "sampleResponse": "Existem quatro: a primeira posição tem duas escolhas não nulas e a segunda tem duas escolhas; a última fica determinada.",
                       "rubric": [
-                        "Exclui zero na centena.",
-                        "Organiza as duas primeiras escolhas.",
-                        "Justifica 2×2=4 e a ausência de repetição."
+                        "Disse por que o 0 não pode ser o primeiro algarismo.",
+                        "Separei os números pelo primeiro algarismo.",
+                        "Mostrei que cada começo dá dois números."
                       ],
                       "explanation": "Existem quatro: a primeira posição tem duas escolhas não nulas e a segunda tem duas escolhas; a última fica determinada."
                     },
@@ -251,9 +251,9 @@
                     "solution": {
                       "sampleResponse": "Existem quatro: a primeira posição tem duas escolhas não nulas e a segunda tem duas escolhas; a última fica determinada.",
                       "rubric": [
-                        "Exclui zero na centena.",
-                        "Organiza as duas primeiras escolhas.",
-                        "Justifica 2×2=4 e a ausência de repetição."
+                        "Disse por que o 0 não pode ser o primeiro algarismo.",
+                        "Separei os números pelo primeiro algarismo.",
+                        "Mostrei que cada começo dá dois números."
                       ],
                       "explanation": "Existem quatro: a primeira posição tem duas escolhas não nulas e a segunda tem duas escolhas; a última fica determinada."
                     },
@@ -404,9 +404,9 @@
                     "solution": {
                       "sampleResponse": "Existem quatro: a primeira posição tem duas escolhas não nulas e a segunda tem duas escolhas; a última fica determinada.",
                       "rubric": [
-                        "Exclui zero na centena.",
-                        "Organiza as duas primeiras escolhas.",
-                        "Justifica 2×2=4 e a ausência de repetição."
+                        "Disse por que o 0 não pode ser o primeiro algarismo.",
+                        "Separei os números pelo primeiro algarismo.",
+                        "Mostrei que cada começo dá dois números."
                       ],
                       "explanation": "Existem quatro: a primeira posição tem duas escolhas não nulas e a segunda tem duas escolhas; a última fica determinada."
                     },
@@ -557,9 +557,9 @@
                     "solution": {
                       "sampleResponse": "Existem quatro: a primeira posição tem duas escolhas não nulas e a segunda tem duas escolhas; a última fica determinada.",
                       "rubric": [
-                        "Exclui zero na centena.",
-                        "Organiza as duas primeiras escolhas.",
-                        "Justifica 2×2=4 e a ausência de repetição."
+                        "Disse por que o 0 não pode ser o primeiro algarismo.",
+                        "Separei os números pelo primeiro algarismo.",
+                        "Mostrei que cada começo dá dois números."
                       ],
                       "explanation": "Existem quatro: a primeira posição tem duas escolhas não nulas e a segunda tem duas escolhas; a última fica determinada."
                     },
@@ -710,9 +710,9 @@
                     "solution": {
                       "sampleResponse": "Na menor havia 5; na maior, 15. Se a menor é x, 3x−5=x+5, então x=5.",
                       "rubric": [
-                        "Representa a razão inicial.",
-                        "Considera perda e ganho na transferência.",
-                        "Confere os dois totais finais."
+                        "Disse que a coleção maior começa com o triplo da menor.",
+                        "Contei a troca nas duas coleções: uma perde e a outra ganha.",
+                        "Conferi que as duas terminam iguais."
                       ],
                       "explanation": "Na menor havia 5; na maior, 15. Se a menor é x, 3x−5=x+5, então x=5."
                     },
@@ -863,9 +863,9 @@
                     "solution": {
                       "sampleResponse": "Na menor havia 6; na maior, 18. Se a menor é x, 3x−6=x+6, então x=6.",
                       "rubric": [
-                        "Representa a razão inicial.",
-                        "Considera perda e ganho na transferência.",
-                        "Confere os dois totais finais."
+                        "Disse que a coleção maior começa com o triplo da menor.",
+                        "Contei a troca nas duas coleções: uma perde e a outra ganha.",
+                        "Conferi que as duas terminam iguais."
                       ],
                       "explanation": "Na menor havia 6; na maior, 18. Se a menor é x, 3x−6=x+6, então x=6."
                     },
@@ -1016,9 +1016,9 @@
                     "solution": {
                       "sampleResponse": "Na menor havia 2; na maior, 6. Se a menor é x, 3x−2=x+2, então x=2.",
                       "rubric": [
-                        "Representa a razão inicial.",
-                        "Considera perda e ganho na transferência.",
-                        "Confere os dois totais finais."
+                        "Disse que a coleção maior começa com o triplo da menor.",
+                        "Contei a troca nas duas coleções: uma perde e a outra ganha.",
+                        "Conferi que as duas terminam iguais."
                       ],
                       "explanation": "Na menor havia 2; na maior, 6. Se a menor é x, 3x−2=x+2, então x=2."
                     },
@@ -1169,9 +1169,9 @@
                     "solution": {
                       "sampleResponse": "Na menor havia 3; na maior, 9. Se a menor é x, 3x−3=x+3, então x=3.",
                       "rubric": [
-                        "Representa a razão inicial.",
-                        "Considera perda e ganho na transferência.",
-                        "Confere os dois totais finais."
+                        "Disse que a coleção maior começa com o triplo da menor.",
+                        "Contei a troca nas duas coleções: uma perde e a outra ganha.",
+                        "Conferi que as duas terminam iguais."
                       ],
                       "explanation": "Na menor havia 3; na maior, 9. Se a menor é x, 3x−3=x+3, então x=3."
                     },
@@ -1322,9 +1322,9 @@
                     "solution": {
                       "sampleResponse": "Nas posições 56 e 59. O bloco tem comprimento três; posições com diferença múltipla de três têm o mesmo símbolo.",
                       "rubric": [
-                        "Usa o período declarado.",
-                        "Identifica as duas posições.",
-                        "Justifica pela diferença ou pelos restos."
+                        "Disse que o bloco tem três símbolos.",
+                        "Encontrei as duas posições com o mesmo símbolo.",
+                        "Expliquei que o símbolo volta de 3 em 3 posições."
                       ],
                       "explanation": "Nas posições 56 e 59. O bloco tem comprimento três; posições com diferença múltipla de três têm o mesmo símbolo."
                     },
@@ -1475,9 +1475,9 @@
                     "solution": {
                       "sampleResponse": "Nas posições 57 e 60. O bloco tem comprimento três; posições com diferença múltipla de três têm o mesmo símbolo.",
                       "rubric": [
-                        "Usa o período declarado.",
-                        "Identifica as duas posições.",
-                        "Justifica pela diferença ou pelos restos."
+                        "Disse que o bloco tem três símbolos.",
+                        "Encontrei as duas posições com o mesmo símbolo.",
+                        "Expliquei que o símbolo volta de 3 em 3 posições."
                       ],
                       "explanation": "Nas posições 57 e 60. O bloco tem comprimento três; posições com diferença múltipla de três têm o mesmo símbolo."
                     },
@@ -1628,9 +1628,9 @@
                     "solution": {
                       "sampleResponse": "Nas posições 58 e 61. O bloco tem comprimento três; posições com diferença múltipla de três têm o mesmo símbolo.",
                       "rubric": [
-                        "Usa o período declarado.",
-                        "Identifica as duas posições.",
-                        "Justifica pela diferença ou pelos restos."
+                        "Disse que o bloco tem três símbolos.",
+                        "Encontrei as duas posições com o mesmo símbolo.",
+                        "Expliquei que o símbolo volta de 3 em 3 posições."
                       ],
                       "explanation": "Nas posições 58 e 61. O bloco tem comprimento três; posições com diferença múltipla de três têm o mesmo símbolo."
                     },
@@ -1781,9 +1781,9 @@
                     "solution": {
                       "sampleResponse": "Nas posições 59 e 62. O bloco tem comprimento três; posições com diferença múltipla de três têm o mesmo símbolo.",
                       "rubric": [
-                        "Usa o período declarado.",
-                        "Identifica as duas posições.",
-                        "Justifica pela diferença ou pelos restos."
+                        "Disse que o bloco tem três símbolos.",
+                        "Encontrei as duas posições com o mesmo símbolo.",
+                        "Expliquei que o símbolo volta de 3 em 3 posições."
                       ],
                       "explanation": "Nas posições 59 e 62. O bloco tem comprimento três; posições com diferença múltipla de três têm o mesmo símbolo."
                     },
@@ -1934,9 +1934,9 @@
                     "solution": {
                       "sampleResponse": "Há 11: 5+7−1. A pessoa foi contada nas duas posições, então deve ser retirada uma contagem.",
                       "rubric": [
-                        "Interpreta as duas posições.",
-                        "Retira a dupla contagem.",
-                        "Confere com uma representação."
+                        "Disse o que cada posição conta.",
+                        "Expliquei que a pessoa foi contada duas vezes e tirei uma contagem.",
+                        "Conferi com quem está de cada lado dela."
                       ],
                       "explanation": "Há 11: 5+7−1. A pessoa foi contada nas duas posições, então deve ser retirada uma contagem."
                     },
@@ -2087,9 +2087,9 @@
                     "solution": {
                       "sampleResponse": "Passam 36 segundos. Entre 7 toques há 6 intervalos, cada um com 6 segundos.",
                       "rubric": [
-                        "Distingue toques e intervalos.",
-                        "Conta um intervalo a menos.",
-                        "Multiplica e informa a unidade."
+                        "Disse que toques e intervalos são coisas diferentes.",
+                        "Expliquei por que há um intervalo a menos que toques.",
+                        "Multipliquei os intervalos pelos segundos de cada um."
                       ],
                       "explanation": "Passam 36 segundos. Entre 7 toques há 6 intervalos, cada um com 6 segundos."
                     },
@@ -2240,9 +2240,9 @@
                     "solution": {
                       "sampleResponse": "Passam 21 segundos. Entre 8 toques há 7 intervalos, cada um com 3 segundos.",
                       "rubric": [
-                        "Distingue toques e intervalos.",
-                        "Conta um intervalo a menos.",
-                        "Multiplica e informa a unidade."
+                        "Disse que toques e intervalos são coisas diferentes.",
+                        "Expliquei por que há um intervalo a menos que toques.",
+                        "Multipliquei os intervalos pelos segundos de cada um."
                       ],
                       "explanation": "Passam 21 segundos. Entre 8 toques há 7 intervalos, cada um com 3 segundos."
                     },
@@ -2393,9 +2393,9 @@
                     "solution": {
                       "sampleResponse": "Passam 12 segundos. Entre 4 toques há 3 intervalos, cada um com 4 segundos.",
                       "rubric": [
-                        "Distingue toques e intervalos.",
-                        "Conta um intervalo a menos.",
-                        "Multiplica e informa a unidade."
+                        "Disse que toques e intervalos são coisas diferentes.",
+                        "Expliquei por que há um intervalo a menos que toques.",
+                        "Multipliquei os intervalos pelos segundos de cada um."
                       ],
                       "explanation": "Passam 12 segundos. Entre 4 toques há 3 intervalos, cada um com 4 segundos."
                     },
@@ -2546,9 +2546,9 @@
                     "solution": {
                       "sampleResponse": "Passam 20 segundos. Entre 5 toques há 4 intervalos, cada um com 5 segundos.",
                       "rubric": [
-                        "Distingue toques e intervalos.",
-                        "Conta um intervalo a menos.",
-                        "Multiplica e informa a unidade."
+                        "Disse que toques e intervalos são coisas diferentes.",
+                        "Expliquei por que há um intervalo a menos que toques.",
+                        "Multipliquei os intervalos pelos segundos de cada um."
                       ],
                       "explanation": "Passam 20 segundos. Entre 5 toques há 4 intervalos, cada um com 5 segundos."
                     },
@@ -2699,9 +2699,9 @@
                     "solution": {
                       "sampleResponse": "Sim: 12×10=120 cm e 8×15=120 cm. A quantidade de unidades depende do tamanho da unidade.",
                       "rubric": [
-                        "Converte ambas para a mesma unidade.",
-                        "Confere os dois produtos.",
-                        "Explica a diferença nas contagens."
+                        "Passei as duas medidas para centímetros.",
+                        "Conferi as duas multiplicações.",
+                        "Expliquei que a peça maior cabe menos vezes na mesma mesa."
                       ],
                       "explanation": "Sim: 12×10=120 cm e 8×15=120 cm. A quantidade de unidades depende do tamanho da unidade."
                     },
@@ -2839,7 +2839,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Forme códigos de duas letras distintas usando 7 letras. Trocar a ordem muda o código. Depois explique como a resposta muda se a ordem deixar de importar.",
+                    "prompt": "Forme códigos de duas letras distintas usando 7 letras. Trocar a ordem muda o código. Quantos códigos existem? Depois explique como a resposta muda se a ordem deixar de importar.",
                     "hints": [
                       "Defina o que distingue dois resultados e organize os casos sem repetição.",
                       "Explique por que a ideia funciona para todos os casos permitidos."
@@ -2852,9 +2852,9 @@
                     "solution": {
                       "sampleResponse": "Com ordem: 42. Sem ordem: 21. Cada par não ordenado aparece em duas ordens, e as letras são distintas.",
                       "rubric": [
-                        "Distingue com e sem ordem.",
-                        "Conta sem repetição.",
-                        "Justifica a divisão por dois."
+                        "Disse que, com ordem, AB e BA são códigos diferentes.",
+                        "Expliquei por que a segunda letra tem uma opção a menos.",
+                        "Expliquei por que, sem ordem, divido por dois."
                       ],
                       "explanation": "Com ordem: 42. Sem ordem: 21. Cada par não ordenado aparece em duas ordens, e as letras são distintas."
                     },
@@ -2992,7 +2992,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Forme códigos de duas letras distintas usando 8 letras. Trocar a ordem muda o código. Depois explique como a resposta muda se a ordem deixar de importar.",
+                    "prompt": "Forme códigos de duas letras distintas usando 8 letras. Trocar a ordem muda o código. Quantos códigos existem? Depois explique como a resposta muda se a ordem deixar de importar.",
                     "hints": [
                       "Defina o que distingue dois resultados e organize os casos sem repetição.",
                       "Explique por que a ideia funciona para todos os casos permitidos."
@@ -3005,9 +3005,9 @@
                     "solution": {
                       "sampleResponse": "Com ordem: 56. Sem ordem: 28. Cada par não ordenado aparece em duas ordens, e as letras são distintas.",
                       "rubric": [
-                        "Distingue com e sem ordem.",
-                        "Conta sem repetição.",
-                        "Justifica a divisão por dois."
+                        "Disse que, com ordem, AB e BA são códigos diferentes.",
+                        "Expliquei por que a segunda letra tem uma opção a menos.",
+                        "Expliquei por que, sem ordem, divido por dois."
                       ],
                       "explanation": "Com ordem: 56. Sem ordem: 28. Cada par não ordenado aparece em duas ordens, e as letras são distintas."
                     },
@@ -3145,7 +3145,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Forme códigos de duas letras distintas usando 4 letras. Trocar a ordem muda o código. Depois explique como a resposta muda se a ordem deixar de importar.",
+                    "prompt": "Forme códigos de duas letras distintas usando 4 letras. Trocar a ordem muda o código. Quantos códigos existem? Depois explique como a resposta muda se a ordem deixar de importar.",
                     "hints": [
                       "Defina o que distingue dois resultados e organize os casos sem repetição.",
                       "Explique por que a ideia funciona para todos os casos permitidos."
@@ -3158,9 +3158,9 @@
                     "solution": {
                       "sampleResponse": "Com ordem: 12. Sem ordem: 6. Cada par não ordenado aparece em duas ordens, e as letras são distintas.",
                       "rubric": [
-                        "Distingue com e sem ordem.",
-                        "Conta sem repetição.",
-                        "Justifica a divisão por dois."
+                        "Disse que, com ordem, AB e BA são códigos diferentes.",
+                        "Expliquei por que a segunda letra tem uma opção a menos.",
+                        "Expliquei por que, sem ordem, divido por dois."
                       ],
                       "explanation": "Com ordem: 12. Sem ordem: 6. Cada par não ordenado aparece em duas ordens, e as letras são distintas."
                     },
@@ -3298,7 +3298,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Forme códigos de duas letras distintas usando 5 letras. Trocar a ordem muda o código. Depois explique como a resposta muda se a ordem deixar de importar.",
+                    "prompt": "Forme códigos de duas letras distintas usando 5 letras. Trocar a ordem muda o código. Quantos códigos existem? Depois explique como a resposta muda se a ordem deixar de importar.",
                     "hints": [
                       "Defina o que distingue dois resultados e organize os casos sem repetição.",
                       "Explique por que a ideia funciona para todos os casos permitidos."
@@ -3311,9 +3311,9 @@
                     "solution": {
                       "sampleResponse": "Com ordem: 20. Sem ordem: 10. Cada par não ordenado aparece em duas ordens, e as letras são distintas.",
                       "rubric": [
-                        "Distingue com e sem ordem.",
-                        "Conta sem repetição.",
-                        "Justifica a divisão por dois."
+                        "Disse que, com ordem, AB e BA são códigos diferentes.",
+                        "Expliquei por que a segunda letra tem uma opção a menos.",
+                        "Expliquei por que, sem ordem, divido por dois."
                       ],
                       "explanation": "Com ordem: 20. Sem ordem: 10. Cada par não ordenado aparece em duas ordens, e as letras são distintas."
                     },
@@ -3464,9 +3464,9 @@
                     "solution": {
                       "sampleResponse": "Passam 6: C(3,1) até o ponto e duas ordens depois. Totais C(5,2)=10. Evitam 4.",
                       "rubric": [
-                        "Divide o caminho no ponto obrigatório.",
-                        "Combina as duas partes sem repetição.",
-                        "Usa o complementar para evitar o ponto."
+                        "Separei o caminho em dois trechos, antes e depois do ponto.",
+                        "Expliquei por que multiplico os caminhos dos dois trechos.",
+                        "Tirei do total os caminhos que passam pelo ponto."
                       ],
                       "explanation": "Passam 6: C(3,1) até o ponto e duas ordens depois. Totais C(5,2)=10. Evitam 4."
                     },
@@ -3617,9 +3617,9 @@
                     "solution": {
                       "sampleResponse": "Passam 8: C(4,1) até o ponto e duas ordens depois. Totais C(6,2)=15. Evitam 7.",
                       "rubric": [
-                        "Divide o caminho no ponto obrigatório.",
-                        "Combina as duas partes sem repetição.",
-                        "Usa o complementar para evitar o ponto."
+                        "Separei o caminho em dois trechos, antes e depois do ponto.",
+                        "Expliquei por que multiplico os caminhos dos dois trechos.",
+                        "Tirei do total os caminhos que passam pelo ponto."
                       ],
                       "explanation": "Passam 8: C(4,1) até o ponto e duas ordens depois. Totais C(6,2)=15. Evitam 7."
                     },
@@ -3770,9 +3770,9 @@
                     "solution": {
                       "sampleResponse": "Passam 4: C(2,1) até o ponto e duas ordens depois. Totais C(4,2)=6. Evitam 2.",
                       "rubric": [
-                        "Divide o caminho no ponto obrigatório.",
-                        "Combina as duas partes sem repetição.",
-                        "Usa o complementar para evitar o ponto."
+                        "Separei o caminho em dois trechos, antes e depois do ponto.",
+                        "Expliquei por que multiplico os caminhos dos dois trechos.",
+                        "Tirei do total os caminhos que passam pelo ponto."
                       ],
                       "explanation": "Passam 4: C(2,1) até o ponto e duas ordens depois. Totais C(4,2)=6. Evitam 2."
                     },
@@ -3923,9 +3923,9 @@
                     "solution": {
                       "sampleResponse": "Não. Use uma seta para a direita, giro horário de 90° e espelho vertical. Girar e refletir deixa seta para baixo; refletir e girar deixa seta para cima.",
                       "rubric": [
-                        "Especifica giro e eixo.",
-                        "Acompanha a mesma peça.",
-                        "Mostra resultados diferentes."
+                        "Disse para que lado girei e qual espelho usei.",
+                        "Acompanhei a mesma marca nas duas ordens.",
+                        "Mostrei que os dois resultados são diferentes."
                       ],
                       "explanation": "Não. Use uma seta para a direita, giro horário de 90° e espelho vertical. Girar e refletir deixa seta para baixo; refletir e girar deixa seta para cima."
                     },
@@ -4076,9 +4076,9 @@
                     "solution": {
                       "sampleResponse": "Não. Quatro colunas de altura 2 usam oito cubos. Duas colunas de altura 2 em cantos diagonais e as outras vazias usam quatro e produzem as mesmas alturas máximas em cada vista.",
                       "rubric": [
-                        "Constrói duas montagens sem cubos suspensos.",
-                        "Confere as duas projeções.",
-                        "Distingue informação de vista e contagem total."
+                        "Descrevi duas montagens sem cubos suspensos.",
+                        "Conferi a vista de frente e a de lado nas duas.",
+                        "Expliquei que uma vista não conta todos os cubos."
                       ],
                       "explanation": "Não. Quatro colunas de altura 2 usam oito cubos. Duas colunas de altura 2 em cantos diagonais e as outras vazias usam quatro e produzem as mesmas alturas máximas em cada vista."
                     },
@@ -4229,9 +4229,9 @@
                     "solution": {
                       "sampleResponse": "Negação: existe ao menos um cartão triangular que não é listrado. Isso permite outros triângulos listrados; nenhum excluiria todos.",
                       "rubric": [
-                        "Troca todo por existe um contraexemplo.",
-                        "Nega a propriedade corretamente.",
-                        "Distingue um contraexemplo da exclusão de todos."
+                        "Neguei a frase dizendo que existe um triangular sem listras.",
+                        "Não troquei “nem todo” por “nenhum”.",
+                        "Expliquei que um só exemplo é bem menos do que excluir todos."
                       ],
                       "explanation": "Negação: existe ao menos um cartão triangular que não é listrado. Isso permite outros triângulos listrados; nenhum excluiria todos."
                     },
@@ -4380,13 +4380,13 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Média inicial=8.0; final=32.25. Mediana inicial=7; final=9.5. A média muda 24,25; a mediana muda 2,5. O valor extremo pesa mais na média.",
+                      "sampleResponse": "A média era 8 e passou a 32,25. A mediana era 7 e passou a 9,5. A média mudou 24,25, e a mediana mudou 2,5. A medida muito grande puxa mais a média.",
                       "rubric": [
-                        "Calcula os centros antes e depois.",
-                        "Compara mudanças absolutas.",
-                        "Relaciona o efeito ao valor extremo."
+                        "Calculei a média e a mediana antes e depois.",
+                        "Comparei quanto cada uma mudou.",
+                        "Expliquei que a medida muito grande puxa mais a média."
                       ],
-                      "explanation": "Média inicial=8.0; final=32.25. Mediana inicial=7; final=9.5. A média muda 24,25; a mediana muda 2,5. O valor extremo pesa mais na média."
+                      "explanation": "A média era 8 e passou a 32,25. A mediana era 7 e passou a 9,5. A média mudou 24,25, e a mediana mudou 2,5. A medida muito grande puxa mais a média."
                     },
                     "representationTools": "math-board"
                   }
@@ -4533,13 +4533,13 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Média inicial=9.0; final=33.25. Mediana inicial=8; final=10.5. A média muda 24,25; a mediana muda 2,5. O valor extremo pesa mais na média.",
+                      "sampleResponse": "A média era 9 e passou a 33,25. A mediana era 8 e passou a 10,5. A média mudou 24,25, e a mediana mudou 2,5. A medida muito grande puxa mais a média.",
                       "rubric": [
-                        "Calcula os centros antes e depois.",
-                        "Compara mudanças absolutas.",
-                        "Relaciona o efeito ao valor extremo."
+                        "Calculei a média e a mediana antes e depois.",
+                        "Comparei quanto cada uma mudou.",
+                        "Expliquei que a medida muito grande puxa mais a média."
                       ],
-                      "explanation": "Média inicial=9.0; final=33.25. Mediana inicial=8; final=10.5. A média muda 24,25; a mediana muda 2,5. O valor extremo pesa mais na média."
+                      "explanation": "A média era 9 e passou a 33,25. A mediana era 8 e passou a 10,5. A média mudou 24,25, e a mediana mudou 2,5. A medida muito grande puxa mais a média."
                     },
                     "representationTools": "math-board"
                   }
@@ -4686,13 +4686,13 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Média inicial=5.0; final=29.25. Mediana inicial=4; final=6.5. A média muda 24,25; a mediana muda 2,5. O valor extremo pesa mais na média.",
+                      "sampleResponse": "A média era 5 e passou a 29,25. A mediana era 4 e passou a 6,5. A média mudou 24,25, e a mediana mudou 2,5. A medida muito grande puxa mais a média.",
                       "rubric": [
-                        "Calcula os centros antes e depois.",
-                        "Compara mudanças absolutas.",
-                        "Relaciona o efeito ao valor extremo."
+                        "Calculei a média e a mediana antes e depois.",
+                        "Comparei quanto cada uma mudou.",
+                        "Expliquei que a medida muito grande puxa mais a média."
                       ],
-                      "explanation": "Média inicial=5.0; final=29.25. Mediana inicial=4; final=6.5. A média muda 24,25; a mediana muda 2,5. O valor extremo pesa mais na média."
+                      "explanation": "A média era 5 e passou a 29,25. A mediana era 4 e passou a 6,5. A média mudou 24,25, e a mediana mudou 2,5. A medida muito grande puxa mais a média."
                     },
                     "representationTools": "math-board"
                   }
@@ -4839,13 +4839,13 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Média inicial=6.0; final=30.25. Mediana inicial=5; final=7.5. A média muda 24,25; a mediana muda 2,5. O valor extremo pesa mais na média.",
+                      "sampleResponse": "A média era 6 e passou a 30,25. A mediana era 5 e passou a 7,5. A média mudou 24,25, e a mediana mudou 2,5. A medida muito grande puxa mais a média.",
                       "rubric": [
-                        "Calcula os centros antes e depois.",
-                        "Compara mudanças absolutas.",
-                        "Relaciona o efeito ao valor extremo."
+                        "Calculei a média e a mediana antes e depois.",
+                        "Comparei quanto cada uma mudou.",
+                        "Expliquei que a medida muito grande puxa mais a média."
                       ],
-                      "explanation": "Média inicial=6.0; final=30.25. Mediana inicial=5; final=7.5. A média muda 24,25; a mediana muda 2,5. O valor extremo pesa mais na média."
+                      "explanation": "A média era 6 e passou a 30,25. A mediana era 5 e passou a 7,5. A média mudou 24,25, e a mediana mudou 2,5. A medida muito grande puxa mais a média."
                     },
                     "representationTools": "math-board"
                   }
@@ -4994,9 +4994,9 @@
                     "solution": {
                       "sampleResponse": "Não. O resto ainda contém um grupo completo do tamanho do divisor. Aumente o quociente em um e transforme o resto em zero.",
                       "rubric": [
-                        "Relaciona resto e divisor.",
-                        "Corrige o quociente.",
-                        "Confere a identidade da divisão."
+                        "Disse que o resto precisa ser menor que o divisor.",
+                        "Aumentei o quociente em 1 e refiz o resto.",
+                        "Conferi que o total não mudou."
                       ],
                       "explanation": "Não. O resto ainda contém um grupo completo do tamanho do divisor. Aumente o quociente em um e transforme o resto em zero."
                     },
@@ -5147,9 +5147,9 @@
                     "solution": {
                       "sampleResponse": "Não. O resto ainda contém um grupo completo do tamanho do divisor. Aumente o quociente em um e transforme o resto em zero.",
                       "rubric": [
-                        "Relaciona resto e divisor.",
-                        "Corrige o quociente.",
-                        "Confere a identidade da divisão."
+                        "Disse que o resto precisa ser menor que o divisor.",
+                        "Aumentei o quociente em 1 e refiz o resto.",
+                        "Conferi que o total não mudou."
                       ],
                       "explanation": "Não. O resto ainda contém um grupo completo do tamanho do divisor. Aumente o quociente em um e transforme o resto em zero."
                     },
@@ -5300,9 +5300,9 @@
                     "solution": {
                       "sampleResponse": "Não. O resto ainda contém um grupo completo do tamanho do divisor. Aumente o quociente em um e transforme o resto em zero.",
                       "rubric": [
-                        "Relaciona resto e divisor.",
-                        "Corrige o quociente.",
-                        "Confere a identidade da divisão."
+                        "Disse que o resto precisa ser menor que o divisor.",
+                        "Aumentei o quociente em 1 e refiz o resto.",
+                        "Conferi que o total não mudou."
                       ],
                       "explanation": "Não. O resto ainda contém um grupo completo do tamanho do divisor. Aumente o quociente em um e transforme o resto em zero."
                     },

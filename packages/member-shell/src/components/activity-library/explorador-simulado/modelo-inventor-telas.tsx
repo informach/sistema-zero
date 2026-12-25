@@ -283,7 +283,8 @@ export function conferiuESupos(
 
 /**
  * O "Vale treinar" do resultado: "3. Porcentagem · jogo 04", até `limite`, e "e mais N: veja na
- * correção"; acertou todas: "Nada. Você acertou todas!". O item c (o adulto confere) não entra.
+ * correção"; acertou todas: "Nada. Você acertou todas!". O item c (o adulto confere) não entra: com ele na
+ * prova, a frase fala só das que a tela confere.
  */
 export function valeTreinarNoInventor(
   simulado: Simulado,
@@ -302,7 +303,10 @@ export function valeTreinarNoInventor(
     const jogo = jogoDaAulaDoInventor(c?.aula)
     return [`${rotulo}. ${tema}${jogo ? ` · jogo ${nn(jogo)}` : ''}`]
   })
-  if (!erradas.length) return ['Nada. Você acertou todas!']
+  if (!erradas.length)
+    return simulado.questoes.some((questao) => questao.tipo === 'explicacao')
+      ? ['Nada nos itens que a tela confere.']
+      : ['Nada. Você acertou todas!']
   const mais = erradas.length - limite
   return [...erradas.slice(0, limite), ...(mais > 0 ? [`e mais ${mais}: veja na correção`] : [])]
 }

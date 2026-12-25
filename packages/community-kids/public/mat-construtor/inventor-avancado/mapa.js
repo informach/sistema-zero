@@ -94,17 +94,17 @@ const data = [
       i: 0,
       j: 8,
       kind: 'ordering',
-      q: 'Organize uma verificação de resposta para esta ideia: organize uma contagem por casos.',
+      q: 'Dedé diz: com 3 pontes, 4 trilhas e 2 saídas, há 9 caminhos. Ponha em ordem os passos para conferir.',
       o: [],
-      hint: 'Coloque a representação antes do cálculo e a conferência depois dele.',
+      hint: 'Quantos caminhos saem de uma ponte só? Esse passo vem antes das 3 pontes.',
       lab: null,
       label: null,
       transfer: false,
       order: [
-        { id: 'solve', label: 'Recalcular e testar um limite ou caso simples' },
-        { id: 'verify', label: 'Comparar com a resposta e corrigir a etapa divergente' },
-        { id: 'understand', label: 'Retomar a pergunta e a unidade esperada' },
-        { id: 'represent', label: 'Refazer a representação ou relação usada' },
+        { id: 'solve', label: 'Faço o mesmo com as 3 pontes: 3 × 8 = 24' },
+        { id: 'understand', label: 'Leio de novo: é uma ponte, uma trilha e uma saída' },
+        { id: 'verify', label: 'Comparo: 9 está errado. Dedé somou em vez de multiplicar' },
+        { id: 'represent', label: 'Conto só a ponte 1: 4 trilhas com 2 saídas dão 8' },
       ],
     },
     {
@@ -269,19 +269,13 @@ const data = [
     {
       i: 1,
       j: 8,
-      kind: 'ordering',
-      q: 'Organize a comparação de dois caminhos de solução para esta ideia: organize uma contagem por casos.',
-      o: [],
-      hint: 'Coloque a representação antes do cálculo e a conferência depois dele.',
+      kind: 'choice',
+      q: 'Um código tem 1 letra (A, B ou C) e 1 número (1, 2, 3 ou 4). Debinha fez 3 × 4 e achou 12. Dedé fez 3 + 4 e achou 7. Quantos códigos existem?',
+      o: ['7', '12', '24'],
+      hint: 'Faça o mesmo com as letras B e C. Quantos grupos iguais você tem?',
       lab: null,
       label: null,
       transfer: false,
-      order: [
-        { id: 'verify', label: 'Escolher uma conclusão e justificar o critério' },
-        { id: 'understand', label: 'Descrever duas estratégias possíveis' },
-        { id: 'represent', label: 'Executar ambas com os mesmos dados' },
-        { id: 'solve', label: 'Comparar hipóteses, etapas e resultados' },
-      ],
     },
     {
       i: 1,
@@ -903,17 +897,17 @@ const data = [
       i: 5,
       j: 8,
       kind: 'ordering',
-      q: 'Organize uma verificação de resposta para esta ideia: organize uma prova de garantia pelo pior caso.',
+      q: 'Uma gaveta tem meias de 4 cores. Debinha diz: preciso tirar 8 para garantir um par da mesma cor. Ponha em ordem os passos para conferir.',
       o: [],
-      hint: 'Coloque a representação antes do cálculo e a conferência depois dele.',
+      hint: 'A meia que repete uma cor vem depois de qual situação?',
       lab: null,
       label: null,
       transfer: false,
       order: [
-        { id: 'solve', label: 'Recalcular e testar um limite ou caso simples' },
-        { id: 'verify', label: 'Comparar com a resposta e corrigir a etapa divergente' },
-        { id: 'understand', label: 'Retomar a pergunta e a unidade esperada' },
-        { id: 'represent', label: 'Refazer a representação ou relação usada' },
+        { id: 'verify', label: 'Comparo: 8 é mais do que precisa. Bastam 5' },
+        { id: 'solve', label: 'Tiro mais uma: 4 + 1 = 5. Ela repete alguma cor' },
+        { id: 'understand', label: 'Leio de novo: quero o menor número que garante um par' },
+        { id: 'represent', label: 'Penso no pior caso: saem 4 meias, uma de cada cor' },
       ],
     },
     {
@@ -1056,19 +1050,13 @@ const data = [
     {
       i: 6,
       j: 8,
-      kind: 'ordering',
-      q: 'Organize a comparação de dois caminhos de solução para esta ideia: organize uma prova de garantia pelo pior caso.',
-      o: [],
-      hint: 'Coloque a representação antes do cálculo e a conferência depois dele.',
+      kind: 'choice',
+      q: 'Uma gaveta tem meias de 3 cores. Qual é o menor número de meias que garante um par da mesma cor?',
+      o: ['3', '4', '6', '2'],
+      hint: 'Quantas meias de cores diferentes podem sair antes de uma cor se repetir?',
       lab: null,
       label: null,
       transfer: false,
-      order: [
-        { id: 'verify', label: 'Escolher uma conclusão e justificar o critério' },
-        { id: 'understand', label: 'Descrever duas estratégias possíveis' },
-        { id: 'represent', label: 'Executar ambas com os mesmos dados' },
-        { id: 'solve', label: 'Comparar hipóteses, etapas e resultados' },
-      ],
     },
     {
       i: 6,
@@ -1432,17 +1420,20 @@ const data = [
       i: 15,
       j: 8,
       kind: 'ordering',
-      q: 'Organize uma verificação de resposta para esta ideia: organize a resolução de um problema de pistas.',
+      q: 'Três caixas estão em fila: vermelha, azul e verde. A azul não está na ponta. A verde está logo depois da azul. Dedé diz: a vermelha está no meio. Ponha em ordem os passos para conferir.',
       o: [],
-      hint: 'Coloque a representação antes do cálculo e a conferência depois dele.',
+      hint: 'Para achar o lugar da verde, você precisa saber onde está a azul.',
       lab: null,
       label: null,
       transfer: false,
       order: [
-        { id: 'solve', label: 'Recalcular e testar um limite ou caso simples' },
-        { id: 'verify', label: 'Comparar com a resposta e corrigir a etapa divergente' },
-        { id: 'understand', label: 'Retomar a pergunta e a unidade esperada' },
-        { id: 'represent', label: 'Refazer a representação ou relação usada' },
+        { id: 'solve', label: 'Com a azul no meio, uso a segunda: a verde fica no lugar 3' },
+        {
+          id: 'verify',
+          label: 'Sobra o lugar 1 para a vermelha. Dedé errou: ela não está no meio',
+        },
+        { id: 'represent', label: 'Uso a primeira pista: a azul só pode ficar no meio' },
+        { id: 'understand', label: 'Leio de novo as duas pistas e a resposta de Dedé' },
       ],
     },
     {
@@ -1565,19 +1556,13 @@ const data = [
     {
       i: 16,
       j: 8,
-      kind: 'ordering',
-      q: 'Organize a comparação de dois caminhos de solução para esta ideia: organize a resolução de um problema de pistas.',
-      o: [],
-      hint: 'Coloque a representação antes do cálculo e a conferência depois dele.',
+      kind: 'choice',
+      q: 'Debinha, Dedé e Zappy estão em fila, da esquerda para a direita. Zappy não está na ponta. Debinha está à esquerda de Zappy. Quem está no lugar 3?',
+      o: ['Debinha', 'Dedé', 'Zappy'],
+      hint: 'Com Zappy no lugar certo, use a pista de Debinha.',
       lab: null,
       label: null,
       transfer: false,
-      order: [
-        { id: 'verify', label: 'Escolher uma conclusão e justificar o critério' },
-        { id: 'understand', label: 'Descrever duas estratégias possíveis' },
-        { id: 'represent', label: 'Executar ambas com os mesmos dados' },
-        { id: 'solve', label: 'Comparar hipóteses, etapas e resultados' },
-      ],
     },
     {
       i: 16,
@@ -1893,17 +1878,17 @@ const data = [
       i: 20,
       j: 8,
       kind: 'ordering',
-      q: 'Organize uma verificação de resposta para esta ideia: organize uma análise de possibilidade usando paridade.',
+      q: 'Debinha diz: somei 3 números ímpares e deu 14. Ponha em ordem os passos para conferir.',
       o: [],
-      hint: 'Coloque a representação antes do cálculo e a conferência depois dele.',
+      hint: 'Para comparar com 14, você precisa saber se a soma dos três é par ou ímpar.',
       lab: null,
       label: null,
       transfer: false,
       order: [
-        { id: 'solve', label: 'Recalcular e testar um limite ou caso simples' },
-        { id: 'verify', label: 'Comparar com a resposta e corrigir a etapa divergente' },
-        { id: 'understand', label: 'Retomar a pergunta e a unidade esperada' },
-        { id: 'represent', label: 'Refazer a representação ou relação usada' },
+        { id: 'represent', label: 'Somo dois deles: ímpar mais ímpar dá par' },
+        { id: 'verify', label: 'Comparo: 14 é par. Debinha errou alguma conta' },
+        { id: 'understand', label: 'Leio de novo: são 3 números, todos ímpares' },
+        { id: 'solve', label: 'Junto o terceiro: par mais ímpar dá ímpar' },
       ],
     },
     {
@@ -2014,19 +1999,17 @@ const data = [
     {
       i: 21,
       j: 8,
-      kind: 'ordering',
-      q: 'Organize a comparação de dois caminhos de solução para esta ideia: organize uma análise de possibilidade usando paridade.',
-      o: [],
-      hint: 'Coloque a representação antes do cálculo e a conferência depois dele.',
+      kind: 'choice',
+      q: 'Debinha quer somar 5 números ímpares e chegar a 20. Ela testou 1 + 3 + 5 + 7 + 9 e achou 25. Dedé juntou os ímpares em pares. O que é certo dizer?',
+      o: [
+        'Dá para chegar a 20 trocando os números',
+        'Nunca dá 20, porque a soma é sempre ímpar',
+        'Só os números de Debinha não chegam a 20',
+      ],
+      hint: 'Com 5 ímpares, quantos pares você forma? Sobra algum?',
       lab: null,
       label: null,
       transfer: false,
-      order: [
-        { id: 'verify', label: 'Escolher uma conclusão e justificar o critério' },
-        { id: 'understand', label: 'Descrever duas estratégias possíveis' },
-        { id: 'represent', label: 'Executar ambas com os mesmos dados' },
-        { id: 'solve', label: 'Comparar hipóteses, etapas e resultados' },
-      ],
     },
     {
       i: 21,
@@ -2142,7 +2125,7 @@ const data = [
         'Relacionar cada representação com a regra declarada.',
         'Distinguir uma previsão apoiada na regra de uma prova de que ela é a única possível.',
       ],
-      q: 'As regras A e B coincidem nas três primeiras posições. Onde elas começam a divergir? Calcule B na posição 6.',
+      q: 'As regras A e B dão os mesmos números nas posições 1, 2 e 3. Depois, a B muda. Qual é o valor da regra B na posição 6?',
       o: [],
       hint: 'Você pode escrever decimal com vírgula ou uma fração, como 1/2.',
       lab: {
@@ -2169,7 +2152,7 @@ const data = [
         'Relacionar cada representação com a regra declarada.',
         'Distinguir uma previsão apoiada na regra de uma prova de que ela é a única possível.',
       ],
-      q: 'As regras A e B coincidem nas três primeiras posições. Onde elas começam a divergir? Calcule B na posição 7.',
+      q: 'As regras A e B dão os mesmos números nas posições 1, 2 e 3. Depois, a B muda. Qual é o valor da regra B na posição 7?',
       o: [],
       hint: 'Você pode escrever decimal com vírgula ou uma fração, como 1/2.',
       lab: {
@@ -2402,19 +2385,13 @@ const data = [
     {
       i: 2,
       j: 8,
-      kind: 'ordering',
-      q: 'Organize a comparação de dois caminhos de solução para esta ideia: organize um método para calcular uma fração de uma quantidade.',
-      o: [],
-      hint: 'Coloque a representação antes do cálculo e a conferência depois dele.',
+      kind: 'choice',
+      q: 'Quanto é 3/4 de 20? Debinha fez 20 ÷ 4 e depois × 3. Dedé fez 20 × 3 e depois ÷ 4. Quem chegou à resposta certa?',
+      o: ['Só Debinha', 'Só Dedé', 'Os dois', 'Nenhum dos dois'],
+      hint: 'Pinte 3 das 4 partes. Quanto valem juntas?',
       lab: null,
       label: null,
       transfer: false,
-      order: [
-        { id: 'verify', label: 'Escolher uma conclusão e justificar o critério' },
-        { id: 'understand', label: 'Descrever duas estratégias possíveis' },
-        { id: 'represent', label: 'Executar ambas com os mesmos dados' },
-        { id: 'solve', label: 'Comparar hipóteses, etapas e resultados' },
-      ],
     },
     {
       i: 2,
@@ -2490,7 +2467,7 @@ const data = [
         'A unidade e o fator usados combinam com a situação.',
         'A conclusão considera cada mudança na ordem indicada.',
       ],
-      q: 'A e B formam uma mistura. Compare multiplicar ambas as quantidades pelo mesmo fator com somar a mesma quantidade a ambas. Qual ação preserva a razão? Qual é a porcentagem de A na mistura original? Compare A:B com A:(A+B).',
+      q: 'Uma mistura tem suco (A) e água (B). Primeiro, toque no que mantém o mesmo sabor. Depois, escreva: que porcentagem da mistura original é suco?',
       o: [],
       hint: 'Use decimal ou fração. Se houver muitas casas, arredonde para 4 casas decimais.',
       lab: {
@@ -2519,7 +2496,7 @@ const data = [
         'A unidade e o fator usados combinam com a situação.',
         'A conclusão considera cada mudança na ordem indicada.',
       ],
-      q: 'A e B formam uma mistura. Compare multiplicar ambas as quantidades pelo mesmo fator com somar a mesma quantidade a ambas. Qual ação preserva a razão? Qual é a porcentagem de A na mistura original? Compare A:B com A:(A+B).',
+      q: 'Uma mistura tem suco (A) e água (B). Primeiro, toque no que mantém o mesmo sabor. Depois, escreva: que porcentagem da mistura original é suco?',
       o: [],
       hint: 'Use decimal ou fração. Se houver muitas casas, arredonde para 4 casas decimais.',
       lab: {
@@ -2542,16 +2519,10 @@ const data = [
     {
       i: 36,
       j: 0,
-      kind: 'justification',
-      rubric: [
-        'Atualiza a base em cada etapa.',
-        'Calcula ou representa as duas sobras.',
-        'Explica por que os fatores produzem a mesma proporção.',
-      ],
-      q: 'Duas pessoas usam uma coleção de 48 peças: A usa metade e depois um terço do restante. B usa um terço e depois metade do restante. Compare o que sobra e explique.',
+      kind: 'numeric',
+      q: 'Debinha e Dedé têm 48 peças cada um. Debinha usa metade e depois um terço do que sobrou. Dedé usa um terço e depois metade do que sobrou. Com quantas peças cada um fica?',
       o: [],
-      e: 'Ambas deixam 16. Os fatores de sobra são 1/2 e 2/3; em qualquer ordem, sobra (1/2)×(2/3)=1/3 do total.',
-      hint: 'Marque qual é o todo antes e depois de cada ação.',
+      hint: 'O um terço de Debinha é só do que sobrou, não das 48 peças.',
       lab: null,
       label: null,
       transfer: false,
@@ -2559,16 +2530,10 @@ const data = [
     {
       i: 37,
       j: 0,
-      kind: 'justification',
-      rubric: [
-        'Atualiza a base em cada etapa.',
-        'Calcula ou representa as duas sobras.',
-        'Explica por que os fatores produzem a mesma proporção.',
-      ],
-      q: 'Duas pessoas usam uma coleção de 60 peças: A usa metade e depois um terço do restante. B usa um terço e depois metade do restante. Compare o que sobra e explique.',
+      kind: 'numeric',
+      q: 'Debinha e Dedé têm 60 peças cada um. Debinha usa metade e depois um terço do que sobrou. Dedé usa um terço e depois metade do que sobrou. Com quantas peças cada um fica?',
       o: [],
-      e: 'Ambas deixam 20. Os fatores de sobra são 1/2 e 2/3; em qualquer ordem, sobra (1/2)×(2/3)=1/3 do total.',
-      hint: 'Marque qual é o todo antes e depois de cada ação.',
+      hint: 'O um terço de Debinha é só do que sobrou, não das 60 peças.',
       lab: null,
       label: null,
       transfer: false,
@@ -2576,16 +2541,10 @@ const data = [
     {
       i: 38,
       j: 0,
-      kind: 'justification',
-      rubric: [
-        'Atualiza a base em cada etapa.',
-        'Calcula ou representa as duas sobras.',
-        'Explica por que os fatores produzem a mesma proporção.',
-      ],
-      q: 'Duas pessoas usam uma coleção de 72 peças: A usa metade e depois um terço do restante. B usa um terço e depois metade do restante. Compare o que sobra e explique.',
+      kind: 'numeric',
+      q: 'Debinha e Dedé têm 72 peças cada um. Debinha usa metade e depois um terço do que sobrou. Dedé usa um terço e depois metade do que sobrou. Com quantas peças cada um fica?',
       o: [],
-      e: 'Ambas deixam 24. Os fatores de sobra são 1/2 e 2/3; em qualquer ordem, sobra (1/2)×(2/3)=1/3 do total.',
-      hint: 'Marque qual é o todo antes e depois de cada ação.',
+      hint: 'O um terço de Debinha é só do que sobrou, não das 72 peças.',
       lab: null,
       label: null,
       transfer: false,
@@ -2593,16 +2552,10 @@ const data = [
     {
       i: 39,
       j: 0,
-      kind: 'justification',
-      rubric: [
-        'Atualiza a base em cada etapa.',
-        'Calcula ou representa as duas sobras.',
-        'Explica por que os fatores produzem a mesma proporção.',
-      ],
-      q: 'Duas pessoas usam uma coleção de 24 peças: A usa metade e depois um terço do restante. B usa um terço e depois metade do restante. Compare o que sobra e explique.',
+      kind: 'numeric',
+      q: 'Debinha e Dedé têm 24 peças cada um. Debinha usa metade e depois um terço do que sobrou. Dedé usa um terço e depois metade do que sobrou. Com quantas peças cada um fica?',
       o: [],
-      e: 'Ambas deixam 8. Os fatores de sobra são 1/2 e 2/3; em qualquer ordem, sobra (1/2)×(2/3)=1/3 do total.',
-      hint: 'Marque qual é o todo antes e depois de cada ação.',
+      hint: 'O um terço de Debinha é só do que sobrou, não das 24 peças.',
       lab: null,
       label: null,
       transfer: false,
@@ -2681,16 +2634,10 @@ const data = [
     {
       i: 49,
       j: 0,
-      kind: 'justification',
-      rubric: [
-        'Traduz ausência de sobra em divisibilidade.',
-        'Calcula o MDC.',
-        'Justifica maximalidade.',
-      ],
-      q: 'Você tem tiras de 24 e 36 cm. Quer cortá-las em pedaços iguais do maior comprimento inteiro possível, sem sobra. Qual comprimento serve? Por que não pode ser maior?',
+      kind: 'numeric',
+      q: 'Uma tira mede 24 cm e a outra mede 36 cm. Você vai cortar as duas em pedaços iguais, sem sobra. Quantos centímetros tem o maior pedaço que serve para as duas tiras?',
       o: [],
-      e: '12 cm, o MDC. Um comprimento que serve deve dividir os dois; todo divisor comum é no máximo o MDC.',
-      hint: null,
+      hint: 'Teste um corte no quadro. Se der sem sobra nas duas tiras, tente um maior.',
       lab: null,
       label: null,
       transfer: false,
@@ -2698,16 +2645,10 @@ const data = [
     {
       i: 50,
       j: 0,
-      kind: 'justification',
-      rubric: [
-        'Traduz ausência de sobra em divisibilidade.',
-        'Calcula o MDC.',
-        'Justifica maximalidade.',
-      ],
-      q: 'Você tem tiras de 30 e 45 cm. Quer cortá-las em pedaços iguais do maior comprimento inteiro possível, sem sobra. Qual comprimento serve? Por que não pode ser maior?',
+      kind: 'numeric',
+      q: 'Uma tira mede 30 cm e a outra mede 45 cm. Você vai cortar as duas em pedaços iguais, sem sobra. Quantos centímetros tem o maior pedaço que serve para as duas tiras?',
       o: [],
-      e: '15 cm, o MDC. Um comprimento que serve deve dividir os dois; todo divisor comum é no máximo o MDC.',
-      hint: null,
+      hint: 'Teste um corte no quadro. Se der sem sobra nas duas tiras, tente um maior.',
       lab: null,
       label: null,
       transfer: false,
@@ -2715,16 +2656,10 @@ const data = [
     {
       i: 51,
       j: 0,
-      kind: 'justification',
-      rubric: [
-        'Traduz ausência de sobra em divisibilidade.',
-        'Calcula o MDC.',
-        'Justifica maximalidade.',
-      ],
-      q: 'Você tem tiras de 36 e 54 cm. Quer cortá-las em pedaços iguais do maior comprimento inteiro possível, sem sobra. Qual comprimento serve? Por que não pode ser maior?',
+      kind: 'numeric',
+      q: 'Uma tira mede 36 cm e a outra mede 54 cm. Você vai cortar as duas em pedaços iguais, sem sobra. Quantos centímetros tem o maior pedaço que serve para as duas tiras?',
       o: [],
-      e: '18 cm, o MDC. Um comprimento que serve deve dividir os dois; todo divisor comum é no máximo o MDC.',
-      hint: null,
+      hint: 'Teste um corte no quadro. Se der sem sobra nas duas tiras, tente um maior.',
       lab: null,
       label: null,
       transfer: false,
@@ -2732,16 +2667,10 @@ const data = [
     {
       i: 52,
       j: 0,
-      kind: 'justification',
-      rubric: [
-        'Traduz ausência de sobra em divisibilidade.',
-        'Calcula o MDC.',
-        'Justifica maximalidade.',
-      ],
-      q: 'Você tem tiras de 12 e 18 cm. Quer cortá-las em pedaços iguais do maior comprimento inteiro possível, sem sobra. Qual comprimento serve? Por que não pode ser maior?',
+      kind: 'numeric',
+      q: 'Uma tira mede 12 cm e a outra mede 18 cm. Você vai cortar as duas em pedaços iguais, sem sobra. Quantos centímetros tem o maior pedaço que serve para as duas tiras?',
       o: [],
-      e: '6 cm, o MDC. Um comprimento que serve deve dividir os dois; todo divisor comum é no máximo o MDC.',
-      hint: null,
+      hint: 'Teste um corte no quadro. Se der sem sobra nas duas tiras, tente um maior.',
       lab: null,
       label: null,
       transfer: false,
@@ -2983,16 +2912,10 @@ const data = [
     {
       i: 93,
       j: 0,
-      kind: 'justification',
-      rubric: [
-        'Representa a razão inicial.',
-        'Considera perda e ganho na transferência.',
-        'Confere os dois totais finais.',
-      ],
-      q: 'Uma coleção tem o triplo de outra. Ao transferir 4 peças da maior para a menor, elas ficam iguais. Quantas havia em cada uma? Justifique.',
+      kind: 'numeric',
+      q: 'Uma coleção tem o triplo de peças da outra. Se 4 peças passam da maior para a menor, as duas ficam iguais. Quantas peças havia na coleção menor?',
       o: [],
-      e: 'Na menor havia 4; na maior, 12. Se a menor é x, 3x−4=x+4, então x=4.',
-      hint: 'Mostre o que os dois lados representam e preserve a equivalência.',
+      hint: 'Quando 4 peças mudam de lado, a diferença entre as coleções cai quanto?',
       lab: null,
       label: null,
       transfer: false,
@@ -3000,16 +2923,10 @@ const data = [
     {
       i: 94,
       j: 0,
-      kind: 'justification',
-      rubric: [
-        'Representa a razão inicial.',
-        'Considera perda e ganho na transferência.',
-        'Confere os dois totais finais.',
-      ],
-      q: 'Uma coleção tem o triplo de outra. Ao transferir 5 peças da maior para a menor, elas ficam iguais. Quantas havia em cada uma? Justifique.',
+      kind: 'numeric',
+      q: 'Uma coleção tem o triplo de peças da outra. Se 5 peças passam da maior para a menor, as duas ficam iguais. Quantas peças havia na coleção menor?',
       o: [],
-      e: 'Na menor havia 5; na maior, 15. Se a menor é x, 3x−5=x+5, então x=5.',
-      hint: 'Mostre o que os dois lados representam e preserve a equivalência.',
+      hint: 'Quando 5 peças mudam de lado, a diferença entre as coleções cai quanto?',
       lab: null,
       label: null,
       transfer: false,
@@ -3017,16 +2934,10 @@ const data = [
     {
       i: 95,
       j: 0,
-      kind: 'justification',
-      rubric: [
-        'Representa a razão inicial.',
-        'Considera perda e ganho na transferência.',
-        'Confere os dois totais finais.',
-      ],
-      q: 'Uma coleção tem o triplo de outra. Ao transferir 6 peças da maior para a menor, elas ficam iguais. Quantas havia em cada uma? Justifique.',
+      kind: 'numeric',
+      q: 'Uma coleção tem o triplo de peças da outra. Se 6 peças passam da maior para a menor, as duas ficam iguais. Quantas peças havia na coleção menor?',
       o: [],
-      e: 'Na menor havia 6; na maior, 18. Se a menor é x, 3x−6=x+6, então x=6.',
-      hint: 'Mostre o que os dois lados representam e preserve a equivalência.',
+      hint: 'Quando 6 peças mudam de lado, a diferença entre as coleções cai quanto?',
       lab: null,
       label: null,
       transfer: false,
@@ -3034,16 +2945,10 @@ const data = [
     {
       i: 96,
       j: 0,
-      kind: 'justification',
-      rubric: [
-        'Representa a razão inicial.',
-        'Considera perda e ganho na transferência.',
-        'Confere os dois totais finais.',
-      ],
-      q: 'Uma coleção tem o triplo de outra. Ao transferir 2 peças da maior para a menor, elas ficam iguais. Quantas havia em cada uma? Justifique.',
+      kind: 'numeric',
+      q: 'Uma coleção tem o triplo de peças da outra. Se 2 peças passam da maior para a menor, as duas ficam iguais. Quantas peças havia na coleção menor?',
       o: [],
-      e: 'Na menor havia 2; na maior, 6. Se a menor é x, 3x−2=x+2, então x=2.',
-      hint: 'Mostre o que os dois lados representam e preserve a equivalência.',
+      hint: 'Quando 2 peças mudam de lado, a diferença entre as coleções cai quanto?',
       lab: null,
       label: null,
       transfer: false,
@@ -3102,16 +3007,10 @@ const data = [
     {
       i: 97,
       j: 0,
-      kind: 'justification',
-      rubric: [
-        'Interpreta as duas posições.',
-        'Retira a dupla contagem.',
-        'Confere com uma representação.',
-      ],
-      q: 'Uma pessoa é a quinta da esquerda e a sétima da direita na mesma fila. Quantas pessoas há? Explique por que não se somam simplesmente as duas posições.',
+      kind: 'numeric',
+      q: 'Na fila, Dedé é o quinto contando da esquerda e o sétimo contando da direita. Quantas pessoas há na fila?',
       o: [],
-      e: 'Há 11: 5+7−1. A pessoa foi contada nas duas posições, então deve ser retirada uma contagem.',
-      hint: null,
+      hint: 'Dedé entrou nas duas contagens. Quantas vezes deve entrar no total?',
       lab: null,
       label: null,
       transfer: false,
@@ -3290,16 +3189,10 @@ const data = [
     {
       i: 42,
       j: 0,
-      kind: 'justification',
-      rubric: [
-        'Mantém a área de 2a unidades.',
-        'Compara dois retângulos válidos.',
-        'Relaciona o perímetro às bordas externas.',
-      ],
-      q: 'Usando 8 quadradinhos em um retângulo de duas linhas, compare seu perímetro com o de uma fila com os mesmos quadradinhos. Qual é maior e por quê?',
+      kind: 'numeric',
+      q: 'Com 8 quadradinhos de lado 1 cm, dá para montar uma fila ou um retângulo de duas linhas. Quantos centímetros mede o contorno da fila?',
       o: [],
-      e: 'O retângulo 2×4 tem perímetro 12; a fila 1×8 tem perímetro 18. A fila tem mais bordas expostas.',
-      hint: 'Acompanhe somente o contorno externo; observe bordas compartilhadas.',
+      hint: 'Conte os lados de cima, os de baixo e as duas pontas.',
       lab: null,
       label: null,
       transfer: false,
@@ -3307,16 +3200,10 @@ const data = [
     {
       i: 43,
       j: 0,
-      kind: 'justification',
-      rubric: [
-        'Mantém a área de 2a unidades.',
-        'Compara dois retângulos válidos.',
-        'Relaciona o perímetro às bordas externas.',
-      ],
-      q: 'Usando 10 quadradinhos em um retângulo de duas linhas, compare seu perímetro com o de uma fila com os mesmos quadradinhos. Qual é maior e por quê?',
+      kind: 'numeric',
+      q: 'Com 10 quadradinhos de lado 1 cm, dá para montar uma fila ou um retângulo de duas linhas. Quantos centímetros mede o contorno da fila?',
       o: [],
-      e: 'O retângulo 2×5 tem perímetro 14; a fila 1×10 tem perímetro 22. A fila tem mais bordas expostas.',
-      hint: 'Acompanhe somente o contorno externo; observe bordas compartilhadas.',
+      hint: 'Conte os lados de cima, os de baixo e as duas pontas.',
       lab: null,
       label: null,
       transfer: false,
@@ -3324,16 +3211,10 @@ const data = [
     {
       i: 44,
       j: 0,
-      kind: 'justification',
-      rubric: [
-        'Mantém a área de 2a unidades.',
-        'Compara dois retângulos válidos.',
-        'Relaciona o perímetro às bordas externas.',
-      ],
-      q: 'Usando 12 quadradinhos em um retângulo de duas linhas, compare seu perímetro com o de uma fila com os mesmos quadradinhos. Qual é maior e por quê?',
+      kind: 'numeric',
+      q: 'Com 12 quadradinhos de lado 1 cm, dá para montar uma fila ou um retângulo de duas linhas. Quantos centímetros mede o contorno da fila?',
       o: [],
-      e: 'O retângulo 2×6 tem perímetro 16; a fila 1×12 tem perímetro 26. A fila tem mais bordas expostas.',
-      hint: 'Acompanhe somente o contorno externo; observe bordas compartilhadas.',
+      hint: 'Conte os lados de cima, os de baixo e as duas pontas.',
       lab: null,
       label: null,
       transfer: false,
@@ -3341,16 +3222,10 @@ const data = [
     {
       i: 45,
       j: 0,
-      kind: 'justification',
-      rubric: [
-        'Mantém a área de 2a unidades.',
-        'Compara dois retângulos válidos.',
-        'Relaciona o perímetro às bordas externas.',
-      ],
-      q: 'Usando 4 quadradinhos em um retângulo de duas linhas, compare seu perímetro com o de uma fila com os mesmos quadradinhos. Qual é maior e por quê?',
+      kind: 'numeric',
+      q: 'Com 4 quadradinhos de lado 1 cm, dá para montar uma fila ou um retângulo de duas linhas. Quantos centímetros mede o contorno da fila?',
       o: [],
-      e: 'O retângulo 2×2 tem perímetro 8; a fila 1×4 tem perímetro 10. A fila tem mais bordas expostas.',
-      hint: 'Acompanhe somente o contorno externo; observe bordas compartilhadas.',
+      hint: 'Conte os lados de cima, os de baixo e as duas pontas.',
       lab: null,
       label: null,
       transfer: false,
@@ -3485,17 +3360,17 @@ const data = [
       i: 24,
       j: 8,
       kind: 'ordering',
-      q: 'Organize uma verificação de resposta para esta ideia: organize a construção da imagem de um ponto por reflexão.',
+      q: 'O ponto (3, 2) foi refletido no eixo vertical. Dedé diz que a imagem é (3, −2). Ponha em ordem os passos para conferir.',
       o: [],
-      hint: 'Coloque a representação antes do cálculo e a conferência depois dele.',
+      hint: 'A imagem fica à mesma distância do espelho. Que passo mede essa distância?',
       lab: null,
       label: null,
       transfer: false,
       order: [
-        { id: 'solve', label: 'Recalcular e testar um limite ou caso simples' },
-        { id: 'verify', label: 'Comparar com a resposta e corrigir a etapa divergente' },
-        { id: 'understand', label: 'Retomar a pergunta e a unidade esperada' },
-        { id: 'represent', label: 'Refazer a representação ou relação usada' },
+        { id: 'verify', label: 'Comparo: (3, −2) está errado. Dedé usou o outro eixo' },
+        { id: 'represent', label: 'Meço: o ponto (3, 2) está 3 casas à direita do espelho' },
+        { id: 'understand', label: 'Leio de novo: o espelho é o eixo vertical' },
+        { id: 'solve', label: 'Ando 3 casas para o outro lado, na mesma altura: (−3, 2)' },
       ],
     },
     {
@@ -3825,17 +3700,17 @@ const data = [
       i: 22,
       j: 8,
       kind: 'ordering',
-      q: 'Organize o cálculo de uma probabilidade equiprovável.',
+      q: 'Ponha em ordem os passos para calcular uma chance.',
       o: [],
-      hint: 'Coloque a representação antes do cálculo e a conferência depois dele.',
+      hint: 'Antes de contar, você precisa saber o que pode sair.',
       lab: null,
       label: null,
       transfer: false,
       order: [
-        { id: 'represent', label: 'Verificar se os casos têm a mesma chance' },
-        { id: 'solve', label: 'Contar casos favoráveis e totais' },
-        { id: 'verify', label: 'Formar a razão e verificar se está entre zero e um' },
-        { id: 'understand', label: 'Definir o experimento e os resultados possíveis' },
+        { id: 'solve', label: 'Contar os resultados que queremos e o total' },
+        { id: 'verify', label: 'Escrever a fração e ver se está entre 0 e 1' },
+        { id: 'represent', label: 'Ver se todos os resultados têm a mesma chance' },
+        { id: 'understand', label: 'Dizer o que é sorteado e o que pode sair' },
       ],
     },
     {
@@ -3864,7 +3739,7 @@ const data = [
         'Aplicar a condição e a reposição',
         'Separar frequência observada de probabilidade teórica',
       ],
-      q: 'Em duas retiradas, qual é a chance de sair exatamente uma ficha vermelha (R)? Compare os caminhos com uma vermelha e uma azul (A).',
+      q: 'Em duas retiradas, qual é a chance de sair exatamente uma ficha vermelha (V)? Compare os caminhos com uma vermelha e uma azul (A).',
       o: [],
       hint: 'Use fração, decimal ou percentual: 1/2, 0,5 e 50% representam a mesma probabilidade.',
       lab: {
@@ -3888,7 +3763,7 @@ const data = [
         'Aplicar a condição e a reposição',
         'Separar frequência observada de probabilidade teórica',
       ],
-      q: 'Em duas retiradas, qual é a chance de sair exatamente uma ficha vermelha (R)? Compare os caminhos com uma vermelha e uma azul (A).',
+      q: 'Em duas retiradas, qual é a chance de sair exatamente uma ficha vermelha (V)? Compare os caminhos com uma vermelha e uma azul (A).',
       o: [],
       hint: 'Use fração, decimal ou percentual: 1/2, 0,5 e 50% representam a mesma probabilidade.',
       lab: {
@@ -3994,19 +3869,13 @@ const data = [
     {
       i: 23,
       j: 8,
-      kind: 'ordering',
-      q: 'Organize a comparação de dois caminhos de solução para esta ideia: organize o cálculo de uma probabilidade equiprovável.',
-      o: [],
-      hint: 'Coloque a representação antes do cálculo e a conferência depois dele.',
+      kind: 'choice',
+      q: 'Uma sacola tem 3 fichas azuis e 2 verdes. Debinha diz: há duas cores, então a chance de tirar azul é a metade. Dedé conta ficha por ficha. Qual é a chance de tirar azul?',
+      o: ['1/2', '3/2', '3/5'],
+      hint: 'Em cima vão as azuis. Embaixo vão todas as fichas.',
       lab: null,
       label: null,
       transfer: false,
-      order: [
-        { id: 'verify', label: 'Escolher uma conclusão e justificar o critério' },
-        { id: 'understand', label: 'Descrever duas estratégias possíveis' },
-        { id: 'represent', label: 'Executar ambas com os mesmos dados' },
-        { id: 'solve', label: 'Comparar hipóteses, etapas e resultados' },
-      ],
     },
     {
       i: 23,
@@ -4099,16 +3968,10 @@ const data = [
     {
       i: 79,
       j: 0,
-      kind: 'justification',
-      rubric: [
-        'Calcula os centros antes e depois.',
-        'Compara mudanças absolutas.',
-        'Relaciona o efeito ao valor extremo.',
-      ],
-      q: 'As medidas são 4, 6 e 11. Acrescenta-se 104. Qual medida de centro, média ou mediana, muda mais? Mostre os cálculos e explique.',
+      kind: 'numeric',
+      q: 'Os pontos de três partidas foram 4, 6 e 11. Na partida seguinte, foram 103. Quanto a média aumentou?',
       o: [],
-      e: 'A média passou de 7 para 31,25 e aumentou 24,25. A mediana passou de 6 para 8,5 e aumentou 2,5. O valor extremo entra na soma da média. Já a mediana usa os dois valores do meio, 6 e 11.',
-      hint: 'Leia categorias, unidade e escala antes de comparar números.',
+      hint: 'Agora some também o 103 e divida por 4. Quanto a média mudou?',
       lab: null,
       label: null,
       transfer: false,
@@ -4116,16 +3979,10 @@ const data = [
     {
       i: 80,
       j: 0,
-      kind: 'justification',
-      rubric: [
-        'Calcula os centros antes e depois.',
-        'Compara mudanças absolutas.',
-        'Relaciona o efeito ao valor extremo.',
-      ],
-      q: 'As medidas são 5, 7 e 12. Acrescenta-se 105. Qual medida de centro, média ou mediana, muda mais? Mostre os cálculos e explique.',
+      kind: 'numeric',
+      q: 'Os pontos de três partidas foram 5, 7 e 12. Na partida seguinte, foram 88. Quanto a média aumentou?',
       o: [],
-      e: 'A média passou de 8 para 32,25 e aumentou 24,25. A mediana passou de 7 para 9,5 e aumentou 2,5. O valor extremo entra na soma da média. Já a mediana usa os dois valores do meio, 7 e 12.',
-      hint: 'Leia categorias, unidade e escala antes de comparar números.',
+      hint: 'Agora some também o 88 e divida por 4. Quanto a média mudou?',
       lab: null,
       label: null,
       transfer: false,
@@ -4133,16 +3990,10 @@ const data = [
     {
       i: 81,
       j: 0,
-      kind: 'justification',
-      rubric: [
-        'Calcula os centros antes e depois.',
-        'Compara mudanças absolutas.',
-        'Relaciona o efeito ao valor extremo.',
-      ],
-      q: 'As medidas são 6, 8 e 13. Acrescenta-se 106. Qual medida de centro, média ou mediana, muda mais? Mostre os cálculos e explique.',
+      kind: 'numeric',
+      q: 'Os pontos de três partidas foram 6, 8 e 13. Na partida seguinte, foram 69. Quanto a média aumentou?',
       o: [],
-      e: 'A média passou de 9 para 33,25 e aumentou 24,25. A mediana passou de 8 para 10,5 e aumentou 2,5. O valor extremo entra na soma da média. Já a mediana usa os dois valores do meio, 8 e 13.',
-      hint: 'Leia categorias, unidade e escala antes de comparar números.',
+      hint: 'Agora some também o 69 e divida por 4. Quanto a média mudou?',
       lab: null,
       label: null,
       transfer: false,
@@ -4167,16 +4018,10 @@ const data = [
     {
       i: 103,
       j: 0,
-      kind: 'justification',
-      rubric: [
-        'Conta a interseção uma vez.',
-        'Determina o complemento.',
-        'Confere regiões disjuntas e total.',
-      ],
-      q: 'Em um grupo de 21, 11 usam A, 11 usam B e 3 usam ambos. Quantas não usam nenhum? Mostre uma divisão em regiões que confira o total.',
+      kind: 'numeric',
+      q: 'Em um grupo de 21 pessoas, 11 fazem a oficina A, 11 fazem a oficina B e 3 fazem as duas. Quantas não fazem nenhuma?',
       o: [],
-      e: 'Desconto as 3 pessoas em comum antes de separar os grupos. Ficam 8 só em A, 3 em ambos e 8 só em B. São 19 pessoas na união. Das 21, sobram 2 fora dos dois grupos.',
-      hint: null,
+      hint: 'Quantas fazem só A? Quantas fazem só B? Junte as que fazem as duas.',
       lab: null,
       label: null,
       transfer: false,
@@ -4184,16 +4029,10 @@ const data = [
     {
       i: 104,
       j: 0,
-      kind: 'justification',
-      rubric: [
-        'Conta a interseção uma vez.',
-        'Determina o complemento.',
-        'Confere regiões disjuntas e total.',
-      ],
-      q: 'Em um grupo de 23, 12 usam A, 12 usam B e 3 usam ambos. Quantas não usam nenhum? Mostre uma divisão em regiões que confira o total.',
+      kind: 'numeric',
+      q: 'Em um grupo de 26 pessoas, 12 fazem a oficina A, 12 fazem a oficina B e 3 fazem as duas. Quantas não fazem nenhuma?',
       o: [],
-      e: 'Desconto as 3 pessoas em comum antes de separar os grupos. Ficam 9 só em A, 3 em ambos e 9 só em B. São 21 pessoas na união. Das 23, sobram 2 fora dos dois grupos.',
-      hint: null,
+      hint: 'Quantas fazem só A? Quantas fazem só B? Junte as que fazem as duas.',
       lab: null,
       label: null,
       transfer: false,
@@ -4201,16 +4040,10 @@ const data = [
     {
       i: 105,
       j: 0,
-      kind: 'justification',
-      rubric: [
-        'Conta a interseção uma vez.',
-        'Determina o complemento.',
-        'Confere regiões disjuntas e total.',
-      ],
-      q: 'Em um grupo de 21, 13 usam A, 9 usam B e 3 usam ambos. Quantas não usam nenhum? Mostre uma divisão em regiões que confira o total.',
+      kind: 'numeric',
+      q: 'Em um grupo de 28 pessoas, 13 fazem a oficina A, 9 fazem a oficina B e 3 fazem as duas. Quantas não fazem nenhuma?',
       o: [],
-      e: 'Desconto as 3 pessoas em comum antes de separar os grupos. Ficam 10 só em A, 3 em ambos e 6 só em B. São 19 pessoas na união. Das 21, sobram 2 fora dos dois grupos.',
-      hint: null,
+      hint: 'Quantas fazem só A? Quantas fazem só B? Junte as que fazem as duas.',
       lab: null,
       label: null,
       transfer: false,
@@ -4845,6 +4678,17 @@ function proceed() {
       .find((k) => !passed(k)),
   )
 }
+// A pergunta pode ter mudado desde a última visita: a resposta guardada que não serve mais sai.
+function draftOf(k) {
+  const draft = book.draft[k],
+    { kind, o } = data[k]
+  if (!draft?.ans) return draft
+  const fits =
+    kind === 'choice'
+      ? o.includes(draft.ans)
+      : kind !== 'numeric' || Number.isFinite(number(draft.ans))
+  return fits ? draft : { S: draft.S }
+}
 function enter(k, reset = false) {
   send({ type: 'stopNarration' })
   library.close()
@@ -4854,7 +4698,7 @@ function enter(k, reset = false) {
     fresh.add(id)
     storeReplay()
   }
-  const draft = reset ? null : book.draft[k]
+  const draft = reset ? null : draftOf(k)
   S =
     draft?.S ||
     structuredClone(
@@ -5101,12 +4945,56 @@ function showHint() {
   save()
   msg(clue())
 }
+const unitNames = [
+  ['mm', 'milímetro'],
+  ['cm', 'centímetro'],
+  ['m', 'metro'],
+  ['km', 'quilômetro'],
+  ['ml', 'mililitro'],
+  ['l', 'litro'],
+  ['g', 'grama'],
+  ['kg', 'quilograma', 'quilo'],
+  ['s', 'segundo'],
+  ['min', 'minuto'],
+  ['h', 'hora'],
+  ['°', 'grau'],
+]
+const unitOf = (w) => unitNames.findIndex((m) => m.includes(w) || m.includes(w.replace(/s$/, '')))
+// "R$ 108", "30 cm²", "12 livros", "20%", "2 248" e "1 1/2" também são respostas certas.
+function plain(x) {
+  const q = D.q.toLowerCase(),
+    text = String(x)
+      .trim()
+      .replace(/\s+/g, ' ')
+      .replaceAll('−', '-')
+      .replace(/^R\$ ?/i, '')
+      .replace(/(\d) (?=\d{3}(?!\d))/g, '$1'),
+    mixed = text.match(/^(\d+) (\d+) ?\/ ?(\d+)$/),
+    [, value, tail] = text.match(/^(-?\d[\d.,/ ]*?) ?([^\d.,/ ][^\d ]*)$/) || []
+  if (mixed) return mixed[1] * mixed[3] + +mixed[2] + '/' + mixed[3]
+  if (!tail) return text
+  if (tail === '%') {
+    if (/chance|probabilidade/.test(q)) return String(+(number(value) / 100).toFixed(12))
+    return /qual[^?]*(percentual|porcentagem)/.test(q) ? value : text
+  }
+  const power = { '²': 2, '³': 3 }[tail.at(-1)] || 1,
+    named = unitOf(tail.toLowerCase().replace(/[²³]$/, '')),
+    words = q.match(/[a-zà-ú°]+/g).reverse(),
+    asked = unitOf(words.find((w) => unitOf(w) >= 0) ?? ''),
+    size = /volume|cúbic|m³/.test(q) ? 3 : /área|superfície|m²/.test(q) ? 2 : 1
+  if (named >= 0) return named === asked && power === size ? value : text
+  return tail.length > 2 && q.includes(tail.toLowerCase()) ? value : text
+}
 function number(x) {
-  const s = String(x).trim().replaceAll('−', '-').replace(',', '.')
+  const s = plain(x).replace(',', '.')
   if (!/^-?(?:\d+(?:\.\d+)?|\.\d+)(?:\s*\/\s*\d+)?$/.test(s)) return NaN
   const [a, b = 1] = s.split('/')
   return +a / +b
 }
+const onlyNumber = () =>
+  /\/ *0+$/.test(plain(ans))
+    ? 'Embaixo da fração não pode ficar zero.'
+    : 'Escreva só o número, sem R$, % ou unidade. Ex.: 20 ou 3/4.'
 function verify() {
   if (get('play').inert) return
   if (win) return proceed()
@@ -5146,8 +5034,7 @@ function verify() {
       )
     }
 
-    if (!options.length && !Number.isFinite(number(ans)))
-      return msg('Use um número ou uma fração com denominador diferente de zero.')
+    if (!options.length && !Number.isFinite(number(ans))) return msg(onlyNumber())
   }
   const placement =
     D.kind === 'pieces'
@@ -5158,7 +5045,9 @@ function verify() {
       ? JSON.stringify(S.seq)
       : D.lab && !openQ()
         ? normalizedAnswer()
-        : String(ans).trim()
+        : D.kind === 'numeric'
+          ? plain(ans)
+          : String(ans).trim()
   get('play').inert = true
   get('check').textContent = 'Conferindo…'
   send({
@@ -5175,7 +5064,9 @@ function result({ error, passed: accepted, lab: attempt, feedback }) {
   if (error || !accepted) {
     draw()
     if (error) return msg('Não consegui salvar. Confira a conexão e tente novamente.')
-    return msg(D.lab ? labMistake() : D.kind === 'ordering' ? clue() : wrongIdea())
+    // O recado de quem trocou uma conta conhecida vale mais que a dica geral.
+    const own = feedback && !/^(Essa|Esta|Confira esta) alternativa|^Seu valor ficou/.test(feedback)
+    return msg(D.lab ? labMistake() : own ? feedback : D.kind === 'ordering' ? clue() : wrongIdea())
   }
   if (attempt) activeLabs.add(id)
   if (!openQ() && feedback) S.labFeedback = feedback

@@ -53,6 +53,20 @@ const data = [
       e: 'Há 11: 5+7−1. A pessoa foi contada nas duas posições, então deve ser retirada uma contagem.',
       hint: 'Teste um caso pequeno e registre sua estratégia.',
       limit: 4000,
+      pede: [
+        {
+          l: 'Pessoas na fila',
+          v: '11',
+          d: 'Marque a pessoa na fila. Conte quem está antes e quem está depois dela.',
+          e: [
+            ['12', '5 + 7 = 12 conta a mesma pessoa duas vezes.'],
+            [
+              '13',
+              'A pessoa entrou nas duas contagens. Ela precisa sair uma vez, e não entrar de novo.',
+            ],
+          ],
+        },
+      ],
     },
     {
       i: 0,
@@ -162,6 +176,14 @@ const data = [
       e: 'Existem quatro: a primeira posição tem duas escolhas não nulas e a segunda tem duas escolhas; a última fica determinada.',
       hint: 'Relacione cada algarismo ao valor da posição que ocupa.',
       limit: 4000,
+      pede: [
+        {
+          l: 'Quantos números',
+          v: '4',
+          d: 'Comece pelo primeiro algarismo: ele não pode ser 0.',
+          e: [['6', '6 conta também os que começam com 0. Esses têm só dois algarismos.']],
+        },
+      ],
     },
     {
       i: 97,
@@ -178,6 +200,14 @@ const data = [
       e: 'Existem quatro: a primeira posição tem duas escolhas não nulas e a segunda tem duas escolhas; a última fica determinada.',
       hint: 'Relacione cada algarismo ao valor da posição que ocupa.',
       limit: 4000,
+      pede: [
+        {
+          l: 'Quantos números',
+          v: '4',
+          d: 'Comece pelo primeiro algarismo: ele não pode ser 0.',
+          e: [['6', '6 conta também os que começam com 0. Esses têm só dois algarismos.']],
+        },
+      ],
     },
     {
       i: 98,
@@ -194,6 +224,14 @@ const data = [
       e: 'Existem quatro: a primeira posição tem duas escolhas não nulas e a segunda tem duas escolhas; a última fica determinada.',
       hint: 'Relacione cada algarismo ao valor da posição que ocupa.',
       limit: 4000,
+      pede: [
+        {
+          l: 'Quantos números',
+          v: '4',
+          d: 'Comece pelo primeiro algarismo: ele não pode ser 0.',
+          e: [['6', '6 conta também os que começam com 0. Esses têm só dois algarismos.']],
+        },
+      ],
     },
     {
       i: 95,
@@ -210,6 +248,14 @@ const data = [
       e: 'Existem quatro: a primeira posição tem duas escolhas não nulas e a segunda tem duas escolhas; a última fica determinada.',
       hint: 'Relacione cada algarismo ao valor da posição que ocupa.',
       limit: 4000,
+      pede: [
+        {
+          l: 'Quantos números',
+          v: '4',
+          d: 'Comece pelo primeiro algarismo: ele não pode ser 0.',
+          e: [['6', '6 conta também os que começam com 0. Esses têm só dois algarismos.']],
+        },
+      ],
     },
     {
       i: 0,
@@ -379,6 +425,23 @@ const data = [
       e: 'Com ordem: 12. Sem ordem: 6. Cada par não ordenado aparece em duas ordens, e as letras são distintas.',
       hint: 'Defina o que distingue dois resultados e organize os casos sem repetição.',
       limit: 4000,
+      pede: [
+        {
+          l: 'Com ordem',
+          v: '12',
+          d: 'Escolha a primeira letra e veja quantas sobram para a segunda.',
+          e: [
+            ['16', '16 conta também os códigos com letra repetida.'],
+            ['6', 'Aqui AB e BA são códigos diferentes.'],
+          ],
+        },
+        {
+          l: 'Sem ordem',
+          v: '6',
+          d: 'Na contagem com ordem, cada par aparece duas vezes.',
+          e: [['12', 'Sem ordem, AB e BA são o mesmo par.']],
+        },
+      ],
     },
     {
       i: 114,
@@ -395,6 +458,23 @@ const data = [
       e: 'Com ordem: 20. Sem ordem: 10. Cada par não ordenado aparece em duas ordens, e as letras são distintas.',
       hint: 'Defina o que distingue dois resultados e organize os casos sem repetição.',
       limit: 4000,
+      pede: [
+        {
+          l: 'Com ordem',
+          v: '20',
+          d: 'Escolha a primeira letra e veja quantas sobram para a segunda.',
+          e: [
+            ['25', '25 conta também os códigos com letra repetida.'],
+            ['10', 'Aqui AB e BA são códigos diferentes.'],
+          ],
+        },
+        {
+          l: 'Sem ordem',
+          v: '10',
+          d: 'Na contagem com ordem, cada par aparece duas vezes.',
+          e: [['20', 'Sem ordem, AB e BA são o mesmo par.']],
+        },
+      ],
     },
     {
       i: 115,
@@ -411,6 +491,23 @@ const data = [
       e: 'Com ordem: 30. Sem ordem: 15. Cada par não ordenado aparece em duas ordens, e as letras são distintas.',
       hint: 'Defina o que distingue dois resultados e organize os casos sem repetição.',
       limit: 4000,
+      pede: [
+        {
+          l: 'Com ordem',
+          v: '30',
+          d: 'Escolha a primeira letra e veja quantas sobram para a segunda.',
+          e: [
+            ['36', '36 conta também os códigos com letra repetida.'],
+            ['15', 'Aqui AB e BA são códigos diferentes.'],
+          ],
+        },
+        {
+          l: 'Sem ordem',
+          v: '15',
+          d: 'Na contagem com ordem, cada par aparece duas vezes.',
+          e: [['30', 'Sem ordem, AB e BA são o mesmo par.']],
+        },
+      ],
     },
     {
       i: 112,
@@ -427,6 +524,23 @@ const data = [
       e: 'Com ordem: 56. Sem ordem: 28. Cada par não ordenado aparece em duas ordens, e as letras são distintas.',
       hint: 'Defina o que distingue dois resultados e organize os casos sem repetição.',
       limit: 4000,
+      pede: [
+        {
+          l: 'Com ordem',
+          v: '56',
+          d: 'Escolha a primeira letra e veja quantas sobram para a segunda.',
+          e: [
+            ['64', '64 conta também os códigos com letra repetida.'],
+            ['28', 'Aqui AB e BA são códigos diferentes.'],
+          ],
+        },
+        {
+          l: 'Sem ordem',
+          v: '28',
+          d: 'Na contagem com ordem, cada par aparece duas vezes.',
+          e: [['56', 'Sem ordem, AB e BA são o mesmo par.']],
+        },
+      ],
     },
     {
       i: 0,
@@ -459,6 +573,17 @@ const data = [
       e: 'Total C(6,3)=20. Proibidos: as duas fixas e uma entre 4, total 4. Permitidos=16.',
       hint: 'Confira ordem, repetição e restrições antes de escolher uma contagem.',
       limit: 4000,
+      pede: [
+        {
+          l: 'Grupos permitidos',
+          v: '16',
+          d: 'Conte todos os grupos e tire os que juntam as duas pessoas.',
+          e: [
+            ['20', '20 são todos os grupos. Falta tirar os que juntam as duas pessoas.'],
+            ['4', '4 são os grupos proibidos. A pergunta é sobre os permitidos.'],
+          ],
+        },
+      ],
     },
     {
       i: 81,
@@ -475,6 +600,17 @@ const data = [
       e: 'Total C(7,3)=35. Proibidos: as duas fixas e uma entre 5, total 5. Permitidos=30.',
       hint: 'Confira ordem, repetição e restrições antes de escolher uma contagem.',
       limit: 4000,
+      pede: [
+        {
+          l: 'Grupos permitidos',
+          v: '30',
+          d: 'Conte todos os grupos e tire os que juntam as duas pessoas.',
+          e: [
+            ['35', '35 são todos os grupos. Falta tirar os que juntam as duas pessoas.'],
+            ['5', '5 são os grupos proibidos. A pergunta é sobre os permitidos.'],
+          ],
+        },
+      ],
     },
     {
       i: 82,
@@ -491,6 +627,17 @@ const data = [
       e: 'Total C(8,3)=56. Proibidos: as duas fixas e uma entre 6, total 6. Permitidos=50.',
       hint: 'Confira ordem, repetição e restrições antes de escolher uma contagem.',
       limit: 4000,
+      pede: [
+        {
+          l: 'Grupos permitidos',
+          v: '50',
+          d: 'Conte todos os grupos e tire os que juntam as duas pessoas.',
+          e: [
+            ['56', '56 são todos os grupos. Falta tirar os que juntam as duas pessoas.'],
+            ['6', '6 são os grupos proibidos. A pergunta é sobre os permitidos.'],
+          ],
+        },
+      ],
     },
     {
       i: 79,
@@ -507,6 +654,17 @@ const data = [
       e: 'Total C(10,3)=120. Proibidos: as duas fixas e uma entre 8, total 8. Permitidos=112.',
       hint: 'Confira ordem, repetição e restrições antes de escolher uma contagem.',
       limit: 4000,
+      pede: [
+        {
+          l: 'Grupos permitidos',
+          v: '112',
+          d: 'Conte todos os grupos e tire os que juntam as duas pessoas.',
+          e: [
+            ['120', '120 são todos os grupos. Falta tirar os que juntam as duas pessoas.'],
+            ['8', '8 são os grupos proibidos. A pergunta é sobre os permitidos.'],
+          ],
+        },
+      ],
     },
     {
       i: 1,
@@ -541,6 +699,20 @@ const data = [
       e: 'Passam 4: C(2,1) até o ponto e duas ordens depois. Totais C(4,2)=6. Evitam 2.',
       hint: 'Marque partida, destino e movimentos permitidos antes de contar.',
       limit: 4000,
+      pede: [
+        {
+          l: 'Passam pelo ponto',
+          v: '4',
+          d: 'Conte os caminhos até o ponto e os que saem dele. Depois multiplique.',
+          e: [['6', '6 são todos os caminhos, com e sem o ponto.']],
+        },
+        {
+          l: 'Evitam o ponto',
+          v: '2',
+          d: 'Do total de caminhos, tire os que passam pelo ponto.',
+          e: [['6', '6 são todos os caminhos, com e sem o ponto.']],
+        },
+      ],
     },
     {
       i: 118,
@@ -557,6 +729,20 @@ const data = [
       e: 'Passam 6: C(3,1) até o ponto e duas ordens depois. Totais C(5,2)=10. Evitam 4.',
       hint: 'Marque partida, destino e movimentos permitidos antes de contar.',
       limit: 4000,
+      pede: [
+        {
+          l: 'Passam pelo ponto',
+          v: '6',
+          d: 'Conte os caminhos até o ponto e os que saem dele. Depois multiplique.',
+          e: [['10', '10 são todos os caminhos, com e sem o ponto.']],
+        },
+        {
+          l: 'Evitam o ponto',
+          v: '4',
+          d: 'Do total de caminhos, tire os que passam pelo ponto.',
+          e: [['10', '10 são todos os caminhos, com e sem o ponto.']],
+        },
+      ],
     },
     {
       i: 116,
@@ -573,13 +759,27 @@ const data = [
       e: 'Passam 8: C(4,1) até o ponto e duas ordens depois. Totais C(6,2)=15. Evitam 7.',
       hint: 'Marque partida, destino e movimentos permitidos antes de contar.',
       limit: 4000,
+      pede: [
+        {
+          l: 'Passam pelo ponto',
+          v: '8',
+          d: 'Conte os caminhos até o ponto e os que saem dele. Depois multiplique.',
+          e: [['15', '15 são todos os caminhos, com e sem o ponto.']],
+        },
+        {
+          l: 'Evitam o ponto',
+          v: '7',
+          d: 'Do total de caminhos, tire os que passam pelo ponto.',
+          e: [['15', '15 são todos os caminhos, com e sem o ponto.']],
+        },
+      ],
     },
     {
       i: 29,
       j: 0,
       t: '29',
       kind: 'lab',
-      q: 'Não pode haver dois passos C seguidos. Conte as rotas distintas; passos iguais são indistinguíveis. A rota deve usar exatamente 2 passos D e 2 passos C.',
+      q: 'Não pode haver dois passos C seguidos. Conte as rotas distintas; passos iguais são indistinguíveis. Use exatamente 2 passos para a direita (D) e 2 para cima (C).',
       o: [],
       lab: { kind: 'arrangement', size: 2, take: 4, ordered: true, repeat: true, selected: [] },
       label: 'Quantidade de casos ou fichas',
@@ -589,7 +789,7 @@ const data = [
       j: 0,
       t: '29',
       kind: 'lab',
-      q: 'Não pode haver dois passos C seguidos. Conte as rotas distintas; passos iguais são indistinguíveis. A rota deve usar exatamente 3 passos D e 1 passos C.',
+      q: 'Não pode haver dois passos C seguidos. Conte as rotas distintas; passos iguais são indistinguíveis. Use exatamente 3 passos para a direita (D) e 1 para cima (C).',
       o: [],
       lab: { kind: 'arrangement', size: 2, take: 4, ordered: true, repeat: true, selected: [] },
       label: 'Quantidade de casos ou fichas',
@@ -630,14 +830,14 @@ const data = [
       j: 8,
       t: '1',
       kind: 'ordering',
-      q: 'Na missão “Contagem para argumentar”, coloque em ordem os passos para resolver uma atividade por dois caminhos e comparar.',
+      q: 'Quantos números de 1 a 28 são múltiplos de 2 ou de 7? Ponha os passos em ordem.',
       o: [],
-      hint: 'A escolha vem só depois de comparar.',
+      hint: 'Cada passo usa o resultado do passo anterior.',
       order: [
-        { label: 'Escolher uma conclusão e justificar a escolha' },
-        { label: 'Descrever duas estratégias possíveis' },
-        { label: 'Executar as duas com os mesmos dados' },
-        { label: 'Comparar etapas e resultados' },
+        { label: 'Ver que, nesse 18, o 14 e o 28 entraram duas vezes' },
+        { label: 'Contar os múltiplos de 2 e os de 7: são 14 e 4' },
+        { label: 'Tirar a repetição: 18 − 2 = 16' },
+        { label: 'Somar as duas contagens: 14 + 4 = 18' },
       ],
     },
     {
@@ -646,9 +846,9 @@ const data = [
       t: '1',
       kind: 'justification',
       rubric: [
-        'Usa com correção a ideia central: a distinção entre escolhas com ordem e sem ordem.',
-        'Conecta a relação ao caso ou afirmação da atividade.',
-        'Chega a uma conclusão explícita sem depender de autoridade ou opinião.',
+        'Contei os múltiplos de 3 e os de 5: 10 e 6.',
+        'Mostrei que 15 e 30 foram contados duas vezes.',
+        'Terminei respondendo à pergunta.',
       ],
       q: 'Mostre por que contar os múltiplos de 3 ou de 5 exige descontar os múltiplos de 15, usando os números de 1 a 30.',
       o: [],
@@ -671,6 +871,17 @@ const data = [
       e: 'União: 17. Nenhum: 2. Só A=6; só B=8; ambos=3; nenhum=2.',
       hint: 'Teste um caso pequeno e registre sua estratégia.',
       limit: 4000,
+      pede: [
+        {
+          l: 'Não usam nenhum',
+          v: '2',
+          d: 'Separe só A, só B e os dois. Veja quantos faltam para o total.',
+          e: [
+            ['17', '17 usam A, B ou os dois. A pergunta é quem ficou de fora.'],
+            ['3', '3 é quem usa os dois.'],
+          ],
+        },
+      ],
     },
     {
       i: 125,
@@ -687,6 +898,17 @@ const data = [
       e: 'União: 19. Nenhum: 2. Só A=7; só B=9; ambos=3; nenhum=2.',
       hint: 'Teste um caso pequeno e registre sua estratégia.',
       limit: 4000,
+      pede: [
+        {
+          l: 'Não usam nenhum',
+          v: '2',
+          d: 'Separe só A, só B e os dois. Veja quantos faltam para o total.',
+          e: [
+            ['19', '19 usam A, B ou os dois. A pergunta é quem ficou de fora.'],
+            ['3', '3 é quem usa os dois.'],
+          ],
+        },
+      ],
     },
     {
       i: 126,
@@ -703,6 +925,17 @@ const data = [
       e: 'União: 17. Nenhum: 2. Só A=8; só B=6; ambos=3; nenhum=2.',
       hint: 'Teste um caso pequeno e registre sua estratégia.',
       limit: 4000,
+      pede: [
+        {
+          l: 'Não usam nenhum',
+          v: '2',
+          d: 'Separe só A, só B e os dois. Veja quantos faltam para o total.',
+          e: [
+            ['17', '17 usam A, B ou os dois. A pergunta é quem ficou de fora.'],
+            ['3', '3 é quem usa os dois.'],
+          ],
+        },
+      ],
     },
     {
       i: 123,
@@ -719,6 +952,17 @@ const data = [
       e: 'União: 20. Nenhum: 2. Só A=10; só B=7; ambos=3; nenhum=2.',
       hint: 'Teste um caso pequeno e registre sua estratégia.',
       limit: 4000,
+      pede: [
+        {
+          l: 'Não usam nenhum',
+          v: '2',
+          d: 'Separe só A, só B e os dois. Veja quantos faltam para o total.',
+          e: [
+            ['20', '20 usam A, B ou os dois. A pergunta é quem ficou de fora.'],
+            ['3', '3 é quem usa os dois.'],
+          ],
+        },
+      ],
     },
     {
       i: 1,
@@ -778,6 +1022,17 @@ const data = [
       e: '9. Sem 3, cada caixa comporta no máximo 2, total 8. Essa distribuição é possível; acrescentar uma força o objetivo.',
       hint: 'Teste um caso pequeno e registre sua estratégia.',
       limit: 4000,
+      pede: [
+        {
+          l: 'Menor quantidade',
+          v: '9',
+          d: 'Encha cada caixa até faltar uma peça. Depois ponha mais uma.',
+          e: [
+            ['8', 'Com 8 peças, ainda dá para pôr só 2 em cada caixa.'],
+            ['12', '12 garante, mas uma quantidade menor também garante.'],
+          ],
+        },
+      ],
     },
     {
       i: 55,
@@ -794,6 +1049,17 @@ const data = [
       e: '9. Sem 5, cada caixa comporta no máximo 4, total 8. Essa distribuição é possível; acrescentar uma força o objetivo.',
       hint: 'Teste um caso pequeno e registre sua estratégia.',
       limit: 4000,
+      pede: [
+        {
+          l: 'Menor quantidade',
+          v: '9',
+          d: 'Encha cada caixa até faltar uma peça. Depois ponha mais uma.',
+          e: [
+            ['8', 'Com 8 peças, ainda dá para pôr só 4 em cada caixa.'],
+            ['10', '10 garante, mas uma quantidade menor também garante.'],
+          ],
+        },
+      ],
     },
     {
       i: 56,
@@ -810,6 +1076,17 @@ const data = [
       e: '16. Sem 6, cada caixa comporta no máximo 5, total 15. Essa distribuição é possível; acrescentar uma força o objetivo.',
       hint: 'Teste um caso pequeno e registre sua estratégia.',
       limit: 4000,
+      pede: [
+        {
+          l: 'Menor quantidade',
+          v: '16',
+          d: 'Encha cada caixa até faltar uma peça. Depois ponha mais uma.',
+          e: [
+            ['15', 'Com 15 peças, ainda dá para pôr só 5 em cada caixa.'],
+            ['18', '18 garante, mas uma quantidade menor também garante.'],
+          ],
+        },
+      ],
     },
     {
       i: 54,
@@ -826,6 +1103,17 @@ const data = [
       e: '19. Sem 4, cada caixa comporta no máximo 3, total 18. Essa distribuição é possível; acrescentar uma força o objetivo.',
       hint: 'Teste um caso pequeno e registre sua estratégia.',
       limit: 4000,
+      pede: [
+        {
+          l: 'Menor quantidade',
+          v: '19',
+          d: 'Encha cada caixa até faltar uma peça. Depois ponha mais uma.',
+          e: [
+            ['18', 'Com 18 peças, ainda dá para pôr só 3 em cada caixa.'],
+            ['24', '24 garante, mas uma quantidade menor também garante.'],
+          ],
+        },
+      ],
     },
     {
       i: 83,
@@ -842,6 +1130,23 @@ const data = [
       e: 'Há 36 pares ordenados equiprováveis. Soma 2 só tem (1,1): 1/36. Soma 7 tem seis pares: 6/36=1/6. As somas não são equiprováveis.',
       hint: 'Defina os resultados possíveis e confira se têm a mesma chance.',
       limit: 4000,
+      pede: [
+        {
+          l: 'Chance da soma 2',
+          v: '1/36',
+          d: 'Conte os pares de faces que somam 2, entre os 36 pares.',
+          e: [['1/11', 'São 11 somas, mas elas não têm a mesma chance. Conte os pares de faces.']],
+        },
+        {
+          l: 'Chance da soma 7',
+          v: '6/36',
+          d: 'Conte os pares de faces que somam 7, entre os 36 pares.',
+          e: [
+            ['1/11', 'São 11 somas, mas elas não têm a mesma chance. Conte os pares de faces.'],
+            ['3/36', '(1, 6) e (6, 1) são dois pares diferentes.'],
+          ],
+        },
+      ],
     },
     {
       i: 87,
@@ -858,6 +1163,23 @@ const data = [
       e: 'Média inicial=5.0; final=29.25. Mediana inicial=4; final=6.5. A média muda 24,25; a mediana muda 2,5. O valor extremo pesa mais na média.',
       hint: 'Leia categorias, unidade e escala antes de comparar números.',
       limit: 4000,
+      pede: [
+        {
+          l: 'Média no fim',
+          v: '29.25',
+          d: 'Some as 4 medidas e divida por 4.',
+          e: [
+            ['5', '5 é a média de antes. Agora são 4 medidas.'],
+            ['39.0', 'Agora são 4 medidas. Divida por 4.'],
+          ],
+        },
+        {
+          l: 'Mediana no fim',
+          v: '6.5',
+          d: 'Ponha as 4 medidas em ordem e use as duas do meio.',
+          e: [['4', '4 é a mediana de antes. Com 4 medidas, há duas no meio.']],
+        },
+      ],
     },
     {
       i: 88,
@@ -874,6 +1196,23 @@ const data = [
       e: 'Média inicial=6.0; final=30.25. Mediana inicial=5; final=7.5. A média muda 24,25; a mediana muda 2,5. O valor extremo pesa mais na média.',
       hint: 'Leia categorias, unidade e escala antes de comparar números.',
       limit: 4000,
+      pede: [
+        {
+          l: 'Média no fim',
+          v: '30.25',
+          d: 'Some as 4 medidas e divida por 4.',
+          e: [
+            ['6', '6 é a média de antes. Agora são 4 medidas.'],
+            ['40.3333', 'Agora são 4 medidas. Divida por 4.'],
+          ],
+        },
+        {
+          l: 'Mediana no fim',
+          v: '7.5',
+          d: 'Ponha as 4 medidas em ordem e use as duas do meio.',
+          e: [['5', '5 é a mediana de antes. Com 4 medidas, há duas no meio.']],
+        },
+      ],
     },
     {
       i: 89,
@@ -890,6 +1229,23 @@ const data = [
       e: 'Média inicial=7.0; final=31.25. Mediana inicial=6; final=8.5. A média muda 24,25; a mediana muda 2,5. O valor extremo pesa mais na média.',
       hint: 'Leia categorias, unidade e escala antes de comparar números.',
       limit: 4000,
+      pede: [
+        {
+          l: 'Média no fim',
+          v: '31.25',
+          d: 'Some as 4 medidas e divida por 4.',
+          e: [
+            ['7', '7 é a média de antes. Agora são 4 medidas.'],
+            ['41.6667', 'Agora são 4 medidas. Divida por 4.'],
+          ],
+        },
+        {
+          l: 'Mediana no fim',
+          v: '8.5',
+          d: 'Ponha as 4 medidas em ordem e use as duas do meio.',
+          e: [['6', '6 é a mediana de antes. Com 4 medidas, há duas no meio.']],
+        },
+      ],
     },
     {
       i: 86,
@@ -906,6 +1262,23 @@ const data = [
       e: 'Média inicial=9.0; final=33.25. Mediana inicial=8; final=10.5. A média muda 24,25; a mediana muda 2,5. O valor extremo pesa mais na média.',
       hint: 'Leia categorias, unidade e escala antes de comparar números.',
       limit: 4000,
+      pede: [
+        {
+          l: 'Média no fim',
+          v: '33.25',
+          d: 'Some as 4 medidas e divida por 4.',
+          e: [
+            ['9', '9 é a média de antes. Agora são 4 medidas.'],
+            ['44.3333', 'Agora são 4 medidas. Divida por 4.'],
+          ],
+        },
+        {
+          l: 'Mediana no fim',
+          v: '10.5',
+          d: 'Ponha as 4 medidas em ordem e use as duas do meio.',
+          e: [['8', '8 é a mediana de antes. Com 4 medidas, há duas no meio.']],
+        },
+      ],
     },
     {
       i: 4,
@@ -984,14 +1357,14 @@ const data = [
       j: 8,
       t: '4',
       kind: 'ordering',
-      q: 'Depois de resolver uma atividade da missão “Contar de dois jeitos”, coloque em ordem os passos para conferir a resposta.',
+      q: 'Em um torneio com 8 times, cada time joga 3 partidas. Quantas partidas são? Ponha os passos em ordem.',
       o: [],
-      hint: 'A conferência termina olhando a resposta de novo.',
+      hint: 'Cada passo usa o resultado do passo anterior.',
       order: [
-        { label: 'Recalcular e testar um caso simples' },
-        { label: 'Comparar com a primeira resposta e corrigir a etapa que diverge' },
-        { label: 'Retomar a pergunta e a unidade esperada' },
-        { label: 'Refazer a relação usada na solução' },
+        { label: 'Conferir o 12: com 2 times em cada uma, 12 × 2 = 24' },
+        { label: 'Ver que, nesse 24, cada partida aparece duas vezes' },
+        { label: 'Contar as participações: 8 × 3 = 24' },
+        { label: 'Dividir por 2: 24 ÷ 2 = 12 partidas' },
       ],
     },
     {
@@ -1000,9 +1373,9 @@ const data = [
       t: '4',
       kind: 'justification',
       rubric: [
-        'Usa com correção a ideia central: a quantidade que se mantém em cada passo do processo.',
-        'Conecta a relação ao caso ou afirmação da atividade.',
-        'Chega a uma conclusão explícita sem depender de autoridade ou opinião.',
+        'Mostrei que cada aperto conta para duas pessoas.',
+        'Concluí que 3 × pessoas tem de ser par.',
+        'Dei um exemplo de grupo em que isso não dá certo.',
       ],
       q: 'Um colega diz que, em um grupo de pessoas, o número de apertos de mão pode ser qualquer inteiro se cada pessoa apertar a mão de 3 outras. Explique o que está errado e qual condição precisa valer.',
       o: [],
@@ -1340,14 +1713,14 @@ const data = [
       j: 8,
       t: '13',
       kind: 'ordering',
-      q: 'Na missão “Lógica para argumentar”, coloque em ordem os passos para resolver uma atividade por dois caminhos e comparar.',
+      q: 'Rui diz: “Lia e eu mentimos.” Cada um sempre mente ou sempre fala a verdade. Ponha o raciocínio em ordem.',
       o: [],
-      hint: 'A escolha vem só depois de comparar.',
+      hint: 'A conclusão sobre Lia vem depois de saber quem é Rui.',
       order: [
-        { label: 'Escolher uma conclusão e justificar a escolha' },
-        { label: 'Descrever duas estratégias possíveis' },
-        { label: 'Executar as duas com os mesmos dados' },
-        { label: 'Comparar etapas e resultados' },
+        { label: 'Então Rui mente, e a frase dele é falsa' },
+        { label: 'Como a frase é falsa e Rui mente, Lia fala a verdade' },
+        { label: 'Supor que Rui fala a verdade' },
+        { label: 'Nessa hipótese, a frase diz que Rui mente: não dá certo' },
       ],
     },
     {
@@ -1356,9 +1729,9 @@ const data = [
       t: '13',
       kind: 'justification',
       rubric: [
-        'Usa com correção a ideia central: a distinção entre uma implicação e a sua inversa.',
-        'Conecta a relação ao caso ou afirmação da atividade.',
-        'Chega a uma conclusão explícita sem depender de autoridade ou opinião.',
+        'Testei Ana dizendo a verdade e Ana mentindo.',
+        'Mostrei que só uma hipótese deu certo.',
+        'Terminei dizendo quem fala a verdade.',
       ],
       q: "Mostre como resolver 'Ana diz que Bia mente; Bia diz que Caio mente; Caio diz que Ana e Bia mentem' testando hipóteses.",
       o: [],
@@ -1438,7 +1811,7 @@ const data = [
         'Relacionar o estado inicial ao alvo',
         'Distinguir condição necessária de condição suficiente',
       ],
-      q: 'Escolha dois sinais. Iguais viram + e diferentes viram −. Preveja o último sinal e explique por que a ordem das escolhas não o altera. Estado inicial: -1, -1, 1, 1, 1.',
+      q: 'Escolha dois sinais. Iguais viram + e diferentes viram −. Preveja o último sinal e explique por que a ordem das escolhas não o altera. Comece com − − + + +.',
       o: [],
       e: 'Cada troca mantém o produto dos sinais. Com dois sinais negativos o produto é positivo. Com três, é negativo.',
       lab: { actions: [], selected: [] },
@@ -1456,7 +1829,7 @@ const data = [
         'Relacionar o estado inicial ao alvo',
         'Distinguir condição necessária de condição suficiente',
       ],
-      q: 'Escolha dois sinais. Iguais viram + e diferentes viram −. Preveja o último sinal e explique por que a ordem das escolhas não o altera. Estado inicial: -1, -1, -1, 1, 1.',
+      q: 'Escolha dois sinais. Iguais viram + e diferentes viram −. Preveja o último sinal e explique por que a ordem das escolhas não o altera. Comece com − − − + +.',
       o: [],
       e: 'Cada troca mantém o produto dos sinais. Com dois sinais negativos o produto é positivo. Com três, é negativo.',
       lab: { actions: [], selected: [] },
@@ -1475,7 +1848,7 @@ const data = [
         'Relacionar o estado inicial ao alvo',
         'Distinguir condição necessária de condição suficiente',
       ],
-      q: 'Escolha duas bolas: cores iguais voltam como uma branca; cores diferentes voltam como uma preta. Preveja a cor da última bola. Estado inicial: -1, -1, 1, 1, 1.',
+      q: 'Escolha duas bolas: cores iguais voltam como uma branca; cores diferentes voltam como uma preta. Preveja a cor da última bola. Comece com 2 bolas pretas e 3 brancas.',
       o: [],
       e: 'O número de bolas pretas diminui em duas ou fica igual. Com um total inicial par de pretas, termina uma branca. Com um total ímpar, termina uma preta.',
       lab: { actions: [], selected: [] },
@@ -1493,7 +1866,7 @@ const data = [
         'Relacionar o estado inicial ao alvo',
         'Distinguir condição necessária de condição suficiente',
       ],
-      q: 'Escolha duas bolas: cores iguais voltam como uma branca; cores diferentes voltam como uma preta. Preveja a cor da última bola. Estado inicial: -1, -1, -1, 1, 1.',
+      q: 'Escolha duas bolas: cores iguais voltam como uma branca; cores diferentes voltam como uma preta. Preveja a cor da última bola. Comece com 3 bolas pretas e 2 brancas.',
       o: [],
       e: 'O número de bolas pretas diminui em duas ou fica igual. Com um total inicial par de pretas, termina uma branca. Com um total ímpar, termina uma preta.',
       lab: { actions: [], selected: [] },
@@ -1512,7 +1885,7 @@ const data = [
         'Relacionar o estado inicial ao alvo',
         'Distinguir condição necessária de condição suficiente',
       ],
-      q: 'Escolha dois copos distintos e vire ambos. Investigue se é possível deixar todos para baixo. Compare a quantidade para cima e sua paridade. Estado inicial: 1, 1, 0, 0, 0, 0.',
+      q: 'Escolha dois copos distintos e vire ambos. Investigue se é possível deixar todos para baixo. Compare a quantidade para cima e sua paridade. São 6 copos: 2 para cima e 4 para baixo.',
       o: [],
       e: 'Há dois copos para cima. Virando esse par, todos ficam para baixo.',
       lab: { actions: [], selected: [] },
@@ -1530,7 +1903,7 @@ const data = [
         'Relacionar o estado inicial ao alvo',
         'Distinguir condição necessária de condição suficiente',
       ],
-      q: 'Escolha dois copos distintos e vire ambos. Investigue se é possível deixar todos para baixo. Compare a quantidade para cima e sua paridade. Estado inicial: 1, 1, 1, 0, 0, 0.',
+      q: 'Escolha dois copos distintos e vire ambos. Investigue se é possível deixar todos para baixo. Compare a quantidade para cima e sua paridade. São 6 copos: 3 para cima e 3 para baixo.',
       o: [],
       e: 'Há três copos para cima. Uma jogada muda essa quantidade em −2, 0 ou 2. Um total ímpar nunca chega a zero.',
       lab: { actions: [], selected: [] },
@@ -1758,7 +2131,7 @@ const data = [
         'Relacionar o estado inicial ao alvo',
         'Distinguir condição necessária de condição suficiente',
       ],
-      q: 'Escolha dois números e substitua-os pela soma. Investigue o que não muda e preveja o último número. Estado inicial: 1, 2, 3, 4.',
+      q: 'Escolha dois números e substitua-os pela soma. Investigue o que não muda e preveja o último número. Comece com 1, 2, 3 e 4.',
       o: [],
       e: 'Apagar a e b retira a + b do total. Escrever a soma devolve exatamente essa quantidade. O valor final é 10.',
       lab: { actions: [], selected: [] },
@@ -1776,7 +2149,7 @@ const data = [
         'Relacionar o estado inicial ao alvo',
         'Distinguir condição necessária de condição suficiente',
       ],
-      q: 'Escolha dois números e substitua-os pela soma. Investigue o que não muda e preveja o último número. Estado inicial: 2, 3, 4, 5.',
+      q: 'Escolha dois números e substitua-os pela soma. Investigue o que não muda e preveja o último número. Comece com 2, 3, 4 e 5.',
       o: [],
       e: 'A mesma operação conserva a soma de 2, 3, 4 e 5. O valor final é 14.',
       lab: { actions: [], selected: [] },
@@ -1824,7 +2197,7 @@ const data = [
         'Relacionar o estado inicial ao alvo',
         'Distinguir condição necessária de condição suficiente',
       ],
-      q: 'Substitua dois números pelo valor absoluto de sua diferença. Investigue a paridade do número final, sem confundir isso com preservar a soma exata. Estado inicial: 1, 2, 3, 4.',
+      q: 'Substitua dois números pelo valor absoluto de sua diferença. Investigue a paridade do número final, sem confundir isso com preservar a soma exata. Comece com 1, 2, 3 e 4.',
       o: [],
       e: 'Substituir a e b por sua diferença absoluta reduz a soma em duas vezes o menor dos dois. A soma inicial é par e o resultado final também.',
       lab: { actions: [], selected: [] },
@@ -1842,7 +2215,7 @@ const data = [
         'Relacionar o estado inicial ao alvo',
         'Distinguir condição necessária de condição suficiente',
       ],
-      q: 'Substitua dois números pelo valor absoluto de sua diferença. Investigue a paridade do número final, sem confundir isso com preservar a soma exata. Estado inicial: 2, 3, 4, 5.',
+      q: 'Substitua dois números pelo valor absoluto de sua diferença. Investigue a paridade do número final, sem confundir isso com preservar a soma exata. Comece com 2, 3, 4 e 5.',
       o: [],
       e: 'Substituir a e b por sua diferença absoluta reduz a soma em duas vezes o menor dos dois. A soma inicial é par e o resultado final também.',
       lab: { actions: [], selected: [] },
@@ -1886,7 +2259,7 @@ const data = [
         'Relacionar o estado inicial ao alvo',
         'Distinguir condição necessária de condição suficiente',
       ],
-      q: 'Escolha duas cores diferentes que ainda tenham camaleões. Um de cada cor passa para a terceira cor. Investigue a possibilidade de terminar com uma só cor. Estado inicial: 2, 3, 4.',
+      q: 'Escolha duas cores diferentes que ainda tenham camaleões. Um de cada cor passa para a terceira cor. Investigue a possibilidade de terminar com uma só cor. Há 2 camaleões vermelhos, 3 verdes e 4 azuis.',
       o: [],
       e: 'As diferenças entre as contagens só variam por múltiplos de 3. Para (2, 3, 4), os restos são distintos. Com nove camaleões de uma cor, as diferenças seriam múltiplas de 3. É impossível.',
       lab: { actions: [], selected: [] },
@@ -1904,7 +2277,7 @@ const data = [
         'Relacionar o estado inicial ao alvo',
         'Distinguir condição necessária de condição suficiente',
       ],
-      q: 'Escolha duas cores diferentes que ainda tenham camaleões. Um de cada cor passa para a terceira cor. Investigue a possibilidade de terminar com uma só cor. Estado inicial: 2, 2, 5.',
+      q: 'Escolha duas cores diferentes que ainda tenham camaleões. Um de cada cor passa para a terceira cor. Investigue a possibilidade de terminar com uma só cor. Há 2 camaleões vermelhos, 2 verdes e 5 azuis.',
       o: [],
       e: 'Em (2, 2, 5), escolha as duas primeiras cores duas vezes. As quantidades passam por (1, 1, 7) e chegam a (0, 0, 9).',
       lab: { actions: [], selected: [] },
@@ -1926,14 +2299,14 @@ const data = [
       j: 8,
       t: '5',
       kind: 'ordering',
-      q: 'Na missão “Invariantes para provar”, coloque em ordem os passos para resolver uma atividade por dois caminhos e comparar.',
+      q: 'No quadro estão 1, 2, 3, 4 e 5. Cada jogada troca dois números pela diferença deles. O último número pode ser 0? Ponha os passos em ordem.',
       o: [],
-      hint: 'A escolha vem só depois de comparar.',
+      hint: 'A resposta vem depois de saber o que não muda.',
       order: [
-        { label: 'Escolher uma conclusão e justificar a escolha' },
-        { label: 'Descrever duas estratégias possíveis' },
-        { label: 'Executar as duas com os mesmos dados' },
-        { label: 'Comparar etapas e resultados' },
+        { label: 'Responder: o último número é ímpar, então não pode ser 0' },
+        { label: 'Ver que cada jogada tira dessa soma uma quantidade par' },
+        { label: 'Concluir que a soma continua ímpar até o fim' },
+        { label: 'Somar os números do quadro: 15, que é ímpar' },
       ],
     },
     {
@@ -1951,6 +2324,14 @@ const data = [
       e: 'Nas posições 42 e 45. O bloco tem comprimento três; posições com diferença múltipla de três têm o mesmo símbolo.',
       hint: 'Marque o bloco declarado e relacione a posição ao lugar dentro dele.',
       limit: 4000,
+      pede: [
+        {
+          l: 'A outra posição',
+          v: '45',
+          d: 'O bloco tem 3 símbolos. De quantas em quantas posições o símbolo volta?',
+          e: [['42', 'Essa é a posição do enunciado. Procure a outra.']],
+        },
+      ],
     },
     {
       i: 109,
@@ -1967,6 +2348,14 @@ const data = [
       e: 'Nas posições 43 e 46. O bloco tem comprimento três; posições com diferença múltipla de três têm o mesmo símbolo.',
       hint: 'Marque o bloco declarado e relacione a posição ao lugar dentro dele.',
       limit: 4000,
+      pede: [
+        {
+          l: 'A outra posição',
+          v: '46',
+          d: 'O bloco tem 3 símbolos. De quantas em quantas posições o símbolo volta?',
+          e: [['43', 'Essa é a posição do enunciado. Procure a outra.']],
+        },
+      ],
     },
     {
       i: 110,
@@ -1983,6 +2372,14 @@ const data = [
       e: 'Nas posições 44 e 47. O bloco tem comprimento três; posições com diferença múltipla de três têm o mesmo símbolo.',
       hint: 'Marque o bloco declarado e relacione a posição ao lugar dentro dele.',
       limit: 4000,
+      pede: [
+        {
+          l: 'A outra posição',
+          v: '47',
+          d: 'O bloco tem 3 símbolos. De quantas em quantas posições o símbolo volta?',
+          e: [['44', 'Essa é a posição do enunciado. Procure a outra.']],
+        },
+      ],
     },
     {
       i: 111,
@@ -1999,6 +2396,14 @@ const data = [
       e: 'Nas posições 45 e 48. O bloco tem comprimento três; posições com diferença múltipla de três têm o mesmo símbolo.',
       hint: 'Marque o bloco declarado e relacione a posição ao lugar dentro dele.',
       limit: 4000,
+      pede: [
+        {
+          l: 'A outra posição',
+          v: '48',
+          d: 'O bloco tem 3 símbolos. De quantas em quantas posições o símbolo volta?',
+          e: [['45', 'Essa é a posição do enunciado. Procure a outra.']],
+        },
+      ],
     },
     {
       i: 21,
@@ -2288,6 +2693,19 @@ const data = [
       e: '6 cm, o MDC. Um comprimento que serve deve dividir os dois; todo divisor comum é no máximo o MDC.',
       hint: 'Teste um caso pequeno e registre sua estratégia.',
       limit: 4000,
+      pede: [
+        {
+          l: 'Pedaço em cm',
+          v: '6',
+          d: 'Procure um número que divida as duas medidas sem sobra.',
+          e: [
+            ['1', '1 cm serve nas duas tiras, mas existe um pedaço maior.'],
+            ['2', '2 cm serve nas duas tiras, mas existe um pedaço maior.'],
+            ['3', '3 cm serve nas duas tiras, mas existe um pedaço maior.'],
+            ['12', '12 cm não corta a tira de 18 cm sem sobra.'],
+          ],
+        },
+      ],
     },
     {
       i: 51,
@@ -2304,6 +2722,18 @@ const data = [
       e: '9 cm, o MDC. Um comprimento que serve deve dividir os dois; todo divisor comum é no máximo o MDC.',
       hint: 'Teste um caso pequeno e registre sua estratégia.',
       limit: 4000,
+      pede: [
+        {
+          l: 'Pedaço em cm',
+          v: '9',
+          d: 'Procure um número que divida as duas medidas sem sobra.',
+          e: [
+            ['1', '1 cm serve nas duas tiras, mas existe um pedaço maior.'],
+            ['3', '3 cm serve nas duas tiras, mas existe um pedaço maior.'],
+            ['18', '18 cm não corta a tira de 27 cm sem sobra.'],
+          ],
+        },
+      ],
     },
     {
       i: 52,
@@ -2320,6 +2750,21 @@ const data = [
       e: '12 cm, o MDC. Um comprimento que serve deve dividir os dois; todo divisor comum é no máximo o MDC.',
       hint: 'Teste um caso pequeno e registre sua estratégia.',
       limit: 4000,
+      pede: [
+        {
+          l: 'Pedaço em cm',
+          v: '12',
+          d: 'Procure um número que divida as duas medidas sem sobra.',
+          e: [
+            ['1', '1 cm serve nas duas tiras, mas existe um pedaço maior.'],
+            ['2', '2 cm serve nas duas tiras, mas existe um pedaço maior.'],
+            ['3', '3 cm serve nas duas tiras, mas existe um pedaço maior.'],
+            ['4', '4 cm serve nas duas tiras, mas existe um pedaço maior.'],
+            ['6', '6 cm serve nas duas tiras, mas existe um pedaço maior.'],
+            ['24', '24 cm não corta a tira de 36 cm sem sobra.'],
+          ],
+        },
+      ],
     },
     {
       i: 49,
@@ -2336,6 +2781,21 @@ const data = [
       e: '18 cm, o MDC. Um comprimento que serve deve dividir os dois; todo divisor comum é no máximo o MDC.',
       hint: 'Teste um caso pequeno e registre sua estratégia.',
       limit: 4000,
+      pede: [
+        {
+          l: 'Pedaço em cm',
+          v: '18',
+          d: 'Procure um número que divida as duas medidas sem sobra.',
+          e: [
+            ['1', '1 cm serve nas duas tiras, mas existe um pedaço maior.'],
+            ['2', '2 cm serve nas duas tiras, mas existe um pedaço maior.'],
+            ['3', '3 cm serve nas duas tiras, mas existe um pedaço maior.'],
+            ['6', '6 cm serve nas duas tiras, mas existe um pedaço maior.'],
+            ['9', '9 cm serve nas duas tiras, mas existe um pedaço maior.'],
+            ['36', '36 cm não corta a tira de 54 cm sem sobra.'],
+          ],
+        },
+      ],
     },
     {
       i: 92,
@@ -2432,6 +2892,20 @@ const data = [
       e: 'Na menor havia 2; na maior, 6. Se a menor é x, 3x−2=x+2, então x=2.',
       hint: 'Mostre o que os dois lados representam e preserve a equivalência.',
       limit: 4000,
+      pede: [
+        {
+          l: 'Na menor',
+          v: '2',
+          d: 'Se a menor tem x, a maior tem 3x. Depois da troca, as duas ficam iguais.',
+          e: [['6', '6 é a quantidade da maior.']],
+        },
+        {
+          l: 'Na maior',
+          v: '6',
+          d: 'Se a menor tem x, a maior tem 3x. Depois da troca, as duas ficam iguais.',
+          e: [['4', '4 é o que cada uma tem depois da troca.']],
+        },
+      ],
     },
     {
       i: 101,
@@ -2448,6 +2922,20 @@ const data = [
       e: 'Na menor havia 3; na maior, 9. Se a menor é x, 3x−3=x+3, então x=3.',
       hint: 'Mostre o que os dois lados representam e preserve a equivalência.',
       limit: 4000,
+      pede: [
+        {
+          l: 'Na menor',
+          v: '3',
+          d: 'Se a menor tem x, a maior tem 3x. Depois da troca, as duas ficam iguais.',
+          e: [['9', '9 é a quantidade da maior.']],
+        },
+        {
+          l: 'Na maior',
+          v: '9',
+          d: 'Se a menor tem x, a maior tem 3x. Depois da troca, as duas ficam iguais.',
+          e: [['6', '6 é o que cada uma tem depois da troca.']],
+        },
+      ],
     },
     {
       i: 102,
@@ -2464,6 +2952,20 @@ const data = [
       e: 'Na menor havia 4; na maior, 12. Se a menor é x, 3x−4=x+4, então x=4.',
       hint: 'Mostre o que os dois lados representam e preserve a equivalência.',
       limit: 4000,
+      pede: [
+        {
+          l: 'Na menor',
+          v: '4',
+          d: 'Se a menor tem x, a maior tem 3x. Depois da troca, as duas ficam iguais.',
+          e: [['12', '12 é a quantidade da maior.']],
+        },
+        {
+          l: 'Na maior',
+          v: '12',
+          d: 'Se a menor tem x, a maior tem 3x. Depois da troca, as duas ficam iguais.',
+          e: [['8', '8 é o que cada uma tem depois da troca.']],
+        },
+      ],
     },
     {
       i: 99,
@@ -2480,6 +2982,20 @@ const data = [
       e: 'Na menor havia 6; na maior, 18. Se a menor é x, 3x−6=x+6, então x=6.',
       hint: 'Mostre o que os dois lados representam e preserve a equivalência.',
       limit: 4000,
+      pede: [
+        {
+          l: 'Na menor',
+          v: '6',
+          d: 'Se a menor tem x, a maior tem 3x. Depois da troca, as duas ficam iguais.',
+          e: [['18', '18 é a quantidade da maior.']],
+        },
+        {
+          l: 'Na maior',
+          v: '18',
+          d: 'Se a menor tem x, a maior tem 3x. Depois da troca, as duas ficam iguais.',
+          e: [['12', '12 é o que cada uma tem depois da troca.']],
+        },
+      ],
     },
     {
       i: 3,
@@ -2514,6 +3030,23 @@ const data = [
       e: 'Ambas deixam 8. Os fatores de sobra são 1/2 e 2/3; em qualquer ordem, sobra (1/2)×(2/3)=1/3 do total.',
       hint: 'Marque qual é o todo antes e depois de cada ação.',
       limit: 4000,
+      pede: [
+        {
+          l: 'Sobra de A',
+          v: '8',
+          d: 'A segunda parte sai só do que restou.',
+          e: [
+            ['12', '12 é a sobra depois da metade. Falta tirar um terço dela.'],
+            ['4', 'A usa um terço do restante, e não um terço do total.'],
+          ],
+        },
+        {
+          l: 'Sobra de B',
+          v: '8',
+          d: 'A segunda parte sai só do que restou.',
+          e: [['16', '16 é a sobra depois do terço. Falta tirar metade dela.']],
+        },
+      ],
     },
     {
       i: 106,
@@ -2530,6 +3063,23 @@ const data = [
       e: 'Ambas deixam 12. Os fatores de sobra são 1/2 e 2/3; em qualquer ordem, sobra (1/2)×(2/3)=1/3 do total.',
       hint: 'Marque qual é o todo antes e depois de cada ação.',
       limit: 4000,
+      pede: [
+        {
+          l: 'Sobra de A',
+          v: '12',
+          d: 'A segunda parte sai só do que restou.',
+          e: [
+            ['18', '18 é a sobra depois da metade. Falta tirar um terço dela.'],
+            ['6', 'A usa um terço do restante, e não um terço do total.'],
+          ],
+        },
+        {
+          l: 'Sobra de B',
+          v: '12',
+          d: 'A segunda parte sai só do que restou.',
+          e: [['24', '24 é a sobra depois do terço. Falta tirar metade dela.']],
+        },
+      ],
     },
     {
       i: 107,
@@ -2546,6 +3096,23 @@ const data = [
       e: 'Ambas deixam 16. Os fatores de sobra são 1/2 e 2/3; em qualquer ordem, sobra (1/2)×(2/3)=1/3 do total.',
       hint: 'Marque qual é o todo antes e depois de cada ação.',
       limit: 4000,
+      pede: [
+        {
+          l: 'Sobra de A',
+          v: '16',
+          d: 'A segunda parte sai só do que restou.',
+          e: [
+            ['24', '24 é a sobra depois da metade. Falta tirar um terço dela.'],
+            ['8', 'A usa um terço do restante, e não um terço do total.'],
+          ],
+        },
+        {
+          l: 'Sobra de B',
+          v: '16',
+          d: 'A segunda parte sai só do que restou.',
+          e: [['32', '32 é a sobra depois do terço. Falta tirar metade dela.']],
+        },
+      ],
     },
     {
       i: 104,
@@ -2562,6 +3129,23 @@ const data = [
       e: 'Ambas deixam 24. Os fatores de sobra são 1/2 e 2/3; em qualquer ordem, sobra (1/2)×(2/3)=1/3 do total.',
       hint: 'Marque qual é o todo antes e depois de cada ação.',
       limit: 4000,
+      pede: [
+        {
+          l: 'Sobra de A',
+          v: '24',
+          d: 'A segunda parte sai só do que restou.',
+          e: [
+            ['36', '36 é a sobra depois da metade. Falta tirar um terço dela.'],
+            ['12', 'A usa um terço do restante, e não um terço do total.'],
+          ],
+        },
+        {
+          l: 'Sobra de B',
+          v: '24',
+          d: 'A segunda parte sai só do que restou.',
+          e: [['48', '48 é a sobra depois do terço. Falta tirar metade dela.']],
+        },
+      ],
     },
     {
       i: 3,
@@ -2720,14 +3304,14 @@ const data = [
       j: 8,
       t: '3',
       kind: 'ordering',
-      q: 'Na missão “Equações que argumentam”, coloque em ordem os passos para resolver uma atividade por dois caminhos e comparar.',
+      q: 'Resolva y = 2x − 1 e 3x + y = 14. Ponha os passos em ordem.',
       o: [],
-      hint: 'A escolha vem só depois de comparar.',
+      hint: 'Cada passo usa o resultado do passo anterior.',
       order: [
-        { label: 'Escolher uma conclusão e justificar a escolha' },
-        { label: 'Descrever duas estratégias possíveis' },
-        { label: 'Executar as duas com os mesmos dados' },
-        { label: 'Comparar etapas e resultados' },
+        { label: 'Juntar os x e somar 1 aos dois lados: 5x = 15' },
+        { label: 'Usar esse x para achar y: 2 × 3 − 1 = 5' },
+        { label: 'Pôr 2x − 1 no lugar de y: 3x + 2x − 1 = 14' },
+        { label: 'Dividir por 5: x = 3' },
       ],
     },
     {
@@ -2736,9 +3320,9 @@ const data = [
       t: '3',
       kind: 'justification',
       rubric: [
-        'Usa com correção a ideia central: a igualdade preservada pela mesma operação nos dois lados.',
-        'Conecta a relação ao caso ou afirmação da atividade.',
-        'Chega a uma conclusão explícita sem depender de autoridade ou opinião.',
+        'Dei um exemplo de sistema com uma solução.',
+        'Dei um exemplo sem solução.',
+        'Dei um exemplo com infinitas soluções.',
       ],
       q: 'Mostre como decidir se um sistema de duas equações tem uma solução, nenhuma ou infinitas, com um exemplo de cada caso.',
       o: [],
@@ -2825,6 +3409,11 @@ const data = [
       e: 'As soluções reais são 2 e −2. Se x representa comprimento positivo, só 2 é admissível.',
       hint: 'Diga o domínio e substitua a resposta nas condições originais.',
       limit: 4000,
+      pede: [
+        { l: 'Uma solução', v: '2', d: 'Qual outro número, vezes ele mesmo, também dá 4?' },
+        { l: 'Outra solução', v: '-2', d: 'Qual outro número, vezes ele mesmo, também dá 4?' },
+      ],
+      solto: true,
     },
     {
       i: 60,
@@ -2841,6 +3430,11 @@ const data = [
       e: 'As soluções reais são 3 e −3. Se x representa comprimento positivo, só 3 é admissível.',
       hint: 'Diga o domínio e substitua a resposta nas condições originais.',
       limit: 4000,
+      pede: [
+        { l: 'Uma solução', v: '3', d: 'Qual outro número, vezes ele mesmo, também dá 9?' },
+        { l: 'Outra solução', v: '-3', d: 'Qual outro número, vezes ele mesmo, também dá 9?' },
+      ],
+      solto: true,
     },
     {
       i: 61,
@@ -2857,6 +3451,11 @@ const data = [
       e: 'As soluções reais são 4 e −4. Se x representa comprimento positivo, só 4 é admissível.',
       hint: 'Diga o domínio e substitua a resposta nas condições originais.',
       limit: 4000,
+      pede: [
+        { l: 'Uma solução', v: '4', d: 'Qual outro número, vezes ele mesmo, também dá 16?' },
+        { l: 'Outra solução', v: '-4', d: 'Qual outro número, vezes ele mesmo, também dá 16?' },
+      ],
+      solto: true,
     },
     {
       i: 58,
@@ -2873,6 +3472,11 @@ const data = [
       e: 'As soluções reais são 6 e −6. Se x representa comprimento positivo, só 6 é admissível.',
       hint: 'Diga o domínio e substitua a resposta nas condições originais.',
       limit: 4000,
+      pede: [
+        { l: 'Uma solução', v: '6', d: 'Qual outro número, vezes ele mesmo, também dá 36?' },
+        { l: 'Outra solução', v: '-6', d: 'Qual outro número, vezes ele mesmo, também dá 36?' },
+      ],
+      solto: true,
     },
     {
       i: 63,
@@ -2880,13 +3484,13 @@ const data = [
       t: 'potencias',
       kind: 'justification',
       rubric: [
-        'Compara quadrados ou dá contraexemplo correto.',
-        'Explica a parcela 2ab.',
-        'Não distribui raiz sobre soma.',
+        'Mostrei com uma conta que o resultado está errado.',
+        'Achei no desenho os dois retângulos que faltavam.',
+        'Disse que a raiz da soma não é a soma das raízes.',
       ],
-      q: 'Uma pessoa afirma que a raiz quadrada de (4+25) é sempre 7. Dê uma conta que teste a afirmação e explique o erro geral.',
+      q: 'Uma pessoa calculou √(4 + 25) = 2 + 5 = 7. Mostre com uma conta que está errado e, no desenho, o que ela esqueceu.',
       o: [],
-      e: '(a+b)²=a²+2ab+b², e 2ab>0 para estes a,b positivos. Logo a raiz de a²+b² é menor que a+b.',
+      e: '4 + 25 = 29, e 7 × 7 = 49. A raiz de 29 é perto de 5,4. No quadrado de lado 7 ainda há dois retângulos de 2 × 5, que ela esqueceu.',
       hint: 'Teste um caso pequeno e registre sua estratégia.',
       limit: 4000,
     },
@@ -2896,13 +3500,13 @@ const data = [
       t: 'potencias',
       kind: 'justification',
       rubric: [
-        'Compara quadrados ou dá contraexemplo correto.',
-        'Explica a parcela 2ab.',
-        'Não distribui raiz sobre soma.',
+        'Mostrei com uma conta que o resultado está errado.',
+        'Achei no desenho os dois retângulos que faltavam.',
+        'Disse que a raiz da soma não é a soma das raízes.',
       ],
-      q: 'Uma pessoa afirma que a raiz quadrada de (9+36) é sempre 9. Dê uma conta que teste a afirmação e explique o erro geral.',
+      q: 'Uma pessoa calculou √(9 + 36) = 3 + 6 = 9. Mostre com uma conta que está errado e, no desenho, o que ela esqueceu.',
       o: [],
-      e: '(a+b)²=a²+2ab+b², e 2ab>0 para estes a,b positivos. Logo a raiz de a²+b² é menor que a+b.',
+      e: '9 + 36 = 45, e 9 × 9 = 81. A raiz de 45 é perto de 6,7. No quadrado de lado 9 ainda há dois retângulos de 3 × 6, que ela esqueceu.',
       hint: 'Teste um caso pequeno e registre sua estratégia.',
       limit: 4000,
     },
@@ -2912,13 +3516,13 @@ const data = [
       t: 'potencias',
       kind: 'justification',
       rubric: [
-        'Compara quadrados ou dá contraexemplo correto.',
-        'Explica a parcela 2ab.',
-        'Não distribui raiz sobre soma.',
+        'Mostrei com uma conta que o resultado está errado.',
+        'Achei no desenho os dois retângulos que faltavam.',
+        'Disse que a raiz da soma não é a soma das raízes.',
       ],
-      q: 'Uma pessoa afirma que a raiz quadrada de (16+9) é sempre 7. Dê uma conta que teste a afirmação e explique o erro geral.',
+      q: 'Uma pessoa calculou √(16 + 9) = 4 + 3 = 7. Mostre com uma conta que está errado e, no desenho, o que ela esqueceu.',
       o: [],
-      e: '(a+b)²=a²+2ab+b², e 2ab>0 para estes a,b positivos. Logo a raiz de a²+b² é menor que a+b.',
+      e: '16 + 9 = 25, e 7 × 7 = 49. A raiz de 25 é 5. No quadrado de lado 7 ainda há dois retângulos de 4 × 3, que ela esqueceu.',
       hint: 'Teste um caso pequeno e registre sua estratégia.',
       limit: 4000,
     },
@@ -2928,13 +3532,13 @@ const data = [
       t: 'potencias',
       kind: 'justification',
       rubric: [
-        'Compara quadrados ou dá contraexemplo correto.',
-        'Explica a parcela 2ab.',
-        'Não distribui raiz sobre soma.',
+        'Mostrei com uma conta que o resultado está errado.',
+        'Achei no desenho os dois retângulos que faltavam.',
+        'Disse que a raiz da soma não é a soma das raízes.',
       ],
-      q: 'Uma pessoa afirma que a raiz quadrada de (36+16) é sempre 10. Dê uma conta que teste a afirmação e explique o erro geral.',
+      q: 'Uma pessoa calculou √(36 + 16) = 6 + 4 = 10. Mostre com uma conta que está errado e, no desenho, o que ela esqueceu.',
       o: [],
-      e: '(a+b)²=a²+2ab+b², e 2ab>0 para estes a,b positivos. Logo a raiz de a²+b² é menor que a+b.',
+      e: '36 + 16 = 52, e 10 × 10 = 100. A raiz de 52 é perto de 7,2. No quadrado de lado 10 ainda há dois retângulos de 6 × 4, que ela esqueceu.',
       hint: 'Teste um caso pequeno e registre sua estratégia.',
       limit: 4000,
     },
@@ -2944,13 +3548,13 @@ const data = [
       t: 'pitagoras',
       kind: 'justification',
       rubric: [
-        'Identifica o maior lado.',
-        'Confere a igualdade dos quadrados.',
-        'Usa a recíproca e não uma aparência.',
+        'Achei o maior lado de cada trio.',
+        'Comparei a soma dos dois quadrados menores com o quadrado maior.',
+        'Usei a conta, e não a aparência do desenho.',
       ],
-      q: 'Um colega afirma que qualquer triângulo de lados 6, 8 e 10 é retângulo. Justifique a conclusão sem depender do desenho.',
+      q: 'Quais destes trios de lados formam um triângulo retângulo: 5, 7 e 9; 6, 8 e 10; 9, 12 e 15? Como a conta mostra?',
       o: [],
-      e: '6²+8²=36+64=100=10². Pela recíproca de Pitágoras, o triângulo é retângulo, com hipotenusa 10.',
+      e: '5² + 7² = 74 e 9² = 81: não forma. 6² + 8² = 100 e 10² = 100: forma. 9² + 12² = 225 e 15² = 225: forma. Se as duas contas são iguais, o maior lado fica em frente a um ângulo reto.',
       hint: 'Teste um caso pequeno e registre sua estratégia.',
       limit: 4000,
     },
@@ -2969,6 +3573,20 @@ const data = [
       e: 'O mínimo é 5, em x=2, pois o quadrado é não negativo e zera nesse ponto.',
       hint: 'Relacione entrada, saída e domínio antes de interpretar a expressão.',
       limit: 4000,
+      pede: [
+        {
+          l: 'Menor valor',
+          v: '5',
+          d: 'O quadrado nunca fica abaixo de 0. Quanto vale a expressão quando ele é 0?',
+          e: [['0', 'O quadrado chega a 0, mas ainda falta somar 5.']],
+        },
+        {
+          l: 'Valor de x',
+          v: '2',
+          d: 'Que x deixa o parêntese igual a 0?',
+          e: [['-2', 'Com x = −2, o parêntese vale −4, e não 0.']],
+        },
+      ],
     },
     {
       i: 73,
@@ -2985,6 +3603,20 @@ const data = [
       e: 'O mínimo é 6, em x=3, pois o quadrado é não negativo e zera nesse ponto.',
       hint: 'Relacione entrada, saída e domínio antes de interpretar a expressão.',
       limit: 4000,
+      pede: [
+        {
+          l: 'Menor valor',
+          v: '6',
+          d: 'O quadrado nunca fica abaixo de 0. Quanto vale a expressão quando ele é 0?',
+          e: [['0', 'O quadrado chega a 0, mas ainda falta somar 6.']],
+        },
+        {
+          l: 'Valor de x',
+          v: '3',
+          d: 'Que x deixa o parêntese igual a 0?',
+          e: [['-3', 'Com x = −3, o parêntese vale −6, e não 0.']],
+        },
+      ],
     },
     {
       i: 74,
@@ -3001,6 +3633,20 @@ const data = [
       e: 'O mínimo é 3, em x=4, pois o quadrado é não negativo e zera nesse ponto.',
       hint: 'Relacione entrada, saída e domínio antes de interpretar a expressão.',
       limit: 4000,
+      pede: [
+        {
+          l: 'Menor valor',
+          v: '3',
+          d: 'O quadrado nunca fica abaixo de 0. Quanto vale a expressão quando ele é 0?',
+          e: [['0', 'O quadrado chega a 0, mas ainda falta somar 3.']],
+        },
+        {
+          l: 'Valor de x',
+          v: '4',
+          d: 'Que x deixa o parêntese igual a 0?',
+          e: [['-4', 'Com x = −4, o parêntese vale −8, e não 0.']],
+        },
+      ],
     },
     {
       i: 71,
@@ -3017,6 +3663,20 @@ const data = [
       e: 'O mínimo é 4, em x=6, pois o quadrado é não negativo e zera nesse ponto.',
       hint: 'Relacione entrada, saída e domínio antes de interpretar a expressão.',
       limit: 4000,
+      pede: [
+        {
+          l: 'Menor valor',
+          v: '4',
+          d: 'O quadrado nunca fica abaixo de 0. Quanto vale a expressão quando ele é 0?',
+          e: [['0', 'O quadrado chega a 0, mas ainda falta somar 4.']],
+        },
+        {
+          l: 'Valor de x',
+          v: '6',
+          d: 'Que x deixa o parêntese igual a 0?',
+          e: [['-6', 'Com x = −6, o parêntese vale −12, e não 0.']],
+        },
+      ],
     },
     {
       i: 76,
@@ -3030,9 +3690,14 @@ const data = [
       ],
       q: 'P(x)=x²−7x+10. Fatore, encontre as raízes e explique como soma e produto confirmam a fatoração.',
       o: [],
-      e: 'P(x)=(x−2)(x−5); raízes 2 e 5, com multiplicidade se forem iguais. Soma=7, produto=10.',
+      e: 'P(x) = (x − 2)(x − 5). As raízes são 2 e 5. Soma: 2 + 5 = 7. Produto: 2 × 5 = 10. São os números que aparecem em P(x).',
       hint: 'Teste um caso pequeno e registre sua estratégia.',
       limit: 4000,
+      pede: [
+        { l: 'Uma raiz', v: '2', d: 'Procure dois números com soma 7 e produto 10.' },
+        { l: 'Outra raiz', v: '5', d: 'Procure dois números com soma 7 e produto 10.' },
+      ],
+      solto: true,
     },
     {
       i: 77,
@@ -3046,9 +3711,14 @@ const data = [
       ],
       q: 'P(x)=x²−9x+18. Fatore, encontre as raízes e explique como soma e produto confirmam a fatoração.',
       o: [],
-      e: 'P(x)=(x−3)(x−6); raízes 3 e 6, com multiplicidade se forem iguais. Soma=9, produto=18.',
+      e: 'P(x) = (x − 3)(x − 6). As raízes são 3 e 6. Soma: 3 + 6 = 9. Produto: 3 × 6 = 18. São os números que aparecem em P(x).',
       hint: 'Teste um caso pequeno e registre sua estratégia.',
       limit: 4000,
+      pede: [
+        { l: 'Uma raiz', v: '3', d: 'Procure dois números com soma 9 e produto 18.' },
+        { l: 'Outra raiz', v: '6', d: 'Procure dois números com soma 9 e produto 18.' },
+      ],
+      solto: true,
     },
     {
       i: 78,
@@ -3062,9 +3732,14 @@ const data = [
       ],
       q: 'P(x)=x²−7x+12. Fatore, encontre as raízes e explique como soma e produto confirmam a fatoração.',
       o: [],
-      e: 'P(x)=(x−4)(x−3); raízes 4 e 3, com multiplicidade se forem iguais. Soma=7, produto=12.',
+      e: 'P(x) = (x − 4)(x − 3). As raízes são 4 e 3. Soma: 4 + 3 = 7. Produto: 4 × 3 = 12. São os números que aparecem em P(x).',
       hint: 'Teste um caso pequeno e registre sua estratégia.',
       limit: 4000,
+      pede: [
+        { l: 'Uma raiz', v: '4', d: 'Procure dois números com soma 7 e produto 12.' },
+        { l: 'Outra raiz', v: '3', d: 'Procure dois números com soma 7 e produto 12.' },
+      ],
+      solto: true,
     },
     {
       i: 75,
@@ -3078,9 +3753,14 @@ const data = [
       ],
       q: 'P(x)=x²−10x+24. Fatore, encontre as raízes e explique como soma e produto confirmam a fatoração.',
       o: [],
-      e: 'P(x)=(x−6)(x−4); raízes 6 e 4, com multiplicidade se forem iguais. Soma=10, produto=24.',
+      e: 'P(x) = (x − 6)(x − 4). As raízes são 6 e 4. Soma: 6 + 4 = 10. Produto: 6 × 4 = 24. São os números que aparecem em P(x).',
       hint: 'Teste um caso pequeno e registre sua estratégia.',
       limit: 4000,
+      pede: [
+        { l: 'Uma raiz', v: '6', d: 'Procure dois números com soma 10 e produto 24.' },
+        { l: 'Outra raiz', v: '4', d: 'Procure dois números com soma 10 e produto 24.' },
+      ],
+      solto: true,
     },
     {
       i: 133,
@@ -3166,14 +3846,14 @@ const data = [
       j: 8,
       t: '14',
       kind: 'ordering',
-      q: 'Na missão “Proporções encadeadas”, coloque em ordem os passos para resolver uma atividade por dois caminhos e comparar.',
+      q: '3 máquinas iguais fazem 120 peças em 4 horas. Quantas peças 5 máquinas fazem em 6 horas? Ponha os passos em ordem.',
       o: [],
-      hint: 'A escolha vem só depois de comparar.',
+      hint: 'Cada passo usa o resultado do passo anterior.',
       order: [
-        { label: 'Escolher uma conclusão e justificar a escolha' },
-        { label: 'Descrever duas estratégias possíveis' },
-        { label: 'Executar as duas com os mesmos dados' },
-        { label: 'Comparar etapas e resultados' },
+        { label: 'Multiplicar por 5 máquinas: 50 peças por hora' },
+        { label: 'Repartir essas 40 pelas 4 horas: 10 peças por hora' },
+        { label: 'Multiplicar essas 50 por 6 horas: 300 peças' },
+        { label: 'Repartir 120 entre as 3 máquinas: 40 peças cada uma' },
       ],
     },
     {
@@ -3198,14 +3878,12 @@ const data = [
       t: '11',
       kind: 'justification',
       rubric: [
-        'Quantidades recalculadas com a mesma razão em todos os ingredientes (0–3)',
-        'Distinção clara entre o que é proporcional e o que não é (0–2)',
-        'Exemplo de grandeza fora da proporção, com justificativa (0–2)',
-        'Registro organizado, que outra pessoa consegue seguir (0–1)',
+        'Mostrei a conta da farinha e a dos ovos.',
+        'Usei a mesma multiplicação nos dois ingredientes.',
       ],
-      q: 'Escolha uma receita da sua casa e refaça as quantidades para o dobro de pessoas e para uma pessoa e meia. Depois investigue: o tempo de forno também dobra?\n\nRegistre a receita original e as duas versões, mostrando a razão usada em cada ingrediente.',
+      q: 'Uma receita para 4 pessoas usa 200 g de farinha, 2 ovos e fica 30 minutos no forno. Quanto vai para 8 pessoas? E para 6?',
       o: [],
-      e: 'Se 200 g servem 4 pessoas, 400 g servem 8 e 50 g servem uma, mantendo a porção.',
+      e: 'Para 8 pessoas, tudo dobra: 400 g e 4 ovos. Para 6, multiplique por 1,5: 300 g e 3 ovos.',
       limit: 4000,
     },
     {
@@ -3214,14 +3892,12 @@ const data = [
       t: '11',
       kind: 'justification',
       rubric: [
-        'Quantidades recalculadas com a mesma razão em todos os ingredientes (0–3)',
-        'Distinção clara entre o que é proporcional e o que não é (0–2)',
-        'Exemplo de grandeza fora da proporção, com justificativa (0–2)',
-        'Registro organizado, que outra pessoa consegue seguir (0–1)',
+        'Disse o que acompanha o número de pessoas.',
+        'Disse o que não acompanha e expliquei por quê.',
       ],
-      q: 'Escolha uma receita da sua casa e refaça as quantidades para o dobro de pessoas e para uma pessoa e meia. Depois investigue: o tempo de forno também dobra?\n\nExplique quais quantidades são proporcionais ao número de pessoas e quais não são.',
+      q: 'Uma receita para 4 pessoas usa 200 g de farinha, 2 ovos e fica 30 minutos no forno. Para 8 pessoas, quais dessas quantidades dobram? Quais não dobram? Explique.',
       o: [],
-      e: 'A massa de um ingrediente acompanha as porções. A temperatura do forno depende da preparação.',
+      e: 'A farinha e os ovos dobram: 400 g e 4 ovos. Eles acompanham o número de pessoas. O tempo de forno não acompanha.',
       limit: 4000,
     },
     {
@@ -3229,15 +3905,10 @@ const data = [
       j: 2,
       t: '11',
       kind: 'justification',
-      rubric: [
-        'Quantidades recalculadas com a mesma razão em todos os ingredientes (0–3)',
-        'Distinção clara entre o que é proporcional e o que não é (0–2)',
-        'Exemplo de grandeza fora da proporção, com justificativa (0–2)',
-        'Registro organizado, que outra pessoa consegue seguir (0–1)',
-      ],
-      q: 'Escolha uma receita da sua casa e refaça as quantidades para o dobro de pessoas e para uma pessoa e meia. Depois investigue: o tempo de forno também dobra?\n\nProcure uma grandeza da receita que não segue a proporção, como o tempo de forno, e diga por quê.',
+      rubric: ['Respondi se o tempo dobra ou não.', 'Expliquei do que o tempo de forno depende.'],
+      q: 'Uma receita para 4 pessoas usa 200 g de farinha, 2 ovos e fica 30 minutos no forno. Para 8 pessoas, a massa vai em duas fôrmas iguais, assadas juntas. O tempo de forno dobra? Explique.',
       o: [],
-      e: 'O tempo depende da espessura e do recipiente. Dobrar o número de porções não implica dobrar o tempo.',
+      e: 'Não dobra. Cada fôrma continua com a mesma massa e a mesma altura. As duas assam ao mesmo tempo, em perto de 30 minutos.',
       limit: 4000,
     },
     {
@@ -3422,14 +4093,14 @@ const data = [
       j: 8,
       t: '2',
       kind: 'ordering',
-      q: 'Na missão “Coordenadas para argumentar”, coloque em ordem os passos para resolver uma atividade por dois caminhos e comparar.',
+      q: 'A(1, 2), B(4, 6) e C(8, 3) formam um triângulo retângulo? Ponha os passos em ordem.',
       o: [],
-      hint: 'A escolha vem só depois de comparar.',
+      hint: 'Cada passo usa o resultado do passo anterior.',
       order: [
-        { label: 'Escolher uma conclusão e justificar a escolha' },
-        { label: 'Descrever duas estratégias possíveis' },
-        { label: 'Executar as duas com os mesmos dados' },
-        { label: 'Comparar etapas e resultados' },
+        { label: 'Comparar com AC, que também dá 50: o ângulo reto fica em B' },
+        { label: 'Achar, em cada lado, as diferenças em x e em y' },
+        { label: 'Somar os dois resultados menores: 25 + 25 = 50' },
+        { label: 'Somar os quadrados dessas diferenças: AB dá 25, BC dá 25 e AC dá 50' },
       ],
     },
     {
@@ -3838,14 +4509,14 @@ const data = [
       j: 8,
       t: '16',
       kind: 'ordering',
-      q: 'Na missão “Semelhança para argumentar”, coloque em ordem os passos para resolver uma atividade por dois caminhos e comparar.',
+      q: 'No triângulo ABC, DE é paralela a BC. AD mede 4, AB mede 10 e DE mede 6. Quanto mede BC? Ponha os passos em ordem.',
       o: [],
-      hint: 'A escolha vem só depois de comparar.',
+      hint: 'Cada passo usa o resultado do passo anterior.',
       order: [
-        { label: 'Escolher uma conclusão e justificar a escolha' },
-        { label: 'Descrever duas estratégias possíveis' },
-        { label: 'Executar as duas com os mesmos dados' },
-        { label: 'Comparar etapas e resultados' },
+        { label: 'Comparar os lados desses triângulos: 4 está para 10 como 6 está para BC' },
+        { label: 'Ver que a paralela repete os ângulos de B e de C' },
+        { label: 'Resolver: BC = 6 × 10 ÷ 4 = 15' },
+        { label: 'Com esses ângulos iguais, ADE e ABC são semelhantes' },
       ],
     },
     {
@@ -4875,7 +5546,8 @@ function draw() {
       esc(openQ() ? 'Revisão registrada' : ans || 'Montagem conferida') +
       '</strong>'
     : openQ()
-      ? '<textarea id="written" placeholder="Minha ideia…" aria-label="Minha explicação" oninput="ans=this.value;save()">' +
+      ? askedFields() +
+        '<textarea id="written" placeholder="Minha ideia…" aria-label="Minha explicação" oninput="ans=this.value;save()">' +
         esc(ans) +
         '</textarea>' +
         (review ? sample() : '')
@@ -4900,7 +5572,11 @@ function draw() {
   get('play').classList.toggle('reviewMode', review && !win)
   get('play').classList.toggle('assembling', D.kind === 'pieces')
   get('tray').innerHTML = '<button class="purple" onclick="diary()">✎ Diário de testes</button>'
-  get('answer').classList.toggle('long', !win && options.some((x) => x.length > 17))
+  get('answer').classList.toggle(
+    'long',
+    !win &&
+      (!!D.pede || options.some((x) => x.length > 17 || x.split(' ').some((w) => w.length > 9))),
+  )
   if (D.lab && activeLabs.has(id))
     get('tray').insertAdjacentHTML('beforeend', btn('Continuar no laboratório', 'openLab()'))
   enhance()
@@ -4981,6 +5657,11 @@ function verify() {
   if (win) return proceed()
   if (ready) return msg(ready)
   if (openQ()) {
+    const wrong = askedMistake()
+    if (wrong) {
+      get('answer').scrollIntoView({ block: 'nearest' })
+      return msg(wrong)
+    }
     if (!String(ans).trim()) {
       get('answer').scrollIntoView({ block: 'nearest' })
       return msg('Escreva sua ideia ou escolha “Expliquei em voz alta”.')
@@ -5055,7 +5736,7 @@ function result({ error, passed: accepted, lab: attempt, feedback }) {
     return msg(responseTip() || feedback || (D.lab ? labMistake() : clue()))
   }
   if (attempt) activeLabs.add(id)
-  if (!openQ() && feedback) S.labFeedback = feedback
+  if (!openQ() && feedback) S.labFeedback = (D.lab && labExplanation()) || feedback
   const earned =
     !passed(id) &&
     rounds(game)

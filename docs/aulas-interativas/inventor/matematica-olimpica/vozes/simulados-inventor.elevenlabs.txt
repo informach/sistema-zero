@@ -84,7 +84,7 @@
 
 [warm, playful voice] Há 25 cartas, todas com a face para cima. Em cada jogada, você vira exatamente 2 cartas, quaisquer. Depois de várias jogadas, quantas podem estar com a face para cima?
 
-[warm, clear voice] Na figura: Fileira de cartas com a face para cima e algumas viradas; em cada jogada viram-se 2.
+[warm, clear voice] Na figura: Fileira de cartas, todas com a face para cima, e reticências. O aviso diz: em cada jogada, virar 2 cartas.
 
 [warm, clear voice, reading options slowly] A, 0. B, 10. C, 13. D, 24. E, 12.
 

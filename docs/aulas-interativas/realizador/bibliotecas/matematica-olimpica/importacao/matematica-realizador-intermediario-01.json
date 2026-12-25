@@ -1296,12 +1296,12 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "círculo; use o resto da posição na divisão por três, com resto zero indicando o terceiro símbolo.",
+                      "sampleResponse": "Círculo. 56 dividido por 3 deixa resto 2. O 2º símbolo do bloco é o círculo.",
                       "rubric": [
                         "Identifica o bloco de três.",
                         "Relaciona resto e posição corretamente."
                       ],
-                      "explanation": "círculo; use o resto da posição na divisão por três, com resto zero indicando o terceiro símbolo."
+                      "explanation": "Círculo. 56 dividido por 3 deixa resto 2. O 2º símbolo do bloco é o círculo."
                     },
                     "representationTools": "math-board"
                   }
@@ -1448,12 +1448,12 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "quadrado; use o resto da posição na divisão por três, com resto zero indicando o terceiro símbolo.",
+                      "sampleResponse": "Quadrado. 57 dividido por 3 não deixa resto. Então é o último símbolo do bloco: o quadrado.",
                       "rubric": [
                         "Identifica o bloco de três.",
                         "Relaciona resto e posição corretamente."
                       ],
-                      "explanation": "quadrado; use o resto da posição na divisão por três, com resto zero indicando o terceiro símbolo."
+                      "explanation": "Quadrado. 57 dividido por 3 não deixa resto. Então é o último símbolo do bloco: o quadrado."
                     },
                     "representationTools": "math-board"
                   }
@@ -1600,12 +1600,12 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "estrela; use o resto da posição na divisão por três, com resto zero indicando o terceiro símbolo.",
+                      "sampleResponse": "Estrela. 58 dividido por 3 deixa resto 1. O 1º símbolo do bloco é a estrela.",
                       "rubric": [
                         "Identifica o bloco de três.",
                         "Relaciona resto e posição corretamente."
                       ],
-                      "explanation": "estrela; use o resto da posição na divisão por três, com resto zero indicando o terceiro símbolo."
+                      "explanation": "Estrela. 58 dividido por 3 deixa resto 1. O 1º símbolo do bloco é a estrela."
                     },
                     "representationTools": "math-board"
                   }
@@ -1752,12 +1752,12 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "círculo; use o resto da posição na divisão por três, com resto zero indicando o terceiro símbolo.",
+                      "sampleResponse": "Círculo. 59 dividido por 3 deixa resto 2. O 2º símbolo do bloco é o círculo.",
                       "rubric": [
                         "Identifica o bloco de três.",
                         "Relaciona resto e posição corretamente."
                       ],
-                      "explanation": "círculo; use o resto da posição na divisão por três, com resto zero indicando o terceiro símbolo."
+                      "explanation": "Círculo. 59 dividido por 3 deixa resto 2. O 2º símbolo do bloco é o círculo."
                     },
                     "representationTools": "math-board"
                   }

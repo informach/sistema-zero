@@ -1246,7 +1246,7 @@ const data = [
       j: 0,
       t: '16',
       kind: 'choice',
-      q: 'Todo ingresso dourado dá acesso ao jardim. Lia entrou no jardim. Isso garante que seu ingresso era dourado?',
+      q: 'Todo ingresso dourado dá acesso ao jardim. Debinha entrou no jardim. Isso garante que seu ingresso era dourado?',
       o: ['Garante que era prateado', 'Não', 'Sim'],
       hint: 'Use apenas o sentido declarado pela regra.',
       lab: null,
@@ -1935,18 +1935,18 @@ const data = [
       j: 8,
       t: '7',
       kind: 'ordering',
-      q: 'Organize uma verificação de resposta para esta ideia: organize um método para calcular uma fração de uma quantidade.',
+      q: 'Zappy achou que 3/5 de 40 são 24. Ponha em ordem os passos para conferir a conta dele.',
       o: [],
-      hint: 'Coloque a representação antes do cálculo e a conferência depois dele.',
+      hint: 'Antes de juntar 3 partes, você precisa saber quanto vale uma. Como descobrir?',
       lab: null,
       launch: null,
       label: null,
       transfer: false,
       order: [
-        { id: 'solve', label: 'Recalcular e testar um limite ou caso simples' },
-        { id: 'verify', label: 'Comparar com a resposta e corrigir a etapa divergente' },
-        { id: 'understand', label: 'Retomar a pergunta e a unidade esperada' },
-        { id: 'represent', label: 'Refazer a representação ou relação usada' },
+        { id: 'solve', label: 'Juntar 3 partes: 3 × 8 = 24' },
+        { id: 'verify', label: 'Comparar com o 24 de Zappy' },
+        { id: 'understand', label: 'Dividir 40 em 5 partes iguais' },
+        { id: 'represent', label: 'Ver que cada parte vale 8' },
       ],
     },
     {
@@ -2448,7 +2448,7 @@ const data = [
       j: 2,
       t: '30',
       kind: 'numeric',
-      q: 'Uma turma reduziu o desperdício de 45 para 36 folhas por dia. Qual foi a redução percentual?',
+      q: 'Uma turma reduziu o desperdício de 45 para 36 folhas por dia. Qual foi a redução em porcentagem? Escreva só o número.',
       o: [],
       hint: 'Divida a mudança pelo valor inicial e multiplique por 100.',
       lab: null,
@@ -2462,11 +2462,11 @@ const data = [
       j: 0,
       t: '47',
       kind: 'lab',
-      q: 'A barra mostra o valor depois da mudança percentual. Qual era o valor antes da mudança? Dividir pelo fator desfaz a multiplicação.',
+      q: 'O quadro mostra o valor depois da mudança percentual. Qual era o valor antes da mudança? Dividir pelo fator desfaz a multiplicação.',
       o: [],
       hint: 'Use decimal ou fração. Se houver muitas casas, arredonde para 4 casas decimais.',
       lab: {
-        base: 200,
+        base: 240,
         percent: 25,
         otherPercent: 60,
         otherBase: 240,
@@ -2489,11 +2489,11 @@ const data = [
       j: 0,
       t: '47',
       kind: 'lab',
-      q: 'A barra mostra o valor depois da mudança percentual. Qual era o valor antes da mudança? Dividir pelo fator desfaz a multiplicação.',
+      q: 'O quadro mostra o valor depois da mudança percentual. Qual era o valor antes da mudança? Dividir pelo fator desfaz a multiplicação.',
       o: [],
       hint: 'Use decimal ou fração. Se houver muitas casas, arredonde para 4 casas decimais.',
       lab: {
-        base: 300,
+        base: 390,
         percent: 25,
         otherPercent: 40,
         otherBase: 360,
@@ -2875,11 +2875,10 @@ const data = [
       i: 190,
       j: 0,
       t: 'ciclo',
-      kind: 'justification',
-      q: 'Repete-se estrela, círculo, quadrado. Qual símbolo ocupa a posição 35? Explique.',
-      o: [],
-      e: 'círculo; use o resto da posição na divisão por três, com resto zero indicando o terceiro símbolo.',
-      hint: 'Explique por que a ideia funciona para todos os casos permitidos.',
+      kind: 'choice',
+      q: 'Estrela, círculo e quadrado se repetem nessa ordem. Que símbolo fica na posição 35?',
+      o: ['Estrela', 'Círculo', 'Quadrado'],
+      hint: 'Quantos grupos de 3 cabem em 35? Sobra alguma posição?',
       lab: null,
       launch: null,
       label: null,
@@ -2890,11 +2889,10 @@ const data = [
       i: 191,
       j: 0,
       t: 'ciclo',
-      kind: 'justification',
-      q: 'Repete-se estrela, círculo, quadrado. Qual símbolo ocupa a posição 36? Explique.',
-      o: [],
-      e: 'quadrado; use o resto da posição na divisão por três, com resto zero indicando o terceiro símbolo.',
-      hint: 'Explique por que a ideia funciona para todos os casos permitidos.',
+      kind: 'choice',
+      q: 'Estrela, círculo e quadrado se repetem nessa ordem. Que símbolo fica na posição 36?',
+      o: ['Estrela', 'Círculo', 'Quadrado'],
+      hint: 'Quantos grupos de 3 cabem em 36? Sobra alguma posição?',
       lab: null,
       launch: null,
       label: null,
@@ -2905,11 +2903,10 @@ const data = [
       i: 192,
       j: 0,
       t: 'ciclo',
-      kind: 'justification',
-      q: 'Repete-se estrela, círculo, quadrado. Qual símbolo ocupa a posição 37? Explique.',
-      o: [],
-      e: 'estrela; use o resto da posição na divisão por três, com resto zero indicando o terceiro símbolo.',
-      hint: 'Explique por que a ideia funciona para todos os casos permitidos.',
+      kind: 'choice',
+      q: 'Estrela, círculo e quadrado se repetem nessa ordem. Que símbolo fica na posição 37?',
+      o: ['Estrela', 'Círculo', 'Quadrado'],
+      hint: 'Quantos grupos de 3 cabem em 37? Sobra alguma posição?',
       lab: null,
       launch: null,
       label: null,
@@ -3772,7 +3769,7 @@ const data = [
       j: 3,
       t: '14',
       kind: 'choice',
-      q: 'Ana escolheu uma caixa entre vermelha, azul e verde. Não escolheu a vermelha. Uma pista elimina também a verde. Qual caixa sobrou?',
+      q: 'Debinha escolheu uma caixa entre vermelha, azul e verde. Não escolheu a vermelha. Uma pista elimina também a verde. Qual caixa sobrou?',
       o: ['azul', 'vermelha', 'verde'],
       hint: 'Procure a relação central desta família: eliminacao.',
       lab: null,
@@ -3786,9 +3783,9 @@ const data = [
       j: 4,
       t: '14',
       kind: 'choice',
-      q: 'Duas placas dizem: A: “O prêmio está na caixa 1”. B: “O prêmio não está na caixa 1”. Quantas dessas frases podem ser verdadeiras ao mesmo tempo?',
+      q: 'O prêmio está em uma das caixas. Placa A: “O prêmio está na caixa 1”. Placa B: “O prêmio não está na caixa 1”. Quantas dessas placas dizem a verdade?',
       o: ['2', '1', '0'],
-      hint: 'Procure a relação central desta família: contradicao.',
+      hint: 'Mude o prêmio de lugar no quadro. Em cada caso, quais placas dizem a verdade?',
       lab: null,
       launch: null,
       label: null,
@@ -3842,17 +3839,17 @@ const data = [
       j: 8,
       t: '14',
       kind: 'ordering',
-      q: 'Organize a resolução de um problema de pistas.',
+      q: 'Um problema dá três pistas. Ponha em ordem os passos para resolver.',
       o: [],
-      hint: 'Coloque a representação antes do cálculo e a conferência depois dele.',
+      hint: 'Para riscar uma possibilidade, você precisa de duas coisas prontas. Quais?',
       lab: null,
       launch: null,
       label: null,
       transfer: false,
       order: [
-        { id: 'represent', label: 'Traduzir cada pista sem acrescentar suposições' },
-        { id: 'solve', label: 'Eliminar casos contraditórios' },
-        { id: 'verify', label: 'Conferir que a possibilidade restante atende a todas as pistas' },
+        { id: 'represent', label: 'Entender o que cada pista diz' },
+        { id: 'solve', label: 'Riscar as que quebram uma pista' },
+        { id: 'verify', label: 'Conferir a que sobrou com todas as pistas' },
         { id: 'understand', label: 'Listar todas as possibilidades' },
       ],
     },
@@ -4900,18 +4897,18 @@ const data = [
       j: 8,
       t: '19',
       kind: 'ordering',
-      q: 'Organize uma verificação de resposta para esta ideia: organize a solução de uma área composta.',
+      q: 'Zappy diz que uma placa de 8 por 6, com um recorte de 2 por 2, tem área 44. Ponha em ordem os passos para conferir.',
       o: [],
-      hint: 'Coloque a representação antes do cálculo e a conferência depois dele.',
+      hint: 'Para tirar uma área da outra, que duas contas precisam estar prontas?',
       lab: null,
       launch: null,
       label: null,
       transfer: false,
       order: [
-        { id: 'solve', label: 'Recalcular e testar um limite ou caso simples' },
-        { id: 'verify', label: 'Comparar com a resposta e corrigir a etapa divergente' },
-        { id: 'understand', label: 'Retomar a pergunta e a unidade esperada' },
-        { id: 'represent', label: 'Refazer a representação ou relação usada' },
+        { id: 'solve', label: 'Tirar uma área da outra: 48 − 4 = 44' },
+        { id: 'verify', label: 'Comparar com o 44 de Zappy' },
+        { id: 'understand', label: 'Achar a área da placa inteira: 8 × 6 = 48' },
+        { id: 'represent', label: 'Achar a área do recorte: 2 × 2 = 4' },
       ],
     },
     {
@@ -5518,7 +5515,7 @@ const data = [
       kind: 'numeric',
       q: 'Um desenho move-se 8 unidades para a direita. Um ponto que tinha x = −5 passa a ter qual x?',
       o: [],
-      hint: 'Movimento para a esquerda subtrai da coordenada horizontal.',
+      hint: 'Comece no −5 e ande 8 casas para a direita. Em que casa você passa pelo zero? Quantas ainda faltam?',
       lab: null,
       launch: null,
       label: null,
@@ -6282,7 +6279,7 @@ const data = [
       j: 0,
       t: '33',
       kind: 'numeric',
-      q: 'Um sorteio usa 16 cartões iguais, dos quais 6 têm uma estrela. Qual é a probabilidade de tirar uma estrela?',
+      q: 'Um sorteio usa 16 cartões iguais, dos quais 6 têm uma estrela. Qual é a probabilidade de tirar uma estrela? Responda com fração ou decimal. Ex.: 1/4 ou 0,25.',
       o: [],
       hint: 'A probabilidade é favoráveis divididos pelo total.',
       lab: null,
@@ -6296,7 +6293,7 @@ const data = [
       j: 1,
       t: '33',
       kind: 'numeric',
-      q: 'A chance de uma peça sorteada ser defeituosa é 0,08. Qual é a chance de ela não ser defeituosa?',
+      q: 'A chance de uma peça sorteada ser defeituosa é 0,08. Qual é a chance de ela não ser defeituosa? Responda com fração ou decimal. Ex.: 1/4 ou 0,25.',
       o: [],
       hint: 'Subtraia de 1 a probabilidade do evento contrário.',
       lab: null,
@@ -6310,7 +6307,7 @@ const data = [
       j: 2,
       t: '33',
       kind: 'numeric',
-      q: 'Uma moeda justa e uma roleta de 5 setores iguais são acionadas independentemente. Qual é a chance de cara e do setor 1?',
+      q: 'Uma moeda justa e uma roleta de 5 setores iguais são acionadas independentemente. Qual é a chance de cara e do setor 1? Responda com fração ou decimal. Ex.: 1/4 ou 0,25.',
       o: [],
       hint: 'Multiplique as probabilidades das duas condições.',
       lab: null,
@@ -6324,7 +6321,7 @@ const data = [
       j: 0,
       t: '75',
       kind: 'lab',
-      q: 'Mude as quantidades das duas cores e compare a razão R/total. Qual é a chance de uma R na urna atual?',
+      q: 'Mude a quantidade de fichas de cada cor. Qual é a chance de tirar uma vermelha da urna que está na tela?',
       o: [],
       hint: 'Use fração, decimal ou percentual: 1/2, 0,5 e 50% representam a mesma probabilidade.',
       lab: {
@@ -6346,7 +6343,7 @@ const data = [
       j: 0,
       t: '75',
       kind: 'lab',
-      q: 'Mude as quantidades das duas cores e compare a razão R/total. Qual é a chance de uma R na urna atual?',
+      q: 'Mude a quantidade de fichas de cada cor. Qual é a chance de tirar uma vermelha da urna que está na tela?',
       o: [],
       hint: 'Use fração, decimal ou percentual: 1/2, 0,5 e 50% representam a mesma probabilidade.',
       lab: {
@@ -6368,7 +6365,7 @@ const data = [
       j: 0,
       t: '79',
       kind: 'lab',
-      q: 'Qual é a probabilidade de duas R seguidas? Compare retirar com reposição e sem reposição. As fichas são distinguidas por número.',
+      q: 'Qual é a chance de tirar duas vermelhas seguidas? Compare com reposição (a primeira ficha volta) e sem reposição (ela não volta).',
       o: [],
       hint: 'Use fração, decimal ou percentual: 1/2, 0,5 e 50% representam a mesma probabilidade.',
       lab: {
@@ -6390,7 +6387,7 @@ const data = [
       j: 0,
       t: '79',
       kind: 'lab',
-      q: 'Qual é a probabilidade de duas R seguidas? Compare retirar com reposição e sem reposição. As fichas são distinguidas por número.',
+      q: 'Qual é a chance de tirar duas vermelhas seguidas? Compare com reposição (a primeira ficha volta) e sem reposição (ela não volta).',
       o: [],
       hint: 'Use fração, decimal ou percentual: 1/2, 0,5 e 50% representam a mesma probabilidade.',
       lab: {
@@ -6412,9 +6409,9 @@ const data = [
       j: 0,
       t: 'probabilidade',
       kind: 'numeric',
-      q: 'Uma urna tem 4 peças A e 5 peças B. Retiram-se duas sem reposição. Qual é a chance de ambas serem A?',
+      q: 'Uma sacola tem 4 fichas azuis e 5 amarelas. Tiramos duas, sem devolver a primeira. Qual é a chance de as duas serem azuis? Responda com uma fração. Ex.: 2/7.',
       o: [],
-      hint: 'Procure a relação que permanece ou organize os casos.',
+      hint: 'Depois de tirar uma azul, quantas azuis ficam na sacola? E quantas fichas ao todo?',
       lab: null,
       launch: null,
       label: null,
@@ -6426,9 +6423,9 @@ const data = [
       j: 0,
       t: 'probabilidade',
       kind: 'numeric',
-      q: 'Uma urna tem 5 peças A e 6 peças B. Retiram-se duas sem reposição. Qual é a chance de ambas serem A?',
+      q: 'Uma sacola tem 5 fichas azuis e 6 amarelas. Tiramos duas, sem devolver a primeira. Qual é a chance de as duas serem azuis? Responda com uma fração. Ex.: 2/7.',
       o: [],
-      hint: 'Procure a relação que permanece ou organize os casos.',
+      hint: 'Depois de tirar uma azul, quantas azuis ficam na sacola? E quantas fichas ao todo?',
       lab: null,
       launch: null,
       label: null,
@@ -6440,9 +6437,9 @@ const data = [
       j: 0,
       t: 'probabilidade',
       kind: 'numeric',
-      q: 'Uma urna tem 6 peças A e 3 peças B. Retiram-se duas sem reposição. Qual é a chance de ambas serem A?',
+      q: 'Uma sacola tem 6 fichas azuis e 3 amarelas. Tiramos duas, sem devolver a primeira. Qual é a chance de as duas serem azuis? Responda com uma fração. Ex.: 2/7.',
       o: [],
-      hint: 'Procure a relação que permanece ou organize os casos.',
+      hint: 'Depois de tirar uma azul, quantas azuis ficam na sacola? E quantas fichas ao todo?',
       lab: null,
       launch: null,
       label: null,
@@ -6454,9 +6451,9 @@ const data = [
       j: 0,
       t: 'probabilidade',
       kind: 'numeric',
-      q: 'Uma urna tem 2 peças A e 4 peças B. Retiram-se duas sem reposição. Qual é a chance de ambas serem A?',
+      q: 'Uma sacola tem 2 fichas azuis e 4 amarelas. Tiramos duas, sem devolver a primeira. Qual é a chance de as duas serem azuis? Responda com uma fração. Ex.: 2/7.',
       o: [],
-      hint: 'Procure a relação que permanece ou organize os casos.',
+      hint: 'Depois de tirar uma azul, quantas azuis ficam na sacola? E quantas fichas ao todo?',
       lab: null,
       launch: null,
       label: null,
@@ -6580,18 +6577,18 @@ const data = [
       j: 8,
       t: '32',
       kind: 'ordering',
-      q: 'Organize uma verificação de resposta para esta ideia: organize o cálculo de uma probabilidade equiprovável.',
+      q: 'Uma sacola tem 4 fichas azuis e 6 amarelas. Ponha em ordem os passos para achar a chance de tirar azul.',
       o: [],
-      hint: 'Coloque a representação antes do cálculo e a conferência depois dele.',
+      hint: 'Para escrever a fração, você precisa de dois números. Quais?',
       lab: null,
       launch: null,
       label: null,
       transfer: false,
       order: [
-        { id: 'solve', label: 'Recalcular e testar um limite ou caso simples' },
-        { id: 'verify', label: 'Comparar com a resposta e corrigir a etapa divergente' },
-        { id: 'understand', label: 'Retomar a pergunta e a unidade esperada' },
-        { id: 'represent', label: 'Refazer a representação ou relação usada' },
+        { id: 'solve', label: 'Escrever azuis sobre o total: 4/10' },
+        { id: 'verify', label: 'Ver se a chance ficou entre 0 e 1' },
+        { id: 'understand', label: 'Contar todas as fichas: 10' },
+        { id: 'represent', label: 'Contar as fichas azuis: 4' },
       ],
     },
     {
@@ -6614,7 +6611,7 @@ const data = [
       j: 0,
       t: '34',
       kind: 'numeric',
-      q: 'Uma roleta tem 10 setores iguais numerados de 1 a 10. Qual é a probabilidade de sair um múltiplo de 3?',
+      q: 'Uma roleta tem 10 setores iguais numerados de 1 a 10. Qual é a probabilidade de sair um múltiplo de 3? Responda com fração ou decimal. Ex.: 1/4 ou 0,25.',
       o: [],
       hint: 'A probabilidade é favoráveis divididos pelo total.',
       lab: null,
@@ -6628,7 +6625,7 @@ const data = [
       j: 1,
       t: '34',
       kind: 'numeric',
-      q: 'Em uma caixa há 7 bolas amarelas e 13 verdes, equiprováveis no sorteio. Qual é a chance de não tirar amarela?',
+      q: 'Uma caixa tem 7 bolas amarelas e 13 verdes. Todas têm a mesma chance de sair. Qual é a chance de não tirar amarela? Responda com fração ou decimal. Ex.: 1/4 ou 0,25.',
       o: [],
       hint: 'Subtraia de 1 a probabilidade do evento contrário.',
       lab: null,
@@ -6642,7 +6639,7 @@ const data = [
       j: 2,
       t: '34',
       kind: 'numeric',
-      q: 'Uma caixa tem 3 bolas azuis e 2 brancas. Em dois sorteios independentes, com reposição e chances iguais para cada bola, qual é a chance de duas brancas?',
+      q: 'Uma caixa tem 3 bolas azuis e 2 brancas. Uma bola sai, volta para a caixa, e outra é sorteada. Qual é a chance de as duas serem brancas? Responda com fração ou decimal. Ex.: 1/4 ou 0,25.',
       o: [],
       hint: 'Multiplique as probabilidades das duas condições.',
       lab: null,
@@ -6684,7 +6681,7 @@ const data = [
       j: 0,
       t: '77',
       kind: 'lab',
-      q: 'Simule várias retiradas e compare a frequência observada com o modelo. Informe a probabilidade teórica de R; a amostra não precisa coincidir com ela.',
+      q: 'Faça vários sorteios e compare com a urna. Pelas fichas da urna, qual é a chance de tirar uma vermelha? O resultado dos sorteios não precisa ser igual.',
       o: [],
       hint: 'Use fração, decimal ou percentual: 1/2, 0,5 e 50% representam a mesma probabilidade.',
       lab: {
@@ -6706,7 +6703,7 @@ const data = [
       j: 0,
       t: '77',
       kind: 'lab',
-      q: 'Simule várias retiradas e compare a frequência observada com o modelo. Informe a probabilidade teórica de R; a amostra não precisa coincidir com ela.',
+      q: 'Faça vários sorteios e compare com a urna. Pelas fichas da urna, qual é a chance de tirar uma vermelha? O resultado dos sorteios não precisa ser igual.',
       o: [],
       hint: 'Use fração, decimal ou percentual: 1/2, 0,5 e 50% representam a mesma probabilidade.',
       lab: {
@@ -6756,9 +6753,9 @@ const data = [
       j: 0,
       t: 'dados',
       kind: 'numeric',
-      q: 'As medidas são 4, 6 e 11. Qual é a mediana?',
+      q: 'Em 4 partidas, um time fez 3, 5, 2 e 6 pontos. Se fizesse sempre o mesmo tanto e somasse igual, quantos pontos faria em cada partida?',
       o: [],
-      hint: 'Procure a relação que permanece ou organize os casos.',
+      hint: 'Quantos pontos o time fez ao todo? Reparta por igual entre as 4 partidas.',
       lab: null,
       launch: null,
       label: null,
@@ -6770,9 +6767,9 @@ const data = [
       j: 0,
       t: 'dados',
       kind: 'numeric',
-      q: 'As medidas são 5, 7 e 12. Qual é a mediana?',
+      q: 'Um time fez 5, 9, 4 e 6 pontos em 4 partidas. Repartindo o total por igual entre as partidas, achamos a média. Qual é a média?',
       o: [],
-      hint: 'Procure a relação que permanece ou organize os casos.',
+      hint: 'Some os pontos das 4 partidas. Depois reparta por igual.',
       lab: null,
       launch: null,
       label: null,
@@ -6784,9 +6781,9 @@ const data = [
       j: 0,
       t: 'dados',
       kind: 'numeric',
-      q: 'As medidas são 6, 8 e 13. Qual é a mediana?',
+      q: 'Em 4 dias, Dedé leu 1, 7, 3 e 7 páginas. Qual foi a média de páginas por dia? Ela pode não ser um número inteiro.',
       o: [],
-      hint: 'Procure a relação que permanece ou organize os casos.',
+      hint: 'Junte as páginas dos 4 dias. Ao repartir, corte ao meio os blocos que sobrarem.',
       lab: null,
       launch: null,
       label: null,
@@ -6798,9 +6795,9 @@ const data = [
       j: 0,
       t: 'dados',
       kind: 'numeric',
-      q: 'As medidas são 2, 4 e 9. Qual é a mediana?',
+      q: 'Em 3 partidas, a média de um time foi de 5 pontos. Nas duas primeiras, ele fez 4 e 3 pontos. Quantos pontos fez na terceira?',
       o: [],
-      hint: 'Procure a relação que permanece ou organize os casos.',
+      hint: 'A média é 5 em 3 partidas. Qual é o total de pontos? Quanto as duas primeiras já somaram?',
       lab: null,
       launch: null,
       label: null,
@@ -7709,6 +7706,17 @@ function proceed() {
       .find((k) => !passed(k)),
   )
 }
+// A pergunta pode ter mudado desde a última visita: a resposta guardada que não serve mais sai.
+function draftOf(k) {
+  const draft = book.draft[k],
+    { kind, o } = data[k]
+  if (!draft?.ans) return draft
+  const fits =
+    kind === 'choice'
+      ? o.includes(draft.ans)
+      : kind !== 'numeric' || Number.isFinite(number(draft.ans))
+  return fits ? draft : { S: draft.S }
+}
 function enter(k, reset = false) {
   send({ type: 'stopNarration' })
   library.close()
@@ -7718,7 +7726,7 @@ function enter(k, reset = false) {
     fresh.add(id)
     storeReplay()
   }
-  const draft = reset ? null : book.draft[k]
+  const draft = reset ? null : draftOf(k)
   S = draft?.S || structuredClone(D.lab || {})
   ans = draft?.ans ?? ''
   win = review = false
@@ -7968,12 +7976,56 @@ function showHint() {
   save()
   msg(clue())
 }
+const unitNames = [
+  ['mm', 'milímetro'],
+  ['cm', 'centímetro'],
+  ['m', 'metro'],
+  ['km', 'quilômetro'],
+  ['ml', 'mililitro'],
+  ['l', 'litro'],
+  ['g', 'grama'],
+  ['kg', 'quilograma', 'quilo'],
+  ['s', 'segundo'],
+  ['min', 'minuto'],
+  ['h', 'hora'],
+  ['°', 'grau'],
+]
+const unitOf = (w) => unitNames.findIndex((m) => m.includes(w) || m.includes(w.replace(/s$/, '')))
+// "R$ 108", "30 cm²", "12 livros", "20%", "2 248" e "1 1/2" também são respostas certas.
+function plain(x) {
+  const q = D.q.toLowerCase(),
+    text = String(x)
+      .trim()
+      .replace(/\s+/g, ' ')
+      .replaceAll('−', '-')
+      .replace(/^R\$ ?/i, '')
+      .replace(/(\d) (?=\d{3}(?!\d))/g, '$1'),
+    mixed = text.match(/^(\d+) (\d+) ?\/ ?(\d+)$/),
+    [, value, tail] = text.match(/^(-?\d[\d.,/ ]*?) ?([^\d.,/ ][^\d ]*)$/) || []
+  if (mixed) return mixed[1] * mixed[3] + +mixed[2] + '/' + mixed[3]
+  if (!tail) return text
+  if (tail === '%') {
+    if (/chance|probabilidade/.test(q)) return String(+(number(value) / 100).toFixed(12))
+    return /qual[^?]*(percentual|porcentagem)/.test(q) ? value : text
+  }
+  const power = { '²': 2, '³': 3 }[tail.at(-1)] || 1,
+    named = unitOf(tail.toLowerCase().replace(/[²³]$/, '')),
+    words = q.match(/[a-zà-ú°]+/g).reverse(),
+    asked = unitOf(words.find((w) => unitOf(w) >= 0) ?? ''),
+    size = /volume|cúbic|m³/.test(q) ? 3 : /área|superfície|m²/.test(q) ? 2 : 1
+  if (named >= 0) return named === asked && power === size ? value : text
+  return tail.length > 2 && q.includes(tail.toLowerCase()) ? value : text
+}
 function number(x) {
-  const s = String(x).trim().replace(',', '.')
+  const s = plain(x).replace(',', '.')
   if (!/^-?(?:\d+(?:\.\d+)?|\.\d+)(?:\s*\/\s*\d+)?$/.test(s)) return NaN
   const [a, b = 1] = s.split('/')
   return +a / +b
 }
+const onlyNumber = () =>
+  /\/ *0+$/.test(plain(ans))
+    ? 'Embaixo da fração não pode ficar zero.'
+    : 'Escreva só o número, sem R$, % ou unidade. Ex.: 20 ou 3/4.'
 function verify() {
   if (get('play').inert) return
   if (win) return proceed()
@@ -8013,10 +8065,17 @@ function verify() {
       D.t === 'probabilidade' &&
       D.q.includes('fração') &&
       !/^[0-9]+\s*\/\s*[1-9]\d*$/.test(String(ans).trim())
-    )
-      return msg('Registre a chance como fração. Use a barra para separar as duas quantidades.')
-    if (!options.length && !Number.isFinite(number(ans)))
-      return msg('Use um número ou uma fração com denominador diferente de zero.')
+    ) {
+      // O decimal arredondado mostra a conta certa: peça só a forma exata.
+      const [a, b] = D.q.match(/\d+/g).map(Number),
+        exact = (a * (a - 1)) / ((a + b) * (a + b - 1))
+      return msg(
+        Math.abs(number(ans) - exact) < 0.01
+          ? 'Sua conta está no caminho. Escreva o valor exato como fração.'
+          : 'Responda com uma fração. Use a barra para separar os dois números.',
+      )
+    }
+    if (!options.length && !Number.isFinite(number(ans))) return msg(onlyNumber())
   }
   const placement =
     D.kind === 'pieces'
@@ -8027,7 +8086,12 @@ function verify() {
   send({
     type: 'submit',
     id,
-    answer: D.kind === 'ordering' ? JSON.stringify(S.seq) : String(ans),
+    answer:
+      D.kind === 'ordering'
+        ? JSON.stringify(S.seq)
+        : D.kind === 'justification' || options.length
+          ? String(ans)
+          : plain(ans),
     pieces: placement,
     labState: D.lab ? native() : undefined,
     helped: !!S.helped,

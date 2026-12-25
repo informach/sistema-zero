@@ -150,7 +150,7 @@
     "id": "056a85b2-4228-57f2-a30f-83d562b21b82",
     "atividade": "Contar com restrições",
     "etapa": 8,
-    "tipo": "ordering",
+    "tipo": "choice",
     "transferencia": false
   },
   {
@@ -542,7 +542,7 @@
     "id": "9e51ab83-3b13-56f1-ab52-3f6a458d059b",
     "atividade": "Distribuições e limites",
     "etapa": 8,
-    "tipo": "ordering",
+    "tipo": "choice",
     "transferencia": false
   },
   {
@@ -794,7 +794,7 @@
     "id": "1e0a17e2-92f4-56b2-98ed-720ec6ca7079",
     "atividade": "Argumentos e contraexemplos",
     "etapa": 8,
-    "tipo": "ordering",
+    "tipo": "choice",
     "transferencia": false
   },
   {
@@ -1053,7 +1053,7 @@
     "id": "b9775808-f4ff-5bd7-bad8-9714e30f3f78",
     "atividade": "Ciclos numéricos",
     "etapa": 8,
-    "tipo": "ordering",
+    "tipo": "choice",
     "transferencia": false
   },
   {
@@ -1207,7 +1207,7 @@
     "id": "3bdbdb5e-8b31-5606-8b54-cf59d32c4e10",
     "atividade": "Frações para argumentar",
     "etapa": 8,
-    "tipo": "ordering",
+    "tipo": "choice",
     "transferencia": false
   },
   {
@@ -1249,28 +1249,28 @@
     "id": "a3064c1d-f025-52ba-a75b-36669572abf5",
     "atividade": "Avançado · Desafio 01",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "c1c92300-5a26-5e30-8f90-6bddec54f8aa",
     "atividade": "Avançado · Desafio 02",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "103f9962-4dc1-595a-a710-0466c68e40c8",
     "atividade": "Avançado · Desafio 03",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "133a379b-014b-5684-b249-f64243d50272",
     "atividade": "Avançado · Desafio 04",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
@@ -1305,28 +1305,28 @@
     "id": "8390f837-ce98-5078-9ecd-893c3cb42efb",
     "atividade": "Avançado · Desafio 14",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "eebecdee-add9-55d5-898d-d11a888c5acc",
     "atividade": "Avançado · Desafio 15",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "5af4d17e-0d0d-5a21-961c-f1fb20c53871",
     "atividade": "Avançado · Desafio 16",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "b787227b-950d-5e5a-8ac1-1fbacfbf554e",
     "atividade": "Avançado · Desafio 17",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
@@ -1431,28 +1431,28 @@
     "id": "36f7f84a-d23d-5777-8dab-86a73d3b8165",
     "atividade": "Avançado · Desafio 58",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "36b04cf9-075f-59d4-9a22-8fff5a61fac0",
     "atividade": "Avançado · Desafio 59",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "4a1fd460-1135-5cf4-965c-6ae29f9d3e40",
     "atividade": "Avançado · Desafio 60",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "d4548e80-da73-507d-8a87-5c5d37612f64",
     "atividade": "Avançado · Desafio 61",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
@@ -1480,7 +1480,7 @@
     "id": "43aaf1f8-ca2e-515d-984a-060a80f71f5c",
     "atividade": "Avançado · Desafio 62",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
@@ -1571,28 +1571,28 @@
     "id": "a9307b6d-48b6-5674-82b2-b3901927aeb2",
     "atividade": "Avançado · Desafio 07",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "df1e753e-2cf6-58dd-a596-ddc8c2b45b6a",
     "atividade": "Avançado · Desafio 08",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "0b648b4e-d193-5023-9030-2c24add63995",
     "atividade": "Avançado · Desafio 09",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "c84f127d-c856-5229-a51b-476026547b31",
     "atividade": "Avançado · Desafio 10",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
@@ -1900,7 +1900,7 @@
     "id": "fdb807a1-8066-5b41-a05e-8915409c377f",
     "atividade": "Modelo e frequência",
     "etapa": 8,
-    "tipo": "ordering",
+    "tipo": "choice",
     "transferencia": false
   },
   {
@@ -1942,21 +1942,21 @@
     "id": "2de0a3c4-ccf0-54b3-b82f-3b2fc3271598",
     "atividade": "Avançado · Desafio 44",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "3301a564-90cb-5f1b-8118-c6e4a46b3140",
     "atividade": "Avançado · Desafio 45",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "428e434a-2ce1-59c0-9cde-36db0e163148",
     "atividade": "Avançado · Desafio 46",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
@@ -1970,21 +1970,21 @@
     "id": "c51c1947-8284-53a8-9ffa-ad9578fbd387",
     "atividade": "Avançado · Desafio 68",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "e56e4cdb-14e3-5186-97af-d9c2d0a08aa6",
     "atividade": "Avançado · Desafio 69",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "66f9f10a-f450-54f2-a62b-22ffc64ea6ce",
     "atividade": "Avançado · Desafio 70",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {

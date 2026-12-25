@@ -1187,11 +1187,11 @@ const data = [
     {
       i: 154,
       j: 0,
-      kind: 'numeric',
+      kind: 'choice',
       t: 'calendario',
-      q: 'Hoje é segunda-feira. Daqui a 28 dias, quantos dias terão passado depois da última segunda-feira?',
-      o: [],
-      hint: null,
+      q: 'Hoje é segunda-feira. Que dia da semana será daqui a 30 dias?',
+      o: ['Segunda-feira', 'Terça-feira', 'Quarta-feira', 'Quinta-feira', 'Sexta-feira'],
+      hint: 'A cada 7 dias, o dia da semana se repete. Quantas semanas inteiras cabem em 30 dias? Quantos dias sobram?',
       lab: null,
       label: null,
       transfer: false,
@@ -1199,11 +1199,11 @@ const data = [
     {
       i: 155,
       j: 0,
-      kind: 'numeric',
+      kind: 'choice',
       t: 'calendario',
-      q: 'Hoje é segunda-feira. Daqui a 35 dias, quantos dias terão passado depois da última segunda-feira?',
-      o: [],
-      hint: null,
+      q: 'Hoje é segunda-feira. Que dia da semana será daqui a 40 dias?',
+      o: ['Segunda-feira', 'Quinta-feira', 'Sexta-feira', 'Sábado', 'Domingo'],
+      hint: 'A cada 7 dias, o dia da semana se repete. Quantas semanas inteiras cabem em 40 dias? Quantos dias sobram?',
       lab: null,
       label: null,
       transfer: false,
@@ -1211,11 +1211,11 @@ const data = [
     {
       i: 156,
       j: 0,
-      kind: 'numeric',
+      kind: 'choice',
       t: 'calendario',
-      q: 'Hoje é segunda-feira. Daqui a 42 dias, quantos dias terão passado depois da última segunda-feira?',
-      o: [],
-      hint: null,
+      q: 'Hoje é segunda-feira. Que dia da semana será daqui a 45 dias?',
+      o: ['Segunda-feira', 'Quarta-feira', 'Quinta-feira', 'Sexta-feira', 'Domingo'],
+      hint: 'A cada 7 dias, o dia da semana se repete. Quantas semanas inteiras cabem em 45 dias? Quantos dias sobram?',
       lab: null,
       label: null,
       transfer: false,
@@ -1223,11 +1223,11 @@ const data = [
     {
       i: 157,
       j: 0,
-      kind: 'numeric',
+      kind: 'choice',
       t: 'calendario',
-      q: 'Hoje é segunda-feira. Daqui a 14 dias, quantos dias terão passado depois da última segunda-feira?',
-      o: [],
-      hint: null,
+      q: 'Hoje é terça-feira. Que dia da semana será daqui a 38 dias?',
+      o: ['Terça-feira', 'Quinta-feira', 'Sexta-feira', 'Sábado', 'Domingo'],
+      hint: 'A cada 7 dias, o dia da semana se repete. Quantas semanas inteiras cabem em 38 dias? Quantos dias sobram?',
       lab: null,
       label: null,
       transfer: false,
@@ -1499,9 +1499,9 @@ const data = [
       j: 0,
       kind: 'numeric',
       t: 'quadrados-magicos',
-      q: 'Um quadrado mágico tem soma 19. Uma linha contém 8 e 1. Qual é o terceiro número?',
+      q: 'Neste quadrado mágico, toda linha, toda coluna e toda diagonal soma 15. Na primeira linha já estão 8 e 1. Que número falta?',
       o: [],
-      hint: null,
+      hint: 'Some 8 e 1. Quanto falta para chegar a 15?',
       lab: null,
       label: null,
       transfer: false,
@@ -1511,9 +1511,9 @@ const data = [
       j: 0,
       kind: 'numeric',
       t: 'quadrados-magicos',
-      q: 'Um quadrado mágico tem soma 20. Uma linha contém 8 e 1. Qual é o terceiro número?',
+      q: 'Neste quadrado mágico, toda linha, toda coluna e toda diagonal soma 18. Na primeira linha já estão 9 e 2. Que número falta?',
       o: [],
-      hint: null,
+      hint: 'Some 9 e 2. Quanto falta para chegar a 18?',
       lab: null,
       label: null,
       transfer: false,
@@ -1523,9 +1523,9 @@ const data = [
       j: 0,
       kind: 'numeric',
       t: 'quadrados-magicos',
-      q: 'Um quadrado mágico tem soma 21. Uma linha contém 8 e 1. Qual é o terceiro número?',
+      q: 'Neste quadrado mágico, toda linha, toda coluna e toda diagonal soma 21. Na primeira linha já estão 10 e 3. Que número falta?',
       o: [],
-      hint: null,
+      hint: 'Some 10 e 3. Quanto falta para chegar a 21?',
       lab: null,
       label: null,
       transfer: false,
@@ -1535,9 +1535,9 @@ const data = [
       j: 0,
       kind: 'numeric',
       t: 'quadrados-magicos',
-      q: 'Um quadrado mágico tem soma 17. Uma linha contém 8 e 1. Qual é o terceiro número?',
+      q: 'Neste quadrado mágico, toda linha, toda coluna e toda diagonal soma 24. Na primeira linha já estão 11 e 4. Que número falta?',
       o: [],
-      hint: null,
+      hint: 'Some 11 e 4. Quanto falta para chegar a 24?',
       lab: null,
       label: null,
       transfer: false,
@@ -3394,6 +3394,17 @@ function proceed() {
       .find((k) => !passed(k)),
   )
 }
+// A pergunta pode ter mudado desde a última visita: a resposta guardada que não serve mais sai.
+function draftOf(k) {
+  const draft = book.draft[k],
+    { kind, o } = data[k]
+  if (!draft?.ans) return draft
+  const fits =
+    kind === 'choice'
+      ? o.includes(draft.ans)
+      : kind !== 'numeric' || Number.isFinite(number(draft.ans))
+  return fits ? draft : { S: draft.S }
+}
 function enter(k, reset = false) {
   send({ type: 'stopNarration' })
   library.close()
@@ -3403,7 +3414,7 @@ function enter(k, reset = false) {
     fresh.add(id)
     storeReplay()
   }
-  const draft = reset ? null : book.draft[k]
+  const draft = reset ? null : draftOf(k)
   S = draft?.S || structuredClone(D.lab || {})
   ans = draft?.ans ?? ''
   win = review = false
@@ -3650,12 +3661,56 @@ function showHint() {
     D.hint || tip || 'Compare dois testes e observe o que muda quando você altera só uma condição.',
   )
 }
+const unitNames = [
+  ['mm', 'milímetro'],
+  ['cm', 'centímetro'],
+  ['m', 'metro'],
+  ['km', 'quilômetro'],
+  ['ml', 'mililitro'],
+  ['l', 'litro'],
+  ['g', 'grama'],
+  ['kg', 'quilograma', 'quilo'],
+  ['s', 'segundo'],
+  ['min', 'minuto'],
+  ['h', 'hora'],
+  ['°', 'grau'],
+]
+const unitOf = (w) => unitNames.findIndex((m) => m.includes(w) || m.includes(w.replace(/s$/, '')))
+// "R$ 108", "30 cm²", "12 livros", "20%", "2 248" e "1 1/2" também são respostas certas.
+function plain(x) {
+  const q = D.q.toLowerCase(),
+    text = String(x)
+      .trim()
+      .replace(/\s+/g, ' ')
+      .replaceAll('−', '-')
+      .replace(/^R\$ ?/i, '')
+      .replace(/(\d) (?=\d{3}(?!\d))/g, '$1'),
+    mixed = text.match(/^(\d+) (\d+) ?\/ ?(\d+)$/),
+    [, value, tail] = text.match(/^(-?\d[\d.,/ ]*?) ?([^\d.,/ ][^\d ]*)$/) || []
+  if (mixed) return mixed[1] * mixed[3] + +mixed[2] + '/' + mixed[3]
+  if (!tail) return text
+  if (tail === '%') {
+    if (/chance|probabilidade/.test(q)) return String(+(number(value) / 100).toFixed(12))
+    return /qual[^?]*(percentual|porcentagem)/.test(q) ? value : text
+  }
+  const power = { '²': 2, '³': 3 }[tail.at(-1)] || 1,
+    named = unitOf(tail.toLowerCase().replace(/[²³]$/, '')),
+    words = q.match(/[a-zà-ú°]+/g).reverse(),
+    asked = unitOf(words.find((w) => unitOf(w) >= 0) ?? ''),
+    size = /volume|cúbic|m³/.test(q) ? 3 : /área|superfície|m²/.test(q) ? 2 : 1
+  if (named >= 0) return named === asked && power === size ? value : text
+  return tail.length > 2 && q.includes(tail.toLowerCase()) ? value : text
+}
 function number(x) {
-  const s = String(x).trim().replace(',', '.')
+  const s = plain(x).replace(',', '.')
   if (!/^-?(?:\d+(?:\.\d+)?|\.\d+)(?:\s*\/\s*\d+)?$/.test(s)) return NaN
   const [a, b = 1] = s.split('/')
   return +a / +b
 }
+const onlyNumber = () =>
+  /\/ *0+$/.test(plain(ans))
+    ? 'Embaixo da fração não pode ficar zero.'
+    : 'Escreva só o número, sem R$, % ou unidade. Ex.: 20 ou 3/4.'
 function verify() {
   if (get('play').inert) return
   if (win) return proceed()
@@ -3676,8 +3731,7 @@ function verify() {
       return msg('Registre a chance como fração. Use a barra para separar as duas quantidades.')
     if (D.lab && (options.length ? ans !== expected : !equivalent(ans, expected)))
       return msg(wrong())
-    if (!options.length && !Number.isFinite(number(ans)))
-      return msg('Use um número ou uma fração com denominador diferente de zero.')
+    if (!options.length && !Number.isFinite(number(ans))) return msg(onlyNumber())
   }
   let labState
   if (D.lab) {
@@ -3699,13 +3753,26 @@ function verify() {
       : []
   get('play').inert = true
   get('check').textContent = 'Conferindo…'
-  send({ type: 'submit', id, answer: String(ans), pieces: placement, labState, helped: !!S.helped })
+  send({
+    type: 'submit',
+    id,
+    answer: D.kind === 'justification' || options.length ? String(ans) : plain(ans),
+    pieces: placement,
+    labState,
+    helped: !!S.helped,
+  })
 }
 function result({ error, passed, lab, feedback }) {
   get('play').inert = false
   draw()
   if (error) return msg('Não consegui salvar. Confira a conexão e tente novamente.')
-  if (!passed) return msg(D.kind === 'choice' && feedback ? feedback : wrong() || feedback)
+  // O recado de quem trocou uma conta conhecida vale mais que a dica geral.
+  if (!passed)
+    return msg(
+      feedback && (D.kind === 'choice' || !/^Seu valor ficou/.test(feedback))
+        ? feedback
+        : wrong() || feedback,
+    )
   if (lab) activeLabs.add(D.i)
   if (!D.lab && feedback) detail = feedback
 

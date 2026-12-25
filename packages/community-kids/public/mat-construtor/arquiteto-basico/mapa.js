@@ -1231,7 +1231,7 @@ const data = [
       j: 0,
       t: 'quadrados-magicos',
       kind: 'numeric',
-      q: 'Um quadrado mágico tem soma 21. Uma linha contém 8 e 1. Qual é o terceiro número?',
+      q: 'Neste quadrado mágico, cada linha, coluna e diagonal soma 15. A primeira linha tem 8 e 1. Qual número falta nela?',
       o: [],
       lab: null,
       label: null,
@@ -1242,7 +1242,7 @@ const data = [
       j: 0,
       t: 'quadrados-magicos',
       kind: 'numeric',
-      q: 'Um quadrado mágico tem soma 17. Uma linha contém 8 e 1. Qual é o terceiro número?',
+      q: 'Neste quadrado mágico, cada linha, coluna e diagonal soma 18. A primeira linha tem 8 e 1. Qual número falta nela?',
       o: [],
       lab: null,
       label: null,
@@ -1253,7 +1253,7 @@ const data = [
       j: 0,
       t: 'quadrados-magicos',
       kind: 'numeric',
-      q: 'Um quadrado mágico tem soma 18. Uma linha contém 8 e 1. Qual é o terceiro número?',
+      q: 'Neste quadrado mágico, cada linha, coluna e diagonal soma 21. A primeira linha tem 8 e 3. Qual número falta nela?',
       o: [],
       lab: null,
       label: null,
@@ -1264,7 +1264,7 @@ const data = [
       j: 0,
       t: 'quadrados-magicos',
       kind: 'numeric',
-      q: 'Um quadrado mágico tem soma 19. Uma linha contém 8 e 1. Qual é o terceiro número?',
+      q: 'Neste quadrado mágico, cada linha, coluna e diagonal soma 24. A primeira linha tem 9 e 4. Qual número falta nela?',
       o: [],
       lab: null,
       label: null,
@@ -1406,9 +1406,9 @@ const data = [
       i: 158,
       j: 0,
       t: 'calendario',
-      kind: 'numeric',
-      q: 'Hoje é segunda-feira. Daqui a 42 dias, quantos dias terão passado depois da última segunda-feira?',
-      o: [],
+      kind: 'choice',
+      q: 'Hoje é segunda-feira. Que dia da semana será daqui a 45 dias?',
+      o: ['segunda-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira', 'domingo'],
       lab: null,
       label: null,
       transfer: false,
@@ -1417,9 +1417,9 @@ const data = [
       i: 159,
       j: 0,
       t: 'calendario',
-      kind: 'numeric',
-      q: 'Hoje é segunda-feira. Daqui a 14 dias, quantos dias terão passado depois da última segunda-feira?',
-      o: [],
+      kind: 'choice',
+      q: 'Hoje é segunda-feira. Que dia da semana será daqui a 40 dias?',
+      o: ['segunda-feira', 'quinta-feira', 'sexta-feira', 'sábado', 'domingo'],
       lab: null,
       label: null,
       transfer: false,
@@ -1428,9 +1428,9 @@ const data = [
       i: 160,
       j: 0,
       t: 'calendario',
-      kind: 'numeric',
-      q: 'Hoje é segunda-feira. Daqui a 21 dias, quantos dias terão passado depois da última segunda-feira?',
-      o: [],
+      kind: 'choice',
+      q: 'Hoje é segunda-feira. Que dia da semana será daqui a 60 dias?',
+      o: ['segunda-feira', 'terça-feira', 'quinta-feira', 'sexta-feira', 'sábado'],
       lab: null,
       label: null,
       transfer: false,
@@ -1439,9 +1439,9 @@ const data = [
       i: 161,
       j: 0,
       t: 'calendario',
-      kind: 'numeric',
-      q: 'Hoje é segunda-feira. Daqui a 28 dias, quantos dias terão passado depois da última segunda-feira?',
-      o: [],
+      kind: 'choice',
+      q: 'Hoje é segunda-feira. Que dia da semana será daqui a 100 dias?',
+      o: ['segunda-feira', 'terça-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira'],
       lab: null,
       label: null,
       transfer: false,
@@ -3655,6 +3655,11 @@ function draw() {
   get('play').classList.toggle('reviewMode', review && !win)
   get('play').classList.toggle('assembling', D.kind === 'pieces')
   get('tray').innerHTML = '<button class="purple" onclick="diary()">✎ Diário de testes</button>'
+  // Uma por linha quando a palavra não cabe em três colunas.
+  get('answer').classList.toggle(
+    'long',
+    !win && options.some((x) => x.length > 17 || x.split(' ').some((w) => w.length > 9)),
+  )
   if (D.lab && activeLabs.has(id))
     get('tray').insertAdjacentHTML('beforeend', btn('Continuar no laboratório', 'openLab()'))
   enhance()
@@ -3789,7 +3794,7 @@ function result({ error, passed: accepted, lab: attempt, feedback }) {
     return msg(feedback || feedbackForTrial())
   }
   if (attempt) activeLabs.add(id)
-  if (!openQ() && feedback) S.labFeedback = feedback
+  if (!openQ() && feedback) S.labFeedback = (D.lab && labExplanation()) || feedback
   const earned =
     !passed(id) &&
     rounds(game)

@@ -153,18 +153,14 @@
   },
   {
     "topic": "fracoes",
-    "prompt": "Duas pessoas usam uma coleção de 48 peças: A usa metade e depois um terço do restante. B usa um terço e depois metade do restante. Compare o que sobra e explique.",
-    "answer": "Ambas deixam 16. Os fatores de sobra são 1/2 e 2/3; em qualquer ordem, sobra (1/2)×(2/3)=1/3 do total.",
-    "kind": "justification",
-    "solution": "Ambas deixam 16. Os fatores de sobra são 1/2 e 2/3; em qualquer ordem, sobra (1/2)×(2/3)=1/3 do total.",
-    "rubric": [
-      "Atualiza a base em cada etapa.",
-      "Calcula ou representa as duas sobras.",
-      "Explica por que os fatores produzem a mesma proporção."
-    ],
+    "prompt": "Debinha e Dedé têm 48 peças cada um. Debinha usa metade e depois um terço do que sobrou. Dedé usa um terço e depois metade do que sobrou. Com quantas peças cada um fica?",
+    "answer": "16",
+    "value": 16,
+    "kind": "numeric",
+    "solution": "Debinha: metade de 48 são 24. Um terço de 24 são 8, e sobram 16. Dedé: um terço de 48 são 16, e sobram 32. Metade de 32 são 16, e sobram 16. Os dois ficam com 16.",
     "hints": [
-      "Teste um caso pequeno e registre sua estratégia.",
-      "Explique por que a ideia funciona para todos os casos permitidos."
+      "Depois da primeira vez, o todo muda. Quantas peças sobraram para Debinha?",
+      "O um terço de Debinha é só do que sobrou, não das 48 peças."
     ],
     "id": "mo.inventor.fracoes.advanced.1",
     "band": "inventor",
@@ -175,18 +171,14 @@
   },
   {
     "topic": "fracoes",
-    "prompt": "Duas pessoas usam uma coleção de 60 peças: A usa metade e depois um terço do restante. B usa um terço e depois metade do restante. Compare o que sobra e explique.",
-    "answer": "Ambas deixam 20. Os fatores de sobra são 1/2 e 2/3; em qualquer ordem, sobra (1/2)×(2/3)=1/3 do total.",
-    "kind": "justification",
-    "solution": "Ambas deixam 20. Os fatores de sobra são 1/2 e 2/3; em qualquer ordem, sobra (1/2)×(2/3)=1/3 do total.",
-    "rubric": [
-      "Atualiza a base em cada etapa.",
-      "Calcula ou representa as duas sobras.",
-      "Explica por que os fatores produzem a mesma proporção."
-    ],
+    "prompt": "Debinha e Dedé têm 60 peças cada um. Debinha usa metade e depois um terço do que sobrou. Dedé usa um terço e depois metade do que sobrou. Com quantas peças cada um fica?",
+    "answer": "20",
+    "value": 20,
+    "kind": "numeric",
+    "solution": "Debinha: metade de 60 são 30. Um terço de 30 são 10, e sobram 20. Dedé: um terço de 60 são 20, e sobram 40. Metade de 40 são 20, e sobram 20. Os dois ficam com 20.",
     "hints": [
-      "Teste um caso pequeno e registre sua estratégia.",
-      "Explique por que a ideia funciona para todos os casos permitidos."
+      "Depois da primeira vez, o todo muda. Quantas peças sobraram para Debinha?",
+      "O um terço de Debinha é só do que sobrou, não das 60 peças."
     ],
     "id": "mo.inventor.fracoes.advanced.2",
     "band": "inventor",
@@ -197,18 +189,14 @@
   },
   {
     "topic": "fracoes",
-    "prompt": "Duas pessoas usam uma coleção de 72 peças: A usa metade e depois um terço do restante. B usa um terço e depois metade do restante. Compare o que sobra e explique.",
-    "answer": "Ambas deixam 24. Os fatores de sobra são 1/2 e 2/3; em qualquer ordem, sobra (1/2)×(2/3)=1/3 do total.",
-    "kind": "justification",
-    "solution": "Ambas deixam 24. Os fatores de sobra são 1/2 e 2/3; em qualquer ordem, sobra (1/2)×(2/3)=1/3 do total.",
-    "rubric": [
-      "Atualiza a base em cada etapa.",
-      "Calcula ou representa as duas sobras.",
-      "Explica por que os fatores produzem a mesma proporção."
-    ],
+    "prompt": "Debinha e Dedé têm 72 peças cada um. Debinha usa metade e depois um terço do que sobrou. Dedé usa um terço e depois metade do que sobrou. Com quantas peças cada um fica?",
+    "answer": "24",
+    "value": 24,
+    "kind": "numeric",
+    "solution": "Debinha: metade de 72 são 36. Um terço de 36 são 12, e sobram 24. Dedé: um terço de 72 são 24, e sobram 48. Metade de 48 são 24, e sobram 24. Os dois ficam com 24.",
     "hints": [
-      "Teste um caso pequeno e registre sua estratégia.",
-      "Explique por que a ideia funciona para todos os casos permitidos."
+      "Depois da primeira vez, o todo muda. Quantas peças sobraram para Debinha?",
+      "O um terço de Debinha é só do que sobrou, não das 72 peças."
     ],
     "id": "mo.inventor.fracoes.advanced.3",
     "band": "inventor",
@@ -219,18 +207,14 @@
   },
   {
     "topic": "fracoes",
-    "prompt": "Duas pessoas usam uma coleção de 24 peças: A usa metade e depois um terço do restante. B usa um terço e depois metade do restante. Compare o que sobra e explique.",
-    "answer": "Ambas deixam 8. Os fatores de sobra são 1/2 e 2/3; em qualquer ordem, sobra (1/2)×(2/3)=1/3 do total.",
-    "kind": "justification",
-    "solution": "Ambas deixam 8. Os fatores de sobra são 1/2 e 2/3; em qualquer ordem, sobra (1/2)×(2/3)=1/3 do total.",
-    "rubric": [
-      "Atualiza a base em cada etapa.",
-      "Calcula ou representa as duas sobras.",
-      "Explica por que os fatores produzem a mesma proporção."
-    ],
+    "prompt": "Debinha e Dedé têm 24 peças cada um. Debinha usa metade e depois um terço do que sobrou. Dedé usa um terço e depois metade do que sobrou. Com quantas peças cada um fica?",
+    "answer": "8",
+    "value": 8,
+    "kind": "numeric",
+    "solution": "Debinha: metade de 24 são 12. Um terço de 12 são 4, e sobram 8. Dedé: um terço de 24 são 8, e sobram 16. Metade de 16 são 8, e sobram 8. Os dois ficam com 8.",
     "hints": [
-      "Teste um caso pequeno e registre sua estratégia.",
-      "Explique por que a ideia funciona para todos os casos permitidos."
+      "Depois da primeira vez, o todo muda. Quantas peças sobraram para Debinha?",
+      "O um terço de Debinha é só do que sobrou, não das 24 peças."
     ],
     "id": "mo.inventor.fracoes.advanced.4",
     "band": "inventor",
@@ -865,18 +849,14 @@
   },
   {
     "topic": "perimetro",
-    "prompt": "Usando 8 quadradinhos em um retângulo de duas linhas, compare seu perímetro com o de uma fila com os mesmos quadradinhos. Qual é maior e por quê?",
-    "answer": "O retângulo 2×4 tem perímetro 12; a fila 1×8 tem perímetro 18. A fila tem mais bordas expostas.",
-    "kind": "justification",
-    "solution": "O retângulo 2×4 tem perímetro 12; a fila 1×8 tem perímetro 18. A fila tem mais bordas expostas.",
-    "rubric": [
-      "Mantém a área de 2a unidades.",
-      "Compara dois retângulos válidos.",
-      "Relaciona o perímetro às bordas externas."
-    ],
+    "prompt": "Com 8 quadradinhos de lado 1 cm, dá para montar uma fila ou um retângulo de duas linhas. Quantos centímetros mede o contorno da fila?",
+    "answer": "18",
+    "value": 18,
+    "kind": "numeric",
+    "solution": "Na fila, são 8 cm em cima, 8 cm embaixo e 1 cm em cada ponta: 8 + 8 + 1 + 1 = 18 cm. No retângulo de duas linhas, o contorno mede 12 cm. A área é a mesma, mas ele esconde mais lados por dentro.",
     "hints": [
-      "Teste um caso pequeno e registre sua estratégia.",
-      "Explique por que a ideia funciona para todos os casos permitidos."
+      "O contorno é a volta por fora. Os lados encostados não contam.",
+      "Conte os lados de cima, os de baixo e as duas pontas."
     ],
     "id": "mo.inventor.perimetro.advanced.1",
     "band": "inventor",
@@ -887,18 +867,14 @@
   },
   {
     "topic": "perimetro",
-    "prompt": "Usando 10 quadradinhos em um retângulo de duas linhas, compare seu perímetro com o de uma fila com os mesmos quadradinhos. Qual é maior e por quê?",
-    "answer": "O retângulo 2×5 tem perímetro 14; a fila 1×10 tem perímetro 22. A fila tem mais bordas expostas.",
-    "kind": "justification",
-    "solution": "O retângulo 2×5 tem perímetro 14; a fila 1×10 tem perímetro 22. A fila tem mais bordas expostas.",
-    "rubric": [
-      "Mantém a área de 2a unidades.",
-      "Compara dois retângulos válidos.",
-      "Relaciona o perímetro às bordas externas."
-    ],
+    "prompt": "Com 10 quadradinhos de lado 1 cm, dá para montar uma fila ou um retângulo de duas linhas. Quantos centímetros mede o contorno da fila?",
+    "answer": "22",
+    "value": 22,
+    "kind": "numeric",
+    "solution": "Na fila, são 10 cm em cima, 10 cm embaixo e 1 cm em cada ponta: 10 + 10 + 1 + 1 = 22 cm. No retângulo de duas linhas, o contorno mede 14 cm. A área é a mesma, mas ele esconde mais lados por dentro.",
     "hints": [
-      "Teste um caso pequeno e registre sua estratégia.",
-      "Explique por que a ideia funciona para todos os casos permitidos."
+      "O contorno é a volta por fora. Os lados encostados não contam.",
+      "Conte os lados de cima, os de baixo e as duas pontas."
     ],
     "id": "mo.inventor.perimetro.advanced.2",
     "band": "inventor",
@@ -909,18 +885,14 @@
   },
   {
     "topic": "perimetro",
-    "prompt": "Usando 12 quadradinhos em um retângulo de duas linhas, compare seu perímetro com o de uma fila com os mesmos quadradinhos. Qual é maior e por quê?",
-    "answer": "O retângulo 2×6 tem perímetro 16; a fila 1×12 tem perímetro 26. A fila tem mais bordas expostas.",
-    "kind": "justification",
-    "solution": "O retângulo 2×6 tem perímetro 16; a fila 1×12 tem perímetro 26. A fila tem mais bordas expostas.",
-    "rubric": [
-      "Mantém a área de 2a unidades.",
-      "Compara dois retângulos válidos.",
-      "Relaciona o perímetro às bordas externas."
-    ],
+    "prompt": "Com 12 quadradinhos de lado 1 cm, dá para montar uma fila ou um retângulo de duas linhas. Quantos centímetros mede o contorno da fila?",
+    "answer": "26",
+    "value": 26,
+    "kind": "numeric",
+    "solution": "Na fila, são 12 cm em cima, 12 cm embaixo e 1 cm em cada ponta: 12 + 12 + 1 + 1 = 26 cm. No retângulo de duas linhas, o contorno mede 16 cm. A área é a mesma, mas ele esconde mais lados por dentro.",
     "hints": [
-      "Teste um caso pequeno e registre sua estratégia.",
-      "Explique por que a ideia funciona para todos os casos permitidos."
+      "O contorno é a volta por fora. Os lados encostados não contam.",
+      "Conte os lados de cima, os de baixo e as duas pontas."
     ],
     "id": "mo.inventor.perimetro.advanced.3",
     "band": "inventor",
@@ -931,18 +903,14 @@
   },
   {
     "topic": "perimetro",
-    "prompt": "Usando 4 quadradinhos em um retângulo de duas linhas, compare seu perímetro com o de uma fila com os mesmos quadradinhos. Qual é maior e por quê?",
-    "answer": "O retângulo 2×2 tem perímetro 8; a fila 1×4 tem perímetro 10. A fila tem mais bordas expostas.",
-    "kind": "justification",
-    "solution": "O retângulo 2×2 tem perímetro 8; a fila 1×4 tem perímetro 10. A fila tem mais bordas expostas.",
-    "rubric": [
-      "Mantém a área de 2a unidades.",
-      "Compara dois retângulos válidos.",
-      "Relaciona o perímetro às bordas externas."
-    ],
+    "prompt": "Com 4 quadradinhos de lado 1 cm, dá para montar uma fila ou um retângulo de duas linhas. Quantos centímetros mede o contorno da fila?",
+    "answer": "10",
+    "value": 10,
+    "kind": "numeric",
+    "solution": "Na fila, são 4 cm em cima, 4 cm embaixo e 1 cm em cada ponta: 4 + 4 + 1 + 1 = 10 cm. No retângulo de duas linhas, o contorno mede 8 cm. A área é a mesma, mas ele esconde mais lados por dentro.",
     "hints": [
-      "Teste um caso pequeno e registre sua estratégia.",
-      "Explique por que a ideia funciona para todos os casos permitidos."
+      "O contorno é a volta por fora. Os lados encostados não contam.",
+      "Conte os lados de cima, os de baixo e as duas pontas."
     ],
     "id": "mo.inventor.perimetro.advanced.4",
     "band": "inventor",
@@ -3030,18 +2998,14 @@
   },
   {
     "topic": "mdc",
-    "prompt": "Você tem tiras de 24 e 36 cm. Quer cortá-las em pedaços iguais do maior comprimento inteiro possível, sem sobra. Qual comprimento serve? Por que não pode ser maior?",
-    "answer": "12 cm, o MDC. Um comprimento que serve deve dividir os dois; todo divisor comum é no máximo o MDC.",
-    "kind": "justification",
-    "solution": "12 cm, o MDC. Um comprimento que serve deve dividir os dois; todo divisor comum é no máximo o MDC.",
-    "rubric": [
-      "Traduz ausência de sobra em divisibilidade.",
-      "Calcula o MDC.",
-      "Justifica maximalidade."
-    ],
+    "prompt": "Uma tira mede 24 cm e a outra mede 36 cm. Você vai cortar as duas em pedaços iguais, sem sobra. Quantos centímetros tem o maior pedaço que serve para as duas tiras?",
+    "answer": "12",
+    "value": 12,
+    "kind": "numeric",
+    "solution": "Os pedaços que servem para 24 e para 36 são 1, 2, 3, 4, 6 e 12. O maior é 12 cm: 24 ÷ 12 = 2 e 36 ÷ 12 = 3.",
     "hints": [
-      "Teste um caso pequeno e registre sua estratégia.",
-      "Explique por que a ideia funciona para todos os casos permitidos."
+      "Que números dividem 24 sem sobra? Quais deles também dividem 36?",
+      "Teste um corte no quadro. Se der sem sobra nas duas tiras, tente um maior."
     ],
     "id": "mo.inventor.mdc.advanced.1",
     "band": "inventor",
@@ -3052,18 +3016,14 @@
   },
   {
     "topic": "mdc",
-    "prompt": "Você tem tiras de 30 e 45 cm. Quer cortá-las em pedaços iguais do maior comprimento inteiro possível, sem sobra. Qual comprimento serve? Por que não pode ser maior?",
-    "answer": "15 cm, o MDC. Um comprimento que serve deve dividir os dois; todo divisor comum é no máximo o MDC.",
-    "kind": "justification",
-    "solution": "15 cm, o MDC. Um comprimento que serve deve dividir os dois; todo divisor comum é no máximo o MDC.",
-    "rubric": [
-      "Traduz ausência de sobra em divisibilidade.",
-      "Calcula o MDC.",
-      "Justifica maximalidade."
-    ],
+    "prompt": "Uma tira mede 30 cm e a outra mede 45 cm. Você vai cortar as duas em pedaços iguais, sem sobra. Quantos centímetros tem o maior pedaço que serve para as duas tiras?",
+    "answer": "15",
+    "value": 15,
+    "kind": "numeric",
+    "solution": "Os pedaços que servem para 30 e para 45 são 1, 3, 5 e 15. O maior é 15 cm: 30 ÷ 15 = 2 e 45 ÷ 15 = 3.",
     "hints": [
-      "Teste um caso pequeno e registre sua estratégia.",
-      "Explique por que a ideia funciona para todos os casos permitidos."
+      "Que números dividem 30 sem sobra? Quais deles também dividem 45?",
+      "Teste um corte no quadro. Se der sem sobra nas duas tiras, tente um maior."
     ],
     "id": "mo.inventor.mdc.advanced.2",
     "band": "inventor",
@@ -3074,18 +3034,14 @@
   },
   {
     "topic": "mdc",
-    "prompt": "Você tem tiras de 36 e 54 cm. Quer cortá-las em pedaços iguais do maior comprimento inteiro possível, sem sobra. Qual comprimento serve? Por que não pode ser maior?",
-    "answer": "18 cm, o MDC. Um comprimento que serve deve dividir os dois; todo divisor comum é no máximo o MDC.",
-    "kind": "justification",
-    "solution": "18 cm, o MDC. Um comprimento que serve deve dividir os dois; todo divisor comum é no máximo o MDC.",
-    "rubric": [
-      "Traduz ausência de sobra em divisibilidade.",
-      "Calcula o MDC.",
-      "Justifica maximalidade."
-    ],
+    "prompt": "Uma tira mede 36 cm e a outra mede 54 cm. Você vai cortar as duas em pedaços iguais, sem sobra. Quantos centímetros tem o maior pedaço que serve para as duas tiras?",
+    "answer": "18",
+    "value": 18,
+    "kind": "numeric",
+    "solution": "Os pedaços que servem para 36 e para 54 são 1, 2, 3, 6, 9 e 18. O maior é 18 cm: 36 ÷ 18 = 2 e 54 ÷ 18 = 3.",
     "hints": [
-      "Teste um caso pequeno e registre sua estratégia.",
-      "Explique por que a ideia funciona para todos os casos permitidos."
+      "Que números dividem 36 sem sobra? Quais deles também dividem 54?",
+      "Teste um corte no quadro. Se der sem sobra nas duas tiras, tente um maior."
     ],
     "id": "mo.inventor.mdc.advanced.3",
     "band": "inventor",
@@ -3096,18 +3052,14 @@
   },
   {
     "topic": "mdc",
-    "prompt": "Você tem tiras de 12 e 18 cm. Quer cortá-las em pedaços iguais do maior comprimento inteiro possível, sem sobra. Qual comprimento serve? Por que não pode ser maior?",
-    "answer": "6 cm, o MDC. Um comprimento que serve deve dividir os dois; todo divisor comum é no máximo o MDC.",
-    "kind": "justification",
-    "solution": "6 cm, o MDC. Um comprimento que serve deve dividir os dois; todo divisor comum é no máximo o MDC.",
-    "rubric": [
-      "Traduz ausência de sobra em divisibilidade.",
-      "Calcula o MDC.",
-      "Justifica maximalidade."
-    ],
+    "prompt": "Uma tira mede 12 cm e a outra mede 18 cm. Você vai cortar as duas em pedaços iguais, sem sobra. Quantos centímetros tem o maior pedaço que serve para as duas tiras?",
+    "answer": "6",
+    "value": 6,
+    "kind": "numeric",
+    "solution": "Os pedaços que servem para 12 e para 18 são 1, 2, 3 e 6. O maior é 6 cm: 12 ÷ 6 = 2 e 18 ÷ 6 = 3.",
     "hints": [
-      "Teste um caso pequeno e registre sua estratégia.",
-      "Explique por que a ideia funciona para todos os casos permitidos."
+      "Que números dividem 12 sem sobra? Quais deles também dividem 18?",
+      "Teste um corte no quadro. Se der sem sobra nas duas tiras, tente um maior."
     ],
     "id": "mo.inventor.mdc.advanced.4",
     "band": "inventor",
@@ -6768,14 +6720,14 @@
   },
   {
     "topic": "probabilidade",
-    "prompt": "Uma urna tem 4 peças A e 5 peças B. Retiram-se duas sem reposição. Qual é a chance de ambas serem A?",
-    "answer": "1/6",
+    "prompt": "Uma sacola tem 4 fichas azuis e 5 amarelas. Tiramos duas, sem devolver a primeira. Qual é a chance de as duas serem azuis? Responda com uma fração. Ex.: 2/7.",
+    "answer": "0,16666666666666666",
     "value": 0.16666666666666666,
     "kind": "numeric",
-    "solution": "Primeira A: 4/9. Segunda A, após A: 3/8. Multiplique.",
+    "solution": "A primeira é azul em 4 de 9 fichas. Se saiu azul, sobram 3 azuis em 8 fichas. 4/9 × 3/8 = 12/72, que é o mesmo que 1/6.",
     "hints": [
-      "Represente as quantidades e identifique a pergunta.",
-      "Procure a relação que permanece ou organize os casos."
+      "Pense nas duas retiradas, uma de cada vez.",
+      "Depois de tirar uma azul, quantas azuis ficam na sacola? E quantas fichas ao todo?"
     ],
     "unit": null,
     "id": "mo.inventor.probabilidade.intermediate.1",
@@ -6787,14 +6739,14 @@
   },
   {
     "topic": "probabilidade",
-    "prompt": "Uma urna tem 5 peças A e 6 peças B. Retiram-se duas sem reposição. Qual é a chance de ambas serem A?",
-    "answer": "2/11",
+    "prompt": "Uma sacola tem 5 fichas azuis e 6 amarelas. Tiramos duas, sem devolver a primeira. Qual é a chance de as duas serem azuis? Responda com uma fração. Ex.: 2/7.",
+    "answer": "0,18181818181818182",
     "value": 0.18181818181818182,
     "kind": "numeric",
-    "solution": "Primeira A: 5/11. Segunda A, após A: 4/10. Multiplique.",
+    "solution": "A primeira é azul em 5 de 11 fichas. Se saiu azul, sobram 4 azuis em 10 fichas. 5/11 × 4/10 = 20/110, que é o mesmo que 2/11.",
     "hints": [
-      "Represente as quantidades e identifique a pergunta.",
-      "Procure a relação que permanece ou organize os casos."
+      "Pense nas duas retiradas, uma de cada vez.",
+      "Depois de tirar uma azul, quantas azuis ficam na sacola? E quantas fichas ao todo?"
     ],
     "unit": null,
     "id": "mo.inventor.probabilidade.intermediate.2",
@@ -6806,14 +6758,14 @@
   },
   {
     "topic": "probabilidade",
-    "prompt": "Uma urna tem 6 peças A e 3 peças B. Retiram-se duas sem reposição. Qual é a chance de ambas serem A?",
-    "answer": "5/12",
+    "prompt": "Uma sacola tem 6 fichas azuis e 3 amarelas. Tiramos duas, sem devolver a primeira. Qual é a chance de as duas serem azuis? Responda com uma fração. Ex.: 2/7.",
+    "answer": "0,4166666666666667",
     "value": 0.4166666666666667,
     "kind": "numeric",
-    "solution": "Primeira A: 6/9. Segunda A, após A: 5/8. Multiplique.",
+    "solution": "A primeira é azul em 6 de 9 fichas. Se saiu azul, sobram 5 azuis em 8 fichas. 6/9 × 5/8 = 30/72, que é o mesmo que 5/12.",
     "hints": [
-      "Represente as quantidades e identifique a pergunta.",
-      "Procure a relação que permanece ou organize os casos."
+      "Pense nas duas retiradas, uma de cada vez.",
+      "Depois de tirar uma azul, quantas azuis ficam na sacola? E quantas fichas ao todo?"
     ],
     "unit": null,
     "id": "mo.inventor.probabilidade.intermediate.3",
@@ -6825,14 +6777,14 @@
   },
   {
     "topic": "probabilidade",
-    "prompt": "Uma urna tem 2 peças A e 4 peças B. Retiram-se duas sem reposição. Qual é a chance de ambas serem A?",
-    "answer": "1/15",
+    "prompt": "Uma sacola tem 2 fichas azuis e 4 amarelas. Tiramos duas, sem devolver a primeira. Qual é a chance de as duas serem azuis? Responda com uma fração. Ex.: 2/7.",
+    "answer": "0,06666666666666667",
     "value": 0.06666666666666667,
     "kind": "numeric",
-    "solution": "Primeira A: 2/6. Segunda A, após A: 1/5. Multiplique.",
+    "solution": "A primeira é azul em 2 de 6 fichas. Se saiu azul, sobra 1 azul em 5 fichas. 2/6 × 1/5 = 2/30, que é o mesmo que 1/15.",
     "hints": [
-      "Represente as quantidades e identifique a pergunta.",
-      "Procure a relação que permanece ou organize os casos."
+      "Pense nas duas retiradas, uma de cada vez.",
+      "Depois de tirar uma azul, quantas azuis ficam na sacola? E quantas fichas ao todo?"
     ],
     "unit": null,
     "id": "mo.inventor.probabilidade.intermediate.4",
@@ -7062,14 +7014,14 @@
   },
   {
     "topic": "dados",
-    "prompt": "As medidas são 4, 6 e 11. Qual é a mediana?",
-    "answer": "6",
-    "value": 6.0,
+    "prompt": "Em 4 partidas, um time fez 3, 5, 2 e 6 pontos. Se fizesse sempre o mesmo tanto e somasse igual, quantos pontos faria em cada partida?",
+    "answer": "4",
+    "value": 4,
     "kind": "numeric",
-    "solution": "Os valores estão em ordem; a mediana é o central.",
+    "solution": "3 + 5 + 2 + 6 = 16 pontos. 16 ÷ 4 = 4 pontos em cada partida. Esse número se chama média.",
     "hints": [
-      "Represente as quantidades e identifique a pergunta.",
-      "Procure a relação que permanece ou organize os casos."
+      "As torres precisam ficar todas da mesma altura, sem sobrar bloco.",
+      "Quantos pontos o time fez ao todo? Reparta por igual entre as 4 partidas."
     ],
     "unit": null,
     "id": "mo.inventor.dados.intermediate.1",
@@ -7081,14 +7033,14 @@
   },
   {
     "topic": "dados",
-    "prompt": "As medidas são 5, 7 e 12. Qual é a mediana?",
-    "answer": "7",
-    "value": 7.0,
+    "prompt": "Um time fez 5, 9, 4 e 6 pontos em 4 partidas. Repartindo o total por igual entre as partidas, achamos a média. Qual é a média?",
+    "answer": "6",
+    "value": 6,
     "kind": "numeric",
-    "solution": "Os valores estão em ordem; a mediana é o central.",
+    "solution": "5 + 9 + 4 + 6 = 24 pontos. 24 ÷ 4 = 6. A média é 6 pontos por partida.",
     "hints": [
-      "Represente as quantidades e identifique a pergunta.",
-      "Procure a relação que permanece ou organize os casos."
+      "A média é o número que todas teriam se o total fosse repartido por igual.",
+      "Some os pontos das 4 partidas. Depois reparta por igual."
     ],
     "unit": null,
     "id": "mo.inventor.dados.intermediate.2",
@@ -7100,14 +7052,14 @@
   },
   {
     "topic": "dados",
-    "prompt": "As medidas são 6, 8 e 13. Qual é a mediana?",
-    "answer": "8",
-    "value": 8.0,
+    "prompt": "Em 4 dias, Dedé leu 1, 7, 3 e 7 páginas. Qual foi a média de páginas por dia? Ela pode não ser um número inteiro.",
+    "answer": "4,5",
+    "value": 4.5,
     "kind": "numeric",
-    "solution": "Os valores estão em ordem; a mediana é o central.",
+    "solution": "1 + 7 + 3 + 7 = 18 páginas. 18 ÷ 4 = 4,5. A média é 4 páginas e meia por dia.",
     "hints": [
-      "Represente as quantidades e identifique a pergunta.",
-      "Procure a relação que permanece ou organize os casos."
+      "A média é o número que todas teriam se o total fosse repartido por igual.",
+      "Junte as páginas dos 4 dias. Ao repartir, corte ao meio os blocos que sobrarem."
     ],
     "unit": null,
     "id": "mo.inventor.dados.intermediate.3",
@@ -7119,14 +7071,14 @@
   },
   {
     "topic": "dados",
-    "prompt": "As medidas são 2, 4 e 9. Qual é a mediana?",
-    "answer": "4",
-    "value": 4.0,
+    "prompt": "Em 3 partidas, a média de um time foi de 5 pontos. Nas duas primeiras, ele fez 4 e 3 pontos. Quantos pontos fez na terceira?",
+    "answer": "8",
+    "value": 8,
     "kind": "numeric",
-    "solution": "Os valores estão em ordem; a mediana é o central.",
+    "solution": "Com média 5, as 3 partidas somam 3 × 5 = 15 pontos. As duas primeiras somam 7. 15 − 7 = 8 pontos.",
     "hints": [
-      "Represente as quantidades e identifique a pergunta.",
-      "Procure a relação que permanece ou organize os casos."
+      "Se todas as partidas tivessem 5 pontos, quanto seria o total?",
+      "A média é 5 em 3 partidas. Qual é o total de pontos? Quanto as duas primeiras já somaram?"
     ],
     "unit": null,
     "id": "mo.inventor.dados.intermediate.4",
@@ -7138,18 +7090,14 @@
   },
   {
     "topic": "dados",
-    "prompt": "As medidas são 4, 6 e 11. Acrescenta-se 104. Qual medida de centro, média ou mediana, muda mais? Mostre os cálculos e explique.",
-    "answer": "Média inicial=7.0; final=31.25. Mediana inicial=6; final=8.5. A média muda 24,25; a mediana muda 2,5. O valor extremo pesa mais na média.",
-    "kind": "justification",
-    "solution": "Média inicial=7.0; final=31.25. Mediana inicial=6; final=8.5. A média muda 24,25; a mediana muda 2,5. O valor extremo pesa mais na média.",
-    "rubric": [
-      "Calcula os centros antes e depois.",
-      "Compara mudanças absolutas.",
-      "Relaciona o efeito ao valor extremo."
-    ],
+    "prompt": "Os pontos de três partidas foram 4, 6 e 11. Na partida seguinte, foram 103. Quanto a média aumentou?",
+    "answer": "24",
+    "value": 24,
+    "kind": "numeric",
+    "solution": "Antes: 4 + 6 + 11 = 21 e 21 ÷ 3 = 7. Depois: 21 + 103 = 124 e 124 ÷ 4 = 31. A média aumentou 31 − 7 = 24. O valor do meio, a mediana, foi de 6 para 8,5: subiu só 2,5.",
     "hints": [
-      "Teste um caso pequeno e registre sua estratégia.",
-      "Explique por que a ideia funciona para todos os casos permitidos."
+      "Ache a média das três primeiras partidas: some e divida por 3.",
+      "Agora some também o 103 e divida por 4. Quanto a média mudou?"
     ],
     "id": "mo.inventor.dados.advanced.1",
     "band": "inventor",
@@ -7160,18 +7108,14 @@
   },
   {
     "topic": "dados",
-    "prompt": "As medidas são 5, 7 e 12. Acrescenta-se 105. Qual medida de centro, média ou mediana, muda mais? Mostre os cálculos e explique.",
-    "answer": "Média inicial=8.0; final=32.25. Mediana inicial=7; final=9.5. A média muda 24,25; a mediana muda 2,5. O valor extremo pesa mais na média.",
-    "kind": "justification",
-    "solution": "Média inicial=8.0; final=32.25. Mediana inicial=7; final=9.5. A média muda 24,25; a mediana muda 2,5. O valor extremo pesa mais na média.",
-    "rubric": [
-      "Calcula os centros antes e depois.",
-      "Compara mudanças absolutas.",
-      "Relaciona o efeito ao valor extremo."
-    ],
+    "prompt": "Os pontos de três partidas foram 5, 7 e 12. Na partida seguinte, foram 88. Quanto a média aumentou?",
+    "answer": "20",
+    "value": 20,
+    "kind": "numeric",
+    "solution": "Antes: 5 + 7 + 12 = 24 e 24 ÷ 3 = 8. Depois: 24 + 88 = 112 e 112 ÷ 4 = 28. A média aumentou 28 − 8 = 20. O valor do meio, a mediana, foi de 7 para 9,5: subiu só 2,5.",
     "hints": [
-      "Teste um caso pequeno e registre sua estratégia.",
-      "Explique por que a ideia funciona para todos os casos permitidos."
+      "Ache a média das três primeiras partidas: some e divida por 3.",
+      "Agora some também o 88 e divida por 4. Quanto a média mudou?"
     ],
     "id": "mo.inventor.dados.advanced.2",
     "band": "inventor",
@@ -7182,18 +7126,14 @@
   },
   {
     "topic": "dados",
-    "prompt": "As medidas são 6, 8 e 13. Acrescenta-se 106. Qual medida de centro, média ou mediana, muda mais? Mostre os cálculos e explique.",
-    "answer": "Média inicial=9.0; final=33.25. Mediana inicial=8; final=10.5. A média muda 24,25; a mediana muda 2,5. O valor extremo pesa mais na média.",
-    "kind": "justification",
-    "solution": "Média inicial=9.0; final=33.25. Mediana inicial=8; final=10.5. A média muda 24,25; a mediana muda 2,5. O valor extremo pesa mais na média.",
-    "rubric": [
-      "Calcula os centros antes e depois.",
-      "Compara mudanças absolutas.",
-      "Relaciona o efeito ao valor extremo."
-    ],
+    "prompt": "Os pontos de três partidas foram 6, 8 e 13. Na partida seguinte, foram 69. Quanto a média aumentou?",
+    "answer": "15",
+    "value": 15,
+    "kind": "numeric",
+    "solution": "Antes: 6 + 8 + 13 = 27 e 27 ÷ 3 = 9. Depois: 27 + 69 = 96 e 96 ÷ 4 = 24. A média aumentou 24 − 9 = 15. O valor do meio, a mediana, foi de 8 para 10,5: subiu só 2,5.",
     "hints": [
-      "Teste um caso pequeno e registre sua estratégia.",
-      "Explique por que a ideia funciona para todos os casos permitidos."
+      "Ache a média das três primeiras partidas: some e divida por 3.",
+      "Agora some também o 69 e divida por 4. Quanto a média mudou?"
     ],
     "id": "mo.inventor.dados.advanced.3",
     "band": "inventor",
@@ -7918,15 +7858,12 @@
   },
   {
     "topic": "quadrados-magicos",
-    "prompt": "Um quadrado mágico tem soma 19. Uma linha contém 8 e 1. Qual é o terceiro número?",
-    "answer": "10",
-    "value": 10.0,
+    "prompt": "Neste quadrado mágico, toda linha, toda coluna e toda diagonal soma 15. Na primeira linha já estão 8 e 1. Que número falta?",
+    "answer": "6",
+    "value": 6,
     "kind": "numeric",
-    "solution": "19−8−1=10.",
-    "hints": [
-      "Represente as quantidades e identifique a pergunta.",
-      "Procure a relação que permanece ou organize os casos."
-    ],
+    "solution": "8 + 1 = 9. De 9 até 15 faltam 6. Agora todas as linhas, colunas e diagonais somam 15.",
+    "hints": ["Olhe só para a primeira linha.", "Some 8 e 1. Quanto falta para chegar a 15?"],
     "unit": null,
     "id": "mo.inventor.quadrados-magicos.basic.1",
     "band": "inventor",
@@ -7937,15 +7874,12 @@
   },
   {
     "topic": "quadrados-magicos",
-    "prompt": "Um quadrado mágico tem soma 20. Uma linha contém 8 e 1. Qual é o terceiro número?",
-    "answer": "11",
-    "value": 11.0,
+    "prompt": "Neste quadrado mágico, toda linha, toda coluna e toda diagonal soma 18. Na primeira linha já estão 9 e 2. Que número falta?",
+    "answer": "7",
+    "value": 7,
     "kind": "numeric",
-    "solution": "20−8−1=11.",
-    "hints": [
-      "Represente as quantidades e identifique a pergunta.",
-      "Procure a relação que permanece ou organize os casos."
-    ],
+    "solution": "9 + 2 = 11. De 11 até 18 faltam 7. Agora todas as linhas, colunas e diagonais somam 18.",
+    "hints": ["Olhe só para a primeira linha.", "Some 9 e 2. Quanto falta para chegar a 18?"],
     "unit": null,
     "id": "mo.inventor.quadrados-magicos.basic.2",
     "band": "inventor",
@@ -7956,15 +7890,12 @@
   },
   {
     "topic": "quadrados-magicos",
-    "prompt": "Um quadrado mágico tem soma 21. Uma linha contém 8 e 1. Qual é o terceiro número?",
-    "answer": "12",
-    "value": 12.0,
+    "prompt": "Neste quadrado mágico, toda linha, toda coluna e toda diagonal soma 21. Na primeira linha já estão 10 e 3. Que número falta?",
+    "answer": "8",
+    "value": 8,
     "kind": "numeric",
-    "solution": "21−8−1=12.",
-    "hints": [
-      "Represente as quantidades e identifique a pergunta.",
-      "Procure a relação que permanece ou organize os casos."
-    ],
+    "solution": "10 + 3 = 13. De 13 até 21 faltam 8. Agora todas as linhas, colunas e diagonais somam 21.",
+    "hints": ["Olhe só para a primeira linha.", "Some 10 e 3. Quanto falta para chegar a 21?"],
     "unit": null,
     "id": "mo.inventor.quadrados-magicos.basic.3",
     "band": "inventor",
@@ -7975,15 +7906,12 @@
   },
   {
     "topic": "quadrados-magicos",
-    "prompt": "Um quadrado mágico tem soma 17. Uma linha contém 8 e 1. Qual é o terceiro número?",
-    "answer": "8",
-    "value": 8.0,
+    "prompt": "Neste quadrado mágico, toda linha, toda coluna e toda diagonal soma 24. Na primeira linha já estão 11 e 4. Que número falta?",
+    "answer": "9",
+    "value": 9,
     "kind": "numeric",
-    "solution": "17−8−1=8.",
-    "hints": [
-      "Represente as quantidades e identifique a pergunta.",
-      "Procure a relação que permanece ou organize os casos."
-    ],
+    "solution": "11 + 4 = 15. De 15 até 24 faltam 9. Agora todas as linhas, colunas e diagonais somam 24.",
+    "hints": ["Olhe só para a primeira linha.", "Some 11 e 4. Quanto falta para chegar a 24?"],
     "unit": null,
     "id": "mo.inventor.quadrados-magicos.basic.4",
     "band": "inventor",
@@ -9218,18 +9146,14 @@
   },
   {
     "topic": "igualdade",
-    "prompt": "Uma coleção tem o triplo de outra. Ao transferir 4 peças da maior para a menor, elas ficam iguais. Quantas havia em cada uma? Justifique.",
-    "answer": "Na menor havia 4; na maior, 12. Se a menor é x, 3x−4=x+4, então x=4.",
-    "kind": "justification",
-    "solution": "Na menor havia 4; na maior, 12. Se a menor é x, 3x−4=x+4, então x=4.",
-    "rubric": [
-      "Representa a razão inicial.",
-      "Considera perda e ganho na transferência.",
-      "Confere os dois totais finais."
-    ],
+    "prompt": "Uma coleção tem o triplo de peças da outra. Se 4 peças passam da maior para a menor, as duas ficam iguais. Quantas peças havia na coleção menor?",
+    "answer": "4",
+    "value": 4,
+    "kind": "numeric",
+    "solution": "Passar 4 peças tira 4 da maior e põe 4 na menor: a diferença era de 8. A maior tem 3 partes e a menor tem 1. A diferença são 2 partes, então cada parte vale 4. Confira: 4 e 12 viram 8 e 8.",
     "hints": [
-      "Teste um caso pequeno e registre sua estratégia.",
-      "Explique por que a ideia funciona para todos os casos permitidos."
+      "A maior tem 3 partes iguais e a menor tem 1. Quantas partes de diferença?",
+      "Quando 4 peças mudam de lado, a diferença entre as coleções cai quanto?"
     ],
     "id": "mo.inventor.igualdade.advanced.1",
     "band": "inventor",
@@ -9240,18 +9164,14 @@
   },
   {
     "topic": "igualdade",
-    "prompt": "Uma coleção tem o triplo de outra. Ao transferir 5 peças da maior para a menor, elas ficam iguais. Quantas havia em cada uma? Justifique.",
-    "answer": "Na menor havia 5; na maior, 15. Se a menor é x, 3x−5=x+5, então x=5.",
-    "kind": "justification",
-    "solution": "Na menor havia 5; na maior, 15. Se a menor é x, 3x−5=x+5, então x=5.",
-    "rubric": [
-      "Representa a razão inicial.",
-      "Considera perda e ganho na transferência.",
-      "Confere os dois totais finais."
-    ],
+    "prompt": "Uma coleção tem o triplo de peças da outra. Se 5 peças passam da maior para a menor, as duas ficam iguais. Quantas peças havia na coleção menor?",
+    "answer": "5",
+    "value": 5,
+    "kind": "numeric",
+    "solution": "Passar 5 peças tira 5 da maior e põe 5 na menor: a diferença era de 10. A maior tem 3 partes e a menor tem 1. A diferença são 2 partes, então cada parte vale 5. Confira: 5 e 15 viram 10 e 10.",
     "hints": [
-      "Teste um caso pequeno e registre sua estratégia.",
-      "Explique por que a ideia funciona para todos os casos permitidos."
+      "A maior tem 3 partes iguais e a menor tem 1. Quantas partes de diferença?",
+      "Quando 5 peças mudam de lado, a diferença entre as coleções cai quanto?"
     ],
     "id": "mo.inventor.igualdade.advanced.2",
     "band": "inventor",
@@ -9262,18 +9182,14 @@
   },
   {
     "topic": "igualdade",
-    "prompt": "Uma coleção tem o triplo de outra. Ao transferir 6 peças da maior para a menor, elas ficam iguais. Quantas havia em cada uma? Justifique.",
-    "answer": "Na menor havia 6; na maior, 18. Se a menor é x, 3x−6=x+6, então x=6.",
-    "kind": "justification",
-    "solution": "Na menor havia 6; na maior, 18. Se a menor é x, 3x−6=x+6, então x=6.",
-    "rubric": [
-      "Representa a razão inicial.",
-      "Considera perda e ganho na transferência.",
-      "Confere os dois totais finais."
-    ],
+    "prompt": "Uma coleção tem o triplo de peças da outra. Se 6 peças passam da maior para a menor, as duas ficam iguais. Quantas peças havia na coleção menor?",
+    "answer": "6",
+    "value": 6,
+    "kind": "numeric",
+    "solution": "Passar 6 peças tira 6 da maior e põe 6 na menor: a diferença era de 12. A maior tem 3 partes e a menor tem 1. A diferença são 2 partes, então cada parte vale 6. Confira: 6 e 18 viram 12 e 12.",
     "hints": [
-      "Teste um caso pequeno e registre sua estratégia.",
-      "Explique por que a ideia funciona para todos os casos permitidos."
+      "A maior tem 3 partes iguais e a menor tem 1. Quantas partes de diferença?",
+      "Quando 6 peças mudam de lado, a diferença entre as coleções cai quanto?"
     ],
     "id": "mo.inventor.igualdade.advanced.3",
     "band": "inventor",
@@ -9284,18 +9200,14 @@
   },
   {
     "topic": "igualdade",
-    "prompt": "Uma coleção tem o triplo de outra. Ao transferir 2 peças da maior para a menor, elas ficam iguais. Quantas havia em cada uma? Justifique.",
-    "answer": "Na menor havia 2; na maior, 6. Se a menor é x, 3x−2=x+2, então x=2.",
-    "kind": "justification",
-    "solution": "Na menor havia 2; na maior, 6. Se a menor é x, 3x−2=x+2, então x=2.",
-    "rubric": [
-      "Representa a razão inicial.",
-      "Considera perda e ganho na transferência.",
-      "Confere os dois totais finais."
-    ],
+    "prompt": "Uma coleção tem o triplo de peças da outra. Se 2 peças passam da maior para a menor, as duas ficam iguais. Quantas peças havia na coleção menor?",
+    "answer": "2",
+    "value": 2,
+    "kind": "numeric",
+    "solution": "Passar 2 peças tira 2 da maior e põe 2 na menor: a diferença era de 4. A maior tem 3 partes e a menor tem 1. A diferença são 2 partes, então cada parte vale 2. Confira: 2 e 6 viram 4 e 4.",
     "hints": [
-      "Teste um caso pequeno e registre sua estratégia.",
-      "Explique por que a ideia funciona para todos os casos permitidos."
+      "A maior tem 3 partes iguais e a menor tem 1. Quantas partes de diferença?",
+      "Quando 2 peças mudam de lado, a diferença entre as coleções cai quanto?"
     ],
     "id": "mo.inventor.igualdade.advanced.4",
     "band": "inventor",
@@ -9458,18 +9370,14 @@
   },
   {
     "topic": "fila",
-    "prompt": "Uma pessoa é a quinta da esquerda e a sétima da direita na mesma fila. Quantas pessoas há? Explique por que não se somam simplesmente as duas posições.",
-    "answer": "Há 11: 5+7−1. A pessoa foi contada nas duas posições, então deve ser retirada uma contagem.",
-    "kind": "justification",
-    "solution": "Há 11: 5+7−1. A pessoa foi contada nas duas posições, então deve ser retirada uma contagem.",
-    "rubric": [
-      "Interpreta as duas posições.",
-      "Retira a dupla contagem.",
-      "Confere com uma representação."
-    ],
+    "prompt": "Na fila, Dedé é o quinto contando da esquerda e o sétimo contando da direita. Quantas pessoas há na fila?",
+    "answer": "11",
+    "value": 11,
+    "kind": "numeric",
+    "solution": "À esquerda de Dedé há 4 pessoas. À direita há 6. Com Dedé, são 4 + 1 + 6 = 11. Somar 5 + 7 conta Dedé duas vezes.",
     "hints": [
-      "Teste um caso pequeno e registre sua estratégia.",
-      "Explique por que a ideia funciona para todos os casos permitidos."
+      "Quantas pessoas estão antes de Dedé? E depois?",
+      "Dedé entrou nas duas contagens. Quantas vezes deve entrar no total?"
     ],
     "id": "mo.inventor.fila.advanced.1",
     "band": "inventor",
@@ -9556,14 +9464,26 @@
   },
   {
     "topic": "ciclo",
-    "prompt": "Repete-se estrela, círculo, quadrado. Qual símbolo ocupa a posição 35? Explique.",
-    "answer": "círculo; use o resto da posição na divisão por três, com resto zero indicando o terceiro símbolo.",
-    "kind": "justification",
-    "solution": "círculo; use o resto da posição na divisão por três, com resto zero indicando o terceiro símbolo.",
-    "rubric": ["Identifica o bloco de três.", "Relaciona resto e posição corretamente."],
+    "prompt": "Estrela, círculo e quadrado se repetem nessa ordem. Que símbolo fica na posição 35?",
+    "answer": "Círculo",
+    "choices": [
+      {
+        "label": "Estrela",
+        "feedback": "A estrela fica nas posições 1, 4, 7, 10… Ela chega na 34. E a seguinte?"
+      },
+      {
+        "label": "Círculo"
+      },
+      {
+        "label": "Quadrado",
+        "feedback": "O quadrado fica nas posições 3, 6, 9… São os múltiplos de 3. 35 é múltiplo de 3?"
+      }
+    ],
+    "kind": "choice",
+    "solution": "35 = 11 × 3 + 2. Depois de 11 grupos, sobram 2 posições: é a segunda do grupo, círculo.",
     "hints": [
-      "Teste um caso pequeno e registre sua estratégia.",
-      "Explique por que a ideia funciona para todos os casos permitidos."
+      "Os símbolos formam grupos de 3.",
+      "Quantos grupos de 3 cabem em 35? Sobra alguma posição?"
     ],
     "id": "mo.inventor.ciclo.intermediate.1",
     "band": "inventor",
@@ -9574,14 +9494,26 @@
   },
   {
     "topic": "ciclo",
-    "prompt": "Repete-se estrela, círculo, quadrado. Qual símbolo ocupa a posição 36? Explique.",
-    "answer": "quadrado; use o resto da posição na divisão por três, com resto zero indicando o terceiro símbolo.",
-    "kind": "justification",
-    "solution": "quadrado; use o resto da posição na divisão por três, com resto zero indicando o terceiro símbolo.",
-    "rubric": ["Identifica o bloco de três.", "Relaciona resto e posição corretamente."],
+    "prompt": "Estrela, círculo e quadrado se repetem nessa ordem. Que símbolo fica na posição 36?",
+    "answer": "Quadrado",
+    "choices": [
+      {
+        "label": "Estrela",
+        "feedback": "A estrela é a primeira de cada grupo de 3. Ao dividir 36 por 3, sobra alguma posição?"
+      },
+      {
+        "label": "Círculo",
+        "feedback": "O círculo é o segundo de cada grupo de 3. Ao dividir 36 por 3, sobram 2 posições?"
+      },
+      {
+        "label": "Quadrado"
+      }
+    ],
+    "kind": "choice",
+    "solution": "36 ÷ 3 = 12, sem sobra. A posição 36 fecha o grupo 12, e o último do grupo é o quadrado.",
     "hints": [
-      "Teste um caso pequeno e registre sua estratégia.",
-      "Explique por que a ideia funciona para todos os casos permitidos."
+      "Os símbolos formam grupos de 3.",
+      "Quantos grupos de 3 cabem em 36? Sobra alguma posição?"
     ],
     "id": "mo.inventor.ciclo.intermediate.2",
     "band": "inventor",
@@ -9592,14 +9524,26 @@
   },
   {
     "topic": "ciclo",
-    "prompt": "Repete-se estrela, círculo, quadrado. Qual símbolo ocupa a posição 37? Explique.",
-    "answer": "estrela; use o resto da posição na divisão por três, com resto zero indicando o terceiro símbolo.",
-    "kind": "justification",
-    "solution": "estrela; use o resto da posição na divisão por três, com resto zero indicando o terceiro símbolo.",
-    "rubric": ["Identifica o bloco de três.", "Relaciona resto e posição corretamente."],
+    "prompt": "Estrela, círculo e quadrado se repetem nessa ordem. Que símbolo fica na posição 37?",
+    "answer": "Estrela",
+    "choices": [
+      {
+        "label": "Estrela"
+      },
+      {
+        "label": "Círculo",
+        "feedback": "O círculo aparece quando sobram 2 posições depois dos grupos de 3. Quantas sobram em 37?"
+      },
+      {
+        "label": "Quadrado",
+        "feedback": "O quadrado fecha cada grupo de 3. Em 37 posições, os grupos ficam completos?"
+      }
+    ],
+    "kind": "choice",
+    "solution": "37 = 12 × 3 + 1. Depois de 12 grupos, sobra 1 posição: é a primeira do grupo, estrela.",
     "hints": [
-      "Teste um caso pequeno e registre sua estratégia.",
-      "Explique por que a ideia funciona para todos os casos permitidos."
+      "Os símbolos formam grupos de 3.",
+      "Quantos grupos de 3 cabem em 37? Sobra alguma posição?"
     ],
     "id": "mo.inventor.ciclo.intermediate.3",
     "band": "inventor",
@@ -10042,18 +9986,14 @@
   },
   {
     "topic": "conjuntos",
-    "prompt": "Em um grupo de 21, 11 usam A, 11 usam B e 3 usam ambos. Quantas não usam nenhum? Mostre uma divisão em regiões que confira o total.",
-    "answer": "União: 19. Nenhum: 2. Só A=8; só B=8; ambos=3; nenhum=2.",
-    "kind": "justification",
-    "solution": "União: 19. Nenhum: 2. Só A=8; só B=8; ambos=3; nenhum=2.",
-    "rubric": [
-      "Conta a interseção uma vez.",
-      "Determina o complemento.",
-      "Confere regiões disjuntas e total."
-    ],
+    "prompt": "Em um grupo de 21 pessoas, 11 fazem a oficina A, 11 fazem a oficina B e 3 fazem as duas. Quantas não fazem nenhuma?",
+    "answer": "2",
+    "value": 2,
+    "kind": "numeric",
+    "solution": "Só A: 11 − 3 = 8. Só B: 11 − 3 = 8. As duas: 3. Juntas, 8 + 8 + 3 = 19 pessoas. Sobram 21 − 19 = 2.",
     "hints": [
-      "Teste um caso pequeno e registre sua estratégia.",
-      "Explique por que a ideia funciona para todos os casos permitidos."
+      "As 3 pessoas que fazem as duas estão dentro das 11 e também das 11.",
+      "Quantas fazem só A? Quantas fazem só B? Junte as que fazem as duas."
     ],
     "id": "mo.inventor.conjuntos.advanced.1",
     "band": "inventor",
@@ -10064,18 +10004,14 @@
   },
   {
     "topic": "conjuntos",
-    "prompt": "Em um grupo de 23, 12 usam A, 12 usam B e 3 usam ambos. Quantas não usam nenhum? Mostre uma divisão em regiões que confira o total.",
-    "answer": "União: 21. Nenhum: 2. Só A=9; só B=9; ambos=3; nenhum=2.",
-    "kind": "justification",
-    "solution": "União: 21. Nenhum: 2. Só A=9; só B=9; ambos=3; nenhum=2.",
-    "rubric": [
-      "Conta a interseção uma vez.",
-      "Determina o complemento.",
-      "Confere regiões disjuntas e total."
-    ],
+    "prompt": "Em um grupo de 26 pessoas, 12 fazem a oficina A, 12 fazem a oficina B e 3 fazem as duas. Quantas não fazem nenhuma?",
+    "answer": "5",
+    "value": 5,
+    "kind": "numeric",
+    "solution": "Só A: 12 − 3 = 9. Só B: 12 − 3 = 9. As duas: 3. Juntas, 9 + 9 + 3 = 21 pessoas. Sobram 26 − 21 = 5.",
     "hints": [
-      "Teste um caso pequeno e registre sua estratégia.",
-      "Explique por que a ideia funciona para todos os casos permitidos."
+      "As 3 pessoas que fazem as duas estão dentro das 12 e também das 12.",
+      "Quantas fazem só A? Quantas fazem só B? Junte as que fazem as duas."
     ],
     "id": "mo.inventor.conjuntos.advanced.2",
     "band": "inventor",
@@ -10086,18 +10022,14 @@
   },
   {
     "topic": "conjuntos",
-    "prompt": "Em um grupo de 21, 13 usam A, 9 usam B e 3 usam ambos. Quantas não usam nenhum? Mostre uma divisão em regiões que confira o total.",
-    "answer": "União: 19. Nenhum: 2. Só A=10; só B=6; ambos=3; nenhum=2.",
-    "kind": "justification",
-    "solution": "União: 19. Nenhum: 2. Só A=10; só B=6; ambos=3; nenhum=2.",
-    "rubric": [
-      "Conta a interseção uma vez.",
-      "Determina o complemento.",
-      "Confere regiões disjuntas e total."
-    ],
+    "prompt": "Em um grupo de 28 pessoas, 13 fazem a oficina A, 9 fazem a oficina B e 3 fazem as duas. Quantas não fazem nenhuma?",
+    "answer": "9",
+    "value": 9,
+    "kind": "numeric",
+    "solution": "Só A: 13 − 3 = 10. Só B: 9 − 3 = 6. As duas: 3. Juntas, 10 + 6 + 3 = 19 pessoas. Sobram 28 − 19 = 9.",
     "hints": [
-      "Teste um caso pequeno e registre sua estratégia.",
-      "Explique por que a ideia funciona para todos os casos permitidos."
+      "As 3 pessoas que fazem as duas estão dentro das 13 e também das 9.",
+      "Quantas fazem só A? Quantas fazem só B? Junte as que fazem as duas."
     ],
     "id": "mo.inventor.conjuntos.advanced.3",
     "band": "inventor",
@@ -10544,14 +10476,34 @@
   },
   {
     "topic": "calendario",
-    "prompt": "Hoje é segunda-feira. Daqui a 28 dias, quantos dias terão passado depois da última segunda-feira?",
-    "answer": "0",
-    "value": 0.0,
-    "kind": "numeric",
-    "solution": "28 dias são 4 semanas completas. O dia da semana é novamente segunda-feira.",
+    "prompt": "Hoje é segunda-feira. Que dia da semana será daqui a 30 dias?",
+    "answer": "Quarta-feira",
+    "choices": [
+      {
+        "label": "Segunda-feira",
+        "feedback": "Você contou só as 4 semanas inteiras, que são 28 dias. Ainda sobram dias até o dia 30."
+      },
+      {
+        "label": "Terça-feira",
+        "feedback": "Você parou um dia antes. Hoje é o dia 0. O dia 1 já é terça-feira."
+      },
+      {
+        "label": "Quarta-feira"
+      },
+      {
+        "label": "Quinta-feira",
+        "feedback": "Você passou um dia. Conte só os dias que sobram depois das semanas inteiras."
+      },
+      {
+        "label": "Sexta-feira",
+        "feedback": "São 4 semanas inteiras. O número de semanas não é o número de dias que sobram."
+      }
+    ],
+    "kind": "choice",
+    "solution": "30 dias são 4 semanas inteiras e mais 2 dias. Depois das semanas inteiras é segunda-feira de novo. Com mais 2 dias, é quarta-feira.",
     "hints": [
-      "Represente as quantidades e identifique a pergunta.",
-      "Procure a relação que permanece ou organize os casos."
+      "A cada 7 dias, o dia da semana se repete.",
+      "Quantas semanas inteiras cabem em 30 dias? Quantos dias sobram?"
     ],
     "unit": null,
     "id": "mo.inventor.calendario.basic.1",
@@ -10563,14 +10515,34 @@
   },
   {
     "topic": "calendario",
-    "prompt": "Hoje é segunda-feira. Daqui a 35 dias, quantos dias terão passado depois da última segunda-feira?",
-    "answer": "0",
-    "value": 0.0,
-    "kind": "numeric",
-    "solution": "35 dias são 5 semanas completas. O dia da semana é novamente segunda-feira.",
+    "prompt": "Hoje é segunda-feira. Que dia da semana será daqui a 40 dias?",
+    "answer": "Sábado",
+    "choices": [
+      {
+        "label": "Segunda-feira",
+        "feedback": "Você contou só as 5 semanas inteiras, que são 35 dias. Ainda sobram dias até o dia 40."
+      },
+      {
+        "label": "Quinta-feira",
+        "feedback": "Depois das 5 semanas inteiras, sobram mais de 3 dias."
+      },
+      {
+        "label": "Sexta-feira",
+        "feedback": "Você parou um dia antes. Hoje é o dia 0. O dia 1 já é terça-feira."
+      },
+      {
+        "label": "Sábado"
+      },
+      {
+        "label": "Domingo",
+        "feedback": "Você passou um dia. Conte só os dias que sobram depois das semanas inteiras."
+      }
+    ],
+    "kind": "choice",
+    "solution": "40 dias são 5 semanas inteiras e mais 5 dias. Depois das semanas inteiras é segunda-feira de novo. Com mais 5 dias, é sábado.",
     "hints": [
-      "Represente as quantidades e identifique a pergunta.",
-      "Procure a relação que permanece ou organize os casos."
+      "A cada 7 dias, o dia da semana se repete.",
+      "Quantas semanas inteiras cabem em 40 dias? Quantos dias sobram?"
     ],
     "unit": null,
     "id": "mo.inventor.calendario.basic.2",
@@ -10582,14 +10554,34 @@
   },
   {
     "topic": "calendario",
-    "prompt": "Hoje é segunda-feira. Daqui a 42 dias, quantos dias terão passado depois da última segunda-feira?",
-    "answer": "0",
-    "value": 0.0,
-    "kind": "numeric",
-    "solution": "42 dias são 6 semanas completas. O dia da semana é novamente segunda-feira.",
+    "prompt": "Hoje é segunda-feira. Que dia da semana será daqui a 45 dias?",
+    "answer": "Quinta-feira",
+    "choices": [
+      {
+        "label": "Segunda-feira",
+        "feedback": "Você contou só as 6 semanas inteiras, que são 42 dias. Ainda sobram dias até o dia 45."
+      },
+      {
+        "label": "Quarta-feira",
+        "feedback": "Você parou um dia antes. Hoje é o dia 0. O dia 1 já é terça-feira."
+      },
+      {
+        "label": "Quinta-feira"
+      },
+      {
+        "label": "Sexta-feira",
+        "feedback": "Você passou um dia. Conte só os dias que sobram depois das semanas inteiras."
+      },
+      {
+        "label": "Domingo",
+        "feedback": "São 6 semanas inteiras. O número de semanas não é o número de dias que sobram."
+      }
+    ],
+    "kind": "choice",
+    "solution": "45 dias são 6 semanas inteiras e mais 3 dias. Depois das semanas inteiras é segunda-feira de novo. Com mais 3 dias, é quinta-feira.",
     "hints": [
-      "Represente as quantidades e identifique a pergunta.",
-      "Procure a relação que permanece ou organize os casos."
+      "A cada 7 dias, o dia da semana se repete.",
+      "Quantas semanas inteiras cabem em 45 dias? Quantos dias sobram?"
     ],
     "unit": null,
     "id": "mo.inventor.calendario.basic.3",
@@ -10601,14 +10593,34 @@
   },
   {
     "topic": "calendario",
-    "prompt": "Hoje é segunda-feira. Daqui a 14 dias, quantos dias terão passado depois da última segunda-feira?",
-    "answer": "0",
-    "value": 0.0,
-    "kind": "numeric",
-    "solution": "14 dias são 2 semanas completas. O dia da semana é novamente segunda-feira.",
+    "prompt": "Hoje é terça-feira. Que dia da semana será daqui a 38 dias?",
+    "answer": "Sexta-feira",
+    "choices": [
+      {
+        "label": "Terça-feira",
+        "feedback": "Você contou só as 5 semanas inteiras, que são 35 dias. Ainda sobram dias até o dia 38."
+      },
+      {
+        "label": "Quinta-feira",
+        "feedback": "Você parou um dia antes. Hoje é o dia 0. O dia 1 já é quarta-feira."
+      },
+      {
+        "label": "Sexta-feira"
+      },
+      {
+        "label": "Sábado",
+        "feedback": "Você passou um dia. Conte só os dias que sobram depois das semanas inteiras."
+      },
+      {
+        "label": "Domingo",
+        "feedback": "São 5 semanas inteiras. O número de semanas não é o número de dias que sobram."
+      }
+    ],
+    "kind": "choice",
+    "solution": "38 dias são 5 semanas inteiras e mais 3 dias. Depois das semanas inteiras é terça-feira de novo. Com mais 3 dias, é sexta-feira.",
     "hints": [
-      "Represente as quantidades e identifique a pergunta.",
-      "Procure a relação que permanece ou organize os casos."
+      "A cada 7 dias, o dia da semana se repete.",
+      "Quantas semanas inteiras cabem em 38 dias? Quantos dias sobram?"
     ],
     "unit": null,
     "id": "mo.inventor.calendario.basic.4",

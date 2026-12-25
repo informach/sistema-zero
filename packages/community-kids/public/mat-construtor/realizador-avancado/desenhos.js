@@ -261,14 +261,14 @@ function enhance() {
         .join('') +
       '</div>',
   )
-  if (openQ() && !win && !review)
+  if (openQ() && !win && !review && !itemAtual())
     get('answer').insertAdjacentHTML(
       'beforeend',
       '<button class="oral" onclick="oralExplain()">Expliquei em voz alta</button>',
     )
   const input = get('num')
   if (input) {
-    const frac = /fração|chance|probabilidade|litro|metros|razão/i.test(D.q)
+    const frac = !openQ() && /fração|chance|probabilidade|litro|metros|razão/i.test(D.q)
     input.placeholder = frac ? 'Número ou fração' : 'Digite sua resposta'
     input.inputMode = 'text'
   }
@@ -289,9 +289,15 @@ function bar(value, max = 100, label = '', shade = 'var(--berry)') {
 const fmt = (x) => Number(x.toFixed(3)).toLocaleString('pt-BR'),
   letters = 'ABCDEFGHIJKLMNO'
 function sample() {
-  const oral = ans === 'Expliquei em voz alta'
+  const oral = ans === 'Expliquei em voz alta',
+    modelo =
+      '<details class="example" open><summary>Uma resposta possível</summary><p>' +
+      esc(fallbackA() + D.e) +
+      '</p></details>'
   return (
-    '<div class="self"><b>O que já expliquei?</b><small>Marque o que já justificou ou ajuste sua ideia.</small>' +
+    '<div class="self">' +
+    modelo +
+    '<b>O que a sua explicação já diz?</b><small>Marque só o que você escreveu ou falou.</small>' +
     stepCriteria()
       .map(
         (t, i) =>
@@ -306,15 +312,11 @@ function sample() {
           '</span></label>',
       )
       .join('') +
-    '<details class="example"><summary>Ver uma resposta possível</summary><p>' +
-    esc(fallbackA() + localMathA(D.e)) +
-    '</p></details>' +
     (S.firstTry && S.firstTry !== String(ans) && S.firstTry !== 'Expliquei em voz alta'
       ? '<details class="example"><summary>Comparar com minha primeira ideia</summary><p>' +
         esc(S.firstTry) +
         '</p></details>'
       : '') +
-    '' +
     flex(btn(oral ? 'Explicar de novo' : 'Editar minha ideia', 'backToIdea()')) +
     '</div>'
   )
@@ -608,7 +610,7 @@ const point = (x, y, r = 5, c = 'var(--berry)') =>
   '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + c + '"/>'
 
 function resetTest() {
-  if (S.touched || String(ans).trim()) {
+  if (S.touched || S.feitas || String(ans).trim()) {
     book.notes[game] ??= {}
     book.notes[game].backup = structuredClone({ id, S, ans, review, win })
     enter(id, true)
@@ -623,11 +625,9 @@ function readQuestion(one) {
     labs,
     get('feedback').textContent,
     one || win ? '' : get('instruction').innerText,
-    one ? '' : options.join('. '),
+    one ? '' : ((!review && itemAtual()?.o) || options).join('. '),
     review ? stepCriteria().join('. ') : '',
-    review && get('answer').querySelector('details.example[open]')
-      ? fallbackA() + localMathA(D.e)
-      : '',
+    review && get('answer').querySelector('details.example[open]') ? fallbackA() + D.e : '',
     review ? feedbackA() : '',
   ]
     .filter(Boolean)
@@ -747,12 +747,13 @@ function learnHint() {
   let a = firstHint() || clue(),
     b = nextHint() || D.hint || prompts[game]
   if (b === a || b.startsWith('Teste um caso pequeno')) b = prompts[game]
-  msg(get('feedback').textContent === a ? b : a)
+  msg(get('feedback').textContent === a ? b : a, 3)
 }
 
 function finishStage() {
   const active = get('board')
-  if (!win && !review && openQ()) get('written').placeholder = 'Minha ideia e como testei…'
+  if (!win && !review && openQ() && !itemAtual())
+    get('written').placeholder = 'Minha ideia e como testei…'
   for (const b of active.querySelectorAll('button')) {
     if (b.classList.contains('on')) b.setAttribute('aria-pressed', 'true')
     if (b.closest('.lattice') && b.textContent === '·' && !b.ariaLabel)
@@ -826,7 +827,7 @@ function mobileCheck() {
   const jump =
     !win &&
     !review &&
-    !String(ans).trim() &&
+    !String((itemAtual() ? S.item : ans) ?? '').trim() &&
     a.children.length &&
     r.top + Math.min(r.height, 55) > sr.bottom + 2 &&
     stage.scrollTop + stage.clientHeight < stage.scrollHeight - 3
@@ -838,7 +839,7 @@ function mobileCheck() {
         : 'Continuar →'
       : review
         ? 'Revisei'
-        : openQ()
+        : openQ() && !itemAtual()
           ? 'Comparar'
           : 'Conferir'
   c.classList.toggle('jumpTo', !!jump)

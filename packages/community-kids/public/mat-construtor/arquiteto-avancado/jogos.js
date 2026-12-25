@@ -4,7 +4,7 @@ function tool() {
   if (kind === 'ordering') {
     const r = S.seq || []
     return panel(
-      'Monte o método',
+      'Ponha os passos em ordem',
       '<div class="ord">' +
         D.order
           .map(({ label }, k) =>
@@ -37,7 +37,12 @@ function enumerate(list, title, lab = false) {
     initials = [...new Set(list.map((x) => x[0]))],
     subset = list.length > 20 ? list.filter((x) => x[0] === initials[S.prefix || 0]) : list
   if (lab && marked.length !== list.length)
-    ready = 'Marque todos os casos distintos. Confira também os outros grupos.'
+    ready = marked.length
+      ? 'Você marcou ' +
+        marked.length +
+        '. Ainda faltam casos no quadro.' +
+        (list.length > 20 ? ' Veja também os outros grupos.' : '')
+      : 'Antes de conferir, marque no quadro cada caso que você contou.'
   return panel(
     title,
     (list.length > 20
@@ -188,7 +193,62 @@ function addReadouts() {
   if (D.i === 47 && get('num'))
     get('instruction').textContent = 'Área em cm² · use 4 casas decimais.'
 }
+// O motor dá a mesma frase para vários laboratórios. Aqui a explicação usa os números da tela.
+function labExplanation() {
+  const i = D.i
+  if (i === 17) {
+    const dark = [0, 1, 2, 3].filter((k) => {
+        const u = k % 2,
+          w = Math.floor(k / 2)
+        return u + 2 * w !== [3, 1, 0, 2][S.pieceTurn] && (S.pieceColumn + u + S.pieceRow + w) % 2
+      }).length,
+      light = 3 - dark
+    return (
+      'A peça cobre ' +
+      dark +
+      (dark === 1 ? ' casa escura e ' : ' casas escuras e ') +
+      light +
+      (light === 1 ? ' clara' : ' claras') +
+      '. Casas vizinhas têm cores diferentes. Por isso são sempre 2 cores.'
+    )
+  }
+  if (i === 19 || i === 20) {
+    const x = number(ans)
+    return (
+      'Com ' +
+      ans +
+      ' viagens, A custa ' +
+      S.a +
+      ' × ' +
+      ans +
+      ' + ' +
+      S.b +
+      ' = ' +
+      fmt(S.a * x + S.b) +
+      (S.c
+        ? ' e B custa ' + S.c + ' × ' + ans + ' + ' + S.d + ' = ' + fmt(S.c * x + S.d)
+        : ' e B custa sempre ' + S.d) +
+      '. Os custos são iguais.'
+    )
+  }
+  if (i === 47) {
+    const r = S.radius * (D.transfer ? S.cut / 100 : 1)
+    return 'O raio do corte é ' + fmt(r) + ' cm. A área é π × ' + fmt(r) + '² = ' + ans + ' cm².'
+  }
+  return ''
+}
 function responseTip() {
+  if (D.i === 47) {
+    const area = Math.PI * (S.radius * (D.transfer ? S.cut / 100 : 1)) ** 2,
+      size = (/[.,](\d+)$/.exec(String(ans).trim())?.[1] ?? '').length,
+      k = 10 ** size
+    if (
+      size &&
+      size < 4 &&
+      [Math.round(area * k), Math.trunc(area * k)].includes(Math.round(number(ans) * k))
+    )
+      return 'Está quase! Escreva com 4 casas decimais.'
+  }
   const hint = diagnose()
   if (hint) return hint
   if ([32, 33].includes(D.i) && Number(ans) !== S.value)
@@ -1050,9 +1110,9 @@ function quadratic(i, n) {
       x = Math.sqrt(a),
       y = Math.sqrt(b),
       d = 145 / (x + y)
-    tip = 'Ao elevar a soma ao quadrado, procure os dois retângulos que ficam entre os quadrados.'
+    tip = 'Veja o quadrado grande. Que partes dele ficam fora dos dois quadrados menores?'
     return panel(
-      'Compare as duas áreas',
+      'Compare as áreas',
       svg(
         box(125, 21, d * x, d * x, blue) +
           box(125 + d * x, 21 + d * x, d * y, d * y, teal) +
@@ -1063,7 +1123,7 @@ function quadratic(i, n) {
           txt(300, 26 + d * x + (d * y) / 2, y),
       ),
       btn('Completar o quadrado', change('show', !S.show), S.show) +
-        duo('Partes azuis', a + b, 'Quadrado completo', (x + y) ** 2),
+        duo('Os dois quadrados juntos', a + b, 'Quadrado de lado ' + (x + y), (x + y) ** 2),
     )
   }
   const min = i <= 74,
@@ -1088,7 +1148,7 @@ function quadratic(i, n) {
       .join(' ') +
     '"/>' +
     point(px(X), py(f(X)), 7, pink)
-  const r = S.root ?? 2
+  const r = S.root ?? 1
   return panel(
     min ? 'Procure o vértice' : 'Investigue os zeros',
     svg(art) + big('P(' + X + ') = ' + fmt(f(X))),
@@ -1096,7 +1156,7 @@ function quadratic(i, n) {
       (min
         ? ''
         : flex(
-            num('root', 'Outra raiz', r, -20, 20) +
+            num('root', 'Segundo número', r, -20, 20) +
               readout('Soma', fmt(r + X)) +
               readout('Produto', fmt(r * X)),
           )),
@@ -1960,9 +2020,36 @@ function geometry(i, j, n) {
       ),
     )
   }
-  if (i === 16 || i === 67 || i === 121) {
-    const a = S.base ?? 8,
-      b = S.height ?? 6
+  if (i === 67) {
+    const trios = [
+        [5, 7, 9],
+        [6, 8, 10],
+        [9, 12, 15],
+      ],
+      [x, y, z] = trios[S.trio ?? 0],
+      p = (x * x + z * z - y * y) / (2 * z),
+      h = Math.sqrt(x * x - p * p),
+      s = 250 / z
+    tip = 'Some os quadrados dos dois lados menores. Compare com o quadrado do maior.'
+    return panel(
+      'Compare os quadrados dos lados',
+      svg(
+        poly('75,165 ' + (75 + p * s) + ',' + (165 - h * s) + ' 325,165', blue) +
+          txt(200, 185, z) +
+          txt(62 + (p * s) / 2, 160 - (h * s) / 2, x) +
+          txt(212 + (p * s) / 2, 160 - (h * s) / 2, y),
+      ) +
+        duo(
+          x + '² + ' + y + '²',
+          S.unfold || win ? x * x + y * y : '?',
+          z + '²',
+          S.unfold || win ? z * z : '?',
+        ),
+      series(trios, (t, k) => btn(t.join(', '), change('trio', k), k === (S.trio ?? 0))) +
+        (S.unfold || win ? '' : flex(reveal())),
+    )
+  }
+  if (i === 16 || i === 121) {
     return panel(
       'Base e altura perpendicular',
       svg(
@@ -1972,14 +2059,7 @@ function geometry(i, j, n) {
           txt(84, 95, '6') +
           txt(224, 82, '10') +
           (S.alt ? line(102, 166, 171.12, 73.84, pink, 4) : ''),
-      ) +
-        big(
-          i === 67
-            ? '6² + 8²  e  10²'
-            : i === 121
-              ? 'Uma cópia completa a figura?'
-              : '8 × 6 ÷ 2 = 10 × h ÷ 2',
-        ),
+      ) + big(i === 121 ? 'Uma cópia completa a figura?' : '8 × 6 ÷ 2 = 10 × h ÷ 2'),
       flex(
         btn('Juntar cópia', change('copy', !S.copy), S.copy) +
           btn('Outra altura', change('alt', !S.alt), S.alt),
@@ -2001,9 +2081,9 @@ function geometry(i, j, n) {
       ) +
         duo(
           'Internos A + B',
-          fmt(A - B) + '° + ' + fmt(180 - A) + '°',
+          Math.round(A - B) + '° + ' + Math.round(180 - A) + '°',
           'Externo em C',
-          fmt(180 - B) + '°',
+          Math.round(A - B) + Math.round(180 - A) + '°',
         ),
       step('apex', 'Posição', x, 95, 265, 5),
     )
@@ -2359,15 +2439,9 @@ const criteria = {
     ['Expus as bases nas três frases.', 'Expliquei como mudou a interpretação.'],
   ],
   11: [
-    [
-      'Indiquei as porções e a unidade de cada ingrediente.',
-      'Mostrei os fatores para dobrar e para servir 1,5 pessoa.',
-    ],
-    ['Comparei as razões entre as quantidades.', 'Justifiquei quando a proporção se aplica.'],
-    [
-      'Identifiquei uma grandeza que não acompanha as porções.',
-      'Indiquei o que determina essa grandeza.',
-    ],
+    ['Mostrei a conta da farinha e a dos ovos.', 'Usei a mesma multiplicação nos dois.'],
+    ['Disse o que acompanha o número de pessoas.', 'Expliquei por que o tempo não acompanha.'],
+    ['Respondi se o tempo dobra ou não.', 'Expliquei do que o tempo de forno depende.'],
   ],
   12: [
     ['Identifiquei os lados correspondentes.', 'Justifiquei a semelhança pelos ângulos.'],
@@ -2440,7 +2514,9 @@ function firstHint() {
   if (i === 5 && j === 6)
     return 'Teste a pilha com quatro palitos e veja qual quantidade você quer deixar para o outro jogador.'
   if (i === 11)
-    return 'Calcule a quantidade por porção antes de multiplicar pelo novo número de pessoas.'
+    return j === 2
+      ? 'As duas fôrmas entram no forno ao mesmo tempo. A massa de cada uma ficou mais alta?'
+      : 'Calcule quanto vai para uma pessoa. Depois multiplique pelo novo número de pessoas.'
   if (i === 17) return 'Observe a casa no canto do L. Quais cores tocam os dois lados dela?'
   if (i === 31 || (i >= 54 && i <= 57))
     return 'Tente colocar o mesmo número em cada caixa, sem alcançar o limite. O que acontece ao acrescentar uma ficha?'
@@ -2579,8 +2655,6 @@ function concisePrompt() {
     return 'Crie um enigma com três pessoas e só uma solução. Registre as falas e quem diz a verdade.'
   if (i === 10 && j === 0)
     return 'Reúna três anúncios reais. Anote a base de cada porcentagem ou diga se ela está ausente.'
-  if (i === 11 && j === 0)
-    return 'Refaça sua receita para o dobro de pessoas e para 1,5 pessoa. Mostre o fator de cada versão.'
   if (i === 12 && j === 0)
     return 'Use sombras para medir uma altura sem subir. Marque as medidas e justifique por que os triângulos são semelhantes.'
   if (i === 7 && j === 1)
@@ -2591,23 +2665,23 @@ function concisePrompt() {
 }
 
 function recipe() {
-  const a = S.serves ?? 4,
-    b = S.target ?? 1.5,
-    c = S.qty ?? 200,
-    m = S.mode ?? 0,
-    r = b / a
-  tip = 'Pense em uma porção e meia como três meias porções.'
+  const a = 4,
+    b = S.target ?? a,
+    r = b / a,
+    oven = D.j === 2
+  tip = oven
+    ? 'Pense no que esquenta dentro do forno: a massa de cada fôrma ficou mais alta?'
+    : 'Descubra por quanto multiplicar 4 pessoas para chegar ao novo número.'
   return panel(
-    'Quanto vai em cada receita?',
-    duo(a + ' porções', fmt(c) + ' g', 2 * a + ' porções', fmt(c * 2) + ' g') +
-      big(fmt(b) + ' porções · ' + fmt(c) + ' × ' + fmt(r) + ' = ' + fmt(c * r) + ' g') +
-      bar(b, Math.max(b, 2 * a), 'Porções', teal) +
-      note('Compare também a temperatura e o tempo de forno.'),
-    flex(
-      num('serves', 'Porções iniciais', a, 1, 50, 0.5) +
-        num('qty', 'Gramas', c, 0.5, 5000, 0.5) +
-        num('target', 'Porções finais', b, 0.5, 100, 0.5),
-    ) + flex(btn('Dobrar', change('target', a * 2)) + btn('Uma e meia', change('target', 1.5))),
+    'Receita para 4 pessoas',
+    duo('Farinha', '200 g', 'Ovos', '2') +
+      (oven
+        ? duo('1 fôrma', '30 min', '2 fôrmas juntas', '? min')
+        : big(b + ' pessoas ÷ ' + a + ' = ' + fmt(r) + (r === 1 ? ' receita' : ' receitas')) +
+          readout('Farinha', '200 × ' + fmt(r)) +
+          readout('Ovos', '2 × ' + fmt(r)) +
+          note('Forno: 30 minutos para uma receita.')),
+    oven ? '' : series([4, 6, 8, 12], (n) => btn(n + ' pessoas', change('target', n), n === b)),
   )
 }
 function ads(j) {

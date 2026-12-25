@@ -270,18 +270,18 @@ function lab(i) {
               n,
               "paint('" + k + "'," + j + ')',
               t.painted[j],
-              'style="flex:' + n + '" aria-label="Trecho ' + (j + 1) + ', peso ' + n + '"',
+              'style="flex:' + n + '" aria-label="Trecho ' + (j + 1) + ', tamanho ' + n + '"',
             ),
           )
           .join('') +
         '</div></div>'
       )
     }
-    tip = 'Some os pesos pintados e divida pela soma de todos os pesos da mesma faixa.'
+    tip = 'Some os tamanhos pintados. Divida pela soma de todos os tamanhos da mesma faixa.'
     return panel(
       'Toque para pintar ou apagar',
       measure('first') + ([43, 46].includes(i) ? '' : measure('second')),
-      'Os números indicam o peso de cada trecho.',
+      'Cada número é o tamanho do trecho.',
     )
   }
   if (i <= 49) {
@@ -301,7 +301,7 @@ function lab(i) {
         field('base', 'Valor', s.base, 10, 2000) +
           field(i === 49 ? 'percent' : 'change', 'Taxa em %', change, i === 49 ? 1 : -80, 100) +
           (i === 48 ? field('secondChange', '2ª taxa', s.secondChange, -80, 80) : ''),
-      ),
+      ) + 'Se não der um número inteiro, escreva 4 casas depois da vírgula.',
     )
   }
   if (i <= 54) {
@@ -569,15 +569,15 @@ function lab(i) {
       'Urna · ' + (s.red + s.blue) + ' fichas',
       flex(
         range(s.red)
-          .map((k) => dots(1, 0, 'R' + (k + 1)))
+          .map((k) => chip('vermelha', 'V' + (k + 1)))
           .join('') +
           range(s.blue)
-            .map((k) => dots(1, 1, 'A' + (k + 1)))
+            .map((k) => chip('azul', 'A' + (k + 1)))
             .join(''),
       ) +
         (i === 77
           ? flex(
-              'R na amostra · ' +
+              'Vermelhas na amostra · ' +
                 redSample(s) +
                 ' de ' +
                 s.trials +
@@ -590,7 +590,7 @@ function lab(i) {
                 btn('Zerar', 'edit({trials:0})'),
             )
           : ''),
-      flex(step('red', 'R', s.red, 1, 6) + step('blue', 'A', s.blue, 1, 6)) +
+      flex(step('red', 'Vermelhas', s.red, 1, 6) + step('blue', 'Azuis', s.blue, 1, 6)) +
         (i === 79
           ? btn(
               s.replacement ? 'Com reposição' : 'Sem reposição',

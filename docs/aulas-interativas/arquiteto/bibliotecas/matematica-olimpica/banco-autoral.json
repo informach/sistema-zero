@@ -1106,14 +1106,14 @@
   },
   {
     "topic": "potencias",
-    "prompt": "Uma pessoa afirma que a raiz quadrada de (36+16) é sempre 10. Dê uma conta que teste a afirmação e explique o erro geral.",
-    "answer": "(a+b)²=a²+2ab+b², e 2ab>0 para estes a,b positivos. Logo a raiz de a²+b² é menor que a+b.",
+    "prompt": "Uma pessoa calculou √(36 + 16) = 6 + 4 = 10. Mostre com uma conta que está errado e, no desenho, o que ela esqueceu.",
+    "answer": "36 + 16 = 52, e 10 × 10 = 100. A raiz de 52 é perto de 7,2. No quadrado de lado 10 ainda há dois retângulos de 6 × 4, que ela esqueceu.",
     "kind": "justification",
-    "solution": "(a+b)²=a²+2ab+b², e 2ab>0 para estes a,b positivos. Logo a raiz de a²+b² é menor que a+b.",
+    "solution": "36 + 16 = 52, e 10 × 10 = 100. A raiz de 52 é perto de 7,2. No quadrado de lado 10 ainda há dois retângulos de 6 × 4, que ela esqueceu.",
     "rubric": [
-      "Compara quadrados ou dá contraexemplo correto.",
-      "Explica a parcela 2ab.",
-      "Não distribui raiz sobre soma."
+      "Mostrei com uma conta que o resultado está errado.",
+      "Achei no desenho os dois retângulos que faltavam.",
+      "Disse que a raiz da soma não é a soma das raízes."
     ],
     "hints": [
       "Teste um caso pequeno e registre sua estratégia.",
@@ -1128,14 +1128,14 @@
   },
   {
     "topic": "potencias",
-    "prompt": "Uma pessoa afirma que a raiz quadrada de (4+25) é sempre 7. Dê uma conta que teste a afirmação e explique o erro geral.",
-    "answer": "(a+b)²=a²+2ab+b², e 2ab>0 para estes a,b positivos. Logo a raiz de a²+b² é menor que a+b.",
+    "prompt": "Uma pessoa calculou √(4 + 25) = 2 + 5 = 7. Mostre com uma conta que está errado e, no desenho, o que ela esqueceu.",
+    "answer": "4 + 25 = 29, e 7 × 7 = 49. A raiz de 29 é perto de 5,4. No quadrado de lado 7 ainda há dois retângulos de 2 × 5, que ela esqueceu.",
     "kind": "justification",
-    "solution": "(a+b)²=a²+2ab+b², e 2ab>0 para estes a,b positivos. Logo a raiz de a²+b² é menor que a+b.",
+    "solution": "4 + 25 = 29, e 7 × 7 = 49. A raiz de 29 é perto de 5,4. No quadrado de lado 7 ainda há dois retângulos de 2 × 5, que ela esqueceu.",
     "rubric": [
-      "Compara quadrados ou dá contraexemplo correto.",
-      "Explica a parcela 2ab.",
-      "Não distribui raiz sobre soma."
+      "Mostrei com uma conta que o resultado está errado.",
+      "Achei no desenho os dois retângulos que faltavam.",
+      "Disse que a raiz da soma não é a soma das raízes."
     ],
     "hints": [
       "Teste um caso pequeno e registre sua estratégia.",
@@ -1150,14 +1150,14 @@
   },
   {
     "topic": "potencias",
-    "prompt": "Uma pessoa afirma que a raiz quadrada de (9+36) é sempre 9. Dê uma conta que teste a afirmação e explique o erro geral.",
-    "answer": "(a+b)²=a²+2ab+b², e 2ab>0 para estes a,b positivos. Logo a raiz de a²+b² é menor que a+b.",
+    "prompt": "Uma pessoa calculou √(9 + 36) = 3 + 6 = 9. Mostre com uma conta que está errado e, no desenho, o que ela esqueceu.",
+    "answer": "9 + 36 = 45, e 9 × 9 = 81. A raiz de 45 é perto de 6,7. No quadrado de lado 9 ainda há dois retângulos de 3 × 6, que ela esqueceu.",
     "kind": "justification",
-    "solution": "(a+b)²=a²+2ab+b², e 2ab>0 para estes a,b positivos. Logo a raiz de a²+b² é menor que a+b.",
+    "solution": "9 + 36 = 45, e 9 × 9 = 81. A raiz de 45 é perto de 6,7. No quadrado de lado 9 ainda há dois retângulos de 3 × 6, que ela esqueceu.",
     "rubric": [
-      "Compara quadrados ou dá contraexemplo correto.",
-      "Explica a parcela 2ab.",
-      "Não distribui raiz sobre soma."
+      "Mostrei com uma conta que o resultado está errado.",
+      "Achei no desenho os dois retângulos que faltavam.",
+      "Disse que a raiz da soma não é a soma das raízes."
     ],
     "hints": [
       "Teste um caso pequeno e registre sua estratégia.",
@@ -1172,14 +1172,14 @@
   },
   {
     "topic": "potencias",
-    "prompt": "Uma pessoa afirma que a raiz quadrada de (16+9) é sempre 7. Dê uma conta que teste a afirmação e explique o erro geral.",
-    "answer": "(a+b)²=a²+2ab+b², e 2ab>0 para estes a,b positivos. Logo a raiz de a²+b² é menor que a+b.",
+    "prompt": "Uma pessoa calculou √(16 + 9) = 4 + 3 = 7. Mostre com uma conta que está errado e, no desenho, o que ela esqueceu.",
+    "answer": "16 + 9 = 25, e 7 × 7 = 49. A raiz de 25 é 5. No quadrado de lado 7 ainda há dois retângulos de 4 × 3, que ela esqueceu.",
     "kind": "justification",
-    "solution": "(a+b)²=a²+2ab+b², e 2ab>0 para estes a,b positivos. Logo a raiz de a²+b² é menor que a+b.",
+    "solution": "16 + 9 = 25, e 7 × 7 = 49. A raiz de 25 é 5. No quadrado de lado 7 ainda há dois retângulos de 4 × 3, que ela esqueceu.",
     "rubric": [
-      "Compara quadrados ou dá contraexemplo correto.",
-      "Explica a parcela 2ab.",
-      "Não distribui raiz sobre soma."
+      "Mostrei com uma conta que o resultado está errado.",
+      "Achei no desenho os dois retângulos que faltavam.",
+      "Disse que a raiz da soma não é a soma das raízes."
     ],
     "hints": [
       "Teste um caso pequeno e registre sua estratégia.",
@@ -1664,14 +1664,14 @@
   },
   {
     "topic": "pitagoras",
-    "prompt": "Um colega afirma que qualquer triângulo de lados 6, 8 e 10 é retângulo. Justifique a conclusão sem depender do desenho.",
-    "answer": "6²+8²=36+64=100=10². Pela recíproca de Pitágoras, o triângulo é retângulo, com hipotenusa 10.",
+    "prompt": "Quais destes trios de lados formam um triângulo retângulo: 5, 7 e 9; 6, 8 e 10; 9, 12 e 15? Como a conta mostra?",
+    "answer": "5² + 7² = 74 e 9² = 81: não forma. 6² + 8² = 100 e 10² = 100: forma. 9² + 12² = 225 e 15² = 225: forma. Se as duas contas são iguais, o maior lado fica em frente a um ângulo reto.",
     "kind": "justification",
-    "solution": "6²+8²=36+64=100=10². Pela recíproca de Pitágoras, o triângulo é retângulo, com hipotenusa 10.",
+    "solution": "5² + 7² = 74 e 9² = 81: não forma. 6² + 8² = 100 e 10² = 100: forma. 9² + 12² = 225 e 15² = 225: forma. Se as duas contas são iguais, o maior lado fica em frente a um ângulo reto.",
     "rubric": [
-      "Identifica o maior lado.",
-      "Confere a igualdade dos quadrados.",
-      "Usa a recíproca e não uma aparência."
+      "Achei o maior lado de cada trio.",
+      "Comparei a soma dos dois quadrados menores com o quadrado maior.",
+      "Usei a conta, e não a aparência do desenho."
     ],
     "hints": [
       "Teste um caso pequeno e registre sua estratégia.",
@@ -2909,9 +2909,9 @@
   {
     "topic": "polinomio",
     "prompt": "P(x)=x²−10x+24. Fatore, encontre as raízes e explique como soma e produto confirmam a fatoração.",
-    "answer": "P(x)=(x−6)(x−4); raízes 6 e 4, com multiplicidade se forem iguais. Soma=10, produto=24.",
+    "answer": "P(x) = (x − 6)(x − 4). As raízes são 6 e 4. Soma: 6 + 4 = 10. Produto: 6 × 4 = 24. São os números que aparecem em P(x).",
     "kind": "justification",
-    "solution": "P(x)=(x−6)(x−4); raízes 6 e 4, com multiplicidade se forem iguais. Soma=10, produto=24.",
+    "solution": "P(x) = (x − 6)(x − 4). As raízes são 6 e 4. Soma: 6 + 4 = 10. Produto: 6 × 4 = 24. São os números que aparecem em P(x).",
     "rubric": [
       "Apresenta produto equivalente.",
       "Encontra as raízes.",
@@ -2931,9 +2931,9 @@
   {
     "topic": "polinomio",
     "prompt": "P(x)=x²−7x+10. Fatore, encontre as raízes e explique como soma e produto confirmam a fatoração.",
-    "answer": "P(x)=(x−2)(x−5); raízes 2 e 5, com multiplicidade se forem iguais. Soma=7, produto=10.",
+    "answer": "P(x) = (x − 2)(x − 5). As raízes são 2 e 5. Soma: 2 + 5 = 7. Produto: 2 × 5 = 10. São os números que aparecem em P(x).",
     "kind": "justification",
-    "solution": "P(x)=(x−2)(x−5); raízes 2 e 5, com multiplicidade se forem iguais. Soma=7, produto=10.",
+    "solution": "P(x) = (x − 2)(x − 5). As raízes são 2 e 5. Soma: 2 + 5 = 7. Produto: 2 × 5 = 10. São os números que aparecem em P(x).",
     "rubric": [
       "Apresenta produto equivalente.",
       "Encontra as raízes.",
@@ -2953,9 +2953,9 @@
   {
     "topic": "polinomio",
     "prompt": "P(x)=x²−9x+18. Fatore, encontre as raízes e explique como soma e produto confirmam a fatoração.",
-    "answer": "P(x)=(x−3)(x−6); raízes 3 e 6, com multiplicidade se forem iguais. Soma=9, produto=18.",
+    "answer": "P(x) = (x − 3)(x − 6). As raízes são 3 e 6. Soma: 3 + 6 = 9. Produto: 3 × 6 = 18. São os números que aparecem em P(x).",
     "kind": "justification",
-    "solution": "P(x)=(x−3)(x−6); raízes 3 e 6, com multiplicidade se forem iguais. Soma=9, produto=18.",
+    "solution": "P(x) = (x − 3)(x − 6). As raízes são 3 e 6. Soma: 3 + 6 = 9. Produto: 3 × 6 = 18. São os números que aparecem em P(x).",
     "rubric": [
       "Apresenta produto equivalente.",
       "Encontra as raízes.",
@@ -2975,9 +2975,9 @@
   {
     "topic": "polinomio",
     "prompt": "P(x)=x²−7x+12. Fatore, encontre as raízes e explique como soma e produto confirmam a fatoração.",
-    "answer": "P(x)=(x−4)(x−3); raízes 4 e 3, com multiplicidade se forem iguais. Soma=7, produto=12.",
+    "answer": "P(x) = (x − 4)(x − 3). As raízes são 4 e 3. Soma: 4 + 3 = 7. Produto: 4 × 3 = 12. São os números que aparecem em P(x).",
     "kind": "justification",
-    "solution": "P(x)=(x−4)(x−3); raízes 4 e 3, com multiplicidade se forem iguais. Soma=7, produto=12.",
+    "solution": "P(x) = (x − 4)(x − 3). As raízes são 4 e 3. Soma: 4 + 3 = 7. Produto: 4 × 3 = 12. São os números que aparecem em P(x).",
     "rubric": [
       "Apresenta produto equivalente.",
       "Encontra as raízes.",
@@ -4292,14 +4292,14 @@
   },
   {
     "topic": "quadrados-magicos",
-    "prompt": "Um quadrado mágico tem soma 21. Uma linha contém 8 e 1. Qual é o terceiro número?",
-    "answer": "12",
-    "value": 12.0,
+    "prompt": "Neste quadrado mágico, cada linha, coluna e diagonal soma 15. A primeira linha tem 8 e 1. Qual número falta nela?",
+    "answer": "6",
+    "value": 6.0,
     "kind": "numeric",
-    "solution": "21−8−1=12.",
+    "solution": "8 + 1 = 9. Para chegar a 15, faltam 6.",
     "hints": [
-      "Represente as quantidades e identifique a pergunta.",
-      "Procure a relação que permanece ou organize os casos."
+      "Some os dois números que já estão na primeira linha.",
+      "Veja quanto falta para chegar à soma do quadrado."
     ],
     "unit": null,
     "id": "mo.arquiteto.quadrados-magicos.basic.1",
@@ -4311,14 +4311,14 @@
   },
   {
     "topic": "quadrados-magicos",
-    "prompt": "Um quadrado mágico tem soma 17. Uma linha contém 8 e 1. Qual é o terceiro número?",
-    "answer": "8",
-    "value": 8.0,
+    "prompt": "Neste quadrado mágico, cada linha, coluna e diagonal soma 18. A primeira linha tem 8 e 1. Qual número falta nela?",
+    "answer": "9",
+    "value": 9.0,
     "kind": "numeric",
-    "solution": "17−8−1=8.",
+    "solution": "8 + 1 = 9. Para chegar a 18, faltam 9.",
     "hints": [
-      "Represente as quantidades e identifique a pergunta.",
-      "Procure a relação que permanece ou organize os casos."
+      "Some os dois números que já estão na primeira linha.",
+      "Veja quanto falta para chegar à soma do quadrado."
     ],
     "unit": null,
     "id": "mo.arquiteto.quadrados-magicos.basic.2",
@@ -4330,14 +4330,14 @@
   },
   {
     "topic": "quadrados-magicos",
-    "prompt": "Um quadrado mágico tem soma 18. Uma linha contém 8 e 1. Qual é o terceiro número?",
-    "answer": "9",
-    "value": 9.0,
+    "prompt": "Neste quadrado mágico, cada linha, coluna e diagonal soma 21. A primeira linha tem 8 e 3. Qual número falta nela?",
+    "answer": "10",
+    "value": 10.0,
     "kind": "numeric",
-    "solution": "18−8−1=9.",
+    "solution": "8 + 3 = 11. Para chegar a 21, faltam 10.",
     "hints": [
-      "Represente as quantidades e identifique a pergunta.",
-      "Procure a relação que permanece ou organize os casos."
+      "Some os dois números que já estão na primeira linha.",
+      "Veja quanto falta para chegar à soma do quadrado."
     ],
     "unit": null,
     "id": "mo.arquiteto.quadrados-magicos.basic.3",
@@ -4349,14 +4349,14 @@
   },
   {
     "topic": "quadrados-magicos",
-    "prompt": "Um quadrado mágico tem soma 19. Uma linha contém 8 e 1. Qual é o terceiro número?",
-    "answer": "10",
-    "value": 10.0,
+    "prompt": "Neste quadrado mágico, cada linha, coluna e diagonal soma 24. A primeira linha tem 9 e 4. Qual número falta nela?",
+    "answer": "11",
+    "value": 11.0,
     "kind": "numeric",
-    "solution": "19−8−1=10.",
+    "solution": "9 + 4 = 13. Para chegar a 24, faltam 11.",
     "hints": [
-      "Represente as quantidades e identifique a pergunta.",
-      "Procure a relação que permanece ou organize os casos."
+      "Some os dois números que já estão na primeira linha.",
+      "Veja quanto falta para chegar à soma do quadrado."
     ],
     "unit": null,
     "id": "mo.arquiteto.quadrados-magicos.basic.4",
@@ -10538,16 +10538,15 @@
   },
   {
     "topic": "calendario",
-    "prompt": "Hoje é segunda-feira. Daqui a 42 dias, quantos dias terão passado depois da última segunda-feira?",
-    "answer": "0",
-    "value": 0.0,
-    "kind": "numeric",
-    "solution": "42 dias são 6 semanas completas. O dia da semana é novamente segunda-feira.",
+    "prompt": "Hoje é segunda-feira. Que dia da semana será daqui a 45 dias?",
+    "answer": "quinta-feira",
+    "kind": "choice",
+    "choices": ["segunda-feira", "quarta-feira", "quinta-feira", "sexta-feira", "domingo"],
+    "solution": "45 = 6 × 7 + 3. Depois de 6 semanas inteiras, é segunda-feira de novo. Mais 3 dias: quinta-feira.",
     "hints": [
-      "Represente as quantidades e identifique a pergunta.",
-      "Procure a relação que permanece ou organize os casos."
+      "A cada 7 dias volta a ser segunda-feira. Tire todas as semanas inteiras.",
+      "Veja quantos dias sobram. Ande só esses dias a partir da segunda-feira."
     ],
-    "unit": null,
     "id": "mo.arquiteto.calendario.basic.1",
     "band": "arquiteto",
     "difficulty": "basic",
@@ -10557,16 +10556,15 @@
   },
   {
     "topic": "calendario",
-    "prompt": "Hoje é segunda-feira. Daqui a 14 dias, quantos dias terão passado depois da última segunda-feira?",
-    "answer": "0",
-    "value": 0.0,
-    "kind": "numeric",
-    "solution": "14 dias são 2 semanas completas. O dia da semana é novamente segunda-feira.",
+    "prompt": "Hoje é segunda-feira. Que dia da semana será daqui a 40 dias?",
+    "answer": "sábado",
+    "kind": "choice",
+    "choices": ["segunda-feira", "quinta-feira", "sexta-feira", "sábado", "domingo"],
+    "solution": "40 = 5 × 7 + 5. Depois de 5 semanas inteiras, é segunda-feira de novo. Mais 5 dias: sábado.",
     "hints": [
-      "Represente as quantidades e identifique a pergunta.",
-      "Procure a relação que permanece ou organize os casos."
+      "A cada 7 dias volta a ser segunda-feira. Tire todas as semanas inteiras.",
+      "Veja quantos dias sobram. Ande só esses dias a partir da segunda-feira."
     ],
-    "unit": null,
     "id": "mo.arquiteto.calendario.basic.2",
     "band": "arquiteto",
     "difficulty": "basic",
@@ -10576,16 +10574,15 @@
   },
   {
     "topic": "calendario",
-    "prompt": "Hoje é segunda-feira. Daqui a 21 dias, quantos dias terão passado depois da última segunda-feira?",
-    "answer": "0",
-    "value": 0.0,
-    "kind": "numeric",
-    "solution": "21 dias são 3 semanas completas. O dia da semana é novamente segunda-feira.",
+    "prompt": "Hoje é segunda-feira. Que dia da semana será daqui a 60 dias?",
+    "answer": "sexta-feira",
+    "kind": "choice",
+    "choices": ["segunda-feira", "terça-feira", "quinta-feira", "sexta-feira", "sábado"],
+    "solution": "60 = 8 × 7 + 4. Depois de 8 semanas inteiras, é segunda-feira de novo. Mais 4 dias: sexta-feira.",
     "hints": [
-      "Represente as quantidades e identifique a pergunta.",
-      "Procure a relação que permanece ou organize os casos."
+      "A cada 7 dias volta a ser segunda-feira. Tire todas as semanas inteiras.",
+      "Veja quantos dias sobram. Ande só esses dias a partir da segunda-feira."
     ],
-    "unit": null,
     "id": "mo.arquiteto.calendario.basic.3",
     "band": "arquiteto",
     "difficulty": "basic",
@@ -10595,16 +10592,15 @@
   },
   {
     "topic": "calendario",
-    "prompt": "Hoje é segunda-feira. Daqui a 28 dias, quantos dias terão passado depois da última segunda-feira?",
-    "answer": "0",
-    "value": 0.0,
-    "kind": "numeric",
-    "solution": "28 dias são 4 semanas completas. O dia da semana é novamente segunda-feira.",
+    "prompt": "Hoje é segunda-feira. Que dia da semana será daqui a 100 dias?",
+    "answer": "quarta-feira",
+    "kind": "choice",
+    "choices": ["segunda-feira", "terça-feira", "quarta-feira", "quinta-feira", "sexta-feira"],
+    "solution": "100 = 14 × 7 + 2. Depois de 14 semanas inteiras, é segunda-feira de novo. Mais 2 dias: quarta-feira.",
     "hints": [
-      "Represente as quantidades e identifique a pergunta.",
-      "Procure a relação que permanece ou organize os casos."
+      "A cada 7 dias volta a ser segunda-feira. Tire todas as semanas inteiras.",
+      "Veja quantos dias sobram. Ande só esses dias a partir da segunda-feira."
     ],
-    "unit": null,
     "id": "mo.arquiteto.calendario.basic.4",
     "band": "arquiteto",
     "difficulty": "basic",
