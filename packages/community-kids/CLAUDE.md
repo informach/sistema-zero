@@ -5093,7 +5093,10 @@ elas dividem em `convivio/`. A faixa vem de `useFaixa()` dentro da tela.
   mensagens, e o recadinho e o "Algo me incomodou" são figuras. O Explorador só manda frase pronta. Do
   Construtor em diante, o cartão tem só o Jogar; copiar o link, o cartão e a própria versão ficam no
   jogo aberto.
-- Até o Explorador (e quem tem menos de 13) a criança pede e um adulto da família decide.
+- Em staging, `convivioDoMural` usa `pilotoMural` para escolher o envio direto. A criança precisa
+  do aceite vigente da família. Se o jogo passar na triagem, a família recebe aviso e pode
+  retirá-lo. Fora do piloto, até o Explorador e abaixo de 13 anos a família decide por projeto.
+  Veja [o fluxo de staging](../../docs/implantacao/explorador-visual/mural-staging.md).
 - `KidsSpaceViewClient` recebe `convivio` do servidor (`server/convivio.ts`) e escolhe a tela; ele tem
   teto de 625 linhas (`component-boundaries`).
 - Texto escrito por pessoa (nome do jogo, recado) usa `OuvirTexto`, a voz do aparelho; nunca o `ouvir`.
