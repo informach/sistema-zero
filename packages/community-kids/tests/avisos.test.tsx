@@ -1,10 +1,10 @@
 import { afterEach, beforeEach, describe, expect, mock, spyOn, test } from 'bun:test'
 import { AGE_BANDS, type AgeBand } from '@sistemazero/core/age-bands'
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react'
-import * as navigation from 'next/navigation'
+import { fingirNavegacao } from './support/rota'
 
 let caminho = '/mural-dos-criadores'
-mock.module('next/navigation', () => ({ ...navigation, usePathname: () => caminho }))
+await fingirNavegacao({ usePathname: () => caminho })
 const { ehPaginaAntiga, PaginaNaoAbriu, PaginaNaoExiste, SemInternet, VersaoNova } = await import(
   '../src/components/kids/moldura/estados-do-app'
 )

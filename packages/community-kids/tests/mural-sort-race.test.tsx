@@ -3,6 +3,7 @@ import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-libra
 import type { HubThreadView } from '../src/lib/types'
 import { convivio } from './support/convivio'
 import { naFaixa } from './support/plataforma'
+import { fingirNavegacao } from './support/rota'
 
 /**
  * Os filtros do Mural e o "Ver mais" (full review de 11/09/2026). O cursor do hub
@@ -13,15 +14,10 @@ import { naFaixa } from './support/plataforma'
  *    que o hub recusa na ordem nova, e a criança lia a mensagem crua do erro.
  * O teste monta o Mural de verdade, com a rede falsa e respostas que só chegam quando ele
  * manda (`adiada`).
- *
- * `mock.module` é global ao run: o `next/navigation` espalha o módulo real (receita do
- * community-composers-a11y) e só troca o `useRouter`, que precisa do roteador do Next.
  */
-const navigation = await import('next/navigation')
-mock.module('next/navigation', () => ({
-  ...navigation,
+await fingirNavegacao({
   useRouter: () => ({ push: () => {}, replace: () => {}, refresh: () => {}, back: () => {} }),
-}))
+})
 
 const { toast } = await import('sonner')
 const { KidsSpaceViewClient } = await import('../src/components/kids/kids-space-view-client')

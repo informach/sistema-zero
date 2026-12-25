@@ -10,15 +10,14 @@ import {
 } from './support/convivio'
 import './support/editor'
 import { renderNaFaixa } from './support/plataforma'
+import { fingirNavegacao } from './support/rota'
 
 // O Clube do Explorador em diante. No Explorador, os assuntos têm figura e dá para responder sem
 // digitar; do Construtor em diante, os assuntos são abas e a pessoa escreve.
 
-const navigation = await import('next/navigation')
-mock.module('next/navigation', () => ({
-  ...navigation,
+await fingirNavegacao({
   useRouter: () => ({ push() {}, replace() {}, refresh() {}, back() {} }),
-}))
+})
 const { KidsSpaceViewClient } = await import('../src/components/kids/kids-space-view-client')
 const { ClubeDesligado, ClubeFechado } = await import('../src/components/kids/convivio/fechado')
 const { semMarcas } = await import('../src/components/kids/convivio/mensagem')

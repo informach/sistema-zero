@@ -6,11 +6,11 @@ import {
   type TrackRewardView,
 } from '@sistemazero/core/age-bands'
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
-import * as navigation from 'next/navigation'
 import type { ToolsGain } from '../src/lib/tools-gain'
+import { fingirNavegacao } from './support/rota'
 
 const push = mock((_href: string) => {})
-mock.module('next/navigation', () => ({ ...navigation, useRouter: () => ({ push }) }))
+await fingirNavegacao({ useRouter: () => ({ push }) })
 const {
   FestaDaFaixaNova,
   FestaDaFerramenta,

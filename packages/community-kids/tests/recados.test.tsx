@@ -1,17 +1,16 @@
-import { afterEach, describe, expect, mock, test } from 'bun:test'
+import { afterEach, describe, expect, test } from 'bun:test'
 import type { AgeBand } from '@sistemazero/core/age-bands'
 import { cleanup, fireEvent, waitFor } from '@testing-library/react'
 import { type Chamada, EU } from './support/convivio'
 import { renderNaFaixa } from './support/plataforma'
 import { conversa, mensagem, PARTE_DA_AULA, pedidoGuardado, recado } from './support/recados'
+import { fingirNavegacao } from './support/rota'
 
 // Os Recados, nas sete faixas: a lista, responder, pedir ajuda, o pedido que ainda não foi e o
 // "Algo me incomodou".
 
-const navigation = await import('next/navigation')
 let releituras = 0
-mock.module('next/navigation', () => ({
-  ...navigation,
+await fingirNavegacao({
   useRouter: () => ({
     push() {},
     replace() {},
@@ -20,7 +19,7 @@ mock.module('next/navigation', () => ({
     },
     back() {},
   }),
-}))
+})
 const { Recados } = await import('../src/components/kids/recados/recados')
 const { RecadoAberto } = await import('../src/components/kids/recados/conversa')
 const { textoDoPedido } = await import('../src/components/kids/recados/pedir-ajuda')

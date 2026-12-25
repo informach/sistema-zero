@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, expect, mock, test } from 'bun:test'
+import { afterEach, beforeEach, expect, test } from 'bun:test'
 import type { AgeBand } from '@sistemazero/core/age-bands'
 import { cleanup, fireEvent, waitFor, within } from '@testing-library/react'
 import { criacoesDoIndice } from '../src/lib/mural-criacoes'
@@ -16,15 +16,14 @@ import {
 } from './support/convivio'
 import './support/editor'
 import { renderNaFaixa } from './support/plataforma'
+import { fingirNavegacao } from './support/rota'
 
 // O Mural nas sete faixas, com o orquestrador de verdade: mostrar com o sim de um adulto, jogar,
 // dizer o que achou, fazer a própria versão e avisar a equipe.
 
-const navigation = await import('next/navigation')
-mock.module('next/navigation', () => ({
-  ...navigation,
+await fingirNavegacao({
   useRouter: () => ({ push() {}, replace() {}, refresh() {}, back() {} }),
-}))
+})
 const { KidsSpaceViewClient } = await import('../src/components/kids/kids-space-view-client')
 const { PedidosDoMural } = await import('../src/components/kids/mural/pedidos')
 const { JanelaNoAr } = await import('../src/components/kids/mural/janelas')

@@ -8,15 +8,14 @@ import type { ComponentProps } from 'react'
 import type { AcervoItem } from '../src/lib/home-data-read'
 import type { KidsCreativeTool } from '../src/server/creative-tools'
 import { naFaixa } from './support/plataforma'
+import { fingirNavegacao } from './support/rota'
 
 /** Criar e Minhas criações, nas sete faixas. As fotos e as medidas são do `criar-browser.mjs`. */
-const navigation = await import('next/navigation')
 const refresh = mock(() => {})
-mock.module('next/navigation', () => ({
-  ...navigation,
+await fingirNavegacao({
   usePathname: () => '/criar',
   useRouter: () => ({ refresh }),
-}))
+})
 const { Criar, falaDoCriar } = await import('../src/components/kids/criar/criar')
 const { escolhasDoCriar, FERRAMENTA, motivo, ORDEM } = await import(
   '../src/components/kids/criar/ferramentas'

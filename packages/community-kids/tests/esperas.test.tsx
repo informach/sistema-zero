@@ -8,14 +8,13 @@ import {
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import type { ReactNode } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
+import { fingirNavegacao } from './support/rota'
 
 let caminho = '/'
-const navigation = await import('next/navigation')
-mock.module('next/navigation', () => ({
-  ...navigation,
+await fingirNavegacao({
   usePathname: () => caminho,
   useRouter: () => ({ refresh() {}, push() {}, replace() {}, prefetch() {} }),
-}))
+})
 const { EsperaKids } = await import('../src/components/kids/moldura/esperas')
 const { EstadosDaFaixaKids } = await import('../src/components/kids/moldura/estados-da-faixa-kids')
 const { FaixaDaAula } = await import('../src/components/kids/moldura/faixa')

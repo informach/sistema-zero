@@ -3,15 +3,14 @@ import { AGE_BANDS, type AgeBand } from '@sistemazero/core/age-bands'
 import { NaoAbriuDaFaixa } from '@sistemazero/member-shell/components/estados/estados-da-faixa'
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import type { ReactNode } from 'react'
+import { fingirNavegacao } from './support/rota'
 
 let caminho = '/'
 const refresh = mock(() => {})
-const navigation = await import('next/navigation')
-mock.module('next/navigation', () => ({
-  ...navigation,
+await fingirNavegacao({
   usePathname: () => caminho,
   useRouter: () => ({ refresh, push() {}, replace() {}, prefetch() {} }),
-}))
+})
 const { AjudaNaoVeio, AtividadeNaoAbriu, FerramentaNaoAbriu, MapaNaoAbriu, NaoAbriu } =
   await import('../src/components/kids/moldura/nao-abriu')
 const { EstadosDaFaixaKids } = await import('../src/components/kids/moldura/estados-da-faixa-kids')

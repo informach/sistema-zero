@@ -1,8 +1,9 @@
-import { afterAll, afterEach, describe, expect, it, mock } from 'bun:test'
+import { afterAll, afterEach, describe, expect, it } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { cleanup, render, screen } from '@testing-library/react'
 import { readStylesheet } from '../../ui/scripts/read-stylesheet.mjs'
+import { fingirNavegacao } from './support/rota'
 
 /**
  * O Quarto e o configurador de avatar entraram no modo foco em 19/09/2026: o menu da esquerda
@@ -18,9 +19,8 @@ const source = (relativePath: string) =>
     ? readStylesheet(resolve(import.meta.dir, '..', relativePath))
     : readFileSync(resolve(import.meta.dir, '..', relativePath), 'utf8')
 
-const nav = await import('next/navigation')
 let pathname = '/quarto'
-mock.module('next/navigation', () => ({ ...nav, usePathname: () => pathname }))
+await fingirNavegacao({ usePathname: () => pathname })
 
 const { FocusModeProvider } = await import('../src/components/kids/focus-mode')
 const { FocusModeToggle } = await import('../src/components/kids/focus-mode-toggle')

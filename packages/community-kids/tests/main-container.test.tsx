@@ -1,5 +1,6 @@
-import { afterAll, afterEach, describe, expect, it, mock } from 'bun:test'
+import { afterAll, afterEach, describe, expect, it } from 'bun:test'
 import { cleanup, fireEvent, render } from '@testing-library/react'
+import { fingirNavegacao } from './support/rota'
 
 /**
  * Contrato de LAYOUT do `MainContainer` para apps embarcados. "App embarcado NÃO rola a
@@ -17,12 +18,10 @@ import { cleanup, fireEvent, render } from '@testing-library/react'
  * ⚠️ `mock.module` não é isolado por arquivo no bun: o mock ESPALHA o módulo atual (receita
  * do focus-mode.test.tsx) para nenhum outro arquivo perder export.
  */
-const nav = await import('next/navigation')
 let pathname = '/pinta'
-mock.module('next/navigation', () => ({
-  ...nav,
+await fingirNavegacao({
   usePathname: () => pathname,
-}))
+})
 
 const { MainContainer } = await import('../src/components/kids/main-container')
 const { FocusModeProvider, useFocusMode } = await import('../src/components/kids/focus-mode')

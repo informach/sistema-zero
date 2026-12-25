@@ -1,17 +1,16 @@
-import { afterEach, describe, expect, mock, test } from 'bun:test'
+import { afterEach, describe, expect, test } from 'bun:test'
 import { AGE_BANDS } from '@sistemazero/core/age-bands'
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { toolInBand, toolOpensAtBand } from '../src/lib/tool-opens-at'
 import { kidsTools, kidsToolsInBand, staffTools } from './learner-tools-fixtures'
 import { naFaixa } from './support/plataforma'
+import { fingirNavegacao } from './support/rota'
 
 /** As portas das ferramentas: fora do acesso, de outra faixa e o Estúdio sem blocos. */
-const navigation = await import('next/navigation')
-mock.module('next/navigation', () => ({
-  ...navigation,
+await fingirNavegacao({
   usePathname: () => '/molda',
   useRouter: () => ({ refresh() {} }),
-}))
+})
 const { EstudioSemBlocos, FerramentaDeOutraFaixa, FerramentaForaDoAcesso, fraseDaComunidade } =
   await import('../src/components/kids/ferramenta-fechada')
 afterEach(cleanup)

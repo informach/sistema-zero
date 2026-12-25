@@ -1,27 +1,18 @@
 import { afterAll, afterEach, beforeEach, describe, expect, it, mock } from 'bun:test'
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { fingirNavegacao } from './support/rota'
 
 /**
  * O "modo foco" esconde o menu lateral ao entrar nas aulas e ferramentas de
  * criação. Estes testes verificam onde o controle aparece e se cada entrada
  * começa recolhida, sem afetar o menu das demais páginas.
- *
- * ⚠️ `mock.module` NÃO é isolado por arquivo no bun: o último registro vale para
- * TODO import seguinte, em qualquer arquivo. Por isso o mock ESPALHA o módulo atual
- * em vez de substituí-lo — assim ele só CRESCE e nenhum arquivo perde um export de
- * que precisa. Um mock estreito derrubou o CI (Linux ordena os arquivos diferente do
- * Windows): `focus-mode.tsx` importa `usePathname`, e o link do ESM falhou com
- * "Export named 'usePathname' not found". Os outros mocks de `next/navigation` do
- * pacote seguem a MESMA receita.
  */
-const nav = await import('next/navigation')
 let pathname = '/estudio'
 const refresh = mock(() => {})
-mock.module('next/navigation', () => ({
-  ...nav,
+await fingirNavegacao({
   usePathname: () => pathname,
   useRouter: () => ({ refresh }),
-}))
+})
 
 const { FocusModeProvider } = await import('../src/components/kids/focus-mode')
 const { FocusModeToggle } = await import('../src/components/kids/focus-mode-toggle')

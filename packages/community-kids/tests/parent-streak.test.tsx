@@ -1,7 +1,8 @@
-import { afterEach, describe, expect, mock, test } from 'bun:test'
+import { afterEach, describe, expect, test } from 'bun:test'
 import { cleanup, render, screen } from '@testing-library/react'
 import type { GamificationDelta } from '../src/lib/types'
 import { naFaixa } from './support/plataforma'
+import { fingirNavegacao } from './support/rota'
 
 // Famílias e Escolas, lote 3: a sequência sem compra nem aviso de perda, a tela da criança com a
 // sequência escondida pelos pais e o aviso, para a criança, de que os responsáveis acompanham. A
@@ -9,11 +10,9 @@ import { naFaixa } from './support/plataforma'
 
 // O cartão do protetor usa `useRouter`. Mesma receita dos outros mocks do pacote: espalhe o módulo
 // inteiro e não restaure no fim (o bun:test não isola mocks de módulo por arquivo).
-const nav = await import('next/navigation')
-mock.module('next/navigation', () => ({
-  ...nav,
+await fingirNavegacao({
   useRouter: () => ({ refresh: () => {}, push: () => {} }),
-}))
+})
 const { LessonCelebration } = await import('../src/components/kids/lesson-celebration')
 const { AcabouDeGanhar } = await import('../src/components/kids/espaco/conquistas')
 const { DiasSeguidos } = await import('../src/components/kids/espaco/dias')

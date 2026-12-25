@@ -4,10 +4,10 @@ import type { SectionProgressView } from '@sistemazero/core/learning'
 import type { LessonGame } from '@sistemazero/member-shell/components/lesson-player-context'
 import { act, cleanup, fireEvent, render, waitFor } from '@testing-library/react'
 import { type ComponentProps, type ReactNode, useState } from 'react'
+import { fingirNavegacao } from './support/rota'
 
-const navigation = await import('next/navigation')
 const push = mock((_href: string) => {})
-mock.module('next/navigation', () => ({ ...navigation, useRouter: () => ({ push }) }))
+await fingirNavegacao({ useRouter: () => ({ push }) })
 const { AltoDaAula } = await import('../src/components/kids/aula/alto')
 const { Conte } = await import('../src/components/kids/aula/conte')
 const { FimDaAula } = await import('../src/components/kids/aula/fim')

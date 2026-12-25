@@ -3,11 +3,11 @@ import { fireEvent, render, screen } from '@testing-library/react'
 import { Profiler } from 'react'
 import './support/editor'
 import { naFaixa } from './support/plataforma'
+import { fingirNavegacao } from './support/rota'
 
 // Mantém o módulo completo: outros testes do mesmo processo usam exports adicionais.
-const navigation = await import('next/navigation')
 const push = mock(() => {})
-mock.module('next/navigation', () => ({ ...navigation, useRouter: () => ({ push }) }))
+await fingirNavegacao({ useRouter: () => ({ push }) })
 
 const { RecadoAberto } = await import('../src/components/kids/recados/conversa')
 const { KidsSpaceViewClient } = await import('../src/components/kids/kids-space-view-client')

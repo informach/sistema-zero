@@ -3,13 +3,12 @@ import type { AgeBand } from '@sistemazero/core/age-bands'
 import type { EditLearnerProfileDetailsCommand } from '@sistemazero/core/family-identity'
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { naFaixa } from './support/plataforma'
+import { fingirNavegacao } from './support/rota'
 
-const navigation = await import('next/navigation'),
-  refresh = mock(() => {})
-mock.module('next/navigation', () => ({
-  ...navigation,
+const refresh = mock(() => {})
+await fingirNavegacao({
   useRouter: () => ({ refresh, push: () => {}, replace: () => {}, prefetch: () => {} }),
-}))
+})
 const { MudarNome } = await import('../src/components/kids/espaco/mudar-nome')
 const profileId = '11111111-1111-4111-8111-111111111111',
   otherId = '22222222-2222-4222-8222-222222222222'

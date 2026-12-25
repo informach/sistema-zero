@@ -1,16 +1,15 @@
-import { afterEach, describe, expect, mock, test } from 'bun:test'
+import { afterEach, describe, expect, test } from 'bun:test'
 import { cleanup, fireEvent, render } from '@testing-library/react'
+import { fingirNavegacao } from './support/rota'
 
 let refreshes = 0
-const navigation = await import('next/navigation')
-mock.module('next/navigation', () => ({
-  ...navigation,
+await fingirNavegacao({
   useRouter: () => ({
     refresh() {
       refreshes += 1
     },
   }),
-}))
+})
 const { FaiscaPedacoNaoVeio, FaiscaVazio } = await import(
   '../src/components/kids/faisca/faisca-estados'
 )

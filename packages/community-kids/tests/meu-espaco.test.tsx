@@ -14,13 +14,12 @@ import { Portas } from '../src/components/kids/espaco/portas'
 import { PlatformSupports } from '../src/components/kids/platform-supports'
 import { CONQUISTAS } from '../src/lib/conquistas'
 import { chaveDoDiario } from '../src/lib/diario-de-testes'
+import { fingirNavegacao } from './support/rota'
 
-const nav = await import('next/navigation')
 const refresh = mock(() => {})
-mock.module('next/navigation', () => ({
-  ...nav,
+await fingirNavegacao({
   useRouter: () => ({ refresh, push: () => {}, replace: () => {}, prefetch: () => {} }),
-}))
+})
 const { DiasSeguidos, FogoNaFaisca } = await import('../src/components/kids/espaco/dias')
 
 /** O Meu espaço nas sete faixas: o que cada parte promete a quem abre. */

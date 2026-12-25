@@ -3,12 +3,11 @@ import { act, cleanup, render, screen, waitFor } from '@testing-library/react'
 import type { HubThreadView } from '../src/lib/types'
 import { convivio } from './support/convivio'
 import { naFaixa } from './support/plataforma'
+import { fingirNavegacao } from './support/rota'
 
-const navigation = await import('next/navigation')
-mock.module('next/navigation', () => ({
-  ...navigation,
+await fingirNavegacao({
   useRouter: () => ({ push() {}, replace() {}, refresh() {}, back() {} }),
-}))
+})
 const { KidsSpaceViewClient } = await import('../src/components/kids/kids-space-view-client')
 const originalFetch = globalThis.fetch
 const channelId = 'review-channel'

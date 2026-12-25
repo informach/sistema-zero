@@ -1,6 +1,7 @@
 import { afterAll, afterEach, describe, expect, it, mock, spyOn } from 'bun:test'
 import type { PensaHostAdapter, PensaHostChrome } from '@sistemazero/pensa'
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { fingirNavegacao } from './support/rota'
 
 /**
  * O `pensa-client` embrulha o `<PensaApp>` no `PensaHostChromeProvider` do PRÓPRIO pacote
@@ -9,7 +10,6 @@ import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/re
  *
  * ⚠️ `mock.module` não é isolado por arquivo no bun: os mocks ESPALHAM o módulo real.
  */
-const actualNavigation = await import('next/navigation')
 const actualPensa = await import('@sistemazero/pensa')
 let pathname = '/pensa'
 let lastEntry: 'board' | 'planner' = 'planner'
@@ -55,11 +55,10 @@ function ObservedPensaApp({
   )
 }
 
-mock.module('next/navigation', () => ({
-  ...actualNavigation,
+await fingirNavegacao({
   usePathname: () => pathname,
   useRouter: () => router,
-}))
+})
 
 mock.module('@sistemazero/pensa', () => ({
   ...actualPensa,
