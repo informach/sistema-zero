@@ -8,7 +8,13 @@ import { runKidsComponentBrowser } from './fixtures/kids-component-browser.mjs'
  * amarelo e alvos de 44px. `--fotos` guarda cada tela em `.cache/fase1-familias/entrada/`.
  */
 const fotos = process.argv.includes('--fotos')
-const TELAS = ['porta', 'familia', 'quem', 'codigo', 'ajuda', 'suporte', 'jogo', 'perfis']
+const so = process.argv
+  .find((arg) => arg.startsWith('--so='))
+  ?.slice(5)
+  .split(',')
+const TELAS = ['porta', 'familia', 'quem', 'codigo', 'ajuda', 'suporte', 'jogo', 'perfis'].filter(
+  (tela) => !so || so.includes(tela),
+)
 const LARGURAS = [1440, 820, 390]
 await runKidsComponentBrowser(
   {
@@ -55,7 +61,9 @@ await runKidsComponentBrowser(
       await page.setViewportSize({ width: largura, height: largura < 500 ? 844 : 900 })
       await page.goto(`${origin}/?tela=${tela}`)
       await page.locator(`[data-tela="${tela}"]`).waitFor({ state: 'attached' })
-      await page.waitForLoadState('networkidle')
+      // O Zappy animado pode seguir buscando arquivos: a tela está pronta com a letra e as imagens.
+      await page.evaluate(() => document.fonts.ready)
+      await page.waitForFunction(() => [...document.images].every((img) => img.complete))
     }
     for (const tela of TELAS)
       for (const largura of LARGURAS) {
