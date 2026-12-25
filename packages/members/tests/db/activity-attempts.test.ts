@@ -432,7 +432,6 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-11: player de atividades no Postgr
   })
 
   test('com uma forma entregue, começar a outra não toca na entrega nem no resultado dela', async () => {
-    const lib = await h.authoring.library()
     const base = await h.authoring.content('Prova com duas formas')
     const outraForma = await h.authoring.content('Prova com duas formas')
     const [primeira, segunda] = [base, outraForma].map(({ variants }) =>
@@ -441,7 +440,8 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-11: player de atividades no Postgr
     if (!primeira || !segunda) throw new Error('sem forma para casa')
     const [criterio] = base.criteria
     if (!criterio) throw new Error('sem critério')
-    const approved = await h.authoring.approvedPreview(lib, {
+    // A família só encontra a biblioteca depois que ela mesma é publicada.
+    const { library: lib, activity } = await h.authoring.publishedLibrary({
       ...base,
       variants: [
         ...base.variants,
@@ -454,15 +454,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-11: player de atividades no Postgr
         },
       ],
     })
-    const revision = await h.libraryRepo.publish(h.author, {
-      requestId: randomUUID(),
-      draftId: approved.draft.id,
-      expectedVersion: approved.draft.version,
-      expectedCurrentRevisionId: null,
-      previewId: approved.preview.id,
-      contentSha256: approved.preview.contentSha256,
-      reviewId: approved.review.id,
-    })
+    const { revision } = activity
     const kid = h.child()
     const license = await licensed(kid, lib.id)
     const feita = attemptOf((await start(kid, license, primeira.id, revision.id)).body)
