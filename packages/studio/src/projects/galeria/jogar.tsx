@@ -186,7 +186,12 @@ export function SoJogar({
             </Suspense>
           </div>
         ) : (
-          <Espera titulo="Abrindo o jogo" icone={RotateCcw} cor="azul" />
+          <Espera
+            titulo="Abrindo o jogo"
+            zappy={<ZappyDaCasa jeito="thinking" />}
+            icone={RotateCcw}
+            cor="azul"
+          />
         )}
       </div>
     </dialog>

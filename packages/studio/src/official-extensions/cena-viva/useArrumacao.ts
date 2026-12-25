@@ -14,7 +14,7 @@ import { CENA_READY_ART, cenaReadyArt, cenaReadyArtOfKind, svgDataUrl } from './
 import { cenaAssetPicture, isCenaPlatformName, isCenaSceneAsset } from './assetPicture'
 import { isCenaName } from './catalog'
 import { CENA_MAX_CAST, cenaLayers } from './stage'
-import type { CenaTrazerFiltro } from './useTrazer'
+import type { CenaTrazerFiltro, CenaTrazerProps } from './useTrazer'
 
 /**
  * O que a arrumação do palco faz, sem o desenho: `CenaArrumacao.tsx` desenha a da Faísca e das
@@ -175,7 +175,11 @@ export function useArrumacao(aoEscolher?: () => void) {
     (figure) => !stage.casas.some((member) => member.quem === figure.value),
   )
   const full = stage.casas.length >= CENA_MAX_CAST
-  const jeito = config.faisca ? 'faisca' : config.explorador ? 'explorador' : null
+  const jeito: CenaTrazerProps['jeito'] | null = config.faisca
+    ? 'faisca'
+    : config.explorador
+      ? 'explorador'
+      : null
   const comGaveta = jeito !== null && (table ? molda !== null : pinta !== null)
   // Os cenários tirados da fileira (17/12/2026) saem dela e voltam pela bandeja do +.
   const fora = stage.fora ?? []

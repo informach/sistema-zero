@@ -93,7 +93,7 @@ export function RecadoAberto({
 }) {
   const faisca = useFaixa() === 'faisca'
   const { conversa, setConversa, estado, ler, ...antigas } = useConversa(threadId)
-  const daEquipe = conversa?.messages.findLast(({ authorRole }) => authorRole === 'teacher')
+  const daEquipe = conversa?.messages.filter(({ authorRole }) => authorRole === 'teacher').at(-1)
   const titulo = !conversa
     ? 'Recado'
     : faisca
@@ -153,7 +153,7 @@ function DeOndeVeio({
 }) {
   const faixa = useFaixa()
   const crianca = useCrianca()
-  const aula = conversa.messages.findLast(({ helpContext }) => helpContext)?.helpContext
+  const aula = conversa.messages.filter(({ helpContext }) => helpContext).at(-1)?.helpContext
   const sobre = SOBRE[conversa.contextType]
   if (!aula && !figura?.capa && !figura?.jogar) return null
   const lugar = aula

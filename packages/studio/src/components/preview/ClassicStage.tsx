@@ -122,7 +122,9 @@ export function ClassicStage({
   useEffect(() => {
     const trabalho = claro && width > 0 ? card.current?.closest('main') : null
     trabalho?.style.setProperty('--sz-lado-do-jogo', `${width}px`)
-    return () => trabalho?.style.removeProperty('--sz-lado-do-jogo')
+    return () => {
+      trabalho?.style.removeProperty('--sz-lado-do-jogo')
+    }
   }, [claro, width])
   const run = () => {
     const { actions, revealStage } = api.getState()

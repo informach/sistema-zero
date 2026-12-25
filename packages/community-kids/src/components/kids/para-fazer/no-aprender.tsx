@@ -29,29 +29,28 @@ const vozDo = (pedido: Pedido) => [
 
 /** Na Faísca, o desenho de quem pediu em cima e o Ouvir de cada um. */
 function PedidoGrande({ pedido }: { pedido: Pedido }) {
-  return (
-    <Cartaz
-      foto={
-        <span className="grid aspect-[16/9] place-items-center rounded-[calc(var(--fx-raio-carta)*0.7)] bg-(--sz-ground)">
-          <Ladrilho
-            {...ORIGEM[pedido.origem]}
-            className="[--kz-lado:calc(var(--fx-ladrilho)*1.7)]"
-          />
-        </span>
-      }
-      selo={<SeloDaOrigem pedido={pedido} />}
-      nome={pedido.titulo}
-      {...(pedido.href ? { como: Link, href: pedido.href, prefetch: false } : {})}
-      lado={<ZappyOuvirButton textos={vozDo(pedido)} rotulo={`Ouvir: ${pedido.titulo}`} compacto />}
-    >
-      {pedido.estado === 'na-escola' ? (
+  const cartaz = {
+    foto: (
+      <span className="grid aspect-[16/9] place-items-center rounded-[calc(var(--fx-raio-carta)*0.7)] bg-(--sz-ground)">
+        <Ladrilho {...ORIGEM[pedido.origem]} className="[--kz-lado:calc(var(--fx-ladrilho)*1.7)]" />
+      </span>
+    ),
+    selo: <SeloDaOrigem pedido={pedido} />,
+    nome: pedido.titulo,
+    lado: <ZappyOuvirButton textos={vozDo(pedido)} rotulo={`Ouvir: ${pedido.titulo}`} compacto />,
+    children:
+      pedido.estado === 'na-escola' ? (
         <SeloDoEstado pedido={pedido} />
       ) : pedido.detalhe ? (
         <Selo tipo="premio" icone={CalendarDays}>
           {pedido.detalhe}
         </Selo>
-      ) : null}
-    </Cartaz>
+      ) : null,
+  }
+  return pedido.href ? (
+    <Cartaz {...cartaz} como={Link} href={pedido.href} prefetch={false} />
+  ) : (
+    <Cartaz {...cartaz} />
   )
 }
 

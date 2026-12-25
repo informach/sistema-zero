@@ -50,9 +50,9 @@ export function assuntosDaAjuda(
 export function nomeDoAssunto(
   collections: readonly HelpCollectionView[],
   colecao: HelpCollectionView,
-  faixa: AgeBand,
+  faixa: AgeBand | null,
 ): string {
-  const crianca = ageBandIndex(faixa) < ageBandIndex('construtor')
+  const crianca = faixa !== null && ageBandIndex(faixa) < ageBandIndex('construtor')
   const assunto = assuntosDaAjuda(collections, crianca).find(({ id }) => id === colecao.id)
   return assunto?.titulo ?? colecao.title
 }

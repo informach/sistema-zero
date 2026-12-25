@@ -26,7 +26,8 @@ export default async function AssuntoPage({ params }: { params: Promise<{ slug: 
   const colecao = collections.find((c) => c.slug === slug)
   if (!colecao) notFound()
   const titulo = nomeDoAssunto(collections, colecao, presentationBand)
-  const crianca = ageBandIndex(presentationBand) < ageBandIndex('construtor')
+  const crianca =
+    presentationBand !== null && ageBandIndex(presentationBand) < ageBandIndex('construtor')
   const frase = crianca
     ? 'Toque no que você quer ver.'
     : colecao.description || 'Escolha o que você quer fazer.'

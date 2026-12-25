@@ -12,6 +12,7 @@ import type {
 } from '@sistemazero/molda'
 import { MOLDA_MAX_READ_VERSION } from '@sistemazero/molda/assets'
 import type { MoldaToolAccess } from '@sistemazero/molda/tools'
+import { CreatorPresentationProvider } from '@sistemazero/ui/creator-presentation'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { concluirMolda } from '../../lib/arquipelago-molda'

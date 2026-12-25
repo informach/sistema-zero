@@ -9,15 +9,13 @@ const FOLGA_PX = 14
 const TRANSICAO_MS = 500
 
 /** O tamanho de abertura, com os blocos no meio da mesa: o mesmo "centralizar" do Blockly. */
-function acharOsBlocos(workspace: Blockly.WorkspaceSvg): void {
+function acharOsBlocos(workspace: Blockly.WorkspaceSvg): number {
   const { startScale, scaleSpeed } = workspace.options.zoomOptions
   workspace.markFocused()
   workspace.beginCanvasTransition()
   workspace.zoomCenter(Math.log(startScale / workspace.scale) / Math.log(scaleSpeed))
   workspace.scrollCenter()
-  window.setTimeout(() => {
-    if (!workspace.disposed) workspace.endCanvasTransition()
-  }, TRANSICAO_MS)
+  return window.setTimeout(() => workspace.endCanvasTransition(), TRANSICAO_MS)
 }
 
 /**
@@ -28,6 +26,10 @@ function acharOsBlocos(workspace: Blockly.WorkspaceSvg): void {
  */
 export function BotoesDaMesa({ workspace }: { workspace: Blockly.WorkspaceSvg }): JSX.Element {
   const lixeira = useRef<HTMLButtonElement>(null)
+  const transicao = useRef<number | undefined>(undefined)
+  // Trocou de mesa no meio do movimento: ela já não existe para terminar a transição.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: a limpeza é de cada mesa.
+  useEffect(() => () => window.clearTimeout(transicao.current), [workspace])
 
   useEffect(() => {
     const nativa = workspace.trashcan
@@ -74,7 +76,10 @@ export function BotoesDaMesa({ workspace }: { workspace: Blockly.WorkspaceSvg })
           rotulo="Achar os blocos"
           title="Achar os blocos"
           icone={LocateFixed}
-          onClick={() => acharOsBlocos(workspace)}
+          onClick={() => {
+            window.clearTimeout(transicao.current)
+            transicao.current = acharOsBlocos(workspace)
+          }}
         />
         <BotaoDeDesenho
           menor

@@ -1,6 +1,6 @@
 import { clsx } from 'clsx'
 import { ArrowLeft, X } from 'lucide-react'
-import type { ComponentPropsWithoutRef, ElementType } from 'react'
+import type { ComponentPropsWithoutRef, ComponentPropsWithRef, ElementType } from 'react'
 import { Desenho } from './icone'
 import { etiqueta, type Icone } from './tipos'
 
@@ -22,7 +22,7 @@ export function BotaoDeDesenho<C extends ElementType = 'button'>({
   menor = false,
   className,
   ...resto
-}: Props<C> & Omit<ComponentPropsWithoutRef<C>, keyof Props<C>>) {
+}: Props<C> & Omit<ComponentPropsWithRef<C>, keyof Props<C>>) {
   const Etiqueta = etiqueta(como, 'button')
   return (
     <Etiqueta

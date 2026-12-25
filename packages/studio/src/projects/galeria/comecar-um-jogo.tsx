@@ -137,17 +137,15 @@ export function ComecarUmJogo({
     }
   }
 
-  if (novo && estado === 'criando')
-    return (
+  if (novo && estado)
+    return estado === 'criando' ? (
       <EsperaCheia
         titulo="Criando o seu jogo"
         cor="azul"
         figura={<ArteDoEstudio nome={arteDoNovo(novo)} />}
         aoVoltar={onFechar}
       />
-    )
-  if (novo && estado)
-    return estado.recusado ? (
+    ) : estado.recusado ? (
       <JanelaDoZappy
         titulo="Este jogo ainda não está liberado para você"
         frase="Chame um adulto para ajudar."

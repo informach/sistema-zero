@@ -84,7 +84,7 @@ export function DemoHostChrome({ children }: { children: JSX.Element }): JSX.Ele
     <LugaresDoPainel>
       {tela}
       {ajuda ? (
-        <PainelDaPlataforma>
+        <PainelDaPlataforma aoCeder={() => setAjuda(false)}>
           <PainelDoEditor titulo="Me ajuda" onFechar={() => setAjuda(false)}>
             <p>Montar com os blocos</p>
           </PainelDoEditor>
