@@ -75,6 +75,7 @@ const needsReview = (
 function existingBaseTemplates(
   command: ComponentFulfillmentCommand,
   base: ExistingFamilyBase | undefined,
+  baseSubscriptionEnded: boolean,
 ): GrantTemplate[] | ComponentFulfillmentReceipt {
   const delivery = command.component.delivery
   if (
@@ -85,7 +86,14 @@ function existingBaseTemplates(
   const source = base?.source
   if (!base || !source)
     return needsReview(command, 'A base desta criança extra não foi encontrada.')
-  if (source.state !== 'confirmed' || source.version !== delivery.parent.expectedLicenseVersion)
+  // MP-13 (Passo 2): o encerramento a pedido da base (a marca da MP-56) sobe a versão dela. O ciclo
+  // da extra cotado antes dele continua valendo: a versão cotada pode ser anterior à de agora,
+  // nunca posterior; fora do encerramento, só a mesma versão.
+  const expected = delivery.parent.expectedLicenseVersion
+  if (
+    source.state !== 'confirmed' ||
+    (baseSubscriptionEnded ? source.version < expected : source.version !== expected)
+  )
     return needsReview(
       command,
       'O plano da família mudou desde a cotação; a entrega precisa de revisão.',
@@ -185,6 +193,8 @@ export function renewalReview(
 export function purchaseDeliveryPlan(
   command: ComponentFulfillmentCommand,
   existingBase?: ExistingFamilyBase,
+  /** MP-13 (Passo 2): a base vigente da extra teve a assinatura encerrada a pedido. */
+  options: Readonly<{ baseSubscriptionEnded?: boolean }> = {},
 ): PurchaseDeliveryPlan | ComponentFulfillmentReceipt {
   const component = command.component,
     delivery = component.delivery
@@ -223,7 +233,11 @@ export function purchaseDeliveryPlan(
     if (delivery.allocation.kind === 'selected_profiles')
       preselected = delivery.allocation.profileIds
     if (delivery.parent.kind === 'existing_family_license') {
-      const fromBase = existingBaseTemplates(command, existingBase)
+      const fromBase = existingBaseTemplates(
+        command,
+        existingBase,
+        options.baseSubscriptionEnded === true,
+      )
       if (!Array.isArray(fromBase)) return fromBase
       templates = fromBase
     } else {

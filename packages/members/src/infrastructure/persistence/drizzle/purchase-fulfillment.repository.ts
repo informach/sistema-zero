@@ -474,20 +474,21 @@ async function recordReceipt(
 }
 
 /**
- * A base familiar cobrada por ciclo teve a assinatura encerrada a pedido (MP-56). Só a base: a
- * criança extra segue a entrega de sempre (ela acompanha a versão da base e vai para revisão).
+ * A base familiar cobrada por ciclo teve a assinatura encerrada a pedido (MP-56): a marca é da
+ * base. A criança extra confere a marca da base DELA (MP-13, Passo 2), sob a trava da base.
  */
-async function subscriptionEndedFor(tx: AccessSourceTransaction, term: PurchaseSourceTerm) {
+async function subscriptionEndedFor(tx: AccessSourceTransaction, baseSourceId: string) {
   const [ended] = await tx
     .select({ baseSourceId: purchaseSubscriptionEnds.baseSourceId })
     .from(purchaseSubscriptionEnds)
-    .where(eq(purchaseSubscriptionEnds.baseSourceId, term.sourceId))
+    .where(eq(purchaseSubscriptionEnds.baseSourceId, baseSourceId))
     .limit(1)
   return ended !== undefined
 }
 
 /**
- * MP-56: a entrega de um ciclo depois do encerramento a pedido da assinatura. Sob a trava da
+ * MP-56: a entrega de um ciclo depois do encerramento a pedido da assinatura (da base, ou da
+ * criança extra que acompanha a base encerrada, MP-13 do Passo 2). Sob a trava da
  * fonte: grava o período pago (o mesmo começo com outro fim é conflito), refaz a cobertura de
  * TODOS os períodos pagos (`stoppedSubscriptionGrants`: carência entre ciclos, corte no maior fim
  * pago) e publica a revisão só se ela mudar. A geração do ciclo não precisa mais bater com a
@@ -674,18 +675,33 @@ export class DrizzlePurchaseFulfillmentRepository implements PurchaseFulfillment
         })
       const renewal = renewalReview(command, await readRenewedFamilyBase(tx, command))
       if (renewal) return renewal
-      const plan = purchaseDeliveryPlan(command, await readExistingFamilyBase(tx, command))
+      // A extra numa base vigente: a base é travada e lida primeiro; a marca de encerramento dela
+      // é lida sob a mesma trava (o encerramento grava a marca sob a trava da base).
+      const existingBase = await readExistingFamilyBase(tx, command)
+      const delivery = command.component.delivery
+      const extraBaseEnded =
+        existingBase !== undefined &&
+        existingBase.source !== null &&
+        delivery.kind === 'family_profile_extension' &&
+        delivery.parent.kind === 'existing_family_license' &&
+        (await subscriptionEndedFor(tx, delivery.parent.licenseId))
+      const plan = purchaseDeliveryPlan(command, existingBase, {
+        baseSubscriptionEnded: extraBaseEnded,
+      })
       if (plan.status !== 'ready') return plan
       await lockSource(tx, plan.source)
       const [current] = await tx.select().from(accessGrantSources).where(sourceKey(plan.source))
       // MP-56: a assinatura já foi encerrada a pedido. O ciclo pago antes do encerramento pode
       // chegar depois dele (reentrega fora de ordem): entra pelos períodos pagos, sem a carência.
+      // MP-13 (Passo 2): a criança extra que acompanha a base encerrada entra do mesmo jeito,
+      // refeita pelos períodos pagos DELA (terminando no fim pago, como a base).
       const term = purchaseSourceTerm(command, plan.source.id)
       if (
         term &&
-        term.baseSourceId === null &&
-        command.component.duration.kind === 'billing_cycle' &&
-        (await subscriptionEndedFor(tx, term))
+        ((term.baseSourceId === null &&
+          command.component.duration.kind === 'billing_cycle' &&
+          (await subscriptionEndedFor(tx, term.sourceId))) ||
+          (term.baseSourceId !== null && extraBaseEnded))
       )
         return deliverAfterSubscriptionEnd(tx, {
           command,
