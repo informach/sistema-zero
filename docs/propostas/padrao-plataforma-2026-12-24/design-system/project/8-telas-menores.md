@@ -47,7 +47,7 @@ computador grande.
 | Filtro | Até o Explorador, à vista; depois, lista que abre (abaixo de 768) | Igual |
 | Procurar | Ocupa a linha toda (abaixo de 768) | Igual |
 | Partes da aula | No Explorador fica escrito só o nome da parte de agora | O nome da parte de agora |
-| Barra das ferramentas | Versões, Apoios e ajuda entram em "Mais opções" (abaixo de 896) | Voltar, nome, "Mais opções" e o último botão |
+| Barra das ferramentas | O nome do projeto é o último a encurtar: antes dele, Guardado fica só com o desenho e a miniatura sai (na Faísca ela fica). Versões, Apoios e ajuda entram em "Mais opções" (abaixo de 896) | Voltar, nome, "Mais opções" e o último botão |
 | Painel do editor | Abre por cima do trabalho, do lado direito | Sobe de baixo e deixa o trabalho à vista na metade de cima |
 | Espera, aviso e festa | Desenho em cima, texto embaixo | Igual, com o desenho menor |
 
@@ -55,5 +55,6 @@ computador grande.
 
 - **Inteira:** blocos de um lado e jogo do outro.
 - **Estreita e celular:** Blocos e Jogo viram partes. Do Construtor em diante entra Mensagens. O Rodar acompanha a parte dos blocos.
+- **Jogo com a tela deitada e baixa, na Faísca e no Explorador:** personagens e cenários vão para o lado, e o palco usa a altura toda. Em pé, eles ficam embaixo do palco.
 - **O Ouvir diz:** "No quebra-cabeça, você monta os blocos. No controle, você vê o jogo."
 - No celular as gavetas dos blocos ficam em cima, numa fileira, com o desenho e o nome.
