@@ -1488,8 +1488,8 @@ jobs:
       - name: Instalar dependências (lockfile congelado)
         run: bun install --frozen-lockfile
       - name: Instalar Chromium das telas
-        working-directory: packages/community-kids
-        run: bunx playwright install --with-deps chromium
+        # O mesmo do Estúdio, que a fixture das telas abre.
+        run: node packages/studio/node_modules/playwright-core/cli.js install --with-deps chromium
       - name: Do Início à aula, da Faísca ao Inventor
         if: matrix.parte == 1
         run: node packages/community-kids/tests/jornada-browser.mjs --faixa=faisca,explorador,construtor,inventor
