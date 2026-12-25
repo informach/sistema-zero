@@ -25,3 +25,13 @@
 - NOMES fora da família: o acervo da Missão Saber (docs/aulas-interativas/<faixa>/bibliotecas/missao-saber e packages/core/src/missao-saber/snapshot) e os `curso-editorial.json` ainda têm Lia e outros. Os cursos em vídeo não são desta revisão; o acervo entra junto com a decisão da Missão Saber prática.
 - PUBLICAR NA STAGING: são ~3.600 atividades em ~133 arquivos. Roteiro pronto e testado: `docs/aulas-interativas-tecnico/qa/publicar-bibliotecas-no-admin.js`, passo a passo em `docs/operations/publicar-bibliotecas.md` (roda na página do Admin aberto no Chrome da usuária).
 - FEITO em 25/12: Matemática do Construtor, do Arquiteto e do Realizador guardadas. Pedido ao mat-visionario: `quantifierChoices` (arquiteto 2#23) e ponto de milhar (realizador #22).
+- FEITO em 25/12: Faísca e Explorador (Matemática, finanças, provas) e Computação da Faísca guardadas.
+- NOMES sem artigo ("Debinha", não "a Debinha"): é o padrão das faixas maiores; Faísca, Explorador e a Computação ainda misturam. Não é erro; trocar em bloco refaz a voz de centenas de frases. Decidir com a usuária.
+- Painel "Para o adulto" (Faísca, Explorador e aulas): cerca de 130 textos sugerem uma brincadeira extra com objetos de casa. É opcional, a criança não depende dele para jogar e nenhum ponto da revisão pede a troca. Contar à usuária.
+
+## Para a sessão do desenho: o que mudou nas telas da Faísca e do Explorador
+- Faísca: os três desafios são uma pergunta por vez com três cartas; gráfico, relógio, calendário, vasilha com copos, pista "à direita", parede de dez, cartão com três alternativas e o 7.3 têm quadro novo.
+- Explorador: palpite no B1.1, sapo que volta no B2.2, nomes das faixas no B4, fila com Dedé no A4, álbum de 24 no A18, roleta, vidro, pistas, termômetro, figuras sobrepostas e cinco caixas nas provas.
+- Provas do Explorador: em tela deitada e baixa, os botões ficam ao lado do balão do Zappy; na correção, valor em reais vai em linha.
+- Rosto e corpo oficiais (flat 2D) de Debinha, Dedé, Helena, Júlio e Zappy em todos os jogos da Faísca, nas provas do Explorador e na Computação da Faísca: `rostos-da-familia.ts` (member-shell) e `ilhas.js` (`friend`, `inteira`). Quem gera os arquivos é `scripts/cursos/estudio/ilustra-das-atividades.ts`.
+- Tamanhos que ficaram para o desenho: faisca#29 (botões da rodinha), explorador-matematica#11 (letras do cartão na rodada 3) e #30 (peças pequenas).
