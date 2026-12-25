@@ -29,7 +29,6 @@ import {
 import { evaluateFaiscaGame } from '@sistemazero/core/activity-games/evaluate'
 import { PARTE_CERTA } from '@sistemazero/core/activity-games/planejamento'
 import { escalaDoLaboratorioDoRealizador } from '@sistemazero/core/activity-games/realizador-laboratorios'
-import { escalaDoLaboratorio } from '@sistemazero/core/activity-games/visionario-laboratorios'
 import arquitetoAvancado from '../../core/src/activity-games/arquiteto-avancado-gabarito.json'
 import arquitetoBasico from '../../core/src/activity-games/arquiteto-gabarito.json'
 import arquitetoIntermediario from '../../core/src/activity-games/arquiteto-intermediario-gabarito.json'
@@ -130,12 +129,11 @@ for (const [tier, jogos, gabarito] of FAIXAS)
     expect(rodadas).toBe(48)
   }, 60_000)
 
-test('Avançado 46 · o imposto é de 20% do ganho em 6 e em 9 meses, nas três faixas', () => {
-  // Refeito à mão pela tabela da renda fixa: de 181 a 360 dias, 20% do ganho. O dinheiro do Visionário e do
-  // Realizador é o do Arquiteto vezes k, e a tarifa também.
+test('Avançado 46 · o imposto é de 20% do ganho em 6 e em 9 meses, no Arquiteto e no Realizador', () => {
+  // Refeito à mão pela tabela da renda fixa: de 181 a 360 dias, 20% do ganho. O dinheiro do Realizador é o
+  // do Arquiteto vezes k, e a tarifa também. O Visionário tem outro jogo no 46 desde 25/12/2026.
   for (const [k, seis, nove] of [
     [1, 'R$ 1.044,22', 'R$ 1.667,07'],
-    [escalaDoLaboratorio('avancado', 46), 'R$ 2.088,43', 'R$ 3.334,14'],
     [escalaDoLaboratorioDoRealizador('avancado', 46), 'R$ 8.353,73', 'R$ 13.336,54'],
   ] as const)
     for (const [rodada, capital, taxa, meses, liquido] of [

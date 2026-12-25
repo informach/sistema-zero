@@ -180,7 +180,9 @@ test('O gabarito segue a regra da lição e da previsão', () => {
 const numeros = (t: string) => [...t.matchAll(/\d[\d.]*(?:,\d+)?/g)].map((m) => m[0]).sort()
 test('Os laboratórios têm enunciado próprio e o dinheiro numa escala diferente da do Visionário', () => {
   const arquiteto = arquitetoAdvanced as { rounds: { q: string }[] }[]
-  const visionario = visionarioAdvanced as { rounds: { q: string }[] }[]
+  const visionario = visionarioAdvanced as {
+    rounds: { q: string; kind: string; visual: { conta?: string } }[]
+  }[]
   const repetidos: string[] = [],
     mesmosNumeros: string[] = [],
     escalas: string[] = []
@@ -205,7 +207,9 @@ test('Os laboratórios têm enunciado próprio e o dinheiro numa escala diferent
     if (!game.rounds.some((m) => m.kind === 'lab')) return
     if (sem) {
       if (k !== 1) escalas.push(`#${n}: sem escala com escala ${k}`)
-      if (!SEM_ESCALA.avancado[n]) escalas.push(`#${n}: sem escala só no Realizador`)
+      // Onde o Visionário trocou o jogo (25/12/2026), não há mais laboratório dele para comparar.
+      const mesmo = visionario[g]?.rounds.some((m) => m.kind === 'lab' && !m.visual.conta)
+      if (mesmo && !SEM_ESCALA.avancado[n]) escalas.push(`#${n}: sem escala só no Realizador`)
     } else {
       if (k <= 1) escalas.push(`#${n}: sem escala e fora de SEM_ESCALA`)
       if (k === (ESCALA_DOS_LABORATORIOS.avancado[n] ?? 1))

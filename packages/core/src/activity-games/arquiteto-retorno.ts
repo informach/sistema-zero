@@ -5,6 +5,7 @@ import {
   type FinanceConfig,
   type FinanceMove,
 } from './arquiteto-financas'
+import { enganoDoLaboratorioProprio } from './laboratorios-proprios'
 import enganosDoRealizador from './realizador-enganos.json'
 import { escalaDoLaboratorioDoRealizador, nivelDoRealizador } from './realizador-laboratorios'
 import enganosDoVisionario from './visionario-enganos.json'
@@ -128,6 +129,12 @@ function retornoDoLaboratorio(c: FinanceConfig, p: FinanceMove, s: FinanceAnswer
       'Você pôs {' + i + '} em ' + rotulo(i) + '. No caso, esse número é outro.',
       (posto < certo ? 'Aumente ' : 'Diminua ') + rotulo(i) + ' até o número do caso.' + alem,
     ]
+  }
+  // O laboratório com conta própria (laboratorios-proprios.ts): primeiro o dado do caso, depois a procura.
+  const { conta, dados, dado } = scene.visual
+  if (conta) {
+    if (dado !== undefined && p.values[dado] !== s.accepted[0]?.[dado]) return copia(dado)
+    return enganoDoLaboratorioProprio(conta, dados ?? {}, x, y, dado ?? -1)
   }
   const pacotes = (
     unidades: readonly [number, number],

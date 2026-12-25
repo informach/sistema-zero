@@ -151,7 +151,7 @@ const goalsArquiteto = {
   47: 18,
   48: 15,
 }
-const setVA = [1, 3, 4, 5, 8, 9, 10, 11, 12, 27, 15, 16, 17, 19, 21, 32, 37, 42, 23, 39]
+const setVA = [1, 3, 4, 5, 8, 9, 10, 11, 12, 27, 15, 16, 17, 19, 21, 32, 22, 36, 23, 39]
 const filmRoles = ['Grêmio estudantil', 'Direção da escola', 'Equipe da mostra']
 const filmBase = [60, 10, 90]
 export function filmData(book) {
@@ -369,6 +369,8 @@ export function investigationIndex(n) {
 // Os recados do teste usam os números do caso de cada faixa: a meta e o cálculo vêm do próprio teste.
 export function pedidoDoTeste(n, testes, metas) {
   if (!testes[n]) return 'Compare as condições. Escolha a fonte que esclarece a mudança e registre.'
+  const proprio = testes[n][7]?.pedido
+  if (proprio) return proprio
   const naMeta = testes[n][5](metas[n])
   return (
     {
@@ -380,8 +382,9 @@ export function pedidoDoTeste(n, testes, metas) {
   )
 }
 export function recadoDoTeste(n, testes, metas, x) {
-  const [, , , fmt, , fn] = testes[n],
+  const [, , , fmt, , fn, , textos] = testes[n],
     meta = metas[n]
+  if (textos?.pedido) return x < meta ? textos.antes : textos.depois
   if (n === 6)
     return x < meta
       ? 'Os quatro aportes ainda não cobrem a meta.'
@@ -643,12 +646,11 @@ export function mountAdvanced({
       }),
   })
   function finder() {
-    const macro = (i) =>
-      [23, 24, 38, 39, 40, 48].includes(i)
-        ? 3
-        : [15, 16, 17, 18, 19, 20, 21, 22, 30, 31, 32, 33, 34, 35, 36, 37, 41, 42, 46].includes(i)
-          ? 2
-          : 1
+    // O Visionário tem jogos próprios (25/12/2026), então o tema de alguns números muda por faixa.
+    const variavel = adult ? [23, 24, 38, 39, 40, 48] : [23, 24, 30, 38, 39, 40],
+      fixa = [15, 16, 17, 18, 19, 20, 21, 22, 31, 32, 33, 34, 35, 36, 41, 46]
+    if (adult) fixa.push(30, 37, 42)
+    const macro = (i) => (variavel.includes(i) ? 3 : fixa.includes(i) ? 2 : 1)
     vOpen(
       'finder',
       'Buscar no percurso',
@@ -880,7 +882,7 @@ export function mountAdvanced({
         persist()
       }
     }
-    const [q, a, b, c, why] = quizVA[j - 1],
+    const [q, a, b, c, why, dica] = quizVA[j - 1],
       numeric = typeof a === 'number',
       choices = [a, b, c],
       offset = (j + Math.floor(j / 4)) % 3
@@ -945,18 +947,17 @@ export function mountAdvanced({
             ? 'Use um número com até duas casas decimais. Confira a unidade.'
             : 'Escolha uma opção.'
           : 'Tente de novo. ' +
-            (numeric
-              ? {
-                  8:
-                    pick === 500
-                      ? 'O desconto incide sobre o novo preço. Quanto são 20% de R$ 600?'
-                      : 'Primeiro aumente o valor em 20%. Depois multiplique por 0,80.',
-                  9: 'Em juros simples, o acréscimo total é 3 × 10%. Divida o valor final por 1,30.',
-                  10: 'O saldo cresceu por três multiplicações. Desfaça uma por vez, dividindo por 1,10.',
-                  12: 'Divida 1,10 por 1,05. Subtraia 1 e converta o resultado em porcentagem.',
-                  25: 'Desconte a tarifa do saldo antes de dividir pelo custo atualizado da cesta. Subtraia 1 e converta para porcentagem.',
-                }[j]
-              : vocab[j][2])
+            (dica ??
+              (numeric
+                ? {
+                    8:
+                      pick === 500
+                        ? 'O desconto incide sobre o novo preço. Quanto são 20% de R$ 600?'
+                        : 'Primeiro aumente o valor em 20%. Depois multiplique por 0,80.',
+                    10: 'O saldo cresceu por três multiplicações. Desfaça uma por vez, dividindo por 1,10.',
+                    12: 'Divida 1,10 por 1,05. Subtraia 1 e converta o resultado em porcentagem.',
+                  }[j]
+                : vocab[j][2]))
       if (!right && pick !== null) {
         revised = true
         if (review) {
@@ -1523,7 +1524,9 @@ export function mountAdvanced({
       notice.classList.remove('good')
     }
     function graphVA(items, initial, i, fn, format) {
-      if (n === 46) return '<small>' + legendaDaLiberacao(experiments[n], items[i]) + '</small>'
+      // Só o teste de datas (jogo 46 do Realizador) responde com palavras no lugar de um número.
+      if (items.some((x) => fn(x) === 'A tempo'))
+        return '<small>' + legendaDaLiberacao(experiments[n], items[i]) + '</small>'
       const v = items.map((x) =>
         Number(
           fn(x)
@@ -1544,11 +1547,11 @@ export function mountAdvanced({
           : (delta > 0 ? 'Aumento de ' : 'Queda de ') +
             (unit.includes('%')
               ? num(Math.abs(delta)) + ' p.p.'
-              : [22, 37, 42].includes(n)
+              : items.some((x) => fn(x).endsWith(' mil'))
                 ? mil(Math.abs(delta))
                 : unit.includes('R$')
                   ? M(Math.abs(delta))
-                  : num(Math.abs(delta)) + ' peças')
+                  : num(Math.abs(delta)) + ' ' + (experiments[n][7]?.unidade ?? 'peças'))
       return (
         '<div class="vaGraph"  aria-hidden="true"><svg viewBox="0 0 300 56" preserveAspectRatio="none"><path d="M0 ' +
         zero +

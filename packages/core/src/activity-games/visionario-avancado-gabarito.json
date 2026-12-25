@@ -125,26 +125,26 @@
     "rounds": [
       {
         "mechanic": "fin_visionario",
-        "accepted": [[2, 2]],
+        "accepted": [[0, 1, 2]],
         "reason": -1,
-        "explanation": "Montagem conferida.",
-        "lesson": "Duas vezes R$ 172,50 dá R$ 345. Quem só usa uma gasta menos pagando R$ 175."
+        "explanation": "As três pistas têm explicação.",
+        "lesson": "Preço · O que cada pessoa paga. Procura · Quantos compram. Receita · Preço vezes quantidade."
       },
       {
         "mechanic": "fin_visionario",
-        "accepted": [[3, 4]],
-        "reason": 2,
-        "explanation": "Montagem conferida.",
-        "lesson": "R$ 395 menos R$ 200 dá R$ 195. Esse dinheiro pagaria uma calça que ninguém vai usar.",
-        "prediction": "Não",
-        "detail": "Cada peça do pacote sai por R$ 197,50, menos que R$ 200. Mesmo assim, o pacote tira R$ 395 do caixa."
-      },
-      {
-        "mechanic": "fin_visionario",
-        "accepted": [[1, 1, 0]],
+        "accepted": [[1, 0]],
         "reason": 0,
+        "explanation": "Você diferenciou os dois casos.",
+        "lesson": "R$ 2 a mais tiram 20 compradores. Ficam 50, e 50 vezes R$ 7 dá R$ 350. É a mesma receita do preço de R$ 5.",
+        "prediction": "Não",
+        "detail": "A R$ 8, cada venda vale mais, mas saem só 40 brownies. A receita fica em R$ 320."
+      },
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[1, 0, 1]],
+        "reason": 1,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "R$ 6. 2 vezes R$ 55 dá R$ 110. R$ 110 menos R$ 104 dá R$ 6. Agora as duas têm uso, então a economia existe.",
+        "lesson": "Cai para R$ 320. 80 vezes R$ 4 dá R$ 320. A receita sobe até o preço de R$ 6 e depois desce. O desenho dessa curva se chama parábola.",
         "investigation": 1
       }
     ]
@@ -155,26 +155,26 @@
     "rounds": [
       {
         "mechanic": "fin_visionario",
-        "accepted": [[4, 5]],
+        "accepted": [[0, 1, 2]],
         "reason": -1,
-        "explanation": "Montagem conferida.",
-        "lesson": "Quatro aportes chegam a R$ 1.000. O novo preço exige outra rodada."
+        "explanation": "As três pistas têm explicação.",
+        "lesson": "Começo · Primeiro depósito. Aumento · Quanto sobe por semana. Soma · Tudo o que juntou."
       },
       {
         "mechanic": "fin_visionario",
-        "accepted": [[5, 5]],
-        "reason": 1,
-        "explanation": "Montagem conferida.",
-        "lesson": "R$ 1.450 ainda não chega. R$ 1.450 mais R$ 250 dá R$ 1.700, e aí passa da meta.",
-        "prediction": "Não",
-        "detail": "Quatro aportes deixam R$ 1.200. O quinto leva a R$ 1.450, com R$ 100 de sobra."
-      },
-      {
-        "mechanic": "fin_visionario",
-        "accepted": [[1, 1, 0]],
+        "accepted": [[1, 0]],
         "reason": 2,
+        "explanation": "Você diferenciou os dois casos.",
+        "lesson": "São 10 pares de R$ 21, e 10 vezes R$ 21 dá R$ 210. Com o dobro do tempo, ela junta quase 4 vezes mais.",
+        "prediction": "Dedé",
+        "detail": "Até ali, Debinha juntou 1 + 2 + 3 + 4 + 5 = 15 reais. Dedé juntou R$ 25."
+      },
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[1, 0, 1]],
+        "reason": 0,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "R$ 97,50. R$ 450 menos R$ 60 dá R$ 390. R$ 390 dividido por 4 dá R$ 97,50.",
+        "lesson": "R$ 351. 13 pares de R$ 27 dão R$ 351. É só um quarto do total, porque os depósitos maiores ficam para o fim.",
         "investigation": 3
       }
     ]
@@ -245,27 +245,27 @@
     "rounds": [
       {
         "mechanic": "fin_visionario",
-        "accepted": [[2, 3]],
+        "accepted": [[0, 1, 2]],
         "reason": -1,
-        "explanation": "Montagem conferida.",
-        "lesson": "O capital era R$ 1.000. Confira a evolução na tabela."
+        "explanation": "As três pistas têm explicação.",
+        "lesson": "Valor da conta · O preço do serviço. Multa · Cobrada uma vez só. Juros de atraso · Crescem a cada dia."
       },
       {
         "mechanic": "fin_visionario",
-        "accepted": [[6, 3]],
+        "accepted": [[1, 0]],
         "reason": 1,
-        "explanation": "Montagem conferida.",
-        "lesson": "R$ 2.600 dividido por 1,30 dá R$ 2.000. Nos juros simples, o saldo de três meses é o capital mais 30% dele.",
-        "prediction": "Sim",
-        "detail": "R$ 2.000 viram R$ 2.600 em três meses. O saldo final já inclui os juros."
+        "explanation": "Você diferenciou os dois casos.",
+        "lesson": "A multa é de R$ 6. Em 15 dias, os juros são metade de R$ 3, ou R$ 1,50. R$ 300 + R$ 6 + R$ 1,50 = R$ 307,50.",
+        "prediction": "Não",
+        "detail": "A multa é de R$ 6 nos dois casos. Só os juros crescem, de R$ 1 para R$ 3."
       },
       {
         "mechanic": "fin_visionario",
-        "accepted": [[0, 1, 1]],
+        "accepted": [[1, 0, 1]],
         "reason": 2,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "R$ 500. R$ 480 mais R$ 20 dá R$ 500. Nos juros simples, a base continua nos R$ 400 do começo.",
-        "investigation": 4
+        "lesson": "R$ 512. São R$ 500, mais R$ 10 de multa e R$ 2 de juros. Pelo Código de Defesa do Consumidor, a multa de atraso não passa de 2%.",
+        "investigation": 2
       }
     ]
   },
@@ -368,7 +368,7 @@
         "accepted": [[0, 1, 2]],
         "reason": -1,
         "explanation": "As três pistas têm explicação.",
-        "lesson": "Meta Selic · Referência nacional. Taxa do empréstimo · Preço do crédito. Custo total · Considera encargos."
+        "lesson": "Juros · Preço do mês emprestado. Amortização · Diminui a dívida. Parcela · Soma das duas partes."
       },
       {
         "mechanic": "fin_visionario",
@@ -381,10 +381,10 @@
       },
       {
         "mechanic": "fin_visionario",
-        "accepted": [[0, 1, 1]],
+        "accepted": [[1, 0, 1]],
         "reason": 1,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "Não. Falta somar as tarifas. O custo total junta juros, tarifas e impostos. Mesmo com a taxa menor, as outras cobranças continuam.",
+        "lesson": "R$ 600. Duas parcelas já abateram R$ 600 dos R$ 1.200. Por lei, quem paga antes tem desconto nos juros que ainda viriam.",
         "investigation": 3
       }
     ]
@@ -725,27 +725,27 @@
     "rounds": [
       {
         "mechanic": "fin_visionario",
-        "accepted": [[3, 2]],
+        "accepted": [[0, 1, 2]],
         "reason": -1,
-        "explanation": "Montagem conferida.",
-        "lesson": "R$ 1.100 dividido por R$ 1.050 dá cerca de 1,0476. O dinheiro compra 4,76% a mais."
+        "explanation": "As três pistas têm explicação.",
+        "lesson": "Juros · Porcentagem sobre a dívida. Tarifa · Valor para abrir o contrato. Custo efetivo total · Junta todas as cobranças."
       },
       {
         "mechanic": "fin_visionario",
-        "accepted": [[4, 3]],
-        "reason": 1,
-        "explanation": "Montagem conferida.",
-        "lesson": "R$ 1.076,92 menos R$ 1.000 dá R$ 76,92. Isso é cerca de 7,69% de R$ 1.000.",
+        "accepted": [[1, 0]],
+        "reason": 2,
+        "explanation": "Você diferenciou os dois casos.",
+        "lesson": "R$ 95 divididos por R$ 950 dá 10%. É mais que o dobro dos 4,5% do anúncio.",
         "prediction": "Não",
-        "detail": "Com 8%, a cesta iria a R$ 1.080, e os R$ 1.120 comprariam só cerca de 3,7% a mais."
+        "detail": "Na oferta A, ela paga R$ 95 a mais do que recebeu. Na B, paga R$ 70 a mais."
       },
       {
         "mechanic": "fin_visionario",
         "accepted": [[1, 0, 1]],
-        "reason": 1,
+        "reason": 0,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "0%. R$ 832 dividido por R$ 832 dá 1. O saldo compra uma cesta, como no começo. A tarifa levou todo o ganho.",
-        "investigation": 3
+        "lesson": "4,5%. R$ 90 divididos por R$ 2.000 dá 4,5%. Com a tarifa, o custo era de 10%. Compare sempre pelo custo efetivo total.",
+        "investigation": 0
       }
     ]
   },
@@ -875,27 +875,27 @@
     "rounds": [
       {
         "mechanic": "fin_visionario",
-        "accepted": [[3, 5]],
+        "accepted": [[0, 1, 2]],
         "reason": -1,
-        "explanation": "Montagem conferida.",
-        "lesson": "R$ 220 são 11% de R$ 2.000. 11% são 110% dos 10% do CDI."
+        "explanation": "As três pistas têm explicação.",
+        "lesson": "Média · O centro dos resultados. Variação · Do pior ao melhor mês. Maior queda · O pior resultado."
       },
       {
         "mechanic": "fin_visionario",
-        "accepted": [[4, 6]],
-        "reason": 1,
-        "explanation": "Montagem conferida.",
-        "lesson": "120% de 12% são 14,4%. Com essa taxa, R$ 2.000 rendem R$ 288, e não R$ 2.400.",
-        "prediction": "Sim",
-        "detail": "R$ 288 são 14,4% de R$ 2.000. Quem paga 120% do CDI rende mais que ele."
-      },
-      {
-        "mechanic": "fin_visionario",
-        "accepted": [[1, 0, 1]],
+        "accepted": [[1, 0]],
         "reason": 2,
+        "explanation": "Você diferenciou os dois casos.",
+        "lesson": "No pior mês, o fundo A rendeu 0,8%, e o fundo B caiu 3%. Com pouco tempo, não dá para esperar a recuperação.",
+        "prediction": "Não",
+        "detail": "A média esconde os altos e baixos. O fundo B teve dois meses de queda."
+      },
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[0, 1, 1]],
+        "reason": 0,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "R$ 168. 105% de 8% são 8,4%. 8,4% de R$ 2.000 são R$ 168. Primeiro vem a taxa do contrato. Depois, o dinheiro.",
-        "investigation": 2
+        "lesson": "Zero. 10 - 8 + 4 - 6 = 0, e zero dividido por 4 é zero. Um mês ruim apagou a média dos outros três.",
+        "investigation": 1
       }
     ]
   },
@@ -965,26 +965,26 @@
     "rounds": [
       {
         "mechanic": "fin_visionario",
-        "accepted": [[0, 1, 2]],
+        "accepted": [[1, 4]],
         "reason": -1,
-        "explanation": "As três pistas têm explicação.",
-        "lesson": "Amortização · Devolve o capital. Rendimento · Ganho da aplicação. Duração · Limite dos pagamentos."
+        "explanation": "Montagem conferida.",
+        "lesson": "Começando aos 24, o saldo passa de R$ 152 mil. Aos 26, ele ficaria perto de R$ 133 mil."
       },
       {
         "mechanic": "fin_visionario",
-        "accepted": [[1, 0]],
+        "accepted": [[4, 2]],
         "reason": 1,
-        "explanation": "Você diferenciou os dois casos.",
-        "lesson": "R$ 227 mil menos R$ 50,4 mil dá R$ 176,6 mil. Essa parte veio do rendimento. Por isso, começar cedo pesa mais do que guardar muito depois.",
-        "prediction": "Não",
-        "detail": "Os primeiros depósitos rendem por mais anos. Os juros deles também rendem."
+        "explanation": "Montagem conferida.",
+        "lesson": "O tio tira R$ 79.200 do bolso. Quem começou aos 24 tira R$ 43.200 e chega à mesma meta. O resto vem dos juros.",
+        "prediction": "Não chega",
+        "detail": "Com R$ 200 por mês desde os 38, o saldo fica perto de R$ 109 mil. O dobro do depósito não compensa o tempo perdido."
       },
       {
         "mechanic": "fin_visionario",
-        "accepted": [[1, 1, 0]],
+        "accepted": [[1, 0, 1]],
         "reason": 2,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "R$ 32. R$ 300 menos R$ 268 dá R$ 32. A cada mês sobra menos capital aplicado, então ele rende menos.",
+        "lesson": "Cerca de R$ 227 mil. R$ 111 mil + R$ 116 mil = R$ 227 mil. O melhor plano junta as duas coisas: começar cedo e não parar.",
         "investigation": 3
       }
     ]
@@ -1085,27 +1085,27 @@
     "rounds": [
       {
         "mechanic": "fin_visionario",
-        "accepted": [[4, 4]],
+        "accepted": [[0, 1, 2]],
         "reason": -1,
-        "explanation": "Montagem conferida.",
-        "lesson": "R$ 250 mil mais R$ 110 mil dá R$ 360 mil. A metade é R$ 180 mil. Bancos do mesmo grupo dividem um teto só."
+        "explanation": "As três pistas têm explicação.",
+        "lesson": "Fator · Multiplica o valor todo ano. Perda · O que foi embora no ano. Valor novo · O que ficou depois do ano."
       },
       {
         "mechanic": "fin_visionario",
-        "accepted": [[7, 3]],
-        "reason": 0,
-        "explanation": "Montagem conferida.",
-        "lesson": "No mesmo grupo vale um teto só. R$ 450 mil menos R$ 250 mil dá R$ 200 mil de fora.",
-        "prediction": "Sim",
-        "detail": "O que fica de fora é só do banco A. B tem menos que o teto do grupo dele."
-      },
-      {
-        "mechanic": "fin_visionario",
-        "accepted": [[1, 1, 0]],
+        "accepted": [[1, 0]],
         "reason": 1,
+        "explanation": "Você diferenciou os dois casos.",
+        "lesson": "Depois de 2 anos, ele vale R$ 1.280. R$ 1.500 - R$ 1.280 = R$ 220. Antes de comprar usado, calcule quanto o bem já perdeu.",
+        "prediction": "Não perde",
+        "detail": "No segundo ano, os 20% são sobre R$ 1.600. A perda é de R$ 320."
+      },
+      {
+        "mechanic": "fin_visionario",
+        "accepted": [[1, 0, 1]],
+        "reason": 2,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "R$ 300 mil. 150 mais 150 dá 300. Cada grupo tem o próprio teto, e cada saldo fica abaixo dele.",
-        "investigation": 1
+        "lesson": "R$ 1.687,50. De R$ 3.000 ele vai a R$ 2.250 e depois a R$ 1.687,50. A perda em reais diminui a cada ano, e o valor nunca chega a zero.",
+        "investigation": 3
       }
     ]
   },
@@ -1115,26 +1115,26 @@
     "rounds": [
       {
         "mechanic": "fin_visionario",
-        "accepted": [[0, 1, 2]],
+        "accepted": [[1, 3]],
         "reason": -1,
-        "explanation": "As três pistas têm explicação.",
-        "lesson": "Histórico · Valor observado. Projeção · Valor estimado. Custo · Valor desembolsado."
+        "explanation": "Montagem conferida.",
+        "lesson": "R$ 0,80 divididos por R$ 80 dá 1%. Com R$ 0,70, seria menos de 0,9%."
       },
       {
         "mechanic": "fin_visionario",
-        "accepted": [[0, 1]],
-        "reason": 2,
-        "explanation": "Você diferenciou os dois casos.",
-        "lesson": "O pagamento depende do que o fundo recebe em cada mês. Um aluguel atrasado ou um imóvel vazio já muda o valor.",
-        "prediction": "Não vale",
-        "detail": "Só o recibo mostra o que já caiu na conta."
+        "accepted": [[2, 2]],
+        "reason": 1,
+        "explanation": "Montagem conferida.",
+        "lesson": "R$ 0,90 sobre R$ 75 dá 1,2%. A porcentagem subiu porque o preço caiu. Um imóvel vazio ou um aluguel atrasado pode ser o motivo.",
+        "prediction": "Cai",
+        "detail": "R$ 0,90 é 1% de uma cota de R$ 90. Numa cota de R$ 120, é só 0,75%."
       },
       {
         "mechanic": "fin_visionario",
-        "accepted": [[1, 0, 1]],
+        "accepted": [[1, 1, 0]],
         "reason": 0,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "Como previsão. R$ 0,95 é o que se espera. Em setembro o fundo pagou R$ 0,80, e o próximo valor ainda pode ser outro.",
+        "lesson": "Perda de R$ 100. Ele recebeu R$ 400, e as cotas perderam R$ 500. O rendimento não cobriu a queda. O resultado sempre junta as duas partes.",
         "investigation": 3
       }
     ]
@@ -1145,26 +1145,26 @@
     "rounds": [
       {
         "mechanic": "fin_visionario",
-        "accepted": [[0, 1, 2]],
+        "accepted": [[2, 2]],
         "reason": -1,
-        "explanation": "As três pistas têm explicação.",
-        "lesson": "Certificado · Negociado aqui. Ativo representado · Origem da exposição. Câmbio · Relação entre moedas."
+        "explanation": "Montagem conferida.",
+        "lesson": "10 BDRs de R$ 110 somam R$ 1.100. Com o dólar a R$ 5,50, isso são US$ 200."
       },
       {
         "mechanic": "fin_visionario",
-        "accepted": [[0, 1]],
-        "reason": 1,
-        "explanation": "Você diferenciou os dois casos.",
-        "lesson": "O recibo segue a empresa que ele representa. O preço em reais também muda com o dólar.",
+        "accepted": [[1, 2]],
+        "reason": 2,
+        "explanation": "Montagem conferida.",
+        "lesson": "US$ 220 vezes R$ 4,50 dá R$ 990, e a décima parte é R$ 99. Os 10% de queda são sobre um valor maior que os 10% de alta.",
         "prediction": "Pode",
-        "detail": "O preço do recibo segue a empresa que ele representa."
+        "detail": "O BDR é negociado em reais. Se o dólar cai, a mesma ação vale menos em reais."
       },
       {
         "mechanic": "fin_visionario",
         "accepted": [[1, 0, 1]],
-        "reason": 2,
+        "reason": 1,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "O efeito no BDR dessa empresa. Cada BDR segue a empresa que ele representa. A outra é de outro setor e pode nem sentir.",
+        "lesson": "R$ 60. 2 ações vezes US$ 5 são US$ 10. Com o dólar a R$ 6, dão R$ 60. O pagamento subiu sem a empresa pagar mais.",
         "investigation": 3
       }
     ]
@@ -1235,26 +1235,26 @@
     "rounds": [
       {
         "mechanic": "fin_visionario",
-        "accepted": [[5, 5]],
+        "accepted": [[0, 1, 2]],
         "reason": -1,
-        "explanation": "Montagem conferida.",
-        "lesson": "R$ 1.000 mil menos R$ 100 mil dá R$ 900 mil. Só cabem R$ 100 mil até o fim dos quatro anos."
+        "explanation": "As três pistas têm explicação.",
+        "lesson": "Fator · Multiplica o saldo todo mês. Expoente · Conta os meses. Logaritmo · Acha o expoente que falta."
       },
       {
         "mechanic": "fin_visionario",
-        "accepted": [[2, 5]],
+        "accepted": [[1, 0]],
         "reason": 1,
-        "explanation": "Montagem conferida.",
-        "lesson": "1.000 menos 700 dá 300. Cabem R$ 300 mil, mas só há R$ 250 mil a receber, que é também o teto do grupo.",
-        "prediction": "Não",
-        "detail": "Restavam R$ 300 mil, e sobraram R$ 50 mil depois do pagamento."
+        "explanation": "Você diferenciou os dois casos.",
+        "lesson": "0,176 ÷ 0,0128 = 13,75. No mês 13, o saldo é de cerca de R$ 2.937. A meta só chega quando o mês 14 se completa.",
+        "prediction": "Não muda",
+        "detail": "Nos dois casos, o dinheiro cresce 50%. O prazo depende do fator, e não do valor do começo."
       },
       {
         "mechanic": "fin_visionario",
-        "accepted": [[1, 1, 0]],
+        "accepted": [[1, 0, 1]],
         "reason": 2,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "R$ 220 mil. 1.000 menos 780 dá 220. O espaço que resta é menor que o crédito, então ele é o limite que vale.",
+        "lesson": "No mês 12. No mês 11, a dívida é de R$ 2.853. No mês 12, chega a R$ 3.138. Cada mês cobra juros sobre os juros anteriores.",
         "investigation": 4
       }
     ]
@@ -1336,26 +1336,26 @@
     "rounds": [
       {
         "mechanic": "fin_visionario",
-        "accepted": [[4, 12]],
+        "accepted": [[0, 1, 2]],
         "reason": -1,
-        "explanation": "Montagem conferida.",
-        "lesson": "No mês 11, o saldo é R$ 2.486,75. No mês 12, chega a R$ 2.536,48. Com juros simples, ainda seriam R$ 2.480."
+        "explanation": "As três pistas têm explicação.",
+        "lesson": "Preço parcelado · Soma das parcelas. Preço à vista · Já com o desconto. Custo de parcelar · Diferença entre os dois preços."
       },
       {
         "mechanic": "fin_visionario",
-        "accepted": [[3, 9]],
-        "reason": 2,
-        "explanation": "Montagem conferida.",
-        "lesson": "Nos juros compostos, os juros de um mês entram na base do mês seguinte. Em nove meses, isso soma R$ 25,17 a mais.",
-        "prediction": "Não",
-        "detail": "No primeiro mês, os dois regimes calculam sobre os mesmos R$ 3.000."
+        "accepted": [[1, 0]],
+        "reason": 1,
+        "explanation": "Você diferenciou os dois casos.",
+        "lesson": "O dinheiro das próximas parcelas continua rendendo. Isso só funciona se Dedé não gastar o que separou.",
+        "prediction": "Não garante",
+        "detail": "Na loja A, quem parcela deixa de ganhar R$ 120 de desconto. O custo está escondido no preço."
       },
       {
         "mechanic": "fin_visionario",
-        "accepted": [[0, 1, 1]],
+        "accepted": [[1, 0, 1]],
         "reason": 0,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "No fim do segundo mês. No primeiro mês, os juros são R$ 80 nas duas contas. Depois, só os compostos rendem também sobre esse valor.",
+        "lesson": "25%. R$ 50 divididos por R$ 200 dá 0,25. Um desconto de 10% pode esconder juros bem maiores.",
         "investigation": 2
       }
     ]
@@ -1396,27 +1396,27 @@
     "rounds": [
       {
         "mechanic": "fin_visionario",
-        "accepted": [[6, 4]],
+        "accepted": [[0, 1, 2]],
         "reason": -1,
-        "explanation": "Montagem conferida.",
-        "lesson": "O uso é no mês 4, e o dinheiro só sai no mês 6. O saldo chega, mas dois meses tarde."
+        "explanation": "As três pistas têm explicação.",
+        "lesson": "Valor na data final · Combinado na compra. Taxa do mercado · Quanto pagam os títulos novos. Preço de hoje · Quanto vale vender agora."
       },
       {
         "mechanic": "fin_visionario",
-        "accepted": [[8, 9]],
-        "reason": 0,
-        "explanation": "Montagem conferida.",
-        "lesson": "A conta supõe que a instituição vai pagar. Antes de aplicar, é preciso ver quem emitiu e se há garantia.",
-        "prediction": "Sim",
-        "detail": "O líquido de R$ 3.334,14 passa dos R$ 3.200, e a liberação no mês 8 vem antes do mês 9."
+        "accepted": [[1, 0]],
+        "reason": 2,
+        "explanation": "Você diferenciou os dois casos.",
+        "lesson": "O valor da data final foi combinado na compra. A queda só vira perda para quem vende antes.",
+        "prediction": "Mais barato",
+        "detail": "Ninguém pagaria o mesmo preço por um título que rende menos que os novos."
       },
       {
         "mechanic": "fin_visionario",
-        "accepted": [[1, 1, 0]],
+        "accepted": [[1, 0, 1]],
         "reason": 1,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "O dinheiro chegaria tarde. O valor cobre a meta, mas só sai dois meses depois. Ter o dinheiro não basta se ele está preso.",
-        "investigation": 4
+        "lesson": "R$ 1.125. R$ 1.260 ÷ 1,12 = R$ 1.125. Quem compra agora ganha os 12%. Quem tinha comprado por R$ 1.200 e vende hoje perde R$ 75.",
+        "investigation": 3
       }
     ]
   },
@@ -1426,27 +1426,27 @@
     "rounds": [
       {
         "mechanic": "fin_visionario",
-        "accepted": [[3, 2]],
+        "accepted": [[0, 1, 2]],
         "reason": -1,
-        "explanation": "Montagem conferida.",
-        "lesson": "Três pacotes de A custam R$ 200. Dois de B custam R$ 190. B poupa R$ 10."
+        "explanation": "As três pistas têm explicação.",
+        "lesson": "Consórcio · O grupo junta o dinheiro. Financiamento · O banco adianta o dinheiro. Guardar · O dinheiro é todo dele."
       },
       {
         "mechanic": "fin_visionario",
-        "accepted": [[4, 3]],
+        "accepted": [[1, 0]],
         "reason": 2,
-        "explanation": "Montagem conferida.",
-        "lesson": "R$ 320 menos R$ 20 dá R$ 300. R$ 300 menos R$ 280 dá R$ 20. B precisa de menos pacotes.",
+        "explanation": "Você diferenciou os dois casos.",
+        "lesson": "60 vezes R$ 320 dá R$ 19.200. 60 vezes R$ 230 dá R$ 13.800. A diferença é o preço de receber a moto agora.",
         "prediction": "Não",
-        "detail": "Com os fretes, A custa R$ 320 e B, R$ 280."
+        "detail": "Poucos são escolhidos a cada mês, por sorteio ou por lance. Quem fica por último espera os 60 meses."
       },
       {
         "mechanic": "fin_visionario",
         "accepted": [[1, 0, 1]],
-        "reason": 0,
+        "reason": 1,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "A, por R$ 2. R$ 72 mais R$ 16 dá R$ 88. R$ 88 menos R$ 86 dá R$ 2. Só o frete mudou, e a escolha mudou junto.",
-        "investigation": 5
+        "lesson": "R$ 240. R$ 12.000 + R$ 2.400 = R$ 14.400. Em 60 parcelas, são R$ 240. Se a moto ficar mais cara no caminho, a parcela também sobe.",
+        "investigation": 4
       }
     ]
   },
@@ -1456,26 +1456,26 @@
     "rounds": [
       {
         "mechanic": "fin_visionario",
-        "accepted": [[2, 1]],
+        "accepted": [[0, 1, 2]],
         "reason": -1,
-        "explanation": "Montagem conferida.",
-        "lesson": "A carteira foi a R$ 2.200 e perdeu R$ 110. Isso é 5% de R$ 2.200. No total, sobrou um ganho de 4,5%."
+        "explanation": "As três pistas têm explicação.",
+        "lesson": "Venda de produtos · O cliente compra algo. Empréstimo ao banco · O banco paga juros. Pirâmide · Só entra dinheiro de gente nova."
       },
       {
         "mechanic": "fin_visionario",
-        "accepted": [[5, 6]],
-        "reason": 1,
-        "explanation": "Montagem conferida.",
-        "lesson": "Metade de R$ 3.000 são R$ 1.500. Para voltar, esse valor precisa dobrar. Dobrar é subir 100%.",
+        "accepted": [[1, 0]],
+        "reason": 2,
+        "explanation": "Você diferenciou os dois casos.",
+        "lesson": "Até o nível 3, entraram 258 pessoas, e 216 estão no último nível. Elas pagaram e não têm de quem receber.",
         "prediction": "Não",
-        "detail": "20% de R$ 3.000 são R$ 600. 20% de R$ 2.400 são só R$ 480."
+        "detail": "Cada uma das 216 pessoas precisa trazer mais 6. Entram 1.296."
       },
       {
         "mechanic": "fin_visionario",
         "accepted": [[1, 0, 1]],
-        "reason": 2,
+        "reason": 1,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "−4%. 1,20 vezes 0,80 dá 0,96. 20% da alta e 20% da queda partem de valores diferentes, então não se anulam.",
+        "lesson": "No nível 9. No nível 8, são 100 milhões de pessoas. No nível 9, é 1 bilhão. Pirâmide é crime no Brasil, e o convite costuma vir de um conhecido.",
         "investigation": 4
       }
     ]

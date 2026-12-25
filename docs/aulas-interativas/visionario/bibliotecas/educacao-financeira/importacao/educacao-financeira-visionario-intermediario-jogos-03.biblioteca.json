@@ -1424,8 +1424,8 @@
       "key": "olitef-visionario-intermediario-autoral-porcentagem",
       "contentVersion": 3,
       "content": {
-        "title": "Metade de quê? · Finanças do Visionário · Intermediário",
-        "description": "Relacionar fração, decimal e porcentagem e identificar a base de cálculo.",
+        "title": "O primeiro contracheque · Finanças do Visionário · Intermediário",
+        "description": "Ler um contracheque, separar o que sai do salário e o que a empresa paga por fora e calcular o INSS por faixa.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1436,7 +1436,7 @@
         "criteria": [
           {
             "key": "rodada-1",
-            "statement": "Resolver a rodada 1 de Metade de quê?.",
+            "statement": "Resolver a rodada 1 de O primeiro contracheque.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -1444,7 +1444,7 @@
           },
           {
             "key": "rodada-2",
-            "statement": "Resolver a rodada 2 de Metade de quê?.",
+            "statement": "Resolver a rodada 2 de O primeiro contracheque.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -1452,7 +1452,7 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Resolver a rodada 3 de Metade de quê?.",
+            "statement": "Resolver a rodada 3 de O primeiro contracheque.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -1461,7 +1461,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "O grêmio recebeu 80 adesivos de uma marca parceira e mandou 40 para a oficina de design. O resto foi para o mural. Que porcentagem foi para a oficina?",
+        "startingInstructions": "Dedé trabalha meio período e recebeu o primeiro contracheque. O salário combinado é R$ 1.000. Ligue cada valor ao nome dele.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -1470,7 +1470,7 @@
           "Que dado sustenta a decisão? Em que condições a recomendação mudaria?"
         ],
         "professionalGuidance": [
-          "Relacionar fração, decimal e porcentagem e identificar a base de cálculo.",
+          "Ler um contracheque, separar o que sai do salário e o que a empresa paga por fora e calcular o INSS por faixa.",
           "Observe como o estudante testa, compara e explica a mudança. Ele pode apontar, falar ou mostrar na tela."
         ],
         "variants": [
@@ -1507,8 +1507,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O grêmio recebeu 80 adesivos de uma marca parceira e mandou 40 para a oficina de design. O resto foi para o mural. Que porcentagem foi para a oficina?",
-                    "hints": ["Compare 40 com o total de 80. Que parte é essa?"],
+                    "prompt": "Dedé trabalha meio período e recebeu o primeiro contracheque. O salário combinado é R$ 1.000. Ligue cada valor ao nome dele.",
+                    "hints": [
+                      "Siga o caminho do dinheiro: o valor combinado, o que sai e o que chega."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -1518,15 +1520,15 @@
                     },
                     "solution": {
                       "mechanic": "fin_visionario",
-                      "accepted": [[2, 4]],
+                      "accepted": [[0, 1, 2]],
                       "reason": -1,
-                      "explanation": "Montagem conferida.",
-                      "lesson": "Dos 80 adesivos, 40 são a metade. Metade é 50%."
+                      "explanation": "As três pistas têm explicação.",
+                      "lesson": "Salário bruto · O valor antes dos descontos. INSS · Desconto para a aposentadoria. Salário líquido · O que cai na conta."
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "Relacionar fração, decimal e porcentagem e identificar a base de cálculo.",
+                  "skillKey": "Ler um contracheque, separar o que sai do salário e o que a empresa paga por fora e calcular o INSS por faixa.",
                   "problemFamilyKey": "olitef-visionario-intermediario-autoral-porcentagem",
                   "purpose": "guided-practice",
                   "domain": "olitef",
@@ -1543,8 +1545,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O grêmio mandou 60 adesivos para a oficina de design. Isso é metade do que recebeu. Quantos adesivos o grêmio recebeu?",
-                    "hints": ["Se 60 é uma metade, o total junta duas partes iguais a essa."],
+                    "prompt": "O contracheque de Dedé traz duas linhas com dinheiro: INSS e FGTS. Veja o que cada uma faz.",
+                    "hints": ["Pergunte se o dinheiro sai do salário dele ou do caixa da empresa."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -1554,17 +1556,17 @@
                     },
                     "solution": {
                       "mechanic": "fin_visionario",
-                      "detail": "Duas metades de 60 somam 120.",
-                      "prediction": "Sim",
-                      "accepted": [[4, 4]],
+                      "detail": "A empresa paga o FGTS além do salário. O que cai na conta continua em R$ 925.",
+                      "prediction": "Não diminui",
+                      "accepted": [[0, 1]],
                       "reason": 0,
-                      "explanation": "Montagem conferida.",
-                      "lesson": "50% de 120 são 60. 75% de 80 são 60. Uma parte maior de um grupo menor pode dar a mesma quantidade."
+                      "explanation": "Você diferenciou os dois casos.",
+                      "lesson": "7,5% de R$ 1.621 dá perto de R$ 121,58. 9% dos R$ 379 que passam dá R$ 34,11. Some os dois pedaços."
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "Relacionar fração, decimal e porcentagem e identificar a base de cálculo.",
+                  "skillKey": "Ler um contracheque, separar o que sai do salário e o que a empresa paga por fora e calcular o INSS por faixa.",
                   "problemFamilyKey": "olitef-visionario-intermediario-autoral-porcentagem",
                   "purpose": "independent-practice",
                   "domain": "olitef",
@@ -1581,10 +1583,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O grêmio recebeu 240 camisetas para revender. Separou um terço para a feira e vendeu 25% das separadas.",
-                    "hints": [
-                      "Primeiro separe o terço. A venda acontece dentro desse grupo menor."
-                    ],
+                    "prompt": "Debinha ganha R$ 2.000. O contracheque mostra INSS de R$ 155,69, vale-transporte de R$ 120 e FGTS de R$ 160.",
+                    "hints": ["Separe o que a empresa paga por fora do que sai do salário."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -1597,12 +1597,12 @@
                       "accepted": [[1, 0, 1]],
                       "reason": 1,
                       "explanation": "Você usou evidências para justificar sua decisão.",
-                      "lesson": "120 camisetas. 30 vezes 4 dá 120. Para conferir, 25% de 120 são 30."
+                      "lesson": "R$ 960. São seis depósitos de R$ 160. Esse dinheiro fica numa conta em nome dela e não sai do salário."
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "Relacionar fração, decimal e porcentagem e identificar a base de cálculo.",
+                  "skillKey": "Ler um contracheque, separar o que sai do salário e o que a empresa paga por fora e calcular o INSS por faixa.",
                   "problemFamilyKey": "olitef-visionario-intermediario-autoral-porcentagem",
                   "purpose": "independent-practice",
                   "domain": "olitef",
@@ -3064,8 +3064,8 @@
       "key": "olitef-visionario-intermediario-autoral-pib",
       "contentVersion": 3,
       "content": {
-        "title": "Renda na cidade · Finanças do Visionário · Intermediário",
-        "description": "Explicar o que o PIB mede e reconhecer limites de interpretações sobre bem-estar e distribuição.",
+        "title": "Produção por pessoa · Finanças do Visionário · Intermediário",
+        "description": "Calcular a produção por morador, comparar lugares de tamanhos diferentes e reconhecer o que a média esconde.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3076,7 +3076,7 @@
         "criteria": [
           {
             "key": "rodada-1",
-            "statement": "Resolver a rodada 1 de Renda na cidade.",
+            "statement": "Resolver a rodada 1 de Produção por pessoa.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -3084,7 +3084,7 @@
           },
           {
             "key": "rodada-2",
-            "statement": "Resolver a rodada 2 de Renda na cidade.",
+            "statement": "Resolver a rodada 2 de Produção por pessoa.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -3092,7 +3092,7 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Resolver a rodada 3 de Renda na cidade.",
+            "statement": "Resolver a rodada 3 de Produção por pessoa.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -3101,7 +3101,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "A região produziu mais, mas muitos jovens continuam sem renda. Separe as evidências do relatório.",
+        "startingInstructions": "Um site compara cidades com três medidas. Ligue cada dado à medida dele.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -3110,7 +3110,7 @@
           "Que dado sustenta a decisão? Em que condições a recomendação mudaria?"
         ],
         "professionalGuidance": [
-          "Explicar o que o PIB mede e reconhecer limites de interpretações sobre bem-estar e distribuição.",
+          "Calcular a produção por morador, comparar lugares de tamanhos diferentes e reconhecer o que a média esconde.",
           "Observe como o estudante testa, compara e explica a mudança. Ele pode apontar, falar ou mostrar na tela."
         ],
         "variants": [
@@ -3147,10 +3147,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A região produziu mais, mas muitos jovens continuam sem renda. Separe as evidências do relatório.",
-                    "hints": [
-                      "Leia um bilhete de cada vez e pergunte do que ele fala. Depois procure a ficha com essa descrição."
-                    ],
+                    "prompt": "Um site compara cidades com três medidas. Ligue cada dado à medida dele.",
+                    "hints": ["Veja se o dado é um total, uma divisão ou um índice."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -3163,12 +3161,12 @@
                       "accepted": [[0, 1, 2]],
                       "reason": -1,
                       "explanation": "As três pistas têm explicação.",
-                      "lesson": "PIB · Produção final. Distribuição · Quem recebeu quanto. Bem-estar · Condições de vida."
+                      "lesson": "PIB · Tudo o que foi produzido no ano. PIB por pessoa · A produção dividida pelos moradores. IDH · Saúde, estudo e renda num só número."
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "Explicar o que o PIB mede e reconhecer limites de interpretações sobre bem-estar e distribuição.",
+                  "skillKey": "Calcular a produção por morador, comparar lugares de tamanhos diferentes e reconhecer o que a média esconde.",
                   "problemFamilyKey": "olitef-visionario-intermediario-autoral-pib",
                   "purpose": "guided-practice",
                   "domain": "olitef",
@@ -3185,8 +3183,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Que série usar para conferir cada frase sobre a região?",
-                    "hints": ["Leia a pergunta de cada linha e confira qual ficha responde a ela."],
+                    "prompt": "Duas cidades aparecem no mesmo relatório. Uma é maior, a outra tem menos gente.",
+                    "hints": ["Divida a produção de cada cidade pelo número de moradores."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -3196,17 +3194,17 @@
                     },
                     "solution": {
                       "mechanic": "fin_visionario",
-                      "detail": "O PIB mostra quanto foi produzido. A divisão da renda é outra medida.",
+                      "detail": "Na cidade A, são R$ 30 mil por morador. Na B, são R$ 50 mil.",
                       "prediction": "Não",
                       "accepted": [[0, 1]],
                       "reason": 2,
                       "explanation": "Você diferenciou os dois casos.",
-                      "lesson": "A dívida e o gasto de água sobem mais que a produção. Se isso continua, faltam água e dinheiro nos anos seguintes."
+                      "lesson": "A dívida e o gasto de água cresceram muito mais que a produção. Faltam água e dinheiro nos anos seguintes."
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "Explicar o que o PIB mede e reconhecer limites de interpretações sobre bem-estar e distribuição.",
+                  "skillKey": "Calcular a produção por morador, comparar lugares de tamanhos diferentes e reconhecer o que a média esconde.",
                   "problemFamilyKey": "olitef-visionario-intermediario-autoral-pib",
                   "purpose": "independent-practice",
                   "domain": "olitef",
@@ -3223,10 +3221,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O PIB real da região cresceu 3%. A parte da renda dos moradores mais pobres caiu de 20% para 16%.",
-                    "hints": [
-                      "Separe a mudança na produção da participação de cada grupo na renda."
-                    ],
+                    "prompt": "O PIB por pessoa de uma cidade passou de R$ 40 mil para R$ 44 mil. No mesmo tempo, os preços subiram 10%.",
+                    "hints": ["Calcule a alta do PIB por pessoa e compare com a alta dos preços."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -3236,15 +3232,15 @@
                     },
                     "solution": {
                       "mechanic": "fin_visionario",
-                      "accepted": [[1, 1, 0]],
-                      "reason": 0,
+                      "accepted": [[1, 0, 1]],
+                      "reason": 2,
                       "explanation": "Você usou evidências para justificar sua decisão.",
-                      "lesson": "Aumentou R$ 1,6 mil. 20% de R$ 200 mil são R$ 40 mil. 16% de R$ 260 mil são R$ 41,6 mil. A fatia ficou menor, mas o total cresceu."
+                      "lesson": "R$ 40 mil. R$ 880 milhões divididos por 22 mil moradores dão R$ 40 mil para cada um. A produção não caiu. A divisão é que ficou maior."
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "Explicar o que o PIB mede e reconhecer limites de interpretações sobre bem-estar e distribuição.",
+                  "skillKey": "Calcular a produção por morador, comparar lugares de tamanhos diferentes e reconhecer o que a média esconde.",
                   "problemFamilyKey": "olitef-visionario-intermediario-autoral-pib",
                   "purpose": "independent-practice",
                   "domain": "olitef",
@@ -3298,8 +3294,8 @@
       "key": "olitef-visionario-intermediario-autoral-poupar",
       "contentVersion": 3,
       "content": {
-        "title": "Depósito ou ganho? · Finanças do Visionário · Intermediário",
-        "description": "Distinguir aportes, rendimento e risco e relacionar objetivo, prazo e recurso disponível.",
+        "title": "Um pouco todo mês · Finanças do Visionário · Intermediário",
+        "description": "Calcular quanto rendem depósitos iguais feitos todo mês e separar os depósitos dos juros.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3310,7 +3306,7 @@
         "criteria": [
           {
             "key": "rodada-1",
-            "statement": "Resolver a rodada 1 de Depósito ou ganho?.",
+            "statement": "Resolver a rodada 1 de Um pouco todo mês.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -3318,7 +3314,7 @@
           },
           {
             "key": "rodada-2",
-            "statement": "Resolver a rodada 2 de Depósito ou ganho?.",
+            "statement": "Resolver a rodada 2 de Um pouco todo mês.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -3326,7 +3322,7 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Resolver a rodada 3 de Depósito ou ganho?.",
+            "statement": "Resolver a rodada 3 de Um pouco todo mês.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -3335,7 +3331,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "A reserva de Dedé passou de R$ 300 para R$ 380. Identifique a origem de cada registro.",
+        "startingInstructions": "Dedé vai depositar o mesmo valor no fim de cada mês, durante 12 meses, a 1% ao mês. Ele quer chegar a R$ 1.250. Qual é o menor depósito que serve?",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -3344,7 +3340,7 @@
           "Que dado sustenta a decisão? Em que condições a recomendação mudaria?"
         ],
         "professionalGuidance": [
-          "Distinguir aportes, rendimento e risco e relacionar objetivo, prazo e recurso disponível.",
+          "Calcular quanto rendem depósitos iguais feitos todo mês e separar os depósitos dos juros.",
           "Observe como o estudante testa, compara e explica a mudança. Ele pode apontar, falar ou mostrar na tela."
         ],
         "variants": [
@@ -3381,9 +3377,9 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A reserva de Dedé passou de R$ 300 para R$ 380. Identifique a origem de cada registro.",
+                    "prompt": "Dedé vai depositar o mesmo valor no fim de cada mês, durante 12 meses, a 1% ao mês. Ele quer chegar a R$ 1.250. Qual é o menor depósito que serve?",
                     "hints": [
-                      "Leia um bilhete de cada vez e pergunte do que ele fala. Depois procure a ficha com essa descrição."
+                      "Sem juros, seriam R$ 1.250 divididos por 12. Os juros ajudam um pouco."
                     ],
                     "kind": "faisca_game",
                     "config": {
@@ -3394,15 +3390,15 @@
                     },
                     "solution": {
                       "mechanic": "fin_visionario",
-                      "accepted": [[0, 1, 2]],
+                      "accepted": [[4, 2]],
                       "reason": -1,
-                      "explanation": "As três pistas têm explicação.",
-                      "lesson": "Aporte · Dinheiro novo. Rendimento · Resultado da aplicação. Meta · Valor e prazo."
+                      "explanation": "Montagem conferida.",
+                      "lesson": "12 depósitos de R$ 100 somam R$ 1.200. Os juros completam com R$ 68,25. Com R$ 95, ainda faltariam R$ 45,16."
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "Distinguir aportes, rendimento e risco e relacionar objetivo, prazo e recurso disponível.",
+                  "skillKey": "Calcular quanto rendem depósitos iguais feitos todo mês e separar os depósitos dos juros.",
                   "problemFamilyKey": "olitef-visionario-intermediario-autoral-poupar",
                   "purpose": "guided-practice",
                   "domain": "olitef",
@@ -3419,8 +3415,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dois saldos subiram de R$ 300 para R$ 320. O que explica cada alta?",
-                    "hints": ["Leia a pergunta de cada linha e confira qual ficha responde a ela."],
+                    "prompt": "Debinha deposita R$ 150 no fim de cada mês, a 1% ao mês. Em qual prazo os juros passam de R$ 500 pela primeira vez?",
+                    "hints": ["Os juros são o saldo menos tudo o que ela depositou."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -3430,17 +3426,17 @@
                     },
                     "solution": {
                       "mechanic": "fin_visionario",
-                      "detail": "Depósito e juros fazem o saldo subir. É o extrato que mostra a diferença.",
-                      "prediction": "Não",
-                      "accepted": [[0, 1]],
+                      "detail": "Ele entra no último dia. Os juros começam no mês seguinte.",
+                      "prediction": "Ainda não",
+                      "accepted": [[2, 4]],
                       "reason": 1,
-                      "explanation": "Você diferenciou os dois casos.",
-                      "lesson": "R$ 20 menos R$ 12 dá R$ 8. O depósito veio de fora. Só o resto foi ganho da aplicação."
+                      "explanation": "Montagem conferida.",
+                      "lesson": "Em 24 meses, os primeiros depósitos rendem por quase dois anos. Os juros deles também rendem."
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "Distinguir aportes, rendimento e risco e relacionar objetivo, prazo e recurso disponível.",
+                  "skillKey": "Calcular quanto rendem depósitos iguais feitos todo mês e separar os depósitos dos juros.",
                   "problemFamilyKey": "olitef-visionario-intermediario-autoral-poupar",
                   "purpose": "independent-practice",
                   "domain": "olitef",
@@ -3457,10 +3453,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A caixinha de Dedé passou de R$ 400 para R$ 500 com um depósito de R$ 100. Não houve juros nem saques.",
-                    "hints": [
-                      "Confira se entrou dinheiro novo antes de atribuir a alta aos juros."
-                    ],
+                    "prompt": "Dedé depositou R$ 200 no fim de cada um dos três primeiros meses, a 1% ao mês. O saldo é de R$ 606,02.",
+                    "hints": ["Veja quantos meses cada depósito ficou rendendo."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -3473,12 +3467,12 @@
                       "accepted": [[1, 1, 0]],
                       "reason": 2,
                       "explanation": "Você usou evidências para justificar sua decisão.",
-                      "lesson": "3%. R$ 12 dividido por R$ 400 dá 0,03, ou seja, 3%. O depósito aumenta o saldo, mas não é ganho da aplicação."
+                      "lesson": "R$ 6,06. 1% de R$ 606,02 dá perto de R$ 6,06. Os depósitos antigos e os juros continuam rendendo."
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "Distinguir aportes, rendimento e risco e relacionar objetivo, prazo e recurso disponível.",
+                  "skillKey": "Calcular quanto rendem depósitos iguais feitos todo mês e separar os depósitos dos juros.",
                   "problemFamilyKey": "olitef-visionario-intermediario-autoral-poupar",
                   "purpose": "independent-practice",
                   "domain": "olitef",
@@ -5634,8 +5628,8 @@
       "key": "olitef-visionario-intermediario-autoral-retorno-real",
       "contentVersion": 3,
       "content": {
-        "title": "Depois da tarifa · Finanças do Visionário · Intermediário",
-        "description": "Calcular resultado bruto, líquido e real em um modelo explícito e reconhecer suas hipóteses.",
+        "title": "O imposto cai com o tempo · Finanças do Visionário · Intermediário",
+        "description": "Usar a tabela do imposto de renda por prazo e comparar o que sobra do ganho em cada data de resgate.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5646,7 +5640,7 @@
         "criteria": [
           {
             "key": "rodada-1",
-            "statement": "Resolver a rodada 1 de Depois da tarifa.",
+            "statement": "Resolver a rodada 1 de O imposto cai com o tempo.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -5654,7 +5648,7 @@
           },
           {
             "key": "rodada-2",
-            "statement": "Resolver a rodada 2 de Depois da tarifa.",
+            "statement": "Resolver a rodada 2 de O imposto cai com o tempo.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -5662,7 +5656,7 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Resolver a rodada 3 de Depois da tarifa.",
+            "statement": "Resolver a rodada 3 de O imposto cai com o tempo.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -5671,7 +5665,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "A reserva da faculdade e a cesta do mês começam em R$ 1.000 cada. A cesta sobe 8%. No fim, a reserva compra exatamente uma cesta. Quanto ela cresceu? Sem custos.",
+        "startingInstructions": "O imposto sobre o ganho de um CDB depende de quanto tempo o dinheiro ficou aplicado. Ligue cada resgate à taxa dele.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -5680,7 +5674,7 @@
           "Que dado sustenta a decisão? Em que condições a recomendação mudaria?"
         ],
         "professionalGuidance": [
-          "Calcular resultado bruto, líquido e real em um modelo explícito e reconhecer suas hipóteses.",
+          "Usar a tabela do imposto de renda por prazo e comparar o que sobra do ganho em cada data de resgate.",
           "Observe como o estudante testa, compara e explica a mudança. Ele pode apontar, falar ou mostrar na tela."
         ],
         "variants": [
@@ -5717,10 +5711,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A reserva da faculdade e a cesta do mês começam em R$ 1.000 cada. A cesta sobe 8%. No fim, a reserva compra exatamente uma cesta. Quanto ela cresceu? Sem custos.",
-                    "hints": [
-                      "Comprar exatamente uma cesta quer dizer que os dois terminam com o mesmo valor."
-                    ],
+                    "prompt": "O imposto sobre o ganho de um CDB depende de quanto tempo o dinheiro ficou aplicado. Ligue cada resgate à taxa dele.",
+                    "hints": ["Passe o tempo para dias. Um mês tem cerca de 30."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -5730,15 +5722,15 @@
                     },
                     "solution": {
                       "mechanic": "fin_visionario",
-                      "accepted": [[3, 4]],
+                      "accepted": [[0, 1, 2]],
                       "reason": -1,
-                      "explanation": "Montagem conferida.",
-                      "lesson": "A cesta foi a R$ 1.080. A reserva também precisa chegar a R$ 1.080. Crescer igual à cesta só mantém o que o dinheiro compra."
+                      "explanation": "As três pistas têm explicação.",
+                      "lesson": "22,5% do ganho · Resgate até o dia 180. 17,5% do ganho · Resgate do dia 361 ao 720. 15% do ganho · Resgate depois do dia 720."
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "Calcular resultado bruto, líquido e real em um modelo explícito e reconhecer suas hipóteses.",
+                  "skillKey": "Usar a tabela do imposto de renda por prazo e comparar o que sobra do ganho em cada data de resgate.",
                   "problemFamilyKey": "olitef-visionario-intermediario-autoral-retorno-real",
                   "purpose": "guided-practice",
                   "domain": "olitef",
@@ -5755,8 +5747,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A reserva da faculdade e a cesta do mês começam em R$ 1.000 cada. A cesta sobe 6%. Pagos R$ 60 de tarifa da corretora, a reserva só empata com a cesta. Quanto ela cresceu antes da tarifa?",
-                    "hints": ["O preço novo da cesta mais a tarifa é o saldo antes do desconto."],
+                    "prompt": "Um CDB rendeu R$ 200. Dedé pensa em duas datas para resgatar. O ganho quase não muda entre elas, mas o imposto muda.",
+                    "hints": ["Calcule o imposto sobre os R$ 200 e veja quanto sobra."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -5766,17 +5758,17 @@
                     },
                     "solution": {
                       "mechanic": "fin_visionario",
-                      "detail": "Com 6%, o saldo iria a R$ 1.060. A tarifa deixaria R$ 1.000, menos que a cesta.",
-                      "prediction": "Não",
-                      "accepted": [[5, 3]],
-                      "reason": 0,
-                      "explanation": "Montagem conferida.",
-                      "lesson": "R$ 1.120 menos R$ 1.060 dá R$ 60. A tarifa é desse mesmo valor. O saldo volta a comprar só uma cesta."
+                      "detail": "Os R$ 2.000 já eram dele. O imposto sai só do que rendeu.",
+                      "prediction": "Não, só sobre os R$ 200",
+                      "accepted": [[1, 0]],
+                      "reason": 2,
+                      "explanation": "Você diferenciou os dois casos.",
+                      "lesson": "Depois de 720 dias, a taxa é 15%. 15% de R$ 400 são R$ 60."
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "Calcular resultado bruto, líquido e real em um modelo explícito e reconhecer suas hipóteses.",
+                  "skillKey": "Usar a tabela do imposto de renda por prazo e comparar o que sobra do ganho em cada data de resgate.",
                   "problemFamilyKey": "olitef-visionario-intermediario-autoral-retorno-real",
                   "purpose": "independent-practice",
                   "domain": "olitef",
@@ -5793,10 +5785,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O dinheiro do estágio de Debinha passou de R$ 500 para R$ 560 antes de uma taxa de R$ 15. A cesta de R$ 500 passou a R$ 545.",
-                    "hints": [
-                      "Comece pelo saldo depois da taxa. Quantas cestas esse dinheiro compra?"
-                    ],
+                    "prompt": "Dedé tem um CDB. No dia 350, o ganho é de R$ 100 e o imposto é de 20%. No dia 370, o ganho é de R$ 106 e o imposto é de 17,5%.",
+                    "hints": ["Tire o imposto do ganho de cada data."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -5809,12 +5799,12 @@
                       "accepted": [[1, 0, 1]],
                       "reason": 1,
                       "explanation": "Você usou evidências para justificar sua decisão.",
-                      "lesson": "Não. A perda é de cerca de 1,83%. R$ 560 menos R$ 25 dá R$ 535. Faltam R$ 10, e 10 dividido por 545 dá cerca de 0,0183."
+                      "lesson": "A LCI, por R$ 5. O CDB deixa R$ 80 depois do imposto. A LCI deixa os R$ 85 inteiros. LCI é um título de banco que financia imóveis."
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "Calcular resultado bruto, líquido e real em um modelo explícito e reconhecer suas hipóteses.",
+                  "skillKey": "Usar a tabela do imposto de renda por prazo e comparar o que sobra do ganho em cada data de resgate.",
                   "problemFamilyKey": "olitef-visionario-intermediario-autoral-retorno-real",
                   "purpose": "independent-practice",
                   "domain": "olitef",
@@ -6338,8 +6328,8 @@
       "key": "olitef-visionario-intermediario-autoral-prova",
       "contentVersion": 3,
       "content": {
-        "title": "Revise a conta · Finanças do Visionário · Intermediário",
-        "description": "Identificar o que se pede, selecionar dados, verificar alternativas e planejar a revisão da prova.",
+        "title": "O gráfico que engana · Finanças do Visionário · Intermediário",
+        "description": "Achar o começo da escala, o período mostrado e a letra pequena antes de acreditar num gráfico.",
         "objectives": [
           {
             "key": "objetivo",
@@ -6350,7 +6340,7 @@
         "criteria": [
           {
             "key": "rodada-1",
-            "statement": "Resolver a rodada 1 de Revise a conta.",
+            "statement": "Resolver a rodada 1 de O gráfico que engana.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -6358,7 +6348,7 @@
           },
           {
             "key": "rodada-2",
-            "statement": "Resolver a rodada 2 de Revise a conta.",
+            "statement": "Resolver a rodada 2 de O gráfico que engana.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -6366,7 +6356,7 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Resolver a rodada 3 de Revise a conta.",
+            "statement": "Resolver a rodada 3 de O gráfico que engana.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -6375,7 +6365,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Na lista do cursinho, o enunciado pede os juros. A resposta anotada foi R$ 2.240, que é o montante. O capital era R$ 2.000.",
+        "startingInstructions": "Debinha guardou três anúncios de investimento. Ligue cada anúncio ao truque que ele usa.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -6384,7 +6374,7 @@
           "Que dado sustenta a decisão? Em que condições a recomendação mudaria?"
         ],
         "professionalGuidance": [
-          "Identificar o que se pede, selecionar dados, verificar alternativas e planejar a revisão da prova.",
+          "Achar o começo da escala, o período mostrado e a letra pequena antes de acreditar num gráfico.",
           "Observe como o estudante testa, compara e explica a mudança. Ele pode apontar, falar ou mostrar na tela."
         ],
         "variants": [
@@ -6421,10 +6411,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na lista do cursinho, o enunciado pede os juros. A resposta anotada foi R$ 2.240, que é o montante. O capital era R$ 2.000.",
-                    "hints": [
-                      "O saldo final inclui o dinheiro que já existia. Subtraia o capital."
-                    ],
+                    "prompt": "Debinha guardou três anúncios de investimento. Ligue cada anúncio ao truque que ele usa.",
+                    "hints": ["Olhe a régua, as datas e a letra pequena."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -6434,15 +6422,15 @@
                     },
                     "solution": {
                       "mechanic": "fin_visionario",
-                      "accepted": [[3, 4]],
+                      "accepted": [[0, 1, 2]],
                       "reason": -1,
-                      "explanation": "Montagem conferida.",
-                      "lesson": "O montante é R$ 2.240, mas a questão pede apenas os R$ 240 de juros."
+                      "explanation": "As três pistas têm explicação.",
+                      "lesson": "Escala cortada · A régua não começa do zero. Período escolhido · Mostra só a parte boa do ano. Anos somados · Junta muito tempo num número só."
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "Identificar o que se pede, selecionar dados, verificar alternativas e planejar a revisão da prova.",
+                  "skillKey": "Achar o começo da escala, o período mostrado e a letra pequena antes de acreditar num gráfico.",
                   "problemFamilyKey": "olitef-visionario-intermediario-autoral-prova",
                   "purpose": "guided-practice",
                   "domain": "olitef",
@@ -6459,10 +6447,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na lista do cursinho, o enunciado pede os juros. A resposta anotada foi R$ 3.360, que é o montante. O capital era R$ 3.000.",
-                    "hints": [
-                      "O saldo final inclui o dinheiro que já existia. Subtraia o capital."
-                    ],
+                    "prompt": "A passagem foi de R$ 5,00 para R$ 5,50. Dois sites desenharam a mesma mudança.",
+                    "hints": ["Meça cada barra a partir do começo da régua."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -6472,17 +6458,17 @@
                     },
                     "solution": {
                       "mechanic": "fin_visionario",
-                      "detail": "R$ 3.360 menos R$ 3.000 dão R$ 360 de juros.",
-                      "prediction": "Sim",
-                      "accepted": [[5, 6]],
-                      "reason": 0,
-                      "explanation": "Montagem conferida.",
-                      "lesson": "Montante é o capital mais os juros. R$ 3.000 mais R$ 360 dá R$ 3.360."
+                      "detail": "Os preços são iguais. Só o começo da régua muda.",
+                      "prediction": "Usam",
+                      "accepted": [[1, 0]],
+                      "reason": 1,
+                      "explanation": "Você diferenciou os dois casos.",
+                      "lesson": "A partir de R$ 90, as barras têm 5 e 10 de altura. Nos preços, são R$ 5 a mais sobre R$ 95."
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "Identificar o que se pede, selecionar dados, verificar alternativas e planejar a revisão da prova.",
+                  "skillKey": "Achar o começo da escala, o período mostrado e a letra pequena antes de acreditar num gráfico.",
                   "problemFamilyKey": "olitef-visionario-intermediario-autoral-prova",
                   "purpose": "independent-practice",
                   "domain": "olitef",
@@ -6499,8 +6485,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A questão pede os juros em reais. No rascunho de Dedé, o capital é R$ 1.200 e o saldo final é R$ 1.296, sem aportes nem saques.",
-                    "hints": ["A questão pede o que foi ganho ou tudo o que ficou no fim?"],
+                    "prompt": "Um gráfico com a régua a partir de R$ 99 mostra a cota de um fundo: janeiro R$ 100, junho R$ 104 e dezembro R$ 102.",
+                    "hints": ["Faça as contas com os preços, e não com a altura das barras."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -6511,14 +6497,14 @@
                     "solution": {
                       "mechanic": "fin_visionario",
                       "accepted": [[1, 1, 0]],
-                      "reason": 1,
+                      "reason": 2,
                       "explanation": "Você usou evidências para justificar sua decisão.",
-                      "lesson": "R$ 72. R$ 1.272 menos R$ 1.200 dá R$ 72. O saldo mudou, mas o pedido continua sendo só o ganho."
+                      "lesson": "Que depois a cota caiu para R$ 102. O anúncio parou no melhor mês. No ano inteiro, a alta foi de 2%."
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "Identificar o que se pede, selecionar dados, verificar alternativas e planejar a revisão da prova.",
+                  "skillKey": "Achar o começo da escala, o período mostrado e a letra pequena antes de acreditar num gráfico.",
                   "problemFamilyKey": "olitef-visionario-intermediario-autoral-prova",
                   "purpose": "independent-practice",
                   "domain": "olitef",
@@ -7036,8 +7022,8 @@
       "key": "olitef-visionario-intermediario-autoral-distincao-03",
       "contentVersion": 3,
       "content": {
-        "title": "O dia do crédito · Finanças do Visionário · Intermediário",
-        "description": "Distinguir funções e condições: Acesso e crédito do rendimento",
+        "title": "Quantas horas custa? · Finanças do Visionário · Intermediário",
+        "description": "Descobrir quanto sobra por hora de trabalho e medir o preço de uma compra em horas.",
         "objectives": [
           {
             "key": "objetivo",
@@ -7048,7 +7034,7 @@
         "criteria": [
           {
             "key": "rodada-1",
-            "statement": "Resolver a rodada 1 de O dia do crédito.",
+            "statement": "Resolver a rodada 1 de Quantas horas custa?.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -7056,7 +7042,7 @@
           },
           {
             "key": "rodada-2",
-            "statement": "Resolver a rodada 2 de O dia do crédito.",
+            "statement": "Resolver a rodada 2 de Quantas horas custa?.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -7064,7 +7050,7 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Resolver a rodada 3 de O dia do crédito.",
+            "statement": "Resolver a rodada 3 de Quantas horas custa?.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -7073,7 +7059,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Um depósito de Debinha na poupança faz aniversário no dia 28. O extrato mostra três informações.",
+        "startingInstructions": "Debinha dá aulas e recebe R$ 25 por hora. Em cada hora, gasta R$ 5 de transporte. Quantas horas ela trabalha para pagar um tênis de R$ 240?",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -7082,7 +7068,7 @@
           "Que dado sustenta a decisão? Em que condições a recomendação mudaria?"
         ],
         "professionalGuidance": [
-          "Distinguir funções e condições: Acesso e crédito do rendimento",
+          "Descobrir quanto sobra por hora de trabalho e medir o preço de uma compra em horas.",
           "Observe como o estudante testa, compara e explica a mudança. Ele pode apontar, falar ou mostrar na tela."
         ],
         "variants": [
@@ -7119,9 +7105,9 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um depósito de Debinha na poupança faz aniversário no dia 28. O extrato mostra três informações.",
+                    "prompt": "Debinha dá aulas e recebe R$ 25 por hora. Em cada hora, gasta R$ 5 de transporte. Quantas horas ela trabalha para pagar um tênis de R$ 240?",
                     "hints": [
-                      "Leia um bilhete de cada vez e pergunte do que ele fala. Depois procure a ficha com essa descrição."
+                      "Primeiro descubra quanto sobra de cada hora. Depois divida o preço."
                     ],
                     "kind": "faisca_game",
                     "config": {
@@ -7132,15 +7118,15 @@
                     },
                     "solution": {
                       "mechanic": "fin_visionario",
-                      "accepted": [[0, 1, 2]],
+                      "accepted": [[1, 4]],
                       "reason": -1,
-                      "explanation": "As três pistas têm explicação.",
-                      "lesson": "Acesso · Saque permitido. Crédito · Juros lançados. Espera · Ciclo em andamento."
+                      "explanation": "Montagem conferida.",
+                      "lesson": "De cada hora, sobram R$ 20. 12 vezes R$ 20 dá R$ 240. O tênis custa 12 horas de trabalho."
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "Distinguir funções e condições: Acesso e crédito do rendimento",
+                  "skillKey": "Descobrir quanto sobra por hora de trabalho e medir o preço de uma compra em horas.",
                   "problemFamilyKey": "olitef-visionario-intermediario-autoral-distincao-03",
                   "purpose": "guided-practice",
                   "domain": "olitef",
@@ -7157,8 +7143,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O saldo de Debinha continua disponível. O que cada comprovante confirma?",
-                    "hints": ["Leia a pergunta de cada linha e confira qual ficha responde a ela."],
+                    "prompt": "Dedé recebe R$ 18 por hora numa lanchonete. Cada hora custa R$ 3 de ônibus e lanche. Quantas horas ele trabalha para pagar um fone de R$ 195?",
+                    "hints": ["Tire o gasto de cada hora antes de dividir o preço."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -7168,17 +7154,17 @@
                     },
                     "solution": {
                       "mechanic": "fin_visionario",
-                      "detail": "Poder sacar é uma coisa. Completar o mês da poupança é outra.",
-                      "prediction": "Não",
-                      "accepted": [[1, 0]],
-                      "reason": 0,
-                      "explanation": "Você diferenciou os dois casos.",
-                      "lesson": "O dinheiro que saiu não completou o ciclo. O outro ficou até o dia 28 e recebe o rendimento."
+                      "detail": "Sobram R$ 15 por hora. Por isso são 13 horas.",
+                      "prediction": "Mais horas",
+                      "accepted": [[1, 4]],
+                      "reason": 2,
+                      "explanation": "Montagem conferida.",
+                      "lesson": "Cada hora livre vale R$ 15. R$ 30 dividido por 15 dá 2 horas."
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "Distinguir funções e condições: Acesso e crédito do rendimento",
+                  "skillKey": "Descobrir quanto sobra por hora de trabalho e medir o preço de uma compra em horas.",
                   "problemFamilyKey": "olitef-visionario-intermediario-autoral-distincao-03",
                   "purpose": "independent-practice",
                   "domain": "olitef",
@@ -7195,10 +7181,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Debinha sacou no dia 27, antes do aniversário do depósito, no dia 28. Nenhum rendimento do ciclo entrou no dia 27.",
-                    "hints": [
-                      "Coloque o saque e o aniversário em ordem. O ciclo já tinha terminado no dia 27?"
-                    ],
+                    "prompt": "Debinha ganha R$ 1.500 por mês por 100 horas de trabalho. Gasta R$ 200 de ônibus e R$ 100 de almoço para trabalhar.",
+                    "hints": ["Tire os gastos do salário. Depois divida pelas 100 horas."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -7209,14 +7193,14 @@
                     "solution": {
                       "mechanic": "fin_visionario",
                       "accepted": [[0, 1, 1]],
-                      "reason": 1,
+                      "reason": 0,
                       "explanation": "Você usou evidências para justificar sua decisão.",
-                      "lesson": "Não. Veio só do que ficou na conta. A parte sacada saiu um dia antes de fechar o ciclo. O rendimento foi calculado sobre o resto."
+                      "lesson": "R$ 14. R$ 1.500 menos R$ 100 dá R$ 1.400. Dividido por 100 horas, são R$ 14 por hora."
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "Distinguir funções e condições: Acesso e crédito do rendimento",
+                  "skillKey": "Descobrir quanto sobra por hora de trabalho e medir o preço de uma compra em horas.",
                   "problemFamilyKey": "olitef-visionario-intermediario-autoral-distincao-03",
                   "purpose": "independent-practice",
                   "domain": "olitef",
@@ -7500,8 +7484,8 @@
       "key": "olitef-visionario-intermediario-autoral-distincao-05",
       "contentVersion": 3,
       "content": {
-        "title": "Quando termina? · Finanças do Visionário · Intermediário",
-        "description": "Distinguir funções e condições: Educa+ e RendA+",
+        "title": "Moto ou aplicativo? · Finanças do Visionário · Intermediário",
+        "description": "Comparar um custo que tem parte fixa com outro que só cobra pelo uso e achar o ponto em que empatam.",
         "objectives": [
           {
             "key": "objetivo",
@@ -7512,7 +7496,7 @@
         "criteria": [
           {
             "key": "rodada-1",
-            "statement": "Resolver a rodada 1 de Quando termina?.",
+            "statement": "Resolver a rodada 1 de Moto ou aplicativo?.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -7520,7 +7504,7 @@
           },
           {
             "key": "rodada-2",
-            "statement": "Resolver a rodada 2 de Quando termina?.",
+            "statement": "Resolver a rodada 2 de Moto ou aplicativo?.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -7528,7 +7512,7 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Resolver a rodada 3 de Quando termina?.",
+            "statement": "Resolver a rodada 3 de Moto ou aplicativo?.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -7537,7 +7521,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Debinha organizou a renda futura da família. Relacione os documentos às fases e aos produtos.",
+        "startingInstructions": "Por mês, a moto custa R$ 320 fixos mais R$ 0,40 por quilômetro. O aplicativo custa R$ 2 por quilômetro. Com quantos quilômetros os dois custam igual?",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -7546,7 +7530,7 @@
           "Que dado sustenta a decisão? Em que condições a recomendação mudaria?"
         ],
         "professionalGuidance": [
-          "Distinguir funções e condições: Educa+ e RendA+",
+          "Comparar um custo que tem parte fixa com outro que só cobra pelo uso e achar o ponto em que empatam.",
           "Observe como o estudante testa, compara e explica a mudança. Ele pode apontar, falar ou mostrar na tela."
         ],
         "variants": [
@@ -7583,9 +7567,9 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Debinha organizou a renda futura da família. Relacione os documentos às fases e aos produtos.",
+                    "prompt": "Por mês, a moto custa R$ 320 fixos mais R$ 0,40 por quilômetro. O aplicativo custa R$ 2 por quilômetro. Com quantos quilômetros os dois custam igual?",
                     "hints": [
-                      "Leia um bilhete de cada vez e pergunte do que ele fala. Depois procure a ficha com essa descrição."
+                      "A cada quilômetro, a moto economiza R$ 1,60. Quantos quilômetros pagam os R$ 320?"
                     ],
                     "kind": "faisca_game",
                     "config": {
@@ -7596,15 +7580,15 @@
                     },
                     "solution": {
                       "mechanic": "fin_visionario",
-                      "accepted": [[0, 1, 2]],
+                      "accepted": [[2, 4]],
                       "reason": -1,
-                      "explanation": "As três pistas têm explicação.",
-                      "lesson": "Educa+ · 5 anos de renda. RendA+ · 20 anos de renda. Acumulação · Antes da renda."
+                      "explanation": "Montagem conferida.",
+                      "lesson": "Com 200 quilômetros, os dois custam R$ 400. Abaixo disso, o aplicativo sai mais barato. Acima, a moto."
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "Distinguir funções e condições: Educa+ e RendA+",
+                  "skillKey": "Comparar um custo que tem parte fixa com outro que só cobra pelo uso e achar o ponto em que empatam.",
                   "problemFamilyKey": "olitef-visionario-intermediario-autoral-distincao-05",
                   "purpose": "guided-practice",
                   "domain": "olitef",
@@ -7621,8 +7605,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "As duas séries de Debinha começam juntas. Relacione a duração ao título.",
-                    "hints": ["Leia a pergunta de cada linha e confira qual ficha responde a ela."],
+                    "prompt": "Outra moto custa R$ 450 fixos mais R$ 0,50 por quilômetro. O aplicativo agora custa R$ 2,30 por quilômetro. Qual é a primeira distância em que a moto custa menos?",
+                    "hints": ["Ache o empate. A moto só custa menos depois dele."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -7632,17 +7616,17 @@
                     },
                     "solution": {
                       "mechanic": "fin_visionario",
-                      "detail": "Dez anos são 120 meses. O Educa+ para no mês 60. O RendA+ vai até o mês 240.",
-                      "prediction": "Só uma",
-                      "accepted": [[0, 1]],
+                      "detail": "Com 100 quilômetros, o aplicativo custa R$ 230 e a moto, R$ 500.",
+                      "prediction": "O aplicativo",
+                      "accepted": [[1, 5]],
                       "reason": 1,
-                      "explanation": "Você diferenciou os dois casos.",
-                      "lesson": "240 menos 36 dá 204. 204 dividido por 12 dá 17. São mais 17 anos de renda."
+                      "explanation": "Montagem conferida.",
+                      "lesson": "A moto custa R$ 450 mais R$ 75, ou R$ 525. O aplicativo custa R$ 345. A diferença é de R$ 180."
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "Distinguir funções e condições: Educa+ e RendA+",
+                  "skillKey": "Comparar um custo que tem parte fixa com outro que só cobra pelo uso e achar o ponto em que empatam.",
                   "problemFamilyKey": "olitef-visionario-intermediario-autoral-distincao-05",
                   "purpose": "independent-practice",
                   "domain": "olitef",
@@ -7659,8 +7643,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Duas séries de renda começaram no mesmo mês. Já saíram 36 pagamentos de cada. O Educa+ prevê 60 e o RendA+, 240.",
-                    "hints": ["Tire os 36 pagamentos já feitos de cada série, separadamente."],
+                    "prompt": "Dedé compara dois planos de bicicleta. O plano A cobra R$ 30 por mês mais R$ 1 por viagem. O plano B cobra R$ 4 por viagem.",
+                    "hints": ["Calcule os dois planos com 5, com 10 e com 20 viagens."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -7670,15 +7654,15 @@
                     },
                     "solution": {
                       "mechanic": "fin_visionario",
-                      "accepted": [[1, 1, 0]],
+                      "accepted": [[1, 0, 1]],
                       "reason": 2,
                       "explanation": "Você usou evidências para justificar sua decisão.",
-                      "lesson": "156. 240 menos 84 dá 156. No Educa+ não falta nenhuma parcela."
+                      "lesson": "12 viagens. R$ 36 dividido por 3 dá 12. Com 12 viagens, os dois planos custam R$ 48."
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "Distinguir funções e condições: Educa+ e RendA+",
+                  "skillKey": "Comparar um custo que tem parte fixa com outro que só cobra pelo uso e achar o ponto em que empatam.",
                   "problemFamilyKey": "olitef-visionario-intermediario-autoral-distincao-05",
                   "purpose": "independent-practice",
                   "domain": "olitef",
@@ -8424,8 +8408,8 @@
       "key": "olitef-visionario-intermediario-autoral-distincao-09",
       "contentVersion": 3,
       "content": {
-        "title": "A garantia vale? · Finanças do Visionário · Intermediário",
-        "description": "Distinguir funções e condições: Cobertura por produto e instituição",
+        "title": "A compra em dólar · Finanças do Visionário · Intermediário",
+        "description": "Passar um preço em dólar para reais, somar o imposto e comparar com o preço no Brasil.",
         "objectives": [
           {
             "key": "objetivo",
@@ -8436,7 +8420,7 @@
         "criteria": [
           {
             "key": "rodada-1",
-            "statement": "Resolver a rodada 1 de A garantia vale?.",
+            "statement": "Resolver a rodada 1 de A compra em dólar.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -8444,7 +8428,7 @@
           },
           {
             "key": "rodada-2",
-            "statement": "Resolver a rodada 2 de A garantia vale?.",
+            "statement": "Resolver a rodada 2 de A compra em dólar.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -8452,7 +8436,7 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Resolver a rodada 3 de A garantia vale?.",
+            "statement": "Resolver a rodada 3 de A compra em dólar.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -8461,7 +8445,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "O aplicativo de Debinha marcou tudo como protegido. Refaça a análise de cada posição.",
+        "startingInstructions": "Debinha tem R$ 230 para um curso de fora. O dólar custa R$ 5,50, e neste exemplo há 3,5% de imposto. Qual é o curso mais caro que cabe?",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -8470,7 +8454,7 @@
           "Que dado sustenta a decisão? Em que condições a recomendação mudaria?"
         ],
         "professionalGuidance": [
-          "Distinguir funções e condições: Cobertura por produto e instituição",
+          "Passar um preço em dólar para reais, somar o imposto e comparar com o preço no Brasil.",
           "Observe como o estudante testa, compara e explica a mudança. Ele pode apontar, falar ou mostrar na tela."
         ],
         "variants": [
@@ -8507,10 +8491,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O aplicativo de Debinha marcou tudo como protegido. Refaça a análise de cada posição.",
-                    "hints": [
-                      "Leia um bilhete de cada vez e pergunte do que ele fala. Depois procure a ficha com essa descrição."
-                    ],
+                    "prompt": "Debinha tem R$ 230 para um curso de fora. O dólar custa R$ 5,50, e neste exemplo há 3,5% de imposto. Qual é o curso mais caro que cabe?",
+                    "hints": ["Multiplique o preço pelo dólar. Depois some 3,5%."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -8520,15 +8502,15 @@
                     },
                     "solution": {
                       "mechanic": "fin_visionario",
-                      "accepted": [[0, 1, 2]],
+                      "accepted": [[2, 4]],
                       "reason": -1,
-                      "explanation": "As três pistas têm explicação.",
-                      "lesson": "Elegível · Depósito coberto no caso. Sem FGC · Participação societária. Investigar · Faltam dados."
+                      "explanation": "Montagem conferida.",
+                      "lesson": "US$ 40 vezes R$ 5,50 dá R$ 220. Com R$ 7,70 de imposto, são R$ 227,70. O de US$ 42 já passaria dos R$ 230."
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "Distinguir funções e condições: Cobertura por produto e instituição",
+                  "skillKey": "Passar um preço em dólar para reais, somar o imposto e comparar com o preço no Brasil.",
                   "problemFamilyKey": "olitef-visionario-intermediario-autoral-distincao-09",
                   "purpose": "guided-practice",
                   "domain": "olitef",
@@ -8545,8 +8527,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Debinha tem R$ 3 mil em cada posição e limite de cobertura de sobra.",
-                    "hints": ["Leia a pergunta de cada linha e confira qual ficha responde a ela."],
+                    "prompt": "O dólar subiu para R$ 6. Dedé tem R$ 220 para um jogo de fora, e o imposto continua em 3,5%. Qual é o jogo mais caro que cabe?",
+                    "hints": ["O imposto é cobrado sobre o valor em reais, depois da conversão."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -8556,17 +8538,17 @@
                     },
                     "solution": {
                       "mechanic": "fin_visionario",
-                      "detail": "O depósito pode ter FGC. A ação é uma parte do banco e não tem.",
-                      "prediction": "Não",
-                      "accepted": [[1, 0]],
-                      "reason": 0,
-                      "explanation": "Você diferenciou os dois casos.",
-                      "lesson": "Ação é uma parte do banco, não um depósito. O FGC cobre só certos depósitos, mesmo num banco associado."
+                      "detail": "Com o dólar a R$ 5,50, seriam R$ 192,50 antes do imposto. A R$ 6, são R$ 210.",
+                      "prediction": "Sobe",
+                      "accepted": [[4, 3]],
+                      "reason": 2,
+                      "explanation": "Montagem conferida.",
+                      "lesson": "R$ 210 mais 3,5% de imposto dão R$ 217,35. A loja do Brasil já mostra o preço final."
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "Distinguir funções e condições: Cobertura por produto e instituição",
+                  "skillKey": "Passar um preço em dólar para reais, somar o imposto e comparar com o preço no Brasil.",
                   "problemFamilyKey": "olitef-visionario-intermediario-autoral-distincao-09",
                   "purpose": "independent-practice",
                   "domain": "olitef",
@@ -8583,8 +8565,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O tio de Debinha tem R$ 15 mil em ações e R$ 45 mil em CDB elegível de banco associado. O teto está livre.",
-                    "hints": ["Separe a parte do negócio do crédito que o banco deve pagar."],
+                    "prompt": "A fatura de Dedé mostra uma compra de US$ 100. O dólar estava a R$ 5,80, com 3,5% de imposto. O total ficou em R$ 600,30.",
+                    "hints": ["Faça a conversão primeiro. Depois calcule o imposto."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -8594,15 +8576,15 @@
                     },
                     "solution": {
                       "mechanic": "fin_visionario",
-                      "accepted": [[1, 1, 0]],
+                      "accepted": [[0, 1, 1]],
                       "reason": 1,
                       "explanation": "Você usou evidências para justificar sua decisão.",
-                      "lesson": "R$ 50 mil. R$ 15 mil mais R$ 45 mil dá R$ 60 mil. O limite global não chega a tanto, então a cobertura para no que resta dele."
+                      "lesson": "R$ 569,25. US$ 100 vezes R$ 5,50 dá R$ 550. 3,5% de R$ 550 são R$ 19,25. O total é a soma dos dois."
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "Distinguir funções e condições: Cobertura por produto e instituição",
+                  "skillKey": "Passar um preço em dólar para reais, somar o imposto e comparar com o preço no Brasil.",
                   "problemFamilyKey": "olitef-visionario-intermediario-autoral-distincao-09",
                   "purpose": "independent-practice",
                   "domain": "olitef",
@@ -9118,8 +9100,8 @@
       "key": "olitef-visionario-intermediario-autoral-distincao-12",
       "contentVersion": 3,
       "content": {
-        "title": "A cota e o repasse · Finanças do Visionário · Intermediário",
-        "description": "Distinguir funções e condições: Preço, distribuição e resultado",
+        "title": "Dividir as contas · Finanças do Visionário · Intermediário",
+        "description": "Dividir um gasto em partes iguais, pela renda ou pelo uso e calcular a parte de cada um.",
         "objectives": [
           {
             "key": "objetivo",
@@ -9130,7 +9112,7 @@
         "criteria": [
           {
             "key": "rodada-1",
-            "statement": "Resolver a rodada 1 de A cota e o repasse.",
+            "statement": "Resolver a rodada 1 de Dividir as contas.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -9138,7 +9120,7 @@
           },
           {
             "key": "rodada-2",
-            "statement": "Resolver a rodada 2 de A cota e o repasse.",
+            "statement": "Resolver a rodada 2 de Dividir as contas.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -9146,7 +9128,7 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Resolver a rodada 3 de A cota e o repasse.",
+            "statement": "Resolver a rodada 3 de Dividir as contas.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -9155,7 +9137,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Uma cota do seu primeiro fundo imobiliário custou R$ 200 e foi vendida por R$ 170. Mesmo com a distribuição, houve perda de R$ 10. Sem custos. De quanto foi a distribuição?",
+        "startingInstructions": "Debinha, Dedé e um colega vão dividir um aluguel de R$ 1.500. Ligue cada combinado ao jeito de dividir.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -9164,7 +9146,7 @@
           "Que dado sustenta a decisão? Em que condições a recomendação mudaria?"
         ],
         "professionalGuidance": [
-          "Distinguir funções e condições: Preço, distribuição e resultado",
+          "Dividir um gasto em partes iguais, pela renda ou pelo uso e calcular a parte de cada um.",
           "Observe como o estudante testa, compara e explica a mudança. Ele pode apontar, falar ou mostrar na tela."
         ],
         "variants": [
@@ -9201,8 +9183,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma cota do seu primeiro fundo imobiliário custou R$ 200 e foi vendida por R$ 170. Mesmo com a distribuição, houve perda de R$ 10. Sem custos. De quanto foi a distribuição?",
-                    "hints": ["A compra menos a perda é tudo o que entrou. Tire dele a venda."],
+                    "prompt": "Debinha, Dedé e um colega vão dividir um aluguel de R$ 1.500. Ligue cada combinado ao jeito de dividir.",
+                    "hints": [
+                      "Descubra o que cada combinado usa para dividir: pessoas, salário ou espaço."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -9212,15 +9196,15 @@
                     },
                     "solution": {
                       "mechanic": "fin_visionario",
-                      "accepted": [[2, 4]],
+                      "accepted": [[0, 1, 2]],
                       "reason": -1,
-                      "explanation": "Montagem conferida.",
-                      "lesson": "A venda perdeu R$ 30. A perda final foi de R$ 10, então a distribuição cobriu R$ 20."
+                      "explanation": "As três pistas têm explicação.",
+                      "lesson": "Partes iguais · Todos pagam o mesmo valor. Pela renda · Quem ganha mais paga mais. Pelo espaço · Quem ocupa mais paga mais."
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "Distinguir funções e condições: Preço, distribuição e resultado",
+                  "skillKey": "Dividir um gasto em partes iguais, pela renda ou pelo uso e calcular a parte de cada um.",
                   "problemFamilyKey": "olitef-visionario-intermediario-autoral-distincao-12",
                   "purpose": "guided-practice",
                   "domain": "olitef",
@@ -9237,10 +9221,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Outra cota do fundo custou R$ 400 e pagou R$ 45 de distribuição. No fim, o ganho foi de R$ 15. Sem custos. Por quanto ela foi vendida?",
-                    "hints": [
-                      "A compra mais o ganho é tudo o que entrou. Tire dele a distribuição."
-                    ],
+                    "prompt": "Debinha ganha R$ 2.000 e Dedé ganha R$ 3.000. Eles vão dividir um aluguel de R$ 1.500 pela renda.",
+                    "hints": ["Some as duas rendas e veja que parte é de cada um."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -9250,17 +9232,17 @@
                     },
                     "solution": {
                       "mechanic": "fin_visionario",
-                      "detail": "A distribuição de R$ 45 é maior que a queda de R$ 30.",
-                      "prediction": "Sim",
-                      "accepted": [[2, 9]],
-                      "reason": 0,
-                      "explanation": "Montagem conferida.",
-                      "lesson": "R$ 415 menos R$ 400 dá R$ 15 de ganho. A tarifa é maior, e R$ 20 menos R$ 15 dá R$ 5."
+                      "detail": "R$ 600 são 30% de R$ 2.000. R$ 900 são 30% de R$ 3.000.",
+                      "prediction": "Gastam",
+                      "accepted": [[1, 0]],
+                      "reason": 2,
+                      "explanation": "Você diferenciou os dois casos.",
+                      "lesson": "As duas rendas somam R$ 7.500, e R$ 4.500 são 60% disso. 60% de R$ 1.500 são R$ 900."
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "Distinguir funções e condições: Preço, distribuição e resultado",
+                  "skillKey": "Dividir um gasto em partes iguais, pela renda ou pelo uso e calcular a parte de cada um.",
                   "problemFamilyKey": "olitef-visionario-intermediario-autoral-distincao-12",
                   "purpose": "independent-practice",
                   "domain": "olitef",
@@ -9277,10 +9259,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dedé comprou uma cota de fundo por R$ 120 e vendeu por R$ 110. Ela pagou R$ 14 de rendimentos, sem custos.",
-                    "hints": [
-                      "Calcule a queda da cota em reais e compare com o rendimento recebido."
-                    ],
+                    "prompt": "A conta de luz veio em R$ 180. Debinha ficou 30 dias em casa e Dedé, só 15. Eles combinam dividir pelos dias.",
+                    "hints": ["Some os dias dos dois e veja quanto custa cada dia."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -9290,15 +9270,15 @@
                     },
                     "solution": {
                       "mechanic": "fin_visionario",
-                      "accepted": [[0, 1, 1]],
-                      "reason": 1,
+                      "accepted": [[1, 0, 1]],
+                      "reason": 0,
                       "explanation": "Você usou evidências para justificar sua decisão.",
-                      "lesson": "Zero. R$ 110 mais R$ 10 dá R$ 120, o mesmo valor da compra. O rendimento cobriu a queda."
+                      "lesson": "R$ 36. São 75 dias. R$ 180 dividido por 75 dá R$ 2,40 por dia. 15 vezes R$ 2,40 dá R$ 36."
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "Distinguir funções e condições: Preço, distribuição e resultado",
+                  "skillKey": "Dividir um gasto em partes iguais, pela renda ou pelo uso e calcular a parte de cada um.",
                   "problemFamilyKey": "olitef-visionario-intermediario-autoral-distincao-12",
                   "purpose": "independent-practice",
                   "domain": "olitef",
@@ -9584,8 +9564,8 @@
       "key": "olitef-visionario-intermediario-regra-fgc",
       "contentVersion": 3,
       "content": {
-        "title": "Dois tetos do FGC · Finanças do Visionário · Intermediário",
-        "description": "Aplicar o teto ordinário ao conglomerado e distinguir esse teto da janela global de cobertura.",
+        "title": "Conta em degraus · Finanças do Visionário · Intermediário",
+        "description": "Calcular uma conta que muda de preço por faixa de consumo.",
         "objectives": [
           {
             "key": "objetivo",
@@ -9596,7 +9576,7 @@
         "criteria": [
           {
             "key": "rodada-1",
-            "statement": "Resolver a rodada 1 de Dois tetos do FGC.",
+            "statement": "Resolver a rodada 1 de Conta em degraus.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -9604,7 +9584,7 @@
           },
           {
             "key": "rodada-2",
-            "statement": "Resolver a rodada 2 de Dois tetos do FGC.",
+            "statement": "Resolver a rodada 2 de Conta em degraus.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -9612,7 +9592,7 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Resolver a rodada 3 de Dois tetos do FGC.",
+            "statement": "Resolver a rodada 3 de Conta em degraus.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -9621,7 +9601,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Seu tio tem um CDB de R$ 180 mil e um RDB no mesmo grupo de bancos, os dois elegíveis. O teto é de R$ 250 mil por pessoa e grupo, e o limite global está livre. Ficaram R$ 20 mil sem garantia. De quanto é o RDB?",
+        "startingInstructions": "Cada mil litros de água custam R$ 4 até o consumo de 10 mil, R$ 6 dos 10 aos 20 mil e R$ 10 no que passa disso. Ligue cada casa à conta.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -9630,7 +9610,7 @@
           "Que dado sustenta a decisão? Em que condições a recomendação mudaria?"
         ],
         "professionalGuidance": [
-          "Aplicar o teto ordinário ao conglomerado e distinguir esse teto da janela global de cobertura.",
+          "Calcular uma conta que muda de preço por faixa de consumo.",
           "Observe como o estudante testa, compara e explica a mudança. Ele pode apontar, falar ou mostrar na tela."
         ],
         "variants": [
@@ -9667,10 +9647,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Seu tio tem um CDB de R$ 180 mil e um RDB no mesmo grupo de bancos, os dois elegíveis. O teto é de R$ 250 mil por pessoa e grupo, e o limite global está livre. Ficaram R$ 20 mil sem garantia. De quanto é o RDB?",
-                    "hints": [
-                      "O teto do grupo mais a parte sem garantia é a soma dos dois créditos."
-                    ],
+                    "prompt": "Cada mil litros de água custam R$ 4 até o consumo de 10 mil, R$ 6 dos 10 aos 20 mil e R$ 10 no que passa disso. Ligue cada casa à conta.",
+                    "hints": ["Encha a primeira faixa. Só o que passa vai para a faixa seguinte."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -9680,15 +9658,15 @@
                     },
                     "solution": {
                       "mechanic": "fin_visionario",
-                      "accepted": [[3, 2]],
+                      "accepted": [[0, 1, 2]],
                       "reason": -1,
-                      "explanation": "Montagem conferida.",
-                      "lesson": "R$ 250 mil mais R$ 20 mil dá R$ 270 mil. Tirando os R$ 180 mil do CDB, o RDB tem R$ 90 mil."
+                      "explanation": "As três pistas têm explicação.",
+                      "lesson": "Conta de R$ 40 · Usa só a primeira faixa. Conta de R$ 70 · Chega à segunda faixa. Conta de R$ 120 · Chega à terceira faixa."
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "Aplicar o teto ordinário ao conglomerado e distinguir esse teto da janela global de cobertura.",
+                  "skillKey": "Calcular uma conta que muda de preço por faixa de consumo.",
                   "problemFamilyKey": "olitef-visionario-intermediario-regra-fgc",
                   "purpose": "guided-practice",
                   "domain": "olitef",
@@ -9705,8 +9683,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Sua tia tem um RDB de R$ 120 mil e um CDB no mesmo grupo de bancos, os dois elegíveis. O teto é de R$ 250 mil por grupo, mas só restam R$ 200 mil no limite global. Ficaram R$ 70 mil sem garantia. De quanto é o CDB?",
-                    "hints": ["Vale o menor dos dois limites. Some a ele a parte sem garantia."],
+                    "prompt": "Outra casa gastou 12 mil litros. Cada mil litros custam R$ 4 até o consumo de 10 mil e R$ 6 no que passa.",
+                    "hints": ["Separe os 12 mil litros em dois pedaços: 10 e 2."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -9716,17 +9694,17 @@
                     },
                     "solution": {
                       "mechanic": "fin_visionario",
-                      "detail": "Restam R$ 200 mil no limite global. É menos que o teto de R$ 250 mil do grupo.",
-                      "prediction": "Sim",
-                      "accepted": [[2, 3]],
-                      "reason": 2,
-                      "explanation": "Montagem conferida.",
-                      "lesson": "R$ 270 mil menos R$ 250 mil dá R$ 20 mil. Vale sempre o menor dos dois limites."
+                      "detail": "Os primeiros 10 mil litros continuam a R$ 4 cada mil. Só o resto fica mais caro.",
+                      "prediction": "Não aumenta",
+                      "accepted": [[0, 1]],
+                      "reason": 1,
+                      "explanation": "Você diferenciou os dois casos.",
+                      "lesson": "Os 2 mil litros a mais caem na faixa de R$ 6. 2 vezes R$ 6 dá R$ 12."
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "Aplicar o teto ordinário ao conglomerado e distinguir esse teto da janela global de cobertura.",
+                  "skillKey": "Calcular uma conta que muda de preço por faixa de consumo.",
                   "problemFamilyKey": "olitef-visionario-intermediario-regra-fgc",
                   "purpose": "independent-practice",
                   "domain": "olitef",
@@ -9743,10 +9721,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O tio de Debinha tem CDB de R$ 170 mil e RDB de R$ 110 mil, elegíveis, no mesmo grupo de bancos. Teto de R$ 250 mil e limite global livre.",
-                    "hints": [
-                      "Há dois produtos. Conte quantos grupos de bancos aparecem antes de aplicar o teto."
-                    ],
+                    "prompt": "A conta de luz cobra R$ 0,80 por kWh até 100 e R$ 1 no que passa. O kWh mede a energia gasta. A casa de Debinha gastou 150 kWh.",
+                    "hints": ["Calcule os primeiros 100. Depois some os 50 que passaram."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -9759,12 +9735,12 @@
                       "accepted": [[1, 1, 0]],
                       "reason": 2,
                       "explanation": "Você usou evidências para justificar sua decisão.",
-                      "lesson": "R$ 60 mil. R$ 170 mil mais R$ 110 mil dá R$ 280 mil. R$ 280 mil menos R$ 220 mil dá R$ 60 mil."
+                      "lesson": "R$ 58. 90 vezes R$ 0,80 dá R$ 72. R$ 130 menos R$ 72 dá R$ 58. Saíram 50 da faixa cara e 10 da faixa barata."
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "Aplicar o teto ordinário ao conglomerado e distinguir esse teto da janela global de cobertura.",
+                  "skillKey": "Calcular uma conta que muda de preço por faixa de consumo.",
                   "problemFamilyKey": "olitef-visionario-intermediario-regra-fgc",
                   "purpose": "independent-practice",
                   "domain": "olitef",
@@ -9818,8 +9794,8 @@
       "key": "olitef-visionario-intermediario-experiencia-orcamento",
       "contentVersion": 3,
       "content": {
-        "title": "Uma meta com data · Finanças do Visionário · Intermediário",
-        "description": "Uma peça usada sai do disponível; a mesma peça não pode financiar dois destinos.",
+        "title": "Estágio, aprendiz ou CLT? · Finanças do Visionário · Intermediário",
+        "description": "Diferenciar estágio, contrato de aprendiz e emprego com carteira e comparar o que cada um paga.",
         "objectives": [
           {
             "key": "objetivo",
@@ -9830,7 +9806,7 @@
         "criteria": [
           {
             "key": "rodada-1",
-            "statement": "Resolver a rodada 1 de Uma meta com data.",
+            "statement": "Resolver a rodada 1 de Estágio, aprendiz ou CLT?.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -9838,7 +9814,7 @@
           },
           {
             "key": "rodada-2",
-            "statement": "Resolver a rodada 2 de Uma meta com data.",
+            "statement": "Resolver a rodada 2 de Estágio, aprendiz ou CLT?.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -9846,7 +9822,7 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Resolver a rodada 3 de Uma meta com data.",
+            "statement": "Resolver a rodada 3 de Estágio, aprendiz ou CLT?.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -9855,7 +9831,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "O grupo da formatura já tem R$ 400. A meta é R$ 2.400 em 8 meses, sem rendimento.",
+        "startingInstructions": "Debinha achou três vagas com contratos diferentes. Ligue cada anúncio ao tipo de contrato.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -9864,7 +9840,7 @@
           "Que dado sustenta a decisão? Em que condições a recomendação mudaria?"
         ],
         "professionalGuidance": [
-          "Uma peça usada sai do disponível; a mesma peça não pode financiar dois destinos.",
+          "Diferenciar estágio, contrato de aprendiz e emprego com carteira e comparar o que cada um paga.",
           "Observe como o estudante testa, compara e explica a mudança. Ele pode apontar, falar ou mostrar na tela."
         ],
         "variants": [
@@ -9901,10 +9877,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O grupo da formatura já tem R$ 400. A meta é R$ 2.400 em 8 meses, sem rendimento.",
-                    "hints": [
-                      "Retire o valor já guardado da meta. Divida a diferença pelo prazo. Se sobrar fração de centavo, arredonde para cima."
-                    ],
+                    "prompt": "Debinha achou três vagas com contratos diferentes. Ligue cada anúncio ao tipo de contrato.",
+                    "hints": ["Veja se há carteira assinada e se um curso faz parte da vaga."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -9914,15 +9888,15 @@
                     },
                     "solution": {
                       "mechanic": "fin_visionario",
-                      "accepted": [[8, 6]],
+                      "accepted": [[0, 1, 2]],
                       "reason": -1,
-                      "explanation": "Montagem conferida.",
-                      "lesson": "Faltavam R$ 2.000. Em oito meses, guardar R$ 250 por mês completa o projeto."
+                      "explanation": "As três pistas têm explicação.",
+                      "lesson": "Estágio · Faz parte dos estudos e não é emprego. Aprendiz · Emprego que vem junto com um curso. CLT · Emprego comum, com carteira assinada."
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "Uma peça usada sai do disponível; a mesma peça não pode financiar dois destinos.",
+                  "skillKey": "Diferenciar estágio, contrato de aprendiz e emprego com carteira e comparar o que cada um paga.",
                   "problemFamilyKey": "olitef-visionario-intermediario-experiencia-orcamento",
                   "purpose": "guided-practice",
                   "domain": "olitef",
@@ -9939,10 +9913,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O grupo da formatura já tem R$ 400. A nova meta é R$ 3.600 em 10 meses, sem rendimento.",
-                    "hints": [
-                      "Retire o valor já guardado da meta. Divida a diferença pelo prazo. Se sobrar fração de centavo, arredonde para cima."
-                    ],
+                    "prompt": "Dedé tem duas propostas de R$ 1.000 por mês, uma de estágio e outra de aprendiz.",
+                    "hints": ["Pergunte em qual das duas existe carteira assinada."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -9952,17 +9924,17 @@
                     },
                     "solution": {
                       "mechanic": "fin_visionario",
-                      "detail": "Dez meses de R$ 250 dão R$ 2.500. Com os R$ 400 guardados, chega só a R$ 2.900.",
-                      "prediction": "Não",
-                      "accepted": [[10, 10]],
+                      "detail": "O FGTS sai do caixa da empresa. O salário não diminui por causa dele.",
+                      "prediction": "A empresa paga por fora",
+                      "accepted": [[1, 0]],
                       "reason": 0,
-                      "explanation": "Montagem conferida.",
-                      "lesson": "R$ 3.600 menos R$ 600 dá R$ 3.000. R$ 3.000 dividido por 10 dá R$ 300."
+                      "explanation": "Você diferenciou os dois casos.",
+                      "lesson": "8% de R$ 1.800 são R$ 144. No contrato de aprendiz, seriam 2%."
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "Uma peça usada sai do disponível; a mesma peça não pode financiar dois destinos.",
+                  "skillKey": "Diferenciar estágio, contrato de aprendiz e emprego com carteira e comparar o que cada um paga.",
                   "problemFamilyKey": "olitef-visionario-intermediario-experiencia-orcamento",
                   "purpose": "independent-practice",
                   "domain": "olitef",
@@ -9979,10 +9951,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dedé tem R$ 500 para uma meta de R$ 2.300, em doze meses, para o intercâmbio. Não há juros.",
-                    "hints": [
-                      "A meta inclui os R$ 500 que Dedé já tem. Quanto ainda falta formar?"
-                    ],
+                    "prompt": "Dedé compara duas vagas de 6 horas por dia. O estágio paga bolsa de R$ 1.100. A CLT paga R$ 1.200, com INSS de R$ 90 e FGTS de R$ 96.",
+                    "hints": ["Calcule o que cai na conta em cada vaga."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -9995,12 +9965,12 @@
                       "accepted": [[1, 0, 1]],
                       "reason": 1,
                       "explanation": "Você usou evidências para justificar sua decisão.",
-                      "lesson": "R$ 163,64. 11 vezes R$ 163,63 dá R$ 1.799,93, e faltam 7 centavos. Com um centavo a mais em cada mês, a soma passa de R$ 1.800."
+                      "lesson": "R$ 1.152. 12 vezes R$ 96 dá R$ 1.152. O dinheiro é de Dedé, mas há regras para sacar."
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "Uma peça usada sai do disponível; a mesma peça não pode financiar dois destinos.",
+                  "skillKey": "Diferenciar estágio, contrato de aprendiz e emprego com carteira e comparar o que cada um paga.",
                   "problemFamilyKey": "olitef-visionario-intermediario-experiencia-orcamento",
                   "purpose": "independent-practice",
                   "domain": "olitef",
@@ -10054,8 +10024,8 @@
       "key": "olitef-visionario-intermediario-experiencia-juros",
       "contentVersion": 3,
       "content": {
-        "title": "A base de cada mês · Finanças do Visionário · Intermediário",
-        "description": "A base do segundo período distingue simples e composto.",
+        "title": "Reta ou curva? · Finanças do Visionário · Intermediário",
+        "description": "Reconhecer no gráfico quando o dinheiro cresce somando sempre o mesmo valor e quando cresce multiplicando.",
         "objectives": [
           {
             "key": "objetivo",
@@ -10066,7 +10036,7 @@
         "criteria": [
           {
             "key": "rodada-1",
-            "statement": "Resolver a rodada 1 de A base de cada mês.",
+            "statement": "Resolver a rodada 1 de Reta ou curva?.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -10074,7 +10044,7 @@
           },
           {
             "key": "rodada-2",
-            "statement": "Resolver a rodada 2 de A base de cada mês.",
+            "statement": "Resolver a rodada 2 de Reta ou curva?.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -10082,7 +10052,7 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Resolver a rodada 3 de A base de cada mês.",
+            "statement": "Resolver a rodada 3 de Reta ou curva?.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -10091,7 +10061,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "R$ 2.000 do primeiro salário rendem 1% ao mês, com juros compostos. Sem novos depósitos. Em quantos meses os juros passam de R$ 120 pela primeira vez?",
+        "startingInstructions": "Três contas começam com R$ 1.000. Ligue cada lista de saldos ao desenho que ela forma.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -10100,7 +10070,7 @@
           "Que dado sustenta a decisão? Em que condições a recomendação mudaria?"
         ],
         "professionalGuidance": [
-          "A base do segundo período distingue simples e composto.",
+          "Reconhecer no gráfico quando o dinheiro cresce somando sempre o mesmo valor e quando cresce multiplicando.",
           "Observe como o estudante testa, compara e explica a mudança. Ele pode apontar, falar ou mostrar na tela."
         ],
         "variants": [
@@ -10137,10 +10107,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "R$ 2.000 do primeiro salário rendem 1% ao mês, com juros compostos. Sem novos depósitos. Em quantos meses os juros passam de R$ 120 pela primeira vez?",
-                    "hints": [
-                      "Avance um mês por vez. A cada virada, o saldo anterior passa a ser a base."
-                    ],
+                    "prompt": "Três contas começam com R$ 1.000. Ligue cada lista de saldos ao desenho que ela forma.",
+                    "hints": ["Veja a diferença entre um mês e o seguinte."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -10150,15 +10118,15 @@
                     },
                     "solution": {
                       "mechanic": "fin_visionario",
-                      "accepted": [[2, 6]],
+                      "accepted": [[0, 1, 2]],
                       "reason": -1,
-                      "explanation": "Montagem conferida.",
-                      "lesson": "No mês 5, os juros somam R$ 102,02. No mês 6, chegam a R$ 123,04 e passam de R$ 120."
+                      "explanation": "As três pistas têm explicação.",
+                      "lesson": "Reta que sobe · Soma o mesmo valor todo mês. Curva que sobe · Multiplica o saldo todo mês. Linha deitada · O saldo não muda."
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "A base do segundo período distingue simples e composto.",
+                  "skillKey": "Reconhecer no gráfico quando o dinheiro cresce somando sempre o mesmo valor e quando cresce multiplicando.",
                   "problemFamilyKey": "olitef-visionario-intermediario-experiencia-juros",
                   "purpose": "guided-practice",
                   "domain": "olitef",
@@ -10175,10 +10143,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "R$ 3.000 do primeiro salário viraram R$ 3.514,98 em 8 meses, com juros compostos. Sem novos depósitos. Que taxa mensal faz isso?",
-                    "hints": [
-                      "Teste uma taxa e olhe o saldo do último mês. Suba ou desça a taxa até chegar nele."
-                    ],
+                    "prompt": "Duas dívidas de R$ 1.000 crescem 10% ao mês. Numa, os juros saem sempre dos R$ 1.000. Na outra, saem do saldo do mês.",
+                    "hints": ["Calcule os três primeiros meses das duas dívidas."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -10188,17 +10154,17 @@
                     },
                     "solution": {
                       "mechanic": "fin_visionario",
-                      "detail": "O saldo aumenta todo mês. Então a mesma taxa rende mais a cada mês.",
-                      "prediction": "Cresce",
-                      "accepted": [[4, 8]],
-                      "reason": 2,
-                      "explanation": "Montagem conferida.",
-                      "lesson": "2% de R$ 3.000 são R$ 60. No segundo mês, a taxa vale sobre R$ 3.060, com os juros já dentro."
+                      "detail": "As duas sobem R$ 100. Elas só se separam a partir do segundo mês.",
+                      "prediction": "Crescem",
+                      "accepted": [[1, 0]],
+                      "reason": 1,
+                      "explanation": "Você diferenciou os dois casos.",
+                      "lesson": "R$ 1.000 vezes 1,1, dez vezes seguidas, dá cerca de R$ 2.594. A cada mês, a curva se afasta mais da reta."
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "A base do segundo período distingue simples e composto.",
+                  "skillKey": "Reconhecer no gráfico quando o dinheiro cresce somando sempre o mesmo valor e quando cresce multiplicando.",
                   "problemFamilyKey": "olitef-visionario-intermediario-experiencia-juros",
                   "purpose": "independent-practice",
                   "domain": "olitef",
@@ -10215,10 +10181,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "R$ 2.000 rendem 2% ao mês por três meses, a juros compostos, sem depósitos nem saques.",
-                    "hints": [
-                      "Compare o primeiro e o segundo mês. Multiplicar o primeiro juro por três respeita a base que muda?"
-                    ],
+                    "prompt": "Um gráfico mostra o saldo de uma conta em quatro meses: R$ 200, R$ 220, R$ 242 e R$ 266,20.",
+                    "hints": ["Divida cada saldo pelo anterior."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -10228,15 +10192,15 @@
                     },
                     "solution": {
                       "mechanic": "fin_visionario",
-                      "accepted": [[0, 1, 1]],
+                      "accepted": [[1, 0, 1]],
                       "reason": 0,
                       "explanation": "Você usou evidências para justificar sua decisão.",
-                      "lesson": "Cerca de R$ 2,42. 3 vezes R$ 40 dá R$ 120, e o saldo simples fica em R$ 2.120. O composto chega a cerca de R$ 2.122,42. Essa diferença são os juros sobre juros."
+                      "lesson": "R$ 292,82. R$ 266,20 vezes 1,1 dá R$ 292,82. O que se repete é a multiplicação, e não a soma."
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "A base do segundo período distingue simples e composto.",
+                  "skillKey": "Reconhecer no gráfico quando o dinheiro cresce somando sempre o mesmo valor e quando cresce multiplicando.",
                   "problemFamilyKey": "olitef-visionario-intermediario-experiencia-juros",
                   "purpose": "independent-practice",
                   "domain": "olitef",
@@ -10288,8 +10252,8 @@
       "key": "olitef-visionario-intermediario-experiencia-cesta",
       "contentVersion": 3,
       "content": {
-        "title": "Quanto ganhei de fato? · Finanças do Visionário · Intermediário",
-        "description": "Crescimento nominal precisa ser comparado à mudança de preços.",
+        "title": "A fatura do cartão · Finanças do Visionário · Intermediário",
+        "description": "Prever o que acontece quando a fatura do cartão não é paga inteira e comparar os juros das saídas.",
         "objectives": [
           {
             "key": "objetivo",
@@ -10300,7 +10264,7 @@
         "criteria": [
           {
             "key": "rodada-1",
-            "statement": "Resolver a rodada 1 de Quanto ganhei de fato?.",
+            "statement": "Resolver a rodada 1 de A fatura do cartão.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -10308,7 +10272,7 @@
           },
           {
             "key": "rodada-2",
-            "statement": "Resolver a rodada 2 de Quanto ganhei de fato?.",
+            "statement": "Resolver a rodada 2 de A fatura do cartão.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -10316,7 +10280,7 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Resolver a rodada 3 de Quanto ganhei de fato?.",
+            "statement": "Resolver a rodada 3 de A fatura do cartão.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -10325,7 +10289,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Você guarda a reserva da faculdade. O saldo cresce 1% ao mês por 6 meses e, no fim, compra cerca de 3% a mais que no começo. De quanto é a inflação mensal? Taxas compostas, sem custos.",
+        "startingInstructions": "A fatura de Dedé veio em R$ 800. Ligue cada resultado à escolha que ele fez.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -10334,7 +10298,7 @@
           "Que dado sustenta a decisão? Em que condições a recomendação mudaria?"
         ],
         "professionalGuidance": [
-          "Crescimento nominal precisa ser comparado à mudança de preços.",
+          "Prever o que acontece quando a fatura do cartão não é paga inteira e comparar os juros das saídas.",
           "Observe como o estudante testa, compara e explica a mudança. Ele pode apontar, falar ou mostrar na tela."
         ],
         "variants": [
@@ -10371,10 +10335,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Você guarda a reserva da faculdade. O saldo cresce 1% ao mês por 6 meses e, no fim, compra cerca de 3% a mais que no começo. De quanto é a inflação mensal? Taxas compostas, sem custos.",
-                    "hints": [
-                      "Quanto maior a inflação, menor o ganho real. Teste valores abaixo de 1%."
-                    ],
+                    "prompt": "A fatura de Dedé veio em R$ 800. Ligue cada resultado à escolha que ele fez.",
+                    "hints": ["Veja quanto sai agora e quanto fica para depois."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -10384,15 +10346,15 @@
                     },
                     "solution": {
                       "mechanic": "fin_visionario",
-                      "accepted": [[6, 2]],
+                      "accepted": [[0, 1, 2]],
                       "reason": -1,
-                      "explanation": "Montagem conferida.",
-                      "lesson": "Em seis meses, um saldo de R$ 100 vai a R$ 106,15. Com 0,5% ao mês, os preços vão de R$ 100 a R$ 103,04. A diferença deixa cerca de 3% a mais de compra."
+                      "explanation": "As três pistas têm explicação.",
+                      "lesson": "Pagar tudo · Não sobra dívida. Pagar o mínimo · O resto vai para o rotativo. Parcelar a fatura · A dívida vira parcelas iguais."
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "Crescimento nominal precisa ser comparado à mudança de preços.",
+                  "skillKey": "Prever o que acontece quando a fatura do cartão não é paga inteira e comparar os juros das saídas.",
                   "problemFamilyKey": "olitef-visionario-intermediario-experiencia-cesta",
                   "purpose": "guided-practice",
                   "domain": "olitef",
@@ -10409,8 +10371,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na reserva da faculdade, o saldo cresce 1,5% ao mês e os preços, 0,75% ao mês. Em quantos meses o ganho real passa de 6,5% pela primeira vez? Taxas compostas, sem custos.",
-                    "hints": ["Avance um mês por vez e olhe só o ganho real."],
+                    "prompt": "Faltaram R$ 600 para pagar a fatura. O rotativo cobra 14% ao mês. O banco oferece um empréstimo a 3% ao mês.",
+                    "hints": ["Calcule os juros do primeiro mês nas duas saídas."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -10420,17 +10382,17 @@
                     },
                     "solution": {
                       "mechanic": "fin_visionario",
-                      "detail": "Com altas iguais, o saldo compra a mesma cesta do começo.",
-                      "prediction": "Zero",
-                      "accepted": [[9, 3]],
+                      "detail": "A troca baixa os juros de R$ 84 para R$ 18 no primeiro mês. A dívida de R$ 600 continua, só que mais barata.",
+                      "prediction": "Pode, com juros menores",
+                      "accepted": [[0, 1]],
                       "reason": 1,
-                      "explanation": "Montagem conferida.",
-                      "lesson": "O resultado mostra quantas cestas o saldo compra no fim. O que passa de 1 é o ganho real. Subtrair as taxas dá só um valor aproximado."
+                      "explanation": "Você diferenciou os dois casos.",
+                      "lesson": "Os juros param em R$ 600, o valor da dívida original. R$ 600 de dívida mais R$ 600 de juros são R$ 1.200."
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "Crescimento nominal precisa ser comparado à mudança de preços.",
+                  "skillKey": "Prever o que acontece quando a fatura do cartão não é paga inteira e comparar os juros das saídas.",
                   "problemFamilyKey": "olitef-visionario-intermediario-experiencia-cesta",
                   "purpose": "independent-practice",
                   "domain": "olitef",
@@ -10447,10 +10409,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A aplicação de Debinha sobe 8% e os preços sobem 3% no mesmo período, sem taxas nem impostos.",
-                    "hints": [
-                      "Quanto da cesta de hoje o novo saldo compra? A diferença entre as taxas é exata ou aproximada?"
-                    ],
+                    "prompt": "Debinha pagou R$ 200 de uma fatura de R$ 500 e parou de usar o cartão. O resto ficou no rotativo a 15% ao mês, sem outras taxas.",
+                    "hints": ["Descubra quanto faltou pagar. Os juros caem sobre essa parte."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -10460,15 +10420,15 @@
                     },
                     "solution": {
                       "mechanic": "fin_visionario",
-                      "accepted": [[0, 1, 1]],
+                      "accepted": [[1, 0, 1]],
                       "reason": 2,
                       "explanation": "Você usou evidências para justificar sua decisão.",
-                      "lesson": "Cai cerca de 1,82%. 1,08 dividido por 1,10 dá cerca de 0,9818. O que falta para 1 é a perda."
+                      "lesson": "R$ 115. Faltariam R$ 100. 15% de R$ 100 são R$ 15. Por isso, a fatura viria em R$ 115."
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "Crescimento nominal precisa ser comparado à mudança de preços.",
+                  "skillKey": "Prever o que acontece quando a fatura do cartão não é paga inteira e comparar os juros das saídas.",
                   "problemFamilyKey": "olitef-visionario-intermediario-experiencia-cesta",
                   "purpose": "independent-practice",
                   "domain": "olitef",
@@ -10520,8 +10480,8 @@
       "key": "olitef-visionario-intermediario-experiencia-liquidez",
       "contentVersion": 3,
       "content": {
-        "title": "O dia do resgate · Finanças do Visionário · Intermediário",
-        "description": "Uma taxa maior não resolve uma data de acesso incompatível.",
+        "title": "A vaga que cobra · Finanças do Visionário · Intermediário",
+        "description": "Reconhecer sinais de golpe em ofertas de emprego e saber o que fazer depois de cair num deles.",
         "objectives": [
           {
             "key": "objetivo",
@@ -10532,7 +10492,7 @@
         "criteria": [
           {
             "key": "rodada-1",
-            "statement": "Resolver a rodada 1 de O dia do resgate.",
+            "statement": "Resolver a rodada 1 de A vaga que cobra.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -10540,7 +10500,7 @@
           },
           {
             "key": "rodada-2",
-            "statement": "Resolver a rodada 2 de O dia do resgate.",
+            "statement": "Resolver a rodada 2 de A vaga que cobra.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -10548,7 +10508,7 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Resolver a rodada 3 de O dia do resgate.",
+            "statement": "Resolver a rodada 3 de A vaga que cobra.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -10557,7 +10517,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "A mensalidade do cursinho vence no fim do mês 4. O dinheiro do CDB só fica disponível 2 meses depois. Em que mês ele é liberado? Considere crédito imediato após a carência.",
+        "startingInstructions": "Três mensagens de emprego chegaram no mesmo dia. Ligue cada uma ao sinal que ela mostra.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -10566,7 +10526,7 @@
           "Que dado sustenta a decisão? Em que condições a recomendação mudaria?"
         ],
         "professionalGuidance": [
-          "Uma taxa maior não resolve uma data de acesso incompatível.",
+          "Reconhecer sinais de golpe em ofertas de emprego e saber o que fazer depois de cair num deles.",
           "Observe como o estudante testa, compara e explica a mudança. Ele pode apontar, falar ou mostrar na tela."
         ],
         "variants": [
@@ -10603,8 +10563,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A mensalidade do cursinho vence no fim do mês 4. O dinheiro do CDB só fica disponível 2 meses depois. Em que mês ele é liberado? Considere crédito imediato após a carência.",
-                    "hints": ["Conte 2 meses depois do vencimento."],
+                    "prompt": "Três mensagens de emprego chegaram no mesmo dia. Ligue cada uma ao sinal que ela mostra.",
+                    "hints": ["Veja se a mensagem pede dinheiro, pede pressa ou deixa conferir."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -10614,15 +10574,15 @@
                     },
                     "solution": {
                       "mechanic": "fin_visionario",
-                      "accepted": [[5, 3]],
+                      "accepted": [[0, 1, 2]],
                       "reason": -1,
-                      "explanation": "Montagem conferida.",
-                      "lesson": "O mês 4 mais 2 dá o mês 6. O dinheiro chega depois da conta, e nem uma taxa maior resolve isso."
+                      "explanation": "As três pistas têm explicação.",
+                      "lesson": "Cobrança · Pede dinheiro antes da vaga. Pressa e segredo · Não deixa tempo para conferir. Canal conferido · Dá para achar no site da empresa."
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "Uma taxa maior não resolve uma data de acesso incompatível.",
+                  "skillKey": "Reconhecer sinais de golpe em ofertas de emprego e saber o que fazer depois de cair num deles.",
                   "problemFamilyKey": "olitef-visionario-intermediario-experiencia-liquidez",
                   "purpose": "guided-practice",
                   "domain": "olitef",
@@ -10639,10 +10599,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O dinheiro do CDB fica disponível no fim do mês 8, um mês antes do vencimento da taxa do vestibular. Em que mês ela vence? Considere crédito imediato após a carência.",
-                    "hints": [
-                      "Se a liberação vem antes, o vencimento fica mais à frente na linha do tempo."
-                    ],
+                    "prompt": "Dedé recebeu duas propostas de trabalho por mensagem. Veja o que cada uma pede.",
+                    "hints": ["Pergunte quem paga a quem antes de o trabalho começar."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -10652,17 +10610,17 @@
                     },
                     "solution": {
                       "mechanic": "fin_visionario",
-                      "detail": "O dinheiro chega no mês 8 e a conta vence no mês 9.",
-                      "prediction": "Sim",
-                      "accepted": [[7, 8]],
+                      "detail": "Quem trabalha recebe. Pagar antes é sinal de golpe.",
+                      "prediction": "Não cobra",
+                      "accepted": [[1, 0]],
                       "reason": 0,
-                      "explanation": "Montagem conferida.",
-                      "lesson": "A folga resolve só o prazo. Ainda falta ver quem emitiu, se existe garantia e quais são os custos."
+                      "explanation": "Você diferenciou os dois casos.",
+                      "lesson": "O dinheiro sai na hora, e nada garante a devolução. No site oficial, dá para ver se a vaga existe."
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "Uma taxa maior não resolve uma data de acesso incompatível.",
+                  "skillKey": "Reconhecer sinais de golpe em ofertas de emprego e saber o que fazer depois de cair num deles.",
                   "problemFamilyKey": "olitef-visionario-intermediario-experiencia-liquidez",
                   "purpose": "independent-practice",
                   "domain": "olitef",
@@ -10679,10 +10637,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O resgate do CDB de Dedé só fica disponível no fim do mês 5. A mensalidade vence no fim do mês 6.",
-                    "hints": [
-                      "A data de liberação diz quando o dinheiro chega. O que ela diz sobre o valor recebido?"
-                    ],
+                    "prompt": "Debinha pagou por Pix uma “taxa de cadastro” de R$ 90 para uma vaga. No dia seguinte, o contato sumiu.",
+                    "hints": ["Pense em quem pode bloquear o dinheiro e em quem registra o crime."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -10692,15 +10648,15 @@
                     },
                     "solution": {
                       "mechanic": "fin_visionario",
-                      "accepted": [[1, 1, 0]],
+                      "accepted": [[0, 1, 1]],
                       "reason": 1,
                       "explanation": "Você usou evidências para justificar sua decisão.",
-                      "lesson": "Não. Chega sem margem. As duas datas caem no mesmo dia. Dá para pagar, mas qualquer novo atraso deixa a conta vencida."
+                      "lesson": "As conversas e o comprovante do Pix. As conversas mostram a cobrança. O comprovante mostra a conta que recebeu. O pedido de devolução vale por até 80 dias."
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "Uma taxa maior não resolve uma data de acesso incompatível.",
+                  "skillKey": "Reconhecer sinais de golpe em ofertas de emprego e saber o que fazer depois de cair num deles.",
                   "problemFamilyKey": "olitef-visionario-intermediario-experiencia-liquidez",
                   "purpose": "independent-practice",
                   "domain": "olitef",
@@ -10752,8 +10708,8 @@
       "key": "olitef-visionario-intermediario-experiencia-ofertas",
       "contentVersion": 3,
       "content": {
-        "title": "Só pacotes inteiros · Finanças do Visionário · Intermediário",
-        "description": "Preço de etiqueta, preço unitário e gasto para a necessidade podem divergir.",
+        "title": "Vale o seguro? · Finanças do Visionário · Intermediário",
+        "description": "Ler o preço, a franquia e o pagamento de um seguro e calcular a perda com e sem ele.",
         "objectives": [
           {
             "key": "objetivo",
@@ -10764,7 +10720,7 @@
         "criteria": [
           {
             "key": "rodada-1",
-            "statement": "Resolver a rodada 1 de Só pacotes inteiros.",
+            "statement": "Resolver a rodada 1 de Vale o seguro?.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -10772,7 +10728,7 @@
           },
           {
             "key": "rodada-2",
-            "statement": "Resolver a rodada 2 de Só pacotes inteiros.",
+            "statement": "Resolver a rodada 2 de Vale o seguro?.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -10780,7 +10736,7 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Resolver a rodada 3 de Só pacotes inteiros.",
+            "statement": "Resolver a rodada 3 de Vale o seguro?.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -10789,7 +10745,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "A festa junina do grêmio precisa de 1.600 g de castanhas. Cada pacote A tem 750 g por R$ 60. Frete único de R$ 20. Sem perdas.",
+        "startingInstructions": "Debinha lê o contrato de seguro de um celular de R$ 1.500. Ligue cada linha ao nome dela.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -10798,7 +10754,7 @@
           "Que dado sustenta a decisão? Em que condições a recomendação mudaria?"
         ],
         "professionalGuidance": [
-          "Preço de etiqueta, preço unitário e gasto para a necessidade podem divergir.",
+          "Ler o preço, a franquia e o pagamento de um seguro e calcular a perda com e sem ele.",
           "Observe como o estudante testa, compara e explica a mudança. Ele pode apontar, falar ou mostrar na tela."
         ],
         "variants": [
@@ -10835,10 +10791,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A festa junina do grêmio precisa de 1.600 g de castanhas. Cada pacote A tem 750 g por R$ 60. Frete único de R$ 20. Sem perdas.",
-                    "hints": [
-                      "Um pacote aberto ainda custa o valor inteiro. Some o frete uma vez por pedido."
-                    ],
+                    "prompt": "Debinha lê o contrato de seguro de um celular de R$ 1.500. Ligue cada linha ao nome dela.",
+                    "hints": ["Veja quem paga e quando paga."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -10848,15 +10802,15 @@
                     },
                     "solution": {
                       "mechanic": "fin_visionario",
-                      "accepted": [[3, 1]],
+                      "accepted": [[0, 1, 2]],
                       "reason": -1,
-                      "explanation": "Montagem conferida.",
-                      "lesson": "Três pacotes somam 2.250 g. O custo é R$ 180 mais R$ 20."
+                      "explanation": "As três pistas têm explicação.",
+                      "lesson": "Prêmio · O preço do seguro. Franquia · A parte que fica com o dono. Indenização · O que a seguradora paga."
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "Preço de etiqueta, preço unitário e gasto para a necessidade podem divergir.",
+                  "skillKey": "Ler o preço, a franquia e o pagamento de um seguro e calcular a perda com e sem ele.",
                   "problemFamilyKey": "olitef-visionario-intermediario-experiencia-ofertas",
                   "purpose": "guided-practice",
                   "domain": "olitef",
@@ -10873,9 +10827,9 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A festa do grêmio precisa de 2.200 g de castanhas. Cada pacote A tem 750 g por R$ 75. Frete único de R$ 20. Sem perdas.",
+                    "prompt": "O seguro custa R$ 25 por mês, com franquia de R$ 300. O celular vale R$ 1.500. Imagine um ano em que ele é roubado.",
                     "hints": [
-                      "Um pacote aberto ainda custa o valor inteiro. Some o frete uma vez por pedido."
+                      "Some o que se paga pelo seguro no ano com a parte que fica com o dono."
                     ],
                     "kind": "faisca_game",
                     "config": {
@@ -10886,17 +10840,17 @@
                     },
                     "solution": {
                       "mechanic": "fin_visionario",
-                      "detail": "Três pacotes têm 2.250 g. Dá para os 2.200 g.",
-                      "prediction": "Não",
-                      "accepted": [[3, 1]],
-                      "reason": 2,
-                      "explanation": "Montagem conferida.",
-                      "lesson": "4 vezes R$ 75 dá R$ 300. R$ 300 mais R$ 20 dá R$ 320. Faltavam só 10 g, mas o pacote vem inteiro."
+                      "detail": "Os R$ 300 do ano pagaram a proteção, mesmo sem roubo.",
+                      "prediction": "Não volta",
+                      "accepted": [[1, 0]],
+                      "reason": 1,
+                      "explanation": "Você diferenciou os dois casos.",
+                      "lesson": "R$ 500 menos R$ 300 dá R$ 200. Um ano de prêmio custa R$ 300, mais do que o seguro pagaria."
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "Preço de etiqueta, preço unitário e gasto para a necessidade podem divergir.",
+                  "skillKey": "Ler o preço, a franquia e o pagamento de um seguro e calcular a perda com e sem ele.",
                   "problemFamilyKey": "olitef-visionario-intermediario-experiencia-ofertas",
                   "purpose": "independent-practice",
                   "domain": "olitef",
@@ -10913,10 +10867,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um saco de 900 g de ração custa R$ 22. A ONG em que Debinha é voluntária precisa de 2.600 g, e o frete único é R$ 6. Sem perdas.",
-                    "hints": [
-                      "Multiplique os gramas pelo número de sacos. Quantos pedidos foram feitos?"
-                    ],
+                    "prompt": "Dedé paga R$ 40 por mês pelo seguro da bicicleta de R$ 2.000. A franquia é de R$ 400. Em 10 meses, nada aconteceu.",
+                    "hints": ["Some as mensalidades e veja quanto a seguradora pagaria."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -10927,14 +10879,14 @@
                     "solution": {
                       "mechanic": "fin_visionario",
                       "accepted": [[1, 0, 1]],
-                      "reason": 0,
+                      "reason": 2,
                       "explanation": "Você usou evidências para justificar sua decisão.",
-                      "lesson": "R$ 94. 3 vezes 855 dá 2.565, e ainda falta. 4 vezes R$ 22 dá R$ 88. R$ 88 mais R$ 6 dá R$ 94."
+                      "lesson": "R$ 800. São R$ 400 de mensalidades e R$ 400 de franquia. Sem o seguro, a perda seria a bicicleta inteira."
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "Preço de etiqueta, preço unitário e gasto para a necessidade podem divergir.",
+                  "skillKey": "Ler o preço, a franquia e o pagamento de um seguro e calcular a perda com e sem ele.",
                   "problemFamilyKey": "olitef-visionario-intermediario-experiencia-ofertas",
                   "purpose": "independent-practice",
                   "domain": "olitef",
@@ -10988,8 +10940,8 @@
       "key": "olitef-visionario-intermediario-experiencia-contratos",
       "contentVersion": 3,
       "content": {
-        "title": "O preço e o retorno · Finanças do Visionário · Intermediário",
-        "description": "Uma dívida e uma participação criam relações diferentes; resultado não é promessa.",
+        "title": "Lucro de quanto? · Finanças do Visionário · Intermediário",
+        "description": "Calcular o lucro em reais, sobre o custo e sobre o preço e prever o efeito de um desconto ou de uma comissão.",
         "objectives": [
           {
             "key": "objetivo",
@@ -11000,7 +10952,7 @@
         "criteria": [
           {
             "key": "rodada-1",
-            "statement": "Resolver a rodada 1 de O preço e o retorno.",
+            "statement": "Resolver a rodada 1 de Lucro de quanto?.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -11008,7 +10960,7 @@
           },
           {
             "key": "rodada-2",
-            "statement": "Resolver a rodada 2 de O preço e o retorno.",
+            "statement": "Resolver a rodada 2 de Lucro de quanto?.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -11016,7 +10968,7 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Resolver a rodada 3 de O preço e o retorno.",
+            "statement": "Resolver a rodada 3 de Lucro de quanto?.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -11025,7 +10977,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "A primeira ação que você comprou custou R$ 2.000 e rendeu 10%. Não houve dividendos, impostos ou tarifas. Por quanto foi vendida?",
+        "startingInstructions": "Dedé vende por R$ 80 uma camiseta que custou R$ 40. Ligue cada conta ao jeito de medir o lucro.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -11034,7 +10986,7 @@
           "Que dado sustenta a decisão? Em que condições a recomendação mudaria?"
         ],
         "professionalGuidance": [
-          "Uma dívida e uma participação criam relações diferentes; resultado não é promessa.",
+          "Calcular o lucro em reais, sobre o custo e sobre o preço e prever o efeito de um desconto ou de uma comissão.",
           "Observe como o estudante testa, compara e explica a mudança. Ele pode apontar, falar ou mostrar na tela."
         ],
         "variants": [
@@ -11071,8 +11023,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A primeira ação que você comprou custou R$ 2.000 e rendeu 10%. Não houve dividendos, impostos ou tarifas. Por quanto foi vendida?",
-                    "hints": ["O ganho é uma parte do preço de compra. Some os dois."],
+                    "prompt": "Dedé vende por R$ 80 uma camiseta que custou R$ 40. Ligue cada conta ao jeito de medir o lucro.",
+                    "hints": ["Veja com qual número cada conta compara o lucro de R$ 40."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -11082,15 +11034,15 @@
                     },
                     "solution": {
                       "mechanic": "fin_visionario",
-                      "accepted": [[2, 2]],
+                      "accepted": [[0, 1, 2]],
                       "reason": -1,
-                      "explanation": "Montagem conferida.",
-                      "lesson": "10% de R$ 2.000 são R$ 200. R$ 2.000 mais R$ 200 dá R$ 2.200."
+                      "explanation": "As três pistas têm explicação.",
+                      "lesson": "Sobre o custo · Compara com o que Dedé gastou. Sobre o preço · Compara com o que o cliente paga. Em reais · Mostra o dinheiro que sobra."
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "Uma dívida e uma participação criam relações diferentes; resultado não é promessa.",
+                  "skillKey": "Calcular o lucro em reais, sobre o custo e sobre o preço e prever o efeito de um desconto ou de uma comissão.",
                   "problemFamilyKey": "olitef-visionario-intermediario-experiencia-contratos",
                   "purpose": "guided-practice",
                   "domain": "olitef",
@@ -11107,8 +11059,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Outra ação da sua carteira foi vendida por R$ 3.600, com ganho de 20% sobre o preço de compra. Não houve dividendos, impostos ou tarifas. Quanto ela custou?",
-                    "hints": ["Teste um preço de compra e veja a taxa do ganho."],
+                    "prompt": "Duas lojas lucram R$ 30 em cada peça. O custo da peça é diferente.",
+                    "hints": ["Compare os R$ 30 com o custo de cada loja."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -11118,17 +11070,17 @@
                     },
                     "solution": {
                       "mechanic": "fin_visionario",
-                      "detail": "Os 20% contam sobre a compra. R$ 3.600 dividido por 1,20 dá R$ 3.000.",
-                      "prediction": "Não",
-                      "accepted": [[4, 6]],
-                      "reason": 1,
-                      "explanation": "Montagem conferida.",
-                      "lesson": "R$ 600 dividido por R$ 2.000 dá 0,30, ou seja, 30%. O mesmo ganho pesa mais quando o preço de partida é menor."
+                      "detail": "R$ 30 são metade de R$ 60 e um quarto de R$ 120.",
+                      "prediction": "Não dá",
+                      "accepted": [[1, 0]],
+                      "reason": 2,
+                      "explanation": "Você diferenciou os dois casos.",
+                      "lesson": "20% de R$ 90 são R$ 18. O preço cai para R$ 72. R$ 72 menos R$ 60 dá R$ 12."
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "Uma dívida e uma participação criam relações diferentes; resultado não é promessa.",
+                  "skillKey": "Calcular o lucro em reais, sobre o custo e sobre o preço e prever o efeito de um desconto ou de uma comissão.",
                   "problemFamilyKey": "olitef-visionario-intermediario-experiencia-contratos",
                   "purpose": "independent-practice",
                   "domain": "olitef",
@@ -11145,10 +11097,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A ação que Dedé comprou caiu de R$ 50 para R$ 40. Ignore dividendos e custos.",
-                    "hints": [
-                      "Compare o preço de partida da queda com o preço de partida da recuperação."
-                    ],
+                    "prompt": "Debinha vende um bolo por R$ 80 num aplicativo. O bolo custa R$ 40 para fazer, e o aplicativo fica com 15% do preço.",
+                    "hints": ["Tire a comissão do preço. Depois tire o custo."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -11159,14 +11109,14 @@
                     "solution": {
                       "mechanic": "fin_visionario",
                       "accepted": [[1, 0, 1]],
-                      "reason": 2,
+                      "reason": 1,
                       "explanation": "Você usou evidências para justificar sua decisão.",
-                      "lesson": "Faltam R$ 2. 20% de R$ 40 são R$ 8, e o preço vai a R$ 48. R$ 50 menos R$ 48 dá R$ 2."
+                      "lesson": "R$ 95. 15% de R$ 95 são R$ 14,25. Sobram R$ 80,75, e o custo leva R$ 40. O lucro fica em R$ 40,75."
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "Uma dívida e uma participação criam relações diferentes; resultado não é promessa.",
+                  "skillKey": "Calcular o lucro em reais, sobre o custo e sobre o preço e prever o efeito de um desconto ou de uma comissão.",
                   "problemFamilyKey": "olitef-visionario-intermediario-experiencia-contratos",
                   "purpose": "independent-practice",
                   "domain": "olitef",

@@ -212,7 +212,7 @@ test('Os laboratórios têm enunciado próprio e o dinheiro na escala do Vision�
         else expect(escalaDoLaboratorio(nivel, g + 1), id).toBeGreaterThan(1)
       })
     })
-  expect(laboratorios).toBe(148)
+  expect(laboratorios).toBe(118)
   expect(repetidos).toEqual([])
   expect(mesmosNumeros).toEqual([])
 })

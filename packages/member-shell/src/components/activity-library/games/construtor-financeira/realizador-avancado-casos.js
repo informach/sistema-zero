@@ -317,6 +317,27 @@ export const METAS_RA = {
 /** As fontes do "Investigar o caso" que só o Realizador tem: [documento que não responde, documento que
  *  responde, explicação do primeiro]. As outras são as do Visionário (visionario-avancado-pratica.json). */
 export const FONTES_RA = {
+  // Os mesmos de antes: o Visionário trocou estes quatro jogos em 25/12/2026.
+  13: [
+    'Anúncio da taxa',
+    'Demonstrativo do custo total',
+    'A taxa anunciada deixa de fora possíveis tarifas, seguros e impostos.',
+  ],
+  33: [
+    'Valor total do depósito',
+    'Composição da parcela',
+    'O depósito reúne capital devolvido e rendimento. É preciso separá-los.',
+  ],
+  38: [
+    'Projeção de distribuição',
+    'Comprovante de crédito',
+    'Uma projeção pode orientar o plano. Ela não comprova a entrada no caixa.',
+  ],
+  39: [
+    'Cotação de outro BDR',
+    'Emissor e ativo representado',
+    'Empresas diferentes têm exposições diferentes. Qual delas perdeu receita?',
+  ],
   28: [
     'Foto de quem já recebeu',
     'Conta de quem entra e de quem sai',

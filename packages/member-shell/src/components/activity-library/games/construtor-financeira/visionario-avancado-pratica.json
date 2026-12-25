@@ -29,18 +29,18 @@
       "Depois do compromisso restam R$ 850; a nova compra supera esse valor em R$ 20."
     ],
     [
-      "O pacote com 2 camisetas custa R$ 119; uma unidade custa R$ 65. Você precisa de uma só e não dará uso à outra. Qual justificativa considera o objetivo?",
-      "Comprar uma unidade gasta R$ 65; o menor preço por item do pacote não reduz esse desembolso.",
-      "O pacote é obrigatório porque tem menor preço por unidade.",
-      "O item extra não consome dinheiro do orçamento.",
-      "O pacote custa R$ 119, que é maior que R$ 65. A necessidade é de apenas uma unidade."
+      "Um ingresso a R$ 10 vende 50. Cada R$ 1 a mais tira 5 compradores. Qual destes preços traz mais dinheiro?",
+      "R$ 10.",
+      "R$ 12.",
+      "R$ 15.",
+      "A R$ 10, são R$ 500. A R$ 12, saem 40 ingressos e entram R$ 480. A R$ 15, saem 25 e entram R$ 375."
     ],
     [
-      "O plano atingia uma meta de R$ 900 com R$ 300 iniciais e depósitos de R$ 150. O preço subiu R$ 150, e os depósitos ficaram iguais. O que o plano exige?",
-      "Recalcular o prazo ou alterar os aportes; o plano anterior pode não bastar.",
-      "Manter a conclusão anterior porque a vontade não mudou.",
-      "Tratar o aumento de preço como juro recebido.",
-      "A meta mudou; a soma dos recursos precisa ser comparada ao novo valor."
+      "Você guarda R$ 10 no mês 1, R$ 20 no mês 2 e segue assim até R$ 120 no mês 12. Quanto junta no ano?",
+      "R$ 780.",
+      "R$ 1.440.",
+      "R$ 660.",
+      "O primeiro mês e o último somam R$ 130. São 6 pares, e 6 vezes R$ 130 dá R$ 780."
     ],
     [
       "Duas coleções têm 80 e 160 itens. Separamos metade de cada uma. Qual comparação está correta?",
@@ -57,11 +57,12 @@
       "Multiplique por 1,20 e depois por 0,80. O desconto é de R$ 120 sobre R$ 600."
     ],
     [
-      "Um capital chegou a R$ 1.560,00 após 3 períodos de 10%, em regime simples. Sem outros movimentos, qual era o capital inicial?",
-      1200,
+      "Um boleto de R$ 600 atrasou 20 dias. A multa é de 2%, e os juros simples são de 1% ao mês. Quanto pagar?",
+      616,
       null,
       null,
-      "Faça o caminho inverso: divida o montante pelo fator total correspondente ao regime e ao prazo."
+      "A multa é de R$ 12. Os juros do mês são R$ 6, e 20 dias são dois terços, R$ 4. O total é R$ 616.",
+      "Some a multa de 2% uma vez só. Depois calcule os juros de 20 dias, com o mês de 30."
     ],
     [
       "Um capital chegou a R$ 665,50 após 3 períodos de 10%, em regime composto. Sem outros movimentos, qual era o capital inicial?",
@@ -85,11 +86,11 @@
       "Divida o fator do retorno pelo fator da inflação e subtraia 1. A diferença simples é uma aproximação."
     ],
     [
-      "Após uma decisão do Copom, um empréstimo tem taxa diferente da Selic. Essa diferença é impossível?",
-      "Não; risco e custos podem compor a taxa do empréstimo.",
-      "Sim; nenhum contrato pode ter taxa própria.",
-      "Sim; a Selic é o limite de toda taxa contratada.",
-      "A referência de juros não é a taxa obrigatória de todo empréstimo."
+      "Um empréstimo de R$ 2.000 tem juros de 3% ao mês. A amortização é de R$ 500 por mês. Quanto é a segunda parcela?",
+      "R$ 545.",
+      "R$ 560.",
+      "R$ 500.",
+      "Depois do primeiro mês, a dívida é de R$ 1.500. Os juros são 3% disso, R$ 45. A parcela é R$ 500 + R$ 45 = R$ 545."
     ],
     [
       "O valor em reais da produção cresceu e os preços também. Isso prova aumento da quantidade produzida na mesma proporção?",
@@ -169,11 +170,12 @@
       "Os nomes se relacionam ao tipo de ativos e à estrutura dos produtos."
     ],
     [
-      "Você aplicou R$ 2.000 e o saldo bruto chegou a R$ 2.240. Há uma tarifa de R$ 80. No mesmo período, a cesta de R$ 2.000 passou a custar R$ 2.120. Qual foi o ganho real líquido, em porcentagem, com duas casas decimais?",
-      1.89,
+      "Um empréstimo de R$ 500 desconta R$ 20 de tarifa no começo. Um mês depois, devolvem-se R$ 516. Qual é o custo total do mês, em porcentagem?",
+      7.5,
       null,
       null,
-      "O saldo líquido de R$ 2.160 compra 2.160 ÷ 2.120 cestas. O ganho real é de cerca de 1,89%."
+      "Entram R$ 480 e saem R$ 516. São R$ 36 a mais, e 36 ÷ 480 = 0,075. O custo é de 7,5%.",
+      "Divida o que foi pago a mais pelo dinheiro que entrou na conta, já sem a tarifa."
     ],
     [
       "Duas propostas têm o mesmo total, mas uma paga tudo hoje e outra em datas diferentes. Para comparar por valor do dinheiro no tempo, o que falta?",
@@ -204,11 +206,11 @@
       "CVM acompanha o mercado de valores mobiliários; Banco Central e outros supervisores têm campos próprios."
     ],
     [
-      "Um anúncio informa 110% do CDI, sem dizer o CDI futuro. Podemos afirmar que o capital ganhará 110%?",
-      "Não. O percentual se aplica à referência, e não diretamente como esse ganho sobre o capital.",
-      "TR é o nome de uma empresa de energia.",
-      "Todo percentual mede inflação.",
-      "TR significa Taxa Referencial; CDI e IPCA têm outras funções."
+      "Um investimento rendeu 3%, 12%, 4% e 5% em quatro anos. Qual é a média, e quantos pontos separam o melhor ano do pior?",
+      "Média de 6% e 9 pontos.",
+      "Média de 12% e 3 pontos.",
+      "Média de 6% e 2 pontos.",
+      "3 + 12 + 4 + 5 = 24, e 24 ÷ 4 = 6. Do pior ano, com 3%, ao melhor, com 12%, são 9 pontos."
     ],
     [
       "Um saldo aumentou depois de um depósito. Só isso demonstra que o produto rendeu essa diferença?",
@@ -225,11 +227,11 @@
       "Selic acompanha uma referência de juros; Prefixado tem taxa definida; IPCA+ combina inflação e taxa."
     ],
     [
-      "Um pagamento mensal devolve parte do investimento e inclui rendimentos. Podemos chamar tudo de juro perpétuo?",
-      "Não. O fluxo inclui devolução do capital e tem duração prevista.",
-      "Os dois pagam juros para sempre sem devolver capital.",
-      "Educa+ garante matrícula em qualquer faculdade.",
-      "Educa+ organiza pagamentos por cinco anos; RendA+, por vinte anos, a partir de uma data."
+      "Duas amigas querem a mesma quantia aos 60 anos. Uma começa aos 20, e a outra, aos 40. O que muda para quem começa depois?",
+      "Precisa de um depósito maior por mês.",
+      "Precisa só do dobro do depósito, porque tem metade do tempo.",
+      "Nada muda, porque a meta é a mesma.",
+      "Quem começa depois tem menos meses e menos juros sobre juros. Por isso, até o dobro do depósito pode não bastar."
     ],
     [
       "Uma oferta cita 100% da Selic e resgate todos os dias. Essas duas informações bastam para concluir que não há condição alguma a ler?",
@@ -253,25 +255,25 @@
       "RDC é depósito cooperativo; RDB é depósito bancário; cooperativas têm mecanismo próprio, o FGCoop."
     ],
     [
-      "Dois produtos cobertos pertencem ao mesmo grupo de bancos. Podemos tratar cada nome como se criasse automaticamente um limite separado?",
-      "Não. A cobertura ordinária soma créditos elegíveis por grupo de bancos, observadas as demais regras.",
-      "Um logotipo elimina qualquer limite de cobertura.",
-      "Tudo que aparece no aplicativo de banco tem FGC.",
-      "O canal de venda não transforma toda aplicação em produto coberto pelo FGC."
+      "Uma moto de R$ 10.000 perde 10% do valor por ano. Quanto ela vale depois de 2 anos?",
+      "R$ 8.100.",
+      "R$ 8.000.",
+      "R$ 9.000.",
+      "Depois de 1 ano, ela vale R$ 9.000. No segundo ano, perde 10% de R$ 9.000, que são R$ 900. Ficam R$ 8.100."
     ],
     [
-      "Um fundo recebeu rendimento no mês anterior. Isso prova que distribuirá sempre o mesmo valor?",
-      "Não. Uma distribuição passada não cria uma promessa de valor fixo futuro.",
-      "FII é uma taxa de inflação.",
-      "Fiagro é uma poupança com renda fixa garantida.",
-      "FII se liga a ativos imobiliários; Fiagro, às cadeias do agronegócio."
+      "Uma cota custa R$ 100 e paga R$ 0,90 por mês. Outra custa R$ 60 e paga R$ 0,60. Qual paga a maior porcentagem do preço?",
+      "A de R$ 60, com 1%.",
+      "A de R$ 100, porque paga R$ 0,90.",
+      "As duas pagam a mesma porcentagem.",
+      "R$ 0,90 é 0,9% de R$ 100. R$ 0,60 é 1% de R$ 60. O pagamento maior em reais nem sempre é o maior em porcentagem."
     ],
     [
-      "Um certificado representa um ativo do exterior. Podemos deduzir todos os riscos apenas pela sigla BDR?",
-      "Não. As características dependem do ativo representado e das condições.",
-      "Todo BDR é uma conta corrente.",
-      "Todo ETF investe somente em uma ação.",
-      "ETF busca acompanhar um índice; BDR representa ativo do exterior negociado por certificado no Brasil."
+      "Uma ação custa US$ 80, e 8 BDRs formam 1 ação. O dólar está a R$ 5. Quanto vale um BDR?",
+      "R$ 50.",
+      "R$ 400.",
+      "R$ 10.",
+      "US$ 80 vezes R$ 5 dá R$ 400. Dividido em 8 partes, cada BDR vale R$ 50."
     ],
     [
       "Uma empresa distribuiu resultado uma vez. Isso permite prometer um pagamento igual todo mês?",
@@ -288,11 +290,11 @@
       "Os períodos diferem. O número 5,6 ao ano não é comparável diretamente a 0,5 ao mês. A regra de cada cenário e a TR também precisam ser consideradas."
     ],
     [
-      "Num exercício, o período de quatro anos ainda não acabou, e uma pessoa já recebeu R$ 900.000 do FGC. O teto global é de R$ 1.000.000. Um novo crédito elegível seria limitado a R$ 250.000 pela regra ordinária. As demais condições estão atendidas. Qual teto ainda mais restrito precisa ser considerado?",
-      "Restam R$ 100.000 no limite global. O teto por grupo não cria um limite novo.",
-      "Os R$ 250.000 sempre são somados sem considerar indenizações anteriores.",
-      "Cada novo produto reinicia automaticamente os quatro anos e o milhão.",
-      "R$ 1.000.000 − R$ 900.000 = R$ 100.000. No modelo, esse saldo é menor que o teto ordinário. Não transfira o resultado para uma situação real sem conferir todos os requisitos."
+      "A calculadora mostra log 2 = 0,301 e log 1,05 = 0,0212. Em quantos meses um valor dobra, a 5% ao mês?",
+      "15 meses.",
+      "20 meses.",
+      "14 meses.",
+      "0,301 ÷ 0,0212 dá cerca de 14,2. No mês 14, o valor ainda não dobrou. É preciso completar o mês 15."
     ],
     [
       "Uma meta de R$ 3.000 tem R$ 500 guardados. Se o prazo for de 12 meses, qual é o menor aporte mensal em reais inteiros, sem juros?",
@@ -302,11 +304,11 @@
       "Faltam R$ 2.500. Doze vezes R$ 208 dão R$ 2.496. Arredonde o aporte para cima."
     ],
     [
-      "R$ 5.000 rendem 1% ao mês durante seis meses, sem aportes. Quanto os juros compostos superam os simples?",
-      "R$ 7,60",
-      "R$ 307,60",
-      "R$ 300",
-      "O montante composto é R$ 5.307,60 e o simples é R$ 5.300. Compare a diferença."
+      "Um tênis custa 3 vezes de R$ 100, sem juros no anúncio, ou R$ 270 à vista. Quanto custa parcelar?",
+      "R$ 30 a mais.",
+      "Nada, porque o anúncio diz sem juros.",
+      "R$ 100 a mais.",
+      "As 3 parcelas somam R$ 300. R$ 300 - R$ 270 = R$ 30. Esse é o custo de pagar aos poucos."
     ],
     [
       "Na primeira cesta, 60% do gasto sobe 10% e os outros 40% caem 5%. Qual é a variação do custo?",
@@ -316,25 +318,25 @@
       "O primeiro grupo soma 6 pontos percentuais. O segundo retira 2."
     ],
     [
-      "A matrícula precisa de R$ 1.900 no mês 4. O resgate de R$ 2.100 só é permitido no mês 6. O que falta?",
-      "Acesso ao valor no prazo.",
-      "Apenas R$ 200.",
-      "Nada. O valor supera a meta.",
-      "O valor seria suficiente, mas o recurso chega dois meses tarde."
+      "Um título paga R$ 1.320 daqui a 1 ano. Qual é o preço dele com a taxa do mercado em 10% ao ano?",
+      "R$ 1.200.",
+      "R$ 1.188.",
+      "R$ 1.452.",
+      "R$ 1.320 ÷ 1,1 = R$ 1.200. Tirar 10% de R$ 1.320 daria R$ 1.188, que não chega a R$ 1.320 com mais 10%."
     ],
     [
-      "Para obter 1.600 g úteis, A entrega 675 g por R$ 36 e B entrega 800 g por R$ 45. O frete por pedido é R$ 12 em A e R$ 24 em B. Qual custa menos?",
-      "B, por R$ 6.",
-      "A, por R$ 9.",
-      "Mesmo custo.",
-      "A exige três pacotes e custa R$ 120. B exige dois e custa R$ 114."
+      "Uma família quer trocar de carro sem pressa e não quer pagar juros. Qual caminho combina, e qual é o cuidado?",
+      "Consórcio, sabendo que o carro pode demorar.",
+      "Financiamento, porque o carro vem na hora.",
+      "Consórcio, porque o carro sai no primeiro mês.",
+      "O consórcio cobra taxa de administração, e não juros. A data depende de sorteio ou de lance."
     ],
     [
-      "Uma participação de R$ 4.000 sobe 10% e depois cai 5%. Qual é o retorno total, sem outros movimentos?",
-      "4,5%",
-      "5%",
-      "15%",
-      "A queda retira R$ 220 dos R$ 4.400. Sobram R$ 4.180. O ganho é de R$ 180 sobre R$ 4.000."
+      "Num grupo, cada pessoa traz mais 2. No nível 1, entram 2 pessoas. Quantas entram no nível 10?",
+      "1.024.",
+      "20.",
+      "100.",
+      "2 elevado a 10 dá 1.024. O número dobra a cada nível. Por isso, falta gente bem antes do que parece."
     ]
   ],
   "fontesVA": {
@@ -344,9 +346,9 @@
       "Uma oferta mostra a taxa do banco. Quem estabelece a meta nacional?"
     ],
     "13": [
-      "Anúncio da taxa",
-      "Demonstrativo do custo total",
-      "A taxa anunciada deixa de fora possíveis tarifas, seguros e impostos."
+      "Anúncio do empréstimo",
+      "Extrato da dívida",
+      "O anúncio mostra só o total das quatro parcelas. Procure a dívida que resta hoje."
     ],
     "15": [
       "Ranking do último mês",
@@ -404,9 +406,9 @@
       "A inflação de um mês não determina sozinha o preço de saída hoje."
     ],
     "33": [
-      "Valor total do depósito",
-      "Composição da parcela",
-      "O depósito reúne capital devolvido e rendimento. É preciso separá-los."
+      "Taxa de um mês",
+      "Quanto rendem os depósitos novos",
+      "A taxa de um mês vale para os dois planos. Procure quanto juntam os depósitos feitos depois dos 28."
     ],
     "34": [
       "Taxa anual do título",
@@ -424,14 +426,14 @@
       "A mesma instituição pode oferecer produtos com proteções diferentes."
     ],
     "38": [
-      "Projeção de distribuição",
-      "Comprovante de crédito",
-      "Uma projeção pode orientar o plano. Ela não comprova a entrada no caixa."
+      "Rendimento do próximo mês",
+      "Preço de compra e rendimentos do ano",
+      "O próximo mês ainda não aconteceu. Procure o que Dedé pagou e o que já recebeu."
     ],
     "39": [
-      "Cotação de outro BDR",
-      "Emissor e ativo representado",
-      "Empresas diferentes têm exposições diferentes. Qual delas perdeu receita?"
+      "Preço da ação na semana passada",
+      "Quantas ações os BDRs formam e o valor pago",
+      "O preço da ação não diz quanto a empresa pagou. Procure o dividendo por ação."
     ],
     "40": [
       "Preço de hoje da ação",

@@ -42,6 +42,8 @@ test('A receita pode chegar tarde mesmo quando a reserva está coberta', () => {
   expect(calculateFilm(v, 22).net).toBe(144)
 })
 test('Ocupação, caixa e limite de desistências nas duas salas', () => {
+  // São 57 mil casos: junta os que não batem e confere uma vez só, para caber no tempo do teste.
+  const diferentes = []
   for (const cap of [60, 100])
     for (let price = 6; price <= 12; price++)
       for (let demand = 40; demand <= 120; demand += 5) {
@@ -59,32 +61,39 @@ test('Ocupação, caixa e limite de desistências nas duas salas', () => {
             const people = Math.min(cap, Math.max(0, demand - loss)),
               net = people * (price - 2) - rent,
               available = 300 + (late ? 0 : people * price) - rent
-            expect([
+            const obtido = [
               a.people,
               a.waiting,
               a.net,
               c.available,
               c.final,
               a.issues.length === 0,
-            ]).toEqual([
+            ]
+            const certo = [
               people,
               Math.max(0, demand - loss - cap),
               net,
               available,
               300 + net,
               net >= 150 && price <= 10 && available >= 0,
-            ])
+            ]
+            if (obtido.some((valor, i) => valor !== certo[i]))
+              diferentes.push({ cap, price, demand, loss, late, obtido, certo })
           }
       }
+  expect(diferentes).toEqual([])
 })
 test('O pedido e o recado do teste usam os números do caso, no Visionário e no Realizador', () => {
   // Até 24/12/2026 as duas faixas liam a meta de R$ 135, as 60 peças e o mês 9 do Arquiteto.
-  for (const [testes, metas, meta, partes, mes] of [
-    [EXPERIMENTOS_VA, METAS_VA, 'R$ 450', '45', 12],
-    [EXPERIMENTOS_RA, METAS_RA, 'R$ 1.940', '32', 10],
+  const liso = (t) => t.replaceAll('\u00a0', ' ')
+  expect(liso(pedidoDoTeste(6, EXPERIMENTOS_RA, METAS_RA))).toContain('leva a R$ 1.940 ou mais')
+  // Os jogos 6 e 44 do Visionário têm ideia própria desde 25/12/2026, com as frases escritas no teste.
+  expect(pedidoDoTeste(6, EXPERIMENTOS_VA, METAS_VA)).toBe('Procure a semana em que Dedé parou.')
+  expect(pedidoDoTeste(44, EXPERIMENTOS_VA, METAS_VA)).toContain('desconto do caso')
+  for (const [testes, metas, partes] of [
+    [EXPERIMENTOS_VA, METAS_VA, '45'],
+    [EXPERIMENTOS_RA, METAS_RA, '32'],
   ]) {
-    const liso = (t) => t.replaceAll('\u00a0', ' ')
-    expect(liso(pedidoDoTeste(6, testes, metas))).toContain(`leva a ${meta} ou mais`)
     expect(pedidoDoTeste(7, testes, metas)).toContain(`dá ${partes}, a mesma quantidade`)
     expect(recadoDoTeste(7, testes, metas, 5)).toContain(`Compare com ${partes} de A`)
     for (const n of [6, 26, 44]) {
@@ -97,7 +106,40 @@ test('O pedido e o recado do teste usam os números do caso, no Visionário e no
       expect(recados(depois).size).toBe(1)
       expect(recados(antes)).not.toEqual(recados(depois))
     }
-    expect(legendaDaLiberacao(testes[46], mes)).toBe(`Liberação até o mês ${mes}.`)
-    expect(legendaDaLiberacao(testes[46], mes + 1)).toBe('Atraso em meses · 1')
   }
+  expect(legendaDaLiberacao(EXPERIMENTOS_RA[46], 10)).toBe('Liberação até o mês 10.')
+  expect(legendaDaLiberacao(EXPERIMENTOS_RA[46], 11)).toBe('Atraso em meses · 1')
+})
+test('Os testes próprios do Visionário avançado batem com a conta refeita', () => {
+  // A resposta da segunda pergunta de cada jogo, calculada de outro jeito.
+  const na = (n) => EXPERIMENTOS_VA[n][5](METAS_VA[n]).replaceAll('\u00a0', ' ')
+  let soma = 0
+  for (let semana = 1; semana <= 26; semana++) soma += semana
+  let celular = 4000
+  for (let ano = 0; ano < 3; ano++) celular -= celular / 4
+  let divida = 1000,
+    mes = 0
+  while (divida <= 3000) {
+    divida += divida / 10
+    mes++
+  }
+  expect(na(5)).toBe(`R$ ${80 * 4}`)
+  expect(na(6)).toBe(`R$ ${soma}`)
+  expect(na(9)).toBe(`R$ ${500 * 0.02 + (500 * 0.01 * 12) / 30}`)
+  expect(na(25)).toBe(`${String((90 / 2000) * 100).replace('.', ',')}%`)
+  expect(na(30)).toBe('0%')
+  expect(na(37)).toBe(
+    celular
+      .toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
+      .replaceAll('\u00a0', ' '),
+  )
+  expect(METAS_VA[42]).toBe(mes)
+  expect(na(44)).toBe(`${((250 - 200) / 200) * 100}%`)
+  expect(na(46)).toBe('R$ 1.125')
+  expect(1125 * 1.12).toBeCloseTo(1260, 8)
+  expect(na(47)).toBe(`R$ ${(12000 + 2400) / 60}`)
+  // O primeiro nível com mais gente do que o Brasil (IBGE, 2026: 214,2 milhões).
+  let nivel = 1
+  while (10 ** nivel < 214_211_951) nivel++
+  expect(METAS_VA[48]).toBe(nivel)
 })

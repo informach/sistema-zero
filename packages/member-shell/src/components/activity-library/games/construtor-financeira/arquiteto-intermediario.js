@@ -1046,6 +1046,36 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
     [38, 5, 'Carteiras e limites'],
     [43, 6, 'Laboratórios'],
   ]
+  // O Visionário tem jogos próprios (25/12/2026): as partes do mapa levam o nome dos assuntos dele.
+  const partesDoVisionario = {
+    'visionario-intermediario': [
+      'Valor e consumo',
+      'Salário, metas e juros',
+      'Crédito, preços e PIB',
+      'Poupar e investir',
+      'Ativos e riscos',
+      'Imposto e decisão',
+      'Regras e escolhas',
+      'Proteção e câmbio',
+      'Carteiras e contas de casa',
+      'Trabalho, cartão e negócios',
+    ],
+    'visionario-avancado': [
+      'Valor e receita',
+      'Metas, taxas e atrasos',
+      'Crédito e preços',
+      'Poupar e investir',
+      'Ativos e riscos',
+      'Custo e decisão',
+      'Risco e tempo',
+      'Proteção e desgaste',
+      'Cotas, dólar e prazos',
+      'Compras, títulos e golpes',
+    ],
+  }[host.tier]
+  partesDoVisionario?.forEach((nome, i) => {
+    groups[i][2] = nome
+  })
   const pages = ['Fundamentos', 'Aplicações'],
     levels = advanced
       ? ['Investigar', 'Comparar', 'Defender']
@@ -1728,6 +1758,8 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
   }
 
   function extraChart(x, y, a, b, bars) {
+    // O laboratório com conta própria mostra as duas barras, sem o desenho do caso do Arquiteto.
+    if (m.propria) return bars
     if (m.series) return seriesView(x, y)
     if (advanced)
       return advancedChart(n, r, x, y, a, b, bars, {

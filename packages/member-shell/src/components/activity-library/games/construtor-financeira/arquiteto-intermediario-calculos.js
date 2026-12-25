@@ -1,3 +1,4 @@
+import { lerLaboratorioProprio } from '@sistemazero/core/activity-games/laboratorios-proprios'
 import { escalaDoDinheiro } from './escala-do-dinheiro'
 
 const percent = (x, y) => num(100 * (x / y - 1)) + '%'
@@ -347,9 +348,11 @@ export function model(scene, n, r, simulate = calculate, vision = false) {
   const controls = v.controls.map((c) => ({ ...c, show: (x) => c.labels[c.values.indexOf(x)] }))
   const values = (s) => s.map((j, i) => controls[i].values[j])
   const read = (s) =>
-    vision
-      ? calculate(n, r, ...values(s), true, scene.visual.opening)
-      : simulate(n, r, ...values(s))
+    v.conta
+      ? lerLaboratorioProprio(v.conta, v.dados, ...values(s))
+      : vision
+        ? calculate(n, r, ...values(s), true, scene.visual.opening)
+        : simulate(n, r, ...values(s))
   const advanced = simulate !== calculate
   const comparison = n === 44
   const advancedSeries = (x, j) =>
@@ -357,6 +360,7 @@ export function model(scene, n, r, simulate = calculate, vision = false) {
   return {
     ...scene,
     table: true,
+    propria: Boolean(v.conta),
     weights: advanced && n === 45,
     turn: Boolean(scene.evidence),
     id: n,

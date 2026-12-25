@@ -610,16 +610,18 @@ export function mountNotebook({
   })
   const xclose = () => btn('close', ico('X'), 'cross', title('Fechar'))
   function finder() {
-    const macro = (i) =>
-      [23, 24, 38, 39, 40].includes(i) || (adult && i === 48)
-        ? 3
-        : // no Realizador, o jogo 37 compara dívidas: é finança básica
-          [15, 16, 17, 18, 19, 20, 21, 22, 30, 31, 32, 33, 34, 35, 36, 41, 42, 46, 48].includes(
-              i,
-            ) ||
-            (!adult && i === 37)
-          ? 2
-          : 1
+    // Os temas do Realizador e os do Visionário, que tem jogos próprios desde 25/12/2026.
+    const temas = adult
+      ? {
+          variavel: [23, 24, 38, 39, 40, 48],
+          // no Realizador, o jogo 37 compara dívidas: é finança básica
+          fixa: [15, 16, 17, 18, 19, 20, 21, 22, 30, 31, 32, 33, 34, 35, 36, 41, 42, 46],
+        }
+      : {
+          variavel: [23, 24, 38, 39],
+          fixa: [16, 17, 18, 19, 20, 21, 22, 25, 30, 32, 34, 35, 36, 41],
+        }
+    const macro = (i) => (temas.variavel.includes(i) ? 3 : temas.fixa.includes(i) ? 2 : 1)
     vOpen(
       'finder',
       'Buscar no percurso',
