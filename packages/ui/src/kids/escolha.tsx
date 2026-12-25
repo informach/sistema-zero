@@ -1,6 +1,7 @@
 'use client'
 
 import { clsx } from 'clsx'
+import { Check } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { Desenho } from './icone'
 import { Ladrilho } from './ladrilho'
@@ -13,6 +14,8 @@ export interface OpcaoDaEscolha<T extends string> {
   /** Figura colorida (até o Explorador e onde ajuda) ou a letra da alternativa. */
   figura?: { icone: Icone; cor: CorDeFuncao } | ReactNode
   letra?: string
+  /** A `Foto` da criação, no lugar da figura: a escolhida ganha também o desenho de certo. */
+  foto?: ReactNode
   /** Depois de conferir. */
   resposta?: 'certa' | 'quase'
   desligada?: boolean
@@ -32,6 +35,7 @@ export function Escolhas<T extends string>({
   escolhidas,
   onEscolher,
   desligada = false,
+  emLinha = false,
   className,
 }: {
   rotulo: string
@@ -39,13 +43,22 @@ export function Escolhas<T extends string>({
   escolhidas: readonly T[]
   onEscolher: (id: T) => void
   desligada?: boolean
+  /** A figura ao lado da frase também na Faísca e no Explorador, onde ela costuma ir em cima. */
+  emLinha?: boolean
   className?: string
 }) {
   const comFigura = opcoes.some((o) => o.figura)
+  const comFoto = opcoes.some((o) => o.foto)
   return (
     <fieldset
       aria-label={rotulo}
-      className={clsx('kz-escolhas', comFigura && 'kz-escolhas--figura', className)}
+      className={clsx(
+        'kz-escolhas',
+        comFigura && 'kz-escolhas--figura',
+        comFigura && emLinha && 'kz-escolhas--linha',
+        comFoto && 'kz-escolhas--foto',
+        className,
+      )}
     >
       {opcoes.map((opcao) => (
         <button
@@ -62,8 +75,12 @@ export function Escolhas<T extends string>({
           ) : (
             opcao.figura
           )}
+          {opcao.foto}
           {opcao.letra ? <b className="kz-nome kz-escolha__letra">{opcao.letra}</b> : null}
-          <span>{opcao.texto}</span>
+          <span className={opcao.foto ? 'kz-nome' : undefined}>{opcao.texto}</span>
+          {opcao.foto && escolhidas.includes(opcao.id) ? (
+            <Ladrilho icone={Check} cor="azul" />
+          ) : null}
         </button>
       ))}
     </fieldset>

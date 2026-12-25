@@ -21,6 +21,7 @@ import {
   Linha,
   Ouvir,
   Parada,
+  Passos,
   Selo,
   Voltar,
 } from '../../src/kids'
@@ -116,6 +117,27 @@ describe('Escolhas e abas', () => {
     )
     expect(escolhas.match(/aria-pressed="true"/g)).toHaveLength(1)
     expect(escolhas).toContain('data-resposta="certa"')
+  })
+
+  test('a criação escolhida mostra também o desenho de certo', () => {
+    const jogos = html(
+      <Escolhas
+        rotulo="Qual jogo você quer mostrar?"
+        opcoes={['gato', 'sapo'].map((id) => ({ id, texto: id, foto: <i /> }))}
+        escolhidas={['sapo']}
+        onEscolher={nada}
+      />,
+    )
+    expect(jogos).toContain('kz-escolhas--foto')
+    expect(jogos.match(/lucide-check/g)).toHaveLength(1)
+    expect(jogos.indexOf('lucide-check')).toBeGreaterThan(jogos.indexOf('sapo'))
+  })
+
+  test('os passos dizem onde a pessoa está e o que já foi feito', () => {
+    const passos = html(<Passos nomes={['Escolher', 'Combinar', 'Pedir']} atual={1} />)
+    expect(passos).toContain('aria-label="Passo 2 de 3"')
+    expect(passos.match(/aria-current="step"/g)).toHaveLength(1)
+    expect(passos).toContain('Escolher<span class="kz-so-leitor">, feito</span>')
   })
 
   test('só a aba aberta entra no Tab', () => {
@@ -254,6 +276,8 @@ describe('pecas.css', () => {
       '--kz-estrela-lado',
       '--kz-barra',
       '--kz-vez',
+      '--kz-colunas',
+      '--kz-no-tablet',
     ]
     const faltam = [...usadas].filter(
       (nome) => nome && !daPeca.includes(nome) && !regua.includes(`${nome}:`),

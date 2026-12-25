@@ -68,17 +68,21 @@ export function Janela({
   )
 }
 
-/** Vazio, erro, fechado ou sem internet: o Zappy pensando, a frase e o próximo passo. */
+/**
+ * Vazio, erro, fechado ou sem internet: o Zappy pensando, a frase e o próximo passo. Com `figura`, a
+ * cena do assunto entra no lugar dele.
+ */
 export function Recado({
   pose = 'thinking',
   figura,
   ouvir,
   ...resto
-}: SemVoz<ComponentProps<typeof RecadoBase>, never> & { pose?: ZappyExpression }) {
+}: SemVoz<ComponentProps<typeof RecadoBase>, 'figuraEhZappy'> & { pose?: ZappyExpression }) {
   return (
     <RecadoBase
       {...resto}
       figura={figura ?? <Zappy pose={pose} />}
+      figuraEhZappy={!figura}
       ouvir={<Voz frases={ouvir} />}
     />
   )

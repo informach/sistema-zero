@@ -13,6 +13,7 @@ import {
   Coins,
   Flag,
   Gamepad2,
+  Heart,
   House,
   Lightbulb,
   Lock,
@@ -48,13 +49,16 @@ import {
   FaixaDeResposta,
   Fechar,
   Festa,
+  Foto,
   Guardado,
   Interruptor,
   ItemDoMenu,
+  Ladrilho,
   Linha,
   Lista,
   Ouvir,
   Parada,
+  Passos,
   Placa,
   Porta,
   Recado,
@@ -191,6 +195,17 @@ export const FICHAS: Record<string, (faixa: Faixa) => ReactNode> = {
       />
     )
   },
+  EscolhaComFoto: () => (
+    <Escolhas
+      rotulo="Qual jogo você quer mostrar?"
+      escolhidas={['sapo']}
+      onEscolher={nada}
+      opcoes={[
+        { id: 'sapo', texto: 'Pulo do sapo', foto },
+        { id: 'gato', texto: 'Gato na praia', foto: <Foto src={null} icone={Gamepad2} /> },
+      ]}
+    />
+  ),
   Balao: () => (
     <>
       <Balao quem={zappy} ouvir={<Ouvir redondo />}>
@@ -229,6 +244,7 @@ export const FICHAS: Record<string, (faixa: Faixa) => ReactNode> = {
       <p className="kz-apoio">hoje</p>
     </Cartao>
   ),
+  Passos: () => <Passos nomes={['Escolher', 'Combinar', 'Pedir']} atual={1} />,
   Porta: () => <Porta href="#" nome="Criar" frase="12 criações" icone={Sparkles} cor="roxo" />,
   CartaoDeCriacao: (faixa) => (
     <CartaoDeCriacao
@@ -243,6 +259,31 @@ export const FICHAS: Record<string, (faixa: Faixa) => ReactNode> = {
         <a href="#pega" className={classe} aria-label={rotulo}>
           {dentro}
         </a>
+      )}
+    />
+  ),
+  /* O mesmo cartão no Mural: quem fez, Jogar e o "Gostei". */
+  CartaoDoMural: (faixa) => (
+    <CartaoDeCriacao
+      nome="Pulo do sapo"
+      quando="de Beto"
+      quem={<Ladrilho icone={CircleUserRound} cor="laranja" />}
+      foto={<Foto src={null} icone={Gamepad2} />}
+      lado={desde(faixa, 'construtor') ? undefined : <Ouvir redondo rotulo="Ouvir Pulo do sapo" />}
+      acoes={
+        <>
+          <Botao papel="outro" icone={Play}>
+            Jogar
+          </Botao>
+          <Botao papel="outro" icone={Heart} aria-pressed aria-label="Gostei: 12">
+            12
+          </Botao>
+        </>
+      }
+      abrir={(dentro, classe, rotulo) => (
+        <button type="button" className={classe} aria-label={rotulo}>
+          {dentro}
+        </button>
       )}
     />
   ),

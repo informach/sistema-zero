@@ -1,11 +1,37 @@
 import { clsx } from 'clsx'
 import { ChevronRight, Ellipsis } from 'lucide-react'
-import type { ComponentPropsWithoutRef, ElementType, ReactNode } from 'react'
+import type { ComponentPropsWithoutRef, CSSProperties, ElementType, ReactNode } from 'react'
 import { Desenho } from './icone'
 import { Ladrilho } from './ladrilho'
 import { BotaoDeDesenho } from './quadrado'
 import type { CorDeFuncao } from './regua'
 import { etiqueta, type Icone, tinta } from './tipos'
+
+/**
+ * Cartões do mesmo tipo lado a lado. No celular, um por linha; no tablet e no computador, quantos
+ * a tela pedir.
+ */
+export function Grade({
+  colunas = 3,
+  noTablet = 2,
+  className,
+  children,
+}: {
+  colunas?: 2 | 3 | 4
+  noTablet?: 1 | 2 | 3
+  className?: string
+  /** Cada um num `<li>`. */
+  children: ReactNode
+}) {
+  return (
+    <ul
+      className={clsx('kz-grade', className)}
+      style={{ '--kz-colunas': colunas, '--kz-no-tablet': noTablet } as CSSProperties}
+    >
+      {children}
+    </ul>
+  )
+}
 
 /** Junta tudo o que é de um assunto. Nunca um cartão dentro de outro. */
 export function Cartao<C extends ElementType = 'div'>({
@@ -88,7 +114,9 @@ export function CartaoDeCriacao({
   foto,
   abrir,
   opcoes,
+  quem,
   lado,
+  acoes,
   children,
   className,
 }: {
@@ -102,8 +130,12 @@ export function CartaoDeCriacao({
   foto: ReactNode
   /** Abre o menu "Mais opções". */
   opcoes?: { aberto?: boolean; onAbrir: () => void }
+  /** No Mural: o rosto de quem fez, antes do nome. */
+  quem?: ReactNode
   /** O que vai ao lado do nome (o Ouvir da Faísca). */
   lado?: ReactNode
+  /** A fileira de baixo: Jogar e o Gostei. */
+  acoes?: ReactNode
   children?: ReactNode
   className?: string
 }) {
@@ -122,6 +154,7 @@ export function CartaoDeCriacao({
         `Abrir ${nome}`,
       )}
       <div className="kz-criacao__pe">
+        {quem}
         <div className="kz-criacao__texto">
           <h3 className="kz-nome">{nome}</h3>
           {quando ? <p className="kz-apoio">{quando}</p> : null}
@@ -139,6 +172,7 @@ export function CartaoDeCriacao({
         ) : null}
       </div>
       {children}
+      {acoes ? <div className="kz-criacao__acoes">{acoes}</div> : null}
     </article>
   )
 }

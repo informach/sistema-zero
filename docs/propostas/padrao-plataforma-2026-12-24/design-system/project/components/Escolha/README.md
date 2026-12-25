@@ -4,12 +4,12 @@
 
 ## Quando usar
 
-- **Usar:** No quiz, no desafio final, no simulado, ao pedir ajuda e ao contar que algo incomodou.
+- **Usar:** No quiz, no desafio final, no simulado, ao pedir ajuda, ao contar que algo incomodou e ao escolher o jogo que vai para o Mural.
 - **Não usar:** Para arrastar peças.
 
 ## Como é
 
-- **Partes:** Figura ou letra e um texto curto. A escolhida ganha contorno azul e fundo claro.
+- **Partes:** Figura, letra ou a arte de uma criação, e um texto curto. A escolhida ganha contorno azul e fundo claro; com arte, ganha também o desenho de certo no canto.
 - **Texto:** Na Faísca, uma ou duas palavras e sempre uma figura.
 - **Para todos usarem:** O que mostra a escolha é o contorno. A certa e a que ainda falta têm também desenho e palavra.
 

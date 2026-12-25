@@ -9,7 +9,7 @@ O design system "Sistema Zero Kids" (fonte: `docs/propostas/padrao-plataforma-20
   `regua.css` (`bun run regua:gen`; o teste reprova o arquivo desatualizado). O app põe `data-band`
   no `<html>`, e cada peça lê `--fx-*`. O que muda de uma faixa para outra muda AQUI, nunca na tela.
 - **Peças** (`*.tsx` + `pecas.css`, classes `kz-*`): botão, ação com figura, ladrilho, voltar, fechar,
-  Ouvir, selo, guardado, estrelas, cartão, porta, criação, escolhas, abas, campo, figura, balão,
+  Ouvir, selo, guardado, estrelas, cartão, grade, porta, criação, foto, escolhas, passos, abas, campo, figura, balão,
   cabeçalho, janela, recado, espera, aviso curto, faixa de resposta, festa, tela do adulto, barra,
   placa, parada e convite.
 - **De onde a tela importa:** `@sistemazero/member-shell/components/kids`, que já traz o Zappy

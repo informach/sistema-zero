@@ -2429,7 +2429,7 @@ Mostra um jogo, um desenho, um modelo ou um plano, com a arte em primeiro lugar.
 
 ##### Como é
 
-- **Partes:** Foto, nome, quando foi mexido, mais opções. No Mural: quem fez, Jogar e coração.
+- **Partes:** Foto, nome, quando foi mexido, mais opções. No Mural: o rosto e o nome de quem fez, Jogar e o coração, que fica azul depois do toque.
 - **Texto:** "hoje", "ontem", "há 3 dias". Depois de uma semana, "6 de agosto".
 - **Para todos usarem:** As opções dizem "Mais opções de" e o nome da criação.
 
@@ -2512,12 +2512,12 @@ Só o tamanho.
 
 ##### Quando usar
 
-- **Usar:** No quiz, no desafio final, no simulado, ao pedir ajuda e ao contar que algo incomodou.
+- **Usar:** No quiz, no desafio final, no simulado, ao pedir ajuda, ao contar que algo incomodou e ao escolher o jogo que vai para o Mural.
 - **Não usar:** Para arrastar peças.
 
 ##### Como é
 
-- **Partes:** Figura ou letra e um texto curto. A escolhida ganha contorno azul e fundo claro.
+- **Partes:** Figura, letra ou a arte de uma criação, e um texto curto. A escolhida ganha contorno azul e fundo claro; com arte, ganha também o desenho de certo no canto.
 - **Texto:** Na Faísca, uma ou duas palavras e sempre uma figura.
 - **Para todos usarem:** O que mostra a escolha é o contorno. A certa e a que ainda falta têm também desenho e palavra.
 
@@ -2537,6 +2537,30 @@ Só o tamanho.
 
 - **Parte de:** `faisca-card.tsx` e OpcoesComFigura
 - **Substitui:** Alternativas do formulário genérico, `.option` das bibliotecas, chips dos Recados
+
+#### Passos
+
+Mostra onde a pessoa está numa tarefa de poucos passos que troca de tela.
+
+##### Quando usar
+
+- **Usar:** Ao mostrar uma criação no Mural: Escolher, Combinar e Pedir.
+- **Não usar:** Na aula, que tem a barra dela, nem com mais de quatro passos.
+
+##### Como é
+
+- **Partes:** Uma bola com o número e o nome de cada passo. O que já foi feito fica verde com o desenho de certo.
+- **Texto:** Uma palavra por passo, sempre um verbo.
+- **Para todos usarem:** O leitor de tela diz "Passo 2 de 3", qual é o de agora e quais já foram feitos.
+
+##### O que muda por faixa
+
+Só o tamanho.
+
+##### No código
+
+- **Parte de:** `mural-mostrar.tsx`
+- **Substitui:** Os três passos do Mural do Explorador
 
 ### Fala e personagens
 

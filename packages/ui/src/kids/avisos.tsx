@@ -15,6 +15,7 @@ export function Recado({
   titulo,
   children,
   figura,
+  figuraEhZappy = true,
   ouvir,
   acoes,
   falha = false,
@@ -27,6 +28,8 @@ export function Recado({
   children?: ReactNode
   /** O Zappy pensando, ou a figura do assunto. */
   figura?: ReactNode
+  /** O Zappy no tamanho da faixa. Uma cena da família traz a medida dela. */
+  figuraEhZappy?: boolean
   ouvir?: ReactNode
   acoes?: ReactNode
   /** Anuncia na hora. O vazio não interrompe. */
@@ -48,7 +51,7 @@ export function Recado({
       )}
       style={cor ? tinta(cor) : undefined}
     >
-      {figura ? <Figura>{figura}</Figura> : null}
+      {figura && figuraEhZappy ? <Figura>{figura}</Figura> : figura}
       <div className="kz-recado__texto">
         <div className="kz-linha">
           <Titulo className="kz-secao">{titulo}</Titulo>
