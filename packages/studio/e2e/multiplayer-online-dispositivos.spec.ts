@@ -529,9 +529,17 @@ test('MP-57: a criança no tablet e o convidado no celular, com toque, em duas r
   medidas.crianca_tempo_sem_rede_ms = Math.round(performance.now() - inicio)
   inicio = performance.now()
   await kid.rede.voltar()
+  // Da rede de volta até o socket novo (a espera da próxima tentativa) e até a partida na tela.
+  await expect
+    .poll(() => kid.rede.sockets(), {
+      timeout: 60_000,
+      intervals: [20],
+      message: 'a volta abre um socket novo',
+    })
+    .toBeGreaterThan(socketsDaCrianca)
+  medir('crianca_rede_volta_ate_socket_ms', inicio)
   await expect(voltando).toBeHidden({ timeout: 60_000 })
   medir('crianca_rede_volta_ate_partida_ms', inicio)
-  expect(kid.rede.sockets(), 'a volta abre um socket novo').toBeGreaterThan(socketsDaCrianca)
   const kidScreenDepois = await screenOf(kid.page, 60_000)
   expect((await facts(kidScreenDepois)).slot, 'a criança volta ao mesmo lugar').toBe(vaga)
   expect((await facts(kidScreenDepois)).players).toBe(3)
