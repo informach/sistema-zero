@@ -290,6 +290,12 @@ ${tabela(['Peça', 'Estreita', 'Celular'], [
   ['Barra das ferramentas', 'O nome do projeto é o último a encurtar: antes dele, Guardado fica só com o desenho e a miniatura sai (na Faísca ela fica). Versões, Apoios e ajuda entram em "Mais opções" (abaixo de 896)', 'Voltar, nome, "Mais opções" e o último botão'],
   ['Painel do editor', 'Abre por cima do trabalho, do lado direito', 'Sobe de baixo e deixa o trabalho à vista na metade de cima'],
   ['Espera, aviso e festa', 'Desenho em cima, texto embaixo', 'Igual, com o desenho menor'],
+  ['Barra do mapa e do jogo', '"Ver exemplo" e Calculadora descem para o pé', 'Voltar e o nome do lugar, sem a segunda linha; "Para o adulto" só com o desenho; as estrelas ou as rodadas numa linha só delas, embaixo da barra. Na Faísca o nome sai e as estrelas ficam no meio da barra'],
+  ['Mapa', 'Duas ilhas por linha, ou uma quando ela tem muitas paradas', 'Uma ilha por linha, com as paradas em duas colunas. Só a ilha da parada de agora fica aberta; as outras mostram o nome e quantas já foram, e abrem com um toque'],
+  ['Convite do mapa', 'Igual', 'Ocupa a largura toda'],
+  ['Palco do jogo', 'As duas colunas viram uma embaixo da outra', 'Igual. As peças encolhem até o alvo de 44; depois disso o palco rola para baixo, nunca para o lado'],
+  ['Pé do jogo', 'Os apoios quebram em duas linhas se preciso; a ação fica no fim', 'Duas colunas de botões, todos com desenho e palavra; a ação fica por último, à direita ou na linha toda'],
+  ['Lista de paradas', 'Uma coluna de lugares', 'Igual; os filtros viram um botão só, que abre a lista do aparelho'],
 ])}
 
 ## Estúdio
@@ -307,6 +313,17 @@ ${tabela(['Peça', 'Estreita', 'Celular'], [
 - **Pensa, no celular:** Plano, Conversa e Carta do jogo.
 - **Molda, em tela estreita:** o painel da criação vira Peças, Pintura ou Movimentos, e Ajustar ou Pose.
 
+## Bibliotecas, desafios e atividades
+
+Matemática, Educação financeira e Computação seguem a mesma regra, nas sete faixas.
+
+- **Computador:** o menu fica à esquerda, também dentro do jogo. A barra e o pé ficam presos; só o palco rola, quando precisa.
+- **Tablet em pé e celular:** o alto e a barra de baixo da plataforma continuam à vista no mapa e no jogo.
+- **Mapa:** nunca rola para o lado. As ilhas se arrumam de novo na largura que existe, com o mesmo desenho e a mesma ordem.
+- **Jogo:** a fala, o palco e o pé ficam sempre nesta ordem. O pé continua à vista enquanto o palco rola.
+- **Desafio e simulado:** uma questão por vez. As bolinhas das questões ficam numa linha só, que rola até a de agora. As respostas ficam uma embaixo da outra no celular, com a largura toda.
+- **Fim do jogo e do mapa:** os botões ficam um embaixo do outro no celular, com o próximo passo primeiro.
+
 ## Páginas
 
 ${tabela(['Página', 'Estreita', 'Celular'], [
@@ -315,6 +332,8 @@ ${tabela(['Página', 'Estreita', 'Celular'], [
   ['Para fazer', 'Igual', 'O Ouvir fica na linha do botão'],
   ['Trilha', 'O mesmo caminho em S, menor', 'Igual; Caminho e Lista ocupam a largura, com o desenho maior na Faísca'],
   ['Curso', 'Uma coluna, a capa em cima', 'Igual, com o Ouvir em cada aula até o Explorador'],
+  ['Mapa da biblioteca', 'Duas ilhas por linha', 'Uma ilha por linha; níveis num botão só'],
+  ['Jogo, desafio e simulado', 'Uma coluna no palco', 'Igual, com o pé em duas colunas de botões'],
   ['Resposta do projeto', 'Igual', 'O Ouvir fica ao lado da frase, sem descer'],
   ['Meu personagem e Meu quarto', 'Lado a lado a partir de 900; com o tablet em pé, o palco em cima e o painel embaixo', 'O palco em cima e o painel embaixo'],
   ['Mural', 'Duas colunas', 'Uma coluna'],

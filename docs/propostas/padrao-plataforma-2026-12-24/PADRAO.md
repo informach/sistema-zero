@@ -366,6 +366,12 @@ computador grande.
 | Barra das ferramentas | O nome do projeto é o último a encurtar: antes dele, Guardado fica só com o desenho e a miniatura sai (na Faísca ela fica). Versões, Apoios e ajuda entram em "Mais opções" (abaixo de 896) | Voltar, nome, "Mais opções" e o último botão |
 | Painel do editor | Abre por cima do trabalho, do lado direito | Sobe de baixo e deixa o trabalho à vista na metade de cima |
 | Espera, aviso e festa | Desenho em cima, texto embaixo | Igual, com o desenho menor |
+| Barra do mapa e do jogo | "Ver exemplo" e Calculadora descem para o pé | Voltar e o nome do lugar, sem a segunda linha; "Para o adulto" só com o desenho; as estrelas ou as rodadas numa linha só delas, embaixo da barra. Na Faísca o nome sai e as estrelas ficam no meio da barra |
+| Mapa | Duas ilhas por linha, ou uma quando ela tem muitas paradas | Uma ilha por linha, com as paradas em duas colunas. Só a ilha da parada de agora fica aberta; as outras mostram o nome e quantas já foram, e abrem com um toque |
+| Convite do mapa | Igual | Ocupa a largura toda |
+| Palco do jogo | As duas colunas viram uma embaixo da outra | Igual. As peças encolhem até o alvo de 44; depois disso o palco rola para baixo, nunca para o lado |
+| Pé do jogo | Os apoios quebram em duas linhas se preciso; a ação fica no fim | Duas colunas de botões, todos com desenho e palavra; a ação fica por último, à direita ou na linha toda |
+| Lista de paradas | Uma coluna de lugares | Igual; os filtros viram um botão só, que abre a lista do aparelho |
 
 ### Estúdio
 
@@ -382,6 +388,17 @@ computador grande.
 - **Pensa, no celular:** Plano, Conversa e Carta do jogo.
 - **Molda, em tela estreita:** o painel da criação vira Peças, Pintura ou Movimentos, e Ajustar ou Pose.
 
+### Bibliotecas, desafios e atividades
+
+Matemática, Educação financeira e Computação seguem a mesma regra, nas sete faixas.
+
+- **Computador:** o menu fica à esquerda, também dentro do jogo. A barra e o pé ficam presos; só o palco rola, quando precisa.
+- **Tablet em pé e celular:** o alto e a barra de baixo da plataforma continuam à vista no mapa e no jogo.
+- **Mapa:** nunca rola para o lado. As ilhas se arrumam de novo na largura que existe, com o mesmo desenho e a mesma ordem.
+- **Jogo:** a fala, o palco e o pé ficam sempre nesta ordem. O pé continua à vista enquanto o palco rola.
+- **Desafio e simulado:** uma questão por vez. As bolinhas das questões ficam numa linha só, que rola até a de agora. As respostas ficam uma embaixo da outra no celular, com a largura toda.
+- **Fim do jogo e do mapa:** os botões ficam um embaixo do outro no celular, com o próximo passo primeiro.
+
 ### Páginas
 
 | Página | Estreita | Celular |
@@ -391,6 +408,8 @@ computador grande.
 | Para fazer | Igual | O Ouvir fica na linha do botão |
 | Trilha | O mesmo caminho em S, menor | Igual; Caminho e Lista ocupam a largura, com o desenho maior na Faísca |
 | Curso | Uma coluna, a capa em cima | Igual, com o Ouvir em cada aula até o Explorador |
+| Mapa da biblioteca | Duas ilhas por linha | Uma ilha por linha; níveis num botão só |
+| Jogo, desafio e simulado | Uma coluna no palco | Igual, com o pé em duas colunas de botões |
 | Resposta do projeto | Igual | O Ouvir fica ao lado da frase, sem descer |
 | Meu personagem e Meu quarto | Lado a lado a partir de 900; com o tablet em pé, o palco em cima e o painel embaixo | O palco em cima e o painel embaixo |
 | Mural | Duas colunas | Uma coluna |
@@ -3893,7 +3912,7 @@ O tamanho. A abertura é a animação do ediSVG nas sete faixas.
 
 ##### Como é
 
-- **Partes:** Voltar, plaquinha na cor da matéria, estrelas, Para o adulto, Ouvir.
+- **Partes:** Voltar, plaquinha na cor da matéria, as três estrelas das rodadas (tocar numa estrela leva à rodada), Ver como ou Ver exemplo, Para o adulto, Ouvir.
 - **Texto:** No mapa, "Voltar para" e o nome da trilha. No jogo, "Voltar ao mapa".
 - **Para todos usarem:** As estrelas são lidas: "2 de 3 estrelas".
 
@@ -3911,7 +3930,7 @@ O tamanho. A abertura é a animação do ediSVG nas sete faixas.
 
 ##### No código
 
-- **Peça:** `Barra` e `Placa`, em `packages/ui/src/kids/biblioteca.tsx`
+- **Peça:** `Barra` e `Placa`, em `packages/ui/src/kids/biblioteca.tsx`; `Rodadas`, em `jogo.tsx`
 - **Substitui:** As barras das 8 famílias de biblioteca e a do simulado
 
 #### Paradas e convite do mapa
@@ -3933,8 +3952,8 @@ A parada abre um jogo; o convite no alto leva direto para a parada certa.
 
 | Faixa | O que muda |
 | --- | --- |
-| Faísca | Ilhas grandes, sem número. Zappy na parada de agora. |
-| Explorador | Entra o número. O mapa pode crescer para baixo. |
+| Faísca | Ilhas grandes, com o número à direita da bola. O nome das ilhas fica embaixo do mapa. Zappy na parada de agora. |
+| Explorador | O número passa para a esquerda, e cada ilha ganha a placa com o nome. O mapa pode crescer para baixo. |
 | Construtor | Os lugares mostram "2 de 5". |
 | Inventor | A parada mostra as três rodadas. |
 | Arquiteto | Cenário mais leve. Entra "Todas as paradas", com busca. |
@@ -3943,7 +3962,7 @@ A parada abre um jogo; o convite no alto leva direto para a parada certa.
 
 ##### No código
 
-- **Peça:** `Parada` e `Convite`, em `packages/ui/src/kids/biblioteca.tsx`
+- **Peça:** `MapaDaBiblioteca`, em `packages/ui/src/kids/mapa`; `Parada` e `Convite`, em `biblioteca.tsx`
 - **Substitui:** Os 8 desenhos de mapa e a lista `library-step.tsx`
 
 #### Pé do jogo
@@ -3957,8 +3976,8 @@ Fica embaixo de todo jogo, com os mesmos três botões nos mesmos lugares.
 
 ##### Como é
 
-- **Partes:** Dica e Recomeçar à esquerda, Conferir à direita.
-- **Texto:** Dica, Recomeçar, Conferir. Depois do acerto, "Próxima rodada" e "Próxima parada".
+- **Partes:** À esquerda, nesta ordem: Dica, Recomeçar e, do Construtor em diante, Desfazer e o caderno ou diário, onde ele existe. À direita, uma ação só.
+- **Texto:** Dica, Recomeçar, Desfazer, Conferir. Depois do acerto, "Próxima rodada" e "Próxima parada".
 - **Para todos usarem:** Toda peça de arrastar também funciona tocando. O botão da ação nunca fica desligado: tocado antes da hora, ele diz o que falta.
 
 ##### O que muda por faixa
@@ -3967,7 +3986,7 @@ Só o tamanho. A ação fica sempre no pé, uma só: "Testar" no jogo que roda u
 
 ##### No código
 
-- **Parte de:** GameStage (`faisca-game-stage.tsx`)
+- **Peça:** `TelaDoJogo` e `PeDoJogo`, em `packages/ui/src/kids/jogo.tsx`
 - **Substitui:** Os pés da Vila, de Finanças, de Matemática e das sete Computações
 
 #### Fim do jogo e do mapa

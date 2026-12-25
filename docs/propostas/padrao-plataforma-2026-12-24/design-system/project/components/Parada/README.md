@@ -17,8 +17,8 @@ A parada abre um jogo; o convite no alto leva direto para a parada certa.
 
 | Faixa | O que muda |
 | --- | --- |
-| Faísca | Ilhas grandes, sem número. Zappy na parada de agora. |
-| Explorador | Entra o número. O mapa pode crescer para baixo. |
+| Faísca | Ilhas grandes, com o número à direita da bola. O nome das ilhas fica embaixo do mapa. Zappy na parada de agora. |
+| Explorador | O número passa para a esquerda, e cada ilha ganha a placa com o nome. O mapa pode crescer para baixo. |
 | Construtor | Os lugares mostram "2 de 5". |
 | Inventor | A parada mostra as três rodadas. |
 | Arquiteto | Cenário mais leve. Entra "Todas as paradas", com busca. |
@@ -27,5 +27,5 @@ A parada abre um jogo; o convite no alto leva direto para a parada certa.
 
 ## No código
 
-- **Peça:** `Parada` e `Convite`, em `packages/ui/src/kids/biblioteca.tsx`
+- **Peça:** `MapaDaBiblioteca`, em `packages/ui/src/kids/mapa`; `Parada` e `Convite`, em `biblioteca.tsx`
 - **Substitui:** Os 8 desenhos de mapa e a lista `library-step.tsx`
