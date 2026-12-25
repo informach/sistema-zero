@@ -3450,11 +3450,7 @@ o `kids-space-content.tsx` só compõe e o `kids-space-view-client.tsx` (teto de
 - **Faixas:** cabeçalho no creme, Mural no menta e Clube no azul-claro, fechamento no lilás. O
   "Publicar um jogo" do fechamento do Mural usa a MESMA régua do remix (`onRemix` presente = posse do
   Estúdio + Estúdio livre na jornada), para nunca levar a criança a uma tela trancada.
-- **Clube:** as telas moram em `components/kids/clube/` e usam o cabeçalho e as peças do design system. O estado vazio do canal usa
-  `emptyTitle`/`emptyText` (`channel-presentation.ts`): as MESMAS palavras do `emptyState`, partidas
-  em título e frase. A pílula creme "Escreva uma mensagem para a turma…" abre o mesmo formulário do
-  "Começar conversa" e leva o FOCO ao título dele: ela fica no pé da lista e o formulário abre no
-  topo do cartão, então sem isso a criança clicava e, na vista dela, nada acontecia.
+- **Clube:** as telas moram em `components/kids/clube/` e usam o cabeçalho e as peças do design system.
 - **Autor sem foto** mostra a INICIAL na bolinha (`Rosto`, em `convivio/quem-fez.tsx`), e não o boneco
   genérico igual para todo mundo.
 - **O Clube não rola de lado no celular:** a grade é `grid-cols-1` (a coluna `auto` crescia até
