@@ -48,5 +48,6 @@ pg(9, 'editores', '9. Dentro das ferramentas', [
   ['Nome, sair e o que chegou', 'EdNome EdSair EdImportou EdAjuda'],
   ['Quando algo não vai bem', 'EdNaoGuardou EdGuardadoAqui EdTravou EdDuasVersoes'],
   ['Tablet deitado', 'EstudioT PintaT EdMoldaT EdPensaT'],
+  ['Estúdio em tela estreita', 'EdEstudioEstreito EdEstudioEstreitoJogo'],
   ['Celular', 'EdEstudioC PintaC CarinhaC EdPensaC'],
 ])
