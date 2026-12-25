@@ -397,8 +397,10 @@ function responseTip() {
     return D.i === 79
       ? 'Confira todas as filas com A, nas duas posições. Marque apenas as válidas e conte-as.'
       : 'Confira as cartas marcadas e o denominador. Use apenas as cartas que respeitam a condição.'
-  if (D.lab && [87, 89].includes(D.i))
-    return 'A montagem também precisa satisfazer as duas pistas. Troque as posições e confira a resposta.'
+  if (D.lab && D.i === 87)
+    return 'As duas pistas já valem no painel. Ao lado de qual nome está o gato?'
+  if (D.lab && D.i === 89)
+    return 'As duas pistas já valem no painel. Quem está no 2º lugar da fila?'
   if (D.lab && [57, 68, 69, 72, 73].includes(D.i))
     return 'Liste cada solução real uma vez, separando valores com ponto e vírgula. Observe também se as curvas coincidem ou não se cruzam.'
   if (D.i === 55)
@@ -494,17 +496,92 @@ function planePlot(X, Y, U, V) {
       txt(x(U) + 13, y(V) - 9, 'B'),
   )
 }
-function tri(base, x, h) {
+/**
+ * Triângulo com a base embaixo. O lado `a` fica sempre em frente ao canto A, e assim com os outros.
+ * `corners`: letras da esquerda, da direita e do topo. `sides`: nomes da base, do lado que sobe da
+ * esquerda e do que sobe da direita. `angles`: o que escrever nos cantos da esquerda e da direita.
+ * `height`: mostra a altura em rosa.
+ */
+function tri(
+  base,
+  x,
+  h,
+  { corners = ['B', 'A', 'C'], sides = [], angles = [], height = true } = {},
+) {
   const k = Math.min(292 / (Math.max(base, x) - Math.min(0, x)), 127 / h),
     sx = 200 - (k * (Math.max(base, x) + Math.min(0, x))) / 2,
-    u = sx + k * x
+    L = [sx, 154],
+    R = [sx + k * base, 154],
+    T = [sx + k * x, 154 - k * h]
+  // O nome do lado vai do lado de fora. Se a altura passa rente a ele, vai para dentro.
+  const name = (p, q, far, t, gap) => {
+    if (!t) return ''
+    const mid = [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2],
+      size = Math.hypot(q[0] - p[0], q[1] - p[1])
+    let n = [(p[1] - q[1]) / size, (q[0] - p[0]) / size]
+    if (
+      n[0] * (far[0] - mid[0]) + n[1] * (far[1] - mid[1]) > 0 !==
+      (gap > 0 && gap < 22 + 8 * t.length)
+    )
+      n = [-n[0], -n[1]]
+    const d = 11 + Math.abs(n[0]) * t.length * 4
+    return txt(mid[0] + n[0] * d, mid[1] + n[1] * d + 5, t)
+  }
+  const mark = ([X, Y], way, turn, t) => {
+    if (!t) return ''
+    const at = (r, z) => X + way * r * Math.cos(z) + ' ' + (Y - r * Math.sin(z)),
+      [tx, ty] = at(
+        turn > 1.6 ? 34 : Math.min(110, Math.max(42, 15 / Math.tan(turn / 2))),
+        turn / 2,
+      ).split(' ')
+    return (
+      '<path d="M' +
+      at(23, 0) +
+      'A23 23 0 0 ' +
+      (way > 0 ? 0 : 1) +
+      ' ' +
+      at(23, turn) +
+      '" fill="none" stroke="#bb7200" stroke-width="3"/>' +
+      txt(tx, +ty + 5, t)
+    )
+  }
   return svg(
-    poly(sx + ',154 ' + (sx + k * base) + ',154 ' + u + ',' + (154 - k * h), blue) +
-      line(u, 154 - k * h, u, 154, pink, 2) +
-      txt(sx + (base * k) / 2, 178, 'Base ' + dec(base)) +
-      txt(u, 143 - k * h, 'C') +
-      txt(sx - 14, 158, 'B') +
-      txt(sx + k * base + 14, 158, 'A'),
+    poly([L, R, T].map((p) => p.join(',')).join(' '), blue) +
+      (height ? line(...T, T[0], 154, pink, 2) : '') +
+      mark(L, 1, Math.atan2(h, x), angles[0]) +
+      mark(R, -1, Math.atan2(h, base - x), angles[1]) +
+      txt((L[0] + R[0]) / 2, 178, sides[0] ?? 'Base ' + dec(base)) +
+      name(L, T, R, sides[1], height ? (-k * x) / 2 : 0) +
+      name(R, T, L, sides[2], height ? (k * (x - base)) / 2 : 0) +
+      txt(T[0], T[1] - 11, corners[2]) +
+      txt(sx - 14, 158, corners[0]) +
+      txt(R[0] + 14, 158, corners[1]),
+  )
+}
+/** O triângulo menor e, ao lado, o maior cortado em triângulos iguais a ele. */
+function similarArt(n) {
+  const w = Math.min(64, 210 / n),
+    h = Math.min(58, 148 / n),
+    // Um triângulo com a ponta em (x, y); `down` é o de cabeça para baixo.
+    one = (x, y, down) =>
+      poly(
+        down
+          ? [x - w / 2, y, x + w / 2, y, x, y + h].join(' ')
+          : [x, y, x - w / 2, y + h, x + w / 2, y + h].join(' '),
+        down ? teal : blue,
+      ),
+    X = 268,
+    Y = 86 - (n * h) / 2
+  return svg(
+    one(66, 86 - h / 2) +
+      join(
+        n,
+        (r) =>
+          join(r + 1, (c) => one(X + (c - r / 2) * w, Y + r * h)) +
+          join(r, (c) => one(X + (c - (r - 1) / 2) * w, Y + r * h, true)),
+      ) +
+      txt(66, 184, 'Menor') +
+      txt(X, 184, 'Maior'),
   )
 }
 function sector(r, a) {
@@ -529,6 +606,19 @@ function sector(r, a) {
       ' Z" fill="#ffbe38ad" stroke="#bb7200" stroke-width="2"/>' +
       txt(200, 99, a + '°') +
       txt(315, 98, 'r = ' + r),
+  )
+}
+/** Retângulo a × b em quadradinhos, com o recorte c × d no canto de cima. */
+function squares(a, b, c, d, cut) {
+  const u = Math.min(270 / a, 166 / b),
+    X = 200 - (a * u) / 2,
+    Y = 95 - (b * u) / 2
+  return svg(
+    join(a * b, (j) => {
+      const x = j % a,
+        y = Math.floor(j / a)
+      return box(X + x * u, Y + y * u, u - 2, u - 2, cut && x < c && y < d ? gold : blue)
+    }),
   )
 }
 function polygonArt(n) {
@@ -731,7 +821,7 @@ const taskHint = {
     'A escala indica quantos centímetros reais correspondem a 1 cm no mapa. Depois divida por 100 para converter em metros.',
   recorrencia: 'O terceiro termo soma o primeiro e o segundo. Qual par produz o quarto?',
   sistemas: 'Subtraia o valor do pacote menor do valor do pacote maior. Qual ingresso sobra?',
-  equacao: 'Uma diferença nula indica duas parcelas iguais. Divida o total entre elas.',
+  equacao: 'Tire a diferença da soma: sobram dois números iguais ao menor.',
   igualdade: 'Retire as unidades avulsas do total. Quantas partes iguais ainda restam?',
   algoritmos:
     'Para desfazer as operações, comece pela última. Subtraia a parcela adicionada e desfaça a duplicação.',
@@ -826,6 +916,26 @@ function triangleMeasures(i, { a, b, c, angle, secondAngle, distance, law }) {
     return { base: c, x, height: Math.sqrt(Math.max(0, b * b - x * x)) }
   }
   return { base: a, x: b * Math.cos(u), height: b * Math.sin(u) }
+}
+/** Letras e nomes dos lados nos laboratórios: `a` em frente a A, `b` em frente a B, `c` em frente a C. */
+function labTriangle(i, { a, b, c, angle, secondAngle, distance, law }) {
+  if (i === 90) return { sides: ['Distância ' + distance], angles: ['', angle + '°'] }
+  if (i === 91) return { sides: ['', '', 'Hipotenusa'], angles: ['', angle + '°'] }
+  if (i === 98) return { sides: ['b = ' + b, 'a = ' + a, ''] }
+  if (i === 95) return { corners: ['A', 'B', 'C'], sides: ['c = ' + c, 'b = ' + b, 'a = ' + a] }
+  if (i === 96 && law === 'senos')
+    return {
+      corners: ['A', 'B', 'C'],
+      sides: ['c', 'b = ?', 'a = ' + a],
+      height: false,
+      angles: [angle + '°', secondAngle + '°'],
+    }
+  return {
+    corners: ['C', 'B', 'A'],
+    sides: ['a = ' + a, 'b = ' + b, i === 96 ? 'c = ?' : 'c'],
+    height: i !== 96,
+    angles: [angle + '°'],
+  }
 }
 function validModel(i, s) {
   if (i === 75) return s.pairs.every((p) => Math.abs(p.x) <= 4 && Math.abs(p.y) <= 4)
@@ -1091,14 +1201,26 @@ function labDesk() {
       svg(
         line(30, 95, 370, 95, '#abb9d5') +
           line(200, 12, 200, 178, '#abb9d5') +
+          [-12, -8, -4, 4, 8, 12]
+            .map(
+              (t) =>
+                line(200 + t * 11, 91, 200 + t * 11, 99, '#abb9d5', 2) + txt(200 + t * 11, 113, t),
+            )
+            .join('') +
+          [-4, 4]
+            .map(
+              (t) =>
+                line(196, 95 - t * 11, 204, 95 - t * 11, '#abb9d5', 2) + txt(184, 100 - t * 11, t),
+            )
+            .join('') +
           circle(200 + a * 11, 95 - b * 11, c * 11, blue) +
           point(200 + a * 11, 95 - b * 11, 4, blue) +
           point(200 + s.input * 11, 95 - z * 11, 6, pink),
       ) + noteV('Ponto P (' + s.input + ', ' + z + ')'),
-      gm('a', -4, 4) +
-        gm('b', -2, 2) +
-        gm('c', 1, 5) +
-        gm('input', -8, 8) +
+      num('a', 'Centro x', a, -4, 4) +
+        num('b', 'Centro y', b, -2, 2) +
+        num('c', 'Raio', c, 1, 5) +
+        num('input', 'x de P', s.input, -8, 8) +
         num('secondIntercept', 'y de P', z, -6, 6),
     )
   }
@@ -1120,7 +1242,7 @@ function labDesk() {
         ),
       gm('a', -4, 4) +
         gm('b', -6, 6) +
-        ([66, 69].includes(i) ? '' : gm('c', -8, 8)) +
+        ([66, 69].includes(i) || (i === 74 && s.shape === 'linear') ? '' : gm('c', -8, 8)) +
         gm('input', -8, 8) +
         (g ? gm('secondSlope', -4, 4) + gm('secondIntercept', -6, 6) : ''),
     )
@@ -1187,6 +1309,8 @@ function labDesk() {
     )
   if (i <= 80) {
     const list = countCases(s)
+    if (i === 79 && !s.selected.length)
+      ready = 'Falta marcar as filas no painel. Toque em cada fila que tem a pessoa A.'
     return panel(
       i === 80
         ? 'Atrações das duas alas'
@@ -1216,7 +1340,8 @@ function labDesk() {
           : '',
     )
   }
-  if (i === 81)
+  if (i === 81) {
+    if (!s.selected.length) ready = 'Falta marcar as cartas no painel. Toque em cada carta pedida.'
     return panel(
       f ? 'Vermelha ou par · só cartas pares' : 'Vermelha e par · baralho completo',
       vmGrid(
@@ -1232,6 +1357,7 @@ function labDesk() {
         ),
       ) + noteV('Marcadas · ' + s.selected.length + '　 Total · ' + 4 * s.ranks),
     )
+  }
   if (i === 84 || i === 85) {
     const n = s.faces
     return model(
@@ -1271,7 +1397,20 @@ function labDesk() {
   if (i === 87 || i === 89) {
     const pets = i === 87,
       k = pets ? 'pets' : 'order',
-      names = pets ? D.o : ['1º', '2º', '3º']
+      names = pets ? D.o : ['1º', '2º', '3º'],
+      has = (name) => s.pets[D.o.indexOf(name)],
+      place = (name) => s.order.indexOf(name),
+      both = pets
+        ? f
+          ? has('Fábio') !== 'cão' && has('Duda') === 'peixe'
+          : has('Ana') !== 'gato' && has('Bruno') === 'peixe'
+        : f
+          ? place('Panda') < place('Raposa') && place('Raposa') < place('Gato')
+          : place('Gato') < place('Panda') && place('Panda') < place('Raposa')
+    if (!both)
+      ready =
+        (pets ? 'Falta montar o painel' : 'Falta montar a fila') +
+        ': as duas pistas ainda não valem juntas. Troque os animais de lugar.'
     return panel(
       'Troque os elementos de posição',
       noteV(
@@ -1359,7 +1498,7 @@ function labDesk() {
               : sen
                 ? 'Lado a oposto a A'
                 : 'Ângulo entre os lados',
-      tri(m.base, m.x, m.height) +
+      tri(m.base, m.x, m.height, labTriangle(i, s)) +
         (i === 96 ? opts('law', { cossenos: 'Cossenos', senos: 'Senos' }) : '') +
         noteV(
           i === 98
@@ -1561,8 +1700,8 @@ function task() {
     k = s.k ?? 0,
     m = s.marks || [],
     u = s.used || []
-  const tryX = (title, expr, txt = prompts[game], lo = 0, hi = 100, start = 1) =>
-    tester(title, 'Teste', start, lo, hi, expr, txt)
+  const tryX = (title, expr, txt = prompts[game], lo = 0, hi = 100, start = 1, inc = 1) =>
+    tester(title, 'Teste', start, lo, hi, expr, txt, inc)
   switch (t) {
     case 'decimal': {
       const digits = [a, c, b],
@@ -1792,10 +1931,19 @@ function task() {
     case 'equacao':
       return tryX(
         'Um total e duas partes',
-        (x) => x + ' + ' + (a - x) + ' = ' + a + '<br>Diferença · ' + Math.abs(2 * x - a),
+        (x) =>
+          fmt(x) +
+          ' + ' +
+          (a < x ? '(' + fmt(a - x) + ')' : fmt(a - x)) +
+          ' = ' +
+          fmt(a) +
+          '<br>Diferença · ' +
+          fmt(Math.abs(2 * x - a)),
         'Ajuste uma parte e observe a diferença.',
-        0,
-        a,
+        a < b ? -10 : 0,
+        a < b ? 15 : a,
+        1,
+        Number.isInteger(a) ? 1 : 0.5,
       )
     case 'igualdade':
     case 'algoritmos':
@@ -1955,14 +2103,10 @@ function task() {
       )
     case 'semelhanca':
       return panel(
-        'Compare as áreas cobertas',
-        svg(
-          box(48, 67, 52, 52, blue) +
-            join(v * v, (j) =>
-              box(184 + (j % v) * 39, 95 - v * 19.5 + Math.floor(j / v) * 39, 37, 37, teal),
-            ),
-        ) + noteV('Cada bloco representa ' + b + ' unidades de área.'),
-        step('v', 'Fator linear', v, 1, 4),
+        'Cubra o triângulo grande',
+        similarArt(s.v ?? a) +
+          noteV('Cada triângulo pequeno tem área ' + b + '. Quantos cobrem o grande?'),
+        step('v', 'Fator linear', s.v ?? a, 1, 4),
       )
     case 'pitagoras':
       return tryX(
@@ -1976,9 +2120,7 @@ function task() {
     case 'area':
       return panel(
         'Recorte de um canto',
-        svg(
-          box(63, 12, 270, 166, blue) + box(63, 12, (270 * c) / a, (166 * d) / b, k ? gold : blue),
-        ) + noteV('Painel ' + a + ' × ' + b + ' · recorte ' + c + ' × ' + d),
+        squares(a, b, c, d, k) + noteV('Painel ' + a + ' × ' + b + ' · recorte ' + c + ' × ' + d),
         tab(['Painel inteiro', 'Destacar recorte'], 'k'),
       )
     case 'extremos': {
@@ -1988,10 +2130,10 @@ function task() {
         svg(
           join(12, (j) =>
             box(
-              200 + ((j % n) - n / 2) * 26,
+              200 + ((j % n) - n / 2) * Math.min(26, n * 14),
               95 + (Math.floor(j / n) - 6 / n) * Math.min(26, n * 14),
-              24,
-              Math.min(24, n * 14 - 2),
+              Math.min(26, n * 14) - 2,
+              Math.min(26, n * 14) - 2,
               blue,
             ),
           ),
@@ -2014,7 +2156,11 @@ function task() {
     case 'trigonometria':
       return panel(
         'Altura por projeção',
-        tri(a, b * Math.cos(rad(c)), b * Math.sin(rad(c))) +
+        tri(a, b * Math.cos(rad(c)), b * Math.sin(rad(c)), {
+          corners: ['C', 'B', 'A'],
+          sides: ['a = ' + a, 'b = ' + b, ''],
+          angles: [c + '°'],
+        }) +
           noteV(
             'Lados ' +
               a +
@@ -2266,7 +2412,7 @@ function practice(i, j) {
                 ? 'piramide'
                 : 'bloco'),
       w = s.w ?? 3,
-      h = s.h ?? 4
+      h = s.h ?? (i === 17 && j === 9 ? 3 : 4)
     return demo(
       'Modelo de teste · ' + solidNames[t],
       solidArt(t, w, w, h, w) + toggleShape(t),
@@ -2337,6 +2483,31 @@ function practice(i, j) {
       [1, 2, -1, 6],
     ][j]
     return twoLines(...args)
+  }
+  if (i === 25 && j === 5) {
+    const n = s.tri ?? 0,
+      A = [80, 164],
+      B = [320, 164],
+      C = [270, 24],
+      E = [110, 24],
+      t = 0.6,
+      Q = [A[0] + (C[0] - A[0]) * t, A[1] + (C[1] - A[1]) * t],
+      face = (p, q, on, c) => (on ? poly([p, q, Q].map((v) => v.join(',')).join(' '), c) : '')
+    return demo(
+      'Trapézio de bases 4 e 6',
+      svg(
+        poly([A, B, C, E].map((v) => v.join(',')).join(' '), blue) +
+          face(A, B, n !== 1, gold) +
+          face(E, C, n !== 0, pink) +
+          line(...A, ...C, teal) +
+          line(...E, ...B, teal) +
+          point(...Q, 5, blue) +
+          txt(Q[0] + 20, Q[1] + 5, 'P') +
+          txt(200, 184, '6') +
+          txt(190, 17, '4'),
+      ) + noteV('Bases paralelas. Compare os ângulos dos dois triângulos.'),
+      toggleRow('tri', ['Base 6', 'Base 4', 'Os dois'], n),
+    )
   }
   if (i === 25) {
     const n = s.n ?? 2
@@ -2411,6 +2582,7 @@ function practice(i, j) {
           range(15).map((z) => btn(z + 1, "mark('marks'," + z + ')', s.marks?.includes(z))),
         ) + noteV('Comece em 2. Cada passo avança duas posições.'),
       )
+    if (i === 28 && j === 5) return circleRegions()
     return demo(
       'Teste casos antes de generalizar',
       cols(
@@ -2467,6 +2639,64 @@ function practice(i, j) {
         btn('Limpar', 'edit({marks:[]})'),
       )
     }
+    if (i === 43 && j === 0)
+      return panel(
+        '12 pessoas com bicicleta',
+        svg(
+          join(12, (z) => {
+            const X = 65 + (z % 6) * 54,
+              Y = z < 6 ? 34 : 122,
+              both = z < 5
+            return (
+              circle(X, Y, 13, both ? pink : blue) +
+              poly(
+                [X - 18, Y + 50, X - 13, Y + 18, X + 13, Y + 18, X + 18, Y + 50].join(' '),
+                both ? pink : blue,
+              ) +
+              (both ? txt(X, Y + 41, 'P') : '')
+            )
+          }),
+        ) + noteV('P · também tem patins'),
+      )
+    if (i === 41 && j === 2) {
+      const pairs = range(5).flatMap((u) => range(4 - u).map((w) => [u + 1, u + w + 2]))
+      return panel(
+        'Marque os pares de lugares vizinhos',
+        flex(join(5, (u) => chip(u + 1))) +
+          noteV('Ana e Bia ocupam dois destes cinco lugares.') +
+          vmGrid(
+            5,
+            pairs.map((p, u) =>
+              btn(p.join(' e '), "mark('marks'," + u + ')', s.marks?.includes(u)),
+            ),
+          ) +
+          noteV('Marcados · ' + (s.marks?.length || 0) + ' de 10 pares'),
+        btn('Limpar', 'edit({marks:[]})'),
+      )
+    }
+    if (i === 41 && j === 6) {
+      const n = s.picks ?? 1,
+        ways = [60, 1770, 34220, 487635, 5461512],
+        above = range(n).map((z) => 60 - z)
+      return panel(
+        'Quantos cartões diferentes?',
+        big(n + (n > 1 ? ' números' : ' número')) +
+          noteV(
+            n === 1
+              ? 'Um cartão para cada número.'
+              : n < 6 || win
+                ? above.join(' × ') +
+                  ' ÷ ' +
+                  range(n).reduce((t, z) => t * (z + 1), 1) +
+                  ' (ordens dos ' +
+                  n +
+                  ')'
+                : 'Trocar a ordem dos 6 números muda o cartão?',
+          ) +
+          big(n < 6 || win ? (ways[n - 1] ?? 50063860).toLocaleString('pt-BR') : '?'),
+        step('picks', 'Números no cartão', n, 1, 6),
+      )
+    }
     const good = s.g ?? Math.max(1, Math.min(30, a || 3)),
       total = s.n ?? Math.max(10, good + b || 10, good)
     return demo(
@@ -2501,13 +2731,44 @@ function practice(i, j) {
   }
   return demo(
     'Compare lados e ângulo incluído',
-    tri(A, B * Math.cos(rad(u)), B * Math.sin(rad(u))) +
-      calc(['sen ' + u + '°', dec(Math.sin(rad(u)))], ['cos ' + u + '°', dec(Math.cos(rad(u)))]),
+    tri(A, B * Math.cos(rad(u)), B * Math.sin(rad(u)), {
+      corners: ['A', 'B', 'C'],
+      sides: ['c = ' + A, 'b = ' + B, 'a'],
+      height: j !== 1,
+      angles: [u + '°'],
+    }) + calc(['sen ' + u + '°', dec(Math.sin(rad(u)))], ['cos ' + u + '°', dec(Math.cos(rad(u)))]),
     row(
       num('a', 'Lado 1', A, 1, 50),
       num('b', 'Lado 2', B, 1, 50),
       num('angle', 'Ângulo', u, 5, 175),
     ),
+  )
+}
+/** 6.3: pontos na circunferência ligados dois a dois. O 6º número só aparece depois do acerto. */
+function circleRegions() {
+  const n = win ? 6 : Math.min(5, S.dots ?? 3),
+    pts = [8, 62, 131, 184, 251, 303]
+      .slice(0, n)
+      .map((t) => [200 + 82 * Math.cos(rad(t)), 95 - 82 * Math.sin(rad(t))])
+  return panel(
+    'Ligue os pontos de um círculo',
+    svg(
+      circle(200, 95, 82, blue) +
+        pts.flatMap((p, j) => pts.slice(j + 1).map((q) => line(...p, ...q, teal, 2))).join('') +
+        pts.map((p) => point(...p, 5, pink)).join(''),
+    ) +
+      vmGrid(
+        6,
+        [1, 2, 4, 8, 16, win ? 31 : '?'].map((v, j) =>
+          chip(j + 1 + ' · ' + v, j + 1 === n ? gold : undefined),
+        ),
+      ) +
+      noteV(
+        win
+          ? 'Com 6 pontos são 31 regiões, não 32.'
+          : 'Com ' + n + (n > 1 ? ' pontos' : ' ponto') + ', conte as regiões do círculo.',
+      ),
+    win ? '' : step('dots', 'Pontos', n, 1, 5),
   )
 }
 function twoLines(a, b, c, d) {
@@ -2870,6 +3131,16 @@ function cleanAnswer(x) {
     t = t.slice(0, -D.unit.length)
   return t.trim()
 }
+/** O decimal escrito é a resposta exata arredondada ou cortada? (`errors` guarda quatro casas dela.) */
+function rounded() {
+  const near = D.errors?.find((m) => m.feedback.includes('só que arredondado'))?.value,
+    [, places] = /^-?\d*[.,](\d+)$/.exec(cleanAnswer(ans)) || []
+  if (near == null || !places) return false
+  if (places.length > 4) return Math.abs(number(cleanAnswer(ans)) - near) < 1e-4
+  const k = 10 ** places.length,
+    x = Math.trunc(number(cleanAnswer(ans)) * k + 1e-9)
+  return x === Math.round(near * k) || x === Math.trunc(near * k + 1e-9)
+}
 function feedbackError() {
   const x = number(cleanAnswer(ans))
   if (D.errors?.length && Number.isFinite(x)) {
@@ -2880,8 +3151,8 @@ function feedbackError() {
     return 'Você escreveu a chance entre 0 e 1. Como ela fica em porcentagem?'
   if (D.format === 'Denominador' && String(ans).includes('/'))
     return 'A pergunta pede apenas o denominador. Simplifique a fração e registre o número de baixo.'
-  if (D.format?.includes('decimal'))
-    return 'Confira o arredondamento. ' + D.format + ' é o formato pedido.'
+  if (rounded()) return 'O valor está certo, só que arredondado. Escreva em fração.'
+  if (D.miss) return D.miss
   if (D.i === 269 && D.j === 0)
     return 'Some as unidades das cinco peças. Compare o total com três camadas de nove posições.'
   if (D.i === 78)
@@ -2999,7 +3270,7 @@ function selfCheck() {
   if (n)
     n.insertAdjacentHTML(
       'beforeend',
-      '<small class="reflect">Marque o que já conseguiu explicar. Se algo ficou em aberto, registre a dúvida no diário ou edite sua ideia.</small>',
+      '<small class="reflect">Se faltar uma parte, edite a sua ideia antes de avançar.</small>',
     )
 }
 function extraEvidence(n) {
@@ -3127,7 +3398,6 @@ function shortQuestion() {
   return (
     {
       76: 'Altere os coeficientes e determine o que foi pedido sobre o vértice da parábola.',
-      81: 'Marque as cartas que satisfazem o evento e a condição. Qual é a probabilidade do evento nessa condição?',
       90: 'Qual é a altura da torre acima da linha de visão horizontal? Use a distância e o ângulo indicados.',
       94: 'Ajuste o raio e o ângulo central. Calcule a medida escolhida, usando três casas decimais se precisar.',
       96: 'Com a lei dos senos, encontre b. Com a dos cossenos, encontre o terceiro lado. Use três casas decimais se precisar.',
@@ -3482,7 +3752,7 @@ function areaTools(j) {
       btn(S.show ? 'Ocultar diagonais' : 'Traçar diagonais', 'edit({show:!S.show})', S.show),
     )
   if (j === 7) {
-    const x = S.offset ?? 42
+    const x = (S.offset ?? 4) * 10
     return panel(
       'Varie a inclinação',
       svg(
@@ -3490,7 +3760,7 @@ function areaTools(j) {
           line(56, 157, 284 + x, 32, teal) +
           line(56 + x, 32, 284, 157, pink),
       ) + noteV('Compare as bases e as alturas dos triângulos opostos.'),
-      step('offset', 'Deslocamento', x, 2, 82, 10),
+      step('offset', 'Deslocamento (cm)', x / 10, 0, 8),
     )
   }
 }
@@ -3527,7 +3797,7 @@ function circleTools(j) {
       'O comprimento de uma volta é o perímetro da roda.',
     )
   if (j === 5) {
-    const d = S.dist ?? 180,
+    const d = (S.dist ?? 18) * 10,
       dx = 3600 / d,
       dy = Math.sqrt(3600 - dx * dx)
     return panel(
@@ -3544,8 +3814,8 @@ function circleTools(j) {
             .join('') +
           point(130 + d, 95) +
           txt(145 + d, 99, 'P'),
-      ) + noteV('Compare os comprimentos dos segmentos PA e PB.'),
-      step('dist', 'Distância', d, 80, 220, 20),
+      ) + noteV('Raio · 6 cm. Compare os segmentos PA e PB.'),
+      step('dist', 'Distância de P ao centro (cm)', d / 10, 8, 22, 2),
     )
   }
   if (j === 6)
@@ -3608,6 +3878,7 @@ function anglesLab(i, j) {
         (4 * Math.sin(rad(180 - a - b))) / Math.sin(rad(a)),
         4 * Math.cos(rad(b)),
         4 * Math.sin(rad(b)),
+        { sides: ['', 'a = 4', 'b = ?'], angles: [b + '°', a + '°'] },
       ) +
         noteV('A = ' + a + '°　 B = ' + b + '°　 a = 4') +
         big('4 / sen A = b / sen B'),
@@ -3633,7 +3904,22 @@ function anglesLab(i, j) {
     t = S.degrees ?? u,
     op = Math.sqrt(a * a + b * b - 2 * a * b * Math.cos(rad(t)))
   const h = b * Math.sin(rad(t)),
-    dx = b * Math.cos(rad(t))
+    dx = b * Math.cos(rad(t)),
+    // 30.x: a² = b² + c² − 2bc · cos A. O cosseno do lado 7 (30.2) e as áreas (31.x) usam o canto C.
+    names =
+      i === 46 && j !== 4
+        ? {
+            corners: ['A', 'B', 'C'],
+            sides: ['c = ' + a, 'b = ' + b, [0, 6].includes(j) ? 'a = ?' : 'a'],
+            height: false,
+            angles: [t + '°'],
+          }
+        : {
+            corners: ['C', 'B', 'A'],
+            sides: ['a = ' + a, 'b = ' + b, 'c'],
+            height: i !== 46,
+            angles: [t + '°'],
+          }
   const view =
     i === 47 && j === 2
       ? svg(
@@ -3649,14 +3935,16 @@ function anglesLab(i, j) {
             blue,
           ) + line(40 + dx * 23, 155, 40 + dx * 23, 155 - h * 23, pink, 2),
         )
-      : tri(a, dx, h)
+      : tri(a, dx, h, names)
   return panel(
     'Lados ' + a + ' e ' + b + ' · ângulo de ' + t + '°',
     view +
-      calc(i === 46 ? ['Lado oposto ≈', dec(op)] : ['Altura ≈', dec(h)], [
-        i === 46 ? 'Cosseno ≈' : 'Seno ≈',
-        dec(i === 46 ? Math.cos(rad(t)) : Math.sin(rad(t))),
-      ]),
+      calc(
+        i === 46
+          ? ['Lado oposto ≈', [0, 6].includes(j) && !win ? '?' : dec(op)]
+          : ['Altura ≈', dec(h)],
+        [i === 46 ? 'Cosseno ≈' : 'Seno ≈', dec(i === 46 ? Math.cos(rad(t)) : Math.sin(rad(t)))],
+      ),
     pick('degrees', [
       [30, '30°'],
       [45, '45°'],
@@ -4149,15 +4437,16 @@ function spatialModel(i, j) {
         noteV(s.u ? '200 × 150 × 100 cm' : '2 × 1,5 × 1 m'),
     )
   if (j === 4 || i === 17) {
-    const h = i === 17 ? 10 : 5
+    const h = i === 17 ? 10 : 5,
+      top = i === 17 ? 200 : 211
     return panel(
       'Pirâmide de base quadrada',
       svg(
         poly('84,137 185,174 311,129 211,102', teal) +
-          poly('84,137 185,174 211,18', blue) +
-          poly('185,174 311,129 211,18', blue) +
-          line(211, 18, i === 17 ? 200 : 134, i === 17 ? 136 : 156, pink, 3) +
-          txt(145, 87, h) +
+          poly('84,137 185,174 ' + top + ',18', blue) +
+          poly('185,174 311,129 ' + top + ',18', blue) +
+          line(top, 18, i === 17 ? 200 : 134, i === 17 ? 136 : 156, pink, 3) +
+          (i === 17 ? txt(214, 92, h) : txt(145, 87, h)) +
           txt(260, 170, 6),
       ) +
         noteV(

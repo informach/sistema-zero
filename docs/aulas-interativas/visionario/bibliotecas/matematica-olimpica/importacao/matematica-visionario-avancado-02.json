@@ -6279,7 +6279,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Avalie ((P → Q) e Q) → P na linha selecionada. Uma linha falsa basta para mostrar que essa forma de argumento não é válida para todas as interpretações.",
+                    "prompt": "Ache uma linha em que ((P → Q) e Q) → P dá falso. Depois diga o valor da frase nessa linha.",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -6398,7 +6398,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Avalie ((P → Q) e Q) → P na linha selecionada. Uma linha falsa basta para mostrar que essa forma de argumento não é válida para todas as interpretações.",
+                    "prompt": "Ache uma linha em que ((P → Q) e Q) → P dá falso. Depois diga o valor da frase nessa linha.",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -7105,24 +7105,34 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é a menor quantidade de peças que garante pelo menos 3 numa das 3 caixas? Prove que sua quantidade garante e que uma a menos não garante.",
+                    "prompt": "Há 3 caixas. Qual é o menor número de peças que garante uma caixa com pelo menos 3 peças, em qualquer distribuição?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Monte o pior caso: o máximo de peças sem nenhuma caixa chegar ao número pedido.",
+                      "Se cada caixa tem no máximo 2 peças, quantas cabem ao todo?"
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "7. Sem 3, cada caixa comporta no máximo 2, total 6. Essa distribuição é possível; acrescentar uma força o objetivo.",
-                      "rubric": [
-                        "Calcula o limite do pior caso.",
-                        "Prova a garantia.",
-                        "Constrói distribuição que falha com uma peça a menos."
+                      "value": 7,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "Com 6 peças, dá para pôr 2 em cada caixa. Nenhuma chega a 3."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "9 enche as 3 caixas com 3 peças. Menos peças já garantem uma caixa."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "Com 3 peças, dá para pôr uma em cada caixa."
+                        }
                       ],
-                      "explanation": "7. Sem 3, cada caixa comporta no máximo 2, total 6. Essa distribuição é possível; acrescentar uma força o objetivo."
+                      "explanation": "Sem chegar a 3, cada caixa guarda no máximo 2 peças: 3 × 2 = 6. Com mais uma, alguma caixa chega a 3. São 7 peças."
                     },
                     "representationTools": "math-board"
                   }
@@ -7261,24 +7271,34 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é a menor quantidade de peças que garante pelo menos 4 numa das 4 caixas? Prove que sua quantidade garante e que uma a menos não garante.",
+                    "prompt": "Há 4 caixas. Qual é o menor número de peças que garante uma caixa com pelo menos 4 peças, em qualquer distribuição?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Monte o pior caso: o máximo de peças sem nenhuma caixa chegar ao número pedido.",
+                      "Se cada caixa tem no máximo 3 peças, quantas cabem ao todo?"
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "13. Sem 4, cada caixa comporta no máximo 3, total 12. Essa distribuição é possível; acrescentar uma força o objetivo.",
-                      "rubric": [
-                        "Calcula o limite do pior caso.",
-                        "Prova a garantia.",
-                        "Constrói distribuição que falha com uma peça a menos."
+                      "value": 13,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 12,
+                          "feedback": "Com 12 peças, dá para pôr 3 em cada caixa. Nenhuma chega a 4."
+                        },
+                        {
+                          "value": 16,
+                          "feedback": "16 enche as 4 caixas com 4 peças. Menos peças já garantem uma caixa."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "Com 4 peças, dá para pôr uma em cada caixa."
+                        }
                       ],
-                      "explanation": "13. Sem 4, cada caixa comporta no máximo 3, total 12. Essa distribuição é possível; acrescentar uma força o objetivo."
+                      "explanation": "Sem chegar a 4, cada caixa guarda no máximo 3 peças: 4 × 3 = 12. Com mais uma, alguma caixa chega a 4. São 13 peças."
                     },
                     "representationTools": "math-board"
                   }
@@ -7417,24 +7437,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é a menor quantidade de peças que garante pelo menos 5 numa das 5 caixas? Prove que sua quantidade garante e que uma a menos não garante.",
+                    "prompt": "Há 5 caixas, e nenhuma pode ter 5 peças ou mais. Qual é o maior número de peças que cabe nelas?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Quantas peças cada caixa pode ter, no máximo?",
+                      "Encha todas as caixas até esse limite."
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "21. Sem 5, cada caixa comporta no máximo 4, total 20. Essa distribuição é possível; acrescentar uma força o objetivo.",
-                      "rubric": [
-                        "Calcula o limite do pior caso.",
-                        "Prova a garantia.",
-                        "Constrói distribuição que falha com uma peça a menos."
+                      "value": 20,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 21,
+                          "feedback": "Com 21 peças, alguma caixa chega a 5."
+                        },
+                        {
+                          "value": 25,
+                          "feedback": "25 dá 5 peças em cada caixa. O máximo permitido é 4."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "4 é o máximo de uma caixa só. São 5 caixas."
+                        },
+                        {
+                          "value": 24,
+                          "feedback": "Com 24 peças, alguma caixa chega a 5."
+                        }
                       ],
-                      "explanation": "21. Sem 5, cada caixa comporta no máximo 4, total 20. Essa distribuição é possível; acrescentar uma força o objetivo."
+                      "explanation": "Cada caixa guarda no máximo 4 peças: 5 × 4 = 20. Com 21, alguma caixa teria pelo menos 5."
                     },
                     "representationTools": "math-board"
                   }
@@ -7573,24 +7607,34 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é a menor quantidade de peças que garante pelo menos 6 numa das 6 caixas? Prove que sua quantidade garante e que uma a menos não garante.",
+                    "prompt": "Há 6 caixas. Qual é o menor número de peças que garante uma caixa com pelo menos 6 peças, em qualquer distribuição?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Monte o pior caso: o máximo de peças sem nenhuma caixa chegar ao número pedido.",
+                      "Se cada caixa tem no máximo 5 peças, quantas cabem ao todo?"
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "31. Sem 6, cada caixa comporta no máximo 5, total 30. Essa distribuição é possível; acrescentar uma força o objetivo.",
-                      "rubric": [
-                        "Calcula o limite do pior caso.",
-                        "Prova a garantia.",
-                        "Constrói distribuição que falha com uma peça a menos."
+                      "value": 31,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 30,
+                          "feedback": "Com 30 peças, dá para pôr 5 em cada caixa. Nenhuma chega a 6."
+                        },
+                        {
+                          "value": 36,
+                          "feedback": "36 enche as 6 caixas com 6 peças. Menos peças já garantem uma caixa."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "Com 6 peças, dá para pôr uma em cada caixa."
+                        }
                       ],
-                      "explanation": "31. Sem 6, cada caixa comporta no máximo 5, total 30. Essa distribuição é possível; acrescentar uma força o objetivo."
+                      "explanation": "Sem chegar a 6, cada caixa guarda no máximo 5 peças: 6 × 5 = 30. Com mais uma, alguma caixa chega a 6. São 31 peças."
                     },
                     "representationTools": "math-board"
                   }
@@ -7729,24 +7773,34 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma pessoa escreve x²=9 e conclui que x=3. A conclusão contém todas as soluções reais? Justifique e depois explique o que muda se x for uma medida de comprimento positiva.",
+                    "prompt": "Uma pessoa resolve x² = 9 e escreve só x = 3. Que solução real ficou faltando?",
                     "hints": [
-                      "Diga o domínio e substitua a resposta nas condições originais.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Que outro número, multiplicado por ele mesmo, também dá 9?",
+                      "Teste os números negativos."
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "As soluções reais são 3 e −3. Se x representa comprimento positivo, só 3 é admissível.",
-                      "rubric": [
-                        "Encontra as duas raízes.",
-                        "Confere ambas na equação.",
-                        "Distingue solução algébrica e restrição contextual."
+                      "value": -3,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 3,
+                          "feedback": "3 já foi encontrada. Falta outra, que também dá 9 ao quadrado."
+                        },
+                        {
+                          "value": 0,
+                          "feedback": "0² = 0, e não 9."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "9² = 81, e não 9."
+                        }
                       ],
-                      "explanation": "As soluções reais são 3 e −3. Se x representa comprimento positivo, só 3 é admissível."
+                      "explanation": "3² = 9 e (−3)² = 9. As soluções reais são 3 e −3."
                     },
                     "representationTools": "math-board"
                   }
@@ -7885,24 +7939,34 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma pessoa escreve x²=16 e conclui que x=4. A conclusão contém todas as soluções reais? Justifique e depois explique o que muda se x for uma medida de comprimento positiva.",
+                    "prompt": "Quantas soluções reais tem a equação x² = 16?",
                     "hints": [
-                      "Diga o domínio e substitua a resposta nas condições originais.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Que número ao quadrado dá 16? Existe outro?",
+                      "No gráfico, veja onde a curva x² encontra a altura 16."
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "As soluções reais são 4 e −4. Se x representa comprimento positivo, só 4 é admissível.",
-                      "rubric": [
-                        "Encontra as duas raízes.",
-                        "Confere ambas na equação.",
-                        "Distingue solução algébrica e restrição contextual."
+                      "value": 2,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 1,
+                          "feedback": "Falta uma. Um número negativo ao quadrado também pode dar 16."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "4 é uma das soluções. A pergunta pede quantas são."
+                        },
+                        {
+                          "value": 0,
+                          "feedback": "4² = 16, então existe solução."
+                        }
                       ],
-                      "explanation": "As soluções reais são 4 e −4. Se x representa comprimento positivo, só 4 é admissível."
+                      "explanation": "4² = 16 e (−4)² = 16. São duas soluções reais: 4 e −4."
                     },
                     "representationTools": "math-board"
                   }
@@ -8041,24 +8105,35 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma pessoa escreve x²=25 e conclui que x=5. A conclusão contém todas as soluções reais? Justifique e depois explique o que muda se x for uma medida de comprimento positiva.",
+                    "prompt": "x é a medida do lado de um quadrado, e x² = 25. Quais valores de x servem?",
                     "hints": [
-                      "Diga o domínio e substitua a resposta nas condições originais.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Ache as duas soluções de x² = 25.",
+                      "Agora pergunte: esse número pode ser a medida de um lado?"
                     ],
-                    "kind": "justification",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "choices": [
+                        {
+                          "id": "o1",
+                          "label": "Só 5"
+                        },
+                        {
+                          "id": "o2",
+                          "label": "5 e −5"
+                        },
+                        {
+                          "id": "o3",
+                          "label": "Só 12,5"
+                        }
+                      ]
                     },
                     "solution": {
-                      "sampleResponse": "As soluções reais são 5 e −5. Se x representa comprimento positivo, só 5 é admissível.",
-                      "rubric": [
-                        "Encontra as duas raízes.",
-                        "Confere ambas na equação.",
-                        "Distingue solução algébrica e restrição contextual."
-                      ],
-                      "explanation": "As soluções reais são 5 e −5. Se x representa comprimento positivo, só 5 é admissível."
+                      "answerId": "o1",
+                      "explanation": "A equação x² = 25 tem as soluções 5 e −5. Como x é uma medida, só serve o valor positivo: 5.",
+                      "feedbackByChoiceId": {
+                        "o2": "−5 resolve a equação, mas um lado não pode medir −5.",
+                        "o3": "12,5 é metade de 25. O lado vezes ele mesmo é que dá 25."
+                      }
                     },
                     "representationTools": "math-board"
                   }
@@ -8197,24 +8272,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma pessoa escreve x²=36 e conclui que x=6. A conclusão contém todas as soluções reais? Justifique e depois explique o que muda se x for uma medida de comprimento positiva.",
+                    "prompt": "Some todas as soluções reais de x² = 36. Quanto dá?",
                     "hints": [
-                      "Diga o domínio e substitua a resposta nas condições originais.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Quais são as duas soluções de x² = 36?",
+                      "Uma solução é o oposto da outra."
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "As soluções reais são 6 e −6. Se x representa comprimento positivo, só 6 é admissível.",
-                      "rubric": [
-                        "Encontra as duas raízes.",
-                        "Confere ambas na equação.",
-                        "Distingue solução algébrica e restrição contextual."
+                      "value": 0,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "6 é uma das soluções. Falta somar a outra."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "Você somou 6 + 6. Uma das soluções é negativa."
+                        },
+                        {
+                          "value": 36,
+                          "feedback": "36 é o quadrado. A pergunta pede a soma das soluções."
+                        },
+                        {
+                          "value": -36,
+                          "feedback": "−36 é o produto das soluções. A pergunta pede a soma."
+                        }
                       ],
-                      "explanation": "As soluções reais são 6 e −6. Se x representa comprimento positivo, só 6 é admissível."
+                      "explanation": "As soluções são 6 e −6. A soma é 6 + (−6) = 0."
                     },
                     "representationTools": "math-board"
                   }
@@ -8353,24 +8442,35 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma pessoa afirma que a raiz quadrada de (9+9) é sempre 6. Dê uma conta que teste a afirmação e explique o erro geral.",
+                    "prompt": "Compare √(9 + 9) com √9 + √9. O que é verdade?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Quanto vale √9 + √9? Eleve o resultado ao quadrado.",
+                      "Compare esse quadrado com 9 + 9."
                     ],
-                    "kind": "justification",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "choices": [
+                        {
+                          "id": "o1",
+                          "label": "√(9 + 9) é menor"
+                        },
+                        {
+                          "id": "o2",
+                          "label": "Os dois são iguais"
+                        },
+                        {
+                          "id": "o3",
+                          "label": "√(9 + 9) é maior"
+                        }
+                      ]
                     },
                     "solution": {
-                      "sampleResponse": "(a+b)²=a²+2ab+b², e 2ab>0 para estes a,b positivos. Logo a raiz de a²+b² é menor que a+b.",
-                      "rubric": [
-                        "Compara quadrados ou dá contraexemplo correto.",
-                        "Explica a parcela 2ab.",
-                        "Não distribui raiz sobre soma."
-                      ],
-                      "explanation": "(a+b)²=a²+2ab+b², e 2ab>0 para estes a,b positivos. Logo a raiz de a²+b² é menor que a+b."
+                      "answerId": "o1",
+                      "explanation": "√9 + √9 = 6, e 6² = 36. Mas (√18)² = 18, que é menor que 36. Então √(9 + 9) é menor que 6.",
+                      "feedbackByChoiceId": {
+                        "o2": "√9 + √9 = 6 e 6² = 36. Dentro da outra raiz há só 18.",
+                        "o3": "√9 + √9 = 6 e 6² = 36, que passa de 18."
+                      }
                     },
                     "representationTools": "math-board"
                   }
@@ -8509,24 +8609,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma pessoa afirma que a raiz quadrada de (16+16) é sempre 8. Dê uma conta que teste a afirmação e explique o erro geral.",
+                    "prompt": "Qual é o maior número inteiro menor que √(16 + 16)?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Some primeiro o que está dentro da raiz.",
+                      "Entre quais quadrados perfeitos fica 32?"
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "(a+b)²=a²+2ab+b², e 2ab>0 para estes a,b positivos. Logo a raiz de a²+b² é menor que a+b.",
-                      "rubric": [
-                        "Compara quadrados ou dá contraexemplo correto.",
-                        "Explica a parcela 2ab.",
-                        "Não distribui raiz sobre soma."
+                      "value": 5,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 8,
+                          "feedback": "8 é √16 + √16. Somar as raízes não dá a raiz da soma."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6² = 36, que passa de 32."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "4 é menor, mas 5² = 25 também cabe em 32."
+                        },
+                        {
+                          "value": 32,
+                          "feedback": "32 é a soma dentro da raiz. Falta comparar com os quadrados."
+                        }
                       ],
-                      "explanation": "(a+b)²=a²+2ab+b², e 2ab>0 para estes a,b positivos. Logo a raiz de a²+b² é menor que a+b."
+                      "explanation": "16 + 16 = 32. Como 5² = 25 e 6² = 36, a raiz de 32 fica entre 5 e 6. O maior inteiro menor que ela é 5."
                     },
                     "representationTools": "math-board"
                   }
@@ -8665,24 +8779,34 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma pessoa afirma que a raiz quadrada de (25+25) é sempre 10. Dê uma conta que teste a afirmação e explique o erro geral.",
+                    "prompt": "√(25 + 25) é quantas vezes √2?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Some dentro da raiz e escreva o resultado como um quadrado perfeito vezes 2.",
+                      "A raiz de um produto é o produto das raízes."
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "(a+b)²=a²+2ab+b², e 2ab>0 para estes a,b positivos. Logo a raiz de a²+b² é menor que a+b.",
-                      "rubric": [
-                        "Compara quadrados ou dá contraexemplo correto.",
-                        "Explica a parcela 2ab.",
-                        "Não distribui raiz sobre soma."
+                      "value": 5,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 10,
+                          "feedback": "10 é √25 + √25. Aqui a soma fica dentro da raiz: √50."
+                        },
+                        {
+                          "value": 25,
+                          "feedback": "50 = 25 × 2. O 25 ainda está dentro da raiz."
+                        },
+                        {
+                          "value": 50,
+                          "feedback": "50 é o número dentro da raiz. Fatore 50 como 25 × 2."
+                        }
                       ],
-                      "explanation": "(a+b)²=a²+2ab+b², e 2ab>0 para estes a,b positivos. Logo a raiz de a²+b² é menor que a+b."
+                      "explanation": "25 + 25 = 50 = 25 × 2. Então √50 = √25 × √2 = 5√2."
                     },
                     "representationTools": "math-board"
                   }
@@ -8821,24 +8945,34 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma pessoa afirma que a raiz quadrada de (36+36) é sempre 12. Dê uma conta que teste a afirmação e explique o erro geral.",
+                    "prompt": "(√36 + √36)² é quantas vezes 36 + 36?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Some as duas raízes e eleve o resultado ao quadrado.",
+                      "Divida esse quadrado por 36 + 36."
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "(a+b)²=a²+2ab+b², e 2ab>0 para estes a,b positivos. Logo a raiz de a²+b² é menor que a+b.",
-                      "rubric": [
-                        "Compara quadrados ou dá contraexemplo correto.",
-                        "Explica a parcela 2ab.",
-                        "Não distribui raiz sobre soma."
+                      "value": 2,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 1,
+                          "feedback": "√36 + √36 = 12, e 12² = 144. Compare com 72."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "144 é 4 vezes 36. A pergunta compara com 36 + 36."
+                        },
+                        {
+                          "value": 72,
+                          "feedback": "72 é o valor de 36 + 36. Falta comparar com o quadrado."
+                        }
                       ],
-                      "explanation": "(a+b)²=a²+2ab+b², e 2ab>0 para estes a,b positivos. Logo a raiz de a²+b² é menor que a+b."
+                      "explanation": "√36 + √36 = 12, e 12² = 144. Como 36 + 36 = 72, o quadrado é o dobro. Se √(36 + 36) fosse 12, os dois seriam iguais."
                     },
                     "representationTools": "math-board"
                   }

@@ -6304,37 +6304,36 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na missão “Contar com estratégia”, coloque em ordem os passos para resolver uma atividade por dois caminhos e comparar.",
+                    "prompt": "Seis pessoas fazem uma fila, e Ana, Bia e Caio ficam juntos. Ponha em ordem os passos para contar as filas.",
                     "hints": [
-                      "O que precisa vir primeiro, antes de fazer qualquer conta?",
-                      "A escolha vem só depois de comparar.",
-                      "A ordem completa é: descrever duas estratégias possíveis, depois executar as duas com os mesmos dados, depois comparar etapas e resultados, depois escolher uma conclusão e justificar a escolha."
+                      "Se os três andam sempre juntos, quantas peças a fila tem?",
+                      "As trocas dentro do bloco acontecem em cada fila já contada."
                     ],
                     "kind": "ordering",
                     "config": {
                       "steps": [
                         {
-                          "id": "verify",
-                          "label": "Escolher uma conclusão e justificar a escolha"
+                          "id": "p3",
+                          "label": "Em cada uma das 24, trocar os três de lugar no bloco: 3! = 6 jeitos"
                         },
                         {
-                          "id": "understand",
-                          "label": "Descrever duas estratégias possíveis"
+                          "id": "p1",
+                          "label": "Tratar os três como um bloco: a fila passa a ter 4 peças"
                         },
                         {
-                          "id": "represent",
-                          "label": "Executar as duas com os mesmos dados"
+                          "id": "p4",
+                          "label": "Multiplicar: 24 × 6 = 144 filas"
                         },
                         {
-                          "id": "solve",
-                          "label": "Comparar etapas e resultados"
+                          "id": "p2",
+                          "label": "Arrumar as 4 peças: 4! = 24 filas"
                         }
                       ]
                     },
                     "solution": {
                       "mode": "exact",
-                      "order": ["understand", "represent", "solve", "verify"],
-                      "explanation": "Comparar dois caminhos com os mesmos dados mostra se a conclusão é firme."
+                      "order": ["p1", "p2", "p3", "p4"],
+                      "explanation": "O bloco vira uma peça só: 4! = 24 filas. Dentro dele cabem 3! = 6 ordens, e 24 × 6 = 144."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -6875,37 +6874,36 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na missão “Contar com estratégia”, coloque em ordem os passos para resolver uma atividade por dois caminhos e comparar.",
+                    "prompt": "Seis pessoas fazem uma fila, e Ana, Bia e Caio ficam juntos. Ponha em ordem os passos para contar as filas.",
                     "hints": [
-                      "O que precisa vir primeiro, antes de fazer qualquer conta?",
-                      "A escolha vem só depois de comparar.",
-                      "A ordem completa é: descrever duas estratégias possíveis, depois executar as duas com os mesmos dados, depois comparar etapas e resultados, depois escolher uma conclusão e justificar a escolha."
+                      "Se os três andam sempre juntos, quantas peças a fila tem?",
+                      "As trocas dentro do bloco acontecem em cada fila já contada."
                     ],
                     "kind": "ordering",
                     "config": {
                       "steps": [
                         {
-                          "id": "verify",
-                          "label": "Escolher uma conclusão e justificar a escolha"
+                          "id": "p3",
+                          "label": "Em cada uma das 24, trocar os três de lugar no bloco: 3! = 6 jeitos"
                         },
                         {
-                          "id": "understand",
-                          "label": "Descrever duas estratégias possíveis"
+                          "id": "p1",
+                          "label": "Tratar os três como um bloco: a fila passa a ter 4 peças"
                         },
                         {
-                          "id": "represent",
-                          "label": "Executar as duas com os mesmos dados"
+                          "id": "p4",
+                          "label": "Multiplicar: 24 × 6 = 144 filas"
                         },
                         {
-                          "id": "solve",
-                          "label": "Comparar etapas e resultados"
+                          "id": "p2",
+                          "label": "Arrumar as 4 peças: 4! = 24 filas"
                         }
                       ]
                     },
                     "solution": {
                       "mode": "exact",
-                      "order": ["understand", "represent", "solve", "verify"],
-                      "explanation": "Comparar dois caminhos com os mesmos dados mostra se a conclusão é firme."
+                      "order": ["p1", "p2", "p3", "p4"],
+                      "explanation": "O bloco vira uma peça só: 4! = 24 filas. Dentro dele cabem 3! = 6 ordens, e 24 × 6 = 144."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -8190,7 +8188,7 @@
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["decimal", "fraction"]
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
                       "value": 3.6,
@@ -8199,6 +8197,26 @@
                         {
                           "value": 4,
                           "feedback": "4 é a base, o lado diferente."
+                        },
+                        {
+                          "value": 3.61,
+                          "feedback": "A conta está certa. Agora arredonde para uma casa decimal."
+                        },
+                        {
+                          "value": 3.606,
+                          "feedback": "A conta está certa. Agora arredonde para uma casa decimal."
+                        },
+                        {
+                          "value": 3.605,
+                          "feedback": "A conta está certa. Agora arredonde para uma casa decimal."
+                        },
+                        {
+                          "value": 13,
+                          "feedback": "13 é o quadrado do lado. Falta tirar a raiz."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "Você somou 2 e 3. Some os quadrados deles e tire a raiz."
                         }
                       ],
                       "explanation": "√(2² + 3²) = √13 ≈ 3,6 para os dois lados que chegam a (2, 3)."
@@ -8653,7 +8671,7 @@
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["decimal", "fraction"]
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
                       "value": 3.6,
@@ -8662,6 +8680,26 @@
                         {
                           "value": 4,
                           "feedback": "4 é a base, o lado diferente."
+                        },
+                        {
+                          "value": 3.61,
+                          "feedback": "A conta está certa. Agora arredonde para uma casa decimal."
+                        },
+                        {
+                          "value": 3.606,
+                          "feedback": "A conta está certa. Agora arredonde para uma casa decimal."
+                        },
+                        {
+                          "value": 3.605,
+                          "feedback": "A conta está certa. Agora arredonde para uma casa decimal."
+                        },
+                        {
+                          "value": 13,
+                          "feedback": "13 é o quadrado do lado. Falta tirar a raiz."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "Você somou 2 e 3. Some os quadrados deles e tire a raiz."
                         }
                       ],
                       "explanation": "√(2² + 3²) = √13 ≈ 3,6 para os dois lados que chegam a (2, 3)."
@@ -12674,7 +12712,7 @@
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["decimal", "fraction"]
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
                       "value": 1.5,
@@ -12683,6 +12721,10 @@
                         {
                           "value": 2,
                           "feedback": "4² = 16, não 8; escreva as duas bases como potências de 2."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "3 é o expoente do 2 em 8 = 2³. Aqui a base é 4, que é 2²."
                         }
                       ],
                       "explanation": "2²ˣ = 2³ dá x = 3/2."
@@ -12992,37 +13034,40 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Depois de resolver uma atividade da missão “Exponenciais e logaritmos”, coloque em ordem os passos para conferir a resposta.",
+                    "prompt": "Ponha em ordem a solução de 9ˣ = 27.",
                     "hints": [
-                      "O que precisa vir primeiro, antes de fazer qualquer conta?",
-                      "A conferência termina olhando a resposta de novo.",
-                      "A ordem completa é: retomar a pergunta e a unidade esperada, depois refazer a relação usada na solução, depois recalcular e testar um caso simples, depois comparar com a primeira resposta e corrigir a etapa que diverge."
+                      "Para comparar as duas potências, elas precisam ter a mesma base. Qual número serve de base para 9 e para 27?",
+                      "Só dá para igualar os expoentes depois que os dois lados têm a mesma base."
                     ],
                     "kind": "ordering",
                     "config": {
                       "steps": [
                         {
-                          "id": "solve",
-                          "label": "Recalcular e testar um caso simples"
+                          "id": "p3",
+                          "label": "Igualar os expoentes: 2x = 3"
                         },
                         {
-                          "id": "verify",
-                          "label": "Comparar com a primeira resposta e corrigir a etapa que diverge"
+                          "id": "p5",
+                          "label": "Conferir: 9 × √9 = 27"
                         },
                         {
-                          "id": "understand",
-                          "label": "Retomar a pergunta e a unidade esperada"
+                          "id": "p1",
+                          "label": "Escrever 9 = 3² e 27 = 3³"
                         },
                         {
-                          "id": "represent",
-                          "label": "Refazer a relação usada na solução"
+                          "id": "p4",
+                          "label": "Dividir por 2: x = 1,5"
+                        },
+                        {
+                          "id": "p2",
+                          "label": "Trocar a equação por 3²ˣ = 3³"
                         }
                       ]
                     },
                     "solution": {
                       "mode": "exact",
-                      "order": ["understand", "represent", "solve", "verify"],
-                      "explanation": "Conferir é voltar à pergunta, refazer o caminho e ver se a resposta combina com o que foi pedido."
+                      "order": ["p1", "p2", "p3", "p4", "p5"],
+                      "explanation": "Com a mesma base dos dois lados, basta igualar os expoentes: 2x = 3 dá x = 1,5."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -13245,7 +13290,7 @@
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["decimal", "fraction"]
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
                       "value": 1.5,
@@ -13254,6 +13299,10 @@
                         {
                           "value": 2,
                           "feedback": "4² = 16, não 8; escreva as duas bases como potências de 2."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "3 é o expoente do 2 em 8 = 2³. Aqui a base é 4, que é 2²."
                         }
                       ],
                       "explanation": "2²ˣ = 2³ dá x = 3/2."
@@ -13563,37 +13612,40 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Depois de resolver uma atividade da missão “Exponenciais e logaritmos”, coloque em ordem os passos para conferir a resposta.",
+                    "prompt": "Ponha em ordem a solução de 9ˣ = 27.",
                     "hints": [
-                      "O que precisa vir primeiro, antes de fazer qualquer conta?",
-                      "A conferência termina olhando a resposta de novo.",
-                      "A ordem completa é: retomar a pergunta e a unidade esperada, depois refazer a relação usada na solução, depois recalcular e testar um caso simples, depois comparar com a primeira resposta e corrigir a etapa que diverge."
+                      "Para comparar as duas potências, elas precisam ter a mesma base. Qual número serve de base para 9 e para 27?",
+                      "Só dá para igualar os expoentes depois que os dois lados têm a mesma base."
                     ],
                     "kind": "ordering",
                     "config": {
                       "steps": [
                         {
-                          "id": "solve",
-                          "label": "Recalcular e testar um caso simples"
+                          "id": "p3",
+                          "label": "Igualar os expoentes: 2x = 3"
                         },
                         {
-                          "id": "verify",
-                          "label": "Comparar com a primeira resposta e corrigir a etapa que diverge"
+                          "id": "p5",
+                          "label": "Conferir: 9 × √9 = 27"
                         },
                         {
-                          "id": "understand",
-                          "label": "Retomar a pergunta e a unidade esperada"
+                          "id": "p1",
+                          "label": "Escrever 9 = 3² e 27 = 3³"
                         },
                         {
-                          "id": "represent",
-                          "label": "Refazer a relação usada na solução"
+                          "id": "p4",
+                          "label": "Dividir por 2: x = 1,5"
+                        },
+                        {
+                          "id": "p2",
+                          "label": "Trocar a equação por 3²ˣ = 3³"
                         }
                       ]
                     },
                     "solution": {
                       "mode": "exact",
-                      "order": ["understand", "represent", "solve", "verify"],
-                      "explanation": "Conferir é voltar à pergunta, refazer o caminho e ver se a resposta combina com o que foi pedido."
+                      "order": ["p1", "p2", "p3", "p4", "p5"],
+                      "explanation": "Com a mesma base dos dois lados, basta igualar os expoentes: 2x = 3 dá x = 1,5."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -23072,7 +23124,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Num trapézio, as diagonais se cortam em P. Os triângulos formados pelas bases e por P são:",
+                    "prompt": "Num trapézio de bases 4 e 6, as diagonais se cortam em P. Os triângulos formados pelas bases e por P são:",
                     "hints": [
                       "Separe os dados da pergunta antes de calcular.",
                       "Retome a ideia da missão. Triângulos com os mesmos ângulos são semelhantes: os lados correspondentes têm a mesma razão k.",
@@ -23097,11 +23149,11 @@
                     },
                     "solution": {
                       "answerId": "opcao-1eabb6fb70269d1dd10aa436",
+                      "explanation": "As bases são paralelas, então os ângulos dos dois triângulos são iguais. A razão entre eles é a das bases: 4 para 6.",
                       "feedbackByChoiceId": {
-                        "opcao-e27ab342b4789f237c7a4a10": "Só seriam congruentes se as bases fossem iguais, e aí não seria trapézio. Bases paralelas geram ângulos alternos iguais.",
-                        "opcao-14458d2f06b2e5a51b4c598f": "A razão é a das bases, não fixa. Bases paralelas geram ângulos alternos iguais."
-                      },
-                      "explanation": "Bases paralelas geram ângulos alternos iguais."
+                        "opcao-e27ab342b4789f237c7a4a10": "Só seriam congruentes se as bases fossem iguais. Aqui uma mede 4 e a outra, 6.",
+                        "opcao-14458d2f06b2e5a51b4c598f": "Aqui a razão é 4 : 6, que é a razão das bases. Ela muda de um trapézio para outro."
+                      }
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -23535,7 +23587,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Num trapézio, as diagonais se cortam em P. Os triângulos formados pelas bases e por P são:",
+                    "prompt": "Num trapézio de bases 4 e 6, as diagonais se cortam em P. Os triângulos formados pelas bases e por P são:",
                     "hints": [
                       "Separe os dados da pergunta antes de calcular.",
                       "Retome a ideia da missão. Triângulos com os mesmos ângulos são semelhantes: os lados correspondentes têm a mesma razão k.",
@@ -23560,11 +23612,11 @@
                     },
                     "solution": {
                       "answerId": "opcao-1eabb6fb70269d1dd10aa436",
+                      "explanation": "As bases são paralelas, então os ângulos dos dois triângulos são iguais. A razão entre eles é a das bases: 4 para 6.",
                       "feedbackByChoiceId": {
-                        "opcao-e27ab342b4789f237c7a4a10": "Só seriam congruentes se as bases fossem iguais, e aí não seria trapézio. Bases paralelas geram ângulos alternos iguais.",
-                        "opcao-14458d2f06b2e5a51b4c598f": "A razão é a das bases, não fixa. Bases paralelas geram ângulos alternos iguais."
-                      },
-                      "explanation": "Bases paralelas geram ângulos alternos iguais."
+                        "opcao-e27ab342b4789f237c7a4a10": "Só seriam congruentes se as bases fossem iguais. Aqui uma mede 4 e a outra, 6.",
+                        "opcao-14458d2f06b2e5a51b4c598f": "Aqui a razão é 4 : 6, que é a razão das bases. Ela muda de um trapézio para outro."
+                      }
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -25594,7 +25646,7 @@
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["decimal", "fraction"]
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
                       "value": 3.4,
@@ -25603,6 +25655,18 @@
                         {
                           "value": 12.6,
                           "feedback": "12,6 é a área do círculo; a pergunta pede o que sobra do quadrado."
+                        },
+                        {
+                          "value": 3.44,
+                          "feedback": "A conta está certa. Agora arredonde para uma casa decimal."
+                        },
+                        {
+                          "value": 3.43,
+                          "feedback": "A conta está certa. Agora arredonde para uma casa decimal."
+                        },
+                        {
+                          "value": 12.56,
+                          "feedback": "12,56 é a área do círculo. A pergunta pede o que sobra do quadrado."
                         }
                       ],
                       "explanation": "16 − π × 2² ≈ 16 − 12,56 = 3,44 ≈ 3,4."
@@ -25694,37 +25758,36 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Depois de resolver uma atividade da missão “Círculos”, coloque em ordem os passos para conferir a resposta.",
+                    "prompt": "O contorno de um círculo mede 31,4 cm. Ponha em ordem os passos para achar a área. Use π ≈ 3,14.",
                     "hints": [
-                      "O que precisa vir primeiro, antes de fazer qualquer conta?",
-                      "A conferência termina olhando a resposta de novo.",
-                      "A ordem completa é: retomar a pergunta e a unidade esperada, depois refazer a relação usada na solução, depois recalcular e testar um caso simples, depois comparar com a primeira resposta e corrigir a etapa que diverge."
+                      "A área precisa do raio. De qual medida ele sai?",
+                      "O quadrado do raio vem antes da multiplicação por 3,14."
                     ],
                     "kind": "ordering",
                     "config": {
                       "steps": [
                         {
-                          "id": "solve",
-                          "label": "Recalcular e testar um caso simples"
+                          "id": "p4",
+                          "label": "Multiplicar por 3,14: a área é 78,5 cm²"
                         },
                         {
-                          "id": "verify",
-                          "label": "Comparar com a primeira resposta e corrigir a etapa que diverge"
+                          "id": "p2",
+                          "label": "Dividir por 6,28: r = 5 cm"
                         },
                         {
-                          "id": "understand",
-                          "label": "Retomar a pergunta e a unidade esperada"
+                          "id": "p1",
+                          "label": "Escrever o contorno com o raio: 2 × 3,14 × r = 31,4"
                         },
                         {
-                          "id": "represent",
-                          "label": "Refazer a relação usada na solução"
+                          "id": "p3",
+                          "label": "Elevar o raio ao quadrado: 5² = 25"
                         }
                       ]
                     },
                     "solution": {
                       "mode": "exact",
-                      "order": ["understand", "represent", "solve", "verify"],
-                      "explanation": "Conferir é voltar à pergunta, refazer o caminho e ver se a resposta combina com o que foi pedido."
+                      "order": ["p1", "p2", "p3", "p4"],
+                      "explanation": "O contorno 2πr dá o raio 5. A área πr² é 3,14 × 25 = 78,5 cm²."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -26165,7 +26228,7 @@
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["decimal", "fraction"]
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
                       "value": 3.4,
@@ -26174,6 +26237,18 @@
                         {
                           "value": 12.6,
                           "feedback": "12,6 é a área do círculo; a pergunta pede o que sobra do quadrado."
+                        },
+                        {
+                          "value": 3.44,
+                          "feedback": "A conta está certa. Agora arredonde para uma casa decimal."
+                        },
+                        {
+                          "value": 3.43,
+                          "feedback": "A conta está certa. Agora arredonde para uma casa decimal."
+                        },
+                        {
+                          "value": 12.56,
+                          "feedback": "12,56 é a área do círculo. A pergunta pede o que sobra do quadrado."
                         }
                       ],
                       "explanation": "16 − π × 2² ≈ 16 − 12,56 = 3,44 ≈ 3,4."
@@ -26265,37 +26340,36 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Depois de resolver uma atividade da missão “Círculos”, coloque em ordem os passos para conferir a resposta.",
+                    "prompt": "O contorno de um círculo mede 31,4 cm. Ponha em ordem os passos para achar a área. Use π ≈ 3,14.",
                     "hints": [
-                      "O que precisa vir primeiro, antes de fazer qualquer conta?",
-                      "A conferência termina olhando a resposta de novo.",
-                      "A ordem completa é: retomar a pergunta e a unidade esperada, depois refazer a relação usada na solução, depois recalcular e testar um caso simples, depois comparar com a primeira resposta e corrigir a etapa que diverge."
+                      "A área precisa do raio. De qual medida ele sai?",
+                      "O quadrado do raio vem antes da multiplicação por 3,14."
                     ],
                     "kind": "ordering",
                     "config": {
                       "steps": [
                         {
-                          "id": "solve",
-                          "label": "Recalcular e testar um caso simples"
+                          "id": "p4",
+                          "label": "Multiplicar por 3,14: a área é 78,5 cm²"
                         },
                         {
-                          "id": "verify",
-                          "label": "Comparar com a primeira resposta e corrigir a etapa que diverge"
+                          "id": "p2",
+                          "label": "Dividir por 6,28: r = 5 cm"
                         },
                         {
-                          "id": "understand",
-                          "label": "Retomar a pergunta e a unidade esperada"
+                          "id": "p1",
+                          "label": "Escrever o contorno com o raio: 2 × 3,14 × r = 31,4"
                         },
                         {
-                          "id": "represent",
-                          "label": "Refazer a relação usada na solução"
+                          "id": "p3",
+                          "label": "Elevar o raio ao quadrado: 5² = 25"
                         }
                       ]
                     },
                     "solution": {
                       "mode": "exact",
-                      "order": ["understand", "represent", "solve", "verify"],
-                      "explanation": "Conferir é voltar à pergunta, refazer o caminho e ver se a resposta combina com o que foi pedido."
+                      "order": ["p1", "p2", "p3", "p4"],
+                      "explanation": "O contorno 2πr dá o raio 5. A área πr² é 3,14 × 25 = 78,5 cm²."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -30880,37 +30954,36 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Depois de resolver uma atividade da missão “Deduzir em etapas”, coloque em ordem os passos para conferir a resposta.",
+                    "prompt": "Três caixas, A, B e C, guardam ouro, prata e bronze, um em cada. A não guarda ouro nem prata. B não guarda ouro. Ponha em ordem a dedução que acha o ouro.",
                     "hints": [
-                      "O que precisa vir primeiro, antes de fazer qualquer conta?",
-                      "A conferência termina olhando a resposta de novo.",
-                      "A ordem completa é: retomar a pergunta e a unidade esperada, depois refazer a relação usada na solução, depois recalcular e testar um caso simples, depois comparar com a primeira resposta e corrigir a etapa que diverge."
+                      "Qual caixa já fica decidida só com a pista dela?",
+                      "B só fica decidida depois que o bronze tem dono."
                     ],
                     "kind": "ordering",
                     "config": {
                       "steps": [
                         {
-                          "id": "solve",
-                          "label": "Recalcular e testar um caso simples"
+                          "id": "p3",
+                          "label": "B não guarda ouro: ela fica com a prata"
                         },
                         {
-                          "id": "verify",
-                          "label": "Comparar com a primeira resposta e corrigir a etapa que diverge"
+                          "id": "p4",
+                          "label": "Falta só o ouro: ele está em C"
                         },
                         {
-                          "id": "understand",
-                          "label": "Retomar a pergunta e a unidade esperada"
+                          "id": "p1",
+                          "label": "A não guarda ouro nem prata: ela guarda o bronze"
                         },
                         {
-                          "id": "represent",
-                          "label": "Refazer a relação usada na solução"
+                          "id": "p2",
+                          "label": "Com o bronze em A, sobram ouro e prata para B e C"
                         }
                       ]
                     },
                     "solution": {
                       "mode": "exact",
-                      "order": ["understand", "represent", "solve", "verify"],
-                      "explanation": "Conferir é voltar à pergunta, refazer o caminho e ver se a resposta combina com o que foi pedido."
+                      "order": ["p1", "p2", "p3", "p4"],
+                      "explanation": "A pista de A decide o bronze. Depois a pista de B decide a prata, e o ouro sobra para C."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -31460,37 +31533,36 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Depois de resolver uma atividade da missão “Deduzir em etapas”, coloque em ordem os passos para conferir a resposta.",
+                    "prompt": "Três caixas, A, B e C, guardam ouro, prata e bronze, um em cada. A não guarda ouro nem prata. B não guarda ouro. Ponha em ordem a dedução que acha o ouro.",
                     "hints": [
-                      "O que precisa vir primeiro, antes de fazer qualquer conta?",
-                      "A conferência termina olhando a resposta de novo.",
-                      "A ordem completa é: retomar a pergunta e a unidade esperada, depois refazer a relação usada na solução, depois recalcular e testar um caso simples, depois comparar com a primeira resposta e corrigir a etapa que diverge."
+                      "Qual caixa já fica decidida só com a pista dela?",
+                      "B só fica decidida depois que o bronze tem dono."
                     ],
                     "kind": "ordering",
                     "config": {
                       "steps": [
                         {
-                          "id": "solve",
-                          "label": "Recalcular e testar um caso simples"
+                          "id": "p3",
+                          "label": "B não guarda ouro: ela fica com a prata"
                         },
                         {
-                          "id": "verify",
-                          "label": "Comparar com a primeira resposta e corrigir a etapa que diverge"
+                          "id": "p4",
+                          "label": "Falta só o ouro: ele está em C"
                         },
                         {
-                          "id": "understand",
-                          "label": "Retomar a pergunta e a unidade esperada"
+                          "id": "p1",
+                          "label": "A não guarda ouro nem prata: ela guarda o bronze"
                         },
                         {
-                          "id": "represent",
-                          "label": "Refazer a relação usada na solução"
+                          "id": "p2",
+                          "label": "Com o bronze em A, sobram ouro e prata para B e C"
                         }
                       ]
                     },
                     "solution": {
                       "mode": "exact",
-                      "order": ["understand", "represent", "solve", "verify"],
-                      "explanation": "Conferir é voltar à pergunta, refazer o caminho e ver se a resposta combina com o que foi pedido."
+                      "order": ["p1", "p2", "p3", "p4"],
+                      "explanation": "A pista de A decide o bronze. Depois a pista de B decide a prata, e o ouro sobra para C."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -32239,37 +32311,40 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na missão “Argumentos válidos”, coloque em ordem os passos para resolver uma atividade por dois caminhos e comparar.",
+                    "prompt": "Ponha em ordem a prova de que, se n² é par, então n é par.",
                     "hints": [
-                      "O que precisa vir primeiro, antes de fazer qualquer conta?",
-                      "A escolha vem só depois de comparar.",
-                      "A ordem completa é: descrever duas estratégias possíveis, depois executar as duas com os mesmos dados, depois comparar etapas e resultados, depois escolher uma conclusão e justificar a escolha."
+                      "A prova é pela contrapositiva: ela começa negando que n é par.",
+                      "Para calcular n², é preciso antes escrever n como 2k + 1."
                     ],
                     "kind": "ordering",
                     "config": {
                       "steps": [
                         {
-                          "id": "verify",
-                          "label": "Escolher uma conclusão e justificar a escolha"
+                          "id": "p4",
+                          "label": "Ver que n² é ímpar: um número par mais 1"
                         },
                         {
-                          "id": "understand",
-                          "label": "Descrever duas estratégias possíveis"
+                          "id": "p2",
+                          "label": "Escrever n = 2k + 1, com k inteiro"
                         },
                         {
-                          "id": "represent",
-                          "label": "Executar as duas com os mesmos dados"
+                          "id": "p5",
+                          "label": "Concluir pela contrapositiva: se n² é par, n é par"
                         },
                         {
-                          "id": "solve",
-                          "label": "Comparar etapas e resultados"
+                          "id": "p1",
+                          "label": "Supor que n é ímpar"
+                        },
+                        {
+                          "id": "p3",
+                          "label": "Calcular n² = 4k² + 4k + 1"
                         }
                       ]
                     },
                     "solution": {
                       "mode": "exact",
-                      "order": ["understand", "represent", "solve", "verify"],
-                      "explanation": "Comparar dois caminhos com os mesmos dados mostra se a conclusão é firme."
+                      "order": ["p1", "p2", "p3", "p4", "p5"],
+                      "explanation": "Se n fosse ímpar, n² também seria. Então, quando n² é par, n só pode ser par."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -32828,37 +32903,40 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na missão “Argumentos válidos”, coloque em ordem os passos para resolver uma atividade por dois caminhos e comparar.",
+                    "prompt": "Ponha em ordem a prova de que, se n² é par, então n é par.",
                     "hints": [
-                      "O que precisa vir primeiro, antes de fazer qualquer conta?",
-                      "A escolha vem só depois de comparar.",
-                      "A ordem completa é: descrever duas estratégias possíveis, depois executar as duas com os mesmos dados, depois comparar etapas e resultados, depois escolher uma conclusão e justificar a escolha."
+                      "A prova é pela contrapositiva: ela começa negando que n é par.",
+                      "Para calcular n², é preciso antes escrever n como 2k + 1."
                     ],
                     "kind": "ordering",
                     "config": {
                       "steps": [
                         {
-                          "id": "verify",
-                          "label": "Escolher uma conclusão e justificar a escolha"
+                          "id": "p4",
+                          "label": "Ver que n² é ímpar: um número par mais 1"
                         },
                         {
-                          "id": "understand",
-                          "label": "Descrever duas estratégias possíveis"
+                          "id": "p2",
+                          "label": "Escrever n = 2k + 1, com k inteiro"
                         },
                         {
-                          "id": "represent",
-                          "label": "Executar as duas com os mesmos dados"
+                          "id": "p5",
+                          "label": "Concluir pela contrapositiva: se n² é par, n é par"
                         },
                         {
-                          "id": "solve",
-                          "label": "Comparar etapas e resultados"
+                          "id": "p1",
+                          "label": "Supor que n é ímpar"
+                        },
+                        {
+                          "id": "p3",
+                          "label": "Calcular n² = 4k² + 4k + 1"
                         }
                       ]
                     },
                     "solution": {
                       "mode": "exact",
-                      "order": ["understand", "represent", "solve", "verify"],
-                      "explanation": "Comparar dois caminhos com os mesmos dados mostra se a conclusão é firme."
+                      "order": ["p1", "p2", "p3", "p4", "p5"],
+                      "explanation": "Se n fosse ímpar, n² também seria. Então, quando n² é par, n só pode ser par."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",

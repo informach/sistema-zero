@@ -1,0 +1,1 @@
+[engaging, conversational voice] Com 0, 5 e 6, forme números pares de três algarismos sem repetir nenhum. Quantos existem?

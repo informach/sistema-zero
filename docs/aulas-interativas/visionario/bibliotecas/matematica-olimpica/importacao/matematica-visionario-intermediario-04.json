@@ -544,10 +544,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dois números somam 6; a diferença entre o maior e o menor é 0. Qual é o maior?",
+                    "prompt": "Dois números somam 26. O maior passa o menor em 8. Qual é o maior?",
                     "hints": [
-                      "Diga o domínio e substitua a resposta nas condições originais.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Chame o menor de x. O maior é x + 8, e os dois juntos dão 26.",
+                      "Tire a diferença da soma: sobram dois números iguais ao menor."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -555,10 +555,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 3.0,
+                      "value": 17,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Somando as equações, duas vezes o maior é 6; maior=3."
+                      "misreads": [
+                        {
+                          "value": 13,
+                          "feedback": "13 é a metade de 26. Mas os números não são iguais: um passa o outro em 8."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "9 é o menor. A pergunta pede o maior."
+                        },
+                        {
+                          "value": 18,
+                          "feedback": "26 − 8 = 18 ainda são dois números iguais ao menor."
+                        },
+                        {
+                          "value": 34,
+                          "feedback": "26 + 8 = 34 ainda são dois números iguais ao maior."
+                        }
+                      ],
+                      "explanation": "26 − 8 = 18, que é duas vezes o menor. O menor é 9 e o maior é 9 + 8 = 17."
                     },
                     "representationTools": "math-board"
                   }
@@ -697,10 +714,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dois números somam 8; a diferença entre o maior e o menor é 0. Qual é o maior?",
+                    "prompt": "Dois números somam 41. O maior passa o menor em 15. Qual é o maior?",
                     "hints": [
-                      "Diga o domínio e substitua a resposta nas condições originais.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Chame o menor de x. O maior é x + 15, e os dois juntos dão 41.",
+                      "Tire a diferença da soma: sobram dois números iguais ao menor."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -708,10 +725,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 4.0,
+                      "value": 28,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Somando as equações, duas vezes o maior é 8; maior=4."
+                      "misreads": [
+                        {
+                          "value": 20.5,
+                          "feedback": "20,5 é a metade de 41. Mas os números não são iguais: um passa o outro em 15."
+                        },
+                        {
+                          "value": 13,
+                          "feedback": "13 é o menor. A pergunta pede o maior."
+                        },
+                        {
+                          "value": 26,
+                          "feedback": "41 − 15 = 26 ainda são dois números iguais ao menor."
+                        },
+                        {
+                          "value": 56,
+                          "feedback": "41 + 15 = 56 ainda são dois números iguais ao maior."
+                        }
+                      ],
+                      "explanation": "41 − 15 = 26, que é duas vezes o menor. O menor é 13 e o maior é 13 + 15 = 28."
                     },
                     "representationTools": "math-board"
                   }
@@ -850,10 +884,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dois números somam 10; a diferença entre o maior e o menor é 0. Qual é o maior?",
+                    "prompt": "Dois números somam 5. O maior passa o menor em 11. Qual é o maior?",
                     "hints": [
-                      "Diga o domínio e substitua a resposta nas condições originais.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Chame o menor de x. O maior é x + 11, e os dois juntos dão 5.",
+                      "Tire a diferença da soma: sobram dois números iguais ao menor."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -861,10 +895,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 5.0,
+                      "value": 8,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Somando as equações, duas vezes o maior é 10; maior=5."
+                      "misreads": [
+                        {
+                          "value": 2.5,
+                          "feedback": "2,5 é a metade de 5. Mas os números não são iguais: um passa o outro em 11."
+                        },
+                        {
+                          "value": -3,
+                          "feedback": "−3 é o menor. A pergunta pede o maior."
+                        },
+                        {
+                          "value": -6,
+                          "feedback": "5 − 11 = −6 ainda são dois números iguais ao menor."
+                        },
+                        {
+                          "value": 16,
+                          "feedback": "5 + 11 = 16 ainda são dois números iguais ao maior."
+                        }
+                      ],
+                      "explanation": "5 − 11 = −6, que é duas vezes o menor. O menor é −3 e o maior é −3 + 11 = 8."
                     },
                     "representationTools": "math-board"
                   }
@@ -1003,10 +1054,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dois números somam 12; a diferença entre o maior e o menor é 0. Qual é o maior?",
+                    "prompt": "Dois números somam 8,5. O maior passa o menor em 2,5. Qual é o maior?",
                     "hints": [
-                      "Diga o domínio e substitua a resposta nas condições originais.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Chame o menor de x. O maior é x + 2,5, e os dois juntos dão 8,5.",
+                      "Tire a diferença da soma: sobram dois números iguais ao menor."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1014,10 +1065,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 6.0,
+                      "value": 5.5,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Somando as equações, duas vezes o maior é 12; maior=6."
+                      "misreads": [
+                        {
+                          "value": 4.25,
+                          "feedback": "4,25 é a metade de 8,5. Mas os números não são iguais: um passa o outro em 2,5."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "3 é o menor. A pergunta pede o maior."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "8,5 − 2,5 = 6 ainda são dois números iguais ao menor."
+                        },
+                        {
+                          "value": 11,
+                          "feedback": "8,5 + 2,5 = 11 ainda são dois números iguais ao maior."
+                        }
+                      ],
+                      "explanation": "8,5 − 2,5 = 6, que é duas vezes o menor. O menor é 3 e o maior é 3 + 2,5 = 5,5."
                     },
                     "representationTools": "math-board"
                   }

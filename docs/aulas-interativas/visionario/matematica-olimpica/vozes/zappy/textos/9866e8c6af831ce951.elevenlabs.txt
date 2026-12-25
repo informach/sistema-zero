@@ -1,0 +1,1 @@
+[engaging, conversational voice] O resto precisa ser menor que o divisor. Com 3 unidades sobrando, dá para formar mais um grupo de 3: o quociente aumenta 1 e o resto vira 0.

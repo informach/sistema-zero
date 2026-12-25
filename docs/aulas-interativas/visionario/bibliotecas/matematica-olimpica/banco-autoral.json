@@ -118,7 +118,7 @@
   },
   {
     "topic": "gavetas",
-    "prompt": "Você distribui 4 peças em 3 caixas. Qual é a menor quantidade que alguma caixa certamente terá, ou mais?",
+    "prompt": "4 peças vão para 3 caixas. Em qualquer distribuição, sempre há uma caixa com pelo menos quantas peças?",
     "answer": "2",
     "value": 2.0,
     "kind": "numeric",
@@ -137,7 +137,7 @@
   },
   {
     "topic": "gavetas",
-    "prompt": "Você distribui 5 peças em 4 caixas. Qual é a menor quantidade que alguma caixa certamente terá, ou mais?",
+    "prompt": "5 peças vão para 4 caixas. Em qualquer distribuição, sempre há uma caixa com pelo menos quantas peças?",
     "answer": "2",
     "value": 2.0,
     "kind": "numeric",
@@ -156,7 +156,7 @@
   },
   {
     "topic": "gavetas",
-    "prompt": "Você distribui 6 peças em 5 caixas. Qual é a menor quantidade que alguma caixa certamente terá, ou mais?",
+    "prompt": "6 peças vão para 5 caixas. Em qualquer distribuição, sempre há uma caixa com pelo menos quantas peças?",
     "answer": "2",
     "value": 2.0,
     "kind": "numeric",
@@ -175,7 +175,7 @@
   },
   {
     "topic": "gavetas",
-    "prompt": "Você distribui 7 peças em 6 caixas. Qual é a menor quantidade que alguma caixa certamente terá, ou mais?",
+    "prompt": "7 peças vão para 6 caixas. Em qualquer distribuição, sempre há uma caixa com pelo menos quantas peças?",
     "answer": "2",
     "value": 2.0,
     "kind": "numeric",
@@ -270,91 +270,75 @@
   },
   {
     "topic": "gavetas",
-    "prompt": "Qual é a menor quantidade de peças que garante pelo menos 3 numa das 3 caixas? Prove que sua quantidade garante e que uma a menos não garante.",
-    "answer": "7. Sem 3, cada caixa comporta no máximo 2, total 6. Essa distribuição é possível; acrescentar uma força o objetivo.",
-    "kind": "justification",
-    "solution": "7. Sem 3, cada caixa comporta no máximo 2, total 6. Essa distribuição é possível; acrescentar uma força o objetivo.",
-    "rubric": [
-      "Calcula o limite do pior caso.",
-      "Prova a garantia.",
-      "Constrói distribuição que falha com uma peça a menos."
-    ],
+    "prompt": "Há 3 caixas. Qual é o menor número de peças que garante uma caixa com pelo menos 3 peças, em qualquer distribuição?",
+    "answer": "7",
+    "kind": "numeric",
+    "solution": "Sem chegar a 3, cada caixa guarda no máximo 2 peças: 3 × 2 = 6. Com mais uma, alguma caixa chega a 3. São 7 peças.",
     "hints": [
-      "Teste um caso pequeno e registre sua estratégia.",
-      "Explique por que a ideia funciona para todos os casos permitidos."
+      "Monte o pior caso: o máximo de peças sem nenhuma caixa chegar ao número pedido.",
+      "Se cada caixa tem no máximo 2 peças, quantas cabem ao todo?"
     ],
     "id": "mo.visionario.gavetas.advanced.1",
     "band": "visionario",
     "difficulty": "advanced",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 02"
+    "referenceLabel": "Avançado · Desafio 02",
+    "value": 7
   },
   {
     "topic": "gavetas",
-    "prompt": "Qual é a menor quantidade de peças que garante pelo menos 4 numa das 4 caixas? Prove que sua quantidade garante e que uma a menos não garante.",
-    "answer": "13. Sem 4, cada caixa comporta no máximo 3, total 12. Essa distribuição é possível; acrescentar uma força o objetivo.",
-    "kind": "justification",
-    "solution": "13. Sem 4, cada caixa comporta no máximo 3, total 12. Essa distribuição é possível; acrescentar uma força o objetivo.",
-    "rubric": [
-      "Calcula o limite do pior caso.",
-      "Prova a garantia.",
-      "Constrói distribuição que falha com uma peça a menos."
-    ],
+    "prompt": "Há 4 caixas. Qual é o menor número de peças que garante uma caixa com pelo menos 4 peças, em qualquer distribuição?",
+    "answer": "13",
+    "kind": "numeric",
+    "solution": "Sem chegar a 4, cada caixa guarda no máximo 3 peças: 4 × 3 = 12. Com mais uma, alguma caixa chega a 4. São 13 peças.",
     "hints": [
-      "Teste um caso pequeno e registre sua estratégia.",
-      "Explique por que a ideia funciona para todos os casos permitidos."
+      "Monte o pior caso: o máximo de peças sem nenhuma caixa chegar ao número pedido.",
+      "Se cada caixa tem no máximo 3 peças, quantas cabem ao todo?"
     ],
     "id": "mo.visionario.gavetas.advanced.2",
     "band": "visionario",
     "difficulty": "advanced",
     "variant": 2,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 03"
+    "referenceLabel": "Avançado · Desafio 03",
+    "value": 13
   },
   {
     "topic": "gavetas",
-    "prompt": "Qual é a menor quantidade de peças que garante pelo menos 5 numa das 5 caixas? Prove que sua quantidade garante e que uma a menos não garante.",
-    "answer": "21. Sem 5, cada caixa comporta no máximo 4, total 20. Essa distribuição é possível; acrescentar uma força o objetivo.",
-    "kind": "justification",
-    "solution": "21. Sem 5, cada caixa comporta no máximo 4, total 20. Essa distribuição é possível; acrescentar uma força o objetivo.",
-    "rubric": [
-      "Calcula o limite do pior caso.",
-      "Prova a garantia.",
-      "Constrói distribuição que falha com uma peça a menos."
-    ],
+    "prompt": "Há 5 caixas, e nenhuma pode ter 5 peças ou mais. Qual é o maior número de peças que cabe nelas?",
+    "answer": "20",
+    "kind": "numeric",
+    "solution": "Cada caixa guarda no máximo 4 peças: 5 × 4 = 20. Com 21, alguma caixa teria pelo menos 5.",
     "hints": [
-      "Teste um caso pequeno e registre sua estratégia.",
-      "Explique por que a ideia funciona para todos os casos permitidos."
+      "Quantas peças cada caixa pode ter, no máximo?",
+      "Encha todas as caixas até esse limite."
     ],
     "id": "mo.visionario.gavetas.advanced.3",
     "band": "visionario",
     "difficulty": "advanced",
     "variant": 3,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 04"
+    "referenceLabel": "Avançado · Desafio 04",
+    "value": 20
   },
   {
     "topic": "gavetas",
-    "prompt": "Qual é a menor quantidade de peças que garante pelo menos 6 numa das 6 caixas? Prove que sua quantidade garante e que uma a menos não garante.",
-    "answer": "31. Sem 6, cada caixa comporta no máximo 5, total 30. Essa distribuição é possível; acrescentar uma força o objetivo.",
-    "kind": "justification",
-    "solution": "31. Sem 6, cada caixa comporta no máximo 5, total 30. Essa distribuição é possível; acrescentar uma força o objetivo.",
-    "rubric": [
-      "Calcula o limite do pior caso.",
-      "Prova a garantia.",
-      "Constrói distribuição que falha com uma peça a menos."
-    ],
+    "prompt": "Há 6 caixas. Qual é o menor número de peças que garante uma caixa com pelo menos 6 peças, em qualquer distribuição?",
+    "answer": "31",
+    "kind": "numeric",
+    "solution": "Sem chegar a 6, cada caixa guarda no máximo 5 peças: 6 × 5 = 30. Com mais uma, alguma caixa chega a 6. São 31 peças.",
     "hints": [
-      "Teste um caso pequeno e registre sua estratégia.",
-      "Explique por que a ideia funciona para todos os casos permitidos."
+      "Monte o pior caso: o máximo de peças sem nenhuma caixa chegar ao número pedido.",
+      "Se cada caixa tem no máximo 5 peças, quantas cabem ao todo?"
     ],
     "id": "mo.visionario.gavetas.advanced.4",
     "band": "visionario",
     "difficulty": "advanced",
     "variant": 4,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 05"
+    "referenceLabel": "Avançado · Desafio 05",
+    "value": 31
   },
   {
     "topic": "equacao",
@@ -434,14 +418,14 @@
   },
   {
     "topic": "equacao",
-    "prompt": "Dois números somam 6; a diferença entre o maior e o menor é 0. Qual é o maior?",
-    "answer": "3",
-    "value": 3.0,
+    "prompt": "Dois números somam 26. O maior passa o menor em 8. Qual é o maior?",
+    "answer": "17",
+    "value": 17,
     "kind": "numeric",
-    "solution": "Somando as equações, duas vezes o maior é 6; maior=3.",
+    "solution": "26 − 8 = 18, que é duas vezes o menor. O menor é 9 e o maior é 9 + 8 = 17.",
     "hints": [
-      "Represente as quantidades e identifique a pergunta.",
-      "Procure a relação que permanece ou organize os casos."
+      "Chame o menor de x. O maior é x + 8, e os dois juntos dão 26.",
+      "Tire a diferença da soma: sobram dois números iguais ao menor."
     ],
     "unit": null,
     "id": "mo.visionario.equacao.intermediate.1",
@@ -453,14 +437,14 @@
   },
   {
     "topic": "equacao",
-    "prompt": "Dois números somam 8; a diferença entre o maior e o menor é 0. Qual é o maior?",
-    "answer": "4",
-    "value": 4.0,
+    "prompt": "Dois números somam 41. O maior passa o menor em 15. Qual é o maior?",
+    "answer": "28",
+    "value": 28,
     "kind": "numeric",
-    "solution": "Somando as equações, duas vezes o maior é 8; maior=4.",
+    "solution": "41 − 15 = 26, que é duas vezes o menor. O menor é 13 e o maior é 13 + 15 = 28.",
     "hints": [
-      "Represente as quantidades e identifique a pergunta.",
-      "Procure a relação que permanece ou organize os casos."
+      "Chame o menor de x. O maior é x + 15, e os dois juntos dão 41.",
+      "Tire a diferença da soma: sobram dois números iguais ao menor."
     ],
     "unit": null,
     "id": "mo.visionario.equacao.intermediate.2",
@@ -472,14 +456,14 @@
   },
   {
     "topic": "equacao",
-    "prompt": "Dois números somam 10; a diferença entre o maior e o menor é 0. Qual é o maior?",
-    "answer": "5",
-    "value": 5.0,
+    "prompt": "Dois números somam 5. O maior passa o menor em 11. Qual é o maior?",
+    "answer": "8",
+    "value": 8,
     "kind": "numeric",
-    "solution": "Somando as equações, duas vezes o maior é 10; maior=5.",
+    "solution": "5 − 11 = −6, que é duas vezes o menor. O menor é −3 e o maior é −3 + 11 = 8.",
     "hints": [
-      "Represente as quantidades e identifique a pergunta.",
-      "Procure a relação que permanece ou organize os casos."
+      "Chame o menor de x. O maior é x + 11, e os dois juntos dão 5.",
+      "Tire a diferença da soma: sobram dois números iguais ao menor."
     ],
     "unit": null,
     "id": "mo.visionario.equacao.intermediate.3",
@@ -491,14 +475,14 @@
   },
   {
     "topic": "equacao",
-    "prompt": "Dois números somam 12; a diferença entre o maior e o menor é 0. Qual é o maior?",
-    "answer": "6",
-    "value": 6.0,
+    "prompt": "Dois números somam 8,5. O maior passa o menor em 2,5. Qual é o maior?",
+    "answer": "5.5",
+    "value": 5.5,
     "kind": "numeric",
-    "solution": "Somando as equações, duas vezes o maior é 12; maior=6.",
+    "solution": "8,5 − 2,5 = 6, que é duas vezes o menor. O menor é 3 e o maior é 3 + 2,5 = 5,5.",
     "hints": [
-      "Represente as quantidades e identifique a pergunta.",
-      "Procure a relação que permanece ou organize os casos."
+      "Chame o menor de x. O maior é x + 2,5, e os dois juntos dão 8,5.",
+      "Tire a diferença da soma: sobram dois números iguais ao menor."
     ],
     "unit": null,
     "id": "mo.visionario.equacao.intermediate.4",
@@ -510,91 +494,73 @@
   },
   {
     "topic": "equacao",
-    "prompt": "Uma pessoa escreve x²=9 e conclui que x=3. A conclusão contém todas as soluções reais? Justifique e depois explique o que muda se x for uma medida de comprimento positiva.",
-    "answer": "As soluções reais são 3 e −3. Se x representa comprimento positivo, só 3 é admissível.",
-    "kind": "justification",
-    "solution": "As soluções reais são 3 e −3. Se x representa comprimento positivo, só 3 é admissível.",
-    "rubric": [
-      "Encontra as duas raízes.",
-      "Confere ambas na equação.",
-      "Distingue solução algébrica e restrição contextual."
-    ],
+    "prompt": "Uma pessoa resolve x² = 9 e escreve só x = 3. Que solução real ficou faltando?",
+    "answer": "-3",
+    "kind": "numeric",
+    "solution": "3² = 9 e (−3)² = 9. As soluções reais são 3 e −3.",
     "hints": [
-      "Teste um caso pequeno e registre sua estratégia.",
-      "Explique por que a ideia funciona para todos os casos permitidos."
+      "Que outro número, multiplicado por ele mesmo, também dá 9?",
+      "Teste os números negativos."
     ],
     "id": "mo.visionario.equacao.advanced.1",
     "band": "visionario",
     "difficulty": "advanced",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 06"
+    "referenceLabel": "Avançado · Desafio 06",
+    "value": -3
   },
   {
     "topic": "equacao",
-    "prompt": "Uma pessoa escreve x²=16 e conclui que x=4. A conclusão contém todas as soluções reais? Justifique e depois explique o que muda se x for uma medida de comprimento positiva.",
-    "answer": "As soluções reais são 4 e −4. Se x representa comprimento positivo, só 4 é admissível.",
-    "kind": "justification",
-    "solution": "As soluções reais são 4 e −4. Se x representa comprimento positivo, só 4 é admissível.",
-    "rubric": [
-      "Encontra as duas raízes.",
-      "Confere ambas na equação.",
-      "Distingue solução algébrica e restrição contextual."
-    ],
+    "prompt": "Quantas soluções reais tem a equação x² = 16?",
+    "answer": "2",
+    "kind": "numeric",
+    "solution": "4² = 16 e (−4)² = 16. São duas soluções reais: 4 e −4.",
     "hints": [
-      "Teste um caso pequeno e registre sua estratégia.",
-      "Explique por que a ideia funciona para todos os casos permitidos."
+      "Que número ao quadrado dá 16? Existe outro?",
+      "No gráfico, veja onde a curva x² encontra a altura 16."
     ],
     "id": "mo.visionario.equacao.advanced.2",
     "band": "visionario",
     "difficulty": "advanced",
     "variant": 2,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 07"
+    "referenceLabel": "Avançado · Desafio 07",
+    "value": 2
   },
   {
     "topic": "equacao",
-    "prompt": "Uma pessoa escreve x²=25 e conclui que x=5. A conclusão contém todas as soluções reais? Justifique e depois explique o que muda se x for uma medida de comprimento positiva.",
-    "answer": "As soluções reais são 5 e −5. Se x representa comprimento positivo, só 5 é admissível.",
-    "kind": "justification",
-    "solution": "As soluções reais são 5 e −5. Se x representa comprimento positivo, só 5 é admissível.",
-    "rubric": [
-      "Encontra as duas raízes.",
-      "Confere ambas na equação.",
-      "Distingue solução algébrica e restrição contextual."
-    ],
+    "prompt": "x é a medida do lado de um quadrado, e x² = 25. Quais valores de x servem?",
+    "answer": "Só 5",
+    "kind": "choice",
+    "solution": "A equação x² = 25 tem as soluções 5 e −5. Como x é uma medida, só serve o valor positivo: 5.",
     "hints": [
-      "Teste um caso pequeno e registre sua estratégia.",
-      "Explique por que a ideia funciona para todos os casos permitidos."
+      "Ache as duas soluções de x² = 25.",
+      "Agora pergunte: esse número pode ser a medida de um lado?"
     ],
     "id": "mo.visionario.equacao.advanced.3",
     "band": "visionario",
     "difficulty": "advanced",
     "variant": 3,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 08"
+    "referenceLabel": "Avançado · Desafio 08",
+    "value": null,
+    "choices": ["Só 5", "5 e −5", "Só 12,5"]
   },
   {
     "topic": "equacao",
-    "prompt": "Uma pessoa escreve x²=36 e conclui que x=6. A conclusão contém todas as soluções reais? Justifique e depois explique o que muda se x for uma medida de comprimento positiva.",
-    "answer": "As soluções reais são 6 e −6. Se x representa comprimento positivo, só 6 é admissível.",
-    "kind": "justification",
-    "solution": "As soluções reais são 6 e −6. Se x representa comprimento positivo, só 6 é admissível.",
-    "rubric": [
-      "Encontra as duas raízes.",
-      "Confere ambas na equação.",
-      "Distingue solução algébrica e restrição contextual."
-    ],
-    "hints": [
-      "Teste um caso pequeno e registre sua estratégia.",
-      "Explique por que a ideia funciona para todos os casos permitidos."
-    ],
+    "prompt": "Some todas as soluções reais de x² = 36. Quanto dá?",
+    "answer": "0",
+    "kind": "numeric",
+    "solution": "As soluções são 6 e −6. A soma é 6 + (−6) = 0.",
+    "hints": ["Quais são as duas soluções de x² = 36?", "Uma solução é o oposto da outra."],
     "id": "mo.visionario.equacao.advanced.4",
     "band": "visionario",
     "difficulty": "advanced",
     "variant": 4,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 09"
+    "referenceLabel": "Avançado · Desafio 09",
+    "value": 0
   },
   {
     "topic": "potencias",
@@ -750,91 +716,76 @@
   },
   {
     "topic": "potencias",
-    "prompt": "Uma pessoa afirma que a raiz quadrada de (9+9) é sempre 6. Dê uma conta que teste a afirmação e explique o erro geral.",
-    "answer": "(a+b)²=a²+2ab+b², e 2ab>0 para estes a,b positivos. Logo a raiz de a²+b² é menor que a+b.",
-    "kind": "justification",
-    "solution": "(a+b)²=a²+2ab+b², e 2ab>0 para estes a,b positivos. Logo a raiz de a²+b² é menor que a+b.",
-    "rubric": [
-      "Compara quadrados ou dá contraexemplo correto.",
-      "Explica a parcela 2ab.",
-      "Não distribui raiz sobre soma."
-    ],
+    "prompt": "Compare √(9 + 9) com √9 + √9. O que é verdade?",
+    "answer": "√(9 + 9) é menor",
+    "kind": "choice",
+    "solution": "√9 + √9 = 6, e 6² = 36. Mas (√18)² = 18, que é menor que 36. Então √(9 + 9) é menor que 6.",
     "hints": [
-      "Teste um caso pequeno e registre sua estratégia.",
-      "Explique por que a ideia funciona para todos os casos permitidos."
+      "Quanto vale √9 + √9? Eleve o resultado ao quadrado.",
+      "Compare esse quadrado com 9 + 9."
     ],
     "id": "mo.visionario.potencias.advanced.1",
     "band": "visionario",
     "difficulty": "advanced",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 10"
+    "referenceLabel": "Avançado · Desafio 10",
+    "value": null,
+    "choices": ["√(9 + 9) é menor", "Os dois são iguais", "√(9 + 9) é maior"]
   },
   {
     "topic": "potencias",
-    "prompt": "Uma pessoa afirma que a raiz quadrada de (16+16) é sempre 8. Dê uma conta que teste a afirmação e explique o erro geral.",
-    "answer": "(a+b)²=a²+2ab+b², e 2ab>0 para estes a,b positivos. Logo a raiz de a²+b² é menor que a+b.",
-    "kind": "justification",
-    "solution": "(a+b)²=a²+2ab+b², e 2ab>0 para estes a,b positivos. Logo a raiz de a²+b² é menor que a+b.",
-    "rubric": [
-      "Compara quadrados ou dá contraexemplo correto.",
-      "Explica a parcela 2ab.",
-      "Não distribui raiz sobre soma."
-    ],
+    "prompt": "Qual é o maior número inteiro menor que √(16 + 16)?",
+    "answer": "5",
+    "kind": "numeric",
+    "solution": "16 + 16 = 32. Como 5² = 25 e 6² = 36, a raiz de 32 fica entre 5 e 6. O maior inteiro menor que ela é 5.",
     "hints": [
-      "Teste um caso pequeno e registre sua estratégia.",
-      "Explique por que a ideia funciona para todos os casos permitidos."
+      "Some primeiro o que está dentro da raiz.",
+      "Entre quais quadrados perfeitos fica 32?"
     ],
     "id": "mo.visionario.potencias.advanced.2",
     "band": "visionario",
     "difficulty": "advanced",
     "variant": 2,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 11"
+    "referenceLabel": "Avançado · Desafio 11",
+    "value": 5
   },
   {
     "topic": "potencias",
-    "prompt": "Uma pessoa afirma que a raiz quadrada de (25+25) é sempre 10. Dê uma conta que teste a afirmação e explique o erro geral.",
-    "answer": "(a+b)²=a²+2ab+b², e 2ab>0 para estes a,b positivos. Logo a raiz de a²+b² é menor que a+b.",
-    "kind": "justification",
-    "solution": "(a+b)²=a²+2ab+b², e 2ab>0 para estes a,b positivos. Logo a raiz de a²+b² é menor que a+b.",
-    "rubric": [
-      "Compara quadrados ou dá contraexemplo correto.",
-      "Explica a parcela 2ab.",
-      "Não distribui raiz sobre soma."
-    ],
+    "prompt": "√(25 + 25) é quantas vezes √2?",
+    "answer": "5",
+    "kind": "numeric",
+    "solution": "25 + 25 = 50 = 25 × 2. Então √50 = √25 × √2 = 5√2.",
     "hints": [
-      "Teste um caso pequeno e registre sua estratégia.",
-      "Explique por que a ideia funciona para todos os casos permitidos."
+      "Some dentro da raiz e escreva o resultado como um quadrado perfeito vezes 2.",
+      "A raiz de um produto é o produto das raízes."
     ],
     "id": "mo.visionario.potencias.advanced.3",
     "band": "visionario",
     "difficulty": "advanced",
     "variant": 3,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 12"
+    "referenceLabel": "Avançado · Desafio 12",
+    "value": 5
   },
   {
     "topic": "potencias",
-    "prompt": "Uma pessoa afirma que a raiz quadrada de (36+36) é sempre 12. Dê uma conta que teste a afirmação e explique o erro geral.",
-    "answer": "(a+b)²=a²+2ab+b², e 2ab>0 para estes a,b positivos. Logo a raiz de a²+b² é menor que a+b.",
-    "kind": "justification",
-    "solution": "(a+b)²=a²+2ab+b², e 2ab>0 para estes a,b positivos. Logo a raiz de a²+b² é menor que a+b.",
-    "rubric": [
-      "Compara quadrados ou dá contraexemplo correto.",
-      "Explica a parcela 2ab.",
-      "Não distribui raiz sobre soma."
-    ],
+    "prompt": "(√36 + √36)² é quantas vezes 36 + 36?",
+    "answer": "2",
+    "kind": "numeric",
+    "solution": "√36 + √36 = 12, e 12² = 144. Como 36 + 36 = 72, o quadrado é o dobro. Se √(36 + 36) fosse 12, os dois seriam iguais.",
     "hints": [
-      "Teste um caso pequeno e registre sua estratégia.",
-      "Explique por que a ideia funciona para todos os casos permitidos."
+      "Some as duas raízes e eleve o resultado ao quadrado.",
+      "Divida esse quadrado por 36 + 36."
     ],
     "id": "mo.visionario.potencias.advanced.4",
     "band": "visionario",
     "difficulty": "advanced",
     "variant": 4,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 13"
+    "referenceLabel": "Avançado · Desafio 13",
+    "value": 2
   },
   {
     "topic": "angulos",
@@ -1598,25 +1549,18 @@
   },
   {
     "topic": "circulo",
-    "prompt": "O raio de um círculo dobra. Compare o comprimento da circunferência e a área e explique por que os fatores são diferentes.",
-    "answer": "Comprimento dobra: 2π·2r=2(2πr). Área quadruplica: π(2r)²=4πr².",
-    "kind": "justification",
-    "solution": "Comprimento dobra: 2π·2r=2(2πr). Área quadruplica: π(2r)²=4πr².",
-    "rubric": [
-      "Usa as duas relações corretas.",
-      "Identifica fator linear e quadrático.",
-      "Distingue as grandezas e unidades."
-    ],
-    "hints": [
-      "Teste um caso pequeno e registre sua estratégia.",
-      "Explique por que a ideia funciona para todos os casos permitidos."
-    ],
+    "prompt": "O raio de um círculo dobra. A área fica multiplicada por quanto?",
+    "answer": "4",
+    "kind": "numeric",
+    "solution": "A área é πr². Com o dobro do raio, π(2r)² = 4πr²: a área quadruplica. O contorno é 2πr, e 2π(2r) = 2 × 2πr: ele só dobra.",
+    "hints": ["Troque r por 2r na área πr².", "Quanto é (2r)²?"],
     "id": "mo.visionario.circulo.advanced.1",
     "band": "visionario",
     "difficulty": "advanced",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 16"
+    "referenceLabel": "Avançado · Desafio 16",
+    "value": 4
   },
   {
     "topic": "semelhanca",
@@ -1946,91 +1890,75 @@
   },
   {
     "topic": "funcao",
-    "prompt": "Para x real, qual é o menor valor de (x−3)²+3? Justifique e diga quando ocorre.",
-    "answer": "O mínimo é 3, em x=3, pois o quadrado é não negativo e zera nesse ponto.",
-    "kind": "justification",
-    "solution": "O mínimo é 3, em x=3, pois o quadrado é não negativo e zera nesse ponto.",
-    "rubric": [
-      "Usa não negatividade do quadrado.",
-      "Exibe o ponto que atinge o limite.",
-      "Informa valor mínimo e entrada."
-    ],
+    "prompt": "Para x real, qual é o menor valor de (x − 3)² + 5?",
+    "answer": "5",
+    "kind": "numeric",
+    "solution": "Um quadrado nunca é negativo. (x − 3)² vale 0 em x = 3, e aí a expressão vale 0 + 5 = 5.",
     "hints": [
-      "Teste um caso pequeno e registre sua estratégia.",
-      "Explique por que a ideia funciona para todos os casos permitidos."
+      "Qual é o menor valor que um quadrado pode ter?",
+      "Quando (x − 3)² vale 0, o que sobra?"
     ],
     "id": "mo.visionario.funcao.advanced.1",
     "band": "visionario",
     "difficulty": "advanced",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 18"
+    "referenceLabel": "Avançado · Desafio 18",
+    "value": 5
   },
   {
     "topic": "funcao",
-    "prompt": "Para x real, qual é o menor valor de (x−4)²+4? Justifique e diga quando ocorre.",
-    "answer": "O mínimo é 4, em x=4, pois o quadrado é não negativo e zera nesse ponto.",
-    "kind": "justification",
-    "solution": "O mínimo é 4, em x=4, pois o quadrado é não negativo e zera nesse ponto.",
-    "rubric": [
-      "Usa não negatividade do quadrado.",
-      "Exibe o ponto que atinge o limite.",
-      "Informa valor mínimo e entrada."
-    ],
+    "prompt": "Para qual x real a expressão (x − 4)² + 2 tem o menor valor?",
+    "answer": "4",
+    "kind": "numeric",
+    "solution": "O quadrado (x − 4)² vale 0 quando x = 4. Em qualquer outro x ele é positivo, e a expressão aumenta.",
     "hints": [
-      "Teste um caso pequeno e registre sua estratégia.",
-      "Explique por que a ideia funciona para todos os casos permitidos."
+      "Que valor de x faz o quadrado valer 0?",
+      "Teste valores perto de 4, dos dois lados."
     ],
     "id": "mo.visionario.funcao.advanced.2",
     "band": "visionario",
     "difficulty": "advanced",
     "variant": 2,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 19"
+    "referenceLabel": "Avançado · Desafio 19",
+    "value": 4
   },
   {
     "topic": "funcao",
-    "prompt": "Para x real, qual é o menor valor de (x−5)²+5? Justifique e diga quando ocorre.",
-    "answer": "O mínimo é 5, em x=5, pois o quadrado é não negativo e zera nesse ponto.",
-    "kind": "justification",
-    "solution": "O mínimo é 5, em x=5, pois o quadrado é não negativo e zera nesse ponto.",
-    "rubric": [
-      "Usa não negatividade do quadrado.",
-      "Exibe o ponto que atinge o limite.",
-      "Informa valor mínimo e entrada."
-    ],
+    "prompt": "Para x real, qual é o maior valor de 7 − (x − 5)²?",
+    "answer": "7",
+    "kind": "numeric",
+    "solution": "O quadrado nunca é negativo, então 7 − (x − 5)² nunca passa de 7. Em x = 5 o quadrado vale 0 e a expressão vale 7.",
     "hints": [
-      "Teste um caso pequeno e registre sua estratégia.",
-      "Explique por que a ideia funciona para todos os casos permitidos."
+      "A expressão começa em 7 e perde um quadrado. Quando ela perde menos?",
+      "Qual é o menor valor que (x − 5)² pode ter?"
     ],
     "id": "mo.visionario.funcao.advanced.3",
     "band": "visionario",
     "difficulty": "advanced",
     "variant": 3,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 20"
+    "referenceLabel": "Avançado · Desafio 20",
+    "value": 7
   },
   {
     "topic": "funcao",
-    "prompt": "Para x real, qual é o menor valor de (x−6)²+6? Justifique e diga quando ocorre.",
-    "answer": "O mínimo é 6, em x=6, pois o quadrado é não negativo e zera nesse ponto.",
-    "kind": "justification",
-    "solution": "O mínimo é 6, em x=6, pois o quadrado é não negativo e zera nesse ponto.",
-    "rubric": [
-      "Usa não negatividade do quadrado.",
-      "Exibe o ponto que atinge o limite.",
-      "Informa valor mínimo e entrada."
-    ],
+    "prompt": "Para x real, qual é o menor valor de x² − 12x + 40?",
+    "answer": "4",
+    "kind": "numeric",
+    "solution": "x² − 12x + 36 = (x − 6)². Então x² − 12x + 40 = (x − 6)² + 4, e o menor valor é 4, em x = 6.",
     "hints": [
-      "Teste um caso pequeno e registre sua estratégia.",
-      "Explique por que a ideia funciona para todos os casos permitidos."
+      "x² − 12x é o começo de um quadrado. Que número falta para completar?",
+      "Escreva 40 como 36 mais alguma coisa."
     ],
     "id": "mo.visionario.funcao.advanced.4",
     "band": "visionario",
     "difficulty": "advanced",
     "variant": 4,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 21"
+    "referenceLabel": "Avançado · Desafio 21",
+    "value": 4
   },
   {
     "topic": "polinomio",
@@ -2186,91 +2114,76 @@
   },
   {
     "topic": "polinomio",
-    "prompt": "P(x)=x²−6x+9. Fatore, encontre as raízes e explique como soma e produto confirmam a fatoração.",
-    "answer": "P(x)=(x−3)(x−3); raízes 3 e 3, com multiplicidade se forem iguais. Soma=6, produto=9.",
-    "kind": "justification",
-    "solution": "P(x)=(x−3)(x−3); raízes 3 e 3, com multiplicidade se forem iguais. Soma=6, produto=9.",
-    "rubric": [
-      "Apresenta produto equivalente.",
-      "Encontra as raízes.",
-      "Confere coeficientes por expansão ou soma e produto."
-    ],
+    "prompt": "P(x) = x² − 6x + 9 tem uma raiz dupla. Que número é essa raiz?",
+    "answer": "3",
+    "kind": "numeric",
+    "solution": "P(x) = (x − 3)². O produto só é 0 quando x − 3 = 0, então 3 é raiz dupla. A soma confere, 3 + 3 = 6, e o produto também, 3 × 3 = 9.",
     "hints": [
-      "Teste um caso pequeno e registre sua estratégia.",
-      "Explique por que a ideia funciona para todos os casos permitidos."
+      "Procure dois números iguais com soma 6 e produto 9.",
+      "Escreva P(x) como um quadrado: (x − ?)²."
     ],
     "id": "mo.visionario.polinomio.advanced.1",
     "band": "visionario",
     "difficulty": "advanced",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 22"
+    "referenceLabel": "Avançado · Desafio 22",
+    "value": 3
   },
   {
     "topic": "polinomio",
-    "prompt": "P(x)=x²−8x+16. Fatore, encontre as raízes e explique como soma e produto confirmam a fatoração.",
-    "answer": "P(x)=(x−4)(x−4); raízes 4 e 4, com multiplicidade se forem iguais. Soma=8, produto=16.",
-    "kind": "justification",
-    "solution": "P(x)=(x−4)(x−4); raízes 4 e 4, com multiplicidade se forem iguais. Soma=8, produto=16.",
-    "rubric": [
-      "Apresenta produto equivalente.",
-      "Encontra as raízes.",
-      "Confere coeficientes por expansão ou soma e produto."
-    ],
+    "prompt": "Qual é a fatoração de P(x) = x² − 8x + 16?",
+    "answer": "(x − 4)²",
+    "kind": "choice",
+    "solution": "(x − 4)² = x² − 8x + 16. As duas raízes são iguais a 4: a soma é 8 e o produto é 16.",
     "hints": [
-      "Teste um caso pequeno e registre sua estratégia.",
-      "Explique por que a ideia funciona para todos os casos permitidos."
+      "Procure dois números com soma 8 e produto 16.",
+      "Multiplique os fatores de cada alternativa e compare o termo do meio."
     ],
     "id": "mo.visionario.polinomio.advanced.2",
     "band": "visionario",
     "difficulty": "advanced",
     "variant": 2,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 23"
+    "referenceLabel": "Avançado · Desafio 23",
+    "value": null,
+    "choices": ["(x + 4)²", "(x − 4)²", "(x − 4)(x + 4)", "(x − 2)(x − 8)"]
   },
   {
     "topic": "polinomio",
-    "prompt": "P(x)=x²−10x+25. Fatore, encontre as raízes e explique como soma e produto confirmam a fatoração.",
-    "answer": "P(x)=(x−5)(x−5); raízes 5 e 5, com multiplicidade se forem iguais. Soma=10, produto=25.",
-    "kind": "justification",
-    "solution": "P(x)=(x−5)(x−5); raízes 5 e 5, com multiplicidade se forem iguais. Soma=10, produto=25.",
-    "rubric": [
-      "Apresenta produto equivalente.",
-      "Encontra as raízes.",
-      "Confere coeficientes por expansão ou soma e produto."
-    ],
+    "prompt": "Para x real, qual é o menor valor de P(x) = x² − 10x + 25?",
+    "answer": "0",
+    "kind": "numeric",
+    "solution": "P(x) = (x − 5)². Um quadrado nunca é negativo, então o menor valor é 0, quando x = 5.",
     "hints": [
-      "Teste um caso pequeno e registre sua estratégia.",
-      "Explique por que a ideia funciona para todos os casos permitidos."
+      "Fatore: x² − 10x + 25 é o quadrado de quê?",
+      "Qual é o menor valor que um quadrado pode ter?"
     ],
     "id": "mo.visionario.polinomio.advanced.3",
     "band": "visionario",
     "difficulty": "advanced",
     "variant": 3,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 24"
+    "referenceLabel": "Avançado · Desafio 24",
+    "value": 0
   },
   {
     "topic": "polinomio",
-    "prompt": "P(x)=x²−12x+36. Fatore, encontre as raízes e explique como soma e produto confirmam a fatoração.",
-    "answer": "P(x)=(x−6)(x−6); raízes 6 e 6, com multiplicidade se forem iguais. Soma=12, produto=36.",
-    "kind": "justification",
-    "solution": "P(x)=(x−6)(x−6); raízes 6 e 6, com multiplicidade se forem iguais. Soma=12, produto=36.",
-    "rubric": [
-      "Apresenta produto equivalente.",
-      "Encontra as raízes.",
-      "Confere coeficientes por expansão ou soma e produto."
-    ],
+    "prompt": "Em quantos pontos o gráfico de P(x) = x² − 12x + 36 toca o eixo x?",
+    "answer": "1",
+    "kind": "numeric",
+    "solution": "P(x) = (x − 6)² só é 0 em x = 6. A raiz é dupla, e o gráfico toca o eixo x em um ponto só.",
     "hints": [
-      "Teste um caso pequeno e registre sua estratégia.",
-      "Explique por que a ideia funciona para todos os casos permitidos."
+      "Resolva P(x) = 0. Quantos valores de x servem?",
+      "Fatore: x² − 12x + 36 é o quadrado de quê?"
     ],
     "id": "mo.visionario.polinomio.advanced.4",
     "band": "visionario",
     "difficulty": "advanced",
     "variant": 4,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 25"
+    "referenceLabel": "Avançado · Desafio 25",
+    "value": 1
   },
   {
     "topic": "recorrencia",
@@ -2716,91 +2629,75 @@
   },
   {
     "topic": "combinatoria",
-    "prompt": "Quantos grupos de três podem ser escolhidos entre 7 pessoas se duas pessoas específicas não podem ficar juntas? Justifique pelo complementar.",
-    "answer": "Total C(7,3)=35. Proibidos: as duas fixas e uma entre 5, total 5. Permitidos=30.",
-    "kind": "justification",
-    "solution": "Total C(7,3)=35. Proibidos: as duas fixas e uma entre 5, total 5. Permitidos=30.",
-    "rubric": [
-      "Conta grupos sem ordem.",
-      "Identifica exatamente os proibidos.",
-      "Justifica ausência de dupla contagem."
-    ],
+    "prompt": "Entre 7 pessoas, A e B não podem ficar no mesmo grupo. Quantos grupos de três podem ser formados?",
+    "answer": "30",
+    "kind": "numeric",
+    "solution": "Ao todo há 35 trios. Com A e B juntas, falta escolher a terceira pessoa entre 5: são 5 trios proibidos. Permitidos: 35 − 5 = 30.",
     "hints": [
-      "Teste um caso pequeno e registre sua estratégia.",
-      "Explique por que a ideia funciona para todos os casos permitidos."
+      "Conte todos os trios. Depois tire os que têm A e B juntas.",
+      "Se A e B já estão no trio, quantas escolhas há para a terceira pessoa?"
     ],
     "id": "mo.visionario.combinatoria.advanced.1",
     "band": "visionario",
     "difficulty": "advanced",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 28"
+    "referenceLabel": "Avançado · Desafio 28",
+    "value": 30
   },
   {
     "topic": "combinatoria",
-    "prompt": "Quantos grupos de três podem ser escolhidos entre 8 pessoas se duas pessoas específicas não podem ficar juntas? Justifique pelo complementar.",
-    "answer": "Total C(8,3)=56. Proibidos: as duas fixas e uma entre 6, total 6. Permitidos=50.",
-    "kind": "justification",
-    "solution": "Total C(8,3)=56. Proibidos: as duas fixas e uma entre 6, total 6. Permitidos=50.",
-    "rubric": [
-      "Conta grupos sem ordem.",
-      "Identifica exatamente os proibidos.",
-      "Justifica ausência de dupla contagem."
-    ],
+    "prompt": "Entre 8 pessoas, A e B não podem ficar no mesmo grupo. Quantos grupos de três podem ser formados?",
+    "answer": "50",
+    "kind": "numeric",
+    "solution": "Ao todo há 56 trios. Com A e B juntas, falta escolher a terceira pessoa entre 6: são 6 trios proibidos. Permitidos: 56 − 6 = 50.",
     "hints": [
-      "Teste um caso pequeno e registre sua estratégia.",
-      "Explique por que a ideia funciona para todos os casos permitidos."
+      "Conte todos os trios. Depois tire os que têm A e B juntas.",
+      "Se A e B já estão no trio, quantas escolhas há para a terceira pessoa?"
     ],
     "id": "mo.visionario.combinatoria.advanced.2",
     "band": "visionario",
     "difficulty": "advanced",
     "variant": 2,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 29"
+    "referenceLabel": "Avançado · Desafio 29",
+    "value": 50
   },
   {
     "topic": "combinatoria",
-    "prompt": "Quantos grupos de três podem ser escolhidos entre 9 pessoas se duas pessoas específicas não podem ficar juntas? Justifique pelo complementar.",
-    "answer": "Total C(9,3)=84. Proibidos: as duas fixas e uma entre 7, total 7. Permitidos=77.",
-    "kind": "justification",
-    "solution": "Total C(9,3)=84. Proibidos: as duas fixas e uma entre 7, total 7. Permitidos=77.",
-    "rubric": [
-      "Conta grupos sem ordem.",
-      "Identifica exatamente os proibidos.",
-      "Justifica ausência de dupla contagem."
-    ],
+    "prompt": "Entre 9 pessoas, estão A e B. Quantos grupos de três têm uma das duas, mas não as duas juntas?",
+    "answer": "42",
+    "kind": "numeric",
+    "solution": "Com A e sem B, escolha 2 entre as outras 7 pessoas: 7 × 6 ÷ 2 = 21 trios. Com B e sem A são mais 21. Ao todo, 42.",
     "hints": [
-      "Teste um caso pequeno e registre sua estratégia.",
-      "Explique por que a ideia funciona para todos os casos permitidos."
+      "Comece pelos trios que têm A e não têm B.",
+      "Quem entra com A? Escolha 2 pessoas entre as outras 7."
     ],
     "id": "mo.visionario.combinatoria.advanced.3",
     "band": "visionario",
     "difficulty": "advanced",
     "variant": 3,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 30"
+    "referenceLabel": "Avançado · Desafio 30",
+    "value": 42
   },
   {
     "topic": "combinatoria",
-    "prompt": "Quantos grupos de três podem ser escolhidos entre 10 pessoas se duas pessoas específicas não podem ficar juntas? Justifique pelo complementar.",
-    "answer": "Total C(10,3)=120. Proibidos: as duas fixas e uma entre 8, total 8. Permitidos=112.",
-    "kind": "justification",
-    "solution": "Total C(10,3)=120. Proibidos: as duas fixas e uma entre 8, total 8. Permitidos=112.",
-    "rubric": [
-      "Conta grupos sem ordem.",
-      "Identifica exatamente os proibidos.",
-      "Justifica ausência de dupla contagem."
-    ],
+    "prompt": "Entre 10 pessoas, A e B não podem ficar no mesmo grupo. Quantos grupos de três podem ser formados?",
+    "answer": "112",
+    "kind": "numeric",
+    "solution": "Ao todo há 120 trios. Com A e B juntas, falta escolher a terceira pessoa entre 8: são 8 trios proibidos. Permitidos: 120 − 8 = 112.",
     "hints": [
-      "Teste um caso pequeno e registre sua estratégia.",
-      "Explique por que a ideia funciona para todos os casos permitidos."
+      "Conte todos os trios. Depois tire os que têm A e B juntas.",
+      "Se A e B já estão no trio, quantas escolhas há para a terceira pessoa?"
     ],
     "id": "mo.visionario.combinatoria.advanced.4",
     "band": "visionario",
     "difficulty": "advanced",
     "variant": 4,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 31"
+    "referenceLabel": "Avançado · Desafio 31",
+    "value": 112
   },
   {
     "topic": "probabilidade",
@@ -2886,7 +2783,7 @@
     "kind": "numeric",
     "solution": "Primeira A: 3/6. Segunda A, após A: 2/5. Multiplique.",
     "hints": [
-      "Represente as quantidades e identifique a pergunta.",
+      "Defina os resultados possíveis e confira se têm a mesma chance.",
       "Procure a relação que permanece ou organize os casos."
     ],
     "unit": null,
@@ -2899,13 +2796,13 @@
   },
   {
     "topic": "probabilidade",
-    "prompt": "Uma urna tem 4 peças A e 4 peças B. Retiram-se duas sem reposição. Qual é a chance de ambas serem A?",
+    "prompt": "Uma urna tem 4 peças A e 4 peças B. Retiram-se duas sem reposição. Qual é a chance de ambas serem A? Use uma fração exata.",
     "answer": "3/14",
     "value": 0.21428571428571427,
     "kind": "numeric",
     "solution": "Primeira A: 4/8. Segunda A, após A: 3/7. Multiplique.",
     "hints": [
-      "Represente as quantidades e identifique a pergunta.",
+      "Defina os resultados possíveis e confira se têm a mesma chance.",
       "Procure a relação que permanece ou organize os casos."
     ],
     "unit": null,
@@ -2918,13 +2815,13 @@
   },
   {
     "topic": "probabilidade",
-    "prompt": "Uma urna tem 5 peças A e 5 peças B. Retiram-se duas sem reposição. Qual é a chance de ambas serem A?",
+    "prompt": "Uma urna tem 5 peças A e 5 peças B. Retiram-se duas sem reposição. Qual é a chance de ambas serem A? Use uma fração exata.",
     "answer": "2/9",
     "value": 0.2222222222222222,
     "kind": "numeric",
     "solution": "Primeira A: 5/10. Segunda A, após A: 4/9. Multiplique.",
     "hints": [
-      "Represente as quantidades e identifique a pergunta.",
+      "Defina os resultados possíveis e confira se têm a mesma chance.",
       "Procure a relação que permanece ou organize os casos."
     ],
     "unit": null,
@@ -2937,13 +2834,13 @@
   },
   {
     "topic": "probabilidade",
-    "prompt": "Uma urna tem 6 peças A e 6 peças B. Retiram-se duas sem reposição. Qual é a chance de ambas serem A?",
+    "prompt": "Uma urna tem 6 peças A e 6 peças B. Retiram-se duas sem reposição. Qual é a chance de ambas serem A? Use uma fração exata.",
     "answer": "5/22",
     "value": 0.22727272727272727,
     "kind": "numeric",
     "solution": "Primeira A: 6/12. Segunda A, após A: 5/11. Multiplique.",
     "hints": [
-      "Represente as quantidades e identifique a pergunta.",
+      "Defina os resultados possíveis e confira se têm a mesma chance.",
       "Procure a relação que permanece ou organize os casos."
     ],
     "unit": null,
@@ -2956,35 +2853,31 @@
   },
   {
     "topic": "probabilidade",
-    "prompt": "Dois dados justos são lançados. Um colega diz que as somas 2 a 12 têm a mesma chance. Refute calculando as chances de soma 2 e soma 7.",
-    "answer": "Há 36 pares ordenados equiprováveis. Soma 2 só tem (1,1): 1/36. Soma 7 tem seis pares: 6/36=1/6. As somas não são equiprováveis.",
-    "kind": "justification",
-    "solution": "Há 36 pares ordenados equiprováveis. Soma 2 só tem (1,1): 1/36. Soma 7 tem seis pares: 6/36=1/6. As somas não são equiprováveis.",
-    "rubric": [
-      "Define pares ordenados.",
-      "Conta os dois eventos.",
-      "Distingue resultados elementares e somas."
-    ],
+    "prompt": "Dois dados justos são lançados. A chance de a soma dar 7 é quantas vezes a chance de a soma dar 2?",
+    "answer": "6",
+    "kind": "numeric",
+    "solution": "São 36 pares de mesma chance. A soma 2 só sai com (1, 1): 1/36. A soma 7 sai com seis pares: 6/36. É 6 vezes a chance da soma 2.",
     "hints": [
-      "Teste um caso pequeno e registre sua estratégia.",
-      "Explique por que a ideia funciona para todos os casos permitidos."
+      "Marque no painel os pares que dão soma 2 e os que dão soma 7.",
+      "Trocar os dados de lugar dá outro par: (1, 6) e (6, 1) são dois."
     ],
     "id": "mo.visionario.probabilidade.advanced.1",
     "band": "visionario",
     "difficulty": "advanced",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 32"
+    "referenceLabel": "Avançado · Desafio 32",
+    "value": 6
   },
   {
     "topic": "condicional",
-    "prompt": "Um dado justo foi lançado e sabemos que saiu número par. Qual é a probabilidade de ter saído 6?",
+    "prompt": "Um dado justo foi lançado e sabemos que saiu número par. Qual é a probabilidade de ter saído 6? Responda com uma fração.",
     "answer": "1/3",
     "value": 0.3333333333333333,
     "kind": "numeric",
     "solution": "O novo universo é {2,4,6}, três possibilidades equiprováveis.",
     "hints": [
-      "Represente as quantidades e identifique a pergunta.",
+      "Atualize o conjunto de possibilidades pela informação recebida.",
       "Procure a relação que permanece ou organize os casos."
     ],
     "unit": null,
@@ -3190,25 +3083,21 @@
   },
   {
     "topic": "trigonometria",
-    "prompt": "Dois lados de um triângulo medem 5 e 7. Qual é a maior área possível? Justifique e diga quando ocorre.",
-    "answer": "A=5·7·senθ/2≤35/2. O máximo é 17,5, quando o ângulo entre os lados é 90°.",
-    "kind": "justification",
-    "solution": "A=5·7·senθ/2≤35/2. O máximo é 17,5, quando o ângulo entre os lados é 90°.",
-    "rubric": [
-      "Usa o ângulo entre os lados.",
-      "Demonstra um limite superior.",
-      "Exibe a configuração que atinge o limite."
-    ],
+    "prompt": "Dois lados de um triângulo medem 5 e 7. Qual é a maior área que ele pode ter?",
+    "answer": "17.5",
+    "kind": "numeric",
+    "solution": "Com base 5, a altura é no máximo 7, e isso acontece quando o ângulo entre os lados é de 90°. A maior área é 5 × 7 ÷ 2 = 17,5.",
     "hints": [
-      "Teste um caso pequeno e registre sua estratégia.",
-      "Explique por que a ideia funciona para todos os casos permitidos."
+      "Deixe o lado 5 como base e gire o lado 7. Quando a altura é maior?",
+      "Com a maior altura, calcule base vezes altura dividido por 2."
     ],
     "id": "mo.visionario.trigonometria.advanced.1",
     "band": "visionario",
     "difficulty": "advanced",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 34"
+    "referenceLabel": "Avançado · Desafio 34",
+    "value": 17.5
   },
   {
     "topic": "espacial",
@@ -3655,25 +3544,21 @@
   },
   {
     "topic": "funcional",
-    "prompt": "Nos racionais, f(x+y)=f(x)+f(y) e f(1)=3. Determine f(p/q), com p inteiro e q inteiro positivo, e justifique.",
-    "answer": "Aditividade dá f(0)=0 e f(−x)=−f(x). Como q·f(1/q)=f(1)=3, f(1/q)=3/q; somando ou usando sinal, f(p/q)=3p/q.",
-    "kind": "justification",
-    "solution": "Aditividade dá f(0)=0 e f(−x)=−f(x). Como q·f(1/q)=f(1)=3, f(1/q)=3/q; somando ou usando sinal, f(p/q)=3p/q.",
-    "rubric": [
-      "Usa aditividade e domínio.",
-      "Trata frações por soma q vezes.",
-      "Inclui zero e negativos ou explica sua extensão."
-    ],
+    "prompt": "Para racionais, f(x + y) = f(x) + f(y) e f(1) = 3. Quanto vale f(2/5)?",
+    "answer": "6/5",
+    "kind": "numeric",
+    "solution": "Cinco parcelas f(1/5) somam f(1) = 3, então f(1/5) = 3/5. Duas delas dão f(2/5) = 6/5. Do mesmo jeito, f(p/q) = 3p/q. Para p negativo, use f(−x) = −f(x).",
     "hints": [
-      "Teste um caso pequeno e registre sua estratégia.",
-      "Explique por que a ideia funciona para todos os casos permitidos."
+      "Some f(1/5) cinco vezes. Que valor de f aparece?",
+      "Depois de achar f(1/5), escreva 2/5 como 1/5 + 1/5."
     ],
     "id": "mo.visionario.funcional.advanced.1",
     "band": "visionario",
     "difficulty": "advanced",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 37"
+    "referenceLabel": "Avançado · Desafio 37",
+    "value": 1.2
   },
   {
     "topic": "invariante",
@@ -3949,91 +3834,76 @@
   },
   {
     "topic": "dados",
-    "prompt": "As medidas são 3, 5 e 10. Acrescenta-se 103. Qual medida de centro, média ou mediana, muda mais? Mostre os cálculos e explique.",
-    "answer": "Média inicial=6.0; final=30.25. Mediana inicial=5; final=7.5. A média muda 24,25; a mediana muda 2,5. O valor extremo pesa mais na média.",
-    "kind": "justification",
-    "solution": "Média inicial=6.0; final=30.25. Mediana inicial=5; final=7.5. A média muda 24,25; a mediana muda 2,5. O valor extremo pesa mais na média.",
-    "rubric": [
-      "Calcula os centros antes e depois.",
-      "Compara mudanças absolutas.",
-      "Relaciona o efeito ao valor extremo."
-    ],
+    "prompt": "As medidas são 3, 5 e 10. Entra mais uma: 103. O que muda mais, a média ou a mediana?",
+    "answer": "A média",
+    "kind": "choice",
+    "solution": "A média era 6 e foi para 30,25: subiu 24,25. A mediana era 5 e foi para 7,5: subiu 2,5.",
     "hints": [
-      "Teste um caso pequeno e registre sua estratégia.",
-      "Explique por que a ideia funciona para todos os casos permitidos."
+      "Calcule a média das três medidas e depois a das quatro.",
+      "A mediana de quatro medidas é a média das duas do meio."
     ],
     "id": "mo.visionario.dados.advanced.1",
     "band": "visionario",
     "difficulty": "advanced",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 40"
+    "referenceLabel": "Avançado · Desafio 40",
+    "value": null,
+    "choices": ["A média", "A mediana", "As duas mudam igual"]
   },
   {
     "topic": "dados",
-    "prompt": "As medidas são 4, 6 e 11. Acrescenta-se 104. Qual medida de centro, média ou mediana, muda mais? Mostre os cálculos e explique.",
-    "answer": "Média inicial=7.0; final=31.25. Mediana inicial=6; final=8.5. A média muda 24,25; a mediana muda 2,5. O valor extremo pesa mais na média.",
-    "kind": "justification",
-    "solution": "Média inicial=7.0; final=31.25. Mediana inicial=6; final=8.5. A média muda 24,25; a mediana muda 2,5. O valor extremo pesa mais na média.",
-    "rubric": [
-      "Calcula os centros antes e depois.",
-      "Compara mudanças absolutas.",
-      "Relaciona o efeito ao valor extremo."
-    ],
+    "prompt": "As medidas são 4, 6 e 11. Entra mais uma: 104. Quanto a média sobe?",
+    "answer": "24.25",
+    "kind": "numeric",
+    "solution": "A média era (4 + 6 + 11) ÷ 3 = 7. Ficou (4 + 6 + 11 + 104) ÷ 4 = 31,25. Subiu 31,25 − 7 = 24,25.",
     "hints": [
-      "Teste um caso pequeno e registre sua estratégia.",
-      "Explique por que a ideia funciona para todos os casos permitidos."
+      "Calcule a média antes: some as três medidas e divida por 3.",
+      "Agora some as quatro, divida por 4 e compare as duas médias."
     ],
     "id": "mo.visionario.dados.advanced.2",
     "band": "visionario",
     "difficulty": "advanced",
     "variant": 2,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 41"
+    "referenceLabel": "Avançado · Desafio 41",
+    "value": 24.25
   },
   {
     "topic": "dados",
-    "prompt": "As medidas são 5, 7 e 12. Acrescenta-se 105. Qual medida de centro, média ou mediana, muda mais? Mostre os cálculos e explique.",
-    "answer": "Média inicial=8.0; final=32.25. Mediana inicial=7; final=9.5. A média muda 24,25; a mediana muda 2,5. O valor extremo pesa mais na média.",
-    "kind": "justification",
-    "solution": "Média inicial=8.0; final=32.25. Mediana inicial=7; final=9.5. A média muda 24,25; a mediana muda 2,5. O valor extremo pesa mais na média.",
-    "rubric": [
-      "Calcula os centros antes e depois.",
-      "Compara mudanças absolutas.",
-      "Relaciona o efeito ao valor extremo."
-    ],
+    "prompt": "As medidas são 5, 7 e 12. Entra mais uma: 105. Qual é a mediana nova?",
+    "answer": "9.5",
+    "kind": "numeric",
+    "solution": "Em ordem: 5, 7, 12 e 105. As duas do meio são 7 e 12, e a média delas é 19 ÷ 2 = 9,5.",
     "hints": [
-      "Teste um caso pequeno e registre sua estratégia.",
-      "Explique por que a ideia funciona para todos os casos permitidos."
+      "Ponha as quatro medidas em ordem. Quais ficam no meio?",
+      "Some as duas do meio e divida por 2."
     ],
     "id": "mo.visionario.dados.advanced.3",
     "band": "visionario",
     "difficulty": "advanced",
     "variant": 3,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 42"
+    "referenceLabel": "Avançado · Desafio 42",
+    "value": 9.5
   },
   {
     "topic": "dados",
-    "prompt": "As medidas são 6, 8 e 13. Acrescenta-se 106. Qual medida de centro, média ou mediana, muda mais? Mostre os cálculos e explique.",
-    "answer": "Média inicial=9.0; final=33.25. Mediana inicial=8; final=10.5. A média muda 24,25; a mediana muda 2,5. O valor extremo pesa mais na média.",
-    "kind": "justification",
-    "solution": "Média inicial=9.0; final=33.25. Mediana inicial=8; final=10.5. A média muda 24,25; a mediana muda 2,5. O valor extremo pesa mais na média.",
-    "rubric": [
-      "Calcula os centros antes e depois.",
-      "Compara mudanças absolutas.",
-      "Relaciona o efeito ao valor extremo."
-    ],
+    "prompt": "As medidas são 6, 8 e 13. Entra mais uma: 106. Quanto a mediana sobe?",
+    "answer": "2.5",
+    "kind": "numeric",
+    "solution": "A mediana era 8. Com 6, 8, 13 e 106, as duas do meio são 8 e 13, e a mediana fica 10,5. Subiu 2,5.",
     "hints": [
-      "Teste um caso pequeno e registre sua estratégia.",
-      "Explique por que a ideia funciona para todos os casos permitidos."
+      "Qual era a mediana das três medidas?",
+      "Ache a mediana das quatro e compare com a antiga."
     ],
     "id": "mo.visionario.dados.advanced.4",
     "band": "visionario",
     "difficulty": "advanced",
     "variant": 4,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 43"
+    "referenceLabel": "Avançado · Desafio 43",
+    "value": 2.5
   },
   {
     "topic": "sistemas",
@@ -4189,25 +4059,22 @@
   },
   {
     "topic": "sistemas",
-    "prompt": "O sistema x+y=4 e 2x+2y=8 tem uma única solução real? E x+y=4 junto de 2x+2y=9? Justifique.",
-    "answer": "O primeiro descreve duas vezes a mesma reta e tem infinitas soluções reais. No segundo, dobrar a primeira condição dá soma 8, incompatível com 9: não há solução.",
-    "kind": "justification",
-    "solution": "O primeiro descreve duas vezes a mesma reta e tem infinitas soluções reais. No segundo, dobrar a primeira condição dá soma 8, incompatível com 9: não há solução.",
-    "rubric": [
-      "Reconhece equações dependentes.",
-      "Justifica a contradição do segundo.",
-      "Especifica o domínio real."
-    ],
+    "prompt": "Quantas soluções reais tem o sistema x + y = 4 e 2x + 2y = 8?",
+    "answer": "Infinitas",
+    "kind": "choice",
+    "solution": "A segunda equação é o dobro da primeira: as duas descrevem a mesma reta, com infinitos pontos. Com 2x + 2y = 9 não haveria solução, porque o dobro de 4 é 8, e não 9.",
     "hints": [
-      "Teste um caso pequeno e registre sua estratégia.",
-      "Explique por que a ideia funciona para todos os casos permitidos."
+      "Divida a segunda equação por 2 e compare com a primeira.",
+      "Teste x = 1 e x = 2. Quanto vale y em cada caso?"
     ],
     "id": "mo.visionario.sistemas.advanced.1",
     "band": "visionario",
     "difficulty": "advanced",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 44"
+    "referenceLabel": "Avançado · Desafio 44",
+    "value": null,
+    "choices": ["Nenhuma", "Uma só", "Infinitas"]
   },
   {
     "topic": "algoritmos",
@@ -4654,21 +4521,21 @@
   },
   {
     "topic": "radicais",
-    "prompt": "A igualdade raiz de x²=x vale para todo número real x? Justifique e apresente a forma correta.",
-    "answer": "Não: com x=−3, raiz de 9=3. A forma correta é raiz de x²=|x|, porque a raiz principal é não negativa.",
-    "kind": "justification",
-    "solution": "Não: com x=−3, raiz de 9=3. A forma correta é raiz de x²=|x|, porque a raiz principal é não negativa.",
-    "rubric": ["Apresenta contraexemplo negativo.", "Usa a raiz principal.", "Formula com módulo."],
+    "prompt": "Quanto vale √((−3)²)?",
+    "answer": "3",
+    "kind": "numeric",
+    "solution": "(−3)² = 9 e √9 = 3. O resultado não voltou a −3. Por isso a forma certa é √(x²) = |x|, e não √(x²) = x.",
     "hints": [
-      "Teste um caso pequeno e registre sua estratégia.",
-      "Explique por que a ideia funciona para todos os casos permitidos."
+      "Calcule primeiro o que está dentro da raiz.",
+      "O símbolo √ nunca dá um número negativo."
     ],
     "id": "mo.visionario.radicais.advanced.1",
     "band": "visionario",
     "difficulty": "advanced",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 47"
+    "referenceLabel": "Avançado · Desafio 47",
+    "value": 3
   },
   {
     "topic": "decimal",
@@ -5456,91 +5323,75 @@
   },
   {
     "topic": "decimal",
-    "prompt": "Com 0, 3 e 4, forme todos os números de três algarismos sem repetição. Quantos existem? Explique por que não falta nenhum.",
-    "answer": "Existem quatro: a primeira posição tem duas escolhas não nulas e a segunda tem duas escolhas; a última fica determinada.",
-    "kind": "justification",
-    "solution": "Existem quatro: a primeira posição tem duas escolhas não nulas e a segunda tem duas escolhas; a última fica determinada.",
-    "rubric": [
-      "Exclui zero na centena.",
-      "Organiza as duas primeiras escolhas.",
-      "Justifica 2×2=4 e a ausência de repetição."
-    ],
+    "prompt": "Com 0, 3 e 4, forme números de três algarismos sem repetir nenhum. Quantos existem?",
+    "answer": "4",
+    "kind": "numeric",
+    "solution": "A centena pode ser 3 ou 4: são 2 escolhas. Para a dezena sobram 2 algarismos, e a unidade fica com o último. São 2 × 2 = 4 números: 304, 340, 403 e 430.",
     "hints": [
-      "Teste um caso pequeno e registre sua estratégia.",
-      "Explique por que a ideia funciona para todos os casos permitidos."
+      "Escolha primeiro a centena. Quais dos três algarismos podem ficar nela?",
+      "Fixe uma centena e troque as duas últimas posições. Depois repita com a outra centena."
     ],
     "id": "mo.visionario.decimal.advanced.1",
     "band": "visionario",
     "difficulty": "advanced",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 48"
+    "referenceLabel": "Avançado · Desafio 48",
+    "value": 4
   },
   {
     "topic": "decimal",
-    "prompt": "Com 0, 4 e 5, forme todos os números de três algarismos sem repetição. Quantos existem? Explique por que não falta nenhum.",
-    "answer": "Existem quatro: a primeira posição tem duas escolhas não nulas e a segunda tem duas escolhas; a última fica determinada.",
-    "kind": "justification",
-    "solution": "Existem quatro: a primeira posição tem duas escolhas não nulas e a segunda tem duas escolhas; a última fica determinada.",
-    "rubric": [
-      "Exclui zero na centena.",
-      "Organiza as duas primeiras escolhas.",
-      "Justifica 2×2=4 e a ausência de repetição."
-    ],
+    "prompt": "Com 0, 4 e 5, forme números de três algarismos. Os algarismos podem repetir. Quantos existem?",
+    "answer": "18",
+    "kind": "numeric",
+    "solution": "A centena pode ser 4 ou 5: são 2 escolhas. A dezena e a unidade podem ser 0, 4 ou 5: são 3 escolhas em cada uma. São 2 × 3 × 3 = 18 números.",
     "hints": [
-      "Teste um caso pequeno e registre sua estratégia.",
-      "Explique por que a ideia funciona para todos os casos permitidos."
+      "Conte as escolhas de cada posição. O que não pode ficar na centena?",
+      "Podendo repetir, quantos algarismos cabem na dezena? E na unidade?"
     ],
     "id": "mo.visionario.decimal.advanced.2",
     "band": "visionario",
     "difficulty": "advanced",
     "variant": 2,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 49"
+    "referenceLabel": "Avançado · Desafio 49",
+    "value": 18
   },
   {
     "topic": "decimal",
-    "prompt": "Com 0, 5 e 6, forme todos os números de três algarismos sem repetição. Quantos existem? Explique por que não falta nenhum.",
-    "answer": "Existem quatro: a primeira posição tem duas escolhas não nulas e a segunda tem duas escolhas; a última fica determinada.",
-    "kind": "justification",
-    "solution": "Existem quatro: a primeira posição tem duas escolhas não nulas e a segunda tem duas escolhas; a última fica determinada.",
-    "rubric": [
-      "Exclui zero na centena.",
-      "Organiza as duas primeiras escolhas.",
-      "Justifica 2×2=4 e a ausência de repetição."
-    ],
+    "prompt": "Com 0, 5 e 6, forme números pares de três algarismos sem repetir nenhum. Quantos existem?",
+    "answer": "3",
+    "kind": "numeric",
+    "solution": "O número é par quando termina em 0 ou em 6. Terminando em 0, há 560 e 650. Terminando em 6, a centena não pode ser 0, então só há 506. São 3 números.",
     "hints": [
-      "Teste um caso pequeno e registre sua estratégia.",
-      "Explique por que a ideia funciona para todos os casos permitidos."
+      "O que a unidade precisa ter para o número ser par?",
+      "Separe em dois grupos: os que terminam em 0 e os que terminam em 6."
     ],
     "id": "mo.visionario.decimal.advanced.3",
     "band": "visionario",
     "difficulty": "advanced",
     "variant": 3,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 50"
+    "referenceLabel": "Avançado · Desafio 50",
+    "value": 3
   },
   {
     "topic": "decimal",
-    "prompt": "Com 0, 6 e 7, forme todos os números de três algarismos sem repetição. Quantos existem? Explique por que não falta nenhum.",
-    "answer": "Existem quatro: a primeira posição tem duas escolhas não nulas e a segunda tem duas escolhas; a última fica determinada.",
-    "kind": "justification",
-    "solution": "Existem quatro: a primeira posição tem duas escolhas não nulas e a segunda tem duas escolhas; a última fica determinada.",
-    "rubric": [
-      "Exclui zero na centena.",
-      "Organiza as duas primeiras escolhas.",
-      "Justifica 2×2=4 e a ausência de repetição."
-    ],
+    "prompt": "Com 0, 6 e 7, forme números pares de três algarismos. Os algarismos podem repetir. Quantos existem?",
+    "answer": "12",
+    "kind": "numeric",
+    "solution": "A centena pode ser 6 ou 7: 2 escolhas. A dezena pode ser 0, 6 ou 7: 3 escolhas. A unidade pode ser 0 ou 6: 2 escolhas. São 2 × 3 × 2 = 12 números.",
     "hints": [
-      "Teste um caso pequeno e registre sua estratégia.",
-      "Explique por que a ideia funciona para todos os casos permitidos."
+      "Conte as escolhas de cada posição. O que não pode ficar na centena?",
+      "Para o número ser par, o que pode ficar na unidade?"
     ],
     "id": "mo.visionario.decimal.advanced.4",
     "band": "visionario",
     "difficulty": "advanced",
     "variant": 4,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 51"
+    "referenceLabel": "Avançado · Desafio 51",
+    "value": 12
   },
   {
     "topic": "igualdade",
@@ -5696,91 +5547,75 @@
   },
   {
     "topic": "igualdade",
-    "prompt": "Uma coleção tem o triplo de outra. Ao transferir 3 peças da maior para a menor, elas ficam iguais. Quantas havia em cada uma? Justifique.",
-    "answer": "Na menor havia 3; na maior, 9. Se a menor é x, 3x−3=x+3, então x=3.",
-    "kind": "justification",
-    "solution": "Na menor havia 3; na maior, 9. Se a menor é x, 3x−3=x+3, então x=3.",
-    "rubric": [
-      "Representa a razão inicial.",
-      "Considera perda e ganho na transferência.",
-      "Confere os dois totais finais."
-    ],
+    "prompt": "Uma coleção tem o triplo de peças de outra. Passando 3 peças da maior para a menor, as duas ficam iguais. Quantas peças havia na menor?",
+    "answer": "3",
+    "kind": "numeric",
+    "solution": "Se a menor tem x, a maior tem 3x. Depois da troca, 3x − 3 = x + 3, então 2x = 6 e x = 3.",
     "hints": [
-      "Teste um caso pequeno e registre sua estratégia.",
-      "Explique por que a ideia funciona para todos os casos permitidos."
+      "Chame a menor de x. A maior tem 3x. O que acontece com cada uma quando 3 peças mudam de lugar?",
+      "Depois da troca, 3x − 3 e x + 3 são iguais."
     ],
     "id": "mo.visionario.igualdade.advanced.1",
     "band": "visionario",
     "difficulty": "advanced",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 52"
+    "referenceLabel": "Avançado · Desafio 52",
+    "value": 3
   },
   {
     "topic": "igualdade",
-    "prompt": "Uma coleção tem o triplo de outra. Ao transferir 4 peças da maior para a menor, elas ficam iguais. Quantas havia em cada uma? Justifique.",
-    "answer": "Na menor havia 4; na maior, 12. Se a menor é x, 3x−4=x+4, então x=4.",
-    "kind": "justification",
-    "solution": "Na menor havia 4; na maior, 12. Se a menor é x, 3x−4=x+4, então x=4.",
-    "rubric": [
-      "Representa a razão inicial.",
-      "Considera perda e ganho na transferência.",
-      "Confere os dois totais finais."
-    ],
+    "prompt": "Uma coleção tem o triplo de peças de outra. Passando 4 peças da maior para a menor, as duas ficam iguais. Quantas peças havia na maior?",
+    "answer": "12",
+    "kind": "numeric",
+    "solution": "Se a menor tem x, a maior tem 3x. Depois da troca, 3x − 4 = x + 4, então x = 4. A maior tinha 3 × 4 = 12.",
     "hints": [
-      "Teste um caso pequeno e registre sua estratégia.",
-      "Explique por que a ideia funciona para todos os casos permitidos."
+      "Chame a menor de x. A maior tem 3x. O que acontece com cada uma quando 4 peças mudam de lugar?",
+      "Depois da troca, 3x − 4 e x + 4 são iguais. Ache x e volte à maior."
     ],
     "id": "mo.visionario.igualdade.advanced.2",
     "band": "visionario",
     "difficulty": "advanced",
     "variant": 2,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 53"
+    "referenceLabel": "Avançado · Desafio 53",
+    "value": 12
   },
   {
     "topic": "igualdade",
-    "prompt": "Uma coleção tem o triplo de outra. Ao transferir 5 peças da maior para a menor, elas ficam iguais. Quantas havia em cada uma? Justifique.",
-    "answer": "Na menor havia 5; na maior, 15. Se a menor é x, 3x−5=x+5, então x=5.",
-    "kind": "justification",
-    "solution": "Na menor havia 5; na maior, 15. Se a menor é x, 3x−5=x+5, então x=5.",
-    "rubric": [
-      "Representa a razão inicial.",
-      "Considera perda e ganho na transferência.",
-      "Confere os dois totais finais."
-    ],
+    "prompt": "Uma coleção tem o triplo de peças de outra. Passando 5 peças da maior para a menor, as duas ficam iguais. Quantas peças há nas duas juntas?",
+    "answer": "20",
+    "kind": "numeric",
+    "solution": "Se a menor tem x, a maior tem 3x. Depois da troca, 3x − 5 = x + 5, então x = 5. As duas juntas têm 5 + 15 = 20 peças.",
     "hints": [
-      "Teste um caso pequeno e registre sua estratégia.",
-      "Explique por que a ideia funciona para todos os casos permitidos."
+      "Chame a menor de x. A maior tem 3x. O que acontece com cada uma quando 5 peças mudam de lugar?",
+      "Ache x com 3x − 5 = x + 5. Depois some a menor e a maior."
     ],
     "id": "mo.visionario.igualdade.advanced.3",
     "band": "visionario",
     "difficulty": "advanced",
     "variant": 3,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 54"
+    "referenceLabel": "Avançado · Desafio 54",
+    "value": 20
   },
   {
     "topic": "igualdade",
-    "prompt": "Uma coleção tem o triplo de outra. Ao transferir 6 peças da maior para a menor, elas ficam iguais. Quantas havia em cada uma? Justifique.",
-    "answer": "Na menor havia 6; na maior, 18. Se a menor é x, 3x−6=x+6, então x=6.",
-    "kind": "justification",
-    "solution": "Na menor havia 6; na maior, 18. Se a menor é x, 3x−6=x+6, então x=6.",
-    "rubric": [
-      "Representa a razão inicial.",
-      "Considera perda e ganho na transferência.",
-      "Confere os dois totais finais."
-    ],
+    "prompt": "Uma coleção tem o triplo de peças de outra. Passando 6 peças da maior para a menor, as duas ficam iguais. Com quantas peças cada uma ficou?",
+    "answer": "12",
+    "kind": "numeric",
+    "solution": "Se a menor tem x, a maior tem 3x. Depois da troca, 3x − 6 = x + 6, então x = 6. A menor fica com 6 + 6 = 12, e a maior fica com 18 − 6 = 12.",
     "hints": [
-      "Teste um caso pequeno e registre sua estratégia.",
-      "Explique por que a ideia funciona para todos os casos permitidos."
+      "Chame a menor de x. A maior tem 3x. O que acontece com cada uma quando 6 peças mudam de lugar?",
+      "Ache x com 3x − 6 = x + 6. Depois faça a troca."
     ],
     "id": "mo.visionario.igualdade.advanced.4",
     "band": "visionario",
     "difficulty": "advanced",
     "variant": 4,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 55"
+    "referenceLabel": "Avançado · Desafio 55",
+    "value": 12
   },
   {
     "topic": "fila",
@@ -5936,25 +5771,21 @@
   },
   {
     "topic": "fila",
-    "prompt": "Uma pessoa é a quinta da esquerda e a sétima da direita na mesma fila. Quantas pessoas há? Explique por que não se somam simplesmente as duas posições.",
-    "answer": "Há 11: 5+7−1. A pessoa foi contada nas duas posições, então deve ser retirada uma contagem.",
-    "kind": "justification",
-    "solution": "Há 11: 5+7−1. A pessoa foi contada nas duas posições, então deve ser retirada uma contagem.",
-    "rubric": [
-      "Interpreta as duas posições.",
-      "Retira a dupla contagem.",
-      "Confere com uma representação."
-    ],
+    "prompt": "Uma pessoa é a quinta da esquerda e a sétima da direita na mesma fila. Quantas pessoas há na fila?",
+    "answer": "11",
+    "kind": "numeric",
+    "solution": "5 + 7 = 12 conta a mesma pessoa duas vezes: uma da esquerda e outra da direita. Tirando uma contagem, há 11 pessoas.",
     "hints": [
-      "Teste um caso pequeno e registre sua estratégia.",
-      "Explique por que a ideia funciona para todos os casos permitidos."
+      "Quantas pessoas há antes dela? E depois?",
+      "Some as que vêm antes, as que vêm depois e a própria pessoa."
     ],
     "id": "mo.visionario.fila.advanced.1",
     "band": "visionario",
     "difficulty": "advanced",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 56"
+    "referenceLabel": "Avançado · Desafio 56",
+    "value": 11
   },
   {
     "topic": "fracoes",
@@ -6110,91 +5941,76 @@
   },
   {
     "topic": "fracoes",
-    "prompt": "Duas pessoas usam uma coleção de 36 peças: A usa metade e depois um terço do restante. B usa um terço e depois metade do restante. Compare o que sobra e explique.",
-    "answer": "Ambas deixam 12. Os fatores de sobra são 1/2 e 2/3; em qualquer ordem, sobra (1/2)×(2/3)=1/3 do total.",
-    "kind": "justification",
-    "solution": "Ambas deixam 12. Os fatores de sobra são 1/2 e 2/3; em qualquer ordem, sobra (1/2)×(2/3)=1/3 do total.",
-    "rubric": [
-      "Atualiza a base em cada etapa.",
-      "Calcula ou representa as duas sobras.",
-      "Explica por que os fatores produzem a mesma proporção."
-    ],
+    "prompt": "Duas pessoas têm 36 peças cada uma. A usa metade e depois um terço do que restou. B usa um terço e depois metade do que restou. Quem fica com mais peças?",
+    "answer": "As duas ficam com a mesma quantidade",
+    "kind": "choice",
+    "solution": "A usa 18, restam 18, e um terço de 18 é 6: sobram 12. B usa 12, restam 24, e metade de 24 é 12: também sobram 12. Nas duas ordens sobra 1/2 × 2/3 = 1/3 do total.",
     "hints": [
-      "Teste um caso pequeno e registre sua estratégia.",
-      "Explique por que a ideia funciona para todos os casos permitidos."
+      "A segunda retirada é uma parte do que restou, e não das 36.",
+      "Calcule quanto sobra depois de cada retirada, primeiro para A e depois para B."
     ],
     "id": "mo.visionario.fracoes.advanced.1",
     "band": "visionario",
     "difficulty": "advanced",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 57"
+    "referenceLabel": "Avançado · Desafio 57",
+    "value": null,
+    "choices": ["A fica com mais", "B fica com mais", "As duas ficam com a mesma quantidade"]
   },
   {
     "topic": "fracoes",
-    "prompt": "Duas pessoas usam uma coleção de 48 peças: A usa metade e depois um terço do restante. B usa um terço e depois metade do restante. Compare o que sobra e explique.",
-    "answer": "Ambas deixam 16. Os fatores de sobra são 1/2 e 2/3; em qualquer ordem, sobra (1/2)×(2/3)=1/3 do total.",
-    "kind": "justification",
-    "solution": "Ambas deixam 16. Os fatores de sobra são 1/2 e 2/3; em qualquer ordem, sobra (1/2)×(2/3)=1/3 do total.",
-    "rubric": [
-      "Atualiza a base em cada etapa.",
-      "Calcula ou representa as duas sobras.",
-      "Explica por que os fatores produzem a mesma proporção."
-    ],
+    "prompt": "Uma pessoa usa metade de 48 peças e depois um terço do que restou. Quantas peças sobram?",
+    "answer": "16",
+    "kind": "numeric",
+    "solution": "Metade de 48 é 24, então restam 24. Um terço de 24 é 8, então sobram 24 − 8 = 16.",
     "hints": [
-      "Teste um caso pequeno e registre sua estratégia.",
-      "Explique por que a ideia funciona para todos os casos permitidos."
+      "Quantas peças restam depois da primeira retirada?",
+      "Calcule um terço das que restaram, e não das 48."
     ],
     "id": "mo.visionario.fracoes.advanced.2",
     "band": "visionario",
     "difficulty": "advanced",
     "variant": 2,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 58"
+    "referenceLabel": "Avançado · Desafio 58",
+    "value": 16
   },
   {
     "topic": "fracoes",
-    "prompt": "Duas pessoas usam uma coleção de 60 peças: A usa metade e depois um terço do restante. B usa um terço e depois metade do restante. Compare o que sobra e explique.",
-    "answer": "Ambas deixam 20. Os fatores de sobra são 1/2 e 2/3; em qualquer ordem, sobra (1/2)×(2/3)=1/3 do total.",
-    "kind": "justification",
-    "solution": "Ambas deixam 20. Os fatores de sobra são 1/2 e 2/3; em qualquer ordem, sobra (1/2)×(2/3)=1/3 do total.",
-    "rubric": [
-      "Atualiza a base em cada etapa.",
-      "Calcula ou representa as duas sobras.",
-      "Explica por que os fatores produzem a mesma proporção."
-    ],
+    "prompt": "Uma pessoa usa metade de 60 peças e depois um terço do que restou. Que fração das 60 peças sobra? Use uma fração exata.",
+    "answer": "1/3",
+    "kind": "numeric",
+    "solution": "Depois da metade, resta 1/2. Tirar um terço do que restou deixa dois terços dele: 1/2 × 2/3 = 1/3. São 20 das 60 peças.",
     "hints": [
-      "Teste um caso pequeno e registre sua estratégia.",
-      "Explique por que a ideia funciona para todos os casos permitidos."
+      "Quantas peças sobram no fim? Compare com as 60.",
+      "Se você tira um terço do que restou, que parte do que restou fica?"
     ],
     "id": "mo.visionario.fracoes.advanced.3",
     "band": "visionario",
     "difficulty": "advanced",
     "variant": 3,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 59"
+    "referenceLabel": "Avançado · Desafio 59",
+    "value": 0.3333333333333333
   },
   {
     "topic": "fracoes",
-    "prompt": "Duas pessoas usam uma coleção de 72 peças: A usa metade e depois um terço do restante. B usa um terço e depois metade do restante. Compare o que sobra e explique.",
-    "answer": "Ambas deixam 24. Os fatores de sobra são 1/2 e 2/3; em qualquer ordem, sobra (1/2)×(2/3)=1/3 do total.",
-    "kind": "justification",
-    "solution": "Ambas deixam 24. Os fatores de sobra são 1/2 e 2/3; em qualquer ordem, sobra (1/2)×(2/3)=1/3 do total.",
-    "rubric": [
-      "Atualiza a base em cada etapa.",
-      "Calcula ou representa as duas sobras.",
-      "Explica por que os fatores produzem a mesma proporção."
-    ],
+    "prompt": "Uma pessoa usa metade das suas peças e depois um terço do que restou. Sobram 24 peças. Quantas havia no começo?",
+    "answer": "72",
+    "kind": "numeric",
+    "solution": "As 24 são dois terços do que restou depois da metade. Então um terço é 12, e haviam restado 36. Como 36 é metade, no começo havia 72.",
     "hints": [
-      "Teste um caso pequeno e registre sua estratégia.",
-      "Explique por que a ideia funciona para todos os casos permitidos."
+      "Volte de trás para a frente. 24 é que parte do que restou depois da metade?",
+      "Ache o que restou depois da metade e depois dobre."
     ],
     "id": "mo.visionario.fracoes.advanced.4",
     "band": "visionario",
     "difficulty": "advanced",
     "variant": 4,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 60"
+    "referenceLabel": "Avançado · Desafio 60",
+    "value": 72
   },
   {
     "topic": "ciclo",
@@ -6346,91 +6162,73 @@
   },
   {
     "topic": "ciclo",
-    "prompt": "A posição 49 de um padrão está no símbolo estrela. O bloco declarado é estrela, círculo, quadrado. Em quais das posições 49, 50, 51, 52, 53, 54 aparece o mesmo símbolo? Justifique sem desenhar tudo.",
-    "answer": "Nas posições 49 e 52. O bloco tem comprimento três; posições com diferença múltipla de três têm o mesmo símbolo.",
-    "kind": "justification",
-    "solution": "Nas posições 49 e 52. O bloco tem comprimento três; posições com diferença múltipla de três têm o mesmo símbolo.",
-    "rubric": [
-      "Usa o período declarado.",
-      "Identifica as duas posições.",
-      "Justifica pela diferença ou pelos restos."
-    ],
+    "prompt": "A posição 49 de um padrão é estrela. O bloco estrela, círculo, quadrado se repete sem parar. Qual é a próxima posição com estrela?",
+    "answer": "52",
+    "kind": "numeric",
+    "solution": "O bloco tem 3 símbolos, então cada símbolo volta depois de 3 posições: 49 + 3 = 52.",
     "hints": [
-      "Teste um caso pequeno e registre sua estratégia.",
-      "Explique por que a ideia funciona para todos os casos permitidos."
+      "Quantos símbolos tem o bloco?",
+      "Depois de quantas posições a estrela aparece de novo?"
     ],
     "id": "mo.visionario.ciclo.advanced.1",
     "band": "visionario",
     "difficulty": "advanced",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 61"
+    "referenceLabel": "Avançado · Desafio 61",
+    "value": 52
   },
   {
     "topic": "ciclo",
-    "prompt": "A posição 50 de um padrão está no símbolo círculo. O bloco declarado é estrela, círculo, quadrado. Em quais das posições 50, 51, 52, 53, 54, 55 aparece o mesmo símbolo? Justifique sem desenhar tudo.",
-    "answer": "Nas posições 50 e 53. O bloco tem comprimento três; posições com diferença múltipla de três têm o mesmo símbolo.",
-    "kind": "justification",
-    "solution": "Nas posições 50 e 53. O bloco tem comprimento três; posições com diferença múltipla de três têm o mesmo símbolo.",
-    "rubric": [
-      "Usa o período declarado.",
-      "Identifica as duas posições.",
-      "Justifica pela diferença ou pelos restos."
-    ],
+    "prompt": "A posição 50 de um padrão é círculo. O bloco estrela, círculo, quadrado se repete sem parar. Que símbolo fica na posição 100?",
+    "answer": "Estrela",
+    "kind": "choice",
+    "solution": "De 50 a 100 são 50 passos, e 50 = 3 × 16 + 2. Depois de 16 blocos inteiros, ande 2 símbolos a partir do círculo: quadrado e estrela.",
     "hints": [
-      "Teste um caso pequeno e registre sua estratégia.",
-      "Explique por que a ideia funciona para todos os casos permitidos."
+      "Quantos passos há da posição 50 até a 100?",
+      "Divida os passos por 3. O resto diz quantos símbolos você ainda anda."
     ],
     "id": "mo.visionario.ciclo.advanced.2",
     "band": "visionario",
     "difficulty": "advanced",
     "variant": 2,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 62"
+    "referenceLabel": "Avançado · Desafio 62",
+    "value": null,
+    "choices": ["Estrela", "Círculo", "Quadrado"]
   },
   {
     "topic": "ciclo",
-    "prompt": "A posição 51 de um padrão está no símbolo quadrado. O bloco declarado é estrela, círculo, quadrado. Em quais das posições 51, 52, 53, 54, 55, 56 aparece o mesmo símbolo? Justifique sem desenhar tudo.",
-    "answer": "Nas posições 51 e 54. O bloco tem comprimento três; posições com diferença múltipla de três têm o mesmo símbolo.",
-    "kind": "justification",
-    "solution": "Nas posições 51 e 54. O bloco tem comprimento três; posições com diferença múltipla de três têm o mesmo símbolo.",
-    "rubric": [
-      "Usa o período declarado.",
-      "Identifica as duas posições.",
-      "Justifica pela diferença ou pelos restos."
-    ],
-    "hints": [
-      "Teste um caso pequeno e registre sua estratégia.",
-      "Explique por que a ideia funciona para todos os casos permitidos."
-    ],
+    "prompt": "A posição 51 de um padrão é quadrado. O bloco estrela, círculo, quadrado se repete desde a posição 1. Quantos quadrados há nas posições de 1 a 51?",
+    "answer": "17",
+    "kind": "numeric",
+    "solution": "51 ÷ 3 = 17 blocos inteiros, e cada bloco tem um quadrado. São 17 quadrados.",
+    "hints": ["Quantos blocos inteiros há em 51 posições?", "Cada bloco tem quantos quadrados?"],
     "id": "mo.visionario.ciclo.advanced.3",
     "band": "visionario",
     "difficulty": "advanced",
     "variant": 3,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 63"
+    "referenceLabel": "Avançado · Desafio 63",
+    "value": 17
   },
   {
     "topic": "ciclo",
-    "prompt": "A posição 52 de um padrão está no símbolo estrela. O bloco declarado é estrela, círculo, quadrado. Em quais das posições 52, 53, 54, 55, 56, 57 aparece o mesmo símbolo? Justifique sem desenhar tudo.",
-    "answer": "Nas posições 52 e 55. O bloco tem comprimento três; posições com diferença múltipla de três têm o mesmo símbolo.",
-    "kind": "justification",
-    "solution": "Nas posições 52 e 55. O bloco tem comprimento três; posições com diferença múltipla de três têm o mesmo símbolo.",
-    "rubric": [
-      "Usa o período declarado.",
-      "Identifica as duas posições.",
-      "Justifica pela diferença ou pelos restos."
-    ],
+    "prompt": "A posição 52 de um padrão é estrela. O bloco estrela, círculo, quadrado se repete desde a posição 1. Em que posição fica a 20ª estrela?",
+    "answer": "58",
+    "kind": "numeric",
+    "solution": "A primeira estrela está na posição 1, e cada estrela nova fica 3 posições depois. A 20ª fica em 1 + 19 × 3 = 58.",
     "hints": [
-      "Teste um caso pequeno e registre sua estratégia.",
-      "Explique por que a ideia funciona para todos os casos permitidos."
+      "Em que posição está a primeira estrela? E a segunda?",
+      "Da 1ª à 20ª estrela, quantos passos de 3 há?"
     ],
     "id": "mo.visionario.ciclo.advanced.4",
     "band": "visionario",
     "difficulty": "advanced",
     "variant": 4,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 64"
+    "referenceLabel": "Avançado · Desafio 64",
+    "value": 58
   },
   {
     "topic": "proporcao",
@@ -6760,91 +6558,75 @@
   },
   {
     "topic": "mdc",
-    "prompt": "Você tem tiras de 18 e 27 cm. Quer cortá-las em pedaços iguais do maior comprimento inteiro possível, sem sobra. Qual comprimento serve? Por que não pode ser maior?",
-    "answer": "9 cm, o MDC. Um comprimento que serve deve dividir os dois; todo divisor comum é no máximo o MDC.",
-    "kind": "justification",
-    "solution": "9 cm, o MDC. Um comprimento que serve deve dividir os dois; todo divisor comum é no máximo o MDC.",
-    "rubric": [
-      "Traduz ausência de sobra em divisibilidade.",
-      "Calcula o MDC.",
-      "Justifica maximalidade."
-    ],
+    "prompt": "Você tem duas tiras, de 18 cm e de 27 cm. Quer cortar as duas em pedaços iguais, do maior tamanho inteiro possível, sem sobra. Quantos centímetros tem cada pedaço?",
+    "answer": "9",
+    "kind": "numeric",
+    "solution": "18 = 2 × 9 e 27 = 3 × 9. O pedaço precisa dividir as duas medidas, e 9 é o maior divisor comum de 18 e 27.",
     "hints": [
-      "Teste um caso pequeno e registre sua estratégia.",
-      "Explique por que a ideia funciona para todos os casos permitidos."
+      "Que tamanhos dividem 18 sem deixar resto? E 27?",
+      "Entre os tamanhos que servem nas duas tiras, procure o maior."
     ],
     "id": "mo.visionario.mdc.advanced.1",
     "band": "visionario",
     "difficulty": "advanced",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 66"
+    "referenceLabel": "Avançado · Desafio 66",
+    "value": 9
   },
   {
     "topic": "mdc",
-    "prompt": "Você tem tiras de 24 e 36 cm. Quer cortá-las em pedaços iguais do maior comprimento inteiro possível, sem sobra. Qual comprimento serve? Por que não pode ser maior?",
-    "answer": "12 cm, o MDC. Um comprimento que serve deve dividir os dois; todo divisor comum é no máximo o MDC.",
-    "kind": "justification",
-    "solution": "12 cm, o MDC. Um comprimento que serve deve dividir os dois; todo divisor comum é no máximo o MDC.",
-    "rubric": [
-      "Traduz ausência de sobra em divisibilidade.",
-      "Calcula o MDC.",
-      "Justifica maximalidade."
-    ],
+    "prompt": "Você tem duas tiras, de 24 cm e de 36 cm. Quer cortar as duas em pedaços iguais, do maior tamanho inteiro possível, sem sobra. Quantos centímetros tem cada pedaço?",
+    "answer": "12",
+    "kind": "numeric",
+    "solution": "24 = 2 × 12 e 36 = 3 × 12. O pedaço precisa dividir as duas medidas, e 12 é o maior divisor comum de 24 e 36.",
     "hints": [
-      "Teste um caso pequeno e registre sua estratégia.",
-      "Explique por que a ideia funciona para todos os casos permitidos."
+      "Que tamanhos dividem 24 sem deixar resto? E 36?",
+      "Entre os tamanhos que servem nas duas tiras, procure o maior."
     ],
     "id": "mo.visionario.mdc.advanced.2",
     "band": "visionario",
     "difficulty": "advanced",
     "variant": 2,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 67"
+    "referenceLabel": "Avançado · Desafio 67",
+    "value": 12
   },
   {
     "topic": "mdc",
-    "prompt": "Você tem tiras de 30 e 45 cm. Quer cortá-las em pedaços iguais do maior comprimento inteiro possível, sem sobra. Qual comprimento serve? Por que não pode ser maior?",
-    "answer": "15 cm, o MDC. Um comprimento que serve deve dividir os dois; todo divisor comum é no máximo o MDC.",
-    "kind": "justification",
-    "solution": "15 cm, o MDC. Um comprimento que serve deve dividir os dois; todo divisor comum é no máximo o MDC.",
-    "rubric": [
-      "Traduz ausência de sobra em divisibilidade.",
-      "Calcula o MDC.",
-      "Justifica maximalidade."
-    ],
+    "prompt": "Uma tira de 30 cm e outra de 45 cm são cortadas em pedaços iguais, do maior tamanho inteiro possível, sem sobra. Quantos pedaços saem ao todo?",
+    "answer": "5",
+    "kind": "numeric",
+    "solution": "O maior tamanho que divide 30 e 45 é 15 cm. A primeira tira dá 30 ÷ 15 = 2 pedaços, e a segunda dá 45 ÷ 15 = 3. São 5 pedaços.",
     "hints": [
-      "Teste um caso pequeno e registre sua estratégia.",
-      "Explique por que a ideia funciona para todos os casos permitidos."
+      "Primeiro ache o maior tamanho que divide 30 e 45 sem resto.",
+      "Divida cada tira por esse tamanho e junte os pedaços."
     ],
     "id": "mo.visionario.mdc.advanced.3",
     "band": "visionario",
     "difficulty": "advanced",
     "variant": 3,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 68"
+    "referenceLabel": "Avançado · Desafio 68",
+    "value": 5
   },
   {
     "topic": "mdc",
-    "prompt": "Você tem tiras de 36 e 54 cm. Quer cortá-las em pedaços iguais do maior comprimento inteiro possível, sem sobra. Qual comprimento serve? Por que não pode ser maior?",
-    "answer": "18 cm, o MDC. Um comprimento que serve deve dividir os dois; todo divisor comum é no máximo o MDC.",
-    "kind": "justification",
-    "solution": "18 cm, o MDC. Um comprimento que serve deve dividir os dois; todo divisor comum é no máximo o MDC.",
-    "rubric": [
-      "Traduz ausência de sobra em divisibilidade.",
-      "Calcula o MDC.",
-      "Justifica maximalidade."
-    ],
+    "prompt": "Uma sala mede 36 dm por 54 dm. O chão será coberto com placas quadradas iguais e inteiras, as maiores possíveis. Quantos decímetros tem o lado de cada placa?",
+    "answer": "18",
+    "kind": "numeric",
+    "solution": "36 = 2 × 18 e 54 = 3 × 18. O lado da placa precisa dividir as duas medidas, e 18 é o maior divisor comum de 36 e 54.",
     "hints": [
-      "Teste um caso pequeno e registre sua estratégia.",
-      "Explique por que a ideia funciona para todos os casos permitidos."
+      "O lado da placa precisa dividir 36 e também dividir 54.",
+      "Entre as medidas que servem nos dois lados, procure a maior."
     ],
     "id": "mo.visionario.mdc.advanced.4",
     "band": "visionario",
     "difficulty": "advanced",
     "variant": 4,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 69"
+    "referenceLabel": "Avançado · Desafio 69",
+    "value": 18
   },
   {
     "topic": "contagem",
@@ -8504,91 +8286,75 @@
   },
   {
     "topic": "contagem",
-    "prompt": "Forme códigos de duas letras distintas usando 5 letras. Trocar a ordem muda o código. Depois explique como a resposta muda se a ordem deixar de importar.",
-    "answer": "Com ordem: 20. Sem ordem: 10. Cada par não ordenado aparece em duas ordens, e as letras são distintas.",
-    "kind": "justification",
-    "solution": "Com ordem: 20. Sem ordem: 10. Cada par não ordenado aparece em duas ordens, e as letras são distintas.",
-    "rubric": [
-      "Distingue com e sem ordem.",
-      "Conta sem repetição.",
-      "Justifica a divisão por dois."
-    ],
+    "prompt": "Com 5 letras diferentes, forme códigos de duas letras distintas. Trocar a ordem muda o código. Quantos códigos existem?",
+    "answer": "20",
+    "kind": "numeric",
+    "solution": "A primeira letra tem 5 escolhas e a segunda tem 4: 5 × 4 = 20 códigos.",
     "hints": [
-      "Teste um caso pequeno e registre sua estratégia.",
-      "Explique por que a ideia funciona para todos os casos permitidos."
+      "Quantas escolhas há para a primeira letra?",
+      "Escolhida a primeira, quantas letras restam para a segunda?"
     ],
     "id": "mo.visionario.contagem.advanced.1",
     "band": "visionario",
     "difficulty": "advanced",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 70"
+    "referenceLabel": "Avançado · Desafio 70",
+    "value": 20
   },
   {
     "topic": "contagem",
-    "prompt": "Forme códigos de duas letras distintas usando 6 letras. Trocar a ordem muda o código. Depois explique como a resposta muda se a ordem deixar de importar.",
-    "answer": "Com ordem: 30. Sem ordem: 15. Cada par não ordenado aparece em duas ordens, e as letras são distintas.",
-    "kind": "justification",
-    "solution": "Com ordem: 30. Sem ordem: 15. Cada par não ordenado aparece em duas ordens, e as letras são distintas.",
-    "rubric": [
-      "Distingue com e sem ordem.",
-      "Conta sem repetição.",
-      "Justifica a divisão por dois."
-    ],
+    "prompt": "Com 6 letras diferentes, forme códigos de duas letras distintas. Trocar a ordem muda o código. Quantos códigos usam a letra A?",
+    "answer": "10",
+    "kind": "numeric",
+    "solution": "Com A na frente há 5 códigos. Com A no fim há mais 5. São 10.",
     "hints": [
-      "Teste um caso pequeno e registre sua estratégia.",
-      "Explique por que a ideia funciona para todos os casos permitidos."
+      "A letra A pode ficar em quais posições?",
+      "Conte os códigos com A na frente. Depois conte os códigos com A no fim."
     ],
     "id": "mo.visionario.contagem.advanced.2",
     "band": "visionario",
     "difficulty": "advanced",
     "variant": 2,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 71"
+    "referenceLabel": "Avançado · Desafio 71",
+    "value": 10
   },
   {
     "topic": "contagem",
-    "prompt": "Forme códigos de duas letras distintas usando 7 letras. Trocar a ordem muda o código. Depois explique como a resposta muda se a ordem deixar de importar.",
-    "answer": "Com ordem: 42. Sem ordem: 21. Cada par não ordenado aparece em duas ordens, e as letras são distintas.",
-    "kind": "justification",
-    "solution": "Com ordem: 42. Sem ordem: 21. Cada par não ordenado aparece em duas ordens, e as letras são distintas.",
-    "rubric": [
-      "Distingue com e sem ordem.",
-      "Conta sem repetição.",
-      "Justifica a divisão por dois."
-    ],
+    "prompt": "Com 7 letras diferentes, forme pares de letras distintas. AB e BA são o mesmo par. Quantos pares existem?",
+    "answer": "21",
+    "kind": "numeric",
+    "solution": "Com ordem seriam 7 × 6 = 42 códigos. Cada par aparece em duas ordens, então são 42 ÷ 2 = 21 pares.",
     "hints": [
-      "Teste um caso pequeno e registre sua estratégia.",
-      "Explique por que a ideia funciona para todos os casos permitidos."
+      "Conte primeiro como se a ordem importasse.",
+      "Quantas vezes cada par apareceu nessa conta?"
     ],
     "id": "mo.visionario.contagem.advanced.3",
     "band": "visionario",
     "difficulty": "advanced",
     "variant": 3,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 72"
+    "referenceLabel": "Avançado · Desafio 72",
+    "value": 21
   },
   {
     "topic": "contagem",
-    "prompt": "Forme códigos de duas letras distintas usando 8 letras. Trocar a ordem muda o código. Depois explique como a resposta muda se a ordem deixar de importar.",
-    "answer": "Com ordem: 56. Sem ordem: 28. Cada par não ordenado aparece em duas ordens, e as letras são distintas.",
-    "kind": "justification",
-    "solution": "Com ordem: 56. Sem ordem: 28. Cada par não ordenado aparece em duas ordens, e as letras são distintas.",
-    "rubric": [
-      "Distingue com e sem ordem.",
-      "Conta sem repetição.",
-      "Justifica a divisão por dois."
-    ],
+    "prompt": "Com 8 letras diferentes, forme códigos de duas letras distintas. Trocar a ordem muda o código. Quantos códigos não usam a letra A?",
+    "answer": "42",
+    "kind": "numeric",
+    "solution": "Sem a letra A restam 7 letras: 7 × 6 = 42 códigos. Conferindo: dos 56 códigos, 14 usam A, e 56 − 14 = 42.",
     "hints": [
-      "Teste um caso pequeno e registre sua estratégia.",
-      "Explique por que a ideia funciona para todos os casos permitidos."
+      "Tire a letra A. Quantas letras restam?",
+      "Com as que restam, conte as escolhas da primeira e da segunda letra."
     ],
     "id": "mo.visionario.contagem.advanced.4",
     "band": "visionario",
     "difficulty": "advanced",
     "variant": 4,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 73"
+    "referenceLabel": "Avançado · Desafio 73",
+    "value": 42
   },
   {
     "topic": "caminhos",
@@ -8706,69 +8472,57 @@
   },
   {
     "topic": "caminhos",
-    "prompt": "Na malha sem obstáculos, parta de (0,0) e chegue a (2,2), só para a direita ou para cima. Quantos caminhos passam por (1,1)? Quantos evitam esse ponto? Justifique.",
-    "answer": "Passam 4: C(2,1) até o ponto e duas ordens depois. Totais C(4,2)=6. Evitam 2.",
-    "kind": "justification",
-    "solution": "Passam 4: C(2,1) até o ponto e duas ordens depois. Totais C(4,2)=6. Evitam 2.",
-    "rubric": [
-      "Divide o caminho no ponto obrigatório.",
-      "Combina as duas partes sem repetição.",
-      "Usa o complementar para evitar o ponto."
-    ],
+    "prompt": "Numa malha, vá de (0, 0) até (2, 2) andando só para a direita ou para cima. Quantos caminhos evitam o ponto (1, 1)?",
+    "answer": "2",
+    "kind": "numeric",
+    "solution": "Há 6 caminhos ao todo. Passam por (1, 1): 2 jeitos de chegar × 2 de sair = 4. Evitam o ponto 6 − 4 = 2.",
     "hints": [
-      "Teste um caso pequeno e registre sua estratégia.",
-      "Explique por que a ideia funciona para todos os casos permitidos."
+      "Conte todos os caminhos. Depois conte os que passam pelo ponto amarelo.",
+      "Para evitar o ponto, por onde o caminho precisa ir?"
     ],
     "id": "mo.visionario.caminhos.advanced.1",
     "band": "visionario",
     "difficulty": "advanced",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 74"
+    "referenceLabel": "Avançado · Desafio 74",
+    "value": 2
   },
   {
     "topic": "caminhos",
-    "prompt": "Na malha sem obstáculos, parta de (0,0) e chegue a (3,2), só para a direita ou para cima. Quantos caminhos passam por (2,1)? Quantos evitam esse ponto? Justifique.",
-    "answer": "Passam 6: C(3,1) até o ponto e duas ordens depois. Totais C(5,2)=10. Evitam 4.",
-    "kind": "justification",
-    "solution": "Passam 6: C(3,1) até o ponto e duas ordens depois. Totais C(5,2)=10. Evitam 4.",
-    "rubric": [
-      "Divide o caminho no ponto obrigatório.",
-      "Combina as duas partes sem repetição.",
-      "Usa o complementar para evitar o ponto."
-    ],
+    "prompt": "Numa malha, vá de (0, 0) até (3, 2) andando só para a direita ou para cima. Quantos caminhos passam pelo ponto (2, 1)?",
+    "answer": "6",
+    "kind": "numeric",
+    "solution": "Até (2, 1) são 3 passos, e 1 deles sobe: 3 jeitos. De (2, 1) até (3, 2) são 2 jeitos. São 3 × 2 = 6 caminhos.",
     "hints": [
-      "Teste um caso pequeno e registre sua estratégia.",
-      "Explique por que a ideia funciona para todos os casos permitidos."
+      "Divida a rota em duas partes no ponto amarelo.",
+      "Conte os jeitos de chegar ao ponto e os jeitos de sair dele."
     ],
     "id": "mo.visionario.caminhos.advanced.2",
     "band": "visionario",
     "difficulty": "advanced",
     "variant": 2,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 75"
+    "referenceLabel": "Avançado · Desafio 75",
+    "value": 6
   },
   {
     "topic": "caminhos",
-    "prompt": "Na malha sem obstáculos, parta de (0,0) e chegue a (4,2), só para a direita ou para cima. Quantos caminhos passam por (3,1)? Quantos evitam esse ponto? Justifique.",
-    "answer": "Passam 8: C(4,1) até o ponto e duas ordens depois. Totais C(6,2)=15. Evitam 7.",
-    "kind": "justification",
-    "solution": "Passam 8: C(4,1) até o ponto e duas ordens depois. Totais C(6,2)=15. Evitam 7.",
-    "rubric": [
-      "Divide o caminho no ponto obrigatório.",
-      "Combina as duas partes sem repetição.",
-      "Usa o complementar para evitar o ponto."
-    ],
+    "prompt": "Numa malha, vá de (0, 0) até (4, 2) andando só para a direita ou para cima. Quantos caminhos evitam o ponto (3, 1)?",
+    "answer": "7",
+    "kind": "numeric",
+    "solution": "São 6 passos, e 2 sobem: 15 caminhos ao todo. Passam por (3, 1): 4 jeitos de chegar × 2 de sair = 8. Evitam 15 − 8 = 7.",
     "hints": [
-      "Teste um caso pequeno e registre sua estratégia.",
-      "Explique por que a ideia funciona para todos os casos permitidos."
+      "Conte todos os caminhos e depois tire os que passam pelo ponto amarelo.",
+      "Para os que passam, multiplique os jeitos de chegar pelos jeitos de sair."
     ],
     "id": "mo.visionario.caminhos.advanced.3",
     "band": "visionario",
     "difficulty": "advanced",
     "variant": 3,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 76"
+    "referenceLabel": "Avançado · Desafio 76",
+    "value": 7
   },
   {
     "topic": "area",
@@ -9648,25 +9402,21 @@
   },
   {
     "topic": "area",
-    "prompt": "Um triângulo e um retângulo têm a mesma base e a mesma altura perpendicular. Compare suas áreas e explique usando uma composição.",
-    "answer": "O triângulo tem metade da área do retângulo. Duas cópias congruentes do triângulo formam um paralelogramo com essa base e altura; a área total é base×altura.",
-    "kind": "justification",
-    "solution": "O triângulo tem metade da área do retângulo. Duas cópias congruentes do triângulo formam um paralelogramo com essa base e altura; a área total é base×altura.",
-    "rubric": [
-      "Usa altura perpendicular.",
-      "Apresenta composição ou decomposição válida.",
-      "Conclui a razão de metade."
-    ],
+    "prompt": "Um triângulo e um retângulo têm a mesma base e a mesma altura. A área do triângulo é que fração da área do retângulo?",
+    "answer": "1/2",
+    "kind": "numeric",
+    "solution": "Duas cópias do triângulo formam um paralelogramo com a mesma base e a mesma altura. A área dele é base × altura, a mesma do retângulo. Então o triângulo tem 1/2 da área.",
     "hints": [
-      "Teste um caso pequeno e registre sua estratégia.",
-      "Explique por que a ideia funciona para todos os casos permitidos."
+      "Compare o triângulo com os pedaços do retângulo que ficaram de fora.",
+      "Que figura se forma com duas cópias do triângulo?"
     ],
     "id": "mo.visionario.area.advanced.1",
     "band": "visionario",
     "difficulty": "advanced",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 77"
+    "referenceLabel": "Avançado · Desafio 77",
+    "value": 0.5
   },
   {
     "topic": "coordenadas",
@@ -11202,91 +10952,75 @@
   },
   {
     "topic": "conjuntos",
-    "prompt": "Em um grupo de 18, 10 usam A, 9 usam B e 3 usam ambos. Quantas não usam nenhum? Mostre uma divisão em regiões que confira o total.",
-    "answer": "União: 16. Nenhum: 2. Só A=7; só B=6; ambos=3; nenhum=2.",
-    "kind": "justification",
-    "solution": "União: 16. Nenhum: 2. Só A=7; só B=6; ambos=3; nenhum=2.",
-    "rubric": [
-      "Conta a interseção uma vez.",
-      "Determina o complemento.",
-      "Confere regiões disjuntas e total."
-    ],
+    "prompt": "Em um grupo de 18 pessoas, 10 usam A, 9 usam B e 3 usam os dois. Quantas não usam nenhum?",
+    "answer": "2",
+    "kind": "numeric",
+    "solution": "Só A: 10 − 3 = 7. Só B: 9 − 3 = 6. Os dois: 3. São 7 + 6 + 3 = 16 pessoas, e 18 − 16 = 2 não usam nenhum.",
     "hints": [
-      "Teste um caso pequeno e registre sua estratégia.",
-      "Explique por que a ideia funciona para todos os casos permitidos."
+      "Separe em regiões: só A, só B e os dois.",
+      "Some as três regiões e compare com o total do grupo."
     ],
     "id": "mo.visionario.conjuntos.advanced.1",
     "band": "visionario",
     "difficulty": "advanced",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 80"
+    "referenceLabel": "Avançado · Desafio 80",
+    "value": 2
   },
   {
     "topic": "conjuntos",
-    "prompt": "Em um grupo de 20, 11 usam A, 10 usam B e 3 usam ambos. Quantas não usam nenhum? Mostre uma divisão em regiões que confira o total.",
-    "answer": "União: 18. Nenhum: 2. Só A=8; só B=7; ambos=3; nenhum=2.",
-    "kind": "justification",
-    "solution": "União: 18. Nenhum: 2. Só A=8; só B=7; ambos=3; nenhum=2.",
-    "rubric": [
-      "Conta a interseção uma vez.",
-      "Determina o complemento.",
-      "Confere regiões disjuntas e total."
-    ],
+    "prompt": "Em um grupo de 20 pessoas, 11 usam A, 10 usam B e 3 usam os dois. Quantas usam pelo menos um dos dois?",
+    "answer": "18",
+    "kind": "numeric",
+    "solution": "11 + 10 conta duas vezes as 3 que usam os dois. Tirando uma contagem: 21 − 3 = 18.",
     "hints": [
-      "Teste um caso pequeno e registre sua estratégia.",
-      "Explique por que a ideia funciona para todos os casos permitidos."
+      "Somando 11 e 10, quem foi contado duas vezes?",
+      "Tire uma dessas contagens repetidas."
     ],
     "id": "mo.visionario.conjuntos.advanced.2",
     "band": "visionario",
     "difficulty": "advanced",
     "variant": 2,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 81"
+    "referenceLabel": "Avançado · Desafio 81",
+    "value": 18
   },
   {
     "topic": "conjuntos",
-    "prompt": "Em um grupo de 22, 12 usam A, 11 usam B e 3 usam ambos. Quantas não usam nenhum? Mostre uma divisão em regiões que confira o total.",
-    "answer": "União: 20. Nenhum: 2. Só A=9; só B=8; ambos=3; nenhum=2.",
-    "kind": "justification",
-    "solution": "União: 20. Nenhum: 2. Só A=9; só B=8; ambos=3; nenhum=2.",
-    "rubric": [
-      "Conta a interseção uma vez.",
-      "Determina o complemento.",
-      "Confere regiões disjuntas e total."
-    ],
+    "prompt": "Em um grupo de 22 pessoas, 12 usam A, 11 usam B e 3 usam os dois. Quantas usam só um dos dois?",
+    "answer": "17",
+    "kind": "numeric",
+    "solution": "Só A: 12 − 3 = 9. Só B: 11 − 3 = 8. Usam só um dos dois 9 + 8 = 17 pessoas.",
     "hints": [
-      "Teste um caso pequeno e registre sua estratégia.",
-      "Explique por que a ideia funciona para todos os casos permitidos."
+      "Das 12 que usam A, quantas não usam B?",
+      "Faça o mesmo com B e junte os dois grupos."
     ],
     "id": "mo.visionario.conjuntos.advanced.3",
     "band": "visionario",
     "difficulty": "advanced",
     "variant": 3,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 82"
+    "referenceLabel": "Avançado · Desafio 82",
+    "value": 17
   },
   {
     "topic": "conjuntos",
-    "prompt": "Em um grupo de 24, 13 usam A, 12 usam B e 3 usam ambos. Quantas não usam nenhum? Mostre uma divisão em regiões que confira o total.",
-    "answer": "União: 22. Nenhum: 2. Só A=10; só B=9; ambos=3; nenhum=2.",
-    "kind": "justification",
-    "solution": "União: 22. Nenhum: 2. Só A=10; só B=9; ambos=3; nenhum=2.",
-    "rubric": [
-      "Conta a interseção uma vez.",
-      "Determina o complemento.",
-      "Confere regiões disjuntas e total."
-    ],
+    "prompt": "Em um grupo de 24 pessoas, 13 usam A, 12 usam B e 5 usam os dois. Quantas não usam nenhum?",
+    "answer": "4",
+    "kind": "numeric",
+    "solution": "Só A: 13 − 5 = 8. Só B: 12 − 5 = 7. Os dois: 5. São 8 + 7 + 5 = 20 pessoas, e 24 − 20 = 4 não usam nenhum.",
     "hints": [
-      "Teste um caso pequeno e registre sua estratégia.",
-      "Explique por que a ideia funciona para todos os casos permitidos."
+      "Separe em regiões: só A, só B e os dois.",
+      "Some as três regiões e compare com o total do grupo."
     ],
     "id": "mo.visionario.conjuntos.advanced.4",
     "band": "visionario",
     "difficulty": "advanced",
     "variant": 4,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 83"
+    "referenceLabel": "Avançado · Desafio 83",
+    "value": 4
   },
   {
     "topic": "operacoes",
@@ -11442,91 +11176,80 @@
   },
   {
     "topic": "operacoes",
-    "prompt": "Uma divisão de um número natural por 3 deixou resto 3. Essa divisão terminou? Explique e corrija sem conhecer o dividendo.",
-    "answer": "Não. O resto ainda contém um grupo completo do tamanho do divisor. Aumente o quociente em um e transforme o resto em zero.",
-    "kind": "justification",
-    "solution": "Não. O resto ainda contém um grupo completo do tamanho do divisor. Aumente o quociente em um e transforme o resto em zero.",
-    "rubric": [
-      "Relaciona resto e divisor.",
-      "Corrige o quociente.",
-      "Confere a identidade da divisão."
-    ],
+    "prompt": "Uma divisão de um número natural por 3 deixou resto 3. Essa divisão terminou?",
+    "answer": "Não: ainda cabe mais um grupo de 3",
+    "kind": "choice",
+    "solution": "O resto precisa ser menor que o divisor. Com 3 unidades sobrando, dá para formar mais um grupo de 3: o quociente aumenta 1 e o resto vira 0.",
     "hints": [
-      "Teste um caso pequeno e registre sua estratégia.",
-      "Explique por que a ideia funciona para todos os casos permitidos."
+      "Olhe para as 3 unidades que sobraram. Dá para formar mais um grupo?",
+      "Monte dois grupos de 3 e deixe 3 de resto. O que você faria com as que sobraram?"
     ],
     "id": "mo.visionario.operacoes.advanced.1",
     "band": "visionario",
     "difficulty": "advanced",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 84"
+    "referenceLabel": "Avançado · Desafio 84",
+    "value": null,
+    "choices": [
+      "Não: ainda cabe mais um grupo de 3",
+      "Sim: o resto pode ser igual ao divisor",
+      "Só dá para saber conhecendo o número dividido"
+    ]
   },
   {
     "topic": "operacoes",
-    "prompt": "Uma divisão de um número natural por 4 deixou resto 4. Essa divisão terminou? Explique e corrija sem conhecer o dividendo.",
-    "answer": "Não. O resto ainda contém um grupo completo do tamanho do divisor. Aumente o quociente em um e transforme o resto em zero.",
-    "kind": "justification",
-    "solution": "Não. O resto ainda contém um grupo completo do tamanho do divisor. Aumente o quociente em um e transforme o resto em zero.",
-    "rubric": [
-      "Relaciona resto e divisor.",
-      "Corrige o quociente.",
-      "Confere a identidade da divisão."
-    ],
+    "prompt": "Numa divisão por 4, o quociente ficou 7 e o resto ficou 4. Qual é o quociente certo?",
+    "answer": "8",
+    "kind": "numeric",
+    "solution": "O número dividido é 7 × 4 + 4 = 32. As 4 unidades que sobraram formam mais um grupo, então o quociente é 8 e o resto é 0.",
     "hints": [
-      "Teste um caso pequeno e registre sua estratégia.",
-      "Explique por que a ideia funciona para todos os casos permitidos."
+      "As 4 unidades que sobraram formam quantos grupos de 4?",
+      "Some esse grupo novo aos 7 que já existiam."
     ],
     "id": "mo.visionario.operacoes.advanced.2",
     "band": "visionario",
     "difficulty": "advanced",
     "variant": 2,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 85"
+    "referenceLabel": "Avançado · Desafio 85",
+    "value": 8
   },
   {
     "topic": "operacoes",
-    "prompt": "Uma divisão de um número natural por 5 deixou resto 5. Essa divisão terminou? Explique e corrija sem conhecer o dividendo.",
-    "answer": "Não. O resto ainda contém um grupo completo do tamanho do divisor. Aumente o quociente em um e transforme o resto em zero.",
-    "kind": "justification",
-    "solution": "Não. O resto ainda contém um grupo completo do tamanho do divisor. Aumente o quociente em um e transforme o resto em zero.",
-    "rubric": [
-      "Relaciona resto e divisor.",
-      "Corrige o quociente.",
-      "Confere a identidade da divisão."
-    ],
+    "prompt": "Numa divisão por 5, o quociente ficou 6 e o resto ficou 5. Qual número foi dividido?",
+    "answer": "35",
+    "kind": "numeric",
+    "solution": "São 6 grupos de 5 mais o resto 5: 6 × 5 + 5 = 35. Como 35 = 7 × 5, a divisão certa tem quociente 7 e resto 0.",
     "hints": [
-      "Teste um caso pequeno e registre sua estratégia.",
-      "Explique por que a ideia funciona para todos os casos permitidos."
+      "Quantas unidades há nos 6 grupos de 5?",
+      "Junte as unidades dos grupos com as que sobraram."
     ],
     "id": "mo.visionario.operacoes.advanced.3",
     "band": "visionario",
     "difficulty": "advanced",
     "variant": 3,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 86"
+    "referenceLabel": "Avançado · Desafio 86",
+    "value": 35
   },
   {
     "topic": "operacoes",
-    "prompt": "Uma divisão de um número natural por 6 deixou resto 6. Essa divisão terminou? Explique e corrija sem conhecer o dividendo.",
-    "answer": "Não. O resto ainda contém um grupo completo do tamanho do divisor. Aumente o quociente em um e transforme o resto em zero.",
-    "kind": "justification",
-    "solution": "Não. O resto ainda contém um grupo completo do tamanho do divisor. Aumente o quociente em um e transforme o resto em zero.",
-    "rubric": [
-      "Relaciona resto e divisor.",
-      "Corrige o quociente.",
-      "Confere a identidade da divisão."
-    ],
+    "prompt": "Qual é o maior resto possível numa divisão por 6?",
+    "answer": "5",
+    "kind": "numeric",
+    "solution": "O resto é sempre menor que o divisor. Na divisão por 6, ele pode ser 0, 1, 2, 3, 4 ou 5. O maior é 5.",
     "hints": [
-      "Teste um caso pequeno e registre sua estratégia.",
-      "Explique por que a ideia funciona para todos os casos permitidos."
+      "Aumente o resto de um em um. Quando dá para formar mais um grupo?",
+      "O resto ainda não pode formar um grupo inteiro de 6."
     ],
     "id": "mo.visionario.operacoes.advanced.4",
     "band": "visionario",
     "difficulty": "advanced",
     "variant": 4,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 87"
+    "referenceLabel": "Avançado · Desafio 87",
+    "value": 5
   },
   {
     "topic": "medidas-unidades",
@@ -11682,36 +11405,32 @@
   },
   {
     "topic": "medidas-unidades",
-    "prompt": "Uma fita medida em blocos pequenos tem medida 12. A mesma fita mede 6 blocos grandes. O que se pode concluir sobre as unidades, se não há espaços nem sobreposição?",
-    "answer": "Um bloco grande equivale a dois pequenos. O comprimento é o mesmo; a quantidade de unidades varia inversamente com o tamanho de cada unidade.",
-    "kind": "justification",
-    "solution": "Um bloco grande equivale a dois pequenos. O comprimento é o mesmo; a quantidade de unidades varia inversamente com o tamanho de cada unidade.",
-    "rubric": [
-      "Mantém a mesma fita.",
-      "Relaciona as duas contagens.",
-      "Distingue grandeza e unidade."
-    ],
+    "prompt": "Uma fita mede 12 blocos pequenos. A mesma fita mede 6 blocos grandes, sem espaço e sem sobreposição. Quantos blocos pequenos cabem em um bloco grande?",
+    "answer": "2",
+    "kind": "numeric",
+    "solution": "Os 6 blocos grandes ocupam o mesmo que 12 pequenos. Em cada grande cabem 12 ÷ 6 = 2 pequenos.",
     "hints": [
-      "Teste um caso pequeno e registre sua estratégia.",
-      "Explique por que a ideia funciona para todos os casos permitidos."
+      "Os 6 blocos grandes ocupam o mesmo espaço que os 12 pequenos.",
+      "Reparta os 12 pequenos igualmente entre os 6 grandes."
     ],
     "id": "mo.visionario.medidas-unidades.advanced.1",
     "band": "visionario",
     "difficulty": "advanced",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 88"
+    "referenceLabel": "Avançado · Desafio 88",
+    "value": 2
   },
   {
     "topic": "calendario",
-    "prompt": "Hoje é segunda-feira. Daqui a 21 dias, quantos dias terão passado depois da última segunda-feira?",
-    "answer": "0",
-    "value": 0.0,
-    "kind": "numeric",
-    "solution": "21 dias são 3 semanas completas. O dia da semana é novamente segunda-feira.",
+    "prompt": "Hoje é segunda-feira. Que dia da semana será daqui a 45 dias?",
+    "answer": "quinta-feira",
+    "value": null,
+    "kind": "choice",
+    "solution": "45 = 6 × 7 + 3. Depois de 6 semanas é segunda de novo. Com mais 3 dias, chega a quinta-feira.",
     "hints": [
-      "Represente as quantidades e identifique a pergunta.",
-      "Procure a relação que permanece ou organize os casos."
+      "A cada 7 dias volta a ser segunda-feira. Quantas semanas inteiras cabem em 45 dias?",
+      "Conte só os dias que sobram depois das semanas inteiras. Hoje é segunda: daqui a 1 dia é terça, daqui a 2 é quarta."
     ],
     "unit": null,
     "id": "mo.visionario.calendario.basic.1",
@@ -11719,18 +11438,19 @@
     "difficulty": "basic",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 149"
+    "referenceLabel": "Básico · Desafio 149",
+    "choices": ["segunda-feira", "quarta-feira", "quinta-feira", "sexta-feira", "domingo"]
   },
   {
     "topic": "calendario",
-    "prompt": "Hoje é segunda-feira. Daqui a 28 dias, quantos dias terão passado depois da última segunda-feira?",
-    "answer": "0",
-    "value": 0.0,
-    "kind": "numeric",
-    "solution": "28 dias são 4 semanas completas. O dia da semana é novamente segunda-feira.",
+    "prompt": "Hoje é segunda-feira. Que dia da semana será daqui a 60 dias?",
+    "answer": "sexta-feira",
+    "value": null,
+    "kind": "choice",
+    "solution": "60 = 8 × 7 + 4. Depois de 8 semanas é segunda de novo. Com mais 4 dias, chega a sexta-feira.",
     "hints": [
-      "Represente as quantidades e identifique a pergunta.",
-      "Procure a relação que permanece ou organize os casos."
+      "A cada 7 dias volta a ser segunda-feira. Quantas semanas inteiras cabem em 60 dias?",
+      "Conte só os dias que sobram depois das semanas inteiras. Hoje é segunda: daqui a 1 dia é terça, daqui a 2 é quarta."
     ],
     "unit": null,
     "id": "mo.visionario.calendario.basic.2",
@@ -11738,18 +11458,19 @@
     "difficulty": "basic",
     "variant": 2,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 150"
+    "referenceLabel": "Básico · Desafio 150",
+    "choices": ["segunda-feira", "terça-feira", "quinta-feira", "sexta-feira", "sábado"]
   },
   {
     "topic": "calendario",
-    "prompt": "Hoje é segunda-feira. Daqui a 35 dias, quantos dias terão passado depois da última segunda-feira?",
-    "answer": "0",
-    "value": 0.0,
-    "kind": "numeric",
-    "solution": "35 dias são 5 semanas completas. O dia da semana é novamente segunda-feira.",
+    "prompt": "Hoje é segunda-feira. Que dia da semana será daqui a 100 dias?",
+    "answer": "quarta-feira",
+    "value": null,
+    "kind": "choice",
+    "solution": "100 = 14 × 7 + 2. Depois de 14 semanas é segunda de novo. Com mais 2 dias, chega a quarta-feira.",
     "hints": [
-      "Represente as quantidades e identifique a pergunta.",
-      "Procure a relação que permanece ou organize os casos."
+      "A cada 7 dias volta a ser segunda-feira. Quantas semanas inteiras cabem em 100 dias?",
+      "Conte só os dias que sobram depois das semanas inteiras. Hoje é segunda: daqui a 1 dia é terça, daqui a 2 é quarta."
     ],
     "unit": null,
     "id": "mo.visionario.calendario.basic.3",
@@ -11757,18 +11478,19 @@
     "difficulty": "basic",
     "variant": 3,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 151"
+    "referenceLabel": "Básico · Desafio 151",
+    "choices": ["segunda-feira", "terça-feira", "quarta-feira", "quinta-feira", "sexta-feira"]
   },
   {
     "topic": "calendario",
-    "prompt": "Hoje é segunda-feira. Daqui a 42 dias, quantos dias terão passado depois da última segunda-feira?",
-    "answer": "0",
-    "value": 0.0,
-    "kind": "numeric",
-    "solution": "42 dias são 6 semanas completas. O dia da semana é novamente segunda-feira.",
+    "prompt": "Hoje é segunda-feira. Que dia da semana será daqui a 1.000 dias?",
+    "answer": "domingo",
+    "value": null,
+    "kind": "choice",
+    "solution": "1.000 = 142 × 7 + 6. Depois de 142 semanas é segunda de novo. Com mais 6 dias, chega a domingo.",
     "hints": [
-      "Represente as quantidades e identifique a pergunta.",
-      "Procure a relação que permanece ou organize os casos."
+      "A cada 7 dias volta a ser segunda-feira. Quantas semanas inteiras cabem em 1.000 dias?",
+      "Conte só os dias que sobram depois das semanas inteiras. Hoje é segunda: daqui a 1 dia é terça, daqui a 2 é quarta."
     ],
     "unit": null,
     "id": "mo.visionario.calendario.basic.4",
@@ -11776,7 +11498,8 @@
     "difficulty": "basic",
     "variant": 4,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 152"
+    "referenceLabel": "Básico · Desafio 152",
+    "choices": ["segunda-feira", "quarta-feira", "sexta-feira", "sábado", "domingo"]
   },
   {
     "topic": "calendario",
@@ -11856,25 +11579,21 @@
   },
   {
     "topic": "calendario",
-    "prompt": "De 28 de abril a 3 de maio passaram cinco dias, mas alguém contou seis datas. Como as duas contagens podem ser explicadas?",
-    "answer": "Há cinco intervalos de um dia. Contando ambas as datas extremas, aparecem seis datas. A duração não conta a partida como um dia já transcorrido.",
-    "kind": "justification",
-    "solution": "Há cinco intervalos de um dia. Contando ambas as datas extremas, aparecem seis datas. A duração não conta a partida como um dia já transcorrido.",
-    "rubric": [
-      "Lista ou representa as datas.",
-      "Distingue intervalos de pontos.",
-      "Responde à duração solicitada."
-    ],
+    "prompt": "Uma viagem começou em 28 de abril e terminou em 3 de maio. Quantos dias se passaram do começo ao fim?",
+    "answer": "5",
+    "kind": "numeric",
+    "solution": "De 28 a 30 de abril são 2 dias. De 30 de abril a 3 de maio são mais 3. Ao todo, 5 dias.",
     "hints": [
-      "Teste um caso pequeno e registre sua estratégia.",
-      "Explique por que a ideia funciona para todos os casos permitidos."
+      "Abril tem 30 dias. Quantos dias faltam para o mês acabar?",
+      "Conte os passos entre as datas, e não as datas."
     ],
     "id": "mo.visionario.calendario.advanced.1",
     "band": "visionario",
     "difficulty": "advanced",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 89"
+    "referenceLabel": "Avançado · Desafio 89",
+    "value": 5
   },
   {
     "topic": "extremos",
@@ -11973,25 +11692,21 @@
   },
   {
     "topic": "extremos",
-    "prompt": "Encontrar uma montagem de perímetro 14 com doze quadradinhos prova que 14 é o menor perímetro de um retângulo de lados inteiros? O que falta conferir?",
-    "answer": "É preciso examinar todos os pares de fatores de doze ou provar um limite. Os pares 1×12, 2×6, 3×4 esgotam os retângulos, com perímetros 26,16,14.",
-    "kind": "justification",
-    "solution": "É preciso examinar todos os pares de fatores de doze ou provar um limite. Os pares 1×12, 2×6, 3×4 esgotam os retângulos, com perímetros 26,16,14.",
-    "rubric": [
-      "Distingue exemplo de prova do mínimo.",
-      "Esgota os pares ou prova limite.",
-      "Mantém o domínio de lados inteiros."
-    ],
+    "prompt": "Com 12 quadradinhos, quantos retângulos diferentes dá para montar, sem buraco? 3 × 4 e 4 × 3 contam como um só.",
+    "answer": "3",
+    "kind": "numeric",
+    "solution": "Os pares de números inteiros com produto 12 são 1 × 12, 2 × 6 e 3 × 4: três retângulos. Os perímetros são 26, 16 e 14.",
     "hints": [
-      "Teste um caso pequeno e registre sua estratégia.",
-      "Explique por que a ideia funciona para todos os casos permitidos."
+      "Procure os pares de números inteiros com produto 12.",
+      "Comece com uma fila só e vá aumentando as filas."
     ],
     "id": "mo.visionario.extremos.advanced.1",
     "band": "visionario",
     "difficulty": "advanced",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 90"
+    "referenceLabel": "Avançado · Desafio 90",
+    "value": 3
   },
   {
     "topic": "trocas-posicionais",
@@ -12495,21 +12210,21 @@
   },
   {
     "topic": "divisao-euclidiana",
-    "prompt": "Há 1234 passageiros e cada veículo tem sete lugares. Por que usar o quociente inteiro da divisão não basta para decidir a quantidade de veículos?",
-    "answer": "1234=7×176+2. Cento e setenta e seis veículos deixam duas pessoas sem lugar; são necessários 177 para transportar todos.",
-    "kind": "justification",
-    "solution": "1234=7×176+2. Cento e setenta e seis veículos deixam duas pessoas sem lugar; são necessários 177 para transportar todos.",
-    "rubric": ["Obtém quociente e resto.", "Interpreta o resto.", "Justifica o veículo adicional."],
+    "prompt": "Há 1.234 passageiros, e cada veículo tem 7 lugares. Quantos veículos são necessários para levar todos?",
+    "answer": "177",
+    "kind": "numeric",
+    "solution": "1.234 = 7 × 176 + 2. Em 176 veículos cabem 1.232 pessoas, e 2 ficam sem lugar. Elas precisam de mais um: são 177 veículos.",
     "hints": [
-      "Teste um caso pequeno e registre sua estratégia.",
-      "Explique por que a ideia funciona para todos os casos permitidos."
+      "Divida 1.234 por 7 e olhe para o resto.",
+      "As pessoas do resto também precisam viajar. O que falta para elas?"
     ],
     "id": "mo.visionario.divisao-euclidiana.advanced.1",
     "band": "visionario",
     "difficulty": "advanced",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 93"
+    "referenceLabel": "Avançado · Desafio 93",
+    "value": 177
   },
   {
     "topic": "quadrados-magicos",

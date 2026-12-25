@@ -1147,37 +1147,36 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Depois de resolver uma atividade da missão “Coeficientes e raízes”, coloque em ordem os passos para conferir a resposta.",
+                    "prompt": "Uma raiz de x² − 9x + k = 0 é 4. Ponha em ordem os passos para achar k e a outra raiz.",
                     "hints": [
-                      "O que precisa vir primeiro, antes de fazer qualquer conta?",
-                      "A conferência termina olhando a resposta de novo.",
-                      "A ordem completa é: retomar a pergunta e a unidade esperada, depois refazer a relação usada na solução, depois recalcular e testar um caso simples, depois comparar com a primeira resposta e corrigir a etapa que diverge."
+                      "O que a raiz 4 permite trocar na equação?",
+                      "O produto das raízes vale k. Ele só serve depois que k é conhecido."
                     ],
                     "kind": "ordering",
                     "config": {
                       "steps": [
                         {
-                          "id": "solve",
-                          "label": "Recalcular e testar um caso simples"
+                          "id": "p3",
+                          "label": "Usar o produto das raízes, que é k: 4 × r = 20, então r = 5"
                         },
                         {
-                          "id": "verify",
-                          "label": "Comparar com a primeira resposta e corrigir a etapa que diverge"
+                          "id": "p1",
+                          "label": "Trocar x por 4: 16 − 36 + k = 0"
                         },
                         {
-                          "id": "understand",
-                          "label": "Retomar a pergunta e a unidade esperada"
+                          "id": "p4",
+                          "label": "Conferir pela soma das raízes: 4 + 5 = 9"
                         },
                         {
-                          "id": "represent",
-                          "label": "Refazer a relação usada na solução"
+                          "id": "p2",
+                          "label": "Achar k = 20"
                         }
                       ]
                     },
                     "solution": {
                       "mode": "exact",
-                      "order": ["understand", "represent", "solve", "verify"],
-                      "explanation": "Conferir é voltar à pergunta, refazer o caminho e ver se a resposta combina com o que foi pedido."
+                      "order": ["p1", "p2", "p3", "p4"],
+                      "explanation": "A raiz 4 dá k = 20. O produto 20 dá a outra raiz, 5, e a soma 9 confere."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -1718,37 +1717,36 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Depois de resolver uma atividade da missão “Coeficientes e raízes”, coloque em ordem os passos para conferir a resposta.",
+                    "prompt": "Uma raiz de x² − 9x + k = 0 é 4. Ponha em ordem os passos para achar k e a outra raiz.",
                     "hints": [
-                      "O que precisa vir primeiro, antes de fazer qualquer conta?",
-                      "A conferência termina olhando a resposta de novo.",
-                      "A ordem completa é: retomar a pergunta e a unidade esperada, depois refazer a relação usada na solução, depois recalcular e testar um caso simples, depois comparar com a primeira resposta e corrigir a etapa que diverge."
+                      "O que a raiz 4 permite trocar na equação?",
+                      "O produto das raízes vale k. Ele só serve depois que k é conhecido."
                     ],
                     "kind": "ordering",
                     "config": {
                       "steps": [
                         {
-                          "id": "solve",
-                          "label": "Recalcular e testar um caso simples"
+                          "id": "p3",
+                          "label": "Usar o produto das raízes, que é k: 4 × r = 20, então r = 5"
                         },
                         {
-                          "id": "verify",
-                          "label": "Comparar com a primeira resposta e corrigir a etapa que diverge"
+                          "id": "p1",
+                          "label": "Trocar x por 4: 16 − 36 + k = 0"
                         },
                         {
-                          "id": "understand",
-                          "label": "Retomar a pergunta e a unidade esperada"
+                          "id": "p4",
+                          "label": "Conferir pela soma das raízes: 4 + 5 = 9"
                         },
                         {
-                          "id": "represent",
-                          "label": "Refazer a relação usada na solução"
+                          "id": "p2",
+                          "label": "Achar k = 20"
                         }
                       ]
                     },
                     "solution": {
                       "mode": "exact",
-                      "order": ["understand", "represent", "solve", "verify"],
-                      "explanation": "Conferir é voltar à pergunta, refazer o caminho e ver se a resposta combina com o que foi pedido."
+                      "order": ["p1", "p2", "p3", "p4"],
+                      "explanation": "A raiz 4 dá k = 20. O produto 20 dá a outra raiz, 5, e a soma 9 confere."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -2479,37 +2477,36 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na missão “Identidades para resolver”, coloque em ordem os passos para resolver uma atividade por dois caminhos e comparar.",
+                    "prompt": "Se a − b = 4 e ab = 5, quanto vale a² + b²? Ponha em ordem os passos da conta.",
                     "hints": [
-                      "O que precisa vir primeiro, antes de fazer qualquer conta?",
-                      "A escolha vem só depois de comparar.",
-                      "A ordem completa é: descrever duas estratégias possíveis, depois executar as duas com os mesmos dados, depois comparar etapas e resultados, depois escolher uma conclusão e justificar a escolha."
+                      "Qual conta com a − b faz aparecer a² e b²?",
+                      "O valor de ab só entra depois que o termo 2ab aparece."
                     ],
                     "kind": "ordering",
                     "config": {
                       "steps": [
                         {
-                          "id": "verify",
-                          "label": "Escolher uma conclusão e justificar a escolha"
+                          "id": "p4",
+                          "label": "Somar 10 dos dois lados: a² + b² = 26"
                         },
                         {
-                          "id": "understand",
-                          "label": "Descrever duas estratégias possíveis"
+                          "id": "p2",
+                          "label": "Abrir o quadrado: a² − 2ab + b² = 16"
                         },
                         {
-                          "id": "represent",
-                          "label": "Executar as duas com os mesmos dados"
+                          "id": "p1",
+                          "label": "Elevar os dois lados ao quadrado: (a − b)² = 16"
                         },
                         {
-                          "id": "solve",
-                          "label": "Comparar etapas e resultados"
+                          "id": "p3",
+                          "label": "Trocar ab por 5: a² − 10 + b² = 16"
                         }
                       ]
                     },
                     "solution": {
                       "mode": "exact",
-                      "order": ["understand", "represent", "solve", "verify"],
-                      "explanation": "Comparar dois caminhos com os mesmos dados mostra se a conclusão é firme."
+                      "order": ["p1", "p2", "p3", "p4"],
+                      "explanation": "O quadrado de a − b faz aparecer a² + b² e 2ab. Como ab = 5, sobra a² + b² = 26."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -3050,37 +3047,36 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na missão “Identidades para resolver”, coloque em ordem os passos para resolver uma atividade por dois caminhos e comparar.",
+                    "prompt": "Se a − b = 4 e ab = 5, quanto vale a² + b²? Ponha em ordem os passos da conta.",
                     "hints": [
-                      "O que precisa vir primeiro, antes de fazer qualquer conta?",
-                      "A escolha vem só depois de comparar.",
-                      "A ordem completa é: descrever duas estratégias possíveis, depois executar as duas com os mesmos dados, depois comparar etapas e resultados, depois escolher uma conclusão e justificar a escolha."
+                      "Qual conta com a − b faz aparecer a² e b²?",
+                      "O valor de ab só entra depois que o termo 2ab aparece."
                     ],
                     "kind": "ordering",
                     "config": {
                       "steps": [
                         {
-                          "id": "verify",
-                          "label": "Escolher uma conclusão e justificar a escolha"
+                          "id": "p4",
+                          "label": "Somar 10 dos dois lados: a² + b² = 26"
                         },
                         {
-                          "id": "understand",
-                          "label": "Descrever duas estratégias possíveis"
+                          "id": "p2",
+                          "label": "Abrir o quadrado: a² − 2ab + b² = 16"
                         },
                         {
-                          "id": "represent",
-                          "label": "Executar as duas com os mesmos dados"
+                          "id": "p1",
+                          "label": "Elevar os dois lados ao quadrado: (a − b)² = 16"
                         },
                         {
-                          "id": "solve",
-                          "label": "Comparar etapas e resultados"
+                          "id": "p3",
+                          "label": "Trocar ab por 5: a² − 10 + b² = 16"
                         }
                       ]
                     },
                     "solution": {
                       "mode": "exact",
-                      "order": ["understand", "represent", "solve", "verify"],
-                      "explanation": "Comparar dois caminhos com os mesmos dados mostra se a conclusão é firme."
+                      "order": ["p1", "p2", "p3", "p4"],
+                      "explanation": "O quadrado de a − b faz aparecer a² + b² e 2ab. Como ab = 5, sobra a² + b² = 26."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -3808,7 +3804,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "As raízes não nulas de x² − 9x + 14 são a e b. Quanto vale 1/a + 1/b?",
+                    "prompt": "As raízes não nulas de x² − 9x + 14 são a e b. Quanto vale 1/a + 1/b? Use uma fração exata.",
                     "hints": [
                       "Os coeficientes dão soma e produto das raízes, com atenção aos sinais.",
                       "Em x² − Sx + P, as raízes somam S e multiplicam P.",
@@ -3817,12 +3813,37 @@
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["decimal", "fraction"]
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
                       "value": 0.6428571428571429,
                       "tolerance": 0,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 1.5555555555555556,
+                          "feedback": "Você inverteu. A soma das raízes, 9, fica em cima. O produto, 14, fica embaixo."
+                        },
+                        {
+                          "value": 0.6429,
+                          "feedback": "O valor está certo, só que arredondado. Escreva em fração."
+                        },
+                        {
+                          "value": 0.643,
+                          "feedback": "O valor está certo, só que arredondado. Escreva em fração."
+                        },
+                        {
+                          "value": 0.64,
+                          "feedback": "O valor está certo, só que arredondado. Escreva em fração."
+                        },
+                        {
+                          "value": 0.642,
+                          "feedback": "O valor está certo, só que arredondado. Escreva em fração."
+                        },
+                        {
+                          "value": 0.6428,
+                          "feedback": "O valor está certo, só que arredondado. Escreva em fração."
+                        }
+                      ],
                       "explanation": "1/a + 1/b = (a + b)/(ab) = 9/14."
                     },
                     "provenance": {
@@ -3970,7 +3991,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "As raízes não nulas de x² − 9x + 14 são a e b. Quanto vale 1/a + 1/b?",
+                    "prompt": "As raízes não nulas de x² − 9x + 14 são a e b. Quanto vale 1/a + 1/b? Use uma fração exata.",
                     "hints": [
                       "Os coeficientes dão soma e produto das raízes, com atenção aos sinais.",
                       "Em x² − Sx + P, as raízes somam S e multiplicam P.",
@@ -3979,12 +4000,37 @@
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["decimal", "fraction"]
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
                       "value": 0.6428571428571429,
                       "tolerance": 0,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 1.5555555555555556,
+                          "feedback": "Você inverteu. A soma das raízes, 9, fica em cima. O produto, 14, fica embaixo."
+                        },
+                        {
+                          "value": 0.6429,
+                          "feedback": "O valor está certo, só que arredondado. Escreva em fração."
+                        },
+                        {
+                          "value": 0.643,
+                          "feedback": "O valor está certo, só que arredondado. Escreva em fração."
+                        },
+                        {
+                          "value": 0.64,
+                          "feedback": "O valor está certo, só que arredondado. Escreva em fração."
+                        },
+                        {
+                          "value": 0.642,
+                          "feedback": "O valor está certo, só que arredondado. Escreva em fração."
+                        },
+                        {
+                          "value": 0.6428,
+                          "feedback": "O valor está certo, só que arredondado. Escreva em fração."
+                        }
+                      ],
                       "explanation": "1/a + 1/b = (a + b)/(ab) = 9/14."
                     },
                     "provenance": {
@@ -4371,7 +4417,7 @@
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["decimal", "fraction"]
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
                       "value": 37.5,
@@ -4380,6 +4426,18 @@
                         {
                           "value": 60,
                           "feedback": "60% seria 3/5, comparando azuis com vermelhas em vez de com o total."
+                        },
+                        {
+                          "value": 38,
+                          "feedback": "A conta está certa. Escreva sem arredondar, com uma casa decimal."
+                        },
+                        {
+                          "value": 37,
+                          "feedback": "A conta está certa. Escreva sem arredondar, com uma casa decimal."
+                        },
+                        {
+                          "value": 62.5,
+                          "feedback": "62,5% é a chance de sair vermelha. A pergunta é sobre as azuis."
                         }
                       ],
                       "explanation": "3/8 = 0,375 = 37,5%."
@@ -4834,7 +4892,7 @@
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["decimal", "fraction"]
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
                       "value": 37.5,
@@ -4843,6 +4901,18 @@
                         {
                           "value": 60,
                           "feedback": "60% seria 3/5, comparando azuis com vermelhas em vez de com o total."
+                        },
+                        {
+                          "value": 38,
+                          "feedback": "A conta está certa. Escreva sem arredondar, com uma casa decimal."
+                        },
+                        {
+                          "value": 37,
+                          "feedback": "A conta está certa. Escreva sem arredondar, com uma casa decimal."
+                        },
+                        {
+                          "value": 62.5,
+                          "feedback": "62,5% é a chance de sair vermelha. A pergunta é sobre as azuis."
                         }
                       ],
                       "explanation": "3/8 = 0,375 = 37,5%."
@@ -5637,7 +5707,7 @@
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["decimal", "fraction"]
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
                       "value": 37.5,
@@ -5646,6 +5716,18 @@
                         {
                           "value": 50,
                           "feedback": "50% seria se metade dos resultados tivesse exatamente 2 caras, mas são 6 de 16."
+                        },
+                        {
+                          "value": 38,
+                          "feedback": "A conta está certa. Escreva sem arredondar, com uma casa decimal."
+                        },
+                        {
+                          "value": 37,
+                          "feedback": "A conta está certa. Escreva sem arredondar, com uma casa decimal."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 é a quantidade de resultados com 2 caras. Falta comparar com os 16 possíveis."
                         }
                       ],
                       "explanation": "C(4, 2)/2⁴ = 6/16 = 37,5%."
@@ -6100,7 +6182,7 @@
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["decimal", "fraction"]
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
                       "value": 37.5,
@@ -6109,6 +6191,18 @@
                         {
                           "value": 50,
                           "feedback": "50% seria se metade dos resultados tivesse exatamente 2 caras, mas são 6 de 16."
+                        },
+                        {
+                          "value": 38,
+                          "feedback": "A conta está certa. Escreva sem arredondar, com uma casa decimal."
+                        },
+                        {
+                          "value": 37,
+                          "feedback": "A conta está certa. Escreva sem arredondar, com uma casa decimal."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 é a quantidade de resultados com 2 caras. Falta comparar com os 16 possíveis."
                         }
                       ],
                       "explanation": "C(4, 2)/2⁴ = 6/16 = 37,5%."
@@ -6500,7 +6594,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma urna tem 4 bolas vermelhas e 3 azuis. Duas são sorteadas sem reposição, com chances iguais para cada bola disponível. Qual é a probabilidade de ambas serem azuis?",
+                    "prompt": "Uma urna tem 4 bolas vermelhas e 3 azuis. Duas são sorteadas sem reposição, com chances iguais para cada bola disponível. Qual é a probabilidade de ambas serem azuis? Use uma fração exata.",
                     "hints": [
                       "Conte o total e os resultados favoráveis sem misturar ordens.",
                       "Quando a seleção não considera ordem, use combinações nos dois lados.",
@@ -6509,12 +6603,37 @@
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["decimal", "fraction"]
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
                       "value": 0.14285714285714285,
                       "tolerance": 0,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 0.1836734693877551,
+                          "feedback": "Você contou como se a primeira bola voltasse para a urna. Ela não volta: quantas azuis sobram?"
+                        },
+                        {
+                          "value": 0.1429,
+                          "feedback": "O valor está certo, só que arredondado. Escreva em fração."
+                        },
+                        {
+                          "value": 0.143,
+                          "feedback": "O valor está certo, só que arredondado. Escreva em fração."
+                        },
+                        {
+                          "value": 0.14,
+                          "feedback": "O valor está certo, só que arredondado. Escreva em fração."
+                        },
+                        {
+                          "value": 0.142,
+                          "feedback": "O valor está certo, só que arredondado. Escreva em fração."
+                        },
+                        {
+                          "value": 0.1428,
+                          "feedback": "O valor está certo, só que arredondado. Escreva em fração."
+                        }
+                      ],
                       "explanation": "C(3,2)/C(7,2) = 3/21 = 1/7."
                     },
                     "provenance": {
@@ -6662,7 +6781,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma urna tem 4 bolas vermelhas e 3 azuis. Duas são sorteadas sem reposição, com chances iguais para cada bola disponível. Qual é a probabilidade de ambas serem azuis?",
+                    "prompt": "Uma urna tem 4 bolas vermelhas e 3 azuis. Duas são sorteadas sem reposição, com chances iguais para cada bola disponível. Qual é a probabilidade de ambas serem azuis? Use uma fração exata.",
                     "hints": [
                       "Conte o total e os resultados favoráveis sem misturar ordens.",
                       "Quando a seleção não considera ordem, use combinações nos dois lados.",
@@ -6671,12 +6790,37 @@
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["decimal", "fraction"]
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
                       "value": 0.14285714285714285,
                       "tolerance": 0,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 0.1836734693877551,
+                          "feedback": "Você contou como se a primeira bola voltasse para a urna. Ela não volta: quantas azuis sobram?"
+                        },
+                        {
+                          "value": 0.1429,
+                          "feedback": "O valor está certo, só que arredondado. Escreva em fração."
+                        },
+                        {
+                          "value": 0.143,
+                          "feedback": "O valor está certo, só que arredondado. Escreva em fração."
+                        },
+                        {
+                          "value": 0.14,
+                          "feedback": "O valor está certo, só que arredondado. Escreva em fração."
+                        },
+                        {
+                          "value": 0.142,
+                          "feedback": "O valor está certo, só que arredondado. Escreva em fração."
+                        },
+                        {
+                          "value": 0.1428,
+                          "feedback": "O valor está certo, só que arredondado. Escreva em fração."
+                        }
+                      ],
                       "explanation": "C(3,2)/C(7,2) = 3/21 = 1/7."
                     },
                     "provenance": {
@@ -6867,7 +7011,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Num grupo há 12 pessoas com bicicleta, das quais 5 também têm patins. Sorteia-se uniformemente alguém entre quem tem bicicleta. Qual é a chance de ter patins?",
+                    "prompt": "Num grupo há 12 pessoas com bicicleta, das quais 5 também têm patins. Sorteia-se uniformemente alguém entre quem tem bicicleta. Qual é a chance de ter patins? Use uma fração exata.",
                     "hints": [
                       "A condição reduz o universo considerado.",
                       "Conte favoráveis somente entre os casos que satisfazem a condição.",
@@ -6876,12 +7020,37 @@
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["decimal", "fraction"]
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
                       "value": 0.4166666666666667,
                       "tolerance": 0,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 0.29411764705882354,
+                          "feedback": "Você somou 12 e 5, mas os 5 com patins já estão dentro dos 12."
+                        },
+                        {
+                          "value": 0.4167,
+                          "feedback": "O valor está certo, só que arredondado. Escreva em fração."
+                        },
+                        {
+                          "value": 0.417,
+                          "feedback": "O valor está certo, só que arredondado. Escreva em fração."
+                        },
+                        {
+                          "value": 0.42,
+                          "feedback": "O valor está certo, só que arredondado. Escreva em fração."
+                        },
+                        {
+                          "value": 0.416,
+                          "feedback": "O valor está certo, só que arredondado. Escreva em fração."
+                        },
+                        {
+                          "value": 0.41,
+                          "feedback": "O valor está certo, só que arredondado. Escreva em fração."
+                        }
+                      ],
                       "explanation": "A condição limita o total a 12; cinco atendem ao evento."
                     },
                     "provenance": {
@@ -6957,7 +7126,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Lançam-se dois dados comuns justos e independentes. Qual é a probabilidade de a soma ser 10?",
+                    "prompt": "Lançam-se dois dados comuns justos e independentes. Qual é a probabilidade de a soma ser 10? Use uma fração exata.",
                     "hints": [
                       "Conte o total e os resultados favoráveis sem misturar ordens.",
                       "Nos dois dados, conte pares ordenados igualmente prováveis: (a, b) difere de (b, a).",
@@ -6966,12 +7135,33 @@
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["decimal", "fraction"]
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
                       "value": 0.08333333333333333,
                       "tolerance": 0,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 0.09090909090909091,
+                          "feedback": "As somas vão de 2 a 12, mas não têm a mesma chance. Conte os pares dos dois dados."
+                        },
+                        {
+                          "value": 0.05555555555555555,
+                          "feedback": "Você contou dois pares. Falta um: os dois dados também podem sair iguais."
+                        },
+                        {
+                          "value": 0.0833,
+                          "feedback": "O valor está certo, só que arredondado. Escreva em fração."
+                        },
+                        {
+                          "value": 0.083,
+                          "feedback": "O valor está certo, só que arredondado. Escreva em fração."
+                        },
+                        {
+                          "value": 0.08,
+                          "feedback": "O valor está certo, só que arredondado. Escreva em fração."
+                        }
+                      ],
                       "explanation": "Os pares (4,6), (5,5), (6,4) são 3 entre 36: 1/12."
                     },
                     "provenance": {
@@ -7029,7 +7219,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Num grupo há 12 pessoas com bicicleta, das quais 5 também têm patins. Sorteia-se uniformemente alguém entre quem tem bicicleta. Qual é a chance de ter patins?",
+                    "prompt": "Num grupo há 12 pessoas com bicicleta, das quais 5 também têm patins. Sorteia-se uniformemente alguém entre quem tem bicicleta. Qual é a chance de ter patins? Use uma fração exata.",
                     "hints": [
                       "A condição reduz o universo considerado.",
                       "Conte favoráveis somente entre os casos que satisfazem a condição.",
@@ -7038,12 +7228,37 @@
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["decimal", "fraction"]
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
                       "value": 0.4166666666666667,
                       "tolerance": 0,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 0.29411764705882354,
+                          "feedback": "Você somou 12 e 5, mas os 5 com patins já estão dentro dos 12."
+                        },
+                        {
+                          "value": 0.4167,
+                          "feedback": "O valor está certo, só que arredondado. Escreva em fração."
+                        },
+                        {
+                          "value": 0.417,
+                          "feedback": "O valor está certo, só que arredondado. Escreva em fração."
+                        },
+                        {
+                          "value": 0.42,
+                          "feedback": "O valor está certo, só que arredondado. Escreva em fração."
+                        },
+                        {
+                          "value": 0.416,
+                          "feedback": "O valor está certo, só que arredondado. Escreva em fração."
+                        },
+                        {
+                          "value": 0.41,
+                          "feedback": "O valor está certo, só que arredondado. Escreva em fração."
+                        }
+                      ],
                       "explanation": "A condição limita o total a 12; cinco atendem ao evento."
                     },
                     "provenance": {
@@ -7119,7 +7334,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Lançam-se dois dados comuns justos e independentes. Qual é a probabilidade de a soma ser 10?",
+                    "prompt": "Lançam-se dois dados comuns justos e independentes. Qual é a probabilidade de a soma ser 10? Use uma fração exata.",
                     "hints": [
                       "Conte o total e os resultados favoráveis sem misturar ordens.",
                       "Nos dois dados, conte pares ordenados igualmente prováveis: (a, b) difere de (b, a).",
@@ -7128,12 +7343,33 @@
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["decimal", "fraction"]
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
                       "value": 0.08333333333333333,
                       "tolerance": 0,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 0.09090909090909091,
+                          "feedback": "As somas vão de 2 a 12, mas não têm a mesma chance. Conte os pares dos dois dados."
+                        },
+                        {
+                          "value": 0.05555555555555555,
+                          "feedback": "Você contou dois pares. Falta um: os dois dados também podem sair iguais."
+                        },
+                        {
+                          "value": 0.0833,
+                          "feedback": "O valor está certo, só que arredondado. Escreva em fração."
+                        },
+                        {
+                          "value": 0.083,
+                          "feedback": "O valor está certo, só que arredondado. Escreva em fração."
+                        },
+                        {
+                          "value": 0.08,
+                          "feedback": "O valor está certo, só que arredondado. Escreva em fração."
+                        }
+                      ],
                       "explanation": "Os pares (4,6), (5,5), (6,4) são 3 entre 36: 1/12."
                     },
                     "provenance": {
@@ -10026,7 +10262,7 @@
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["decimal", "fraction"]
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
                       "value": -0.5,
@@ -10035,6 +10271,10 @@
                         {
                           "value": 0.5,
                           "feedback": "O sinal: 15 = −30 cos C dá cos C negativo."
+                        },
+                        {
+                          "value": -15,
+                          "feedback": "Você chegou a 15 = −30 · cos C. Falta dividir por −30."
                         }
                       ],
                       "explanation": "49 = 9 + 25 − 30 cos C dá cos C = −1/2 (C = 120°)."
@@ -10597,7 +10837,7 @@
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["decimal", "fraction"]
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
                       "value": -0.5,
@@ -10606,6 +10846,10 @@
                         {
                           "value": 0.5,
                           "feedback": "O sinal: 15 = −30 cos C dá cos C negativo."
+                        },
+                        {
+                          "value": -15,
+                          "feedback": "Você chegou a 15 = −30 · cos C. Falta dividir por −30."
                         }
                       ],
                       "explanation": "49 = 9 + 25 − 30 cos C dá cos C = −1/2 (C = 120°)."
@@ -11358,7 +11602,7 @@
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["decimal", "fraction"]
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
                       "value": 10.39,
@@ -11367,6 +11611,18 @@
                         {
                           "value": 1.73,
                           "feedback": "1,73 é a área de um só triângulo."
+                        },
+                        {
+                          "value": 10.392,
+                          "feedback": "A conta está certa. Agora escreva com duas casas decimais."
+                        },
+                        {
+                          "value": 10.4,
+                          "feedback": "A conta está certa. Agora escreva com duas casas decimais."
+                        },
+                        {
+                          "value": 6.93,
+                          "feedback": "Você usou 4 triângulos. O hexágono tem 6."
                         }
                       ],
                       "explanation": "6 × (√3/4) × 4 = 6√3 ≈ 10,39."
@@ -11567,37 +11823,36 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Depois de resolver uma atividade da missão “Áreas com seno”, coloque em ordem os passos para conferir a resposta.",
+                    "prompt": "Um triângulo tem lados 6 e 8 com ângulo de 30° entre eles. Ponha em ordem os passos para achar a área.",
                     "hints": [
-                      "O que precisa vir primeiro, antes de fazer qualquer conta?",
-                      "A conferência termina olhando a resposta de novo.",
-                      "A ordem completa é: retomar a pergunta e a unidade esperada, depois refazer a relação usada na solução, depois recalcular e testar um caso simples, depois comparar com a primeira resposta e corrigir a etapa que diverge."
+                      "A área usa base e altura. Qual lado vira a base e o que falta achar?",
+                      "A altura sai do lado 6 e do seno de 30°."
                     ],
                     "kind": "ordering",
                     "config": {
                       "steps": [
                         {
-                          "id": "solve",
-                          "label": "Recalcular e testar um caso simples"
+                          "id": "p2",
+                          "label": "Calcular a altura: 6 × sen 30° = 3"
                         },
                         {
-                          "id": "verify",
-                          "label": "Comparar com a primeira resposta e corrigir a etapa que diverge"
+                          "id": "p4",
+                          "label": "Dividir por 2: área 12"
                         },
                         {
-                          "id": "understand",
-                          "label": "Retomar a pergunta e a unidade esperada"
+                          "id": "p1",
+                          "label": "Marcar os lados 6 e 8 e o ângulo de 30°"
                         },
                         {
-                          "id": "represent",
-                          "label": "Refazer a relação usada na solução"
+                          "id": "p3",
+                          "label": "Multiplicar pela base: 8 × 3 = 24"
                         }
                       ]
                     },
                     "solution": {
                       "mode": "exact",
-                      "order": ["understand", "represent", "solve", "verify"],
-                      "explanation": "Conferir é voltar à pergunta, refazer o caminho e ver se a resposta combina com o que foi pedido."
+                      "order": ["p1", "p2", "p3", "p4"],
+                      "explanation": "A altura sobre o lado 8 é 6 × sen 30° = 3. A área é 8 × 3 ÷ 2 = 12."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -11929,7 +12184,7 @@
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["decimal", "fraction"]
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
                       "value": 10.39,
@@ -11938,6 +12193,18 @@
                         {
                           "value": 1.73,
                           "feedback": "1,73 é a área de um só triângulo."
+                        },
+                        {
+                          "value": 10.392,
+                          "feedback": "A conta está certa. Agora escreva com duas casas decimais."
+                        },
+                        {
+                          "value": 10.4,
+                          "feedback": "A conta está certa. Agora escreva com duas casas decimais."
+                        },
+                        {
+                          "value": 6.93,
+                          "feedback": "Você usou 4 triângulos. O hexágono tem 6."
                         }
                       ],
                       "explanation": "6 × (√3/4) × 4 = 6√3 ≈ 10,39."
@@ -12138,37 +12405,36 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Depois de resolver uma atividade da missão “Áreas com seno”, coloque em ordem os passos para conferir a resposta.",
+                    "prompt": "Um triângulo tem lados 6 e 8 com ângulo de 30° entre eles. Ponha em ordem os passos para achar a área.",
                     "hints": [
-                      "O que precisa vir primeiro, antes de fazer qualquer conta?",
-                      "A conferência termina olhando a resposta de novo.",
-                      "A ordem completa é: retomar a pergunta e a unidade esperada, depois refazer a relação usada na solução, depois recalcular e testar um caso simples, depois comparar com a primeira resposta e corrigir a etapa que diverge."
+                      "A área usa base e altura. Qual lado vira a base e o que falta achar?",
+                      "A altura sai do lado 6 e do seno de 30°."
                     ],
                     "kind": "ordering",
                     "config": {
                       "steps": [
                         {
-                          "id": "solve",
-                          "label": "Recalcular e testar um caso simples"
+                          "id": "p2",
+                          "label": "Calcular a altura: 6 × sen 30° = 3"
                         },
                         {
-                          "id": "verify",
-                          "label": "Comparar com a primeira resposta e corrigir a etapa que diverge"
+                          "id": "p4",
+                          "label": "Dividir por 2: área 12"
                         },
                         {
-                          "id": "understand",
-                          "label": "Retomar a pergunta e a unidade esperada"
+                          "id": "p1",
+                          "label": "Marcar os lados 6 e 8 e o ângulo de 30°"
                         },
                         {
-                          "id": "represent",
-                          "label": "Refazer a relação usada na solução"
+                          "id": "p3",
+                          "label": "Multiplicar pela base: 8 × 3 = 24"
                         }
                       ]
                     },
                     "solution": {
                       "mode": "exact",
-                      "order": ["understand", "represent", "solve", "verify"],
-                      "explanation": "Conferir é voltar à pergunta, refazer o caminho e ver se a resposta combina com o que foi pedido."
+                      "order": ["p1", "p2", "p3", "p4"],
+                      "explanation": "A altura sobre o lado 8 é 6 × sen 30° = 3. A área é 8 × 3 ÷ 2 = 12."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",

@@ -318,41 +318,67 @@ const fmt = (x) => Number(x.toFixed(3)).toLocaleString('pt-BR'),
 function sample() {
   const oral = ans === 'Expliquei em voz alta'
   return (
-    '<div class="self"><b>O que já expliquei?</b>' +
-    stepCriteria()
-      .map(
-        (t, i) =>
-          '<label><input type="checkbox" ' +
-          (S.reviewed?.includes(i) ? 'checked' : '') +
-          ' onchange="S.reviewed=this.checked?[...(S.reviewed||[]),' +
-          i +
-          ']:(S.reviewed||[]).filter(n=>n!==' +
-          i +
-          ');save()"><span>' +
-          esc(t) +
-          '</span></label>',
-      )
-      .join('') +
-    '<details class="example"><summary>Ver uma resposta possível</summary><p>' +
+    '<div class="self"><div class="example"><b>Uma resposta possível</b><p>' +
     esc(D.e) +
-    '</p></details>' +
+    '</p></div><b>A sua resposta tem isto?</b>' +
+    stepCriteria()
+      .map((t, i) => '<p>' + esc(t) + '</p>' + flex(criterion(i, t, true) + criterion(i, t, false)))
+      .join('') +
     (S.firstTry && S.firstTry !== String(ans) && S.firstTry !== 'Expliquei em voz alta'
       ? '<details class="example"><summary>Comparar com minha primeira ideia</summary><p>' +
         esc(S.firstTry) +
         '</p></details>'
       : '') +
-    '' +
     flex(btn(oral ? 'Explicar de novo' : 'Editar minha ideia', 'backToIdea()')) +
     '</div>'
   )
 }
+function criterion(i, t, ok) {
+  const on = !!S[ok ? 'reviewed' : 'lacking']?.includes(i),
+    label = ok ? 'Tem isto' : 'Falta isto'
+  return btn(
+    label,
+    'markCriterion(this,' + i + ',' + ok + ')',
+    on,
+    'aria-pressed="' + on + '" aria-label="' + label + ' · ' + esc(t) + '"',
+  )
+}
+function markCriterion(el, i, ok) {
+  for (const key of ['reviewed', 'lacking']) S[key] = (S[key] || []).filter((n) => n !== i)
+  S[ok ? 'reviewed' : 'lacking'].push(i)
+  for (const b of el.parentElement.children) {
+    b.classList.toggle('on', b === el)
+    b.setAttribute('aria-pressed', String(b === el))
+  }
+  save()
+}
+// Cada critério pede uma marca, e o que falta leva de volta à ideia: sem isso, "não sei" passava.
+const criterionName = (i) => '“' + stepCriteria()[i].replace(/[.;]$/, '') + '”.'
+function reviewGap() {
+  const list = stepCriteria(),
+    marked = [...(S.reviewed || []), ...(S.lacking || [])],
+    open = list.findIndex((_, i) => !marked.includes(i))
+  if (open >= 0)
+    return 'Falta marcar uma parte: ' + criterionName(open) + ' A sua resposta tem isto?'
+  if (!S.lacking?.length) return ''
+  return (
+    'Ainda falta uma parte: ' +
+    criterionName(Math.min(...S.lacking)) +
+    ' Toque em “' +
+    (ans === 'Expliquei em voz alta' ? 'Explicar de novo' : 'Editar minha ideia') +
+    '” e complete.'
+  )
+}
 function backToIdea() {
+  const gap = S.lacking?.length ? criterionName(Math.min(...S.lacking)) : ''
   review = false
   S.reviewed = []
+  S.lacking = []
   if (ans === 'Expliquei em voz alta') ans = ''
   draw()
   save()
-  repeatQ()
+  if (gap) msg('Complete a sua ideia: ' + gap)
+  else repeatQ()
   get('written')?.focus()
 }
 function snapshots() {
@@ -596,8 +622,8 @@ function readQuestion(one) {
     get('feedback').textContent,
     one ? '' : get('instruction').innerText,
     one ? '' : options.join('. '),
+    review ? 'Uma resposta possível. ' + D.e : '',
     review ? stepCriteria().join('. ') : '',
-    review && get('answer').querySelector('details.example[open]') ? D.e : '',
   ]
     .filter(Boolean)
     .join('. ')
@@ -916,15 +942,17 @@ function mobileCheck() {
     stage.scrollTop + stage.clientHeight < stage.scrollHeight - 3
   const label = jump
     ? 'Responder ↓'
-    : win
-      ? lastStep()
-        ? 'Desafio final →'
-        : 'Continuar →'
-      : review
-        ? 'Revisei'
-        : openQ()
-          ? 'Comparar'
-          : 'Conferir'
+    : win && S.asking
+      ? 'Comparar'
+      : win
+        ? lastStep()
+          ? 'Desafio final →'
+          : 'Continuar →'
+        : review
+          ? 'Revisei'
+          : openQ()
+            ? 'Comparar'
+            : 'Conferir'
   c.classList.toggle('jumpTo', !!jump)
   if (c.textContent !== label) c.textContent = label
   c.setAttribute('aria-label', jump ? 'Ir para a resposta' : label.replace(' →', ''))

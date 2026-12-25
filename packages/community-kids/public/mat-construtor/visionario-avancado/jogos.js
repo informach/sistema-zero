@@ -1,4 +1,6 @@
 function initialBoard() {
+  // 22.1 abre fora da linha que derruba a frase: achar essa linha é a tarefa.
+  if (D.i === 53) return { ...D.lab, p: true, q: !!D.transfer }
   return structuredClone(D.lab || projectModel(D.i))
 }
 function firstHint() {
@@ -271,6 +273,17 @@ const opts = (key, dict) =>
   )
 const pick = (key, arr) => flex(arr.map(([v, l]) => choice(key, l, v)).join(''))
 const sig = (x) => (x < 0 ? ' − ' + Math.abs(x) : ' + ' + x)
+// [[coeficiente, 'x²'], [coeficiente, 'x'], [número, '']] sem "1x", "0x" nem "+ (−3)".
+const algebra = (...terms) =>
+  terms
+    .filter(([n]) => n)
+    .map(
+      ([n, x], k) =>
+        (k ? (n < 0 ? ' − ' : ' + ') : n < 0 ? '−' : '') +
+        (x && Math.abs(n) === 1 ? '' : Math.abs(n)) +
+        x,
+    )
+    .join('') || '0'
 const sq = (x) => x * x,
   rad = (x) => (x * Math.PI) / 180,
   dec = (x) => Number(x.toFixed(4)).toLocaleString('pt-BR', { maximumFractionDigits: 4 })
@@ -470,7 +483,7 @@ function sequenceArt(start, second, n, kind, ratio = 2) {
           v - 1,
         )
       : '') +
-    noteV(a.slice(Math.max(0, v - 6), v).join(' · ') + (v < n ? ' · ?' : '')) +
+    noteV(a.slice(Math.max(0, v - 6), v).join('　') + (v < n ? '　?' : '')) +
     row(
       btn('Anterior', 'edit({until:' + Math.max(1, v - 1) + '})', false, v <= 1 ? 'disabled' : ''),
       btn('Revelar termo', 'edit({until:' + (v + 1) + '})', false, v >= n ? 'disabled' : ''),
@@ -659,7 +672,7 @@ function selfCheck() {
   if (n)
     n.insertAdjacentHTML(
       'beforeend',
-      '<small class="reflect">Marque o que explicou. Você pode revisar sua ideia antes de avançar.</small>',
+      '<small class="reflect">Se faltar uma parte, edite a sua ideia antes de avançar.</small>',
     )
 }
 function extraEvidence(n) {
@@ -671,7 +684,9 @@ function extraEvidence(n) {
   for (const k of rows) {
     const r = book.draft[k],
       d = data[k]
-    if (!r?.ans || (!d.open && d.kind !== 'justification') || !complete(k)) continue
+    if (!complete(k)) continue
+    if (d.why && r?.S?.why) notes.push('Justificativa · ' + d.why + '\nRegistro · ' + r.S.why)
+    if (!r?.ans || (!d.open && d.kind !== 'justification')) continue
     const changed = r.S?.firstTry && r.S.firstTry !== r.ans
     notes.push(
       [
@@ -699,6 +714,27 @@ function revealSuccess() {
       'beforeend',
       '<small class="reflect">Você fez uma autoavaliação. A explicação acima é uma possibilidade.</small>',
     )
+}
+// Depois do acerto, alguns casos pedem o porquê. A conta já foi conferida; a explicação é da pessoa.
+function explaining() {
+  return win && !!D.why && !!S.asking
+}
+function whyBox() {
+  if (!win || !D.why) return ''
+  if (!explaining())
+    return S.why ? '<small class="reflect">Minha ideia · ' + esc(S.why) + '</small>' : ''
+  return (
+    '<div class="self"><textarea id="whyIdea" maxlength="750" placeholder="Minha ideia…" aria-label="Minha explicação" oninput="S.why=this.value;save()">' +
+    esc(S.why || '') +
+    '</textarea><button class="oral" onclick="S.why=\'Expliquei em voz alta\';verify()">Expliquei em voz alta</button></div>'
+  )
+}
+function compareWhy() {
+  if (!S.why?.trim()) return msg('Escreva sua ideia ou escolha “Expliquei em voz alta”.')
+  delete S.asking
+  save()
+  draw()
+  msg('Compare a sua ideia com esta explicação.', 2)
 }
 function annotate() {
   selfCheck()
@@ -755,6 +791,7 @@ const projectExamples = [
   ],
 ]
 function localTip() {
+  if (D.why || D.kind === 'ordering') return D.hint
   const assisted = preciseHint()
   if (assisted) return assisted
   const { i, j } = D
@@ -827,7 +864,7 @@ function guidance() {
       prompts[game]
   return [a, b === a ? 'Compare dois testes no diário. Em que condição sua resposta mudaria?' : b]
 }
-function responseTip() {
+function responseTip(feedback = '') {
   if (D.kind === 'lab') {
     if (D.i === 18 && S.tilingStep < (4 ** S.tilingPower - 1) / 3)
       return 'Complete a cobertura. Depois conte as peças em L.'
@@ -839,7 +876,12 @@ function responseTip() {
       return 'Confira os extremos e os sinais. Use ponto e vírgula entre valores e respeite o domínio.'
     return tip || D.hint
   }
-  if (D.kind === 'choice') return null
+  if (D.kind === 'choice' || D.kind === 'ordering') return null
+  // O engano conhecido tem recado próprio. O recado geral só diz para que lado o valor saiu.
+  if (D.kind === 'numeric' && feedback)
+    return feedback.startsWith('Seu valor ficou')
+      ? feedback.split('. ')[0] + '. ' + firstHint()
+      : feedback
   return firstHint()
 }
 function responseLabel() {
@@ -957,6 +999,8 @@ function moveH(j) {
 }
 function tower() {
   const towers = hanoiTowers(S)
+  if (towers[2].length !== S.disks)
+    ready = 'Leve a torre inteira para a haste 3. Depois diga o número mínimo de movimentos.'
   return tool(
     'Escolha a origem e depois o destino',
     '<div class="towers">' +
@@ -1084,7 +1128,7 @@ function balls(n, m) {
         ),
       ),
       n === 12 ? 'twelve' : '',
-    ) + noteV('Total ' + sum(a) + ' · maior ocupação ' + Math.max(...a)),
+    ) + noteV('Total ' + sum(a) + '　Maior ocupação ' + Math.max(...a)),
     btn(
       'Distribuir uma por vez',
       'edit({bins:Array(' +
@@ -1180,16 +1224,8 @@ function sumTerm(state, n) {
 }
 
 function polynomialText(coefficients) {
-  return (
-    coefficients
-      .map((coefficient, degree) => ({ coefficient, degree }))
-      .reverse()
-      .filter(({ coefficient }) => coefficient !== 0)
-      .map(
-        ({ coefficient, degree }, index) =>
-          `${index ? (coefficient < 0 ? ' − ' : ' + ') : coefficient < 0 ? '−' : ''}${Math.abs(coefficient)}${degree === 0 ? '' : degree === 1 ? 'x' : `x^${degree}`}`,
-      )
-      .join('') || '0'
+  return algebra(
+    ...coefficients.map((n, k) => [n, ['', 'x', 'x²', 'x³', 'x⁴', 'x⁵', 'x⁶'][k]]).reverse(),
   )
 }
 
@@ -1201,8 +1237,8 @@ function advancedEquationSummary(state) {
         : `a+b=${state.sum}; ab=${state.product}. Investigar ${state.target === 'cubes' ? 'a³+b³' : state.target === 'difference' ? '(a−b)²' : 'a²+b²'}.`
     case 'absolute':
       return state.target === 'minimum'
-        ? `Distâncias |x−(${state.p})|+|x−(${state.q})|; ponto móvel x=${state.probe}; soma atual ${Math.abs(state.probe - state.p) + Math.abs(state.probe - state.q)}.`
-        : `|${state.a}x+(${state.b})| ${state.target === 'equation' ? '=' : state.target === 'closed' ? '≤' : '<'} ${state.radius}. Módulo é distância, portanto nunca negativo.`
+        ? `Distâncias |${algebra([1, 'x'], [-state.p, ''])}| + |${algebra([1, 'x'], [-state.q, ''])}|; ponto móvel x = ${algebra([state.probe, ''])}; soma atual ${Math.abs(state.probe - state.p) + Math.abs(state.probe - state.q)}.`
+        : `|${algebra([state.a, 'x'], [state.b, ''])}| ${state.target === 'equation' ? '=' : state.target === 'closed' ? '≤' : '<'} ${state.radius}. Módulo é distância, portanto nunca negativo.`
     case 'polynomial':
       return `P(x)=${polynomialText(state.coefficients)}; D(x)=${polynomialText(state.divisor)}; entrada x=${state.input}.`
   }
@@ -1216,7 +1252,7 @@ function countCases({ balls, boxes, minimum }) {
   function distribute(left, counts) {
     if (counts.length === boxes - 1) {
       const values = [...counts, left]
-      cases.push({ id: values.join(','), label: values.join(' · ') })
+      cases.push({ id: values.join(','), label: values.join(', ') })
       return
     }
     for (let n = minimum; n <= left - minimum * (boxes - 1 - counts.length); n++)
@@ -1283,7 +1319,13 @@ function laboratory(i) {
       E = i === 24 ? d : b
     return tool(
       'Interseções reais',
-      big((root ? '√(' : '|') + A + 'x' + sig(B) + (root ? ')' : '|') + ' = ' + C + 'x' + sig(E)) +
+      big(
+        (root ? '√(' : '|') +
+          algebra([A, 'x'], [B, '']) +
+          (root ? ')' : '|') +
+          ' = ' +
+          algebra([C, 'x'], [E, '']),
+      ) +
         graph(
           (t) => (root ? Math.sqrt(A * t + B) : Math.abs(A * t + B)),
           (t) => C * t + E,
@@ -1316,7 +1358,7 @@ function laboratory(i) {
           candidates: 'Candidatos',
           'coefficient-sum': 'Soma dos coeficientes',
         }),
-      arrayFields('divisor', ['D · 1', 'D · x', 'D · x²'], -6, 6),
+      arrayFields('divisor', ['D: 1', 'D: x', 'D: x²'], -6, 6),
       f('input', 'x', -5, 5),
     )
   if (i === 25)
@@ -1340,7 +1382,7 @@ function laboratory(i) {
       big(
         m
           ? 'x + y = ' + s.sum + '　xy = ' + s.product
-          : 'y = ' + s.slope + 'x' + sig(s.intercept) + '　x² + y² = ' + s.radius ** 2,
+          : 'y = ' + algebra([s.slope, 'x'], [s.intercept, '']) + '　x² + y² = ' + s.radius ** 2,
       ) +
         opts('model', { 'sum-product': 'Soma e produto', 'line-circle': 'Reta e círculo' }) +
         opts('target', { count: 'Quantidade', pairs: 'Pares' }),
@@ -1356,8 +1398,8 @@ function laboratory(i) {
   if (i === 27)
     return tool(
       'Substituição em duas etapas',
-      big('t = x²' + sig(s.innerLinear) + 'x') +
-        big('t²' + sig(b) + 't' + sig(c) + ' = 0') +
+      big('t = ' + algebra([1, 'x²'], [s.innerLinear, 'x'])) +
+        big(algebra([1, 't²'], [b, 't'], [c, '']) + ' = 0') +
         graph(
           (x) => {
             const t = x * x + s.innerLinear * x
@@ -1413,12 +1455,21 @@ function laboratory(i) {
   if (i === 31 || i === 32) {
     const x = s.n + (s.jump || 0) * s.step
     return tool(
-      'De ' + s.n + ' até ' + s.other + ' · saltos de ' + s.step,
-      big(x) + noteV('Resto atual ' + mod(x, s.step) + ' · resto do alvo ' + mod(s.other, s.step)),
-      knob('jump', 'Saltos', 0, -20, 20),
-      f('n', 'Partida', 1, 60),
-      f('other', 'Alvo', 1, 60),
-      f('step', 'Passo', 1, 8),
+      'De ' + s.n + ' até ' + s.other + ', de ' + s.step + ' em ' + s.step,
+      big(x) +
+        noteV(
+          'Na divisão por ' +
+            s.step +
+            ', ' +
+            x +
+            ' deixa resto ' +
+            mod(x, s.step) +
+            ' e ' +
+            s.other +
+            ' deixa resto ' +
+            mod(s.other, s.step),
+        ),
+      knob('jump', 'Passos', 0, -20, 20),
     )
   }
   if (i === 33) {
@@ -1429,7 +1480,7 @@ function laboratory(i) {
         row(
           ...range(s.exponent).map((_, j) => {
             v = (v * s.n) % s.modulus
-            return chip('k=' + (j + 1) + ' · ' + (j + 1 === s.exponent ? '?' : v))
+            return chip('k=' + (j + 1) + ' → ' + (j + 1 === s.exponent ? '?' : v))
           }),
         ),
       f('n', 'Base', 1, 60),
@@ -1440,7 +1491,7 @@ function laboratory(i) {
   if (i === 34)
     return tool(
       'Estude o sinal',
-      big(a + 'x²' + sig(b) + 'x' + sig(c) + ' ' + s.relation + ' 0') +
+      big(algebra([a, 'x²'], [b, 'x'], [c, '']) + ' ' + s.relation + ' 0') +
         graph((t) => a * t * t + b * t + c, null, 0, 7) +
         opts('relation', { '<': '<', '≤': '≤', '>': '>', '≥': '≥' }),
       pick(
@@ -1454,7 +1505,10 @@ function laboratory(i) {
     return tool(
       'Domínio de f · de −8 a 8',
       big(
-        'f(x) = ' + a + 'x' + sig(b) + '　g(x) = ' + s.secondSlope + 'x' + sig(s.secondIntercept),
+        'f(x) = ' +
+          algebra([a, 'x'], [b, '']) +
+          '　g(x) = ' +
+          algebra([s.secondSlope, 'x'], [s.secondIntercept, '']),
       ) +
         opts('operation', { compose: 'f(g(x))', inverse: 'f⁻¹(x)' }) +
         noteV('Entrada x = ' + x),
@@ -1522,7 +1576,7 @@ function laboratory(i) {
       ) +
         (i === 40
           ? noteV(
-              'Prêmio R$ ' + dec(s.prizeCents / 100) + ' · entrada R$ ' + dec(s.ticketCents / 100),
+              'Prêmio R$ ' + dec(s.prizeCents / 100) + '　Entrada R$ ' + dec(s.ticketCents / 100),
             )
           : '') +
         noteV(
@@ -1566,7 +1620,7 @@ function arrangements(n) {
     p = s.pos ?? 0,
     q = s.q ?? 0,
     k = n - p - q,
-    line = [p, q, k].join(' · ')
+    line = [p, q, k].join(', ')
   return panel(
     'Distribua as ' + n + ' peças nas caixas',
     calc(['A', p], ['B', q], ['C', k], ['Casos distintos', marks.length]) +
@@ -1668,7 +1722,7 @@ function traceA(title, fn, label = 'x', v = 0, lo = -6, hi = 8, g = null, extent
   return tool(
     title,
     graph(fn, g, x, extent) +
-      noteV(label + ' = ' + x + '　·　f = ' + show(fn(x)) + (g ? '　·　g = ' + show(g(x)) : '')),
+      noteV(label + ' = ' + x + '　f = ' + show(fn(x)) + (g ? '　g = ' + show(g(x)) : '')),
     knob('x', label, x, lo, hi),
     num('x', 'Teste', x, lo, hi),
   )
@@ -1752,9 +1806,12 @@ function project(i, j) {
       r = s.taxa ?? 5,
       d = s.inc ?? 100
     body = tool(
-      'A · verde e B · rosa, do período 0 ao 9',
+      'A em verde e B em rosa, do período 0 ao 9',
       seriesChart(x, r, d, k) +
-        calc(['A · parcela fixa', fmt(x + k * d)], ['B · taxa fixa', fmt(x * (1 + r / 100) ** k)]),
+        calc(
+          ['A, com parcela fixa', fmt(x + k * d)],
+          ['B, com taxa fixa', fmt(x * (1 + r / 100) ** k)],
+        ),
       num('base', 'Inicial', x, 1, 10000),
       num('inc', 'Parcela', d, 0, 500),
       num('taxa', 'Taxa (%)', r, 0, 25),
@@ -1781,7 +1838,7 @@ function argument(i) {
     return labLine(
       'Três consecutivos',
       ['Números', 'Soma', 'Produto'],
-      [(x) => [x, x + 1, x + 2].join(' · '), (x) => 3 * x + 3, (x) => x * (x + 1) * (x + 2)],
+      [(x) => [x, x + 1, x + 2].join(', '), (x) => 3 * x + 3, (x) => x * (x + 1) * (x + 2)],
     )
   if (i <= 59) return balls(i - 53, i - 53)
   if (i <= 63)
@@ -1797,33 +1854,31 @@ function argument(i) {
     )
   if (i <= 67)
     return labLine(
-      'Compare antes de concluir',
-      ['√(a+a)', '√a + √a', 'Quadrado da soma'],
-      [(t) => Math.sqrt(2 * t), (t) => 2 * Math.sqrt(t), (t) => 4 * t],
+      'Eleve ao quadrado para comparar',
+      ['x + x', '√x + √x', '(√x + √x)²'],
+      [(t) => 2 * t, (t) => 2 * Math.sqrt(t), (t) => 4 * t],
       1,
       60,
-      a,
+      1,
     )
   if (i === 68 || i === 71) return triangleA(i === 71)
   if (i === 69) return labLine('Lados 6, 8 e c', ['6² + 8²', 'c²'], [100, (x) => x * x], 3, 13, 10)
   if (i === 70)
     return tool(
       'Círculos com mesmo centro',
-      svg(circle(200, 94, 19 * k, blue) + circle(200, 94, 19, pink)) + noteV('C = 2πr　·　A = πr²'),
+      svg(circle(200, 94, 19 * k, blue) + circle(200, 94, 19, pink)) + noteV('C = 2πr　A = πr²'),
       knob('k', 'Fator do raio', 2, 1, 4),
     )
   if (i === 71) return triangleA(true)
-  if (i <= 75)
-    return traceA(
-      'f(x) = (x − ' + a + ')² + ' + a,
-      (t) => (t - a) ** 2 + a,
-      'x',
-      1,
-      -1,
-      10,
-      null,
-      10,
-    )
+  if (i <= 75) {
+    const [title, f] = [
+      ['f(x) = (x − 3)² + 5', (t) => (t - 3) ** 2 + 5],
+      ['f(x) = (x − 4)² + 2', (t) => (t - 4) ** 2 + 2],
+      ['f(x) = 7 − (x − 5)²', (t) => 7 - (t - 5) ** 2],
+      ['f(x) = x² − 12x + 40', (t) => t * t - 12 * t + 40],
+    ][i - 72]
+    return traceA(title, f, 'x', 1, -1, 10, null, 10)
+  }
   if (i <= 79) {
     const r = i - 73
     return traceA(
@@ -1908,7 +1963,7 @@ function argument(i) {
     return tool(
       'Lados fixos · ângulo variável',
       tri(5, 7 * Math.cos(rad(u)), 7 * Math.sin(rad(u))) +
-        noteV('Altura · ' + dec(7 * Math.sin(rad(u)))),
+        noteV('BA = 5　BC = 7　Altura = ' + dec(7 * Math.sin(rad(u)))),
       step('u', 'Ângulo (°)', u, 10, 170, 5),
     )
   }
@@ -1928,7 +1983,7 @@ function argument(i) {
   if (i === 91)
     return tool(
       'Teste com racionais',
-      big('q · f(p/q) = f(p)') + noteV('p = ' + x + '　q = ' + n + '　f(p) = ' + 3 * x),
+      big('q × f(p/q) = f(p)') + noteV('p = ' + x + '　q = ' + n + '　f(p) = ' + 3 * x),
       knob('x', 'p', 1, -9, 9),
       knob('n', 'q', 2, 1, 9),
     )
@@ -1967,7 +2022,10 @@ function argument(i) {
     return tool(
       'Observe o efeito do extremo',
       cols(v, v.map(String), v.length - 1) +
-        calc(['Média', dec(sum(v) / v.length)], ['Mediana', v.length === 3 ? b : dec((b + c) / 2)]),
+        calc(
+          ['Média', s.add && !win && i === 95 ? '?' : dec(sum(v) / v.length)],
+          ['Mediana', v.length === 3 ? b : !win && (i === 96 || i === 97) ? '?' : dec((b + c) / 2)],
+        ),
       btn(s.add ? 'Retirar ' + d : 'Incluir ' + d, 'edit({add:!S.add})'),
     )
   }
@@ -2000,7 +2058,7 @@ function argument(i) {
       'Compare √(x²) e x',
       (x) => Math.sqrt(x * x),
       'x',
-      -3,
+      1,
       -7,
       7,
       (x) => x,
@@ -2035,13 +2093,19 @@ function argument(i) {
     )
   }
   if (i <= 114) {
-    const v = i === 111 ? 36 : i === 112 ? 48 : i === 113 ? 60 : 72
+    const v = i === 111 ? 36 : i === 112 ? 48 : i === 113 ? 60 : (s.total ?? 36)
     return tool(
       'Compare as duas ordens',
       tab(['Metade primeiro', 'Um terço primeiro']) +
         shelf(v, s.mode ? v / 3 : v / 2, s.next ? (s.mode ? v / 3 : v / 6) : 0) +
-        noteV('Total ' + v + ' · em cinza, segunda retirada'),
+        noteV(
+          'Começo: ' +
+            v +
+            ' peças. Em rosa, a primeira retirada.' +
+            (s.next ? ' Em cinza, a segunda.' : ''),
+        ),
       btn('Segunda retirada', 'edit({next:!S.next})', s.next),
+      i === 114 ? step('total', 'Peças no começo', v, 12, 96, 12) : '',
     )
   }
   if (i <= 118)
@@ -2051,7 +2115,7 @@ function argument(i) {
         3,
         range(6).map((j) =>
           btn(
-            a + j + ' · ' + ['★', '●', '■'][(a + j - 1) % 3],
+            a + j + ' · ' + (j && !win ? '?' : ['★', '●', '■'][(a + j - 1) % 3]),
             "mark('marks'," + j + ')',
             s.marks?.includes(j),
           ),
@@ -2108,23 +2172,37 @@ function argument(i) {
         ),
     )
   }
-  if (i <= 137) return venn(a, b, c, 3)
-  if (i <= 141)
-    return labLine(
-      'O resto atingiu o divisor',
-      ['Dividendo', 'Quociente inicial', 'Resto inicial'],
-      [(x) => x * a + a, (x) => x, a],
-      0,
-      12,
-      2,
+  if (i <= 137) return venn(a, b, c, Math.max(0, b + c - a))
+  if (i <= 141) {
+    const q = s.q ?? 2,
+      r = s.r ?? 1
+    return tool(
+      'Grupos de ' + a + ' e o que sobra',
+      '<div class="shelfV">' +
+        join(q * a + r, (j) =>
+          j < q * a
+            ? '<i class="' + (Math.floor(j / a) % 2 ? 'paint' : '') + '"></i>'
+            : '<i class="pale"></i>',
+        ) +
+        '</div>' +
+        noteV(q + (q === 1 ? ' grupo' : ' grupos') + ' de ' + a + '　Em cinza, o resto: ' + r),
+      step('q', 'Grupos', q, 0, 8),
+      step('r', 'Resto', r, 0, a + 1),
     )
+  }
   if (i === 142)
     return tool(
       'Uma fita, dois padrões',
       shelf(12, 0) +
         bar(12, 12) +
-        noteV('Unidades de ' + k + ' blocos · ' + dec(12 / k) + ' unidades'),
-      knob('k', 'Tamanho', 2, 1, 6),
+        noteV(
+          'Bloco grande com ' +
+            (s.k ?? 1) +
+            (s.k > 1 ? ' pequenos' : ' pequeno') +
+            '　A fita mede ' +
+            dec(12 / (s.k ?? 1)),
+        ),
+      knob('k', 'Tamanho', 1, 1, 6),
     )
   if (i === 143)
     return tool(
@@ -2133,18 +2211,29 @@ function argument(i) {
         ['28/4', '29/4', '30/4', '1/5', '2/5', '3/5']
           .map((v, j) => btn(v, 'edit({day:' + j + '})', j <= (s.day || 0)))
           .join(''),
-      ) + noteV((s.day || 0) + ' intervalos'),
+      ) +
+        noteV(
+          win ? '5 passos de um dia' : 'Toque nas datas. Cada passo até a data seguinte é um dia.',
+        ),
     )
   if (i === 144) {
-    const a = [1, 2, 3, 4, 6, 12][s.type || 0],
+    const k = Math.max(1, s.type ?? 1),
+      a = [1, 2, 3, 4, 6, 12][k - 1],
       b = 12 / a
     return tool(
       'Retângulos de área 12',
-      vmGrid(
-        a,
-        range(12).map(() => '<i class="squareA"></i>'),
+      svg(
+        join(12, (j) =>
+          box(
+            200 - a * 7.5 + (j % a) * 15,
+            94 - b * 7.5 + Math.floor(j / a) * 15,
+            14,
+            14,
+            '#aad9f5',
+          ),
+        ),
       ) + noteV('Dimensões ' + a + ' × ' + b),
-      knob('type', 'Formato', 0, 0, 5),
+      knob('type', 'Formato', 1, 1, 6),
     )
   }
   if (i === 145)
@@ -2183,7 +2272,7 @@ function argument(i) {
         '</div>' +
         noteV(
           'Linhas ' +
-            [0, 3, 6].map((j) => sum(a.slice(j, j + 3))).join(' · ') +
+            [0, 3, 6].map((j) => sum(a.slice(j, j + 3))).join(', ') +
             '　Diagonais ' +
             (a[0] + a[4] + a[8]) +
             ' e ' +
@@ -2235,7 +2324,7 @@ function classic(i, j) {
   if (i === 0) {
     if (j === 1 || j === 2)
       return ti(
-        'Hipótese · p² = 2q²',
+        'Hipótese: p² = 2q²',
         ['p', 'p²', 'Resto por 2', 'Resto por 4'],
         [(x) => x, (x) => x * x, (x) => mod(x * x, 2), (x) => mod(x * x, 4)],
         1,
@@ -2259,9 +2348,29 @@ function classic(i, j) {
         100000,
         99,
       )
+    if (j === 0 || j === 5) return caseCover()
+    if (j === 7)
+      return tool(
+        'Dois caminhos para “se n² é par, então n é par”',
+        tab(['Contrapositiva', 'Absurdo']) +
+          (s.mode
+            ? [
+                'Suponho que n² é par e que n é ímpar.',
+                'n ímpar faz n² ímpar.',
+                'n² seria par e ímpar ao mesmo tempo. Não pode.',
+              ]
+            : [
+                'Suponho que n é ímpar.',
+                'n = 2k + 1 faz n² = 2(2k² + 2k) + 1.',
+                'Então n² é ímpar. A prova acabou.',
+              ]
+          )
+            .map((t, k) => '<p class="proofLine"><b>' + (k + 1) + '</b> ' + t + '</p>')
+            .join(''),
+      )
     return ti(
-      'Paridade e divisão em casos',
-      ['n', 'n²', 'n² + n', 'n² mod 4'],
+      'Teste valores de n',
+      ['n', 'n²', 'n² + n', 'Resto de n² por 4'],
       [(x) => x, (x) => x * x, (x) => x * x + x, (x) => mod(x * x, 4)],
     )
   }
@@ -2463,7 +2572,7 @@ function classic(i, j) {
     if (j === 0) {
       const units = s.x ?? 10
       return tool(
-        'Receita · x(50 − x)',
+        'Receita = x(50 − x)',
         svg(
           line(30, 160, 368, 160, blue, 2) +
             line(30, 20, 30, 160, blue, 2) +
@@ -2480,7 +2589,7 @@ function classic(i, j) {
             point(30 + units * 6.6, 160 - units * (50 - units) * 0.21, 7, pink) +
             txt(30, 181, 0) +
             txt(360, 181, 50),
-        ) + noteV('Preço R$ ' + (50 - units) + ' · receita R$ ' + units * (50 - units)),
+        ) + noteV('Preço R$ ' + (50 - units) + '　Receita R$ ' + units * (50 - units)),
         knob('x', 'Unidades', 10, 0, 50),
         num('x', 'x', units, 0, 50),
       )
@@ -2559,8 +2668,8 @@ function classic(i, j) {
     if (j === 4)
       return tool(
         'Conte a partir de um vértice',
-        polygonArt(n) + noteV('Quantos vértices não são vizinhos?'),
-        knob('n', 'Lados', 3, 3, 12),
+        polygonArt(s.n ?? 10) + noteV('Quantas diagonais saem de cada vértice?'),
+        knob('n', 'Lados', 10, 3, 12),
       )
     if (j === 5)
       return tool(
@@ -2579,7 +2688,7 @@ function classic(i, j) {
   if (i === 7) {
     if (j === 4)
       return ti(
-        'Bernoulli · x = 0,1',
+        'Bernoulli com x = 0,1',
         ['(1 + x)ⁿ', '1 + nx'],
         [(n) => 1.1 ** n, (n) => 1 + 0.1 * n],
         1,
@@ -2673,7 +2782,24 @@ function classic(i, j) {
         5,
         0,
       )
-    if (j === 0) return tool('Pontos da circunferência', sumChart(n), knob('n', 'Pontos', 3, 2, 8))
+    if (j === 0 || j === 9)
+      return tool('Pontos da circunferência', sumChart(n), knob('n', 'Pontos', 3, 2, 8))
+    if (j === 5) {
+      const k = s.mode || 0
+      return tool(
+        'Existe um próximo caso?',
+        tab(['Uma soma', 'Uma desigualdade', 'Triângulos']) +
+          big(['1 + 2 + … + n', '2ⁿ > n', 'A + B + C = 180°'][k]) +
+          noteV(
+            [
+              'Depois de n = 4 vem n = 5. A soma ganha a parcela 5.',
+              'Depois de n = 4 vem n = 5. O lado esquerdo dobra.',
+              'Depois do triângulo de lados 3, 4 e 5, qual é o próximo?',
+            ][k],
+          ),
+      )
+    }
+    if (j === 7) return classic(8, 7)
     return ti(
       'Regras que coincidem só no início',
       ['n', 'A', 'B'],
@@ -2685,16 +2811,47 @@ function classic(i, j) {
   }
   if (i === 16) {
     if (j === 2) return venn(100, 40, 30, 15)
-    if ([3, 5, 7].includes(j))
+    if (j === 3)
       return tool(
-        'Compare união e interseção',
-        calc(
-          ['P(A)', j === 5 ? '0,5' : '0,3'],
-          ['P(B)', j === 5 ? '0,4' : '0,5'],
-          ['P(A e B)', dec((s.ov ?? 0) / 100)],
-        ),
-        step('ov', 'Interseção (%)', s.ov ?? 0, 0, 30, 5),
+        'Dez partes de mesma chance',
+        svg(
+          join(10, (k) =>
+            box(22 + k * 36, 62, 32, 56, k < 3 ? '#aad9f5' : k < 8 ? '#f3b8d0' : '#e8eef8'),
+          ) + join(8, (k) => txt(38 + k * 36, 96, k < 3 ? 'A' : 'B')),
+        ) + noteV('Cada parte vale 0,1. Nenhuma parte é de A e de B ao mesmo tempo.'),
       )
+    if (j === 5)
+      return tool(
+        'A nas colunas azuis, B nas linhas rosas',
+        svg(
+          join(100, (k) => {
+            const A = k % 10 < 5,
+              B = k < 40
+            return box(
+              112 + (k % 10) * 18,
+              6 + Math.floor(k / 10) * 18,
+              16,
+              16,
+              A && B ? '#7a4fa3' : A ? '#aad9f5' : B ? '#f3b8d0' : '#e8eef8',
+            )
+          }),
+        ) + noteV('São 100 quadradinhos, cada um vale 0,01. O roxo é A e B ao mesmo tempo.'),
+      )
+    if (j === 7) {
+      const A = s.pa ?? 3,
+        B = Math.min(s.pb ?? 5, 10 - A)
+      return tool(
+        'Dois eventos que nunca acontecem juntos',
+        calc(
+          ['P(A)', dec(A / 10)],
+          ['P(B)', dec(B / 10)],
+          ['P(A e B)', '0'],
+          ['P(A) × P(B)', dec((A * B) / 100)],
+        ) + noteV('Para serem independentes, P(A e B) teria de ser igual a P(A) × P(B).'),
+        step('pa', 'A, em décimos', A, 1, 9),
+        step('pb', 'B, em décimos', B, 1, 10 - A),
+      )
+    }
     if (j === 9)
       return tool(
         'Marque os casos favoráveis',
@@ -2759,6 +2916,38 @@ function classic(i, j) {
     )
   }
 }
+// 21.1: os casos marcados precisam cobrir todos os inteiros.
+function caseCover() {
+  const cases = {
+      Pares: (n) => n % 2 === 0,
+      Ímpares: (n) => n % 2 !== 0,
+      Positivos: (n) => n > 0,
+      Negativos: (n) => n < 0,
+      Primos: (n) => [2, 3, 5, 7].includes(n),
+      Compostos: (n) => [4, 6, 8].includes(n),
+    },
+    names = Object.keys(cases),
+    marked = S.marks || [],
+    list = range(13).map((k) => k - 4),
+    inside = (n) => marked.some((k) => cases[names[k]](n)),
+    left = list.filter((n) => !inside(n))
+  return tool(
+    'Marque os casos e veja quem fica de fora',
+    vmGrid(
+      3,
+      names.map((t, k) => btn(t, "mark('marks'," + k + ')', marked.includes(k))),
+    ) +
+      row(...list.map((n) => chip(n < 0 ? '−' + -n : n, inside(n) ? '#ffe3a0' : '#e6f2ff'))) +
+      noteV(
+        !marked.length
+          ? 'Cada caso marcado pinta os números que ele cobre.'
+          : left.length
+            ? 'Ainda sem caso: ' + left.map((n) => (n < 0 ? '−' + -n : n)).join('; ')
+            : 'Todos estes números têm caso.',
+      ),
+    btn('Limpar', 'edit({marks:[]})'),
+  )
+}
 function combine(j) {
   const a = S.values || range(10).map((k) => k + 1)
   if (S.sel == null || S.sel === j) return edit({ sel: S.sel === j ? null : j })
@@ -2791,6 +2980,8 @@ function recordCode() {
     return msg(
       'O zero à esquerda não cria uma centena. Reorganize os algarismos para formar um número de três ordens.',
     )
+  if ([104, 105].includes(D.i) && word.at(-1) % 2)
+    return msg(word + ' é ímpar. A pergunta pede só os números pares.')
   if (D.i === 3 && D.j === 2 && !word.startsWith('R'))
     return msg('Teste uma palavra que comece com R.')
   if (S.words?.includes(word))
@@ -2800,7 +2991,8 @@ function recordCode() {
 function digitBoard(str) {
   const u = S.used || [],
     words = S.words || [],
-    names = ['Centena', 'Dezena', 'Unidade']
+    names = ['Centena', 'Dezena', 'Unidade'],
+    repeats = [103, 105].includes(D.i)
   const boxes =
     '<div class="digitrow">' +
     join(
@@ -2825,7 +3017,7 @@ function digitBoard(str) {
             a,
             "edit({alphabet:'" + str + "',used:[...(S.used||[])," + k + ']})',
             u.includes(k),
-            u.includes(k) ? 'disabled' : '',
+            (repeats ? u.length === str.length : u.includes(k)) ? 'disabled' : '',
           ),
         )
         .join('') +
@@ -2897,7 +3089,8 @@ function projectModel(i) {
   const prev = book.draft[data.findIndex((y) => y.i === i && y.j === D.j - 1)]?.S
   if (!prev) return {}
   const copy = structuredClone(prev)
-  for (const key of ['firstTry', 'reviewed', 'labFeedback', 'touched', 'helped']) delete copy[key]
+  for (const key of ['firstTry', 'reviewed', 'lacking', 'labFeedback', 'touched', 'helped'])
+    delete copy[key]
   return copy
 }
 function sumChart(n) {
@@ -2927,7 +3120,7 @@ function focusReview() {
       0,
       el.getBoundingClientRect().top - stage.getBoundingClientRect().top - 38,
     )
-  el.querySelector('input,summary')?.focus({ preventScroll: true })
+  el.querySelector('.self button')?.focus({ preventScroll: true })
 }
 function remapGrid(o) {
   if (D.i === 13) {
@@ -2962,11 +3155,7 @@ function inventory(str, w) {
       })
       .join('') +
     '</div>' +
-    noteV(
-      w.length === 4
-        ? 'Os dois grupos estão completos. Por que não há outra centena possível?'
-        : 'Compare as duas últimas posições em cada grupo.',
-    )
+    noteV('Compare as duas últimas posições em cada grupo.')
   )
 }
 function proofCheck(p, s) {
@@ -3037,9 +3226,9 @@ function revised(i, j) {
           noteV(
             'A ≈ ' +
               dg(alpha) +
-              ' · C ≈ ' +
+              '　C ≈ ' +
               dg(Math.PI - alpha - beta) +
-              ' · Externo ≈ ' +
+              '　Externo ≈ ' +
               dg(Math.PI - beta),
           ),
         knob('x', 'Vértice C', 4, 0, 10),
@@ -3067,7 +3256,7 @@ function revised(i, j) {
       a = Math.atan2(w, 124),
       m = 200
     return tool(
-      'AB = AC · AD divide o ângulo A ao meio',
+      'AD divide o ângulo A em dois iguais',
       svg(
         poly(m - w + ',152 ' + (m + w) + ',152 200,28', blue) +
           line(m, 28, m, 152, pink) +
@@ -3089,7 +3278,7 @@ function revised(i, j) {
           txt(m - w, 176, 'B') +
           txt(m + w, 176, 'C') +
           txt(m, 176, 'D'),
-      ),
+      ) + noteV('AB = AC'),
       knob('half', 'Meia base', 4, 1, 6),
     )
   }
@@ -3126,8 +3315,8 @@ function revised(i, j) {
         txt(X, Y - 10, t ? 'D' : 'C')
     }
     return tool(
-      'AB = 8 · BC = BD = 5',
-      svg(art),
+      'Dois triângulos com o mesmo ângulo A',
+      svg(art) + noteV('AB = 8') + noteV('BC = 5 e BD = 5'),
       step('angle', 'Ângulo A (°)', angle, 20, 38, 2),
       ...['Ambos', 'ABC', 'ABD'].map((s, k) =>
         btn(s, 'edit({only:' + k + '})', (S.only ?? 0) === k),
@@ -3149,11 +3338,11 @@ function revised(i, j) {
           txt(172, 156 - h * 6, 'h'),
       ) +
         noteV(
-          'h² = ' +
-            h * h +
-            ' · 4 × 9 = 36 · ângulo ≈ ' +
-            dec(((Math.atan(4 / h) + Math.atan(9 / h)) * 180) / Math.PI) +
-            '°',
+          win
+            ? 'h² = 4 × 9 = 36'
+            : 'Ângulo no topo ≈ ' +
+                dec(((Math.atan(4 / h) + Math.atan(9 / h)) * 180) / Math.PI) +
+                '°',
         ),
       knob('ht', 'Altura h', 3, 1, 10),
     )
@@ -3191,7 +3380,7 @@ function profiles() {
       (k) => '<i class="' + (arr[k % 2] >= 2 - Math.floor(k / 2) ? 'filled' : '') + '"></i>',
     ) +
     '</div>' +
-    arr.join(' · ') +
+    arr.join(' e ') +
     '</div>'
   return tool(
     'Toque na base para variar as alturas',
@@ -3294,7 +3483,7 @@ function diceStudy() {
       6,
       range(36).map((k) =>
         btn(
-          1 + Math.floor(k / 6) + ' · ' + (1 + (k % 6)),
+          1 + Math.floor(k / 6) + ', ' + (1 + (k % 6)),
           "mark('marks'," + k + ')',
           marks.includes(k),
           'aria-label="Dado A ' + (1 + Math.floor(k / 6)) + ', dado B ' + (1 + (k % 6)) + '"',
@@ -3303,15 +3492,14 @@ function diceStudy() {
       'dicePairs',
     ) +
       noteV(
-        'Soma 2 · ' +
+        'Pares com soma 2: ' +
           marks.filter((k) => total(k) === 2).length +
-          ' pares   |   Soma 7 · ' +
-          marks.filter((k) => total(k) === 7).length +
-          ' pares',
+          '　Pares com soma 7: ' +
+          marks.filter((k) => total(k) === 7).length,
       ) +
       (marks.length
         ? noteV(
-            'Último par marcado · ' +
+            'Último par marcado: ' +
               (1 + Math.floor(marks.at(-1) / 6)) +
               ' + ' +
               (1 + (marks.at(-1) % 6)) +
@@ -3592,6 +3780,8 @@ function truthModel(i) {
   const { p, q } = S,
     v = (b) => (b ? 'V' : 'F')
   const title = i === 53 ? '((P → Q) e Q) → P' : 'Teste os dois depoimentos'
+  if (i === 53 && !(q && !p))
+    ready = 'Nesta linha a frase dá verdadeiro. Procure uma linha em que ela dá falso.'
   return tool(
     title,
     vmGrid(
@@ -3623,9 +3813,16 @@ function collectGroups(i) {
     sel = S.set || [],
     txt = sel.map((k) => letters[k]).join(''),
     sort = (w) => [...w].sort().join(''),
-    key = trio ? sort(txt) : txt,
+    key = trio || i === 126 ? sort(txt) : txt,
     words = S.words || [],
-    bad = (w) => w.includes('A') && w.includes('B'),
+    bad = (w) =>
+      i === 84
+        ? w.includes('A') === w.includes('B')
+        : i === 125
+          ? !w.includes('A')
+          : i === 127
+            ? w.includes('A')
+            : trio && w.includes('A') && w.includes('B'),
     forbidden = words.filter(bad).length,
     sets = new Set(words.map(sort)),
     done = sel.length === size
@@ -3634,22 +3831,38 @@ function collectGroups(i) {
       ? 'Você já registrou este caso.'
       : trio
         ? bad(key)
-          ? 'A e B juntos · este trio entra nos excluídos.'
+          ? i === 84
+            ? 'Este trio não tem exatamente uma das duas. Ele entra nos excluídos.'
+            : 'A e B juntos. Este trio entra nos excluídos.'
           : 'Esse trio respeita a restrição.'
-        : sets.has(sort(key))
-          ? 'A ordem mudou. Compare com o código inverso.'
-          : 'Inverta as duas letras depois de registrar.'
+        : bad(key)
+          ? i === 125
+            ? 'Este código não usa a letra A.'
+            : 'Este código usa a letra A.'
+          : i === 126
+            ? 'Registre. O par com as letras trocadas é o mesmo.'
+            : sets.has(sort(key))
+              ? 'A ordem mudou. Compare com o código inverso.'
+              : 'Inverta as duas letras depois de registrar.'
     : 'Escolha ' + size + ' letras distintas.'
   const summary = trio
     ? 'Permitidos · ' + (words.length - forbidden) + '　Excluídos · ' + forbidden
-    : 'Com ordem · ' + words.length + '　Sem ordem · ' + sets.size
+    : i === 124
+      ? 'Com ordem · ' + words.length + '　Sem ordem · ' + sets.size
+      : (i === 126 ? 'Pares' : 'Códigos') + ' registrados · ' + words.length
   const view = trio
     ? words.map((w) => (bad(w) ? '<em>' + esc(w) + '</em>' : esc(w)))
     : S.merged
       ? [...sets].map(esc)
       : words.map(esc)
   return tool(
-    trio ? 'Forme trios · A e B não podem ficar juntos' : 'Compare códigos e pares',
+    {
+      84: 'Forme trios com A ou com B, nunca com as duas',
+      124: 'Forme códigos e compare com os pares',
+      125: 'Forme códigos que usam a letra A',
+      126: 'Forme pares: AB e BA são o mesmo',
+      127: 'Forme códigos sem a letra A',
+    }[i] || 'Forme trios · A e B não podem ficar juntos',
     big(txt + '·'.repeat(size - sel.length)) +
       chain(
         range(count)
@@ -3676,10 +3889,10 @@ function collectGroups(i) {
       'Registrar',
       "edit({words:[...(S.words||[]),'" + key + "'],set:[]})",
       false,
-      words.includes(key) || !done ? 'disabled' : '',
+      words.includes(key) || !done || (!trio && bad(key)) ? 'disabled' : '',
     ),
     btn('Limpar', 'edit({set:[]})', false, sel.length ? '' : 'disabled'),
-    ...(!trio && words.length
+    ...(i === 124 && words.length
       ? [btn(S.merged ? 'Ver códigos' : 'Agrupar pares', 'groupWords()', S.merged)]
       : []),
   )

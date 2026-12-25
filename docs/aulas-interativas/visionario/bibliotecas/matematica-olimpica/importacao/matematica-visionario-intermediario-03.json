@@ -3441,7 +3441,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Escolha uma fila sem repetir pessoas. A pessoa A precisa participar. Liste apenas as filas permitidas.",
+                    "prompt": "Uma fila tem 2 pessoas diferentes, e a pessoa A precisa participar. 1. Marque no painel todas as filas permitidas. 2. Escreva quantas você marcou.",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -3562,7 +3562,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Escolha uma fila sem repetir pessoas. A pessoa A precisa participar. Liste apenas as filas permitidas.",
+                    "prompt": "Uma fila tem 2 pessoas diferentes, e a pessoa A precisa participar. 1. Marque no painel todas as filas permitidas. 2. Escreva quantas você marcou.",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -4127,7 +4127,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Retire uma carta ao acaso deste baralho didático. Cada carta física tem a mesma chance. Marque todas as cartas que atendem ao evento e à informação conhecida. Qual é a probabilidade do evento, considerando essa informação? Uma carta que atende a dois atributos continua sendo um único resultado.",
+                    "prompt": "Sorteia-se uma carta deste baralho, e todas têm a mesma chance. 1. Marque no painel as cartas que são vermelhas e também pares. 2. Qual é a probabilidade de sair uma delas?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -4248,7 +4248,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Retire uma carta ao acaso deste baralho didático. Cada carta física tem a mesma chance. Marque todas as cartas que atendem ao evento e à informação conhecida. Qual é a probabilidade do evento, considerando essa informação? Uma carta que atende a dois atributos continua sendo um único resultado.",
+                    "prompt": "Sorteia-se uma carta deste baralho, e todas têm a mesma chance. 1. Marque no painel as cartas que são vermelhas e também pares. 2. Qual é a probabilidade de sair uma delas?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -6259,7 +6259,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Cada pessoa tem exatamente um animal diferente. Ana não tem o gato. Bruno tem o peixe. Monte a associação e conclua quem tem o gato.",
+                    "prompt": "Cada pessoa tem um animal diferente. Ana não tem o gato. Bruno tem o peixe. 1. Troque os animais de lugar até as duas pistas valerem. 2. Diga quem tem o gato.",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -6374,7 +6374,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Cada pessoa tem exatamente um animal diferente. Ana não tem o gato. Bruno tem o peixe. Monte a associação e conclua quem tem o gato.",
+                    "prompt": "Cada pessoa tem um animal diferente. Ana não tem o gato. Bruno tem o peixe. 1. Troque os animais de lugar até as duas pistas valerem. 2. Diga quem tem o gato.",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -6931,7 +6931,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "As pistas restringem posições. Examine todas as filas antes de escolher: quem ocupa o meio em uma fila válida?",
+                    "prompt": "Três animais formam uma fila. O gato fica antes do panda. A raposa fica depois do panda. 1. Troque os animais de lugar até as duas pistas valerem. 2. Diga quem ficou no meio.",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -7048,7 +7048,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "As pistas restringem posições. Examine todas as filas antes de escolher: quem ocupa o meio em uma fila válida?",
+                    "prompt": "Três animais formam uma fila. O gato fica antes do panda. A raposa fica depois do panda. 1. Troque os animais de lugar até as duas pistas valerem. 2. Diga quem ficou no meio.",
                     "hints": [],
                     "kind": "lab",
                     "config": {

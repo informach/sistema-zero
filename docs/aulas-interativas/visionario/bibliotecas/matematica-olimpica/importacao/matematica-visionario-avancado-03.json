@@ -85,24 +85,31 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O raio de um círculo dobra. Compare o comprimento da circunferência e a área e explique por que os fatores são diferentes.",
-                    "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
-                    ],
-                    "kind": "justification",
+                    "prompt": "O raio de um círculo dobra. A área fica multiplicada por quanto?",
+                    "hints": ["Troque r por 2r na área πr².", "Quanto é (2r)²?"],
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "Comprimento dobra: 2π·2r=2(2πr). Área quadruplica: π(2r)²=4πr².",
-                      "rubric": [
-                        "Usa as duas relações corretas.",
-                        "Identifica fator linear e quadrático.",
-                        "Distingue as grandezas e unidades."
+                      "value": 4,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 2,
+                          "feedback": "2 é o fator do contorno do círculo. A área usa o raio ao quadrado."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "8 seria o fator de um volume. A área usa o raio duas vezes."
+                        },
+                        {
+                          "value": 1,
+                          "feedback": "Com o raio maior, o círculo ocupa mais espaço."
+                        }
                       ],
-                      "explanation": "Comprimento dobra: 2π·2r=2(2πr). Área quadruplica: π(2r)²=4πr²."
+                      "explanation": "A área é πr². Com o dobro do raio, π(2r)² = 4πr²: a área quadruplica. O contorno é 2πr, e 2π(2r) = 2 × 2πr: ele só dobra."
                     },
                     "representationTools": "math-board"
                   }
@@ -397,24 +404,34 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Para x real, qual é o menor valor de (x−3)²+3? Justifique e diga quando ocorre.",
+                    "prompt": "Para x real, qual é o menor valor de (x − 3)² + 5?",
                     "hints": [
-                      "Relacione entrada, saída e domínio antes de interpretar a expressão.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Qual é o menor valor que um quadrado pode ter?",
+                      "Quando (x − 3)² vale 0, o que sobra?"
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "O mínimo é 3, em x=3, pois o quadrado é não negativo e zera nesse ponto.",
-                      "rubric": [
-                        "Usa não negatividade do quadrado.",
-                        "Exibe o ponto que atinge o limite.",
-                        "Informa valor mínimo e entrada."
+                      "value": 5,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 3,
+                          "feedback": "3 é o x em que o menor valor acontece. A pergunta pede o valor."
+                        },
+                        {
+                          "value": 0,
+                          "feedback": "0 é o menor valor do quadrado. Falta somar 5."
+                        },
+                        {
+                          "value": 14,
+                          "feedback": "14 é o valor em x = 0. Existem valores menores."
+                        }
                       ],
-                      "explanation": "O mínimo é 3, em x=3, pois o quadrado é não negativo e zera nesse ponto."
+                      "explanation": "Um quadrado nunca é negativo. (x − 3)² vale 0 em x = 3, e aí a expressão vale 0 + 5 = 5."
                     },
                     "representationTools": "math-board"
                   }
@@ -553,24 +570,34 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Para x real, qual é o menor valor de (x−4)²+4? Justifique e diga quando ocorre.",
+                    "prompt": "Para qual x real a expressão (x − 4)² + 2 tem o menor valor?",
                     "hints": [
-                      "Relacione entrada, saída e domínio antes de interpretar a expressão.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Que valor de x faz o quadrado valer 0?",
+                      "Teste valores perto de 4, dos dois lados."
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "O mínimo é 4, em x=4, pois o quadrado é não negativo e zera nesse ponto.",
-                      "rubric": [
-                        "Usa não negatividade do quadrado.",
-                        "Exibe o ponto que atinge o limite.",
-                        "Informa valor mínimo e entrada."
+                      "value": 4,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 2,
+                          "feedback": "2 é o menor valor da expressão. A pergunta pede o x."
+                        },
+                        {
+                          "value": -4,
+                          "feedback": "Com x = −4, a expressão vale (−8)² + 2 = 66."
+                        },
+                        {
+                          "value": 0,
+                          "feedback": "Com x = 0, a expressão vale 16 + 2 = 18. Existem valores menores."
+                        }
                       ],
-                      "explanation": "O mínimo é 4, em x=4, pois o quadrado é não negativo e zera nesse ponto."
+                      "explanation": "O quadrado (x − 4)² vale 0 quando x = 4. Em qualquer outro x ele é positivo, e a expressão aumenta."
                     },
                     "representationTools": "math-board"
                   }
@@ -709,24 +736,34 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Para x real, qual é o menor valor de (x−5)²+5? Justifique e diga quando ocorre.",
+                    "prompt": "Para x real, qual é o maior valor de 7 − (x − 5)²?",
                     "hints": [
-                      "Relacione entrada, saída e domínio antes de interpretar a expressão.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "A expressão começa em 7 e perde um quadrado. Quando ela perde menos?",
+                      "Qual é o menor valor que (x − 5)² pode ter?"
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "O mínimo é 5, em x=5, pois o quadrado é não negativo e zera nesse ponto.",
-                      "rubric": [
-                        "Usa não negatividade do quadrado.",
-                        "Exibe o ponto que atinge o limite.",
-                        "Informa valor mínimo e entrada."
+                      "value": 7,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 5,
+                          "feedback": "5 é o x em que o maior valor acontece. A pergunta pede o valor."
+                        },
+                        {
+                          "value": -18,
+                          "feedback": "−18 é o valor em x = 0. Existem valores maiores."
+                        },
+                        {
+                          "value": 0,
+                          "feedback": "A expressão chega a valores maiores que 0. Quando o quadrado vale 0, o que sobra?"
+                        }
                       ],
-                      "explanation": "O mínimo é 5, em x=5, pois o quadrado é não negativo e zera nesse ponto."
+                      "explanation": "O quadrado nunca é negativo, então 7 − (x − 5)² nunca passa de 7. Em x = 5 o quadrado vale 0 e a expressão vale 7."
                     },
                     "representationTools": "math-board"
                   }
@@ -865,24 +902,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Para x real, qual é o menor valor de (x−6)²+6? Justifique e diga quando ocorre.",
+                    "prompt": "Para x real, qual é o menor valor de x² − 12x + 40?",
                     "hints": [
-                      "Relacione entrada, saída e domínio antes de interpretar a expressão.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "x² − 12x é o começo de um quadrado. Que número falta para completar?",
+                      "Escreva 40 como 36 mais alguma coisa."
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "O mínimo é 6, em x=6, pois o quadrado é não negativo e zera nesse ponto.",
-                      "rubric": [
-                        "Usa não negatividade do quadrado.",
-                        "Exibe o ponto que atinge o limite.",
-                        "Informa valor mínimo e entrada."
+                      "value": 4,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 40,
+                          "feedback": "40 é o valor em x = 0. Existem valores menores."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 é o x em que o menor valor acontece. A pergunta pede o valor."
+                        },
+                        {
+                          "value": 0,
+                          "feedback": "x² − 12x + 40 = (x − 6)² + 4. A expressão não chega a 0."
+                        },
+                        {
+                          "value": 36,
+                          "feedback": "36 completa o quadrado. Falta ver quanto sobra de 40."
+                        }
                       ],
-                      "explanation": "O mínimo é 6, em x=6, pois o quadrado é não negativo e zera nesse ponto."
+                      "explanation": "x² − 12x + 36 = (x − 6)². Então x² − 12x + 40 = (x − 6)² + 4, e o menor valor é 4, em x = 6."
                     },
                     "representationTools": "math-board"
                   }
@@ -1021,24 +1072,34 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "P(x)=x²−6x+9. Fatore, encontre as raízes e explique como soma e produto confirmam a fatoração.",
+                    "prompt": "P(x) = x² − 6x + 9 tem uma raiz dupla. Que número é essa raiz?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Procure dois números iguais com soma 6 e produto 9.",
+                      "Escreva P(x) como um quadrado: (x − ?)²."
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "P(x)=(x−3)(x−3); raízes 3 e 3, com multiplicidade se forem iguais. Soma=6, produto=9.",
-                      "rubric": [
-                        "Apresenta produto equivalente.",
-                        "Encontra as raízes.",
-                        "Confere coeficientes por expansão ou soma e produto."
+                      "value": 3,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": -3,
+                          "feedback": "Com x = −3, P(x) = 9 + 18 + 9 = 36. Na raiz, P(x) tem de ser 0."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 é a soma das duas raízes iguais."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "9 é o produto das duas raízes iguais."
+                        }
                       ],
-                      "explanation": "P(x)=(x−3)(x−3); raízes 3 e 3, com multiplicidade se forem iguais. Soma=6, produto=9."
+                      "explanation": "P(x) = (x − 3)². O produto só é 0 quando x − 3 = 0, então 3 é raiz dupla. A soma confere, 3 + 3 = 6, e o produto também, 3 × 3 = 9."
                     },
                     "representationTools": "math-board"
                   }
@@ -1177,24 +1238,40 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "P(x)=x²−8x+16. Fatore, encontre as raízes e explique como soma e produto confirmam a fatoração.",
+                    "prompt": "Qual é a fatoração de P(x) = x² − 8x + 16?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Procure dois números com soma 8 e produto 16.",
+                      "Multiplique os fatores de cada alternativa e compare o termo do meio."
                     ],
-                    "kind": "justification",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "choices": [
+                        {
+                          "id": "o1",
+                          "label": "(x + 4)²"
+                        },
+                        {
+                          "id": "o2",
+                          "label": "(x − 4)²"
+                        },
+                        {
+                          "id": "o3",
+                          "label": "(x − 4)(x + 4)"
+                        },
+                        {
+                          "id": "o4",
+                          "label": "(x − 2)(x − 8)"
+                        }
+                      ]
                     },
                     "solution": {
-                      "sampleResponse": "P(x)=(x−4)(x−4); raízes 4 e 4, com multiplicidade se forem iguais. Soma=8, produto=16.",
-                      "rubric": [
-                        "Apresenta produto equivalente.",
-                        "Encontra as raízes.",
-                        "Confere coeficientes por expansão ou soma e produto."
-                      ],
-                      "explanation": "P(x)=(x−4)(x−4); raízes 4 e 4, com multiplicidade se forem iguais. Soma=8, produto=16."
+                      "answerId": "o2",
+                      "explanation": "(x − 4)² = x² − 8x + 16. As duas raízes são iguais a 4: a soma é 8 e o produto é 16.",
+                      "feedbackByChoiceId": {
+                        "o1": "(x + 4)² = x² + 8x + 16. O termo do meio fica com o sinal trocado.",
+                        "o3": "(x − 4)(x + 4) = x² − 16. Falta o termo −8x.",
+                        "o4": "(x − 2)(x − 8) = x² − 10x + 16. O termo do meio não é −8x."
+                      }
                     },
                     "representationTools": "math-board"
                   }
@@ -1333,24 +1410,34 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "P(x)=x²−10x+25. Fatore, encontre as raízes e explique como soma e produto confirmam a fatoração.",
+                    "prompt": "Para x real, qual é o menor valor de P(x) = x² − 10x + 25?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Fatore: x² − 10x + 25 é o quadrado de quê?",
+                      "Qual é o menor valor que um quadrado pode ter?"
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "P(x)=(x−5)(x−5); raízes 5 e 5, com multiplicidade se forem iguais. Soma=10, produto=25.",
-                      "rubric": [
-                        "Apresenta produto equivalente.",
-                        "Encontra as raízes.",
-                        "Confere coeficientes por expansão ou soma e produto."
+                      "value": 0,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 5,
+                          "feedback": "5 é o x em que o menor valor acontece. A pergunta pede o valor de P(x)."
+                        },
+                        {
+                          "value": 25,
+                          "feedback": "25 é P(0). Existem valores menores."
+                        },
+                        {
+                          "value": -25,
+                          "feedback": "P(x) é um quadrado, então nunca é negativo."
+                        }
                       ],
-                      "explanation": "P(x)=(x−5)(x−5); raízes 5 e 5, com multiplicidade se forem iguais. Soma=10, produto=25."
+                      "explanation": "P(x) = (x − 5)². Um quadrado nunca é negativo, então o menor valor é 0, quando x = 5."
                     },
                     "representationTools": "math-board"
                   }
@@ -1489,24 +1576,34 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "P(x)=x²−12x+36. Fatore, encontre as raízes e explique como soma e produto confirmam a fatoração.",
+                    "prompt": "Em quantos pontos o gráfico de P(x) = x² − 12x + 36 toca o eixo x?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Resolva P(x) = 0. Quantos valores de x servem?",
+                      "Fatore: x² − 12x + 36 é o quadrado de quê?"
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "P(x)=(x−6)(x−6); raízes 6 e 6, com multiplicidade se forem iguais. Soma=12, produto=36.",
-                      "rubric": [
-                        "Apresenta produto equivalente.",
-                        "Encontra as raízes.",
-                        "Confere coeficientes por expansão ou soma e produto."
+                      "value": 1,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 2,
+                          "feedback": "As duas raízes são iguais, então os dois pontos são o mesmo."
+                        },
+                        {
+                          "value": 0,
+                          "feedback": "Em x = 6, P(x) = 36 − 72 + 36 = 0. O gráfico toca o eixo ali."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 é o x do ponto. A pergunta pede quantos pontos são."
+                        }
                       ],
-                      "explanation": "P(x)=(x−6)(x−6); raízes 6 e 6, com multiplicidade se forem iguais. Soma=12, produto=36."
+                      "explanation": "P(x) = (x − 6)² só é 0 em x = 6. A raiz é dupla, e o gráfico toca o eixo x em um ponto só."
                     },
                     "representationTools": "math-board"
                   }
@@ -1957,24 +2054,34 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Quantos grupos de três podem ser escolhidos entre 7 pessoas se duas pessoas específicas não podem ficar juntas? Justifique pelo complementar.",
+                    "prompt": "Entre 7 pessoas, A e B não podem ficar no mesmo grupo. Quantos grupos de três podem ser formados?",
                     "hints": [
-                      "Confira ordem, repetição e restrições antes de escolher uma contagem.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Conte todos os trios. Depois tire os que têm A e B juntas.",
+                      "Se A e B já estão no trio, quantas escolhas há para a terceira pessoa?"
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "Total C(7,3)=35. Proibidos: as duas fixas e uma entre 5, total 5. Permitidos=30.",
-                      "rubric": [
-                        "Conta grupos sem ordem.",
-                        "Identifica exatamente os proibidos.",
-                        "Justifica ausência de dupla contagem."
+                      "value": 30,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 35,
+                          "feedback": "35 é o total de trios. Alguns têm A e B juntas."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "5 são os trios com A e B juntas. A pergunta pede os permitidos."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "10 são os trios sem A e sem B. Uma das duas pode entrar sozinha."
+                        }
                       ],
-                      "explanation": "Total C(7,3)=35. Proibidos: as duas fixas e uma entre 5, total 5. Permitidos=30."
+                      "explanation": "Ao todo há 35 trios. Com A e B juntas, falta escolher a terceira pessoa entre 5: são 5 trios proibidos. Permitidos: 35 − 5 = 30."
                     },
                     "representationTools": "math-board"
                   }
@@ -2113,24 +2220,34 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Quantos grupos de três podem ser escolhidos entre 8 pessoas se duas pessoas específicas não podem ficar juntas? Justifique pelo complementar.",
+                    "prompt": "Entre 8 pessoas, A e B não podem ficar no mesmo grupo. Quantos grupos de três podem ser formados?",
                     "hints": [
-                      "Confira ordem, repetição e restrições antes de escolher uma contagem.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Conte todos os trios. Depois tire os que têm A e B juntas.",
+                      "Se A e B já estão no trio, quantas escolhas há para a terceira pessoa?"
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "Total C(8,3)=56. Proibidos: as duas fixas e uma entre 6, total 6. Permitidos=50.",
-                      "rubric": [
-                        "Conta grupos sem ordem.",
-                        "Identifica exatamente os proibidos.",
-                        "Justifica ausência de dupla contagem."
+                      "value": 50,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 56,
+                          "feedback": "56 é o total de trios. Alguns têm A e B juntas."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 são os trios com A e B juntas. A pergunta pede os permitidos."
+                        },
+                        {
+                          "value": 20,
+                          "feedback": "20 são os trios sem A e sem B. Uma das duas pode entrar sozinha."
+                        }
                       ],
-                      "explanation": "Total C(8,3)=56. Proibidos: as duas fixas e uma entre 6, total 6. Permitidos=50."
+                      "explanation": "Ao todo há 56 trios. Com A e B juntas, falta escolher a terceira pessoa entre 6: são 6 trios proibidos. Permitidos: 56 − 6 = 50."
                     },
                     "representationTools": "math-board"
                   }
@@ -2269,24 +2386,42 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Quantos grupos de três podem ser escolhidos entre 9 pessoas se duas pessoas específicas não podem ficar juntas? Justifique pelo complementar.",
+                    "prompt": "Entre 9 pessoas, estão A e B. Quantos grupos de três têm uma das duas, mas não as duas juntas?",
                     "hints": [
-                      "Confira ordem, repetição e restrições antes de escolher uma contagem.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Comece pelos trios que têm A e não têm B.",
+                      "Quem entra com A? Escolha 2 pessoas entre as outras 7."
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "Total C(9,3)=84. Proibidos: as duas fixas e uma entre 7, total 7. Permitidos=77.",
-                      "rubric": [
-                        "Conta grupos sem ordem.",
-                        "Identifica exatamente os proibidos.",
-                        "Justifica ausência de dupla contagem."
+                      "value": 42,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 21,
+                          "feedback": "21 são os trios só com A. Falta contar os que têm só B."
+                        },
+                        {
+                          "value": 49,
+                          "feedback": "49 inclui os 7 trios com A e B juntas."
+                        },
+                        {
+                          "value": 77,
+                          "feedback": "77 inclui os 35 trios sem A e sem B."
+                        },
+                        {
+                          "value": 84,
+                          "feedback": "84 é o total de trios."
+                        },
+                        {
+                          "value": 35,
+                          "feedback": "35 são os trios sem A e sem B."
+                        }
                       ],
-                      "explanation": "Total C(9,3)=84. Proibidos: as duas fixas e uma entre 7, total 7. Permitidos=77."
+                      "explanation": "Com A e sem B, escolha 2 entre as outras 7 pessoas: 7 × 6 ÷ 2 = 21 trios. Com B e sem A são mais 21. Ao todo, 42."
                     },
                     "representationTools": "math-board"
                   }
@@ -2425,24 +2560,34 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Quantos grupos de três podem ser escolhidos entre 10 pessoas se duas pessoas específicas não podem ficar juntas? Justifique pelo complementar.",
+                    "prompt": "Entre 10 pessoas, A e B não podem ficar no mesmo grupo. Quantos grupos de três podem ser formados?",
                     "hints": [
-                      "Confira ordem, repetição e restrições antes de escolher uma contagem.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Conte todos os trios. Depois tire os que têm A e B juntas.",
+                      "Se A e B já estão no trio, quantas escolhas há para a terceira pessoa?"
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "Total C(10,3)=120. Proibidos: as duas fixas e uma entre 8, total 8. Permitidos=112.",
-                      "rubric": [
-                        "Conta grupos sem ordem.",
-                        "Identifica exatamente os proibidos.",
-                        "Justifica ausência de dupla contagem."
+                      "value": 112,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 120,
+                          "feedback": "120 é o total de trios. Alguns têm A e B juntas."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "8 são os trios com A e B juntas. A pergunta pede os permitidos."
+                        },
+                        {
+                          "value": 56,
+                          "feedback": "56 são os trios sem A e sem B. Uma das duas pode entrar sozinha."
+                        }
                       ],
-                      "explanation": "Total C(10,3)=120. Proibidos: as duas fixas e uma entre 8, total 8. Permitidos=112."
+                      "explanation": "Ao todo há 120 trios. Com A e B juntas, falta escolher a terceira pessoa entre 8: são 8 trios proibidos. Permitidos: 120 − 8 = 112."
                     },
                     "representationTools": "math-board"
                   }
@@ -2581,24 +2726,34 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dois dados justos são lançados. Um colega diz que as somas 2 a 12 têm a mesma chance. Refute calculando as chances de soma 2 e soma 7.",
+                    "prompt": "Dois dados justos são lançados. A chance de a soma dar 7 é quantas vezes a chance de a soma dar 2?",
                     "hints": [
-                      "Defina os resultados possíveis e confira se têm a mesma chance.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Marque no painel os pares que dão soma 2 e os que dão soma 7.",
+                      "Trocar os dados de lugar dá outro par: (1, 6) e (6, 1) são dois."
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "Há 36 pares ordenados equiprováveis. Soma 2 só tem (1,1): 1/36. Soma 7 tem seis pares: 6/36=1/6. As somas não são equiprováveis.",
-                      "rubric": [
-                        "Define pares ordenados.",
-                        "Conta os dois eventos.",
-                        "Distingue resultados elementares e somas."
+                      "value": 6,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 1,
+                          "feedback": "As somas não têm a mesma chance. Conte os pares que dão 2 e os que dão 7."
+                        },
+                        {
+                          "value": 3.5,
+                          "feedback": "3,5 compara os números 7 e 2. A pergunta compara as chances."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "Você contou (1, 6), (2, 5) e (3, 4). Os pares (6, 1), (5, 2) e (4, 3) também contam."
+                        }
                       ],
-                      "explanation": "Há 36 pares ordenados equiprováveis. Soma 2 só tem (1,1): 1/36. Soma 7 tem seis pares: 6/36=1/6. As somas não são equiprováveis."
+                      "explanation": "São 36 pares de mesma chance. A soma 2 só sai com (1, 1): 1/36. A soma 7 sai com seis pares: 6/36. É 6 vezes a chance da soma 2."
                     },
                     "representationTools": "math-board"
                   }
@@ -2893,24 +3048,34 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dois lados de um triângulo medem 5 e 7. Qual é a maior área possível? Justifique e diga quando ocorre.",
+                    "prompt": "Dois lados de um triângulo medem 5 e 7. Qual é a maior área que ele pode ter?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Deixe o lado 5 como base e gire o lado 7. Quando a altura é maior?",
+                      "Com a maior altura, calcule base vezes altura dividido por 2."
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "A=5·7·senθ/2≤35/2. O máximo é 17,5, quando o ângulo entre os lados é 90°.",
-                      "rubric": [
-                        "Usa o ângulo entre os lados.",
-                        "Demonstra um limite superior.",
-                        "Exibe a configuração que atinge o limite."
+                      "value": 17.5,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 35,
+                          "feedback": "35 é a área de um retângulo de 5 por 7. O triângulo tem metade."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "12 é a soma dos lados."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 é metade de 5 + 7. A área multiplica base e altura."
+                        }
                       ],
-                      "explanation": "A=5·7·senθ/2≤35/2. O máximo é 17,5, quando o ângulo entre os lados é 90°."
+                      "explanation": "Com base 5, a altura é no máximo 7, e isso acontece quando o ângulo entre os lados é de 90°. A maior área é 5 × 7 ÷ 2 = 17,5."
                     },
                     "representationTools": "math-board"
                   }
@@ -3361,24 +3526,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Nos racionais, f(x+y)=f(x)+f(y) e f(1)=3. Determine f(p/q), com p inteiro e q inteiro positivo, e justifique.",
+                    "prompt": "Para racionais, f(x + y) = f(x) + f(y) e f(1) = 3. Quanto vale f(2/5)?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Some f(1/5) cinco vezes. Que valor de f aparece?",
+                      "Depois de achar f(1/5), escreva 2/5 como 1/5 + 1/5."
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "Aditividade dá f(0)=0 e f(−x)=−f(x). Como q·f(1/q)=f(1)=3, f(1/q)=3/q; somando ou usando sinal, f(p/q)=3p/q.",
-                      "rubric": [
-                        "Usa aditividade e domínio.",
-                        "Trata frações por soma q vezes.",
-                        "Inclui zero e negativos ou explica sua extensão."
+                      "value": 1.2,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "6 é f(2). Falta repartir em 5 partes iguais."
+                        },
+                        {
+                          "value": 7.5,
+                          "feedback": "7,5 é f(5/2). A fração ficou invertida."
+                        },
+                        {
+                          "value": 0.6,
+                          "feedback": "3/5 é f(1/5). f(2/5) é a soma de duas partes dessas."
+                        },
+                        {
+                          "value": 0.4,
+                          "feedback": "2/5 é a entrada. Falta usar f(1) = 3."
+                        }
                       ],
-                      "explanation": "Aditividade dá f(0)=0 e f(−x)=−f(x). Como q·f(1/q)=f(1)=3, f(1/q)=3/q; somando ou usando sinal, f(p/q)=3p/q."
+                      "explanation": "Cinco parcelas f(1/5) somam f(1) = 3, então f(1/5) = 3/5. Duas delas dão f(2/5) = 6/5. Do mesmo jeito, f(p/q) = 3p/q. Para p negativo, use f(−x) = −f(x)."
                     },
                     "representationTools": "math-board"
                   }
@@ -3829,24 +4008,35 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "As medidas são 3, 5 e 10. Acrescenta-se 103. Qual medida de centro, média ou mediana, muda mais? Mostre os cálculos e explique.",
+                    "prompt": "As medidas são 3, 5 e 10. Entra mais uma: 103. O que muda mais, a média ou a mediana?",
                     "hints": [
-                      "Leia categorias, unidade e escala antes de comparar números.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Calcule a média das três medidas e depois a das quatro.",
+                      "A mediana de quatro medidas é a média das duas do meio."
                     ],
-                    "kind": "justification",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "choices": [
+                        {
+                          "id": "o1",
+                          "label": "A média"
+                        },
+                        {
+                          "id": "o2",
+                          "label": "A mediana"
+                        },
+                        {
+                          "id": "o3",
+                          "label": "As duas mudam igual"
+                        }
+                      ]
                     },
                     "solution": {
-                      "sampleResponse": "Média inicial=6.0; final=30.25. Mediana inicial=5; final=7.5. A média muda 24,25; a mediana muda 2,5. O valor extremo pesa mais na média.",
-                      "rubric": [
-                        "Calcula os centros antes e depois.",
-                        "Compara mudanças absolutas.",
-                        "Relaciona o efeito ao valor extremo."
-                      ],
-                      "explanation": "Média inicial=6.0; final=30.25. Mediana inicial=5; final=7.5. A média muda 24,25; a mediana muda 2,5. O valor extremo pesa mais na média."
+                      "answerId": "o1",
+                      "explanation": "A média era 6 e foi para 30,25: subiu 24,25. A mediana era 5 e foi para 7,5: subiu 2,5.",
+                      "feedbackByChoiceId": {
+                        "o2": "A mediana vai de 5 para 7,5. Calcule também quanto a média sobe.",
+                        "o3": "A mediana sobe 2,5. Calcule também quanto a média sobe."
+                      }
                     },
                     "representationTools": "math-board"
                   }
@@ -3985,24 +4175,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "As medidas são 4, 6 e 11. Acrescenta-se 104. Qual medida de centro, média ou mediana, muda mais? Mostre os cálculos e explique.",
+                    "prompt": "As medidas são 4, 6 e 11. Entra mais uma: 104. Quanto a média sobe?",
                     "hints": [
-                      "Leia categorias, unidade e escala antes de comparar números.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Calcule a média antes: some as três medidas e divida por 3.",
+                      "Agora some as quatro, divida por 4 e compare as duas médias."
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "Média inicial=7.0; final=31.25. Mediana inicial=6; final=8.5. A média muda 24,25; a mediana muda 2,5. O valor extremo pesa mais na média.",
-                      "rubric": [
-                        "Calcula os centros antes e depois.",
-                        "Compara mudanças absolutas.",
-                        "Relaciona o efeito ao valor extremo."
+                      "value": 24.25,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 31.25,
+                          "feedback": "31,25 é a média nova. Falta ver quanto ela subiu."
+                        },
+                        {
+                          "value": 26,
+                          "feedback": "Você dividiu só o 104 por 4. Compare a média nova com a antiga."
+                        },
+                        {
+                          "value": 2.5,
+                          "feedback": "2,5 é quanto a mediana sobe. A pergunta pede a média."
+                        },
+                        {
+                          "value": 24,
+                          "feedback": "Faltou a parte decimal. 125 ÷ 4 não é inteiro."
+                        }
                       ],
-                      "explanation": "Média inicial=7.0; final=31.25. Mediana inicial=6; final=8.5. A média muda 24,25; a mediana muda 2,5. O valor extremo pesa mais na média."
+                      "explanation": "A média era (4 + 6 + 11) ÷ 3 = 7. Ficou (4 + 6 + 11 + 104) ÷ 4 = 31,25. Subiu 31,25 − 7 = 24,25."
                     },
                     "representationTools": "math-board"
                   }
@@ -4141,24 +4345,34 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "As medidas são 5, 7 e 12. Acrescenta-se 105. Qual medida de centro, média ou mediana, muda mais? Mostre os cálculos e explique.",
+                    "prompt": "As medidas são 5, 7 e 12. Entra mais uma: 105. Qual é a mediana nova?",
                     "hints": [
-                      "Leia categorias, unidade e escala antes de comparar números.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Ponha as quatro medidas em ordem. Quais ficam no meio?",
+                      "Some as duas do meio e divida por 2."
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "Média inicial=8.0; final=32.25. Mediana inicial=7; final=9.5. A média muda 24,25; a mediana muda 2,5. O valor extremo pesa mais na média.",
-                      "rubric": [
-                        "Calcula os centros antes e depois.",
-                        "Compara mudanças absolutas.",
-                        "Relaciona o efeito ao valor extremo."
+                      "value": 9.5,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 7,
+                          "feedback": "7 era a mediana das três. Agora são quatro medidas, e duas ficam no meio."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "Com quatro medidas, duas ficam no meio: 7 e 12."
+                        },
+                        {
+                          "value": 32.25,
+                          "feedback": "32,25 é a média nova. A pergunta pede a mediana."
+                        }
                       ],
-                      "explanation": "Média inicial=8.0; final=32.25. Mediana inicial=7; final=9.5. A média muda 24,25; a mediana muda 2,5. O valor extremo pesa mais na média."
+                      "explanation": "Em ordem: 5, 7, 12 e 105. As duas do meio são 7 e 12, e a média delas é 19 ÷ 2 = 9,5."
                     },
                     "representationTools": "math-board"
                   }
@@ -4297,24 +4511,34 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "As medidas são 6, 8 e 13. Acrescenta-se 106. Qual medida de centro, média ou mediana, muda mais? Mostre os cálculos e explique.",
+                    "prompt": "As medidas são 6, 8 e 13. Entra mais uma: 106. Quanto a mediana sobe?",
                     "hints": [
-                      "Leia categorias, unidade e escala antes de comparar números.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Qual era a mediana das três medidas?",
+                      "Ache a mediana das quatro e compare com a antiga."
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "Média inicial=9.0; final=33.25. Mediana inicial=8; final=10.5. A média muda 24,25; a mediana muda 2,5. O valor extremo pesa mais na média.",
-                      "rubric": [
-                        "Calcula os centros antes e depois.",
-                        "Compara mudanças absolutas.",
-                        "Relaciona o efeito ao valor extremo."
+                      "value": 2.5,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 10.5,
+                          "feedback": "10,5 é a mediana nova. Falta ver quanto ela subiu."
+                        },
+                        {
+                          "value": 24.25,
+                          "feedback": "24,25 é quanto a média sobe. A pergunta pede a mediana."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "5 é a distância de 8 a 13. A mediana nova fica no meio deles."
+                        }
                       ],
-                      "explanation": "Média inicial=9.0; final=33.25. Mediana inicial=8; final=10.5. A média muda 24,25; a mediana muda 2,5. O valor extremo pesa mais na média."
+                      "explanation": "A mediana era 8. Com 6, 8, 13 e 106, as duas do meio são 8 e 13, e a mediana fica 10,5. Subiu 2,5."
                     },
                     "representationTools": "math-board"
                   }
@@ -4453,24 +4677,35 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O sistema x+y=4 e 2x+2y=8 tem uma única solução real? E x+y=4 junto de 2x+2y=9? Justifique.",
+                    "prompt": "Quantas soluções reais tem o sistema x + y = 4 e 2x + 2y = 8?",
                     "hints": [
-                      "Confira o mesmo par de valores nas duas condições.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Divida a segunda equação por 2 e compare com a primeira.",
+                      "Teste x = 1 e x = 2. Quanto vale y em cada caso?"
                     ],
-                    "kind": "justification",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "choices": [
+                        {
+                          "id": "o1",
+                          "label": "Nenhuma"
+                        },
+                        {
+                          "id": "o2",
+                          "label": "Uma só"
+                        },
+                        {
+                          "id": "o3",
+                          "label": "Infinitas"
+                        }
+                      ]
                     },
                     "solution": {
-                      "sampleResponse": "O primeiro descreve duas vezes a mesma reta e tem infinitas soluções reais. No segundo, dobrar a primeira condição dá soma 8, incompatível com 9: não há solução.",
-                      "rubric": [
-                        "Reconhece equações dependentes.",
-                        "Justifica a contradição do segundo.",
-                        "Especifica o domínio real."
-                      ],
-                      "explanation": "O primeiro descreve duas vezes a mesma reta e tem infinitas soluções reais. No segundo, dobrar a primeira condição dá soma 8, incompatível com 9: não há solução."
+                      "answerId": "o3",
+                      "explanation": "A segunda equação é o dobro da primeira: as duas descrevem a mesma reta, com infinitos pontos. Com 2x + 2y = 9 não haveria solução, porque o dobro de 4 é 8, e não 9.",
+                      "feedbackByChoiceId": {
+                        "o1": "x = 1 e y = 3 serve nas duas equações.",
+                        "o2": "x = 1 e y = 3 serve, e x = 2 e y = 2 também."
+                      }
                     },
                     "representationTools": "math-board"
                   }
@@ -4921,24 +5156,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A igualdade raiz de x²=x vale para todo número real x? Justifique e apresente a forma correta.",
+                    "prompt": "Quanto vale √((−3)²)?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Calcule primeiro o que está dentro da raiz.",
+                      "O símbolo √ nunca dá um número negativo."
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "Não: com x=−3, raiz de 9=3. A forma correta é raiz de x²=|x|, porque a raiz principal é não negativa.",
-                      "rubric": [
-                        "Apresenta contraexemplo negativo.",
-                        "Usa a raiz principal.",
-                        "Formula com módulo."
+                      "value": 3,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": -3,
+                          "feedback": "O símbolo √ indica sempre a raiz que não é negativa."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "9 é (−3)². Falta tirar a raiz."
+                        }
                       ],
-                      "explanation": "Não: com x=−3, raiz de 9=3. A forma correta é raiz de x²=|x|, porque a raiz principal é não negativa."
+                      "explanation": "(−3)² = 9 e √9 = 3. O resultado não voltou a −3. Por isso a forma certa é √(x²) = |x|, e não √(x²) = x."
                     },
                     "representationTools": "math-board"
                   }
@@ -5077,24 +5318,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Com 0, 3 e 4, forme todos os números de três algarismos sem repetição. Quantos existem? Explique por que não falta nenhum.",
+                    "prompt": "Com 0, 3 e 4, forme números de três algarismos sem repetir nenhum. Quantos existem?",
                     "hints": [
-                      "Relacione cada algarismo ao valor da posição que ocupa.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Escolha primeiro a centena. Quais dos três algarismos podem ficar nela?",
+                      "Fixe uma centena e troque as duas últimas posições. Depois repita com a outra centena."
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "Existem quatro: a primeira posição tem duas escolhas não nulas e a segunda tem duas escolhas; a última fica determinada.",
-                      "rubric": [
-                        "Exclui zero na centena.",
-                        "Organiza as duas primeiras escolhas.",
-                        "Justifica 2×2=4 e a ausência de repetição."
+                      "value": 4,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "6 conta também 034 e 043. Eles começam com 0, então têm só dois algarismos."
+                        },
+                        {
+                          "value": 2,
+                          "feedback": "2 é o total com uma centena só. A centena pode ser 3 ou 4."
+                        }
                       ],
-                      "explanation": "Existem quatro: a primeira posição tem duas escolhas não nulas e a segunda tem duas escolhas; a última fica determinada."
+                      "explanation": "A centena pode ser 3 ou 4: são 2 escolhas. Para a dezena sobram 2 algarismos, e a unidade fica com o último. São 2 × 2 = 4 números: 304, 340, 403 e 430."
                     },
                     "representationTools": "math-board"
                   }
@@ -5233,24 +5480,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Com 0, 4 e 5, forme todos os números de três algarismos sem repetição. Quantos existem? Explique por que não falta nenhum.",
+                    "prompt": "Com 0, 4 e 5, forme números de três algarismos. Os algarismos podem repetir. Quantos existem?",
                     "hints": [
-                      "Relacione cada algarismo ao valor da posição que ocupa.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Conte as escolhas de cada posição. O que não pode ficar na centena?",
+                      "Podendo repetir, quantos algarismos cabem na dezena? E na unidade?"
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "Existem quatro: a primeira posição tem duas escolhas não nulas e a segunda tem duas escolhas; a última fica determinada.",
-                      "rubric": [
-                        "Exclui zero na centena.",
-                        "Organiza as duas primeiras escolhas.",
-                        "Justifica 2×2=4 e a ausência de repetição."
+                      "value": 18,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 27,
+                          "feedback": "27 conta também os que começam com 0, como 045. Eles não têm três algarismos."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "4 é o total sem repetir. Aqui 444 e 405 valem, e 455 também."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "12 usa só 2 algarismos na dezena ou na unidade. O 0 também pode ficar nelas."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "8 deixa o 0 de fora. Ele pode ficar na dezena e na unidade."
+                        }
                       ],
-                      "explanation": "Existem quatro: a primeira posição tem duas escolhas não nulas e a segunda tem duas escolhas; a última fica determinada."
+                      "explanation": "A centena pode ser 4 ou 5: são 2 escolhas. A dezena e a unidade podem ser 0, 4 ou 5: são 3 escolhas em cada uma. São 2 × 3 × 3 = 18 números."
                     },
                     "representationTools": "math-board"
                   }
@@ -5389,24 +5650,34 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Com 0, 5 e 6, forme todos os números de três algarismos sem repetição. Quantos existem? Explique por que não falta nenhum.",
+                    "prompt": "Com 0, 5 e 6, forme números pares de três algarismos sem repetir nenhum. Quantos existem?",
                     "hints": [
-                      "Relacione cada algarismo ao valor da posição que ocupa.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "O que a unidade precisa ter para o número ser par?",
+                      "Separe em dois grupos: os que terminam em 0 e os que terminam em 6."
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "Existem quatro: a primeira posição tem duas escolhas não nulas e a segunda tem duas escolhas; a última fica determinada.",
-                      "rubric": [
-                        "Exclui zero na centena.",
-                        "Organiza as duas primeiras escolhas.",
-                        "Justifica 2×2=4 e a ausência de repetição."
+                      "value": 3,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 4,
+                          "feedback": "4 conta também o 605, que é ímpar."
+                        },
+                        {
+                          "value": 2,
+                          "feedback": "2 é o total dos que terminam em 0. Os que terminam em 6 também são pares."
+                        },
+                        {
+                          "value": 1,
+                          "feedback": "1 é o total dos que terminam em 6. Os que terminam em 0 também são pares."
+                        }
                       ],
-                      "explanation": "Existem quatro: a primeira posição tem duas escolhas não nulas e a segunda tem duas escolhas; a última fica determinada."
+                      "explanation": "O número é par quando termina em 0 ou em 6. Terminando em 0, há 560 e 650. Terminando em 6, a centena não pode ser 0, então só há 506. São 3 números."
                     },
                     "representationTools": "math-board"
                   }

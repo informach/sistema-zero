@@ -1478,7 +1478,16 @@
                     "solution": {
                       "value": 0.2,
                       "tolerance": 1e-9,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 0.25,
+                          "feedback": "Você multiplicou 3/6 por 3/6, como se a primeira peça voltasse. Ela não volta: quantas peças A sobram?"
+                        },
+                        {
+                          "value": 0.5,
+                          "feedback": "Essa é a chance de a primeira peça ser A. Falta a segunda."
+                        }
+                      ],
                       "explanation": "Primeira A: 3/6. Segunda A, após A: 2/5. Multiplique."
                     },
                     "representationTools": "math-board"
@@ -1618,7 +1627,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma urna tem 4 peças A e 4 peças B. Retiram-se duas sem reposição. Qual é a chance de ambas serem A?",
+                    "prompt": "Uma urna tem 4 peças A e 4 peças B. Retiram-se duas sem reposição. Qual é a chance de ambas serem A? Use uma fração exata.",
                     "hints": [
                       "Defina os resultados possíveis e confira se têm a mesma chance.",
                       "Procure a relação que permanece ou organize os casos."
@@ -1631,7 +1640,32 @@
                     "solution": {
                       "value": 0.21428571428571427,
                       "tolerance": 1e-9,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 0.25,
+                          "feedback": "Você multiplicou 4/8 por 4/8, como se a primeira peça voltasse. Ela não volta: quantas peças A sobram?"
+                        },
+                        {
+                          "value": 0.5,
+                          "feedback": "Essa é a chance de a primeira peça ser A. Falta a segunda."
+                        },
+                        {
+                          "value": 0.2143,
+                          "feedback": "O valor está certo, só que arredondado. Escreva em fração."
+                        },
+                        {
+                          "value": 0.214,
+                          "feedback": "O valor está certo, só que arredondado. Escreva em fração."
+                        },
+                        {
+                          "value": 0.21,
+                          "feedback": "O valor está certo, só que arredondado. Escreva em fração."
+                        },
+                        {
+                          "value": 0.2142,
+                          "feedback": "O valor está certo, só que arredondado. Escreva em fração."
+                        }
+                      ],
                       "explanation": "Primeira A: 4/8. Segunda A, após A: 3/7. Multiplique."
                     },
                     "representationTools": "math-board"
@@ -1771,7 +1805,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma urna tem 5 peças A e 5 peças B. Retiram-se duas sem reposição. Qual é a chance de ambas serem A?",
+                    "prompt": "Uma urna tem 5 peças A e 5 peças B. Retiram-se duas sem reposição. Qual é a chance de ambas serem A? Use uma fração exata.",
                     "hints": [
                       "Defina os resultados possíveis e confira se têm a mesma chance.",
                       "Procure a relação que permanece ou organize os casos."
@@ -1784,7 +1818,28 @@
                     "solution": {
                       "value": 0.2222222222222222,
                       "tolerance": 1e-9,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 0.25,
+                          "feedback": "Você multiplicou 5/10 por 5/10, como se a primeira peça voltasse. Ela não volta: quantas peças A sobram?"
+                        },
+                        {
+                          "value": 0.5,
+                          "feedback": "Essa é a chance de a primeira peça ser A. Falta a segunda."
+                        },
+                        {
+                          "value": 0.2222,
+                          "feedback": "O valor está certo, só que arredondado. Escreva em fração."
+                        },
+                        {
+                          "value": 0.222,
+                          "feedback": "O valor está certo, só que arredondado. Escreva em fração."
+                        },
+                        {
+                          "value": 0.22,
+                          "feedback": "O valor está certo, só que arredondado. Escreva em fração."
+                        }
+                      ],
                       "explanation": "Primeira A: 5/10. Segunda A, após A: 4/9. Multiplique."
                     },
                     "representationTools": "math-board"
@@ -1924,7 +1979,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma urna tem 6 peças A e 6 peças B. Retiram-se duas sem reposição. Qual é a chance de ambas serem A?",
+                    "prompt": "Uma urna tem 6 peças A e 6 peças B. Retiram-se duas sem reposição. Qual é a chance de ambas serem A? Use uma fração exata.",
                     "hints": [
                       "Defina os resultados possíveis e confira se têm a mesma chance.",
                       "Procure a relação que permanece ou organize os casos."
@@ -1937,7 +1992,32 @@
                     "solution": {
                       "value": 0.22727272727272727,
                       "tolerance": 1e-9,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 0.25,
+                          "feedback": "Você multiplicou 6/12 por 6/12, como se a primeira peça voltasse. Ela não volta: quantas peças A sobram?"
+                        },
+                        {
+                          "value": 0.5,
+                          "feedback": "Essa é a chance de a primeira peça ser A. Falta a segunda."
+                        },
+                        {
+                          "value": 0.2273,
+                          "feedback": "O valor está certo, só que arredondado. Escreva em fração."
+                        },
+                        {
+                          "value": 0.227,
+                          "feedback": "O valor está certo, só que arredondado. Escreva em fração."
+                        },
+                        {
+                          "value": 0.23,
+                          "feedback": "O valor está certo, só que arredondado. Escreva em fração."
+                        },
+                        {
+                          "value": 0.22,
+                          "feedback": "O valor está certo, só que arredondado. Escreva em fração."
+                        }
+                      ],
                       "explanation": "Primeira A: 6/12. Segunda A, após A: 5/11. Multiplique."
                     },
                     "representationTools": "math-board"

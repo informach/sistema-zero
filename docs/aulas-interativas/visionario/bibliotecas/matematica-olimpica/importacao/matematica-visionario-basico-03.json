@@ -1156,7 +1156,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um dado justo foi lançado e sabemos que saiu número par. Qual é a probabilidade de ter saído 6?",
+                    "prompt": "Um dado justo foi lançado e sabemos que saiu número par. Qual é a probabilidade de ter saído 6? Responda com uma fração.",
                     "hints": [
                       "Atualize o conjunto de possibilidades pela informação recebida.",
                       "Procure a relação que permanece ou organize os casos."
@@ -1169,7 +1169,20 @@
                     "solution": {
                       "value": 0.3333333333333333,
                       "tolerance": 1e-9,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 0.3333,
+                          "feedback": "O valor está certo, só que arredondado. Escreva em fração."
+                        },
+                        {
+                          "value": 0.333,
+                          "feedback": "O valor está certo, só que arredondado. Escreva em fração."
+                        },
+                        {
+                          "value": 0.33,
+                          "feedback": "O valor está certo, só que arredondado. Escreva em fração."
+                        }
+                      ],
                       "explanation": "O novo universo é {2,4,6}, três possibilidades equiprováveis."
                     },
                     "representationTools": "math-board"

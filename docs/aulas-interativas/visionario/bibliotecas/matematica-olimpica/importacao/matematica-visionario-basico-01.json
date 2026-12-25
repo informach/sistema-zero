@@ -6191,7 +6191,7 @@
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["decimal", "fraction"]
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
                       "value": 0.125,
@@ -6199,7 +6199,7 @@
                       "misreads": [
                         {
                           "value": 8,
-                          "feedback": "8 é o inverso: horizontal sobre vertical."
+                          "feedback": "Você inverteu: a rampa sobe 1 para 8 na horizontal. A tangente é a subida dividida pela distância horizontal."
                         }
                       ],
                       "explanation": "1/8 = 0,125."
@@ -6654,7 +6654,7 @@
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["decimal", "fraction"]
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
                       "value": 0.125,
@@ -6662,7 +6662,7 @@
                       "misreads": [
                         {
                           "value": 8,
-                          "feedback": "8 é o inverso: horizontal sobre vertical."
+                          "feedback": "Você inverteu: a rampa sobe 1 para 8 na horizontal. A tangente é a subida dividida pela distância horizontal."
                         }
                       ],
                       "explanation": "1/8 = 0,125."
@@ -7067,7 +7067,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Num triângulo retângulo, o cateto oposto a θ mede 8 e a hipotenusa mede 17. Quanto vale sen θ?",
+                    "prompt": "Num triângulo retângulo, o cateto oposto a θ mede 8 e a hipotenusa mede 17. Quanto vale sen θ? Responda com uma fração.",
                     "hints": [
                       "Identifique cateto oposto, adjacente e hipotenusa para o ângulo indicado.",
                       "Seno é oposto/hipotenusa; cosseno é adjacente/hipotenusa.",
@@ -7076,12 +7076,37 @@
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["decimal", "fraction"]
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
                       "value": 0.47058823529411764,
                       "tolerance": 0,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 8,
+                          "feedback": "8 é só o cateto oposto. O seno compara esse cateto com a hipotenusa: é uma divisão."
+                        },
+                        {
+                          "value": 2.125,
+                          "feedback": "Você inverteu a divisão. No seno, a hipotenusa fica embaixo."
+                        },
+                        {
+                          "value": 0.4706,
+                          "feedback": "O valor está certo, só que arredondado. Escreva em fração."
+                        },
+                        {
+                          "value": 0.471,
+                          "feedback": "O valor está certo, só que arredondado. Escreva em fração."
+                        },
+                        {
+                          "value": 0.47,
+                          "feedback": "O valor está certo, só que arredondado. Escreva em fração."
+                        },
+                        {
+                          "value": 0.4705,
+                          "feedback": "O valor está certo, só que arredondado. Escreva em fração."
+                        }
+                      ],
                       "explanation": "sen θ = 8/17."
                     },
                     "provenance": {
@@ -7112,7 +7137,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dois lados de um triângulo medem 5 e 8 e formam ângulo de 60°. Qual é o lado oposto a esse ângulo?",
+                    "prompt": "Dois lados de um triângulo medem 5 e 8 e formam um ângulo de 60°. Quanto mede o lado oposto a esse ângulo?",
                     "hints": [
                       "Quando o triângulo não é retângulo, use os dados de lados e ângulo entre eles.",
                       "A lei dos cossenos diz a² = b² + c² − 2bc cos A.",
@@ -7126,7 +7151,24 @@
                     "solution": {
                       "value": 7,
                       "tolerance": 0,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 49,
+                          "feedback": "49 é o quadrado do lado. Falta tirar a raiz."
+                        },
+                        {
+                          "value": 89,
+                          "feedback": "89 é 5² + 8². Como o ângulo não é reto, falta tirar 2 · 5 · 8 · cos 60°."
+                        },
+                        {
+                          "value": 9.43,
+                          "feedback": "Você usou o teorema de Pitágoras, que só vale com ângulo de 90°. Aqui falta tirar 2 · 5 · 8 · cos 60°."
+                        },
+                        {
+                          "value": 9.4,
+                          "feedback": "Você usou o teorema de Pitágoras, que só vale com ângulo de 90°. Aqui falta tirar 2 · 5 · 8 · cos 60°."
+                        }
+                      ],
                       "explanation": "a² = 25 + 64 − 80 × 1/2 = 49; a = 7."
                     },
                     "provenance": {
@@ -7157,7 +7199,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dois lados de um triângulo medem 9 e 14 cm e formam 30°. Qual é a área em cm²?",
+                    "prompt": "Dois lados de um triângulo medem 9 cm e 14 cm e formam um ângulo de 30°. Qual é a área em cm²?",
                     "hints": [
                       "A altura pode ser obtida com o seno do ângulo entre dois lados.",
                       "Use área = bc sen A/2.",
@@ -7166,12 +7208,21 @@
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["decimal", "fraction"]
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
                       "value": 31.5,
                       "tolerance": 0,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 63,
+                          "feedback": "Você fez 9 × 14 × sen 30° e esqueceu de dividir por 2."
+                        },
+                        {
+                          "value": 126,
+                          "feedback": "126 é 9 × 14, como se o ângulo fosse de 90° e a figura, um retângulo. A altura é 9 × sen 30°."
+                        }
+                      ],
                       "explanation": "9 × 14 × 1/2 ÷ 2 = 31,5."
                     },
                     "provenance": {
@@ -7229,7 +7280,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Num triângulo retângulo, o cateto oposto a θ mede 8 e a hipotenusa mede 17. Quanto vale sen θ?",
+                    "prompt": "Num triângulo retângulo, o cateto oposto a θ mede 8 e a hipotenusa mede 17. Quanto vale sen θ? Responda com uma fração.",
                     "hints": [
                       "Identifique cateto oposto, adjacente e hipotenusa para o ângulo indicado.",
                       "Seno é oposto/hipotenusa; cosseno é adjacente/hipotenusa.",
@@ -7238,12 +7289,37 @@
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["decimal", "fraction"]
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
                       "value": 0.47058823529411764,
                       "tolerance": 0,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 8,
+                          "feedback": "8 é só o cateto oposto. O seno compara esse cateto com a hipotenusa: é uma divisão."
+                        },
+                        {
+                          "value": 2.125,
+                          "feedback": "Você inverteu a divisão. No seno, a hipotenusa fica embaixo."
+                        },
+                        {
+                          "value": 0.4706,
+                          "feedback": "O valor está certo, só que arredondado. Escreva em fração."
+                        },
+                        {
+                          "value": 0.471,
+                          "feedback": "O valor está certo, só que arredondado. Escreva em fração."
+                        },
+                        {
+                          "value": 0.47,
+                          "feedback": "O valor está certo, só que arredondado. Escreva em fração."
+                        },
+                        {
+                          "value": 0.4705,
+                          "feedback": "O valor está certo, só que arredondado. Escreva em fração."
+                        }
+                      ],
                       "explanation": "sen θ = 8/17."
                     },
                     "provenance": {
@@ -7274,7 +7350,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dois lados de um triângulo medem 5 e 8 e formam ângulo de 60°. Qual é o lado oposto a esse ângulo?",
+                    "prompt": "Dois lados de um triângulo medem 5 e 8 e formam um ângulo de 60°. Quanto mede o lado oposto a esse ângulo?",
                     "hints": [
                       "Quando o triângulo não é retângulo, use os dados de lados e ângulo entre eles.",
                       "A lei dos cossenos diz a² = b² + c² − 2bc cos A.",
@@ -7288,7 +7364,24 @@
                     "solution": {
                       "value": 7,
                       "tolerance": 0,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 49,
+                          "feedback": "49 é o quadrado do lado. Falta tirar a raiz."
+                        },
+                        {
+                          "value": 89,
+                          "feedback": "89 é 5² + 8². Como o ângulo não é reto, falta tirar 2 · 5 · 8 · cos 60°."
+                        },
+                        {
+                          "value": 9.43,
+                          "feedback": "Você usou o teorema de Pitágoras, que só vale com ângulo de 90°. Aqui falta tirar 2 · 5 · 8 · cos 60°."
+                        },
+                        {
+                          "value": 9.4,
+                          "feedback": "Você usou o teorema de Pitágoras, que só vale com ângulo de 90°. Aqui falta tirar 2 · 5 · 8 · cos 60°."
+                        }
+                      ],
                       "explanation": "a² = 25 + 64 − 80 × 1/2 = 49; a = 7."
                     },
                     "provenance": {
@@ -7319,7 +7412,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dois lados de um triângulo medem 9 e 14 cm e formam 30°. Qual é a área em cm²?",
+                    "prompt": "Dois lados de um triângulo medem 9 cm e 14 cm e formam um ângulo de 30°. Qual é a área em cm²?",
                     "hints": [
                       "A altura pode ser obtida com o seno do ângulo entre dois lados.",
                       "Use área = bc sen A/2.",
@@ -7328,12 +7421,21 @@
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["decimal", "fraction"]
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
                       "value": 31.5,
                       "tolerance": 0,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 63,
+                          "feedback": "Você fez 9 × 14 × sen 30° e esqueceu de dividir por 2."
+                        },
+                        {
+                          "value": 126,
+                          "feedback": "126 é 9 × 14, como se o ângulo fosse de 90° e a figura, um retângulo. A altura é 9 × sen 30°."
+                        }
+                      ],
                       "explanation": "9 × 14 × 1/2 ÷ 2 = 31,5."
                     },
                     "provenance": {
@@ -11621,7 +11723,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Você distribui 4 peças em 3 caixas. Qual é a menor quantidade que alguma caixa certamente terá, ou mais?",
+                    "prompt": "4 peças vão para 3 caixas. Em qualquer distribuição, sempre há uma caixa com pelo menos quantas peças?",
                     "hints": [
                       "Represente as quantidades e identifique a pergunta.",
                       "Procure a relação que permanece ou organize os casos."
@@ -11774,7 +11876,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Você distribui 5 peças em 4 caixas. Qual é a menor quantidade que alguma caixa certamente terá, ou mais?",
+                    "prompt": "5 peças vão para 4 caixas. Em qualquer distribuição, sempre há uma caixa com pelo menos quantas peças?",
                     "hints": [
                       "Represente as quantidades e identifique a pergunta.",
                       "Procure a relação que permanece ou organize os casos."
@@ -11927,7 +12029,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Você distribui 6 peças em 5 caixas. Qual é a menor quantidade que alguma caixa certamente terá, ou mais?",
+                    "prompt": "6 peças vão para 5 caixas. Em qualquer distribuição, sempre há uma caixa com pelo menos quantas peças?",
                     "hints": [
                       "Represente as quantidades e identifique a pergunta.",
                       "Procure a relação que permanece ou organize os casos."
@@ -12080,7 +12182,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Você distribui 7 peças em 6 caixas. Qual é a menor quantidade que alguma caixa certamente terá, ou mais?",
+                    "prompt": "7 peças vão para 6 caixas. Em qualquer distribuição, sempre há uma caixa com pelo menos quantas peças?",
                     "hints": [
                       "Represente as quantidades e identifique a pergunta.",
                       "Procure a relação que permanece ou organize os casos."

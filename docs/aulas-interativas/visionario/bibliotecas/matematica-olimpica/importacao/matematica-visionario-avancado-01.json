@@ -3135,37 +3135,40 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Depois de resolver uma atividade da missão “Ler uma solução”, coloque em ordem os passos para conferir a resposta.",
+                    "prompt": "Ponha em ordem a solução de √(x + 2) = x.",
                     "hints": [
-                      "O que precisa vir primeiro, antes de fazer qualquer conta?",
-                      "A conferência termina olhando a resposta de novo.",
-                      "A ordem completa é: retomar a pergunta e a unidade esperada, depois refazer a relação usada na solução, depois recalcular e testar um caso simples, depois comparar com a primeira resposta e corrigir a etapa que diverge."
+                      "O que fazer para a raiz desaparecer?",
+                      "Elevar ao quadrado pode criar solução falsa. O que fazer com os candidatos?"
                     ],
                     "kind": "ordering",
                     "config": {
                       "steps": [
                         {
-                          "id": "solve",
-                          "label": "Recalcular e testar um caso simples"
+                          "id": "p4",
+                          "label": "Achar os candidatos: x = 2 e x = −1"
                         },
                         {
-                          "id": "verify",
-                          "label": "Comparar com a primeira resposta e corrigir a etapa que diverge"
+                          "id": "p3",
+                          "label": "Fatorar: (x − 2)(x + 1) = 0"
                         },
                         {
-                          "id": "understand",
-                          "label": "Retomar a pergunta e a unidade esperada"
+                          "id": "p5",
+                          "label": "Testar na equação do começo: só x = 2 serve"
                         },
                         {
-                          "id": "represent",
-                          "label": "Refazer a relação usada na solução"
+                          "id": "p1",
+                          "label": "Elevar os dois lados ao quadrado: x + 2 = x²"
+                        },
+                        {
+                          "id": "p2",
+                          "label": "Passar tudo para um lado: x² − x − 2 = 0"
                         }
                       ]
                     },
                     "solution": {
                       "mode": "exact",
-                      "order": ["understand", "represent", "solve", "verify"],
-                      "explanation": "Conferir é voltar à pergunta, refazer o caminho e ver se a resposta combina com o que foi pedido."
+                      "order": ["p1", "p2", "p3", "p4", "p5"],
+                      "explanation": "Elevar ao quadrado leva a x = 2 e x = −1. Na equação do começo, √4 = 2 confere, mas √1 = 1 não é −1. Só x = 2 é solução."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -3733,37 +3736,40 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Depois de resolver uma atividade da missão “Ler uma solução”, coloque em ordem os passos para conferir a resposta.",
+                    "prompt": "Ponha em ordem a solução de √(x + 2) = x.",
                     "hints": [
-                      "O que precisa vir primeiro, antes de fazer qualquer conta?",
-                      "A conferência termina olhando a resposta de novo.",
-                      "A ordem completa é: retomar a pergunta e a unidade esperada, depois refazer a relação usada na solução, depois recalcular e testar um caso simples, depois comparar com a primeira resposta e corrigir a etapa que diverge."
+                      "O que fazer para a raiz desaparecer?",
+                      "Elevar ao quadrado pode criar solução falsa. O que fazer com os candidatos?"
                     ],
                     "kind": "ordering",
                     "config": {
                       "steps": [
                         {
-                          "id": "solve",
-                          "label": "Recalcular e testar um caso simples"
+                          "id": "p4",
+                          "label": "Achar os candidatos: x = 2 e x = −1"
                         },
                         {
-                          "id": "verify",
-                          "label": "Comparar com a primeira resposta e corrigir a etapa que diverge"
+                          "id": "p3",
+                          "label": "Fatorar: (x − 2)(x + 1) = 0"
                         },
                         {
-                          "id": "understand",
-                          "label": "Retomar a pergunta e a unidade esperada"
+                          "id": "p5",
+                          "label": "Testar na equação do começo: só x = 2 serve"
                         },
                         {
-                          "id": "represent",
-                          "label": "Refazer a relação usada na solução"
+                          "id": "p1",
+                          "label": "Elevar os dois lados ao quadrado: x + 2 = x²"
+                        },
+                        {
+                          "id": "p2",
+                          "label": "Passar tudo para um lado: x² − x − 2 = 0"
                         }
                       ]
                     },
                     "solution": {
                       "mode": "exact",
-                      "order": ["understand", "represent", "solve", "verify"],
-                      "explanation": "Conferir é voltar à pergunta, refazer o caminho e ver se a resposta combina com o que foi pedido."
+                      "order": ["p1", "p2", "p3", "p4", "p5"],
+                      "explanation": "Elevar ao quadrado leva a x = 2 e x = −1. Na equação do começo, √4 = 2 confere, mas √1 = 1 não é −1. Só x = 2 é solução."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -4488,37 +4494,36 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Depois de resolver uma atividade da missão “Repetições e arrumações”, coloque em ordem os passos para conferir a resposta.",
+                    "prompt": "Quantas ordens diferentes têm as letras de ARARA? Ponha em ordem os passos da conta.",
                     "hints": [
-                      "O que precisa vir primeiro, antes de fazer qualquer conta?",
-                      "A conferência termina olhando a resposta de novo.",
-                      "A ordem completa é: retomar a pergunta e a unidade esperada, depois refazer a relação usada na solução, depois recalcular e testar um caso simples, depois comparar com a primeira resposta e corrigir a etapa que diverge."
+                      "Que números você precisa conhecer antes de usar o fatorial?",
+                      "Olhe o resultado de cada conta. Qual passo usa esse resultado?"
                     ],
                     "kind": "ordering",
                     "config": {
                       "steps": [
                         {
-                          "id": "solve",
-                          "label": "Recalcular e testar um caso simples"
+                          "id": "p4",
+                          "label": "Dividir por 2!, porque trocar os R não muda a palavra: 20 ÷ 2 = 10"
                         },
                         {
-                          "id": "verify",
-                          "label": "Comparar com a primeira resposta e corrigir a etapa que diverge"
+                          "id": "p3",
+                          "label": "Dividir por 3!, porque trocar os A não muda a palavra: 120 ÷ 6 = 20"
                         },
                         {
-                          "id": "understand",
-                          "label": "Retomar a pergunta e a unidade esperada"
+                          "id": "p1",
+                          "label": "Contar as letras: 3 A e 2 R, 5 ao todo"
                         },
                         {
-                          "id": "represent",
-                          "label": "Refazer a relação usada na solução"
+                          "id": "p2",
+                          "label": "Contar como se todas fossem diferentes: 5! = 120"
                         }
                       ]
                     },
                     "solution": {
                       "mode": "exact",
-                      "order": ["understand", "represent", "solve", "verify"],
-                      "explanation": "Conferir é voltar à pergunta, refazer o caminho e ver se a resposta combina com o que foi pedido."
+                      "order": ["p1", "p2", "p3", "p4"],
+                      "explanation": "São 5 letras: 5! = 120 ordens se todas fossem diferentes. Trocar os 3 A entre si não muda a palavra, e trocar os 2 R também não: 120 ÷ 6 ÷ 2 = 10."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -5059,37 +5064,36 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Depois de resolver uma atividade da missão “Repetições e arrumações”, coloque em ordem os passos para conferir a resposta.",
+                    "prompt": "Quantas ordens diferentes têm as letras de ARARA? Ponha em ordem os passos da conta.",
                     "hints": [
-                      "O que precisa vir primeiro, antes de fazer qualquer conta?",
-                      "A conferência termina olhando a resposta de novo.",
-                      "A ordem completa é: retomar a pergunta e a unidade esperada, depois refazer a relação usada na solução, depois recalcular e testar um caso simples, depois comparar com a primeira resposta e corrigir a etapa que diverge."
+                      "Que números você precisa conhecer antes de usar o fatorial?",
+                      "Olhe o resultado de cada conta. Qual passo usa esse resultado?"
                     ],
                     "kind": "ordering",
                     "config": {
                       "steps": [
                         {
-                          "id": "solve",
-                          "label": "Recalcular e testar um caso simples"
+                          "id": "p4",
+                          "label": "Dividir por 2!, porque trocar os R não muda a palavra: 20 ÷ 2 = 10"
                         },
                         {
-                          "id": "verify",
-                          "label": "Comparar com a primeira resposta e corrigir a etapa que diverge"
+                          "id": "p3",
+                          "label": "Dividir por 3!, porque trocar os A não muda a palavra: 120 ÷ 6 = 20"
                         },
                         {
-                          "id": "understand",
-                          "label": "Retomar a pergunta e a unidade esperada"
+                          "id": "p1",
+                          "label": "Contar as letras: 3 A e 2 R, 5 ao todo"
                         },
                         {
-                          "id": "represent",
-                          "label": "Refazer a relação usada na solução"
+                          "id": "p2",
+                          "label": "Contar como se todas fossem diferentes: 5! = 120"
                         }
                       ]
                     },
                     "solution": {
                       "mode": "exact",
-                      "order": ["understand", "represent", "solve", "verify"],
-                      "explanation": "Conferir é voltar à pergunta, refazer o caminho e ver se a resposta combina com o que foi pedido."
+                      "order": ["p1", "p2", "p3", "p4"],
+                      "explanation": "São 5 letras: 5! = 120 ordens se todas fossem diferentes. Trocar os 3 A entre si não muda a palavra, e trocar os 2 R também não: 120 ÷ 6 ÷ 2 = 10."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -5826,37 +5830,40 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Depois de resolver uma atividade da missão “Dígitos e representações”, coloque em ordem os passos para conferir a resposta.",
+                    "prompt": "Ponha em ordem os passos para escrever 13 na base 2.",
                     "hints": [
-                      "O que precisa vir primeiro, antes de fazer qualquer conta?",
-                      "A conferência termina olhando a resposta de novo.",
-                      "A ordem completa é: retomar a pergunta e a unidade esperada, depois refazer a relação usada na solução, depois recalcular e testar um caso simples, depois comparar com a primeira resposta e corrigir a etapa que diverge."
+                      "Qual conta usa o próprio 13?",
+                      "Cada divisão usa o quociente da anterior. Quando o quociente chega a 0, o que falta fazer?"
                     ],
                     "kind": "ordering",
                     "config": {
                       "steps": [
                         {
-                          "id": "solve",
-                          "label": "Recalcular e testar um caso simples"
+                          "id": "p3",
+                          "label": "3 ÷ 2 dá quociente 1 e resto 1"
                         },
                         {
-                          "id": "verify",
-                          "label": "Comparar com a primeira resposta e corrigir a etapa que diverge"
+                          "id": "p5",
+                          "label": "Ler os restos do último para o primeiro: 1101"
                         },
                         {
-                          "id": "understand",
-                          "label": "Retomar a pergunta e a unidade esperada"
+                          "id": "p4",
+                          "label": "1 ÷ 2 dá quociente 0 e resto 1"
                         },
                         {
-                          "id": "represent",
-                          "label": "Refazer a relação usada na solução"
+                          "id": "p1",
+                          "label": "13 ÷ 2 dá quociente 6 e resto 1"
+                        },
+                        {
+                          "id": "p2",
+                          "label": "6 ÷ 2 dá quociente 3 e resto 0"
                         }
                       ]
                     },
                     "solution": {
                       "mode": "exact",
-                      "order": ["understand", "represent", "solve", "verify"],
-                      "explanation": "Conferir é voltar à pergunta, refazer o caminho e ver se a resposta combina com o que foi pedido."
+                      "order": ["p1", "p2", "p3", "p4", "p5"],
+                      "explanation": "Cada divisão por 2 separa um algarismo, começando pelo das unidades. Por isso os restos são lidos do último para o primeiro: 13 = 1101 na base 2. Conferindo: 8 + 4 + 0 + 1 = 13."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -6397,37 +6404,40 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Depois de resolver uma atividade da missão “Dígitos e representações”, coloque em ordem os passos para conferir a resposta.",
+                    "prompt": "Ponha em ordem os passos para escrever 13 na base 2.",
                     "hints": [
-                      "O que precisa vir primeiro, antes de fazer qualquer conta?",
-                      "A conferência termina olhando a resposta de novo.",
-                      "A ordem completa é: retomar a pergunta e a unidade esperada, depois refazer a relação usada na solução, depois recalcular e testar um caso simples, depois comparar com a primeira resposta e corrigir a etapa que diverge."
+                      "Qual conta usa o próprio 13?",
+                      "Cada divisão usa o quociente da anterior. Quando o quociente chega a 0, o que falta fazer?"
                     ],
                     "kind": "ordering",
                     "config": {
                       "steps": [
                         {
-                          "id": "solve",
-                          "label": "Recalcular e testar um caso simples"
+                          "id": "p3",
+                          "label": "3 ÷ 2 dá quociente 1 e resto 1"
                         },
                         {
-                          "id": "verify",
-                          "label": "Comparar com a primeira resposta e corrigir a etapa que diverge"
+                          "id": "p5",
+                          "label": "Ler os restos do último para o primeiro: 1101"
                         },
                         {
-                          "id": "understand",
-                          "label": "Retomar a pergunta e a unidade esperada"
+                          "id": "p4",
+                          "label": "1 ÷ 2 dá quociente 0 e resto 1"
                         },
                         {
-                          "id": "represent",
-                          "label": "Refazer a relação usada na solução"
+                          "id": "p1",
+                          "label": "13 ÷ 2 dá quociente 6 e resto 1"
+                        },
+                        {
+                          "id": "p2",
+                          "label": "6 ÷ 2 dá quociente 3 e resto 0"
                         }
                       ]
                     },
                     "solution": {
                       "mode": "exact",
-                      "order": ["understand", "represent", "solve", "verify"],
-                      "explanation": "Conferir é voltar à pergunta, refazer o caminho e ver se a resposta combina com o que foi pedido."
+                      "order": ["p1", "p2", "p3", "p4", "p5"],
+                      "explanation": "Cada divisão por 2 separa um algarismo, começando pelo das unidades. Por isso os restos são lidos do último para o primeiro: 13 = 1101 na base 2. Conferindo: 8 + 4 + 0 + 1 = 13."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -7164,37 +7174,40 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na missão “Funções para modelar”, coloque em ordem os passos para resolver uma atividade por dois caminhos e comparar.",
+                    "prompt": "Uma loja vende 50 − x peças por dia quando o preço é x reais. Ponha em ordem os passos para achar a maior receita.",
                     "hints": [
-                      "O que precisa vir primeiro, antes de fazer qualquer conta?",
-                      "A escolha vem só depois de comparar.",
-                      "A ordem completa é: descrever duas estratégias possíveis, depois executar as duas com os mesmos dados, depois comparar etapas e resultados, depois escolher uma conclusão e justificar a escolha."
+                      "Como se calcula a receita a partir do preço e da quantidade?",
+                      "O maior valor da parábola fica no meio dos dois zeros. Eles precisam vir antes."
                     ],
                     "kind": "ordering",
                     "config": {
                       "steps": [
                         {
-                          "id": "verify",
-                          "label": "Escolher uma conclusão e justificar a escolha"
+                          "id": "p4",
+                          "label": "O maior valor fica no meio: x = 25"
                         },
                         {
-                          "id": "understand",
-                          "label": "Descrever duas estratégias possíveis"
+                          "id": "p1",
+                          "label": "Receita = preço × quantidade"
                         },
                         {
-                          "id": "represent",
-                          "label": "Executar as duas com os mesmos dados"
+                          "id": "p5",
+                          "label": "R(25) = 25 × 25 = 625 reais"
                         },
                         {
-                          "id": "solve",
-                          "label": "Comparar etapas e resultados"
+                          "id": "p3",
+                          "label": "A receita é zero em x = 0 e em x = 50"
+                        },
+                        {
+                          "id": "p2",
+                          "label": "R(x) = x(50 − x)"
                         }
                       ]
                     },
                     "solution": {
                       "mode": "exact",
-                      "order": ["understand", "represent", "solve", "verify"],
-                      "explanation": "Comparar dois caminhos com os mesmos dados mostra se a conclusão é firme."
+                      "order": ["p1", "p2", "p3", "p4", "p5"],
+                      "explanation": "A receita é x(50 − x). Ela vale zero em 0 e em 50, então o maior valor fica no meio, em x = 25: 25 × 25 = 625 reais."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -7735,37 +7748,40 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na missão “Funções para modelar”, coloque em ordem os passos para resolver uma atividade por dois caminhos e comparar.",
+                    "prompt": "Uma loja vende 50 − x peças por dia quando o preço é x reais. Ponha em ordem os passos para achar a maior receita.",
                     "hints": [
-                      "O que precisa vir primeiro, antes de fazer qualquer conta?",
-                      "A escolha vem só depois de comparar.",
-                      "A ordem completa é: descrever duas estratégias possíveis, depois executar as duas com os mesmos dados, depois comparar etapas e resultados, depois escolher uma conclusão e justificar a escolha."
+                      "Como se calcula a receita a partir do preço e da quantidade?",
+                      "O maior valor da parábola fica no meio dos dois zeros. Eles precisam vir antes."
                     ],
                     "kind": "ordering",
                     "config": {
                       "steps": [
                         {
-                          "id": "verify",
-                          "label": "Escolher uma conclusão e justificar a escolha"
+                          "id": "p4",
+                          "label": "O maior valor fica no meio: x = 25"
                         },
                         {
-                          "id": "understand",
-                          "label": "Descrever duas estratégias possíveis"
+                          "id": "p1",
+                          "label": "Receita = preço × quantidade"
                         },
                         {
-                          "id": "represent",
-                          "label": "Executar as duas com os mesmos dados"
+                          "id": "p5",
+                          "label": "R(25) = 25 × 25 = 625 reais"
                         },
                         {
-                          "id": "solve",
-                          "label": "Comparar etapas e resultados"
+                          "id": "p3",
+                          "label": "A receita é zero em x = 0 e em x = 50"
+                        },
+                        {
+                          "id": "p2",
+                          "label": "R(x) = x(50 − x)"
                         }
                       ]
                     },
                     "solution": {
                       "mode": "exact",
-                      "order": ["understand", "represent", "solve", "verify"],
-                      "explanation": "Comparar dois caminhos com os mesmos dados mostra se a conclusão é firme."
+                      "order": ["p1", "p2", "p3", "p4", "p5"],
+                      "explanation": "A receita é x(50 − x). Ela vale zero em 0 e em 50, então o maior valor fica no meio, em x = 25: 25 × 25 = 625 reais."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -8343,7 +8359,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Para mostrar que as diagonais de um retângulo são iguais, o argumento certo compara os triângulos formados por um lado e as duas diagonais usando:",
+                    "prompt": "Para mostrar que as diagonais de um retângulo ABCD são iguais, o argumento certo compara os triângulos ABD e BAC, cada um com uma diagonal, usando:",
                     "hints": [
                       "Separe os dados da pergunta antes de calcular.",
                       "Retome a ideia da missão. Uma justificativa geométrica nomeia o que se usa: um caso de congruência, um teorema de ângulos, uma razão de semelhança.",
@@ -8511,37 +8527,36 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na missão “Argumentar com figuras”, coloque em ordem os passos para resolver uma atividade por dois caminhos e comparar.",
+                    "prompt": "Ponha em ordem a prova de que os ângulos de um triângulo ABC somam 180°.",
                     "hints": [
-                      "O que precisa vir primeiro, antes de fazer qualquer conta?",
-                      "A escolha vem só depois de comparar.",
-                      "A ordem completa é: descrever duas estratégias possíveis, depois executar as duas com os mesmos dados, depois comparar etapas e resultados, depois escolher uma conclusão e justificar a escolha."
+                      "Que reta nova ajuda a trazer os ângulos A e B para perto de C?",
+                      "Os três ângulos só se juntam depois que A e B têm cópias em C."
                     ],
                     "kind": "ordering",
                     "config": {
                       "steps": [
                         {
-                          "id": "verify",
-                          "label": "Escolher uma conclusão e justificar a escolha"
+                          "id": "p3",
+                          "label": "Juntar os três ângulos em C: eles formam um ângulo raso"
                         },
                         {
-                          "id": "understand",
-                          "label": "Descrever duas estratégias possíveis"
+                          "id": "p4",
+                          "label": "Concluir: A + B + C = 180°"
                         },
                         {
-                          "id": "represent",
-                          "label": "Executar as duas com os mesmos dados"
+                          "id": "p1",
+                          "label": "Traçar por C uma reta paralela ao lado AB"
                         },
                         {
-                          "id": "solve",
-                          "label": "Comparar etapas e resultados"
+                          "id": "p2",
+                          "label": "Ver em C ângulos iguais a A e a B, por causa das paralelas"
                         }
                       ]
                     },
                     "solution": {
                       "mode": "exact",
-                      "order": ["understand", "represent", "solve", "verify"],
-                      "explanation": "Comparar dois caminhos com os mesmos dados mostra se a conclusão é firme."
+                      "order": ["p1", "p2", "p3", "p4"],
+                      "explanation": "A paralela por C copia os ângulos A e B ao lado de C. Os três juntos formam um ângulo raso, que mede 180°."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -8923,7 +8938,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Para mostrar que as diagonais de um retângulo são iguais, o argumento certo compara os triângulos formados por um lado e as duas diagonais usando:",
+                    "prompt": "Para mostrar que as diagonais de um retângulo ABCD são iguais, o argumento certo compara os triângulos ABD e BAC, cada um com uma diagonal, usando:",
                     "hints": [
                       "Separe os dados da pergunta antes de calcular.",
                       "Retome a ideia da missão. Uma justificativa geométrica nomeia o que se usa: um caso de congruência, um teorema de ângulos, uma razão de semelhança.",
@@ -9091,37 +9106,36 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na missão “Argumentar com figuras”, coloque em ordem os passos para resolver uma atividade por dois caminhos e comparar.",
+                    "prompt": "Ponha em ordem a prova de que os ângulos de um triângulo ABC somam 180°.",
                     "hints": [
-                      "O que precisa vir primeiro, antes de fazer qualquer conta?",
-                      "A escolha vem só depois de comparar.",
-                      "A ordem completa é: descrever duas estratégias possíveis, depois executar as duas com os mesmos dados, depois comparar etapas e resultados, depois escolher uma conclusão e justificar a escolha."
+                      "Que reta nova ajuda a trazer os ângulos A e B para perto de C?",
+                      "Os três ângulos só se juntam depois que A e B têm cópias em C."
                     ],
                     "kind": "ordering",
                     "config": {
                       "steps": [
                         {
-                          "id": "verify",
-                          "label": "Escolher uma conclusão e justificar a escolha"
+                          "id": "p3",
+                          "label": "Juntar os três ângulos em C: eles formam um ângulo raso"
                         },
                         {
-                          "id": "understand",
-                          "label": "Descrever duas estratégias possíveis"
+                          "id": "p4",
+                          "label": "Concluir: A + B + C = 180°"
                         },
                         {
-                          "id": "represent",
-                          "label": "Executar as duas com os mesmos dados"
+                          "id": "p1",
+                          "label": "Traçar por C uma reta paralela ao lado AB"
                         },
                         {
-                          "id": "solve",
-                          "label": "Comparar etapas e resultados"
+                          "id": "p2",
+                          "label": "Ver em C ângulos iguais a A e a B, por causa das paralelas"
                         }
                       ]
                     },
                     "solution": {
                       "mode": "exact",
-                      "order": ["understand", "represent", "solve", "verify"],
-                      "explanation": "Comparar dois caminhos com os mesmos dados mostra se a conclusão é firme."
+                      "order": ["p1", "p2", "p3", "p4"],
+                      "explanation": "A paralela por C copia os ângulos A e B ao lado de C. Os três juntos formam um ângulo raso, que mede 180°."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -11202,37 +11216,36 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Depois de resolver uma atividade da missão “Processos que se repetem”, coloque em ordem os passos para conferir a resposta.",
+                    "prompt": "Uma torre com n discos precisa de h movimentos. Ponha em ordem os passos para levar uma torre com n + 1 discos.",
                     "hints": [
-                      "O que precisa vir primeiro, antes de fazer qualquer conta?",
-                      "A conferência termina olhando a resposta de novo.",
-                      "A ordem completa é: retomar a pergunta e a unidade esperada, depois refazer a relação usada na solução, depois recalcular e testar um caso simples, depois comparar com a primeira resposta e corrigir a etapa que diverge."
+                      "O disco maior só se move quando não há nada em cima dele.",
+                      "Depois que o maior chega ao lugar, o que falta mover?"
                     ],
                     "kind": "ordering",
                     "config": {
                       "steps": [
                         {
-                          "id": "solve",
-                          "label": "Recalcular e testar um caso simples"
+                          "id": "p3",
+                          "label": "Levar os n discos menores para cima do maior: mais h movimentos"
                         },
                         {
-                          "id": "verify",
-                          "label": "Comparar com a primeira resposta e corrigir a etapa que diverge"
+                          "id": "p4",
+                          "label": "Somar tudo: 2h + 1 movimentos"
                         },
                         {
-                          "id": "understand",
-                          "label": "Retomar a pergunta e a unidade esperada"
+                          "id": "p1",
+                          "label": "Levar os n discos menores para a haste do meio: h movimentos"
                         },
                         {
-                          "id": "represent",
-                          "label": "Refazer a relação usada na solução"
+                          "id": "p2",
+                          "label": "Levar o disco maior para a última haste: 1 movimento"
                         }
                       ]
                     },
                     "solution": {
                       "mode": "exact",
-                      "order": ["understand", "represent", "solve", "verify"],
-                      "explanation": "Conferir é voltar à pergunta, refazer o caminho e ver se a resposta combina com o que foi pedido."
+                      "order": ["p1", "p2", "p3", "p4"],
+                      "explanation": "Para mover o disco maior, os n menores precisam sair e depois voltar para cima dele. São h + 1 + h = 2h + 1 movimentos."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -11773,37 +11786,36 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Depois de resolver uma atividade da missão “Processos que se repetem”, coloque em ordem os passos para conferir a resposta.",
+                    "prompt": "Uma torre com n discos precisa de h movimentos. Ponha em ordem os passos para levar uma torre com n + 1 discos.",
                     "hints": [
-                      "O que precisa vir primeiro, antes de fazer qualquer conta?",
-                      "A conferência termina olhando a resposta de novo.",
-                      "A ordem completa é: retomar a pergunta e a unidade esperada, depois refazer a relação usada na solução, depois recalcular e testar um caso simples, depois comparar com a primeira resposta e corrigir a etapa que diverge."
+                      "O disco maior só se move quando não há nada em cima dele.",
+                      "Depois que o maior chega ao lugar, o que falta mover?"
                     ],
                     "kind": "ordering",
                     "config": {
                       "steps": [
                         {
-                          "id": "solve",
-                          "label": "Recalcular e testar um caso simples"
+                          "id": "p3",
+                          "label": "Levar os n discos menores para cima do maior: mais h movimentos"
                         },
                         {
-                          "id": "verify",
-                          "label": "Comparar com a primeira resposta e corrigir a etapa que diverge"
+                          "id": "p4",
+                          "label": "Somar tudo: 2h + 1 movimentos"
                         },
                         {
-                          "id": "understand",
-                          "label": "Retomar a pergunta e a unidade esperada"
+                          "id": "p1",
+                          "label": "Levar os n discos menores para a haste do meio: h movimentos"
                         },
                         {
-                          "id": "represent",
-                          "label": "Refazer a relação usada na solução"
+                          "id": "p2",
+                          "label": "Levar o disco maior para a última haste: 1 movimento"
                         }
                       ]
                     },
                     "solution": {
                       "mode": "exact",
-                      "order": ["understand", "represent", "solve", "verify"],
-                      "explanation": "Conferir é voltar à pergunta, refazer o caminho e ver se a resposta combina com o que foi pedido."
+                      "order": ["p1", "p2", "p3", "p4"],
+                      "explanation": "Para mover o disco maior, os n menores precisam sair e depois voltar para cima dele. São h + 1 + h = 2h + 1 movimentos."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -12549,37 +12561,36 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na missão “Generalizar com cuidado”, coloque em ordem os passos para resolver uma atividade por dois caminhos e comparar.",
+                    "prompt": "A regra n² + n + 41 dá números primos de n = 0 até n = 39. Ponha em ordem os passos para mostrar que ela falha em n = 40.",
                     "hints": [
-                      "O que precisa vir primeiro, antes de fazer qualquer conta?",
-                      "A escolha vem só depois de comparar.",
-                      "A ordem completa é: descrever duas estratégias possíveis, depois executar as duas com os mesmos dados, depois comparar etapas e resultados, depois escolher uma conclusão e justificar a escolha."
+                      "O que fazer com o n para testar um caso?",
+                      "Procure um número que apareça nos dois termos da soma."
                     ],
                     "kind": "ordering",
                     "config": {
                       "steps": [
                         {
-                          "id": "verify",
-                          "label": "Escolher uma conclusão e justificar a escolha"
+                          "id": "p3",
+                          "label": "Pôr o 41 em evidência: 41 × 41"
                         },
                         {
-                          "id": "understand",
-                          "label": "Descrever duas estratégias possíveis"
+                          "id": "p1",
+                          "label": "Trocar n por 40: 40² + 40 + 41"
                         },
                         {
-                          "id": "represent",
-                          "label": "Executar as duas com os mesmos dados"
+                          "id": "p4",
+                          "label": "Concluir: 1.681 tem o divisor 41, então não é primo"
                         },
                         {
-                          "id": "solve",
-                          "label": "Comparar etapas e resultados"
+                          "id": "p2",
+                          "label": "Juntar os dois primeiros termos: 40 × 41 + 41"
                         }
                       ]
                     },
                     "solution": {
                       "mode": "exact",
-                      "order": ["understand", "represent", "solve", "verify"],
-                      "explanation": "Comparar dois caminhos com os mesmos dados mostra se a conclusão é firme."
+                      "order": ["p1", "p2", "p3", "p4"],
+                      "explanation": "Em n = 40, a conta dá 41 × 41 = 1.681, que não é primo. Um só caso derruba a regra, mesmo depois de 40 acertos."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -13129,37 +13140,36 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na missão “Generalizar com cuidado”, coloque em ordem os passos para resolver uma atividade por dois caminhos e comparar.",
+                    "prompt": "A regra n² + n + 41 dá números primos de n = 0 até n = 39. Ponha em ordem os passos para mostrar que ela falha em n = 40.",
                     "hints": [
-                      "O que precisa vir primeiro, antes de fazer qualquer conta?",
-                      "A escolha vem só depois de comparar.",
-                      "A ordem completa é: descrever duas estratégias possíveis, depois executar as duas com os mesmos dados, depois comparar etapas e resultados, depois escolher uma conclusão e justificar a escolha."
+                      "O que fazer com o n para testar um caso?",
+                      "Procure um número que apareça nos dois termos da soma."
                     ],
                     "kind": "ordering",
                     "config": {
                       "steps": [
                         {
-                          "id": "verify",
-                          "label": "Escolher uma conclusão e justificar a escolha"
+                          "id": "p3",
+                          "label": "Pôr o 41 em evidência: 41 × 41"
                         },
                         {
-                          "id": "understand",
-                          "label": "Descrever duas estratégias possíveis"
+                          "id": "p1",
+                          "label": "Trocar n por 40: 40² + 40 + 41"
                         },
                         {
-                          "id": "represent",
-                          "label": "Executar as duas com os mesmos dados"
+                          "id": "p4",
+                          "label": "Concluir: 1.681 tem o divisor 41, então não é primo"
                         },
                         {
-                          "id": "solve",
-                          "label": "Comparar etapas e resultados"
+                          "id": "p2",
+                          "label": "Juntar os dois primeiros termos: 40 × 41 + 41"
                         }
                       ]
                     },
                     "solution": {
                       "mode": "exact",
-                      "order": ["understand", "represent", "solve", "verify"],
-                      "explanation": "Comparar dois caminhos com os mesmos dados mostra se a conclusão é firme."
+                      "order": ["p1", "p2", "p3", "p4"],
+                      "explanation": "Em n = 40, a conta dá 41 × 41 = 1.681, que não é primo. Um só caso derruba a regra, mesmo depois de 40 acertos."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -16130,6 +16140,10 @@
                         {
                           "value": 40,
                           "feedback": "40% subtrai 60% de 100%, mas as probabilidades se multiplicam."
+                        },
+                        {
+                          "value": 0.49,
+                          "feedback": "Você escreveu a chance entre 0 e 1. Como ela fica em porcentagem?"
                         }
                       ],
                       "explanation": "0,7 × 0,7 = 0,49."
@@ -16239,6 +16253,10 @@
                         {
                           "value": 70,
                           "feedback": "70 conta duas vezes quem fala os dois idiomas."
+                        },
+                        {
+                          "value": 0.55,
+                          "feedback": "Você escreveu a chance entre 0 e 1. Como ela fica em porcentagem?"
                         }
                       ],
                       "explanation": "40 + 30 − 15 = 55."
@@ -16348,6 +16366,10 @@
                         {
                           "value": 20,
                           "feedback": "20% soma sem descontar o caso em que as duas falham (1%)."
+                        },
+                        {
+                          "value": 0.19,
+                          "feedback": "Você escreveu a chance entre 0 e 1. Como ela fica em porcentagem?"
                         }
                       ],
                       "explanation": "1 − 0,9 × 0,9 = 0,19."
@@ -16457,6 +16479,10 @@
                         {
                           "value": 16,
                           "feedback": "16% conta só uma das duas ordens (acerto depois erro)."
+                        },
+                        {
+                          "value": 0.32,
+                          "feedback": "Você escreveu a chance entre 0 e 1. Como ela fica em porcentagem?"
                         }
                       ],
                       "explanation": "0,8 × 0,2 + 0,2 × 0,8 = 0,32."
@@ -16608,25 +16634,35 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Explique por que a probabilidade de exatamente uma cara em duas moedas é 1/2 e não 1/3.",
+                    "prompt": "Duas moedas justas são lançadas. Qual é a chance de sair exatamente uma cara?",
                     "hints": [
-                      "Declare primeiro a relação que você vai usar.",
-                      "Inclua um exemplo, cálculo ou caso que sustente essa relação.",
-                      "Conclua retomando exatamente o que precisava ser explicado."
+                      "Escreva os quatro resultados possíveis das duas moedas.",
+                      "Em quantos desses quatro resultados aparece uma cara só?"
                     ],
-                    "kind": "justification",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Escreva sua justificativa",
-                      "maxLength": 800
+                      "choices": [
+                        {
+                          "id": "o1",
+                          "label": "1/3"
+                        },
+                        {
+                          "id": "o2",
+                          "label": "1/2"
+                        },
+                        {
+                          "id": "o3",
+                          "label": "1/4"
+                        }
+                      ]
                     },
                     "solution": {
-                      "sampleResponse": "Os resultados igualmente prováveis são CC, CK, KC e KK, quatro ao todo. 'Exatamente uma cara' acontece em CK e KC, dois deles: 2/4 = 1/2. Contar 'duas caras, uma cara, nenhuma cara' como três casos iguais está errado, porque 'uma cara' pode acontecer de dois jeitos.",
-                      "rubric": [
-                        "Usa com correção a ideia central: o espaço amostral certo.",
-                        "Conecta a relação ao caso ou afirmação da atividade.",
-                        "Chega a uma conclusão explícita sem depender de autoridade ou opinião."
-                      ],
-                      "explanation": "Uma boa justificativa declara a relação usada, mostra um caso ou cálculo que a sustenta e termina respondendo exatamente ao que foi perguntado."
+                      "answerId": "o2",
+                      "explanation": "Há quatro resultados de mesma chance: cara e cara, cara e coroa, coroa e cara, coroa e coroa. Dois deles têm uma cara só: 2/4 = 1/2.",
+                      "feedbackByChoiceId": {
+                        "o1": "Duas caras, uma cara e nenhuma cara não têm a mesma chance. Uma cara pode sair de dois jeitos.",
+                        "o3": "1/4 é a chance de uma ordem só, como cara e depois coroa."
+                      }
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -16701,6 +16737,10 @@
                         {
                           "value": 40,
                           "feedback": "40% subtrai 60% de 100%, mas as probabilidades se multiplicam."
+                        },
+                        {
+                          "value": 0.49,
+                          "feedback": "Você escreveu a chance entre 0 e 1. Como ela fica em porcentagem?"
                         }
                       ],
                       "explanation": "0,7 × 0,7 = 0,49."
@@ -16810,6 +16850,10 @@
                         {
                           "value": 70,
                           "feedback": "70 conta duas vezes quem fala os dois idiomas."
+                        },
+                        {
+                          "value": 0.55,
+                          "feedback": "Você escreveu a chance entre 0 e 1. Como ela fica em porcentagem?"
                         }
                       ],
                       "explanation": "40 + 30 − 15 = 55."
@@ -16919,6 +16963,10 @@
                         {
                           "value": 20,
                           "feedback": "20% soma sem descontar o caso em que as duas falham (1%)."
+                        },
+                        {
+                          "value": 0.19,
+                          "feedback": "Você escreveu a chance entre 0 e 1. Como ela fica em porcentagem?"
                         }
                       ],
                       "explanation": "1 − 0,9 × 0,9 = 0,19."
@@ -17028,6 +17076,10 @@
                         {
                           "value": 16,
                           "feedback": "16% conta só uma das duas ordens (acerto depois erro)."
+                        },
+                        {
+                          "value": 0.32,
+                          "feedback": "Você escreveu a chance entre 0 e 1. Como ela fica em porcentagem?"
                         }
                       ],
                       "explanation": "0,8 × 0,2 + 0,2 × 0,8 = 0,32."
@@ -17179,25 +17231,35 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Explique por que a probabilidade de exatamente uma cara em duas moedas é 1/2 e não 1/3.",
+                    "prompt": "Duas moedas justas são lançadas. Qual é a chance de sair exatamente uma cara?",
                     "hints": [
-                      "Declare primeiro a relação que você vai usar.",
-                      "Inclua um exemplo, cálculo ou caso que sustente essa relação.",
-                      "Conclua retomando exatamente o que precisava ser explicado."
+                      "Escreva os quatro resultados possíveis das duas moedas.",
+                      "Em quantos desses quatro resultados aparece uma cara só?"
                     ],
-                    "kind": "justification",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Escreva sua justificativa",
-                      "maxLength": 800
+                      "choices": [
+                        {
+                          "id": "o1",
+                          "label": "1/3"
+                        },
+                        {
+                          "id": "o2",
+                          "label": "1/2"
+                        },
+                        {
+                          "id": "o3",
+                          "label": "1/4"
+                        }
+                      ]
                     },
                     "solution": {
-                      "sampleResponse": "Os resultados igualmente prováveis são CC, CK, KC e KK, quatro ao todo. 'Exatamente uma cara' acontece em CK e KC, dois deles: 2/4 = 1/2. Contar 'duas caras, uma cara, nenhuma cara' como três casos iguais está errado, porque 'uma cara' pode acontecer de dois jeitos.",
-                      "rubric": [
-                        "Usa com correção a ideia central: o espaço amostral certo.",
-                        "Conecta a relação ao caso ou afirmação da atividade.",
-                        "Chega a uma conclusão explícita sem depender de autoridade ou opinião."
-                      ],
-                      "explanation": "Uma boa justificativa declara a relação usada, mostra um caso ou cálculo que a sustenta e termina respondendo exatamente ao que foi perguntado."
+                      "answerId": "o2",
+                      "explanation": "Há quatro resultados de mesma chance: cara e cara, cara e coroa, coroa e cara, coroa e coroa. Dois deles têm uma cara só: 2/4 = 1/2.",
+                      "feedbackByChoiceId": {
+                        "o1": "Duas caras, uma cara e nenhuma cara não têm a mesma chance. Uma cara pode sair de dois jeitos.",
+                        "o3": "1/4 é a chance de uma ordem só, como cara e depois coroa."
+                      }
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -17895,37 +17957,40 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na missão “Sequências para decidir”, coloque em ordem os passos para resolver uma atividade por dois caminhos e comparar.",
+                    "prompt": "Ponha em ordem os passos para somar os 20 primeiros termos de 5, 8, 11, …",
                     "hints": [
-                      "O que precisa vir primeiro, antes de fazer qualquer conta?",
-                      "A escolha vem só depois de comparar.",
-                      "A ordem completa é: descrever duas estratégias possíveis, depois executar as duas com os mesmos dados, depois comparar etapas e resultados, depois escolher uma conclusão e justificar a escolha."
+                      "O que muda de um termo para o seguinte?",
+                      "Para formar os pares, é preciso conhecer o último termo."
                     ],
                     "kind": "ordering",
                     "config": {
                       "steps": [
                         {
-                          "id": "verify",
-                          "label": "Escolher uma conclusão e justificar a escolha"
+                          "id": "p3",
+                          "label": "Achar o 20º termo: 5 + 57 = 62"
                         },
                         {
-                          "id": "understand",
-                          "label": "Descrever duas estratégias possíveis"
+                          "id": "p4",
+                          "label": "Somar o primeiro e o último: 5 + 62 = 67"
                         },
                         {
-                          "id": "represent",
-                          "label": "Executar as duas com os mesmos dados"
+                          "id": "p2",
+                          "label": "Contar 19 aumentos até o 20º termo: 19 × 3 = 57"
                         },
                         {
-                          "id": "solve",
-                          "label": "Comparar etapas e resultados"
+                          "id": "p5",
+                          "label": "Juntar os 10 pares: 10 × 67 = 670"
+                        },
+                        {
+                          "id": "p1",
+                          "label": "Achar o aumento: 8 − 5 = 3"
                         }
                       ]
                     },
                     "solution": {
                       "mode": "exact",
-                      "order": ["understand", "represent", "solve", "verify"],
-                      "explanation": "Comparar dois caminhos com os mesmos dados mostra se a conclusão é firme."
+                      "order": ["p1", "p2", "p3", "p4", "p5"],
+                      "explanation": "O aumento é 3, e o 20º termo é 5 + 19 × 3 = 62. O primeiro e o último somam 67, e são 10 pares com essa soma: 670."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -18475,37 +18540,40 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na missão “Sequências para decidir”, coloque em ordem os passos para resolver uma atividade por dois caminhos e comparar.",
+                    "prompt": "Ponha em ordem os passos para somar os 20 primeiros termos de 5, 8, 11, …",
                     "hints": [
-                      "O que precisa vir primeiro, antes de fazer qualquer conta?",
-                      "A escolha vem só depois de comparar.",
-                      "A ordem completa é: descrever duas estratégias possíveis, depois executar as duas com os mesmos dados, depois comparar etapas e resultados, depois escolher uma conclusão e justificar a escolha."
+                      "O que muda de um termo para o seguinte?",
+                      "Para formar os pares, é preciso conhecer o último termo."
                     ],
                     "kind": "ordering",
                     "config": {
                       "steps": [
                         {
-                          "id": "verify",
-                          "label": "Escolher uma conclusão e justificar a escolha"
+                          "id": "p3",
+                          "label": "Achar o 20º termo: 5 + 57 = 62"
                         },
                         {
-                          "id": "understand",
-                          "label": "Descrever duas estratégias possíveis"
+                          "id": "p4",
+                          "label": "Somar o primeiro e o último: 5 + 62 = 67"
                         },
                         {
-                          "id": "represent",
-                          "label": "Executar as duas com os mesmos dados"
+                          "id": "p2",
+                          "label": "Contar 19 aumentos até o 20º termo: 19 × 3 = 57"
                         },
                         {
-                          "id": "solve",
-                          "label": "Comparar etapas e resultados"
+                          "id": "p5",
+                          "label": "Juntar os 10 pares: 10 × 67 = 670"
+                        },
+                        {
+                          "id": "p1",
+                          "label": "Achar o aumento: 8 − 5 = 3"
                         }
                       ]
                     },
                     "solution": {
                       "mode": "exact",
-                      "order": ["understand", "represent", "solve", "verify"],
-                      "explanation": "Comparar dois caminhos com os mesmos dados mostra se a conclusão é firme."
+                      "order": ["p1", "p2", "p3", "p4", "p5"],
+                      "explanation": "O aumento é 3, e o 20º termo é 5 + 19 × 3 = 62. O primeiro e o último somam 67, e são 10 pares com essa soma: 670."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -23589,7 +23657,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um processo começa em n e permite somar ou subtrair exatamente o passo escolhido, qualquer número inteiro de vezes. É possível chegar ao alvo indicado em “outro número”? Responda “sim” ou “não” e explique o resto que se conserva. A sequência de exemplos ajuda a investigar, mas não substitui o argumento geral.",
+                    "prompt": "Um processo parte de n e só pode somar ou tirar o passo, quantas vezes quiser. Ele chega ao “outro número”? Responda “sim” ou “não”. Pense no resto da divisão pelo passo.",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -23724,7 +23792,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um processo começa em n e permite somar ou subtrair exatamente o passo escolhido, qualquer número inteiro de vezes. É possível chegar ao alvo indicado em “outro número”? Responda “sim” ou “não” e explique o resto que se conserva. A sequência de exemplos ajuda a investigar, mas não substitui o argumento geral.",
+                    "prompt": "Um processo parte de n e só pode somar ou tirar o passo, quantas vezes quiser. Ele chega ao “outro número”? Responda “sim” ou “não”. Pense no resto da divisão pelo passo.",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -23967,7 +24035,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um processo começa em n e permite somar ou subtrair exatamente o passo escolhido, qualquer número inteiro de vezes. É possível chegar ao alvo indicado em “outro número”? Responda “sim” ou “não” e explique o resto que se conserva. A sequência de exemplos ajuda a investigar, mas não substitui o argumento geral.",
+                    "prompt": "Um processo parte de n e só pode somar ou tirar o passo, quantas vezes quiser. Ele chega ao “outro número”? Responda “sim” ou “não”. Pense no resto da divisão pelo passo.",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -24102,7 +24170,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um processo começa em n e permite somar ou subtrair exatamente o passo escolhido, qualquer número inteiro de vezes. É possível chegar ao alvo indicado em “outro número”? Responda “sim” ou “não” e explique o resto que se conserva. A sequência de exemplos ajuda a investigar, mas não substitui o argumento geral.",
+                    "prompt": "Um processo parte de n e só pode somar ou tirar o passo, quantas vezes quiser. Ele chega ao “outro número”? Responda “sim” ou “não”. Pense no resto da divisão pelo passo.",
                     "hints": [],
                     "kind": "lab",
                     "config": {

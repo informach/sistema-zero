@@ -26,7 +26,7 @@ function addReadouts() {
 function responseTip() {
   const why = diagnosis()
   if (why) return why
-  if (D.i === 11 && !D.j) return 'Escreva a razão exata como fração, sem arredondar.'
+  if (rounded()) return 'O valor está certo, só que arredondado. Escreva em fração.'
   if (D.i === 15)
     return 'Cada fator pode zerar o produto. Separe raízes diferentes por ponto e vírgula.'
   if (D.i === 16)
@@ -36,6 +36,16 @@ function responseTip() {
   if (D.t === 'condicional' && number(ans) === 1 / 6)
     return 'O lançamento já é par. Exclua os três resultados ímpares.'
   return ''
+}
+/** O decimal escrito é a resposta exata arredondada ou cortada? (`errors` guarda quatro casas dela.) */
+function rounded() {
+  const near = D.errors?.findLast((m) => m.feedback.includes('arredondado'))?.value,
+    [, places] = /^-?\d*[.,](\d+)$/.exec(String(ans).trim()) || []
+  if (near == null || !places) return false
+  if (places.length > 4) return Math.abs(number(ans) - near) < 1e-4
+  const k = 10 ** places.length,
+    x = Math.trunc(number(ans) * k + 1e-9)
+  return x === Math.round(near * k) || x === Math.trunc(near * k + 1e-9)
 }
 function concisePrompt() {
   return D.lab
@@ -398,18 +408,30 @@ function revisedTool() {
     )
   }
   if (t === 'calendario') {
-    const z = s.z ?? 0
-    return panel(
-      'Avance em ciclos de sete dias',
-      matrix(7, 7, (k) =>
+    // Só as semanas inteiras saem aqui. O dia da semana, a pessoa conta.
+    const n = daysAhead(),
+      w = s.w ?? 0,
+      left = n - 7 * w,
+      go = (v) =>
         btn(
-          ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom'][k],
-          'edit({z:' + Math.min(49, z - (z % 7) + k) + '})',
-          k === z % 7,
-          z - (z % 7) + k > 49 ? 'disabled' : '',
+          (v > 0 ? '+' : '−') + Math.abs(v),
+          'edit({w:' + Math.max(0, w + v) + '})',
+          false,
+          w + v < 0 ? 'disabled' : '',
+        )
+    return panel(
+      'Tire as semanas inteiras de ' + n.toLocaleString('pt-BR') + ' dias',
+      big(n.toLocaleString('pt-BR') + ' − ' + w + ' × 7 = ' + fmt(left).replace('-', '−')) +
+        noteV(
+          left < 0
+            ? 'Passou do total. Tire uma semana.'
+            : left > 6
+              ? 'Ainda cabe uma semana inteira.'
+              : left === 1
+                ? 'Sobra 1 dia.'
+                : 'Sobram ' + left + ' dias.',
         ),
-      ) + noteV(z + ' dias · ' + Math.floor(z / 7) + ' semanas completas'),
-      row(step('z', 'Dias', z, 0, 49), btn('+ 7 dias', 'edit({z:' + Math.min(49, z + 7) + '})')),
+      row(num('w', 'Semanas', w, 0, 200), ...[-10, -1, 1, 10].map(go)),
     )
   }
   if (t === 'medidas-unidades' || t === 'fracoes') {
@@ -904,7 +926,7 @@ function space(i, j, t, a, b, c) {
     )
   }
   if (i === 3 || (i === 5 && !j)) {
-    const n = s.n ?? 5
+    const n = s.n ?? (i === 3 && j === 1 ? 6 : 5)
     tip =
       'As diagonais a partir de um vértice dividem o polígono em triângulos. A volta externa total é 360°.'
     return panel(
@@ -1011,10 +1033,10 @@ function space(i, j, t, a, b, c) {
     )
   }
 
-  if (i === 10 || i === 11) {
+  if (i === 10 || (i === 11 && !j)) {
     const model =
       i === 11
-        ? [15, 8, ['?', '8', '17'], 'sen θ = 8 / 17']
+        ? [15, 8, ['', '8', '17'], 'seno = cateto oposto ÷ hipotenusa']
         : [
             [4, 3, ['4', '3', '5'], 'sen θ = 3 / 5'],
             [8, 6, ['?', '?', '10'], 'oposto = 10 × 0,6'],
@@ -1043,32 +1065,75 @@ function space(i, j, t, a, b, c) {
   }
 
   if (i === 11) {
-    const x = j === 1 ? 5 : 9,
-      y = j === 1 ? 8 : 14,
-      d = s.d ?? (j === 1 ? 60 : 30),
+    const side = j === 1,
+      [x, y, d] = side ? [5, 8, 60] : [9, 14, 30],
       angle = (d * Math.PI) / 180,
-      X = 90 + 14 * x * Math.cos(angle),
-      Y = 164 - 14 * x * Math.sin(angle)
+      f = Math.min(118 / (x * Math.sin(angle)), 250 / y),
+      O = 200 - (f * y) / 2,
+      B = O + f * y,
+      X = O + f * x * Math.cos(angle),
+      Y = 158 - f * x * Math.sin(angle),
+      [low, slope, far] = side
+        ? [
+            [8, 5, '?'],
+            ['lado', 'lado', 'oposto a 60°'],
+            [8, 5, 'x'],
+          ][k]
+        : [
+            [14, 9, ''],
+            ['base', 'lado', ''],
+            [14, 9, ''],
+          ][k]
     tip =
       j === 1
         ? 'Na lei dos cossenos, subtraia 2ab cos θ da soma dos quadrados.'
         : 'A altura é o lado inclinado multiplicado pelo seno do ângulo.'
     return panel(
-      'Varie o ângulo entre os lados',
+      side ? 'Lados 5 e 8, ângulo de 60° entre eles' : 'Lados 9 e 14, ângulo de 30° entre eles',
       svg(
-        line(90, 164, X, Y, blue) +
-          line(90, 164, 90 + 14 * y, 164) +
-          line(X, Y, 90 + 14 * y, 164, teal) +
-          line(X, Y, X, 164, pink, 1.5) +
-          txt(90 + 7 * y, 185, y) +
-          txt(X - 12, Y - 8, x) +
-          txt(115, 149, d + '°'),
-      ) + noteV('sen θ ≈ ' + fmt(Math.sin(angle)) + '   ·   cos θ ≈ ' + fmt(Math.cos(angle))),
-      step('d', 'Ângulo (°)', d, 15, 90, 15),
+        '<path fill="#dfeafc" d="M' +
+          [O, 158, 'L', B, 158, 'L', X, Y].join(' ') +
+          'Z"/>' +
+          (side
+            ? ''
+            : '<path d="M' +
+              [X, Y, 'L', X, 158].join(' ') +
+              '" stroke="' +
+              pink +
+              '" stroke-width="2.5" stroke-dasharray="6 5"/>') +
+          '<path fill="none" stroke="' +
+          gold +
+          '" stroke-width="4" d="M' +
+          (O + 34) +
+          ' 158A34 34 0 0 0 ' +
+          (O + 34 * Math.cos(angle)) +
+          ' ' +
+          (158 - 34 * Math.sin(angle)) +
+          '"/>' +
+          line(O, 158, B, 158) +
+          line(O, 158, X, Y, blue) +
+          line(X, Y, B, 158, teal) +
+          txt(O + 56 * Math.cos(angle / 2), 163 - 56 * Math.sin(angle / 2), d + '°') +
+          txt((O + B) / 2, 182, low) +
+          txt((O + X) / 2 - (side ? 24 : 12), (158 + Y) / 2 - (side ? 4 : 14), slope) +
+          (side
+            ? txt((X + B) / 2 + (k === 1 ? 52 : 18), (158 + Y) / 2 - 6, far)
+            : txt(X + (k === 1 ? 30 : 16), (158 + Y) / 2 + 12, k === 1 ? 'altura' : 'h')),
+      ) +
+        noteV(
+          k === 2
+            ? side
+              ? 'x² = 5² + 8² − 2 · 5 · 8 · cos 60°'
+              : 'altura = 9 · sen 30°<br>área = 14 · altura ÷ 2'
+            : side
+              ? 'O lado que falta fica em frente ao ângulo de 60°.'
+              : 'A altura tracejada cai sobre o lado 14.',
+        ),
+      toggleRow('k', ['Medidas', 'Lados', 'Relação'], k),
     )
   }
   if (i === 1 && j === 0) {
-    const n = s.n ?? 4
+    const n = s.n ?? 5
     return panel(
       'Prisma de base regular',
       svg(
@@ -1118,8 +1183,11 @@ function space(i, j, t, a, b, c) {
     return panel(
       'Distância em duas projeções',
       k ? triangleV(p, z, ['d', z, 'D']) : triangleV(x, y, [x, y, 'd']),
-      noteV(k ? 'D² = d² + ' + z + '²' : 'd² = ' + x + '² + ' + y + '²') +
-        toggleRow('k', ['Base', 'Corte diagonal'], k),
+      noteV(
+        k
+          ? 'D² = d² + ' + z + '²<br>D · diagonal de dentro'
+          : 'd² = ' + x + '² + ' + y + '²<br>d · diagonal da base',
+      ) + toggleRow('k', ['Base', 'Corte diagonal'], k),
     )
   }
   if (t === 'espacial' || t === 'cubos') {
@@ -1178,6 +1246,10 @@ function makeReport() {
 function exportMemo() {
   send({ type: 'exportDiary', game: game + 1, text: library.querySelector('.memoV').innerText })
 }
+/** Os dias da pergunta do calendário ("daqui a 1.000 dias"). */
+function daysAhead() {
+  return Number(/a ([\d.]+) dias/.exec(D.q)?.[1].replace('.', '') ?? 0)
+}
 function guidance() {
   const { i, j, t } = D,
     [a, b, c] = numbers(),
@@ -1224,8 +1296,10 @@ function guidance() {
       'Procure o maior inteiro que, multiplicado por 7, ainda cabe em ' + a + '.',
     ],
     calendario: [
-      'Avance de sete em sete. O que acontece com o dia da semana?',
-      'Depois de retirar todas as semanas inteiras, conte os dias restantes. Na própria segunda, o contador está em zero.',
+      'A cada 7 dias volta a ser segunda-feira. Quantas semanas inteiras cabem em ' +
+        daysAhead().toLocaleString('pt-BR') +
+        ' dias?',
+      'Conte só os dias que sobram depois das semanas inteiras. Hoje é segunda: daqui a 1 dia é terça, daqui a 2 é quarta.',
     ],
     'medidas-unidades': [
       'Cada parte da fita representa um metro. Marque uma parte e leia o valor em centímetros.',
@@ -1450,8 +1524,8 @@ function guidance() {
     ],
     11: [
       'Use a fração exata entre o cateto oposto e a hipotenusa.',
-      'Os lados conhecidos formam o ângulo de 60°. Aplique a lei dos cossenos.',
-      'Use o seno do ângulo para achar a altura relativa à base.',
+      'O ângulo de 60° fica entre os lados 5 e 8. Some 5² com 8² e tire 2 · 5 · 8 · cos 60°.',
+      'Comece pela altura sobre o lado 14: ela é 9 · sen 30°.',
     ],
     193: [
       'Observe a quantidade indicada em cada uma das quatro peças.',
@@ -1474,6 +1548,12 @@ function guidance() {
   }
   let first = cases[i]?.[j] || labs2[i] || tip,
     second = lab ? tip : D.hint?.replace(/^Retome a ideia da missão. /, '')
+  if (i === 11)
+    second = [
+      'O cateto oposto fica em cima e a hipotenusa embaixo. Qual dos dois números é a hipotenusa?',
+      'O cosseno de 60° vale 1/2. Faça a conta e tire a raiz quadrada no fim.',
+      'O seno de 30° vale 1/2. Ache a altura, multiplique por 14 e divida por 2.',
+    ][j]
   if (i === 193)
     second = [
       'Confira se o total coincide com a quantidade de posições nas três camadas.',

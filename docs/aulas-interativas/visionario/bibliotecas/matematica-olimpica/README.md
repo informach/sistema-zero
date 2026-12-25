@@ -22,16 +22,18 @@ Os oito manifestos `importacao/matematica-visionario-intermediario-01.json` a `-
 
 O arquivo `mapa-intermediario.json` distribui 555 etapas e 54 casos de transferência em 35 jogos de três rodadas, agrupados em cinco áreas. Cada entrada relaciona a chave da atividade e a etapa do manifesto (a partir de 1) ao caso no mapa (de 0 a 608). O campo `transferencia` distingue as duas montagens de cada laboratório, conservadas na mesma tentativa. A opção Continuar no laboratório abre a reflexão.
 
-O aluno pode conquistar até 105 estrelas. Depois das três rodadas de cada jogo, o desafio final pede uma decisão e a justificativa que a sustenta. As 23 respostas abertas incluem autoavaliação. O diário compara dois testes e permite exportar o registro em texto. Os rascunhos e o diário ficam no navegador, separados por aluno e biblioteca.
+O aluno pode conquistar até 105 estrelas. Depois das três rodadas de cada jogo, o desafio final pede uma decisão e a justificativa que a sustenta. As 23 respostas abertas incluem autoavaliação: cada parte recebe “Tem isto” ou “Falta isto”, e uma parte que falta leva de volta à ideia. O diário compara dois testes e permite exportar o registro em texto. Os rascunhos e o diário ficam no navegador, separados por aluno e biblioteca.
 
 Para conferir uma nova publicação, compare as oito prévias com `cadastro-staging.json`. A troca da interface utiliza o catálogo publicado e não depende de recriar as atividades.
 
 ## Avançado · Mapa do Visionário
 
-Os cinco manifestos de `importacao/matematica-visionario-avancado-01.json` a `-05.json` compõem a versão editorial 2. As 95 atividades autorais indicam nas instruções iniciais os jogos em que aparecem. As 18 atividades do acervo e os 37 laboratórios preservam conteúdo e versão de origem. O Kids reconhece os 150 IDs e títulos do catálogo de staging. Como há 149 títulos distintos, as tentativas usam o ID da atividade.
+Os cinco manifestos de `importacao/matematica-visionario-avancado-01.json` a `-05.json` compõem a versão editorial 2. As 95 atividades autorais indicam nas instruções iniciais os jogos em que aparecem. As 18 atividades do acervo e os 37 laboratórios preservam a chave e a versão de origem. Oito tarefas de ordenar passos e alguns enunciados desse grupo foram reescritos para esta biblioteca. O Kids reconhece os 150 IDs e títulos do catálogo de staging. Como há 149 títulos distintos, as tentativas usam o ID da atividade.
 
 O `mapa-avancado.json` organiza cinco áreas com cinco jogos cada. As três rodadas de cada jogo avançam em sequência e terminam em um desafio de decisão e argumentação. O mapa relaciona as 270 etapas originais e 37 casos de transferência às 307 telas. A etapa começa em 1 no manifesto e o caso começa em 0 no mapa. O campo `transferencia` distingue as duas montagens e respostas mantidas na mesma tentativa de laboratório.
 
-As 124 justificativas e os 22 casos de prova permitem explicação oral ou escrita e comparação com critérios. A autoavaliação registra a revisão sem atribuir uma nota à prova. O diário guarda os dois testes mais recentes de cada jogo no navegador, por aluno e biblioteca, e permite exportar o relato em texto. Na oficina 3D, as seis peças preenchem as 27 posições do cubo.
+As 48 justificativas e os 22 casos de prova permitem explicação oral ou escrita. O estudante compara a ideia com uma resposta possível e marca cada parte em “Tem isto” ou “Falta isto”. Uma parte que falta leva de volta à ideia. A autoavaliação registra a revisão sem atribuir uma nota à prova.
+
+Outras 76 perguntas pedem primeiro um número ou uma escolha, com correção e recado próprio para cada engano conhecido. Depois do acerto, a tela pede o porquê, em texto ou em voz alta, e mostra a explicação. O diário guarda os dois testes mais recentes de cada jogo no navegador, por aluno e biblioteca, e permite exportar o relato em texto. Na oficina 3D, as seis peças preenchem as 27 posições do cubo.
 
 Antes de uma nova importação, confira a prévia das cinco partes com `cadastro-staging.json`. Preserve os vínculos, os direitos de acesso e as tentativas existentes.

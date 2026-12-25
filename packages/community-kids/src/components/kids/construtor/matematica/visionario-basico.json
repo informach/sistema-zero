@@ -283,28 +283,28 @@
     "id": "a594f37f-4b60-5a42-a2b5-c234e9f220b5",
     "atividade": "Básico · Desafio 149",
     "etapa": 0,
-    "tipo": "numeric",
+    "tipo": "choice",
     "transferencia": false
   },
   {
     "id": "fb9b6e6b-da8c-5c5d-a99c-e6a5cdf50eb7",
     "atividade": "Básico · Desafio 150",
     "etapa": 0,
-    "tipo": "numeric",
+    "tipo": "choice",
     "transferencia": false
   },
   {
     "id": "4e96fe3f-f8e7-59dd-a1aa-f6870e84b6db",
     "atividade": "Básico · Desafio 151",
     "etapa": 0,
-    "tipo": "numeric",
+    "tipo": "choice",
     "transferencia": false
   },
   {
     "id": "2df1cc8c-77ac-5506-ae91-5d2e709c5dfd",
     "atividade": "Básico · Desafio 152",
     "etapa": 0,
-    "tipo": "numeric",
+    "tipo": "choice",
     "transferencia": false
   },
   {

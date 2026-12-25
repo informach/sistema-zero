@@ -1908,8 +1908,10 @@ const data = [
       hint: 'Separe os dados da pergunta antes de calcular.',
       errors: [
         { value: 2, feedback: '4² = 16, não 8; escreva as duas bases como potências de 2.' },
+        { value: 3, feedback: '3 é o expoente do 2 em 8 = 2³. Aqui a base é 4, que é 2².' },
       ],
       format: 'Uma casa decimal',
+      miss: '4¹ = 4 e 4² = 16. O 8 fica entre os dois, então x fica entre 1 e 2.',
     },
     {
       hints: [
@@ -1991,22 +1993,22 @@ const data = [
     },
     {
       hints: [
-        'O que precisa vir primeiro, antes de fazer qualquer conta?',
-        'A conferência termina olhando a resposta de novo.',
-        'A ordem completa é: retomar a pergunta e a unidade esperada, depois refazer a relação usada na solução, depois recalcular e testar um caso simples, depois comparar com a primeira resposta e corrigir a etapa que diverge.',
+        'Para comparar as duas potências, elas precisam ter a mesma base. Qual número serve de base para 9 e para 27?',
+        'Só dá para igualar os expoentes depois que os dois lados têm a mesma base.',
       ],
       i: 14,
       j: 8,
       t: '14',
       kind: 'ordering',
-      q: 'Depois de resolver uma atividade da missão “Exponenciais e logaritmos”, coloque em ordem os passos para conferir a resposta.',
+      q: 'Ponha em ordem a solução de 9ˣ = 27.',
       o: [],
-      hint: 'O que precisa vir primeiro, antes de fazer qualquer conta?',
+      hint: 'Para comparar as duas potências, elas precisam ter a mesma base. Qual número serve de base para 9 e para 27?',
       order: [
-        { label: 'Recalcular e testar um caso simples' },
-        { label: 'Comparar com a primeira resposta e corrigir a etapa que diverge' },
-        { label: 'Retomar a pergunta e a unidade esperada' },
-        { label: 'Refazer a relação usada na solução' },
+        { label: 'Igualar os expoentes: 2x = 3' },
+        { label: 'Conferir: 9 × √9 = 27' },
+        { label: 'Escrever 9 = 3² e 27 = 3³' },
+        { label: 'Dividir por 2: x = 1,5' },
+        { label: 'Trocar a equação por 3²ˣ = 3³' },
       ],
     },
     {
@@ -2098,55 +2100,92 @@ const data = [
     },
     {
       hints: [
-        'Diga o domínio e substitua a resposta nas condições originais.',
-        'Procure a relação que permanece ou organize os casos.',
+        'Chame o menor de x. O maior é x + 8, e os dois juntos dão 26.',
+        'Tire a diferença da soma: sobram dois números iguais ao menor.',
       ],
       i: 108,
       j: 0,
       t: 'equacao',
       kind: 'numeric',
-      q: 'Dois números somam 6; a diferença entre o maior e o menor é 0. Qual é o maior?',
+      q: 'Dois números somam 26. O maior passa o menor em 8. Qual é o maior?',
       o: [],
-      hint: 'Diga o domínio e substitua a resposta nas condições originais.',
+      hint: 'Chame o menor de x. O maior é x + 8, e os dois juntos dão 26.',
+      errors: [
+        {
+          value: 13,
+          feedback: '13 é a metade de 26. Mas os números não são iguais: um passa o outro em 8.',
+        },
+        { value: 9, feedback: '9 é o menor. A pergunta pede o maior.' },
+        { value: 18, feedback: '26 − 8 = 18 ainda são dois números iguais ao menor.' },
+        { value: 34, feedback: '26 + 8 = 34 ainda são dois números iguais ao maior.' },
+      ],
     },
     {
       hints: [
-        'Diga o domínio e substitua a resposta nas condições originais.',
-        'Procure a relação que permanece ou organize os casos.',
+        'Chame o menor de x. O maior é x + 15, e os dois juntos dão 41.',
+        'Tire a diferença da soma: sobram dois números iguais ao menor.',
       ],
       i: 109,
       j: 0,
       t: 'equacao',
       kind: 'numeric',
-      q: 'Dois números somam 8; a diferença entre o maior e o menor é 0. Qual é o maior?',
+      q: 'Dois números somam 41. O maior passa o menor em 15. Qual é o maior?',
       o: [],
-      hint: 'Diga o domínio e substitua a resposta nas condições originais.',
+      hint: 'Chame o menor de x. O maior é x + 15, e os dois juntos dão 41.',
+      errors: [
+        {
+          value: 20.5,
+          feedback: '20,5 é a metade de 41. Mas os números não são iguais: um passa o outro em 15.',
+        },
+        { value: 13, feedback: '13 é o menor. A pergunta pede o maior.' },
+        { value: 26, feedback: '41 − 15 = 26 ainda são dois números iguais ao menor.' },
+        { value: 56, feedback: '41 + 15 = 56 ainda são dois números iguais ao maior.' },
+      ],
     },
     {
       hints: [
-        'Diga o domínio e substitua a resposta nas condições originais.',
-        'Procure a relação que permanece ou organize os casos.',
+        'Chame o menor de x. O maior é x + 11, e os dois juntos dão 5.',
+        'Tire a diferença da soma: sobram dois números iguais ao menor.',
       ],
       i: 110,
       j: 0,
       t: 'equacao',
       kind: 'numeric',
-      q: 'Dois números somam 10; a diferença entre o maior e o menor é 0. Qual é o maior?',
+      q: 'Dois números somam 5. O maior passa o menor em 11. Qual é o maior?',
       o: [],
-      hint: 'Diga o domínio e substitua a resposta nas condições originais.',
+      hint: 'Chame o menor de x. O maior é x + 11, e os dois juntos dão 5.',
+      errors: [
+        {
+          value: 2.5,
+          feedback: '2,5 é a metade de 5. Mas os números não são iguais: um passa o outro em 11.',
+        },
+        { value: -3, feedback: '−3 é o menor. A pergunta pede o maior.' },
+        { value: -6, feedback: '5 − 11 = −6 ainda são dois números iguais ao menor.' },
+        { value: 16, feedback: '5 + 11 = 16 ainda são dois números iguais ao maior.' },
+      ],
     },
     {
       hints: [
-        'Diga o domínio e substitua a resposta nas condições originais.',
-        'Procure a relação que permanece ou organize os casos.',
+        'Chame o menor de x. O maior é x + 2,5, e os dois juntos dão 8,5.',
+        'Tire a diferença da soma: sobram dois números iguais ao menor.',
       ],
       i: 111,
       j: 0,
       t: 'equacao',
       kind: 'numeric',
-      q: 'Dois números somam 12; a diferença entre o maior e o menor é 0. Qual é o maior?',
+      q: 'Dois números somam 8,5. O maior passa o menor em 2,5. Qual é o maior?',
       o: [],
-      hint: 'Diga o domínio e substitua a resposta nas condições originais.',
+      hint: 'Chame o menor de x. O maior é x + 2,5, e os dois juntos dão 8,5.',
+      errors: [
+        {
+          value: 4.25,
+          feedback:
+            '4,25 é a metade de 8,5. Mas os números não são iguais: um passa o outro em 2,5.',
+        },
+        { value: 3, feedback: '3 é o menor. A pergunta pede o maior.' },
+        { value: 6, feedback: '8,5 − 2,5 = 6 ainda são dois números iguais ao menor.' },
+        { value: 11, feedback: '8,5 + 2,5 = 11 ainda são dois números iguais ao maior.' },
+      ],
     },
     {
       hints: [
@@ -3931,22 +3970,21 @@ const data = [
     },
     {
       hints: [
-        'O que precisa vir primeiro, antes de fazer qualquer conta?',
-        'A conferência termina olhando a resposta de novo.',
-        'A ordem completa é: retomar a pergunta e a unidade esperada, depois refazer a relação usada na solução, depois recalcular e testar um caso simples, depois comparar com a primeira resposta e corrigir a etapa que diverge.',
+        'O que a raiz 4 permite trocar na equação?',
+        'O produto das raízes vale k. Ele só serve depois que k é conhecido.',
       ],
       i: 36,
       j: 8,
       t: '36',
       kind: 'ordering',
-      q: 'Depois de resolver uma atividade da missão “Coeficientes e raízes”, coloque em ordem os passos para conferir a resposta.',
+      q: 'Uma raiz de x² − 9x + k = 0 é 4. Ponha em ordem os passos para achar k e a outra raiz.',
       o: [],
-      hint: 'O que precisa vir primeiro, antes de fazer qualquer conta?',
+      hint: 'O que a raiz 4 permite trocar na equação?',
       order: [
-        { label: 'Recalcular e testar um caso simples' },
-        { label: 'Comparar com a primeira resposta e corrigir a etapa que diverge' },
-        { label: 'Retomar a pergunta e a unidade esperada' },
-        { label: 'Refazer a relação usada na solução' },
+        { label: 'Usar o produto das raízes, que é k: 4 × r = 20, então r = 5' },
+        { label: 'Trocar x por 4: 16 − 36 + k = 0' },
+        { label: 'Conferir pela soma das raízes: 4 + 5 = 9' },
+        { label: 'Achar k = 20' },
       ],
     },
     {
@@ -4008,10 +4046,22 @@ const data = [
       j: 1,
       t: '39',
       kind: 'numeric',
-      q: 'As raízes não nulas de x² − 9x + 14 são a e b. Quanto vale 1/a + 1/b?',
+      q: 'As raízes não nulas de x² − 9x + 14 são a e b. Quanto vale 1/a + 1/b? Use uma fração exata.',
       o: [],
       hint: 'Os coeficientes dão soma e produto das raízes, com atenção aos sinais.',
       fraction: true,
+      errors: [
+        {
+          value: 1.5555555555555556,
+          feedback:
+            'Você inverteu. A soma das raízes, 9, fica em cima. O produto, 14, fica embaixo.',
+        },
+        { value: 0.6429, feedback: 'O valor está certo, só que arredondado. Escreva em fração.' },
+        { value: 0.643, feedback: 'O valor está certo, só que arredondado. Escreva em fração.' },
+        { value: 0.64, feedback: 'O valor está certo, só que arredondado. Escreva em fração.' },
+        { value: 0.642, feedback: 'O valor está certo, só que arredondado. Escreva em fração.' },
+        { value: 0.6428, feedback: 'O valor está certo, só que arredondado. Escreva em fração.' },
+      ],
     },
     {
       hints: [],
@@ -4196,22 +4246,21 @@ const data = [
     },
     {
       hints: [
-        'O que precisa vir primeiro, antes de fazer qualquer conta?',
-        'A escolha vem só depois de comparar.',
-        'A ordem completa é: descrever duas estratégias possíveis, depois executar as duas com os mesmos dados, depois comparar etapas e resultados, depois escolher uma conclusão e justificar a escolha.',
+        'Qual conta com a − b faz aparecer a² e b²?',
+        'O valor de ab só entra depois que o termo 2ab aparece.',
       ],
       i: 37,
       j: 8,
       t: '37',
       kind: 'ordering',
-      q: 'Na missão “Identidades para resolver”, coloque em ordem os passos para resolver uma atividade por dois caminhos e comparar.',
+      q: 'Se a − b = 4 e ab = 5, quanto vale a² + b²? Ponha em ordem os passos da conta.',
       o: [],
-      hint: 'O que precisa vir primeiro, antes de fazer qualquer conta?',
+      hint: 'Qual conta com a − b faz aparecer a² e b²?',
       order: [
-        { label: 'Escolher uma conclusão e justificar a escolha' },
-        { label: 'Descrever duas estratégias possíveis' },
-        { label: 'Executar as duas com os mesmos dados' },
-        { label: 'Comparar etapas e resultados' },
+        { label: 'Somar 10 dos dois lados: a² + b² = 26' },
+        { label: 'Abrir o quadrado: a² − 2ab + b² = 16' },
+        { label: 'Elevar os dois lados ao quadrado: (a − b)² = 16' },
+        { label: 'Trocar ab por 5: a² − 10 + b² = 16' },
       ],
     },
     {
@@ -5236,22 +5285,22 @@ const data = [
     },
     {
       hints: [
-        'O que precisa vir primeiro, antes de fazer qualquer conta?',
-        'A escolha vem só depois de comparar.',
-        'A ordem completa é: descrever duas estratégias possíveis, depois executar as duas com os mesmos dados, depois comparar etapas e resultados, depois escolher uma conclusão e justificar a escolha.',
+        'A prova é pela contrapositiva: ela começa negando que n é par.',
+        'Para calcular n², é preciso antes escrever n como 2k + 1.',
       ],
       i: 33,
       j: 8,
       t: '33',
       kind: 'ordering',
-      q: 'Na missão “Argumentos válidos”, coloque em ordem os passos para resolver uma atividade por dois caminhos e comparar.',
+      q: 'Ponha em ordem a prova de que, se n² é par, então n é par.',
       o: [],
-      hint: 'O que precisa vir primeiro, antes de fazer qualquer conta?',
+      hint: 'A prova é pela contrapositiva: ela começa negando que n é par.',
       order: [
-        { label: 'Escolher uma conclusão e justificar a escolha' },
-        { label: 'Descrever duas estratégias possíveis' },
-        { label: 'Executar as duas com os mesmos dados' },
-        { label: 'Comparar etapas e resultados' },
+        { label: 'Ver que n² é ímpar: um número par mais 1' },
+        { label: 'Escrever n = 2k + 1, com k inteiro' },
+        { label: 'Concluir pela contrapositiva: se n² é par, n é par' },
+        { label: 'Supor que n é ímpar' },
+        { label: 'Calcular n² = 4k² + 4k + 1' },
       ],
     },
     {
@@ -5333,7 +5382,7 @@ const data = [
       j: 0,
       t: '87',
       kind: 'lab',
-      q: 'Cada pessoa tem exatamente um animal diferente. Ana não tem o gato. Bruno tem o peixe. Monte a associação e conclua quem tem o gato.',
+      q: 'Cada pessoa tem um animal diferente. Ana não tem o gato. Bruno tem o peixe. 1. Troque os animais de lugar até as duas pistas valerem. 2. Diga quem tem o gato.',
       o: ['Ana', 'Bruno', 'Caio'],
       lab: { pets: ['gato', 'cão', 'peixe'], eliminated: [] },
       label: 'Quem tem o gato?',
@@ -5344,7 +5393,7 @@ const data = [
       j: 0,
       t: '87',
       kind: 'lab',
-      q: 'Cada pessoa tem exatamente um animal diferente. Fábio não tem o cão. Duda tem o peixe. Monte a associação e conclua quem tem o gato.',
+      q: 'Cada pessoa tem um animal diferente. Fábio não tem o cão. Duda tem o peixe. 1. Troque os animais de lugar até as duas pistas valerem. 2. Diga quem tem o gato.',
       o: ['Duda', 'Eli', 'Fábio'],
       lab: { pets: ['gato', 'cão', 'peixe'], eliminated: [] },
       label: 'Quem tem o gato?',
@@ -5356,7 +5405,7 @@ const data = [
       j: 0,
       t: '89',
       kind: 'lab',
-      q: 'As pistas restringem posições. Examine todas as filas antes de escolher: quem ocupa o meio em uma fila válida?',
+      q: 'Três animais formam uma fila. O gato fica antes do panda. A raposa fica depois do panda. 1. Troque os animais de lugar até as duas pistas valerem. 2. Diga quem ficou no meio.',
       o: ['Gato', 'Panda', 'Raposa'],
       lab: { kind: 'order', order: ['Raposa', 'Panda', 'Gato'], eliminated: [] },
       label: 'Sua conclusão',
@@ -5367,7 +5416,7 @@ const data = [
       j: 0,
       t: '89',
       kind: 'lab',
-      q: 'As pistas restringem posições. Examine todas as filas antes de escolher: quem ocupa o meio em uma fila válida?',
+      q: 'Três animais formam uma fila. O panda fica antes da raposa. O gato fica depois da raposa. 1. Troque os animais de lugar até as duas pistas valerem. 2. Diga quem ficou no meio.',
       o: ['Gato', 'Panda', 'Raposa'],
       lab: { kind: 'order', order: ['Panda', 'Gato', 'Raposa'], eliminated: [] },
       label: 'Sua conclusão',
@@ -5525,22 +5574,21 @@ const data = [
     },
     {
       hints: [
-        'O que precisa vir primeiro, antes de fazer qualquer conta?',
-        'A conferência termina olhando a resposta de novo.',
-        'A ordem completa é: retomar a pergunta e a unidade esperada, depois refazer a relação usada na solução, depois recalcular e testar um caso simples, depois comparar com a primeira resposta e corrigir a etapa que diverge.',
+        'Qual caixa já fica decidida só com a pista dela?',
+        'B só fica decidida depois que o bronze tem dono.',
       ],
       i: 32,
       j: 8,
       t: '32',
       kind: 'ordering',
-      q: 'Depois de resolver uma atividade da missão “Deduzir em etapas”, coloque em ordem os passos para conferir a resposta.',
+      q: 'Três caixas, A, B e C, guardam ouro, prata e bronze, um em cada. A não guarda ouro nem prata. B não guarda ouro. Ponha em ordem a dedução que acha o ouro.',
       o: [],
-      hint: 'O que precisa vir primeiro, antes de fazer qualquer conta?',
+      hint: 'Qual caixa já fica decidida só com a pista dela?',
       order: [
-        { label: 'Recalcular e testar um caso simples' },
-        { label: 'Comparar com a primeira resposta e corrigir a etapa que diverge' },
-        { label: 'Retomar a pergunta e a unidade esperada' },
-        { label: 'Refazer a relação usada na solução' },
+        { label: 'B não guarda ouro: ela fica com a prata' },
+        { label: 'Falta só o ouro: ele está em C' },
+        { label: 'A não guarda ouro nem prata: ela guarda o bronze' },
+        { label: 'Com o bronze em A, sobram ouro e prata para B e C' },
       ],
     },
     {
@@ -5843,7 +5891,7 @@ const data = [
       j: 0,
       t: '79',
       kind: 'lab',
-      q: 'Escolha uma fila sem repetir pessoas. A pessoa A precisa participar. Liste apenas as filas permitidas.',
+      q: 'Uma fila tem 2 pessoas diferentes, e a pessoa A precisa participar. 1. Marque no painel todas as filas permitidas. 2. Escreva quantas você marcou.',
       o: [],
       lab: { kind: 'arrangement', size: 4, take: 2, ordered: true, repeat: false, selected: [] },
       label: 'Quantidade de casos ou fichas',
@@ -5854,7 +5902,7 @@ const data = [
       j: 0,
       t: '79',
       kind: 'lab',
-      q: 'Escolha uma fila sem repetir pessoas. A pessoa A precisa participar. Liste apenas as filas permitidas.',
+      q: 'Uma fila tem 2 pessoas diferentes, e a pessoa A precisa participar. 1. Marque no painel todas as filas permitidas. 2. Escreva quantas você marcou.',
       o: [],
       lab: { kind: 'arrangement', size: 5, take: 2, ordered: true, repeat: false, selected: [] },
       label: 'Quantidade de casos ou fichas',
@@ -6407,22 +6455,21 @@ const data = [
     },
     {
       hints: [
-        'O que precisa vir primeiro, antes de fazer qualquer conta?',
-        'A escolha vem só depois de comparar.',
-        'A ordem completa é: descrever duas estratégias possíveis, depois executar as duas com os mesmos dados, depois comparar etapas e resultados, depois escolher uma conclusão e justificar a escolha.',
+        'Se os três andam sempre juntos, quantas peças a fila tem?',
+        'As trocas dentro do bloco acontecem em cada fila já contada.',
       ],
       i: 6,
       j: 8,
       t: '6',
       kind: 'ordering',
-      q: 'Na missão “Contar com estratégia”, coloque em ordem os passos para resolver uma atividade por dois caminhos e comparar.',
+      q: 'Seis pessoas fazem uma fila, e Ana, Bia e Caio ficam juntos. Ponha em ordem os passos para contar as filas.',
       o: [],
-      hint: 'O que precisa vir primeiro, antes de fazer qualquer conta?',
+      hint: 'Se os três andam sempre juntos, quantas peças a fila tem?',
       order: [
-        { label: 'Escolher uma conclusão e justificar a escolha' },
-        { label: 'Descrever duas estratégias possíveis' },
-        { label: 'Executar as duas com os mesmos dados' },
-        { label: 'Comparar etapas e resultados' },
+        { label: 'Em cada uma das 24, trocar os três de lugar no bloco: 3! = 6 jeitos' },
+        { label: 'Tratar os três como um bloco: a fila passa a ter 4 peças' },
+        { label: 'Multiplicar: 24 × 6 = 144 filas' },
+        { label: 'Arrumar as 4 peças: 4! = 24 filas' },
       ],
     },
     {
@@ -6702,9 +6749,22 @@ const data = [
           value: 60,
           feedback: '60% seria 3/5, comparando azuis com vermelhas em vez de com o total.',
         },
+        {
+          value: 38,
+          feedback: 'A conta está certa. Escreva sem arredondar, com uma casa decimal.',
+        },
+        {
+          value: 37,
+          feedback: 'A conta está certa. Escreva sem arredondar, com uma casa decimal.',
+        },
+        {
+          value: 62.5,
+          feedback: '62,5% é a chance de sair vermelha. A pergunta é sobre as azuis.',
+        },
       ],
       unit: '%',
       format: 'Uma casa decimal',
+      miss: 'O total é 5 + 3 = 8 bolas. Divida as azuis por 8.',
     },
     {
       hints: [
@@ -6850,7 +6910,7 @@ const data = [
       j: 0,
       t: '81',
       kind: 'lab',
-      q: 'Retire uma carta ao acaso deste baralho didático. Cada carta física tem a mesma chance. Marque todas as cartas que atendem ao evento e à informação conhecida. Qual é a probabilidade do evento, considerando essa informação? Uma carta que atende a dois atributos continua sendo um único resultado.',
+      q: 'Sorteia-se uma carta deste baralho, e todas têm a mesma chance. 1. Marque no painel as cartas que são vermelhas e também pares. 2. Qual é a probabilidade de sair uma delas?',
       o: [],
       hint: 'Pode usar fração, decimal ou percentual: 1/2, 0,5 e 50% são equivalentes.',
       lab: { ranks: 4, event: 'both', given: 'all', selected: [] },
@@ -6862,7 +6922,7 @@ const data = [
       j: 0,
       t: '81',
       kind: 'lab',
-      q: 'Retire uma carta ao acaso deste baralho didático. Cada carta física tem a mesma chance. Marque todas as cartas que atendem ao evento e à informação conhecida. Qual é a probabilidade do evento, considerando essa informação? Uma carta que atende a dois atributos continua sendo um único resultado.',
+      q: 'Sorteia-se uma carta deste baralho. Já sabemos que saiu uma carta par. 1. Marque no painel as cartas pares que são vermelhas ou pares. 2. Qual é a probabilidade de a carta ser vermelha ou par, sabendo que ela é par?',
       o: [],
       hint: 'Pode usar fração, decimal ou percentual: 1/2, 0,5 e 50% são equivalentes.',
       lab: { ranks: 5, event: 'either', given: 'even', selected: [] },
@@ -6879,10 +6939,21 @@ const data = [
       j: 0,
       t: '43',
       kind: 'numeric',
-      q: 'Num grupo há 12 pessoas com bicicleta, das quais 5 também têm patins. Sorteia-se uniformemente alguém entre quem tem bicicleta. Qual é a chance de ter patins?',
+      q: 'Num grupo há 12 pessoas com bicicleta, das quais 5 também têm patins. Sorteia-se uniformemente alguém entre quem tem bicicleta. Qual é a chance de ter patins? Use uma fração exata.',
       o: [],
       hint: 'A condição reduz o universo considerado.',
       fraction: true,
+      errors: [
+        {
+          value: 0.29411764705882354,
+          feedback: 'Você somou 12 e 5, mas os 5 com patins já estão dentro dos 12.',
+        },
+        { value: 0.4167, feedback: 'O valor está certo, só que arredondado. Escreva em fração.' },
+        { value: 0.417, feedback: 'O valor está certo, só que arredondado. Escreva em fração.' },
+        { value: 0.42, feedback: 'O valor está certo, só que arredondado. Escreva em fração.' },
+        { value: 0.416, feedback: 'O valor está certo, só que arredondado. Escreva em fração.' },
+        { value: 0.41, feedback: 'O valor está certo, só que arredondado. Escreva em fração.' },
+      ],
     },
     {
       hints: [
@@ -6908,10 +6979,24 @@ const data = [
       j: 2,
       t: '43',
       kind: 'numeric',
-      q: 'Lançam-se dois dados comuns justos e independentes. Qual é a probabilidade de a soma ser 10?',
+      q: 'Lançam-se dois dados comuns justos e independentes. Qual é a probabilidade de a soma ser 10? Use uma fração exata.',
       o: [],
       hint: 'Conte o total e os resultados favoráveis sem misturar ordens.',
       fraction: true,
+      errors: [
+        {
+          value: 0.09090909090909091,
+          feedback:
+            'As somas vão de 2 a 12, mas não têm a mesma chance. Conte os pares dos dois dados.',
+        },
+        {
+          value: 0.05555555555555555,
+          feedback: 'Você contou dois pares. Falta um: os dois dados também podem sair iguais.',
+        },
+        { value: 0.0833, feedback: 'O valor está certo, só que arredondado. Escreva em fração.' },
+        { value: 0.083, feedback: 'O valor está certo, só que arredondado. Escreva em fração.' },
+        { value: 0.08, feedback: 'O valor está certo, só que arredondado. Escreva em fração.' },
+      ],
     },
     {
       hints: [
@@ -6925,6 +7010,14 @@ const data = [
       q: 'Uma urna tem 3 peças A e 3 peças B. Retiram-se duas sem reposição. Qual é a chance de ambas serem A?',
       o: [],
       hint: 'Defina os resultados possíveis e confira se têm a mesma chance.',
+      errors: [
+        {
+          value: 0.25,
+          feedback:
+            'Você multiplicou 3/6 por 3/6, como se a primeira peça voltasse. Ela não volta: quantas peças A sobram?',
+        },
+        { value: 0.5, feedback: 'Essa é a chance de a primeira peça ser A. Falta a segunda.' },
+      ],
     },
     {
       hints: [
@@ -6935,9 +7028,22 @@ const data = [
       j: 0,
       t: 'probabilidade',
       kind: 'numeric',
-      q: 'Uma urna tem 4 peças A e 4 peças B. Retiram-se duas sem reposição. Qual é a chance de ambas serem A?',
+      q: 'Uma urna tem 4 peças A e 4 peças B. Retiram-se duas sem reposição. Qual é a chance de ambas serem A? Use uma fração exata.',
       o: [],
       hint: 'Defina os resultados possíveis e confira se têm a mesma chance.',
+      errors: [
+        {
+          value: 0.25,
+          feedback:
+            'Você multiplicou 4/8 por 4/8, como se a primeira peça voltasse. Ela não volta: quantas peças A sobram?',
+        },
+        { value: 0.5, feedback: 'Essa é a chance de a primeira peça ser A. Falta a segunda.' },
+        { value: 0.2143, feedback: 'O valor está certo, só que arredondado. Escreva em fração.' },
+        { value: 0.214, feedback: 'O valor está certo, só que arredondado. Escreva em fração.' },
+        { value: 0.21, feedback: 'O valor está certo, só que arredondado. Escreva em fração.' },
+        { value: 0.2142, feedback: 'O valor está certo, só que arredondado. Escreva em fração.' },
+      ],
+      fraction: true,
     },
     {
       hints: [
@@ -6948,9 +7054,21 @@ const data = [
       j: 0,
       t: 'probabilidade',
       kind: 'numeric',
-      q: 'Uma urna tem 5 peças A e 5 peças B. Retiram-se duas sem reposição. Qual é a chance de ambas serem A?',
+      q: 'Uma urna tem 5 peças A e 5 peças B. Retiram-se duas sem reposição. Qual é a chance de ambas serem A? Use uma fração exata.',
       o: [],
       hint: 'Defina os resultados possíveis e confira se têm a mesma chance.',
+      errors: [
+        {
+          value: 0.25,
+          feedback:
+            'Você multiplicou 5/10 por 5/10, como se a primeira peça voltasse. Ela não volta: quantas peças A sobram?',
+        },
+        { value: 0.5, feedback: 'Essa é a chance de a primeira peça ser A. Falta a segunda.' },
+        { value: 0.2222, feedback: 'O valor está certo, só que arredondado. Escreva em fração.' },
+        { value: 0.222, feedback: 'O valor está certo, só que arredondado. Escreva em fração.' },
+        { value: 0.22, feedback: 'O valor está certo, só que arredondado. Escreva em fração.' },
+      ],
+      fraction: true,
     },
     {
       hints: [
@@ -6961,9 +7079,22 @@ const data = [
       j: 0,
       t: 'probabilidade',
       kind: 'numeric',
-      q: 'Uma urna tem 6 peças A e 6 peças B. Retiram-se duas sem reposição. Qual é a chance de ambas serem A?',
+      q: 'Uma urna tem 6 peças A e 6 peças B. Retiram-se duas sem reposição. Qual é a chance de ambas serem A? Use uma fração exata.',
       o: [],
       hint: 'Defina os resultados possíveis e confira se têm a mesma chance.',
+      errors: [
+        {
+          value: 0.25,
+          feedback:
+            'Você multiplicou 6/12 por 6/12, como se a primeira peça voltasse. Ela não volta: quantas peças A sobram?',
+        },
+        { value: 0.5, feedback: 'Essa é a chance de a primeira peça ser A. Falta a segunda.' },
+        { value: 0.2273, feedback: 'O valor está certo, só que arredondado. Escreva em fração.' },
+        { value: 0.227, feedback: 'O valor está certo, só que arredondado. Escreva em fração.' },
+        { value: 0.23, feedback: 'O valor está certo, só que arredondado. Escreva em fração.' },
+        { value: 0.22, feedback: 'O valor está certo, só que arredondado. Escreva em fração.' },
+      ],
+      fraction: true,
     },
     {
       hints: [],
@@ -7148,9 +7279,23 @@ const data = [
           feedback:
             '50% seria se metade dos resultados tivesse exatamente 2 caras, mas são 6 de 16.',
         },
+        {
+          value: 38,
+          feedback: 'A conta está certa. Escreva sem arredondar, com uma casa decimal.',
+        },
+        {
+          value: 37,
+          feedback: 'A conta está certa. Escreva sem arredondar, com uma casa decimal.',
+        },
+        {
+          value: 6,
+          feedback:
+            '6 é a quantidade de resultados com 2 caras. Falta comparar com os 16 possíveis.',
+        },
       ],
       unit: '%',
       format: 'Uma casa decimal',
+      miss: 'São 16 resultados possíveis com 4 moedas. Conte os que têm exatamente 2 caras e divida por 16.',
     },
     {
       hints: [
@@ -7271,10 +7416,22 @@ const data = [
       j: 2,
       t: '42',
       kind: 'numeric',
-      q: 'Uma urna tem 4 bolas vermelhas e 3 azuis. Duas são sorteadas sem reposição, com chances iguais para cada bola disponível. Qual é a probabilidade de ambas serem azuis?',
+      q: 'Uma urna tem 4 bolas vermelhas e 3 azuis. Duas são sorteadas sem reposição, com chances iguais para cada bola disponível. Qual é a probabilidade de ambas serem azuis? Use uma fração exata.',
       o: [],
       hint: 'Conte o total e os resultados favoráveis sem misturar ordens.',
       fraction: true,
+      errors: [
+        {
+          value: 0.1836734693877551,
+          feedback:
+            'Você contou como se a primeira bola voltasse para a urna. Ela não volta: quantas azuis sobram?',
+        },
+        { value: 0.1429, feedback: 'O valor está certo, só que arredondado. Escreva em fração.' },
+        { value: 0.143, feedback: 'O valor está certo, só que arredondado. Escreva em fração.' },
+        { value: 0.14, feedback: 'O valor está certo, só que arredondado. Escreva em fração.' },
+        { value: 0.142, feedback: 'O valor está certo, só que arredondado. Escreva em fração.' },
+        { value: 0.1428, feedback: 'O valor está certo, só que arredondado. Escreva em fração.' },
+      ],
     },
     {
       hints: [
@@ -7415,8 +7572,16 @@ const data = [
       q: 'O triângulo de vértices (0, 0), (4, 0) e (2, 3) é isósceles. Qual é o comprimento de cada um dos lados iguais? Arredonde para uma casa decimal.',
       o: [],
       hint: 'Separe os dados da pergunta antes de calcular.',
-      errors: [{ value: 4, feedback: '4 é a base, o lado diferente.' }],
+      errors: [
+        { value: 4, feedback: '4 é a base, o lado diferente.' },
+        { value: 3.61, feedback: 'A conta está certa. Agora arredonde para uma casa decimal.' },
+        { value: 3.606, feedback: 'A conta está certa. Agora arredonde para uma casa decimal.' },
+        { value: 3.605, feedback: 'A conta está certa. Agora arredonde para uma casa decimal.' },
+        { value: 13, feedback: '13 é o quadrado do lado. Falta tirar a raiz.' },
+        { value: 5, feedback: 'Você somou 2 e 3. Some os quadrados deles e tire a raiz.' },
+      ],
       format: 'Uma casa decimal',
+      miss: 'Desça a altura a partir de (2, 3): os catetos medem 2 e 3.',
     },
     {
       hints: [
@@ -7724,7 +7889,7 @@ const data = [
       j: 5,
       t: '25',
       kind: 'choice',
-      q: 'Num trapézio, as diagonais se cortam em P. Os triângulos formados pelas bases e por P são:',
+      q: 'Num trapézio de bases 4 e 6, as diagonais se cortam em P. Os triângulos formados pelas bases e por P são:',
       o: [
         'Congruentes',
         'Semelhantes, com razão igual à razão das bases',
@@ -8158,27 +8323,33 @@ const data = [
           value: 12.6,
           feedback: '12,6 é a área do círculo; a pergunta pede o que sobra do quadrado.',
         },
+        { value: 3.44, feedback: 'A conta está certa. Agora arredonde para uma casa decimal.' },
+        { value: 3.43, feedback: 'A conta está certa. Agora arredonde para uma casa decimal.' },
+        {
+          value: 12.56,
+          feedback: '12,56 é a área do círculo. A pergunta pede o que sobra do quadrado.',
+        },
       ],
       format: 'Uma casa decimal',
+      miss: 'Faça a área do quadrado menos a área do círculo de raio 2.',
     },
     {
       hints: [
-        'O que precisa vir primeiro, antes de fazer qualquer conta?',
-        'A conferência termina olhando a resposta de novo.',
-        'A ordem completa é: retomar a pergunta e a unidade esperada, depois refazer a relação usada na solução, depois recalcular e testar um caso simples, depois comparar com a primeira resposta e corrigir a etapa que diverge.',
+        'A área precisa do raio. De qual medida ele sai?',
+        'O quadrado do raio vem antes da multiplicação por 3,14.',
       ],
       i: 27,
       j: 8,
       t: '27',
       kind: 'ordering',
-      q: 'Depois de resolver uma atividade da missão “Círculos”, coloque em ordem os passos para conferir a resposta.',
+      q: 'O contorno de um círculo mede 31,4 cm. Ponha em ordem os passos para achar a área. Use π ≈ 3,14.',
       o: [],
-      hint: 'O que precisa vir primeiro, antes de fazer qualquer conta?',
+      hint: 'A área precisa do raio. De qual medida ele sai?',
       order: [
-        { label: 'Recalcular e testar um caso simples' },
-        { label: 'Comparar com a primeira resposta e corrigir a etapa que diverge' },
-        { label: 'Retomar a pergunta e a unidade esperada' },
-        { label: 'Refazer a relação usada na solução' },
+        { label: 'Multiplicar por 3,14: a área é 78,5 cm²' },
+        { label: 'Dividir por 6,28: r = 5 cm' },
+        { label: 'Escrever o contorno com o raio: 2 × 3,14 × r = 31,4' },
+        { label: 'Elevar o raio ao quadrado: 5² = 25' },
       ],
     },
     {
@@ -8799,8 +8970,12 @@ const data = [
       q: 'Num triângulo de lados 3, 5 e 7, qual é o cosseno do ângulo oposto ao lado 7? Responda com uma casa decimal e sinal.',
       o: [],
       hint: 'Separe os dados da pergunta antes de calcular.',
-      errors: [{ value: 0.5, feedback: 'O sinal: 15 = −30 cos C dá cos C negativo.' }],
+      errors: [
+        { value: 0.5, feedback: 'O sinal: 15 = −30 cos C dá cos C negativo.' },
+        { value: -15, feedback: 'Você chegou a 15 = −30 · cos C. Falta dividir por −30.' },
+      ],
       format: 'Uma casa decimal',
+      miss: 'O ângulo é o oposto ao lado 7: 7² = 3² + 5² − 2 × 3 × 5 × cos.',
     },
     {
       hints: [
@@ -9058,8 +9233,14 @@ const data = [
       q: 'Um hexágono regular de lado 2 é formado por 6 triângulos equiláteros. Qual é a sua área? Responda com duas casas decimais, usando √3 ≈ 1,732.',
       o: [],
       hint: 'Separe os dados da pergunta antes de calcular.',
-      errors: [{ value: 1.73, feedback: '1,73 é a área de um só triângulo.' }],
+      errors: [
+        { value: 1.73, feedback: '1,73 é a área de um só triângulo.' },
+        { value: 10.392, feedback: 'A conta está certa. Agora escreva com duas casas decimais.' },
+        { value: 10.4, feedback: 'A conta está certa. Agora escreva com duas casas decimais.' },
+        { value: 6.93, feedback: 'Você usou 4 triângulos. O hexágono tem 6.' },
+      ],
       format: 'Duas casas decimais',
+      miss: 'Ache a área de um triângulo de lado 2, que é √3 × 2² ÷ 4. Depois multiplique por 6.',
     },
     {
       hints: [
@@ -9110,22 +9291,21 @@ const data = [
     },
     {
       hints: [
-        'O que precisa vir primeiro, antes de fazer qualquer conta?',
-        'A conferência termina olhando a resposta de novo.',
-        'A ordem completa é: retomar a pergunta e a unidade esperada, depois refazer a relação usada na solução, depois recalcular e testar um caso simples, depois comparar com a primeira resposta e corrigir a etapa que diverge.',
+        'A área usa base e altura. Qual lado vira a base e o que falta achar?',
+        'A altura sai do lado 6 e do seno de 30°.',
       ],
       i: 47,
       j: 8,
       t: '47',
       kind: 'ordering',
-      q: 'Depois de resolver uma atividade da missão “Áreas com seno”, coloque em ordem os passos para conferir a resposta.',
+      q: 'Um triângulo tem lados 6 e 8 com ângulo de 30° entre eles. Ponha em ordem os passos para achar a área.',
       o: [],
-      hint: 'O que precisa vir primeiro, antes de fazer qualquer conta?',
+      hint: 'A área usa base e altura. Qual lado vira a base e o que falta achar?',
       order: [
-        { label: 'Recalcular e testar um caso simples' },
-        { label: 'Comparar com a primeira resposta e corrigir a etapa que diverge' },
-        { label: 'Retomar a pergunta e a unidade esperada' },
-        { label: 'Refazer a relação usada na solução' },
+        { label: 'Calcular a altura: 6 × sen 30° = 3' },
+        { label: 'Dividir por 2: área 12' },
+        { label: 'Marcar os lados 6 e 8 e o ângulo de 30°' },
+        { label: 'Multiplicar pela base: 8 × 3 = 24' },
       ],
     },
     {
@@ -10731,7 +10911,10 @@ function enter(k, reset = false) {
   }
   const draft = reset ? null : book.draft[k]
   S = draft?.S || initialBoard(k, reset)
-  if (!draft) delete S.reviewed
+  if (!draft) {
+    delete S.reviewed
+    delete S.lacking
+  }
   ans = draft?.ans ?? ''
   win = false
   review = !!draft?.review && openQ()
@@ -10979,8 +11162,11 @@ function edit(o) {
   if (review) {
     review = false
     S.reviewed = []
+    S.lacking = []
   }
-  if (!openQ() && D.lab && prior !== JSON.stringify(native())) {
+  // Montar a fila ou marcar casos não muda a pergunta: a resposta já escrita fica.
+  const sameTask = Object.keys(o).every((k) => ['selected', 'order', 'pets'].includes(k))
+  if (!openQ() && D.lab && !sameTask && prior !== JSON.stringify(native())) {
     delete S.labFeedback
     if (ans !== '') {
       S.previous = ans
@@ -11022,10 +11208,12 @@ function verify() {
       review = true
       save()
       draw()
-      msg('Compare sua ideia com os critérios. Você pode ajustá-la.')
+      msg('Compare a sua ideia com a resposta possível. Depois marque cada parte.')
       get('answer').scrollIntoView({ block: 'start' })
       return
     }
+    const gap = reviewGap()
+    if (gap) return msg(gap)
     detail = S.labFeedback = 'Autoavaliação registrada. ' + D.e
   } else if (D.kind === 'ordering') {
     if (S.seq?.length !== D.order.length) return msg('Inclua todas as etapas.')

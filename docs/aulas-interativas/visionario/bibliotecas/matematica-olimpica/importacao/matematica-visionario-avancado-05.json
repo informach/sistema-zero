@@ -85,24 +85,34 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma divisão de um número natural por 5 deixou resto 5. Essa divisão terminou? Explique e corrija sem conhecer o dividendo.",
+                    "prompt": "Numa divisão por 5, o quociente ficou 6 e o resto ficou 5. Qual número foi dividido?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Quantas unidades há nos 6 grupos de 5?",
+                      "Junte as unidades dos grupos com as que sobraram."
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "Não. O resto ainda contém um grupo completo do tamanho do divisor. Aumente o quociente em um e transforme o resto em zero.",
-                      "rubric": [
-                        "Relaciona resto e divisor.",
-                        "Corrige o quociente.",
-                        "Confere a identidade da divisão."
+                      "value": 35,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 30,
+                          "feedback": "30 são os 6 grupos de 5. Falta somar o resto."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "7 é o quociente corrigido. A pergunta pede o número dividido."
+                        },
+                        {
+                          "value": 11,
+                          "feedback": "11 soma 6 e 5. São 6 grupos com 5 em cada um."
+                        }
                       ],
-                      "explanation": "Não. O resto ainda contém um grupo completo do tamanho do divisor. Aumente o quociente em um e transforme o resto em zero."
+                      "explanation": "São 6 grupos de 5 mais o resto 5: 6 × 5 + 5 = 35. Como 35 = 7 × 5, a divisão certa tem quociente 7 e resto 0."
                     },
                     "representationTools": "math-board"
                   }
@@ -241,24 +251,34 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma divisão de um número natural por 6 deixou resto 6. Essa divisão terminou? Explique e corrija sem conhecer o dividendo.",
+                    "prompt": "Qual é o maior resto possível numa divisão por 6?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Aumente o resto de um em um. Quando dá para formar mais um grupo?",
+                      "O resto ainda não pode formar um grupo inteiro de 6."
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "Não. O resto ainda contém um grupo completo do tamanho do divisor. Aumente o quociente em um e transforme o resto em zero.",
-                      "rubric": [
-                        "Relaciona resto e divisor.",
-                        "Corrige o quociente.",
-                        "Confere a identidade da divisão."
+                      "value": 5,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "Com resto 6, ainda cabe mais um grupo de 6."
+                        },
+                        {
+                          "value": 0,
+                          "feedback": "0 é o menor resto possível."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "Com resto 7, ainda cabe mais um grupo de 6."
+                        }
                       ],
-                      "explanation": "Não. O resto ainda contém um grupo completo do tamanho do divisor. Aumente o quociente em um e transforme o resto em zero."
+                      "explanation": "O resto é sempre menor que o divisor. Na divisão por 6, ele pode ser 0, 1, 2, 3, 4 ou 5. O maior é 5."
                     },
                     "representationTools": "math-board"
                   }
@@ -397,24 +417,34 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma fita medida em blocos pequenos tem medida 12. A mesma fita mede 6 blocos grandes. O que se pode concluir sobre as unidades, se não há espaços nem sobreposição?",
+                    "prompt": "Uma fita mede 12 blocos pequenos. A mesma fita mede 6 blocos grandes, sem espaço e sem sobreposição. Quantos blocos pequenos cabem em um bloco grande?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Os 6 blocos grandes ocupam o mesmo espaço que os 12 pequenos.",
+                      "Reparta os 12 pequenos igualmente entre os 6 grandes."
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "Um bloco grande equivale a dois pequenos. O comprimento é o mesmo; a quantidade de unidades varia inversamente com o tamanho de cada unidade.",
-                      "rubric": [
-                        "Mantém a mesma fita.",
-                        "Relaciona as duas contagens.",
-                        "Distingue grandeza e unidade."
+                      "value": 2,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "6 é quantos blocos grandes cabem na fita. A pergunta pede os pequenos dentro de um grande."
+                        },
+                        {
+                          "value": 0.5,
+                          "feedback": "Você inverteu. 1/2 é a parte do bloco grande que um pequeno ocupa."
+                        },
+                        {
+                          "value": 72,
+                          "feedback": "72 multiplica as duas medidas. As duas são da mesma fita: divida 12 por 6."
+                        }
                       ],
-                      "explanation": "Um bloco grande equivale a dois pequenos. O comprimento é o mesmo; a quantidade de unidades varia inversamente com o tamanho de cada unidade."
+                      "explanation": "Os 6 blocos grandes ocupam o mesmo que 12 pequenos. Em cada grande cabem 12 ÷ 6 = 2 pequenos."
                     },
                     "representationTools": "math-board"
                   }
@@ -553,24 +583,34 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "De 28 de abril a 3 de maio passaram cinco dias, mas alguém contou seis datas. Como as duas contagens podem ser explicadas?",
+                    "prompt": "Uma viagem começou em 28 de abril e terminou em 3 de maio. Quantos dias se passaram do começo ao fim?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Abril tem 30 dias. Quantos dias faltam para o mês acabar?",
+                      "Conte os passos entre as datas, e não as datas."
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "Há cinco intervalos de um dia. Contando ambas as datas extremas, aparecem seis datas. A duração não conta a partida como um dia já transcorrido.",
-                      "rubric": [
-                        "Lista ou representa as datas.",
-                        "Distingue intervalos de pontos.",
-                        "Responde à duração solicitada."
+                      "value": 5,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "6 são as datas: 28, 29, 30, 1, 2 e 3. Conte os passos de uma data até a seguinte."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "Você contou só os dias do meio. Falta o passo até o último dia."
+                        },
+                        {
+                          "value": 25,
+                          "feedback": "28 − 3 mistura os dias de abril com os de maio."
+                        }
                       ],
-                      "explanation": "Há cinco intervalos de um dia. Contando ambas as datas extremas, aparecem seis datas. A duração não conta a partida como um dia já transcorrido."
+                      "explanation": "De 28 a 30 de abril são 2 dias. De 30 de abril a 3 de maio são mais 3. Ao todo, 5 dias."
                     },
                     "representationTools": "math-board"
                   }
@@ -709,24 +749,34 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Encontrar uma montagem de perímetro 14 com doze quadradinhos prova que 14 é o menor perímetro de um retângulo de lados inteiros? O que falta conferir?",
+                    "prompt": "Com 12 quadradinhos, quantos retângulos diferentes dá para montar, sem buraco? 3 × 4 e 4 × 3 contam como um só.",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Procure os pares de números inteiros com produto 12.",
+                      "Comece com uma fila só e vá aumentando as filas."
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "É preciso examinar todos os pares de fatores de doze ou provar um limite. Os pares 1×12, 2×6, 3×4 esgotam os retângulos, com perímetros 26,16,14.",
-                      "rubric": [
-                        "Distingue exemplo de prova do mínimo.",
-                        "Esgota os pares ou prova limite.",
-                        "Mantém o domínio de lados inteiros."
+                      "value": 3,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "6 conta 3 × 4 e 4 × 3 como dois. Aqui eles são um só."
+                        },
+                        {
+                          "value": 2,
+                          "feedback": "Falta um. O retângulo de uma fila só também vale."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "Cada retângulo vem de dois números com produto 12. Confira se repetiu algum."
+                        }
                       ],
-                      "explanation": "É preciso examinar todos os pares de fatores de doze ou provar um limite. Os pares 1×12, 2×6, 3×4 esgotam os retângulos, com perímetros 26,16,14."
+                      "explanation": "Os pares de números inteiros com produto 12 são 1 × 12, 2 × 6 e 3 × 4: três retângulos. Os perímetros são 26, 16 e 14."
                     },
                     "representationTools": "math-board"
                   }
@@ -1177,24 +1227,34 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Há 1234 passageiros e cada veículo tem sete lugares. Por que usar o quociente inteiro da divisão não basta para decidir a quantidade de veículos?",
+                    "prompt": "Há 1.234 passageiros, e cada veículo tem 7 lugares. Quantos veículos são necessários para levar todos?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Divida 1.234 por 7 e olhe para o resto.",
+                      "As pessoas do resto também precisam viajar. O que falta para elas?"
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "1234=7×176+2. Cento e setenta e seis veículos deixam duas pessoas sem lugar; são necessários 177 para transportar todos.",
-                      "rubric": [
-                        "Obtém quociente e resto.",
-                        "Interpreta o resto.",
-                        "Justifica o veículo adicional."
+                      "value": 177,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 176,
+                          "feedback": "Com 176 veículos há 1.232 lugares. Ainda ficam 2 pessoas sem lugar."
+                        },
+                        {
+                          "value": 2,
+                          "feedback": "2 é o número de pessoas que sobram. A pergunta pede os veículos."
+                        },
+                        {
+                          "value": 178,
+                          "feedback": "178 veículos levam todos, mas um deles sairia vazio."
+                        }
                       ],
-                      "explanation": "1234=7×176+2. Cento e setenta e seis veículos deixam duas pessoas sem lugar; são necessários 177 para transportar todos."
+                      "explanation": "1.234 = 7 × 176 + 2. Em 176 veículos cabem 1.232 pessoas, e 2 ficam sem lugar. Elas precisam de mais um: são 177 veículos."
                     },
                     "representationTools": "math-board"
                   }

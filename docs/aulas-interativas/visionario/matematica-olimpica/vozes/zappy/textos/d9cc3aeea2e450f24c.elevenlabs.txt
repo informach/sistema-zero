@@ -1,0 +1,1 @@
+[engaging, conversational voice] Há 4 caixas. Qual é o menor número de peças que garante uma caixa com pelo menos 4 peças, em qualquer distribuição?

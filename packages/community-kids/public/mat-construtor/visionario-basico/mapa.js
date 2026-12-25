@@ -366,37 +366,37 @@ const data = [
       i: 169,
       j: 0,
       t: 'calendario',
-      kind: 'numeric',
-      q: 'Hoje é segunda-feira. Daqui a 21 dias, quantos dias terão passado depois da última segunda-feira?',
-      o: [],
-      hint: 'Represente as quantidades e identifique a pergunta.',
+      kind: 'choice',
+      q: 'Hoje é segunda-feira. Que dia da semana será daqui a 45 dias?',
+      o: ['segunda-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira', 'domingo'],
+      hint: 'A cada 7 dias volta a ser segunda-feira. Quantas semanas inteiras cabem em 45 dias?',
     },
     {
       i: 170,
       j: 0,
       t: 'calendario',
-      kind: 'numeric',
-      q: 'Hoje é segunda-feira. Daqui a 28 dias, quantos dias terão passado depois da última segunda-feira?',
-      o: [],
-      hint: 'Represente as quantidades e identifique a pergunta.',
+      kind: 'choice',
+      q: 'Hoje é segunda-feira. Que dia da semana será daqui a 60 dias?',
+      o: ['segunda-feira', 'terça-feira', 'quinta-feira', 'sexta-feira', 'sábado'],
+      hint: 'A cada 7 dias volta a ser segunda-feira. Quantas semanas inteiras cabem em 60 dias?',
     },
     {
       i: 171,
       j: 0,
       t: 'calendario',
-      kind: 'numeric',
-      q: 'Hoje é segunda-feira. Daqui a 35 dias, quantos dias terão passado depois da última segunda-feira?',
-      o: [],
-      hint: 'Represente as quantidades e identifique a pergunta.',
+      kind: 'choice',
+      q: 'Hoje é segunda-feira. Que dia da semana será daqui a 100 dias?',
+      o: ['segunda-feira', 'terça-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira'],
+      hint: 'A cada 7 dias volta a ser segunda-feira. Quantas semanas inteiras cabem em 100 dias?',
     },
     {
       i: 172,
       j: 0,
       t: 'calendario',
-      kind: 'numeric',
-      q: 'Hoje é segunda-feira. Daqui a 42 dias, quantos dias terão passado depois da última segunda-feira?',
-      o: [],
-      hint: 'Represente as quantidades e identifique a pergunta.',
+      kind: 'choice',
+      q: 'Hoje é segunda-feira. Que dia da semana será daqui a 1.000 dias?',
+      o: ['segunda-feira', 'quarta-feira', 'sexta-feira', 'sábado', 'domingo'],
+      hint: 'A cada 7 dias volta a ser segunda-feira. Quantas semanas inteiras cabem em 1.000 dias?',
     },
     {
       i: 17,
@@ -779,7 +779,7 @@ const data = [
       j: 0,
       t: 'gavetas',
       kind: 'numeric',
-      q: 'Você distribui 4 peças em 3 caixas. Qual é a menor quantidade que alguma caixa certamente terá, ou mais?',
+      q: '4 peças vão para 3 caixas. Em qualquer distribuição, sempre há uma caixa com pelo menos quantas peças?',
       o: [],
       hint: 'Represente as quantidades e identifique a pergunta.',
     },
@@ -788,7 +788,7 @@ const data = [
       j: 0,
       t: 'gavetas',
       kind: 'numeric',
-      q: 'Você distribui 5 peças em 4 caixas. Qual é a menor quantidade que alguma caixa certamente terá, ou mais?',
+      q: '5 peças vão para 4 caixas. Em qualquer distribuição, sempre há uma caixa com pelo menos quantas peças?',
       o: [],
       hint: 'Represente as quantidades e identifique a pergunta.',
     },
@@ -797,7 +797,7 @@ const data = [
       j: 0,
       t: 'gavetas',
       kind: 'numeric',
-      q: 'Você distribui 6 peças em 5 caixas. Qual é a menor quantidade que alguma caixa certamente terá, ou mais?',
+      q: '6 peças vão para 5 caixas. Em qualquer distribuição, sempre há uma caixa com pelo menos quantas peças?',
       o: [],
       hint: 'Represente as quantidades e identifique a pergunta.',
     },
@@ -806,7 +806,7 @@ const data = [
       j: 0,
       t: 'gavetas',
       kind: 'numeric',
-      q: 'Você distribui 7 peças em 6 caixas. Qual é a menor quantidade que alguma caixa certamente terá, ou mais?',
+      q: '7 peças vão para 6 caixas. Em qualquer distribuição, sempre há uma caixa com pelo menos quantas peças?',
       o: [],
       hint: 'Represente as quantidades e identifique a pergunta.',
     },
@@ -887,9 +887,14 @@ const data = [
       j: 0,
       t: 'condicional',
       kind: 'numeric',
-      q: 'Um dado justo foi lançado e sabemos que saiu número par. Qual é a probabilidade de ter saído 6?',
+      q: 'Um dado justo foi lançado e sabemos que saiu número par. Qual é a probabilidade de ter saído 6? Responda com uma fração.',
       o: [],
       hint: 'Atualize o conjunto de possibilidades pela informação recebida.',
+      errors: [
+        { value: 0.3333, feedback: 'O valor está certo, só que arredondado. Escreva em fração.' },
+        { value: 0.333, feedback: 'O valor está certo, só que arredondado. Escreva em fração.' },
+        { value: 0.33, feedback: 'O valor está certo, só que arredondado. Escreva em fração.' },
+      ],
     },
     {
       i: 19,
@@ -2319,9 +2324,21 @@ const data = [
       j: 0,
       t: '11',
       kind: 'numeric',
-      q: 'Num triângulo retângulo, o cateto oposto a θ mede 8 e a hipotenusa mede 17. Quanto vale sen θ?',
+      q: 'Num triângulo retângulo, o cateto oposto a θ mede 8 e a hipotenusa mede 17. Quanto vale sen θ? Responda com uma fração.',
       o: [],
       hint: 'Seno é oposto/hipotenusa; cosseno é adjacente/hipotenusa.',
+      errors: [
+        {
+          value: 8,
+          feedback:
+            '8 é só o cateto oposto. O seno compara esse cateto com a hipotenusa: é uma divisão.',
+        },
+        { value: 2.125, feedback: 'Você inverteu a divisão. No seno, a hipotenusa fica embaixo.' },
+        { value: 0.4706, feedback: 'O valor está certo, só que arredondado. Escreva em fração.' },
+        { value: 0.471, feedback: 'O valor está certo, só que arredondado. Escreva em fração.' },
+        { value: 0.47, feedback: 'O valor está certo, só que arredondado. Escreva em fração.' },
+        { value: 0.4705, feedback: 'O valor está certo, só que arredondado. Escreva em fração.' },
+      ],
     },
     {
       i: 10,
@@ -2373,7 +2390,7 @@ const data = [
       j: 1,
       t: '11',
       kind: 'numeric',
-      q: 'Dois lados de um triângulo medem 5 e 8 e formam ângulo de 60°. Qual é o lado oposto a esse ângulo?',
+      q: 'Dois lados de um triângulo medem 5 e 8 e formam um ângulo de 60°. Quanto mede o lado oposto a esse ângulo?',
       o: [],
       hint: 'A lei dos cossenos diz a² = b² + c² − 2bc cos A.',
     },
@@ -2382,7 +2399,7 @@ const data = [
       j: 2,
       t: '11',
       kind: 'numeric',
-      q: 'Dois lados de um triângulo medem 9 e 14 cm e formam 30°. Qual é a área em cm²?',
+      q: 'Dois lados de um triângulo medem 9 cm e 14 cm e formam um ângulo de 30°. Qual é a área em cm²?',
       o: [],
       hint: 'Use área = bc sen A/2.',
     },
@@ -3286,7 +3303,10 @@ function enter(k, reset = false) {
   }
   const draft = reset ? null : book.draft[k]
   S = draft?.S || initialBoard(k, reset)
-  if (!draft) delete S.reviewed
+  if (!draft) {
+    delete S.reviewed
+    delete S.lacking
+  }
   ans = draft?.ans ?? ''
   win = false
   review = !!draft?.review && openQ()
@@ -3524,6 +3544,7 @@ function edit(o) {
   if (review) {
     review = false
     S.reviewed = []
+    S.lacking = []
   }
   if (!openQ() && D.lab && prior !== JSON.stringify(native())) {
     delete S.labFeedback
@@ -3567,10 +3588,12 @@ function verify() {
       review = true
       save()
       draw()
-      msg('Compare sua ideia com os critérios. Você pode ajustá-la.')
+      msg('Compare a sua ideia com a resposta possível. Depois marque cada parte.')
       get('answer').scrollIntoView({ block: 'start' })
       return
     }
+    const gap = reviewGap()
+    if (gap) return msg(gap)
     detail = S.labFeedback = 'Autoavaliação registrada. ' + D.e
   } else if (D.lab) {
     if (!String(ans).trim()) {

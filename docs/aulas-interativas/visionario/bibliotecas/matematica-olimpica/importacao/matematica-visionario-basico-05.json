@@ -6162,21 +6162,45 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Hoje é segunda-feira. Daqui a 21 dias, quantos dias terão passado depois da última segunda-feira?",
+                    "prompt": "Hoje é segunda-feira. Que dia da semana será daqui a 45 dias?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "A cada 7 dias volta a ser segunda-feira. Quantas semanas inteiras cabem em 45 dias?",
+                      "Conte só os dias que sobram depois das semanas inteiras. Hoje é segunda: daqui a 1 dia é terça, daqui a 2 é quarta."
                     ],
-                    "kind": "numeric",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "choices": [
+                        {
+                          "id": "o1",
+                          "label": "segunda-feira"
+                        },
+                        {
+                          "id": "o2",
+                          "label": "quarta-feira"
+                        },
+                        {
+                          "id": "o3",
+                          "label": "quinta-feira"
+                        },
+                        {
+                          "id": "o4",
+                          "label": "sexta-feira"
+                        },
+                        {
+                          "id": "o5",
+                          "label": "domingo"
+                        }
+                      ]
                     },
                     "solution": {
-                      "value": 0.0,
-                      "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "21 dias são 3 semanas completas. O dia da semana é novamente segunda-feira."
+                      "answerId": "o3",
+                      "explanation": "45 = 6 × 7 + 3. Depois de 6 semanas é segunda de novo. Com mais 3 dias, chega a quinta-feira.",
+                      "feedbackByChoiceId": {
+                        "o1": "Em 42 dias, que são 6 semanas inteiras, volta a ser segunda. Falta contar os dias que sobram até 45.",
+                        "o2": "Faltou um dia. Hoje é segunda, então daqui a 1 dia já é terça.",
+                        "o4": "Passou um dia. Daqui a 1 dia é terça, não quarta. Conte de novo os dias que sobram.",
+                        "o5": "6 é o número de semanas inteiras. Para achar o dia, conte os dias que sobram."
+                      }
                     },
                     "representationTools": "math-board"
                   }
@@ -6315,21 +6339,45 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Hoje é segunda-feira. Daqui a 28 dias, quantos dias terão passado depois da última segunda-feira?",
+                    "prompt": "Hoje é segunda-feira. Que dia da semana será daqui a 60 dias?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "A cada 7 dias volta a ser segunda-feira. Quantas semanas inteiras cabem em 60 dias?",
+                      "Conte só os dias que sobram depois das semanas inteiras. Hoje é segunda: daqui a 1 dia é terça, daqui a 2 é quarta."
                     ],
-                    "kind": "numeric",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "choices": [
+                        {
+                          "id": "o1",
+                          "label": "segunda-feira"
+                        },
+                        {
+                          "id": "o2",
+                          "label": "terça-feira"
+                        },
+                        {
+                          "id": "o3",
+                          "label": "quinta-feira"
+                        },
+                        {
+                          "id": "o4",
+                          "label": "sexta-feira"
+                        },
+                        {
+                          "id": "o5",
+                          "label": "sábado"
+                        }
+                      ]
                     },
                     "solution": {
-                      "value": 0.0,
-                      "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "28 dias são 4 semanas completas. O dia da semana é novamente segunda-feira."
+                      "answerId": "o4",
+                      "explanation": "60 = 8 × 7 + 4. Depois de 8 semanas é segunda de novo. Com mais 4 dias, chega a sexta-feira.",
+                      "feedbackByChoiceId": {
+                        "o1": "Em 56 dias, que são 8 semanas inteiras, volta a ser segunda. Falta contar os dias que sobram até 60.",
+                        "o2": "8 é o número de semanas inteiras. Para achar o dia, conte os dias que sobram.",
+                        "o3": "Faltou um dia. Hoje é segunda, então daqui a 1 dia já é terça.",
+                        "o5": "Passou um dia. Daqui a 1 dia é terça, não quarta. Conte de novo os dias que sobram."
+                      }
                     },
                     "representationTools": "math-board"
                   }
@@ -6468,21 +6516,45 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Hoje é segunda-feira. Daqui a 35 dias, quantos dias terão passado depois da última segunda-feira?",
+                    "prompt": "Hoje é segunda-feira. Que dia da semana será daqui a 100 dias?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "A cada 7 dias volta a ser segunda-feira. Quantas semanas inteiras cabem em 100 dias?",
+                      "Conte só os dias que sobram depois das semanas inteiras. Hoje é segunda: daqui a 1 dia é terça, daqui a 2 é quarta."
                     ],
-                    "kind": "numeric",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "choices": [
+                        {
+                          "id": "o1",
+                          "label": "segunda-feira"
+                        },
+                        {
+                          "id": "o2",
+                          "label": "terça-feira"
+                        },
+                        {
+                          "id": "o3",
+                          "label": "quarta-feira"
+                        },
+                        {
+                          "id": "o4",
+                          "label": "quinta-feira"
+                        },
+                        {
+                          "id": "o5",
+                          "label": "sexta-feira"
+                        }
+                      ]
                     },
                     "solution": {
-                      "value": 0.0,
-                      "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "35 dias são 5 semanas completas. O dia da semana é novamente segunda-feira."
+                      "answerId": "o3",
+                      "explanation": "100 = 14 × 7 + 2. Depois de 14 semanas é segunda de novo. Com mais 2 dias, chega a quarta-feira.",
+                      "feedbackByChoiceId": {
+                        "o1": "Em 98 dias, que são 14 semanas inteiras, volta a ser segunda. Falta contar os dias que sobram até 100.",
+                        "o2": "Faltou um dia. Hoje é segunda, então daqui a 1 dia já é terça.",
+                        "o4": "Passou um dia. Daqui a 1 dia é terça, não quarta. Conte de novo os dias que sobram.",
+                        "o5": "De segunda até sexta passam 4 dias. Quantos dias sobram de 100 depois das semanas inteiras?"
+                      }
                     },
                     "representationTools": "math-board"
                   }
@@ -6621,21 +6693,45 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Hoje é segunda-feira. Daqui a 42 dias, quantos dias terão passado depois da última segunda-feira?",
+                    "prompt": "Hoje é segunda-feira. Que dia da semana será daqui a 1.000 dias?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "A cada 7 dias volta a ser segunda-feira. Quantas semanas inteiras cabem em 1.000 dias?",
+                      "Conte só os dias que sobram depois das semanas inteiras. Hoje é segunda: daqui a 1 dia é terça, daqui a 2 é quarta."
                     ],
-                    "kind": "numeric",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "choices": [
+                        {
+                          "id": "o1",
+                          "label": "segunda-feira"
+                        },
+                        {
+                          "id": "o2",
+                          "label": "quarta-feira"
+                        },
+                        {
+                          "id": "o3",
+                          "label": "sexta-feira"
+                        },
+                        {
+                          "id": "o4",
+                          "label": "sábado"
+                        },
+                        {
+                          "id": "o5",
+                          "label": "domingo"
+                        }
+                      ]
                     },
                     "solution": {
-                      "value": 0.0,
-                      "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "42 dias são 6 semanas completas. O dia da semana é novamente segunda-feira."
+                      "answerId": "o5",
+                      "explanation": "1.000 = 142 × 7 + 6. Depois de 142 semanas é segunda de novo. Com mais 6 dias, chega a domingo.",
+                      "feedbackByChoiceId": {
+                        "o1": "Em 994 dias, que são 142 semanas inteiras, volta a ser segunda. Falta contar os dias que sobram até 1.000.",
+                        "o2": "142 é o número de semanas inteiras. Para achar o dia, conte os dias que sobram.",
+                        "o3": "De segunda até sexta passam 4 dias. Quantos dias sobram de 1.000 depois das semanas inteiras?",
+                        "o4": "Faltou um dia. Hoje é segunda, então daqui a 1 dia já é terça."
+                      }
                     },
                     "representationTools": "math-board"
                   }
