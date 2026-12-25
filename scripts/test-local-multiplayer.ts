@@ -255,10 +255,22 @@ for (const motor of motores) {
         throw new Error(`A sala mostrou um endereço fora da rede de casa: ${endereco}`)
       for (let i = 0; i < 4; i++)
         clientes.push(iniciar(py, ['jogar_em_rede.py', endereco], pasta, env))
+      // No Windows a ordem em que o Python abre as janelas varia. Antes de tentar a quinta
+      // entrada, confira os quatro recibos desta partida, além do anúncio do servidor.
       await esperar(
-        () => servidor.saida.includes('Rodada 1 começou com 4 jogadores'),
+        () => {
+          const vagas = clientes.map((cliente) => {
+            if (cliente.filho.exitCode !== null)
+              throw new Error('Um dos quatro computadores saiu antes do teste de lotação.')
+            return /entrou na sala como jogador ([1-4])\./.exec(cliente.saida)?.[1]
+          })
+          return (
+            vagas.sort().join() === '1,2,3,4' &&
+            servidor.saida.includes('Rodada 1 começou com 4 jogadores')
+          )
+        },
         60_000,
-        `a rodada com quatro\n${servidor.saida}`,
+        'as quatro vagas confirmadas pelos computadores e pelo servidor',
       )
       const quinto = iniciar(py, ['jogar_em_rede.py', endereco], pasta, env)
       const codigoDoQuinto = await comPrazo(quinto, 30_000, 'o quinto computador')
