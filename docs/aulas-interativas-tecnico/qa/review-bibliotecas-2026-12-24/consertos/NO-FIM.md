@@ -1,6 +1,5 @@
 # Para fazer uma vez só, depois da rodada 5 (antes de subir)
 - producao/conferir-editorial.py: aceitar `kind == 'choice'` (confere a `answer` nas `choices`) e ler os enunciados novos de calendário e quadrado mágico.
-- producao/complementos.py linhas 104 (calendário) e 117 (quadrado mágico): perguntas novas; refazer materiais/{atividades,resolucoes}.* das faixas.
 - producao/finalizar.py: refazer vozes/zappy (catálogo e textos) de todas as faixas.
 - activity-labs/{client,engine}/reasoning/probability.ts: "R" de vermelha vira "V" (mat-inventor).
 - Missão Saber (prática, snapshot/teaching): 432 alternativas genéricas, só se as missões estiverem publicadas.
@@ -11,6 +10,9 @@
 - FEITO em 24/12: activity-labs (urna em "vermelha/azul", tabela-verdade, passos), `parte-certa` no members, "Treinar" de finanças.
 - FEITO: meta da prova de finanças (arquiteto-financeira#7, visionario-financeira#8), migração 0351.
 - Títulos que precisam mudar (visionario#31, realizador#25): manifesto e lista de títulos do mapa juntos.
+- FEITO em 25/12: Caderno da família (Faísca e Explorador) e Caderno de desafios com Resoluções (Construtor ao Realizador), a partir dos jogos de hoje. 37 perguntas de número tinham a unidade da pergunta antiga ao lado do campo: corrigidas, e `conferir-editorial.py` agora reprova isso.
+- Apostilas dos cursos de Matemática: a do Explorador é de antes das 32 aulas; as de pais e professores têm quase todas as páginas com texto antigo. Não são desta revisão.
+- Os cadernos de prova impressos (`cadernos-de-prova`, `correcao-comentada`) são das provas v1, que não estão na plataforma.
 
 ## Para a sessão do desenho (junto com o aviso de "telas prontas")
 - Em 1000×650, quadros que rolam por dentro não mostram que há mais embaixo (visionario-matematica-1#15 e -2#31).
@@ -35,3 +37,4 @@
 - Provas do Explorador: em tela deitada e baixa, os botões ficam ao lado do balão do Zappy; na correção, valor em reais vai em linha.
 - Rosto e corpo oficiais (flat 2D) de Debinha, Dedé, Helena, Júlio e Zappy em todos os jogos da Faísca, nas provas do Explorador e na Computação da Faísca: `rostos-da-familia.ts` (member-shell) e `ilhas.js` (`friend`, `inteira`). Quem gera os arquivos é `scripts/cursos/estudio/ilustra-das-atividades.ts`.
 - Tamanhos que ficaram para o desenho: faisca#29 (botões da rodinha), explorador-matematica#11 (letras do cartão na rodada 3) e #30 (peças pequenas).
+- Explorador, resultado do simulado em 1000×650: a grade das questões fica com 5 por linha e empurra “Vale treinar” e “Ver a correção” para baixo da dobra. Em 1280×800 cabe tudo.
