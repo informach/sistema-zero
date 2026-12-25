@@ -35,19 +35,22 @@ describe('rodapé da aula entre os menus abertos', () => {
 
   test('a lista Kids ocupa a borda direita e acompanha o rodapé sem cobrir a aula', () => {
     const kidsCss = source('src/app/globals.css')
+    const lista = source('src/components/kids/aula/lista.tsx')
     const kidsPlayer = source(
       'src/app/(app)/cursos/[slug]/aulas/[lessonId]/lesson-player-client.tsx',
     )
 
-    expect(kidsPlayer).toContain('id="kids-lesson-outline"')
-    expect(kidsPlayer).toContain('inert={outlineCollapsed}')
-    expect(kidsPlayer).toContain('translate-x-full')
-    expect(kidsPlayer).toContain('transition-transform duration-300')
-    expect(kidsPlayer).toContain('w-(--lesson-outline-width)')
+    expect(kidsPlayer).toContain('<AulasAoLado')
+    expect(kidsPlayer).toContain('aberta={!outlineCollapsed}')
+    expect(lista).toContain('id="kids-lesson-outline"')
+    expect(lista).toContain('inert={!aberta}')
+    expect(lista).toContain('translate-x-full')
+    expect(lista).toContain('transition-transform duration-300')
+    expect(lista).toContain('w-(--lesson-outline-width)')
     expect(kidsCss).toContain('--lesson-outline-width: min(20rem, 90vw)')
-    expect(kidsPlayer).toContain('<ListaDeAulas')
-    expect(kidsPlayer).toContain('transition-opacity duration-300 motion-reduce:transition-none')
-    expect(kidsPlayer).not.toContain("outlineCollapsed && 'hidden'")
+    expect(lista).toContain('<ListaDeAulas')
+    expect(lista).toContain('transition-opacity duration-300 motion-reduce:transition-none')
+    expect(lista).not.toContain("'hidden'")
     expect(kidsCss).toContain('transition: padding-right 0.3s ease-in-out')
     expect(kidsCss).toContain(outlinePadding)
     expect(kidsCss).toContain(

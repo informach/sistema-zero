@@ -4,9 +4,10 @@ import { desde, Fechar, Ladrilho, Progresso } from '@sistemazero/member-shell/co
 import { ZappyOuvirButton } from '@sistemazero/member-shell/components/zappy-ouvir-button'
 import { Check, Lock, Play } from 'lucide-react'
 import Link from 'next/link'
-import { useId } from 'react'
+import { type ComponentProps, useId } from 'react'
 import { CourseRatingFlow, type RatingViewer } from '@/components/kids/course-rating-flow'
 import { useFaixa } from '@/components/kids/moldura/faixa'
+import { cn } from '@/lib/cn'
 import type { CourseDetailView } from '@/lib/types'
 
 /** O curso inteiro ao lado da aula: a de agora em azul, as feitas com o visto e as que ainda não abrem. */
@@ -122,5 +123,39 @@ export function ListaDeAulas({
         ))}
       </nav>
     </div>
+  )
+}
+
+/** No computador, a coluna junto à borda; na tela menor, a gaveta por cima da aula. */
+export function AulasAoLado({
+  aberta,
+  onFechar,
+  ...lista
+}: { aberta: boolean } & ComponentProps<typeof ListaDeAulas>) {
+  return (
+    <>
+      <button
+        type="button"
+        onClick={onFechar}
+        aria-label="Fechar lista de aulas"
+        aria-hidden={!aberta}
+        inert={!aberta}
+        className={cn(
+          'fixed inset-0 z-[60] bg-foreground/25 transition-opacity duration-300 motion-reduce:transition-none lg:hidden',
+          aberta ? 'opacity-100' : 'pointer-events-none opacity-0',
+        )}
+      />
+      <aside
+        id="kids-lesson-outline"
+        aria-hidden={!aberta || undefined}
+        inert={!aberta}
+        className={cn(
+          'fixed inset-y-0 right-0 z-[61] flex w-(--lesson-outline-width) flex-col overflow-hidden border-border border-l bg-card transition-transform duration-300 ease-in-out motion-reduce:transition-none lg:z-40',
+          aberta ? 'translate-x-0' : 'pointer-events-none translate-x-full',
+        )}
+      >
+        <ListaDeAulas {...lista} onFechar={onFechar} />
+      </aside>
+    </>
   )
 }

@@ -144,6 +144,23 @@ describe('Botão', () => {
     expect(dica).toContain('--kz-cor:var(--kz-amarelo)')
     expect(dica).toContain('Dica')
   })
+
+  test('na linha apertada do celular, a palavra fica embaixo do desenho e o nome não muda', () => {
+    const anterior = html(
+      <Botao papel="outro" icone={Lightbulb} emPeNoCelular>
+        Anterior
+      </Botao>,
+    )
+    expect(anterior).toContain('kz-botao--em-pe-no-celular')
+    expect(anterior).toContain('<span>Anterior</span>')
+    const ajuda = html(
+      <BotaoComFigura acao="ajuda" emPeNoCelular="Ajuda">
+        Preciso de ajuda
+      </BotaoComFigura>,
+    )
+    expect(ajuda).toContain('<span class="kz-botao__inteira">Preciso de ajuda</span>')
+    expect(ajuda).toContain('<span aria-hidden="true" class="kz-botao__curta">Ajuda</span>')
+  })
 })
 
 describe('Barra das ferramentas', () => {

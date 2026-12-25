@@ -4,14 +4,13 @@ import {
   BarraDePartes,
   Botao,
   BotaoComFigura,
-  BotaoDeDesenho,
   desde,
   type EstadoDaParte,
   Estrelas,
   Fechar,
   Progresso,
 } from '@sistemazero/member-shell/components/kids'
-import { CircleHelp, Coins } from 'lucide-react'
+import { CircleHelp, Coins, ListChecks } from 'lucide-react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { XP_SOURCE_VALUES } from '@/lib/xp-sources'
@@ -25,25 +24,47 @@ function PedirAjuda({ nome, aoPedir }: { nome: string; aoPedir: () => boolean })
     if (!aoPedir()) router.push('/como-fazer')
   }
   return (
-    <>
-      <BotaoComFigura acao="ajuda" className="max-sm:hidden" onClick={pedir}>
-        {nome}
-      </BotaoComFigura>
-      <BotaoDeDesenho rotulo={nome} icone={CircleHelp} className="sm:hidden" onClick={pedir} />
-    </>
+    <BotaoComFigura
+      acao="ajuda"
+      emPeNoCelular={nome === 'Me ajuda' ? true : 'Ajuda'}
+      onClick={pedir}
+    >
+      {nome}
+    </BotaoComFigura>
   )
 }
 
 /** Abre em outra aba, e a aula fica onde estava. */
 function ComoFazer() {
-  const link = { como: 'a', href: '/como-fazer', target: '_blank', rel: 'noopener' } as const
   return (
-    <>
-      <Botao papel="outro" icone={CircleHelp} className="max-sm:hidden" {...link}>
-        Como fazer
-      </Botao>
-      <BotaoDeDesenho rotulo="Como fazer" icone={CircleHelp} className="sm:hidden" {...link} />
-    </>
+    <Botao
+      como="a"
+      href="/como-fazer"
+      target="_blank"
+      rel="noopener"
+      papel="outro"
+      icone={CircleHelp}
+      emPeNoCelular
+    >
+      Como fazer
+    </Botao>
+  )
+}
+
+/** Abre a lista de aulas onde ela é uma gaveta. No computador quem abre é a alça da lateral. */
+function VerAulas({ aberta, onAbrir }: { aberta: boolean; onAbrir: () => void }) {
+  return (
+    <Botao
+      papel="outro"
+      icone={ListChecks}
+      emPeNoCelular
+      className="lg:hidden"
+      aria-expanded={aberta}
+      aria-controls="kids-lesson-outline"
+      onClick={onAbrir}
+    >
+      Aulas
+    </Botao>
   )
 }
 
@@ -60,6 +81,7 @@ export function AltoDaAula({
   estrelas,
   moedas,
   aoPedirAjuda,
+  aulas,
 }: {
   curso: { readonly href: string; readonly titulo: string }
   aula: string
@@ -71,6 +93,8 @@ export function AltoDaAula({
   moedas: number | null
   /** Abre o pedido de ajuda da parte; `false` quando a aula não oferece. */
   aoPedirAjuda: () => boolean
+  /** A lista de aulas do curso, na tela menor. */
+  aulas: { readonly aberta: boolean; readonly onAbrir: () => void }
 }) {
   const faixa = useFaixa() ?? 'construtor'
   const faisca = faixa === 'faisca'
@@ -99,7 +123,10 @@ export function AltoDaAula({
       ) : (
         <BarraDePartes estados={partes} />
       )}
-      {faisca ? <Estrelas acesas={estrelas} lado="calc(var(--fx-ladrilho) * 0.8)" /> : null}
+      {/* No celular as estrelas cedem lugar para a barra. */}
+      {faisca ? (
+        <Estrelas acesas={estrelas} lado="min(calc(var(--fx-ladrilho) * 0.8), 7.5vw)" />
+      ) : null}
       {moedas !== null && !faisca && !jovem ? (
         <span className="kz-numero max-sm:hidden" data-de="moedas">
           <Coins strokeWidth={2.6} aria-hidden />
@@ -120,6 +147,7 @@ export function AltoDaAula({
           aoPedir={aoPedirAjuda}
         />
       )}
+      <VerAulas {...aulas} />
     </header>
   )
 }

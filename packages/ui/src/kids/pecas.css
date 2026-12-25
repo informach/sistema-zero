@@ -276,7 +276,8 @@
   .kz-ouvir--apoios {
     color: var(--sz-ink);
   }
-  /* Em tela estreita os botões do alto ficam só com o desenho: primeiro o Ouvir, depois os Apoios. */
+  /* Em tela estreita os botões do alto ficam só com o desenho: primeiro o Ouvir, depois os Apoios.
+     Na faixa da resposta, o Ouvir fica ao lado da frase em vez de descer sozinho. */
   @media (width < 50rem) {
     .kz-cabecalho__titulo > .kz-ouvir {
       width: var(--fx-ouvir);
@@ -292,10 +293,12 @@
     }
   }
   @media (width < 40rem) {
+    .kz-resposta > .kz-ouvir,
     .kz-ouvir--apoios {
       width: var(--fx-ouvir);
       padding: 0;
     }
+    .kz-resposta > .kz-ouvir > .kz-ouvir__palavra,
     .kz-ouvir--apoios > span {
       position: absolute;
       width: 1px;
@@ -333,6 +336,38 @@
   }
   .kz-botao--grande .kz-ladrilho {
     --kz-lado: calc(var(--fx-toque-g) * 0.62);
+  }
+  /* Numa linha apertada do celular: o desenho em cima, maior que a palavra embaixo. */
+  .kz-botao__curta {
+    display: none;
+  }
+  @media (width < 40rem) {
+    .kz-botao--em-pe-no-celular {
+      position: relative;
+      flex: none;
+      flex-direction: column;
+      gap: 2px;
+      min-width: var(--fx-toque);
+      padding: 4px 6px;
+      font-size: max(0.875rem, calc(var(--fx-letra) * 0.7));
+      line-height: 1;
+      white-space: nowrap;
+    }
+    .kz-botao--em-pe-no-celular > :is(svg, .kz-ladrilho) {
+      --kz-lado: calc(var(--fx-toque) * 0.46);
+      width: calc(var(--fx-toque) * 0.46);
+      height: calc(var(--fx-toque) * 0.46);
+    }
+    .kz-botao__curta {
+      display: block;
+    }
+    .kz-botao__inteira {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
   }
 
   /* ── Selo, guardado e estrelas ── */
@@ -2566,6 +2601,11 @@
     height: 1.15em;
     flex: none;
   }
+  /* Quem ainda não lê acha a aba pelo desenho. */
+  [data-band="faisca"] .kz-abas button > svg {
+    width: 1.7em;
+    height: 1.7em;
+  }
   .kz-abas button > img {
     flex: none;
     width: 1.75em;
@@ -2624,11 +2664,7 @@
     min-height: var(--fx-ouvir);
     box-shadow: none;
   }
-  /* Quem ainda não lê acha a parte pelo desenho. Do Arquiteto em diante basta a palavra. */
-  [data-band="faisca"] .kz-abas-da-tela button > svg {
-    width: 1.7em;
-    height: 1.7em;
-  }
+  /* Do Arquiteto em diante basta a palavra. */
   :is([data-band="arquiteto"], [data-band="visionario"], [data-band="realizador"])
     .kz-abas-da-tela
     button
@@ -2921,14 +2957,15 @@
   .kz-balao--largo .kz-balao__caixa {
     flex: 1;
   }
-  /* No celular, dentro de um cartão, a fala fica com a largura toda e a figura sobe. */
+  /* No celular o Zappy sobe e o balão fica com a largura toda. */
   @media (width < 40rem) {
-    .kz-cartao .kz-balao--largo {
+    .kz-balao {
       flex-direction: column;
       align-items: stretch;
       gap: 0.875rem;
+      width: 100%;
     }
-    .kz-cartao .kz-balao--largo .kz-balao__caixa::before {
+    .kz-balao .kz-balao__caixa::before {
       top: -11px;
       left: 36px;
       margin-top: 0;

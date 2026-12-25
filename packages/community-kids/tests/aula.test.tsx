@@ -102,6 +102,7 @@ describe('o alto', () => {
           estrelas={1}
           moedas={120}
           aoPedirAjuda={() => false}
+          aulas={{ aberta: false, onAbrir: () => {} }}
           {...mais}
         />,
       ),
@@ -170,22 +171,36 @@ describe('o alto', () => {
     expect(semSaldo.queryByText(/moedas/) === null).toBe(true)
   })
 
+  test('na tela menor, "Aulas" abre a lista do curso nas sete faixas', () => {
+    for (const faixa of AGE_BANDS) {
+      const abrir = mock(() => {})
+      const { getByRole, unmount } = alto(faixa, { aulas: { aberta: false, onAbrir: abrir } })
+      const aulas = getByRole('button', { name: 'Aulas' })
+      expect(aulas.getAttribute('aria-expanded')).toBe('false')
+      expect(aulas.getAttribute('aria-controls')).toBe('kids-lesson-outline')
+      expect(aulas.className).toContain('kz-botao--em-pe-no-celular')
+      fireEvent.click(aulas)
+      expect(abrir).toHaveBeenCalledTimes(1)
+      unmount()
+    }
+  })
+
   test('a ajuda: abre o pedido da parte ou, sem ele, a página; os jovens têm o Como fazer', () => {
     const pedir = mock(() => true)
     const explorador = alto('explorador', { aoPedirAjuda: pedir })
-    fireEvent.click(explorador.getAllByRole('button', { name: 'Me ajuda' })[0] as HTMLElement)
+    fireEvent.click(explorador.getByRole('button', { name: 'Me ajuda' }))
     expect(pedir).toHaveBeenCalledTimes(1)
     expect(push).not.toHaveBeenCalled()
     explorador.unmount()
     const inventor = alto('inventor')
-    fireEvent.click(inventor.getAllByRole('button', { name: 'Preciso de ajuda' })[0] as HTMLElement)
+    fireEvent.click(inventor.getByRole('button', { name: 'Preciso de ajuda' }))
     expect(push.mock.calls).toEqual([['/como-fazer']])
     inventor.unmount()
     for (const faixa of ['arquiteto', 'visionario', 'realizador'] as const) {
       const jovem = alto(faixa)
-      const link = jovem.getAllByRole('link', { name: /Como fazer/ })[0]
-      expect(link?.getAttribute('href')).toBe('/como-fazer')
-      expect(link?.getAttribute('target')).toBe('_blank')
+      const link = jovem.getByRole('link', { name: 'Como fazer' })
+      expect(link.getAttribute('href')).toBe('/como-fazer')
+      expect(link.getAttribute('target')).toBe('_blank')
       jovem.unmount()
     }
   })

@@ -134,21 +134,12 @@
   .sz-lesson-nav-inner:has(.kz-botao):not(:has(.sz-lesson-status, .sz-lesson-live-wait)) {
     flex-wrap: nowrap;
   }
+  .sz-lesson-nav-inner:has(.kz-botao):not(:has(.sz-lesson-status, .sz-lesson-live-wait))
+    > div:first-child {
+    flex: none;
+  }
   .sz-lesson-nav-inner:has(.kz-botao) > div:last-child {
     min-width: 0;
-  }
-  /* No celular, Anterior e a ajuda viram o quadrado com o desenho. O nome fica para o leitor. */
-  .sz-lesson-nav-inner :is(.sz-lesson-nav-prev, .sz-lesson-nav-help).kz-botao {
-    flex: none;
-    width: var(--fx-toque);
-    padding-inline: 0;
-  }
-  .sz-lesson-nav-inner :is(.sz-lesson-nav-prev, .sz-lesson-nav-help).kz-botao > span:last-child {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
   }
 }
 
