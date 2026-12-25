@@ -7,12 +7,9 @@ import {
   VersaoNovaDoExplorador,
 } from '@/components/kids/explorador/estados'
 import { FaiscaNaoAbriu } from '@/components/kids/faisca/faisca-estados'
-import {
-  useFaixaDasEsperas,
-  useFaixaDosEstados,
-} from '@/components/kids/faixa/estados-da-faixa-kids'
 import { KidsRecado } from '@/components/kids/kids-recado'
 import { KidsMascot } from '@/components/kids/mascot'
+import { useFaixa, useFaixaVisual } from '@/components/kids/moldura/faixa'
 import { reportClientError } from '@/lib/report-error'
 
 /**
@@ -35,8 +32,8 @@ export default function AppError({
     console.error(error)
     reportClientError(error)
   }, [error])
-  const visual = useFaixaDosEstados()
-  const explorador = useFaixaDasEsperas() === 'explorador'
+  const visual = useFaixaVisual()
+  const explorador = useFaixa() === 'explorador'
 
   // Na Faísca, a peça "não abriu" (estados da Faísca, 16/12/2026): a frase curta, o Ouvir,
   // "Tentar de novo" grande e "Chamar um adulto".

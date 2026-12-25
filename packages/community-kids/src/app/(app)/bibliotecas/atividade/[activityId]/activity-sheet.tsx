@@ -31,12 +31,12 @@ import {
   faiscaGameMechanic,
   faiscaJogoNaTrilha,
 } from '@/components/kids/faisca/faisca-jogos'
-import { useFaixaDosEstados } from '@/components/kids/faixa/estados-da-faixa-kids'
 import { ehSimuladoDoInventor } from '@/components/kids/inventor/simulado'
 import { SimuladoDoInventorNaFicha } from '@/components/kids/inventor/simulado-tela'
 import { KidsAccessUnavailable } from '@/components/kids/kids-access-unavailable'
 import { KidsBand } from '@/components/kids/kids-band'
 import { KidsPageHeader } from '@/components/kids/kids-page-header'
+import { useFaixaVisual } from '@/components/kids/moldura/faixa'
 import { PedagogicalDifficultyBadges } from '@/components/kids/pedagogical-difficulty-badges'
 import { ehSimuladoDoRealizador } from '@/components/kids/realizador/simulado'
 import { SimuladoDoRealizadorNaFicha } from '@/components/kids/realizador/simulado-tela'
@@ -95,7 +95,7 @@ export function ActivitySheet(props: {
   initialVariantId?: string | null
   from?: string
 }) {
-  const faisca = useFaixaDosEstados() === 'faisca'
+  const faisca = useFaixaVisual() === 'faisca'
   const router = useRouter()
   const sequence = useRef(0)
   const origin = origemDaAtividade(props.from)

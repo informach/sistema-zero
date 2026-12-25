@@ -15,8 +15,8 @@ import { assuntosDaAjuda, tomDoTutorial, tutoriaisDoInicio } from '@/lib/ajuda-e
 import { cn } from '@/lib/cn'
 import { HELP_COLLECTION_ICON } from '@/lib/help-collections'
 import { corDa, type FaiscaParte } from '../../faisca/faisca-parts'
+import { ChamarAdulto } from '../../moldura/chamar-adulto'
 import { ToolArt } from '../../tool-art'
-import { TelaDoAdulto } from '../convivio-pecas'
 import { ExploradorRecado, ExploradorSecao, Ladrilho, OuvirRedondo } from '../pagina'
 import { EspacoTopo } from './pecas'
 
@@ -43,7 +43,6 @@ export function Ajuda({
   collections: HelpCollectionView[]
   tutorials: HelpTutorialEntry[]
 }) {
-  const [adulto, setAdulto] = useState(false)
   const [busca, setBusca] = useState('')
   const idDaBusca = useId()
   const procurando = busca.trim().length >= 2
@@ -123,18 +122,22 @@ export function Ajuda({
       ) : (
         <>
           <div className="grid gap-4 md:grid-cols-2 md:gap-5.5">
-            <button
-              type="button"
-              onClick={() => setAdulto(true)}
-              className="fx-hero flex items-center gap-5 px-5 py-5 text-left md:px-7 md:py-6"
-              style={corDa('rosa')}
-            >
-              <Gente
-                icone={HandHeart}
-                titulo="Chamar um adulto"
-                frase="Alguém da sua família vem ver"
-              />
-            </button>
+            <ChamarAdulto
+              gatilho={(abrir) => (
+                <button
+                  type="button"
+                  onClick={abrir}
+                  className="fx-hero flex items-center gap-5 px-5 py-5 text-left md:px-7 md:py-6"
+                  style={corDa('rosa')}
+                >
+                  <Gente
+                    icone={HandHeart}
+                    titulo="Chamar um adulto"
+                    frase="Alguém da sua família vem ver"
+                  />
+                </button>
+              )}
+            />
             <Link
               href="/recados"
               prefetch={false}
@@ -184,7 +187,6 @@ export function Ajuda({
           {tutorials.length ? procurar : null}
         </>
       )}
-      {adulto ? <TelaDoAdulto onFechar={() => setAdulto(false)} /> : null}
     </>
   )
 }

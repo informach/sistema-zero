@@ -4,11 +4,11 @@ import { ZappyOuvirButton } from '@sistemazero/member-shell/components/zappy-ouv
 import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
 import { ExploradorRecado, VoltarPara } from '@/components/kids/explorador/pagina'
-import { ChameUmAdulto } from '@/components/kids/faisca/chame-um-adulto'
 import { FaiscaBotao } from '@/components/kids/faisca/faisca-parts'
 import { KidsBand } from '@/components/kids/kids-band'
 import { KidsRecado } from '@/components/kids/kids-recado'
 import { KidsMascot } from '@/components/kids/mascot'
+import { ChamarAdulto } from '@/components/kids/moldura/chamar-adulto'
 import { usePlatformBand } from '@/components/kids/platform-supports'
 import { bandVisual } from '@/lib/band-visual'
 import { resolveCourseBack } from '@/lib/course-return'
@@ -31,7 +31,7 @@ export default function CursoIndisponivel() {
           titulo="Este curso ainda não abre para você."
           texto="Mostre esta tela para um adulto."
         >
-          <ChameUmAdulto grande={false} className="fx-botao--ex fx-botao--amarelo" />
+          <ChamarAdulto rotulo="Mostrar para um adulto" />
           <FaiscaBotao href={voltar.href} branco className="fx-botao--ex text-(--sz-ink)!">
             {voltar.label}
           </FaiscaBotao>

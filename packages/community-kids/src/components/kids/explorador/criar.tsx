@@ -26,8 +26,8 @@ import { cn } from '@/lib/cn'
 import type { HomeCreation } from '@/lib/home-model'
 import { corDa, type FaiscaParte } from '../faisca/faisca-parts'
 import { KidsMascot } from '../mascot'
+import { ChamarAdulto } from '../moldura/chamar-adulto'
 import { ToolArt } from '../tool-art'
-import { MostrarParaUmAdulto } from './ferramenta-fechada'
 import { JanelaDoExplorador } from './janela'
 import { ExploradorSecao, ExploradorTopo, Ladrilho, OuvirRedondo } from './pagina'
 
@@ -244,7 +244,7 @@ function EscolhaFechada({ id, estado }: EscolhaDoCriar) {
         <OuvirRedondo textos={[titulo, motivo]} rotulo={`Ouvir: ${titulo}`} />
       </div>
       {estado === 'adulto' ? (
-        <MostrarParaUmAdulto className="w-full justify-center" />
+        <ChamarAdulto rotulo="Mostrar para um adulto" cheio />
       ) : estado === 'cursos' ? (
         <Link
           href="/trilhas"

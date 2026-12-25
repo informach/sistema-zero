@@ -4,8 +4,8 @@ import Link from 'next/link'
 import type { CSSProperties, ReactNode } from 'react'
 import type { HomeCreation } from '@/lib/home-model'
 import { CriacaoLadrilho, FAISCA_FERRAMENTA } from '../home/faisca-home'
+import { ChamarAdulto } from '../moldura/chamar-adulto'
 import { ToolArt } from '../tool-art'
-import { ChameUmAdulto } from './chame-um-adulto'
 import { FaiscaPedacoNaoVeio } from './faisca-estados'
 import { FAISCA_COR, FaiscaBloco, FaiscaBotao, FaiscaCabecalho, ZappyFala } from './faisca-parts'
 import { MaisCriacoes } from './mais-criacoes'
@@ -76,9 +76,24 @@ export function FaiscaEscolhas({ escolhas }: { escolhas: readonly FaiscaEscolha[
           )
         if (escolha.estado.tipo === 'adulto')
           return (
-            <ChameUmAdulto
+            <ChamarAdulto
               key={escolha.id}
-              bloco={{ titulo, desenho: <Trancado>{desenho(escolha.id, true)}</Trancado> }}
+              gatilho={(abrir) => (
+                <button
+                  type="button"
+                  onClick={abrir}
+                  className="fx-bloco h-full min-h-48 cursor-pointer text-left md:min-h-56 lg:min-h-72"
+                  style={CINZA}
+                >
+                  <span className="grid flex-1 place-items-center self-stretch px-4 pt-5 [zoom:0.72] lg:px-5 lg:pt-6 lg:[zoom:1]">
+                    <Trancado>{desenho(escolha.id, true)}</Trancado>
+                  </span>
+                  <span className="self-stretch px-5 pt-3 pb-5 lg:px-6 lg:pt-4 lg:pb-6">
+                    <span className="sz-display block text-2xl lg:text-3xl">{titulo}</span>
+                    <span className="mt-1 block font-extrabold text-lg">Chamar um adulto</span>
+                  </span>
+                </button>
+              )}
             />
           )
         return (

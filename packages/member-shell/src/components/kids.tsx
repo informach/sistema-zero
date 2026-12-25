@@ -1,14 +1,17 @@
 'use client'
 
 import {
+  Apoios as ApoiosBase,
   Balao as BalaoBase,
   Botao,
   Cabecalho as CabecalhoBase,
   Espera as EsperaBase,
   Festa as FestaBase,
+  falaDosApoios,
   Janela as JanelaBase,
   type PropsDaJanela,
   Recado as RecadoBase,
+  TelaDoAdulto as TelaDoAdultoBase,
   TituloDaParte as TituloDaParteBase,
 } from '@sistemazero/ui/kids'
 import { type ComponentProps, type ReactNode, useEffect, useState } from 'react'
@@ -43,14 +46,17 @@ export {
   Fechar,
   Figura,
   Guardado,
+  Interruptor,
+  ItemDoMenu,
   Ladrilho,
+  Linha,
+  Lista,
   medidaDaFaixa,
   Parada,
   Placa,
   Porta,
   passo,
   Selo,
-  TelaDoAdulto,
   tinta,
   Voltar,
 } from '@sistemazero/ui/kids'
@@ -144,6 +150,19 @@ export function TituloDaParte({
   ...resto
 }: SemVoz<ComponentProps<typeof TituloDaParteBase>, never>) {
   return <TituloDaParteBase {...resto} ouvir={<Voz frases={ouvir} />} />
+}
+
+/** O recado grande para o adulto ler de longe. Do Arquiteto em diante não existe. */
+export function TelaDoAdulto({
+  ouvir,
+  ...resto
+}: SemVoz<ComponentProps<typeof TelaDoAdultoBase>, never>) {
+  return <TelaDoAdultoBase {...resto} ouvir={<Voz frases={ouvir} />} />
+}
+
+/** O botão Apoios e a janela dele, que o Zappy lê. */
+export function Apoios(props: Omit<ComponentProps<typeof ApoiosBase>, 'ouvir'>) {
+  return <ApoiosBase {...props} ouvir={<Voz frases={falaDosApoios(props.faixa)} />} />
 }
 
 const DEMORA_MS = 8_000

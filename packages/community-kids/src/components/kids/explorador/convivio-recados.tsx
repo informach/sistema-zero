@@ -40,11 +40,11 @@ import { KidsMascot } from '@/components/kids/mascot'
 import { type ApiError, apiGet, apiSend } from '@/lib/api'
 import { cn } from '@/lib/cn'
 import type { TeacherThreadContext, TeacherThreadSummaryView, TeacherThreadView } from '@/lib/types'
+import { ChamarAdulto } from '../moldura/chamar-adulto'
 import { semMarcas } from './convivio-clube'
 import {
   CaixaComFala,
   CapaDoJogo,
-  ChamarUmAdulto,
   type CorDaPeca,
   ErroDaPeca,
   EstadoDaLista,
@@ -1011,7 +1011,7 @@ export function ExploradorMeIncomodou({ viewerId }: { viewerId: string }) {
         />
         {erro ? <ErroDaPeca>{erro}</ErroDaPeca> : null}
         <div className="flex flex-wrap justify-end gap-3">
-          <ChamarUmAdulto rotulo="Chamar um adulto agora" />
+          <ChamarAdulto rotulo="Chamar um adulto agora" />
           <button
             type="submit"
             disabled={!quem || enviando}
@@ -1031,7 +1031,7 @@ export function ExploradorMeIncomodou({ viewerId }: { viewerId: string }) {
           onFechar={() => setFoi(false)}
         >
           <VoltarParaOInicio principal />
-          <ChamarUmAdulto className="flex-1" />
+          <ChamarAdulto className="flex-1" />
         </JanelaDoEnvio>
       ) : null}
     </KidsBand>

@@ -24,7 +24,7 @@ import { Ladrilho, LinhaDoTopo, OuvirRedondo, tom } from './pagina'
 
 /**
  * As peças do Mural, do Clube e dos Recados do Explorador (7 e 8 anos, proposta de 24/12/2026): a
- * janela, a tela "Preciso de um adulto aqui!", as opções grandes com figura, a caixa com o Falar, a
+ * janela, as opções grandes com figura, a caixa com o Falar, a
  * capa do jogo e o selo de estado. O Ouvir daqui lê só frases da plataforma.
  */
 
@@ -153,88 +153,6 @@ export function JanelaConvivio({
           </span>
         </div>
         {children}
-      </div>
-    </div>
-  )
-}
-
-/**
- * "Chamar um adulto" do Explorador: a tela inteira na cor da ajuda, para mostrar a quem está perto.
- * Não avisa ninguém nem guarda nada: só convida a chamar e volta para o que a criança fazia.
- */
-export function ChamarUmAdulto({
-  rotulo = 'Chamar um adulto',
-  className,
-}: {
-  rotulo?: string
-  className?: string
-}) {
-  const [aberta, setAberta] = useState(false)
-  return (
-    <>
-      <button
-        type="button"
-        onClick={() => setAberta(true)}
-        className={cn('fx-botao fx-botao--ex fx-botao--branco', className)}
-      >
-        <HandHeart className="size-6" strokeWidth={2.4} aria-hidden />
-        {rotulo}
-      </button>
-      {aberta ? <TelaDoAdulto onFechar={() => setAberta(false)} /> : null}
-    </>
-  )
-}
-
-const ADULTO_TITULO = 'Preciso de um adulto aqui!'
-const ADULTO_TEXTO = 'Mostre esta tela para alguém da sua família. Seu trabalho está guardado.'
-
-export function TelaDoAdulto({ onFechar }: { onFechar: () => void }) {
-  const id = useId()
-  const tela = useModalA11y<HTMLDivElement>({ open: true, onClose: onFechar })
-  return (
-    <div
-      ref={tela}
-      tabIndex={-1}
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby={id}
-      data-convivio-adulto
-      onClick={(event) => event.stopPropagation()}
-      className="fixed inset-0 z-[60] flex overflow-y-auto bg-[#c8246f] p-6 text-white outline-none md:p-12"
-    >
-      <div className="m-auto grid w-full max-w-[58rem] items-center gap-8 md:grid-cols-[17.5rem_minmax(0,1fr)] md:gap-11">
-        <span
-          aria-hidden
-          className="grid size-36 place-items-center rounded-[3.5rem] bg-white text-[#c8246f] max-md:justify-self-center md:size-[17.5rem] md:rounded-[5.5rem]"
-        >
-          <HandHeart className="size-[52%]" strokeWidth={2} />
-        </span>
-        <div className="flex flex-col items-start gap-5">
-          <h2 id={id} className="sz-display m-0 text-4xl leading-[1.1] md:text-[3.25rem]">
-            {ADULTO_TITULO}
-          </h2>
-          <p className="m-0 font-extrabold text-xl leading-snug">{ADULTO_TEXTO}</p>
-          <div className="flex flex-wrap items-center gap-3">
-            <button
-              type="button"
-              onClick={onFechar}
-              className="fx-botao fx-botao--ex text-(--sz-ink)"
-              style={tom('ajuda')}
-            >
-              <Check className="size-6" strokeWidth={3} aria-hidden />
-              Um adulto está aqui
-            </button>
-            <OuvirRedondo textos={[ADULTO_TITULO, ADULTO_TEXTO]} />
-          </div>
-          <button
-            type="button"
-            onClick={onFechar}
-            className="fx-botao fx-botao--ex fx-botao--branco"
-          >
-            <Undo2 className="size-6" strokeWidth={2.6} aria-hidden />
-            Não precisa mais
-          </button>
-        </div>
       </div>
     </div>
   )

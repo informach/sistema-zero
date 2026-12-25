@@ -180,7 +180,9 @@
     .kz-porta,
     .kz-criacao__foto,
     .kz-parada,
-    .kz-convite
+    .kz-convite,
+    button.kz-item,
+    a.kz-item
   ):focus-visible {
     outline: 3px solid var(--sz-ink);
     outline-offset: 4px;
@@ -248,6 +250,20 @@
   }
   .kz-ouvir--apoios {
     color: var(--sz-ink);
+  }
+  @media (width < 40rem) {
+    .kz-ouvir--apoios {
+      width: var(--fx-ouvir);
+      padding: 0;
+    }
+    .kz-ouvir--apoios > span {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
   }
 
   /* ── Ladrilho: o quadradinho colorido com desenho ── */
@@ -811,6 +827,9 @@
     right: calc(var(--fx-vao) * 0.6);
     z-index: 1;
   }
+  .kz-janela__titulo > .kz-ladrilho {
+    --kz-lado: calc(var(--fx-ladrilho) * 1.25);
+  }
   .kz-janela__titulo {
     display: flex;
     align-items: center;
@@ -1041,6 +1060,21 @@
   }
 
   /* ── Faixa de resposta ── */
+  .kz-quase {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--fx-icone) * 0.6);
+    margin: 0;
+    padding: 0.7em 1em;
+    border-radius: var(--fx-raio);
+    background: var(--kz-quase-suave);
+    color: var(--kz-quase-texto);
+  }
+  .kz-quase > svg {
+    flex: none;
+    width: var(--fx-icone);
+    height: var(--fx-icone);
+  }
   .kz-resposta {
     display: flex;
     flex-wrap: wrap;
@@ -1317,22 +1351,288 @@
 
   /* ── Chamar um adulto ── */
   .kz-adulto {
-    display: grid;
-    place-content: center;
-    justify-items: center;
-    gap: 0.8em;
-    min-height: 100%;
+    width: 100vw;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
     padding: var(--fx-vao);
+    overflow: auto;
+    border: 0;
     background: var(--kz-noite);
     color: #fff;
     font-weight: 800;
-    font-size: calc(var(--fx-texto) * 1.2);
+    font-size: calc(var(--fx-texto) * 1.15);
     line-height: 1.35;
-    text-align: center;
   }
-  .kz-adulto > p {
-    max-width: 40ch;
+  .kz-adulto__miolo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: calc(var(--fx-vao) * 2.4);
+    min-height: 100%;
+  }
+  .kz-adulto__figura {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: min(25rem, 38vw);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #fff;
+  }
+  .kz-adulto__figura > img {
+    width: auto;
+    height: 75%;
+  }
+  .kz-adulto__texto {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: calc(var(--fx-vao) * 0.8);
+    max-width: 42.5rem;
+    text-wrap: balance;
+  }
+  .kz-adulto .kz-titulo {
+    font-size: calc(var(--fx-titulo) * 1.35);
+  }
+  .kz-adulto p {
     margin: 0;
+  }
+  .kz-adulto .kz-acoes {
+    justify-content: flex-start;
+  }
+  @media (width < 48rem) {
+    .kz-adulto__miolo {
+      flex-direction: column;
+      gap: var(--fx-vao);
+    }
+    .kz-adulto__figura {
+      width: 11rem;
+    }
+    .kz-adulto__texto {
+      align-items: center;
+      text-align: center;
+    }
+    .kz-adulto .kz-acoes {
+      justify-content: center;
+    }
+  }
+
+  /* ── Menu: do lado, embaixo no celular, a gaveta do grupo e o da conta ── */
+  .kz-menu {
+    background: var(--sz-menu);
+    color: var(--sz-menu-text);
+    font-weight: 800;
+    font-size: var(--fx-texto);
+  }
+  .kz-menu__item {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: calc(var(--fx-ladrilho) * 0.32);
+    width: 100%;
+    min-height: var(--fx-toque);
+    padding: 0 10px;
+    border: 0;
+    border-radius: var(--fx-raio);
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    text-decoration: none;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .kz-menu__item .kz-ladrilho {
+    --kz-lado: max(30px, var(--fx-ladrilho));
+  }
+  .kz-menu__item > svg {
+    flex: none;
+    width: 18px;
+    height: 18px;
+  }
+  .kz-menu__item[aria-current="page"] {
+    background: var(--sz-menu-2);
+    box-shadow: inset 0 0 0 calc(var(--fx-contorno) + 0.5px) var(--sz-action-light);
+    color: #fff;
+  }
+  .kz-menu__item:disabled {
+    opacity: 0.6;
+    cursor: default;
+  }
+  @media (hover: hover) {
+    .kz-menu__item:not([aria-current="page"], :disabled):hover {
+      background: var(--sz-menu-glass);
+      color: #fff;
+    }
+  }
+  .kz-menu__item:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: -3px;
+  }
+  .kz-menu__nome {
+    flex: 1;
+    min-width: 0;
+    line-height: 1.2;
+    overflow-wrap: break-word;
+  }
+  .kz-menu__nome > small {
+    display: block;
+    font-size: var(--fx-apoio);
+    opacity: 0.8;
+  }
+  /* A lista que cresce: rola sozinha quando não cabe na altura da tela. */
+  .kz-menu__lista {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--fx-vao) * 0.22);
+  }
+  .kz-menu__risco {
+    height: 2px;
+    margin: calc(var(--fx-vao) * 0.3) 4px;
+    border: 0;
+    background: #33415f;
+  }
+  .kz-menu__topo {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding-bottom: calc(var(--fx-vao) * 0.6);
+    color: #fff;
+  }
+  .kz-menu__topo > :nth-child(2) {
+    flex: 1;
+    min-width: 0;
+  }
+  /* O grupo aberto: as páginas de dentro, alinhadas ao nome. */
+  .kz-menu__grupo > summary {
+    list-style: none;
+  }
+  .kz-menu__grupo > summary::-webkit-details-marker {
+    display: none;
+  }
+  .kz-menu__grupo[open] > summary {
+    color: #fff;
+  }
+  .kz-menu__grupo[open] > summary > svg {
+    rotate: 180deg;
+  }
+  .kz-menu__dentro {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin: 2px 0 0;
+    padding: 0 0 0 calc(var(--fx-ladrilho) * 0.5 + 10px);
+    list-style: none;
+  }
+  .kz-menu__dentro .kz-menu__item {
+    min-height: max(40px, calc(var(--fx-toque) - 8px));
+    font-size: var(--fx-apoio);
+  }
+  /* A barra do celular: o quadrado em cima do nome. */
+  .kz-menu--barra .kz-menu__item {
+    flex: 1 1 auto;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    width: auto;
+    min-width: 0;
+    padding: 8px 4px;
+    font-size: 0.8125rem;
+    letter-spacing: -0.01em;
+    text-align: center;
+    white-space: nowrap;
+  }
+  .kz-menu--barra .kz-menu__nome {
+    flex: none;
+    max-width: 100%;
+  }
+  @media (width < 40rem) {
+    .kz-menu--barra .kz-ladrilho {
+      --kz-lado: clamp(28px, var(--fx-ladrilho), 44px);
+    }
+  }
+  @media (width >= 40rem) {
+    .kz-menu--barra .kz-menu__item {
+      flex-basis: 0;
+      font-size: 1rem;
+    }
+  }
+
+  /* ── Lista, linha e liga e desliga ── */
+  .kz-lista {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--fx-vao) * 0.5);
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    text-align: start;
+  }
+  .kz-lista--juntas {
+    gap: calc(var(--fx-vao) * 0.4);
+  }
+  .kz-item {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--fx-vao) * 0.6);
+    width: 100%;
+    height: 100%;
+    min-height: var(--fx-toque);
+    padding: calc(var(--fx-vao) * 0.45) calc(var(--fx-vao) * 0.6);
+    border: 0;
+    border-radius: calc(var(--fx-raio) + 4px);
+    font-family: inherit;
+    text-align: start;
+    text-decoration: none;
+  }
+  .kz-item > svg {
+    flex: none;
+    width: var(--fx-icone);
+    height: var(--fx-icone);
+  }
+  :is(button, a).kz-item {
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  button.kz-item:disabled {
+    background: var(--sz-ground-alt);
+    cursor: default;
+  }
+  .kz-item__texto {
+    flex: 1;
+    min-width: 0;
+  }
+  .kz-item__texto > * {
+    display: block;
+  }
+  .kz-chave {
+    position: relative;
+    flex: none;
+    width: max(4.4375rem, calc(var(--fx-toque) * 1.42));
+    height: max(2.5rem, calc(var(--fx-toque) * 0.8));
+    border-radius: 999px;
+    background: #6b7a96;
+    transition: background-color 0.15s;
+  }
+  .kz-chave::after {
+    position: absolute;
+    top: 5px;
+    bottom: 5px;
+    left: 5px;
+    aspect-ratio: 1;
+    border-radius: 999px;
+    background: #fff;
+    content: "";
+  }
+  [aria-checked="true"] > .kz-chave {
+    background: var(--kz-verde);
+  }
+  [aria-checked="true"] > .kz-chave::after {
+    right: 5px;
+    left: auto;
   }
 }
 

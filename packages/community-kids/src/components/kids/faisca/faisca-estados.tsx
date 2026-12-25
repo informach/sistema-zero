@@ -8,8 +8,8 @@ import { useRouter } from 'next/navigation'
 import type { ReactNode } from 'react'
 import { cn } from '@/lib/cn'
 import { KidsMascot } from '../mascot'
+import { ChamarAdulto } from '../moldura/chamar-adulto'
 import { ToolArt } from '../tool-art'
-import { ChameUmAdulto } from './chame-um-adulto'
 import { corDa, FaiscaBotao } from './faisca-parts'
 
 /**
@@ -108,7 +108,7 @@ export function FaiscaNaoAbriu({
         ) : null}
         <div className="mt-2 flex flex-wrap justify-center gap-4">
           {acao ?? (tentarDeNovo ? <TentarDeNovo onClick={tentarDeNovo} /> : null)}
-          {acao ? null : <ChameUmAdulto branco />}
+          {acao ? null : <ChamarAdulto grande />}
         </div>
       </div>
     </div>
@@ -199,7 +199,7 @@ export function FaiscaVazio({
           {acao.rotulo}
         </FaiscaBotao>
       ) : null}
-      {adulto ? <ChameUmAdulto /> : null}
+      {adulto ? <ChamarAdulto grande /> : null}
     </div>
   )
 }

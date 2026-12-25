@@ -25,7 +25,7 @@ import {
   FaiscaVazio,
   FaiscaVerMais,
 } from '@/components/kids/faisca/faisca-estados'
-import { useFaixaDosEstados } from '@/components/kids/faixa/estados-da-faixa-kids'
+import { useFaixaVisual } from '@/components/kids/moldura/faixa'
 
 /** Para onde a sugestão leva: a tentativa aberta, ou a ficha da revisão vigente para começar. */
 export function suggestionHref(suggestion: LearnerActivitySuggestion): string {
@@ -64,7 +64,7 @@ export function ToDoList({ subjectKey }: { subjectKey: string }) {
 }
 const suggestionKey = (item: LearnerActivitySuggestion) => item.suggestionId
 function SubjectToDoList({ subjectKey }: { subjectKey: string }) {
-  const faisca = useFaixaDosEstados() === 'faisca'
+  const faisca = useFaixaVisual() === 'faisca'
   const [sessionChanged, setSessionChanged] = useState(false)
   const load = useCallback(async (cursor: ActivitySuggestionCursor | null, signal: AbortSignal) => {
     const response = await fetch(`/api/bibliotecas/para-fazer?${cataloguePageQuery(cursor)}`, {

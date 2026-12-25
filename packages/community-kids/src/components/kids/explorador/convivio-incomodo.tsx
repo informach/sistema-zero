@@ -16,10 +16,10 @@ import {
 import { type ReactNode, useState } from 'react'
 import { KidsMascot } from '@/components/kids/mascot'
 import type { RemixLock } from '@/lib/remix-lock'
+import { ChamarAdulto } from '../moldura/chamar-adulto'
 import {
   CaixaComFala,
   CapaDoJogo,
-  ChamarUmAdulto,
   ErroDaPeca,
   JanelaConvivio,
   OpcoesComFigura,
@@ -95,7 +95,7 @@ export function JanelaIncomodou({
             <Undo2 className="size-6" strokeWidth={2.6} aria-hidden />
             {lugar === 'jogo' ? 'Voltar para o Mural' : 'Voltar para o Clube'}
           </button>
-          <ChamarUmAdulto />
+          <ChamarAdulto />
         </div>
       </JanelaConvivio>
     )
@@ -146,7 +146,7 @@ export function JanelaIncomodou({
           <Send className="size-6" strokeWidth={2.4} aria-hidden />
           {ocupado ? 'Avisando' : erro ? 'Tentar de novo' : 'Avisar a equipe'}
         </button>
-        <ChamarUmAdulto />
+        <ChamarAdulto />
       </div>
     </JanelaConvivio>
   )

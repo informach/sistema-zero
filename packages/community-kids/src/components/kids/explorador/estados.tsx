@@ -9,8 +9,8 @@ import { House, Layers, RefreshCw, WifiOff } from 'lucide-react'
 import { usePathname } from 'next/navigation'
 import { useEffect, useState, useSyncExternalStore } from 'react'
 import { corDa, FaiscaBotao } from '../faisca/faisca-parts'
-import { useFaixaDasEsperas } from '../faixa/estados-da-faixa-kids'
 import { KidsMascot } from '../mascot'
+import { useFaixa } from '../moldura/faixa'
 import { PaginaDoRecado, TentarDeNovoDoExplorador } from './esqueleto'
 import { JanelaDoExplorador } from './janela'
 import { JanelaNoMeio } from './momentos'
@@ -159,7 +159,7 @@ function assinarRede(avisar: () => void): () => void {
 
 /** A faixa amarela no alto da página enquanto o aparelho está sem internet. */
 export function SemInternetDoExplorador() {
-  const explorador = useFaixaDasEsperas() === 'explorador'
+  const explorador = useFaixa() === 'explorador'
   const semInternet = useSyncExternalStore(
     assinarRede,
     () => navigator.onLine === false,

@@ -14,9 +14,9 @@ import {
   Send,
 } from 'lucide-react'
 import { useId, useState } from 'react'
-import { ChameUmAdulto } from '../faisca/chame-um-adulto'
 import { corDa, FaiscaBotao, type FaiscaParte } from '../faisca/faisca-parts'
 import { KidsMascot } from '../mascot'
+import { ChamarAdulto } from '../moldura/chamar-adulto'
 import { EscolhasComFigura, JanelaDoExplorador } from './janela'
 import { Ladrilho } from './pagina'
 
@@ -117,7 +117,7 @@ export function AjudaDaAula({ form, curso }: { form: LessonHelpFormView; curso: 
             <Send className="size-6" strokeWidth={2.4} aria-hidden />
             {form.sending ? 'Enviando…' : 'Pedir ajuda'}
           </button>
-          <ChameUmAdulto grande={false} branco className="fx-botao--ex text-(--sz-ink)!" />
+          <ChamarAdulto />
         </>
       }
     >

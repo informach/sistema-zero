@@ -20,9 +20,9 @@ import Link from 'next/link'
 import type { CSSProperties, ReactNode } from 'react'
 import { type BandTheme, bandTheme, bandVisual, jeitoPequeno, tamanhoFx } from '@/lib/band-visual'
 import { cn } from '@/lib/cn'
-import { ChameUmAdulto } from '../faisca/chame-um-adulto'
 import { corDa, type FaiscaParte } from '../faisca/faisca-parts'
 import { KidsMascot } from '../mascot'
+import { ChamarAdulto } from '../moldura/chamar-adulto'
 import { ToolArt } from '../tool-art'
 import { CenaDaEspera, CenaDasEstrelas, CenaDoCaminho, type FaixaDaCena } from './cenas-de-espera'
 
@@ -102,7 +102,7 @@ function Saidas({
         Tentar de novo
       </button>
       {jeitoPequeno(faixa) ? (
-        <ChameUmAdulto branco className={classe} />
+        <ChamarAdulto />
       ) : voltar ? (
         <Link href={voltar} prefetch={false} className={branco}>
           <ArrowLeft className="size-5" strokeWidth={2.75} aria-hidden />

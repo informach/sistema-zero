@@ -27,6 +27,8 @@ const PARES = [
   ['.t3', '.kz-nome'],
   ['.carta', '.kz-carta'],
   ['.la', '.kz-ladrilho'],
+  ['.menu a', '.kz-menu__item'],
+  ['.chave', '.kz-chave'],
 ]
 
 /** Roda no navegador. */

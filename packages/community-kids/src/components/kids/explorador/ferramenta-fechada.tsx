@@ -2,14 +2,14 @@
 
 import type { AgeBand } from '@sistemazero/core/age-bands'
 import { defaultBandName } from '@sistemazero/member-shell/lib/learner-tools'
-import { BookOpen, Box, HandHeart, RotateCw, Sparkles } from 'lucide-react'
+import { BookOpen, Box, RotateCw, Sparkles } from 'lucide-react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import { type ReactNode, useState } from 'react'
+import type { ReactNode } from 'react'
 import { cn } from '@/lib/cn'
-import { useFaixaDasEsperas } from '../faixa/estados-da-faixa-kids'
 import { KidsBand } from '../kids-band'
-import { TelaDoAdulto } from './convivio-pecas'
+import { ChamarAdulto } from '../moldura/chamar-adulto'
+import { useFaixa } from '../moldura/faixa'
 import { ExploradorRecado, ExploradorTopo, tom } from './pagina'
 
 /**
@@ -52,36 +52,7 @@ const PORTA: Record<
 
 /** Só o Explorador vê a porta nova; as outras faixas seguem com a tela de sempre. */
 export function PortaDoExplorador({ porta, children }: { porta: ReactNode; children: ReactNode }) {
-  return useFaixaDasEsperas() === 'explorador' ? porta : children
-}
-
-export function MostrarParaUmAdulto({
-  rotulo = 'Mostrar para um adulto',
-  amarelo = false,
-  className,
-}: {
-  rotulo?: string
-  amarelo?: boolean
-  className?: string
-}) {
-  const [aberta, setAberta] = useState(false)
-  return (
-    <>
-      <button
-        type="button"
-        onClick={() => setAberta(true)}
-        className={cn(
-          'fx-botao fx-botao--ex',
-          amarelo ? 'fx-botao--amarelo' : 'fx-botao--branco',
-          className,
-        )}
-      >
-        <HandHeart className="size-6" strokeWidth={2.4} aria-hidden />
-        {rotulo}
-      </button>
-      {aberta ? <TelaDoAdulto onFechar={() => setAberta(false)} /> : null}
-    </>
-  )
+  return useFaixa() === 'explorador' ? porta : children
 }
 
 function Pagina({ nome, frase, children }: { nome: string; frase: string; children: ReactNode }) {
@@ -133,7 +104,7 @@ export function FerramentaForaDoAcesso({
         titulo={titulo}
         texto={`${earned ? guardado : faria} Mostre esta tela para um adulto.`}
       >
-        <MostrarParaUmAdulto amarelo />
+        <ChamarAdulto rotulo="Mostrar para um adulto" />
         <VoltarParaCriar />
       </ExploradorRecado>
     </Pagina>
@@ -203,7 +174,7 @@ export function FerramentaNaoAbriu({ ferramenta }: { ferramenta: FerramentaDaPor
           <RotateCw className="size-6" strokeWidth={2.6} aria-hidden />
           Tentar de novo
         </button>
-        <MostrarParaUmAdulto rotulo="Chamar um adulto" />
+        <ChamarAdulto />
       </ExploradorRecado>
     </Pagina>
   )

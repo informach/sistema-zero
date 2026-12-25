@@ -62,7 +62,6 @@ import {
   FaiscaRespostaFaixa,
   partesFeitas,
 } from '@/components/kids/faisca/faisca-aula'
-import { FaixaDaAula } from '@/components/kids/faixa/estados-da-faixa-kids'
 import { useFocusMode } from '@/components/kids/focus-mode'
 import {
   InventorAprendi,
@@ -75,6 +74,7 @@ import { LessonActionEvidence } from '@/components/kids/lesson-action-evidence'
 import { LessonCelebration } from '@/components/kids/lesson-celebration'
 import { useLessonCompletionRefresh } from '@/components/kids/lesson-completion-refresh'
 import { KidsMascotAnimated, prefetchZappyAnimation } from '@/components/kids/mascot-animated'
+import { FaixaDaAula } from '@/components/kids/moldura/faixa'
 import { useRegistrosDaAula } from '@/components/kids/texto-da-crianca'
 import { apiGet, apiSend } from '@/lib/api'
 import { bandTheme, bandVisual, jeitoDeProjeto, jeitoPequeno } from '@/lib/band-visual'

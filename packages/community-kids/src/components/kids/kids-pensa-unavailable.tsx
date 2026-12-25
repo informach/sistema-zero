@@ -3,9 +3,9 @@
 import { useRouter } from 'next/navigation'
 import { FerramentaNaoAbriu, PortaDoExplorador } from './explorador/ferramenta-fechada'
 import { FaiscaNaoAbriu, FERRAMENTA_DO_ESTADO } from './faisca/faisca-estados'
-import { useFaixaDosEstados } from './faixa/estados-da-faixa-kids'
 import { KidsRecado } from './kids-recado'
 import { KidsMascot } from './mascot'
+import { useFaixaVisual } from './moldura/faixa'
 
 /**
  * Pensa: NÃO consegui verificar o acesso agora (gateway/token soluçou —
@@ -23,7 +23,7 @@ import { KidsMascot } from './mascot'
  */
 export function KidsPensaUnavailable() {
   const router = useRouter()
-  const visual = useFaixaDosEstados()
+  const visual = useFaixaVisual()
   if (visual === 'faisca')
     return (
       <FaiscaNaoAbriu

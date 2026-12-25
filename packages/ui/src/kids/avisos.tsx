@@ -218,25 +218,3 @@ export function Festa({
     </section>
   )
 }
-
-/** Vira a tela da criança em um recado grande, que o adulto lê de longe. Até o Inventor. */
-export function TelaDoAdulto({
-  titulo = 'Um adulto, por favor!',
-  children,
-  acoes,
-  className,
-}: {
-  titulo?: ReactNode
-  /** O que o adulto precisa fazer. */
-  children: ReactNode
-  acoes: ReactNode
-  className?: string
-}) {
-  return (
-    <section className={clsx('kz-adulto', className)}>
-      <h2 className="kz-titulo">{titulo}</h2>
-      <p>{children}</p>
-      <div className="kz-acoes">{acoes}</div>
-    </section>
-  )
-}

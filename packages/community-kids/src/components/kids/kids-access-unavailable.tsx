@@ -3,9 +3,9 @@
 import type { FerramentaDoEstado } from '@sistemazero/member-shell/components/estados/estados-da-faixa'
 import { useRouter } from 'next/navigation'
 import { FaiscaNaoAbriu, FERRAMENTA_DO_ESTADO } from './faisca/faisca-estados'
-import { useFaixaDosEstados } from './faixa/estados-da-faixa-kids'
 import { KidsRecado } from './kids-recado'
 import { KidsMascot } from './mascot'
+import { useFaixaVisual } from './moldura/faixa'
 
 /**
  * Produto/servidor gated: o hub não conseguiu verificar o acesso agora. Diferente
@@ -34,7 +34,7 @@ export function KidsAccessUnavailable({
   faiscaTitulo?: string
 }) {
   const router = useRouter()
-  const visual = useFaixaDosEstados()
+  const visual = useFaixaVisual()
   // Na Faísca, a peça "não abriu" (estados da Faísca, 16/12/2026): a frase curta, o Ouvir,
   // "Tentar de novo" grande e "Chamar um adulto", no lugar do parágrafo comprido.
   if (visual === 'faisca') {

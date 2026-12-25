@@ -9,8 +9,8 @@ import { dismissRenovation, isRenovationDismissed } from '@/lib/platform-renovat
 import { JanelaDoExplorador } from './explorador/janela'
 import { Ladrilho } from './explorador/pagina'
 import { corDa, FaiscaBotao, type FaiscaParte } from './faisca/faisca-parts'
-import { useFaixaDosEstados } from './faixa/estados-da-faixa-kids'
 import { KidsMascot } from './mascot'
+import { useFaixaVisual } from './moldura/faixa'
 
 const OverlayContext = createContext({
   noticePending: false,
@@ -51,7 +51,7 @@ export function PlatformRenovationNotice({
 
   const aberta = noticePending && decision?.profileId === profileId
   // O aviso mora fora do `PlatformSupports`: a faixa vem da raiz da página.
-  const explorador = useFaixaDosEstados() === 'explorador'
+  const explorador = useFaixaVisual() === 'explorador'
 
   return (
     <OverlayContext.Provider value={overlays}>

@@ -5,7 +5,6 @@ import Link from 'next/link'
 import { Ajuda } from '@/components/kids/explorador/espaco/ajuda'
 import { ParteNaoVeio } from '@/components/kids/explorador/espaco/parte-nao-veio'
 import { ConstrutorTopo } from '@/components/kids/explorador/explorador-parts'
-import { ChameUmAdulto } from '@/components/kids/faisca/chame-um-adulto'
 import { FaiscaApoios } from '@/components/kids/faisca/faisca-apoios'
 import { corDa, FaiscaCabecalho } from '@/components/kids/faisca/faisca-parts'
 import { HelpCollectionCard } from '@/components/kids/help/help-collection-card'
@@ -17,6 +16,7 @@ import { KidsEmptyState } from '@/components/kids/kids-empty-state'
 import { KidsPageHeader } from '@/components/kids/kids-page-header'
 import { KidsSectionHeader } from '@/components/kids/kids-section-header'
 import { KidsMascot } from '@/components/kids/mascot'
+import { ChamarAdulto } from '@/components/kids/moldura/chamar-adulto'
 import { bandVisual, jeitoDeProjeto } from '@/lib/band-visual'
 import { listHelpCollectionsReadonly, listHelpTutorialsReadonly } from '@/server/members'
 import { getKidsPlatformContext } from '@/server/platform-context'
@@ -85,7 +85,7 @@ export default async function ComoFazerPage() {
                 Chame um adulto. Ele faz junto com você.
               </p>
             </div>
-            <ChameUmAdulto />
+            <ChamarAdulto grande />
           </section>
           <DicaDeUso
             titulo="Quero brincar nas ilhas"

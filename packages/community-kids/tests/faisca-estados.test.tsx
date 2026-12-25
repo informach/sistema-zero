@@ -21,9 +21,8 @@ const { ESPERA_DEMORANDO_MS, FaiscaNaoAbriu, FaiscaPedacoNaoVeio, FaiscaVazio } 
   '../src/components/kids/faisca/faisca-estados'
 )
 const { EsperaDaPlataforma } = await import('../src/components/kids/faixa/esperas')
-const { EstadosDaFaixaKids, FaixaDaAula } = await import(
-  '../src/components/kids/faixa/estados-da-faixa-kids'
-)
+const { EstadosDaFaixaKids } = await import('../src/components/kids/faixa/estados-da-faixa-kids')
+const { FaixaDaAula } = await import('../src/components/kids/moldura/faixa')
 const { EmbeddedAppLoadingBody } = await import('../src/components/kids/embedded-app-loading')
 
 afterEach(() => {

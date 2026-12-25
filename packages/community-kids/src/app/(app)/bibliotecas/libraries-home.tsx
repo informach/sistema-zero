@@ -33,9 +33,9 @@ import {
   FaiscaVazio,
   FaiscaVerMais,
 } from '@/components/kids/faisca/faisca-estados'
-import { useFaixaDosEstados } from '@/components/kids/faixa/estados-da-faixa-kids'
 import { KidsAccessUnavailable } from '@/components/kids/kids-access-unavailable'
 import { KidsEmptyState } from '@/components/kids/kids-empty-state'
+import { useFaixaVisual } from '@/components/kids/moldura/faixa'
 import { ToDoList } from './to-do-list'
 
 type Home = {
@@ -51,7 +51,7 @@ const libraryKey = (item: LearnerLibraryCard) => item.libraryId
 const pairKey = (item: SharedLearningSessionView) => item.id
 export function LibrariesHome({ subjectKey }: { subjectKey: string }) {
   const router = useRouter()
-  const faisca = useFaixaDosEstados() === 'faisca'
+  const faisca = useFaixaVisual() === 'faisca'
   const current = useRef<{
     subjectKey: string
     epoch: number

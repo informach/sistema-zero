@@ -31,8 +31,8 @@ import { AvatarWithAura } from './avatar-with-aura'
 import { JanelaDoExplorador } from './explorador/janela'
 import { Ladrilho } from './explorador/pagina'
 import { corDa, type FaiscaParte } from './faisca/faisca-parts'
-import { useFaixaDosEstados } from './faixa/estados-da-faixa-kids'
 import { KidsMascot } from './mascot'
+import { useFaixaVisual } from './moldura/faixa'
 
 /**
  * As iniciais do responsável (sessão da CONTA, sem foto) no `UserAvatar` do member-shell são
@@ -87,7 +87,7 @@ export function UserMenu({
   // O Explorador diz a falha numa janela, com o "Tentar de novo" (24/12/2026).
   const [naoSaiu, setNaoSaiu] = useState<{ forget: boolean } | null>(null)
   // O menu mora fora do `PlatformSupports`: a faixa vem da raiz da página.
-  const explorador = useFaixaDosEstados() === 'explorador' && !user.act
+  const explorador = useFaixaVisual() === 'explorador' && !user.act
   const ref = useRef<HTMLDivElement>(null)
 
   useEffect(() => {

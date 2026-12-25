@@ -6,10 +6,10 @@ import { usePathname } from 'next/navigation'
 import { type ReactNode, useEffect, useState } from 'react'
 import { cn } from '@/lib/cn'
 import { type PaginaDoEsqueleto, paginaDoEndereco } from '@/lib/pagina-do-esqueleto'
-import { ChameUmAdulto } from '../faisca/chame-um-adulto'
 import { corDa, type FaiscaParte } from '../faisca/faisca-parts'
 import { EsperaDaPlataforma } from '../faixa/esperas'
 import { KidsBand } from '../kids-band'
+import { ChamarAdulto } from '../moldura/chamar-adulto'
 import { ExploradorRecado, VoltarPara } from './pagina'
 
 /**
@@ -156,7 +156,7 @@ export function ExploradorEsqueleto({
             texto="Pode ser a internet. Nada se perdeu."
           >
             <TentarDeNovoDoExplorador onClick={() => window.location.reload()} />
-            <ChameUmAdulto branco grande={false} className="fx-botao--ex fx-botao--g" />
+            <ChamarAdulto />
           </ExploradorRecado>
         </div>
       </PaginaDoRecado>

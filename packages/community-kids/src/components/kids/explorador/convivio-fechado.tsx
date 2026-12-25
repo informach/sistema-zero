@@ -4,7 +4,7 @@ import { Blocks, MessagesSquare, RotateCw } from 'lucide-react'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
 import { KidsBand } from '@/components/kids/kids-band'
-import { ChamarUmAdulto } from './convivio-pecas'
+import { ChamarAdulto } from '../moldura/chamar-adulto'
 import { ExploradorRecado, ExploradorTopo, tom } from './pagina'
 
 /**
@@ -66,7 +66,7 @@ export function MuralFechado() {
         texto="Seus jogos continuam guardados, e você pode mostrar para a sua família."
       >
         <VerMeusJogos principal />
-        <ChamarUmAdulto rotulo="Mostrar para um adulto" />
+        <ChamarAdulto rotulo="Mostrar para um adulto" />
       </ExploradorRecado>
     </Pagina>
   )
@@ -87,7 +87,7 @@ export function ClubeFechado() {
         texto="Seus jogos continuam guardados, e você pode mostrar para a sua família."
       >
         <VerMeusJogos principal />
-        <ChamarUmAdulto rotulo="Mostrar para um adulto" />
+        <ChamarAdulto rotulo="Mostrar para um adulto" />
       </ExploradorRecado>
     </Pagina>
   )

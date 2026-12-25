@@ -19,7 +19,6 @@ import { ArquitetoTrilha } from '../../src/components/kids/arquiteto/arquiteto-t
 import { TrackExplorer } from '../../src/components/kids/band-tracks/track-explorer'
 import { ExploradorHome } from '../../src/components/kids/explorador/explorador-home'
 import { ExploradorInicio } from '../../src/components/kids/explorador/explorador-inicio'
-import { ChameUmAdulto } from '../../src/components/kids/faisca/chame-um-adulto'
 import { FaiscaApoios } from '../../src/components/kids/faisca/faisca-apoios'
 import {
   FaiscaAulaConcluida,
@@ -42,6 +41,7 @@ import { FocusModeProvider } from '../../src/components/kids/focus-mode'
 import { FaiscaHome } from '../../src/components/kids/home/faisca-home'
 import { HomeEntry } from '../../src/components/kids/home/home-entry'
 import { MobileTabbar, MobileTopbar } from '../../src/components/kids/mobile-nav'
+import { ChamarAdulto } from '../../src/components/kids/moldura/chamar-adulto'
 import { PlatformPreferences } from '../../src/components/kids/platform-preferences'
 import { PlatformSupports } from '../../src/components/kids/platform-supports'
 import { KidsTeacherUnreadProvider } from '../../src/components/kids/teacher-unread-provider'
@@ -201,7 +201,7 @@ function Fixture() {
                         trilhas={learningTracks('faisca')}
                       />
                     ) : location.pathname === '/ajuda' ? (
-                      <ChameUmAdulto />
+                      <ChamarAdulto grande />
                     ) : location.pathname === '/aula' ? (
                       <>
                         <FaiscaAulaTopo

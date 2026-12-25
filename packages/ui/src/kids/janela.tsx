@@ -1,7 +1,8 @@
 'use client'
 
 import { clsx } from 'clsx'
-import { type ReactNode, useEffect, useId, useRef } from 'react'
+import { type ReactNode, useId, useRef } from 'react'
+import { useDialogoAberto } from './dialogo'
 import { Figura } from './fala'
 import { Fechar } from './quadrado'
 
@@ -11,6 +12,8 @@ export interface PropsDaJanela {
   /** Zappy no movimento certo, ou a figura do assunto. O Zappy some do Arquiteto em diante. */
   figura?: ReactNode
   figuraEhZappy?: boolean
+  /** Na janela alinhada à esquerda: o quadrado do assunto, ao lado do título. */
+  simbolo?: ReactNode
   ouvir?: ReactNode
   onFechar: () => void
   /** O principal primeiro; "Agora não" depois. Recebe `fechar` quando precisa fechar a janela. */
@@ -40,6 +43,7 @@ export function Janela({
   frase,
   figura,
   figuraEhZappy = true,
+  simbolo,
   ouvir,
   onFechar,
   acoes,
@@ -52,11 +56,7 @@ export function Janela({
 }: PropsDaJanela) {
   const ref = useRef<HTMLDialogElement>(null)
   const id = useId()
-  useEffect(() => {
-    const janela = ref.current
-    if (janela && !janela.open) janela.showModal()
-    return () => janela?.close()
-  }, [])
+  useDialogoAberto(ref)
   const fechar = () => {
     if (!presa) ref.current?.close()
   }
@@ -88,6 +88,7 @@ export function Janela({
           )
         ) : null}
         <div className="kz-janela__titulo">
+          {simbolo}
           <h2 id={id} className="kz-secao">
             {titulo}
           </h2>

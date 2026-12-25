@@ -8,11 +8,11 @@ import { type ReactNode, useEffect, useState } from 'react'
 import { cn } from '@/lib/cn'
 import { type PaginaDoEsqueleto, paginaDoEndereco } from '@/lib/pagina-do-esqueleto'
 import { ExploradorEsqueleto } from '../explorador/esqueleto'
-import { useFaixaDasEsperas, useFaixaDosEstados } from '../faixa/estados-da-faixa-kids'
 import { KidsBand } from '../kids-band'
 import { KidsMascot } from '../mascot'
+import { ChamarAdulto } from '../moldura/chamar-adulto'
+import { useFaixa, useFaixaVisual } from '../moldura/faixa'
 import { ToolArt } from '../tool-art'
-import { ChameUmAdulto } from './chame-um-adulto'
 import { ESPERA_DEMORANDO_MS, FALA_DEMORANDO, TentarDeNovo } from './faisca-estados'
 import { ZappyFala } from './faisca-parts'
 
@@ -23,7 +23,7 @@ import { ZappyFala } from './faisca-parts'
  * "Tentar de novo" e "Chamar um adulto", como a espera dos editores.
  *
  * ⚠️ Aqui só a Faísca; o do Explorador é o `explorador/esqueleto.tsx`. A faixa vem de
- * `useFaixaDosEstados()`: no servidor e na primeira pintura não há faixa, e aparece o esqueleto de
+ * `useFaixaVisual()`: no servidor e na primeira pintura não há faixa, e aparece o esqueleto de
  * sempre (`padrao`).
  */
 
@@ -203,7 +203,7 @@ export function FaiscaEsqueleto({ pagina }: { pagina: PaginaDoEsqueleto }) {
             <ZappyFala texto={FALA_DEMORANDO} pose="thinking" tamanho="size-24" />
             <div className="flex flex-wrap justify-center gap-4">
               <TentarDeNovo onClick={() => window.location.reload()} />
-              <ChameUmAdulto branco />
+              <ChamarAdulto grande />
             </div>
           </div>
         ) : null}
@@ -224,8 +224,8 @@ export function EsqueletoDaFaixa({
   pagina?: PaginaDoEsqueleto
   padrao: ReactNode
 }) {
-  const visual = useFaixaDosEstados()
-  const faixa = useFaixaDasEsperas()
+  const visual = useFaixaVisual()
+  const faixa = useFaixa()
   const caminho = usePathname()
   if (faixa === 'explorador') return <ExploradorEsqueleto pagina={pagina} />
   if (visual !== 'faisca') return padrao

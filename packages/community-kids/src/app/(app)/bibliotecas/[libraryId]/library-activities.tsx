@@ -35,11 +35,11 @@ import {
   FaiscaVerMais,
 } from '@/components/kids/faisca/faisca-estados'
 import { FaiscaBibliotecaMapa } from '@/components/kids/faisca/faisca-mapa'
-import { useFaixaDosEstados } from '@/components/kids/faixa/estados-da-faixa-kids'
 import { KidsAccessUnavailable } from '@/components/kids/kids-access-unavailable'
 import { KidsBand } from '@/components/kids/kids-band'
 import { KidsEmptyState } from '@/components/kids/kids-empty-state'
 import { KidsPageHeader } from '@/components/kids/kids-page-header'
+import { useFaixaVisual } from '@/components/kids/moldura/faixa'
 import { PedagogicalDifficultyBadges } from '@/components/kids/pedagogical-difficulty-badges'
 import { faiscaTrilhaDaBiblioteca } from '@/lib/faisca-biblioteca'
 
@@ -187,7 +187,7 @@ function Lista({
   catalog: ReturnType<typeof useCataloguePage<ActivityCataloguePage['items'][number]>>
   libraryId: string
 }) {
-  const faisca = useFaixaDosEstados() === 'faisca'
+  const faisca = useFaixaVisual() === 'faisca'
   if (catalog.error && !catalog.page)
     return faisca ? (
       <FaiscaNaoAbriu

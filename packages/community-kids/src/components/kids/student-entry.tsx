@@ -21,8 +21,8 @@ import {
   TecladoDoNumero,
 } from './entrada/casas'
 import { CartaoDaPorta, PeDaPorta, TopoDaPorta } from './entrada/porta'
-import { ChameUmAdulto } from './faisca/chame-um-adulto'
 import { corDa } from './faisca/faisca-parts'
+import { ChamarAdulto } from './moldura/chamar-adulto'
 
 /** O fim é exclusivo. À meia-noite, mostre o último dia de uso, como no Família. */
 function accessEndLabel(expiresAt: string): string {
@@ -255,7 +255,7 @@ export function StudentEntry({
             <RefreshCw className="size-7" strokeWidth={2.75} aria-hidden />
             Tentar de novo
           </button>
-          <ChameUmAdulto branco grande={false} className="fx-botao--ex w-full" />
+          <ChamarAdulto cheio />
         </CartaoDaPorta>
         <PeDaPorta voltar="/login/aluno" />
       </>
@@ -467,7 +467,7 @@ export function StudentEntry({
                 Voltar aos perfis
               </button>
             ) : null}
-            <ChameUmAdulto branco grande={false} className="fx-botao--ex flex-1" />
+            <ChamarAdulto className="flex-1" />
           </div>
         </CartaoDaPorta>
         <PeDaPorta />
@@ -554,7 +554,7 @@ export function StudentEntry({
             <KeyRound className="size-6" strokeWidth={2.5} aria-hidden />
             Tenho um código
           </button>
-          <ChameUmAdulto branco grande={false} className="fx-botao--ex max-sm:w-full" />
+          <ChamarAdulto className="max-sm:w-full" />
         </div>
       </div>
       <PeDaPorta />

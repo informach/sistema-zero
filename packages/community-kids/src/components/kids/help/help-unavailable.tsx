@@ -3,9 +3,9 @@
 import { useRouter } from 'next/navigation'
 import type { BandVisual } from '@/lib/band-visual'
 import { FaiscaNaoAbriu } from '../faisca/faisca-estados'
-import { useFaixaDosEstados } from '../faixa/estados-da-faixa-kids'
 import { KidsRecado } from '../kids-recado'
 import { KidsMascot } from '../mascot'
+import { useFaixaVisual } from '../moldura/faixa'
 
 /** A falha do Como fazer na Faísca. */
 export const AJUDA_NAO_ABRIU = 'Os vídeos de ajuda não abriram'
@@ -21,7 +21,7 @@ export const AJUDA_NAO_ABRIU = 'Os vídeos de ajuda não abriram'
  */
 export function HelpUnavailable({ visual }: { visual?: BandVisual | null }) {
   const router = useRouter()
-  const daRaiz = useFaixaDosEstados()
+  const daRaiz = useFaixaVisual()
   if ((visual === undefined ? daRaiz : visual) === 'faisca')
     return (
       <FaiscaNaoAbriu

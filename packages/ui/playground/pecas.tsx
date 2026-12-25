@@ -5,8 +5,11 @@
  */
 import {
   Accessibility,
+  Award,
   BookOpen,
   Check,
+  ChevronDown,
+  CircleUserRound,
   Coins,
   Flag,
   Gamepad2,
@@ -15,6 +18,7 @@ import {
   Lock,
   Map as Mapa,
   Play,
+  Route,
   Smartphone,
   Sparkles,
   Trash2,
@@ -43,13 +47,16 @@ import {
   Fechar,
   Festa,
   Guardado,
+  Interruptor,
+  ItemDoMenu,
+  Linha,
+  Lista,
   Ouvir,
   Parada,
   Placa,
   Porta,
   Recado,
   Selo,
-  TelaDoAdulto,
   Voltar,
 } from '../src/kids'
 
@@ -65,6 +72,13 @@ const foto = (
     <rect width="4" height="3" fill="#bfe3ff" />
   </svg>
 )
+
+const MENU = [
+  ['Início', House, 'azul'],
+  ['Aprender', Route, 'verde'],
+  ['Criar', Sparkles, 'roxo'],
+  ['Meu espaço', CircleUserRound, 'laranja'],
+] as const
 
 export const FICHAS: Record<string, (faixa: Faixa) => ReactNode> = {
   Botao: () => (
@@ -317,17 +331,87 @@ export const FICHAS: Record<string, (faixa: Faixa) => ReactNode> = {
       }
     />
   ),
-  TelaDoAdulto: () => (
-    <TelaDoAdulto
-      acoes={
-        <>
-          <Botao papel="outro">Um adulto está aqui</Botao>
-          <Botao papel="outro">Não precisa mais</Botao>
-        </>
-      }
+  TelaDoAdulto: (faixa) =>
+    desde(faixa, 'arquiteto') ? null : (
+      /* Como na Janela: o miolo, sem abrir o `<dialog>`. */
+      <div className="kz-adulto" style={{ position: 'relative', width: 'auto', height: 'auto' }}>
+        <div className="kz-adulto__miolo">
+          <span className="kz-adulto__figura">{zappy}</span>
+          <div className="kz-adulto__texto">
+            <h2 className="kz-titulo">Preciso de um adulto aqui!</h2>
+            <p>Mostre esta tela para alguém da sua família.</p>
+            <div className="kz-acoes">
+              <Botao papel="seguir" icone={Users}>
+                Um adulto está aqui
+              </Botao>
+              <Botao papel="outro">Não precisa mais</Botao>
+            </div>
+          </div>
+        </div>
+      </div>
+    ),
+  Interruptor: () => (
+    <Lista juntas>
+      <Interruptor nome="Botões maiores" ligado onMudar={nada} />
+      <Interruptor nome="Menos movimento" ligado={false} onMudar={nada} />
+    </Lista>
+  ),
+  Lista: () => (
+    <Lista>
+      <Linha nome="Trilhas em Aprender" frase="Um caminho." icone={Route} cor="verde" />
+      <Linha
+        como="a"
+        href="#lista"
+        nome="Meus certificados"
+        frase="De cada curso feito."
+        icone={Award}
+        cor="roxo"
+      />
+    </Lista>
+  ),
+  Menu: (faixa) => (
+    <nav aria-label="Menu" className="kz-menu" style={{ maxWidth: 'var(--fx-menu)' }}>
+      <div className="kz-menu__lista" style={{ padding: '22px 16px' }}>
+        {MENU.map(([nome, icone, cor]) => (
+          <ItemDoMenu key={nome} href="#menu" icone={icone} cor={cor} atual={nome === 'Aprender'}>
+            {nome}
+          </ItemDoMenu>
+        ))}
+        {desde(faixa, 'construtor') ? (
+          <details open className="kz-menu__grupo">
+            <ItemDoMenu
+              como="summary"
+              icone={Users}
+              cor="rosa"
+              lado={<Desenho icone={ChevronDown} traco={2.75} />}
+            >
+              Comunidade
+            </ItemDoMenu>
+            <ul className="kz-menu__dentro">
+              <li>
+                <ItemDoMenu href="#menu">Mural</ItemDoMenu>
+              </li>
+              <li>
+                <ItemDoMenu href="#menu">Clube</ItemDoMenu>
+              </li>
+            </ul>
+          </details>
+        ) : null}
+      </div>
+    </nav>
+  ),
+  MenuDoCelular: () => (
+    <nav
+      aria-label="Menu"
+      className="kz-menu kz-menu--barra"
+      style={{ display: 'flex', gap: 4, padding: 8, maxWidth: 390 }}
     >
-      Esta ferramenta abre com a assinatura.
-    </TelaDoAdulto>
+      {MENU.map(([nome, icone, cor]) => (
+        <ItemDoMenu key={nome} href="#menu" icone={icone} cor={cor} atual={nome === 'Aprender'}>
+          {nome}
+        </ItemDoMenu>
+      ))}
+    </nav>
   ),
 }
 

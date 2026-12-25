@@ -13,8 +13,12 @@ import {
   Estrelas,
   FaixaDeResposta,
   Fechar,
+  falaDosApoios,
   Guardado,
+  Interruptor,
+  ItemDoMenu,
   Janela,
+  Linha,
   Ouvir,
   Parada,
   Selo,
@@ -177,6 +181,50 @@ describe('Campo, janela, avisos e parada', () => {
 
   test('o cartão aceita ser link, lista ou seção', () => {
     expect(html(<Cartao como="section">x</Cartao>)).toStartWith('<section class="kz-carta')
+  })
+})
+
+describe('Lista e liga e desliga', () => {
+  test('a linha só ganha a seta quando leva a um lugar', () => {
+    const conta = html(<Linha icone={Lightbulb} cor="amarelo" nome="Dica" frase="Uma por vez." />)
+    expect(conta).toStartWith('<li><div class="kz-carta kz-item"')
+    expect(conta).not.toContain('chevron-right')
+    const leva = html(<Linha como="button" nome="Dica" onClick={nada} />)
+    expect(leva).toContain('type="button"')
+    expect(leva).toContain('chevron-right')
+  })
+
+  test('a linha inteira liga e desliga, e diz como está', () => {
+    const ligado = html(<Interruptor nome="Menos movimento" ligado onMudar={nada} />)
+    expect(ligado).toContain('role="switch"')
+    expect(ligado).toContain('aria-checked="true"')
+    expect(ligado.match(/<button/g)).toHaveLength(1)
+  })
+})
+
+describe('Menu', () => {
+  test('a página de agora é dita, e não só pintada', () => {
+    const item = html(
+      <ItemDoMenu href="/criar" icone={Lightbulb} cor="roxo" atual>
+        Criar
+      </ItemDoMenu>,
+    )
+    expect(item).toStartWith('<a href="/criar"')
+    expect(item).toContain('aria-current="page"')
+  })
+})
+
+describe('Apoios', () => {
+  test('a voz lê as mesmas quatro opções que a janela mostra', () => {
+    expect(falaDosApoios('faisca')).toEqual([
+      'Apoios.',
+      'Botões maiores: Os botões ficam maiores.',
+      'Menos movimento: As coisas param de mexer.',
+      'Palavras junto aos ícones: O nome aparece embaixo das figuras.',
+      'Botão para ouvir: O Zappy lê para você.',
+    ])
+    expect(falaDosApoios('explorador')[0]).toBe('Para ficar mais fácil.')
+    expect(falaDosApoios('arquiteto')[1]).toContain('Aumenta botões')
   })
 })
 

@@ -5,7 +5,7 @@ import { ZappyOuvirButton } from '@sistemazero/member-shell/components/zappy-ouv
 import { CloudCheck, CloudUpload, Tablet } from 'lucide-react'
 import { type CSSProperties, type ReactNode, useEffect, useState } from 'react'
 import { KidsMascot } from '../mascot'
-import { ChameUmAdulto } from './chame-um-adulto'
+import { ChamarAdulto } from '../moldura/chamar-adulto'
 import { TentarDeNovo } from './faisca-estados'
 import { corDa } from './faisca-parts'
 
@@ -166,7 +166,7 @@ export function FaiscaSelo({
             Atualizar
           </button>
         ) : null}
-        <ChameUmAdulto branco grande={false} />
+        <ChamarAdulto />
       </CartaoDoSelo>
     )
   return (
@@ -174,7 +174,7 @@ export function FaiscaSelo({
       {tentarDeNovo ? (
         <TentarDeNovo grande={false} onClick={rodar(tentarDeNovo)} />
       ) : (
-        <ChameUmAdulto branco grande={false} />
+        <ChamarAdulto />
       )}
     </CartaoDoSelo>
   )
