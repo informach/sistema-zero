@@ -131,6 +131,48 @@ function setup() {
 }
 
 describe('objetivos da parte no servidor', () => {
+  test('o caminho da parte guarda o que já foi feito e deixa o envio por último', async () => {
+    const ctx = setup()
+    const video = randomUUID()
+    ctx.courses.blocks = ctx.courses.blocks.map((block) =>
+      block.id === ctx.studioId && block.content.kind === 'studio'
+        ? { ...block, content: { ...block.content, purpose: 'submission' as const } }
+        : block,
+    )
+    ctx.courses.blocks.push({
+      id: video,
+      lessonId: ctx.lessonId,
+      kind: 'video',
+      sortOrder: 1,
+      contentRevision: REVISION,
+      content: { kind: 'video', provider: 'bunny', ref: randomUUID() },
+    })
+    const estrutura = ctx.learningRepository.structures.get(ctx.lessonId)!
+    ctx.learningRepository.structures.set(ctx.lessonId, {
+      ...estrutura,
+      sections: [
+        {
+          ...ctx.section,
+          blockIds: [ctx.studioId, video],
+          completion: { ...ctx.section.completion!, blockIds: [ctx.studioId, video] },
+        },
+      ],
+    })
+    const passos = async () =>
+      (await ctx.read()).sectionProgress.sections[0]?.steps?.map(({ kind, done }) => [kind, done])
+    expect(await passos()).toEqual([
+      ['VIDEO_GATE_NOT_WATCHED', false],
+      ['project-check', false],
+      ['STUDIO_GATE_NOT_SUBMITTED', false],
+    ])
+    await ctx.check(COM_LACO)
+    expect(await passos()).toEqual([
+      ['VIDEO_GATE_NOT_WATCHED', false],
+      ['project-check', true],
+      ['STUDIO_GATE_NOT_SUBMITTED', false],
+    ])
+  })
+
   test('admin confere os mesmos objetivos como ensaio, sem progresso nem recompensa de aluno', async () => {
     const ctx = setup()
     const revision = ctx.learningRepository.structures.get(ctx.lessonId)!.revision

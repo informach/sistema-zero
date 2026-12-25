@@ -378,14 +378,16 @@ fica dentro da peça, por `desde(faixa, …)` ou `medidaDaFaixa`. As contas são
 - **Aula** (`components/kids/aula/`): o alto (`AltoDaAula`, um pedaço por parte, e a barra inteira na
   Faísca), a resposta do projeto (`RespostaDoProjeto`), a pergunta do fim (`Conte`), o fim
   (`FimDaAula`) e a aula trancada. O pé é do member-shell (`lesson-section-nav.tsx`) e o miolo dos
-  blocos também: aqui só entram os rótulos e os tamanhos (`app/aula.css`).
+  blocos também: aqui só entram os rótulos e os tamanhos (`app/aula.css`). No pé ficam o caminho do que
+  falta, a ajuda e o botão de seguir, nas sete faixas; o alto não tem ajuda.
 - ⚠️ O player põe `data-band` no próprio contêiner, porque a faixa das ferramentas (`creatorBand`) pode
   ser diferente da faixa da plataforma. O CSS da aula lê dali.
 - ⚠️ `app/aula.css` fica FORA de camada: ele ajusta o pé da aula, que vem do tema sem camada.
 - `LessonCelebration` e `KidsLessonProgress` ficam para o tablet da escola e o palco de gravação.
 - Testes: `tests/{inicio,aprender,trilha,curso,aula}.test.tsx`. No navegador:
   `node tests/jornada-browser.mjs` (`--so=trilha`, `--faixa=faisca`, `--larguras=1440,390`; `--fotos`
-  guarda em `.cache/fase1-familias/jornada/`).
+  guarda em `.cache/fase1-familias/jornada/`). Roda três faixas por vez, com `emPartes` no
+  `runKidsComponentBrowser`: o Estúdio inteiro num arquivo só (118 MB) era relido a cada tela.
 
 ## Explorador: plataforma no desenho de 24/12/2026
 
@@ -3203,6 +3205,9 @@ este arquivo), e os dois únicos testes que exercitam o caminho do kids estão e
 adulto. Chips das atividades em cor sólida (Crie/Brinque/Desenhe no
 verde, sem o gradiente) e o quiz sem cartão dentro de cartão (painel `bg-background`; aprovado =
 bloco azul chapado). O fundo da aula ficou liso (a `.kids-field` de pontinhos saiu).
+
+⭐ **Desde 25/12/2026 a faixa do pé é um caminho de passos** (`OQueFalta`, ver o CLAUDE.md do
+member-shell). O parágrafo abaixo é a história de como ela foi parar no pé.
 
 ⭐⭐ **E em 30/09/2026 o "o que falta" ganhou uma casa nova: a faixa do RODAPÉ FIXO.** Não é o
 cartão de cima voltando: é UMA linha acima dos botões, com o ícone da razão num ladrilho colorido

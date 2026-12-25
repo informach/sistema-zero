@@ -648,7 +648,12 @@ describe('o critério "envio em dia" com um bloco de Molda (29/11/2026)', () => 
     expect((await ctx.parte('contar'))?.pendingItems).toEqual([
       { kind: 'MOLDA_GATE_NOT_SUBMITTED', text: 'Envie seu modelo 3D para o professor' },
     ])
+    // O caminho do pé: o envio aparece uma vez só, mesmo pedido pelo bloco e pelo "envio em dia".
+    expect((await ctx.parte('contar'))?.steps).toMatchObject([
+      { kind: 'MOLDA_GATE_NOT_SUBMITTED', done: false },
+    ])
     expect((await ctx.parte('personalizar'))?.pendingItems[0]?.kind).toBe('locked')
+    expect((await ctx.parte('personalizar'))?.steps).toBeUndefined()
     expect((await ctx.enviar(impressao('a'))).status).toBe(200)
     ctx.avancar(1)
     expect((await ctx.guardarRascunho(impressao('a'))).status).toBe(200)
