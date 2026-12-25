@@ -15,7 +15,7 @@ await runSchoolTabletBrowser(
     const menu = page.getByRole('navigation', { name: 'Menu' })
     assert.deepEqual(await menu.getByRole('link').allTextContents(), [
       'Início',
-      'Atividades2 atividades para fazer',
+      'Atividades, 2 para fazer2',
       'Mural da escola',
     ])
     for (const fora of ['Criar', 'Oficinas', 'Arquipélago', 'Comunidade'])

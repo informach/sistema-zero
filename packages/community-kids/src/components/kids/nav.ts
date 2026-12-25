@@ -10,14 +10,14 @@ import {
   ChartColumn,
   CircleHelp,
   CircleUserRound,
+  DoorOpen,
   Home,
   Image,
   Layers,
   Lightbulb,
   ListChecks,
-  LogOut,
   type LucideIcon,
-  MessageCircle,
+  Mail,
   MessagesSquare,
   Palette,
   Route,
@@ -285,17 +285,26 @@ export type KidsSessionKind = 'student' | 'school'
  * aulas da Jornada abrem pela atividade, então Cursos também fica de fora.
  */
 export const SCHOOL_TABLET_NAV_ITEMS: NavItem[] = [
-  { href: '/escola', label: 'Início', icon: Home, backLabel: 'Voltar ao início' },
+  {
+    href: '/escola',
+    label: 'Início',
+    icon: Home,
+    cor: 'azul',
+    backLabel: 'Voltar ao início',
+  },
   {
     href: '/escola/atividades',
     label: 'Atividades',
     icon: ListChecks,
+    cor: 'verde',
     backLabel: 'Voltar às atividades',
   },
   {
     href: '/escola/mural',
     label: 'Mural da escola',
+    mobileLabel: 'Mural',
     icon: Users,
+    cor: 'rosa',
     backLabel: 'Voltar ao mural da escola',
   },
 ]
@@ -305,10 +314,10 @@ export const SCHOOL_TABLET_FOOTER_ITEMS: NavItem[] = [
   {
     href: '/escola/recados',
     label: 'Recados',
-    icon: MessageCircle,
+    icon: Mail,
     backLabel: 'Voltar aos recados',
   },
-  { href: '/escola/sair', label: 'Sair', icon: LogOut, backLabel: 'Voltar' },
+  { href: '/escola/sair', label: 'Sair', icon: DoorOpen, backLabel: 'Voltar' },
 ]
 
 /**
@@ -318,7 +327,9 @@ export const SCHOOL_TABLET_FOOTER_ITEMS: NavItem[] = [
 export const SCHOOL_TABLET_RANKING_ITEM: NavItem = {
   href: '/escola/ranking',
   label: 'Ranking da turma',
+  mobileLabel: 'Ranking',
   icon: ChartColumn,
+  cor: 'amarelo',
   backLabel: 'Voltar ao ranking da turma',
 }
 

@@ -11,18 +11,8 @@ export default async function SchoolActivitiesPage() {
   const [activities, device] = await Promise.all([readSchoolActivities(), readSchoolDevice()])
   return (
     <ActivitiesView
-      sections={{
-        school: activities ?? [],
-        schoolFailed: activities === null,
-        home: null,
-        libraries: null,
-        continuing: null,
-      }}
-      tab="para-fazer"
-      basePath="/escola/atividades"
-      schoolHref={(id) => `/escola/atividades/${id}`}
+      activities={activities}
       institutionName={device && device !== 'unavailable' ? device.institutionName : null}
-      atHome={false}
     />
   )
 }

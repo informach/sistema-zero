@@ -21,15 +21,20 @@ export function PortaDoKids({
   inicio = '/login',
   children,
 }: {
-  /** Para onde a marca leva. */
-  inicio?: string
+  /** Para onde a marca leva. `null` no tablet da escola, que não sai para o login de casa. */
+  inicio?: string | null
   children: ReactNode
 }) {
+  const marca = <KidsLogo fundo="escuro" size="auth" className="w-[220px]" />
   return (
     <main className="kz-entrada">
-      <Link href={inicio} aria-label="Sistema Zero Kids" className="kz-entrada__marca">
-        <KidsLogo fundo="escuro" size="auth" className="w-[220px]" />
-      </Link>
+      {inicio ? (
+        <Link href={inicio} aria-label="Sistema Zero Kids" className="kz-entrada__marca">
+          {marca}
+        </Link>
+      ) : (
+        marca
+      )}
       {children}
     </main>
   )
@@ -113,8 +118,8 @@ export function TopoDaPorta({
   textoId?: string
   pose?: Pose
   figura?: ReactNode
-  /** Só frases fixas (sem o nome da criança). */
-  ouvir: readonly string[]
+  /** Só frases fixas (sem o nome da criança); `null` onde não há voz. */
+  ouvir: readonly string[] | null
   /** O leitor de tela lê na hora (o código ou o número que não serviu). */
   alerta?: boolean
 }) {
@@ -131,7 +136,7 @@ export function TopoDaPorta({
         </h1>
         {texto ? <p className="kz-texto">{texto}</p> : null}
       </div>
-      <ZappyOuvirButton textos={ouvir} compacto />
+      {ouvir ? <ZappyOuvirButton textos={ouvir} compacto /> : null}
     </div>
   )
 }
@@ -151,7 +156,7 @@ export function RecadoDaPorta({
   titulo: string
   pose?: Pose
   figura?: ReactNode
-  /** Só frases fixas; `null` quando a página é para um adulto. */
+  /** Só frases fixas; `null` quando a página é para um adulto ou não há voz. */
   ouvir: readonly string[] | null
   acoes?: ReactNode
   children?: ReactNode

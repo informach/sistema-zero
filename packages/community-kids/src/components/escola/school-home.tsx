@@ -1,15 +1,22 @@
 import type { SchoolStudentActivityView } from '@sistemazero/core/institutions'
 import type { SchoolClassRooms } from '@sistemazero/core/multiplayer/school-rooms'
-import { Gamepad2, MessageCircle, Users } from 'lucide-react'
+import {
+  Botao,
+  Cabecalho,
+  Destaque,
+  Grade,
+  Lembrete,
+  Porta,
+  Selo,
+} from '@sistemazero/member-shell/components/kids'
+import { Gamepad2, Mail, Play, Users } from 'lucide-react'
 import Link from 'next/link'
 import { schoolActivityMeta, schoolActivityTitle } from '@/lib/school-tablet'
 
-const CARD = 'flex flex-col gap-3 rounded-3xl border border-border bg-card p-6 shadow-sm'
-
 /**
- * Lote K (K2): o Início no tablet da escola. A saudação, o cartão "Da escola" no topo (a atividade
- * mais nova que o aluno recebeu), os recados novos da professora e o mural da escola. Sem o que o
- * tablet não lê (os cursos e o avatar do aluno ficam em casa).
+ * Lote K (K2): o Início no tablet da escola. A saudação, a atividade mais nova que o aluno recebeu no
+ * destaque, os recados novos da professora e o mural da escola. Sem o que o tablet não lê (os cursos
+ * e o avatar do aluno ficam em casa).
  */
 export function SchoolHome({
   nickname,
@@ -27,6 +34,7 @@ export function SchoolHome({
 }) {
   const first = activities?.[0] ?? null
   const unread = (activities ?? []).filter((activity) => activity.unreadMessages > 0)
+  const respondida = unread[0]
   const subtitle =
     activities === null
       ? 'As atividades da escola não carregaram agora.'
@@ -35,87 +43,92 @@ export function SchoolHome({
         : 'Nenhuma atividade da escola para fazer agora.'
   return (
     <>
-      <div className="flex flex-col gap-2">
-        <h1 className="sz-display text-[clamp(2rem,4vw,2.75rem)]">{`Oi, ${nickname}!`}</h1>
-        <p className="text-muted-foreground text-xl">{subtitle}</p>
-      </div>
+      <Cabecalho titulo={`Oi, ${nickname}!`} frase={subtitle} ouvir={null} />
       {first ? (
-        <Link
-          href={`/escola/atividades/${first.id}`}
-          prefetch={false}
-          className={`${CARD} border-(--band-menta) border-2 sm:flex-row sm:flex-wrap sm:items-center sm:gap-6`}
-        >
-          <div className="flex min-w-0 flex-1 flex-col gap-2">
-            <span className="self-start rounded-full bg-(--band-menta) px-3 py-1 font-bold text-sm">
+        <Destaque
+          id="k2-atividade"
+          cor="verde"
+          ouvir={null}
+          placas={
+            <Selo>
               {first.teacherName ? `Da escola · Professora ${first.teacherName}` : 'Da escola'}
-            </span>
-            <h2 className="sz-display text-2xl sm:text-3xl">
-              {schoolActivityTitle(first.content)}
-            </h2>
-            <p className="text-muted-foreground">{schoolActivityMeta(first)}</p>
-          </div>
-          <span className="kids-marca inline-flex min-h-14 items-center justify-center rounded-2xl px-6 font-bold text-lg">
-            Continuar
-          </span>
-        </Link>
-      ) : null}
-      <div className="grid gap-4 md:grid-cols-2">
-        {unread.length ? (
-          <div className={`${CARD} sm:flex-row sm:items-center`}>
-            <span
-              aria-hidden
-              className="flex size-12 shrink-0 items-center justify-center rounded-full bg-(--band-menta)"
-            >
-              <MessageCircle className="size-6" />
-            </span>
-            <div className="min-w-0 flex-1">
-              <p className="font-bold">
-                {unread[0]?.teacherName
-                  ? `A professora ${unread[0].teacherName} respondeu`
-                  : 'A sua professora respondeu'}
-              </p>
-              <p className="text-muted-foreground text-sm">
-                {unread.length === 1
-                  ? `Recado novo em ${unread[0]?.content.title}.`
-                  : `Recados novos em ${unread.length} atividades.`}
-              </p>
-            </div>
-            <Link
-              href={`/escola/recados?atividade=${unread[0]?.id}`}
+            </Selo>
+          }
+          titulo={schoolActivityTitle(first.content)}
+          acoes={
+            <Botao
+              como={Link}
+              papel="seguir"
+              icone={Play}
+              grande
+              href={`/escola/atividades/${first.id}`}
               prefetch={false}
-              className="inline-flex min-h-12 items-center justify-center rounded-2xl border-2 border-border px-5 font-bold"
+            >
+              Continuar
+              <span className="sr-only">{` ${schoolActivityTitle(first.content)}`}</span>
+            </Botao>
+          }
+        >
+          <p>{schoolActivityMeta(first)}</p>
+        </Destaque>
+      ) : null}
+      {respondida ? (
+        <Lembrete
+          icone={Mail}
+          acoes={
+            <Botao
+              como={Link}
+              papel="outro"
+              href={`/escola/recados?atividade=${respondida.id}`}
+              prefetch={false}
             >
               Ler recado
-            </Link>
-          </div>
-        ) : null}
+            </Botao>
+          }
+        >
+          <b className="kz-nome block">
+            {respondida.teacherName
+              ? `A professora ${respondida.teacherName} respondeu`
+              : 'A sua professora respondeu'}
+          </b>
+          {unread.length === 1
+            ? `Recado novo em ${respondida.content.title}.`
+            : `Recados novos em ${unread.length} atividades.`}
+        </Lembrete>
+      ) : null}
+      <Grade colunas={classRooms?.enabled === true ? 2 : 1} noTablet={1}>
         {classRooms?.enabled === true ? (
-          <Link href="/escola/salas" prefetch={false} className={CARD} data-salas-da-turma="">
-            <span className="flex items-center gap-2 font-bold text-muted-foreground text-sm uppercase">
-              <Gamepad2 className="size-4" aria-hidden />
-              Salas da turma
-            </span>
-            <p className="font-bold text-lg">Jogar com a turma</p>
-            <p className="text-muted-foreground text-sm">
-              {classRooms.rooms.length === 0
-                ? 'Nenhum colega abriu uma sala agora.'
-                : classRooms.rooms.length === 1
-                  ? '1 sala aberta agora. Peça para entrar.'
-                  : `${classRooms.rooms.length} salas abertas agora. Peça para entrar.`}
-            </p>
-          </Link>
+          <li>
+            <Porta
+              como={Link}
+              href="/escola/salas"
+              prefetch={false}
+              data-salas-da-turma=""
+              icone={Gamepad2}
+              cor="roxo"
+              nome="Salas da turma"
+              frase={
+                classRooms.rooms.length === 0
+                  ? 'Nenhum colega abriu uma sala agora.'
+                  : classRooms.rooms.length === 1
+                    ? '1 sala aberta agora. Peça para entrar.'
+                    : `${classRooms.rooms.length} salas abertas agora. Peça para entrar.`
+              }
+            />
+          </li>
         ) : null}
-        <Link href="/escola/mural" prefetch={false} className={CARD}>
-          <span className="flex items-center gap-2 font-bold text-muted-foreground text-sm uppercase">
-            <Users className="size-4" aria-hidden />
-            Mural da escola
-          </span>
-          <p className="font-bold text-lg">Os jogos da sua escola</p>
-          <p className="text-muted-foreground text-sm">
-            Aparecem aqui depois que a professora aprova.
-          </p>
-        </Link>
-      </div>
+        <li>
+          <Porta
+            como={Link}
+            href="/escola/mural"
+            prefetch={false}
+            icone={Users}
+            cor="rosa"
+            nome="Mural da escola"
+            frase="Os jogos da sua escola aparecem aqui depois que a professora aprova."
+          />
+        </li>
+      </Grade>
     </>
   )
 }

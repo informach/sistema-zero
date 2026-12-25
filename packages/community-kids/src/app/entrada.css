@@ -312,6 +312,53 @@
     font-size: 3rem;
   }
 
+  /* ── O tablet da escola: a câmera, o código em letras grandes e o que ficou guardado ── */
+  .kz-entrada__camera {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    min-height: 15rem;
+    padding: 1.25rem;
+    border-radius: var(--fx-raio-carta);
+    background: var(--sz-menu);
+    color: #fff;
+    text-align: center;
+  }
+  .kz-entrada__camera > svg {
+    width: 7rem;
+    height: 7rem;
+    color: var(--kz-amarelo);
+  }
+  .kz-entrada__camera > video:not([hidden]) {
+    width: 100%;
+    max-height: 18rem;
+    border-radius: var(--fx-raio);
+    object-fit: cover;
+  }
+  .kz-entrada__letras .kz-campo__caixa {
+    font-weight: 900;
+    font-size: var(--fx-letra-g);
+    letter-spacing: 0.25em;
+    text-align: center;
+    text-transform: uppercase;
+  }
+  .kz-entrada__lista {
+    text-align: start;
+  }
+  .kz-escola-parado {
+    position: fixed;
+    inset: auto 1rem calc(var(--kids-barra, 0px) + 1rem);
+    z-index: 50;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+    max-width: 47.5rem;
+    margin-inline: auto;
+  }
+
   /* ── Voltar e a ajuda, no pé ── */
   .kz-entrada__pe {
     display: flex;
