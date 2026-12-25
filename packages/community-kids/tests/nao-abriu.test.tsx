@@ -54,7 +54,7 @@ describe('não abriu: o que houve, o que continua guardado e o que fazer', () =>
 
   test('a ferramenta: o alto da página fica, e a outra saída é a da faixa', () => {
     caminho = '/pinta'
-    for (const { id: band } of AGE_BANDS) {
+    for (const band of AGE_BANDS) {
       naFaixa(band, <FerramentaNaoAbriu ferramenta="pinta" />)
       expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Pinta')
       expect(screen.getByRole('heading', { level: 2 }).textContent).toBe('O Pinta não abriu agora')
@@ -99,7 +99,7 @@ describe('não abriu: o que houve, o que continua guardado e o que fazer', () =>
 
   test('a atividade volta ao mapa em todas as faixas e diz o motivo do serviço', () => {
     const volta = { href: '/trilhas/t1/biblioteca/b1', label: 'Voltar ao mapa' }
-    for (const { id: band } of AGE_BANDS) {
+    for (const band of AGE_BANDS) {
       naFaixa(band, <AtividadeNaoAbriu motivo={null} volta={volta} tentarDeNovo={() => {}} />)
       expect(link('Voltar ao mapa')).toBe(volta.href)
       expect(adulto()).toBe(false)

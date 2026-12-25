@@ -1,7 +1,7 @@
 import { afterEach, expect, mock, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import type { ActivityCatalogueCursor } from '@sistemazero/core/activity-attempts'
-import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { act, cleanup, fireEvent, screen, waitFor } from '@testing-library/react'
 import { type ReactNode, useLayoutEffect } from 'react'
 import { PLAYER_IDS, playerView } from './activity-player-view'
 
@@ -17,6 +17,8 @@ mock.module('next/link', () => ({
   ),
 }))
 mock.module('@/components/kids/mascot', () => ({ KidsMascot: () => null }))
+const { renderNaFaixa } = await import('../support/plataforma')
+const render = renderNaFaixa('explorador')
 const { LibrariesHome } = await import('../../src/app/(app)/bibliotecas/libraries-home')
 const { LibraryActivities } = await import(
   '../../src/app/(app)/bibliotecas/[libraryId]/library-activities'

@@ -1,4 +1,5 @@
 import type { AgeBand } from '@sistemazero/core/age-bands'
+import { render } from '@testing-library/react'
 import type { ReactNode } from 'react'
 import { PlatformSupports } from '../../src/components/kids/platform-supports'
 
@@ -11,3 +12,7 @@ export const naFaixa = (band: AgeBand) =>
       </PlatformSupports>
     )
   }
+
+/** O `render` das telas da faixa, para o arquivo que só monta telas da plataforma. */
+export const renderNaFaixa = (band: AgeBand) => (ui: ReactNode) =>
+  render(ui, { wrapper: naFaixa(band) })

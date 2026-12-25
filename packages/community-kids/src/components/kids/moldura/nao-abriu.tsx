@@ -14,7 +14,7 @@ import { KidsBand } from '../kids-band'
 import { AltoDaPagina } from './alto-da-pagina'
 import { ChamarAdulto } from './chamar-adulto'
 import { useCrianca, useFaixa } from './faixa'
-import { altoDoCaminho, lugarDoCaminho } from './lugares'
+import { altoDoCaminho } from './lugares'
 
 /**
  * Algo não abriu: o que houve, o que continua guardado, "Tentar de novo" e UMA outra saída. As
@@ -115,7 +115,7 @@ export function PaginaNaoVeio({ pagina, ...falha }: DaFalha & { pagina?: string 
   const faixa = useFaixa()
   const caminho = usePathname() ?? '/'
   const alto = altoDoCaminho(caminho, faixa)
-  const titulo = pagina ?? alto.titulo ?? lugarDoCaminho(caminho, faixa).titulo ?? alto.parte
+  const titulo = pagina ?? alto.titulo ?? alto.parte
   return (
     <KidsBand tone="creme" innerClassName="flex flex-col gap-(--fx-vao)">
       <AltoDaPagina titulo={titulo} fala={titulo ? [titulo] : null} voltar={alto.voltar} />

@@ -17,7 +17,7 @@ const TODAS = [
   'realizador',
 ]
 const faixas = process.env.FAIXA ? process.env.FAIXA.split(',') : TODAS
-const telas = ['inicio', 'criar', 'dentro', 'trilha', 'nome']
+const telas = ['inicio', 'criar', 'cheio', 'dentro', 'trilha', 'nome']
 
 await runKidsComponentBrowser(
   {
@@ -32,6 +32,7 @@ await runKidsComponentBrowser(
       for (const [largura, altura] of [
         [1440, 900],
         [834, 1112],
+        [768, 1024],
         [390, 844],
         [320, 640],
       ])
@@ -71,7 +72,7 @@ await runKidsComponentBrowser(
           assert.equal(medida.rola, false, `${onde}: a página rola de lado`)
           assert.equal(
             medida.frase,
-            tela !== 'trilha' && TODAS.indexOf(faixa) >= 2,
+            !['trilha', 'cheio'].includes(tela) && TODAS.indexOf(faixa) >= 2,
             `${onde}: frase`,
           )
           if (tela !== 'nome') assert.deepEqual(medida.partidas, [], `${onde}: palavra partida`)
@@ -84,7 +85,8 @@ await runKidsComponentBrowser(
           )
           // Na ordem, da esquerda para a direita. No celular estreito, com Voltar, o título ganha a própria linha.
           const { voltar, titulo, numeros, acao, apoios } = medida
-          const largo = largura >= 640
+          // No tablet, mais de uma ação desce junta para a linha de baixo.
+          const largo = largura >= (tela === 'cheio' ? 1024 : 640)
           const linha = [
             voltar,
             largura >= 384 || !voltar ? titulo : null,
@@ -92,8 +94,11 @@ await runKidsComponentBrowser(
             largo ? acao : null,
             apoios,
           ].filter(Boolean)
+          if (acao && !largo)
+            assert.ok(acao.y >= apoios.y + apoios.h - 1, `${onde}: a ação não desceu`)
           for (const [i, peca] of linha.slice(1).entries())
             assert.ok(peca.x >= linha[i].x + linha[i].w - 1, `${onde}: peça ${i + 1} fora da ordem`)
+          if (tela !== 'trilha') assert.ok(titulo?.w >= 40, `${onde}: o título sumiu`)
           assert.ok(apoios.h >= 44 && apoios.w >= 44, `${onde}: Apoios pequeno`)
           if (voltar) assert.ok(voltar.h >= 44 && voltar.w >= 44, `${onde}: Voltar pequeno`)
           await page.screenshot({

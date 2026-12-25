@@ -89,6 +89,14 @@ function Alto({ tela }: { tela: string }) {
         </Botao>
       </AltoDaPagina>
     )
+  if (tela === 'cheio')
+    return (
+      <AltoDaPagina titulo="Mural" fala={['Mural']}>
+        <Botao papel="outro">Avisos da equipe</Botao>
+        <Botao papel="outro">Clube dos Criadores</Botao>
+        <Botao papel="seguir">Mostrar uma criação</Botao>
+      </AltoDaPagina>
+    )
   const voltar = voltarPara(tela === 'trilha' ? '/trilhas' : '/perfil')
   if (tela === 'trilha') return <AltoDaPagina titulo={null} fala={null} voltar={voltar} />
   const titulo = { dentro: 'Meus certificados', nome: 'NaveContraAsteroidesSuperMegaDoLipe' }[tela]

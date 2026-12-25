@@ -56,7 +56,7 @@ describe('a espera das sete faixas', () => {
   // O Ouvir some sem voz no happy-dom: a presença dele é conferida no navegador.
   test('a mesma cena em todas: o Zappy, o desenho do que abre e a frase sem reticências', () => {
     const momentos: MomentoDaEspera[] = ['estudio', 'pinta', 'molda', 'pensa', 'atividade', 'livro']
-    for (const { id: band } of AGE_BANDS)
+    for (const band of AGE_BANDS)
       for (const momento of momentos) {
         render(naFaixa(band, <EsperaDaFaixa ferramenta={momento} />))
         const espera = screen.getByRole('status')

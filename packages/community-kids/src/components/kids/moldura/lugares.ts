@@ -136,7 +136,9 @@ export function lugarDoCaminho(caminho: string, faixa: AgeBand | null): Lugar {
 }
 
 /**
- * O alto de uma página pelo endereço dela: o título e para onde o Voltar leva. As partes do menu desta faixa não têm Voltar; o que está dentro de uma delas volta para ela.
+ * O alto de uma página pelo endereço dela: o título, a parte da plataforma em que ela fica e para
+ * onde o Voltar leva. As partes do menu desta faixa não têm Voltar; o que está dentro de uma delas
+ * volta para ela.
  */
 export function altoDoCaminho(caminho: string, faixa: AgeBand | null) {
   const raiz = `/${caminho.split('/')[1]}`
@@ -147,7 +149,7 @@ export function altoDoCaminho(caminho: string, faixa: AgeBand | null) {
     { ...HELP_NAV, label: kidsPlatformPresentation(faixa).helpLabel },
   ]
   const parte = partes.find(({ href }) => href === caminho)
-  if (parte) return { titulo: nome ?? parte.label, voltar: null }
+  if (parte) return { titulo: nome ?? parte.label, parte: nome ?? parte.label, voltar: null }
 
   const noMenu = partes.find(({ href }) => isNavActive(caminho, href))
   const secao = navSectionOf(caminho)?.href
@@ -163,6 +165,7 @@ export function altoDoCaminho(caminho: string, faixa: AgeBand | null) {
   const semVoltar = destino === '/comunidade' && NO_MENU_DA_COMUNIDADE.includes(caminho)
   return {
     titulo: DE_DENTRO[caminho] ?? (LUGARES[caminho] ? (nome ?? null) : null),
+    parte: nome ?? null,
     voltar:
       !destino || destino === caminho || semVoltar
         ? null

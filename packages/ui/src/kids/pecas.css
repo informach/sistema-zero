@@ -251,15 +251,27 @@
   .kz-ouvir--apoios {
     color: var(--sz-ink);
   }
-  /* No celular, os dois botões do alto da página ficam só com o desenho. */
-  @media (width < 40rem) {
-    .kz-ouvir--apoios,
+  /* Em tela estreita os botões do alto ficam só com o desenho: primeiro o Ouvir, depois os Apoios. */
+  @media (width < 50rem) {
     .kz-cabecalho__titulo > .kz-ouvir {
       width: var(--fx-ouvir);
       padding: 0;
     }
-    .kz-ouvir--apoios > span,
     .kz-cabecalho__titulo > .kz-ouvir > .kz-ouvir__palavra {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
+  @media (width < 40rem) {
+    .kz-ouvir--apoios {
+      width: var(--fx-ouvir);
+      padding: 0;
+    }
+    .kz-ouvir--apoios > span {
       position: absolute;
       width: 1px;
       height: 1px;
@@ -744,35 +756,45 @@
     gap: 0.875rem;
     color: var(--sz-ink);
   }
+  /* Falta espaço? Primeiro os botões do lado quebram a linha; só depois o título encolhe. */
   .kz-cabecalho__centro {
-    flex: 1;
+    flex: 1 1 auto;
     min-width: 0;
   }
+  /* O Ouvir fica ao lado do título enquanto a palavra mais comprida couber; senão, desce. */
   .kz-cabecalho__titulo {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: calc(var(--fx-vao) * 0.5);
     min-width: 0;
   }
   /* Um nome comprido sem espaço quebra em vez de empurrar a página para o lado. */
   .kz-cabecalho__titulo > .kz-titulo {
+    flex: 1 1 min-content;
     min-width: 0;
+    max-width: max-content;
   }
   .kz-cabecalho__lado {
     display: flex;
+    flex: 0 99999 auto;
     flex-wrap: wrap;
     align-items: center;
     justify-content: flex-end;
     gap: 1.125rem;
   }
+  .kz-cabecalho__numeros,
   .kz-cabecalho__apoios {
     flex: none;
   }
+  /* A frase ocupa a largura do título sem pedir mais espaço por ser comprida. */
   .kz-cabecalho__frase {
+    width: 0;
+    min-width: 100%;
     margin-top: 0.25rem;
   }
-  /* No celular: Voltar, título e Apoios no alto; embaixo, na linha inteira, a frase e a ação. O Ouvir
-     fica ao lado do título enquanto a palavra mais comprida couber. Os números ficam no alto do app. */
+  /* No celular: Voltar, título e Apoios no alto; embaixo, na linha inteira, a frase e a ação. Os
+     números ficam no alto do app. */
   @media (width < 40rem) {
     .kz-cabecalho > .kz-linha {
       flex-wrap: wrap;
@@ -783,11 +805,6 @@
     }
     .kz-cabecalho__titulo {
       flex: 1;
-      flex-wrap: wrap;
-    }
-    .kz-cabecalho__titulo > .kz-titulo {
-      flex: 1 1 min-content;
-      max-width: max-content;
     }
     .kz-cabecalho__numeros {
       display: none;
@@ -802,10 +819,23 @@
       justify-content: flex-start;
     }
   }
-  /* No tablet, a ação da página ocupa o lugar dos números. */
+  /* No tablet, a ação da página ocupa o lugar dos números; com mais de uma, elas descem juntas. */
   @media (width < 64rem) {
     .kz-cabecalho:has(.kz-cabecalho__lado) .kz-cabecalho__numeros {
       display: none;
+    }
+    .kz-cabecalho:has(.kz-cabecalho__lado > :nth-child(2)) {
+      & > .kz-linha {
+        flex-wrap: wrap;
+      }
+      & .kz-cabecalho__centro {
+        flex-basis: 0;
+      }
+      & .kz-cabecalho__lado {
+        order: 1;
+        flex-basis: 100%;
+        justify-content: flex-start;
+      }
     }
   }
   /* No celular estreito o título não divide a linha com o Voltar. */

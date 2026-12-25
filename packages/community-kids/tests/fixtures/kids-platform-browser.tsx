@@ -33,7 +33,6 @@ import { FamilyWatchNotice } from '../../src/components/kids/family-watch-notice
 import { FocusModeProvider } from '../../src/components/kids/focus-mode'
 import { FaiscaHome } from '../../src/components/kids/home/faisca-home'
 import { HomeEntry } from '../../src/components/kids/home/home-entry'
-import { ApoiosDaPagina } from '../../src/components/kids/moldura/apoios-da-pagina'
 import { ChamarAdulto } from '../../src/components/kids/moldura/chamar-adulto'
 import { EsperaKids } from '../../src/components/kids/moldura/esperas'
 import type { ContaDoMenu } from '../../src/components/kids/moldura/menu-da-conta'
@@ -187,7 +186,6 @@ function Fixture() {
                               : criarCriacoes
                         }
                         completo={params.get('state') !== 'erro'}
-                        apoios={<ApoiosDaPagina />}
                       />
                     ) : location.pathname === '/espaco' ? (
                       <FaiscaEspacoTopo
@@ -352,7 +350,6 @@ function Fixture() {
                     ) : band === 'arquiteto' ? (
                       <ArquitetoHome
                         greetName="Bia"
-                        bandName="Arquiteto"
                         model={homeModel({
                           ...sources,
                           courses:

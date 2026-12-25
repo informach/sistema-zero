@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, mock, test } from 'bun:test'
-import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { act, cleanup, fireEvent, screen, waitFor } from '@testing-library/react'
 import {
   KidsSpaceContent,
   type KidsSpaceContentProps,
@@ -10,7 +10,9 @@ import type {
   HubMyModerationView,
   HubThreadView,
 } from '../src/lib/types'
+import { renderNaFaixa } from './support/plataforma'
 
+const render = renderNaFaixa('construtor')
 const originalFetch = globalThis.fetch
 
 const channel: HubChannelView = {

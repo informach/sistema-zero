@@ -74,7 +74,7 @@ export default async function DesafioPage({
       return (
         <KidsBand tone="creme" innerClassName="flex flex-col gap-6">
           <ArquitetoDesafio
-            voltar={voltar}
+            alto={alto}
             destaque={destaque}
             situacoes={situacoes}
             outros={groups.flatMap((group) => group.items).filter((item) => item !== destaque)}

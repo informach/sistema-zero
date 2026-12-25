@@ -1,5 +1,5 @@
 import { afterEach, expect, mock, test } from 'bun:test'
-import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { cleanup, fireEvent, screen } from '@testing-library/react'
 import { forwardRef, type ReactNode } from 'react'
 import {
   simuladoDoRealizadorDeTeste,
@@ -13,6 +13,7 @@ import { PLAYER_IDS } from './activity-player-view'
 // pessoa, a ficha leva à sondagem, e a sondagem grava e leva à prova escolhida.
 const pushes: string[] = []
 mock.module('next/navigation', () => ({
+  usePathname: () => '/bibliotecas',
   useRouter: () => ({
     push: (url: string) => pushes.push(url),
     back: () => pushes.push('voltou'),
@@ -45,6 +46,8 @@ mock.module('@sistemazero/studio/player', () => ({
 mock.module('@sistemazero/studio/project-validation', () => ({
   sanitizeProjectForHost: (project: unknown) => project,
 }))
+const { renderNaFaixa } = await import('../support/plataforma')
+const render = renderNaFaixa('realizador')
 const { AttemptPlayer } = await import(
   '../../src/app/(app)/bibliotecas/tentativa/[attemptId]/attempt-player'
 )
