@@ -22,16 +22,17 @@ import {
 /**
  * O ritmo da sala (prova da staging de 25/12/2026, `docs/qa/multiplayer/RITMO-E-TRAVA-20261225.md`).
  *
- * Na staging, uma sala só com duas jogadoras do Jogo 2D do laboratório andou a 7,5 ticks/s (deploy
- * f1c4a78c8d, diário síncrono: cada tick com efeito esperava a gravação) e, depois da MP-58, a
- * 27,8 ticks/s: o `setInterval` do tick soma ao período o atraso de cada disparo do laço de eventos
- * (~4 ms por disparo na staging). Aqui a sala roda com o servidor, o kernel e o banco de verdade, no
- * relógio real, com o laço de eventos ocupado ao lado (como o da staging) e duas pessoas mexendo:
- * ela tem de andar a 30 Hz e o controle tem de voltar no estado confirmado em poucos ticks.
+ * Na staging, uma sala só com duas jogadoras do Jogo 2D do laboratório andou a 7,5 ticks/s no deploy
+ * f1c4a78c8d (o tick esperava a gravação durável do diário, que ia ao R2) e a 26,7 a 28,8 ticks/s
+ * depois da MP-58 (o `setInterval` do tick somava ao período o atraso de cada disparo do laço de
+ * eventos, ~4 ms na staging). Aqui a sala roda com o servidor, o kernel e o banco de verdade, no
+ * relógio real, com o laço de eventos ocupado ao lado e duas pessoas mexendo: ela tem de andar a 30 Hz
+ * e o controle tem de voltar no estado confirmado em poucos ticks. O segundo caso deixa o diário e o
+ * armazenamento lentos (100 ms por gravação): se o tick voltar a esperar a gravação durável, o ritmo
+ * cai (no código de f1c4a78c8d este caso mediu 2,8 Hz).
  *
  * As regras são as da corrida 2D, de onde vem o projeto do laboratório (`familyRules` do Estúdio
- * muda só modo, fase e entrada): a regra de relógio do servidor dá efeito em TODO tick, então todo
- * tick espera o diário durável antes de sair (o caso da staging).
+ * muda só modo, fase e entrada).
  */
 const TICK_MS = 1000 / limits.authoritativeHz
 const MEASURE_MS = 8_000
