@@ -105,6 +105,8 @@ function pngDaNave(): Uint8Array {
 }
 
 interface Processo {
+  /** De qual ensaio e qual papel (ex.: `python-pgzero · turn-based · computador 2`). */
+  rotulo: string
   filho: ChildProcess
   saida: string
   encerrado: boolean
@@ -124,7 +126,13 @@ function comoTerminou(processo: Processo): string {
   return `código ${codigo}`
 }
 
-function iniciar(py: string, args: string[], cwd: string, env: Record<string, string>): Processo {
+function iniciar(
+  rotulo: string,
+  py: string,
+  args: string[],
+  cwd: string,
+  env: Record<string, string>,
+): Processo {
   const filho = spawn(py, ['-X', 'utf8', ...args], {
     cwd,
     // PYTHONFAULTHANDLER: uma falha nativa (biblioteca gráfica, wasmtime) escreve a pilha de cada
@@ -135,6 +143,7 @@ function iniciar(py: string, args: string[], cwd: string, env: Record<string, st
     detached: !windows,
   })
   const processo: Processo = {
+    rotulo,
     filho,
     saida: '',
     encerrado: false,
@@ -265,6 +274,7 @@ for (const motor of motores) {
     const py = ambiente(motor, pasta)
     const env = motor === 'python-pgzero' || motor === 'python-pygame' ? visual : {}
     const servidor = iniciar(
+      `${motor} · ${modo} · servidor`,
       py,
       ['servidor_da_sala.py', '--porta', '0', '--comecar-com', '4', '--anunciar'],
       pasta,
@@ -280,7 +290,15 @@ for (const motor of motores) {
       if (!/^(10\.|172\.(1[6-9]|2\d|3[01])\.|192\.168\.|127\.)/.test(endereco))
         throw new Error(`A sala mostrou um endereço fora da rede de casa: ${endereco}`)
       for (let i = 0; i < 4; i++)
-        clientes.push(iniciar(py, ['jogar_em_rede.py', endereco], pasta, env))
+        clientes.push(
+          iniciar(
+            `${motor} · ${modo} · computador ${i + 1}`,
+            py,
+            ['jogar_em_rede.py', endereco],
+            pasta,
+            env,
+          ),
+        )
       // No Windows a ordem em que o Python abre as janelas varia. Antes de tentar a quinta
       // entrada, confira os quatro recibos desta partida, além do anúncio do servidor.
       await esperar(
@@ -289,7 +307,9 @@ for (const motor of motores) {
             if (cliente.encerrado)
               throw new Error(
                 `O computador ${indice + 1} saiu antes do teste de lotação (${comoTerminou(cliente)}).\n` +
-                  `Saída dele:\n${cliente.saida}\nServidor:\n${servidor.saida}`,
+                  `Processo: ${cliente.rotulo}, pid ${cliente.filho.pid}; este ensaio: ${motor} · ${modo}, ` +
+                  `computadores ${clientes.map((c) => c.filho.pid).join(', ')}.\n` +
+                  `Saída dele:\n${cliente.saida}\nServidor (${servidor.rotulo}):\n${servidor.saida}`,
               )
             return /entrou na sala como jogador ([1-4])\./.exec(cliente.saida)?.[1]
           })
@@ -301,7 +321,13 @@ for (const motor of motores) {
         60_000,
         'as quatro vagas confirmadas pelos computadores e pelo servidor',
       )
-      const quinto = iniciar(py, ['jogar_em_rede.py', endereco], pasta, env)
+      const quinto = iniciar(
+        `${motor} · ${modo} · quinto`,
+        py,
+        ['jogar_em_rede.py', endereco],
+        pasta,
+        env,
+      )
       const codigoDoQuinto = await comPrazo(quinto, 30_000, 'o quinto computador')
       if (codigoDoQuinto !== 2 || !quinto.saida.includes('A sala já tem quatro pessoas'))
         throw new Error(`O quinto não recebeu a recusa clara (${codigoDoQuinto}):\n${quinto.saida}`)
@@ -346,7 +372,9 @@ for (const motor of motores) {
       encerrar(servidor)
       console.error(`Servidor:\n${servidor.saida}`)
       for (const [indice, cliente] of clientes.entries())
-        console.error(`Computador ${indice + 1}:\n${cliente.saida}`)
+        console.error(
+          `Computador ${indice + 1} (${cliente.rotulo}, pid ${cliente.filho.pid}):\n${cliente.saida}`,
+        )
       // Os outros ensaios continuam: o relatório mostra todos e o fim reprova.
       console.error(erro)
       falhas.push({ motor, modo, erro: String(erro).slice(0, 2000) })
