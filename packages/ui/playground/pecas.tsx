@@ -21,6 +21,7 @@ import {
   Map as Mapa,
   Play,
   Plus,
+  Puzzle,
   Redo2,
   Route,
   Smartphone,
@@ -33,6 +34,7 @@ import {
 import { Fragment, type ReactNode } from 'react'
 import {
   Abas,
+  AbasDaTela,
   AvisoCurto,
   AvisoDeFalha,
   Balao,
@@ -156,6 +158,18 @@ export const FICHAS: Record<string, (faixa: Faixa) => ReactNode> = {
         ]}
       />
     </>
+  ),
+  AbasDaTela: () => (
+    <AbasDaTela
+      rotulo="Partes do Estúdio"
+      aberta="blocos"
+      onAbrir={nada}
+      abas={[
+        { id: 'blocos', nome: 'Blocos', icone: Puzzle },
+        { id: 'jogo', nome: 'Jogo', icone: Gamepad2 },
+      ]}
+      aoLado={<Ouvir redondo />}
+    />
   ),
   Campo: () => (
     <>

@@ -165,12 +165,19 @@ export function Pergunta({ titulo, children }: { titulo: ReactNode; children: Re
 
 /** Em um grupo de botões em linha, as setas do teclado levam para o vizinho e já escolhem. */
 function andarComAsSetas(evento: KeyboardEvent<HTMLElement>) {
-  const passo = evento.key === 'ArrowRight' ? 1 : evento.key === 'ArrowLeft' ? -1 : 0
-  if (!passo) return
-  evento.preventDefault()
   const botoes = [...evento.currentTarget.querySelectorAll<HTMLButtonElement>('button:enabled')]
   const atual = botoes.indexOf(evento.target as HTMLButtonElement)
-  const vizinho = botoes[(atual + passo + botoes.length) % botoes.length]
+  const vai = {
+    ArrowRight: atual + 1,
+    ArrowDown: atual + 1,
+    ArrowLeft: atual - 1,
+    ArrowUp: atual - 1,
+    Home: 0,
+    End: -1,
+  }[evento.key]
+  if (vai === undefined) return
+  evento.preventDefault()
+  const vizinho = botoes[(vai + botoes.length) % botoes.length]
   vizinho?.focus()
   vizinho?.click()
 }
@@ -258,6 +265,51 @@ export function Abas<T extends string>({
           {aba.nome}
         </button>
       ))}
+    </div>
+  )
+}
+
+/**
+ * Tela menor: as partes de uma ferramenta que no computador ficam lado a lado (Blocos e Jogo, no
+ * Estúdio) viram abas da largura toda. Cada parte tem desenho e palavra; do Arquiteto em diante, só
+ * a palavra. Na Faísca e no Explorador, `aoLado` leva o Ouvir, que diz onde fica cada parte pelo
+ * desenho dela. `ids` liga cada aba ao seu painel.
+ */
+export function AbasDaTela<T extends string>({
+  rotulo,
+  abas,
+  aberta,
+  onAbrir,
+  ids,
+  aoLado,
+}: {
+  rotulo: string
+  abas: readonly { id: T; nome: ReactNode; icone?: Icone }[]
+  aberta: T
+  onAbrir: (id: T) => void
+  ids?: (id: T) => { aba: string; painel: string }
+  aoLado?: ReactNode
+}) {
+  return (
+    <div className="kz-abas-da-tela">
+      <div role="tablist" aria-label={rotulo} className="kz-abas" onKeyDown={andarComAsSetas}>
+        {abas.map(({ id, nome, icone }) => (
+          <button
+            key={id}
+            id={ids?.(id).aba}
+            type="button"
+            role="tab"
+            aria-selected={id === aberta}
+            aria-controls={ids?.(id).painel}
+            tabIndex={id === aberta ? 0 : -1}
+            onClick={() => onAbrir(id)}
+          >
+            {icone ? <Desenho icone={icone} /> : null}
+            {nome}
+          </button>
+        ))}
+      </div>
+      {aoLado}
     </div>
   )
 }

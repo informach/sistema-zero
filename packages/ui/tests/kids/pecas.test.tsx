@@ -1,10 +1,11 @@
 import { describe, expect, test } from 'bun:test'
 import { join } from 'node:path'
-import { Lightbulb } from 'lucide-react'
+import { Gamepad2, Lightbulb, Puzzle } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { renderToStaticMarkup as html } from 'react-dom/server'
 import {
   Abas,
+  AbasDaTela,
   Anel,
   AvisoCurto,
   AvisoDeFalha,
@@ -278,6 +279,29 @@ describe('Escolhas e abas', () => {
     )
     expect(abas).toContain('role="tablist"')
     expect(abas.match(/tabindex="0"/gi)).toHaveLength(1)
+  })
+})
+
+describe('As partes da ferramenta em tela menor', () => {
+  test('cada aba tem desenho e palavra e aponta para o painel dela; o Ouvir fica fora da lista', () => {
+    const abas = html(
+      <AbasDaTela
+        rotulo="Partes do Estúdio"
+        abas={[
+          { id: 'blocos', nome: 'Blocos', icone: Puzzle },
+          { id: 'jogo', nome: 'Jogo', icone: Gamepad2 },
+        ]}
+        aberta="jogo"
+        onAbrir={nada}
+        ids={(id) => ({ aba: `aba-${id}`, painel: `painel-${id}` })}
+        aoLado={<Ouvir redondo />}
+      />,
+    )
+    expect(abas).toContain('aria-controls="painel-jogo"')
+    expect(abas.match(/tabindex="0"/gi)).toHaveLength(1)
+    const lista = /role="tablist".*?<\/div>/s.exec(abas)?.[0] ?? ''
+    expect(lista.match(/<svg/g)).toHaveLength(2)
+    expect(lista).not.toContain('Ouvir')
   })
 })
 
