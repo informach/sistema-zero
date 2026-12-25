@@ -257,7 +257,7 @@ function diagram() {
     case 21:
       return row(rep(x, () => box('1 m', '↔')))
     case 22:
-      return big('Seg → +' + x + ' dias') + tag('S • T • Q • Q • S • S • D')
+      return big('Segunda → ?') + tag(x + ' dias depois')
     case 23:
       return row([0, y, y + 1].map((t) => box('Carta', big(t))).join(''))
     case 24:

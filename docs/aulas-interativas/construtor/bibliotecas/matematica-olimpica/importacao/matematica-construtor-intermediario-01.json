@@ -1710,37 +1710,36 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na missão “O peso escondido”, você resolveu uma atividade. Coloque em ordem os passos para conferir a resposta.",
+                    "prompt": "Uma cesta com 6 laranjas iguais pesa 1.200 gramas. A cesta vazia pesa 300 gramas. Coloque em ordem os passos para achar o peso de 1 laranja.",
                     "hints": [
-                      "O que precisa vir primeiro, antes de fazer qualquer conta?",
-                      "A conferência termina olhando a resposta de novo.",
-                      "A ordem completa é: ler de novo a pergunta, depois olhar o desenho ou a conta que fiz, depois fazer a conta de novo, com calma, depois ver se a resposta combina com a história."
+                      "A balança mostra as laranjas e a cesta juntas. O que precisa sair primeiro?",
+                      "Só dá para dividir pelas laranjas depois que a cesta saiu da conta."
                     ],
                     "kind": "ordering",
                     "config": {
                       "steps": [
                         {
-                          "id": "solve",
-                          "label": "Fazer a conta de novo, com calma"
+                          "id": "passo-1",
+                          "label": "Dividir os 900 gramas pelas 6 laranjas: 150 gramas cada"
                         },
                         {
-                          "id": "verify",
-                          "label": "Ver se a resposta combina com a história"
+                          "id": "passo-2",
+                          "label": "Conferir: 6 laranjas de 150 e a cesta de 300 dão 1.200"
                         },
                         {
-                          "id": "understand",
-                          "label": "Ler de novo a pergunta"
+                          "id": "passo-3",
+                          "label": "Tirar o peso da cesta vazia: 1.200 − 300"
                         },
                         {
-                          "id": "represent",
-                          "label": "Olhar o desenho ou a conta que fiz"
+                          "id": "passo-4",
+                          "label": "Anotar o peso só das laranjas: 900 gramas"
                         }
                       ]
                     },
                     "solution": {
                       "mode": "exact",
-                      "order": ["understand", "represent", "solve", "verify"],
-                      "explanation": "Conferir é voltar à pergunta, refazer o caminho e ver se a resposta combina com o que foi pedido."
+                      "order": ["passo-3", "passo-4", "passo-1", "passo-2"],
+                      "explanation": "A cesta também pesa. Primeiro ela sai da conta: 1.200 − 300 = 900. Depois, 900 ÷ 6 = 150 gramas para cada laranja. No fim, conferir: 6 × 150 + 300 = 1.200."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -2281,37 +2280,36 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na missão “O peso escondido”, você resolveu uma atividade. Coloque em ordem os passos para conferir a resposta.",
+                    "prompt": "Uma cesta com 6 laranjas iguais pesa 1.200 gramas. A cesta vazia pesa 300 gramas. Coloque em ordem os passos para achar o peso de 1 laranja.",
                     "hints": [
-                      "O que precisa vir primeiro, antes de fazer qualquer conta?",
-                      "A conferência termina olhando a resposta de novo.",
-                      "A ordem completa é: ler de novo a pergunta, depois olhar o desenho ou a conta que fiz, depois fazer a conta de novo, com calma, depois ver se a resposta combina com a história."
+                      "A balança mostra as laranjas e a cesta juntas. O que precisa sair primeiro?",
+                      "Só dá para dividir pelas laranjas depois que a cesta saiu da conta."
                     ],
                     "kind": "ordering",
                     "config": {
                       "steps": [
                         {
-                          "id": "solve",
-                          "label": "Fazer a conta de novo, com calma"
+                          "id": "passo-1",
+                          "label": "Dividir os 900 gramas pelas 6 laranjas: 150 gramas cada"
                         },
                         {
-                          "id": "verify",
-                          "label": "Ver se a resposta combina com a história"
+                          "id": "passo-2",
+                          "label": "Conferir: 6 laranjas de 150 e a cesta de 300 dão 1.200"
                         },
                         {
-                          "id": "understand",
-                          "label": "Ler de novo a pergunta"
+                          "id": "passo-3",
+                          "label": "Tirar o peso da cesta vazia: 1.200 − 300"
                         },
                         {
-                          "id": "represent",
-                          "label": "Olhar o desenho ou a conta que fiz"
+                          "id": "passo-4",
+                          "label": "Anotar o peso só das laranjas: 900 gramas"
                         }
                       ]
                     },
                     "solution": {
                       "mode": "exact",
-                      "order": ["understand", "represent", "solve", "verify"],
-                      "explanation": "Conferir é voltar à pergunta, refazer o caminho e ver se a resposta combina com o que foi pedido."
+                      "order": ["passo-3", "passo-4", "passo-1", "passo-2"],
+                      "explanation": "A cesta também pesa. Primeiro ela sai da conta: 1.200 − 300 = 900. Depois, 900 ÷ 6 = 150 gramas para cada laranja. No fim, conferir: 6 × 150 + 300 = 1.200."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -3042,37 +3040,36 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na missão “Balanças com números”, coloque em ordem os passos para resolver uma atividade de dois jeitos e comparar.",
+                    "prompt": "Pensei em um número. Multipliquei por 2 e somei 5. Deu 17. Coloque em ordem os passos para descobrir o número.",
                     "hints": [
-                      "O que precisa vir primeiro, antes de fazer qualquer conta?",
-                      "A escolha vem só depois de comparar.",
-                      "A ordem completa é: pensar em dois jeitos de resolver, depois resolver dos dois jeitos, depois comparar as duas respostas, depois escolher a resposta e explicar por quê."
+                      "Comece pelo número que você conhece.",
+                      "Qual foi a última conta que fiz? Ela é a primeira a ser desfeita."
                     ],
                     "kind": "ordering",
                     "config": {
                       "steps": [
                         {
-                          "id": "verify",
-                          "label": "Escolher a resposta e explicar por quê"
+                          "id": "passo-1",
+                          "label": "Dividir 12 por 2: o número é 6"
                         },
                         {
-                          "id": "understand",
-                          "label": "Pensar em dois jeitos de resolver"
+                          "id": "passo-2",
+                          "label": "Começar pelo fim: deu 17"
                         },
                         {
-                          "id": "represent",
-                          "label": "Resolver dos dois jeitos"
+                          "id": "passo-3",
+                          "label": "Conferir: 6 × 2 + 5 = 17"
                         },
                         {
-                          "id": "solve",
-                          "label": "Comparar as duas respostas"
+                          "id": "passo-4",
+                          "label": "Tirar os 5 que foram somados: 17 − 5 = 12"
                         }
                       ]
                     },
                     "solution": {
                       "mode": "exact",
-                      "order": ["understand", "represent", "solve", "verify"],
-                      "explanation": "Resolver de dois jeitos e comparar ajuda a ter certeza da resposta."
+                      "order": ["passo-2", "passo-4", "passo-1", "passo-3"],
+                      "explanation": "Para voltar, desfaça na ordem contrária. O último passo foi somar 5: tire 5 de 17 e ficam 12. Antes disso foi multiplicar por 2: 12 ÷ 2 = 6."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -3613,37 +3610,36 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na missão “Balanças com números”, coloque em ordem os passos para resolver uma atividade de dois jeitos e comparar.",
+                    "prompt": "Pensei em um número. Multipliquei por 2 e somei 5. Deu 17. Coloque em ordem os passos para descobrir o número.",
                     "hints": [
-                      "O que precisa vir primeiro, antes de fazer qualquer conta?",
-                      "A escolha vem só depois de comparar.",
-                      "A ordem completa é: pensar em dois jeitos de resolver, depois resolver dos dois jeitos, depois comparar as duas respostas, depois escolher a resposta e explicar por quê."
+                      "Comece pelo número que você conhece.",
+                      "Qual foi a última conta que fiz? Ela é a primeira a ser desfeita."
                     ],
                     "kind": "ordering",
                     "config": {
                       "steps": [
                         {
-                          "id": "verify",
-                          "label": "Escolher a resposta e explicar por quê"
+                          "id": "passo-1",
+                          "label": "Dividir 12 por 2: o número é 6"
                         },
                         {
-                          "id": "understand",
-                          "label": "Pensar em dois jeitos de resolver"
+                          "id": "passo-2",
+                          "label": "Começar pelo fim: deu 17"
                         },
                         {
-                          "id": "represent",
-                          "label": "Resolver dos dois jeitos"
+                          "id": "passo-3",
+                          "label": "Conferir: 6 × 2 + 5 = 17"
                         },
                         {
-                          "id": "solve",
-                          "label": "Comparar as duas respostas"
+                          "id": "passo-4",
+                          "label": "Tirar os 5 que foram somados: 17 − 5 = 12"
                         }
                       ]
                     },
                     "solution": {
                       "mode": "exact",
-                      "order": ["understand", "represent", "solve", "verify"],
-                      "explanation": "Resolver de dois jeitos e comparar ajuda a ter certeza da resposta."
+                      "order": ["passo-2", "passo-4", "passo-1", "passo-3"],
+                      "explanation": "Para voltar, desfaça na ordem contrária. O último passo foi somar 5: tire 5 de 17 e ficam 12. Antes disso foi multiplicar por 2: 12 ÷ 2 = 6."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -6038,7 +6034,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Numa malha, para ir da casa A1 até a casa C3 andando só para a direita e para cima, todos os caminhos têm:",
+                    "prompt": "Numa malha, para ir do cruzamento A1 até o cruzamento C3 andando só para a direita e para cima, todos os caminhos têm:",
                     "hints": [
                       "Leia de novo: o que a pergunta quer saber?",
                       "Lembre o que a missão explicou. Para achar o caminho mais curto, some os trechos de cada caminho possível e compare.",
@@ -6501,7 +6497,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Numa malha, para ir da casa A1 até a casa C3 andando só para a direita e para cima, todos os caminhos têm:",
+                    "prompt": "Numa malha, para ir do cruzamento A1 até o cruzamento C3 andando só para a direita e para cima, todos os caminhos têm:",
                     "hints": [
                       "Leia de novo: o que a pergunta quer saber?",
                       "Lembre o que a missão explicou. Para achar o caminho mais curto, some os trechos de cada caminho possível e compare.",
@@ -7213,11 +7209,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "De casa até a escola há 3 caminhos, mas um deles passa por uma rua fechada. Quantos caminhos estão disponíveis?",
+                    "prompt": "De casa até a escola há 3 ruas. Uma delas está fechada. Por quantas ruas a Debinha ainda pode ir?",
                     "hints": [
-                      "Leia de novo: o que a pergunta quer saber?",
-                      "Lembre o que a missão explicou. Às vezes o caminho tem regras: não pode passar por um lugar, ou precisa passar por outro.",
-                      "Veja como se resolve. 3 − 1 = 2."
+                      "Olhe as ruas que saem da casa e chegam à escola.",
+                      "Deixe de fora a rua com a placa de fechada. Conte as outras."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -7229,11 +7224,23 @@
                       "tolerance": 0,
                       "misreads": [
                         {
+                          "value": 1,
+                          "feedback": "1 é a rua fechada. Conte as ruas que continuam abertas."
+                        },
+                        {
                           "value": 3,
-                          "feedback": "A rua fechada elimina um caminho."
+                          "feedback": "3 são todas as ruas. Uma delas está fechada."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "Há 3 ruas ao todo. A Debinha não pode ter mais do que isso."
+                        },
+                        {
+                          "value": 0,
+                          "feedback": "Só uma rua está fechada. As outras continuam abertas."
                         }
                       ],
-                      "explanation": "3 − 1 = 2."
+                      "explanation": "São 3 ruas e 1 está fechada. Sobram 3 − 1 = 2 ruas abertas da casa até a escola."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -7788,11 +7795,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "De casa até a escola há 3 caminhos, mas um deles passa por uma rua fechada. Quantos caminhos estão disponíveis?",
+                    "prompt": "De casa até a escola há 3 ruas. Uma delas está fechada. Por quantas ruas a Debinha ainda pode ir?",
                     "hints": [
-                      "Leia de novo: o que a pergunta quer saber?",
-                      "Lembre o que a missão explicou. Às vezes o caminho tem regras: não pode passar por um lugar, ou precisa passar por outro.",
-                      "Veja como se resolve. 3 − 1 = 2."
+                      "Olhe as ruas que saem da casa e chegam à escola.",
+                      "Deixe de fora a rua com a placa de fechada. Conte as outras."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -7804,11 +7810,23 @@
                       "tolerance": 0,
                       "misreads": [
                         {
+                          "value": 1,
+                          "feedback": "1 é a rua fechada. Conte as ruas que continuam abertas."
+                        },
+                        {
                           "value": 3,
-                          "feedback": "A rua fechada elimina um caminho."
+                          "feedback": "3 são todas as ruas. Uma delas está fechada."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "Há 3 ruas ao todo. A Debinha não pode ter mais do que isso."
+                        },
+                        {
+                          "value": 0,
+                          "feedback": "Só uma rua está fechada. As outras continuam abertas."
                         }
                       ],
-                      "explanation": "3 − 1 = 2."
+                      "explanation": "São 3 ruas e 1 está fechada. Sobram 3 − 1 = 2 ruas abertas da casa até a escola."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -8895,37 +8913,36 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na missão “Labirintos e becos”, você resolveu uma atividade. Coloque em ordem os passos para conferir a resposta.",
+                    "prompt": "O robô entrou em um beco do labirinto. Coloque em ordem o que ele deve fazer para não errar de novo.",
                     "hints": [
-                      "O que precisa vir primeiro, antes de fazer qualquer conta?",
-                      "A conferência termina olhando a resposta de novo.",
-                      "A ordem completa é: ler de novo a pergunta, depois olhar o desenho ou a conta que fiz, depois fazer a conta de novo, com calma, depois ver se a resposta combina com a história."
+                      "O que o robô percebe primeiro, lá no fundo do beco?",
+                      "A marca é feita no lugar onde o caminho se dividiu. Ele precisa chegar lá antes."
                     ],
                     "kind": "ordering",
                     "config": {
                       "steps": [
                         {
-                          "id": "solve",
-                          "label": "Fazer a conta de novo, com calma"
+                          "id": "passo-1",
+                          "label": "Ali, marcar a passagem que deu no beco"
                         },
                         {
-                          "id": "verify",
-                          "label": "Ver se a resposta combina com a história"
+                          "id": "passo-2",
+                          "label": "Escolher uma passagem que ainda não tem marca"
                         },
                         {
-                          "id": "understand",
-                          "label": "Ler de novo a pergunta"
+                          "id": "passo-3",
+                          "label": "Ver que o caminho acabou: é um beco"
                         },
                         {
-                          "id": "represent",
-                          "label": "Olhar o desenho ou a conta que fiz"
+                          "id": "passo-4",
+                          "label": "Voltar até o lugar onde o caminho se dividiu"
                         }
                       ]
                     },
                     "solution": {
                       "mode": "exact",
-                      "order": ["understand", "represent", "solve", "verify"],
-                      "explanation": "Conferir é voltar à pergunta, refazer o caminho e ver se a resposta combina com o que foi pedido."
+                      "order": ["passo-3", "passo-4", "passo-1", "passo-2"],
+                      "explanation": "Primeiro o robô vê que é um beco. Depois volta só até onde o caminho se dividiu, marca a passagem ruim e escolhe outra. A marca evita entrar no mesmo beco."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -9475,37 +9492,36 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na missão “Labirintos e becos”, você resolveu uma atividade. Coloque em ordem os passos para conferir a resposta.",
+                    "prompt": "O robô entrou em um beco do labirinto. Coloque em ordem o que ele deve fazer para não errar de novo.",
                     "hints": [
-                      "O que precisa vir primeiro, antes de fazer qualquer conta?",
-                      "A conferência termina olhando a resposta de novo.",
-                      "A ordem completa é: ler de novo a pergunta, depois olhar o desenho ou a conta que fiz, depois fazer a conta de novo, com calma, depois ver se a resposta combina com a história."
+                      "O que o robô percebe primeiro, lá no fundo do beco?",
+                      "A marca é feita no lugar onde o caminho se dividiu. Ele precisa chegar lá antes."
                     ],
                     "kind": "ordering",
                     "config": {
                       "steps": [
                         {
-                          "id": "solve",
-                          "label": "Fazer a conta de novo, com calma"
+                          "id": "passo-1",
+                          "label": "Ali, marcar a passagem que deu no beco"
                         },
                         {
-                          "id": "verify",
-                          "label": "Ver se a resposta combina com a história"
+                          "id": "passo-2",
+                          "label": "Escolher uma passagem que ainda não tem marca"
                         },
                         {
-                          "id": "understand",
-                          "label": "Ler de novo a pergunta"
+                          "id": "passo-3",
+                          "label": "Ver que o caminho acabou: é um beco"
                         },
                         {
-                          "id": "represent",
-                          "label": "Olhar o desenho ou a conta que fiz"
+                          "id": "passo-4",
+                          "label": "Voltar até o lugar onde o caminho se dividiu"
                         }
                       ]
                     },
                     "solution": {
                       "mode": "exact",
-                      "order": ["understand", "represent", "solve", "verify"],
-                      "explanation": "Conferir é voltar à pergunta, refazer o caminho e ver se a resposta combina com o que foi pedido."
+                      "order": ["passo-3", "passo-4", "passo-1", "passo-2"],
+                      "explanation": "Primeiro o robô vê que é um beco. Depois volta só até onde o caminho se dividiu, marca a passagem ruim e escolhe outra. A marca evita entrar no mesmo beco."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -10245,37 +10261,40 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na missão “Escolher o caminho”, coloque em ordem os passos para resolver uma atividade de dois jeitos e comparar.",
+                    "prompt": "Dedé vai entregar um pacote. Pela praça são 300 metros e depois 250. Pela ponte são 200 metros e depois 400. Coloque em ordem os passos para escolher o caminho mais curto.",
                     "hints": [
-                      "O que precisa vir primeiro, antes de fazer qualquer conta?",
-                      "A escolha vem só depois de comparar.",
-                      "A ordem completa é: pensar em dois jeitos de resolver, depois resolver dos dois jeitos, depois comparar as duas respostas, depois escolher a resposta e explicar por quê."
+                      "Para comparar, você precisa do tamanho inteiro de cada caminho.",
+                      "Some os dois caminhos. Depois compare. A escolha vem no fim."
                     ],
                     "kind": "ordering",
                     "config": {
                       "steps": [
                         {
-                          "id": "verify",
-                          "label": "Escolher a resposta e explicar por quê"
+                          "id": "passo-1",
+                          "label": "Escolher o caminho pela praça"
                         },
                         {
-                          "id": "understand",
-                          "label": "Pensar em dois jeitos de resolver"
+                          "id": "passo-2",
+                          "label": "Somar o caminho pela ponte: 200 + 400 = 600"
                         },
                         {
-                          "id": "represent",
-                          "label": "Resolver dos dois jeitos"
+                          "id": "passo-3",
+                          "label": "Comparar os totais: 550 é menor que 600"
                         },
                         {
-                          "id": "solve",
-                          "label": "Comparar as duas respostas"
+                          "id": "passo-4",
+                          "label": "Somar o caminho pela praça: 300 + 250 = 550"
                         }
                       ]
                     },
                     "solution": {
-                      "mode": "exact",
-                      "order": ["understand", "represent", "solve", "verify"],
-                      "explanation": "Resolver de dois jeitos e comparar ajuda a ter certeza da resposta."
+                      "mode": "precedence",
+                      "constraints": [
+                        ["passo-4", "passo-3"],
+                        ["passo-2", "passo-3"],
+                        ["passo-3", "passo-1"]
+                      ],
+                      "explanation": "Os dois caminhos podem ser somados em qualquer ordem: 550 metros pela praça e 600 pela ponte. Só depois dá para comparar e escolher."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -10825,37 +10844,40 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na missão “Escolher o caminho”, coloque em ordem os passos para resolver uma atividade de dois jeitos e comparar.",
+                    "prompt": "Dedé vai entregar um pacote. Pela praça são 300 metros e depois 250. Pela ponte são 200 metros e depois 400. Coloque em ordem os passos para escolher o caminho mais curto.",
                     "hints": [
-                      "O que precisa vir primeiro, antes de fazer qualquer conta?",
-                      "A escolha vem só depois de comparar.",
-                      "A ordem completa é: pensar em dois jeitos de resolver, depois resolver dos dois jeitos, depois comparar as duas respostas, depois escolher a resposta e explicar por quê."
+                      "Para comparar, você precisa do tamanho inteiro de cada caminho.",
+                      "Some os dois caminhos. Depois compare. A escolha vem no fim."
                     ],
                     "kind": "ordering",
                     "config": {
                       "steps": [
                         {
-                          "id": "verify",
-                          "label": "Escolher a resposta e explicar por quê"
+                          "id": "passo-1",
+                          "label": "Escolher o caminho pela praça"
                         },
                         {
-                          "id": "understand",
-                          "label": "Pensar em dois jeitos de resolver"
+                          "id": "passo-2",
+                          "label": "Somar o caminho pela ponte: 200 + 400 = 600"
                         },
                         {
-                          "id": "represent",
-                          "label": "Resolver dos dois jeitos"
+                          "id": "passo-3",
+                          "label": "Comparar os totais: 550 é menor que 600"
                         },
                         {
-                          "id": "solve",
-                          "label": "Comparar as duas respostas"
+                          "id": "passo-4",
+                          "label": "Somar o caminho pela praça: 300 + 250 = 550"
                         }
                       ]
                     },
                     "solution": {
-                      "mode": "exact",
-                      "order": ["understand", "represent", "solve", "verify"],
-                      "explanation": "Resolver de dois jeitos e comparar ajuda a ter certeza da resposta."
+                      "mode": "precedence",
+                      "constraints": [
+                        ["passo-4", "passo-3"],
+                        ["passo-2", "passo-3"],
+                        ["passo-3", "passo-1"]
+                      ],
+                      "explanation": "Os dois caminhos podem ser somados em qualquer ordem: 550 metros pela praça e 600 pela ponte. Só depois dá para comparar e escolher."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -13330,11 +13352,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma tira de papel é dobrada ao meio 3 vezes. Quantas partes iguais aparecem ao abrir, contando as marcas das dobras?",
+                    "prompt": "A tira foi dobrada ao meio 3 vezes e aberta. Em quantas partes iguais as dobras dividiram a tira?",
                     "hints": [
-                      "Leia de novo: o que a pergunta quer saber?",
-                      "Lembre o que a missão explicou. Quando um papel é dobrado e furado longe das dobras e das bordas, o furo aparece em cada camada.",
-                      "Veja como se resolve. Cada dobra dobra o número de partes: 2, 4, 8."
+                      "Uma dobra ao meio faz 2 partes.",
+                      "A segunda dobra corta as 2 partes ao meio. Quantas ficam? Faça mais uma vez."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -13346,11 +13367,15 @@
                       "tolerance": 0,
                       "misreads": [
                         {
+                          "value": 7,
+                          "feedback": "7 é o número de dobras. Conte os espaços entre elas."
+                        },
+                        {
                           "value": 6,
-                          "feedback": "6 soma 2 três vezes, mas cada dobra dobra a quantidade."
+                          "feedback": "6 é 3 vezes 2. A cada dobra, o número de partes dobra: 2, depois 4…"
                         }
                       ],
-                      "explanation": "Cada dobra dobra o número de partes: 2, 4, 8."
+                      "explanation": "Cada dobra ao meio dobra o número de partes: 2, 4, 8. Na tira aberta há 7 marcas de dobra e 8 partes iguais."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -13914,11 +13939,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma tira de papel é dobrada ao meio 3 vezes. Quantas partes iguais aparecem ao abrir, contando as marcas das dobras?",
+                    "prompt": "A tira foi dobrada ao meio 3 vezes e aberta. Em quantas partes iguais as dobras dividiram a tira?",
                     "hints": [
-                      "Leia de novo: o que a pergunta quer saber?",
-                      "Lembre o que a missão explicou. Quando um papel é dobrado e furado longe das dobras e das bordas, o furo aparece em cada camada.",
-                      "Veja como se resolve. Cada dobra dobra o número de partes: 2, 4, 8."
+                      "Uma dobra ao meio faz 2 partes.",
+                      "A segunda dobra corta as 2 partes ao meio. Quantas ficam? Faça mais uma vez."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -13930,11 +13954,15 @@
                       "tolerance": 0,
                       "misreads": [
                         {
+                          "value": 7,
+                          "feedback": "7 é o número de dobras. Conte os espaços entre elas."
+                        },
+                        {
                           "value": 6,
-                          "feedback": "6 soma 2 três vezes, mas cada dobra dobra a quantidade."
+                          "feedback": "6 é 3 vezes 2. A cada dobra, o número de partes dobra: 2, depois 4…"
                         }
                       ],
-                      "explanation": "Cada dobra dobra o número de partes: 2, 4, 8."
+                      "explanation": "Cada dobra ao meio dobra o número de partes: 2, 4, 8. Na tira aberta há 7 marcas de dobra e 8 partes iguais."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -15557,36 +15585,35 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Ao repartir bolinhas em saquinhos de 7, a sobra pode ser no máximo:",
+                    "prompt": "Os saquinhos levam 7 bolinhas. Qual é a maior sobra possível?",
                     "hints": [
-                      "Leia de novo: o que a pergunta quer saber?",
-                      "Lembre o que a missão explicou. Repartir é fazer grupos do mesmo tamanho.",
-                      "Veja como se resolve. Se sobrassem 7, daria para encher mais um saquinho."
+                      "Quantas bolinhas enchem um saquinho?",
+                      "Junte mais uma bolinha de cada vez. Quando a sobra volta a ser zero?"
                     ],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
-                          "id": "opcao-e7f6c011776e8db7cd330b54",
+                          "id": "opcao-1",
                           "label": "6"
                         },
                         {
-                          "id": "opcao-7902699be42c8a8e46fbbb45",
+                          "id": "opcao-2",
                           "label": "7"
                         },
                         {
-                          "id": "opcao-2c624232cdd221771294dfbb",
+                          "id": "opcao-3",
                           "label": "8"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-e7f6c011776e8db7cd330b54",
+                      "answerId": "opcao-1",
                       "feedbackByChoiceId": {
-                        "opcao-7902699be42c8a8e46fbbb45": "Com 7 sobrando, fecha-se mais um saquinho. Se sobrassem 7, daria para encher mais um saquinho.",
-                        "opcao-2c624232cdd221771294dfbb": "A sobra nunca chega ao tamanho do grupo. Se sobrassem 7, daria para encher mais um saquinho."
+                        "opcao-2": "Se sobrarem 7 bolinhas, dá para encher mais um saquinho.",
+                        "opcao-3": "Se sobrarem 8 bolinhas, dá para encher mais um saquinho e ainda fica 1."
                       },
-                      "explanation": "Se sobrassem 7, daria para encher mais um saquinho."
+                      "explanation": "Com 6 bolinhas fora, ainda falta 1 para encher outro saquinho. Com 7, o saquinho enche e a sobra volta a ser 0. A maior sobra é 6."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -16020,36 +16047,35 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Ao repartir bolinhas em saquinhos de 7, a sobra pode ser no máximo:",
+                    "prompt": "Os saquinhos levam 7 bolinhas. Qual é a maior sobra possível?",
                     "hints": [
-                      "Leia de novo: o que a pergunta quer saber?",
-                      "Lembre o que a missão explicou. Repartir é fazer grupos do mesmo tamanho.",
-                      "Veja como se resolve. Se sobrassem 7, daria para encher mais um saquinho."
+                      "Quantas bolinhas enchem um saquinho?",
+                      "Junte mais uma bolinha de cada vez. Quando a sobra volta a ser zero?"
                     ],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
-                          "id": "opcao-e7f6c011776e8db7cd330b54",
+                          "id": "opcao-1",
                           "label": "6"
                         },
                         {
-                          "id": "opcao-7902699be42c8a8e46fbbb45",
+                          "id": "opcao-2",
                           "label": "7"
                         },
                         {
-                          "id": "opcao-2c624232cdd221771294dfbb",
+                          "id": "opcao-3",
                           "label": "8"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-e7f6c011776e8db7cd330b54",
+                      "answerId": "opcao-1",
                       "feedbackByChoiceId": {
-                        "opcao-7902699be42c8a8e46fbbb45": "Com 7 sobrando, fecha-se mais um saquinho. Se sobrassem 7, daria para encher mais um saquinho.",
-                        "opcao-2c624232cdd221771294dfbb": "A sobra nunca chega ao tamanho do grupo. Se sobrassem 7, daria para encher mais um saquinho."
+                        "opcao-2": "Se sobrarem 7 bolinhas, dá para encher mais um saquinho.",
+                        "opcao-3": "Se sobrarem 8 bolinhas, dá para encher mais um saquinho e ainda fica 1."
                       },
-                      "explanation": "Se sobrassem 7, daria para encher mais um saquinho."
+                      "explanation": "Com 6 bolinhas fora, ainda falta 1 para encher outro saquinho. Com 7, o saquinho enche e a sobra volta a ser 0. A maior sobra é 6."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -20538,11 +20564,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma malha tem 5 colunas e 4 linhas. Quantas casas ela tem ao todo?",
+                    "prompt": "O tabuleiro do robô tem 5 colunas e 4 linhas. Quantas casas ele tem?",
                     "hints": [
-                      "Leia de novo: o que a pergunta quer saber?",
-                      "Lembre o que a missão explicou. Numa malha, cada casa tem uma coluna (letra) e uma linha (número).",
-                      "Veja como se resolve. 5 × 4 = 20 casas."
+                      "Conte quantas casas há em uma linha.",
+                      "Todas as linhas são iguais. Some as casas das 4 linhas."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -20555,10 +20580,14 @@
                       "misreads": [
                         {
                           "value": 9,
-                          "feedback": "Somou colunas e linhas; cada uma das 4 linhas tem 5 casas."
+                          "feedback": "9 é 5 mais 4. Você juntou as colunas com as linhas. Conte as casas."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "12 casas são 3 linhas de 4. O tabuleiro tem 4 linhas de 5."
                         }
                       ],
-                      "explanation": "5 × 4 = 20 casas."
+                      "explanation": "Cada linha tem 5 casas. São 4 linhas iguais: 5 + 5 + 5 + 5 = 20, ou 4 × 5 = 20 casas."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -21010,11 +21039,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma malha tem 5 colunas e 4 linhas. Quantas casas ela tem ao todo?",
+                    "prompt": "O tabuleiro do robô tem 5 colunas e 4 linhas. Quantas casas ele tem?",
                     "hints": [
-                      "Leia de novo: o que a pergunta quer saber?",
-                      "Lembre o que a missão explicou. Numa malha, cada casa tem uma coluna (letra) e uma linha (número).",
-                      "Veja como se resolve. 5 × 4 = 20 casas."
+                      "Conte quantas casas há em uma linha.",
+                      "Todas as linhas são iguais. Some as casas das 4 linhas."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -21027,10 +21055,14 @@
                       "misreads": [
                         {
                           "value": 9,
-                          "feedback": "Somou colunas e linhas; cada uma das 4 linhas tem 5 casas."
+                          "feedback": "9 é 5 mais 4. Você juntou as colunas com as linhas. Conte as casas."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "12 casas são 3 linhas de 4. O tabuleiro tem 4 linhas de 5."
                         }
                       ],
-                      "explanation": "5 × 4 = 20 casas."
+                      "explanation": "Cada linha tem 5 casas. São 4 linhas iguais: 5 + 5 + 5 + 5 = 20, ou 4 × 5 = 20 casas."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -21912,7 +21944,7 @@
                       "maxLength": 800
                     },
                     "solution": {
-                      "sampleResponse": "Quando eu fico de frente para alguém, é como se a pessoa estivesse virada ao contrário de mim. O lado direito dela aponta para o meu lado esquerdo, como num espelho. Se ficássemos lado a lado, olhando para o mesmo lugar, as direitas coincidiriam.",
+                      "sampleResponse": "A pessoa está virada para mim. Se ela levanta a mão direita, a mão aparece do meu lado esquerdo. Lado a lado, olhando para o mesmo lugar, as direitas ficam do mesmo lado.",
                       "rubric": [
                         "Usa bem a ideia da missão: a posição de quem olha.",
                         "Mostra um exemplo ou uma conta.",
@@ -22492,7 +22524,7 @@
                       "maxLength": 800
                     },
                     "solution": {
-                      "sampleResponse": "Quando eu fico de frente para alguém, é como se a pessoa estivesse virada ao contrário de mim. O lado direito dela aponta para o meu lado esquerdo, como num espelho. Se ficássemos lado a lado, olhando para o mesmo lugar, as direitas coincidiriam.",
+                      "sampleResponse": "A pessoa está virada para mim. Se ela levanta a mão direita, a mão aparece do meu lado esquerdo. Lado a lado, olhando para o mesmo lugar, as direitas ficam do mesmo lado.",
                       "rubric": [
                         "Usa bem a ideia da missão: a posição de quem olha.",
                         "Mostra um exemplo ou uma conta.",
@@ -28572,11 +28604,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Tabela de tempo de leitura: segunda 20 minutos, terça 25, quarta 15, quinta falta, total da semana de 4 dias 80. Quantos minutos na quinta?",
+                    "prompt": "O Dedé anotou quantos minutos leu: 20 na segunda, 25 na terça e 15 na quarta. O número de quinta sumiu. Nos 4 dias, o total foi 80 minutos. Quantos minutos ele leu na quinta?",
                     "hints": [
-                      "Leia de novo: o que a pergunta quer saber?",
-                      "Lembre o que a missão explicou. Quando falta um número na tabela, os totais ajudam: o que falta é o total menos o que já está lá.",
-                      "Veja como se resolve. 80 − 20 − 25 − 15 = 20."
+                      "Some os minutos dos três dias anotados.",
+                      "Compare essa soma com o total de 80 minutos. Quanto falta?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -28589,10 +28620,14 @@
                       "misreads": [
                         {
                           "value": 60,
-                          "feedback": "60 é a soma dos três dias conhecidos."
+                          "feedback": "60 é a soma dos três dias anotados. Falta saber quanto falta para 80."
+                        },
+                        {
+                          "value": 40,
+                          "feedback": "40 aparece quando a segunda-feira fica de fora. Some os três dias anotados."
                         }
                       ],
-                      "explanation": "80 − 20 − 25 − 15 = 20."
+                      "explanation": "Os três dias anotados somam 20 + 25 + 15 = 60 minutos. Para chegar a 80 faltam 20. Na quinta ele leu 20 minutos."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -28681,37 +28716,36 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na missão “Completar a tabela”, você resolveu uma atividade. Coloque em ordem os passos para conferir a resposta.",
+                    "prompt": "A turma leu 22 livros em três dias. Na terça foram 8 e na quarta foram 5. O número de segunda sumiu da tabela. Coloque em ordem os passos para achar esse número.",
                     "hints": [
-                      "O que precisa vir primeiro, antes de fazer qualquer conta?",
-                      "A conferência termina olhando a resposta de novo.",
-                      "A ordem completa é: ler de novo a pergunta, depois olhar o desenho ou a conta que fiz, depois fazer a conta de novo, com calma, depois ver se a resposta combina com a história."
+                      "Quais números da tabela você já conhece?",
+                      "Junte os dois dias conhecidos antes de tirar do total."
                     ],
                     "kind": "ordering",
                     "config": {
                       "steps": [
                         {
-                          "id": "solve",
-                          "label": "Fazer a conta de novo, com calma"
+                          "id": "passo-1",
+                          "label": "Conferir a tabela completa: 9 + 8 + 5 = 22"
                         },
                         {
-                          "id": "verify",
-                          "label": "Ver se a resposta combina com a história"
+                          "id": "passo-2",
+                          "label": "Tirar do total: 22 − 13 = 9"
                         },
                         {
-                          "id": "understand",
-                          "label": "Ler de novo a pergunta"
+                          "id": "passo-3",
+                          "label": "Somar os dias que aparecem: 8 + 5 = 13"
                         },
                         {
-                          "id": "represent",
-                          "label": "Olhar o desenho ou a conta que fiz"
+                          "id": "passo-4",
+                          "label": "Escrever 9 na segunda-feira"
                         }
                       ]
                     },
                     "solution": {
                       "mode": "exact",
-                      "order": ["understand", "represent", "solve", "verify"],
-                      "explanation": "Conferir é voltar à pergunta, refazer o caminho e ver se a resposta combina com o que foi pedido."
+                      "order": ["passo-3", "passo-2", "passo-4", "passo-1"],
+                      "explanation": "Os dias que aparecem somam 13. O que falta para 22 é 9, o número de segunda. Com a tabela completa, a soma volta a dar 22."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -29143,11 +29177,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Tabela de tempo de leitura: segunda 20 minutos, terça 25, quarta 15, quinta falta, total da semana de 4 dias 80. Quantos minutos na quinta?",
+                    "prompt": "O Dedé anotou quantos minutos leu: 20 na segunda, 25 na terça e 15 na quarta. O número de quinta sumiu. Nos 4 dias, o total foi 80 minutos. Quantos minutos ele leu na quinta?",
                     "hints": [
-                      "Leia de novo: o que a pergunta quer saber?",
-                      "Lembre o que a missão explicou. Quando falta um número na tabela, os totais ajudam: o que falta é o total menos o que já está lá.",
-                      "Veja como se resolve. 80 − 20 − 25 − 15 = 20."
+                      "Some os minutos dos três dias anotados.",
+                      "Compare essa soma com o total de 80 minutos. Quanto falta?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -29160,10 +29193,14 @@
                       "misreads": [
                         {
                           "value": 60,
-                          "feedback": "60 é a soma dos três dias conhecidos."
+                          "feedback": "60 é a soma dos três dias anotados. Falta saber quanto falta para 80."
+                        },
+                        {
+                          "value": 40,
+                          "feedback": "40 aparece quando a segunda-feira fica de fora. Some os três dias anotados."
                         }
                       ],
-                      "explanation": "80 − 20 − 25 − 15 = 20."
+                      "explanation": "Os três dias anotados somam 20 + 25 + 15 = 60 minutos. Para chegar a 80 faltam 20. Na quinta ele leu 20 minutos."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -29252,37 +29289,36 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na missão “Completar a tabela”, você resolveu uma atividade. Coloque em ordem os passos para conferir a resposta.",
+                    "prompt": "A turma leu 22 livros em três dias. Na terça foram 8 e na quarta foram 5. O número de segunda sumiu da tabela. Coloque em ordem os passos para achar esse número.",
                     "hints": [
-                      "O que precisa vir primeiro, antes de fazer qualquer conta?",
-                      "A conferência termina olhando a resposta de novo.",
-                      "A ordem completa é: ler de novo a pergunta, depois olhar o desenho ou a conta que fiz, depois fazer a conta de novo, com calma, depois ver se a resposta combina com a história."
+                      "Quais números da tabela você já conhece?",
+                      "Junte os dois dias conhecidos antes de tirar do total."
                     ],
                     "kind": "ordering",
                     "config": {
                       "steps": [
                         {
-                          "id": "solve",
-                          "label": "Fazer a conta de novo, com calma"
+                          "id": "passo-1",
+                          "label": "Conferir a tabela completa: 9 + 8 + 5 = 22"
                         },
                         {
-                          "id": "verify",
-                          "label": "Ver se a resposta combina com a história"
+                          "id": "passo-2",
+                          "label": "Tirar do total: 22 − 13 = 9"
                         },
                         {
-                          "id": "understand",
-                          "label": "Ler de novo a pergunta"
+                          "id": "passo-3",
+                          "label": "Somar os dias que aparecem: 8 + 5 = 13"
                         },
                         {
-                          "id": "represent",
-                          "label": "Olhar o desenho ou a conta que fiz"
+                          "id": "passo-4",
+                          "label": "Escrever 9 na segunda-feira"
                         }
                       ]
                     },
                     "solution": {
                       "mode": "exact",
-                      "order": ["understand", "represent", "solve", "verify"],
-                      "explanation": "Conferir é voltar à pergunta, refazer o caminho e ver se a resposta combina com o que foi pedido."
+                      "order": ["passo-3", "passo-2", "passo-4", "passo-1"],
+                      "explanation": "Os dias que aparecem somam 13. O que falta para 22 é 9, o número de segunda. Com a tabela completa, a soma volta a dar 22."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -30016,37 +30052,40 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na missão “Perguntas para a tabela”, coloque em ordem os passos para resolver uma atividade de dois jeitos e comparar.",
+                    "prompt": "O Time Azul fez 12, 9 e 14 pontos. O Time Verde fez 10, 15 e 8. Coloque em ordem os passos para descobrir quem ganhou e por quantos pontos.",
                     "hints": [
-                      "O que precisa vir primeiro, antes de fazer qualquer conta?",
-                      "A escolha vem só depois de comparar.",
-                      "A ordem completa é: pensar em dois jeitos de resolver, depois resolver dos dois jeitos, depois comparar as duas respostas, depois escolher a resposta e explicar por quê."
+                      "Um jogo só não diz quem ganhou. Você precisa do total de cada time.",
+                      "Ache os dois totais. Depois veja o maior e calcule a diferença."
                     ],
                     "kind": "ordering",
                     "config": {
                       "steps": [
                         {
-                          "id": "verify",
-                          "label": "Escolher a resposta e explicar por quê"
+                          "id": "passo-1",
+                          "label": "Tirar o menor do maior: 35 − 33 = 2 pontos"
                         },
                         {
-                          "id": "understand",
-                          "label": "Pensar em dois jeitos de resolver"
+                          "id": "passo-2",
+                          "label": "Somar os pontos do Verde: 10 + 15 + 8 = 33"
                         },
                         {
-                          "id": "represent",
-                          "label": "Resolver dos dois jeitos"
+                          "id": "passo-3",
+                          "label": "Ver qual total é maior: o do Azul"
                         },
                         {
-                          "id": "solve",
-                          "label": "Comparar as duas respostas"
+                          "id": "passo-4",
+                          "label": "Somar os pontos do Azul: 12 + 9 + 14 = 35"
                         }
                       ]
                     },
                     "solution": {
-                      "mode": "exact",
-                      "order": ["understand", "represent", "solve", "verify"],
-                      "explanation": "Resolver de dois jeitos e comparar ajuda a ter certeza da resposta."
+                      "mode": "precedence",
+                      "constraints": [
+                        ["passo-4", "passo-3"],
+                        ["passo-2", "passo-3"],
+                        ["passo-3", "passo-1"]
+                      ],
+                      "explanation": "Os totais podem ser feitos em qualquer ordem: 35 do Azul e 33 do Verde. Com os dois totais, dá para ver que o Azul ganhou, por 35 − 33 = 2 pontos."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -30596,37 +30635,40 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na missão “Perguntas para a tabela”, coloque em ordem os passos para resolver uma atividade de dois jeitos e comparar.",
+                    "prompt": "O Time Azul fez 12, 9 e 14 pontos. O Time Verde fez 10, 15 e 8. Coloque em ordem os passos para descobrir quem ganhou e por quantos pontos.",
                     "hints": [
-                      "O que precisa vir primeiro, antes de fazer qualquer conta?",
-                      "A escolha vem só depois de comparar.",
-                      "A ordem completa é: pensar em dois jeitos de resolver, depois resolver dos dois jeitos, depois comparar as duas respostas, depois escolher a resposta e explicar por quê."
+                      "Um jogo só não diz quem ganhou. Você precisa do total de cada time.",
+                      "Ache os dois totais. Depois veja o maior e calcule a diferença."
                     ],
                     "kind": "ordering",
                     "config": {
                       "steps": [
                         {
-                          "id": "verify",
-                          "label": "Escolher a resposta e explicar por quê"
+                          "id": "passo-1",
+                          "label": "Tirar o menor do maior: 35 − 33 = 2 pontos"
                         },
                         {
-                          "id": "understand",
-                          "label": "Pensar em dois jeitos de resolver"
+                          "id": "passo-2",
+                          "label": "Somar os pontos do Verde: 10 + 15 + 8 = 33"
                         },
                         {
-                          "id": "represent",
-                          "label": "Resolver dos dois jeitos"
+                          "id": "passo-3",
+                          "label": "Ver qual total é maior: o do Azul"
                         },
                         {
-                          "id": "solve",
-                          "label": "Comparar as duas respostas"
+                          "id": "passo-4",
+                          "label": "Somar os pontos do Azul: 12 + 9 + 14 = 35"
                         }
                       ]
                     },
                     "solution": {
-                      "mode": "exact",
-                      "order": ["understand", "represent", "solve", "verify"],
-                      "explanation": "Resolver de dois jeitos e comparar ajuda a ter certeza da resposta."
+                      "mode": "precedence",
+                      "constraints": [
+                        ["passo-4", "passo-3"],
+                        ["passo-2", "passo-3"],
+                        ["passo-3", "passo-1"]
+                      ],
+                      "explanation": "Os totais podem ser feitos em qualquer ordem: 35 do Azul e 33 do Verde. Com os dois totais, dá para ver que o Azul ganhou, por 35 − 33 = 2 pontos."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",

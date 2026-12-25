@@ -218,8 +218,8 @@ function route(x, y) {
     ),
   )
   h += pt(X(0), Y(0), 8, '#46cdad')
-  if (game !== 12 && i !== 58) h += tx(X(x), Y(y) - 7, '★', 24, '#bb7100')
-  if (i === 58 || game === 12) h += tx(25, 16, 'N ↑', 16)
+  if (i !== 58) h += tx(X(x), Y(y) - 7, '★', 24, '#bb7100')
+  if (i === 58) h += tx(25, 16, 'N ↑', 16)
   h +=
     '<polyline points="' +
     trace.map(([u, v]) => X(u) + ',' + Y(v)).join(' ') +
@@ -384,6 +384,182 @@ function cubes(heights) {
     '<g transform="translate(0 ' + extra + ')">' + out + '</g>',
   )
 }
+// Peça do desenho que a criança toca. Pelo teclado, o foco volta a ela depois do toque.
+const alvo = (id, nome, acao, dentro) =>
+  `<g id="${id}" role="button" tabindex="0" style="cursor:pointer" aria-label="${nome}" onclick="${acao}" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();${acao};get('${id}')?.focus()}">${dentro}</g>`
+const colunas = 'ABCDEF',
+  quadrado = ([c, l]) => colunas[c] + l,
+  // Quantas quadras vão de um quadrado ao outro, com a direção: "3 quadras ao norte e 2 a leste".
+  distancia = (de, para) => {
+    const c = para[0] - de[0],
+      l = para[1] - de[1],
+      partes = []
+    if (l) partes.push([Math.abs(l), l > 0 ? 'ao norte' : 'ao sul'])
+    if (c) partes.push([Math.abs(c), c > 0 ? 'a leste' : 'a oeste'])
+    return partes
+      .map(([n, t], j) => n + (j ? ' ' : n > 1 ? ' quadras ' : ' quadra ') + t)
+      .join(' e ')
+  }
+// O robô segue os cartões: um número são quadras para a frente; 'direita' e 'esquerda' viram.
+function andar(cartoes, [c, l] = [2, 1], olha = 0) {
+  const trilha = [[c, l]]
+  for (const cartao of cartoes) {
+    if (cartao === 'direita') olha = (olha + 1) % 4
+    else if (cartao === 'esquerda') olha = (olha + 3) % 4
+    else
+      for (let k = 0; k < cartao; k++) {
+        c += [0, 1, 0, -1][olha]
+        l += [1, 0, -1, 0][olha]
+        if (c < 0 || c > 5 || l < 1 || l > 5) return { trilha, olha, fora: true }
+        trilha.push([c, l])
+      }
+  }
+  return { trilha, olha, fora: false }
+}
+const lugares = {
+  casa: () =>
+    rect(-11, -5, 22, 17, '#ffe2b0', 2) +
+    path('M-16 -4L0 -18L16 -4Z', red) +
+    rect(-4, 2, 8, 10, blue, 1),
+  escola: () =>
+    path('M0 -8V-21') +
+    path('M0 -21h11l-3 4l3 4h-11Z', red) +
+    rect(-17, -8, 34, 20, gold, 2) +
+    rect(-4, 1, 8, 11, blue, 1) +
+    rect(-13, -3, 6, 6, 'white', 1) +
+    rect(7, -3, 6, 6, 'white', 1),
+  padaria: () =>
+    path('M-15 11V-3C-24 -14 -9 -20 0 -18C9 -20 24 -14 15 -3V11Z', '#f0b565') +
+    path('M-7 -8l3 6M2 -8l3 6'),
+  praca: () =>
+    rect(-3, -1, 6, 13, '#b98552', 1) +
+    pt(-7, -6, 8, '#51b562') +
+    pt(7, -6, 8, '#51b562') +
+    pt(0, -12, 9, '#51b562'),
+}
+const desenhoDoLugar = (tipo) =>
+  `<svg viewBox="-24 -25 48 42" fill="none" stroke="#172541" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${lugares[tipo]()}</svg>`
+// Mapa da cidade visto de cima: colunas de A a F, linhas de 1 a 5, com a rosa dos ventos.
+// `marcas`: [desenho, nome, quadrado]. `robo`: [quadrado, para onde olha]; sem quadrado, ele espera fora.
+function mapaDaCidade({ marcas, trilha = [], robo, tocar }) {
+  const lado = 50,
+    X = (c) => 30 + lado * c + lado / 2,
+    Y = (l) => 6 + lado * (5 - l) + lado / 2
+  const casas = rep(30, (j) => {
+    const q = [j % 6, 5 - Math.floor(j / 6)],
+      aqui = marcas.find((m) => quadrado(m[2]) === quadrado(q)),
+      chao = rect(X(q[0]) - 25, Y(q[1]) - 25, lado, lado, aqui ? '#fff1c9' : '#f4f8ff', 0)
+    return tocar
+      ? alvo(
+          'casa' + quadrado(q),
+          quadrado(q) + (aqui ? ', ' + aqui[1] : ''),
+          `porNoMapa(${q})`,
+          chao,
+        )
+      : chao
+  })
+  const letras =
+    rep(6, (c) => tx(X(c), Y(1) + 45, colunas[c], 16)) +
+    rep(5, (j) => tx(15, Y(j + 1) + 6, j + 1, 16))
+  const pecas = marcas
+    .map(
+      ([tipo, nome, [c, l]]) =>
+        `<g pointer-events="none"><g transform="translate(${X(c)} ${Y(l) - 3}) scale(.88)">${lugares[tipo]()}</g>${tx(X(c), Y(l) + 21, nome, 14)}</g>`,
+    )
+    .join('')
+  const caminho =
+    trilha.length > 1
+      ? `<polyline pointer-events="none" points="${trilha.map(([c, l]) => X(c) + ',' + (Y(l) - 4)).join(' ')}" stroke="#1b63ee" stroke-width="6" opacity=".85"/>`
+      : ''
+  const [onde, olha] = robo || [],
+    boneco = robo
+      ? `<g pointer-events="none" transform="translate(${onde ? X(onde[0]) : 406} ${onde ? Y(onde[1]) - 4 : 216}) rotate(${olha * 90})">${path('M-8 -13L0 -24L8 -13Z', '#1b63ee')}${pt(0, 0, 14, gold)}${pt(-5, -3, 1.6, '#172541')}${pt(5, -3, 1.6, '#172541')}</g>${onde ? '' : tx(406, 250, 'Robô', 14)}`
+      : ''
+  const rosa =
+    pt(406, 80, 29, '#d5e5ff') +
+    path('M406 57L413 80H399Z', red) +
+    path('M406 103L413 80H399Z', 'white') +
+    tx(406, 44, 'Norte', 14) +
+    tx(406, 128, 'Sul', 14) +
+    tx(458, 85, 'Leste', 14) +
+    tx(354, 85, 'Oeste', 14)
+  return svg(482, 286, casas + letras + rosa + caminho + pecas + boneco)
+}
+// Gráfico de barras da semana, de quadradinho em quadradinho.
+// `valores`: altura de cada barra em quadradinhos. `tocar`: os dias que a criança monta.
+const semana = [
+  ['Seg', 'segunda'],
+  ['Ter', 'terça'],
+  ['Qua', 'quarta'],
+  ['Qui', 'quinta'],
+  ['Sex', 'sexta'],
+  ['Sáb', 'sábado'],
+  ['Dom', 'domingo'],
+]
+const tabelaDaSemana = (valores, nome) =>
+  grid(
+    8,
+    '<b></b>' +
+      semana.map(([t]) => '<b>' + t + '</b>').join('') +
+      '<b>' +
+      nome +
+      '</b>' +
+      valores.map((t) => '<b>' + t + '</b>').join(''),
+    56,
+  )
+function graficoDaSemana({ valores, linhas, unidade, rotulos, tocar = [], marcados = [] }) {
+  const altura = 184 / linhas,
+    Y = (v) => 200 - v * altura,
+    X = (d) => 38 + d * 46
+  const fundo =
+    rep(linhas + 1, (j) => {
+      const mostra = linhas < 9 || j % 2 === 0
+      return `<path d="M34 ${Y(j)}H362" stroke="#c2cfe4" stroke-width="1.5"/>${mostra ? tx(18, Y(j) + 5, j * unidade, 14) : ''}`
+    }) + path('M34 14V200H362')
+  const barras = valores
+    .map((v, d) => {
+      const cor = marcados.includes(d) ? gold : mint,
+        inteiras = Math.floor(v),
+        cheias = rep(inteiras, (j) => rect(X(d), Y(j + 1), 40, altura, cor, 0)),
+        resto = v > inteiras ? rect(X(d), Y(v), 40, (v - inteiras) * altura, cor, 0) : ''
+      return (
+        cheias +
+        resto +
+        (rotulos[d] === '' ? '' : tx(X(d) + 20, Y(v) - 5, rotulos[d], 15)) +
+        tx(X(d) + 20, 220, semana[d][0], 15)
+      )
+    })
+    .join('')
+  const toques = tocar
+    .map((d) =>
+      rep(linhas, (j) =>
+        alvo(
+          'barra' + d + '-' + (j + 1),
+          semana[d][1] + ', ' + (j + 1),
+          `barra(${d},${j + 1})`,
+          `<rect x="${X(d) - 3}" y="${Y(j + 1)}" width="46" height="${altura}" fill="transparent" stroke="none"/>`,
+        ),
+      ),
+    )
+    .join('')
+  return svg(368, 228, fundo + barras + toques)
+}
+// As peças que sobraram da divisão: bolinhas, figurinhas, canetas ou botões, em fila.
+function pecasDeFora(caso, quantas) {
+  const peca = {
+    125: (x) => pt(x, 26, 14, blue),
+    126: (x) => rect(x - 13, 8, 26, 36, gold, 3) + pt(x, 24, 7, 'white'),
+    127: (x) =>
+      rect(x - 6, 14, 12, 34, mint, 2) +
+      path('M' + (x - 6) + ' 14L' + x + ' 3L' + (x + 6) + ' 14Z', 'white'),
+    128: (x) => pt(x, 26, 15, red) + pt(x - 4, 26, 2, 'white') + pt(x + 4, 26, 2, 'white'),
+  }[caso]
+  return svg(
+    240,
+    54,
+    rep(quantas, (j) => peca(120 + (j - (quantas - 1) / 2) * 38)),
+  )
+}
 function chooseSteps(labels) {
   return (
     '<div class=notes>' +
@@ -540,21 +716,7 @@ function evidence() {
       (a.length ? ' Contorno da montagem · ' + rimCount(a, 4) + '.' : '')
     )
   if (i === 19) return 'Duas dobras e um furo. Ao abrir, você viu quatro marcas.'
-  if (i === 9) return 'Após as trocas, cada pacote tem ' + (6 - n) + ' balas.'
-  if (i === 101) return 'Você dobrou os lados de 2 para 4 unidades.'
-  if (i === 135)
-    return (
-      'Dois ângulos mudaram para ' +
-      (120 + 10 * n) +
-      '° e ' +
-      (120 - 10 * n) +
-      '°. A soma continua em 720°.'
-    )
-  if (i === 106) return 'Você juntou duas cópias do triângulo.'
-  if (i === 129) return 'Você trocou uma centena por dez dezenas.'
-  if (i === 130) return 'Você dividiu o retângulo em 26 × 10 e 26 × 4.'
   if (i === 131) return n + ' veículos · ' + 7 * n + ' lugares para 1.234 passageiros.'
-  if (i >= 125 && i <= 128) return 'Você formou um grupo de ' + x + ' com a sobra.'
   if (i === 29) return a.length + ' dominós cobriram ' + 2 * a.length + ' das 9 casas.'
   if (i === 108)
     return [b, a].map((seq) => seq.map((j) => (j ? 'Espelho' : 'Giro')).join(' → ')).join('　/　')
@@ -578,9 +740,7 @@ function evidence() {
       ' por fora. Confira se sua lista está completa.'
     )
   }
-  if (game === 12) return a.map((j) => ['Leste', 'Norte', 'Oeste', 'Sul'][j]).join(' → ')
   if (i >= 91 && i <= 94) return n + 1 + ' toques · ' + n + ' intervalos de ' + y + ' segundos.'
-  if (i === 133) return n + 1 + ' datas e ' + n + ' intervalos.'
   if (i === 74) return 'Você avançou ' + n + ' vezes a partir de 5.'
   if (i >= 86 && i <= 89)
     return (
@@ -609,13 +769,6 @@ function evidence() {
       (m ? a.length : b.length) +
       ' sem ordem.'
     )
-  if (i >= 52 && i <= 54)
-    return (
-      'De segunda a domingo · ' +
-      range(7)
-        .map((j) => s.v[j] ?? 0)
-        .join(' · ')
-    )
   if (i >= 121 && i <= 124) return 'Você incluiu ' + w + ' no grupo ' + [x, y, z].join(', ') + '.'
   if (i === 90)
     return 'Na sua fila, a estrela ocupa a 5ª posição de um lado e a ' + (n + 1) + 'ª do outro.'
@@ -637,7 +790,6 @@ function evidence() {
   }
   if (i === 100) return 'Seu percurso · 100 → 120 → 96'
   if (game === 23) return 'Restaram ' + x / 3 + ' com A e ' + x / 3 + ' com B.'
-  if (i === 120) return 3 - a.length + ' com listras e ' + a.length + ' sem listras.'
   return board.innerText.replace(/\n+/g, ' · ').slice(0, 145)
 }
 function compareIdea() {

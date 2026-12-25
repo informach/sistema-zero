@@ -241,24 +241,35 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um hexágono tem soma dos ângulos internos igual a 720°. Isso garante que cada ângulo mede 120°? Explique.",
+                    "prompt": "A Debinha diz: “Todo quadrado é um retângulo.” O Dedé diz: “Todo retângulo é um quadrado.” Quem está certo?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Um retângulo tem 4 lados e 4 cantos retos. O quadrado também tem?",
+                      "Mude a largura. Basta um retângulo que não seja quadrado para derrubar uma das frases."
                     ],
-                    "kind": "justification",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Só a Debinha"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Só o Dedé"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Os dois"
+                        }
+                      ]
                     },
                     "solution": {
-                      "sampleResponse": "Não. A soma não garante igualdade dos ângulos. É preciso saber que todos são iguais; hexágonos convexos irregulares podem ter ângulos diferentes com a mesma soma.",
-                      "rubric": [
-                        "Distingue soma e igualdade.",
-                        "Indica a condição adicional.",
-                        "Apresenta ou descreve um contraexemplo admissível."
-                      ],
-                      "explanation": "Não. A soma não garante igualdade dos ângulos. É preciso saber que todos são iguais; hexágonos convexos irregulares podem ter ângulos diferentes com a mesma soma."
+                      "answerId": "opcao-1",
+                      "feedbackByChoiceId": {
+                        "opcao-2": "Mude a largura da figura. Ela continua com 4 cantos retos, mas os lados ficam diferentes.",
+                        "opcao-3": "Procure um retângulo com lados de tamanhos diferentes. Ele é um quadrado?"
+                      },
+                      "explanation": "Retângulo é a figura de 4 lados com 4 cantos retos. O quadrado tem isso, e ainda tem os 4 lados iguais. Então todo quadrado é retângulo, mas um retângulo comprido não é quadrado."
                     },
                     "representationTools": "math-board"
                   }

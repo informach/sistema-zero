@@ -994,21 +994,40 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma roda avança um quarto de volta horário a cada passo. Após 12 passos, quantos quartos horários desde a posição inicial descrevem a posição final?",
+                    "prompt": "A roda-gigante tem 4 cabines. A cada toque, ela gira um quarto de volta no sentido do relógio. A cabine azul está em cima. Depois de 13 toques, onde ela está?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Com 4 toques, a roda dá uma volta inteira.",
+                      "Conte de 4 em 4 até chegar perto de 13. Em cada um desses números a cabine azul está em cima."
                     ],
-                    "kind": "numeric",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Em cima"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "À direita"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Embaixo"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "À esquerda"
+                        }
+                      ]
                     },
                     "solution": {
-                      "value": 0.0,
-                      "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Reduza 12 módulo quatro: resto 0."
+                      "answerId": "opcao-2",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Em cima ela fica depois de 12 toques. Aqui são 13.",
+                        "opcao-3": "Embaixo ela fica depois de 14 toques. Aqui são 13.",
+                        "opcao-4": "À esquerda ela fica depois de 15 toques. Aqui são 13."
+                      },
+                      "explanation": "A cada 4 toques a cabine azul volta para cima. Depois de 12 toques ela está em cima. Falta 1: ela para à direita."
                     },
                     "representationTools": "math-board"
                   }
@@ -1147,21 +1166,40 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma roda avança um quarto de volta horário a cada passo. Após 13 passos, quantos quartos horários desde a posição inicial descrevem a posição final?",
+                    "prompt": "A roda-gigante tem 4 cabines. A cada toque, ela gira um quarto de volta no sentido do relógio. A cabine azul está em cima. Depois de 18 toques, onde ela está?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Com 4 toques, a roda dá uma volta inteira.",
+                      "Conte de 4 em 4 até chegar perto de 18. Em cada um desses números a cabine azul está em cima."
                     ],
-                    "kind": "numeric",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Em cima"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "À direita"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Embaixo"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "À esquerda"
+                        }
+                      ]
                     },
                     "solution": {
-                      "value": 1.0,
-                      "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Reduza 13 módulo quatro: resto 1."
+                      "answerId": "opcao-3",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Em cima ela fica depois de 16 toques. Aqui são 18.",
+                        "opcao-2": "À direita ela fica depois de 17 toques. Aqui são 18.",
+                        "opcao-4": "À esquerda ela fica depois de 19 toques. Aqui são 18."
+                      },
+                      "explanation": "A cada 4 toques a cabine azul volta para cima. Depois de 16 toques ela está em cima. Faltam 2: ela para embaixo."
                     },
                     "representationTools": "math-board"
                   }
@@ -1300,21 +1338,40 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma roda avança um quarto de volta horário a cada passo. Após 14 passos, quantos quartos horários desde a posição inicial descrevem a posição final?",
+                    "prompt": "A roda-gigante tem 4 cabines. A cada toque, ela gira um quarto de volta no sentido do relógio. A cabine azul está em cima. Depois de 27 toques, onde ela está?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Com 4 toques, a roda dá uma volta inteira.",
+                      "Conte de 4 em 4 até chegar perto de 27. Em cada um desses números a cabine azul está em cima."
                     ],
-                    "kind": "numeric",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Em cima"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "À direita"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Embaixo"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "À esquerda"
+                        }
+                      ]
                     },
                     "solution": {
-                      "value": 2.0,
-                      "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Reduza 14 módulo quatro: resto 2."
+                      "answerId": "opcao-4",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Em cima ela fica depois de 24 toques. Aqui são 27.",
+                        "opcao-2": "À direita ela fica depois de 25 toques. Aqui são 27.",
+                        "opcao-3": "Embaixo ela fica depois de 26 toques. Aqui são 27."
+                      },
+                      "explanation": "A cada 4 toques a cabine azul volta para cima. Depois de 24 toques ela está em cima. Faltam 3: ela para à esquerda."
                     },
                     "representationTools": "math-board"
                   }
@@ -1453,21 +1510,40 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma roda avança um quarto de volta horário a cada passo. Após 15 passos, quantos quartos horários desde a posição inicial descrevem a posição final?",
+                    "prompt": "A roda-gigante tem 4 cabines. A cada toque, ela gira um quarto de volta no sentido do relógio. A cabine azul está em cima. Depois de 40 toques, onde ela está?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Com 4 toques, a roda dá uma volta inteira.",
+                      "Conte de 4 em 4 até chegar perto de 40. Em cada um desses números a cabine azul está em cima."
                     ],
-                    "kind": "numeric",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Em cima"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "À direita"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Embaixo"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "À esquerda"
+                        }
+                      ]
                     },
                     "solution": {
-                      "value": 3.0,
-                      "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Reduza 15 módulo quatro: resto 3."
+                      "answerId": "opcao-1",
+                      "feedbackByChoiceId": {
+                        "opcao-2": "À direita ela fica depois de 37 toques. Aqui são 40.",
+                        "opcao-3": "Embaixo ela fica depois de 38 toques. Aqui são 40.",
+                        "opcao-4": "À esquerda ela fica depois de 39 toques. Aqui são 40."
+                      },
+                      "explanation": "A cada 4 toques a cabine azul volta para cima. 40 são 10 voltas inteiras de 4 toques. Ela para em cima."
                     },
                     "representationTools": "math-board"
                   }

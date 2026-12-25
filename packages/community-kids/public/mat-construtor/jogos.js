@@ -173,10 +173,12 @@ function render() {
       ['Manhã Tarde', [23, 18]],
       ['Sábado Domingo Total', [26, '?', 60]],
     ][i - 14] || ['A B C', nums]
-    ins = 'Toque nas colunas para somar os valores conhecidos. Toque outra vez para retirar.'
+    ins = 'Toque nas linhas para somar os valores. Toque outra vez para retirar.'
     tip = values.includes('?')
       ? 'Tire do total a parte que conhece.'
-      : 'A legenda diz o que cada valor representa. A pergunta pede uma coluna ou várias?'
+      : i === 14 || i === 17
+        ? 'Ache a linha do que a pergunta pede. Depois leia o número dela.'
+        : 'A pergunta pede uma linha ou várias?'
     html =
       row(
         labs
@@ -194,12 +196,11 @@ function render() {
           .join(''),
       ) + tag('Soma marcada • ' + a.reduce((u, j) => u + (+values[j] || 0), 0))
   } else if (i === 23 || (i >= 41 && i <= 44)) {
-    const start = i === 23 ? 2 + m : x,
+    const start = i === 23 ? 2 : x,
       steps = i === 23 ? 4 : 3
     if (i === 23) {
       correct = start + 12
       why = start + ' + 4 × 3 = ' + correct
-      html = inc('Avançar o início', 4)
     }
     ins = 'Comece em ' + start + ' e dê ' + steps + ' saltos de 3. O início já é o primeiro termo.'
     tip = 'Marque a chegada de cada salto na reta.'
@@ -490,27 +491,9 @@ function render() {
     ins = 'Marque as barras de um metro. Cada barra tem 100 centímetros.'
     html = row(list(x, (j) => mark(j, '⟷ 100 cm'))) + tag(L + ' m marcados')
   } else if (i <= 121) {
-    ins = 'Avance dias ou semanas. Veja onde cai o último dia. Se for segunda, conte zero.'
-    tip = 'Uma semana tem sete dias.'
-    html =
-      row(
-        ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom']
-          .map((t, j) => '<b class="box ' + (j === n % 7 ? 'on' : '') + '">' + t + '</b>')
-          .join(''),
-      ) +
-      row(
-        [1, 7]
-          .map((t) =>
-            btn(
-              '+' + t + (t === 1 ? ' dia' : ' dias'),
-              's.n+=' + t + ';change()',
-              false,
-              n + t > x ? 'disabled' : '',
-            ),
-          )
-          .join(''),
-      ) +
-      tag(n + ' de ' + x + ' dias')
+    // O calendário é desenhado mais abaixo.
+    ins =
+      'Separe as semanas inteiras. Depois ande, a partir de segunda-feira, os dias que sobraram.'
   } else if (i <= 125) {
     ins = 'Escolha os algarismos na ordem desejada. Toque de novo para retirar.'
     html = big(a.join(' ') + ' _'.repeat(3 - L)) + row(nums.map((j) => mark(j, j)).join(''))
@@ -663,7 +646,7 @@ function render() {
         : i === 136
           ? 'Você pode esconder um cubo atrás de outro.'
           : i === 23
-            ? 'O início vale 2 mais o avanço que você escolher.'
+            ? 'Cada salto vale 3.'
             : i === 26
               ? 'O visor mostra uma unidade. Registre a massa na outra unidade.'
               : i >= 130
@@ -673,7 +656,7 @@ function render() {
                   : i >= 122
                     ? 'Compare o valor de cada posição.'
                     : i >= 118
-                      ? 'Você pode avançar uma semana inteira com um toque.'
+                      ? 'A cada 7 dias volta a ser segunda-feira.'
                       : i >= 110 && i < 114
                         ? 'O que sobra precisa ser menor que 7.'
                         : i >= 102 && i < 106
@@ -685,18 +668,12 @@ function render() {
                               : i >= 14 && i <= 19
                                 ? 'Qual informação você precisa encontrar primeiro?'
                                 : 'Faça uma previsão e use a montagem para conferir.'
-  if (i === 118 || i === 119 || i === 120 || i === 121)
-    q =
-      'Hoje é segunda-feira. Daqui a ' +
-      x +
-      ' dias, quantos dias terão passado desde a segunda-feira mais recente?'
   if (i === 20 || i === 22 || i === 24)
     q =
       i === 24
         ? 'Separe 17 fichas em grupos de 4. Quantas sobram?'
         : 'Com 17 fichas, quantos grupos completos de 4 você forma?'
   if (i === 21) q = 'Divida 17 fichas entre 4 pessoas. Quantas fichas inteiras cada uma recebe?'
-  if (i === 23) q = 'Escolha onde começar e dê quatro pulos de 3. Aonde você chega?'
   if (i === 26) q = 'Quanto vale a massa do pacote em ' + (n ? 'gramas' : 'quilogramas') + '?'
   if (i === 31) q = 'Qual é a caixa mais pesada? Se duas tiverem a maior massa, escolha empate.'
   if (i === 30) q = 'Qual prato pesa mais na sua montagem?'
@@ -756,11 +733,9 @@ function render() {
       direct(n === y, 'O ponteiro avançou ' + n + ' minutos. Compare com a duração da tarefa.')
   }
   if (i === 23 || (i >= 41 && i <= 44)) {
-    const start = i === 23 ? 2 + m : x,
+    const start = i === 23 ? 2 : x,
       count = i === 23 ? 4 : 3
-    if (i === 23) html = inc('Avançar o início', 4)
-    else html = ''
-    html +=
+    html =
       svg(
         360,
         108,
@@ -1246,41 +1221,33 @@ function render() {
       btn('↶ Desfazer', 's.a.pop();change()')
   }
   if (i >= 118 && i <= 121) {
-    const total = x,
-      days = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom']
+    // A tela separa as semanas. Os dias que sobram a criança conta e anda sozinha.
+    const sobra = x - 7 * n
     html =
       svg(
         350,
         206,
         rect(3, 6, 344, 196, '#f8faff', 14) +
-          rep(7, (k) => rect(9 + k * 48, 12, 44, 26, blue) + tx(31 + k * 48, 31, days[k], 14)) +
           rep(
-            total + 1,
-            (j) =>
-              rect(
-                9 + (j % 7) * 48,
-                42 + Math.floor(j / 7) * 26,
-                44,
-                23,
-                j === n ? gold : j < n ? '#bff3dc' : 'white',
-              ) +
-              tx(31 + (j % 7) * 48, 60 + Math.floor(j / 7) * 26, j === 0 ? 'Hoje' : '+' + j, 13),
+            n,
+            (j) => rect(11 + j * 83, 14, 79, 34, mint, 8) + tx(50 + j * 83, 37, '1 semana', 15),
+          ) +
+          rep(sobra, (j) =>
+            pt(27 + (j % 10) * 33, (n ? 72 : 32) + Math.floor(j / 10) * 33, 12, gold),
           ),
       ) +
       row(
-        [1, 7]
-          .map((t) =>
-            btn(
-              '+' + t + (t === 1 ? ' dia' : ' dias'),
-              's.n+=' + t + ';change()',
-              false,
-              n + t > x ? 'disabled' : '',
-            ),
-          )
-          .join(''),
+        btn(
+          'Separar 7 dias',
+          sobra >= 7
+            ? 's.n++;change()'
+            : "msg('Sobraram menos de 7 dias. Agora ande esses dias, a partir de segunda-feira.')",
+        ) + (n ? btn('Juntar de novo', 's.n--;change()') : ''),
       ) +
-      tag(n + ' de ' + x + ' dias')
-    if (!trial) need = n === x ? '' : 'A marca amarela ainda precisa avançar ' + (x - n) + ' dias.'
+      tag('Cada bolinha é 1 dia')
+    if (!trial)
+      need =
+        sobra >= 7 ? 'Ainda dá para separar uma semana inteira. Toque em “Separar 7 dias”.' : ''
   }
   if (i === 25) {
     html =
@@ -1335,13 +1302,13 @@ function render() {
     ins = 'Toque em cada grupo para conferir a contagem. Depois escolha uma resposta.'
   }
   if (i === 18 || i === 15 || (i >= 94 && i <= 97)) {
-    ins = 'Marque os valores que fazem parte do total. Cada barra representa uma categoria.'
+    ins = 'Toque nas linhas que fazem parte do total.'
   }
   if (i === 0) opts = []
   if (i === 2) ins = 'Marque as fileiras e descubra o total de livros.'
   if (i === 27 && L === 0) need = 'Monte uma figura com pelo menos uma peça.'
   if (i === 77 || i === 78) tip = 'Olhe por baixo do topo. Cada camada tem duas fileiras iguais.'
-  if (i === 23) ins = 'Escolha a partida e dê quatro saltos iguais.'
+  if (i === 23) ins = 'Dê quatro saltos de 3.'
   if (i === 7) tip = 'Uma dúzia é um grupo de 12.'
 
   if (i === 30)
@@ -1364,7 +1331,7 @@ function render() {
     q = 'Distribua as ' + x + ' peças em ' + y + ' caixas. Faça a menor pilha máxima possível.'
   if (i === 130) q = 'Distribua 3 peças em 2 caixas. Tente deixar no máximo 2 peças em cada caixa.'
 
-  if (i === 23) q = 'Comece em ' + (2 + m) + ' e dê quatro saltos de 3. Aonde você chega?'
+  if (i === 23) q = 'Comece no 2 e dê quatro saltos de 3. Em qual número você chega?'
   if (i === 6) tip = 'Não conte a borda antes da primeira criança nem depois da última.'
   if (i === 0) tip = 'Cada par tem duas meias. Avance de dois em dois.'
   if (i === 136)
@@ -1506,12 +1473,11 @@ function render() {
       html += tag(
         L === 2 ? amounts[2] + ' − ' + amounts[0] + ' = ?' : 'Procure o total e a parte conhecida',
       )
-    } else
-      html += tag(
-        L
-          ? a.map((j) => amounts[j]).join(' + ') + (L > 1 ? ' = ?' : '')
-          : 'Toque nas linhas para comparar',
-      )
+    } else {
+      if (i === 14) ins = 'Toque na linha da terça.'
+      if (i === 17) ins = 'Toque na linha da água.'
+      if (L) html += tag(a.map((j) => amounts[j]).join(' + ') + (L > 1 ? ' = ?' : ''))
+    }
   }
   if (i === 23) {
     tip = 'Pense em quatro pulos de três. A partida não conta como pulo.'

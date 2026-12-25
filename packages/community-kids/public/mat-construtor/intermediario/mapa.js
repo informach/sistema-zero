@@ -232,18 +232,18 @@ const data = [
     [],
   ],
   [
-    'Na missão “O peso escondido”, você resolveu uma atividade. Coloque em ordem os passos para conferir a resposta.',
+    'Uma cesta com 6 laranjas iguais pesa 1.200 gramas. A cesta vazia pesa 300 gramas. Coloque em ordem os passos para achar o peso de 1 laranja.',
     [],
     null,
     [
-      'O que precisa vir primeiro, antes de fazer qualquer conta?',
-      'A conferência termina olhando a resposta de novo.',
+      'A balança mostra as laranjas e a cesta juntas. O que precisa sair primeiro?',
+      'Só dá para dividir pelas laranjas depois que a cesta saiu da conta.',
     ],
     [
-      'Fazer a conta de novo, com calma',
-      'Ver se a resposta combina com a história',
-      'Ler de novo a pergunta',
-      'Olhar o desenho ou a conta que fiz',
+      'Dividir os 900 gramas pelas 6 laranjas: 150 gramas cada',
+      'Conferir: 6 laranjas de 150 e a cesta de 300 dão 1.200',
+      'Tirar o peso da cesta vazia: 1.200 − 300',
+      'Anotar o peso só das laranjas: 900 gramas',
     ],
     [],
     'ordering',
@@ -253,7 +253,7 @@ const data = [
   [
     'Se 1 pera vale 2 ameixas e 1 maçã vale 3 ameixas, explique quantas ameixas valem 2 peras e 1 maçã.',
     [],
-    null,
+    'Troco cada pera por 2 ameixas: 2 peras viram 4 ameixas. Troco a maçã por 3 ameixas. Junto tudo: 4 + 3 = 7 ameixas. As trocas são justas porque cada uma tem o mesmo peso dos dois lados.',
     [
       'Comece dizendo qual ideia você usou.',
       'Mostre um exemplo ou uma conta que ajude a entender.',
@@ -385,18 +385,18 @@ const data = [
     [],
   ],
   [
-    'Na missão “Balanças com números”, coloque em ordem os passos para resolver uma atividade de dois jeitos e comparar.',
+    'Pensei em um número. Multipliquei por 2 e somei 5. Deu 17. Coloque em ordem os passos para descobrir o número.',
     [],
     null,
     [
-      'O que precisa vir primeiro, antes de fazer qualquer conta?',
-      'A escolha vem só depois de comparar.',
+      'Comece pelo número que você conhece.',
+      'Qual foi a última conta que fiz? Ela é a primeira a ser desfeita.',
     ],
     [
-      'Escolher a resposta e explicar por quê',
-      'Pensar em dois jeitos de resolver',
-      'Resolver dos dois jeitos',
-      'Comparar as duas respostas',
+      'Dividir 12 por 2: o número é 6',
+      'Começar pelo fim: deu 17',
+      'Conferir: 6 × 2 + 5 = 17',
+      'Tirar os 5 que foram somados: 17 − 5 = 12',
     ],
     [],
     'ordering',
@@ -406,7 +406,7 @@ const data = [
   [
     'Numa balança, 3 caixas iguais equilibram 1 caixa igual e um peso de 800 gramas. Explique como achar o peso de uma caixa.',
     [],
-    null,
+    'Tiro 1 caixa de cada lado, e a balança continua equilibrada. Ficam 2 caixas de um lado e 800 gramas do outro. Então 2 caixas pesam 800 gramas e cada caixa pesa 400.',
     [
       'Comece dizendo qual ideia você usou.',
       'Mostre um exemplo ou uma conta que ajude a entender.',
@@ -632,7 +632,7 @@ const data = [
     [],
   ],
   [
-    'Numa malha, para ir da casa A1 até a casa C3 andando só para a direita e para cima, todos os caminhos têm:',
+    'Numa malha, para ir do cruzamento A1 até o cruzamento C3 andando só para a direita e para cima, todos os caminhos têm:',
     [],
     null,
     [
@@ -766,12 +766,12 @@ const data = [
     [],
   ],
   [
-    'De casa até a escola há 3 caminhos, mas um deles passa por uma rua fechada. Quantos caminhos estão disponíveis?',
+    'De casa até a escola há 3 ruas. Uma delas está fechada. Por quantas ruas a Debinha ainda pode ir?',
     [1, 3, 2, 4, 0],
     null,
     [
-      'Leia de novo: o que a pergunta quer saber?',
-      'Lembre o que a missão explicou. Às vezes o caminho tem regras: não pode passar por um lugar, ou precisa passar por outro.',
+      'Olhe as ruas que saem da casa e chegam à escola.',
+      'Deixe de fora a rua com a placa de fechada. Conte as outras.',
     ],
     [],
     [],
@@ -875,7 +875,7 @@ const data = [
   [
     'Explique por que de casa à escola, com 2 ruas até a praça e 3 ruas depois, há 6 caminhos e não 5.',
     [],
-    null,
+    'Se eu vou pela rua 1 até a praça, depois posso seguir por 3 ruas: são 3 caminhos. Se eu vou pela rua 2, mais 3 caminhos. 3 + 3 = 6. Somar 2 com 3 dá 5, mas isso contaria as ruas, não os caminhos inteiros.',
     [
       'Comece dizendo qual ideia você usou.',
       'Mostre um exemplo ou uma conta que ajude a entender.',
@@ -1015,18 +1015,18 @@ const data = [
     [],
   ],
   [
-    'Na missão “Labirintos e becos”, você resolveu uma atividade. Coloque em ordem os passos para conferir a resposta.',
+    'O robô entrou em um beco do labirinto. Coloque em ordem o que ele deve fazer para não errar de novo.',
     [],
     null,
     [
-      'O que precisa vir primeiro, antes de fazer qualquer conta?',
-      'A conferência termina olhando a resposta de novo.',
+      'O que o robô percebe primeiro, lá no fundo do beco?',
+      'A marca é feita no lugar onde o caminho se dividiu. Ele precisa chegar lá antes.',
     ],
     [
-      'Fazer a conta de novo, com calma',
-      'Ver se a resposta combina com a história',
-      'Ler de novo a pergunta',
-      'Olhar o desenho ou a conta que fiz',
+      'Ali, marcar a passagem que deu no beco',
+      'Escolher uma passagem que ainda não tem marca',
+      'Ver que o caminho acabou: é um beco',
+      'Voltar até o lugar onde o caminho se dividiu',
     ],
     [],
     'ordering',
@@ -1036,7 +1036,7 @@ const data = [
   [
     'Explique por que todos os caminhos numa malha, andando só para a direita e para cima, têm o mesmo número de passos.',
     [],
-    null,
+    'Para chegar ao canto de cima à direita, preciso andar certo número de casas para a direita e certo número para cima. Sem voltar, não dá para pular nenhuma nem repetir. Só muda a ordem dos passos, não a quantidade. Numa malha 2 por 2 são sempre 2 para a direita e 2 para cima: 4 passos.',
     [
       'Comece dizendo qual ideia você usou.',
       'Mostre um exemplo ou uma conta que ajude a entender.',
@@ -1176,18 +1176,18 @@ const data = [
     [],
   ],
   [
-    'Na missão “Escolher o caminho”, coloque em ordem os passos para resolver uma atividade de dois jeitos e comparar.',
+    'Dedé vai entregar um pacote. Pela praça são 300 metros e depois 250. Pela ponte são 200 metros e depois 400. Coloque em ordem os passos para escolher o caminho mais curto.',
     [],
     null,
     [
-      'O que precisa vir primeiro, antes de fazer qualquer conta?',
-      'A escolha vem só depois de comparar.',
+      'Para comparar, você precisa do tamanho inteiro de cada caminho.',
+      'Some os dois caminhos. Depois compare. A escolha vem no fim.',
     ],
     [
-      'Escolher a resposta e explicar por quê',
-      'Pensar em dois jeitos de resolver',
-      'Resolver dos dois jeitos',
-      'Comparar as duas respostas',
+      'Escolher o caminho pela praça',
+      'Somar o caminho pela ponte: 200 + 400 = 600',
+      'Comparar os totais: 550 é menor que 600',
+      'Somar o caminho pela praça: 300 + 250 = 550',
     ],
     [],
     'ordering',
@@ -1197,7 +1197,7 @@ const data = [
   [
     'Explique por que voltar até a última bifurcação é melhor do que voltar ao começo num labirinto.',
     [],
-    null,
+    'Os trechos antes da última bifurcação já funcionaram, senão eu não teria chegado ali. Voltar ao começo repete tudo isso à toa. Voltando só até a última escolha, eu troco só a parte que deu errado.',
     [
       'Comece dizendo qual ideia você usou.',
       'Mostre um exemplo ou uma conta que ajude a entender.',
@@ -1449,12 +1449,12 @@ const data = [
     [],
   ],
   [
-    'Uma tira de papel é dobrada ao meio 3 vezes. Quantas partes iguais aparecem ao abrir, contando as marcas das dobras?',
-    [8, 7, 9],
+    'A tira foi dobrada ao meio 3 vezes e aberta. Em quantas partes iguais as dobras dividiram a tira?',
+    [8, 7, 6],
     null,
     [
-      'Leia de novo: o que a pergunta quer saber?',
-      'Lembre o que a missão explicou. Quando um papel é dobrado e furado longe das dobras e das bordas, o furo aparece em cada camada.',
+      'Uma dobra ao meio faz 2 partes.',
+      'A segunda dobra corta as 2 partes ao meio. Quantas ficam? Faça mais uma vez.',
     ],
     [],
     [],
@@ -1544,7 +1544,7 @@ const data = [
   [
     'Explique por que 4 quadradinhos em fila têm contorno maior que 4 quadradinhos em quadrado.',
     [],
-    null,
+    'Cada quadradinho tem 4 lados, então 4 quadradinhos têm 16 lados. Na fila há 3 encontros entre vizinhos, e cada encontro esconde 2 lados: 16 − 6 = 10. No quadrado 2 por 2 há 4 encontros: 16 − 8 = 8. Mais encontros, menos contorno.',
     [
       'Comece dizendo qual ideia você usou.',
       'Mostre um exemplo ou uma conta que ajude a entender.',
@@ -1683,12 +1683,12 @@ const data = [
     [],
   ],
   [
-    'Ao repartir bolinhas em saquinhos de 7, a sobra pode ser no máximo:',
+    'Os saquinhos levam 7 bolinhas. Qual é a maior sobra possível?',
     [],
     null,
     [
-      'Leia de novo: o que a pergunta quer saber?',
-      'Lembre o que a missão explicou. Repartir é fazer grupos do mesmo tamanho.',
+      'Quantas bolinhas enchem um saquinho?',
+      'Junte mais uma bolinha de cada vez. Quando a sobra volta a ser zero?',
     ],
     ['6', '7', '8'],
     [],
@@ -1891,7 +1891,7 @@ const data = [
   [
     'Explique por que 8 crianças em fila formam só 7 espaços entre elas. Pode usar um desenho com bolinhas e traços.',
     [],
-    null,
+    'Se eu desenho 8 bolinhas em fila e ponho um traço entre cada duas vizinhas, o primeiro traço fica entre a 1ª e a 2ª e o último entre a 7ª e a 8ª. São 7 traços. O espaço sempre precisa de duas crianças, uma de cada lado, então dá um a menos.',
     [
       'Comece dizendo qual ideia você usou.',
       'Mostre um exemplo ou uma conta que ajude a entender.',
@@ -2233,12 +2233,12 @@ const data = [
     [],
   ],
   [
-    'Uma malha tem 5 colunas e 4 linhas. Quantas casas ela tem ao todo?',
-    [19, 20, 21],
+    'O tabuleiro do robô tem 5 colunas e 4 linhas. Quantas casas ele tem?',
+    [9, 20, 12],
     null,
     [
-      'Leia de novo: o que a pergunta quer saber?',
-      'Lembre o que a missão explicou. Numa malha, cada casa tem uma coluna (letra) e uma linha (número).',
+      'Conte quantas casas há em uma linha.',
+      'Todas as linhas são iguais. Some as casas das 4 linhas.',
     ],
     [],
     [],
@@ -2416,7 +2416,7 @@ const data = [
   [
     'Explique por que a mão direita de quem está de frente para você fica do seu lado esquerdo.',
     [],
-    null,
+    'A pessoa está virada para mim. Se ela levanta a mão direita, a mão aparece do meu lado esquerdo. Lado a lado, olhando para o mesmo lugar, as direitas ficam do mesmo lado.',
     [
       'Comece dizendo qual ideia você usou.',
       'Mostre um exemplo ou uma conta que ajude a entender.',
@@ -2651,7 +2651,7 @@ const data = [
   [
     'Explique como descobrir a cor da 50ª conta em um colar que repete 4 cores, sem desenhar as 50.',
     [],
-    null,
+    'O colar repete de 4 em 4, então a 4ª, a 8ª, a 12ª conta são todas da 4ª cor. 48 é múltiplo de 4, então a 48ª é a 4ª cor. A 49ª recomeça com a 1ª cor e a 50ª é a 2ª cor. Fazendo pela divisão: 50 ÷ 4 dá 12 e sobra 2, que é a posição dentro do ciclo.',
     [
       'Comece dizendo qual ideia você usou.',
       'Mostre um exemplo ou uma conta que ajude a entender.',
@@ -3065,12 +3065,12 @@ const data = [
     [],
   ],
   [
-    'Tabela de tempo de leitura: segunda 20 minutos, terça 25, quarta 15, quinta falta, total da semana de 4 dias 80. Quantos minutos na quinta?',
-    [19, 21, 20],
+    'O Dedé anotou quantos minutos leu: 20 na segunda, 25 na terça e 15 na quarta. O número de quinta sumiu. Nos 4 dias, o total foi 80 minutos. Quantos minutos ele leu na quinta?',
+    [60, 40, 20],
     null,
     [
-      'Leia de novo: o que a pergunta quer saber?',
-      'Lembre o que a missão explicou. Quando falta um número na tabela, os totais ajudam: o que falta é o total menos o que já está lá.',
+      'Some os minutos dos três dias anotados.',
+      'Compare essa soma com o total de 80 minutos. Quanto falta?',
     ],
     [],
     [],
@@ -3097,18 +3097,18 @@ const data = [
     [],
   ],
   [
-    'Na missão “Completar a tabela”, você resolveu uma atividade. Coloque em ordem os passos para conferir a resposta.',
+    'A turma leu 22 livros em três dias. Na terça foram 8 e na quarta foram 5. O número de segunda sumiu da tabela. Coloque em ordem os passos para achar esse número.',
     [],
     null,
     [
-      'O que precisa vir primeiro, antes de fazer qualquer conta?',
-      'A conferência termina olhando a resposta de novo.',
+      'Quais números da tabela você já conhece?',
+      'Junte os dois dias conhecidos antes de tirar do total.',
     ],
     [
-      'Fazer a conta de novo, com calma',
-      'Ver se a resposta combina com a história',
-      'Ler de novo a pergunta',
-      'Olhar o desenho ou a conta que fiz',
+      'Conferir a tabela completa: 9 + 8 + 5 = 22',
+      'Tirar do total: 22 − 13 = 9',
+      'Somar os dias que aparecem: 8 + 5 = 13',
+      'Escrever 9 na segunda-feira',
     ],
     [],
     'ordering',
@@ -3118,7 +3118,7 @@ const data = [
   [
     'Ana cresceu de 128 para 135 e Beto de 131 para 136. Explique por que Ana cresceu mais mesmo sendo mais baixa.',
     [],
-    null,
+    'Crescer é a diferença entre a altura de agora e a de antes. Ana: 135 − 128 = 7 centímetros. Beto: 136 − 131 = 5. Beto continua mais alto, mas Ana aumentou mais. Altura e crescimento são coisas diferentes.',
     [
       'Comece dizendo qual ideia você usou.',
       'Mostre um exemplo ou uma conta que ajude a entender.',
@@ -3262,18 +3262,18 @@ const data = [
     [],
   ],
   [
-    'Na missão “Perguntas para a tabela”, coloque em ordem os passos para resolver uma atividade de dois jeitos e comparar.',
+    'O Time Azul fez 12, 9 e 14 pontos. O Time Verde fez 10, 15 e 8. Coloque em ordem os passos para descobrir quem ganhou e por quantos pontos.',
     [],
     null,
     [
-      'O que precisa vir primeiro, antes de fazer qualquer conta?',
-      'A escolha vem só depois de comparar.',
+      'Um jogo só não diz quem ganhou. Você precisa do total de cada time.',
+      'Ache os dois totais. Depois veja o maior e calcule a diferença.',
     ],
     [
-      'Escolher a resposta e explicar por quê',
-      'Pensar em dois jeitos de resolver',
-      'Resolver dos dois jeitos',
-      'Comparar as duas respostas',
+      'Tirar o menor do maior: 35 − 33 = 2 pontos',
+      'Somar os pontos do Verde: 10 + 15 + 8 = 33',
+      'Ver qual total é maior: o do Azul',
+      'Somar os pontos do Azul: 12 + 9 + 14 = 35',
     ],
     [],
     'ordering',
@@ -3283,7 +3283,7 @@ const data = [
   [
     'Explique por que somar todos os números de uma tabela nem sempre responde à pergunta.',
     [],
-    null,
+    'A tabela guarda várias informações separadas: por dia, por tipo, por pessoa. A pergunta costuma pedir só uma parte, como um dia ou uma comparação. Se eu somo tudo, misturo o que devia ficar separado e respondo outra coisa.',
     [
       'Comece dizendo qual ideia você usou.',
       'Mostre um exemplo ou uma conta que ajude a entender.',
@@ -3653,7 +3653,7 @@ const data = [
   [
     "Explique como descobrir quanto tempo passou das 7 h 40 até as 8 h 10, sem usar '110 − 40'.",
     [],
-    null,
+    'Das 7 h 40 até as 8 h em ponto faltam 20 minutos, porque 40 + 20 = 60. Das 8 h até as 8 h 10 são mais 10 minutos. Então 20 + 10 = 30 minutos. Fazer 110 − 40 trata a hora como se tivesse 100 minutos, e ela tem 60.',
     [
       'Comece dizendo qual ideia você usou.',
       'Mostre um exemplo ou uma conta que ajude a entender.',
@@ -3767,32 +3767,32 @@ const data = [
     [],
   ],
   [
-    'Qual recipiente cabe mais água: um copo de 300 mililitros, uma garrafa de meio litro ou uma xícara de 200 mililitros?',
+    'Em qual recipiente cabe mais água: um copo de 300 mililitros, uma garrafa de meio litro ou uma xícara de 200 mililitros?',
     [],
     null,
     [
-      'Leia de novo: o que a pergunta quer saber?',
-      'Lembre o que a missão explicou. Um quilo tem 1.000 gramas e um litro tem 1.000 mililitros.',
+      'Um litro tem 1.000 mililitros.',
+      'Passe meio litro para mililitros. Depois compare os três números.',
     ],
-    ['A garrafa, com 500 mililitros', 'O copo, porque 300 é o maior número', 'A xícara'],
+    ['Na garrafa de meio litro', 'No copo de 300 mililitros', 'Na xícara de 200 mililitros'],
     [],
     'choice',
     'Peso e capacidade',
     [],
   ],
   [
-    'Na missão “Peso e capacidade”, você resolveu uma atividade. Coloque em ordem os passos para conferir a resposta.',
+    'Uma jarra tem 2 litros de suco. Cada copo leva 250 mililitros. Coloque em ordem os passos para saber quantos copos dá para encher.',
     [],
     null,
     [
-      'O que precisa vir primeiro, antes de fazer qualquer conta?',
-      'A conferência termina olhando a resposta de novo.',
+      'A jarra está em litros e o copo está em mililitros.',
+      'Deixe tudo em mililitros e descubra quantos copos fazem 1.000. Só depois dobre.',
     ],
     [
-      'Fazer a conta de novo, com calma',
-      'Ver se a resposta combina com a história',
-      'Ler de novo a pergunta',
-      'Olhar o desenho ou a conta que fiz',
+      'Dobrar: 8 copos fazem 2.000 mililitros',
+      'Trocar 2 litros por 2.000 mililitros',
+      'Responder: dá para encher 8 copos',
+      'Ver que 4 copos de 250 fazem 1.000 mililitros',
     ],
     [],
     'ordering',
@@ -3802,7 +3802,7 @@ const data = [
   [
     'Por que 1 quilo de algodão pesa o mesmo que 1 quilo de pregos? Explique com suas palavras.',
     [],
-    null,
+    'Quilo é uma medida de peso, e 1 quilo é sempre 1 quilo. O algodão é fofo e ocupa um saco enorme; os pregos ficam num saquinho. Muda o tamanho, não o peso. Na balança os dois ficam equilibrados.',
     [
       'Comece dizendo qual ideia você usou.',
       'Mostre um exemplo ou uma conta que ajude a entender.',
@@ -3860,13 +3860,10 @@ const data = [
     [],
   ],
   [
-    'Um cachorro pesa 12 quilos e um gato pesa 4 quilos. Quantas vezes o cachorro é mais pesado que o gato?',
+    'Um cachorro pesa 12 quilos e um gato pesa 4 quilos. O peso do cachorro é quantas vezes o peso do gato?',
     [],
     null,
-    [
-      'Leia de novo: o que a pergunta quer saber?',
-      'Lembre o que a missão explicou. Um problema de medida pede três decisões: que grandeza é (tempo, comprimento, peso, capacidade), que unidade usar e que conta fazer.',
-    ],
+    ['O gato pesa 4 quilos.', 'Junte gatos de 4 quilos até chegar a 12. Quantos você usou?'],
     ['3 vezes', '8 vezes', '16 vezes'],
     [],
     'choice',
@@ -3934,18 +3931,18 @@ const data = [
     [],
   ],
   [
-    'Na missão “Medir para resolver”, coloque em ordem os passos para resolver uma atividade de dois jeitos e comparar.',
+    'Uma fita tem 1 metro e 40 centímetros. A Debinha quer pedaços de 20 centímetros. Coloque em ordem os passos para saber quantos pedaços ela corta.',
     [],
     null,
     [
-      'O que precisa vir primeiro, antes de fazer qualquer conta?',
-      'A escolha vem só depois de comparar.',
+      'A fita mistura metro e centímetro.',
+      'Passe a fita inteira para centímetros antes de dividir.',
     ],
     [
-      'Escolher a resposta e explicar por quê',
-      'Pensar em dois jeitos de resolver',
-      'Resolver dos dois jeitos',
-      'Comparar as duas respostas',
+      'Dividir 140 por 20: saem 7 pedaços',
+      'Trocar 1 metro por 100 centímetros',
+      'Conferir: 7 pedaços de 20 centímetros dão 140',
+      'Juntar os outros 40: a fita tem 140 centímetros',
     ],
     [],
     'ordering',
@@ -3955,7 +3952,7 @@ const data = [
   [
     'Um mês de 30 dias começa numa segunda. Explique como descobrir quantas segundas ele tem.',
     [],
-    null,
+    'As segundas ficam de 7 em 7 dias: 1, 8, 15, 22, 29. A próxima seria 36, e o mês só vai até 30. Então são 5 segundas. Dá para conferir: 4 semanas são 28 dias e sobram os dias 29 e 30, que são segunda e terça.',
     [
       'Comece dizendo qual ideia você usou.',
       'Mostre um exemplo ou uma conta que ajude a entender.',
@@ -4449,60 +4446,60 @@ const data = [
     [],
   ],
   [
-    'Repete-se estrela, círculo, quadrado. Qual símbolo ocupa a posição 28? Explique.',
+    'As figuras se repetem assim: estrela, círculo, quadrado. Qual figura fica na posição 28?',
     [],
     null,
     [
-      'Marque o bloco declarado e relacione a posição ao lugar dentro dele.',
-      'Explique por que a ideia funciona para todos os casos permitidos.',
+      'O bloco tem 3 figuras e acaba no quadrado. O quadrado fica nas posições 3, 6, 9…',
+      'Conte de 3 em 3 até chegar perto de 28. Qual figura vem logo depois?',
     ],
+    ['Estrela', 'Círculo', 'Quadrado', 'Triângulo', 'Losango'],
     [],
-    [],
-    'justification',
+    'choice',
     'Intermediário · Desafio 09',
-    ['Identifica o bloco de três.', 'Relaciona resto e posição corretamente.'],
+    [],
   ],
   [
-    'Repete-se estrela, círculo, quadrado. Qual símbolo ocupa a posição 29? Explique.',
+    'As figuras se repetem assim: estrela, círculo, quadrado. Qual figura fica na posição 29?',
     [],
     null,
     [
-      'Marque o bloco declarado e relacione a posição ao lugar dentro dele.',
-      'Explique por que a ideia funciona para todos os casos permitidos.',
+      'O bloco tem 3 figuras e acaba no quadrado. O quadrado fica nas posições 3, 6, 9…',
+      'Conte de 3 em 3 até chegar perto de 29. Quais figuras vêm depois?',
     ],
+    ['Estrela', 'Círculo', 'Quadrado', 'Triângulo', 'Losango'],
     [],
-    [],
-    'justification',
+    'choice',
     'Intermediário · Desafio 10',
-    ['Identifica o bloco de três.', 'Relaciona resto e posição corretamente.'],
+    [],
   ],
   [
-    'Repete-se estrela, círculo, quadrado. Qual símbolo ocupa a posição 30? Explique.',
+    'As figuras se repetem assim: estrela, círculo, quadrado. Qual figura fica na posição 30?',
     [],
     null,
     [
-      'Marque o bloco declarado e relacione a posição ao lugar dentro dele.',
-      'Explique por que a ideia funciona para todos os casos permitidos.',
+      'O bloco tem 3 figuras e acaba no quadrado. O quadrado fica nas posições 3, 6, 9…',
+      'Conte de 3 em 3 até chegar perto de 30. Em qual figura cada bloco acaba?',
     ],
+    ['Estrela', 'Círculo', 'Quadrado', 'Triângulo', 'Losango'],
     [],
-    [],
-    'justification',
+    'choice',
     'Intermediário · Desafio 11',
-    ['Identifica o bloco de três.', 'Relaciona resto e posição corretamente.'],
+    [],
   ],
   [
-    'Repete-se estrela, círculo, quadrado. Qual símbolo ocupa a posição 31? Explique.',
+    'As figuras se repetem assim: estrela, círculo, quadrado. Qual figura fica na posição 31?',
     [],
     null,
     [
-      'Marque o bloco declarado e relacione a posição ao lugar dentro dele.',
-      'Explique por que a ideia funciona para todos os casos permitidos.',
+      'O bloco tem 3 figuras e acaba no quadrado. O quadrado fica nas posições 3, 6, 9…',
+      'Conte de 3 em 3 até chegar perto de 31. Qual figura vem logo depois?',
     ],
+    ['Estrela', 'Círculo', 'Quadrado', 'Triângulo', 'Losango'],
     [],
-    [],
-    'justification',
+    'choice',
     'Intermediário · Desafio 12',
-    ['Identifica o bloco de três.', 'Relaciona resto e posição corretamente.'],
+    [],
   ],
   [
     'Numa fila de 12 pessoas, A está na posição 3 da esquerda e B na posição 4 da direita. Quantas pessoas há entre elas?',
@@ -5009,58 +5006,58 @@ const data = [
     [],
   ],
   [
-    'Uma roda avança um quarto de volta horário a cada passo. Após 12 passos, quantos quartos horários desde a posição inicial descrevem a posição final?',
-    [0, 1, 2, 3, 4],
+    'A roda-gigante tem 4 cabines. A cada toque, ela gira um quarto de volta no sentido do relógio. A cabine azul está em cima. Depois de 13 toques, onde ela está?',
+    [],
     null,
     [
-      'Represente as quantidades e identifique a pergunta.',
-      'Procure a relação que permanece ou organize os casos.',
+      'Com 4 toques, a roda dá uma volta inteira.',
+      'Conte de 4 em 4 até chegar perto de 13. Em cada um desses números a cabine azul está em cima.',
     ],
+    ['Em cima', 'À direita', 'Embaixo', 'À esquerda'],
     [],
-    [],
-    'numeric',
+    'choice',
     'Intermediário · Desafio 49',
     [],
   ],
   [
-    'Uma roda avança um quarto de volta horário a cada passo. Após 13 passos, quantos quartos horários desde a posição inicial descrevem a posição final?',
-    [0, 2, 1, 3, 4],
+    'A roda-gigante tem 4 cabines. A cada toque, ela gira um quarto de volta no sentido do relógio. A cabine azul está em cima. Depois de 18 toques, onde ela está?',
+    [],
     null,
     [
-      'Represente as quantidades e identifique a pergunta.',
-      'Procure a relação que permanece ou organize os casos.',
+      'Com 4 toques, a roda dá uma volta inteira.',
+      'Conte de 4 em 4 até chegar perto de 18. Em cada um desses números a cabine azul está em cima.',
     ],
+    ['Em cima', 'À direita', 'Embaixo', 'À esquerda'],
     [],
-    [],
-    'numeric',
+    'choice',
     'Intermediário · Desafio 50',
     [],
   ],
   [
-    'Uma roda avança um quarto de volta horário a cada passo. Após 14 passos, quantos quartos horários desde a posição inicial descrevem a posição final?',
-    [1, 3, 4, 0, 2],
+    'A roda-gigante tem 4 cabines. A cada toque, ela gira um quarto de volta no sentido do relógio. A cabine azul está em cima. Depois de 27 toques, onde ela está?',
+    [],
     null,
     [
-      'Represente as quantidades e identifique a pergunta.',
-      'Procure a relação que permanece ou organize os casos.',
+      'Com 4 toques, a roda dá uma volta inteira.',
+      'Conte de 4 em 4 até chegar perto de 27. Em cada um desses números a cabine azul está em cima.',
     ],
+    ['Em cima', 'À direita', 'Embaixo', 'À esquerda'],
     [],
-    [],
-    'numeric',
+    'choice',
     'Intermediário · Desafio 51',
     [],
   ],
   [
-    'Uma roda avança um quarto de volta horário a cada passo. Após 15 passos, quantos quartos horários desde a posição inicial descrevem a posição final?',
-    [2, 3, 4, 5, 1],
+    'A roda-gigante tem 4 cabines. A cada toque, ela gira um quarto de volta no sentido do relógio. A cabine azul está em cima. Depois de 40 toques, onde ela está?',
+    [],
     null,
     [
-      'Represente as quantidades e identifique a pergunta.',
-      'Procure a relação que permanece ou organize os casos.',
+      'Com 4 toques, a roda dá uma volta inteira.',
+      'Conte de 4 em 4 até chegar perto de 40. Em cada um desses números a cabine azul está em cima.',
     ],
+    ['Em cima', 'À direita', 'Embaixo', 'À esquerda'],
     [],
-    [],
-    'numeric',
+    'choice',
     'Intermediário · Desafio 52',
     [],
   ],
@@ -6119,7 +6116,15 @@ function enter(g = 0, r = 0, v = 0, testing = false, resume = false) {
   s.pieces.forEach((v, j) => {
     if (!v) delete s.pieces[j]
   })
-  change()
+  // O que ficou guardado com o desenho antigo de um caso pode não servir no novo: aí ele recomeça.
+  try {
+    change()
+  } catch (erro) {
+    if (!resume) throw erro
+    s = initial()
+    picked = null
+    change()
+  }
   if (record?.won && !trial) finish(record.detail)
 }
 function resumeGame(g) {

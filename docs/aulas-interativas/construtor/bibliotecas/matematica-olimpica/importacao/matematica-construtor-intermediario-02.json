@@ -1885,36 +1885,35 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual recipiente cabe mais água: um copo de 300 mililitros, uma garrafa de meio litro ou uma xícara de 200 mililitros?",
+                    "prompt": "Em qual recipiente cabe mais água: um copo de 300 mililitros, uma garrafa de meio litro ou uma xícara de 200 mililitros?",
                     "hints": [
-                      "Leia de novo: o que a pergunta quer saber?",
-                      "Lembre o que a missão explicou. Um quilo tem 1.000 gramas e um litro tem 1.000 mililitros.",
-                      "Veja como se resolve. Meio litro = 500 mililitros, mais que 300 e que 200."
+                      "Um litro tem 1.000 mililitros.",
+                      "Passe meio litro para mililitros. Depois compare os três números."
                     ],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
-                          "id": "opcao-3d36178289deab6ac968e58f",
-                          "label": "A garrafa, com 500 mililitros"
+                          "id": "opcao-1",
+                          "label": "Na garrafa de meio litro"
                         },
                         {
-                          "id": "opcao-1a48405d4503ae39d114e9c4",
-                          "label": "O copo, porque 300 é o maior número"
+                          "id": "opcao-2",
+                          "label": "No copo de 300 mililitros"
                         },
                         {
-                          "id": "opcao-d067a90c321457bc3f5c6995",
-                          "label": "A xícara"
+                          "id": "opcao-3",
+                          "label": "Na xícara de 200 mililitros"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-3d36178289deab6ac968e58f",
+                      "answerId": "opcao-1",
                       "feedbackByChoiceId": {
-                        "opcao-1a48405d4503ae39d114e9c4": "Meio litro são 500 mililitros, mais que 300. Meio litro = 500 mililitros, mais que 300 e que 200.",
-                        "opcao-d067a90c321457bc3f5c6995": "200 mililitros é o menor dos três. Meio litro = 500 mililitros, mais que 300 e que 200."
+                        "opcao-2": "300 é o maior número escrito, mas a garrafa está em litros. Quantos mililitros tem meio litro?",
+                        "opcao-3": "Na xícara cabem 200 mililitros. No copo já cabe mais do que isso."
                       },
-                      "explanation": "Meio litro = 500 mililitros, mais que 300 e que 200."
+                      "explanation": "Um litro tem 1.000 mililitros, então meio litro tem 500. Como 500 é maior que 300 e que 200, cabe mais água na garrafa."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -1944,37 +1943,40 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na missão “Peso e capacidade”, você resolveu uma atividade. Coloque em ordem os passos para conferir a resposta.",
+                    "prompt": "Uma jarra tem 2 litros de suco. Cada copo leva 250 mililitros. Coloque em ordem os passos para saber quantos copos dá para encher.",
                     "hints": [
-                      "O que precisa vir primeiro, antes de fazer qualquer conta?",
-                      "A conferência termina olhando a resposta de novo.",
-                      "A ordem completa é: ler de novo a pergunta, depois olhar o desenho ou a conta que fiz, depois fazer a conta de novo, com calma, depois ver se a resposta combina com a história."
+                      "A jarra está em litros e o copo está em mililitros.",
+                      "Deixe tudo em mililitros e descubra quantos copos fazem 1.000. Só depois dobre."
                     ],
                     "kind": "ordering",
                     "config": {
                       "steps": [
                         {
-                          "id": "solve",
-                          "label": "Fazer a conta de novo, com calma"
+                          "id": "passo-1",
+                          "label": "Dobrar: 8 copos fazem 2.000 mililitros"
                         },
                         {
-                          "id": "verify",
-                          "label": "Ver se a resposta combina com a história"
+                          "id": "passo-2",
+                          "label": "Trocar 2 litros por 2.000 mililitros"
                         },
                         {
-                          "id": "understand",
-                          "label": "Ler de novo a pergunta"
+                          "id": "passo-3",
+                          "label": "Responder: dá para encher 8 copos"
                         },
                         {
-                          "id": "represent",
-                          "label": "Olhar o desenho ou a conta que fiz"
+                          "id": "passo-4",
+                          "label": "Ver que 4 copos de 250 fazem 1.000 mililitros"
                         }
                       ]
                     },
                     "solution": {
-                      "mode": "exact",
-                      "order": ["understand", "represent", "solve", "verify"],
-                      "explanation": "Conferir é voltar à pergunta, refazer o caminho e ver se a resposta combina com o que foi pedido."
+                      "mode": "precedence",
+                      "constraints": [
+                        ["passo-2", "passo-1"],
+                        ["passo-4", "passo-1"],
+                        ["passo-1", "passo-3"]
+                      ],
+                      "explanation": "2 litros são 2.000 mililitros. Com 4 copos vão 1.000 mililitros, então com 8 vão 2.000. Os dois primeiros passos podem trocar de lugar."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -2456,36 +2458,35 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual recipiente cabe mais água: um copo de 300 mililitros, uma garrafa de meio litro ou uma xícara de 200 mililitros?",
+                    "prompt": "Em qual recipiente cabe mais água: um copo de 300 mililitros, uma garrafa de meio litro ou uma xícara de 200 mililitros?",
                     "hints": [
-                      "Leia de novo: o que a pergunta quer saber?",
-                      "Lembre o que a missão explicou. Um quilo tem 1.000 gramas e um litro tem 1.000 mililitros.",
-                      "Veja como se resolve. Meio litro = 500 mililitros, mais que 300 e que 200."
+                      "Um litro tem 1.000 mililitros.",
+                      "Passe meio litro para mililitros. Depois compare os três números."
                     ],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
-                          "id": "opcao-3d36178289deab6ac968e58f",
-                          "label": "A garrafa, com 500 mililitros"
+                          "id": "opcao-1",
+                          "label": "Na garrafa de meio litro"
                         },
                         {
-                          "id": "opcao-1a48405d4503ae39d114e9c4",
-                          "label": "O copo, porque 300 é o maior número"
+                          "id": "opcao-2",
+                          "label": "No copo de 300 mililitros"
                         },
                         {
-                          "id": "opcao-d067a90c321457bc3f5c6995",
-                          "label": "A xícara"
+                          "id": "opcao-3",
+                          "label": "Na xícara de 200 mililitros"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-3d36178289deab6ac968e58f",
+                      "answerId": "opcao-1",
                       "feedbackByChoiceId": {
-                        "opcao-1a48405d4503ae39d114e9c4": "Meio litro são 500 mililitros, mais que 300. Meio litro = 500 mililitros, mais que 300 e que 200.",
-                        "opcao-d067a90c321457bc3f5c6995": "200 mililitros é o menor dos três. Meio litro = 500 mililitros, mais que 300 e que 200."
+                        "opcao-2": "300 é o maior número escrito, mas a garrafa está em litros. Quantos mililitros tem meio litro?",
+                        "opcao-3": "Na xícara cabem 200 mililitros. No copo já cabe mais do que isso."
                       },
-                      "explanation": "Meio litro = 500 mililitros, mais que 300 e que 200."
+                      "explanation": "Um litro tem 1.000 mililitros, então meio litro tem 500. Como 500 é maior que 300 e que 200, cabe mais água na garrafa."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -2515,37 +2516,40 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na missão “Peso e capacidade”, você resolveu uma atividade. Coloque em ordem os passos para conferir a resposta.",
+                    "prompt": "Uma jarra tem 2 litros de suco. Cada copo leva 250 mililitros. Coloque em ordem os passos para saber quantos copos dá para encher.",
                     "hints": [
-                      "O que precisa vir primeiro, antes de fazer qualquer conta?",
-                      "A conferência termina olhando a resposta de novo.",
-                      "A ordem completa é: ler de novo a pergunta, depois olhar o desenho ou a conta que fiz, depois fazer a conta de novo, com calma, depois ver se a resposta combina com a história."
+                      "A jarra está em litros e o copo está em mililitros.",
+                      "Deixe tudo em mililitros e descubra quantos copos fazem 1.000. Só depois dobre."
                     ],
                     "kind": "ordering",
                     "config": {
                       "steps": [
                         {
-                          "id": "solve",
-                          "label": "Fazer a conta de novo, com calma"
+                          "id": "passo-1",
+                          "label": "Dobrar: 8 copos fazem 2.000 mililitros"
                         },
                         {
-                          "id": "verify",
-                          "label": "Ver se a resposta combina com a história"
+                          "id": "passo-2",
+                          "label": "Trocar 2 litros por 2.000 mililitros"
                         },
                         {
-                          "id": "understand",
-                          "label": "Ler de novo a pergunta"
+                          "id": "passo-3",
+                          "label": "Responder: dá para encher 8 copos"
                         },
                         {
-                          "id": "represent",
-                          "label": "Olhar o desenho ou a conta que fiz"
+                          "id": "passo-4",
+                          "label": "Ver que 4 copos de 250 fazem 1.000 mililitros"
                         }
                       ]
                     },
                     "solution": {
-                      "mode": "exact",
-                      "order": ["understand", "represent", "solve", "verify"],
-                      "explanation": "Conferir é voltar à pergunta, refazer o caminho e ver se a resposta combina com o que foi pedido."
+                      "mode": "precedence",
+                      "constraints": [
+                        ["passo-2", "passo-1"],
+                        ["passo-4", "passo-1"],
+                        ["passo-1", "passo-3"]
+                      ],
+                      "explanation": "2 litros são 2.000 mililitros. Com 4 copos vão 1.000 mililitros, então com 8 vão 2.000. Os dois primeiros passos podem trocar de lugar."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -3005,36 +3009,35 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um cachorro pesa 12 quilos e um gato pesa 4 quilos. Quantas vezes o cachorro é mais pesado que o gato?",
+                    "prompt": "Um cachorro pesa 12 quilos e um gato pesa 4 quilos. O peso do cachorro é quantas vezes o peso do gato?",
                     "hints": [
-                      "Leia de novo: o que a pergunta quer saber?",
-                      "Lembre o que a missão explicou. Um problema de medida pede três decisões: que grandeza é (tempo, comprimento, peso, capacidade), que unidade usar e que conta fazer.",
-                      "Veja como se resolve. 12 ÷ 4 = 3."
+                      "O gato pesa 4 quilos.",
+                      "Junte gatos de 4 quilos até chegar a 12. Quantos você usou?"
                     ],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
-                          "id": "opcao-ae170c4cd05214b35fa30b28",
+                          "id": "opcao-1",
                           "label": "3 vezes"
                         },
                         {
-                          "id": "opcao-5512475af21642abaad76e8e",
+                          "id": "opcao-2",
                           "label": "8 vezes"
                         },
                         {
-                          "id": "opcao-1f633f5366b7386fa8e1462a",
+                          "id": "opcao-3",
                           "label": "16 vezes"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-ae170c4cd05214b35fa30b28",
+                      "answerId": "opcao-1",
                       "feedbackByChoiceId": {
-                        "opcao-5512475af21642abaad76e8e": "8 é a diferença em quilos, não quantas vezes. 12 ÷ 4 = 3.",
-                        "opcao-1f633f5366b7386fa8e1462a": "16 é a soma dos pesos. 12 ÷ 4 = 3."
+                        "opcao-2": "8 é a diferença: 12 menos 4. A pergunta quer quantos pesos do gato cabem no peso do cachorro.",
+                        "opcao-3": "16 é a soma dos dois pesos. A pergunta quer quantos pesos do gato cabem no peso do cachorro."
                       },
-                      "explanation": "12 ÷ 4 = 3."
+                      "explanation": "Três gatos de 4 quilos pesam 4 + 4 + 4 = 12 quilos, o mesmo que o cachorro. O peso do cachorro é 3 vezes o peso do gato."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -3282,37 +3285,36 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na missão “Medir para resolver”, coloque em ordem os passos para resolver uma atividade de dois jeitos e comparar.",
+                    "prompt": "Uma fita tem 1 metro e 40 centímetros. A Debinha quer pedaços de 20 centímetros. Coloque em ordem os passos para saber quantos pedaços ela corta.",
                     "hints": [
-                      "O que precisa vir primeiro, antes de fazer qualquer conta?",
-                      "A escolha vem só depois de comparar.",
-                      "A ordem completa é: pensar em dois jeitos de resolver, depois resolver dos dois jeitos, depois comparar as duas respostas, depois escolher a resposta e explicar por quê."
+                      "A fita mistura metro e centímetro.",
+                      "Passe a fita inteira para centímetros antes de dividir."
                     ],
                     "kind": "ordering",
                     "config": {
                       "steps": [
                         {
-                          "id": "verify",
-                          "label": "Escolher a resposta e explicar por quê"
+                          "id": "passo-1",
+                          "label": "Dividir 140 por 20: saem 7 pedaços"
                         },
                         {
-                          "id": "understand",
-                          "label": "Pensar em dois jeitos de resolver"
+                          "id": "passo-2",
+                          "label": "Trocar 1 metro por 100 centímetros"
                         },
                         {
-                          "id": "represent",
-                          "label": "Resolver dos dois jeitos"
+                          "id": "passo-3",
+                          "label": "Conferir: 7 pedaços de 20 centímetros dão 140"
                         },
                         {
-                          "id": "solve",
-                          "label": "Comparar as duas respostas"
+                          "id": "passo-4",
+                          "label": "Juntar os outros 40: a fita tem 140 centímetros"
                         }
                       ]
                     },
                     "solution": {
                       "mode": "exact",
-                      "order": ["understand", "represent", "solve", "verify"],
-                      "explanation": "Resolver de dois jeitos e comparar ajuda a ter certeza da resposta."
+                      "order": ["passo-2", "passo-4", "passo-1", "passo-3"],
+                      "explanation": "1 metro são 100 centímetros. Com mais 40, a fita tem 140. Depois, 140 ÷ 20 = 7 pedaços. Para conferir, 7 × 20 = 140."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -3576,36 +3578,35 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um cachorro pesa 12 quilos e um gato pesa 4 quilos. Quantas vezes o cachorro é mais pesado que o gato?",
+                    "prompt": "Um cachorro pesa 12 quilos e um gato pesa 4 quilos. O peso do cachorro é quantas vezes o peso do gato?",
                     "hints": [
-                      "Leia de novo: o que a pergunta quer saber?",
-                      "Lembre o que a missão explicou. Um problema de medida pede três decisões: que grandeza é (tempo, comprimento, peso, capacidade), que unidade usar e que conta fazer.",
-                      "Veja como se resolve. 12 ÷ 4 = 3."
+                      "O gato pesa 4 quilos.",
+                      "Junte gatos de 4 quilos até chegar a 12. Quantos você usou?"
                     ],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
-                          "id": "opcao-ae170c4cd05214b35fa30b28",
+                          "id": "opcao-1",
                           "label": "3 vezes"
                         },
                         {
-                          "id": "opcao-5512475af21642abaad76e8e",
+                          "id": "opcao-2",
                           "label": "8 vezes"
                         },
                         {
-                          "id": "opcao-1f633f5366b7386fa8e1462a",
+                          "id": "opcao-3",
                           "label": "16 vezes"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-ae170c4cd05214b35fa30b28",
+                      "answerId": "opcao-1",
                       "feedbackByChoiceId": {
-                        "opcao-5512475af21642abaad76e8e": "8 é a diferença em quilos, não quantas vezes. 12 ÷ 4 = 3.",
-                        "opcao-1f633f5366b7386fa8e1462a": "16 é a soma dos pesos. 12 ÷ 4 = 3."
+                        "opcao-2": "8 é a diferença: 12 menos 4. A pergunta quer quantos pesos do gato cabem no peso do cachorro.",
+                        "opcao-3": "16 é a soma dos dois pesos. A pergunta quer quantos pesos do gato cabem no peso do cachorro."
                       },
-                      "explanation": "12 ÷ 4 = 3."
+                      "explanation": "Três gatos de 4 quilos pesam 4 + 4 + 4 = 12 quilos, o mesmo que o cachorro. O peso do cachorro é 3 vezes o peso do gato."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -3853,37 +3854,36 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na missão “Medir para resolver”, coloque em ordem os passos para resolver uma atividade de dois jeitos e comparar.",
+                    "prompt": "Uma fita tem 1 metro e 40 centímetros. A Debinha quer pedaços de 20 centímetros. Coloque em ordem os passos para saber quantos pedaços ela corta.",
                     "hints": [
-                      "O que precisa vir primeiro, antes de fazer qualquer conta?",
-                      "A escolha vem só depois de comparar.",
-                      "A ordem completa é: pensar em dois jeitos de resolver, depois resolver dos dois jeitos, depois comparar as duas respostas, depois escolher a resposta e explicar por quê."
+                      "A fita mistura metro e centímetro.",
+                      "Passe a fita inteira para centímetros antes de dividir."
                     ],
                     "kind": "ordering",
                     "config": {
                       "steps": [
                         {
-                          "id": "verify",
-                          "label": "Escolher a resposta e explicar por quê"
+                          "id": "passo-1",
+                          "label": "Dividir 140 por 20: saem 7 pedaços"
                         },
                         {
-                          "id": "understand",
-                          "label": "Pensar em dois jeitos de resolver"
+                          "id": "passo-2",
+                          "label": "Trocar 1 metro por 100 centímetros"
                         },
                         {
-                          "id": "represent",
-                          "label": "Resolver dos dois jeitos"
+                          "id": "passo-3",
+                          "label": "Conferir: 7 pedaços de 20 centímetros dão 140"
                         },
                         {
-                          "id": "solve",
-                          "label": "Comparar as duas respostas"
+                          "id": "passo-4",
+                          "label": "Juntar os outros 40: a fita tem 140 centímetros"
                         }
                       ]
                     },
                     "solution": {
                       "mode": "exact",
-                      "order": ["understand", "represent", "solve", "verify"],
-                      "explanation": "Resolver de dois jeitos e comparar ajuda a ter certeza da resposta."
+                      "order": ["passo-2", "passo-4", "passo-1", "passo-3"],
+                      "explanation": "1 metro são 100 centímetros. Com mais 40, a fita tem 140. Depois, 140 ÷ 20 = 7 pedaços. Para conferir, 7 × 20 = 140."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -13747,23 +13747,45 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Repete-se estrela, círculo, quadrado. Qual símbolo ocupa a posição 28? Explique.",
+                    "prompt": "As figuras se repetem assim: estrela, círculo, quadrado. Qual figura fica na posição 28?",
                     "hints": [
-                      "Marque o bloco declarado e relacione a posição ao lugar dentro dele.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "O bloco tem 3 figuras e acaba no quadrado. O quadrado fica nas posições 3, 6, 9…",
+                      "Conte de 3 em 3 até chegar perto de 28. Qual figura vem logo depois?"
                     ],
-                    "kind": "justification",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Estrela"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Círculo"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Quadrado"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Triângulo"
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "Losango"
+                        }
+                      ]
                     },
                     "solution": {
-                      "sampleResponse": "estrela; use o resto da posição na divisão por três, com resto zero indicando o terceiro símbolo.",
-                      "rubric": [
-                        "Identifica o bloco de três.",
-                        "Relaciona resto e posição corretamente."
-                      ],
-                      "explanation": "estrela; use o resto da posição na divisão por três, com resto zero indicando o terceiro símbolo."
+                      "answerId": "opcao-1",
+                      "feedbackByChoiceId": {
+                        "opcao-2": "Círculo está na posição 29. A pergunta é sobre a posição 28.",
+                        "opcao-3": "Quadrado está na posição 27. A pergunta é sobre a posição 28.",
+                        "opcao-4": "O bloco só tem estrela, círculo e quadrado.",
+                        "opcao-5": "O bloco só tem estrela, círculo e quadrado."
+                      },
+                      "explanation": "27 é múltiplo de 3, então na posição 27 acaba um bloco, com o quadrado. A posição 28 é a primeira do bloco seguinte: estrela."
                     },
                     "representationTools": "math-board"
                   }
@@ -13902,23 +13924,45 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Repete-se estrela, círculo, quadrado. Qual símbolo ocupa a posição 29? Explique.",
+                    "prompt": "As figuras se repetem assim: estrela, círculo, quadrado. Qual figura fica na posição 29?",
                     "hints": [
-                      "Marque o bloco declarado e relacione a posição ao lugar dentro dele.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "O bloco tem 3 figuras e acaba no quadrado. O quadrado fica nas posições 3, 6, 9…",
+                      "Conte de 3 em 3 até chegar perto de 29. Quais figuras vêm depois?"
                     ],
-                    "kind": "justification",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Estrela"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Círculo"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Quadrado"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Triângulo"
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "Losango"
+                        }
+                      ]
                     },
                     "solution": {
-                      "sampleResponse": "círculo; use o resto da posição na divisão por três, com resto zero indicando o terceiro símbolo.",
-                      "rubric": [
-                        "Identifica o bloco de três.",
-                        "Relaciona resto e posição corretamente."
-                      ],
-                      "explanation": "círculo; use o resto da posição na divisão por três, com resto zero indicando o terceiro símbolo."
+                      "answerId": "opcao-2",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Estrela está na posição 28. A pergunta é sobre a posição 29.",
+                        "opcao-3": "Quadrado está na posição 30. A pergunta é sobre a posição 29.",
+                        "opcao-4": "O bloco só tem estrela, círculo e quadrado.",
+                        "opcao-5": "O bloco só tem estrela, círculo e quadrado."
+                      },
+                      "explanation": "27 é múltiplo de 3, então na posição 27 acaba um bloco, com o quadrado. Depois vêm a estrela, na 28, e o círculo, na 29."
                     },
                     "representationTools": "math-board"
                   }

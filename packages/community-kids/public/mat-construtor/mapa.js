@@ -952,35 +952,35 @@ const data = [
     [],
   ],
   [
-    'Hoje é segunda-feira. Daqui a 14 dias, quantos dias terão passado depois da última segunda-feira?',
-    [1, 0, 2],
-    null,
-    'Represente as quantidades e identifique a pergunta.',
+    'Hoje é segunda-feira. Que dia da semana será daqui a 16 dias?',
     [],
+    null,
+    'A cada 7 dias volta a ser segunda-feira. Separe as semanas inteiras e veja quantos dias sobram.',
+    ['Segunda-feira', 'Terça-feira', 'Quarta-feira', 'Quinta-feira', 'Sexta-feira'],
     [],
   ],
   [
-    'Hoje é segunda-feira. Daqui a 21 dias, quantos dias terão passado depois da última segunda-feira?',
-    [0, 1, 2],
-    null,
-    'Represente as quantidades e identifique a pergunta.',
+    'Hoje é segunda-feira. Que dia da semana será daqui a 18 dias?',
     [],
+    null,
+    'A cada 7 dias volta a ser segunda-feira. Separe as semanas inteiras e veja quantos dias sobram.',
+    ['Segunda-feira', 'Quarta-feira', 'Quinta-feira', 'Sexta-feira', 'Sábado'],
     [],
   ],
   [
-    'Hoje é segunda-feira. Daqui a 28 dias, quantos dias terão passado depois da última segunda-feira?',
-    [1, 2, 6, 0, 7],
-    null,
-    'Represente as quantidades e identifique a pergunta.',
+    'Hoje é segunda-feira. Que dia da semana será daqui a 24 dias?',
     [],
+    null,
+    'A cada 7 dias volta a ser segunda-feira. Separe as semanas inteiras e veja quantos dias sobram.',
+    ['Segunda-feira', 'Terça-feira', 'Quarta-feira', 'Quinta-feira', 'Sexta-feira'],
     [],
   ],
   [
-    'Hoje é segunda-feira. Daqui a 35 dias, quantos dias terão passado depois da última segunda-feira?',
-    [1, 2, 6, 7, 0],
-    null,
-    'Represente as quantidades e identifique a pergunta.',
+    'Hoje é segunda-feira. Que dia da semana será daqui a 34 dias?',
     [],
+    null,
+    'A cada 7 dias volta a ser segunda-feira. Separe as semanas inteiras e veja quantos dias sobram.',
+    ['Segunda-feira', 'Quinta-feira', 'Sexta-feira', 'Sábado', 'Domingo'],
     [],
   ],
   [
@@ -1335,7 +1335,7 @@ const games = [
     [118],
     [119],
     [120, 121],
-    'Avance por dias ou por semanas inteiras.',
+    'Separe as semanas inteiras e ande os dias que sobram.',
     'Cada sete dias levam você ao mesmo dia da semana.',
   ],
   [
@@ -1444,7 +1444,15 @@ function enter(g = 0, r = 0, v = 0, testing = false, resume = false) {
   s.pieces.forEach((v, j) => {
     if (!v) delete s.pieces[j]
   })
-  change()
+  // O que ficou guardado com o desenho antigo de um caso pode não servir no novo: aí ele recomeça.
+  try {
+    change()
+  } catch (erro) {
+    if (!resume) throw erro
+    s = initial()
+    picked = null
+    change()
+  }
   if (record?.won && !trial) finish(record.detail)
 }
 function resumeGame(g) {
@@ -1778,6 +1786,8 @@ function result({ error, passed, feedback, lab }) {
 }
 
 function explainCard(val) {
+  // Nos dias da semana, cada alternativa tem o seu recado, que vem com a correção.
+  if (i >= 118 && i <= 121) return ''
   if (i === 4)
     return {
       3: 'São três rodas por triciclo. Ainda faltam os outros quatro.',
@@ -1801,8 +1811,6 @@ function explainCard(val) {
       40: 'Somando sua escolha a 5, você precisa chegar a 10.',
       81: 'Dois quartos formam meia volta. Continue até a seta apontar para cima de novo.',
       93: 'A regra vale para todo triângulo. Procure a conclusão que ela garante.',
-      120: 'Quatro semanas completas terminam no mesmo dia da semana.',
-      121: 'Cinco semanas completas terminam no mesmo dia da semana.',
     }[i] || hint.innerText
   if (i >= 59 && i <= 60)
     return (
@@ -1853,8 +1861,7 @@ function optionsFor(v, count) {
   if (i >= 122 && i <= 125) {
     const [a, b, c] = String(v)
     pool = [a + c + b, b + a + c, b + c + a, c + a + b].map(Number)
-  } else if (i >= 118 && i <= 121) pool = [1, 2, 6, 7]
-  else if (i >= 63 && i <= 64) pool = [v / 5, 2 * v, 3 * v, 4 * v]
+  } else if (i >= 63 && i <= 64) pool = [v / 5, 2 * v, 3 * v, 4 * v]
   else if (i >= 116 && i <= 117) pool = [v / 100, v / 10, v * 10, v + 100]
   else if (i >= 104 && i <= 105) pool = [v - 10, v + 10, v - 100, v + 100]
   else if (i >= 108 && i <= 109) pool = [v - 10, v + 10, v - 100, v + 100]
@@ -1895,6 +1902,7 @@ const questions = [
   'Pergunte o que acontece com o número de triângulos quando se acrescenta um vértice.',
 ]
 function explainPlay(value) {
+  if (i >= 118 && i <= 121) return ''
   const [x, y] = data[i][0].match(/\d+/g)?.map(Number) || []
   if (i === 0)
     return value === 6

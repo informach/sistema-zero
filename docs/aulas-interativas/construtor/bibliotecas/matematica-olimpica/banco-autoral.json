@@ -1129,14 +1129,34 @@
   },
   {
     "topic": "ciclo",
-    "prompt": "Repete-se estrela, círculo, quadrado. Qual símbolo ocupa a posição 28? Explique.",
-    "answer": "estrela; use o resto da posição na divisão por três, com resto zero indicando o terceiro símbolo.",
-    "kind": "justification",
-    "solution": "estrela; use o resto da posição na divisão por três, com resto zero indicando o terceiro símbolo.",
-    "rubric": ["Identifica o bloco de três.", "Relaciona resto e posição corretamente."],
+    "prompt": "As figuras se repetem assim: estrela, círculo, quadrado. Qual figura fica na posição 28?",
+    "answer": "Estrela",
+    "choices": [
+      {
+        "label": "Estrela"
+      },
+      {
+        "label": "Círculo",
+        "feedback": "Círculo está na posição 29. A pergunta é sobre a posição 28."
+      },
+      {
+        "label": "Quadrado",
+        "feedback": "Quadrado está na posição 27. A pergunta é sobre a posição 28."
+      },
+      {
+        "label": "Triângulo",
+        "feedback": "O bloco só tem estrela, círculo e quadrado."
+      },
+      {
+        "label": "Losango",
+        "feedback": "O bloco só tem estrela, círculo e quadrado."
+      }
+    ],
+    "kind": "choice",
+    "solution": "27 é múltiplo de 3, então na posição 27 acaba um bloco, com o quadrado. A posição 28 é a primeira do bloco seguinte: estrela.",
     "hints": [
-      "Teste um caso pequeno e registre sua estratégia.",
-      "Explique por que a ideia funciona para todos os casos permitidos."
+      "O bloco tem 3 figuras e acaba no quadrado. O quadrado fica nas posições 3, 6, 9…",
+      "Conte de 3 em 3 até chegar perto de 28. Qual figura vem logo depois?"
     ],
     "id": "mo.construtor.ciclo.intermediate.1",
     "band": "construtor",
@@ -1147,14 +1167,34 @@
   },
   {
     "topic": "ciclo",
-    "prompt": "Repete-se estrela, círculo, quadrado. Qual símbolo ocupa a posição 29? Explique.",
-    "answer": "círculo; use o resto da posição na divisão por três, com resto zero indicando o terceiro símbolo.",
-    "kind": "justification",
-    "solution": "círculo; use o resto da posição na divisão por três, com resto zero indicando o terceiro símbolo.",
-    "rubric": ["Identifica o bloco de três.", "Relaciona resto e posição corretamente."],
+    "prompt": "As figuras se repetem assim: estrela, círculo, quadrado. Qual figura fica na posição 29?",
+    "answer": "Círculo",
+    "choices": [
+      {
+        "label": "Estrela",
+        "feedback": "Estrela está na posição 28. A pergunta é sobre a posição 29."
+      },
+      {
+        "label": "Círculo"
+      },
+      {
+        "label": "Quadrado",
+        "feedback": "Quadrado está na posição 30. A pergunta é sobre a posição 29."
+      },
+      {
+        "label": "Triângulo",
+        "feedback": "O bloco só tem estrela, círculo e quadrado."
+      },
+      {
+        "label": "Losango",
+        "feedback": "O bloco só tem estrela, círculo e quadrado."
+      }
+    ],
+    "kind": "choice",
+    "solution": "27 é múltiplo de 3, então na posição 27 acaba um bloco, com o quadrado. Depois vêm a estrela, na 28, e o círculo, na 29.",
     "hints": [
-      "Teste um caso pequeno e registre sua estratégia.",
-      "Explique por que a ideia funciona para todos os casos permitidos."
+      "O bloco tem 3 figuras e acaba no quadrado. O quadrado fica nas posições 3, 6, 9…",
+      "Conte de 3 em 3 até chegar perto de 29. Quais figuras vêm depois?"
     ],
     "id": "mo.construtor.ciclo.intermediate.2",
     "band": "construtor",
@@ -1165,14 +1205,34 @@
   },
   {
     "topic": "ciclo",
-    "prompt": "Repete-se estrela, círculo, quadrado. Qual símbolo ocupa a posição 30? Explique.",
-    "answer": "quadrado; use o resto da posição na divisão por três, com resto zero indicando o terceiro símbolo.",
-    "kind": "justification",
-    "solution": "quadrado; use o resto da posição na divisão por três, com resto zero indicando o terceiro símbolo.",
-    "rubric": ["Identifica o bloco de três.", "Relaciona resto e posição corretamente."],
+    "prompt": "As figuras se repetem assim: estrela, círculo, quadrado. Qual figura fica na posição 30?",
+    "answer": "Quadrado",
+    "choices": [
+      {
+        "label": "Estrela",
+        "feedback": "Estrela está na posição 31. A pergunta é sobre a posição 30."
+      },
+      {
+        "label": "Círculo",
+        "feedback": "Círculo está na posição 29. A pergunta é sobre a posição 30."
+      },
+      {
+        "label": "Quadrado"
+      },
+      {
+        "label": "Triângulo",
+        "feedback": "O bloco só tem estrela, círculo e quadrado."
+      },
+      {
+        "label": "Losango",
+        "feedback": "O bloco só tem estrela, círculo e quadrado."
+      }
+    ],
+    "kind": "choice",
+    "solution": "30 é múltiplo de 3, então na posição 30 acaba um bloco: é o quadrado.",
     "hints": [
-      "Teste um caso pequeno e registre sua estratégia.",
-      "Explique por que a ideia funciona para todos os casos permitidos."
+      "O bloco tem 3 figuras e acaba no quadrado. O quadrado fica nas posições 3, 6, 9…",
+      "Conte de 3 em 3 até chegar perto de 30. Em qual figura cada bloco acaba?"
     ],
     "id": "mo.construtor.ciclo.intermediate.3",
     "band": "construtor",
@@ -1183,14 +1243,34 @@
   },
   {
     "topic": "ciclo",
-    "prompt": "Repete-se estrela, círculo, quadrado. Qual símbolo ocupa a posição 31? Explique.",
-    "answer": "estrela; use o resto da posição na divisão por três, com resto zero indicando o terceiro símbolo.",
-    "kind": "justification",
-    "solution": "estrela; use o resto da posição na divisão por três, com resto zero indicando o terceiro símbolo.",
-    "rubric": ["Identifica o bloco de três.", "Relaciona resto e posição corretamente."],
+    "prompt": "As figuras se repetem assim: estrela, círculo, quadrado. Qual figura fica na posição 31?",
+    "answer": "Estrela",
+    "choices": [
+      {
+        "label": "Estrela"
+      },
+      {
+        "label": "Círculo",
+        "feedback": "Círculo está na posição 32. A pergunta é sobre a posição 31."
+      },
+      {
+        "label": "Quadrado",
+        "feedback": "Quadrado está na posição 30. A pergunta é sobre a posição 31."
+      },
+      {
+        "label": "Triângulo",
+        "feedback": "O bloco só tem estrela, círculo e quadrado."
+      },
+      {
+        "label": "Losango",
+        "feedback": "O bloco só tem estrela, círculo e quadrado."
+      }
+    ],
+    "kind": "choice",
+    "solution": "30 é múltiplo de 3, então na posição 30 acaba um bloco, com o quadrado. A posição 31 é a primeira do bloco seguinte: estrela.",
     "hints": [
-      "Teste um caso pequeno e registre sua estratégia.",
-      "Explique por que a ideia funciona para todos os casos permitidos."
+      "O bloco tem 3 figuras e acaba no quadrado. O quadrado fica nas posições 3, 6, 9…",
+      "Conte de 3 em 3 até chegar perto de 31. Qual figura vem logo depois?"
     ],
     "id": "mo.construtor.ciclo.intermediate.4",
     "band": "construtor",
@@ -3031,18 +3111,26 @@
   },
   {
     "topic": "proporcao",
-    "prompt": "Uma figura é ampliada com todos os comprimentos dobrados. Um colega diz que a área também dobra. Mostre se isso é correto e explique.",
-    "answer": "Não: a área quadruplica. Um retângulo de lados x,y passa a 2x,2y e sua área vira 4xy; a decomposição em unidades quadradas mostra o mesmo fator.",
-    "kind": "justification",
-    "solution": "Não: a área quadruplica. Um retângulo de lados x,y passa a 2x,2y e sua área vira 4xy; a decomposição em unidades quadradas mostra o mesmo fator.",
-    "rubric": [
-      "Distingue comprimento e área.",
-      "Apresenta uma demonstração ou decomposição.",
-      "Explica o fator quadrático."
+    "prompt": "Um quadrado tem 2 centímetros de lado. Se todos os lados dobrarem, o que acontece com a área?",
+    "answer": "Ela fica 4 vezes a de antes",
+    "choices": [
+      {
+        "label": "Ela dobra",
+        "feedback": "O lado dobrou. A área cresce na largura e também na altura. Conte os quadradinhos."
+      },
+      {
+        "label": "Ela fica 4 vezes a de antes"
+      },
+      {
+        "label": "Ela fica 8 vezes a de antes",
+        "feedback": "Conte os quadradinhos de antes e os de depois. Quantos quadrados pequenos cabem no grande?"
+      }
     ],
+    "kind": "choice",
+    "solution": "Antes eram 2 × 2 = 4 quadradinhos. Depois são 4 × 4 = 16. Como 16 é 4 × 4, a área nova é 4 vezes a de antes. Dobrar os lados não dobra a área.",
     "hints": [
-      "Teste um caso pequeno e registre sua estratégia.",
-      "Explique por que a ideia funciona para todos os casos permitidos."
+      "Conte os quadradinhos do quadrado pequeno. Depois dobre os lados e conte de novo.",
+      "Quantos quadrados iguais ao pequeno cabem dentro do grande?"
     ],
     "id": "mo.construtor.proporcao.advanced.1",
     "band": "construtor",
@@ -4101,18 +4189,26 @@
   },
   {
     "topic": "area",
-    "prompt": "Um triângulo e um retângulo têm a mesma base e a mesma altura perpendicular. Compare suas áreas e explique usando uma composição.",
-    "answer": "O triângulo tem metade da área do retângulo. Duas cópias congruentes do triângulo formam um paralelogramo com essa base e altura; a área total é base×altura.",
-    "kind": "justification",
-    "solution": "O triângulo tem metade da área do retângulo. Duas cópias congruentes do triângulo formam um paralelogramo com essa base e altura; a área total é base×altura.",
-    "rubric": [
-      "Usa altura perpendicular.",
-      "Apresenta composição ou decomposição válida.",
-      "Conclui a razão de metade."
+    "prompt": "O triângulo e o retângulo têm a mesma base e a mesma altura. Que parte do retângulo o triângulo ocupa?",
+    "answer": "Metade",
+    "choices": [
+      {
+        "label": "Um terço",
+        "feedback": "Junte uma cópia do triângulo. Duas peças iguais já bastam para formar a mesma área do retângulo."
+      },
+      {
+        "label": "Metade"
+      },
+      {
+        "label": "O retângulo inteiro",
+        "feedback": "Ainda sobra espaço do retângulo fora do triângulo."
+      }
     ],
+    "kind": "choice",
+    "solution": "Duas cópias iguais do triângulo formam uma figura com a mesma base e a mesma altura do retângulo, e com a mesma área. Então um triângulo ocupa metade.",
     "hints": [
-      "Teste um caso pequeno e registre sua estratégia.",
-      "Explique por que a ideia funciona para todos os casos permitidos."
+      "Quantas cópias do triângulo você precisa juntar?",
+      "Se duas cópias iguais têm a área do retângulo, quanto vale uma?"
     ],
     "id": "mo.construtor.area.advanced.1",
     "band": "construtor",
@@ -5060,16 +5156,31 @@
   },
   {
     "topic": "transformacoes",
-    "prompt": "Uma roda avança um quarto de volta horário a cada passo. Após 12 passos, quantos quartos horários desde a posição inicial descrevem a posição final?",
-    "answer": "0",
-    "value": 0.0,
-    "kind": "numeric",
-    "solution": "Reduza 12 módulo quatro: resto 0.",
-    "hints": [
-      "Represente as quantidades e identifique a pergunta.",
-      "Procure a relação que permanece ou organize os casos."
+    "prompt": "A roda-gigante tem 4 cabines. A cada toque, ela gira um quarto de volta no sentido do relógio. A cabine azul está em cima. Depois de 13 toques, onde ela está?",
+    "answer": "À direita",
+    "choices": [
+      {
+        "label": "Em cima",
+        "feedback": "Em cima ela fica depois de 12 toques. Aqui são 13."
+      },
+      {
+        "label": "À direita"
+      },
+      {
+        "label": "Embaixo",
+        "feedback": "Embaixo ela fica depois de 14 toques. Aqui são 13."
+      },
+      {
+        "label": "À esquerda",
+        "feedback": "À esquerda ela fica depois de 15 toques. Aqui são 13."
+      }
     ],
-    "unit": null,
+    "kind": "choice",
+    "solution": "A cada 4 toques a cabine azul volta para cima. Depois de 12 toques ela está em cima. Falta 1: ela para à direita.",
+    "hints": [
+      "Com 4 toques, a roda dá uma volta inteira.",
+      "Conte de 4 em 4 até chegar perto de 13. Em cada um desses números a cabine azul está em cima."
+    ],
     "id": "mo.construtor.transformacoes.intermediate.1",
     "band": "construtor",
     "difficulty": "intermediate",
@@ -5079,16 +5190,31 @@
   },
   {
     "topic": "transformacoes",
-    "prompt": "Uma roda avança um quarto de volta horário a cada passo. Após 13 passos, quantos quartos horários desde a posição inicial descrevem a posição final?",
-    "answer": "1",
-    "value": 1.0,
-    "kind": "numeric",
-    "solution": "Reduza 13 módulo quatro: resto 1.",
-    "hints": [
-      "Represente as quantidades e identifique a pergunta.",
-      "Procure a relação que permanece ou organize os casos."
+    "prompt": "A roda-gigante tem 4 cabines. A cada toque, ela gira um quarto de volta no sentido do relógio. A cabine azul está em cima. Depois de 18 toques, onde ela está?",
+    "answer": "Embaixo",
+    "choices": [
+      {
+        "label": "Em cima",
+        "feedback": "Em cima ela fica depois de 16 toques. Aqui são 18."
+      },
+      {
+        "label": "À direita",
+        "feedback": "À direita ela fica depois de 17 toques. Aqui são 18."
+      },
+      {
+        "label": "Embaixo"
+      },
+      {
+        "label": "À esquerda",
+        "feedback": "À esquerda ela fica depois de 19 toques. Aqui são 18."
+      }
     ],
-    "unit": null,
+    "kind": "choice",
+    "solution": "A cada 4 toques a cabine azul volta para cima. Depois de 16 toques ela está em cima. Faltam 2: ela para embaixo.",
+    "hints": [
+      "Com 4 toques, a roda dá uma volta inteira.",
+      "Conte de 4 em 4 até chegar perto de 18. Em cada um desses números a cabine azul está em cima."
+    ],
     "id": "mo.construtor.transformacoes.intermediate.2",
     "band": "construtor",
     "difficulty": "intermediate",
@@ -5098,16 +5224,31 @@
   },
   {
     "topic": "transformacoes",
-    "prompt": "Uma roda avança um quarto de volta horário a cada passo. Após 14 passos, quantos quartos horários desde a posição inicial descrevem a posição final?",
-    "answer": "2",
-    "value": 2.0,
-    "kind": "numeric",
-    "solution": "Reduza 14 módulo quatro: resto 2.",
-    "hints": [
-      "Represente as quantidades e identifique a pergunta.",
-      "Procure a relação que permanece ou organize os casos."
+    "prompt": "A roda-gigante tem 4 cabines. A cada toque, ela gira um quarto de volta no sentido do relógio. A cabine azul está em cima. Depois de 27 toques, onde ela está?",
+    "answer": "À esquerda",
+    "choices": [
+      {
+        "label": "Em cima",
+        "feedback": "Em cima ela fica depois de 24 toques. Aqui são 27."
+      },
+      {
+        "label": "À direita",
+        "feedback": "À direita ela fica depois de 25 toques. Aqui são 27."
+      },
+      {
+        "label": "Embaixo",
+        "feedback": "Embaixo ela fica depois de 26 toques. Aqui são 27."
+      },
+      {
+        "label": "À esquerda"
+      }
     ],
-    "unit": null,
+    "kind": "choice",
+    "solution": "A cada 4 toques a cabine azul volta para cima. Depois de 24 toques ela está em cima. Faltam 3: ela para à esquerda.",
+    "hints": [
+      "Com 4 toques, a roda dá uma volta inteira.",
+      "Conte de 4 em 4 até chegar perto de 27. Em cada um desses números a cabine azul está em cima."
+    ],
     "id": "mo.construtor.transformacoes.intermediate.3",
     "band": "construtor",
     "difficulty": "intermediate",
@@ -5117,16 +5258,31 @@
   },
   {
     "topic": "transformacoes",
-    "prompt": "Uma roda avança um quarto de volta horário a cada passo. Após 15 passos, quantos quartos horários desde a posição inicial descrevem a posição final?",
-    "answer": "3",
-    "value": 3.0,
-    "kind": "numeric",
-    "solution": "Reduza 15 módulo quatro: resto 3.",
-    "hints": [
-      "Represente as quantidades e identifique a pergunta.",
-      "Procure a relação que permanece ou organize os casos."
+    "prompt": "A roda-gigante tem 4 cabines. A cada toque, ela gira um quarto de volta no sentido do relógio. A cabine azul está em cima. Depois de 40 toques, onde ela está?",
+    "answer": "Em cima",
+    "choices": [
+      {
+        "label": "Em cima"
+      },
+      {
+        "label": "À direita",
+        "feedback": "À direita ela fica depois de 37 toques. Aqui são 40."
+      },
+      {
+        "label": "Embaixo",
+        "feedback": "Embaixo ela fica depois de 38 toques. Aqui são 40."
+      },
+      {
+        "label": "À esquerda",
+        "feedback": "À esquerda ela fica depois de 39 toques. Aqui são 40."
+      }
     ],
-    "unit": null,
+    "kind": "choice",
+    "solution": "A cada 4 toques a cabine azul volta para cima. 40 são 10 voltas inteiras de 4 toques. Ela para em cima.",
+    "hints": [
+      "Com 4 toques, a roda dá uma volta inteira.",
+      "Conte de 4 em 4 até chegar perto de 40. Em cada um desses números a cabine azul está em cima."
+    ],
     "id": "mo.construtor.transformacoes.intermediate.4",
     "band": "construtor",
     "difficulty": "intermediate",
@@ -6974,18 +7130,34 @@
   },
   {
     "topic": "logica",
-    "prompt": "Neste conjunto há cartões triangulares. Negue corretamente: todo cartão triangular é listrado. Depois explique por que nenhum cartão triangular é listrado é uma afirmação mais forte que a negação.",
-    "answer": "Negação: existe ao menos um cartão triangular que não é listrado. Isso permite outros triângulos listrados; nenhum excluiria todos.",
-    "kind": "justification",
-    "solution": "Negação: existe ao menos um cartão triangular que não é listrado. Isso permite outros triângulos listrados; nenhum excluiria todos.",
-    "rubric": [
-      "Troca todo por existe um contraexemplo.",
-      "Nega a propriedade corretamente.",
-      "Distingue um contraexemplo da exclusão de todos."
+    "prompt": "A frase “todo cartão triangular é listrado” é falsa. O que dá para ter certeza?",
+    "answer": "Há pelo menos um cartão triangular sem listras",
+    "choices": [
+      {
+        "label": "Nenhum cartão triangular é listrado",
+        "feedback": "Pode haver triângulos com listras. A frase falhou porque algum não tem."
+      },
+      {
+        "label": "Há pelo menos um cartão triangular sem listras"
+      },
+      {
+        "label": "Só um cartão triangular é listrado",
+        "feedback": "Não dá para saber quantos têm listras. A frase falsa não conta os cartões."
+      },
+      {
+        "label": "Todo cartão listrado é triangular",
+        "feedback": "A frase fala dos triângulos. Ela não diz nada sobre os outros cartões listrados."
+      },
+      {
+        "label": "Metade dos cartões triangulares é listrada",
+        "feedback": "Não dá para saber quantos têm listras. Podem ser poucos ou muitos."
+      }
     ],
+    "kind": "choice",
+    "solution": "Um só cartão triangular sem listras já derruba a palavra “todo”. Os outros podem ter listras ou não. Por isso só temos certeza de que há pelo menos um sem listras.",
     "hints": [
-      "Teste um caso pequeno e registre sua estratégia.",
-      "Explique por que a ideia funciona para todos os casos permitidos."
+      "O que faz a palavra “todo” deixar de valer?",
+      "Tire as listras de um cartão só. A frase ainda é verdadeira?"
     ],
     "id": "mo.construtor.logica.advanced.1",
     "band": "construtor",
@@ -7388,18 +7560,26 @@
   },
   {
     "topic": "operacoes",
-    "prompt": "Uma divisão de um número natural por 6 deixou resto 6. Essa divisão terminou? Explique e corrija sem conhecer o dividendo.",
-    "answer": "Não. O resto ainda contém um grupo completo do tamanho do divisor. Aumente o quociente em um e transforme o resto em zero.",
-    "kind": "justification",
-    "solution": "Não. O resto ainda contém um grupo completo do tamanho do divisor. Aumente o quociente em um e transforme o resto em zero.",
-    "rubric": [
-      "Relaciona resto e divisor.",
-      "Corrige o quociente.",
-      "Confere a identidade da divisão."
+    "prompt": "A Debinha separou bolinhas em saquinhos de 6. Ela disse que o resto da divisão é 6. O que está certo?",
+    "answer": "Dá para encher mais um saquinho. O resto é 0",
+    "choices": [
+      {
+        "label": "O resto pode ser 6. A conta acabou",
+        "feedback": "Com 6 bolinhas de fora, ainda dá para encher mais um saquinho."
+      },
+      {
+        "label": "Dá para encher mais um saquinho. O resto é 0"
+      },
+      {
+        "label": "O resto certo é 5, o maior que existe",
+        "feedback": "Numa divisão por 6, 5 é mesmo o maior resto. Mas aqui ficaram 6 bolinhas de fora."
+      }
     ],
+    "kind": "choice",
+    "solution": "Se sobraram 6, ainda cabe mais um grupo de 6. Aí não sobra nada: o resto é 0. Numa divisão por 6, o resto é sempre menor que 6.",
     "hints": [
-      "Teste um caso pequeno e registre sua estratégia.",
-      "Explique por que a ideia funciona para todos os casos permitidos."
+      "Quantas bolinhas enchem um saquinho?",
+      "Olhe para o que sobrou. Dá para formar mais um grupo de 6?"
     ],
     "id": "mo.construtor.operacoes.advanced.1",
     "band": "construtor",
@@ -7410,18 +7590,26 @@
   },
   {
     "topic": "operacoes",
-    "prompt": "Uma divisão de um número natural por 3 deixou resto 3. Essa divisão terminou? Explique e corrija sem conhecer o dividendo.",
-    "answer": "Não. O resto ainda contém um grupo completo do tamanho do divisor. Aumente o quociente em um e transforme o resto em zero.",
-    "kind": "justification",
-    "solution": "Não. O resto ainda contém um grupo completo do tamanho do divisor. Aumente o quociente em um e transforme o resto em zero.",
-    "rubric": [
-      "Relaciona resto e divisor.",
-      "Corrige o quociente.",
-      "Confere a identidade da divisão."
+    "prompt": "A Debinha separou figurinhas em pacotes de 3. Ela disse que o resto da divisão é 3. O que está certo?",
+    "answer": "Dá para encher mais um pacote. O resto é 0",
+    "choices": [
+      {
+        "label": "O resto pode ser 3. A conta acabou",
+        "feedback": "Com 3 figurinhas de fora, ainda dá para encher mais um pacote."
+      },
+      {
+        "label": "Dá para encher mais um pacote. O resto é 0"
+      },
+      {
+        "label": "O resto certo é 2, o maior que existe",
+        "feedback": "Numa divisão por 3, 2 é mesmo o maior resto. Mas aqui ficaram 3 figurinhas de fora."
+      }
     ],
+    "kind": "choice",
+    "solution": "Se sobraram 3, ainda cabe mais um grupo de 3. Aí não sobra nada: o resto é 0. Numa divisão por 3, o resto é sempre menor que 3.",
     "hints": [
-      "Teste um caso pequeno e registre sua estratégia.",
-      "Explique por que a ideia funciona para todos os casos permitidos."
+      "Quantas figurinhas enchem um pacote?",
+      "Olhe para o que sobrou. Dá para formar mais um grupo de 3?"
     ],
     "id": "mo.construtor.operacoes.advanced.2",
     "band": "construtor",
@@ -7432,18 +7620,26 @@
   },
   {
     "topic": "operacoes",
-    "prompt": "Uma divisão de um número natural por 4 deixou resto 4. Essa divisão terminou? Explique e corrija sem conhecer o dividendo.",
-    "answer": "Não. O resto ainda contém um grupo completo do tamanho do divisor. Aumente o quociente em um e transforme o resto em zero.",
-    "kind": "justification",
-    "solution": "Não. O resto ainda contém um grupo completo do tamanho do divisor. Aumente o quociente em um e transforme o resto em zero.",
-    "rubric": [
-      "Relaciona resto e divisor.",
-      "Corrige o quociente.",
-      "Confere a identidade da divisão."
+    "prompt": "A Debinha separou canetas em estojos de 4. Ela disse que o resto da divisão é 4. O que está certo?",
+    "answer": "Dá para encher mais um estojo. O resto é 0",
+    "choices": [
+      {
+        "label": "O resto pode ser 4. A conta acabou",
+        "feedback": "Com 4 canetas de fora, ainda dá para encher mais um estojo."
+      },
+      {
+        "label": "Dá para encher mais um estojo. O resto é 0"
+      },
+      {
+        "label": "O resto certo é 3, o maior que existe",
+        "feedback": "Numa divisão por 4, 3 é mesmo o maior resto. Mas aqui ficaram 4 canetas de fora."
+      }
     ],
+    "kind": "choice",
+    "solution": "Se sobraram 4, ainda cabe mais um grupo de 4. Aí não sobra nada: o resto é 0. Numa divisão por 4, o resto é sempre menor que 4.",
     "hints": [
-      "Teste um caso pequeno e registre sua estratégia.",
-      "Explique por que a ideia funciona para todos os casos permitidos."
+      "Quantas canetas enchem um estojo?",
+      "Olhe para o que sobrou. Dá para formar mais um grupo de 4?"
     ],
     "id": "mo.construtor.operacoes.advanced.3",
     "band": "construtor",
@@ -7454,18 +7650,26 @@
   },
   {
     "topic": "operacoes",
-    "prompt": "Uma divisão de um número natural por 5 deixou resto 5. Essa divisão terminou? Explique e corrija sem conhecer o dividendo.",
-    "answer": "Não. O resto ainda contém um grupo completo do tamanho do divisor. Aumente o quociente em um e transforme o resto em zero.",
-    "kind": "justification",
-    "solution": "Não. O resto ainda contém um grupo completo do tamanho do divisor. Aumente o quociente em um e transforme o resto em zero.",
-    "rubric": [
-      "Relaciona resto e divisor.",
-      "Corrige o quociente.",
-      "Confere a identidade da divisão."
+    "prompt": "A Debinha separou botões em potes de 5. Ela disse que o resto da divisão é 5. O que está certo?",
+    "answer": "Dá para encher mais um pote. O resto é 0",
+    "choices": [
+      {
+        "label": "O resto pode ser 5. A conta acabou",
+        "feedback": "Com 5 botões de fora, ainda dá para encher mais um pote."
+      },
+      {
+        "label": "Dá para encher mais um pote. O resto é 0"
+      },
+      {
+        "label": "O resto certo é 4, o maior que existe",
+        "feedback": "Numa divisão por 5, 4 é mesmo o maior resto. Mas aqui ficaram 5 botões de fora."
+      }
     ],
+    "kind": "choice",
+    "solution": "Se sobraram 5, ainda cabe mais um grupo de 5. Aí não sobra nada: o resto é 0. Numa divisão por 5, o resto é sempre menor que 5.",
     "hints": [
-      "Teste um caso pequeno e registre sua estratégia.",
-      "Explique por que a ideia funciona para todos os casos permitidos."
+      "Quantos botões enchem um pote?",
+      "Olhe para o que sobrou. Dá para formar mais um grupo de 5?"
     ],
     "id": "mo.construtor.operacoes.advanced.4",
     "band": "construtor",
@@ -7628,19 +7832,24 @@
   },
   {
     "topic": "trocas-posicionais",
-    "prompt": "Ao trocar uma centena por dez dezenas durante uma subtração, o número muda de valor? Justifique.",
-    "answer": "Não. Uma centena e dez dezenas representam cem unidades; a decomposição muda, mas o total é conservado.",
-    "kind": "justification",
-    "solution": "Não. Uma centena e dez dezenas representam cem unidades; a decomposição muda, mas o total é conservado.",
-    "rubric": [
-      "Relaciona as unidades das duas ordens.",
-      "Mostra equivalência de cem unidades.",
-      "Distingue valor e forma de registrar."
+    "prompt": "Em uma conta de menos, a Debinha trocou 1 centena por 10 dezenas. O número mudou de valor?",
+    "answer": "Não. 10 dezenas valem o mesmo que 1 centena",
+    "choices": [
+      {
+        "label": "Sim. Aumentou, porque agora há mais peças",
+        "feedback": "Há mais peças, mas cada uma vale menos. Some o valor das 10 dezenas."
+      },
+      {
+        "label": "Sim. Diminuiu, porque saiu uma centena",
+        "feedback": "Saiu 1 centena, mas entraram 10 dezenas. Some o valor delas."
+      },
+      {
+        "label": "Não. 10 dezenas valem o mesmo que 1 centena"
+      }
     ],
-    "hints": [
-      "Teste um caso pequeno e registre sua estratégia.",
-      "Explique por que a ideia funciona para todos os casos permitidos."
-    ],
+    "kind": "choice",
+    "solution": "10 dezenas são 10 × 10 = 100, o mesmo que 1 centena. O número é escrito de outro jeito, mas o valor é igual.",
+    "hints": ["Quanto vale 1 dezena?", "Some 10 dezenas. Compare com 1 centena."],
     "id": "mo.construtor.trocas-posicionais.advanced.1",
     "band": "construtor",
     "difficulty": "advanced",
@@ -7802,19 +8011,16 @@
   },
   {
     "topic": "multiplicar-decompor",
-    "prompt": "Explique por que 26×14 pode ser calculado como 26×10+26×4. Use grupos ou um desenho.",
-    "answer": "Os catorze grupos se separam em dez e quatro, sem faltar nem repetir grupo. A distributividade conserva o total: 260+104=364.",
-    "kind": "justification",
-    "solution": "Os catorze grupos se separam em dez e quatro, sem faltar nem repetir grupo. A distributividade conserva o total: 260+104=364.",
-    "rubric": [
-      "Decompõe catorze em dez e quatro.",
-      "Evita repetição ou omissão.",
-      "Relaciona a representação à conta."
-    ],
+    "prompt": "Para calcular 26 × 14, separe o 14 em 10 e 4. Faça 26 × 10 e 26 × 4. Depois junte. Quanto dá?",
+    "answer": "364",
+    "value": 364,
+    "kind": "numeric",
+    "solution": "26 × 10 = 260 e 26 × 4 = 104. Juntando as duas partes, 260 + 104 = 364. Os 14 grupos de 26 foram separados em 10 grupos e 4 grupos, sem faltar nenhum.",
     "hints": [
-      "Teste um caso pequeno e registre sua estratégia.",
-      "Explique por que a ideia funciona para todos os casos permitidos."
+      "Faça primeiro 26 × 10.",
+      "Agora faça 26 × 4: são 4 grupos de 26. Junte com a primeira parte."
     ],
+    "unit": null,
     "id": "mo.construtor.multiplicar-decompor.advanced.1",
     "band": "construtor",
     "difficulty": "advanced",
@@ -8168,16 +8374,35 @@
   },
   {
     "topic": "calendario",
-    "prompt": "Hoje é segunda-feira. Daqui a 14 dias, quantos dias terão passado depois da última segunda-feira?",
-    "answer": "0",
-    "value": 0.0,
-    "kind": "numeric",
-    "solution": "14 dias são 2 semanas completas. O dia da semana é novamente segunda-feira.",
-    "hints": [
-      "Represente as quantidades e identifique a pergunta.",
-      "Procure a relação que permanece ou organize os casos."
+    "prompt": "Hoje é segunda-feira. Que dia da semana será daqui a 16 dias?",
+    "answer": "Quarta-feira",
+    "choices": [
+      {
+        "label": "Segunda-feira",
+        "feedback": "Segunda-feira é daqui a 14 dias: 2 semanas inteiras. A pergunta é daqui a 16."
+      },
+      {
+        "label": "Terça-feira",
+        "feedback": "Terça-feira é daqui a 15 dias. Hoje não conta: amanhã é o dia 1."
+      },
+      {
+        "label": "Quarta-feira"
+      },
+      {
+        "label": "Quinta-feira",
+        "feedback": "Quinta-feira é daqui a 17 dias. Você passou 1 dia."
+      },
+      {
+        "label": "Sexta-feira",
+        "feedback": "Sexta-feira é daqui a 18 dias. A pergunta é daqui a 16."
+      }
     ],
-    "unit": null,
+    "kind": "choice",
+    "solution": "16 dias são 2 semanas inteiras e mais 2 dias. Depois das 2 semanas é segunda-feira de novo. Mais 2 dias: quarta-feira.",
+    "hints": [
+      "A cada 7 dias volta a ser segunda-feira. Separe as semanas inteiras e veja quantos dias sobram.",
+      "Ande só os dias que sobraram, começando depois da segunda-feira."
+    ],
     "id": "mo.construtor.calendario.basic.1",
     "band": "construtor",
     "difficulty": "basic",
@@ -8187,16 +8412,35 @@
   },
   {
     "topic": "calendario",
-    "prompt": "Hoje é segunda-feira. Daqui a 21 dias, quantos dias terão passado depois da última segunda-feira?",
-    "answer": "0",
-    "value": 0.0,
-    "kind": "numeric",
-    "solution": "21 dias são 3 semanas completas. O dia da semana é novamente segunda-feira.",
-    "hints": [
-      "Represente as quantidades e identifique a pergunta.",
-      "Procure a relação que permanece ou organize os casos."
+    "prompt": "Hoje é segunda-feira. Que dia da semana será daqui a 18 dias?",
+    "answer": "Sexta-feira",
+    "choices": [
+      {
+        "label": "Segunda-feira",
+        "feedback": "Segunda-feira é daqui a 14 dias: 2 semanas inteiras. A pergunta é daqui a 18."
+      },
+      {
+        "label": "Quarta-feira",
+        "feedback": "Quarta-feira é daqui a 16 dias. A pergunta é daqui a 18."
+      },
+      {
+        "label": "Quinta-feira",
+        "feedback": "Quinta-feira é daqui a 17 dias. Hoje não conta: amanhã é o dia 1."
+      },
+      {
+        "label": "Sexta-feira"
+      },
+      {
+        "label": "Sábado",
+        "feedback": "Sábado é daqui a 19 dias. Você passou 1 dia."
+      }
     ],
-    "unit": null,
+    "kind": "choice",
+    "solution": "18 dias são 2 semanas inteiras e mais 4 dias. Depois das 2 semanas é segunda-feira de novo. Mais 4 dias: sexta-feira.",
+    "hints": [
+      "A cada 7 dias volta a ser segunda-feira. Separe as semanas inteiras e veja quantos dias sobram.",
+      "Ande só os dias que sobraram, começando depois da segunda-feira."
+    ],
     "id": "mo.construtor.calendario.basic.2",
     "band": "construtor",
     "difficulty": "basic",
@@ -8206,16 +8450,35 @@
   },
   {
     "topic": "calendario",
-    "prompt": "Hoje é segunda-feira. Daqui a 28 dias, quantos dias terão passado depois da última segunda-feira?",
-    "answer": "0",
-    "value": 0.0,
-    "kind": "numeric",
-    "solution": "28 dias são 4 semanas completas. O dia da semana é novamente segunda-feira.",
-    "hints": [
-      "Represente as quantidades e identifique a pergunta.",
-      "Procure a relação que permanece ou organize os casos."
+    "prompt": "Hoje é segunda-feira. Que dia da semana será daqui a 24 dias?",
+    "answer": "Quinta-feira",
+    "choices": [
+      {
+        "label": "Segunda-feira",
+        "feedback": "Segunda-feira é daqui a 21 dias: 3 semanas inteiras. A pergunta é daqui a 24."
+      },
+      {
+        "label": "Terça-feira",
+        "feedback": "Terça-feira é daqui a 22 dias. A pergunta é daqui a 24."
+      },
+      {
+        "label": "Quarta-feira",
+        "feedback": "Quarta-feira é daqui a 23 dias. Hoje não conta: amanhã é o dia 1."
+      },
+      {
+        "label": "Quinta-feira"
+      },
+      {
+        "label": "Sexta-feira",
+        "feedback": "Sexta-feira é daqui a 25 dias. Você passou 1 dia."
+      }
     ],
-    "unit": null,
+    "kind": "choice",
+    "solution": "24 dias são 3 semanas inteiras e mais 3 dias. Depois das 3 semanas é segunda-feira de novo. Mais 3 dias: quinta-feira.",
+    "hints": [
+      "A cada 7 dias volta a ser segunda-feira. Separe as semanas inteiras e veja quantos dias sobram.",
+      "Ande só os dias que sobraram, começando depois da segunda-feira."
+    ],
     "id": "mo.construtor.calendario.basic.3",
     "band": "construtor",
     "difficulty": "basic",
@@ -8225,16 +8488,35 @@
   },
   {
     "topic": "calendario",
-    "prompt": "Hoje é segunda-feira. Daqui a 35 dias, quantos dias terão passado depois da última segunda-feira?",
-    "answer": "0",
-    "value": 0.0,
-    "kind": "numeric",
-    "solution": "35 dias são 5 semanas completas. O dia da semana é novamente segunda-feira.",
-    "hints": [
-      "Represente as quantidades e identifique a pergunta.",
-      "Procure a relação que permanece ou organize os casos."
+    "prompt": "Hoje é segunda-feira. Que dia da semana será daqui a 34 dias?",
+    "answer": "Domingo",
+    "choices": [
+      {
+        "label": "Segunda-feira",
+        "feedback": "Segunda-feira é daqui a 28 dias: 4 semanas inteiras. A pergunta é daqui a 34."
+      },
+      {
+        "label": "Quinta-feira",
+        "feedback": "Quinta-feira é daqui a 31 dias. A pergunta é daqui a 34."
+      },
+      {
+        "label": "Sexta-feira",
+        "feedback": "Sexta-feira é daqui a 32 dias. A pergunta é daqui a 34."
+      },
+      {
+        "label": "Sábado",
+        "feedback": "Sábado é daqui a 33 dias. Hoje não conta: amanhã é o dia 1."
+      },
+      {
+        "label": "Domingo"
+      }
     ],
-    "unit": null,
+    "kind": "choice",
+    "solution": "34 dias são 4 semanas inteiras e mais 6 dias. Depois das 4 semanas é segunda-feira de novo. Mais 6 dias: domingo.",
+    "hints": [
+      "A cada 7 dias volta a ser segunda-feira. Separe as semanas inteiras e veja quantos dias sobram.",
+      "Ande só os dias que sobraram, começando depois da segunda-feira."
+    ],
     "id": "mo.construtor.calendario.basic.4",
     "band": "construtor",
     "difficulty": "basic",
@@ -8320,19 +8602,16 @@
   },
   {
     "topic": "calendario",
-    "prompt": "De 28 de abril a 3 de maio passaram cinco dias, mas alguém contou seis datas. Como as duas contagens podem ser explicadas?",
-    "answer": "Há cinco intervalos de um dia. Contando ambas as datas extremas, aparecem seis datas. A duração não conta a partida como um dia já transcorrido.",
-    "kind": "justification",
-    "solution": "Há cinco intervalos de um dia. Contando ambas as datas extremas, aparecem seis datas. A duração não conta a partida como um dia já transcorrido.",
-    "rubric": [
-      "Lista ou representa as datas.",
-      "Distingue intervalos de pontos.",
-      "Responde à duração solicitada."
-    ],
+    "prompt": "Uma viagem começou em 28 de abril e terminou em 3 de maio. Abril tem 30 dias. Quantos dias se passaram do primeiro ao último?",
+    "answer": "5",
+    "value": 5,
+    "kind": "numeric",
+    "solution": "De 28 a 30 de abril são 2 saltos. De 30 de abril a 1 de maio é mais 1. Até 3 de maio são mais 2. Ao todo, 5 dias. As datas são 6, porque a primeira também aparece.",
     "hints": [
-      "Teste um caso pequeno e registre sua estratégia.",
-      "Explique por que a ideia funciona para todos os casos permitidos."
+      "Escreva as datas em ordem: 28, 29, 30, 1, 2, 3.",
+      "Conte os saltos de uma data para a outra. O dia da saída ainda não é um dia que passou."
     ],
+    "unit": null,
     "id": "mo.construtor.calendario.advanced.1",
     "band": "construtor",
     "difficulty": "advanced",
@@ -8611,18 +8890,26 @@
   },
   {
     "topic": "poligonos",
-    "prompt": "Um hexágono tem soma dos ângulos internos igual a 720°. Isso garante que cada ângulo mede 120°? Explique.",
-    "answer": "Não. A soma não garante igualdade dos ângulos. É preciso saber que todos são iguais; hexágonos convexos irregulares podem ter ângulos diferentes com a mesma soma.",
-    "kind": "justification",
-    "solution": "Não. A soma não garante igualdade dos ângulos. É preciso saber que todos são iguais; hexágonos convexos irregulares podem ter ângulos diferentes com a mesma soma.",
-    "rubric": [
-      "Distingue soma e igualdade.",
-      "Indica a condição adicional.",
-      "Apresenta ou descreve um contraexemplo admissível."
+    "prompt": "A Debinha diz: “Todo quadrado é um retângulo.” O Dedé diz: “Todo retângulo é um quadrado.” Quem está certo?",
+    "answer": "Só a Debinha",
+    "choices": [
+      {
+        "label": "Só a Debinha"
+      },
+      {
+        "label": "Só o Dedé",
+        "feedback": "Mude a largura da figura. Ela continua com 4 cantos retos, mas os lados ficam diferentes."
+      },
+      {
+        "label": "Os dois",
+        "feedback": "Procure um retângulo com lados de tamanhos diferentes. Ele é um quadrado?"
+      }
     ],
+    "kind": "choice",
+    "solution": "Retângulo é a figura de 4 lados com 4 cantos retos. O quadrado tem isso, e ainda tem os 4 lados iguais. Então todo quadrado é retângulo, mas um retângulo comprido não é quadrado.",
     "hints": [
-      "Teste um caso pequeno e registre sua estratégia.",
-      "Explique por que a ideia funciona para todos os casos permitidos."
+      "Um retângulo tem 4 lados e 4 cantos retos. O quadrado também tem?",
+      "Mude a largura. Basta um retângulo que não seja quadrado para derrubar uma das frases."
     ],
     "id": "mo.construtor.poligonos.advanced.1",
     "band": "construtor",

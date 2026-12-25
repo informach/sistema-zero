@@ -111,7 +111,7 @@
           },
           {
             "key": "resposta.balancas-3-10",
-            "statement": "Registrar uma explicação própria e comparar com os critérios de revisão.",
+            "statement": "Registrar a resposta e observar a devolutiva para revisar a estratégia.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -699,31 +699,46 @@
               },
               {
                 "key": "balancas-3-10",
-                "title": "10. Conte como pensou",
+                "title": "10. Escolha e confira",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Explique por que tirar uma bala de cada pacote mantém a balança equilibrada.",
+                    "prompt": "Os dois pacotes têm balas iguais e pesam o mesmo. O Dedé tira 1 bala de cada pacote. Por que a balança continua equilibrada?",
                     "hints": [
-                      "Comece dizendo qual ideia você usou.",
-                      "Mostre um exemplo ou uma conta que ajude a entender.",
-                      "Termine respondendo à pergunta."
+                      "Compare o que saiu de um lado com o que saiu do outro.",
+                      "O que aconteceria se a bala saísse de um pacote só?"
                     ],
-                    "kind": "justification",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Escreva sua explicação. Se quiser, fale e um adulto escreve para você.",
-                      "maxLength": 800
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Porque saiu o mesmo peso dos dois lados"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Porque uma bala é leve demais para a balança"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Porque a balança só mexe quando um prato fica vazio"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Porque um pacote ficou com mais balas"
+                        }
+                      ]
                     },
                     "solution": {
-                      "sampleResponse": "Os dois pacotes pesavam o mesmo. Se tiro uma bala de cada um, tiro o mesmo peso dos dois lados. O que era igual continua igual, então a balança fica equilibrada. Só desequilibraria se eu tirasse de um lado só.",
-                      "rubric": [
-                        "Usa bem a ideia da missão: fazer o mesmo nos dois lados.",
-                        "Mostra um exemplo ou uma conta.",
-                        "Termina respondendo à pergunta."
-                      ],
-                      "explanation": "Uma boa explicação diz qual ideia você usou, mostra um exemplo ou uma conta e termina respondendo à pergunta."
+                      "answerId": "opcao-1",
+                      "feedbackByChoiceId": {
+                        "opcao-2": "Uma bala também tem peso. Se sair só de um lado, os pacotes ficam diferentes.",
+                        "opcao-3": "A balança mexe sempre que um lado fica mais pesado. Nenhum prato precisa ficar vazio.",
+                        "opcao-4": "Saiu 1 bala de cada pacote. Os dois ficaram com a mesma quantidade."
+                      },
+                      "explanation": "Os pacotes pesavam o mesmo. Saiu uma bala igual de cada lado, então saiu o mesmo peso. O que era igual continua igual, e a balança fica equilibrada."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -1297,31 +1312,46 @@
               },
               {
                 "key": "balancas-3-10",
-                "title": "10. Conte como pensou",
+                "title": "10. Escolha e confira",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Explique por que tirar uma bala de cada pacote mantém a balança equilibrada.",
+                    "prompt": "Os dois pacotes têm balas iguais e pesam o mesmo. O Dedé tira 1 bala de cada pacote. Por que a balança continua equilibrada?",
                     "hints": [
-                      "Comece dizendo qual ideia você usou.",
-                      "Mostre um exemplo ou uma conta que ajude a entender.",
-                      "Termine respondendo à pergunta."
+                      "Compare o que saiu de um lado com o que saiu do outro.",
+                      "O que aconteceria se a bala saísse de um pacote só?"
                     ],
-                    "kind": "justification",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Escreva sua explicação. Se quiser, fale e um adulto escreve para você.",
-                      "maxLength": 800
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Porque saiu o mesmo peso dos dois lados"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Porque uma bala é leve demais para a balança"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Porque a balança só mexe quando um prato fica vazio"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Porque um pacote ficou com mais balas"
+                        }
+                      ]
                     },
                     "solution": {
-                      "sampleResponse": "Os dois pacotes pesavam o mesmo. Se tiro uma bala de cada um, tiro o mesmo peso dos dois lados. O que era igual continua igual, então a balança fica equilibrada. Só desequilibraria se eu tirasse de um lado só.",
-                      "rubric": [
-                        "Usa bem a ideia da missão: fazer o mesmo nos dois lados.",
-                        "Mostra um exemplo ou uma conta.",
-                        "Termina respondendo à pergunta."
-                      ],
-                      "explanation": "Uma boa explicação diz qual ideia você usou, mostra um exemplo ou uma conta e termina respondendo à pergunta."
+                      "answerId": "opcao-1",
+                      "feedbackByChoiceId": {
+                        "opcao-2": "Uma bala também tem peso. Se sair só de um lado, os pacotes ficam diferentes.",
+                        "opcao-3": "A balança mexe sempre que um lado fica mais pesado. Nenhum prato precisa ficar vazio.",
+                        "opcao-4": "Saiu 1 bala de cada pacote. Os dois ficaram com a mesma quantidade."
+                      },
+                      "explanation": "Os pacotes pesavam o mesmo. Saiu uma bala igual de cada lado, então saiu o mesmo peso. O que era igual continua igual, e a balança fica equilibrada."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -2004,37 +2034,40 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na missão “Cobrir sem deixar buracos”, você resolveu uma atividade. Coloque em ordem os passos para conferir a resposta.",
+                    "prompt": "Uma mesa tem 60 centímetros de comprimento e 40 de largura. Cada azulejo é um quadrado de 20 centímetros de lado. Coloque em ordem os passos para saber quantos azulejos cobrem a mesa.",
                     "hints": [
-                      "O que precisa vir primeiro, antes de fazer qualquer conta?",
-                      "A conferência termina olhando a resposta de novo.",
-                      "A ordem completa é: ler de novo a pergunta, depois olhar o desenho ou a conta que fiz, depois fazer a conta de novo, com calma, depois ver se a resposta combina com a história."
+                      "Quantos azulejos cabem em cada lado da mesa?",
+                      "A multiplicação usa os dois números: o do comprimento e o da largura."
                     ],
                     "kind": "ordering",
                     "config": {
                       "steps": [
                         {
-                          "id": "solve",
-                          "label": "Fazer a conta de novo, com calma"
+                          "id": "passo-1",
+                          "label": "Multiplicar: 3 × 2 = 6 azulejos"
                         },
                         {
-                          "id": "verify",
-                          "label": "Ver se a resposta combina com a história"
+                          "id": "passo-2",
+                          "label": "Ver quantos cabem na largura: 40 ÷ 20 = 2"
                         },
                         {
-                          "id": "understand",
-                          "label": "Ler de novo a pergunta"
+                          "id": "passo-3",
+                          "label": "Conferir: 2 fileiras de 3 cobrem a mesa toda"
                         },
                         {
-                          "id": "represent",
-                          "label": "Olhar o desenho ou a conta que fiz"
+                          "id": "passo-4",
+                          "label": "Ver quantos cabem no comprimento: 60 ÷ 20 = 3"
                         }
                       ]
                     },
                     "solution": {
-                      "mode": "exact",
-                      "order": ["understand", "represent", "solve", "verify"],
-                      "explanation": "Conferir é voltar à pergunta, refazer o caminho e ver se a resposta combina com o que foi pedido."
+                      "mode": "precedence",
+                      "constraints": [
+                        ["passo-4", "passo-1"],
+                        ["passo-2", "passo-1"],
+                        ["passo-1", "passo-3"]
+                      ],
+                      "explanation": "Cabem 3 azulejos no comprimento e 2 na largura. Essas duas contas podem trocar de lugar. Depois, 3 × 2 = 6 azulejos cobrem a mesa."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -2575,37 +2608,40 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na missão “Cobrir sem deixar buracos”, você resolveu uma atividade. Coloque em ordem os passos para conferir a resposta.",
+                    "prompt": "Uma mesa tem 60 centímetros de comprimento e 40 de largura. Cada azulejo é um quadrado de 20 centímetros de lado. Coloque em ordem os passos para saber quantos azulejos cobrem a mesa.",
                     "hints": [
-                      "O que precisa vir primeiro, antes de fazer qualquer conta?",
-                      "A conferência termina olhando a resposta de novo.",
-                      "A ordem completa é: ler de novo a pergunta, depois olhar o desenho ou a conta que fiz, depois fazer a conta de novo, com calma, depois ver se a resposta combina com a história."
+                      "Quantos azulejos cabem em cada lado da mesa?",
+                      "A multiplicação usa os dois números: o do comprimento e o da largura."
                     ],
                     "kind": "ordering",
                     "config": {
                       "steps": [
                         {
-                          "id": "solve",
-                          "label": "Fazer a conta de novo, com calma"
+                          "id": "passo-1",
+                          "label": "Multiplicar: 3 × 2 = 6 azulejos"
                         },
                         {
-                          "id": "verify",
-                          "label": "Ver se a resposta combina com a história"
+                          "id": "passo-2",
+                          "label": "Ver quantos cabem na largura: 40 ÷ 20 = 2"
                         },
                         {
-                          "id": "understand",
-                          "label": "Ler de novo a pergunta"
+                          "id": "passo-3",
+                          "label": "Conferir: 2 fileiras de 3 cobrem a mesa toda"
                         },
                         {
-                          "id": "represent",
-                          "label": "Olhar o desenho ou a conta que fiz"
+                          "id": "passo-4",
+                          "label": "Ver quantos cabem no comprimento: 60 ÷ 20 = 3"
                         }
                       ]
                     },
                     "solution": {
-                      "mode": "exact",
-                      "order": ["understand", "represent", "solve", "verify"],
-                      "explanation": "Conferir é voltar à pergunta, refazer o caminho e ver se a resposta combina com o que foi pedido."
+                      "mode": "precedence",
+                      "constraints": [
+                        ["passo-4", "passo-1"],
+                        ["passo-2", "passo-1"],
+                        ["passo-1", "passo-3"]
+                      ],
+                      "explanation": "Cabem 3 azulejos no comprimento e 2 na largura. Essas duas contas podem trocar de lugar. Depois, 3 × 2 = 6 azulejos cobrem a mesa."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -3233,36 +3269,35 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma peça em L de 4 quadradinhos é virada como num espelho. A peça virada e a original:",
+                    "prompt": "A peça L foi virada, como num espelho. Só girando, sem virar de novo, ela encaixa em cima da original?",
                     "hints": [
-                      "Leia de novo: o que a pergunta quer saber?",
-                      "Lembre o que a missão explicou. Girar ou virar uma peça não muda a peça: ela continua com os mesmos quadradinhos e o mesmo contorno.",
-                      "Veja como se resolve. Se a peça pode ser levantada e virada, é a mesma peça. Mas virar é diferente de girar: no papel, sem levantar, um L espelhado não se obtém só com giros."
+                      "Olhe para que lado aponta o pé do L.",
+                      "Gire a peça virada um quarto de volta de cada vez. Em algum giro ela fica igual à original?"
                     ],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
-                          "id": "opcao-c39ecd5df9bb3c4ce8d5f4f6",
-                          "label": "Encaixam uma sobre a outra só girando"
+                          "id": "opcao-1",
+                          "label": "Sim, com um giro de meia volta"
                         },
                         {
-                          "id": "opcao-23542750d99d250952dcd961",
-                          "label": "São peças diferentes, porque uma foi virada"
+                          "id": "opcao-2",
+                          "label": "Sim, com um giro de um quarto"
                         },
                         {
-                          "id": "opcao-38cc31799699f47cbdf120fb",
-                          "label": "São a mesma peça, mas só girando não encaixam"
+                          "id": "opcao-3",
+                          "label": "Não, é preciso virar a peça outra vez"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-38cc31799699f47cbdf120fb",
+                      "answerId": "opcao-3",
                       "feedbackByChoiceId": {
-                        "opcao-c39ecd5df9bb3c4ce8d5f4f6": "Girar no papel não transforma um L no seu espelho; é preciso levantar e virar a peça. Se a peça pode ser levantada e virada, é a mesma peça. Mas virar é diferente de girar: no papel, sem levantar, um L espelhado não se obtém só com giros.",
-                        "opcao-23542750d99d250952dcd961": "Se a peça pode ser levantada e virada, é a mesma. Se a peça pode ser levantada e virada, é a mesma peça. Mas virar é diferente de girar: no papel, sem levantar, um L espelhado não se obtém só com giros."
+                        "opcao-1": "Com meia volta, o pé do L vai parar em cima. Na original, ele fica embaixo.",
+                        "opcao-2": "Com um quarto de volta, o L fica deitado. A original está em pé."
                       },
-                      "explanation": "Se a peça pode ser levantada e virada, é a mesma peça. Mas virar é diferente de girar: no papel, sem levantar, um L espelhado não se obtém só com giros."
+                      "explanation": "O espelho trocou o lado do pé do L. Girar não destroca. Nenhum dos quatro giros encaixa na original: é preciso virar a peça outra vez."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -3351,37 +3386,32 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na missão “Mover sem mudar”, coloque em ordem os passos para resolver uma atividade de dois jeitos e comparar.",
+                    "prompt": "O Dedé girou uma peça um quarto de volta para a direita. Depois virou a peça num espelho. Coloque em ordem os passos para ela voltar ao começo.",
                     "hints": [
-                      "O que precisa vir primeiro, antes de fazer qualquer conta?",
-                      "A escolha vem só depois de comparar.",
-                      "A ordem completa é: pensar em dois jeitos de resolver, depois resolver dos dois jeitos, depois comparar as duas respostas, depois escolher a resposta e explicar por quê."
+                      "Qual foi a última coisa que o Dedé fez?",
+                      "Para calçar, primeiro a meia e depois o tênis. Para descalçar, o tênis sai antes. Aqui é igual."
                     ],
                     "kind": "ordering",
                     "config": {
                       "steps": [
                         {
-                          "id": "verify",
-                          "label": "Escolher a resposta e explicar por quê"
+                          "id": "passo-1",
+                          "label": "Girar um quarto de volta para a esquerda"
                         },
                         {
-                          "id": "understand",
-                          "label": "Pensar em dois jeitos de resolver"
+                          "id": "passo-2",
+                          "label": "Conferir: ela está igual à do começo"
                         },
                         {
-                          "id": "represent",
-                          "label": "Resolver dos dois jeitos"
-                        },
-                        {
-                          "id": "solve",
-                          "label": "Comparar as duas respostas"
+                          "id": "passo-3",
+                          "label": "Virar a peça no mesmo espelho"
                         }
                       ]
                     },
                     "solution": {
                       "mode": "exact",
-                      "order": ["understand", "represent", "solve", "verify"],
-                      "explanation": "Resolver de dois jeitos e comparar ajuda a ter certeza da resposta."
+                      "order": ["passo-3", "passo-1", "passo-2"],
+                      "explanation": "Para desfazer, comece pela última coisa que foi feita. Primeiro o espelho, depois o giro para o outro lado. Se girar antes, a peça termina em outra posição."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -3813,36 +3843,35 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma peça em L de 4 quadradinhos é virada como num espelho. A peça virada e a original:",
+                    "prompt": "A peça L foi virada, como num espelho. Só girando, sem virar de novo, ela encaixa em cima da original?",
                     "hints": [
-                      "Leia de novo: o que a pergunta quer saber?",
-                      "Lembre o que a missão explicou. Girar ou virar uma peça não muda a peça: ela continua com os mesmos quadradinhos e o mesmo contorno.",
-                      "Veja como se resolve. Se a peça pode ser levantada e virada, é a mesma peça. Mas virar é diferente de girar: no papel, sem levantar, um L espelhado não se obtém só com giros."
+                      "Olhe para que lado aponta o pé do L.",
+                      "Gire a peça virada um quarto de volta de cada vez. Em algum giro ela fica igual à original?"
                     ],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
-                          "id": "opcao-c39ecd5df9bb3c4ce8d5f4f6",
-                          "label": "Encaixam uma sobre a outra só girando"
+                          "id": "opcao-1",
+                          "label": "Sim, com um giro de meia volta"
                         },
                         {
-                          "id": "opcao-23542750d99d250952dcd961",
-                          "label": "São peças diferentes, porque uma foi virada"
+                          "id": "opcao-2",
+                          "label": "Sim, com um giro de um quarto"
                         },
                         {
-                          "id": "opcao-38cc31799699f47cbdf120fb",
-                          "label": "São a mesma peça, mas só girando não encaixam"
+                          "id": "opcao-3",
+                          "label": "Não, é preciso virar a peça outra vez"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-38cc31799699f47cbdf120fb",
+                      "answerId": "opcao-3",
                       "feedbackByChoiceId": {
-                        "opcao-c39ecd5df9bb3c4ce8d5f4f6": "Girar no papel não transforma um L no seu espelho; é preciso levantar e virar a peça. Se a peça pode ser levantada e virada, é a mesma peça. Mas virar é diferente de girar: no papel, sem levantar, um L espelhado não se obtém só com giros.",
-                        "opcao-23542750d99d250952dcd961": "Se a peça pode ser levantada e virada, é a mesma. Se a peça pode ser levantada e virada, é a mesma peça. Mas virar é diferente de girar: no papel, sem levantar, um L espelhado não se obtém só com giros."
+                        "opcao-1": "Com meia volta, o pé do L vai parar em cima. Na original, ele fica embaixo.",
+                        "opcao-2": "Com um quarto de volta, o L fica deitado. A original está em pé."
                       },
-                      "explanation": "Se a peça pode ser levantada e virada, é a mesma peça. Mas virar é diferente de girar: no papel, sem levantar, um L espelhado não se obtém só com giros."
+                      "explanation": "O espelho trocou o lado do pé do L. Girar não destroca. Nenhum dos quatro giros encaixa na original: é preciso virar a peça outra vez."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -3931,37 +3960,32 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na missão “Mover sem mudar”, coloque em ordem os passos para resolver uma atividade de dois jeitos e comparar.",
+                    "prompt": "O Dedé girou uma peça um quarto de volta para a direita. Depois virou a peça num espelho. Coloque em ordem os passos para ela voltar ao começo.",
                     "hints": [
-                      "O que precisa vir primeiro, antes de fazer qualquer conta?",
-                      "A escolha vem só depois de comparar.",
-                      "A ordem completa é: pensar em dois jeitos de resolver, depois resolver dos dois jeitos, depois comparar as duas respostas, depois escolher a resposta e explicar por quê."
+                      "Qual foi a última coisa que o Dedé fez?",
+                      "Para calçar, primeiro a meia e depois o tênis. Para descalçar, o tênis sai antes. Aqui é igual."
                     ],
                     "kind": "ordering",
                     "config": {
                       "steps": [
                         {
-                          "id": "verify",
-                          "label": "Escolher a resposta e explicar por quê"
+                          "id": "passo-1",
+                          "label": "Girar um quarto de volta para a esquerda"
                         },
                         {
-                          "id": "understand",
-                          "label": "Pensar em dois jeitos de resolver"
+                          "id": "passo-2",
+                          "label": "Conferir: ela está igual à do começo"
                         },
                         {
-                          "id": "represent",
-                          "label": "Resolver dos dois jeitos"
-                        },
-                        {
-                          "id": "solve",
-                          "label": "Comparar as duas respostas"
+                          "id": "passo-3",
+                          "label": "Virar a peça no mesmo espelho"
                         }
                       ]
                     },
                     "solution": {
                       "mode": "exact",
-                      "order": ["understand", "represent", "solve", "verify"],
-                      "explanation": "Resolver de dois jeitos e comparar ajuda a ter certeza da resposta."
+                      "order": ["passo-3", "passo-1", "passo-2"],
+                      "explanation": "Para desfazer, comece pela última coisa que foi feita. Primeiro o espelho, depois o giro para o outro lado. Se girar antes, a peça termina em outra posição."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -4185,7 +4209,7 @@
           },
           {
             "key": "resposta.contagem-inicial-5-10",
-            "statement": "Registrar uma explicação própria e comparar com os critérios de revisão.",
+            "statement": "Registrar a resposta e observar a devolutiva para revisar a estratégia.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -4692,37 +4716,36 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na missão “Contar para decidir”, coloque em ordem os passos para resolver uma atividade de dois jeitos e comparar.",
+                    "prompt": "Em uma turma de 20 alunos, 12 jogam futebol, 9 jogam vôlei e 4 jogam os dois. Coloque em ordem os passos para saber quantos não jogam nenhum.",
                     "hints": [
-                      "O que precisa vir primeiro, antes de fazer qualquer conta?",
-                      "A escolha vem só depois de comparar.",
-                      "A ordem completa é: pensar em dois jeitos de resolver, depois resolver dos dois jeitos, depois comparar as duas respostas, depois escolher a resposta e explicar por quê."
+                      "Quem joga os dois foi contado duas vezes.",
+                      "Comece por quem joga os dois. Depois ache quem joga só um esporte."
                     ],
                     "kind": "ordering",
                     "config": {
                       "steps": [
                         {
-                          "id": "verify",
-                          "label": "Escolher a resposta e explicar por quê"
+                          "id": "passo-1",
+                          "label": "Somar todos os que jogam: 8 + 5 + 4 = 17"
                         },
                         {
-                          "id": "understand",
-                          "label": "Pensar em dois jeitos de resolver"
+                          "id": "passo-2",
+                          "label": "Separar os 4 que jogam os dois"
                         },
                         {
-                          "id": "represent",
-                          "label": "Resolver dos dois jeitos"
+                          "id": "passo-3",
+                          "label": "Tirar da turma: 20 − 17 = 3"
                         },
                         {
-                          "id": "solve",
-                          "label": "Comparar as duas respostas"
+                          "id": "passo-4",
+                          "label": "Achar quem joga um só: 12 − 4 = 8 e 9 − 4 = 5"
                         }
                       ]
                     },
                     "solution": {
                       "mode": "exact",
-                      "order": ["understand", "represent", "solve", "verify"],
-                      "explanation": "Resolver de dois jeitos e comparar ajuda a ter certeza da resposta."
+                      "order": ["passo-2", "passo-4", "passo-1", "passo-3"],
+                      "explanation": "Os 4 que jogam os dois aparecem no 12 e no 9. Separando esses 4, ficam 8 só no futebol e 5 só no vôlei. São 17 que jogam, e 20 − 17 = 3 não jogam nenhum."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -4746,31 +4769,36 @@
               },
               {
                 "key": "contagem-inicial-5-10",
-                "title": "10. Conte como pensou",
+                "title": "10. Encontre o valor",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Explique como você tem certeza de que contou todas as duplas possíveis entre 4 amigos.",
+                    "prompt": "Quantas duplas diferentes dá para formar com 4 amigos?",
                     "hints": [
-                      "Comece dizendo qual ideia você usou.",
-                      "Mostre um exemplo ou uma conta que ajude a entender.",
-                      "Termine respondendo à pergunta."
+                      "Comece pelo amigo A. Com quem ele pode fazer dupla?",
+                      "Depois passe para o B, sem repetir a dupla que ele já fez com o A."
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Escreva sua explicação. Se quiser, fale e um adulto escreve para você.",
-                      "maxLength": 800
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "Chamo os amigos de A, B, C e D. A faz dupla com B, C e D. B já foi com A, então sobram C e D. C já foi com A e B, sobra D. D já foi com todos. São 3 + 2 + 1 = 6 duplas e nenhuma repetida, porque cada vez eu só combino com quem ainda não apareceu.",
-                      "rubric": [
-                        "Usa bem a ideia da missão: a organização da contagem.",
-                        "Mostra um exemplo ou uma conta.",
-                        "Termina respondendo à pergunta."
+                      "value": 6,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 4,
+                          "feedback": "4 é o número de amigos. Cada amigo pode fazer dupla com os outros 3."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "12 conta cada dupla duas vezes: AB e BA são a mesma dupla."
+                        }
                       ],
-                      "explanation": "Uma boa explicação diz qual ideia você usou, mostra um exemplo ou uma conta e termina respondendo à pergunta."
+                      "explanation": "A faz dupla com B, C e D: são 3. B já foi com A, então faltam C e D: mais 2. Falta C com D: mais 1. São 3 + 2 + 1 = 6 duplas."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -5263,37 +5291,36 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na missão “Contar para decidir”, coloque em ordem os passos para resolver uma atividade de dois jeitos e comparar.",
+                    "prompt": "Em uma turma de 20 alunos, 12 jogam futebol, 9 jogam vôlei e 4 jogam os dois. Coloque em ordem os passos para saber quantos não jogam nenhum.",
                     "hints": [
-                      "O que precisa vir primeiro, antes de fazer qualquer conta?",
-                      "A escolha vem só depois de comparar.",
-                      "A ordem completa é: pensar em dois jeitos de resolver, depois resolver dos dois jeitos, depois comparar as duas respostas, depois escolher a resposta e explicar por quê."
+                      "Quem joga os dois foi contado duas vezes.",
+                      "Comece por quem joga os dois. Depois ache quem joga só um esporte."
                     ],
                     "kind": "ordering",
                     "config": {
                       "steps": [
                         {
-                          "id": "verify",
-                          "label": "Escolher a resposta e explicar por quê"
+                          "id": "passo-1",
+                          "label": "Somar todos os que jogam: 8 + 5 + 4 = 17"
                         },
                         {
-                          "id": "understand",
-                          "label": "Pensar em dois jeitos de resolver"
+                          "id": "passo-2",
+                          "label": "Separar os 4 que jogam os dois"
                         },
                         {
-                          "id": "represent",
-                          "label": "Resolver dos dois jeitos"
+                          "id": "passo-3",
+                          "label": "Tirar da turma: 20 − 17 = 3"
                         },
                         {
-                          "id": "solve",
-                          "label": "Comparar as duas respostas"
+                          "id": "passo-4",
+                          "label": "Achar quem joga um só: 12 − 4 = 8 e 9 − 4 = 5"
                         }
                       ]
                     },
                     "solution": {
                       "mode": "exact",
-                      "order": ["understand", "represent", "solve", "verify"],
-                      "explanation": "Resolver de dois jeitos e comparar ajuda a ter certeza da resposta."
+                      "order": ["passo-2", "passo-4", "passo-1", "passo-3"],
+                      "explanation": "Os 4 que jogam os dois aparecem no 12 e no 9. Separando esses 4, ficam 8 só no futebol e 5 só no vôlei. São 17 que jogam, e 20 − 17 = 3 não jogam nenhum."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -5317,31 +5344,36 @@
               },
               {
                 "key": "contagem-inicial-5-10",
-                "title": "10. Conte como pensou",
+                "title": "10. Encontre o valor",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Explique como você tem certeza de que contou todas as duplas possíveis entre 4 amigos.",
+                    "prompt": "Quantas duplas diferentes dá para formar com 4 amigos?",
                     "hints": [
-                      "Comece dizendo qual ideia você usou.",
-                      "Mostre um exemplo ou uma conta que ajude a entender.",
-                      "Termine respondendo à pergunta."
+                      "Comece pelo amigo A. Com quem ele pode fazer dupla?",
+                      "Depois passe para o B, sem repetir a dupla que ele já fez com o A."
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Escreva sua explicação. Se quiser, fale e um adulto escreve para você.",
-                      "maxLength": 800
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "Chamo os amigos de A, B, C e D. A faz dupla com B, C e D. B já foi com A, então sobram C e D. C já foi com A e B, sobra D. D já foi com todos. São 3 + 2 + 1 = 6 duplas e nenhuma repetida, porque cada vez eu só combino com quem ainda não apareceu.",
-                      "rubric": [
-                        "Usa bem a ideia da missão: a organização da contagem.",
-                        "Mostra um exemplo ou uma conta.",
-                        "Termina respondendo à pergunta."
+                      "value": 6,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 4,
+                          "feedback": "4 é o número de amigos. Cada amigo pode fazer dupla com os outros 3."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "12 conta cada dupla duas vezes: AB e BA são a mesma dupla."
+                        }
                       ],
-                      "explanation": "Uma boa explicação diz qual ideia você usou, mostra um exemplo ou uma conta e termina respondendo à pergunta."
+                      "explanation": "A faz dupla com B, C e D: são 3. B já foi com A, então faltam C e D: mais 2. Falta C com D: mais 1. São 3 + 2 + 1 = 6 duplas."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -6311,18 +6343,18 @@
       "contentVersion": 103,
       "content": {
         "title": "O mapa do meu caminho",
-        "description": "Desenhe um mapa simples de um caminho que você faz sempre (da porta até a escola, até a padaria ou até o quarto de alguém). Escreva os passos. Volte ao início e siga apenas o que escreveu.",
+        "description": "Monte o mapa visto de cima, dê as instruções ao robô e descubra qual cartão está errado.",
         "objectives": [
           {
             "key": "objetivo-principal",
-            "observableResult": "Desenhe um mapa simples de um caminho que você faz sempre (da porta até a escola, até a padaria ou até o quarto de alguém). Escreva os passos. Volte ao início e siga apenas o que escreveu.",
+            "observableResult": "Monte o mapa visto de cima, dê as instruções ao robô e descubra qual cartão está errado.",
             "criterionKeys": ["investigar-1", "investigar-2", "investigar-3"]
           }
         ],
         "criteria": [
           {
             "key": "investigar-1",
-            "statement": "Registrar uma explicação própria e comparar com os critérios de revisão.",
+            "statement": "Registrar a resposta e observar a devolutiva para revisar a estratégia.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -6330,7 +6362,7 @@
           },
           {
             "key": "investigar-2",
-            "statement": "Registrar uma explicação própria e comparar com os critérios de revisão.",
+            "statement": "Registrar a resposta e observar a devolutiva para revisar a estratégia.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -6338,7 +6370,7 @@
           },
           {
             "key": "investigar-3",
-            "statement": "Registrar uma explicação própria e comparar com os critérios de revisão.",
+            "statement": "Registrar a resposta e observar a devolutiva para revisar a estratégia.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -6360,7 +6392,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Investigue em três momentos: encontre exemplos, explique e procure outro caso.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
+        "startingInstructions": "São três momentos: montar o mapa, dar as instruções e consertar o caminho do robô.\n\nVocê pode salvar, fazer uma pausa e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -6371,7 +6403,7 @@
           "Depois de investigar, proponha uma variação do problema para criar, desenhar ou testar com materiais da casa."
         ],
         "professionalGuidance": [
-          "Habilidade de referência: Localizar e mover. Desenhe um mapa simples de um caminho que você faz sempre (da porta até a escola, até a padaria ou até o quarto de alguém). Escreva os passos. Volte ao início e siga apenas o que escreveu.",
+          "Habilidade de referência: Localizar e mover. Monte o mapa visto de cima, dê as instruções ao robô e descubra qual cartão está errado.",
           "Observe a estratégia e a variedade de situações; concluir a missão não equivale a dominar automaticamente a habilidade.",
           "A classificação por faixa e área é uma proposta editorial inicial. Ajuste linguagem, mediação e referências curriculares antes de publicar."
         ],
@@ -6403,27 +6435,46 @@
             "steps": [
               {
                 "key": "investigacao-1",
-                "title": "Encontre exemplos",
+                "title": "Monte o mapa",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Desenhe um mapa simples de um caminho que você faz sempre (da porta até a escola, até a padaria ou até o quarto de alguém). Escreva os passos. Volte ao início e siga apenas o que escreveu.\n\nDesenhe o mapa visto de cima, com os lugares importantes.",
-                    "hints": [],
-                    "kind": "justification",
+                    "prompt": "A casa fica em C1. A escola fica 3 quadras ao norte e 2 a leste da casa. A padaria fica 2 quadras ao sul da escola. A praça fica 1 quadra a oeste da casa.\n\nMonte o mapa visto de cima. Em que quadrado fica cada lugar?",
+                    "hints": [
+                      "No mapa, o norte fica em cima, o sul embaixo, o leste à direita e o oeste à esquerda.",
+                      "Comece pela escola: saia da casa, suba 3 quadras e ande 2 para a direita."
+                    ],
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Conte o que você investigou",
-                      "maxLength": 4000
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Escola em F3, padaria em F1, praça em B1"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Escola em E4, padaria em E2, praça em B1"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Escola em E4, padaria em E2, praça em D1"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Escola em E4, padaria em C4, praça em B1"
+                        }
+                      ]
                     },
                     "solution": {
-                      "rubric": [
-                        "Mapa visto de cima com os lugares principais (0–2)",
-                        "Instruções com direção inicial, quantidades e viradas (0–3)",
-                        "Teste do percurso e ajustes registrados (0–2)",
-                        "Explicação do que confundiu e por quê (0–1)"
-                      ],
-                      "explanation": "Sua investigação foi registrada. Compare o que você produziu com os critérios e escolha o que deseja aprofundar. Esta atividade aberta não recebe acerto automático."
+                      "answerId": "opcao-2",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "A escola fica 3 quadras ao norte e 2 a leste. Você contou 2 para o norte e 3 para o leste.",
+                        "opcao-3": "Em D1 a praça fica a leste da casa. Oeste é o lado esquerdo do mapa.",
+                        "opcao-4": "Em C4 a padaria fica a oeste da escola. Sul é para baixo no mapa."
+                      },
+                      "explanation": "Da casa, 3 quadras para cima e 2 para a direita chegam a E4, a escola. Descendo 2 quadras, a padaria fica em E2. Uma quadra à esquerda da casa fica a praça, em B1."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -6447,27 +6498,42 @@
               },
               {
                 "key": "investigacao-2",
-                "title": "Explique a estratégia",
+                "title": "Dê as instruções",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Desenhe um mapa simples de um caminho que você faz sempre (da porta até a escola, até a padaria ou até o quarto de alguém). Escreva os passos. Volte ao início e siga apenas o que escreveu.\n\nEscreva as instruções com direção inicial, quantidades e viradas.",
-                    "hints": [],
-                    "kind": "justification",
+                    "prompt": "No mapa, a casa fica em C1. A escola fica 3 quadras ao norte e 2 a leste da casa.\n\nO robô só anda para a frente. Ponha os cartões em ordem para ele ir da casa até a escola.",
+                    "hints": [
+                      "O robô precisa saber de onde sai e para onde está olhando.",
+                      "A escola fica 3 quadras ao norte. Que cartão leva o robô para o norte?"
+                    ],
+                    "kind": "ordering",
                     "config": {
-                      "answerLabel": "Conte o que você investigou",
-                      "maxLength": 4000
+                      "steps": [
+                        {
+                          "id": "passo-1",
+                          "label": "Vire à direita"
+                        },
+                        {
+                          "id": "passo-2",
+                          "label": "Ande 2 quadras"
+                        },
+                        {
+                          "id": "passo-3",
+                          "label": "Comece na casa, olhando para o norte"
+                        },
+                        {
+                          "id": "passo-4",
+                          "label": "Ande 3 quadras"
+                        }
+                      ]
                     },
                     "solution": {
-                      "rubric": [
-                        "Mapa visto de cima com os lugares principais (0–2)",
-                        "Instruções com direção inicial, quantidades e viradas (0–3)",
-                        "Teste do percurso e ajustes registrados (0–2)",
-                        "Explicação do que confundiu e por quê (0–1)"
-                      ],
-                      "explanation": "Sua investigação foi registrada. Compare o que você produziu com os critérios e escolha o que deseja aprofundar. Esta atividade aberta não recebe acerto automático."
+                      "mode": "exact",
+                      "order": ["passo-3", "passo-4", "passo-1", "passo-2"],
+                      "explanation": "Primeiro o robô precisa saber de onde sai e para onde olha. Ele anda 3 quadras para o norte, vira à direita, fica olhando para o leste e anda 2 quadras. Chegou à escola."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -6491,27 +6557,46 @@
               },
               {
                 "key": "investigacao-3",
-                "title": "Explore outro caso",
+                "title": "Siga as instruções",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Desenhe um mapa simples de um caminho que você faz sempre (da porta até a escola, até a padaria ou até o quarto de alguém). Escreva os passos. Volte ao início e siga apenas o que escreveu.\n\nSiga suas instruções sem olhar o mapa. Anote onde chegou e o que precisou mudar.",
-                    "hints": [],
-                    "kind": "justification",
+                    "prompt": "A escola fica 3 quadras ao norte e 2 a leste da casa. O robô saiu da casa, em C1, olhando para o norte. Ele seguiu três cartões: 1. Ande 3 quadras. 2. Vire à esquerda. 3. Ande 2 quadras.\n\nO robô não chegou à escola. Que cartão precisa mudar?",
+                    "hints": [
+                      "Siga os cartões com o dedo, um de cada vez. Onde o robô sai do caminho?",
+                      "A escola fica a leste. Quem olha para o norte vira para que lado para ir ao leste?"
+                    ],
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Conte o que você investigou",
-                      "maxLength": 4000
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "O cartão 1: ande 2 quadras"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "O cartão 2: vire à direita"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "O cartão 3: ande 3 quadras"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Nenhum: ele chegou à escola"
+                        }
+                      ]
                     },
                     "solution": {
-                      "rubric": [
-                        "Mapa visto de cima com os lugares principais (0–2)",
-                        "Instruções com direção inicial, quantidades e viradas (0–3)",
-                        "Teste do percurso e ajustes registrados (0–2)",
-                        "Explicação do que confundiu e por quê (0–1)"
-                      ],
-                      "explanation": "Sua investigação foi registrada. Compare o que você produziu com os critérios e escolha o que deseja aprofundar. Esta atividade aberta não recebe acerto automático."
+                      "answerId": "opcao-2",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Assim ele sobe só até C3, vira à esquerda e para em A3. A escola fica em E4.",
+                        "opcao-3": "Assim ele anda ainda mais para a esquerda e sai do mapa. A escola fica do outro lado.",
+                        "opcao-4": "O robô parou em A4. A escola fica em E4."
+                      },
+                      "explanation": "O robô subiu 3 quadras certinho e chegou a C4. Olhando para o norte, o leste fica à direita. Com “Vire à direita”, ele anda 2 quadras para o leste e chega a E4, a escola."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -6562,27 +6647,46 @@
             "steps": [
               {
                 "key": "investigacao-1",
-                "title": "Encontre exemplos",
+                "title": "Monte o mapa",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Desenhe um mapa simples de um caminho que você faz sempre (da porta até a escola, até a padaria ou até o quarto de alguém). Escreva os passos. Volte ao início e siga apenas o que escreveu.\n\nDesenhe o mapa visto de cima, com os lugares importantes.",
-                    "hints": [],
-                    "kind": "justification",
+                    "prompt": "A casa fica em C1. A escola fica 3 quadras ao norte e 2 a leste da casa. A padaria fica 2 quadras ao sul da escola. A praça fica 1 quadra a oeste da casa.\n\nMonte o mapa visto de cima. Em que quadrado fica cada lugar?",
+                    "hints": [
+                      "No mapa, o norte fica em cima, o sul embaixo, o leste à direita e o oeste à esquerda.",
+                      "Comece pela escola: saia da casa, suba 3 quadras e ande 2 para a direita."
+                    ],
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Conte o que você investigou",
-                      "maxLength": 4000
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Escola em F3, padaria em F1, praça em B1"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Escola em E4, padaria em E2, praça em B1"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Escola em E4, padaria em E2, praça em D1"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Escola em E4, padaria em C4, praça em B1"
+                        }
+                      ]
                     },
                     "solution": {
-                      "rubric": [
-                        "Mapa visto de cima com os lugares principais (0–2)",
-                        "Instruções com direção inicial, quantidades e viradas (0–3)",
-                        "Teste do percurso e ajustes registrados (0–2)",
-                        "Explicação do que confundiu e por quê (0–1)"
-                      ],
-                      "explanation": "Sua investigação foi registrada. Compare o que você produziu com os critérios e escolha o que deseja aprofundar. Esta atividade aberta não recebe acerto automático."
+                      "answerId": "opcao-2",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "A escola fica 3 quadras ao norte e 2 a leste. Você contou 2 para o norte e 3 para o leste.",
+                        "opcao-3": "Em D1 a praça fica a leste da casa. Oeste é o lado esquerdo do mapa.",
+                        "opcao-4": "Em C4 a padaria fica a oeste da escola. Sul é para baixo no mapa."
+                      },
+                      "explanation": "Da casa, 3 quadras para cima e 2 para a direita chegam a E4, a escola. Descendo 2 quadras, a padaria fica em E2. Uma quadra à esquerda da casa fica a praça, em B1."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -6606,27 +6710,42 @@
               },
               {
                 "key": "investigacao-2",
-                "title": "Explique a estratégia",
+                "title": "Dê as instruções",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Desenhe um mapa simples de um caminho que você faz sempre (da porta até a escola, até a padaria ou até o quarto de alguém). Escreva os passos. Volte ao início e siga apenas o que escreveu.\n\nEscreva as instruções com direção inicial, quantidades e viradas.",
-                    "hints": [],
-                    "kind": "justification",
+                    "prompt": "No mapa, a casa fica em C1. A escola fica 3 quadras ao norte e 2 a leste da casa.\n\nO robô só anda para a frente. Ponha os cartões em ordem para ele ir da casa até a escola.",
+                    "hints": [
+                      "O robô precisa saber de onde sai e para onde está olhando.",
+                      "A escola fica 3 quadras ao norte. Que cartão leva o robô para o norte?"
+                    ],
+                    "kind": "ordering",
                     "config": {
-                      "answerLabel": "Conte o que você investigou",
-                      "maxLength": 4000
+                      "steps": [
+                        {
+                          "id": "passo-1",
+                          "label": "Vire à direita"
+                        },
+                        {
+                          "id": "passo-2",
+                          "label": "Ande 2 quadras"
+                        },
+                        {
+                          "id": "passo-3",
+                          "label": "Comece na casa, olhando para o norte"
+                        },
+                        {
+                          "id": "passo-4",
+                          "label": "Ande 3 quadras"
+                        }
+                      ]
                     },
                     "solution": {
-                      "rubric": [
-                        "Mapa visto de cima com os lugares principais (0–2)",
-                        "Instruções com direção inicial, quantidades e viradas (0–3)",
-                        "Teste do percurso e ajustes registrados (0–2)",
-                        "Explicação do que confundiu e por quê (0–1)"
-                      ],
-                      "explanation": "Sua investigação foi registrada. Compare o que você produziu com os critérios e escolha o que deseja aprofundar. Esta atividade aberta não recebe acerto automático."
+                      "mode": "exact",
+                      "order": ["passo-3", "passo-4", "passo-1", "passo-2"],
+                      "explanation": "Primeiro o robô precisa saber de onde sai e para onde olha. Ele anda 3 quadras para o norte, vira à direita, fica olhando para o leste e anda 2 quadras. Chegou à escola."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -6650,27 +6769,46 @@
               },
               {
                 "key": "investigacao-3",
-                "title": "Explore outro caso",
+                "title": "Siga as instruções",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Desenhe um mapa simples de um caminho que você faz sempre (da porta até a escola, até a padaria ou até o quarto de alguém). Escreva os passos. Volte ao início e siga apenas o que escreveu.\n\nSiga suas instruções sem olhar o mapa. Anote onde chegou e o que precisou mudar.",
-                    "hints": [],
-                    "kind": "justification",
+                    "prompt": "A escola fica 3 quadras ao norte e 2 a leste da casa. O robô saiu da casa, em C1, olhando para o norte. Ele seguiu três cartões: 1. Ande 3 quadras. 2. Vire à esquerda. 3. Ande 2 quadras.\n\nO robô não chegou à escola. Que cartão precisa mudar?",
+                    "hints": [
+                      "Siga os cartões com o dedo, um de cada vez. Onde o robô sai do caminho?",
+                      "A escola fica a leste. Quem olha para o norte vira para que lado para ir ao leste?"
+                    ],
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Conte o que você investigou",
-                      "maxLength": 4000
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "O cartão 1: ande 2 quadras"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "O cartão 2: vire à direita"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "O cartão 3: ande 3 quadras"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Nenhum: ele chegou à escola"
+                        }
+                      ]
                     },
                     "solution": {
-                      "rubric": [
-                        "Mapa visto de cima com os lugares principais (0–2)",
-                        "Instruções com direção inicial, quantidades e viradas (0–3)",
-                        "Teste do percurso e ajustes registrados (0–2)",
-                        "Explicação do que confundiu e por quê (0–1)"
-                      ],
-                      "explanation": "Sua investigação foi registrada. Compare o que você produziu com os critérios e escolha o que deseja aprofundar. Esta atividade aberta não recebe acerto automático."
+                      "answerId": "opcao-2",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Assim ele sobe só até C3, vira à esquerda e para em A3. A escola fica em E4.",
+                        "opcao-3": "Assim ele anda ainda mais para a esquerda e sai do mapa. A escola fica do outro lado.",
+                        "opcao-4": "O robô parou em A4. A escola fica em E4."
+                      },
+                      "explanation": "O robô subiu 3 quadras certinho e chegou a C4. Olhando para o norte, o leste fica à direita. Com “Vire à direita”, ele anda 2 quadras para o leste e chega a E4, a escola."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -7193,18 +7331,18 @@
       "contentVersion": 103,
       "content": {
         "title": "A tabela da semana",
-        "description": "Escolha algo para contar todos os dias durante uma semana (copos de água, páginas lidas, minutos de brincadeira). Monte a tabela, desenhe o gráfico de barras e escreva três perguntas que a tabela responde.",
+        "description": "Monte o gráfico de uma semana, use a escala e compare os dados da tabela.",
         "objectives": [
           {
             "key": "objetivo-principal",
-            "observableResult": "Escolha algo para contar todos os dias durante uma semana (copos de água, páginas lidas, minutos de brincadeira). Monte a tabela, desenhe o gráfico de barras e escreva três perguntas que a tabela responde.",
+            "observableResult": "Monte o gráfico de uma semana, use a escala e compare os dados da tabela.",
             "criterionKeys": ["investigar-1", "investigar-2", "investigar-3"]
           }
         ],
         "criteria": [
           {
             "key": "investigar-1",
-            "statement": "Registrar uma explicação própria e comparar com os critérios de revisão.",
+            "statement": "Registrar a resposta e observar a devolutiva para revisar a estratégia.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -7212,7 +7350,7 @@
           },
           {
             "key": "investigar-2",
-            "statement": "Registrar uma explicação própria e comparar com os critérios de revisão.",
+            "statement": "Registrar a resposta e observar a devolutiva para revisar a estratégia.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -7220,7 +7358,7 @@
           },
           {
             "key": "investigar-3",
-            "statement": "Registrar uma explicação própria e comparar com os critérios de revisão.",
+            "statement": "Registrar a resposta e observar a devolutiva para revisar a estratégia.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -7242,7 +7380,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Investigue em três momentos: encontre exemplos, explique e procure outro caso.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
+        "startingInstructions": "São três momentos: montar o gráfico, usar a escala e comparar os dados.\n\nVocê pode salvar, fazer uma pausa e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -7253,7 +7391,7 @@
           "Depois de investigar, proponha uma variação do problema para criar, desenhar ou testar com materiais da casa."
         ],
         "professionalGuidance": [
-          "Habilidade de referência: Ler tabelas. Escolha algo para contar todos os dias durante uma semana (copos de água, páginas lidas, minutos de brincadeira). Monte a tabela, desenhe o gráfico de barras e escreva três perguntas que a tabela responde.",
+          "Habilidade de referência: Ler tabelas. Monte o gráfico de uma semana, use a escala e compare os dados da tabela.",
           "Observe a estratégia e a variedade de situações; concluir a missão não equivale a dominar automaticamente a habilidade.",
           "A classificação por faixa e área é uma proposta editorial inicial. Ajuste linguagem, mediação e referências curriculares antes de publicar."
         ],
@@ -7285,27 +7423,36 @@
             "steps": [
               {
                 "key": "investigacao-1",
-                "title": "Encontre exemplos",
+                "title": "Monte o gráfico",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Escolha algo para contar todos os dias durante uma semana (copos de água, páginas lidas, minutos de brincadeira). Monte a tabela, desenhe o gráfico de barras e escreva três perguntas que a tabela responde.\n\nMonte a tabela com os 7 dias e anote o valor de cada dia.",
-                    "hints": [],
-                    "kind": "justification",
+                    "prompt": "Copos de água que a Debinha bebeu: segunda 6, terça 4, quarta 7, quinta 5, sexta 8, sábado 3, domingo 2.\n\nMonte o gráfico igual à tabela. Em quantos dias ela bebeu mais de 5 copos?",
+                    "hints": [
+                      "Cada barra mostra um dia.",
+                      "Olhe a linha do 5. Quais barras passam dela?"
+                    ],
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Conte o que você investigou",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "rubric": [
-                        "Tabela com os 7 dias preenchida (0–2)",
-                        "Gráfico com escala explicada e barras corretas (0–3)",
-                        "Três perguntas respondidas corretamente com a tabela (0–3)",
-                        "Apresentação organizada (0–1)"
+                      "value": 3,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 4,
+                          "feedback": "Na quinta foram 5 copos. “Mais de 5” não conta o 5."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "5 é o número de copos da pergunta. Conte os dias em que a barra passa do 5."
+                        }
                       ],
-                      "explanation": "Sua investigação foi registrada. Compare o que você produziu com os critérios e escolha o que deseja aprofundar. Esta atividade aberta não recebe acerto automático."
+                      "explanation": "As barras que passam do 5 são segunda, com 6, quarta, com 7, e sexta, com 8. São 3 dias. Quinta tem 5 copos: chega ao 5, mas não passa."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -7329,27 +7476,36 @@
               },
               {
                 "key": "investigacao-2",
-                "title": "Explique a estratégia",
+                "title": "Use a escala",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Escolha algo para contar todos os dias durante uma semana (copos de água, páginas lidas, minutos de brincadeira). Monte a tabela, desenhe o gráfico de barras e escreva três perguntas que a tabela responde.\n\nDesenhe o gráfico de barras com uma escala (quanto vale cada quadradinho).",
-                    "hints": [],
-                    "kind": "justification",
+                    "prompt": "Minutos que o Dedé leu: segunda 10, terça 20, quarta 15, quinta 35, sexta 25, sábado 40, domingo 30.\n\nNo gráfico, cada quadradinho vale 5 minutos. Quantos quadradinhos tem a barra de quinta-feira?",
+                    "hints": [
+                      "Cada quadradinho vale 5 minutos. Dois quadradinhos valem 10.",
+                      "Conte de 5 em 5 até chegar a 35. Quantos quadradinhos você usou?"
+                    ],
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Conte o que você investigou",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "rubric": [
-                        "Tabela com os 7 dias preenchida (0–2)",
-                        "Gráfico com escala explicada e barras corretas (0–3)",
-                        "Três perguntas respondidas corretamente com a tabela (0–3)",
-                        "Apresentação organizada (0–1)"
+                      "value": 7,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 35,
+                          "feedback": "35 são os minutos. Cada quadradinho já vale 5 minutos."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "8 quadradinhos são 40 minutos, a barra de sábado."
+                        }
                       ],
-                      "explanation": "Sua investigação foi registrada. Compare o que você produziu com os critérios e escolha o que deseja aprofundar. Esta atividade aberta não recebe acerto automático."
+                      "explanation": "Conte de 5 em 5 até 35: 5, 10, 15, 20, 25, 30, 35. São 7 quadradinhos, porque 7 × 5 = 35."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -7373,27 +7529,44 @@
               },
               {
                 "key": "investigacao-3",
-                "title": "Explore outro caso",
+                "title": "Compare os dados",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Escolha algo para contar todos os dias durante uma semana (copos de água, páginas lidas, minutos de brincadeira). Monte a tabela, desenhe o gráfico de barras e escreva três perguntas que a tabela responde.\n\nEscreva três perguntas e as respostas: um total, uma comparação e uma diferença.",
-                    "hints": [],
-                    "kind": "justification",
+                    "prompt": "Páginas que a Debinha leu: segunda 12, terça 8, quarta 15, quinta 10, sexta 20, sábado 5, domingo 14.\n\nDe segunda a sexta, quantas páginas ela leu a mais do que no fim de semana?",
+                    "hints": [
+                      "Separe a semana em duas partes: de segunda a sexta, e sábado com domingo.",
+                      "Some cada parte. Depois tire a menor da maior."
+                    ],
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Conte o que você investigou",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "rubric": [
-                        "Tabela com os 7 dias preenchida (0–2)",
-                        "Gráfico com escala explicada e barras corretas (0–3)",
-                        "Três perguntas respondidas corretamente com a tabela (0–3)",
-                        "Apresentação organizada (0–1)"
+                      "value": 46,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 65,
+                          "feedback": "65 são as páginas de segunda a sexta. Falta comparar com as do fim de semana."
+                        },
+                        {
+                          "value": 84,
+                          "feedback": "84 é a semana inteira. A pergunta quer a diferença entre as duas partes."
+                        },
+                        {
+                          "value": 51,
+                          "feedback": "Você tirou só as 14 páginas de domingo. O fim de semana também tem sábado."
+                        },
+                        {
+                          "value": 60,
+                          "feedback": "Você tirou só as 5 páginas de sábado. O fim de semana também tem domingo."
+                        }
                       ],
-                      "explanation": "Sua investigação foi registrada. Compare o que você produziu com os critérios e escolha o que deseja aprofundar. Esta atividade aberta não recebe acerto automático."
+                      "explanation": "De segunda a sexta: 12 + 8 + 15 + 10 + 20 = 65 páginas. No fim de semana: 5 + 14 = 19. A diferença é 65 − 19 = 46 páginas."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -7444,27 +7617,36 @@
             "steps": [
               {
                 "key": "investigacao-1",
-                "title": "Encontre exemplos",
+                "title": "Monte o gráfico",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Escolha algo para contar todos os dias durante uma semana (copos de água, páginas lidas, minutos de brincadeira). Monte a tabela, desenhe o gráfico de barras e escreva três perguntas que a tabela responde.\n\nMonte a tabela com os 7 dias e anote o valor de cada dia.",
-                    "hints": [],
-                    "kind": "justification",
+                    "prompt": "Copos de água que a Debinha bebeu: segunda 6, terça 4, quarta 7, quinta 5, sexta 8, sábado 3, domingo 2.\n\nMonte o gráfico igual à tabela. Em quantos dias ela bebeu mais de 5 copos?",
+                    "hints": [
+                      "Cada barra mostra um dia.",
+                      "Olhe a linha do 5. Quais barras passam dela?"
+                    ],
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Conte o que você investigou",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "rubric": [
-                        "Tabela com os 7 dias preenchida (0–2)",
-                        "Gráfico com escala explicada e barras corretas (0–3)",
-                        "Três perguntas respondidas corretamente com a tabela (0–3)",
-                        "Apresentação organizada (0–1)"
+                      "value": 3,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 4,
+                          "feedback": "Na quinta foram 5 copos. “Mais de 5” não conta o 5."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "5 é o número de copos da pergunta. Conte os dias em que a barra passa do 5."
+                        }
                       ],
-                      "explanation": "Sua investigação foi registrada. Compare o que você produziu com os critérios e escolha o que deseja aprofundar. Esta atividade aberta não recebe acerto automático."
+                      "explanation": "As barras que passam do 5 são segunda, com 6, quarta, com 7, e sexta, com 8. São 3 dias. Quinta tem 5 copos: chega ao 5, mas não passa."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -7488,27 +7670,36 @@
               },
               {
                 "key": "investigacao-2",
-                "title": "Explique a estratégia",
+                "title": "Use a escala",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Escolha algo para contar todos os dias durante uma semana (copos de água, páginas lidas, minutos de brincadeira). Monte a tabela, desenhe o gráfico de barras e escreva três perguntas que a tabela responde.\n\nDesenhe o gráfico de barras com uma escala (quanto vale cada quadradinho).",
-                    "hints": [],
-                    "kind": "justification",
+                    "prompt": "Minutos que o Dedé leu: segunda 10, terça 20, quarta 15, quinta 35, sexta 25, sábado 40, domingo 30.\n\nNo gráfico, cada quadradinho vale 5 minutos. Quantos quadradinhos tem a barra de quinta-feira?",
+                    "hints": [
+                      "Cada quadradinho vale 5 minutos. Dois quadradinhos valem 10.",
+                      "Conte de 5 em 5 até chegar a 35. Quantos quadradinhos você usou?"
+                    ],
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Conte o que você investigou",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "rubric": [
-                        "Tabela com os 7 dias preenchida (0–2)",
-                        "Gráfico com escala explicada e barras corretas (0–3)",
-                        "Três perguntas respondidas corretamente com a tabela (0–3)",
-                        "Apresentação organizada (0–1)"
+                      "value": 7,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 35,
+                          "feedback": "35 são os minutos. Cada quadradinho já vale 5 minutos."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "8 quadradinhos são 40 minutos, a barra de sábado."
+                        }
                       ],
-                      "explanation": "Sua investigação foi registrada. Compare o que você produziu com os critérios e escolha o que deseja aprofundar. Esta atividade aberta não recebe acerto automático."
+                      "explanation": "Conte de 5 em 5 até 35: 5, 10, 15, 20, 25, 30, 35. São 7 quadradinhos, porque 7 × 5 = 35."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -7532,27 +7723,44 @@
               },
               {
                 "key": "investigacao-3",
-                "title": "Explore outro caso",
+                "title": "Compare os dados",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Escolha algo para contar todos os dias durante uma semana (copos de água, páginas lidas, minutos de brincadeira). Monte a tabela, desenhe o gráfico de barras e escreva três perguntas que a tabela responde.\n\nEscreva três perguntas e as respostas: um total, uma comparação e uma diferença.",
-                    "hints": [],
-                    "kind": "justification",
+                    "prompt": "Páginas que a Debinha leu: segunda 12, terça 8, quarta 15, quinta 10, sexta 20, sábado 5, domingo 14.\n\nDe segunda a sexta, quantas páginas ela leu a mais do que no fim de semana?",
+                    "hints": [
+                      "Separe a semana em duas partes: de segunda a sexta, e sábado com domingo.",
+                      "Some cada parte. Depois tire a menor da maior."
+                    ],
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Conte o que você investigou",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "rubric": [
-                        "Tabela com os 7 dias preenchida (0–2)",
-                        "Gráfico com escala explicada e barras corretas (0–3)",
-                        "Três perguntas respondidas corretamente com a tabela (0–3)",
-                        "Apresentação organizada (0–1)"
+                      "value": 46,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 65,
+                          "feedback": "65 são as páginas de segunda a sexta. Falta comparar com as do fim de semana."
+                        },
+                        {
+                          "value": 84,
+                          "feedback": "84 é a semana inteira. A pergunta quer a diferença entre as duas partes."
+                        },
+                        {
+                          "value": 51,
+                          "feedback": "Você tirou só as 14 páginas de domingo. O fim de semana também tem sábado."
+                        },
+                        {
+                          "value": 60,
+                          "feedback": "Você tirou só as 5 páginas de sábado. O fim de semana também tem domingo."
+                        }
                       ],
-                      "explanation": "Sua investigação foi registrada. Compare o que você produziu com os critérios e escolha o que deseja aprofundar. Esta atividade aberta não recebe acerto automático."
+                      "explanation": "De segunda a sexta: 12 + 8 + 15 + 10 + 20 = 65 páginas. No fim de semana: 5 + 14 = 19. A diferença é 65 − 19 = 46 páginas."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -7728,7 +7936,7 @@
           },
           {
             "key": "resposta.orientacao-espacial-5-10",
-            "statement": "Registrar uma explicação própria e comparar com os critérios de revisão.",
+            "statement": "Registrar a resposta e observar a devolutiva para revisar a estratégia.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -8244,37 +8452,36 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na missão “Mapas e instruções”, coloque em ordem os passos para resolver uma atividade de dois jeitos e comparar.",
+                    "prompt": "Para ir à escola, a Debinha andou 3 quadras para o norte e depois 2 para o leste. Coloque em ordem os passos da volta para casa, pelo mesmo caminho.",
                     "hints": [
-                      "O que precisa vir primeiro, antes de fazer qualquer conta?",
-                      "A escolha vem só depois de comparar.",
-                      "A ordem completa é: pensar em dois jeitos de resolver, depois resolver dos dois jeitos, depois comparar as duas respostas, depois escolher a resposta e explicar por quê."
+                      "Qual foi o último trecho da ida? Ele é o primeiro da volta.",
+                      "O contrário de leste é oeste. O contrário de norte é sul."
                     ],
                     "kind": "ordering",
                     "config": {
                       "steps": [
                         {
-                          "id": "verify",
-                          "label": "Escolher a resposta e explicar por quê"
+                          "id": "passo-1",
+                          "label": "Andar 3 quadras para o sul"
                         },
                         {
-                          "id": "understand",
-                          "label": "Pensar em dois jeitos de resolver"
+                          "id": "passo-2",
+                          "label": "Chegar em casa"
                         },
                         {
-                          "id": "represent",
-                          "label": "Resolver dos dois jeitos"
+                          "id": "passo-3",
+                          "label": "Sair da escola"
                         },
                         {
-                          "id": "solve",
-                          "label": "Comparar as duas respostas"
+                          "id": "passo-4",
+                          "label": "Andar 2 quadras para o oeste"
                         }
                       ]
                     },
                     "solution": {
                       "mode": "exact",
-                      "order": ["understand", "represent", "solve", "verify"],
-                      "explanation": "Resolver de dois jeitos e comparar ajuda a ter certeza da resposta."
+                      "order": ["passo-3", "passo-4", "passo-1", "passo-2"],
+                      "explanation": "Na volta, o último trecho vem primeiro e cada direção se inverte. O leste vira oeste: 2 quadras. O norte vira sul: 3 quadras. Assim ela chega em casa pelo mesmo caminho."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -8298,31 +8505,46 @@
               },
               {
                 "key": "orientacao-espacial-5-10",
-                "title": "10. Conte como pensou",
+                "title": "10. Escolha e confira",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Explique por que 'vire à direita' pode dar errado e 'vire para o norte' não.",
+                    "prompt": "Duas pessoas olham para lados diferentes. Com “vire à direita”, cada uma vai para um lado. Com “vire para o norte”, as duas vão para o mesmo lado. Por quê?",
                     "hints": [
-                      "Comece dizendo qual ideia você usou.",
-                      "Mostre um exemplo ou uma conta que ajude a entender.",
-                      "Termine respondendo à pergunta."
+                      "Gire a pessoa um quarto de volta. A direita dela continua no mesmo lugar?",
+                      "Compare a mão direita da pessoa com a seta do norte. Qual das duas mudou?"
                     ],
-                    "kind": "justification",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Escreva sua explicação. Se quiser, fale e um adulto escreve para você.",
-                      "maxLength": 800
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "O norte fica sempre à direita de quem anda"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "A direita muda conforme a pessoa se vira. O norte não muda"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "A direita é sempre o lado leste"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Quem anda para o norte nunca precisa virar"
+                        }
+                      ]
                     },
                     "solution": {
-                      "sampleResponse": "Direita depende de para onde a pessoa está olhando. Quem chega pela outra rua vira para o lado contrário. O norte é sempre o mesmo lugar, não importa de onde a pessoa vem, então a instrução com norte funciona para todo mundo.",
-                      "rubric": [
-                        "Usa bem a ideia da missão: a posição de quem olha.",
-                        "Mostra um exemplo ou uma conta.",
-                        "Termina respondendo à pergunta."
-                      ],
-                      "explanation": "Uma boa explicação diz qual ideia você usou, mostra um exemplo ou uma conta e termina respondendo à pergunta."
+                      "answerId": "opcao-2",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Quem já olha para o norte tem o leste à direita, não o norte.",
+                        "opcao-3": "A direita só é o leste para quem olha para o norte. Gire a pessoa e veja.",
+                        "opcao-4": "A pessoa pode ter que virar, sim. A diferença está no que cada palavra quer dizer."
+                      },
+                      "explanation": "A direita depende de para onde a pessoa está olhando. O norte é sempre o mesmo lugar do mapa. Por isso “vire para o norte” serve para qualquer pessoa, venha de onde vier."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -8824,37 +9046,36 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na missão “Mapas e instruções”, coloque em ordem os passos para resolver uma atividade de dois jeitos e comparar.",
+                    "prompt": "Para ir à escola, a Debinha andou 3 quadras para o norte e depois 2 para o leste. Coloque em ordem os passos da volta para casa, pelo mesmo caminho.",
                     "hints": [
-                      "O que precisa vir primeiro, antes de fazer qualquer conta?",
-                      "A escolha vem só depois de comparar.",
-                      "A ordem completa é: pensar em dois jeitos de resolver, depois resolver dos dois jeitos, depois comparar as duas respostas, depois escolher a resposta e explicar por quê."
+                      "Qual foi o último trecho da ida? Ele é o primeiro da volta.",
+                      "O contrário de leste é oeste. O contrário de norte é sul."
                     ],
                     "kind": "ordering",
                     "config": {
                       "steps": [
                         {
-                          "id": "verify",
-                          "label": "Escolher a resposta e explicar por quê"
+                          "id": "passo-1",
+                          "label": "Andar 3 quadras para o sul"
                         },
                         {
-                          "id": "understand",
-                          "label": "Pensar em dois jeitos de resolver"
+                          "id": "passo-2",
+                          "label": "Chegar em casa"
                         },
                         {
-                          "id": "represent",
-                          "label": "Resolver dos dois jeitos"
+                          "id": "passo-3",
+                          "label": "Sair da escola"
                         },
                         {
-                          "id": "solve",
-                          "label": "Comparar as duas respostas"
+                          "id": "passo-4",
+                          "label": "Andar 2 quadras para o oeste"
                         }
                       ]
                     },
                     "solution": {
                       "mode": "exact",
-                      "order": ["understand", "represent", "solve", "verify"],
-                      "explanation": "Resolver de dois jeitos e comparar ajuda a ter certeza da resposta."
+                      "order": ["passo-3", "passo-4", "passo-1", "passo-2"],
+                      "explanation": "Na volta, o último trecho vem primeiro e cada direção se inverte. O leste vira oeste: 2 quadras. O norte vira sul: 3 quadras. Assim ela chega em casa pelo mesmo caminho."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -8878,31 +9099,46 @@
               },
               {
                 "key": "orientacao-espacial-5-10",
-                "title": "10. Conte como pensou",
+                "title": "10. Escolha e confira",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Explique por que 'vire à direita' pode dar errado e 'vire para o norte' não.",
+                    "prompt": "Duas pessoas olham para lados diferentes. Com “vire à direita”, cada uma vai para um lado. Com “vire para o norte”, as duas vão para o mesmo lado. Por quê?",
                     "hints": [
-                      "Comece dizendo qual ideia você usou.",
-                      "Mostre um exemplo ou uma conta que ajude a entender.",
-                      "Termine respondendo à pergunta."
+                      "Gire a pessoa um quarto de volta. A direita dela continua no mesmo lugar?",
+                      "Compare a mão direita da pessoa com a seta do norte. Qual das duas mudou?"
                     ],
-                    "kind": "justification",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Escreva sua explicação. Se quiser, fale e um adulto escreve para você.",
-                      "maxLength": 800
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "O norte fica sempre à direita de quem anda"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "A direita muda conforme a pessoa se vira. O norte não muda"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "A direita é sempre o lado leste"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Quem anda para o norte nunca precisa virar"
+                        }
+                      ]
                     },
                     "solution": {
-                      "sampleResponse": "Direita depende de para onde a pessoa está olhando. Quem chega pela outra rua vira para o lado contrário. O norte é sempre o mesmo lugar, não importa de onde a pessoa vem, então a instrução com norte funciona para todo mundo.",
-                      "rubric": [
-                        "Usa bem a ideia da missão: a posição de quem olha.",
-                        "Mostra um exemplo ou uma conta.",
-                        "Termina respondendo à pergunta."
-                      ],
-                      "explanation": "Uma boa explicação diz qual ideia você usou, mostra um exemplo ou uma conta e termina respondendo à pergunta."
+                      "answerId": "opcao-2",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Quem já olha para o norte tem o leste à direita, não o norte.",
+                        "opcao-3": "A direita só é o leste para quem olha para o norte. Gire a pessoa e veja.",
+                        "opcao-4": "A pessoa pode ter que virar, sim. A diferença está no que cada palavra quer dizer."
+                      },
+                      "explanation": "A direita depende de para onde a pessoa está olhando. O norte é sempre o mesmo lugar do mapa. Por isso “vire para o norte” serve para qualquer pessoa, venha de onde vier."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -9597,37 +9833,40 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na missão “Padrões em tabelas e figuras”, você resolveu uma atividade. Coloque em ordem os passos para conferir a resposta.",
+                    "prompt": "A 1ª figura tem 3 bolinhas, a 2ª tem 5 e a 3ª tem 7. O aumento é sempre igual. Coloque em ordem os passos para achar quantas bolinhas tem a 10ª figura.",
                     "hints": [
-                      "O que precisa vir primeiro, antes de fazer qualquer conta?",
-                      "A conferência termina olhando a resposta de novo.",
-                      "A ordem completa é: ler de novo a pergunta, depois olhar o desenho ou a conta que fiz, depois fazer a conta de novo, com calma, depois ver se a resposta combina com a história."
+                      "Quantas bolinhas entram de uma figura para a próxima?",
+                      "Para multiplicar, você precisa do tamanho do aumento e de quantos aumentos são."
                     ],
                     "kind": "ordering",
                     "config": {
                       "steps": [
                         {
-                          "id": "solve",
-                          "label": "Fazer a conta de novo, com calma"
+                          "id": "passo-1",
+                          "label": "Multiplicar: 9 aumentos de 2 são 18"
                         },
                         {
-                          "id": "verify",
-                          "label": "Ver se a resposta combina com a história"
+                          "id": "passo-2",
+                          "label": "Contar os aumentos da 1ª até a 10ª: são 9"
                         },
                         {
-                          "id": "understand",
-                          "label": "Ler de novo a pergunta"
+                          "id": "passo-3",
+                          "label": "Juntar as 3 bolinhas da 1ª figura: 3 + 18 = 21"
                         },
                         {
-                          "id": "represent",
-                          "label": "Olhar o desenho ou a conta que fiz"
+                          "id": "passo-4",
+                          "label": "Ver o aumento de uma figura para a outra: 2 bolinhas"
                         }
                       ]
                     },
                     "solution": {
-                      "mode": "exact",
-                      "order": ["understand", "represent", "solve", "verify"],
-                      "explanation": "Conferir é voltar à pergunta, refazer o caminho e ver se a resposta combina com o que foi pedido."
+                      "mode": "precedence",
+                      "constraints": [
+                        ["passo-4", "passo-1"],
+                        ["passo-2", "passo-1"],
+                        ["passo-1", "passo-3"]
+                      ],
+                      "explanation": "Cada figura ganha 2 bolinhas. Da 1ª até a 10ª há 9 aumentos: 9 × 2 = 18. Com as 3 do começo, 3 + 18 = 21. Os dois primeiros passos podem trocar de lugar."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -10168,37 +10407,40 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na missão “Padrões em tabelas e figuras”, você resolveu uma atividade. Coloque em ordem os passos para conferir a resposta.",
+                    "prompt": "A 1ª figura tem 3 bolinhas, a 2ª tem 5 e a 3ª tem 7. O aumento é sempre igual. Coloque em ordem os passos para achar quantas bolinhas tem a 10ª figura.",
                     "hints": [
-                      "O que precisa vir primeiro, antes de fazer qualquer conta?",
-                      "A conferência termina olhando a resposta de novo.",
-                      "A ordem completa é: ler de novo a pergunta, depois olhar o desenho ou a conta que fiz, depois fazer a conta de novo, com calma, depois ver se a resposta combina com a história."
+                      "Quantas bolinhas entram de uma figura para a próxima?",
+                      "Para multiplicar, você precisa do tamanho do aumento e de quantos aumentos são."
                     ],
                     "kind": "ordering",
                     "config": {
                       "steps": [
                         {
-                          "id": "solve",
-                          "label": "Fazer a conta de novo, com calma"
+                          "id": "passo-1",
+                          "label": "Multiplicar: 9 aumentos de 2 são 18"
                         },
                         {
-                          "id": "verify",
-                          "label": "Ver se a resposta combina com a história"
+                          "id": "passo-2",
+                          "label": "Contar os aumentos da 1ª até a 10ª: são 9"
                         },
                         {
-                          "id": "understand",
-                          "label": "Ler de novo a pergunta"
+                          "id": "passo-3",
+                          "label": "Juntar as 3 bolinhas da 1ª figura: 3 + 18 = 21"
                         },
                         {
-                          "id": "represent",
-                          "label": "Olhar o desenho ou a conta que fiz"
+                          "id": "passo-4",
+                          "label": "Ver o aumento de uma figura para a outra: 2 bolinhas"
                         }
                       ]
                     },
                     "solution": {
-                      "mode": "exact",
-                      "order": ["understand", "represent", "solve", "verify"],
-                      "explanation": "Conferir é voltar à pergunta, refazer o caminho e ver se a resposta combina com o que foi pedido."
+                      "mode": "precedence",
+                      "constraints": [
+                        ["passo-4", "passo-1"],
+                        ["passo-2", "passo-1"],
+                        ["passo-1", "passo-3"]
+                      ],
+                      "explanation": "Cada figura ganha 2 bolinhas. Da 1ª até a 10ª há 9 aumentos: 9 × 2 = 18. Com as 3 do começo, 3 + 18 = 21. Os dois primeiros passos podem trocar de lugar."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",

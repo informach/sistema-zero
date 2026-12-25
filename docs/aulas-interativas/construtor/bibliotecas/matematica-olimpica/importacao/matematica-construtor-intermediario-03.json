@@ -85,23 +85,45 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Repete-se estrela, círculo, quadrado. Qual símbolo ocupa a posição 30? Explique.",
+                    "prompt": "As figuras se repetem assim: estrela, círculo, quadrado. Qual figura fica na posição 30?",
                     "hints": [
-                      "Marque o bloco declarado e relacione a posição ao lugar dentro dele.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "O bloco tem 3 figuras e acaba no quadrado. O quadrado fica nas posições 3, 6, 9…",
+                      "Conte de 3 em 3 até chegar perto de 30. Em qual figura cada bloco acaba?"
                     ],
-                    "kind": "justification",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Estrela"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Círculo"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Quadrado"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Triângulo"
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "Losango"
+                        }
+                      ]
                     },
                     "solution": {
-                      "sampleResponse": "quadrado; use o resto da posição na divisão por três, com resto zero indicando o terceiro símbolo.",
-                      "rubric": [
-                        "Identifica o bloco de três.",
-                        "Relaciona resto e posição corretamente."
-                      ],
-                      "explanation": "quadrado; use o resto da posição na divisão por três, com resto zero indicando o terceiro símbolo."
+                      "answerId": "opcao-3",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Estrela está na posição 31. A pergunta é sobre a posição 30.",
+                        "opcao-2": "Círculo está na posição 29. A pergunta é sobre a posição 30.",
+                        "opcao-4": "O bloco só tem estrela, círculo e quadrado.",
+                        "opcao-5": "O bloco só tem estrela, círculo e quadrado."
+                      },
+                      "explanation": "30 é múltiplo de 3, então na posição 30 acaba um bloco: é o quadrado."
                     },
                     "representationTools": "math-board"
                   }
@@ -240,23 +262,45 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Repete-se estrela, círculo, quadrado. Qual símbolo ocupa a posição 31? Explique.",
+                    "prompt": "As figuras se repetem assim: estrela, círculo, quadrado. Qual figura fica na posição 31?",
                     "hints": [
-                      "Marque o bloco declarado e relacione a posição ao lugar dentro dele.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "O bloco tem 3 figuras e acaba no quadrado. O quadrado fica nas posições 3, 6, 9…",
+                      "Conte de 3 em 3 até chegar perto de 31. Qual figura vem logo depois?"
                     ],
-                    "kind": "justification",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Estrela"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Círculo"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Quadrado"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Triângulo"
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "Losango"
+                        }
+                      ]
                     },
                     "solution": {
-                      "sampleResponse": "estrela; use o resto da posição na divisão por três, com resto zero indicando o terceiro símbolo.",
-                      "rubric": [
-                        "Identifica o bloco de três.",
-                        "Relaciona resto e posição corretamente."
-                      ],
-                      "explanation": "estrela; use o resto da posição na divisão por três, com resto zero indicando o terceiro símbolo."
+                      "answerId": "opcao-1",
+                      "feedbackByChoiceId": {
+                        "opcao-2": "Círculo está na posição 32. A pergunta é sobre a posição 31.",
+                        "opcao-3": "Quadrado está na posição 30. A pergunta é sobre a posição 31.",
+                        "opcao-4": "O bloco só tem estrela, círculo e quadrado.",
+                        "opcao-5": "O bloco só tem estrela, círculo e quadrado."
+                      },
+                      "explanation": "30 é múltiplo de 3, então na posição 30 acaba um bloco, com o quadrado. A posição 31 é a primeira do bloco seguinte: estrela."
                     },
                     "representationTools": "math-board"
                   }

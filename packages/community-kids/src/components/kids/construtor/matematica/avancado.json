@@ -57,7 +57,7 @@
     "id": "4326cddb-c47a-58d7-a122-1787a2624eec",
     "atividade": "Quem é mais pesado?",
     "etapa": 9,
-    "tipo": "justification"
+    "tipo": "choice"
   },
   {
     "id": "9d50a782-50fd-513d-a042-04d6efa5ac1e",
@@ -237,7 +237,7 @@
     "id": "9fb8e760-5226-5050-9b36-3cd4bb9e3602",
     "atividade": "Contar para decidir",
     "etapa": 9,
-    "tipo": "justification"
+    "tipo": "numeric"
   },
   {
     "id": "0705fce9-94a3-530d-aeaf-5801c75fca3e",
@@ -279,19 +279,19 @@
     "id": "3cf5df91-88a3-5b5b-bf28-249ef28e1d86",
     "atividade": "O mapa do meu caminho",
     "etapa": 0,
-    "tipo": "justification"
+    "tipo": "choice"
   },
   {
     "id": "3cf5df91-88a3-5b5b-bf28-249ef28e1d86",
     "atividade": "O mapa do meu caminho",
     "etapa": 1,
-    "tipo": "justification"
+    "tipo": "ordering"
   },
   {
     "id": "3cf5df91-88a3-5b5b-bf28-249ef28e1d86",
     "atividade": "O mapa do meu caminho",
     "etapa": 2,
-    "tipo": "justification"
+    "tipo": "choice"
   },
   {
     "id": "aae18e84-f134-5ebf-bfc7-6f856db08437",
@@ -315,19 +315,19 @@
     "id": "8e8e38e9-626b-5688-b073-af30f68eb291",
     "atividade": "A tabela da semana",
     "etapa": 0,
-    "tipo": "justification"
+    "tipo": "numeric"
   },
   {
     "id": "8e8e38e9-626b-5688-b073-af30f68eb291",
     "atividade": "A tabela da semana",
     "etapa": 1,
-    "tipo": "justification"
+    "tipo": "numeric"
   },
   {
     "id": "8e8e38e9-626b-5688-b073-af30f68eb291",
     "atividade": "A tabela da semana",
     "etapa": 2,
-    "tipo": "justification"
+    "tipo": "numeric"
   },
   {
     "id": "a4caca11-fc22-5240-a311-492503dad973",
@@ -387,7 +387,7 @@
     "id": "a4caca11-fc22-5240-a311-492503dad973",
     "atividade": "Mapas e instruções",
     "etapa": 9,
-    "tipo": "justification"
+    "tipo": "choice"
   },
   {
     "id": "4f07f551-1b9a-5d0f-81fd-cf86857d7f51",
@@ -609,7 +609,7 @@
     "id": "0312e33e-bff8-54e0-8a84-0dc375692985",
     "atividade": "Avançado · Desafio 24",
     "etapa": 0,
-    "tipo": "justification"
+    "tipo": "choice"
   },
   {
     "id": "e6a3e5db-bbc0-5bc4-b20f-171177f7f671",
@@ -639,7 +639,7 @@
     "id": "77cdd426-e73b-593b-96c1-50554f3ec6d5",
     "atividade": "Avançado · Desafio 29",
     "etapa": 0,
-    "tipo": "justification"
+    "tipo": "choice"
   },
   {
     "id": "f55202d6-167e-532f-b8b8-02cf531d0dae",
@@ -723,7 +723,7 @@
     "id": "da33efd3-6a1e-57ee-9d7a-20426f49a245",
     "atividade": "Avançado · Desafio 43",
     "etapa": 0,
-    "tipo": "justification"
+    "tipo": "choice"
   },
   {
     "id": "60a871c9-5eec-5de6-b4cf-bdc35c80ec51",
@@ -753,37 +753,37 @@
     "id": "a70bc793-fb36-5ba4-9659-537d331d1f14",
     "atividade": "Avançado · Desafio 48",
     "etapa": 0,
-    "tipo": "justification"
+    "tipo": "choice"
   },
   {
     "id": "08c692b3-b00b-5d67-9d7d-4f297e469d26",
     "atividade": "Avançado · Desafio 49",
     "etapa": 0,
-    "tipo": "justification"
+    "tipo": "choice"
   },
   {
     "id": "49b0255c-8d04-529c-93af-ccfb725744ee",
     "atividade": "Avançado · Desafio 50",
     "etapa": 0,
-    "tipo": "justification"
+    "tipo": "choice"
   },
   {
     "id": "caad9567-3280-55ea-9278-65e112d0434f",
     "atividade": "Avançado · Desafio 51",
     "etapa": 0,
-    "tipo": "justification"
+    "tipo": "choice"
   },
   {
     "id": "3fbd1aaf-de53-5cf5-b198-1fb296ee3332",
     "atividade": "Avançado · Desafio 52",
     "etapa": 0,
-    "tipo": "justification"
+    "tipo": "choice"
   },
   {
     "id": "0259263b-f85f-54e8-81e7-ea9e96fd2b99",
     "atividade": "Avançado · Desafio 53",
     "etapa": 0,
-    "tipo": "justification"
+    "tipo": "numeric"
   },
   {
     "id": "99f42ade-3686-5564-af8e-36ff668ae0d9",
@@ -801,7 +801,7 @@
     "id": "fdd0168d-b775-594e-b7fd-37566eece029",
     "atividade": "Avançado · Desafio 56",
     "etapa": 0,
-    "tipo": "justification"
+    "tipo": "numeric"
   },
   {
     "id": "db76e2b1-9772-58b8-aaa2-2fe152286a5f",
@@ -813,7 +813,7 @@
     "id": "c45f65ec-debf-5aee-af0d-d95bd7754ed0",
     "atividade": "Avançado · Desafio 58",
     "etapa": 0,
-    "tipo": "justification"
+    "tipo": "choice"
   },
   {
     "id": "91516c6b-231b-52dc-b822-e2e36ea947b1",

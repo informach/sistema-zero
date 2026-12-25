@@ -592,22 +592,22 @@
   {
     "atividade": "Básico · Desafio 86",
     "etapa": 0,
-    "tipo": "numeric"
+    "tipo": "choice"
   },
   {
     "atividade": "Básico · Desafio 87",
     "etapa": 0,
-    "tipo": "numeric"
+    "tipo": "choice"
   },
   {
     "atividade": "Básico · Desafio 88",
     "etapa": 0,
-    "tipo": "numeric"
+    "tipo": "choice"
   },
   {
     "atividade": "Básico · Desafio 89",
     "etapa": 0,
-    "tipo": "numeric"
+    "tipo": "choice"
   },
   {
     "atividade": "Básico · Desafio 90",

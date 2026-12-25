@@ -85,21 +85,45 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Hoje é segunda-feira. Daqui a 28 dias, quantos dias terão passado depois da última segunda-feira?",
+                    "prompt": "Hoje é segunda-feira. Que dia da semana será daqui a 24 dias?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "A cada 7 dias volta a ser segunda-feira. Separe as semanas inteiras e veja quantos dias sobram.",
+                      "Ande só os dias que sobraram, começando depois da segunda-feira."
                     ],
-                    "kind": "numeric",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Segunda-feira"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Terça-feira"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Quarta-feira"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Quinta-feira"
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "Sexta-feira"
+                        }
+                      ]
                     },
                     "solution": {
-                      "value": 0.0,
-                      "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "28 dias são 4 semanas completas. O dia da semana é novamente segunda-feira."
+                      "answerId": "opcao-4",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Segunda-feira é daqui a 21 dias: 3 semanas inteiras. A pergunta é daqui a 24.",
+                        "opcao-2": "Terça-feira é daqui a 22 dias. A pergunta é daqui a 24.",
+                        "opcao-3": "Quarta-feira é daqui a 23 dias. Hoje não conta: amanhã é o dia 1.",
+                        "opcao-5": "Sexta-feira é daqui a 25 dias. Você passou 1 dia."
+                      },
+                      "explanation": "24 dias são 3 semanas inteiras e mais 3 dias. Depois das 3 semanas é segunda-feira de novo. Mais 3 dias: quinta-feira."
                     },
                     "representationTools": "math-board"
                   }
@@ -238,21 +262,45 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Hoje é segunda-feira. Daqui a 35 dias, quantos dias terão passado depois da última segunda-feira?",
+                    "prompt": "Hoje é segunda-feira. Que dia da semana será daqui a 34 dias?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "A cada 7 dias volta a ser segunda-feira. Separe as semanas inteiras e veja quantos dias sobram.",
+                      "Ande só os dias que sobraram, começando depois da segunda-feira."
                     ],
-                    "kind": "numeric",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Segunda-feira"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Quinta-feira"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Sexta-feira"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Sábado"
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "Domingo"
+                        }
+                      ]
                     },
                     "solution": {
-                      "value": 0.0,
-                      "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "35 dias são 5 semanas completas. O dia da semana é novamente segunda-feira."
+                      "answerId": "opcao-5",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Segunda-feira é daqui a 28 dias: 4 semanas inteiras. A pergunta é daqui a 34.",
+                        "opcao-2": "Quinta-feira é daqui a 31 dias. A pergunta é daqui a 34.",
+                        "opcao-3": "Sexta-feira é daqui a 32 dias. A pergunta é daqui a 34.",
+                        "opcao-4": "Sábado é daqui a 33 dias. Hoje não conta: amanhã é o dia 1."
+                      },
+                      "explanation": "34 dias são 4 semanas inteiras e mais 6 dias. Depois das 4 semanas é segunda-feira de novo. Mais 6 dias: domingo."
                     },
                     "representationTools": "math-board"
                   }

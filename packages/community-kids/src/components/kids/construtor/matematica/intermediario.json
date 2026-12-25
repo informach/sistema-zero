@@ -1809,25 +1809,25 @@
     "id": "66aaf03b-059b-5ef0-acb7-13502ddda00c",
     "atividade": "Intermediário · Desafio 09",
     "etapa": 0,
-    "tipo": "justification"
+    "tipo": "choice"
   },
   {
     "id": "db72757a-a9ee-5a13-a8c3-0461bafcfd2f",
     "atividade": "Intermediário · Desafio 10",
     "etapa": 0,
-    "tipo": "justification"
+    "tipo": "choice"
   },
   {
     "id": "33f7a2da-a1a7-57ad-bbbd-52f426ff9b87",
     "atividade": "Intermediário · Desafio 11",
     "etapa": 0,
-    "tipo": "justification"
+    "tipo": "choice"
   },
   {
     "id": "eebbc246-b7db-5f47-a088-086a4bcd7094",
     "atividade": "Intermediário · Desafio 12",
     "etapa": 0,
-    "tipo": "justification"
+    "tipo": "choice"
   },
   {
     "id": "3467d07b-3194-511a-bc5a-904be64e1df6",
@@ -2049,25 +2049,25 @@
     "id": "016f03a3-0e48-5e80-977e-d0c3d42d3f2b",
     "atividade": "Intermediário · Desafio 49",
     "etapa": 0,
-    "tipo": "numeric"
+    "tipo": "choice"
   },
   {
     "id": "c0923251-229b-57f4-8707-0f023807990a",
     "atividade": "Intermediário · Desafio 50",
     "etapa": 0,
-    "tipo": "numeric"
+    "tipo": "choice"
   },
   {
     "id": "0dbc9317-2df4-52f6-b516-2401158fce72",
     "atividade": "Intermediário · Desafio 51",
     "etapa": 0,
-    "tipo": "numeric"
+    "tipo": "choice"
   },
   {
     "id": "fa9004cf-e87b-514a-8457-a4430fe687b5",
     "atividade": "Intermediário · Desafio 52",
     "etapa": 0,
-    "tipo": "numeric"
+    "tipo": "choice"
   },
   {
     "id": "5b33d6c1-4512-5856-9139-12ae1b6922c3",

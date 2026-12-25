@@ -5705,21 +5705,45 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Hoje é segunda-feira. Daqui a 14 dias, quantos dias terão passado depois da última segunda-feira?",
+                    "prompt": "Hoje é segunda-feira. Que dia da semana será daqui a 16 dias?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "A cada 7 dias volta a ser segunda-feira. Separe as semanas inteiras e veja quantos dias sobram.",
+                      "Ande só os dias que sobraram, começando depois da segunda-feira."
                     ],
-                    "kind": "numeric",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Segunda-feira"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Terça-feira"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Quarta-feira"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Quinta-feira"
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "Sexta-feira"
+                        }
+                      ]
                     },
                     "solution": {
-                      "value": 0.0,
-                      "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "14 dias são 2 semanas completas. O dia da semana é novamente segunda-feira."
+                      "answerId": "opcao-3",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Segunda-feira é daqui a 14 dias: 2 semanas inteiras. A pergunta é daqui a 16.",
+                        "opcao-2": "Terça-feira é daqui a 15 dias. Hoje não conta: amanhã é o dia 1.",
+                        "opcao-4": "Quinta-feira é daqui a 17 dias. Você passou 1 dia.",
+                        "opcao-5": "Sexta-feira é daqui a 18 dias. A pergunta é daqui a 16."
+                      },
+                      "explanation": "16 dias são 2 semanas inteiras e mais 2 dias. Depois das 2 semanas é segunda-feira de novo. Mais 2 dias: quarta-feira."
                     },
                     "representationTools": "math-board"
                   }
@@ -5858,21 +5882,45 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Hoje é segunda-feira. Daqui a 21 dias, quantos dias terão passado depois da última segunda-feira?",
+                    "prompt": "Hoje é segunda-feira. Que dia da semana será daqui a 18 dias?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "A cada 7 dias volta a ser segunda-feira. Separe as semanas inteiras e veja quantos dias sobram.",
+                      "Ande só os dias que sobraram, começando depois da segunda-feira."
                     ],
-                    "kind": "numeric",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Segunda-feira"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Quarta-feira"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Quinta-feira"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Sexta-feira"
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "Sábado"
+                        }
+                      ]
                     },
                     "solution": {
-                      "value": 0.0,
-                      "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "21 dias são 3 semanas completas. O dia da semana é novamente segunda-feira."
+                      "answerId": "opcao-4",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Segunda-feira é daqui a 14 dias: 2 semanas inteiras. A pergunta é daqui a 18.",
+                        "opcao-2": "Quarta-feira é daqui a 16 dias. A pergunta é daqui a 18.",
+                        "opcao-3": "Quinta-feira é daqui a 17 dias. Hoje não conta: amanhã é o dia 1.",
+                        "opcao-5": "Sábado é daqui a 19 dias. Você passou 1 dia."
+                      },
+                      "explanation": "18 dias são 2 semanas inteiras e mais 4 dias. Depois das 2 semanas é segunda-feira de novo. Mais 4 dias: sexta-feira."
                     },
                     "representationTools": "math-board"
                   }

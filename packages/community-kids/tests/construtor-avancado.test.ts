@@ -21,6 +21,16 @@ const docs = resolve(
   '../../../docs/aulas-interativas/construtor/bibliotecas/matematica-olimpica',
 )
 const read = (path: string) => readFile(resolve(docs, path), 'utf8')
+// Uma resposta certa de cada jeito de responder; o 141 é o de montar as peças e o 19 só registra.
+const respostas: Record<number, string> = {
+  2: '3',
+  8: '[3,0,1,2]',
+  9: 'Porque saiu o mesmo peso dos dois lados',
+  19: 'Autoavaliação · Comparei as duas dobras.',
+  46: 'Escola em E4, padaria em E2, praça em B1',
+  47: '[2,3,0,1]',
+  141: '',
+}
 test('as 77 atividades do Avançado abrem o mapa somente com o catálogo completo', async () => {
   const receipt = JSON.parse(await read('cadastro-staging.json')).libraries.find(
     (l: { slug: string }) => l.slug === 'matematica-construtor-avancado',
@@ -84,20 +94,20 @@ test('25 jogos do Avançado cobrem as 143 etapas publicadas e preservam o contra
           activityTitle: item.content.title,
           content: variant,
         } as unknown as ActivityPlayerView
-        if (n === 141 || n === 2 || n === 9 || n === 8) {
+        const resposta = respostas[n]
+        if (resposta !== undefined) {
           const state = answerState(
             view,
             {
               id: n,
-              answer:
-                n === 8 ? '[3,0,1,2]' : n === 2 ? '3' : 'Autoavaliação · Comparei os dois pacotes.',
+              answer: resposta,
               pieces: [[9], [0], [6, 7], [1, 2, 8], [3, 4, 10, 5, 11]],
               helped: false,
             },
             cases,
           )
           expect(evaluateActivityInteraction(interaction, state).result).toBe(
-            n === 9 ? 'recorded' : 'passed',
+            n === 19 ? 'recorded' : 'passed',
           )
         }
         if (n >= 75 && n <= 77) {

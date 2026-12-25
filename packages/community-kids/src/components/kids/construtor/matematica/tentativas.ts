@@ -453,7 +453,8 @@ export async function connect(library: string, items: readonly Item[], signal: A
         !state.order.every(
           (v, j) =>
             v === old[j] ||
-            (((cases === intermediate && [58, 102].includes(input.id)) ||
+            (((cases === intermediate && [58, 78, 102, 219, 255].includes(input.id)) ||
+              (cases === advanced && [18, 73].includes(input.id)) ||
               (cases === inventorIntermediate && [254, 296, 306, 397].includes(input.id))) &&
               j < 2 &&
               old.slice(0, 2).includes(v)) ||
