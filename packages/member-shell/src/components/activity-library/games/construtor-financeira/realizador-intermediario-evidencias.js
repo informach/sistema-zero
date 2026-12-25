@@ -164,13 +164,10 @@ export function mountEvidence({
     )
   }
   function proofSide() {
-    const { m } = current()
     const p = planRI(),
       flags = proofRI()
     return (
-      '<h2>' +
-      m.ask +
-      '</h2><div class="riMini"><b>Cenário ' +
+      '<div class="riMini"><b>Cenário ' +
       (current().bonus ? 2 : 1) +
       ' · ' +
       p.label +
@@ -227,7 +224,7 @@ export function mountEvidence({
         b.setAttribute('aria-pressed', slot === i)
         b.classList.toggle('got', flags[i])
       })
-      button.disabled = slot < 0 || flags[slot]
+      const novo = slot >= 0 && !flags[slot]
       button.innerHTML =
         ico('BookOpen') +
         ' ' +
@@ -236,7 +233,7 @@ export function mountEvidence({
           : flags[slot]
             ? 'Registrado'
             : 'Registrar ' + (flags.filter(Boolean).length + 1) + '/2')
-      button.classList.toggle('primary', !button.disabled)
+      button.classList.toggle('primary', novo)
       exit.textContent = ready && current().phase === 'why' ? 'Justificar' : 'Voltar ao caso'
       exit.classList.toggle('primary', ready)
       const need = flags.indexOf(false)
@@ -264,7 +261,19 @@ export function mountEvidence({
       }
     })
     button.onclick = () => {
-      if (!button.disabled) {
+      const slot = p.slots.indexOf(p.current())
+      if (slot < 0 || proofRI()[slot]) {
+        const falta = proofRI().indexOf(false)
+        guide.querySelector('p').textContent =
+          falta < 0
+            ? 'Os dois registros já estão no caderno. Toque em “Justificar”.'
+            : (slot < 0
+                ? 'Esse valor não é uma das duas condições. '
+                : '“' + p.names[slot] + '” já está no caderno. ') +
+              'Toque em “' +
+              p.names[falta] +
+              '”.'
+      } else {
         silence()
         retain(p.read(p.current()))
         update()

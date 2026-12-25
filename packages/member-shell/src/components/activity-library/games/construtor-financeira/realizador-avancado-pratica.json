@@ -190,11 +190,11 @@
       ""
     ],
     [
-      "No mesmo conglomerado, uma pessoa tem dois créditos elegíveis de R$ 155 mil e R$ 120 mil, já com juros. Com limite de R$ 250 mil e margem global suficiente, quanto fica fora da cobertura?",
+      "No mesmo grupo de bancos, uma pessoa tem dois créditos elegíveis de R$ 155 mil e R$ 120 mil, já com juros. Com limite de R$ 250 mil e margem global suficiente, quanto fica fora da cobertura?",
       25000,
       null,
       null,
-      "São R$ 275 mil somados. R$ 25 mil ultrapassam o teto desse conglomerado.",
+      "São R$ 275 mil somados. R$ 25 mil ultrapassam o teto desse grupo de bancos.",
       "Some os saldos antes de aplicar o teto. Responda em reais.",
       "R$"
     ],
@@ -325,7 +325,7 @@
       ""
     ],
     [
-      "Você tem R$ 160 mil em cada um de dois bancos que agora pertencem ao mesmo conglomerado. Na simulação, a regra de agrupamento já vale, sem transição. Com teto de R$ 250 mil, quanto excede o limite?",
+      "Você tem R$ 160 mil em cada um de dois bancos que agora pertencem ao mesmo grupo de bancos. Na simulação, a regra de agrupamento já vale, sem transição. Com teto de R$ 250 mil, quanto excede o limite?",
       70000,
       null,
       null,
@@ -370,12 +370,12 @@
       "%"
     ],
     [
-      "Uma pessoa recebeu R$ 880 mil em pagamentos computáveis do FGC na mesma janela de quatro anos. Novo crédito elegível de R$ 200 mil em outro grupo. Com teto global de R$ 1 milhão, quanto ainda pode receber agora?",
+      "Uma pessoa recebeu R$ 880 mil do FGC no mesmo período de quatro anos. Novo crédito elegível de R$ 200 mil em outro grupo. Com teto global de R$ 1 milhão, quanto ainda pode receber agora?",
       120000,
       null,
       null,
       "Restam R$ 120 mil de margem. Esse valor limita o pagamento mesmo com o crédito abaixo de R$ 250 mil.",
-      "Compare o crédito com a margem que resta na janela global.",
+      "Compare o crédito com a margem que resta no limite global.",
       "R$"
     ],
     [
@@ -950,11 +950,11 @@
     ],
     [
       {
-        "q": "Dois produtos cobertos do mesmo conglomerado somam 300 mil reais. O limite ordinário de 250 mil se aplica a cada um separadamente?",
+        "q": "Dois produtos cobertos do mesmo grupo de bancos somam 300 mil reais. O limite ordinário de 250 mil se aplica a cada um separadamente?",
         "a": 1,
         "opts": [
           "Sim; trocar o nome do produto elimina o teto.",
-          "Não; os créditos cobertos são somados nesse conglomerado.",
+          "Não; os créditos cobertos são somados nesse grupo de bancos.",
           "Sim; cada produto cria um limite novo."
         ],
         "why": "É necessário considerar o conjunto e também as demais regras de cobertura.",
@@ -962,8 +962,8 @@
         "rubric": []
       },
       {
-        "q": "Dois produtos cobertos do mesmo conglomerado somam 300 mil reais. O limite ordinário de 250 mil se aplica a cada um separadamente? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
-        "a": "Não; os créditos cobertos são somados nesse conglomerado.",
+        "q": "Dois produtos cobertos do mesmo grupo de bancos somam 300 mil reais. O limite ordinário de 250 mil se aplica a cada um separadamente? Explique a decisão e diga qual dado ou condição precisaria ser diferente para você rever essa conclusão.",
+        "a": "Não; os créditos cobertos são somados nesse grupo de bancos.",
         "opts": [],
         "why": "É necessário considerar o conjunto e também as demais regras de cobertura.",
         "unit": "",
@@ -1328,11 +1328,11 @@
     ],
     [
       {
-        "q": "Dois produtos cobertos pertencem ao mesmo conglomerado. Podemos tratar cada nome como se criasse automaticamente um limite separado?",
+        "q": "Dois produtos cobertos pertencem ao mesmo grupo de bancos. Podemos tratar cada nome como se criasse automaticamente um limite separado?",
         "a": 1,
         "opts": [
           "Tudo que aparece no aplicativo de banco tem FGC.",
-          "Não. A cobertura ordinária soma créditos elegíveis por instituição ou conglomerado, observadas as demais regras.",
+          "Não. A cobertura ordinária soma créditos elegíveis por grupo de bancos, observadas as demais regras.",
           "Um logotipo elimina qualquer limite de cobertura."
         ],
         "why": "O canal de venda não transforma toda aplicação em produto coberto pelo FGC.",
@@ -1340,10 +1340,10 @@
         "rubric": []
       },
       {
-        "q": "Dois produtos cobertos pertencem ao mesmo conglomerado. Podemos tratar cada nome como se criasse automaticamente um limite separado?\n\nMude uma condição pertinente da situação e explique o que continuaria válido e o que precisaria ser analisado de novo.",
+        "q": "Dois produtos cobertos pertencem ao mesmo grupo de bancos. Podemos tratar cada nome como se criasse automaticamente um limite separado?\n\nMude uma condição pertinente da situação e explique o que continuaria válido e o que precisaria ser analisado de novo.",
         "a": "O canal de venda não transforma toda aplicação em produto coberto pelo FGC.",
         "opts": [],
-        "why": "Dois produtos cobertos pertencem ao mesmo conglomerado. Podemos tratar cada nome como se criasse automaticamente um limite separado? Não. A cobertura ordinária soma créditos elegíveis por instituição ou conglomerado, observadas as demais regras.",
+        "why": "Dois produtos cobertos pertencem ao mesmo grupo de bancos. Podemos tratar cada nome como se criasse automaticamente um limite separado? Não. A cobertura ordinária soma créditos elegíveis por grupo de bancos, observadas as demais regras.",
         "unit": "",
         "rubric": [
           "Conservar a diferença de função ou condição ensinada.",
@@ -1432,7 +1432,7 @@
     ],
     [
       {
-        "q": "Uma proposta destaca 0,5% ao mês; outra destaca 5,6% ao ano antes da mensalização e da TR. Alguém escolhe a segunda porque 5,6 é maior que 0,5. Qual revisão é necessária?",
+        "q": "Uma proposta destaca 0,5% ao mês; outra destaca 5,6% ao ano antes de passar para o mês e de somar a TR. Alguém escolhe a segunda porque 5,6 é maior que 0,5. Qual revisão é necessária?",
         "a": 2,
         "opts": [
           "Somar as duas taxas e atribuir o resultado a qualquer poupança.",
@@ -1444,7 +1444,7 @@
         "rubric": []
       },
       {
-        "q": "Uma proposta destaca 0,5% ao mês; outra destaca 5,6% ao ano antes da mensalização e da TR. Alguém escolhe a segunda porque 5,6 é maior que 0,5. Qual revisão é necessária?\n\nExplique qual regra e qual período ou agrupamento sustentam sua resposta. Diga uma condição que precisaria ser conferida em outro caso.",
+        "q": "Uma proposta destaca 0,5% ao mês; outra destaca 5,6% ao ano antes de passar para o mês e de somar a TR. Alguém escolhe a segunda porque 5,6 é maior que 0,5. Qual revisão é necessária?\n\nExplique qual regra e qual período ou agrupamento sustentam sua resposta. Diga uma condição que precisaria ser conferida em outro caso.",
         "a": "Os períodos diferem. O número 5,6 ao ano não é comparável diretamente a 0,5 ao mês. A regra de cada cenário e a TR também precisam ser consideradas.",
         "opts": [],
         "why": "Os períodos diferem. O número 5,6 ao ano não é comparável diretamente a 0,5 ao mês. A regra de cada cenário e a TR também precisam ser consideradas.",
@@ -1457,22 +1457,22 @@
     ],
     [
       {
-        "q": "Num exercício sobre a mesma janela de quatro anos ainda em curso, uma pessoa já recebeu R$ 900.000 de indenizações computáveis no teto global de R$ 1.000.000. Um novo crédito elegível seria limitado a R$ 250.000 pela regra ordinária. As demais condições estão atendidas. Qual teto ainda mais restrito precisa ser considerado?",
+        "q": "Num exercício, o período de quatro anos ainda não acabou, e uma pessoa já recebeu R$ 900.000 do FGC. O teto global é de R$ 1.000.000. Um novo crédito elegível seria limitado a R$ 250.000 pela regra ordinária. As demais condições estão atendidas. Qual teto ainda mais restrito precisa ser considerado?",
         "a": 0,
         "opts": [
-          "Restam R$ 100.000 na janela global informada; o teto ordinário não cria uma janela nova.",
+          "Restam R$ 100.000 no limite global. O teto por grupo não cria um limite novo.",
           "Cada novo produto reinicia automaticamente os quatro anos e o milhão.",
           "Os R$ 250.000 sempre são somados sem considerar indenizações anteriores."
         ],
-        "why": "R$ 1.000.000 − R$ 900.000 = R$ 100.000. No modelo, esse saldo da janela é menor que o teto ordinário. Não transfira o resultado para uma situação real sem conferir todos os requisitos.",
+        "why": "R$ 1.000.000 − R$ 900.000 = R$ 100.000. No modelo, esse saldo é menor que o teto ordinário. Não transfira o resultado para uma situação real sem conferir todos os requisitos.",
         "unit": "",
         "rubric": []
       },
       {
-        "q": "Num exercício sobre a mesma janela de quatro anos ainda em curso, uma pessoa já recebeu R$ 900.000 de indenizações computáveis no teto global de R$ 1.000.000. Um novo crédito elegível seria limitado a R$ 250.000 pela regra ordinária. As demais condições estão atendidas. Qual teto ainda mais restrito precisa ser considerado?\n\nExplique qual regra e qual período ou agrupamento sustentam sua resposta. Diga uma condição que precisaria ser conferida em outro caso.",
-        "a": "R$ 1.000.000 − R$ 900.000 = R$ 100.000. No modelo, esse saldo da janela é menor que o teto ordinário. Não transfira o resultado para uma situação real sem conferir todos os requisitos.",
+        "q": "Num exercício, o período de quatro anos ainda não acabou, e uma pessoa já recebeu R$ 900.000 do FGC. O teto global é de R$ 1.000.000. Um novo crédito elegível seria limitado a R$ 250.000 pela regra ordinária. As demais condições estão atendidas. Qual teto ainda mais restrito precisa ser considerado?\n\nExplique qual regra e qual período ou agrupamento sustentam sua resposta. Diga uma condição que precisaria ser conferida em outro caso.",
+        "a": "R$ 1.000.000 − R$ 900.000 = R$ 100.000. No modelo, esse saldo é menor que o teto ordinário. Não transfira o resultado para uma situação real sem conferir todos os requisitos.",
         "opts": [],
-        "why": "R$ 1.000.000 − R$ 900.000 = R$ 100.000. No modelo, esse saldo da janela é menor que o teto ordinário. Não transfira o resultado para uma situação real sem conferir todos os requisitos.",
+        "why": "R$ 1.000.000 − R$ 900.000 = R$ 100.000. No modelo, esse saldo é menor que o teto ordinário. Não transfira o resultado para uma situação real sem conferir todos os requisitos.",
         "unit": "",
         "rubric": [
           "Usar a regra e os dados do caso.",

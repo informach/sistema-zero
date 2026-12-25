@@ -82,14 +82,14 @@
           "O gibi acrescentou R$ 30 ao caixa. Vou desfazer só essa venda.",
           "O gibi voltou e os R$ 30 saíram. A primeira venda continua no caixa. Agora é a sua vez."
         ],
-        "ask": "Se Debinha não quer jogos nem gibis, por que a compra funciona?",
+        "ask": "Debinha não quer jogos nem gibis. Por que a compra deu certo mesmo assim?",
         "proof": [
-          "Outras pessoas compraram os itens e Debinha aceita o dinheiro.",
-          "Debinha é obrigada a aceitar qualquer troca.",
-          "Cada objeto passou a valer o mesmo."
+          "Outras pessoas compraram os itens.",
+          "Debinha é obrigada a aceitar trocas.",
+          "Os objetos passaram a valer o mesmo."
         ],
         "evidence": "Você transformou objetos em dinheiro, pagou o livro e preservou a reserva.",
-        "cue": "A venda e a compra podem acontecer com pessoas diferentes.",
+        "cue": "Veja quem comprou os itens e com o que o livro foi pago.",
         "forecast": [
           "Com os R$ 30 iniciais, vender dois jogos basta para comprar e reservar R$ 30?",
           "Não",
@@ -127,7 +127,7 @@
         "ask": "Debinha só aceita dinheiro e agora pede R$ 150. O que recomendar a Dedé depois da venda?",
         "proof": [
           "Entregar o patinete que já vendeu.",
-          "Juntar mais R$ 10 ou negociar o preço.",
+          "Juntar mais R$ 10 ou negociar.",
           "Comprar e ficar com R$ 10."
         ],
         "training": {
@@ -139,7 +139,7 @@
           ],
           "img": "book"
         },
-        "cue": "Compare o dinheiro recebido na venda com o novo preço. O patinete já não é de Dedé.",
+        "cue": "Compare os R$ 140 da venda com o novo preço, R$ 150.",
         "speech": [
           "Dedé pode vender o patinete e pagar o fone.",
           "Depois das duas operações, sobram R$ 15.",
@@ -231,14 +231,10 @@
           "Voltei à ficha Instituição da conta só para mostrar o gesto. Agora decida você as duas linhas."
         ],
         "ask": "O seguro foi vendido no aplicativo do banco. Quem assume a cobertura?",
-        "proof": [
-          "Sempre o banco da conta.",
-          "Quem recebeu o Pix.",
-          "A seguradora indicada na apólice."
-        ],
+        "proof": ["O banco da conta.", "Quem recebeu o Pix.", "A seguradora da apólice."],
         "evidence": "Contestar um Pix de R$ 350 que saiu da conta. → Instituição da conta. Pedir a indenização prevista na apólice. → Seguradora.",
-        "cue": "O aplicativo reúne serviços. Quem assinou cada contrato com Nina?",
-        "forecast": ["Qual ficha corresponde à situação A?", "Instituição da conta", "Seguradora"],
+        "cue": "Veja quem assinou o contrato do seguro.",
+        "forecast": ["A mesma empresa resolve os dois pedidos?", "Sim", "Não"],
         "training": {
           "q": "Exemplo · o gesto de colocar e trocar uma ficha na primeira linha.",
           "init": [-1, -1]
@@ -287,7 +283,7 @@
           ],
           "img": "phone"
         },
-        "cue": "Separe o débito devido do repetido. O pedido ao seguro corre por outro caminho.",
+        "cue": "O extrato mostra dois débitos, e um deles era devido. Veja quanto saiu a mais e de onde saiu.",
         "speech": [
           "O banco da conta pode rastrear os dois débitos.",
           "O débito repetido aumenta o valor do seguro.",
@@ -378,15 +374,15 @@
           "Agora está a ficha Necessidade. Para trocar, toque na outra ficha.",
           "Voltei à ficha Preferência só para mostrar o gesto. Agora decida você as duas linhas."
         ],
-        "ask": "Que dado poderia mudar a segunda avaliação?",
+        "ask": "Que informação faria a segunda compra deixar de ser necessária?",
         "proof": [
           "O modelo novo ganhou mais curtidas.",
-          "A escola passou a emprestar notebooks para as aulas.",
-          "O anúncio mudou de cor."
+          "A escola passou a emprestar notebooks.",
+          "A loja fez um anúncio de última hora."
         ],
         "evidence": "O notebook atual roda os programas do curso sem problema. → Preferência. O atual queimou, o conserto custa mais que um novo e as aulas são on-line. → Necessidade.",
-        "cue": "Uma alternativa para assistir às aulas muda a necessidade? O anúncio, sozinho, não decide.",
-        "forecast": ["Qual ficha corresponde à situação A?", "Necessidade", "Preferência"],
+        "cue": "A segunda estudante está sem notebook. Veja o que resolve isso sem a compra.",
+        "forecast": ["Querer muito uma coisa já faz dela uma necessidade?", "Não", "Sim"],
         "training": {
           "q": "Exemplo · o gesto de colocar e trocar uma ficha na primeira linha.",
           "init": [-1, -1]
@@ -422,9 +418,9 @@
         ],
         "ask": "O fretado foi cancelado. Debinha pode ir de carona segura e gratuita com uma colega todo dia. Como avaliar a promoção?",
         "proof": [
-          "Declarar a compra indispensável.",
-          "Comprar antes que o relógio do anúncio zere.",
-          "Comparar a carona com os custos de ter o patinete."
+          "Declarar o patinete indispensável.",
+          "Comprar antes que o prazo acabe.",
+          "Comparar a carona com o custo do patinete."
         ],
         "training": {
           "q": "Exemplo de treino · O curso preparatório custa R$ 1.200 à vista ou 6 parcelas de R$ 220.",
@@ -435,7 +431,7 @@
           ],
           "img": "bike"
         },
-        "cue": "O que Debinha precisa é chegar ao estágio. Existe outro jeito viável de chegar?",
+        "cue": "Debinha precisa chegar ao estágio. Veja se ainda há outro jeito.",
         "speech": [
           "O fretado é uma alternativa a considerar.",
           "O desconto prova que o patinete é indispensável.",
@@ -460,7 +456,7 @@
         "kind": "lab",
         "q": "No mês do estágio, entraram R$ 2.040 e saíram R$ 1.020. Depois entrou mais R$ 10 de reembolso. O mês começou zerado.",
         "goal": "Registre a saída e a entrada extra para fechar o saldo.",
-        "h": "Uma entrada soma e uma saída reduz o caixa.",
+        "h": "Ponha a saída de R$ 1.020 e a entrada extra de R$ 10. A saída diminui o saldo e a entrada aumenta.",
         "init": [0, 0],
         "bounds": [[0, 5], [0, 4]],
         "visual": {
@@ -501,7 +497,7 @@
         "kind": "lab",
         "q": "No mês do estágio, entraram R$ 2.080 e saíram R$ 1.040. Depois entrou mais R$ 20 de reembolso. O mês começou zerado.",
         "goal": "Registre a saída e a entrada extra para fechar o saldo.",
-        "h": "Uma entrada soma e uma saída reduz o caixa.",
+        "h": "Ponha a saída de R$ 1.040 e a entrada extra de R$ 20. A saída diminui o saldo e a entrada aumenta.",
         "init": [0, 0],
         "bounds": [[0, 5], [0, 4]],
         "visual": {
@@ -530,7 +526,7 @@
         "ask": "Se os R$ 20 já estivessem incluídos nos R$ 2.080, quanto sobraria?",
         "proof": ["R$ 1.040.", "R$ 1.060.", "R$ 1.020."],
         "evidence": "Depois de R$ 2.080 de entrada, R$ 1.040 de saída e R$ 20 extras, ficam R$ 1.060.",
-        "cue": "Os R$ 20 já estão dentro dos R$ 2.080. Some cada entrada uma vez só.",
+        "cue": "Os R$ 20 já estão dentro dos R$ 2.080. Conte cada entrada uma vez só.",
         "forecast": ["O saldo final vai passar de R$ 1.050?", "Não", "Sim"],
         "training": {
           "q": "Exemplo de treino. Observe como cada saída ou entrada muda o saldo.",
@@ -576,7 +572,7 @@
           ],
           "img": "wallet"
         },
-        "cue": "O que ainda não entrou não conta. Parta do fechamento de hoje e veja o que sai amanhã.",
+        "cue": "Use só o que já está na conta, R$ 460. Depois tire a tarifa de amanhã.",
         "speech": [
           "Os R$ 35 já estão disponíveis hoje.",
           "O fechamento de hoje é R$ 460.",
@@ -721,7 +717,7 @@
           ],
           "img": "pencil"
         },
-        "cue": "Refaça só o total de A com a entrega nova. Se os preços empatarem, outro critério pode decidir.",
+        "cue": "Some a entrega nova ao preço de A e compare com os R$ 299 de B.",
         "speech": [
           "A custa R$ 285 no total.",
           "A economiza R$ 14.",
@@ -746,7 +742,7 @@
         "kind": "lab",
         "q": "A meta para a inscrição no vestibular é R$ 1.000. Já há R$ 200 e cada rodada de aulas particulares acrescenta R$ 200, sem juros.",
         "goal": "Ajuste o aporte e encontre a primeira rodada que alcança a meta.",
-        "h": "Se atingir a meta, confira a rodada anterior.",
+        "h": "Tire da meta o que já está guardado. Depois veja quantos aportes cobrem o que falta.",
         "init": [0, 0],
         "bounds": [[0, 6], [0, 7]],
         "visual": {
@@ -782,7 +778,7 @@
         "kind": "lab",
         "q": "A meta para o curso de inglês é R$ 1.100. Já há R$ 200 e cada rodada de bicos acrescenta R$ 250, sem juros.",
         "goal": "Ajuste o aporte e encontre a primeira rodada que alcança a meta.",
-        "h": "Se atingir a meta, confira a rodada anterior.",
+        "h": "Tire da meta o que já está guardado. Depois veja quantos aportes cobrem o que falta.",
         "init": [0, 0],
         "bounds": [[0, 6], [0, 7]],
         "visual": {
@@ -808,14 +804,10 @@
           "Por rodada · R$ 100. Guardado · R$ 400.",
           "O valor por rodada caiu. O saldo inicial de R$ 200 continua lá. Agora é a sua vez."
         ],
-        "ask": "E se a meta fosse R$ 1.250?",
-        "proof": [
-          "Bastariam três rodadas.",
-          "Seriam necessárias cinco rodadas.",
-          "Bastariam quatro rodadas."
-        ],
+        "ask": "E se a meta fosse R$ 1.250? Quantas rodadas seriam?",
+        "proof": ["Três rodadas.", "Cinco rodadas.", "Quatro rodadas."],
         "evidence": "A quarta rodada leva o saldo de R$ 950 para R$ 1.200.",
-        "cue": "A quarta rodada para em R$ 1.200. Isso chega a R$ 1.250?",
+        "cue": "Com quatro rodadas, o saldo é R$ 1.200. Veja se chega a R$ 1.250.",
         "forecast": [
           "Com três rodadas de R$ 250, o grupo atinge os R$ 1.100?",
           "Sim",
@@ -850,7 +842,7 @@
           "Tirei a B e marquei a C, que tem apoio nos dados. Agora é a sua vez, com o seu caso."
         ],
         "ask": "Depois de três meses, ele só consegue guardar R$ 60 no quarto. Qual ajuste completa a meta?",
-        "proof": ["Buscar mais R$ 90.", "Encerrar com R$ 40 de sobra.", "Buscar mais R$ 30."],
+        "proof": ["Buscar mais R$ 90.", "Parar, porque já sobram R$ 40.", "Buscar mais R$ 30."],
         "training": {
           "q": "Exemplo de treino · Léo aplicou R$ 2.000 e, um ano depois, tem R$ 2.100 antes do imposto.",
           "items": [
@@ -860,7 +852,7 @@
           ],
           "img": "jar"
         },
-        "cue": "Some ao saldo dos três meses o que entra no quarto e compare com a meta.",
+        "cue": "Some R$ 60 aos R$ 470 e compare com a meta.",
         "speech": [
           "Depois de três meses, ele terá R$ 470.",
           "No quarto mês, o saldo passa da meta.",
@@ -885,7 +877,7 @@
         "kind": "lab",
         "q": "O grêmio recebeu 80 adesivos de uma marca parceira. Metade vai para a oficina de design e o restante para o mural da escola.",
         "goal": "Ajuste o total de adesivos e separe metade para a oficina.",
-        "h": "50% e 0,5 representam metade do mesmo total.",
+        "h": "Ponha o total de 80 adesivos. Metade é o mesmo que 50%, ou 0,5 do total.",
         "init": [0, 0],
         "bounds": [[0, 5], [0, 7]],
         "visual": {
@@ -921,7 +913,7 @@
         "kind": "lab",
         "q": "O grêmio recebeu 120 adesivos de uma marca parceira. Metade vai para a oficina de design e o restante para o mural da escola.",
         "goal": "Ajuste o total de adesivos e separe metade para a oficina.",
-        "h": "50% e 0,5 representam metade do mesmo total.",
+        "h": "Ponha o total de 120 adesivos. Metade é o mesmo que 50%, ou 0,5 do total.",
         "init": [0, 0],
         "bounds": [[0, 5], [0, 7]],
         "visual": {
@@ -947,14 +939,14 @@
           "Adesivos · 60. Oficina · 15 peças.",
           "A fração ficou igual. Com menos adesivos no total, a oficina recebe menos. Agora é a sua vez."
         ],
-        "ask": "Por que percentuais diferentes deram a mesma quantidade?",
+        "ask": "Metade de 120 dá 60. Outro grupo separou 75% de 80 e também chegou a 60. Como isso é possível?",
         "proof": [
-          "As bases eram diferentes.",
-          "75% sempre equivale a 50%.",
-          "A quantidade inicial não importa."
+          "Os totais eram diferentes.",
+          "75% é igual a 50%.",
+          "O total não importa na conta."
         ],
         "evidence": "Metade de 120 e 75% de 80 dão 60 adesivos.",
-        "cue": "Identifique o conjunto antes de comparar as porcentagens.",
+        "cue": "Veja de quanto cada porcentagem foi tirada: de 120 e de 80.",
         "forecast": [
           "Como a metade de 120 se compara a 75% de 80?",
           "São iguais",
@@ -999,7 +991,7 @@
           ],
           "img": "share"
         },
-        "cue": "Se uma em cada quatro separadas é vendida, qual base dá 30 vendas?",
+        "cue": "Uma em cada quatro separadas é vendida. Multiplique as 30 vendas por quatro.",
         "speech": [
           "Foram separadas 80 camisetas.",
           "A venda corresponde a 25% das 240 camisetas.",
@@ -1092,7 +1084,7 @@
           "Retirei o desconto. O aumento continua valendo. Agora é a sua vez."
         ],
         "ask": "E na ordem contrária: primeiro 10% de desconto, depois 10% de aumento? Como termina o preço de R$ 2.000?",
-        "proof": ["Em R$ 2.000.", "Em R$ 2.020.", "Nos mesmos R$ 1.980."],
+        "proof": ["Em R$ 2.000.", "Em R$ 2.020.", "Em R$ 1.980."],
         "evidence": "O preço passou de R$ 2.000 para R$ 2.200 e depois para R$ 1.980.",
         "cue": "Tire 10% de R$ 2.000. Depois aumente 10% do novo valor.",
         "forecast": ["Como termina o preço em relação aos R$ 2.000?", "Ficará abaixo", "Voltará"],
@@ -1130,7 +1122,7 @@
           "Tirei a B e marquei a C, que tem apoio nos dados. Agora é a sua vez, com o seu caso."
         ],
         "ask": "Em vez do desconto, a escola oferece R$ 70 a menos sobre os R$ 480. Qual a diferença frente aos R$ 400 do início?",
-        "proof": ["R$ 10 a mais.", "R$ 10 a menos.", "O preço volta ao inicial."],
+        "proof": ["R$ 10 a mais.", "R$ 10 a menos.", "Nenhuma. O preço volta ao inicial."],
         "training": {
           "q": "Exemplo de treino · Uma fatura de cartão de R$ 400 vence no dia 10. Bia paga R$ 150 nessa data.",
           "items": [
@@ -1140,7 +1132,7 @@
           ],
           "img": "tag"
         },
-        "cue": "Tire os R$ 70 do preço com aumento e compare com o preço de partida.",
+        "cue": "Tire os R$ 70 de R$ 480. Depois compare com R$ 400.",
         "speech": [
           "O valor voltou a R$ 400.",
           "A alta acrescentou R$ 80.",
@@ -1239,7 +1231,7 @@
         "ask": "O valor foi de R$ 2.000 a R$ 2.400. Quanto disso são só os juros?",
         "proof": ["R$ 200.", "R$ 400.", "R$ 2.400."],
         "evidence": "O capital era R$ 2.000 e o saldo chegou a R$ 2.400.",
-        "cue": "Tire do montante o valor que já existia no começo.",
+        "cue": "Tire do saldo final o valor que já existia no começo.",
         "forecast": [
           "A segunda parcela de juros será maior que a primeira?",
           "Será maior",
@@ -1289,7 +1281,7 @@
           ],
           "img": "coin"
         },
-        "cue": "O contrato novo muda a base. Separe o juro do mês do montante.",
+        "cue": "A base agora é R$ 450. Calcule 4% dela.",
         "speech": [
           "O terceiro mês rende mais que o primeiro.",
           "Cada mês produz R$ 20 de juros.",
@@ -1387,12 +1379,12 @@
         ],
         "ask": "Nos juros simples, os R$ 2.000 chegariam a R$ 2.400. Por que aqui chegaram a R$ 2.420?",
         "proof": [
-          "Os R$ 200 do primeiro mês também renderam 10%.",
-          "A taxa do segundo mês dobrou.",
-          "A aplicação recebeu R$ 20 de depósito."
+          "Os primeiros juros também geraram juros.",
+          "A taxa dobrou no segundo mês.",
+          "Houve um depósito de R$ 20."
         ],
         "evidence": "R$ 2.000 a 10% compostos chegaram a R$ 2.420.",
-        "cue": "Qual foi a base do segundo mês: R$ 2.000 ou R$ 2.200?",
+        "cue": "Veja a base do segundo mês: R$ 2.000 mais os juros do primeiro.",
         "forecast": ["O segundo mês rende mais que R$ 200?", "Sim", "Não"],
         "training": {
           "q": "Exemplo de treino. Na segunda virada de mês, os juros anteriores já fazem parte da base.",
@@ -1438,7 +1430,7 @@
           ],
           "img": "plant"
         },
-        "cue": "Depois do saque, qual é a nova base? O segundo mês rende sobre ela.",
+        "cue": "Tire os R$ 50 dos R$ 1.050. O segundo mês rende sobre o que sobra.",
         "speech": [
           "O segundo mês começa com R$ 1.050.",
           "O ganho acumulado é de R$ 102,50.",
@@ -1454,7 +1446,7 @@
     "skill": "Comparar total, prazo e condições de crédito e distinguir juros de amortização.",
     "words": [
       "Uma parcela faz parte de um compromisso",
-      "Amortização é a parte da parcela que reduz o principal da dívida. A parcela também pode conter juros e outros encargos.",
+      "Amortização é a parte da parcela que diminui a dívida. O resto da parcela são juros e outras cobranças.",
       "Multiplique a parcela pela quantidade antes de comparar com o preço à vista.",
       "Amortização é a parte do pagamento que reduz o principal."
     ],
@@ -1550,14 +1542,14 @@
           "Parcelas · 2. Total · R$ 400.",
           "Retirei uma parcela. O valor de cada parcela ficou igual. Agora é a sua vez."
         ],
-        "ask": "O total extra revela quanto de cada parcela é juro?",
+        "ask": "Parcelado, o celular custa R$ 200 a mais. Isso mostra o juro de cada parcela?",
         "proof": [
-          "Sim, são sempre R$ 50 por parcela.",
-          "Sim, tudo é amortização.",
-          "Não. É preciso conhecer a composição das parcelas."
+          "Sim. São R$ 50 em cada uma.",
+          "Sim. As parcelas são só de juros.",
+          "Não. Falta ver como cada uma se divide."
         ],
         "evidence": "Quatro parcelas de R$ 300 somam R$ 1.200. À vista são R$ 1.000.",
-        "cue": "Sabemos o total de R$ 200. Alguém disse como ele se divide entre as parcelas?",
+        "cue": "Sabemos só o total de R$ 200. Veja se o caso diz como ele se divide.",
         "forecast": ["O acréscimo nominal será maior que R$ 150?", "Não", "Sim"],
         "training": {
           "q": "Exemplo de treino. A parcela e o prazo mudam o total do contrato.",
@@ -1592,7 +1584,7 @@
           "Marquei a B para conferir. Ela não tem apoio nos dados do exemplo.",
           "Tirei a B e marquei a C, que tem apoio nos dados. Agora é a sua vez, com o seu caso."
         ],
-        "ask": "Numa parcela de R$ 180 há R$ 45 de juros. Sem outras cobranças, quanto diminui a dívida?",
+        "ask": "Uma parcela de R$ 180 tem R$ 45 de juros. Sem outras cobranças, quanto ela diminui a dívida?",
         "proof": ["R$ 135.", "R$ 180.", "R$ 45."],
         "training": {
           "q": "Exemplo de treino · Debinha recebe R$ 1.700 líquidos no fim do mês e guarda R$ 170.",
@@ -1603,7 +1595,7 @@
           ],
           "img": "calendar"
         },
-        "cue": "A parcela traz os juros dentro. Só o restante reduz a dívida.",
+        "cue": "Os juros vêm dentro da parcela. Tire essa parte.",
         "speech": [
           "O compromisso total soma R$ 1.800.",
           "Cada parcela reduz a dívida em R$ 180, mesmo com juros.",
@@ -1695,14 +1687,10 @@
           "Cesta · 3%. Poder de compra · maior.",
           "O preço da cesta voltou à base inicial. O saldo continua maior. Agora é a sua vez."
         ],
-        "ask": "O que podemos dizer sobre um único item da cesta?",
-        "proof": [
-          "Ele subiu exatamente 12%.",
-          "É preciso ver o preço desse item.",
-          "Ele subiu exatamente 6%."
-        ],
+        "ask": "O saldo é de R$ 1.120 e a cesta custa R$ 1.060. Quanto sobra depois de comprar uma cesta?",
+        "proof": ["R$ 120.", "R$ 60.", "R$ 180."],
         "evidence": "O saldo é R$ 1.120 e a cesta custa R$ 1.060.",
-        "cue": "A variação da cesta não determina a de cada produto.",
+        "cue": "Tire o preço novo da cesta do saldo de R$ 1.120.",
         "forecast": [
           "O saldo final, de R$ 1.120, compra mais de uma cesta de R$ 1.060?",
           "Não",
@@ -1742,11 +1730,7 @@
           "Tirei a B e marquei a C, que tem apoio nos dados. Agora é a sua vez, com o seu caso."
         ],
         "ask": "Se a cesta subisse 9%, em vez de 4%, quantas cestas o saldo final compraria?",
-        "proof": [
-          "Mais de uma, porque o saldo cresceu.",
-          "Menos de uma, porque houve inflação.",
-          "Uma cesta, como no início."
-        ],
+        "proof": ["Mais de uma.", "Menos de uma.", "Uma, como no começo."],
         "training": {
           "q": "Exemplo de treino · Léo aplicou R$ 2.000 e, um ano depois, tem R$ 2.100 antes do imposto.",
           "items": [
@@ -1756,7 +1740,7 @@
           ],
           "img": "basket"
         },
-        "cue": "Saldo e cesta partem do mesmo valor. O que acontece se os dois crescerem na mesma proporção?",
+        "cue": "Calcule 9% de R$ 300. Some isso ao saldo e à cesta.",
         "speech": [
           "O saldo final compra mais de uma cesta.",
           "Cada produto da cesta subiu 4%.",
@@ -1849,13 +1833,13 @@
         ],
         "ask": "A alta da meta permite prever o IPCA exato do mês seguinte?",
         "proof": [
-          "Não. Há outros fatores e efeitos com atraso.",
-          "Sim, porque os números coincidiram.",
-          "Sim, basta dividir a meta por doze."
+          "Não. Os preços reagem aos poucos.",
+          "Sim. Os dois números são iguais.",
+          "Sim. Basta dividir a meta por doze."
         ],
         "evidence": "O Copom subiu a meta em 0,25 ponto percentual. → Meta Selic. Os preços ao consumidor subiram 0,25% no mês. → IPCA.",
-        "cue": "Uma série mede preços e a outra é decidida numa reunião. Uma define a outra no mesmo mês?",
-        "forecast": ["Qual ficha corresponde à situação A?", "Meta Selic", "IPCA"],
+        "cue": "A meta é decidida numa reunião. O IPCA mede os preços do mês.",
+        "forecast": ["As duas altas de 0,25 medem a mesma coisa?", "Sim", "Não"],
         "training": {
           "q": "Exemplo · o gesto de colocar e trocar uma ficha na primeira linha.",
           "init": [-1, -1]
@@ -1890,11 +1874,7 @@
           "Tirei a B e marquei a C, que tem apoio nos dados. Agora é a sua vez, com o seu caso."
         ],
         "ask": "O canal quer mostrar a variação dos preços ao consumidor. Que dado deve consultar?",
-        "proof": [
-          "A taxa de um empréstimo.",
-          "O IPCA do período, divulgado pelo IBGE.",
-          "Só a meta Selic do Copom."
-        ],
+        "proof": ["A taxa do empréstimo pessoal.", "O IPCA do período.", "A meta da Selic."],
         "training": {
           "q": "Exemplo de treino · A primeira bolsa de estágio de Dedé é R$ 900. Ele separa R$ 180 para a faculdade.",
           "items": [
@@ -1904,7 +1884,7 @@
           ],
           "img": "paper"
         },
-        "cue": "Quem mede a variação dos preços das famílias? Procure a série que faz essa medição.",
+        "cue": "Procure o dado que mede os preços que as famílias pagam.",
         "speech": [
           "A decisão comprova a inflação do mês.",
           "A decisão trata de juros.",
@@ -1995,15 +1975,15 @@
           "Agora está a ficha Distribuição. Para trocar, toque na outra ficha.",
           "Voltei à ficha PIB só para mostrar o gesto. Agora decida você as duas linhas."
         ],
-        "ask": "Que comparação ajuda a testar se a renda ficou menos concentrada?",
+        "ask": "Que comparação mostra se a renda ficou mais bem dividida?",
         "proof": [
-          "Só o PIB do último ano.",
-          "O número de empresas hoje.",
-          "A parte de cada grupo em dois anos diferentes."
+          "O PIB dos dois últimos anos.",
+          "O número de empresas nos dois anos.",
+          "A parte de cada grupo nos dois anos."
         ],
         "evidence": "O volume produzido cresceu em relação ao ano anterior. → PIB. A parte da renda que ficou com o 1% mais rico aumentou. → Distribuição.",
-        "cue": "A produção pode crescer enquanto a renda se concentra. Que dados mostram cada grupo ao longo do tempo?",
-        "forecast": ["Qual ficha corresponde à situação A?", "Distribuição", "PIB"],
+        "cue": "Pense em quem recebeu a renda em cada ano.",
+        "forecast": ["Um PIB maior já prova que a renda ficou mais bem dividida?", "Não", "Sim"],
         "training": {
           "q": "Exemplo · o gesto de colocar e trocar uma ficha na primeira linha.",
           "init": [-1, -1]
@@ -2048,7 +2028,7 @@
           ],
           "img": "factory"
         },
-        "cue": "Calcule a parte do grupo em cada ano, cada uma com o seu total. A base também mudou.",
+        "cue": "Calcule 20% de R$ 200 mil e 16% de R$ 260 mil. Depois compare.",
         "speech": [
           "A produção aumentou.",
           "A participação desse grupo na renda caiu.",
@@ -2128,15 +2108,11 @@
           "Agora está a ficha Rendimento. Para trocar, toque na outra ficha.",
           "Voltei à ficha Aporte só para mostrar o gesto. Agora decida você as duas linhas."
         ],
-        "ask": "E se tivessem entrado R$ 12 de depósito, sem saques nem custos?",
-        "proof": [
-          "O depósito passaria a ser R$ 20.",
-          "Os outros R$ 8 seriam rendimento no modelo.",
-          "Todos os R$ 20 seriam juros."
-        ],
+        "ask": "O saldo subiu R$ 20. Se R$ 12 fossem depósito, sem saques nem custos, quanto seria rendimento?",
+        "proof": ["R$ 12.", "R$ 8.", "R$ 20."],
         "evidence": "Theo transferiu R$ 20 do salário para uma conta que não rende. → Aporte. Ninguém depositou nada, e o extrato registrou R$ 20 de juros. → Rendimento.",
-        "cue": "Quanto da alta veio de fora? E o resto veio de onde?",
-        "forecast": ["Qual ficha corresponde à situação A?", "Aporte", "Rendimento"],
+        "cue": "Tire o depósito da alta de R$ 20.",
+        "forecast": ["Só pelo saldo final, dá para saber se houve rendimento?", "Sim", "Não"],
         "training": {
           "q": "Exemplo · o gesto de colocar e trocar uma ficha na primeira linha.",
           "init": [-1, -1]
@@ -2166,7 +2142,7 @@
           "Marquei a B para conferir. Ela não tem apoio nos dados do exemplo.",
           "Tirei a B e marquei a C, que tem apoio nos dados. Agora é a sua vez, com o seu caso."
         ],
-        "ask": "A conferência mostra R$ 12 de juros e R$ 88 de depósito no fim do período. Que taxa incidiu sobre os R$ 400?",
+        "ask": "E se, dos R$ 100, R$ 12 fossem juros e R$ 88, depósito? Que taxa rendeu sobre os R$ 400?",
         "proof": ["25%.", "22%.", "3%."],
         "training": {
           "q": "Exemplo de treino · O curso preparatório custa R$ 1.200 à vista ou 6 parcelas de R$ 220.",
@@ -2177,7 +2153,7 @@
           ],
           "img": "pig"
         },
-        "cue": "Só os juros vêm da aplicação. Compare essa parte com o saldo do início.",
+        "cue": "Só os juros contam. Compare os R$ 12 com os R$ 400 do começo.",
         "speech": ["O saldo subiu 25%.", "O rendimento foi zero.", "A aplicação rendeu 25%."]
       }
     ]
@@ -2200,7 +2176,7 @@
     "skill": "Distinguir riscos de crédito, mercado e liquidez e comparar opções segundo uma finalidade.",
     "words": [
       "Risco, retorno, prazo e liquidez",
-      "Liquidez envolve conseguir transformar uma posição em dinheiro a tempo e em condições aceitáveis. Crédito envolve o devedor pagar. Mercado envolve o preço mudar.",
+      "Liquidez é virar dinheiro a tempo. Risco de crédito é o devedor não pagar. Risco de mercado é o preço mudar.",
       "Liquidez · Acesso ao dinheiro. Mercado · Preço de venda. Crédito · Pagamento pelo devedor",
       "Poder solicitar o resgate e receber o dinheiro são momentos distintos."
     ],
@@ -2266,13 +2242,17 @@
         ],
         "ask": "Se a matrícula passar para o dia 200, o que muda no primeiro teste?",
         "proof": [
-          "A carência cabe no prazo, mas outros riscos continuam.",
-          "O preço fica garantido.",
-          "O emissor nunca mais poderá atrasar."
+          "O resgate passa a caber no prazo.",
+          "O preço de venda fica garantido.",
+          "O emissor não atrasa mais."
         ],
         "evidence": "Não dá para resgatar antes do dia 180. → Liquidez. Dá para vender hoje, mas por menos do que ela pagou. → Mercado.",
-        "cue": "Compare a data de liberação com a data do gasto. O risco de perder dinheiro é outra conta.",
-        "forecast": ["Qual ficha corresponde à situação A?", "Liquidez", "Mercado"],
+        "cue": "Compare o dia 180, da liberação, com o dia 200, do pagamento.",
+        "forecast": [
+          "Ter um título garante pegar hoje todo o dinheiro que foi pago?",
+          "Não",
+          "Sim"
+        ],
         "training": {
           "q": "Exemplo · o gesto de colocar e trocar uma ficha na primeira linha.",
           "init": [-1, -1]
@@ -2306,11 +2286,11 @@
           "Marquei a B para conferir. Ela não tem apoio nos dados do exemplo.",
           "Tirei a B e marquei a C, que tem apoio nos dados. Agora é a sua vez, com o seu caso."
         ],
-        "ask": "O pagamento passou para o dia 64. Se o pedido sair no dia 60 e o dinheiro levar 6 dias para cair, qual é o efeito?",
+        "ask": "O pagamento passou para o dia 64. O pedido sai no dia 60, e o dinheiro leva 6 dias para cair. O que acontece?",
         "proof": [
-          "Basta escolher uma taxa maior.",
-          "O dinheiro chega dois dias depois do vencimento.",
-          "O dinheiro chega quatro dias antes."
+          "Chega no dia do vencimento.",
+          "Chega dois dias atrasado.",
+          "Chega quatro dias antes."
         ],
         "training": {
           "q": "Exemplo de treino · Uma mensagem diz que a conta de Davi será bloqueada e pede a senha por um link.",
@@ -2321,7 +2301,7 @@
           ],
           "img": "clock"
         },
-        "cue": "O relógio continua correndo depois do pedido. Conte os dias até o dinheiro cair.",
+        "cue": "Some 60 do pedido com 6 de espera. Depois compare com o dia 64.",
         "speech": [
           "O título não serve para pagar amanhã.",
           "O rendimento maior elimina a carência.",
@@ -2348,7 +2328,7 @@
     "skill": "Reconhecer regras prefixadas, pós-fixadas e híbridas sem concluir risco zero.",
     "words": [
       "O que fica combinado na renda fixa?",
-      "Prefixado tem taxa conhecida na contratação. Pós-fixado depende de uma referência futura. Híbrido combina uma taxa definida com um índice.",
+      "Prefixado tem a taxa conhecida desde a compra. Pós-fixado segue uma taxa que muda, como o CDI. CDI é a taxa dos empréstimos de um dia entre bancos, bem perto da Selic.",
       "Prefixado · Taxa definida. Pós-fixado · Segue um indicador. Híbrido · Índice mais taxa",
       "Compare a fórmula contratada com o dado histórico."
     ],
@@ -2412,12 +2392,16 @@
         "ask": "O que já se sabe ao assinar o segundo contrato?",
         "proof": [
           "O valor final em reais.",
-          "A inflação de todo o período.",
-          "O percentual do CDI; o CDI ainda vai variar."
+          "A inflação de todo o prazo.",
+          "A parte do CDI combinada."
         ],
         "evidence": "A taxa definida é 11,5% ao ano. → Prefixado. A taxa passou a seguir 102% do CDI. → Pós-fixado.",
-        "cue": "No segundo contrato, o que está escrito é fixo? E a referência futura?",
-        "forecast": ["Qual ficha corresponde à situação A?", "Pós-fixado", "Prefixado"],
+        "cue": "Veja o que está escrito no contrato e o que só vai aparecer depois.",
+        "forecast": [
+          "Dá para saber hoje, em reais, quanto os dois contratos vão pagar?",
+          "Sim",
+          "Não"
+        ],
         "training": {
           "q": "Exemplo · o gesto de colocar e trocar uma ficha na primeira linha.",
           "init": [-1, -1]
@@ -2451,11 +2435,11 @@
           "Marquei a B para conferir. Ela não tem apoio nos dados do exemplo.",
           "Tirei a B e marquei a C, que tem apoio nos dados. Agora é a sua vez, com o seu caso."
         ],
-        "ask": "O contrato muda para 11% prefixados ao ano. Mantido até o vencimento e pago em dia, o que muda?",
+        "ask": "O contrato muda para 11% prefixados ao ano. Se Igor ficar até o vencimento e o banco pagar, o que muda?",
         "proof": [
-          "A taxa nominal deixa de depender do CDI futuro.",
-          "O ganho real fica garantido.",
-          "O preço de venda antes do prazo fica fixo."
+          "A taxa fica conhecida desde já.",
+          "O ganho acima da inflação fica garantido.",
+          "O preço para sair antes fica fixo."
         ],
         "training": {
           "q": "Exemplo de treino · Debinha recebe R$ 1.700 líquidos no fim do mês e guarda R$ 170.",
@@ -2466,7 +2450,7 @@
           ],
           "img": "paper"
         },
-        "cue": "O prefixado define a taxa nominal. Inflação e venda antes do prazo dependem de outros dados?",
+        "cue": "Prefixar trava a taxa. Veja o que continua dependendo de outra coisa.",
         "speech": [
           "Há garantia de repetir os 11%.",
           "A regra de cálculo já foi combinada.",
@@ -2491,7 +2475,7 @@
         "kind": "lab",
         "q": "Você compara CDBs para o dinheiro do estágio. Neste modelo de um período, o CDI ficou em 8%. O contrato paga 100% dessa referência.",
         "goal": "Ajuste o CDI e o percentual contratado. Use a regra proporcional.",
-        "h": "100% da referência equivale à própria referência. 110% é 1,1 vez essa taxa.",
+        "h": "Ponha o CDI em 8% e o contrato em 100%. Nesse caso, o rendimento é o próprio CDI.",
         "init": [0, 0],
         "bounds": [[0, 5], [0, 5]],
         "visual": {
@@ -2527,7 +2511,7 @@
         "kind": "lab",
         "q": "Outro banco oferece um CDB para o dinheiro do estágio. Neste modelo de um período, o CDI ficou em 10%. O contrato paga 110% dessa referência.",
         "goal": "Ajuste o CDI e o percentual contratado. Use a regra proporcional.",
-        "h": "100% da referência equivale à própria referência. 110% é 1,1 vez essa taxa.",
+        "h": "Ponha o CDI em 10% e o contrato em 110%. 110% do CDI é 1,1 vez essa taxa.",
         "init": [0, 0],
         "bounds": [[0, 5], [0, 5]],
         "visual": {
@@ -2554,13 +2538,9 @@
           "A referência ficou em 6%. O contrato paga só uma fração dela. Agora é a sua vez."
         ],
         "ask": "Isso garante 11% em qualquer período seguinte?",
-        "proof": [
-          "Sim, o CDI nunca varia.",
-          "Não. A referência pode mudar.",
-          "Sim, o multiplicador é fixo."
-        ],
+        "proof": ["Sim. O CDI nunca muda.", "Não. O CDI pode mudar.", "Sim. Os 110% são fixos."],
         "evidence": "No modelo, 110% de 10% equivalem a 11%.",
-        "cue": "O que está escrito no contrato e o que pode mudar no próximo período?",
+        "cue": "Veja o que está no contrato e o que muda a cada período.",
         "forecast": ["O contrato rende mais de 10% no modelo?", "Sim", "Não"],
         "training": {
           "q": "Exemplo de treino. Acompanhe o efeito de uma nova referência na taxa do contrato.",
@@ -2590,11 +2570,11 @@
           "Marquei a B para conferir. Ela não tem apoio nos dados do exemplo.",
           "Tirei a B e marquei a C, que tem apoio nos dados. Agora é a sua vez, com o seu caso."
         ],
-        "ask": "Outro contrato paga 10,8% fixos. Se o CDI fechar em 10%, qual vence no modelo sem custos?",
+        "ask": "Outro contrato paga 10,8% fixos. Se o CDI fechar em 10%, qual rende mais, sem custos?",
         "proof": [
           "O de 105% do CDI, por 0,5 ponto.",
-          "Empatam em 10,8%.",
-          "O fixo, por 0,3 ponto percentual."
+          "Nenhum. Os dois empatam.",
+          "O de taxa fixa, por 0,3 ponto."
         ],
         "training": {
           "q": "Exemplo de treino · Léo aplicou R$ 2.000 e, um ano depois, tem R$ 2.100 antes do imposto.",
@@ -2605,7 +2585,7 @@
           ],
           "img": "graph"
         },
-        "cue": "Aplique o fator ao novo CDI e compare com a taxa fixa na mesma unidade.",
+        "cue": "Calcule 105% de um CDI de 10%. Depois compare com 10,8%.",
         "speech": [
           "O ganho é de 105% do capital.",
           "O fator 1,05 multiplica a taxa de referência.",
@@ -2621,7 +2601,7 @@
     "skill": "Distinguir o hábito de poupar da aplicação poupança e compreender sua regra de remuneração.",
     "words": [
       "Poupar é uma ação; poupança é um produto",
-      "Poupar é guardar parte da renda. A poupança é uma aplicação com datas próprias para o crédito do rendimento.",
+      "Poupar é um hábito. A poupança é uma aplicação que rende uma vez por mês. TR é uma taxa do Banco Central que entra nessa conta.",
       "Crédito · Data de aniversário. Saque · Dinheiro retirado. Poupar · Hábito de separar",
       "O momento da retirada muda a parcela que completa o ciclo."
     ],
@@ -2687,13 +2667,13 @@
         ],
         "ask": "Se o valor todo saísse no dia 24, o que aconteceria com ele?",
         "proof": [
-          "Não completaria o ciclo de rendimento.",
-          "Receberia o ciclo inteiro antes da saída.",
-          "Ficaria bloqueado até o dia 25."
+          "Perderia o rendimento desse ciclo.",
+          "Receberia o ciclo inteiro antes.",
+          "Ficaria preso até o dia 25."
         ],
         "evidence": "Dia 24, saída para pagar a inscrição. → Saque. Dia 25, entrada do rendimento sobre o saldo que completou o ciclo. → Crédito.",
-        "cue": "Dá para sacar antes do aniversário. O que acontece com o rendimento da parte que saiu?",
-        "forecast": ["Qual ficha corresponde à situação A?", "Crédito", "Saque"],
+        "cue": "O rendimento entra só no dia 25, sobre o que ainda estiver na conta.",
+        "forecast": ["A poupança paga o rendimento todos os dias?", "Não", "Sim"],
         "training": {
           "q": "Exemplo · o gesto de colocar e trocar uma ficha na primeira linha.",
           "init": [-1, -1]
@@ -2738,7 +2718,7 @@
           ],
           "img": "pig"
         },
-        "cue": "Só o que fica até o aniversário recebe o rendimento do ciclo.",
+        "cue": "Tire os R$ 650 de R$ 800. Só o que fica completa o ciclo.",
         "speech": [
           "Dava para sacar antes do aniversário.",
           "R$ 500 continuam no ciclo.",
@@ -2766,7 +2746,7 @@
     "words": [
       "Os títulos do Tesouro e seus objetivos",
       "O Tesouro emite títulos públicos. Compare quando começam os pagamentos, por quanto tempo continuam e como o valor é corrigido.",
-      "Educa+ · 60 pagamentos mensais. RendA+ · 240 pagamentos mensais. Prefixado · Sem cupons neste caso",
+      "Educa+ · 60 pagamentos mensais. RendA+ · 240 pagamentos mensais. Prefixado · Tudo pago no fim",
       "Além da duração, compare o início da renda com o da necessidade."
     ],
     "rounds": [
@@ -2788,7 +2768,7 @@
         "rows": [
           ["book", "Educa+", "60 pagamentos mensais"],
           ["calendar", "RendA+", "240 pagamentos mensais"],
-          ["treasury", "Prefixado", "Sem cupons neste caso"]
+          ["treasury", "Prefixado", "Tudo pago no fim"]
         ],
         "facts": [
           "A faculdade vai precisar de renda por cinco anos.",
@@ -2801,7 +2781,7 @@
           "A aposentadoria da avó precisa de renda por vinte anos.",
           "Um único pagamento no vencimento, com taxa definida.",
           "RendA+. 240 pagamentos mensais",
-          "Prefixado. Sem cupons neste caso",
+          "Prefixado. Tudo pago no fim",
           "Educa+. 60 pagamentos mensais"
         ]
       },
@@ -2829,15 +2809,15 @@
           "Agora está a ficha RendA+. Para trocar, toque na outra ficha.",
           "Voltei à ficha Educa+ só para mostrar o gesto. Agora decida você as duas linhas."
         ],
-        "ask": "Quatro vezes mais pagamentos querem dizer quatro vezes mais renda por mês?",
+        "ask": "O RendA+ paga quatro vezes mais parcelas que o Educa+. A renda de cada mês também é quatro vezes maior?",
         "proof": [
-          "Sim, o valor mensal acompanha o prazo.",
-          "Sim, porque o emissor é o mesmo.",
-          "Não. Falta comparar o valor de cada parcela."
+          "Sim. Mais tempo dá mais renda.",
+          "Sim. Os dois são do Tesouro.",
+          "Não. Falta o valor da parcela."
         ],
         "evidence": "Os pagamentos acabam cinco anos depois de começar. → Educa+. Os pagamentos duram vinte anos. → RendA+.",
-        "cue": "Quantos pagamentos e quanto vale cada um são dados diferentes. Qual deles você tem?",
-        "forecast": ["Qual ficha corresponde à situação A?", "RendA+", "Educa+"],
+        "cue": "60 e 240 são quantidades de parcelas. Veja se o caso diz quanto vale cada uma.",
+        "forecast": ["Qual dos dois títulos paga por mais tempo?", "Educa+", "RendA+"],
         "training": {
           "q": "Exemplo · o gesto de colocar e trocar uma ficha na primeira linha.",
           "init": [-1, -1]
@@ -2872,7 +2852,7 @@
           "Tirei a B e marquei a C, que tem apoio nos dados. Agora é a sua vez, com o seu caso."
         ],
         "ask": "A faculdade começa em fevereiro, mas a primeira parcela só chega em junho. Quantos meses precisam de outra fonte até lá?",
-        "proof": ["Quatro meses.", "Cinco meses.", "Nenhum, pois a renda dura cinco anos."],
+        "proof": ["Quatro meses.", "Cinco meses.", "Nenhum mês."],
         "training": {
           "q": "Exemplo de treino · Uma fatura de cartão de R$ 400 vence no dia 10. Bia paga R$ 150 nessa data.",
           "items": [
@@ -2882,7 +2862,7 @@
           ],
           "img": "school"
         },
-        "cue": "Conte os meses de mensalidade antes de a primeira parcela chegar. Duração e início são dados diferentes.",
+        "cue": "Conte as mensalidades de fevereiro até o mês antes de junho.",
         "speech": [
           "O desenho corresponde ao Educa+.",
           "A compra já começa a renda mensal em qualquer data.",
@@ -2973,15 +2953,15 @@
           "Agora está a ficha Sócio. Para trocar, toque na outra ficha.",
           "Voltei à ficha Credor só para mostrar o gesto. Agora decida você as duas linhas."
         ],
-        "ask": "Uma debênture conversível foi de fato trocada por ações. O que mudou?",
-        "proof": [
-          "As ações viraram depósito bancário.",
-          "O titular passou a participar do capital nessa parte.",
-          "A dívida continua igual nessa parte."
-        ],
+        "ask": "Existe debênture que pode virar ação. Se ela virar, qual passa a ser o papel de quem comprou?",
+        "proof": ["Credor, como antes.", "Sócio da empresa.", "Fiador da empresa."],
         "evidence": "Tem direito a receber juros e o valor de volta na data. → Credor. Fica com uma pequena parte do capital da empresa. → Sócio.",
-        "cue": "Compare o direito do titular antes e depois da troca.",
-        "forecast": ["Qual ficha corresponde à situação A?", "Credor", "Sócio"],
+        "cue": "Veja o que a pessoa tem depois da troca: uma dívida ou uma parte da empresa.",
+        "forecast": [
+          "Se a empresa der prejuízo, quem tem direito de receber primeiro?",
+          "Credor",
+          "Sócio"
+        ],
         "training": {
           "q": "Exemplo · o gesto de colocar e trocar uma ficha na primeira linha.",
           "init": [-1, -1]
@@ -3015,10 +2995,10 @@
           "Marquei a B para conferir. Ela não tem apoio nos dados do exemplo.",
           "Tirei a B e marquei a C, que tem apoio nos dados. Agora é a sua vez, com o seu caso."
         ],
-        "ask": "O contrato vira uma debênture conversível. Antes da conversão, qual é o papel de quem comprou?",
+        "ask": "A empresa agora lança uma debênture que pode virar ação. Antes da troca, qual é o papel de quem compra?",
         "proof": [
-          "Sócio desde a emissão.",
-          "Garantidor da empresa.",
+          "Sócio, desde o dia da compra.",
+          "Fiador da dívida da empresa.",
           "Credor, que pode virar sócio."
         ],
         "training": {
@@ -3030,7 +3010,7 @@
           ],
           "img": "people"
         },
-        "cue": "Poder converter é o mesmo que já ter as ações?",
+        "cue": "A troca ainda não aconteceu. Veja o que a pessoa tem hoje.",
         "speech": [
           "Quem compra é credor.",
           "O contrato dá participação no capital.",
@@ -3057,7 +3037,7 @@
     "skill": "Reconhecer o papel e os limites de garantias sem concluir risco zero.",
     "words": [
       "Proteção tem cobertura e limite",
-      "O FGC protege determinados créditos em instituições associadas, conforme as regras e limites. Uma corretora pode oferecer produtos com proteções diferentes.",
+      "Elegível quer dizer que o FGC cobre a aplicação, até um limite. A corretora só vende. Ela também oferece produtos sem essa garantia.",
       "Pode ter FGC · Verificar emissor e teto. Fora do FGC · Dívida da empresa. Cota de fundo · Sem FGC para a cota",
       "Identifique o instrumento do investidor e quem o emitiu."
     ],
@@ -3121,15 +3101,19 @@
           "Agora está a ficha Pode ter FGC. Para trocar, toque na outra ficha.",
           "Voltei à ficha Fora do FGC só para mostrar o gesto. Agora decida você as duas linhas."
         ],
-        "ask": "O que muda se outro aplicativo vender a mesma debênture?",
+        "ask": "E se outro aplicativo vender a mesma debênture? O que muda na proteção?",
         "proof": [
-          "Muda o canal; a exclusão continua.",
-          "O novo canal passa a garantir o título.",
-          "A dívida ganha um teto de R$ 250 mil."
+          "Nada. Ela continua fora do FGC.",
+          "O aplicativo passa a garantir o título.",
+          "Ela ganha cobertura de R$ 250 mil."
         ],
         "evidence": "CDB elegível de banco, comprado pela corretora de Nina. → Pode ter FGC. Debênture de empresa, comprada no mesmo aplicativo. → Fora do FGC.",
-        "cue": "A garantia nasce do produto e do emissor ou da vitrine que vende?",
-        "forecast": ["Qual ficha corresponde à situação A?", "Fora do FGC", "Pode ter FGC"],
+        "cue": "A garantia depende do tipo de produto. Veja se ele mudou.",
+        "forecast": [
+          "Comprar o CDB no aplicativo da corretora tira a garantia dele?",
+          "Sim",
+          "Não"
+        ],
         "training": {
           "q": "Exemplo · o gesto de colocar e trocar uma ficha na primeira linha.",
           "init": [-1, -1]
@@ -3163,11 +3147,11 @@
           "Marquei a B para conferir. Ela não tem apoio nos dados do exemplo.",
           "Tirei a B e marquei a C, que tem apoio nos dados. Agora é a sua vez, com o seu caso."
         ],
-        "ask": "Se Nina comprar o CDB diretamente, o que conferir antes de contar com a garantia?",
+        "ask": "Nina decide comprar o CDB direto. O que conferir antes de contar com a garantia?",
         "proof": [
-          "Se o aplicativo também vende fundos.",
-          "Produto, emissor associado e limites disponíveis.",
-          "Só a marca da corretora."
+          "Se o aplicativo vende fundos.",
+          "O banco emissor e o limite livre.",
+          "O tamanho da corretora."
         ],
         "training": {
           "q": "Exemplo de treino · Uma mensagem diz que a conta de Davi será bloqueada e pede a senha por um link.",
@@ -3178,7 +3162,7 @@
           ],
           "img": "shield"
         },
-        "cue": "O canal não decide a cobertura. O que depende do título e do titular?",
+        "cue": "A cobertura tem um teto por pessoa em cada grupo de bancos. Veja qual opção confere isso.",
         "speech": [
           "Toda a vitrine tem garantia do FGC.",
           "É preciso separar os produtos.",
@@ -3294,10 +3278,10 @@
           "Venda · R$ 270. Resultado bruto · -R$ 20.",
           "A venda rendeu R$ 10 a menos. O repasse continuou igual. Agora é a sua vez."
         ],
-        "ask": "Entraram R$ 320 e a compra custou R$ 300. Com uma tarifa total de R$ 20, qual é o resultado líquido?",
+        "ask": "Entraram R$ 320 e a compra custou R$ 300. Com uma tarifa de R$ 20 no total, qual é o resultado?",
         "proof": ["Ganho de R$ 20.", "Ganho de R$ 15.", "Zero."],
         "evidence": "Entraram R$ 320 para uma compra de R$ 300.",
-        "cue": "Quanto entrou a mais do que saiu? Tire a tarifa de R$ 20 dessa diferença.",
+        "cue": "Faça R$ 320 menos R$ 300. Depois tire a tarifa.",
         "forecast": ["A distribuição supera a queda do preço?", "Sim", "Não"],
         "training": {
           "q": "Exemplo de treino. O preço de venda e a distribuição entram juntos no resultado.",
@@ -3343,7 +3327,7 @@
           ],
           "img": "graph"
         },
-        "cue": "Refaça o resultado com o dividendo novo e compare com o preço de compra.",
+        "cue": "Some R$ 74 e R$ 2. Depois compare com os R$ 80 da compra.",
         "speech": [
           "A perda na venda foi de R$ 6.",
           "O resultado bruto foi positivo em R$ 4.",
@@ -3436,13 +3420,13 @@
         ],
         "ask": "O fundo rendeu um pouco menos que o índice. Isso é possível?",
         "proof": [
-          "Não. Um índice garante o retorno.",
-          "Sim. Custos e diferenças de composição afetam o resultado.",
-          "Não. Os dois são o mesmo ativo."
+          "Não. O índice garante o retorno.",
+          "Sim. O fundo tem custos.",
+          "Não. Os dois são a mesma coisa."
         ],
         "evidence": "Vende cotas e cobra taxa de administração. → ETF. É calculado a partir de uma carteira teórica. → Índice.",
-        "cue": "Acompanhar um índice é o objetivo do fundo. Ele consegue copiar tudo sem custo?",
-        "forecast": ["Qual ficha corresponde à situação A?", "ETF", "Índice"],
+        "cue": "O fundo cobra uma taxa. O índice é só um cálculo.",
+        "forecast": ["O índice também cobra taxa de administração?", "Não", "Sim"],
         "training": {
           "q": "Exemplo · o gesto de colocar e trocar uma ficha na primeira linha.",
           "init": [-1, -1]
@@ -3476,11 +3460,11 @@
           "Marquei a B para conferir. Ela não tem apoio nos dados do exemplo.",
           "Tirei a B e marquei a C, que tem apoio nos dados. Agora é a sua vez, com o seu caso."
         ],
-        "ask": "A auditoria confirma que os custos tiraram 0,4 ponto percentual do retorno. Eles explicam a diferença?",
+        "ask": "As taxas do fundo tiraram 0,4 ponto percentual do retorno. Elas explicam a diferença entre 8% e 7,6%?",
         "proof": [
-          "Não, faltam 4 pontos percentuais.",
-          "Sim, e o desvio será sempre igual.",
-          "Sim, explicam a diferença neste ano."
+          "Não. Ainda faltam 4 pontos.",
+          "Sim, e será sempre igual.",
+          "Sim, neste período."
         ],
         "training": {
           "q": "Exemplo de treino · Léo aplicou R$ 2.000 e, um ano depois, tem R$ 2.100 antes do imposto.",
@@ -3491,7 +3475,7 @@
           ],
           "img": "graph"
         },
-        "cue": "Compare o efeito dos custos com a distância entre índice e cota. Um ano garante o próximo?",
+        "cue": "Calcule 8% menos 7,6% e compare com as taxas.",
         "speech": [
           "A diferença foi de 0,4 ponto percentual.",
           "Índice e fundo têm funções diferentes.",
@@ -3583,14 +3567,10 @@
           "Cesta · 3%. Variação real · -2,91%.",
           "Retirei a alta de preços. Confira o saldo depois de descontar a tarifa. Agora é a sua vez."
         ],
-        "ask": "O que eliminou o ganho real neste caso?",
-        "proof": [
-          "A tarifa consumiu toda a sobra.",
-          "A inflação foi de 12%.",
-          "O saldo bruto caiu."
-        ],
+        "ask": "O saldo cresceu e a cesta ficou mais cara. O que acabou com o ganho real?",
+        "proof": ["A tarifa levou toda a sobra.", "A cesta subiu 12%.", "O saldo não rendeu nada."],
         "evidence": "Antes da tarifa, R$ 1.120 cobrem uma cesta de R$ 1.060. Depois, restam R$ 1.060.",
-        "cue": "Quanto sobraria depois de pagar a cesta, sem a tarifa? Compare com a tarifa.",
+        "cue": "Faça R$ 1.120 do saldo menos R$ 1.060 da cesta. Depois compare com a tarifa.",
         "forecast": ["Quanto o saldo compra depois da tarifa?", "Mais de uma", "Exatamente uma"],
         "training": {
           "q": "Exemplo de treino. Observe o efeito dos preços sobre o que o saldo líquido compra.",
@@ -3625,11 +3605,11 @@
           "Marquei a B para conferir. Ela não tem apoio nos dados do exemplo.",
           "Tirei a B e marquei a C, que tem apoio nos dados. Agora é a sua vez, com o seu caso."
         ],
-        "ask": "Se a taxa subir para R$ 25, o saldo ainda compra uma cesta inteira?",
+        "ask": "Se a taxa subir para R$ 25, o saldo ainda paga uma cesta inteira?",
         "proof": [
-          "Não. A perda é de exatamente 2%.",
-          "Não. A perda real fica perto de 1,83%.",
-          "Sim. Há R$ 10 de ganho real."
+          "Não. A perda é de 2%.",
+          "Não. A perda é de cerca de 1,83%.",
+          "Sim. O ganho é de R$ 10."
         ],
         "training": {
           "q": "Exemplo de treino · A primeira bolsa de estágio de Dedé é R$ 900. Ele separa R$ 180 para a faculdade.",
@@ -3640,7 +3620,7 @@
           ],
           "img": "basket"
         },
-        "cue": "Refaça o saldo depois da taxa nova e compare com o preço da cesta.",
+        "cue": "O novo saldo é R$ 560 menos R$ 25. Compare com os R$ 545.",
         "speech": [
           "O ganho bruto foi de R$ 60.",
           "O ganho real líquido foi de 9%.",
@@ -3756,7 +3736,7 @@
         "ask": "A taxa é de 10% ao mês. Se os R$ 2.420 fossem para daqui a um mês só, quanto depositar hoje?",
         "proof": ["R$ 2.000.", "R$ 2.420.", "R$ 2.200."],
         "evidence": "R$ 2.000 hoje chegam a R$ 2.420 em dois meses.",
-        "cue": "Com um mês só, quantas vezes o fator 1,10 entra na conta?",
+        "cue": "Com um mês só, divida por 1,10 uma vez.",
         "forecast": ["Será preciso depositar mais de R$ 2.000?", "Não", "Sim"],
         "training": {
           "q": "Exemplo de treino. Siga o mesmo depósito ao longo do tempo. Depois, teste outro valor inicial.",
@@ -3786,7 +3766,7 @@
           "Marquei a B para conferir. Ela não tem apoio nos dados do exemplo.",
           "Tirei a B e marquei a C, que tem apoio nos dados. Agora é a sua vez, com o seu caso."
         ],
-        "ask": "Se o recebimento atrasar um mês, mantendo o valor e a taxa, quanto equivalerá hoje?",
+        "ask": "Se os R$ 242 chegarem um mês mais tarde, daqui a três meses, quanto eles valem hoje?",
         "proof": ["Cerca de R$ 181,82.", "R$ 200.", "R$ 220."],
         "training": {
           "q": "Exemplo de treino · Uma fatura de cartão de R$ 400 vence no dia 10. Bia paga R$ 150 nessa data.",
@@ -3797,7 +3777,7 @@
           ],
           "img": "calendar"
         },
-        "cue": "Conte quantos meses separam o recebimento de hoje e desfaça um fator para cada mês.",
+        "cue": "Agora são três meses. Divida os R$ 200 por 1,10 mais uma vez.",
         "speech": [
           "Basta subtrair 20% de R$ 242 para voltar a hoje.",
           "Depois de um período o saldo é R$ 220.",
@@ -3877,15 +3857,11 @@
           "Agora está a ficha Recorrente. Para trocar, toque na outra ficha.",
           "Voltei à ficha Custo único só para mostrar o gesto. Agora decida você as duas linhas."
         ],
-        "ask": "Para cancelar, o chat pede o seu código de acesso. Como agir?",
-        "proof": [
-          "Responder pelo link enviado no chat.",
-          "Sair do chat e usar o canal oficial que você já conhece.",
-          "Passar o código e depois trocar a senha."
-        ],
+        "ask": "Em seis meses, quanto o contrato mensal custa a mais que o de cobrança única?",
+        "proof": ["R$ 20.", "R$ 100.", "R$ 120."],
         "evidence": "Uma taxa paga na matrícula, sem renovação. → Custo único. Uma cobrança por mês durante o semestre. → Recorrente.",
-        "cue": "Código de acesso é segredo. Onde se confirmam custo e cancelamento com segurança?",
-        "forecast": ["Qual ficha corresponde à situação A?", "Recorrente", "Custo único"],
+        "cue": "Some as seis mensalidades de R$ 20. Depois tire a cobrança única.",
+        "forecast": ["Em seis meses, os dois contratos custam o mesmo?", "Sim", "Não"],
         "training": {
           "q": "Exemplo · o gesto de colocar e trocar uma ficha na primeira linha.",
           "init": [-1, -1]
@@ -3919,8 +3895,8 @@
           "Marquei a B para conferir. Ela não tem apoio nos dados do exemplo.",
           "Tirei a B e marquei a C, que tem apoio nos dados. Agora é a sua vez, com o seu caso."
         ],
-        "ask": "A passa a permitir cancelar sem multa depois da terceira mensalidade. Qual é o custo mínimo de A em relação a B?",
-        "proof": ["A custa R$ 10 a mais.", "B economiza R$ 25.", "A economiza R$ 25."],
+        "ask": "Agora dá para cancelar A sem multa depois da terceira mensalidade. No mínimo, quanto A custa em relação a B?",
+        "proof": ["R$ 10 a mais.", "R$ 25 a mais.", "R$ 25 a menos."],
         "training": {
           "q": "Exemplo de treino · O curso preparatório custa R$ 1.200 à vista ou 6 parcelas de R$ 220.",
           "items": [
@@ -3930,7 +3906,7 @@
           ],
           "img": "phone"
         },
-        "cue": "Com o prazo mínimo novo, quantas mensalidades A cobra de verdade?",
+        "cue": "Some R$ 90, R$ 20 e três mensalidades de R$ 35. Compare com os R$ 240 de B.",
         "speech": [
           "A é mais barato por ter etiqueta menor.",
           "A soma R$ 250.",
@@ -4057,14 +4033,14 @@
           "Juros · R$ 120. Montante · R$ 2.120.",
           "Retirei R$ 60 de juros. O capital continua em R$ 2.000. Agora é a sua vez."
         ],
-        "ask": "Para qual pergunta a resposta original estaria certa?",
+        "ask": "A resposta anotada foi R$ 3.360. Para qual pergunta ela estaria certa?",
         "proof": [
           "Qual é o montante final?",
           "Quanto foi ganho em juros?",
-          "Qual é a taxa percentual?"
+          "Qual é a taxa do período?"
         ],
         "evidence": "R$ 3.000 mais R$ 360 resultam em R$ 3.360.",
-        "cue": "R$ 3.360 é só o ganho ou já inclui os R$ 3.000 do começo?",
+        "cue": "R$ 3.360 já traz dentro os R$ 3.000 do começo.",
         "forecast": ["Os juros são maiores que R$ 300?", "Não", "Sim"],
         "training": {
           "q": "Exemplo de treino. O ganho é só uma parte do saldo. Separe o capital dos juros.",
@@ -4094,7 +4070,7 @@
           "Marquei a B para conferir. Ela não tem apoio nos dados do exemplo.",
           "Tirei a B e marquei a C, que tem apoio nos dados. Agora é a sua vez, com o seu caso."
         ],
-        "ask": "O extrato corrigido mostra R$ 1.272. O que responder, se a pergunta continua pedindo os juros em reais?",
+        "ask": "O extrato corrigido mostra R$ 1.272. A questão continua pedindo os juros em reais. Qual é a resposta?",
         "proof": ["R$ 1.272.", "R$ 72.", "6%."],
         "training": {
           "q": "Exemplo de treino · Uma mensagem diz que a conta de Davi será bloqueada e pede a senha por um link.",
@@ -4105,7 +4081,7 @@
           ],
           "img": "pencil"
         },
-        "cue": "Releia a unidade pedida. Os juros são o saldo inteiro ou só o que cresceu?",
+        "cue": "Tire os R$ 1.200 do começo do saldo corrigido.",
         "speech": [
           "A resposta deve ser em reais.",
           "Os juros são R$ 96.",
@@ -4199,8 +4175,8 @@
         "ask": "O seguro do celular de Pedro negou um pedido. Que órgão cuida desse campo?",
         "proof": ["Previc.", "CVM.", "Susep."],
         "evidence": "Fiscalizar o banco onde Pedro recebe o salário. → Banco Central. Supervisionar uma oferta de ações na bolsa. → CVM.",
-        "cue": "Qual é a atividade supervisionada: banco, mercado de ações, seguro ou fundo de pensão?",
-        "forecast": ["Qual ficha corresponde à situação A?", "Banco Central", "CVM"],
+        "cue": "Bancos, ações e fundos de pensão já têm o seu órgão. Falta o dos seguros.",
+        "forecast": ["O mesmo órgão cuida do banco e da bolsa?", "Não", "Sim"],
         "training": {
           "q": "Exemplo · o gesto de colocar e trocar uma ficha na primeira linha.",
           "init": [-1, -1]
@@ -4245,7 +4221,7 @@
           ],
           "img": "shield"
         },
-        "cue": "Separe quem cuida do mercado de valores mobiliários de quem cuida de seguros e de fundos de pensão.",
+        "cue": "Quem tem ações é sócio da empresa. Procure no caderno o órgão desse mercado.",
         "speech": [
           "A indicação da Susep está certa.",
           "A supervisão dos bancos indicada está certa.",
@@ -4272,7 +4248,7 @@
     "skill": "Distinguir funções e condições: A referência de uma regra",
     "words": [
       "A referência de uma regra",
-      "CDI é a sigla usada como referência à taxa DI em aplicações. IPCA acompanha preços ao consumidor. TR é a Taxa Referencial.",
+      "CDI é a taxa dos empréstimos de um dia entre bancos. IPCA mede a alta dos preços. TR é uma taxa do Banco Central, usada na poupança.",
       "CDI · Juros de referência. IPCA · Inflação ao consumidor. TR · Taxa Referencial",
       "Identifique a referência exata e as datas da regra."
     ],
@@ -4336,15 +4312,15 @@
           "Agora está a ficha IPCA. Para trocar, toque na outra ficha.",
           "Voltei à ficha CDI só para mostrar o gesto. Agora decida você as duas linhas."
         ],
-        "ask": "O mesmo número torna os dois indicadores equivalentes?",
+        "ask": "Os dois informes trazem 4,5%. Os indicadores medem a mesma coisa?",
         "proof": [
-          "Sim, todo índice mede preços.",
-          "Não, eles medem coisas diferentes.",
-          "Sim, basta comparar o número."
+          "Sim. Os dois medem preços.",
+          "Não. Um mede juros e o outro, preços.",
+          "Sim. O número é o mesmo."
         ],
         "evidence": "Taxa entre bancos acumulada que remunera o CDB. → CDI. Variação dos preços ao consumidor medida pelo IBGE. → IPCA.",
-        "cue": "O que cada série mede? Juros e preços podem coincidir num ano e se separar no outro.",
-        "forecast": ["Qual ficha corresponde à situação A?", "IPCA", "CDI"],
+        "cue": "Veja o que cada um acompanha: os empréstimos entre bancos ou as compras das famílias.",
+        "forecast": ["Qual dos dois sobe quando a comida fica mais cara?", "CDI", "IPCA"],
         "training": {
           "q": "Exemplo · o gesto de colocar e trocar uma ficha na primeira linha.",
           "init": [-1, -1]
@@ -4378,8 +4354,8 @@
           "Marquei a B para conferir. Ela não tem apoio nos dados do exemplo.",
           "Tirei a B e marquei a C, que tem apoio nos dados. Agora é a sua vez, com o seu caso."
         ],
-        "ask": "O CDB muda para IPCA mais 6% ao ano. Que dado falta para calcular o ganho nominal?",
-        "proof": ["A TR do último dia.", "O CDI de hoje.", "O IPCA acumulado no prazo."],
+        "ask": "O CDB passa a pagar IPCA mais 6% ao ano. Que dado falta para calcular o ganho no prazo?",
+        "proof": ["A TR do prazo.", "O CDI do prazo.", "O IPCA do prazo."],
         "training": {
           "q": "Exemplo de treino · Léo aplicou R$ 2.000 e, um ano depois, tem R$ 2.100 antes do imposto.",
           "items": [
@@ -4389,7 +4365,7 @@
           ],
           "img": "dial"
         },
-        "cue": "O índice do contrato diz qual série consultar. E em que período?",
+        "cue": "A regra tem duas partes. Os 6% já são conhecidos.",
         "speech": [
           "O IPCA foi descrito do jeito certo.",
           "Dá para trocar CDI por TR em qualquer conta.",
@@ -4477,15 +4453,15 @@
           "Agora está a ficha Acesso. Para trocar, toque na outra ficha.",
           "Voltei à ficha Crédito só para mostrar o gesto. Agora decida você as duas linhas."
         ],
-        "ask": "Sacar metade no dia 27 afeta qual parte no ciclo em curso?",
-        "proof": [
-          "A metade que saiu antes de fechar o ciclo.",
-          "Todo o saldo que ficou até o dia 28.",
-          "Só depósitos futuros."
-        ],
+        "ask": "Se metade do dinheiro sair no dia 27, qual parte perde o rendimento do ciclo?",
+        "proof": ["A metade que saiu.", "A metade que ficou.", "Os próximos depósitos."],
         "evidence": "Dia 27, o aplicativo libera o resgate. → Acesso. Dia 28, o extrato mostra o rendimento lançado. → Crédito.",
-        "cue": "A parte que saiu e a que ficou cumpriram o mesmo prazo?",
-        "forecast": ["Qual ficha corresponde à situação A?", "Acesso", "Crédito"],
+        "cue": "O rendimento entra no dia 28, sobre o que ainda estiver na conta.",
+        "forecast": [
+          "Se o caixa já libera o dinheiro, o rendimento do mês está garantido?",
+          "Não",
+          "Sim"
+        ],
         "training": {
           "q": "Exemplo · o gesto de colocar e trocar uma ficha na primeira linha.",
           "init": [-1, -1]
@@ -4519,11 +4495,11 @@
           "Marquei a B para conferir. Ela não tem apoio nos dados do exemplo.",
           "Tirei a B e marquei a C, que tem apoio nos dados. Agora é a sua vez, com o seu caso."
         ],
-        "ask": "O extrato do dia 28 mostra rendimento sobre o saldo que ficou. Isso prova que a parte sacada também rendeu no ciclo?",
+        "ask": "No dia 28, o extrato mostra rendimento. Ele veio também da parte sacada no dia 27?",
         "proof": [
-          "Sim, todo saque gera rendimento proporcional.",
-          "Não. O rendimento veio do dinheiro que ficou, não da parte sacada no dia 27.",
-          "Sim, todo o valor inicial rendeu."
+          "Sim. O saque também rende.",
+          "Não. Veio só do que ficou na conta.",
+          "Sim. O valor inicial rendeu inteiro."
         ],
         "training": {
           "q": "Exemplo de treino · A primeira bolsa de estágio de Dedé é R$ 900. Ele separa R$ 180 para a faculdade.",
@@ -4534,7 +4510,7 @@
           ],
           "img": "account"
         },
-        "cue": "Que dinheiro ainda estava na conta no dia 28?",
+        "cue": "Veja que dinheiro ainda estava na conta no dia 28.",
         "speech": [
           "A falta de rendimento no dia 27 prova um erro.",
           "Havia acesso ao dinheiro.",
@@ -4603,7 +4579,7 @@
       },
       {
         "kind": "pair",
-        "q": "Igor supõe títulos sem cupons, mantidos até o vencimento e sem custos.",
+        "q": "Igor supõe títulos sem pagamentos no meio do caminho, mantidos até o vencimento e sem custos.",
         "goal": "Compare as fichas e decida em cada linha.",
         "h": "Leia a pergunta de cada linha e confira qual ficha responde a ela.",
         "init": [-1, -1],
@@ -4625,15 +4601,15 @@
           "Agora está a ficha Tesouro Selic. Para trocar, toque na outra ficha.",
           "Voltei à ficha Prefixado só para mostrar o gesto. Agora decida você as duas linhas."
         ],
-        "ask": "E se Igor vender o prefixado antes do vencimento?",
-        "proof": [
-          "A taxa contratada vale em qualquer venda.",
-          "Ele passa a seguir o IPCA.",
-          "O preço do dia pode mudar o resultado."
-        ],
+        "ask": "E se Igor vender o prefixado antes do vencimento? O que vale?",
+        "proof": ["A taxa combinada na compra.", "A variação do IPCA.", "O preço do dia da venda."],
         "evidence": "A taxa nominal ficou combinada na compra. → Prefixado. O rendimento acompanha a taxa básica. → Tesouro Selic.",
-        "cue": "A taxa combinada vale até o vencimento. E o preço de quem compra antes?",
-        "forecast": ["Qual ficha corresponde à situação A?", "Prefixado", "Tesouro Selic"],
+        "cue": "A taxa combinada vale para quem fica até o fim. Veja o que vale para quem sai antes.",
+        "forecast": [
+          "Em qual dos dois já se sabe hoje quanto o título paga no vencimento?",
+          "Tesouro Selic",
+          "Prefixado"
+        ],
         "training": {
           "q": "Exemplo · o gesto de colocar e trocar uma ficha na primeira linha.",
           "init": [-1, -1]
@@ -4667,8 +4643,8 @@
           "Marquei a B para conferir. Ela não tem apoio nos dados do exemplo.",
           "Tirei a B e marquei a C, que tem apoio nos dados. Agora é a sua vez, com o seu caso."
         ],
-        "ask": "Em Z, o IPCA foi 5% e a taxa real, 3% no ano. Qual o ganho nominal bruto pelo produto dos fatores?",
-        "proof": ["8,15%.", "8% exatos.", "2%."],
+        "ask": "Em Z, o IPCA foi 5% e a taxa fixa, 3% no ano. Qual foi o ganho, antes de custos?",
+        "proof": ["8,15%.", "8%.", "2%."],
         "training": {
           "q": "Exemplo de treino · Uma fatura de cartão de R$ 400 vence no dia 10. Bia paga R$ 150 nessa data.",
           "items": [
@@ -4678,7 +4654,7 @@
           ],
           "img": "treasury"
         },
-        "cue": "Escreva cada taxa como fator e combine os dois fatores. Depois volte para porcentagem.",
+        "cue": "Multiplique 1,05 por 1,03. O que passar de 1 é o ganho.",
         "speech": [
           "X tem taxa nominal prefixada.",
           "Z tem uma parte ligada aos preços.",
@@ -4758,8 +4734,12 @@
         "ask": "O RendA+ paga 240 vezes. Depois de 36 pagamentos, quantos restam nele?",
         "proof": ["24 pagamentos.", "204 pagamentos.", "240 pagamentos."],
         "evidence": "A série acaba no mês 60. → Educa+. A série acaba no mês 240. → RendA+.",
-        "cue": "Tire de 240 os 36 pagamentos que já saíram.",
-        "forecast": ["Qual ficha corresponde à situação A?", "RendA+", "Educa+"],
+        "cue": "Tire de 240 os 36 pagamentos já feitos.",
+        "forecast": [
+          "As duas rendas começam juntas. Daqui a dez anos, quantas ainda pagam?",
+          "Só uma",
+          "As duas"
+        ],
         "training": {
           "q": "Exemplo · o gesto de colocar e trocar uma ficha na primeira linha.",
           "init": [-1, -1]
@@ -4789,7 +4769,7 @@
           "Marquei a B para conferir. Ela não tem apoio nos dados do exemplo.",
           "Tirei a B e marquei a C, que tem apoio nos dados. Agora é a sua vez, com o seu caso."
         ],
-        "ask": "Já saíram 84 pagamentos do RendA+. Quantas parcelas ainda faltam nos dois títulos, somados?",
+        "ask": "O RendA+ já pagou 84 parcelas. Quantas ainda faltam nos dois títulos, somadas?",
         "proof": ["180.", "216.", "156."],
         "training": {
           "q": "Exemplo de treino · O curso preparatório custa R$ 1.200 à vista ou 6 parcelas de R$ 220.",
@@ -4800,7 +4780,7 @@
           ],
           "img": "calendar"
         },
-        "cue": "O Educa+ tem 60 parcelas. Ele ainda paga? Confira cada título antes de somar.",
+        "cue": "O Educa+ acabou na parcela 60. Conte só o que falta no RendA+.",
         "speech": ["Restam 24 no Educa+.", "Restam 204 no RendA+.", "As séries terminam juntas."]
       }
     ]
@@ -4886,13 +4866,13 @@
         ],
         "ask": "Essa pausa vale também para o Tesouro Selic, sem conferir nada?",
         "proof": [
-          "Não. É preciso ler as condições desse título.",
-          "Sim, todo título tem essa pausa.",
-          "Sim, se o valor for igual."
+          "Não. É preciso ler a regra dele.",
+          "Sim. Todo título tem essa pausa.",
+          "Sim. Os dois são do Tesouro."
         ],
         "evidence": "Pedido às 0h40. → Em manutenção. Pedido à 1h15. → Fora da pausa.",
-        "cue": "A regra que você leu fala de qual título?",
-        "forecast": ["Qual ficha corresponde à situação A?", "Em manutenção", "Fora da pausa"],
+        "cue": "Veja de qual título a regra do caso fala.",
+        "forecast": ["Um pedido feito durante a pausa é aceito na hora?", "Sim", "Não"],
         "training": {
           "q": "Exemplo · o gesto de colocar e trocar uma ficha na primeira linha.",
           "init": [-1, -1]
@@ -4926,11 +4906,11 @@
           "Marquei a B para conferir. Ela não tem apoio nos dados do exemplo.",
           "Tirei a B e marquei a C, que tem apoio nos dados. Agora é a sua vez, com o seu caso."
         ],
-        "ask": "Debinha faz o pedido à 1h05 e, neste exemplo, o dinheiro leva 20 minutos para cair. Ela precisa pagar à 1h20. Chega a tempo?",
+        "ask": "Debinha pede à 1h05 e, neste exemplo, o dinheiro leva 20 minutos para cair. O pagamento é à 1h20. Chega a tempo?",
         "proof": [
-          "Sim, o fim da pausa já põe o dinheiro na conta.",
-          "Não, chega 5 minutos tarde.",
-          "Sim, chega 5 minutos antes."
+          "Sim. Cai no fim da pausa.",
+          "Não. Chega 5 minutos tarde.",
+          "Sim. Chega 5 minutos antes."
         ],
         "training": {
           "q": "Exemplo de treino · Uma mensagem diz que a conta de Davi será bloqueada e pede a senha por um link.",
@@ -4968,7 +4948,7 @@
     "skill": "Distinguir funções e condições: LCI e LCA",
     "words": [
       "LCI e LCA",
-      "Lastro é o conjunto de créditos que dá suporte ao título. A LCI está ligada ao setor imobiliário e a LCA ao agronegócio.",
+      "Lastro são os créditos que dão apoio ao título. Na LCI, eles são de imóveis. Na LCA, do agronegócio.",
       "LCI · Crédito imobiliário. LCA · Crédito do agronegócio. Propriedade · Titularidade direta",
       "Compare os devedores, além dos nomes e setores."
     ],
@@ -5031,13 +5011,13 @@
         ],
         "ask": "Quem tem LCI passa a receber aluguel de imóvel por causa dela?",
         "proof": [
-          "Sim, recebe todo o aluguel.",
-          "Sim, vira dono de uma parte do imóvel.",
-          "Não, tem um direito de crédito contra o banco."
+          "Sim. Recebe o aluguel todo mês.",
+          "Sim. Vira dono de uma parte.",
+          "Não. O banco deve a quem comprou."
         ],
         "evidence": "O dinheiro financia a compra de casas. → LCI. O dinheiro financia a safra de café. → LCA.",
-        "cue": "O setor do lastro e o direito de quem compra a letra são a mesma coisa?",
-        "forecast": ["Qual ficha corresponde à situação A?", "LCA", "LCI"],
+        "cue": "Veja quem ficou com o dinheiro e quem promete devolver.",
+        "forecast": ["O nome da letra mostra para onde vai o dinheiro?", "Sim", "Não"],
         "training": {
           "q": "Exemplo · o gesto de colocar e trocar uma ficha na primeira linha.",
           "init": [-1, -1]
@@ -5071,10 +5051,10 @@
           "Marquei a B para conferir. Ela não tem apoio nos dados do exemplo.",
           "Tirei a B e marquei a C, que tem apoio nos dados. Agora é a sua vez, com o seu caso."
         ],
-        "ask": "A LCA passa a ser de outro banco, independente. O que muda na análise das duas letras?",
+        "ask": "A LCA é trocada por outra de um banco sem ligação com o primeiro. O que muda?",
         "proof": [
-          "A exposição fica dividida entre dois emissores.",
-          "A LCI vira propriedade de um imóvel.",
+          "O risco se divide entre dois bancos.",
+          "A LCI vira um imóvel de Pedro.",
           "As duas letras ficam sem risco."
         ],
         "training": {
@@ -5086,7 +5066,7 @@
           ],
           "img": "plant"
         },
-        "cue": "Mudar o emissor muda a quem Pedro está emprestando. O lastro é outro dado.",
+        "cue": "Conte quantos bancos devem a Pedro antes e depois da troca.",
         "speech": [
           "Quem tem a LCI é dono de um imóvel.",
           "O setor do lastro muda.",
@@ -5178,14 +5158,10 @@
           "Voltei à ficha RDC só para mostrar o gesto. Agora decida você as duas linhas."
         ],
         "ask": "Onde conferir a proteção do RDC dessa cooperativa?",
-        "proof": [
-          "Na tabela de um índice de ações.",
-          "Nas regras do FGCoop.",
-          "Na carteira de um fundo imobiliário."
-        ],
+        "proof": ["No índice de ações.", "Nas regras do FGCoop.", "Nas regras do FGC."],
         "evidence": "Depósito na cooperativa de que a família é associada. → RDC. Recibo de depósito de um banco associado ao FGC. → RDB.",
-        "cue": "Primeiro identifique a instituição e o produto. Depois, qual mecanismo cuida desse tipo de instituição?",
-        "forecast": ["Qual ficha corresponde à situação A?", "RDB", "RDC"],
+        "cue": "O RDC veio de uma cooperativa. Procure o fundo garantidor das cooperativas.",
+        "forecast": ["O recibo do banco e o da cooperativa têm a mesma sigla?", "Sim", "Não"],
         "training": {
           "q": "Exemplo · o gesto de colocar e trocar uma ficha na primeira linha.",
           "init": [-1, -1]
@@ -5219,8 +5195,8 @@
           "Marquei a B para conferir. Ela não tem apoio nos dados do exemplo.",
           "Tirei a B e marquei a C, que tem apoio nos dados. Agora é a sua vez, com o seu caso."
         ],
-        "ask": "O comprovante corrigido diz RDB emitido por banco. Que mecanismo verificar, se o depósito for elegível?",
-        "proof": ["FGCoop.", "Nenhum, porque a taxa é igual.", "FGC."],
+        "ask": "O comprovante corrigido diz: RDB, emitido por um banco. Se o depósito for coberto, quem garante?",
+        "proof": ["O FGCoop.", "O Tesouro Nacional.", "O FGC."],
         "training": {
           "q": "Exemplo de treino · Léo aplicou R$ 2.000 e, um ano depois, tem R$ 2.100 antes do imposto.",
           "items": [
@@ -5230,7 +5206,7 @@
           ],
           "img": "bank"
         },
-        "cue": "A correção mudou o tipo de instituição. Que mecanismo cuida dela? Confira também a associação e os limites.",
+        "cue": "O emissor mudou: agora é um banco.",
         "speech": [
           "Taxa igual garante a mesma cobertura.",
           "Os emissores são de tipos diferentes.",
@@ -5257,7 +5233,7 @@
     "skill": "Distinguir funções e condições: Cobertura por produto e instituição",
     "words": [
       "Cobertura por produto e instituição",
-      "A cobertura depende do tipo de produto, de quem o emitiu, dos limites disponíveis e das regras do mecanismo de proteção.",
+      "Elegível quer dizer que o FGC cobre a aplicação. Comprar no aplicativo do banco não basta: ação e cota de fundo ficam de fora.",
       "Elegível · Depósito coberto no caso. Sem FGC · Participação societária. Investigar · Faltam dados",
       "Primeiro filtre os produtos elegíveis. Depois agrupe os créditos."
     ],
@@ -5321,15 +5297,15 @@
           "Agora está a ficha Elegível. Para trocar, toque na outra ficha.",
           "Voltei à ficha Sem FGC só para mostrar o gesto. Agora decida você as duas linhas."
         ],
-        "ask": "Se o banco que emitiu a ação for associado ao FGC, o que muda?",
+        "ask": "O banco que emitiu as ações é associado ao FGC. O que isso muda para as ações?",
         "proof": [
-          "A ação continua fora da garantia.",
-          "A ação vira um depósito elegível.",
-          "O preço da ação ganha um piso."
+          "Nada. Elas continuam sem FGC.",
+          "Elas viram um depósito coberto.",
+          "O preço delas não cai mais."
         ],
         "evidence": "Depósito a prazo elegível no banco digital associado. → Elegível. Uma parte do capital desse mesmo banco, comprada na bolsa. → Sem FGC.",
-        "cue": "A garantia olha a instituição, o produto ou os dois?",
-        "forecast": ["Qual ficha corresponde à situação A?", "Elegível", "Sem FGC"],
+        "cue": "O FGC olha o banco e também o tipo de produto.",
+        "forecast": ["Tudo o que é do mesmo banco tem a mesma proteção?", "Não", "Sim"],
         "training": {
           "q": "Exemplo · o gesto de colocar e trocar uma ficha na primeira linha.",
           "init": [-1, -1]
@@ -5363,7 +5339,7 @@
           "Marquei a B para conferir. Ela não tem apoio nos dados do exemplo.",
           "Tirei a B e marquei a C, que tem apoio nos dados. Agora é a sua vez, com o seu caso."
         ],
-        "ask": "Os R$ 15 mil em ações viram CDB elegível. Se só restarem R$ 50 mil no limite global, quanto fica coberto?",
+        "ask": "Os R$ 15 mil em ações viram CDB elegível do mesmo banco. Se só restarem R$ 50 mil no limite global, quanto fica coberto?",
         "proof": ["R$ 45 mil.", "R$ 50 mil.", "R$ 60 mil."],
         "training": {
           "q": "Exemplo de treino · A primeira bolsa de estágio de Dedé é R$ 900. Ele separa R$ 180 para a faculdade.",
@@ -5374,7 +5350,7 @@
           ],
           "img": "shield"
         },
-        "cue": "Some os depósitos e compare com o que ainda está livre no limite.",
+        "cue": "Some os dois depósitos e compare com os R$ 50 mil que restam.",
         "speech": [
           "Só os R$ 45 mil entram na conta da garantia.",
           "As ações continuam expostas ao mercado.",
@@ -5459,15 +5435,15 @@
           "Agora está a ficha Fiagro. Para trocar, toque na outra ficha.",
           "Voltei à ficha FII só para mostrar o gesto. Agora decida você as duas linhas."
         ],
-        "ask": "Saber o setor do fundo revela o risco de concentração?",
+        "ask": "Saber o setor do fundo já mostra se ele depende de poucos pagadores?",
         "proof": [
-          "Sim, todos os fundos do setor são iguais.",
-          "Sim, o nome diz quantos ativos há.",
-          "Não. É preciso ver os ativos, os pesos e os devedores."
+          "Sim. No setor, todos são iguais.",
+          "Sim. O nome já conta tudo.",
+          "Não. Falta ver a carteira."
         ],
         "evidence": "Shoppings e galpões alugados. → FII. Créditos de produtores de grãos. → Fiagro.",
-        "cue": "O regulamento mostra a proposta. Onde se vê de quem o fundo depende?",
-        "forecast": ["Qual ficha corresponde à situação A?", "Fiagro", "FII"],
+        "cue": "Dois fundos do mesmo setor podem ter um pagador ou cem. Veja onde isso aparece.",
+        "forecast": ["Dois fundos do mesmo gestor investem sempre na mesma coisa?", "Sim", "Não"],
         "training": {
           "q": "Exemplo · o gesto de colocar e trocar uma ficha na primeira linha.",
           "init": [-1, -1]
@@ -5501,8 +5477,8 @@
           "Marquei a B para conferir. Ela não tem apoio nos dados do exemplo.",
           "Tirei a B e marquei a C, que tem apoio nos dados. Agora é a sua vez, com o seu caso."
         ],
-        "ask": "As quatro salas passam a ter inquilinos independentes, com aluguéis iguais. Se um parar de pagar, que parte da renda prevista fica exposta?",
-        "proof": ["Um quarto.", "Toda a renda.", "Nenhuma parte."],
+        "ask": "As quatro salas passam a ter inquilinos independentes, com aluguéis iguais. Se um parar de pagar, que parte da renda se perde?",
+        "proof": ["Um quarto.", "A renda inteira.", "Nenhuma parte."],
         "training": {
           "q": "Exemplo de treino · Uma fatura de cartão de R$ 400 vence no dia 10. Bia paga R$ 150 nessa data.",
           "items": [
@@ -5512,7 +5488,7 @@
           ],
           "img": "house"
         },
-        "cue": "Com contratos do mesmo valor, quanto pesa cada um? Diversificar reduz a concentração, mas não zera o risco.",
+        "cue": "São quatro aluguéis iguais. Veja quanto um deles pesa no total.",
         "speech": [
           "As salas dependem do mesmo inquilino.",
           "Quatro imóveis garantem quatro rendas independentes.",
@@ -5539,7 +5515,7 @@
     "skill": "Distinguir funções e condições: ETF, BDR e ativo representado",
     "words": [
       "ETF, BDR e ativo representado",
-      "Um ETF busca acompanhar um índice. Um BDR é um certificado negociado no Brasil que representa valores mobiliários depositados no exterior.",
+      "ETF é um fundo que segue um índice. BDR é um recibo negociado no Brasil. Ele representa uma ação guardada em outro país, que é o seu lastro.",
       "ETF · Fundo de índice. BDR · Certificado. Referência · Índice acompanhado",
       "O formato do fundo e o que ele segue são a mesma coisa?"
     ],
@@ -5600,15 +5576,19 @@
           "Agora está a ficha BDR. Para trocar, toque na outra ficha.",
           "Voltei à ficha ETF só para mostrar o gesto. Agora decida você as duas linhas."
         ],
-        "ask": "Se o primeiro fundo passar a seguir um índice de ações, continua sendo ETF?",
+        "ask": "Se o ETF passar a seguir um índice de ações, ele continua sendo ETF?",
         "proof": [
-          "Não, vira BDR automaticamente.",
-          "Sim. Mudam o índice e a exposição.",
-          "Não, todo ETF é de renda fixa."
+          "Não. Ele vira BDR.",
+          "Sim. Muda só o que ele segue.",
+          "Não. ETF só segue renda fixa."
         ],
         "evidence": "Fundo que tenta seguir um índice de títulos públicos. → ETF. Certificado negociado aqui, ligado a ações de fora. → BDR.",
-        "cue": "O formato do fundo e o que ele segue são a mesma coisa?",
-        "forecast": ["Qual ficha corresponde à situação A?", "ETF", "BDR"],
+        "cue": "ETF é o formato do fundo. Veja se o formato mudou.",
+        "forecast": [
+          "Um papel negociado no Brasil pode representar uma empresa de fora?",
+          "Pode",
+          "Não pode"
+        ],
         "training": {
           "q": "Exemplo · o gesto de colocar e trocar uma ficha na primeira linha.",
           "init": [-1, -1]
@@ -5642,11 +5622,11 @@
           "Marquei a B para conferir. Ela não tem apoio nos dados do exemplo.",
           "Tirei a B e marquei a C, que tem apoio nos dados. Agora é a sua vez, com o seu caso."
         ],
-        "ask": "O relatório mostra a empresa de tecnologia dentro do ETF de ações, e o BDR também representa essa empresa. O que concluir?",
+        "ask": "A empresa de tecnologia está no ETF de ações, e o BDR também representa essa empresa. O que concluir?",
         "proof": [
-          "As carteiras são idênticas.",
-          "O ETF de títulos públicos também segue essa empresa.",
-          "Theo está exposto à mesma empresa por dois caminhos."
+          "As duas carteiras são iguais.",
+          "O ETF de títulos também a tem.",
+          "Theo tem a empresa duas vezes."
         ],
         "training": {
           "q": "Exemplo de treino · O curso preparatório custa R$ 1.200 à vista ou 6 parcelas de R$ 220.",
@@ -5657,7 +5637,7 @@
           ],
           "img": "globe"
         },
-        "cue": "Ter um ativo em comum torna as carteiras iguais? E o que se repete?",
+        "cue": "Veja o que aparece no ETF e no BDR ao mesmo tempo.",
         "speech": [
           "Os dois ETFs podem reagir de jeitos diferentes.",
           "Todo ETF segue as mesmas ações.",
@@ -5773,10 +5753,10 @@
           "Venda · R$ 370. Resultado bruto · -R$ 20.",
           "A venda rendeu R$ 10 a menos. O repasse não mudou. Agora é a sua vez."
         ],
-        "ask": "Entraram R$ 415 e a compra custou R$ 400. Com uma tarifa total de R$ 20, qual é o resultado líquido?",
+        "ask": "Entraram R$ 415 e a compra custou R$ 400. Com uma tarifa de R$ 20 no total, qual é o resultado?",
         "proof": ["Perda de R$ 5.", "Ganho de R$ 20.", "Ganho de R$ 15."],
         "evidence": "Entraram R$ 415 para uma compra de R$ 400.",
-        "cue": "Quanto entrou a mais do que saiu? Tire a tarifa de R$ 20 dessa diferença.",
+        "cue": "Faça R$ 415 menos R$ 400. Depois compare com a tarifa de R$ 20.",
         "forecast": ["A distribuição supera a queda do preço?", "Sim", "Não"],
         "training": {
           "q": "Exemplo de treino. Uma distribuição pode cobrir parte da queda na venda.",
@@ -5811,7 +5791,7 @@
           "Marquei a B para conferir. Ela não tem apoio nos dados do exemplo.",
           "Tirei a B e marquei a C, que tem apoio nos dados. Agora é a sua vez, com o seu caso."
         ],
-        "ask": "O rendimento pago muda para R$ 10. Qual é o retorno bruto da operação?",
+        "ask": "Se o rendimento pago fosse de R$ 10, qual seria o resultado?",
         "proof": ["Perda de R$ 10.", "Zero.", "Ganho de R$ 10."],
         "training": {
           "q": "Exemplo de treino · Uma mensagem diz que a conta de Davi será bloqueada e pede a senha por um link.",
@@ -5822,7 +5802,7 @@
           ],
           "img": "graph"
         },
-        "cue": "Refaça a conta com o rendimento novo: o que entrou cobre a queda da cota?",
+        "cue": "A venda perdeu R$ 10. Compare com o que o fundo pagou.",
         "speech": [
           "O prejuízo total foi de R$ 10.",
           "A venda, sozinha, perdeu R$ 10.",
@@ -5838,14 +5818,14 @@
     "skill": "Identificar a regra aplicável ao cenário e distinguir taxa anual de remuneração mensal.",
     "words": [
       "Poupança · cenário, referência e período",
-      "Para depósitos novos, até 8,5% ao ano inclusive, o adicional usa 70% da meta Selic anual, mensalizada. Acima disso, o adicional é 0,5% ao mês. A TR entra nos dois casos.",
+      "Com a meta da Selic até 8,5% ao ano, a poupança nova rende 70% da meta, passados para o mês. Acima disso, rende 0,5% ao mês. A TR, uma taxa do Banco Central, entra nos dois casos.",
       "Use 0,70 vezes a taxa anual. Essa operação ainda não muda o período.",
       "Para depósitos novos, acima de 8,5% ao ano a regra muda. Confira a data do depósito."
     ],
     "rounds": [
       {
         "kind": "lab",
-        "q": "Sua mãe pergunta quanto rende a poupança nova. A meta Selic fictícia é de 8% ao ano. Até 8,5%, use 70% da meta antes de mensalizar e incluir a TR.",
+        "q": "Sua mãe pergunta quanto rende a poupança nova. A meta Selic fictícia é de 8% ao ano. Até 8,5%, use 70% da meta antes de passar para o mês e somar a TR.",
         "goal": "Ajuste a meta e a fração para descobrir a referência anual.",
         "h": "Use 0,70 vezes a taxa anual. Essa operação ainda não muda o período.",
         "init": [0, 0],
@@ -5886,7 +5866,7 @@
       },
       {
         "kind": "lab",
-        "q": "Sua mãe quer comparar outra poupança nova. A meta Selic fictícia é de 8,5% ao ano. Até 8,5%, use 70% da meta antes de mensalizar e incluir a TR.",
+        "q": "Sua mãe quer comparar outra poupança nova. A meta Selic fictícia é de 8,5% ao ano. Até 8,5%, use 70% da meta antes de passar para o mês e somar a TR.",
         "goal": "Ajuste a meta e a fração para descobrir a referência anual.",
         "h": "Use 0,70 vezes a taxa anual. Essa operação ainda não muda o período.",
         "init": [0, 0],
@@ -5914,10 +5894,10 @@
           "Fração · 70%. Referência · 4,9% ao ano.",
           "Reduzi a fração. O resultado ainda é anual e não inclui a TR. Agora é a sua vez."
         ],
-        "ask": "E com meta de 8,6% ao ano?",
+        "ask": "E com meta de 8,6% ao ano? Quanto paga a poupança?",
         "proof": ["5,95% ao mês mais TR.", "70% da meta mais TR.", "0,5% ao mês mais TR."],
         "evidence": "70% de 8,5% dão 5,95% ao ano. Para depósitos novos, a regra muda quando a meta passa de 8,5% ao ano.",
-        "cue": "8,6% está acima ou abaixo do limite de 8,5%? Veja qual regra vale desse lado.",
+        "cue": "8,6% passa de 8,5%. Veja a regra para metas acima do limite.",
         "forecast": ["Com meta de 8,5%, a regra de 70% ainda vale?", "Não", "Sim"],
         "training": {
           "q": "Exemplo de treino. Acompanhe a taxa anual antes da conversão para o mês.",
@@ -5963,7 +5943,7 @@
           ],
           "img": "jar"
         },
-        "cue": "8% ainda está na faixa de até 8,5%? Então aplique a mesma regra à meta nova.",
+        "cue": "8% ainda está na faixa de até 8,5%. Calcule 70% da meta nova.",
         "speech": [
           "A referência adicional anual é 4,9%.",
           "Ainda falta passar para o mês e juntar a TR.",
@@ -5979,16 +5959,16 @@
     "skill": "Aplicar o teto ordinário ao conglomerado e distinguir esse teto da janela global de cobertura.",
     "words": [
       "FGC · somar créditos e considerar os limites",
-      "Na garantia ordinária do FGC, some os créditos elegíveis da pessoa em um mesmo conglomerado. Confira o teto de R$ 250 mil por grupo e a janela global de R$ 1 milhão em quatro anos.",
-      "Some os créditos de uma pessoa no mesmo conglomerado. Aplique o menor dos limites disponíveis.",
-      "Agrupe por pessoa e conglomerado. O limite global precisa ser verificado separadamente."
+      "O FGC garante até R$ 250 mil por pessoa em cada grupo de bancos, o conglomerado. Em quatro anos, ele paga no máximo R$ 1 milhão à mesma pessoa: é o limite global.",
+      "Some os créditos de uma pessoa no mesmo grupo de bancos. Aplique o menor dos limites disponíveis.",
+      "Agrupe por pessoa e grupo de bancos. O limite global precisa ser verificado separadamente."
     ],
     "rounds": [
       {
         "kind": "lab",
-        "q": "Seu tio tem CDB de R$ 180 mil e RDB de R$ 90 mil elegíveis no mesmo grupo. Teto por pessoa e grupo de R$ 250 mil. Janela global livre.",
+        "q": "Seu tio tem CDB de R$ 180 mil e RDB de R$ 90 mil elegíveis no mesmo grupo. Teto por pessoa e grupo de R$ 250 mil. Limite global livre.",
         "goal": "Inclua os dois saldos e confira a parte dentro dos limites.",
-        "h": "Some os créditos de uma pessoa no mesmo conglomerado. Aplique o menor dos limites disponíveis.",
+        "h": "Some os créditos de uma pessoa no mesmo grupo de bancos. Aplique o menor dos limites disponíveis.",
         "init": [0, 0],
         "bounds": [[0, 4], [0, 4]],
         "visual": {
@@ -6022,9 +6002,9 @@
       },
       {
         "kind": "lab",
-        "q": "Seu tio tem CDB de R$ 180 mil e RDB de R$ 90 mil elegíveis no mesmo grupo. Teto por pessoa e grupo de R$ 250 mil. Restam R$ 200 mil na janela global.",
+        "q": "Seu tio tem CDB de R$ 180 mil e RDB de R$ 90 mil elegíveis no mesmo grupo. Teto por pessoa e grupo de R$ 250 mil. Restam R$ 200 mil no limite global.",
         "goal": "Inclua os dois saldos e confira a parte dentro dos limites.",
-        "h": "Some os créditos de uma pessoa no mesmo conglomerado. Aplique o menor dos limites disponíveis.",
+        "h": "Some os créditos de uma pessoa no mesmo grupo de bancos. Aplique o menor dos limites disponíveis.",
         "init": [0, 0],
         "bounds": [[0, 4], [0, 4]],
         "visual": {
@@ -6050,10 +6030,10 @@
           "CDB · R$ 150 mil. Dentro dos limites · R$ 200 mil.",
           "RDB · R$ 90 mil. Dentro dos limites · R$ 200 mil. Agora é a sua vez."
         ],
-        "ask": "Os créditos somam R$ 270 mil. O teto do grupo é R$ 250 mil e restam R$ 200 mil na janela global. Quanto fica fora?",
+        "ask": "Os créditos somam R$ 270 mil. O teto do grupo é R$ 250 mil e restam R$ 200 mil no limite global. Quanto fica fora?",
         "proof": ["Nada.", "R$ 70 mil.", "R$ 20 mil."],
-        "evidence": "Neste modelo, o limite global do FGC é R$ 1 milhão em quatro anos. R$ 800 mil já foram usados na janela.",
-        "cue": "Dos dois limites, vale o menor. Compare R$ 270 mil com ele.",
+        "evidence": "Neste modelo, o limite global do FGC é R$ 1 milhão em quatro anos. R$ 800 mil já foram usados.",
+        "cue": "Vale o menor dos dois limites, R$ 200 mil. Compare com os R$ 270 mil.",
         "forecast": ["O limite global restante reduz a cobertura neste caso?", "Sim", "Não"],
         "training": {
           "q": "Exemplo de treino. Veja o que ocorre quando dois créditos do grupo ultrapassam o limite.",
@@ -6063,9 +6043,9 @@
       },
       {
         "kind": "review",
-        "q": "O tio de Debinha tem CDB de R$ 160 mil e RDB de R$ 130 mil, elegíveis, no mesmo conglomerado. Teto de R$ 250 mil e janela global livre.",
+        "q": "O tio de Debinha tem CDB de R$ 160 mil e RDB de R$ 130 mil, elegíveis, no mesmo grupo de bancos. Teto de R$ 250 mil e limite global livre.",
         "goal": "Marque as duas conclusões que os dados sustentam.",
-        "h": "Há dois produtos. Conte quantos conglomerados aparecem antes de aplicar o teto.",
+        "h": "Há dois produtos. Conte quantos grupos de bancos aparecem antes de aplicar o teto.",
         "init": [0, 0, 0],
         "bounds": [[0, 1], [0, 1], [0, 1]],
         "visual": {
@@ -6083,7 +6063,7 @@
           "Marquei a B para conferir. Ela não tem apoio nos dados do exemplo.",
           "Tirei a B e marquei a C, que tem apoio nos dados. Agora é a sua vez, com o seu caso."
         ],
-        "ask": "Os emissores passam a ser de grupos independentes. Se só restarem R$ 220 mil no limite global, quanto fica fora da cobertura neste modelo?",
+        "ask": "Os bancos passam a ser de grupos diferentes, mas só restam R$ 220 mil no limite global. Quanto fica fora da cobertura?",
         "proof": ["R$ 40 mil.", "Nada.", "R$ 70 mil."],
         "training": {
           "q": "Exemplo de treino · Léo aplicou R$ 2.000 e, um ano depois, tem R$ 2.100 antes do imposto.",
@@ -6094,7 +6074,7 @@
           ],
           "img": "shield"
         },
-        "cue": "Confira os dois limites: o de cada grupo e o que resta na janela global. Vale o mais apertado.",
+        "cue": "Cada depósito cabe no seu teto. Compare a soma com os R$ 220 mil do limite global.",
         "speech": [
           "Os créditos somam R$ 290 mil.",
           "R$ 40 mil passam do teto do grupo.",
@@ -6214,7 +6194,7 @@
         "ask": "A meta é R$ 3.600 em dez meses. Se o grupo já tivesse R$ 600, qual seria o aporte por mês?",
         "proof": ["R$ 300 por mês.", "R$ 320 por mês.", "R$ 360 por mês."],
         "evidence": "Com R$ 400 iniciais, são precisos dez depósitos de R$ 320.",
-        "cue": "Com R$ 600 guardados, quanto falta para R$ 3.600? Divida por dez meses.",
+        "cue": "Tire os R$ 600 de R$ 3.600. Divida o que falta por dez meses.",
         "forecast": ["R$ 250 por mês bastam para o novo objetivo?", "Sim", "Não"],
         "training": {
           "q": "Exemplo de treino. Mude o prazo. Depois, veja o que um aporte maior faz pela meta.",
@@ -6244,7 +6224,7 @@
           "Marquei a B para conferir. Ela não tem apoio nos dados do exemplo.",
           "Tirei a B e marquei a C, que tem apoio nos dados. Agora é a sua vez, com o seu caso."
         ],
-        "ask": "Se o prazo cair para onze meses, qual aporte mensal igual evita faltar dinheiro?",
+        "ask": "Se o prazo cair para onze meses, qual é o menor depósito mensal igual que chega à meta?",
         "proof": ["R$ 209,09.", "R$ 163,64.", "R$ 163,63."],
         "training": {
           "q": "Exemplo de treino · A primeira bolsa de estágio de Dedé é R$ 900. Ele separa R$ 180 para a faculdade.",
@@ -6255,7 +6235,7 @@
           ],
           "img": "jar"
         },
-        "cue": "Divida o que falta pelos meses. Se não fechar nos centavos, para que lado arredondar sem faltar dinheiro?",
+        "cue": "Divida os R$ 1.800 que faltam por onze. Depois confira se os depósitos completam a meta.",
         "speech": [
           "Faltam R$ 1.800.",
           "É preciso guardar R$ 190 por mês para chegar exatamente à meta.",
@@ -6351,14 +6331,10 @@
           "Taxa mensal · 1%. Montante · R$ 3.060,30.",
           "A taxa caiu. Compare os juros recebidos no primeiro e no segundo mês. Agora é a sua vez."
         ],
-        "ask": "Por que o segundo rende mais?",
-        "proof": [
-          "A taxa foi aumentada.",
-          "Houve um novo aporte.",
-          "A taxa atua sobre um saldo maior."
-        ],
+        "ask": "A taxa é de 1,5% nos dois primeiros meses. Por que o segundo rende mais?",
+        "proof": ["A taxa aumentou.", "Houve um depósito.", "O saldo ficou maior."],
         "evidence": "O primeiro mês rende R$ 45. O segundo começa com R$ 3.045.",
-        "cue": "A taxa é a mesma nos dois meses. O que mudou de um mês para o outro?",
+        "cue": "Veja sobre que valor a taxa é calculada em cada mês.",
         "forecast": [
           "Com 1,5% sobre o saldo atualizado, o ganho mensal fica constante?",
           "Fica constante",
@@ -6408,7 +6384,7 @@
           ],
           "img": "graph"
         },
-        "cue": "Calcule o saldo final nos dois regimes e compare. Onde entram os juros anteriores?",
+        "cue": "Nos simples, o saldo final é R$ 2.120. Nos compostos, multiplique R$ 2.000 por 1,02 três vezes.",
         "speech": [
           "O saldo final é exatamente R$ 2.120.",
           "O primeiro mês rende R$ 40.",
@@ -6502,14 +6478,14 @@
           "Inflação mensal · 0,5%. Variação real · 3,01%.",
           "A inflação caiu. Com o mesmo saldo, o poder de compra aumentou. Agora é a sua vez."
         ],
-        "ask": "Qual operação compara o poder de compra sem usar uma aproximação?",
+        "ask": "Que conta mostra o ganho real exato depois dos nove meses?",
         "proof": [
-          "Subtrair as taxas mensais e multiplicar por nove.",
-          "Dividir os fatores acumulados e subtrair 1.",
-          "Somar as duas taxas."
+          "Tirar uma taxa da outra, nove vezes.",
+          "Dividir o saldo final pela cesta final.",
+          "Somar as duas taxas de cada mês."
         ],
         "evidence": "O saldo e os preços crescem todo mês sobre suas próprias bases.",
-        "cue": "O saldo e a cesta cresceram. Que conta mostra quantas cestas cabem no saldo final?",
+        "cue": "O saldo e a cesta cresceram. Veja quantas cestas novas cabem no saldo final.",
         "forecast": [
           "Se as duas taxas mensais forem iguais, qual é a variação real?",
           "Zero",
@@ -6548,8 +6524,8 @@
           "Marquei a B para conferir. Ela não tem apoio nos dados do exemplo.",
           "Tirei a B e marquei a C, que tem apoio nos dados. Agora é a sua vez, com o seu caso."
         ],
-        "ask": "Se os preços subirem 10%, com o mesmo ganho nominal, qual será a variação real?",
-        "proof": ["Exatamente −2%.", "Cerca de +1,82%.", "Cerca de −1,82%."],
+        "ask": "Se os preços subirem 10%, e a aplicação os mesmos 8%, como muda o poder de compra?",
+        "proof": ["Cai 2%.", "Sobe cerca de 1,82%.", "Cai cerca de 1,82%."],
         "training": {
           "q": "Exemplo de treino · O curso preparatório custa R$ 1.200 à vista ou 6 parcelas de R$ 220.",
           "items": [
@@ -6559,7 +6535,7 @@
           ],
           "img": "basket"
         },
-        "cue": "Divida o fator do saldo pelo fator dos preços. O resultado fica acima ou abaixo de 1?",
+        "cue": "Divida 1,08 por 1,10. Veja se dá mais ou menos que 1.",
         "speech": [
           "O ganho real é de exatamente 5%.",
           "O ganho nominal supera a inflação.",
@@ -6646,14 +6622,14 @@
           "Liberação · 4. Chega a tempo.",
           "Antecipei a liberação. Compare a folga com a do passo anterior. Agora é a sua vez."
         ],
-        "ask": "Isso prova que o valor estará integralmente protegido?",
+        "ask": "A data serve. Isso prova que o dinheiro está protegido contra perdas?",
         "proof": [
-          "Não. Ainda é preciso examinar os riscos.",
-          "Sim, a folga garante o capital.",
-          "Sim, o prazo elimina o risco de crédito."
+          "Não. Só mostra que a data serve.",
+          "Sim. O mês de folga protege.",
+          "Sim. O prazo tira o risco."
         ],
         "evidence": "A liberação tem um mês de folga.",
-        "cue": "A folga fala da data. Ela diz algo sobre quem emitiu ou sobre garantia?",
+        "cue": "A folga fala do calendário. Veja se ela diz algo sobre quem deve pagar.",
         "forecast": ["A liberação do mês 8 atende ao fim do mês 9?", "Não", "Sim"],
         "training": {
           "q": "Exemplo de treino. Compare a data de liberação e a data da conta.",
@@ -6683,10 +6659,10 @@
           "Marquei a B para conferir. Ela não tem apoio nos dados do exemplo.",
           "Tirei a B e marquei a C, que tem apoio nos dados. Agora é a sua vez, com o seu caso."
         ],
-        "ask": "O resgate atrasa um mês e cai no mesmo dia do vencimento. Dedé quer um mês de margem. O plano atende?",
+        "ask": "O resgate atrasa e cai no mesmo dia da mensalidade. Dedé quer um mês de margem. O plano ainda serve?",
         "proof": [
-          "Não. O dinheiro chega um mês depois da conta.",
-          "Não. Paga no limite, sem a margem que ele quer.",
+          "Não. Chega um mês depois.",
+          "Não. Chega sem margem.",
           "Sim. Ainda sobra um mês."
         ],
         "training": {
@@ -6698,7 +6674,7 @@
           ],
           "img": "clock"
         },
-        "cue": "Pagar no prazo e ter margem são condições diferentes. Até quando o dinheiro precisaria chegar?",
+        "cue": "Veja quantos meses ficam entre o dinheiro e a conta.",
         "speech": [
           "O dinheiro chega antes do vencimento.",
           "Sobra um mês de margem.",
@@ -6793,7 +6769,7 @@
         "ask": "Cada pacote traz 750 g por R$ 75 e o frete é R$ 20. Se a necessidade passar para 2.260 g, quanto custa o pedido?",
         "proof": ["R$ 245.", "R$ 340.", "R$ 320."],
         "evidence": "Com três pacotes você recebe 2.250 g e paga R$ 245.",
-        "cue": "Três pacotes têm 2.250 g. Bastam para 2.260 g? Refaça o total com um frete só.",
+        "cue": "Três pacotes têm 2.250 g. Veja se cobrem 2.260 g. Depois some um frete só.",
         "forecast": ["O novo pedido precisa de mais de três pacotes?", "Não", "Sim"],
         "training": {
           "q": "Exemplo de treino. Aumente os pacotes. O frete só entra uma vez por pedido.",
@@ -6828,7 +6804,7 @@
           "Marquei a B para conferir. Ela não tem apoio nos dados do exemplo.",
           "Tirei a B e marquei a C, que tem apoio nos dados. Agora é a sua vez, com o seu caso."
         ],
-        "ask": "Com perda de 5% em cada saco, qual o custo mínimo para entregar 2.600 g úteis?",
+        "ask": "Com perda de 5% em cada saco, qual é o menor custo para ter 2.600 g úteis?",
         "proof": ["R$ 94.", "R$ 72.", "R$ 112."],
         "training": {
           "q": "Exemplo de treino · Debinha recebe R$ 1.700 líquidos no fim do mês e guarda R$ 170.",
@@ -6839,7 +6815,7 @@
           ],
           "img": "market"
         },
-        "cue": "Com a perda, quantos gramas úteis cada saco entrega? Some saco a saco e lembre que o frete é um só.",
+        "cue": "Com a perda, cada saco rende 855 g. Veja quantos cobrem 2.600 g.",
         "speech": [
           "Três sacos entregam 2.700 g.",
           "O frete deve ser somado três vezes.",
@@ -6952,7 +6928,7 @@
         "ask": "Se o preço de partida fosse R$ 2.000 e o ganho os mesmos R$ 600, qual seria a taxa?",
         "proof": ["15%.", "30%.", "20%."],
         "evidence": "O retorno foi 20% sobre R$ 3.000.",
-        "cue": "Que parte de R$ 2.000 são R$ 600?",
+        "cue": "Divida os R$ 600 de ganho por R$ 2.000.",
         "forecast": ["Para ganhar R$ 600 sobre R$ 3.000, a alta deve passar de 15%?", "Sim", "Não"],
         "training": {
           "q": "Exemplo de treino. Mude o preço de compra e veja como a base afeta o retorno.",
@@ -6988,7 +6964,7 @@
           "Tirei a B e marquei a C, que tem apoio nos dados. Agora é a sua vez, com o seu caso."
         ],
         "ask": "Depois da queda, o preço sobe 20%. Qual é o resultado frente à compra?",
-        "proof": ["Recuperou tudo.", "Sobram R$ 2.", "Ainda faltam R$ 2."],
+        "proof": ["Recuperou tudo.", "Sobram R$ 2.", "Faltam R$ 2."],
         "training": {
           "q": "Exemplo de treino · Léo aplicou R$ 2.000 e, um ano depois, tem R$ 2.100 antes do imposto.",
           "items": [
@@ -6998,7 +6974,7 @@
           ],
           "img": "graph"
         },
-        "cue": "Sobre qual preço os 20% de alta são calculados? Compare o resultado com o preço de compra.",
+        "cue": "Calcule 20% de R$ 40 e some ao preço. Depois compare com R$ 50.",
         "speech": [
           "A perda é de R$ 10.",
           "Uma alta de 20% a partir de R$ 40 recupera tudo.",

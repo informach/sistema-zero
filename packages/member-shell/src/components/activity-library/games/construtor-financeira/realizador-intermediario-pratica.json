@@ -953,7 +953,7 @@
   ],
   [
     {
-      "q": "Num cenário fictício com meta Selic de 8% ao ano, qual é a referência adicional anual correspondente a 70% dessa meta, antes da mensalização e da TR? Responda em porcentagem ao ano, sem calcular a taxa mensal.",
+      "q": "Num cenário fictício com meta Selic de 8% ao ano, qual é a referência adicional anual correspondente a 70% dessa meta, antes de passar para o mês e de somar a TR? Responda em porcentagem ao ano, sem calcular a taxa mensal.",
       "a": 5.6,
       "opts": [],
       "why": "70% de 8% = 0,70 × 8% = 5,6% ao ano. Isso ainda não é a taxa mensal creditada: respeite o período e a composição com a TR.",
@@ -961,7 +961,7 @@
       "rubric": []
     },
     {
-      "q": "Num cenário fictício com meta Selic de 8% ao ano, qual é a referência adicional anual correspondente a 70% dessa meta, antes da mensalização e da TR? Responda em porcentagem ao ano, sem calcular a taxa mensal. Explique qual regra e qual período ou agrupamento sustentam sua resposta. Diga uma condição que precisaria ser conferida em outro caso.",
+      "q": "Num cenário fictício com meta Selic de 8% ao ano, qual é a referência adicional anual correspondente a 70% dessa meta, antes de passar para o mês e de somar a TR? Responda em porcentagem ao ano, sem calcular a taxa mensal. Explique qual regra e qual período ou agrupamento sustentam sua resposta. Diga uma condição que precisaria ser conferida em outro caso.",
       "a": "70% de 8% = 0,70 × 8% = 5,6% ao ano. Isso ainda não é a taxa mensal creditada: respeite o período e a composição com a TR.",
       "opts": [],
       "why": "70% de 8% = 0,70 × 8% = 5,6% ao ano. Isso ainda não é a taxa mensal creditada: respeite o período e a composição com a TR.",
@@ -974,7 +974,7 @@
   ],
   [
     {
-      "q": "Uma pessoa fictícia tem R$ 180.000 em CDB e R$ 90.000 em RDB elegíveis no mesmo conglomerado. Neste modelo, as demais condições estão atendidas e o teto global não foi usado. Qual parcela da soma está dentro do limite ordinário de R$ 250.000?",
+      "q": "Uma pessoa fictícia tem R$ 180.000 em CDB e R$ 90.000 em RDB elegíveis no mesmo grupo de bancos. Neste modelo, as demais condições estão atendidas e o teto global não foi usado. Qual parcela da soma está dentro do limite ordinário de R$ 250.000?",
       "a": 250000,
       "opts": [],
       "why": "Os créditos somam R$ 270.000. O teto ordinário informado limita a parcela coberta deste modelo a R$ 250.000; R$ 20.000 excedem esse teto. Não se trata de promessa de prazo de pagamento.",
@@ -982,7 +982,7 @@
       "rubric": []
     },
     {
-      "q": "Uma pessoa fictícia tem R$ 180.000 em CDB e R$ 90.000 em RDB elegíveis no mesmo conglomerado. Neste modelo, as demais condições estão atendidas e o teto global não foi usado. Qual parcela da soma está dentro do limite ordinário de R$ 250.000? Explique qual regra e qual período ou agrupamento sustentam sua resposta. Diga uma condição que precisaria ser conferida em outro caso.",
+      "q": "Uma pessoa fictícia tem R$ 180.000 em CDB e R$ 90.000 em RDB elegíveis no mesmo grupo de bancos. Neste modelo, as demais condições estão atendidas e o teto global não foi usado. Qual parcela da soma está dentro do limite ordinário de R$ 250.000? Explique qual regra e qual período ou agrupamento sustentam sua resposta. Diga uma condição que precisaria ser conferida em outro caso.",
       "a": "Os créditos somam R$ 270.000. O teto ordinário informado limita a parcela coberta deste modelo a R$ 250.000; R$ 20.000 excedem esse teto. Não se trata de promessa de prazo de pagamento.",
       "opts": [],
       "why": "Os créditos somam R$ 270.000. O teto ordinário informado limita a parcela coberta deste modelo a R$ 250.000; R$ 20.000 excedem esse teto. Não se trata de promessa de prazo de pagamento.",

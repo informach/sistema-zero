@@ -183,7 +183,7 @@ export function mountStudy({
         'Compare os ativos dos índices que os fundos acompanham.',
         'Além da venda, o investidor recebeu outros valores durante o período?',
         'Use 70% como fator decimal e mantenha a unidade anual.',
-        'Some os créditos elegíveis do mesmo conglomerado e compare com o teto informado.',
+        'Some os créditos elegíveis do mesmo grupo de bancos e compare com o teto informado.',
       ]
   const routesRI = [
     [

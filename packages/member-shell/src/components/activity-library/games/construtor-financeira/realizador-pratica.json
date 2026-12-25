@@ -218,7 +218,7 @@
       "Poder retirar o saldo e completar o período de remuneração são condições diferentes."
     ],
     [
-      "Uma pessoa quer entender o Tesouro Prefixado sem cupons. Quando vale a taxa bruta contratada na compra?",
+      "Uma pessoa quer entender o Tesouro Prefixado que paga tudo no fim. Quando vale a taxa bruta contratada na compra?",
       "Ao manter o título até o vencimento.",
       "Em qualquer venda antecipada.",
       "Apenas se o IPCA ficar estável.",
@@ -228,7 +228,7 @@
       "Qual título foi desenhado para gerar pagamentos mensais por cinco anos na fase de conversão, com foco em estudos?",
       "Tesouro Educa+.",
       "Tesouro RendA+.",
-      "Tesouro Prefixado sem cupons.",
+      "Tesouro Prefixado que paga tudo no fim.",
       "O Educa+ prevê 60 pagamentos. O RendA+ prevê 240."
     ],
     [
@@ -282,13 +282,13 @@
     ],
     [
       "Na regra nova da poupança, com meta Selic de exatamente 8,5% ao ano, qual é o adicional antes da TR?",
-      "70% da meta anual, mensalizada.",
+      "70% da meta anual, passados para o mês.",
       "0,5% ao mês.",
       "8,5% ao mês.",
       "O adicional fixo de 0,5% ao mês vale quando a meta supera 8,5% ao ano."
     ],
     [
-      "Uma pessoa tem R$ 180 mil e R$ 100 mil em créditos elegíveis no mesmo conglomerado. Com a margem global intacta, quanto cabe no teto ordinário do FGC?",
+      "Uma pessoa tem R$ 180 mil e R$ 100 mil em créditos elegíveis no mesmo grupo de bancos. Com a margem global intacta, quanto cabe no teto ordinário do FGC?",
       "R$ 250 mil.",
       "R$ 280 mil.",
       "R$ 180 mil.",

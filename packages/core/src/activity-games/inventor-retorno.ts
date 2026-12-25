@@ -3,10 +3,21 @@ import {
   type InventorConfig,
   type InventorPlay,
   type InventorSolution,
-  inventorGames,
-  inventorIntermediateGames,
   inventorScene,
 } from './inventor-financas'
+
+// Diz o que é o valor marcado como base do segundo ganho, sem dizer qual é a base certa.
+function enganoNaBase(visual: object, escolha: number) {
+  const { opts, gain, prev } = visual as Partial<Record<'gain' | 'prev', number>> & {
+    opts?: readonly number[]
+  }
+  const base = opts?.[escolha]
+  if (base === undefined) return 'Escolha uma base.'
+  if (base === gain) return 'Esse é só o ganho do primeiro mês. O resto do dinheiro também rende.'
+  return base === prev
+    ? 'Essa base já conta o ganho do primeiro mês. É assim nesse regime?'
+    : 'Essa base deixa de fora o ganho do primeiro mês. É assim nesse regime?'
+}
 
 // Somente o avaliador recebe a solução da revisão da tentativa. O retorno orienta o raciocínio
 // (o dado, a ordem, a direção do erro) e nunca diz a combinação aceita nem a base certa (revisão de
@@ -31,8 +42,15 @@ export function orientarInventor(c: InventorConfig, p: InventorPlay, s: Inventor
       const second = c.round === 2
       switch (c.game) {
         case 1: {
+          // Na 1ª rodada, x anda de três em três dólares e y, de dois em dois euros.
+          if (!second)
+            return x !== a
+              ? 'Primeiro monte os 12 dólares.'
+              : y < b
+                ? 'Em reais, os euros ainda valem menos que os dólares.'
+                : 'Em reais, os euros já valem mais que os dólares.'
           const amount = 5 * x + 10 * y,
-            goal = second ? 30 : 20
+            goal = 55
           return amount === goal
             ? 'O valor bateu. Agora confira a quantidade de notas.'
             : amount > goal
@@ -100,8 +118,8 @@ export function orientarInventor(c: InventorConfig, p: InventorPlay, s: Inventor
               : 'Falta dinheiro para a meta. Aumente o depósito sem estourar o mês.'
         case 42:
           return x < a
-            ? 'O prazo ainda não terminou. Avance mais um pouco.'
-            : 'O prazo já passou. Volte até o mês indicado.'
+            ? 'A diferença ainda é menor que o pedido. Avance um mês.'
+            : 'O pedido já tinha sido atingido antes. Volte um mês e confira.'
         case 44:
           return x !== a
             ? 'A tela conta ' +
@@ -141,11 +159,13 @@ export function orientarInventor(c: InventorConfig, p: InventorPlay, s: Inventor
       case 'weeks':
         return x < a
           ? 'Compare o saldo com a meta. Ainda falta dinheiro.'
-          : 'Volte uma semana. A meta já era possível?'
+          : scene.visual.unit === 'meses'
+            ? 'Volte um mês. A meta já era possível?'
+            : 'Volte uma semana. A meta já era possível?'
       case 'fraction':
-        return total(v) > 2
-          ? 'Você passou de 50%. Retire uma parte.'
-          : 'Compare a seleção com 50% da barra.'
+        return total(v) > total(target)
+          ? 'Você passou do pedido. Retire uma parte.'
+          : 'Ainda falta. Cada parte vale 25% da coleção.'
       case 'bill':
         return x > a
           ? 'Retire as parcelas que passaram do contrato.'
@@ -161,7 +181,7 @@ export function orientarInventor(c: InventorConfig, p: InventorPlay, s: Inventor
       case 'growth':
         return c.round === 2 && (y & (y - 1)) === 0
           ? 'Teste outra base antes de decidir.'
-          : (inventorIntermediateGames[c.game - 1]?.rounds[2]?.h ?? h)
+          : enganoNaBase(scene.visual, x)
       case 'discount':
         return !x
           ? 'Faça a primeira mudança.'
@@ -212,10 +232,10 @@ export function orientarInventor(c: InventorConfig, p: InventorPlay, s: Inventor
           ? 'Escolha exatamente duas afirmações. Toque de novo para retirar.'
           : 'Marque duas frases. Para retirar, toque de novo.'
     case 'inspect':
-      return x < 3
-        ? 'Abra os dois cartões para comparar as pistas.'
+      return x < 7
+        ? 'Ainda há pista fechada. Abra as três antes de responder.'
         : y < 0
-          ? 'Escolha um dos cartões.'
+          ? 'As três pistas estão abertas. Marque uma das respostas.'
           : h
     case 'ledger': {
       const k = v.findIndex((on, j) => on && !target[j])
@@ -228,10 +248,27 @@ export function orientarInventor(c: InventorConfig, p: InventorPlay, s: Inventor
             (i ? 'B' : 'A') +
             ((v[i] ?? 0) < (target[i] ?? 0) ? ' falta produto.' : ' dá para tirar um pacote.')
         : 'Compare os totais com a entrega e marque uma loja.'
-    case 'weeks':
+    case 'weeks': {
+      const {
+        a: meta = 0,
+        b: inicio = 0,
+        d: aporte = 0,
+        unit,
+      } = scene.visual as Partial<Record<'a' | 'b' | 'd', number>> & { unit?: string }
+      const passo = unit === 'meses' ? 'um mês.' : 'uma semana.'
       return x < a
-        ? 'Ainda falta R$ ' + (a - x) * (c.round === 1 ? 40 : 35) + '. Avance uma semana.'
-        : 'Você já podia pagar antes. Volte uma semana.'
+        ? 'Ainda falta ' +
+            Intl.NumberFormat('pt-BR', {
+              style: 'currency',
+              currency: 'BRL',
+              maximumFractionDigits: 0,
+            })
+              .format(meta - inicio - x * aporte)
+              .replace('\u00a0', ' ') +
+            '. Avance ' +
+            passo
+        : 'Dava para parar antes. Volte ' + passo
+    }
     case 'fraction':
       return total(v) < total(target)
         ? 'Ainda falta uma parte ou mais.'
@@ -247,7 +284,7 @@ export function orientarInventor(c: InventorConfig, p: InventorPlay, s: Inventor
     case 'growth':
       return c.round === 2 && (y & (y - 1)) === 0
         ? 'Teste outra base antes de decidir.'
-        : (inventorGames[c.game - 1]?.rounds[2]?.h ?? h)
+        : enganoNaBase(scene.visual, x)
     case 'bill':
       return x < a ? 'Ainda faltam parcelas no calendário.' : 'Há parcelas além do contrato.'
     case 'power':

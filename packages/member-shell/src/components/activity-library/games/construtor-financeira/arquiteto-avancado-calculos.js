@@ -308,7 +308,7 @@ export function calculateAdvanced(n, r, x, y, vision = false, opening = undefine
       const gross = capital * (1 + i / 100) ** t,
         net = feeNet(capital, i, t)
       return data(
-        x <= y ? 'Acesso a tempo' : 'Acesso atrasado',
+        !x || !y ? 'Marque os dois meses' : x <= y ? 'Acesso a tempo' : 'Acesso atrasado',
         'Líquido no mês ' + t + ' · ' + M(net),
         'Liberação',
         x,
@@ -362,13 +362,13 @@ export const experiments = {
     'R$ 50 recebidos menos o valor das notas entregues.',
   ],
   3: [
-    'Estojos necessários',
-    [0, 1],
-    0,
-    num,
+    'Preço do estojo avulso',
+    [10, 12, 15, 18, 20, 25],
+    4,
+    M,
     'Economia do conjunto',
-    (x) => M(90 + x * 20 - 105),
-    'Compare o conjunto de R$ 105 com uma mochila de R$ 90 e só os estojos necessários. Valor negativo indica gasto extra.',
+    (x) => M(90 + x - 105),
+    'Compare o conjunto de R$ 105 com a mochila de R$ 90 mais o estojo avulso. Valor negativo quer dizer que os separados custam menos.',
   ],
   4: [
     'Entrada extra',
@@ -434,13 +434,13 @@ export const experiments = {
     'A cada mês multiplique o saldo anterior por 1,10.',
   ],
   11: [
-    'Entrada hoje',
-    [0, 10, 20, 30, 40, 50],
-    0,
+    'Conta de amanhã',
+    [60, 80, 100, 130, 150],
+    3,
     M,
-    'Após pagamento e reserva',
-    (x) => M(300 + x - 200 - 130),
-    'Dos R$ 300 mais a entrada, retire a compra e a reserva.',
+    'Sobra pagando à vista',
+    (x) => M(300 - 200 - x),
+    'Dos R$ 300, retire a compra de R$ 200 e a conta de amanhã. Valor negativo quer dizer que falta dinheiro.',
   ],
   12: [
     'Inflação',
@@ -542,7 +542,7 @@ export const experiments = {
     'O fator mensal 1,005 se repete. Arredonde só no fim.',
   ],
   42: [
-    'Histórico na janela',
+    'Já pago em quatro anos',
     [500, 600, 700, 750, 800, 900, 950, 1000],
     5,
     mil,

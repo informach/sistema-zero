@@ -203,7 +203,7 @@
       "Ação",
       "Debênture simples",
       "Ivone participa do capital. Os dividendos dependem do lucro e da decisão da empresa.",
-      "Quem compra é credor: juros e valor investido nas datas da escritura, se a rede pagar.",
+      "Quem compra é credor: juros e valor investido nas datas do contrato, se a rede pagar.",
       "Data de pagamento",
       "Prazo da dívida",
       "Ações não têm data para devolver o dinheiro investido.",
@@ -403,10 +403,10 @@
     "h": "Acima de 8,5% ao ano a regra é outra. Em que faixa cai a meta nova?"
   },
   {
-    "ask": "Se o CDB e a LCI fossem do mesmo conglomerado, com a janela global livre, quanto ficaria coberto?",
+    "ask": "Se o CDB e a LCI fossem do mesmo grupo de bancos, com o limite global livre, quanto ficaria coberto?",
     "opts": ["R$ 285 mil.", "R$ 250 mil.", "R$ 210 mil."],
     "explain": "R$ 250 mil.",
-    "h": "Junte os créditos por conglomerado antes de aplicar o teto."
+    "h": "Junte os créditos por grupo de bancos antes de aplicar o teto."
   },
   {
     "ask": "Se o prazo virar nove meses, qual o menor aporte mensal igual, em centavos?",

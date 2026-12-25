@@ -557,8 +557,6 @@ export function mountAdultAdvanced({
       ? isBase || numTest[1][+$('trialRange').value] === goalsVA[n]
       : !!vd.querySelector('[data-source="1-1"].active')
     const already = valid && !!(isBase ? e.previousCase : e.savedCase)
-    control.disabled =
-      already || (!numTest && !vd.querySelector('.sourcesLab section:nth-child(2) button.active'))
     control.innerHTML = already ? 'Registrado ✓' : ico('BookOpen') + ' Registrar'
     box.classList.toggle('good', !!(!warning && e.verified))
     const status =

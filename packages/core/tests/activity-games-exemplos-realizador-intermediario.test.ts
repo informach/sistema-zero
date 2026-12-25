@@ -160,15 +160,13 @@ test('As dicas, as falas e o caderno não voltam a entregar a resposta', () => {
 })
 
 test('Os gabaritos seguem a regra da lição e da previsão', () => {
-  // A lição do acerto fecha o raciocínio com a conta inteira (24/12/2026). Onde a rodada ainda não foi
-  // reescrita, ela repete a dica; nas outras, nunca termina em pergunta.
+  // A lição do acerto fecha o raciocínio com a conta inteira e nunca traz pergunta (25/12/2026).
   for (const [g, game] of games.entries())
     for (const [r, m] of game.rounds.entries()) {
       const s = gabarito[g]?.rounds[r] as Answer
-      if (m.kind === 'pair' && s.lesson !== m.cue) expect(s.lesson).not.toContain('?')
+      expect(s.lesson).not.toContain('?')
       if (m.kind === 'review') {
         expect(s.lesson).toStartWith(`${m.proof?.[s.reason]} `)
-        if (s.lesson !== `${m.proof?.[s.reason]} ${m.cue}`) expect(s.lesson).not.toContain('?')
       }
       if (m.forecast && s.prediction) expect(m.forecast.slice(1)).toContain(s.prediction)
     }

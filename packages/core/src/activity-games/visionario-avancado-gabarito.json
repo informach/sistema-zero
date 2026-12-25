@@ -15,7 +15,7 @@
         "accepted": [[0, 3], [2, 2]],
         "reason": 0,
         "explanation": "Montagem conferida.",
-        "lesson": "Uma nota maior pode valer o mesmo que várias menores. O que conta é a soma.",
+        "lesson": "2 vezes R$ 100 dá R$ 200. Uma nota só vale o mesmo que as duas. O que conta são os reais, não a quantidade de notas.",
         "prediction": "Sim",
         "detail": "Três notas de R$ 200 somam R$ 600, o mesmo que seis de R$ 100."
       },
@@ -24,7 +24,7 @@
         "accepted": [[1, 1, 0]],
         "reason": 1,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "O valor cairia R$ 50. Separe quantas notas há de quanto dinheiro há.",
+        "lesson": "O valor cairia R$ 50. 9 vezes R$ 50 dá R$ 450. R$ 450 menos R$ 400 dá R$ 50 a menos na carteira.",
         "investigation": 4
       }
     ]
@@ -45,16 +45,16 @@
         "accepted": [[0, 1]],
         "reason": 2,
         "explanation": "Você diferenciou os dois casos.",
-        "lesson": "Quem decide a meta da Selic? E quem decide a taxa de um CDB?",
-        "prediction": "Banco",
-        "detail": "Subiu a taxa do CDB para atrair novos clientes. → Banco."
+        "lesson": "O Copom é o comitê do Banco Central que decide a meta da Selic. Cada banco só escolhe o que oferece aos clientes.",
+        "prediction": "Pode",
+        "detail": "Cada banco escolhe a taxa que oferece. A meta do país é outra decisão."
       },
       {
         "mechanic": "fin_visionario",
         "accepted": [[1, 0, 1]],
         "reason": 0,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "Uma nova decisão do Copom mudando a meta. Confira quem assina cada comunicado.",
+        "lesson": "Uma nova decisão do Copom. Só o Copom muda a meta. As outras informações mostram o que acontece num banco ou numa conta.",
         "investigation": 3
       }
     ]
@@ -75,7 +75,7 @@
         "accepted": [[4, 5]],
         "reason": 1,
         "explanation": "Montagem conferida.",
-        "lesson": "Separados custam R$ 550. Juntos custam R$ 525.",
+        "lesson": "R$ 450 mais R$ 100 dá R$ 550. R$ 560 menos R$ 550 dá R$ 10. O conjunto só compensa enquanto custa menos que a soma dos dois.",
         "prediction": "Sim",
         "detail": "Separados custam R$ 550. Juntos custam R$ 525."
       },
@@ -84,7 +84,7 @@
         "accepted": [[1, 0, 1]],
         "reason": 2,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "R$ 15. Compare com o custo de comprar só o que será usado.",
+        "lesson": "R$ 15. R$ 180 mais R$ 45 dá R$ 225. R$ 225 menos R$ 210 dá R$ 15. A economia existe porque os dois têm uso.",
         "investigation": 1
       }
     ]
@@ -105,7 +105,7 @@
         "accepted": [[4, 5]],
         "reason": 0,
         "explanation": "Montagem conferida.",
-        "lesson": "A compra de R$ 1.060 passa R$ 20 dos R$ 1.040 livres. Basta cortar esses R$ 20.",
+        "lesson": "R$ 1.060 menos R$ 106 dá R$ 954. R$ 1.040 menos R$ 954 dá R$ 86. Agora a compra cabe sem tocar no dinheiro reservado.",
         "prediction": "Negativo",
         "detail": "Sobram R$ 1.040 livres. Depois da compra de R$ 1.060, faltam R$ 20."
       },
@@ -114,7 +114,7 @@
         "accepted": [[0, 1, 1]],
         "reason": 1,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "R$ 5. O valor comprometido só pode ser usado uma vez.",
+        "lesson": "Sobram R$ 5. R$ 15 menos R$ 10 dá R$ 5. O extra cobre o que faltava, e ainda fica um pouco.",
         "investigation": 3
       }
     ]
@@ -135,7 +135,7 @@
         "accepted": [[3, 4]],
         "reason": 2,
         "explanation": "Montagem conferida.",
-        "lesson": "R$ 395 menos R$ 200 deixam R$ 195 disponíveis.",
+        "lesson": "R$ 395 menos R$ 200 dá R$ 195. Esse dinheiro pagaria uma calça que ninguém vai usar.",
         "prediction": "Não",
         "detail": "Cada peça do pacote sai por R$ 197,50, menos que R$ 200. Mesmo assim, o pacote tira R$ 395 do caixa."
       },
@@ -144,7 +144,7 @@
         "accepted": [[1, 1, 0]],
         "reason": 0,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "R$ 6. Mantenha a mesma necessidade ao comparar os totais.",
+        "lesson": "R$ 6. 2 vezes R$ 55 dá R$ 110. R$ 110 menos R$ 104 dá R$ 6. Agora as duas têm uso, então a economia existe.",
         "investigation": 1
       }
     ]
@@ -165,7 +165,7 @@
         "accepted": [[5, 5]],
         "reason": 1,
         "explanation": "Montagem conferida.",
-        "lesson": "Quatro aportes deixam R$ 1.200. O quinto leva a R$ 1.450, com R$ 100 de sobra.",
+        "lesson": "R$ 1.450 ainda não chega. R$ 1.450 mais R$ 250 dá R$ 1.700, e aí passa da meta.",
         "prediction": "Não",
         "detail": "Quatro aportes deixam R$ 1.200. O quinto leva a R$ 1.450, com R$ 100 de sobra."
       },
@@ -174,7 +174,7 @@
         "accepted": [[1, 1, 0]],
         "reason": 2,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "R$ 97,50. Desconte o valor que já está guardado.",
+        "lesson": "R$ 97,50. R$ 450 menos R$ 60 dá R$ 390. R$ 390 dividido por 4 dá R$ 97,50.",
         "investigation": 3
       }
     ]
@@ -195,7 +195,7 @@
         "accepted": [[2, 2]],
         "reason": 0,
         "explanation": "Montagem conferida.",
-        "lesson": "60 é metade de 120 e é um quarto de 240. O dobro do total pede metade da porcentagem.",
+        "lesson": "50% de 120 são 60. 25% de 240 são 60. Quando o total dobra, a porcentagem cai pela metade.",
         "prediction": "Não",
         "detail": "Metade de 120 são 60. Metade de 240 são 120."
       },
@@ -204,7 +204,7 @@
         "accepted": [[1, 0, 1]],
         "reason": 1,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "15%. Separe o tamanho da parte do tamanho do todo.",
+        "lesson": "15%. 45 dividido por 300 dá 0,15, ou seja, 15%. O total de B é o dobro, então a porcentagem é a metade.",
         "investigation": 2
       }
     ]
@@ -225,7 +225,7 @@
         "accepted": [[5, 5]],
         "reason": 2,
         "explanation": "Montagem conferida.",
-        "lesson": "A alta foi 20% de R$ 2.000. A queda foi 20% de R$ 2.400, uma base maior. Por isso faltam R$ 80.",
+        "lesson": "20% de R$ 2.000 são R$ 400. 20% de R$ 2.400 são R$ 480. A porcentagem é igual, mas o desconto partiu de um preço maior.",
         "prediction": "Não",
         "detail": "A queda de 20% incide sobre R$ 2.400 e tira R$ 480. A alta só somou R$ 400."
       },
@@ -234,7 +234,7 @@
         "accepted": [[0, 1, 1]],
         "reason": 0,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "R$ 440. Sobre qual preço o desconto é calculado?",
+        "lesson": "R$ 440. 20% de R$ 550 são R$ 110. R$ 550 menos R$ 110 dá R$ 440.",
         "investigation": 4
       }
     ]
@@ -255,7 +255,7 @@
         "accepted": [[6, 3]],
         "reason": 1,
         "explanation": "Montagem conferida.",
-        "lesson": "Em três meses, os juros somam 30% do capital. O saldo é 1,30 vez o capital. R$ 2.600 divididos por 1,30 dão R$ 2.000.",
+        "lesson": "R$ 2.600 dividido por 1,30 dá R$ 2.000. Nos juros simples, o saldo de três meses é o capital mais 30% dele.",
         "prediction": "Sim",
         "detail": "R$ 2.000 viram R$ 2.600 em três meses. O saldo final já inclui os juros."
       },
@@ -264,7 +264,7 @@
         "accepted": [[0, 1, 1]],
         "reason": 2,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "R$ 500. Nos juros simples, a base muda de um mês para o outro?",
+        "lesson": "R$ 500. R$ 480 mais R$ 20 dá R$ 500. Nos juros simples, a base continua nos R$ 400 do começo.",
         "investigation": 4
       }
     ]
@@ -285,7 +285,7 @@
         "accepted": [[6, 3]],
         "reason": 0,
         "explanation": "Montagem conferida.",
-        "lesson": "Cada mês multiplicou o saldo por 1,10. Dividir por 1,10 três vezes leva R$ 2.662 a R$ 2.000.",
+        "lesson": "R$ 2.662 dividido por 1,10 dá R$ 2.420. R$ 2.420 dividido por 1,10 dá R$ 2.200. Mais uma vez, e volta a R$ 2.000.",
         "prediction": "Sim",
         "detail": "R$ 2.000 viram R$ 2.662 em três meses. O saldo final já inclui os juros."
       },
@@ -294,7 +294,7 @@
         "accepted": [[1, 1, 0]],
         "reason": 1,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "R$ 2.205. Cada mês usa qual saldo como base?",
+        "lesson": "R$ 2.205. R$ 2.315,25 dividido por 1,05 dá R$ 2.205. No terceiro mês, os juros foram de R$ 110,25.",
         "investigation": 2
       }
     ]
@@ -315,7 +315,7 @@
         "accepted": [[3, 2]],
         "reason": 2,
         "explanation": "Montagem conferida.",
-        "lesson": "À vista, a compra custa R$ 100 a menos que em duas parcelas. Depois da conta de amanhã, sobram R$ 50.",
+        "lesson": "R$ 1.700 menos R$ 1.000 dá R$ 700. R$ 700 menos R$ 650 dá R$ 50. E à vista a compra custa R$ 100 a menos.",
         "prediction": "Sim",
         "detail": "Com R$ 650 reservados, sobram R$ 1.050. O preço à vista é R$ 1.000."
       },
@@ -324,7 +324,7 @@
         "accepted": [[1, 0, 1]],
         "reason": 0,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "R$ 50. Compare o caixa de amanhã com o total no fim do contrato.",
+        "lesson": "R$ 50. R$ 150 menos R$ 100 dá R$ 50. O dinheiro novo cobre o que faltava, e ainda fica um pouco.",
         "investigation": 4
       }
     ]
@@ -345,7 +345,7 @@
         "accepted": [[3, 4]],
         "reason": 1,
         "explanation": "Montagem conferida.",
-        "lesson": "R$ 6 divididos por R$ 106 dão 5,66%. A base é o preço novo da cesta.",
+        "lesson": "R$ 6 dividido por R$ 106 dá cerca de 0,0566, ou seja, 5,66%. A cesta que o dinheiro compra agora não custa mais R$ 100.",
         "prediction": "Não",
         "detail": "A diferença de 6 pontos compara com a cesta antiga, de R$ 100. A cesta agora custa R$ 106."
       },
@@ -354,7 +354,7 @@
         "accepted": [[1, 0, 1]],
         "reason": 2,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "O ganho real zeraria. Compare fatores no mesmo intervalo de tempo.",
+        "lesson": "Ficaria em zero. 1,09 dividido por 1,09 dá 1. O dinheiro compraria o mesmo que no começo.",
         "investigation": 4
       }
     ]
@@ -375,16 +375,16 @@
         "accepted": [[1, 0]],
         "reason": 0,
         "explanation": "Você diferenciou os dois casos.",
-        "lesson": "A meta é uma referência. O que mais entra no preço que um banco cobra de Dedé?",
-        "prediction": "Meta Selic",
-        "detail": "Ficou em 10,5% na reunião do Copom. → Meta Selic."
+        "lesson": "O banco parte da taxa do país e inclui o risco de não receber, os custos e o lucro. Por isso cada cliente pode ter uma taxa.",
+        "prediction": "Pode mudar",
+        "detail": "No caso, a Selic ficou em 10,5%, e a taxa do empréstimo subiu."
       },
       {
         "mechanic": "fin_visionario",
         "accepted": [[0, 1, 1]],
         "reason": 1,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "É preciso ver tarifas, impostos e outros encargos. Taxa de juros e custo total querem dizer a mesma coisa?",
+        "lesson": "Não. Falta somar as tarifas. O custo total junta juros, tarifas e impostos. Mesmo com a taxa menor, as outras cobranças continuam.",
         "investigation": 3
       }
     ]
@@ -405,7 +405,7 @@
         "accepted": [[4, 2]],
         "reason": 2,
         "explanation": "Montagem conferida.",
-        "lesson": "O preço subiu 20% e o volume caiu 10%. O fator combinado é 1,20 × 0,90. A receita cresceu 8%.",
+        "lesson": "90 vezes R$ 60 dá R$ 5.400. Antes, eram R$ 5.000. O preço subiu 20%, e as vendas caíram só 10%.",
         "prediction": "Sim",
         "detail": "O preço subiu 20% e o volume caiu 10%. O fator combinado é 1,20 × 0,90. A receita cresceu 8%."
       },
@@ -414,7 +414,7 @@
         "accepted": [[1, 1, 0]],
         "reason": 0,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "A receita voltaria a R$ 800. Aplique as mudanças de preço e de quantidade à receita do começo.",
+        "lesson": "R$ 800. 20% de R$ 1.000 são R$ 200. R$ 1.000 menos R$ 200 dá R$ 800.",
         "investigation": 1
       }
     ]
@@ -435,16 +435,16 @@
         "accepted": [[0, 1]],
         "reason": 1,
         "explanation": "Você diferenciou os dois casos.",
-        "lesson": "Um plano é para esta sexta e o outro, para daqui a quatro anos. O prazo muda o que serve em cada um.",
-        "prediction": "Curto prazo",
-        "detail": "A inscrição do vestibular vence nesta sexta. → Curto prazo."
+        "lesson": "Quatro anos é mais que um ano, então o dinheiro volta a tempo. Ainda falta comparar os riscos e os custos.",
+        "prediction": "Não",
+        "detail": "Um é para esta sexta. O outro, para daqui a quatro anos."
       },
       {
         "mechanic": "fin_visionario",
         "accepted": [[1, 1, 0]],
         "reason": 2,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "Reavaliar B, comparando riscos e valores líquidos. Veja a data do uso antes de olhar a taxa.",
+        "lesson": "Comparar B com A de novo. Em dois anos, B já liberou o dinheiro. Agora ele pode entrar na escolha, e falta olhar riscos, custos e impostos.",
         "investigation": 3
       }
     ]
@@ -465,16 +465,16 @@
         "accepted": [[1, 0]],
         "reason": 0,
         "explanation": "Você diferenciou os dois casos.",
-        "lesson": "De onde vem cada perda: de quem deve ou do preço do dia?",
-        "prediction": "Crédito",
-        "detail": "A empresa não pagou na data combinada. → Crédito."
+        "lesson": "Isso é risco de crédito, e o FGC cobre até o limite. Se o preço cai e a pessoa vende, a perda é de mercado e fica com ela.",
+        "prediction": "Pode",
+        "detail": "O preço também muda com os juros do mercado."
       },
       {
         "mechanic": "fin_visionario",
         "accepted": [[1, 0, 1]],
         "reason": 1,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "Crédito. Separe a dívida que venceu do preço do dia.",
+        "lesson": "Crédito. É o risco de quem deve não cumprir o combinado. A queda do preço, sozinha, era risco de mercado.",
         "investigation": 3
       }
     ]
@@ -495,16 +495,16 @@
         "accepted": [[0, 1]],
         "reason": 2,
         "explanation": "Você diferenciou os dois casos.",
-        "lesson": "A regra do contrato vale para quem espera. E para quem sai antes?",
-        "prediction": "Vencimento",
-        "detail": "O título chega ao último dia e é pago. → Vencimento."
+        "lesson": "O contrato garante o valor só no vencimento. Quem sai antes recebe o que o mercado paga naquele dia, que pode ser mais ou menos.",
+        "prediction": "Não",
+        "detail": "No vencimento vale o contrato. Antes dele, vale o preço do dia."
       },
       {
         "mechanic": "fin_visionario",
         "accepted": [[0, 1, 1]],
         "reason": 0,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "A venda agora dá ganho de R$ 120. Compare a oferta de hoje com o que foi pago.",
+        "lesson": "Ganho de R$ 120. R$ 2.120 menos R$ 2.000 dá R$ 120. A venda se compara com o que foi pago, não com o valor do vencimento.",
         "investigation": 3
       }
     ]
@@ -525,7 +525,7 @@
         "accepted": [[3, 4]],
         "reason": 1,
         "explanation": "Montagem conferida.",
-        "lesson": "Os 110% estão no contrato. O CDI do futuro ninguém sabe.",
+        "lesson": "110% de 8% são 8,8%. Esse ganho de R$ 176 só vale com CDI de 8%. A regra não muda, mas o CDI pode mudar.",
         "prediction": "Sim",
         "detail": "110% de 8% são 8,8%. É mais que 8%."
       },
@@ -534,7 +534,7 @@
         "accepted": [[0, 1, 1]],
         "reason": 2,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "10,4%. Os 104% valem sobre o capital ou sobre a taxa do CDI?",
+        "lesson": "10,4%. 1,04 vezes 10 dá 10,4. O contrato paga 104% do CDI, então a taxa muda junto com ele.",
         "investigation": 3
       }
     ]
@@ -555,16 +555,16 @@
         "accepted": [[1, 0]],
         "reason": 0,
         "explanation": "Você diferenciou os dois casos.",
-        "lesson": "Que dois dados mudam a regra: a data do depósito e o que mais?",
-        "prediction": "Depósito antigo",
-        "detail": "Valor depositado em 2011 e mantido na conta. → Depósito antigo."
+        "lesson": "Os depósitos até 03/05/2012 recebem 0,5% ao mês. Os novos recebem isso só com a Selic acima de 8,5% ao ano. Até 8,5%, recebem 70% da Selic. Nos dois, soma-se a TR.",
+        "prediction": "Não muda",
+        "detail": "A regra segue o dia em que o dinheiro entrou na poupança."
       },
       {
         "mechanic": "fin_visionario",
         "accepted": [[1, 1, 0]],
         "reason": 1,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "Os dois usam 0,5% ao mês, além da TR. Para depósitos novos, em que nível da meta a regra muda?",
+        "lesson": "Os dois recebem 0,5% ao mês. 10% passa de 8,5%, então o depósito novo também recebe 0,5% ao mês. O antigo já recebia. Nos dois, soma-se a TR.",
         "investigation": 3
       }
     ]
@@ -585,16 +585,16 @@
         "accepted": [[0, 1]],
         "reason": 2,
         "explanation": "Você diferenciou os dois casos.",
-        "lesson": "Cada título tem a sua ficha. O Tesouro Reserva libera o dinheiro todos os dias. Os outros seguem as próprias regras.",
-        "prediction": "Disponibilidade",
-        "detail": "Neste título, quem pede na terça à noite recebe na quarta. → Disponibilidade."
+        "lesson": "O Tesouro Reserva libera o dinheiro todos os dias. Os outros títulos podem ter outros horários e prazos, escritos na ficha de cada um.",
+        "prediction": "Não",
+        "detail": "A taxa mostra quanto rende. O dia está nas regras de resgate."
       },
       {
         "mechanic": "fin_visionario",
         "accepted": [[1, 0, 1]],
         "reason": 0,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "Cada título segue a regra da própria ficha. O horário do Tesouro Reserva não vale sozinho para os outros.",
+        "lesson": "Cada título segue a regra da própria ficha. O horário do Tesouro Reserva vale só para ele. Quem planeja um pagamento lê a ficha do título que tem.",
         "investigation": 3
       }
     ]
@@ -615,16 +615,16 @@
         "accepted": [[0, 1]],
         "reason": 1,
         "explanation": "Você diferenciou os dois casos.",
-        "lesson": "Quem emite cada um? Isso explica as siglas.",
-        "prediction": "RDC",
-        "detail": "A cooperativa emite um recibo de depósito. → RDC."
+        "lesson": "Cada um tem o seu devedor. O FGC cobre o CDB. O RDC tem a garantia do FGCoop, o fundo das cooperativas.",
+        "prediction": "Não serve",
+        "detail": "O depósito da cooperativa se chama RDC. O CDB é emitido por banco."
       },
       {
         "mechanic": "fin_visionario",
         "accepted": [[1, 0, 1]],
         "reason": 2,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "O canal de acesso. Ache a instituição que assumiu cada dívida.",
+        "lesson": "O canal de acesso. O aplicativo só mostra e movimenta os contratos. A cooperativa continua devendo o RDC, e o banco, o CDB.",
         "investigation": 3
       }
     ]
@@ -645,7 +645,7 @@
         "accepted": [[3, 3]],
         "reason": 0,
         "explanation": "Montagem conferida.",
-        "lesson": "São R$ 300 mil no mesmo grupo. O teto cobre R$ 250 mil e R$ 50 mil ficam fora.",
+        "lesson": "150 mais 150 dá 300. 300 menos 250 dá 50. No mesmo grupo, R$ 50 mil ficam sem a garantia.",
         "prediction": "Não",
         "detail": "Os dois saldos somam R$ 300 mil. No mesmo grupo, o teto continua em R$ 250 mil."
       },
@@ -654,7 +654,7 @@
         "accepted": [[0, 1, 1]],
         "reason": 1,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "R$ 230 mil. No mesmo grupo, os créditos do titular se somam antes do teto?",
+        "lesson": "R$ 230 mil. 200 mais 30 dá 230. São R$ 230 mil, menos que os R$ 250 mil, então nada fica de fora.",
         "investigation": 1
       }
     ]
@@ -675,7 +675,7 @@
         "accepted": [[2, 2]],
         "reason": 2,
         "explanation": "Montagem conferida.",
-        "lesson": "Sem a compra e a venda, o repasse não mostra se houve ganho ou perda.",
+        "lesson": "R$ 445 mais R$ 40 dá R$ 485. Na compra saíram R$ 500. Houve perda de R$ 15, e só o repasse não mostrava isso.",
         "prediction": "Sim",
         "detail": "R$ 445 mais R$ 40 dão R$ 485. A compra custou R$ 500."
       },
@@ -684,7 +684,7 @@
         "accepted": [[1, 1, 0]],
         "reason": 0,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "Perda de R$ 7. Some o que entra na venda e nos dividendos e desconte a compra.",
+        "lesson": "Perda de R$ 7. R$ 228 mais R$ 15 dá R$ 243. R$ 250 menos R$ 243 dá R$ 7 de perda.",
         "investigation": 1
       }
     ]
@@ -705,16 +705,16 @@
         "accepted": [[0, 1]],
         "reason": 1,
         "explanation": "Você diferenciou os dois casos.",
-        "lesson": "Os nomes se ligam ao tipo de ativo que cada fundo compra?",
-        "prediction": "FII",
-        "detail": "Fundo de lojas de shopping para aluguel. → FII."
+        "lesson": "Aluguéis e créditos ligados a imóveis são do setor imobiliário. O Fiagro investe nas cadeias do agronegócio.",
+        "prediction": "Não",
+        "detail": "O tipo vem do que o fundo compra."
       },
       {
         "mechanic": "fin_visionario",
         "accepted": [[1, 1, 0]],
         "reason": 2,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "Os riscos dos ativos que entraram e saíram. O nome do fundo basta para descrever a carteira?",
+        "lesson": "Os riscos da nova carteira. Uma dívida depende de quem deve. Uma terra depende do preço e do uso dela. O nome do fundo não conta isso.",
         "investigation": 3
       }
     ]
@@ -735,7 +735,7 @@
         "accepted": [[4, 3]],
         "reason": 0,
         "explanation": "Montagem conferida.",
-        "lesson": "O saldo compra cerca de 1,0566 cesta. O ganho real é 5,66%.",
+        "lesson": "1.120 dividido por 1.060 dá cerca de 1,0566. Passou de uma cesta em 0,0566, ou seja, 5,66%.",
         "prediction": "Não",
         "detail": "O saldo compra cerca de 1,0566 cesta. O ganho real é 5,66%."
       },
@@ -744,7 +744,7 @@
         "accepted": [[1, 0, 1]],
         "reason": 1,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "0%. Quantas cestas o saldo disponível compra?",
+        "lesson": "0%. R$ 832 dividido por R$ 832 dá 1. O saldo compra uma cesta, como no começo. A tarifa levou todo o ganho.",
         "investigation": 3
       }
     ]
@@ -765,7 +765,7 @@
         "accepted": [[4, 2]],
         "reason": 2,
         "explanation": "Montagem conferida.",
-        "lesson": "Com 10% ao mês, R$ 1.000 passam a R$ 1.100 no primeiro mês e a R$ 1.210 no segundo.",
+        "lesson": "20% de R$ 1.000 são R$ 200. 20% de R$ 1.200 são R$ 240. R$ 1.200 mais R$ 240 dá R$ 1.440. No segundo mês, a base já é maior.",
         "prediction": "Não",
         "detail": "R$ 1.000 de hoje chegam a R$ 1.210 em dois meses. Valem mais que R$ 1.000 pagos lá."
       },
@@ -774,7 +774,7 @@
         "accepted": [[0, 1, 1]],
         "reason": 0,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "R$ 540. Leve as duas propostas para a mesma data.",
+        "lesson": "R$ 540. 8% de R$ 500 são R$ 40. R$ 500 mais R$ 40 dá R$ 540. Na mesma data, dá para comparar os dois.",
         "investigation": 3
       }
     ]
@@ -795,16 +795,16 @@
         "accepted": [[0, 1]],
         "reason": 1,
         "explanation": "Você diferenciou os dois casos.",
-        "lesson": "Urgência e segredo combinam com uma oferta séria? O que nunca se entrega?",
-        "prediction": "Interromper",
-        "detail": "Chega por SMS um pedido do código de segurança. → Interromper."
+        "lesson": "O código abre a conta. O banco de verdade atende no aplicativo e na página oficial, e não pede o código por mensagem.",
+        "prediction": "Não serve",
+        "detail": "Esse número pode ser do golpista. O contato certo está na página oficial do banco."
       },
       {
         "mechanic": "fin_visionario",
         "accepted": [[0, 1, 1]],
         "reason": 2,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "Parar e consultar o banco por um canal independente. Logotipos e dados pessoais podem ser copiados?",
+        "lesson": "Falar com o banco por outro canal. Nome, CPF e logotipo podem ser copiados ou vazar. Eles não provam quem mandou a mensagem.",
         "investigation": 3
       }
     ]
@@ -818,23 +818,23 @@
         "accepted": [[0, 1, 2]],
         "reason": -1,
         "explanation": "As três pistas têm explicação.",
-        "lesson": "Repetir · Mesmo procedimento. Transferir · Usar em outro caso. Conferir · Testar o resultado."
+        "lesson": "Repetir · Mesmo procedimento. Outro caso · Mesma ideia, outros números. Conferir · Testar o resultado."
       },
       {
         "mechanic": "fin_visionario",
         "accepted": [[1, 0]],
         "reason": 0,
         "explanation": "Você diferenciou os dois casos.",
-        "lesson": "O que mostra mais: acertar de novo o mesmo caso ou usar a ideia em outro?",
-        "prediction": "Repetir",
-        "detail": "Decorou a questão de juros e repete a conta com os mesmos valores. → Repetir."
+        "lesson": "Num caso novo, os números não estão decorados. É preciso saber por que aquela conta serve.",
+        "prediction": "Nem sempre",
+        "detail": "Repetir pode ser só memória. O caso novo mostra se a ideia ficou."
       },
       {
         "mechanic": "fin_visionario",
         "accepted": [[1, 1, 0]],
         "reason": 1,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "Achar o preço original depois de um desconto de 15% e explicar a base. Que mudança obrigaria Dedé a escolher o procedimento, em vez de repetir?",
+        "lesson": "R$ 400,00. R$ 340 dividido por 0,85 dá R$ 400. A ideia é a mesma do exemplo, mas a conta muda. Repetir a de antes não resolvia.",
         "investigation": 3
       }
     ]
@@ -855,16 +855,16 @@
         "accepted": [[0, 1]],
         "reason": 2,
         "explanation": "Você diferenciou os dois casos.",
-        "lesson": "Quem fiscaliza vende produtos? Pense no papel de cada participante.",
-        "prediction": "Supervisão",
-        "detail": "A CVM investiga uma corretora. → Supervisão."
+        "lesson": "O Banco Central cuida dos bancos e das financeiras. A CVM cuida do mercado de ações e de fundos. Nenhum dos dois vende aplicação.",
+        "prediction": "Pode",
+        "detail": "O fiscal confere as regras. Escolher o produto continua sendo do cliente."
       },
       {
         "mechanic": "fin_visionario",
         "accepted": [[1, 0, 1]],
         "reason": 0,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "Dedé, depois de investigar o alerta e as condições. Qual é a função de cada participante?",
+        "lesson": "Dedé, depois de se informar. O alerta é um aviso para investigar. Quem conhece a meta e o prazo é Dedé.",
         "investigation": 3
       }
     ]
@@ -885,7 +885,7 @@
         "accepted": [[3, 4]],
         "reason": 1,
         "explanation": "Montagem conferida.",
-        "lesson": "Com CDI de 8%, o modelo resulta em 8,8% sobre o capital.",
+        "lesson": "110% de 8% são 8,8%. Com essa taxa, R$ 2.000 rendem R$ 176, e não R$ 2.200.",
         "prediction": "Sim",
         "detail": "Com CDI de 8%, o modelo resulta em 8,8% sobre o capital."
       },
@@ -894,7 +894,7 @@
         "accepted": [[1, 0, 1]],
         "reason": 2,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "R$ 168. Primeiro transforme a referência em taxa. Depois aplique a taxa ao capital.",
+        "lesson": "R$ 168. 105% de 8% são 8,4%. 8,4% de R$ 2.000 são R$ 168. Primeiro vem a taxa do contrato. Depois, o dinheiro.",
         "investigation": 2
       }
     ]
@@ -915,7 +915,7 @@
         "accepted": [[5, 6]],
         "reason": 0,
         "explanation": "Montagem conferida.",
-        "lesson": "O saldo subiu R$ 500 e o depósito foi de R$ 500. O rendimento foi zero.",
+        "lesson": "R$ 500 menos R$ 500 dá 0. O aumento veio todo do depósito, e a conta não rendeu nada.",
         "prediction": "Sim",
         "detail": "O saldo subiu R$ 500 só por causa do depósito."
       },
@@ -924,8 +924,8 @@
         "accepted": [[0, 1, 1]],
         "reason": 1,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "R$ 0. Que parte da alta veio de fora?",
-        "investigation": 5
+        "lesson": "R$ 60. R$ 180 menos R$ 120 dá R$ 60. Com menos dinheiro novo, uma parte maior da alta seria rendimento.",
+        "investigation": 2
       }
     ]
   },
@@ -945,16 +945,16 @@
         "accepted": [[0, 1]],
         "reason": 2,
         "explanation": "Você diferenciou os dois casos.",
-        "lesson": "O nome descreve a regra até o vencimento. E o preço de quem vende antes?",
-        "prediction": "Regra contratada",
-        "detail": "A ficha diz IPCA mais 6% ao ano. → Regra contratada."
+        "lesson": "A inflação soma no valor do título, mas a cotação também muda com os juros do mercado. Em alguns dias, ela fica abaixo da compra.",
+        "prediction": "Não",
+        "detail": "A regra é IPCA mais uma taxa. O preço de hoje é o da recompra, de R$ 1.940."
       },
       {
         "mechanic": "fin_visionario",
         "accepted": [[1, 1, 0]],
         "reason": 0,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "Vender hoje passa a dar resultado bruto positivo. Separe a cotação do dia da regra do contrato.",
+        "lesson": "Ganho de R$ 60. R$ 2.060 menos R$ 2.000 dá R$ 60, antes de imposto e custos. Amanhã a cotação pode mudar de novo.",
         "investigation": 3
       }
     ]
@@ -975,16 +975,16 @@
         "accepted": [[0, 1]],
         "reason": 1,
         "explanation": "Você diferenciou os dois casos.",
-        "lesson": "R$ 260 devolvem o dinheiro aplicado. Só R$ 40 são ganho.",
-        "prediction": "Amortização",
-        "detail": "R$ 260 da parcela reduzem o capital aplicado. → Amortização."
+        "lesson": "R$ 300 menos R$ 260 dá R$ 40. Só essa parte é ganho. O resto já era de quem aplicou.",
+        "prediction": "Não",
+        "detail": "Cada parcela devolve uma parte do capital. O que fica aplicado diminui."
       },
       {
         "mechanic": "fin_visionario",
         "accepted": [[1, 1, 0]],
         "reason": 2,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "R$ 32. Separe o capital devolvido do restante da parcela.",
+        "lesson": "R$ 32. R$ 300 menos R$ 268 dá R$ 32. A cada mês sobra menos capital aplicado, então ele rende menos.",
         "investigation": 3
       }
     ]
@@ -1005,16 +1005,16 @@
         "accepted": [[1, 0]],
         "reason": 0,
         "explanation": "Você diferenciou os dois casos.",
-        "lesson": "A taxa diz quanto rende. Horário de resgate e custos ficam em outras partes da ficha.",
-        "prediction": "Rentabilidade",
-        "detail": "A proposta mostra o indexador da aplicação. → Rentabilidade."
+        "lesson": "A taxa diz quanto rende. Horário, custos e prazo estão em outras partes da ficha.",
+        "prediction": "Nem sempre",
+        "detail": "Rendimento e data de resgate são informações separadas."
       },
       {
         "mechanic": "fin_visionario",
         "accepted": [[1, 0, 1]],
         "reason": 1,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "No domingo, antes da 0h. O resgate funciona todos os dias, mas para da 0h à 1h.",
+        "lesson": "No domingo, antes da 0h. O resgate funciona todos os dias, até no domingo. Da 0h à 1h, nenhum pedido é aceito. À 1h, a inscrição já fechou.",
         "investigation": 3
       }
     ]
@@ -1035,16 +1035,16 @@
         "accepted": [[0, 1]],
         "reason": 2,
         "explanation": "Você diferenciou os dois casos.",
-        "lesson": "O nome do setor diz quem paga, quando e quanto?",
-        "prediction": "LCI",
-        "detail": "A letra está ligada a financiamentos de imóveis. → LCI."
+        "lesson": "A LCI ajuda a financiar imóveis, e a LCA, o agronegócio. O prazo e a instituição que paga estão no documento de cada título.",
+        "prediction": "Não vira",
+        "detail": "Quem compra empresta dinheiro ao banco. O banco usa esse dinheiro no crédito imobiliário."
       },
       {
         "mechanic": "fin_visionario",
         "accepted": [[0, 1, 1]],
         "reason": 0,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "As duas cabem no prazo. Compare emissor, custos e riscos. Quantos dias faltam até o uso do dinheiro?",
+        "lesson": "As duas. 190 e 360 dias vêm antes de 400. Com o prazo resolvido, falta comparar quem paga, os custos e os riscos.",
         "investigation": 3
       }
     ]
@@ -1065,16 +1065,16 @@
         "accepted": [[0, 1]],
         "reason": 1,
         "explanation": "Você diferenciou os dois casos.",
-        "lesson": "Cada tipo de instituição tem o seu fundo garantidor?",
-        "prediction": "FGC",
-        "detail": "Um CDB elegível no banco digital de Igor. → FGC."
+        "lesson": "O FGC cobre depósitos em bancos associados. O FGCoop cobre depósitos em cooperativas associadas. Cada um tem as próprias regras.",
+        "prediction": "Não",
+        "detail": "A cooperativa associada tem outro fundo, o FGCoop."
       },
       {
         "mechanic": "fin_visionario",
         "accepted": [[0, 1, 1]],
         "reason": 2,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "A cota não tem a garantia desses depósitos. Primeiro veja se o produto é elegível. Depois, quem cuida de cada instituição.",
+        "lesson": "Ela deixa de existir. A cota é uma parte da carteira do fundo, não um depósito. Se os ativos perdem valor, a perda é de quem tem a cota.",
         "investigation": 3
       }
     ]
@@ -1095,7 +1095,7 @@
         "accepted": [[3, 3]],
         "reason": 0,
         "explanation": "Montagem conferida.",
-        "lesson": "R$ 300 mil menos R$ 250 mil dão R$ 50 mil acima do teto.",
+        "lesson": "150 mais 150 dá 300. O teto de um grupo é R$ 250 mil, então R$ 50 mil ficariam sem garantia.",
         "prediction": "Sim",
         "detail": "São R$ 150 mil em cada grupo. Cada um cabe no teto de R$ 250 mil."
       },
@@ -1104,7 +1104,7 @@
         "accepted": [[1, 1, 0]],
         "reason": 1,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "R$ 300 mil. De qual conglomerado é cada banco?",
+        "lesson": "R$ 300 mil. 150 mais 150 dá 300. Cada grupo tem o próprio teto, e cada saldo fica abaixo dele.",
         "investigation": 1
       }
     ]
@@ -1125,16 +1125,16 @@
         "accepted": [[0, 1]],
         "reason": 2,
         "explanation": "Você diferenciou os dois casos.",
-        "lesson": "O que já aconteceu garante o que ainda vai acontecer?",
-        "prediction": "Histórico",
-        "detail": "O comprovante mostra o rendimento que caiu ontem. → Histórico."
+        "lesson": "O pagamento depende do que o fundo recebe em cada mês. Um aluguel atrasado ou um imóvel vazio já muda o valor.",
+        "prediction": "Não vale",
+        "detail": "Só o recibo mostra o que já caiu na conta."
       },
       {
         "mechanic": "fin_visionario",
         "accepted": [[1, 0, 1]],
         "reason": 0,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "Como projeção, que pode mudar. Separe a data dos comprovantes da data da projeção.",
+        "lesson": "Como previsão. R$ 0,95 é o que se espera. Em setembro o fundo pagou R$ 0,80, e o próximo valor ainda pode ser outro.",
         "investigation": 3
       }
     ]
@@ -1155,16 +1155,16 @@
         "accepted": [[0, 1]],
         "reason": 1,
         "explanation": "Você diferenciou os dois casos.",
-        "lesson": "O que está por trás do certificado? É ali que o risco começa.",
-        "prediction": "Certificado",
-        "detail": "Dedé comprou o recibo na bolsa daqui, em reais. → Certificado."
+        "lesson": "O recibo segue a empresa que ele representa. O preço em reais também muda com o dólar.",
+        "prediction": "Pode",
+        "detail": "O preço do recibo segue a empresa que ele representa."
       },
       {
         "mechanic": "fin_visionario",
         "accepted": [[1, 0, 1]],
         "reason": 2,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "O efeito sobre o ativo que dá lastro àquele BDR. Ache a ligação entre cada certificado e o ativo que ele representa.",
+        "lesson": "O efeito no BDR dessa empresa. Cada BDR segue a empresa que ele representa. A outra é de outro setor e pode nem sentir.",
         "investigation": 3
       }
     ]
@@ -1185,16 +1185,16 @@
         "accepted": [[1, 0]],
         "reason": 0,
         "explanation": "Você diferenciou os dois casos.",
-        "lesson": "O retorno de quem é sócio vem de onde? E o que nele é garantido?",
-        "prediction": "Resultado",
-        "detail": "A empresa vendeu menos e ganhou menos no trimestre. → Resultado."
+        "lesson": "O repasse sai do lucro e precisa ser aprovado. Se o lucro cai, ou se a empresa guarda o dinheiro, o valor muda.",
+        "prediction": "Não precisa",
+        "detail": "Uma parte pode ficar na empresa. O repasse precisa ser aprovado."
       },
       {
         "mechanic": "fin_visionario",
         "accepted": [[0, 1, 1]],
         "reason": 1,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "R$ 20 neste repasse. Um repasse aprovado vale por ação. O que muda com o número de ações?",
+        "lesson": "R$ 20,00. 40 vezes R$ 0,50 dá R$ 20. O próximo repasse pode ser outro, ou pode não haver nenhum.",
         "investigation": 3
       }
     ]
@@ -1215,7 +1215,7 @@
         "accepted": [[4, 12]],
         "reason": 2,
         "explanation": "Montagem conferida.",
-        "lesson": "0,5% ao mês dá cerca de 6,17% em doze meses, antes da TR. Só então dá para comparar com 5,6% ao ano.",
+        "lesson": "1,004 multiplicado doze vezes dá cerca de 1,0491, ou 4,91% no ano. Só no mesmo prazo dá para comparar as duas.",
         "prediction": "Sim",
         "detail": "0,5% ao mês, juntando os doze meses, dá 6,17%. É mais que 5,6%."
       },
@@ -1224,7 +1224,7 @@
         "accepted": [[1, 1, 0]],
         "reason": 0,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "10,03%. Leve a taxa mensal para o ano, mês a mês, antes de comparar.",
+        "lesson": "10,03%. 1,008 multiplicado doze vezes dá cerca de 1,1003. Cada mês calcula os juros sobre um valor que já cresceu.",
         "investigation": 12
       }
     ]
@@ -1238,14 +1238,14 @@
         "accepted": [[5, 5]],
         "reason": -1,
         "explanation": "Montagem conferida.",
-        "lesson": "Depois de R$ 900 mil, ainda cabem R$ 100 mil nessa janela."
+        "lesson": "Depois de R$ 900 mil, ainda cabem R$ 100 mil nesses quatro anos."
       },
       {
         "mechanic": "fin_visionario",
         "accepted": [[2, 5]],
         "reason": 1,
         "explanation": "Montagem conferida.",
-        "lesson": "O crédito é de R$ 250 mil, igual ao teto do grupo. Ninguém recebe mais do que tinha a receber.",
+        "lesson": "1.000 menos 700 dá 300. Cabem R$ 300 mil, mas só há R$ 250 mil a receber, que é também o teto do grupo.",
         "prediction": "Sim",
         "detail": "Restam R$ 300 mil na margem global. O crédito de R$ 250 mil cabe nela."
       },
@@ -1254,8 +1254,8 @@
         "accepted": [[1, 1, 0]],
         "reason": 2,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "R$ 250 mil. Confira os dois limites ao mesmo tempo: o ordinário e o que sobra do global.",
-        "investigation": 2
+        "lesson": "R$ 220 mil. 1.000 menos 780 dá 220. O espaço que resta é menor que o crédito, então ele é o limite que vale.",
+        "investigation": 4
       }
     ]
   },
@@ -1316,7 +1316,7 @@
         ],
         "reason": 0,
         "explanation": "Montagem conferida.",
-        "lesson": "Faltam R$ 3.200. Em dez meses, são R$ 320 por mês. Com o lazer igual, todo o resto fica livre.",
+        "lesson": "R$ 3.600 menos R$ 800 dá R$ 2.800. R$ 2.800 dividido por 10 dá R$ 280. Com mais dinheiro guardado, sobra mais no mês.",
         "prediction": "Não",
         "detail": "R$ 250 por mês somam R$ 2.500. Com os R$ 400 guardados, chega só a R$ 2.900."
       },
@@ -1325,7 +1325,7 @@
         "accepted": [[1, 0, 1]],
         "reason": 1,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "R$ 240. Quanto falta? Em quantos meses?",
+        "lesson": "R$ 240. R$ 2.400 dividido por 10 dá R$ 240. Com menos meses, cada aporte precisa ser maior.",
         "investigation": 3
       }
     ]
@@ -1346,7 +1346,7 @@
         "accepted": [[3, 9]],
         "reason": 2,
         "explanation": "Montagem conferida.",
-        "lesson": "No regime composto, os juros de cada mês entram na base do mês seguinte. Em nove meses, isso soma R$ 25,17 a mais.",
+        "lesson": "Nos juros compostos, os juros de um mês entram na base do mês seguinte. Em nove meses, isso soma R$ 25,17 a mais.",
         "prediction": "Não",
         "detail": "No primeiro mês, os dois regimes calculam sobre os mesmos R$ 3.000."
       },
@@ -1355,7 +1355,7 @@
         "accepted": [[0, 1, 1]],
         "reason": 0,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "No fim do segundo mês. Depois do primeiro crédito de juros, as bases dos dois regimes continuam iguais?",
+        "lesson": "No fim do segundo mês. No primeiro mês, os juros são R$ 40 nas duas contas. Depois, só os compostos rendem também sobre esse valor.",
         "investigation": 2
       }
     ]
@@ -1376,7 +1376,7 @@
         "accepted": [[4, 4]],
         "reason": 1,
         "explanation": "Montagem conferida.",
-        "lesson": "40% de 15% dão +6 pontos. 60% de −10% dão −6 pontos. A soma é zero.",
+        "lesson": "0,40 vezes 20 dá 8. 8 menos 6 dá 2. Agora os alimentos puxam mais do que o transporte segura.",
         "prediction": "Sim",
         "detail": "Os alimentos puxam 6 pontos para cima e o transporte, 6 para baixo."
       },
@@ -1385,7 +1385,7 @@
         "accepted": [[0, 1, 1]],
         "reason": 2,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "Alta de 12,5%. Quanto cada grupo pesa na cesta? Isso muda o efeito da variação.",
+        "lesson": "Alta de 12,5%. 0,70 vezes 20 dá 14. 0,30 vezes 5 dá 1,5. 14 menos 1,5 dá 12,5. As variações são as mesmas. Só o peso mudou.",
         "investigation": 6
       }
     ]
@@ -1406,7 +1406,7 @@
         "accepted": [[8, 9]],
         "reason": 0,
         "explanation": "Montagem conferida.",
-        "lesson": "R$ 3.334,14 passam de R$ 3.200 e o dinheiro sai no mês 8. A conta não mostra o risco de quem emitiu nem as condições reais de resgate.",
+        "lesson": "A conta supõe que a instituição vai pagar. Antes de aplicar, é preciso ver quem emitiu e se há garantia.",
         "prediction": "Sim",
         "detail": "O líquido de R$ 3.334,14 passa dos R$ 3.200, e a liberação no mês 8 vem antes do mês 9."
       },
@@ -1415,7 +1415,7 @@
         "accepted": [[1, 1, 0]],
         "reason": 1,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "O dinheiro chega tarde. O dinheiro vai estar livre no dia em que Debinha precisa dele?",
+        "lesson": "O dinheiro chegaria tarde. O valor cobre a meta, mas só sai dois meses depois. Ter o dinheiro não basta se ele está preso.",
         "investigation": 4
       }
     ]
@@ -1436,7 +1436,7 @@
         "accepted": [[4, 3]],
         "reason": 2,
         "explanation": "Montagem conferida.",
-        "lesson": "Quatro pacotes de A e o frete dão R$ 320. Três de B e o frete dão R$ 280. B custa R$ 40 a menos.",
+        "lesson": "R$ 320 menos R$ 20 dá R$ 300. R$ 300 menos R$ 280 dá R$ 20. B precisa de menos pacotes.",
         "prediction": "Não",
         "detail": "Com os fretes, A custa R$ 320 e B, R$ 280."
       },
@@ -1445,7 +1445,7 @@
         "accepted": [[1, 0, 1]],
         "reason": 0,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "A, por R$ 2. Compare os pedidos completos, com um frete por oferta.",
+        "lesson": "A, por R$ 2. R$ 72 mais R$ 16 dá R$ 88. R$ 88 menos R$ 86 dá R$ 2. Só o frete mudou, e a escolha mudou junto.",
         "investigation": 5
       }
     ]
@@ -1466,7 +1466,7 @@
         "accepted": [[4, 2]],
         "reason": 1,
         "explanation": "Montagem conferida.",
-        "lesson": "Multiplique 1,15 por 0,90. O resultado é 1,035.",
+        "lesson": "0,90 vezes 1,15 dá 1,035, e 1,15 vezes 0,90 dá 1,035. Nas duas ordens, o saldo termina em R$ 3.105.",
         "prediction": "Não",
         "detail": "Multiplique 1,15 por 0,90. O resultado é 1,035."
       },
@@ -1475,7 +1475,7 @@
         "accepted": [[1, 0, 1]],
         "reason": 2,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "−4%. Sobre qual saldo a queda é calculada?",
+        "lesson": "−4%. 1,20 vezes 0,80 dá 0,96. 20% da alta e 20% da queda partem de valores diferentes, então não se anulam.",
         "investigation": 4
       }
     ]

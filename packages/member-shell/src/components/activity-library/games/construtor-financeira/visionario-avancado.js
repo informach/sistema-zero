@@ -1368,11 +1368,16 @@ export function mountAdvanced({
           section.querySelector('p').textContent = i ? clue() : info[3 + idx[0]]
         }
         reg.innerHTML = ico('BookOpen') + ' Registrar'
-        reg.disabled = idx[1] === -1
         guideVA()
       }
       view()
-      reg.onclick = () =>
+      reg.onclick = () => {
+        if (idx[1] === -1) {
+          const falta = 'Falta escolher a fonte que confere a mudança.'
+          if (adult) adult.drawStepsRA(taskVA, falta)
+          else $('testNotice').textContent = falta
+          return
+        }
         retain(
           labels[0][idx[0]] +
             ' · ' +
@@ -1384,6 +1389,7 @@ export function mountAdvanced({
           idx[0] * 2 + idx[1],
           idx[0] === 0 ? 'Consulte a nova condição para verificar o que mudou.' : sources[2],
         )
+      }
       d.querySelector('[data-do=readFile]').onclick = () =>
         speak([
           info[0],

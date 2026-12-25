@@ -1,5 +1,5 @@
 import { arquitetoCollection, arquitetoScene } from './arquiteto-financas'
-import { orientarArquiteto } from './arquiteto-retorno'
+import { enganoDaResposta, orientarArquiteto } from './arquiteto-retorno'
 import { evaluateFaiscaAvancado } from './avancado-evaluate'
 import { cenaDecisao } from './cenas-decisoes'
 import {
@@ -13,6 +13,7 @@ import {
   orientarIntermediario,
   orientarNovaTentativa,
 } from './construtor-retorno'
+import { enganoDaDecisao } from './decisoes-enganos'
 import { evaluateFaiscaFinancas } from './financas-evaluate'
 import {
   type FaiscaCell,
@@ -59,6 +60,7 @@ import {
   faiscaWeekDayName,
 } from './speech'
 import { VILA_AVANCADO, vilaBoard, vilaMatch, vilaScene } from './vila'
+import { vilaEngano } from './vila-enganos'
 
 /**
  * Conferência dos jogos da Faísca, só no servidor e sobre a revisão fixada. A devolutiva é curta,
@@ -150,13 +152,7 @@ export function evaluateFaiscaGame(
     }
     if (scene.proof) {
       if (!play.proving || play.reason < 0)
-        return notYet(
-          scene.evidence
-            ? 'Use o resultado do teste para decidir.'
-            : 'Agora, teste sua conclusão com uma mudança.',
-          summary,
-          ['justificar'],
-        )
+        return notYet(FALTA_A_SEGUNDA, summary, ['justificar', PARTE_CERTA])
       if (
         config.mechanic === 'fin_visionario' &&
         config.tier === 'avancado' &&
@@ -168,6 +164,7 @@ export function evaluateFaiscaGame(
       )
         return notYet('Investigue a mudança e registre um teste antes de concluir.', summary, [
           'justificativa',
+          PARTE_CERTA,
         ])
       if (
         config.mechanic === 'fin_realizador' &&
@@ -179,12 +176,14 @@ export function evaluateFaiscaGame(
       )
         return notYet('Confira o teste ou a fonte e registre a evidência no caderno.', summary, [
           'justificativa',
+          PARTE_CERTA,
         ])
+      // Só o engano da resposta escolhida. A dica e a explicação vêm depois (25/12/2026).
       if (play.reason !== solution.reason)
         return notYet(
-          scene.cue ||
-            'Confira de novo. ' +
-              (arquitetoCollection(config)[config.game - 1]?.words[3] ?? scene.h),
+          enganoDaResposta(config, play.reason) ||
+            AINDA_NAO +
+              (scene.cue || (arquitetoCollection(config)[config.game - 1]?.words[3] ?? scene.h)),
           summary,
           ['justificativa'],
         )
@@ -222,16 +221,17 @@ export function evaluateFaiscaGame(
               : kind === 'link'
                 ? ['bilhete-' + play.values.findIndex(differs)]
                 : kind === 'inspect'
-                  ? [0, 1]
+                  ? [0, 1, 2]
                       .filter((i) => !((play.values[0] ?? 0) & (1 << i)))
-                      .map((i) => 'quadro-' + i)
+                      .map((i) => 'pista-' + i)
                   : []
       return notYet(orientarInventor(config, play, solution), summary, marks)
     }
     const scene = inventorScene(config)
     const turn = 'evidence' in scene && scene.evidence
     if (scene.proof) {
-      if (!play.proving || play.reason < 0) return notYet(FALTA_A_SEGUNDA, summary, ['justificar'])
+      if (!play.proving || play.reason < 0)
+        return notYet(FALTA_A_SEGUNDA, summary, ['justificar', PARTE_CERTA])
       if (play.reason !== solution.reason)
         return notYet(
           AINDA_NAO +
@@ -267,19 +267,21 @@ export function evaluateFaiscaGame(
       .filter(Boolean)
       .join(' · ')
     if (!constructorMatch(solution, play.values)) {
+      const fichas = 'rows' in scene ? scene.rows : undefined
       return notYet(
         config.tier === 'avancado'
           ? orientarAvancado(config, play, solution)
           : config.tier
-            ? orientarIntermediario(scene.kind, scene.h, play, solution)
-            : orientarNovaTentativa(scene.kind, scene.h, play, solution),
+            ? orientarIntermediario(scene.kind, scene.h, play, solution, fichas)
+            : orientarNovaTentativa(scene.kind, scene.h, play, solution, fichas),
         summary,
       )
     }
     if (!config.tier && config.game === 1 && config.round === 3) {
       if (!play.first)
-        return notYet('Primeiro pagamento certo. Agora use outra combinação de peças.', summary, [
+        return notYet('Primeiro troco certo. Agora monte com outras peças.', summary, [
           'primeiro',
+          PARTE_CERTA,
         ])
       if (
         !constructorMatch(solution, play.first) ||
@@ -291,7 +293,7 @@ export function evaluateFaiscaGame(
         )
     }
     if (config.round === 3) {
-      if (play.reason < 0) return notYet(FALTA_A_SEGUNDA, summary, ['justificar'])
+      if (play.reason < 0) return notYet(FALTA_A_SEGUNDA, summary, ['justificar', PARTE_CERTA])
       // Só a pista da segunda pergunta: a explicação inteira vem depois do acerto.
       if (play.reason !== solution.reason)
         return notYet(
@@ -321,14 +323,30 @@ export function evaluateFaiscaGame(
     ]
       .filter(Boolean)
       .join(' · ')
+    // Cada resposta errada recebe o recado dela. Sem recado próprio, vale a dica da rodada.
+    const certa = solution.accepted.find((p) => p.a === play.a && p.b === play.b && p.c === play.c)
+    const engano =
+      play.answer < 0
+        ? ''
+        : vilaEngano(
+            scene,
+            { tier: config.tier ?? 'basico', game: config.game, round: config.round },
+            scene.opts[play.answer] ?? '',
+            scene.opts[(certa ?? solution.accepted[0])?.answer ?? -1] ?? '',
+          )
+    const errada = () => notYet(engano || solution.hint, summary)
     // Primeiro a resposta. A pista que explica só é pedida depois da resposta certa.
+    const outraPergunta = 'proofAsk' in scene
     if (!board.ready)
       return solution.accepted.some((p) => vilaMatch({ ...p, why: undefined }, play))
-        ? notYet('Isso! Agora escolha a pista que explica.', summary, [
-            'justificativa',
-            PARTE_CERTA,
-          ])
-        : notYet(solution.hint, summary)
+        ? notYet(
+            outraPergunta
+              ? 'Isso! Agora responda à outra pergunta.'
+              : 'Isso! Agora escolha a pista que explica.',
+            summary,
+            ['justificativa', PARTE_CERTA],
+          )
+        : errada()
     if (!solution.accepted.some((p) => vilaMatch(p, play))) {
       if (
         play.why !== undefined &&
@@ -337,11 +355,13 @@ export function evaluateFaiscaGame(
         return notYet(
           config.tier === 'avancado'
             ? 'Resposta certa. ' + VILA_AVANCADO[config.game - 1]?.whyHint
-            : 'A resposta está certa. Compare as duas explicações.',
+            : outraPergunta
+              ? 'A conta está certa. Agora pense na senha: ela é segredo.'
+              : 'A resposta está certa. Compare as duas explicações.',
           summary,
           ['justificativa'],
         )
-      return notYet(solution.hint, summary)
+      return errada()
     }
     if (scene.mode === 'bag' && config.round === 3)
       return ok(
@@ -380,7 +400,9 @@ export function evaluateFaiscaGame(
         : `Previu ${scene.options[play.prediction]} · Escolheu ${answer}`
     return solution.accepted.includes(play.answer)
       ? ok(done, summary)
-      : notYet(solution.hint, summary, [`opcao-${play.answer}`])
+      : notYet(enganoDaDecisao(config, play.answer) ?? solution.hint, summary, [
+          `opcao-${play.answer}`,
+        ])
   }
   if (
     config.mechanic === 'planejamento' &&
@@ -412,7 +434,11 @@ export function evaluateFaiscaGame(
           (row) => row.length === answer.length && row.every((v, j) => v === answer[j]),
         )
       )
-        return notYet(rule.hint, summary.join(' · '), [`etapa-${i}`])
+        return notYet(
+          (answer.length === 1 && rule.enganos?.[answer[0] ?? -1]) || rule.hint,
+          summary.join(' · '),
+          [`etapa-${i}`],
+        )
     }
     return ok(done, summary.join(' · '))
   }
@@ -911,7 +937,7 @@ export function evaluateFaiscaGame(
     }
     if (play.draws.length < config.draws)
       return notYet(
-        `${config.arrange ? 'Agora vamos testar!' : 'Vamos testar!'} Toque em Tirar ${faiscaNumberWord(config.draws, true)} vezes.`,
+        `${config.arrange ? 'Agora vamos testar!' : 'Vamos testar!'} Toque em Sortear ${faiscaNumberWord(config.draws, true)} vezes.`,
         `${play.draws.length} sorteios.`,
         config.questions.map((_, index) => `pergunta-${index}-certa`),
       )

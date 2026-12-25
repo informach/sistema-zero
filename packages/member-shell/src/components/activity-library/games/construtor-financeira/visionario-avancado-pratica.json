@@ -148,8 +148,8 @@
       "Identificar o emissor e a natureza do compromisso esclarece as siglas."
     ],
     [
-      "Dois produtos cobertos do mesmo conglomerado somam 300 mil reais. O limite ordinário de 250 mil se aplica a cada um separadamente?",
-      "Não; os créditos cobertos são somados nesse conglomerado.",
+      "Dois produtos cobertos do mesmo grupo de bancos somam 300 mil reais. O limite ordinário de 250 mil se aplica a cada um separadamente?",
+      "Não; os créditos cobertos são somados nesse grupo de bancos.",
       "Sim; cada produto cria um limite novo.",
       "Sim; trocar o nome do produto elimina o teto.",
       "É necessário considerar o conjunto e também as demais regras de cobertura."
@@ -253,8 +253,8 @@
       "RDC é depósito cooperativo; RDB é depósito bancário; cooperativas têm mecanismo próprio, o FGCoop."
     ],
     [
-      "Dois produtos cobertos pertencem ao mesmo conglomerado. Podemos tratar cada nome como se criasse automaticamente um limite separado?",
-      "Não. A cobertura ordinária soma créditos elegíveis por instituição ou conglomerado, observadas as demais regras.",
+      "Dois produtos cobertos pertencem ao mesmo grupo de bancos. Podemos tratar cada nome como se criasse automaticamente um limite separado?",
+      "Não. A cobertura ordinária soma créditos elegíveis por grupo de bancos, observadas as demais regras.",
       "Um logotipo elimina qualquer limite de cobertura.",
       "Tudo que aparece no aplicativo de banco tem FGC.",
       "O canal de venda não transforma toda aplicação em produto coberto pelo FGC."
@@ -281,18 +281,18 @@
       "O retorno de uma participação pode envolver variação de preço e distribuições, além de custos pertinentes."
     ],
     [
-      "Uma proposta destaca 0,5% ao mês; outra destaca 5,6% ao ano antes da mensalização e da TR. Alguém escolhe a segunda porque 5,6 é maior que 0,5. Qual revisão é necessária?",
+      "Uma proposta destaca 0,5% ao mês; outra destaca 5,6% ao ano antes de passar para o mês e de somar a TR. Alguém escolhe a segunda porque 5,6 é maior que 0,5. Qual revisão é necessária?",
       "Colocar taxas e condições no mesmo período antes de comparar.",
       "Comparar só os números, pois o símbolo % elimina a diferença de período.",
       "Somar as duas taxas e atribuir o resultado a qualquer poupança.",
       "Os períodos diferem. O número 5,6 ao ano não é comparável diretamente a 0,5 ao mês. A regra de cada cenário e a TR também precisam ser consideradas."
     ],
     [
-      "Num exercício sobre a mesma janela de quatro anos ainda em curso, uma pessoa já recebeu R$ 900.000 de indenizações computáveis no teto global de R$ 1.000.000. Um novo crédito elegível seria limitado a R$ 250.000 pela regra ordinária. As demais condições estão atendidas. Qual teto ainda mais restrito precisa ser considerado?",
-      "Restam R$ 100.000 na janela global informada; o teto ordinário não cria uma janela nova.",
+      "Num exercício, o período de quatro anos ainda não acabou, e uma pessoa já recebeu R$ 900.000 do FGC. O teto global é de R$ 1.000.000. Um novo crédito elegível seria limitado a R$ 250.000 pela regra ordinária. As demais condições estão atendidas. Qual teto ainda mais restrito precisa ser considerado?",
+      "Restam R$ 100.000 no limite global. O teto por grupo não cria um limite novo.",
       "Os R$ 250.000 sempre são somados sem considerar indenizações anteriores.",
       "Cada novo produto reinicia automaticamente os quatro anos e o milhão.",
-      "R$ 1.000.000 − R$ 900.000 = R$ 100.000. No modelo, esse saldo da janela é menor que o teto ordinário. Não transfira o resultado para uma situação real sem conferir todos os requisitos."
+      "R$ 1.000.000 − R$ 900.000 = R$ 100.000. No modelo, esse saldo é menor que o teto ordinário. Não transfira o resultado para uma situação real sem conferir todos os requisitos."
     ],
     [
       "Uma meta de R$ 3.000 tem R$ 500 guardados. Se o prazo for de 12 meses, qual é o menor aporte mensal em reais inteiros, sem juros?",

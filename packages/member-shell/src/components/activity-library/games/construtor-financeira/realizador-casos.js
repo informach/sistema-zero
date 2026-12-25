@@ -400,13 +400,13 @@ export const TESTES_R = {
     ],
   ],
   42: [
-    'Janela global livre',
+    'Limite global livre',
     130,
     330,
     10,
     330,
     mil,
-    'Heloísa tem R$ 300 mil elegíveis no mesmo conglomerado. Teto ordinário de R$ 250 mil.',
+    'Heloísa tem R$ 300 mil elegíveis no mesmo grupo de bancos. Teto ordinário de R$ 250 mil.',
     (x) => [
       'Cobertura máxima',
       mil(Math.min(250, x)),
@@ -517,7 +517,7 @@ export const PRATICA_R = {
   31: [12, 'Teste um saque em 12 de outubro e veja quantos ciclos se completam.'],
   33: [20, 'Conte as parcelas dos 20 anos de renda do RendA+.'],
   40: [27, 'Teste o resultado com R$ 27 de custos totais.'],
-  42: [220, 'Reduza a janela global livre para R$ 220 mil e confira a cobertura.'],
+  42: [220, 'Reduza o limite global livre para R$ 220 mil e confira a cobertura.'],
   43: [340, 'Confira o saldo livre com um conserto de R$ 340.'],
   44: [2, 'Compare os dois regimes no fim do mês 2.'],
   45: [3, 'Simule um reajuste de 3% na verba de Otávio.'],
@@ -633,7 +633,7 @@ export const FONTES_R = {
   37: [
     'Júlio já tem outros depósitos que usam o mesmo limite?',
     'Extrato consolidado do CPF',
-    'Júlio já tem R$ 120 mil em depósitos elegíveis em outro banco do mesmo conglomerado.',
+    'Júlio já tem R$ 120 mil em depósitos elegíveis em outro banco do mesmo grupo de bancos.',
     'Vitrine da corretora',
     'A tela mostra CDB, fundo multimercado e Tesouro.',
     'A vitrine mostra o que está à venda, não o que Júlio já tem no grupo.',

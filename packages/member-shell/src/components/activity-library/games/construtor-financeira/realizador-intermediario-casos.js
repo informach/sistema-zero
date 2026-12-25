@@ -229,7 +229,7 @@ export const EXPERIMENTOS_RI = {
     (v) => M(v) + ' mil',
     'Fora da cobertura',
     (v) => (v >= 285 ? 'R$ 0' : M(285 - v) + ' mil'),
-    'Em conglomerados independentes, cada depósito cabe no seu teto. Compare os R$ 285 mil somados com o limite global ainda livre.',
+    'Em grupos independentes, cada depósito cabe no seu teto. Compare os R$ 285 mil somados com o limite global ainda livre.',
   ],
   43: [
     'Prazo em meses',
@@ -351,12 +351,12 @@ export const OUTROS_TESTES_RI = {
   // Grupo D
   42: [
     'Organização dos emissores',
-    ['Mesmo conglomerado', 'Conglomerados independentes'],
+    ['Mesmo grupo', 'Grupos independentes'],
     1,
     String,
     'Total coberto',
-    (v) => (v === 'Mesmo conglomerado' ? 'R$ 250 mil' : 'R$ 285 mil'),
-    'CDB de R$ 210 mil e LCI de R$ 75 mil, elegíveis. Teto de R$ 250 mil por conglomerado, janela global livre.',
+    (v) => (v === 'Mesmo grupo' ? 'R$ 250 mil' : 'R$ 285 mil'),
+    'CDB de R$ 210 mil e LCI de R$ 75 mil, elegíveis. Teto de R$ 250 mil por grupo de bancos, limite global livre.',
   ],
 }
 
@@ -578,7 +578,7 @@ export const ALVOS_RI = {
   // Grupo D
   40: [3, 2], // R$ 150 de rendimentos; R$ 90 no bônus
   41: [3, 6], // meta de 7,5%; 11% no bônus
-  42: [1, 0], // R$ 240 mil livres; no bônus, "Mesmo conglomerado" (OUTROS_TESTES)
+  42: [1, 0], // R$ 240 mil livres; no bônus, "Mesmo grupo" (OUTROS_TESTES)
   43: [1, 3], // 7 meses; 9 meses no bônus
   44: [0, 0], // base inicial (juros simples) nos dois cenários
   45: [4, 3], // preços +11%; +9% no bônus

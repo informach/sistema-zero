@@ -363,7 +363,7 @@
     "ask": "Se fossem de grupos independentes, nas mesmas condições, quanto ficaria coberto?",
     "opts": ["R$ 160 mil.", "R$ 290 mil.", "R$ 250 mil."],
     "explain": "R$ 290 mil.",
-    "h": "Agrupe por pessoa e por conglomerado. O limite global é conferido à parte."
+    "h": "Agrupe por pessoa e por grupo de bancos. O limite global é conferido à parte."
   },
   {
     "ask": "Se o prazo cair para sete meses, qual o menor aporte mensal igual, em centavos?",

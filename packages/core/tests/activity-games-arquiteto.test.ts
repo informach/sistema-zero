@@ -145,7 +145,7 @@ for (const level of ['basico', 'intermediario', 'avancado'] as const) {
                   ...start,
                   play: { ...play, reason, proving: reason >= 0 },
                 })
-              expect(submit(-1).marks).toEqual(['justificar'])
+              expect(submit(-1).marks).toEqual(['justificar', 'parte-certa'])
               expect(submit((solution.reason + 1) % 3).marks).toEqual(['justificativa'])
             } else
               expect(() =>
@@ -213,7 +213,7 @@ test('Intermediário · a reserva da feira também exige respeitar o limite de v
     play: { mechanic: config.mechanic, values: [1, 3], reason: -1, proving: false },
   })
   expect(over.result).toBe('not_yet')
-  expect(over.feedback).toContain('mais de três vendas')
+  expect(over.feedback).toContain('Você vendeu 4 itens. O limite são 3.')
   expect(arquitetoIntermediateGames.filter((g) => g.sources?.length === 9)).toHaveLength(20)
 })
 test('Intermediário · a pista identifica o único valor que precisa mudar', () => {
@@ -225,7 +225,10 @@ test('Intermediário · a pista identifica o único valor que precisa mudar', ()
     play: { mechanic: config.mechanic, values: [3, 0], reason: -1, proving: false },
   })
   expect(result.marks).toEqual(['controle-1'])
-  expect(result.feedback).toContain('Um dado já confere')
+  // Primeira linha: o engano, com o número da mesa. Segunda: o próximo passo.
+  expect(result.feedback).toBe(
+    'Você pôs R$ 0 em “Entrada extra”. No caso, esse número é outro.\nAumente “Entrada extra” até o número do caso.',
+  )
 })
 test('Contrasta alternativas da feira, orçamento com imprevisto e juros sem arredondamento intermediário', () => {
   expect(catalogue[0]?.rounds[0]?.solution.accepted).toEqual([

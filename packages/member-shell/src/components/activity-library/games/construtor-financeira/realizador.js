@@ -390,7 +390,6 @@ export function mountRealizador({
           `<div id="targetR"></div><small>Documentos fictícios para esta investigação</small><h3>${question}</h3><p>Qual documento ajuda a responder? Leia os dois e escolha.</p><div class="vGrid docsV">${order.map((id, i) => btn('sourceV:' + id, '<strong>' + 'AB'[i] + ' · ' + cards[id][0] + '</strong><span>' + cards[id][1] + '</span>', '', pr(false))).join('')}</div><div role="status" id="docsResult"></div>${end}`,
       )
       vd.dataset.note = ''
-      vd.querySelector('[data-do=keepV]').disabled = true
     }
     mirrorInquiry()
     proofUI()
@@ -421,7 +420,6 @@ export function mountRealizador({
           ? 'Essa fonte fala de outro aspecto. ' + h + ' Tente a outra ficha.'
           : 'Essa fonte sustenta a análise. ' + h,
       )
-      vd.querySelector('[data-do=keepV]').disabled = !!i
       vd.dataset.note = i ? '' : a + ' · ' + d
       proofUI()
       return true
@@ -431,7 +429,9 @@ export function mountRealizador({
       const list = savedInquiry()
       if (k === 'deleteV') list.pop()
       else if (!vd.dataset.note || list.at(-1) === vd.dataset.note) {
-        $('proofMessage').textContent = 'Esse resultado já está no caderno.'
+        $('proofMessage').textContent = vd.dataset.note
+          ? 'Esse resultado já está no caderno.'
+          : 'Falta escolher a fonte que responde à pergunta.'
         return true
       } else {
         list.push(vd.dataset.note)
@@ -1463,9 +1463,7 @@ export function mountRealizador({
   const hasProof = () => r === 2 && savedInquiry().includes(neededProof())
   const proofDue = () => !demo && r === 2 && phase === 'why' && !hasProof()
   function proofMessage() {
-    return hasProof()
-      ? 'Evidência registrada. Agora escolha sua conclusão.'
-      : 'Duas frases conferidas. Falta registrar a evidência.'
+    return hasProof() ? '' : 'Antes de responder, registre a evidência no caderno.'
   }
   function proofPanel() {
     return (
@@ -1493,7 +1491,6 @@ export function mountRealizador({
       '</span>'
     const saveProof = vd.querySelector('[data-do=keepV]')
     const locked = !vd.dataset.note || savedInquiry().at(-1) === vd.dataset.note
-    saveProof.disabled = locked
     saveProof.innerHTML =
       ico('BookOpen') +
       (locked && vd.dataset.note

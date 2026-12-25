@@ -41,12 +41,14 @@ export function orientarNovaTentativa(
         return 'O total está certo. Troque moedas por notas para usar até três peças.'
       return delta > 0
         ? `Ainda falta R$ ${delta}. Escolha outra peça.`
-        : `Devolva R$ ${-delta} ao tocar nas peças do caixa.`
+        : `Passou R$ ${-delta}. Toque nas peças que você pôs para tirar.`
     }
     case 'pix':
       return x > a
-        ? 'Leo recebeu mais do que precisava. Devolva um pouco.'
-        : 'Veja quanto já chegou à conta de Leo. Envie mais um pouco.'
+        ? 'Dedé recebeu mais do que precisava. Devolva um pouco.'
+        : 'Veja quanto já chegou à conta de Dedé. Envie mais um pouco.'
+    case 'chart':
+      return `O ponto do dia ${x + 1} não é o mais alto. Veja se a linha sobe mais em outro dia.`
     case 'link': {
       const i = v.findIndex((value, index) => value !== target[index])
       return reverFicha(i + 1, fichas?.[v[i] ?? -1], hint)
@@ -125,7 +127,7 @@ export function orientarIntermediario(
   switch (kind) {
     case 'trade':
       return !x
-        ? 'Leo não quer a pipa. A banca quer comprá-la.'
+        ? 'Dedé não quer a pipa. A banca quer comprá-la.'
         : !y
           ? 'Confira o saldo. Se faltar, desfaça a venda.'
           : 'Sobrou menos que a meta. Devolva a bola e reveja a venda.'
@@ -220,7 +222,7 @@ export function orientarIntermediario(
     case 'ledger':
       return v.some((value, i) => value && !solution.accepted[0]?.[i])
         ? 'Um dos valores marcados não entra na conta. ' + hint
-        : 'Ainda falta um movimento. ' + hint
+        : 'Ainda falta um valor. ' + hint
     default:
       return orientarNovaTentativa(kind, hint, play, solution, fichas)
   }

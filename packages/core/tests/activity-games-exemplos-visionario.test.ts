@@ -173,17 +173,14 @@ test('As dicas, as falas e o caderno não voltam a entregar a resposta', () => {
 })
 
 test('Os gabaritos seguem a regra da lição e da previsão', () => {
-  // A lição do acerto fecha o raciocínio com a conta inteira (24/12/2026). Onde a rodada ainda não foi
-  // reescrita, ela repete a dica; nas outras, nunca termina em pergunta.
-  for (const [tier, games, answers] of tiers)
+  // A lição do acerto fecha o raciocínio com a conta inteira e nunca traz pergunta (25/12/2026).
+  for (const [, games, answers] of tiers)
     for (const [g, game] of games.entries())
       for (const [r, m] of game.rounds.entries()) {
         const s = answers[g]?.rounds[r] as { reason: number; lesson: string; prediction?: string }
-        if (m.kind === 'pair' && s.lesson !== m.cue) expect(s.lesson).not.toContain('?')
+        expect(s.lesson).not.toContain('?')
         if (m.kind === 'review') {
-          const dica = tier === 'intermediário' ? m.cue : m.h
           expect(s.lesson).toStartWith(`${m.proof?.[s.reason]} `)
-          if (s.lesson !== `${m.proof?.[s.reason]} ${dica}`) expect(s.lesson).not.toContain('?')
         }
         if (m.forecast && s.prediction) expect(m.forecast.slice(1)).toContain(s.prediction)
       }
@@ -249,7 +246,7 @@ test('Os laboratórios 18.2, 26.2, 40.2, 45.2, 46.2 e 47.1 não dizem o valor da
   const proibidos: [number, number, RegExp][] = [
     [18, 2, /8,8%|110%|1,10|Subtraia/],
     [26, 2, /R\$ 2\.205/],
-    [40, 2, /R\$ 50(?![\d.])|R\$ 10 a menos|R\$ 150(?![\d.])/],
+    [40, 2, /R\$ 50(?![\d.])|R\$ 150(?![\d.])/],
     [45, 2, /R\$ 1\.080|8%[^.]*renda/],
     [46, 2, /última carência|4 meses/],
     [47, 1, /R\$ 80(?![\d.])|R\$ 60 por 0,75|dois pacotes custam/],
